@@ -100,6 +100,11 @@ cursor e só atualiza o valor retido quando os dados estão completos.
 FDEC e VDEC expõem o resultado do comando. O snapshot conserva o valor
 retido no campo existente `g_result`. [Regressão C387](evidence/ipu-command-data-integrated.json).
 
+Com um canal DMA ativo, a escrita em `CHCR` só pode mudar `STR`.
+Limpar o bit interrompe a transferência. Com o canal parado, a próxima
+escrita pode alterar direção, modo e tag. O formato de snapshot registra
+o estado do canal nos mesmos campos. [Regressão C389](evidence/dmac-chcr-integrated.json).
+
 O overflow oculto de ACC acompanha CPU e contexto de thread. No ABI ARM64
 medido, ocupa padding da CPU de 1.440 bytes; a thread cresce de 768 para
 784 bytes em memória. O registro por campos ocupa **760 bytes**, contra

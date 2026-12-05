@@ -1,0 +1,307 @@
+{
+  "format": 1,
+  "provenance": {
+    "kind": "unmodified-reference-core-run",
+    "core": "PCSX2",
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "mode": "EE recompiler and interpreter, software GS",
+    "EE_modes_equal": true,
+    "frames": 90,
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "elf_sha256": "cbcfa68350cea832d0852083b4a6a5952e926550a046f02857eaa4cf635d5fa6",
+  "mailbox_sha256": "455430457e7c09a2d0bf3a33b01669e7b12885a9baaf80eef571bc17fae81ab4",
+  "layout": {
+    "entry": 1048576,
+    "mailbox": 1060864,
+    "bytes": 512,
+    "done": 1380270385,
+    "words": 289,
+    "cases": [
+      {
+        "name": "output-started",
+        "offset": 64,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "output-write-with-str-set",
+        "offset": 96,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "output-stop",
+        "offset": 128,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "output-idle-reconfigure",
+        "offset": 160,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-normal-started",
+        "offset": 192,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-normal-write-with-str-set",
+        "offset": 224,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-normal-stop",
+        "offset": 256,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-normal-stop-with-fifo-space",
+        "offset": 288,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-normal-idle-reconfigure",
+        "offset": 320,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-normal-restart-completes",
+        "offset": 352,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-chain-tag-latched",
+        "offset": 384,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-chain-write-with-str-set",
+        "offset": 416,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-chain-stop",
+        "offset": 448,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      },
+      {
+        "name": "input-chain-idle-reconfigure",
+        "offset": 480,
+        "bytes_written": 16,
+        "fields": [
+          "chcr",
+          "qwc",
+          "madr",
+          "completion"
+        ]
+      }
+    ]
+  },
+  "mailbox_words": [
+    "52454131",
+    "00000001",
+    "0000000e",
+    "00000121",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "5a5a0100",
+    "00000002",
+    "00102100",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "5a5a0100",
+    "00000002",
+    "00102100",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "5a5a0000",
+    "00000002",
+    "00102100",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00000002",
+    "00102100",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "003c0101",
+    "00000004",
+    "00102080",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "003c0101",
+    "00000004",
+    "00102080",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "003c0001",
+    "00000004",
+    "00102080",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "003c0001",
+    "00000004",
+    "00102080",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "008400c5",
+    "00000004",
+    "00102080",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000001",
+    "00000000",
+    "00102010",
+    "00000010",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "70000105",
+    "00000004",
+    "00102290",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "70000105",
+    "00000004",
+    "00102290",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "70000005",
+    "00000004",
+    "00102290",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000000",
+    "00000004",
+    "00102290",
+    "00000000",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5"
+  ]
+}

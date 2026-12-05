@@ -689,6 +689,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   difere após interromper uma transferência ativa. Os outros comandos
   do IPU, os estados e as regressões dos jogos mantêm aceite próprio.
   [C388](evidence/ipu-top-dma-refill.json).
+  O C389 integra a escrita de `CHCR` durante DMA ativo. Em 14 casos
+  nos canais de entrada e saída do IPU, sete leituras divergentes passam
+  a zero. `STR` pode parar o canal e os demais campos são conservados
+  até nova escrita com o canal parado. As regressões de tags VIF e IPU
+  passam. Os replays 2× da Hydra e de Prometeu preservam as 30 capturas,
+  PCM, ciclos, RAM do EE, snapshots v47 e cartões. TOP e recarga DMA
+  mantêm aceite próprio. [C389](evidence/dmac-chcr-integrated.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.

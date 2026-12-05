@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "id": "C389-M5",
+  "date": "2026-12-04",
+  "scope": "Integrated CHCR writes on macOS ARM64. The tested pending channels are IPU output and IPU input in normal and chain modes. Matched retail replays use headless Metal 2\u00d7, PCSX2 SPU2 and dummy SDL.",
+  "runtime": {
+    "tested_base_with_listed_source_changes": "6a3ad18411bcdfdb3016ba477a3ff034821246dc",
+    "source_sha256": {
+      "crates/runtime-bridge/src/source_patch.rs": "49e9c46bdc96b2db64dbda19411393c2ba3e529d6b21c2d9e5ee1b50daf9b135",
+      "patches/ps2-web-recomp-dmac-chcr.toml": "4c4c3d1aba063c3d47db776ff9fcd97aba96e63a1b4986b05a13d281401c02d7",
+      "scripts/check.sh": "7698cdf481737300bb8c41434c2b9aaef37351af10ad59adaea9a0d4bfde77c6",
+      "scripts/ee_reference_smoke.py": "fd749a8f121ff87a72a3051fbe925d34d1edca4739254f9b944b948606208f08",
+      "tests/dma_chcr_fixture.py": "036bba9db99ac5d118f7243c79931142a4a0fc5a19925fcee522a6845c5b55c7",
+      "tests/fixtures/dma-chcr-reference.json": "5ffa49096c11be63ad0f63bd8e547b6e5977eef34b594f188e3c3fa18d21209d",
+      "tests/test_ee_fixture.py": "2dc76d9f114cff27d201881890af990375fffff2339a631053e989520349624b"
+    },
+    "upstream_revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_revision": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "previous_staged_dmac_sha256": "77a512b5b2290cf967726220452001f264e32146a15b1cd56c82cf534aa5301a",
+    "integrated_staged_dmac_sha256": "016d08668c3d9c80e16cf86ef3a95c8b035e3bb473e77bf62b9f39d9b63207f0",
+    "rule": "While a channel is active, the write changes only STR. A stopped channel accepts a new configuration. Existing snapshot fields record the resulting channel state."
+  },
+  "reference": {
+    "fixture": "tests/fixtures/dma-chcr-reference.json",
+    "provenance": {
+      "kind": "unmodified-reference-core-run",
+      "core": "PCSX2",
+      "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "mode": "EE recompiler and interpreter, software GS",
+      "EE_modes_equal": true,
+      "frames": 90,
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+    },
+    "mailbox_sha256": "455430457e7c09a2d0bf3a33b01669e7b12885a9baaf80eef571bc17fae81ab4",
+    "recompiler_stop": [
+      90,
+      442368000,
+      "frame limit reached"
+    ],
+    "interpreter_stop": [
+      90,
+      442368003,
+      "frame limit reached"
+    ],
+    "two_raw_mailboxes_retained": true
+  },
+  "standard": {
+    "command": "scripts/check.sh",
+    "rust": 67,
+    "python": 130,
+    "launcher_sha256": "236c81bbd89a9071e61a463128157b85cdd4fde3585ad0d8909cd6cb8e9a29b2"
+  },
+  "native": {
+    "previous_launcher_sha256": "9d54a5162108aa4e4536db1d08fee3a9a7a972812a2a6ad136a1adb7f002a411",
+    "previous_runner_sha256": "29dd339932cd9f5c5761d11bf028785951d0a78de916ca4df998299ee3fc24c3",
+    "previous_stop": [
+      2,
+      11796481,
+      "frame limit reached"
+    ],
+    "previous_mailbox_sha256": "f148041419d2126e73a7d05eda8ac640afd94ed3c65e5b5b99821805a3c5b96c",
+    "previous_differences_expected_then_observed": {
+      "output-write-with-str-set": {
+        "chcr": [
+          1515847936,
+          3405644229
+        ]
+      },
+      "output-stop": {
+        "chcr": [
+          1515847680,
+          197
+        ]
+      },
+      "input-normal-write-with-str-set": {
+        "chcr": [
+          3932417,
+          2779382148
+        ]
+      },
+      "input-normal-stop": {
+        "chcr": [
+          3932161,
+          0
+        ]
+      },
+      "input-normal-stop-with-fifo-space": {
+        "chcr": [
+          3932161,
+          0
+        ]
+      },
+      "input-chain-write-with-str-set": {
+        "chcr": [
+          1879048453,
+          286327233
+        ]
+      },
+      "input-chain-stop": {
+        "chcr": [
+          1879048197,
+          572653761
+        ]
+      }
+    },
+    "public_gates_passed": {
+      "dma-chcr": {
+        "cases": 14,
+        "mailbox_bytes": 512,
+        "mailbox_sha256": "455430457e7c09a2d0bf3a33b01669e7b12885a9baaf80eef571bc17fae81ab4",
+        "fixture_sha256": "cbcfa68350cea832d0852083b4a6a5952e926550a046f02857eaa4cf635d5fa6",
+        "runner_sha256": "b3b48613d0de90387d1cd1be0ff66426812851a9848f7bbe319e90c87b930a94",
+        "native_log_sha256": "1531505c24bc96858e40101c2d459133d4d7ba2162bda53a27c6ac58b0e6ead1",
+        "stop": [
+          2,
+          11796481,
+          "frame limit reached"
+        ]
+      },
+      "ipu-dma": {
+        "cases": 3,
+        "mailbox_bytes": 208,
+        "mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc",
+        "fixture_sha256": "3a547d7548c0320c7b2f12256453ded94416518a35d5d433c217f3ab966b97d4",
+        "runner_sha256": "036c56e0b5641c6ea69d1bbbfbbda0d6e3d05caafa3b07dd50f01badbbb42dfc",
+        "native_log_sha256": "8ee0db644840e5f5557f757e8a0b91326ece5dab028d10e30fbee02c2047bc38",
+        "stop": [
+          2,
+          11796482,
+          "frame limit reached"
+        ]
+      },
+      "ipu-command-data": {
+        "cases": 30,
+        "mailbox_bytes": 1024,
+        "mailbox_sha256": "9d9845b5ed185bf40f53f9621ab83e3bb9116b3865114e9b79bfd96dfe5a1596",
+        "fixture_sha256": "b098e0a53c07491cdf3afde80c5f6201b736e2b4cdd80017c30d7ee22d752c65",
+        "runner_sha256": "f5bdcd38791599645ef22491d4a5bee8be4a7f9bc983649e915553d055b07597",
+        "native_log_sha256": "7ced0ad0c6bf71f668a165f8a181245a5ecd5579fcfd7d9eb38c316b9d5f0831",
+        "stop": [
+          2,
+          11796481,
+          "frame limit reached"
+        ]
+      },
+      "vif-tag": {
+        "cases": 12,
+        "mailbox_bytes": 704,
+        "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+        "fixture_sha256": "0deb367295c0aa4ce3506fcd33f82c248f23c07ea4c5f081584cb19223063443",
+        "runner_sha256": "afa6b4828eade391730e7752ef038995628c0d956261f6407a261ab90e16fb3c",
+        "native_log_sha256": "c8c89719280e1e4be2365557ad41e1f8a8ab1eef2c79e166cc7ee3ec2014fd25",
+        "stop": [
+          2,
+          11796482,
+          "frame limit reached"
+        ]
+      }
+    },
+    "passed_ipu_state_controls": {
+      "pending_boundary_roundtrip": true,
+      "partial_roundtrip": true,
+      "legacy_pending_restore": true,
+      "invalid_prefetch_rejected": true,
+      "command_latch_roundtrip": true,
+      "legacy_sha256": "21266079dbd21243bd2c28c9e23ae814c20229202a64061bad6c89e2ca336f51",
+      "runtime_source_sha256": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156"
+    }
+  },
+  "retail": {
+    "method": "Compare the integrated product runner, its fixed-input relink, a relink restoring only the previous DMAC object, and the retained C387 result. The final snapshot format is v47 in both games.",
+    "gow1": {
+      "route": "Cold boot to Hydra combat",
+      "loaded_frame": null,
+      "stop": [
+        8105,
+        39877557842,
+        "frame limit reached"
+      ],
+      "saved_frame": 8104,
+      "snapshot": {
+        "sha256": "f1d4664b8526b6cc8d668b55b8e23a70315309130bfc2b8b66bf81f30ab16b62",
+        "bytes": 45982605
+      },
+      "EE_RAM_sha256": "1029ff02576d0dc64d8a5df0dadf5c54566284cd09f40e28f74c87b8bb6389d5",
+      "audio": {
+        "sample_frames": 6490487,
+        "peak_s16": 32766,
+        "pcm_sha256": "d1fcd770da3b086e708fef9f2bb0ccf7691c7e75b92d67c350b921ab0687fd6e"
+      },
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "metal": {
+        "frames": 8105,
+        "qwords": 937099894,
+        "primitives": 95751343,
+        "host_errors": 0
+      },
+      "vu_fallbacks": 0,
+      "hud": {
+        "HealthMeter_Value": 53,
+        "EnemyMeter_Value1": 0,
+        "EnemyMeter_Value2": 100,
+        "EnemyMeter_Value3": 100,
+        "EnemyState_Value1": 0,
+        "EnemyState_Value2": 0,
+        "EnemyState_Value3": 0,
+        "HitCounter_Value": 0,
+        "HitCounter_Event": -1
+      },
+      "capture_count": 9,
+      "aot_archive_sha256": "3529987b9608dd32effd080eb75988ade482598c13e4a7769b96766fab770933",
+      "common_link_inputs": 480,
+      "GS_component_origin_sha256": "8765c13a78bc5e4c116a4e7fb9145fe07e10791e6035f7310e5e79e46932bf5e",
+      "originals_unchanged": true,
+      "equal_fields_in_all_three_comparisons": [
+        "loaded_frame",
+        "stop",
+        "saved_frame",
+        "snapshot",
+        "card_sha256",
+        "audio",
+        "captures",
+        "vu_fallbacks",
+        "metal",
+        "EE_RAM_sha256",
+        "hud"
+      ],
+      "integrated_to_previous_PCM_byte_equal": true,
+      "EE_cycle_delta_in_all_three_comparisons": 0
+    },
+    "gow2": {
+      "route": "Pulley to the Rage of the Titans award after Prometheus",
+      "loaded_frame": 10723,
+      "stop": [
+        14670,
+        72178145643,
+        "frame limit reached"
+      ],
+      "saved_frame": 14669,
+      "snapshot": {
+        "sha256": "c3b90b20011553ce2edc3e407e97493ae3bfbf77b58fd4f7c4117d5d7060d50e",
+        "bytes": 44674878
+      },
+      "EE_RAM_sha256": "c7d15e0478f293e765c051fdaf158cb268d367ba02c18a9ac4c40660f278e31a",
+      "audio": {
+        "sample_frames": 3160769,
+        "peak_s16": 32766,
+        "pcm_sha256": "227144459a6d4446bc2f1ff323a587efd992d5e74eeef5fe79e3169ae037abe1"
+      },
+      "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "metal": {
+        "frames": 14670,
+        "qwords": 3460103310,
+        "primitives": 482807884,
+        "host_errors": 0
+      },
+      "vu_fallbacks": 0,
+      "ipu_output_qwords": 124461168,
+      "ipu_commands": {
+        "0": 3248,
+        "2": 1042861,
+        "3": 3775266,
+        "4": 2754599,
+        "5": 134,
+        "7": 2076
+      },
+      "capture_count": 21,
+      "aot_archive_sha256": "5bf29c286306b3b4645b84656ac8c9698466c20643f08a0fa12f01b8e2af9bf1",
+      "common_link_inputs": 492,
+      "GS_component_origin_sha256": "8765c13a78bc5e4c116a4e7fb9145fe07e10791e6035f7310e5e79e46932bf5e",
+      "originals_unchanged": true,
+      "equal_fields_in_all_three_comparisons": [
+        "loaded_frame",
+        "stop",
+        "saved_frame",
+        "snapshot",
+        "card_sha256",
+        "audio",
+        "captures",
+        "vu_fallbacks",
+        "metal",
+        "EE_RAM_sha256",
+        "ipu_output_qwords",
+        "ipu_commands"
+      ],
+      "integrated_to_previous_PCM_byte_equal": true,
+      "EE_cycle_delta_in_all_three_comparisons": 0
+    }
+  },
+  "reproduction": {
+    "commands": [
+      "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C389-dma-chcr/record_oracle.py",
+      "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C389-dma-chcr/qualify.py"
+    ],
+    "check": "python3 -B .work/m5-hydra-phase/2026-12-04/C389-dma-chcr/qualify.py --check",
+    "repeat": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C389-dma-chcr/qualify.py --repeat",
+    "repeat_inputs": "Use the clean integrating source revision and the retained private inputs in their recorded paths. The repeat writes its proof in a fresh sibling directory. The original oracle recorder requires an absent destination ZIP and fixture. Its --check verifies the retained pair.",
+    "driver": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C389-dma-chcr/qualify.py",
+      "sha256": "48582999f0b19dc3bba8f6b3c9d41b20718342a9cd17db2049588434601844ee",
+      "bytes": 19310
+    },
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C389-dma-chcr/qualification.zip",
+      "sha256": "ffbf60cba06eb96cf3b200969e4a4eab1a405d152e453e88fdea979d4f400832",
+      "bytes": 1295207
+    },
+    "oracle_driver": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C389-dma-chcr/record_oracle.py",
+      "sha256": "7912cec469e232ce127ebc4154c4aae77f630c36571b7733da93a4ac11ee0705",
+      "bytes": 4194
+    },
+    "oracle": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C389-dma-chcr/oracle.zip",
+      "sha256": "8f778fa7d4fe404c2f0373ca37227f278f116105c10fddddadb0b6ef4d6db6e3",
+      "bytes": 9725
+    },
+    "retained_C387_proof": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C387-command/qualification.zip",
+      "sha256": "de1ba7def1c7236cf4747ba43a9ea68296ebcb3580e4e57ba15931da7ccd9973",
+      "bytes": 1292467
+    },
+    "donor_revision": "a39a28ca55d3d97bc84d66451f769503aabce80c",
+    "donor_sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+    "overlay_sha256": {
+      "patches/ps2-web-recomp-ipu-fifo.toml": "d8dcd7aca31c212bd8086a6b2328d980680bf92750f0324e929546f9e7bbda13",
+      "scripts/check.sh": "7698cdf481737300bb8c41434c2b9aaef37351af10ad59adaea9a0d4bfde77c6",
+      "scripts/ee_reference_smoke.py": "fd749a8f121ff87a72a3051fbe925d34d1edca4739254f9b944b948606208f08",
+      "tests/fixtures/ipu-command-data-reference.json": "6315c8d220247532ffa38d851ce46865cbd52c4f458621ed746fb7cd2d1a05b4",
+      "tests/ipu_fifo_fixture.py": "81ddf287c7f537c210b54f46de7778675f639da79d1520c4c4e993b98c1b8956",
+      "tests/ipu_fifo_state.cpp": "154c695f791ba5a2d0ff23ac38802e6276a9f5da7cd41d835ac6630cc301e05c",
+      "tests/test_ee_fixture.py": "2dc76d9f114cff27d201881890af990375fffff2339a631053e989520349624b",
+      "crates/runtime-bridge/src/source_patch.rs": "49e9c46bdc96b2db64dbda19411393c2ba3e529d6b21c2d9e5ee1b50daf9b135",
+      "patches/ps2-web-recomp-dmac-chcr.toml": "4c4c3d1aba063c3d47db776ff9fcd97aba96e63a1b4986b05a13d281401c02d7",
+      "tests/dma_chcr_fixture.py": "036bba9db99ac5d118f7243c79931142a4a0fc5a19925fcee522a6845c5b55c7",
+      "tests/fixtures/dma-chcr-reference.json": "5ffa49096c11be63ad0f63bd8e547b6e5977eef34b594f188e3c3fa18d21209d"
+    },
+    "closed_process_groups": 56,
+    "nested_process_receipts": 12,
+    "oracle_process_receipts": 2,
+    "RAM_scratch_bytes": 2147483648
+  },
+  "limits": [
+    "The reference comparison covers the four read fields in the measured pending IPU channel scenarios. Other DMA scheduling, MFIFO, timing and physical console behavior retain their own gates.",
+    "The four affected public native suites were run separately. The replays cover their selected game intervals, with image and PCM sampled on the headless path.",
+    "IPU_TOP persistence and the DMA refill threshold remain separate work. Campaigns, physical controller, windowed audio and performance, and qualification of a current distribution archive retain their own gates."
+  ]
+}

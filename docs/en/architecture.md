@@ -93,6 +93,11 @@ the cursor and updates the held value once all 32 bits are available.
 FDEC and VDEC expose the command result. Snapshots preserve the held value
 in the existing `g_result` field. [C387 regression](../evidence/ipu-command-data-integrated.json).
 
+While a DMA channel is active, a write to `CHCR` can change only `STR`.
+Clearing that bit stops the channel. The next write with the channel
+stopped can change direction, mode and tag. The snapshot format records
+the channel state in the existing fields. [C389 regression](../evidence/dmac-chcr-integrated.json).
+
 Hidden ACC overflow travels with CPU and thread contexts. In the measured
 ARM64 ABI it occupies padding in the 1,440-byte CPU; the in-memory thread
 grows from 768 to 784 bytes. Field records occupy **760 bytes**, compared

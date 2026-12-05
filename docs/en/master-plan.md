@@ -688,6 +688,13 @@ open while independent work may continue.
   active transfer. Other IPU commands, state and game regressions retain
   separate acceptance.
   [C388](../evidence/ipu-top-dma-refill.json).
+  C389 integrates `CHCR` writes during active DMA. Across 14 cases
+  on the IPU input and output channels, seven differing reads fall to
+  zero. Clearing `STR` stops the channel, and the other fields persist
+  until a write while the channel is stopped. The VIF tag and IPU
+  regressions pass. The 2× Hydra and Prometheus replays preserve all 30
+  captures, PCM, cycles, EE RAM, v47 snapshots and cards. TOP and DMA
+  refill retain their own checks. [C389](../evidence/dmac-chcr-integrated.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with

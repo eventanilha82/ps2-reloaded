@@ -522,7 +522,10 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) 
     ] {
         patches.extend(toml::from_str::<Patches>(text)?.files);
     }
-    let mut followups = vec![include_str!("../../../patches/ps2-web-recomp-vif-tag.toml")];
+    let mut followups = vec![
+        include_str!("../../../patches/ps2-web-recomp-vif-tag.toml"),
+        include_str!("../../../patches/ps2-web-recomp-dmac-chcr.toml"),
+    ];
     if compute {
         followups.push(include_str!(
             "../../../patches/ps2-web-recomp-compute-system.toml"

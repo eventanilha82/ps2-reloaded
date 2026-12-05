@@ -1,0 +1,31 @@
+# While DMA is active, a CHCR write can change only the start bit.
+# Preimage includes the IPU count and VIF tag fixes.
+
+[[files]]
+path = "dmac.cpp"
+before_sha256 = "77a512b5b2290cf967726220452001f264e32146a15b1cd56c82cf534aa5301a"
+after_sha256 = "016d08668c3d9c80e16cf86ef3a95c8b035e3bb473e77bf62b9f39d9b63207f0"
+
+[[files.edits]]
+before = '''
+            const bool was = c.chcr & 0x100u;
+            c.chcr = v;
+            if (!(v & 0x100u)) {
+                c.paused = false;
+                if (ch == 1) g_mfifo_waiting = false;
+            }
+            if (!was && (v & 0x100u)) start(ch);
+'''
+after = '''
+            constexpr std::uint32_t start_bit = 0x100u;
+            const bool was_running = c.chcr & start_bit;
+            // While active, a CHCR write can change only STR.
+            if (was_running)
+                v = (c.chcr & ~start_bit) | (v & start_bit);
+            c.chcr = v;
+            if (!(v & start_bit)) {
+                c.paused = false;
+                if (ch == 1) g_mfifo_waiting = false;
+            }
+            if (!was_running && (v & start_bit)) start(ch);
+'''
