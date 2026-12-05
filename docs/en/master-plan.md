@@ -448,6 +448,14 @@ open while independent work may continue.
   health rises from 40 to 55 in that segment. Reference victory and the
   next Reloaded save remain open.
   [C412](../evidence/gow1-hydra-captain-key.json).
+  In C413, two Circle windows in PCSX2 empty the main meter and start
+  the victory scene. Neutral input from the same checkpoint keeps the
+  meter at 50. The single-process route also wins, with six of 15
+  matching captures after the cut, an 11-cycle EE stop difference and
+  distinct snapshots. The reference returns to play, acquires the key and
+  exits to the deck using the inputs already tested in Reloaded.
+  Reloaded climbs the crates and net to the rope platform.
+  [C413](../evidence/gow1-hydra-reference-finish.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

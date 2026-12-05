@@ -452,6 +452,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   para 37 e a vida do jogador sobe de 40 a 55 nesse trecho. A vitória de
   referência e o próximo save no Reloaded seguem abertos.
   [C412](evidence/gow1-hydra-captain-key.json).
+  No C413, duas janelas de Círculo no PCSX2 zeram a barra principal e
+  acionam a cena de vitória. A entrada neutra do mesmo checkpoint
+  conserva a barra em 50. A execução em processo único também vence,
+  com seis de 15 capturas iguais após o corte, diferença de 11 ciclos de
+  EE na parada e snapshots distintos. A referência volta ao controle,
+  obtém a chave e sai para o convés com os comandos já testados no
+  Reloaded. O Reloaded sobe as caixas e a rede até a plataforma da corda.
+  [C413](evidence/gow1-hydra-reference-finish.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "id": "C413-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99. Headless Reloaded ARM64 GS/Metal 2× and installed PCSX2 2.8.2 software rendering.",
+  "result": "PCSX2 wins the Hydra encounter in both replays, obtains the captain’s key, and returns to the deck. Reloaded climbs the crates and net to the rope platform.",
+  "inputs": {
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "canonical_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "C412_archive_sha256": "107d5a0b159717fd8bd0cd828f6a14012a8685284cba1fd7f6d67ec893aacf2f",
+    "isolated_runs": {
+      "native": 19,
+      "pcsx2": 10
+    },
+    "source_disc_and_card_unchanged": true,
+    "process_groups_drained": true
+  },
+  "reference_finisher_comparison": {
+    "same_seed": "071abc920f41d4022ade46db09232ce7d923dcc09aa6f24b386993ecad28cc2a",
+    "cue_frame": 40344,
+    "active_stop": [
+      41784,
+      205581970781,
+      "frame limit reached"
+    ],
+    "neutral_stop": [
+      41784,
+      205581970125,
+      "frame limit reached"
+    ],
+    "pulses_per_window": [
+      144,
+      101
+    ],
+    "window_start_offsets": [
+      0,
+      644
+    ],
+    "hydra_meter": {
+      "cue": 50,
+      "active": 0,
+      "neutral": 50,
+      "single_process": 0
+    },
+    "whole_vs_resumed": {
+      "equal_captures": [
+        "God of War_frame41280.png",
+        "God of War_frame41376.png",
+        "God of War_frame41472.png",
+        "God of War_frame41568.png",
+        "God of War_frame41664.png",
+        "God of War_frame41760.png"
+      ],
+      "different_captures": [
+        "God of War_frame40416.png",
+        "God of War_frame40512.png",
+        "God of War_frame40608.png",
+        "God of War_frame40704.png",
+        "God of War_frame40800.png",
+        "God of War_frame40896.png",
+        "God of War_frame40992.png",
+        "God of War_frame41088.png",
+        "God of War_frame41184.png"
+      ],
+      "whole_stop": [
+        41784,
+        205581970792,
+        "frame limit reached"
+      ],
+      "same_stop": false,
+      "same_state_sha256": false,
+      "different_ee_ram_bytes": 246191
+    },
+    "ee_ram_reconstruction": {
+      "base_archive_sha256": "107d5a0b159717fd8bd0cd828f6a14012a8685284cba1fd7f6d67ec893aacf2f",
+      "base_checkpoint_frame": 39960,
+      "base_checkpoint_sha256": "f730d6a54ee18a97c75c655282f691ec9f785ec67e1d2bbbc0700bdc4dbc708b",
+      "state_member": "eeMemory.bin",
+      "different_ee_ram_bytes": 246191,
+      "deltas": {
+        "resumed": {
+          "delta_member": "comparison/pcsx2-finisher-ee/resumed.zst",
+          "delta_sha256": "3b822e0b20e3effd11a9cefe6bfeb6182246d3610f918283a3e2283fcd99a0a3",
+          "delta_bytes": 1703723,
+          "ee_base_sha256": "67463b8ac30e3a458791f0741a6d94a2b0dfa534487c4639ca89a8141ad2a5d9",
+          "ee_result_sha256": "9631a4463e81099929c0e2344fa45704c18befcc87057f8acb9b5641d441a293",
+          "ee_result_bytes": 33554432,
+          "snapshot_sha256": "badfb66d738142a96e73d2b8f9d14c004a2646f23409747b3c9c1e72a9dfce8b"
+        },
+        "single-process": {
+          "delta_member": "comparison/pcsx2-finisher-ee/single-process.zst",
+          "delta_sha256": "dc10b03fe90ad2a9913ee1a7b82682709b78382c1311c0ae9f6993d61af7612d",
+          "delta_bytes": 253766,
+          "ee_base_sha256": "9631a4463e81099929c0e2344fa45704c18befcc87057f8acb9b5641d441a293",
+          "ee_result_sha256": "0d91cc43a04421c5b72623ab93d783d9c19d7aec075eab23f235c10bc49933bc",
+          "ee_result_bytes": 33554432,
+          "snapshot_sha256": "fb23d8405f876cb318e209a56fe8bdba45411933a23313ecd1953d31fe0d2f48"
+        }
+      }
+    }
+  },
+  "reference": {
+    "ref-finisher-cue": {
+      "anchor": "pinned",
+      "start_frame": 39960,
+      "saved_frame": 40344,
+      "seed_sha256": "f730d6a54ee18a97c75c655282f691ec9f785ec67e1d2bbbc0700bdc4dbc708b",
+      "state_sha256": "071abc920f41d4022ade46db09232ce7d923dcc09aa6f24b386993ecad28cc2a",
+      "stop": [
+        40344,
+        198496997325,
+        "frame limit reached"
+      ],
+      "captures": 15,
+      "player_health": 55,
+      "hydra_meter": 50,
+      "observation": "Checkpoint at the Circle cue on the mast."
+    },
+    "ref-finisher-live": {
+      "anchor": "ref-finisher-cue",
+      "start_frame": 40344,
+      "saved_frame": 41784,
+      "seed_sha256": "071abc920f41d4022ade46db09232ce7d923dcc09aa6f24b386993ecad28cc2a",
+      "state_sha256": "badfb66d738142a96e73d2b8f9d14c004a2646f23409747b3c9c1e72a9dfce8b",
+      "stop": [
+        41784,
+        205581970781,
+        "frame limit reached"
+      ],
+      "captures": 30,
+      "player_health": 55,
+      "hydra_meter": 0,
+      "observation": "Two timed Circle windows finish the fight and start the victory scene."
+    },
+    "ref-finisher-idle": {
+      "anchor": "ref-finisher-cue",
+      "start_frame": 40344,
+      "saved_frame": 41784,
+      "seed_sha256": "071abc920f41d4022ade46db09232ce7d923dcc09aa6f24b386993ecad28cc2a",
+      "state_sha256": "a2b65f070b93be34a67bd5a40fce18af9f0747283cc125803951b7f6b6752860",
+      "stop": [
+        41784,
+        205581970125,
+        "frame limit reached"
+      ],
+      "captures": 15,
+      "player_health": 55,
+      "hydra_meter": 50,
+      "observation": "The same snapshot with neutral input leaves the Hydra alive at meter 50."
+    },
+    "ref-finisher-whole": {
+      "anchor": "pinned",
+      "start_frame": 39960,
+      "saved_frame": 41784,
+      "seed_sha256": "f730d6a54ee18a97c75c655282f691ec9f785ec67e1d2bbbc0700bdc4dbc708b",
+      "state_sha256": "fb23d8405f876cb318e209a56fe8bdba45411933a23313ecd1953d31fe0d2f48",
+      "stop": [
+        41784,
+        205581970792,
+        "frame limit reached"
+      ],
+      "captures": 19,
+      "player_health": 55,
+      "hydra_meter": 0,
+      "observation": "The uninterrupted process since the C412 counterattack checkpoint also finishes the fight."
+    },
+    "ref-postfight-deck": {
+      "anchor": "ref-finisher-live",
+      "start_frame": 41784,
+      "saved_frame": 43104,
+      "seed_sha256": "badfb66d738142a96e73d2b8f9d14c004a2646f23409747b3c9c1e72a9dfce8b",
+      "state_sha256": "73f9f94fcd6c134463db7de9c5e3995b0aca8b9fdd05aaff6f56fca74c32b6d5",
+      "stop": [
+        43104,
+        212076529179,
+        "frame limit reached"
+      ],
+      "captures": 27,
+      "player_health": 55,
+      "hydra_meter": 0,
+      "observation": "In the continuation, the camera returns to playable framing and the HUD reappears."
+    },
+    "ref-mouth-route": {
+      "anchor": "ref-postfight-deck",
+      "start_frame": 43104,
+      "saved_frame": 43464,
+      "seed_sha256": "73f9f94fcd6c134463db7de9c5e3995b0aca8b9fdd05aaff6f56fca74c32b6d5",
+      "state_sha256": "c7d40114afee287c4ee1118b7d1a18a6c6f78fb3faf442b6a8d19d730388ca80",
+      "stop": [
+        43464,
+        213847772379,
+        "frame limit reached"
+      ],
+      "captures": 14,
+      "player_health": 55,
+      "hydra_meter": 0,
+      "observation": "The movement and jumps verified in Reloaded take Kratos into the mouth."
+    },
+    "ref-key-route": {
+      "anchor": "ref-mouth-route",
+      "start_frame": 43464,
+      "saved_frame": 47256,
+      "seed_sha256": "c7d40114afee287c4ee1118b7d1a18a6c6f78fb3faf442b6a8d19d730388ca80",
+      "state_sha256": "320861a4513192da436e4499ae22eef2297c9de08c59ea1b53fd6659dd86179e",
+      "stop": [
+        47256,
+        232504868073,
+        "frame limit reached"
+      ],
+      "captures": 31,
+      "player_health": 55,
+      "hydra_meter": 0,
+      "observation": "The same key interaction sequence displays the item-acquired confirmation."
+    },
+    "ref-captain-exit": {
+      "anchor": "ref-key-route",
+      "start_frame": 47256,
+      "saved_frame": 48528,
+      "seed_sha256": "320861a4513192da436e4499ae22eef2297c9de08c59ea1b53fd6659dd86179e",
+      "state_sha256": "c4dd48b731b2de50d7a9da2a73b57ff0c348418ac61eb3c2e39b34b88fb5784e",
+      "stop": [
+        48528,
+        238763260713,
+        "frame limit reached"
+      ],
+      "captures": 26,
+      "player_health": 55,
+      "hydra_meter": 0,
+      "observation": "The same confirmation and exit sequence takes Kratos back outside to the deck."
+    }
+  },
+  "native": {
+    "deck-low-right": {
+      "anchor": "deck",
+      "start_frame": 47904,
+      "saved_frame": 48480,
+      "seed_sha256": "dc7e235733c947810d65e8c11c7bbed84ca7fd7359f378df6a36eed60389a585",
+      "state_sha256": "84753e4a607b761a40aededb891dff4f2d603451b0484372d2820201858a1ae2",
+      "stop": [
+        48481,
+        238532322964,
+        "frame limit reached"
+      ],
+      "captures": 24,
+      "player_health": 42,
+      "hydra_meter": 0,
+      "observation": "Moves around the defeated head and reaches the base of the crate stack.",
+      "interpreted_vu1_calls": 0
+    },
+    "crate-first-hop": {
+      "anchor": "deck-low-right",
+      "start_frame": 48480,
+      "saved_frame": 48888,
+      "seed_sha256": "84753e4a607b761a40aededb891dff4f2d603451b0484372d2820201858a1ae2",
+      "state_sha256": "35ee7d68c3866136e28dd4a83cc7020ac2482273d2b408be48918bb86cc0b12e",
+      "stop": [
+        48889,
+        240539731921,
+        "frame limit reached"
+      ],
+      "captures": 17,
+      "player_health": 42,
+      "hydra_meter": 0,
+      "observation": "Repeated double jumps climb the lower crates.",
+      "interpreted_vu1_calls": 0
+    },
+    "crate-top-right": {
+      "anchor": "crate-nudge-right",
+      "start_frame": 49392,
+      "saved_frame": 49704,
+      "seed_sha256": "0e59f7f544df8abbe902307759cd3fbffaac213b4e3a5464e39283e84b88e0e8",
+      "state_sha256": "d456cbc256e477440a9764c4ef753f6199e6c413265ae2ee49895b4f52719c65",
+      "stop": [
+        49705,
+        244554549843,
+        "frame limit reached"
+      ],
+      "captures": 13,
+      "player_health": 42,
+      "hydra_meter": 0,
+      "observation": "The centered double jump reaches the top crate.",
+      "interpreted_vu1_calls": 0
+    },
+    "deck-net-up": {
+      "anchor": "crate-top-right",
+      "start_frame": 49704,
+      "saved_frame": 50160,
+      "seed_sha256": "d456cbc256e477440a9764c4ef753f6199e6c413265ae2ee49895b4f52719c65",
+      "state_sha256": "0f6a429ef35951156d1bd7003f13e21ee657e3e0e6ce477d0c5a27c344630d16",
+      "stop": [
+        50161,
+        246798124561,
+        "frame limit reached"
+      ],
+      "captures": 19,
+      "player_health": 42,
+      "hydra_meter": 0,
+      "observation": "A double jump and sustained climb pass up the net to the rope platform.",
+      "interpreted_vu1_calls": 0
+    }
+  },
+  "witnesses": [
+    {
+      "runtime": "pcsx2",
+      "run": "ref-neutral-look",
+      "frame": 40344,
+      "member": "witnesses/pcsx2/ref-neutral-look/God of War_frame40344.png",
+      "sha256": "6839f98dc6fdbd71e21fc2d806492161448a67c233caa33f87b6afbe7ffd6326"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-finisher-live",
+      "frame": 41040,
+      "member": "witnesses/pcsx2/ref-finisher-live/God of War_frame41040.png",
+      "sha256": "b461dfa70d5ee85e8c6af966f8b4fabc0212002ff9fd392eb7c41f465fdf282b"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-finisher-live",
+      "frame": 41784,
+      "member": "witnesses/pcsx2/ref-finisher-live/Screenshot.png",
+      "sha256": "d3a19c9fb6d7f40c7db7f9a91e44155e7ac38c7704dc00702fabbd090e646853"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-finisher-idle",
+      "frame": 41784,
+      "member": "witnesses/pcsx2/ref-finisher-idle/Screenshot.png",
+      "sha256": "603c16c000baff24e7b6d6587cc8100a58b9f7c91682eab449d6db27150bd02d"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-finisher-whole",
+      "frame": 41784,
+      "member": "witnesses/pcsx2/ref-finisher-whole/Screenshot.png",
+      "sha256": "d3a19c9fb6d7f40c7db7f9a91e44155e7ac38c7704dc00702fabbd090e646853"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-key-route",
+      "frame": 47256,
+      "member": "witnesses/pcsx2/ref-key-route/Screenshot.png",
+      "sha256": "6d17ec1797ae037b5aaf1807d3f9fd39cc4dafaab956635f76efb15a01191425"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-captain-exit",
+      "frame": 48528,
+      "member": "witnesses/pcsx2/ref-captain-exit/Screenshot.png",
+      "sha256": "70925ab524c28a097f75e78ebdaeec0a01f47c3059bd147a50d35b41b701d0df"
+    },
+    {
+      "runtime": "native",
+      "run": "crate-top-right",
+      "frame": 49704,
+      "member": "witnesses/native/crate-top-right/frame_49704.png",
+      "sha256": "deeec8ebaf1f5bc72fdbaa522f9cea6657794c1fbc6b51682b5ea132b7826806",
+      "ppm_header": "P6\n1024 896\n255\n",
+      "source_capture_sha256": "d057c6690e6194cc75b51c659d5940b3aff4edcecb5768216e0aa3da8d54a8a9"
+    },
+    {
+      "runtime": "native",
+      "run": "deck-net-up",
+      "frame": 50160,
+      "member": "witnesses/native/deck-net-up/frame_50160.png",
+      "sha256": "796c7218b81cbc3f91a657e4871ae2985f62327c1c557d6f2f1b0543e446d05d",
+      "ppm_header": "P6\n1024 896\n255\n",
+      "source_capture_sha256": "82ad6068ab41fad5174b345eceb131bde19b981d842ffb375ca79a3a5f3644ab"
+    }
+  ],
+  "local_archive": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C413-hydra-exit/C413-hydra-exit.zip",
+    "bytes": 21571987,
+    "sha256": "546ac463e5b380095531576c7650113a36e4bf78f4f5fa48893dac2680ef0353",
+    "initializer": ".work/m5-hydra-phase/2026-12-04/C413-hydra-exit/route.py",
+    "catalog_member": "catalog.json",
+    "replay_batch_member": "inputs/batches.json",
+    "resume": {
+      "native": {
+        "run": "deck-net-up",
+        "frame": 50160,
+        "delta_member": "resume/native/deck-net-up.state.zst",
+        "delta_sha256": "72c7d64ab1c39c56a3a0c658644a19a27b2d839e87688cff4a52ab5e2b04a84b",
+        "delta_bytes": 3319074,
+        "state_sha256": "0f6a429ef35951156d1bd7003f13e21ee657e3e0e6ce477d0c5a27c344630d16",
+        "state_bytes": 44273517,
+        "base_archive_sha256": "107d5a0b159717fd8bd0cd828f6a14012a8685284cba1fd7f6d67ec893aacf2f",
+        "base_checkpoint_run": "native-mouth-escape",
+        "base_state_sha256": "dc7e235733c947810d65e8c11c7bbed84ca7fd7359f378df6a36eed60389a585"
+      },
+      "pcsx2": {
+        "run": "ref-captain-exit",
+        "frame": 48528,
+        "delta_member": "resume/pcsx2/ref-captain-exit.p2s.zst",
+        "delta_sha256": "2155df7936d151fa8e2422f4806e3803871c31d5e0e64402ec31074fb8c10a9b",
+        "delta_bytes": 12412033,
+        "state_sha256": "c4dd48b731b2de50d7a9da2a73b57ff0c348418ac61eb3c2e39b34b88fb5784e",
+        "state_bytes": 16507910,
+        "base_archive_sha256": "107d5a0b159717fd8bd0cd828f6a14012a8685284cba1fd7f6d67ec893aacf2f",
+        "base_checkpoint_run": "ref-jump-counter",
+        "base_state_sha256": "f730d6a54ee18a97c75c655282f691ec9f785ec67e1d2bbbc0700bdc4dbc708b"
+      }
+    }
+  },
+  "open": [
+    "Return to the previous ship and record the next in-game save.",
+    "Captain’s Cabin and the remaining campaign progress in both runtimes.",
+    "Full state/timing agreement, physical input, audio and performance, and platform distribution acceptance."
+  ]
+}

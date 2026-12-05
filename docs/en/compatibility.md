@@ -43,9 +43,11 @@ mouth in the movement replay.
 
 In Reloaded, R2 starts the captain scene. The game confirms the key on
 screen, and Cross and the following jumps return Kratos to the deck.
-Neutral input leaves the R2 prompt active. In PCSX2, the counterattack
-lowers the Hydra's meter from 41 to 37. Victory in the reference and the
-next Reloaded save remain open. [Captain's key](../evidence/gow1-hydra-captain-key.json).
+Neutral input leaves the R2 prompt active. Reloaded also reaches the rope
+platform. PCSX2 defeats the Hydra with two Circle windows and repeats
+key acquisition and the return to the deck with the Reloaded inputs.
+The next save remains open.
+[Captain's key](../evidence/gow1-hydra-captain-key.json) · [PCSX2 victory](../evidence/gow1-hydra-reference-finish.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
