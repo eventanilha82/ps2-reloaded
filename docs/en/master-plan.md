@@ -57,8 +57,9 @@ backend to the default package depends on that backend's acceptance.
 The table organizes technical dependencies. The M5–M7 checklists retain the
 full scope. A fix enters the product only after comparing the previous
 execution and the candidate.
-M5–M7 use GoW I and II as reference titles. Third-game acceptance belongs
-to M8.
+After M7, the sequence continues with M5, including the physical controller,
+and then M6 for audio, window behavior and performance. M5–M7 use GoW I
+and II as reference titles. M8 qualifies a third title outside the GoW series.
 
 | Order | Work | Evidence required to advance |
 |---|---|---|
@@ -1341,6 +1342,9 @@ stretched output does not satisfy the requirement.
   library-refusal controls retain their own provenance. Another machine,
   AV/FPS and Apple trust remain open.
   [Scope](../evidence/macos-fresh-install.json).
+  C425 repeats the flow from pinned public inputs with the `d2651f4` ZIP.
+  Both caches reopen with Homebrew blocked.
+  [C425](../evidence/macos-d2651f4-candidate.json).
 
 - [x] Close packaged GS/Metal development inputs: 82 pinned headers, eight
   dylibs and notices. GoW II rebuilds GS/host without Homebrew, `pkg-config`,

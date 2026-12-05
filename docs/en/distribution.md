@@ -203,16 +203,16 @@ distribution retain separate acceptance.
 [C170 isolation](../evidence/macos-c170-consumer.json) ·
 [Adapted cache controls](../evidence/macos-stock-bootstrap-consumer.json).
 
-The current local candidate is PS2 Reloaded 0.1.0, revision `7746dc8`,
-for macOS ARM64. The ZIP and its receipt are under `dist/ci/macos-aarch64/`
-and pass `scripts/package_candidate.py --verify`. A fresh extraction builds
-GoW I and II from ISO and completes 1,500 headless frames per scale at
-Metal 1×/2× with dummy audio. Runner origins report v47. Two owned ISOs
-match 14 CHCR cases and 30 `IPU_CMD` reads at each scale. The suite passes
-67 Rust and 130 Python tests, with the extracted launcher used for execution
-checks. The candidate uses ad hoc signing and was qualified on a prepared
-Mac with pinned dependencies and network denied.
-[Version, digests and receipts](../evidence/macos-7746dc8-candidate.json).
+The local candidate is PS2 Reloaded 0.1.0, revision `d2651f4`, for macOS
+ARM64. The ZIP and receipt under `dist/ci/macos-aarch64/` pass
+`scripts/package_candidate.py --verify`. A fresh installation acquired the
+pinned public inputs, built GoW I and II with network access denied and ran
+1,500 headless frames per scale at Metal 1×/2× with dummy audio. Both loaded
+from cache with Homebrew and `/usr/local` blocked. The test Mac had Git,
+Python and Apple's command line tools. The ZIP uses ad hoc signing.
+Installation on another Mac and Apple trust retain separate acceptance.
+[Candidate and receipts](../evidence/macos-d2651f4-candidate.json) ·
+[CHCR and IPU_CMD proofs](../evidence/macos-7746dc8-candidate.json).
 
 After extracting into a writable folder:
 

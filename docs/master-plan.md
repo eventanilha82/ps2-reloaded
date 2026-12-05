@@ -58,8 +58,9 @@ promoção do backend ao pacote padrão depende do aceite desse backend.
 A tabela organiza as dependências técnicas. Os checklists M5–M7 preservam o
 escopo completo. Uma correção só entra no produto depois de comparar a
 execução anterior e a candidata.
-M5–M7 usam GoW I e II como referências. A homologação do terceiro jogo
-integra a M8.
+Depois da M7, a sequência segue com a M5, incluindo o controle físico,
+e com a M6 para áudio, janela e desempenho. M5–M7 usam GoW I e II como
+referências. A M8 homologa um terceiro título independente dos GoWs.
 
 | Ordem | Trabalho | Evidência exigida para avançar |
 |---|---|---|
@@ -1354,6 +1355,9 @@ esticar a saída não atende ao critério.
   e recusa de bibliotecas conservam proveniência própria. Outra máquina,
   AV/FPS e confiança Apple permanecem abertos.
   [Escopo](evidence/macos-fresh-install.json).
+  O C425 repete o caminho a partir dos insumos públicos fixados com o
+  ZIP `d2651f4`. Os dois caches reabrem com Homebrew bloqueado.
+  [C425](evidence/macos-d2651f4-candidate.json).
 
 - [x] Fechar os inputs de desenvolvimento do GS/Metal no pacote: 82 headers,
   oito dylibs e avisos fixados. GoW II reconstrói GS/host sem Homebrew,

@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "C425-M7",
+  "date": "2026-12-05",
+  "version": "0.1.0",
+  "source_commit": "d2651f47f3145e49a537b103f29d0a72b217ca6e",
+  "scope": "ARM64 delivery pair, pinned public source acquisition in a fresh installation, offline build and native GS/Metal boot on the prepared Mac.",
+  "artifact": {
+    "file": "dist/ci/macos-aarch64/d2651f47f3145e49a537b103f29d0a72b217ca6e-1796497204726271000/ps2-reloaded-macos-arm64-1796495993290509000.zip",
+    "sha256": "6713d41b0c0a1d12776036783d5927a6946a509d2097c02cd51857b9e2d6d72d",
+    "bytes": 48976344
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/d2651f47f3145e49a537b103f29d0a72b217ca6e-1796497204726271000/candidate-receipt.json",
+    "sha256": "d8292cf28b936a5b2465cb3b7532443d0dc839870cbd40bec515e3b68d4c32d0",
+    "bytes": 3117
+  },
+  "producer": {
+    "clean_source": true,
+    "target": "aarch64-apple-darwin",
+    "command": "python3 scripts/package_macos.py --gs-input-package VERIFIED_DONOR",
+    "GS_input_archive_donor_SHA256": "8b5fe43f4a38f1ea5ed32da8b11a0a519bc1665c7f1a08aefb87cde2c6da86d1",
+    "launcher_SHA256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "strict_signed_Mach_O_members": 11,
+    "inventory": {
+      "ZIP_regular_members": 4948,
+      "nested_GS_regular_members": 2934,
+      "private_prefixes_observed": 0
+    }
+  },
+  "installation": {
+    "source_input_count": 3,
+    "source_revision_pins": {
+      "rea-launcher-sdk": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+      "ps2-web-recomp": "e026b971324068773eed88bf502437de9e581b6b",
+      "SDL2": "5d249570393f7a37e037abf22cd6012a4cc56a71"
+    },
+    "public_binary_pins": {
+      "wgpu-native-macos-aarch64": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e"
+    },
+    "offline_build_after_fresh_acquisition": true,
+    "no_consumer_rust_or_cargo": true,
+    "external_toolchain": {
+      "CLT": "/Library/Developer/CommandLineTools",
+      "macOS": "27.2.1",
+      "Python": "Python 3.14.10",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    },
+    "tested_with_system_only_cache_launch": true,
+    "fresh_home_sources_tools_and_AOT_absent": true,
+    "first_doctor_exit": 1,
+    "first_doctor_state_created": false,
+    "bundled_build_tools": [
+      "CMake 4.1.3",
+      "Ninja 1.13.0"
+    ],
+    "archive_build_and_launch_use_same_extracted_CLI": true,
+    "post_build_verifier_passed": true,
+    "network_scope": "Available during pinned public source acquisition; denied during bootstrap compilation, AOT and launches.",
+    "developer_checkout_and_donor_denied": true
+  },
+  "games": {
+    "gow1": {
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "mounted_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "discovery_frames": 12000,
+      "generated_units": 137,
+      "native_runner_sha256": "7718db375bfba0e5f7c2a37a7304374f22eb7c8da86d51ca3b334c5baf132cb4",
+      "snapshot_family": 47,
+      "cached_Metal_headless": {
+        "1": {
+          "frames": 1500,
+          "cycles": 7383114364,
+          "stop": "frame limit reached",
+          "vu1_interpreted": 0,
+          "GS_host_errors": 0,
+          "log_SHA256": "13b4b174ab11f52ce61221f2369a6ec9f7f57b70e4d66f5f3c0276795c63593e"
+        },
+        "2": {
+          "frames": 1500,
+          "cycles": 7383114364,
+          "stop": "frame limit reached",
+          "vu1_interpreted": 0,
+          "GS_host_errors": 0,
+          "log_SHA256": "5b8462c51939e687ae41c5842c36ff88dbff8a0d879f884d98cc6592574a5836"
+        }
+      },
+      "system_only_reopening": {
+        "frames": 60,
+        "cycles": 298141584,
+        "log_SHA256": "979c39f5eb5f6d797d1920925d723ab9d8ca686aaf125b423f3b32cb03bce66c"
+      }
+    },
+    "gow2": {
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "mounted_card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "discovery_frames": 12000,
+      "generated_units": 158,
+      "native_runner_sha256": "5203a89bd7d67cb5ed6181ec178ade8ac0be8ce559904133a3def37bcb613949",
+      "snapshot_family": 47,
+      "cached_Metal_headless": {
+        "1": {
+          "frames": 1500,
+          "cycles": 7383114366,
+          "stop": "frame limit reached",
+          "vu1_interpreted": 0,
+          "GS_host_errors": 0,
+          "log_SHA256": "f1d88cebc0cf6214d33f859fd27e3a5095b79fb774ff395ee71ba0635ef55860"
+        },
+        "2": {
+          "frames": 1500,
+          "cycles": 7383114366,
+          "stop": "frame limit reached",
+          "vu1_interpreted": 0,
+          "GS_host_errors": 0,
+          "log_SHA256": "ed318872d74e0a1d05399a3bcb66079d0ebff6fcd88cf058f50a9ba97f0208ac"
+        }
+      },
+      "system_only_reopening": {
+        "frames": 60,
+        "cycles": 298141563,
+        "log_SHA256": "3845e34c13dac9bb07f42d78bad6ddb984e41620bb44299d63c6c38c71c9a848"
+      }
+    }
+  },
+  "system_launch_scope": {
+    "blocked_prefixes": [
+      "/opt/homebrew",
+      "/usr/local"
+    ],
+    "negative_read_control_passed": true,
+    "new_build_stages_created": false
+  },
+  "preservation": {
+    "original_ISOs_and_cards_preserved": true,
+    "cached_AOT_receipts_and_copied_cards_preserved": 12,
+    "sha_size_mtime_compared": true,
+    "bounded_process_groups_closed": 62
+  },
+  "tests": {
+    "rust": 67,
+    "python": 137,
+    "extracted_CLI_SHA256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324"
+  },
+  "private_evidence": {
+    "file": ".work/m7-closeout/2026-12-05/C425-arm64-new-install/qualification.zip",
+    "bytes": 90268,
+    "members": 99,
+    "sha256": "5a2f171af2d33351792eea6af039b926e61e91bfccd5ad77fad1a1598b440f84",
+    "result_sha256": "a5ca62f6e22bf80e1f64eeb550d571e5da60a104766ed6db0a76872ac20487e4",
+    "retention": ".work/m7-closeout/2026-12-05/C425-arm64-new-install/delivery-retention.json",
+    "reproduction": "In a new /private/tmp directory with empty logs and tmp subdirectories, extract the Python drivers from the evidence ZIP. Start on a clean local main at source_commit and run produce.py, prepare.py, retail.py and stock-launch.py from the project root. Producer uses the verified C397 donor and cached Cargo inputs. Consumer uses fresh public pinned sources and the same local reference ISOs with read-only original cards. Extract standard-linked.py from the standard CLI evidence ZIP into the same work directory. From the project root run python3 -B WORK/standard-linked.py. That driver sets PS2_RELOADED_TEST_CLI to the extracted CLI, runs scripts/check.sh from the isolated producer checkout and writes WORK/standard-check.log. Seal the primary evidence with seal.py.",
+    "standard_cli_check": {
+      "file": ".work/m7-closeout/2026-12-05/C425-arm64-new-install/standard-cli-check.zip",
+      "bytes": 9305,
+      "sha256": "f14c3645cc2b6a5237561f6f526ce9e2c3e3de3820b463f26d57b0c00689698e",
+      "members": 4,
+      "binding_result_sha256": "c164e2e11659f3f633535b782bb5bdf32d3a266763f8fd7d7cbf72edd6a3ef54",
+      "log_sha256": "acd4b1722264e6ff78f28e6d5a280e095dae4ecbee8079167a0f7d7b577124da"
+    }
+  },
+  "remaining_acceptance": [
+    "Installation on a separate Mac and Apple distribution trust.",
+    "Hosted native CI and the Linux x86_64 and Windows x86_64 package acceptances.",
+    "Physical devices, window/audio behavior, presented FPS and full campaigns."
+  ]
+}

@@ -203,16 +203,17 @@ físicos e distribuição hospedada mantêm aceite separado.
 [Isolamento no C170](evidence/macos-c170-consumer.json) ·
 [Controles de cache adaptado](evidence/macos-stock-bootstrap-consumer.json).
 
-O candidato local atual é o PS2 Reloaded 0.1.0, revisão `7746dc8`, para
-macOS ARM64. O ZIP e o recibo ficam em `dist/ci/macos-aarch64/` e passam
-no verificador `scripts/package_candidate.py --verify`. A extração nova
-recompila GoW I e II das ISOs e completa 1.500 quadros por escala em
-Metal 1×/2×, sem janela e com áudio dummy. As origens dos runners indicam
-v47. Duas ISOs próprias conferem 14 casos de CHCR e 30 de leitura de
-`IPU_CMD` em cada escala. A suíte passa com 67 testes Rust e 130 Python,
-com a CLI extraída nos testes de execução. O candidato tem assinatura
-ad hoc e foi validado em um Mac preparado, com dependências fixadas e
-rede bloqueada. [Versão, hashes e recibos](evidence/macos-7746dc8-candidate.json).
+O candidato local é o PS2 Reloaded 0.1.0, revisão `d2651f4`, para macOS
+ARM64. O ZIP e o recibo em `dist/ci/macos-aarch64/` passam em
+`scripts/package_candidate.py --verify`. A instalação nova obteve os
+insumos públicos pelos pins, compilou GoW I e II com a rede bloqueada e
+executou 1.500 quadros por escala em Metal 1×/2×, sem janela e com áudio
+dummy. Os dois reabriram pelo cache com Homebrew e `/usr/local` bloqueados.
+O Mac de teste tinha Git, Python e as ferramentas de linha de comando
+da Apple. O ZIP tem assinatura ad hoc. Instalação em outro Mac e
+confiança Apple mantêm aceite próprio.
+[Candidato e recibos](evidence/macos-d2651f4-candidate.json) ·
+[Provas CHCR e IPU_CMD](evidence/macos-7746dc8-candidate.json).
 
 Depois de extrair em uma pasta gravável:
 
