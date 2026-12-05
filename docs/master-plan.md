@@ -478,6 +478,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ponto. Equivalência de estado e timing e o restante da campanha
   mantêm critérios próprios.
   [C415](evidence/gow1-hydra-rope-save.json).
+  No C416, ambos descem ao convés dos arqueiros, sobem pela rede, usam a
+  chave com R2 e entram na cabine do capitão. Com a mesma caminhada e
+  sem acionar R2, ambos ficam do lado de fora. A entrada também ocorre
+  em um processo por runtime, em 5.040 quadros no Reloaded e 5.304 no
+  PCSX2. A execução contínua do Reloaded repete o snapshot, a RAM do EE,
+  a parada e as 20 capturas comuns das retomadas. No PCSX2, o ciclo de
+  parada coincide, a RAM e o snapshot diferem e uma de 19 capturas é
+  idêntica. As retomadas a partir do primeiro corredor chegam à segunda
+  porta com os mesmos comandos. R2 aciona a cinemática nos dois e, quando
+  o jogo devolve o controle, o mesmo direcional leva ao próximo altar.
+  A gravação nesse altar mantém aceite próprio.
+  [C416](evidence/gow1-captains-cabin.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

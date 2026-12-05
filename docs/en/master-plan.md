@@ -473,6 +473,18 @@ open while independent work may continue.
   at that point. State and timing equivalence and the rest of the campaign
   retain separate acceptance criteria.
   [C415](../evidence/gow1-hydra-rope-save.json).
+  In C416, both runtimes descend to the archer deck, climb the net,
+  use the key with R2 and enter the captain's cabin. Both remain outside
+  with the same movement when R2 is omitted. The entry also works in
+  one process per runtime, over 5,040 frames in Reloaded and 5,304 in
+  PCSX2. The continuous Reloaded run matches the final resumed snapshot,
+  EE RAM, stop and all 20 shared captures. In PCSX2, the stop cycle
+  matches, the EE RAM and snapshot differ, and one of 19 captures is
+  identical. The resumed runs from the first corridor reach the second
+  door with the same inputs. R2 starts the cinematic in both. When play
+  resumes, the same stick commands reach the next altar. Saving there
+  retains its own acceptance criterion.
+  [C416](../evidence/gow1-captains-cabin.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

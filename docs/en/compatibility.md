@@ -51,6 +51,13 @@ saves in the fourth slot of a card copy. Both load both saves through
 the main menu and return to the altar.
 [Captain's key](../evidence/gow1-hydra-captain-key.json) · [PCSX2 victory](../evidence/gow1-hydra-reference-finish.json) · [Climb to the rope](../evidence/gow1-hydra-rope-platform.json) · [Crossing and save](../evidence/gow1-hydra-rope-save.json).
 
+From the post-Hydra altar, both runtimes cross the archer deck, climb the
+net and enter the captain's cabin after using the key. The runs with
+the same movement and no R2 stop at the closed door.
+The resumed segments pass the second door, complete the cinematic and
+reach the next altar once the player regains control.
+[Captain's door](../evidence/gow1-captains-cabin.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

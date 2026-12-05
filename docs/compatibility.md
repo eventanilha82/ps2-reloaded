@@ -52,6 +52,13 @@ espaço de uma cópia do cartão. Os dois leem ambos os saves pelo menu
 inicial e voltam ao altar.
 [Chave do capitão](evidence/gow1-hydra-captain-key.json) · [Vitória no PCSX2](evidence/gow1-hydra-reference-finish.json) · [Subida até a corda](evidence/gow1-hydra-rope-platform.json) · [Travessia e save](evidence/gow1-hydra-rope-save.json).
 
+Do altar pós-Hydra, os dois runtimes atravessam o convés dos arqueiros,
+sobem pela rede e entram na cabine do capitão após usar a chave. As
+execuções com a mesma caminhada e sem R2 ficam diante da porta fechada.
+As retomadas cruzam a segunda porta, passam pela cinemática e chegam
+ao próximo altar após a devolução do controle.
+[Porta do capitão](evidence/gow1-captains-cabin.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

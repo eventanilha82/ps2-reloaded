@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "id": "C416-M5",
+  "date": "2026-12-05",
+  "base_commit": "88e435103dca964fa7d76c0972ca966a6d81f566",
+  "scope": "SCUS_973.99. Reloaded ARM64 GS/Metal 2× and original PCSX2 2.8.2 EE core with software GS 1×. Headless sessions using original gamepad inputs.",
+  "result": "Both runtimes use the captain's key, pass both doors, finish the cinematic and regain control. The same scheduled movement exits the room and reaches the next altar.",
+  "inputs": {
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "game_executable_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "keyed_door": {
+    "controls": {
+      "native/crate-jump-25": {
+        "labels": [
+          "crate-jump-25",
+          "no-crate-jump"
+        ],
+        "frame": 54072,
+        "seed_sha256": "53d6d22b5821594118a14791d2709c1133eeb75e20f752e56cc545d19c2f375d",
+        "active_buttons": [
+          "34:cross:10",
+          "117:cross:12",
+          "140:cross:11",
+          "204:cross:9"
+        ],
+        "shared_axes": [
+          "1:lx:255:25",
+          "33:ly:0:38",
+          "116:ly:0:135"
+        ],
+        "active_stop": [
+          54457,
+          267934960086,
+          "frame limit reached"
+        ],
+        "control_stop": [
+          54457,
+          267934960085,
+          "frame limit reached"
+        ],
+        "endpoint_sha256": {
+          "active": "e5dd7d522ff052880ff8c360de642a65d12ca036d7e221ac84bb2985079333e7",
+          "neutral": "a0038eeb9beddb6038a05444aabc8decb2609461844809939d2e632754c1b289"
+        }
+      },
+      "native/door-unlock": {
+        "labels": [
+          "door-unlock",
+          "door-neutral"
+        ],
+        "frame": 56400,
+        "seed_sha256": "f9e908a7281d70decdddee038d9b66c14b660633522bec1b4054b78931099933",
+        "active_buttons": [
+          "1:r2:12"
+        ],
+        "shared_axes": [],
+        "active_stop": [
+          56833,
+          279625165206,
+          "frame limit reached"
+        ],
+        "control_stop": [
+          56833,
+          279625165203,
+          "frame limit reached"
+        ],
+        "endpoint_sha256": {
+          "active": "c6d83573f44a9ee135699b8a19c364a7acbaca203cfe160852b66dcc9b74f15b",
+          "neutral": "c189c5bd6277a55542fe75c468c57d25798da7032679838c27b4d83637ee86a2"
+        }
+      },
+      "pcsx2/climb-net-lip": {
+        "labels": [
+          "climb-net-lip",
+          "net-lip-no-cross"
+        ],
+        "frame": 55368,
+        "seed_sha256": "2992de6647b630ff6b6ab997a578cb9d8e10e3273b2c6be961f9a3965a69190c",
+        "active_buttons": [
+          "5:cross:10",
+          "97:cross:10"
+        ],
+        "shared_axes": [
+          "2:ly:0:134"
+        ],
+        "active_stop": [
+          55680,
+          273951958953,
+          "frame limit reached"
+        ],
+        "control_stop": [
+          55680,
+          273951958953,
+          "frame limit reached"
+        ],
+        "endpoint_sha256": {
+          "active": "0023a7e7cb7b0ab990cf0ccc1a882cea5d9fdd7e77345c986d1f6a7119ab5809",
+          "neutral": "c3a41e57abd213e99fe2fc897d32d13132e5c024d48ef091b04b861a9c5f27b6"
+        }
+      },
+      "pcsx2/door-unlock": {
+        "labels": [
+          "door-unlock",
+          "door-neutral"
+        ],
+        "frame": 57288,
+        "seed_sha256": "0f07e2c2bd7489f9d25b902a8dca8ddbede67e1a2ae736942247f18f2c59dae7",
+        "active_buttons": [
+          "1:r2:12"
+        ],
+        "shared_axes": [],
+        "active_stop": [
+          57720,
+          283989003753,
+          "frame limit reached"
+        ],
+        "control_stop": [
+          57720,
+          283989003753,
+          "frame limit reached"
+        ],
+        "endpoint_sha256": {
+          "active": "f79fc7c00d4c70911aa7d9e00248b1e26ba765cee7402683df00ac2fa0ec9ce9",
+          "neutral": "5d4f3462a2b8eb2eaa22e4fd670c21530af0b6d69b6b4f0cee6e84c2bd235dbd"
+        }
+      }
+    },
+    "observation": "Omitting the first R2 pulse leaves the locked door in place. The subsequent identical walk stays outside in both runtimes.",
+    "climb_control_observation": "On Reloaded the approach without any Cross pulses stays below the net. On PCSX2, omitting the two final Cross pulses leaves Kratos hanging from the net.",
+    "active_and_control_walk": {
+      "presses": [],
+      "axes": [
+        "1:ly:0:160",
+        "1:lx:157:55"
+      ]
+    },
+    "continuous": {
+      "description": "One process per runtime from its authenticated post-Hydra altar snapshot through the keyed door. The input schedule is compared with that runtime's own segmented route.",
+      "runs": {
+        "native": {
+          "last_resumed_run": "pass-unlocked-door",
+          "single_process_run": "whole-into-cabin",
+          "span": 5040,
+          "same_scheduled_inputs": true,
+          "same_state_sha256": true,
+          "same_ram_sha256": true,
+          "resumed_stop": [
+            57673,
+            283758066002,
+            "frame limit reached"
+          ],
+          "single_process_stop": [
+            57673,
+            283758066002,
+            "frame limit reached"
+          ],
+          "single_process_observation": "Entered the first wooden corridor after the locked door.",
+          "shared_capture_hashes_equal": 20,
+          "shared_capture_hashes_compared": 20,
+          "initial_frame": 52632,
+          "initial_state_sha256": "65b97077a5144c5969987ee2175acbcb46152ebfb8c92284296daf91b0ada8d5",
+          "isolated_card_sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8"
+        },
+        "pcsx2": {
+          "last_resumed_run": "pass-unlocked-door",
+          "single_process_run": "whole-into-cabin",
+          "span": 5304,
+          "same_scheduled_inputs": true,
+          "same_state_sha256": false,
+          "same_ram_sha256": false,
+          "resumed_stop": [
+            58560,
+            288121904553,
+            "frame limit reached"
+          ],
+          "single_process_stop": [
+            58560,
+            288121904553,
+            "frame limit reached"
+          ],
+          "single_process_observation": "Entered the first wooden corridor after the locked door.",
+          "shared_capture_hashes_equal": 1,
+          "shared_capture_hashes_compared": 19,
+          "initial_frame": 53256,
+          "initial_state_sha256": "42ced5eca30cc92f43cd6b915726297ddef4db52497f8dfef706bf61e84abd8f",
+          "isolated_card_sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7"
+        }
+      }
+    }
+  },
+  "second_door_and_film": {
+    "replays": {
+      "native": [
+        65197,
+        320777048919,
+        "frame limit reached"
+      ],
+      "pcsx2": [
+        66084,
+        325140888106,
+        "frame limit reached"
+      ]
+    },
+    "shared_R2": [
+      "1:r2:12"
+    ],
+    "reference_joined_tapes": {
+      "inner-door-route": {
+        "native_segments": [
+          "cabin-past-angle",
+          "end-corner-left",
+          "second-corner-right"
+        ],
+        "frames": 3204,
+        "presses": [],
+        "axes": [
+          "1:lx:88:42",
+          "42:ly:0:266",
+          "1009:lx:0:132",
+          "1155:ly:0:250",
+          "1909:lx:255:112",
+          "2027:ly:0:250"
+        ]
+      },
+      "athens-finish-and-exit": {
+        "native_segments": [
+          "return-from-film",
+          "arrival-movement",
+          "arrival-exit"
+        ],
+        "frames": 4200,
+        "presses": [],
+        "axes": [
+          "3122:ly:255:100",
+          "3482:ly:255:260"
+        ]
+      }
+    },
+    "observed": "Both runtimes advance past the cinematic, respond to the stick and reach the next altar.",
+    "arrival": {
+      "native": {
+        "saved_frame": 72756,
+        "state_sha256": "f7f8af63f7b9305c9da6a20eef47f64c3f55c338e18b46b857a35bcdfdb170b4",
+        "stop": [
+          72757,
+          357973156081,
+          "frame limit reached"
+        ],
+        "gameplay_witness": {
+          "runtime": "native",
+          "run": "arrival-exit",
+          "frame": 72756,
+          "member": "witnesses/native/arrival-exit/frame_72756.png",
+          "sha256": "ad7fcadc3f6e9bfcd6628b9cae53ed0976550190daf667102bf1cc7c56e46875",
+          "ppm_header": "P6\n1024 896\n255\n",
+          "source_capture_sha256": "f291bcca78b47ae3a2e8f4974b7bd01fcc46be32943ba4188ca25e458614d9af"
+        }
+      },
+      "pcsx2": {
+        "saved_frame": 73644,
+        "state_sha256": "76f8b86d380d0b863aaae49f3e9d2cdffb611ca1e891022f3799634bcb552c89",
+        "stop": [
+          73644,
+          362336995287,
+          "frame limit reached"
+        ],
+        "gameplay_witness": {
+          "runtime": "pcsx2",
+          "run": "athens-finish-and-exit",
+          "frame": 73584,
+          "member": "witnesses/pcsx2/athens-finish-and-exit/God of War_frame73584.png",
+          "sha256": "9fe6f94d4ddb06e7ca9113825f3285f8a1f6ccf58daf12c4ca5b7dbc5ac539b5"
+        }
+      }
+    }
+  },
+  "integrity": {
+    "isolated_runs": {
+      "native": 53,
+      "pcsx2": 32
+    },
+    "source_and_copied_cards_preserved": true,
+    "source_iso_unchanged": true,
+    "all_game_process_groups_reaped_with_frame_limit": true,
+    "runtime_or_game_changes_in_this_batch": false
+  },
+  "private_evidence": {
+    "archive": ".work/m5-hydra-phase/2026-12-05/C416-captains-cabin/C416-captains-cabin.zip",
+    "sha256": "6d62bad0397ee5dbea2b73f6d116df1258799c35ec7b59b9e8ee5516ed05c09b",
+    "bytes": 34959179,
+    "members": 318,
+    "representative_witnesses": 17,
+    "parent_C415_archive_sha256": "b09a8df5c4c259c71f478d8d714840247cd8c2eba2ab162d8ebf983229baad74",
+    "restored_byte_for_byte": true,
+    "resume_near_next_altar": {
+      "native": {
+        "run": "arrival-exit",
+        "frame": 72756,
+        "delta_member": "resume/native/arrival-exit.state.zst",
+        "delta_sha256": "8b9f19a034d736de03d9f4632bf8226eeb3a30519d522d34b10dbf6e2988ea54",
+        "delta_bytes": 11819104,
+        "state_sha256": "f7f8af63f7b9305c9da6a20eef47f64c3f55c338e18b46b857a35bcdfdb170b4",
+        "state_bytes": 46386296,
+        "base_archive_sha256": "b09a8df5c4c259c71f478d8d714840247cd8c2eba2ab162d8ebf983229baad74",
+        "base_state_sha256": "65b97077a5144c5969987ee2175acbcb46152ebfb8c92284296daf91b0ada8d5",
+        "resume_card_sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8"
+      },
+      "pcsx2": {
+        "run": "athens-finish-and-exit",
+        "frame": 73644,
+        "delta_member": "resume/pcsx2/athens-finish-and-exit.p2s.zst",
+        "delta_sha256": "d1e0844323f9d7e2fa597a6b53f47b3800e0825fa435c03fa9397297507b73fd",
+        "delta_bytes": 15608638,
+        "state_sha256": "76f8b86d380d0b863aaae49f3e9d2cdffb611ca1e891022f3799634bcb552c89",
+        "state_bytes": 17381604,
+        "base_archive_sha256": "b09a8df5c4c259c71f478d8d714840247cd8c2eba2ab162d8ebf983229baad74",
+        "base_state_sha256": "42ced5eca30cc92f43cd6b915726297ddef4db52497f8dfef706bf61e84abd8f",
+        "resume_card_sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7"
+      }
+    },
+    "contents": "Exact schedules, original PAD movies, process receipts, capture hashes and verified deltas against C415 are in the private archive."
+  },
+  "limits": "Continuity is measured within each runtime through the first corridor. The extension through the cinematic uses recorded checkpoint resumptions. The new altar was reached during gameplay and saving there remains open. Cross-runtime state and timing equality, physical AV and full campaign qualification remain open."
+}
