@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "id": "C419-M6",
+  "date": "2026-12-05",
+  "base_commit": "a42845abe98094b70280c2fa0bfdd24258f27a35",
+  "scope": "GoW I SCUS_973.99 on Apple M4, ARM64 GS/Metal 2×, headless with dummy audio and VU JIT disabled.",
+  "result": "The linked 554-entry VU1 profile reduces 66,218 interpreted calls to zero in the C418 replay. It retains whole state, EE cycles, PCM, card, GS counts and all 43 captures. The C405 Hydra replay also retains its complete sampled result.",
+  "host": {
+    "cpu": "Apple M4",
+    "macos": "27.2.1",
+    "measurement": "RUSAGE_CHILDREN delta around each bounded runner call, with monotonic wall time."
+  },
+  "inputs": {
+    "kit_sha256": "5a2b13d6ee67fcaa62391103e054eb30cdbb8c0e137b4a571fa6b391cbe36141",
+    "C405_archive_sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+    "C418_archive_sha256": "cb79ad8276be51511406bf1786a92265ff83e7fa18f2fab7dfdd0c9ab643489c",
+    "C417_card_archive_sha256": "d0bd603ca6a6d2cd9b6e02f441305b87af81c92368ba571854b575f001b11dc8",
+    "baseline_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "candidate_sha256": "b90b5a3b7543dbf09c62aa809cbd4592e42471899d6e18d6cca2a8aa99c0c10f",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951"
+  },
+  "link": {
+    "recordings": 473,
+    "previous_entries": 522,
+    "linked_entries": 554,
+    "added_dispatch_keys": 32,
+    "distinct_added_memory_images": 18,
+    "generated_table_sha256": "24f931bf2532cae18a4a408829abfae307fa7a8dffbfa76df58525b07a14e261",
+    "generator_sha256": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2",
+    "stock_aot_archive_sha256": "261f951f1a50e6a319be7f89bd066a6f3a884b6c0a0b9e8126edf2c73e585828",
+    "unchanged_other_link_map_entries": 447,
+    "link_map_count_includes_linker_synthesized_pseudoentry": true,
+    "stock_vu_objects_replaced": 34,
+    "candidate_vu_objects_linked": 36,
+    "loader_commands_equal_to_baseline": true,
+    "arm64_and_strict_signature_verified": true
+  },
+  "continuous_from_shared_card": {
+    "baseline_matches_C418": true,
+    "saved_frame": 8256,
+    "stop": [
+      8257,
+      40625416086,
+      "frame limit reached"
+    ],
+    "whole_state_sha256": "756f2465b3ad59d6c4f248d9c2a3a4974734cc1fdf17f8cd055ae58ae297cb6c",
+    "pcm": {
+      "sample_frames": 6612209,
+      "peak_s16": 32766,
+      "pcm_sha256": "2a64575964b0263f17f3a075145197ff689570568dce51c1e11d48cc1d824c63"
+    },
+    "gs_counts": [
+      "8257",
+      "2020357648",
+      "311588933",
+      "0"
+    ],
+    "capture_stride": 192,
+    "compared_captures": 43,
+    "equality": {
+      "stop": true,
+      "state_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "frames": true,
+      "pcm": true
+    },
+    "observed_vu_interpreted_calls": {
+      "baseline": 66218,
+      "candidate": 0
+    }
+  },
+  "cpu_series": {
+    "profile_order_ABBA": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline"
+    ],
+    "video_capture": false,
+    "pcm_recording": false,
+    "runs": [
+      {
+        "profile": "baseline",
+        "vu_interpreted_calls": 66218,
+        "process_seconds": {
+          "user": 62.76059699999999,
+          "system": 3.0880089999999996,
+          "cpu": 65.84860599999999,
+          "wall": 63.023847875
+        },
+        "stop": [
+          8257,
+          40625416086,
+          "frame limit reached"
+        ],
+        "state_sha256": "756f2465b3ad59d6c4f248d9c2a3a4974734cc1fdf17f8cd055ae58ae297cb6c"
+      },
+      {
+        "profile": "candidate",
+        "vu_interpreted_calls": 0,
+        "process_seconds": {
+          "user": 61.630674,
+          "system": 3.0834970000000013,
+          "cpu": 64.714171,
+          "wall": 61.883439792
+        },
+        "stop": [
+          8257,
+          40625416086,
+          "frame limit reached"
+        ],
+        "state_sha256": "756f2465b3ad59d6c4f248d9c2a3a4974734cc1fdf17f8cd055ae58ae297cb6c"
+      },
+      {
+        "profile": "candidate",
+        "vu_interpreted_calls": 0,
+        "process_seconds": {
+          "user": 61.55406199999999,
+          "system": 3.0876829999999984,
+          "cpu": 64.64174499999999,
+          "wall": 61.714084167
+        },
+        "stop": [
+          8257,
+          40625416086,
+          "frame limit reached"
+        ],
+        "state_sha256": "756f2465b3ad59d6c4f248d9c2a3a4974734cc1fdf17f8cd055ae58ae297cb6c"
+      },
+      {
+        "profile": "baseline",
+        "vu_interpreted_calls": 66218,
+        "process_seconds": {
+          "user": 62.64004,
+          "system": 3.0771510000000024,
+          "cpu": 65.717191,
+          "wall": 62.89766325
+        },
+        "stop": [
+          8257,
+          40625416086,
+          "frame limit reached"
+        ],
+        "state_sha256": "756f2465b3ad59d6c4f248d9c2a3a4974734cc1fdf17f8cd055ae58ae297cb6c"
+      }
+    ],
+    "mean_cpu_seconds": {
+      "baseline": 65.78289849999999,
+      "candidate": 64.67795799999999
+    },
+    "candidate_cpu_reduction_percent": 1.679677431665616,
+    "adjacent_pair_cpu_seconds_saved": [
+      1.1344349999999963,
+      1.0754460000000137
+    ]
+  },
+  "hydra_regression": {
+    "cohort_matches_C405": true,
+    "opening_frame": 8939,
+    "stop": [
+      10306,
+      50706741967,
+      "frame limit reached"
+    ],
+    "equality": {
+      "stop": true,
+      "state_sha256": true,
+      "seed_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "images": true,
+      "pcm": true,
+      "vu_interpreted_calls": true
+    },
+    "whole_state_sha256": "e8e1085f47b59f5e16b7498392a984e95bd396967e376d037d51f0edcc8aef12",
+    "seed_sha256": "9cffe58ea375fd727ee0ff8b37728101843137f2bbe4d9dd8607454c6c8026c9",
+    "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "capture_hashes": {
+      "frame_09000.ppm": "a3d6fb0f7169c8b6df224c264808554cb19118ec85f08b81e504f188f24d7672",
+      "frame_09300.ppm": "a5cd1b37469eb6226242976fceb26a82677c96bf9f8cc3872dc49f7de8a3174f",
+      "frame_09600.ppm": "5d3ea16bb2211c92841e073db93fe0cbf54fc1f26a76326474feb4f43a3f571c",
+      "frame_09900.ppm": "1c862475321aa57be16843769a1e329ce8d57259a8ff6482b417e9ff13155a93",
+      "frame_10200.ppm": "784f1591d02327a0ce6ea0e389a1aa73055e101de6e67f73ac1ad81f31904225"
+    },
+    "pcm": {
+      "sample_frames": 1094714,
+      "peak_s16": 32766,
+      "pcm_sha256": "f1d7b53403905fb864503fa02060410db3d89c43579b246220ec1fa907c40fd8"
+    }
+  },
+  "integrity": {
+    "game_and_measurement_process_groups_reaped": 9,
+    "source_disc_cards_preserved": true,
+    "native_vu_codegen_checks": 10,
+    "wasm_vu_codegen_checks": 10,
+    "vu_codegen_log_sha256": "d1004293408bef4c2b3aee36832886d60ee17c9d97b3c1d8f31c02e0fb6ce1d7"
+  },
+  "private_evidence": {
+    "archive": ".work/m5-hydra-phase/2026-12-05/C419-athens-vu-runtime/C419-athens-vu-runtime.zip",
+    "sha256": "8a02636c37f04273ecce5b73c433a470c4fc16518fc80ec507b05474893f0b2f",
+    "bytes": 2038092,
+    "members": 93,
+    "reconstructed_runner_matches_sha256": true,
+    "retained_binary": {
+      "delta_member": "candidate/athens-vu1.zst",
+      "delta_sha256": "2c1ac6f16faabc0457d4738eb3a785331aff016763693e6de89be2c5977cad44",
+      "delta_bytes": 1929167,
+      "base_archive": ".work/m5-hydra-phase/2026-12-04/C405-hydra-vu-incremental/verification.zip",
+      "base_archive_sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+      "base_member": "candidate/ps2run",
+      "base_runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "runner_sha256": "b90b5a3b7543dbf09c62aa809cbd4592e42471899d6e18d6cca2a8aa99c0c10f",
+      "runner_bytes": 23198032,
+      "zstd_version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+      "recovery": "zstd -d --patch-from=<authenticated C405 runner> <extracted delta> -o <reconstructed runner>"
+    },
+    "contents": "Build and runtime commands, process receipts, paired hashes, ABBA timings, and an exact executable delta."
+  },
+  "limits": "Private relink with game-derived AOT data. CLI adoption and broader M5–M7 acceptance remain open, including both campaigns, physical audio and presented frame times."
+}

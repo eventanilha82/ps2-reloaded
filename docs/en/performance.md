@@ -85,13 +85,22 @@ primitives. The measurement covers a finite route with dummy audio.
 Presented FPS and physical audio retain separate acceptance.
 [Measurements and equivalence check](../evidence/gow1-vu-poseidon.json).
 
+### CPU time in The Gates of Athens replay
+
 In The Gates of Athens, the post-Hydra AOT candidate records 66,218
 interpreted VU1 calls from the menu through the first dock encounter in
 headless Metal 2×. The 32 recorded VU1 dispatch keys correspond to 18
 distinct micro-memory images. The generator emits all 32 keys and extends
 the table from 522 to 554 entries, retaining the previous bindings.
-Linking and replaying the candidate remain open. The test records a
-PCM summary with dummy audio. [C418](../evidence/gow1-gates-of-athens-dock.json).
+[C418](../evidence/gow1-gates-of-athens-dock.json).
+
+C419 links the table on ARM64 and takes those 66,218 calls to zero. The
+paired Metal 2× replays retain the whole state, EE cycles, PCM, card and
+43 captures. The Hydra regression retains five captures and the original
+segment's state, PCM and cycles. In four ABBA runs without a window, PCM
+recording or screen captures, mean CPU time falls from 65.78 s to 64.68 s
+(1.68%). Presented FPS, physical audio and CLI adoption retain separate
+acceptance. [C419](../evidence/gow1-athens-vu-aot.json).
 
 ### VU1 at Typhon's entrance and altar
 

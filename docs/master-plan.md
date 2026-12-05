@@ -978,6 +978,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   408 gravações/507 entradas, conservando as 500 anteriores. Retomadas curtas
   e 601 frames em 2× zeram fallbacks VU1 e preservam estado inteiro, áudio,
   ciclos e imagens amostradas. [C76](evidence/vu-aot-gow1.json).
+  Em Atenas, o C419 vincula as 554 entradas geradas em C418. Em Metal 2×,
+  o replay contínuo cai de 66.218 chamadas interpretadas para zero com
+  estado inteiro, ciclos, PCM, cartão e 43 capturas iguais. A regressão
+  da Hydra preserva cinco capturas e o estado original. A série ABBA sem
+  captura mede 1,68% a menos de CPU. O binário do ensaio é recuperável
+  por delta verificado. Adoção pela CLI e aceite interativo seguem abertos.
+  [C419](evidence/gow1-athens-vu-aot.json).
 - [x] Ampliar VU AOT de GoW II no Palace pelo compilador existente: 627
   gravações/704 entradas, preservando todas as 700 funções anteriores. Duas
   grades, elevador, olho do Colosso e transição para Eastern Ramparts em 2×:

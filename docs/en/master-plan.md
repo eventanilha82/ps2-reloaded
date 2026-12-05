@@ -973,6 +973,13 @@ and full campaigns explicit.
   408 recordings/507 entries, retaining the prior 500. Short resumptions and
   601 frames at 2× remove observed VU1 fallbacks while retaining entire state,
   audio, cycles and sampled images. [C76](../evidence/vu-aot-gow1.json).
+  In Athens, C419 links the 554 entries generated in C418. A continuous
+  Metal 2× replay goes from 66,218 interpreted calls to zero with matching
+  whole state, cycles, PCM, card and 43 captures. The Hydra regression
+  preserves five captures and the original state. The capture-free ABBA
+  series measures a 1.68% CPU reduction. The test binary is recoverable
+  from a verified delta. CLI adoption and interactive acceptance remain open.
+  [C419](../evidence/gow1-athens-vu-aot.json).
 - [x] Extend GoW II Palace VU AOT through the existing compiler: 627
   recordings/704 entries, preserving all 700 prior whole functions. Both
   gates, lift, Colossus eye and Eastern Ramparts transition at 2×: four

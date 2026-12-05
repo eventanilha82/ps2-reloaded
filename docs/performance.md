@@ -85,13 +85,23 @@ interpretadas chegaram a zero. As quatro execuções completaram os mesmos
 finito, com áudio dummy. FPS de apresentação e áudio real seguem com
 validação própria. [Medições e verificação de equivalência](evidence/gow1-vu-poseidon.json).
 
+### CPU no replay de The Gates of Athens
+
 Em The Gates of Athens, o candidato AOT da rota pós-Hydra registra 66.218
 chamadas VU1 interpretadas entre o menu e a saída do primeiro combate no
 cais, em Metal 2× sem janela. As 32 chaves VU1 gravadas correspondem a 18
 imagens distintas da micromemória. O gerador emite as 32 chaves e amplia
 a tabela de 522 para 554 entradas, preservando os vínculos anteriores.
-A vinculação e o replay da candidata seguem abertos. A prova registra o
-resumo do PCM com áudio dummy. [C418](evidence/gow1-gates-of-athens-dock.json).
+[C418](evidence/gow1-gates-of-athens-dock.json).
+
+O C419 vincula essa tabela no ARM64 e reduz as 66.218 chamadas a zero.
+O par de replays Metal 2× conserva estado inteiro, ciclos do EE, PCM,
+cartão e 43 capturas. A regressão da Hydra conserva cinco capturas e os
+mesmos dados de estado, PCM e ciclos do trecho original. Na série ABBA
+de quatro execuções sem janela, gravação PCM ou captura de tela, o tempo
+médio de CPU cai de 65,78 s para 64,68 s (1,68%). FPS de apresentação,
+áudio físico e adoção pela CLI mantêm aceite próprio.
+[C419](evidence/gow1-athens-vu-aot.json).
 
 ### VU1 na entrada e no altar de Typhon
 
