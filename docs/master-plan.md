@@ -731,9 +731,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   execução contínua. Os controles removem apenas o evento salvo e
   deixam o DMA sem saída nos dois casos pendentes. Reset e substituição
   por BCLR cancelam o evento. A abertura de um v47 antes da primeira
-  decodificação reproduz a saída e o snapshot final v57. As diferenças
-  da Hydra e de Prometeu ainda exigem confronto com a referência.
+  decodificação reproduz a saída e o snapshot final v57.
   [C399](evidence/ipu-event-restore.json).
+  O C400 compara os marcos das rotas comerciais. Na Hydra, a candidata e
+  o produto registram 100 na barra do inimigo. O braço de ataque do PCSX2
+  registra 96 em seu próprio ponto de parada. Em Prometeu, ambos os runtimes
+  voltam ao gameplay e mostram a tela de Rage of the Titans. Quatro replays
+  do PCSX2 repetem as 24 capturas, a RAM do EE e as paradas de cada trecho.
+  O PCM e a RAM finais divergem nas comparações entre builds nativos.
+  Os insumos AOT gerados coincidem por título e os arquivos compilados têm
+  hashes diferentes. A referência headless usa saída de áudio nula.
+  A integração da candidata segue pendente de equivalência comercial.
+  [C400](evidence/ipu-retail-reference-comparison.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.

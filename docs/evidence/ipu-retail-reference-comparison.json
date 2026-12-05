@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "id": "C400-M5",
+  "scope": "Candidate C399 v57 on both retail routes at Apple M4 GS/Metal 2x. Original PCSX2 comparison at semantic checkpoints.",
+  "decision": "Keep the IPU candidate outside the product while gameplay, state and PCM divergences remain open.",
+  "native": {
+    "product_commit": "7aae638685902d061252dd855ab28ef404558fb2",
+    "candidate_launcher_sha256": "1c2231a5b7f21025d4b3f71170521e273963572dd257d4cc6d58d96e82238a40",
+    "staged_source_sha256": {
+      "runtime/src/system.cpp": "3c743cca7f73aa62750c4a0b71d537eedf1c9c526d2aefbbbdb57727da1ae0f0",
+      "runtime/src/ipu/ipu.hpp": "f44764aa5e6818cadbadd958d340b9660889c661c047a03d4cf68500ac442676",
+      "runtime/src/ipu/ipu.cpp": "afcb6cfd600159c4e91b83e759d060aaccbccc4d1afabe7c5164b039e06e8a5e",
+      "runtime/include/ps2/system.hpp": "4a168ca30ccdfd39ece6c00ca7c975641cb8f862719ebaa9a49dca494834d401"
+    },
+    "closed_process_groups": 21,
+    "comparisons": {
+      "gow1": {
+        "stop": [
+          8105,
+          39877557842,
+          "frame limit reached"
+        ],
+        "saved_frame": 8104,
+        "loaded_frame": null,
+        "route_archive_sha256": "258281319c10cbd10db3bce647a9637311c54fc286469258e64b30420ab29c35",
+        "retail_inputs_unchanged": true,
+        "runner_sha256": "e5a94bd27d58c26cb335f0556b2d76c6849f7b32fa2807c32648b09d39c3b02b",
+        "origin_sha256": "db97ec198cfe54f8f3bdfd3a1324c566b46857544615b0a108062d0fe0939f3f",
+        "parent_origin_sha256": "0362250e23a2c79e835ef49e099dec51ef0b11473a25a0b24ccd46fe08bcf937",
+        "AOT_discovery_sha256": "36fc15da81993a41856be3e3dec90d7d730254baddc5a612617dd0d1f4d4a22f",
+        "AOT_archive_sha256": "947e04d494cf398cc05215b510a8ed7c0bb4956b16cffe763b550ba2ee2f171a",
+        "VU1_fallbacks": 0,
+        "PCM": {
+          "sample_frames": 6490487,
+          "peak_s16": 32766,
+          "pcm_sha256": "7f6ac086c417cad0ce76b4652ab9ac888e75fd07691020bf985a317ef1e72091"
+        },
+        "same_route_comparison": {
+          "product_c389_v47": {
+            "equal_capture_frames": [
+              900,
+              1800
+            ],
+            "total_captures": 9,
+            "equal_PCM": false,
+            "equal_EE_RAM": false,
+            "EE_cycle_delta": 0,
+            "same_generated_sources": true,
+            "same_discovery_artifacts": true,
+            "same_AOT_archive_bytes": false,
+            "same_bound_headers": true,
+            "same_Metal_resources": true
+          },
+          "candidate_c391": {
+            "equal_capture_frames": [
+              900,
+              1800,
+              2700,
+              3600,
+              4500,
+              5400,
+              6300,
+              7200
+            ],
+            "total_captures": 9,
+            "equal_PCM": false,
+            "equal_EE_RAM": false,
+            "EE_cycle_delta": -1,
+            "same_generated_sources": true,
+            "same_discovery_artifacts": true,
+            "same_AOT_archive_bytes": false,
+            "same_bound_headers": true,
+            "same_Metal_resources": true
+          }
+        },
+        "hud": {
+          "HealthMeter_Value": 53,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 100,
+          "EnemyMeter_Value3": 100,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        }
+      },
+      "gow2": {
+        "stop": [
+          14670,
+          72178145646,
+          "frame limit reached"
+        ],
+        "saved_frame": 14669,
+        "loaded_frame": 10723,
+        "route_archive_sha256": "069cdb0ffb4f0778d5345fdf0f3b7c3663fab9d0d9e010e6bd26583218f659b5",
+        "retail_inputs_unchanged": true,
+        "runner_sha256": "b3fdaff78eddabdff4e267a39e040066005d0f3bd85ed51e4069a1ee2a3dd72b",
+        "origin_sha256": "d6ca2db0b1d28c34b6c383ac5aed9d4ccb7ee6ab20b56f6adf0cb7e4846d35b8",
+        "parent_origin_sha256": "a2b47fd4f67f37d2fe22a0e40b3ed21b1bbce86297a9ccb0be500943461212d0",
+        "AOT_discovery_sha256": "d554ff2e88b7a68df91604508786b2c99bc34e3b23eed546780796197cfc7da6",
+        "AOT_archive_sha256": "a3a230314c69a209a5dd2c13e7906431e9b071dee7d8338fadd09cca1807907b",
+        "VU1_fallbacks": 0,
+        "PCM": {
+          "sample_frames": 3160769,
+          "peak_s16": 32766,
+          "pcm_sha256": "d6b63aaf8d52b9b97437bc80a119facf188ee21b0cbeb0e4465c4167a306e78b"
+        },
+        "same_route_comparison": {
+          "product_c389_v47": {
+            "equal_capture_frames": [
+              10808,
+              11001,
+              11194,
+              11387,
+              11580,
+              11773,
+              11966,
+              12159,
+              12352,
+              12545,
+              12738,
+              12931,
+              13124,
+              13317
+            ],
+            "total_captures": 21,
+            "equal_PCM": false,
+            "equal_EE_RAM": false,
+            "EE_cycle_delta": 3,
+            "same_generated_sources": true,
+            "same_discovery_artifacts": true,
+            "same_AOT_archive_bytes": false,
+            "same_bound_headers": true,
+            "same_Metal_resources": true
+          },
+          "candidate_c391": {
+            "equal_capture_frames": [
+              10808,
+              11001,
+              11194,
+              11387,
+              11580,
+              11773,
+              11966,
+              12159,
+              12352,
+              12545,
+              12738,
+              12931,
+              13124,
+              13317,
+              13510,
+              13703,
+              13896,
+              14089
+            ],
+            "total_captures": 21,
+            "equal_PCM": false,
+            "equal_EE_RAM": false,
+            "EE_cycle_delta": 5,
+            "same_generated_sources": true,
+            "same_discovery_artifacts": true,
+            "same_AOT_archive_bytes": false,
+            "same_bound_headers": true,
+            "same_Metal_resources": true
+          }
+        },
+        "ipu_commands": {
+          "0": 3248,
+          "2": 1042861,
+          "3": 3775266,
+          "4": 1905167,
+          "5": 134,
+          "7": 2076
+        },
+        "ipu_output_qwords": 124461168
+      }
+    }
+  },
+  "reference_gow2": {
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "audio_backend": "Null",
+    "inputs_unchanged": true,
+    "trials": {
+      "r-c281-prometheus": {
+        "start": 12560,
+        "stop": [
+          13460,
+          66224466652,
+          "frame limit reached"
+        ],
+        "seed_sha256": "de86cacc3915eadcde1df0f3d8b414ea0e680fde5f75d71b4cc028c2eb7e9096",
+        "movie_sha256": "07ba3b04f3141941ba2b6c8ae864b8d0516df2c62c947f9783f48f28918465d8",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "prior_ee_ram_equal": true,
+        "EE_RAM_sha256": "2c02d9c5b628b0627668dd6e261aac1bede42bbb24fe2e410332cbf9a2c7189a",
+        "prior_snapshot_equal": false,
+        "witness": {
+          "member": "r-c281-prometheus/frames/God of War II_frame13080.png",
+          "sha256": "817c0b79e9afe865ac75cfcc561781b24fba8f33d76b5bcd7dcde126e12ac4fc"
+        },
+        "equal_images": 8
+      },
+      "r-c281-rage": {
+        "start": 13460,
+        "stop": [
+          14220,
+          69963757845,
+          "frame limit reached"
+        ],
+        "seed_sha256": "5a6b9e0a6cc69999660eee99d4ce3fbfd169bf0e404402a5b091b357cb2731a5",
+        "movie_sha256": "6d5280f63c206e63a33d7868b355b622da83266731d778c770a0312213869a5d",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "prior_ee_ram_equal": true,
+        "EE_RAM_sha256": "a4ecc2010b722990242fec180baacb63d1bfd8ea10ed2f350f22f02716e08b02",
+        "prior_snapshot_equal": false,
+        "witness": {
+          "member": "r-c281-rage/frames/God of War II_frame13680.png",
+          "sha256": "ca5051870d693ecb3b1b4ceda7168839b0b1ac04a4e6f1a6690ca2ec52dc3f7f"
+        },
+        "equal_images": 5
+      },
+      "r-c281-rage-award": {
+        "start": 14220,
+        "stop": [
+          14880,
+          73211037045,
+          "frame limit reached"
+        ],
+        "seed_sha256": "0e72f01bcc7d944fbaa3831e9b451d29fe196c48ab743a083b8fcc089119564c",
+        "movie_sha256": "fc91b7520250199ad4463c97ba829314c444fe769ee4a0a93d0d3fcdb284d7e8",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "prior_ee_ram_equal": true,
+        "EE_RAM_sha256": "3557b5f35cba73dd32901e18d64f5880b3c3e5dd7bdcb1e39e36a34f89a6ecee",
+        "prior_snapshot_equal": false,
+        "witness": {
+          "member": "r-c281-rage-award/frames/God of War II_frame14850.png",
+          "sha256": "149128a691d5fef37b6667788e8538f4bff46f0aabcfb3098ddf6fadd8c27675"
+        },
+        "equal_images": 6
+      },
+      "r-c282-after-cutscene": {
+        "start": 14880,
+        "stop": [
+          15430,
+          75917103045,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7a2ffdde6b3fae99f81de747e92b94bb894e5aed805f444bc0db603fe09821a4",
+        "movie_sha256": "115d56deb14c8c8860e72d0d10f80eae3ef67194d91128d08f4abb0d746432b9",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "prior_ee_ram_equal": true,
+        "EE_RAM_sha256": "6975cfde7fd64cb88019e0be5b7497e4f35cadaabde6f0a627cf802e633d1583",
+        "prior_snapshot_equal": false,
+        "witness": {
+          "member": "r-c282-after-cutscene/frames/God of War II_frame15400.png",
+          "sha256": "5803a7cbfef7a87b05dfe3507c8fdbfe3bd09b4421bd3517b8ac7ce1c84f45a3"
+        },
+        "equal_images": 5
+      }
+    }
+  },
+  "cross_engine_observations": {
+    "gow1": {
+      "reference": "docs/evidence/gow1-hydra-cold-combat.json",
+      "reference_proof_sha256": "258281319c10cbd10db3bce647a9637311c54fc286469258e64b30420ab29c35",
+      "reference_arm": "reference-combat",
+      "milestones": {
+        "Altar prompt": {
+          "native_capture": 2700,
+          "pcsx2_capture": 2700
+        },
+        "Chest": {
+          "native_capture": 3600,
+          "pcsx2_capture": 3600
+        },
+        "Hydra fight and health bar visible": {
+          "native_capture": 8100,
+          "pcsx2_capture": 8100
+        }
+      },
+      "combat_projection": {
+        "native_C399": {
+          "save_frame": 8104,
+          "player_health": 53,
+          "enemy_meter_2": 100,
+          "hit_counter": 0
+        },
+        "native_product_C389": {
+          "save_frame": 8104,
+          "player_health": 53,
+          "enemy_meter_2": 100,
+          "hit_counter": 0
+        },
+        "native_C391": {
+          "save_frame": 8104,
+          "player_health": 53,
+          "enemy_meter_2": 100,
+          "hit_counter": 0
+        },
+        "pcsx2_C374_with_attacks": {
+          "save_frame": 8108,
+          "player_health": 53,
+          "enemy_meter_2": 96,
+          "hit_counter": 0
+        },
+        "pcsx2_C374_without_attacks": {
+          "save_frame": 8108,
+          "player_health": 53,
+          "enemy_meter_2": 100,
+          "hit_counter": 0
+        }
+      }
+    },
+    "gow2": {
+      "reference": "docs/evidence/gow2-prometheus-cutscene-ipu.json",
+      "milestones": {
+        "Kratos amid the flames": {
+          "native_capture": 12738,
+          "pcsx2_capture": 13680
+        },
+        "Gameplay displayed again": {
+          "native_capture": 13896,
+          "pcsx2_capture": 14850
+        },
+        "Rage of the Titans award visible": {
+          "native_capture": 14089,
+          "pcsx2_capture": 14960,
+          "pcsx2_retained_witness": 15400
+        }
+      },
+      "reference_execution": "Four separate checkpoint replays with the original timed input of each PCSX2 window."
+    }
+  },
+  "independent_review": {
+    "record_evidence": "GO",
+    "integrate_candidate": "NO-GO",
+    "checked": [
+      "Archive integrity and process receipts",
+      "Native comparison against both controls",
+      "PCSX2 captures and EE RAM against retained reference results",
+      "Native and reference visual witnesses and combat projection"
+    ]
+  },
+  "ordinary_local_checks": {
+    "command": "scripts/check.sh",
+    "product_head": "d02b803f7c634888fa246d516041bd2650f8a4cc",
+    "rust_tests": 67,
+    "python_tests": 130,
+    "test_command_exit": 0
+  },
+  "reproduction": {
+    "native_driver": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C400-ipu-retail/compare.py",
+      "bytes": 5557,
+      "sha256": "c6013976f2a88a3af9a25c1384c16b9e4d899906f96baacc731b35fc65406951"
+    },
+    "native_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C400-ipu-retail/qualification.zip",
+      "bytes": 1336129,
+      "sha256": "d5ba9e072beecae637755c16273b83c56c37e80e9a6e287575641318b79f734d"
+    },
+    "reference_driver": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C400-ipu-retail/reference.py",
+      "bytes": 7398,
+      "sha256": "b49e131508548a893d98813122b208d5db13e6dcf249f7a555a39c86012aa906"
+    },
+    "reference_compacting_driver": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C400-ipu-retail/condense_reference.py",
+      "bytes": 2429,
+      "sha256": "22b812c8ee0d9cc0b8ae698f100348a0c091cf92a10ebcfa1bff83027e8d0b9a"
+    },
+    "reference_full_proof_sha256": "fa83408bd242989934eefc8177660aae427e7fabfe44fc7af64d13d31d162b84",
+    "reference_retained_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C400-ipu-retail/reference-compact.zip",
+      "bytes": 2006809,
+      "sha256": "3e66f154ec7d6f61d670cb35423b21e5e8f25e07f31678bc006da36e10e92f8a"
+    },
+    "check_driver": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C400-ipu-retail/check.py",
+      "bytes": 2635,
+      "sha256": "d7aab44c27f46e20e0b19ff6557a10f8fa2c46c4f0677759cf33cbaefdb88844"
+    },
+    "check_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C400-ipu-retail/main-check.zip",
+      "bytes": 9961,
+      "sha256": "750101c0681df1cca73dc2316cba7c017c19b1c44e00d05873633c6bf5fa3ab9"
+    },
+    "prior_retails": {
+      "candidate_c391": [
+        "C391-ipu-runtime/integrated.zip",
+        "bbab719b76c3c99bd33db2f7ae600033f22597bf756d6227f0f855709b848ed4"
+      ],
+      "product_control": [
+        "C389-dma-chcr/qualification.zip",
+        "ffbf60cba06eb96cf3b200969e4a4eab1a405d152e453e88fdea979d4f400832"
+      ]
+    }
+  },
+  "limits": [
+    "Cross-engine observations use visible milestones and distinct absolute frame clocks. The sample cadence cannot locate their exact transition frames.",
+    "The PCSX2 observation repeats its own assisted checkpoint windows and software renderings. Its null output provides no audio samples for cross-engine comparison.",
+    "The native comparisons reuse game input data and the AOT discovery lineage. Hardware frame pacing, physical controllers and audio, full campaigns and distribution keep their own gates."
+  ]
+}

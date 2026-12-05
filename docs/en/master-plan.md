@@ -729,9 +729,17 @@ open while independent work may continue.
   continuous execution. The controls remove just the saved event and
   leave the DMA without output in both pending cases. Reset and a
   replacement BCLR cancel the event. Loading a v47 save taken before
-  the first decode reproduces the final output and v57 snapshot. The
-  Hydra and Prometheus differences still require comparison with the reference.
+  the first decode reproduces the final output and v57 snapshot.
   [C399](../evidence/ipu-event-restore.json).
+  C400 compares retail route landmarks. In Hydra combat, the candidate and
+  the product record an enemy meter of 100. The PCSX2 attack arm records 96
+  at its own stop. At Prometheus, both runtimes return to gameplay and show
+  the Rage of the Titans screen. Four PCSX2 replays reproduce 24 images,
+  EE RAM and the stop of each segment. Final PCM and RAM differ across the
+  native builds. The generated AOT inputs match by title and the compiled
+  archives have different hashes. The headless reference uses null audio.
+  Candidate integration awaits retail equivalence.
+  [C400](../evidence/ipu-retail-reference-comparison.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with
