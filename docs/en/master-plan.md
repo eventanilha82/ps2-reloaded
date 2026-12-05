@@ -1114,6 +1114,13 @@ stretched output does not satisfy the requirement.
   intact. Interactive acceptance, installation on another host, and
   notarization retain separate criteria.
   [C383](../evidence/macos-a39a28c-candidate.json).
+  ARM64 ZIP `7746dc8` includes the `IPU_CMD` and `CHCR` corrections.
+  After fresh extraction and offline bootstrap, the fixtures match 30
+  `IPU_CMD` reads and 14 DMA cases at Metal 1×/2×. GoW I and II build from
+  their ISOs and complete 1,500 frames per game and scale with their cards
+  intact. The extracted CLI passes the standard execution tests. Notarization
+  and installation on another Mac retain separate acceptance criteria.
+  [C397](../evidence/macos-7746dc8-candidate.json).
   Manual update `311863c` → `a39a28c` preserves all 1,163 inventoried
   GoW I profile entries, including its card. The new CLI verifies the
   v37 cache and explicitly refreshes it to v47. This check covers one

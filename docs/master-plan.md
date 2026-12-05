@@ -1123,6 +1123,13 @@ esticar a saída não atende ao critério.
   Os 4.903 arquivos continuam íntegros. Aceite interativo, instalação em
   outro host e notarização seguem com critérios próprios.
   [C383](evidence/macos-a39a28c-candidate.json).
+  O ZIP ARM64 `7746dc8` inclui as correções de `IPU_CMD` e `CHCR`.
+  Na extração nova, o bootstrap offline e as fixtures conferem 30 casos
+  de leitura de `IPU_CMD` e 14 de DMA em Metal 1×/2×. GoW I e II
+  recompilam das ISOs e completam 1.500 quadros por jogo e escala, com
+  cartões intactos. A CLI do ZIP passa nas verificações de execução da
+  suíte padrão. Notarização e instalação em outro Mac mantêm aceite próprio.
+  [C397](evidence/macos-7746dc8-candidate.json).
   A atualização manual `311863c` → `a39a28c` preserva as 1.163 entradas
   inventariadas do perfil de GoW I, incluindo seu cartão. A CLI atual
   verifica o cache v37 e faz o refresh explícito para v47. A prova cobre

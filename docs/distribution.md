@@ -137,16 +137,16 @@ físicos e distribuição hospedada mantêm aceite separado.
 [Isolamento no C170](evidence/macos-c170-consumer.json) ·
 [Controles de cache adaptado](evidence/macos-stock-bootstrap-consumer.json).
 
-O candidato local atual é o PS2 Reloaded 0.1.0, revisão `a39a28c`, para
-macOS ARM64. O ZIP e o recibo passam em `scripts/package_candidate.py
---verify` e ficam em `dist/ci/macos-aarch64/`. A extração nova recompila
-GoW I e II das ISOs e completa 1.500 quadros por escala em Metal 1×/2×,
-sem janela e com áudio dummy. As origens dos runners indicam v47. Uma ISO
-própria confere os 704 bytes de 12 casos de tags DMA/VIF em cada escala.
-A suíte passa com 67 testes Rust e 128 Python, com a CLI extraída nos
-testes de execução Python. O candidato tem assinatura ad hoc e foi
-validado em um Mac preparado, com dependências fixadas e rede bloqueada.
-[Versão, hashes e recibos](evidence/macos-a39a28c-candidate.json).
+O candidato local atual é o PS2 Reloaded 0.1.0, revisão `7746dc8`, para
+macOS ARM64. O ZIP e o recibo ficam em `dist/ci/macos-aarch64/` e passam
+no verificador `scripts/package_candidate.py --verify`. A extração nova
+recompila GoW I e II das ISOs e completa 1.500 quadros por escala em
+Metal 1×/2×, sem janela e com áudio dummy. As origens dos runners indicam
+v47. Duas ISOs próprias conferem 14 casos de CHCR e 30 de leitura de
+`IPU_CMD` em cada escala. A suíte passa com 67 testes Rust e 130 Python,
+com a CLI extraída nos testes de execução. O candidato tem assinatura
+ad hoc e foi validado em um Mac preparado, com dependências fixadas e
+rede bloqueada. [Versão, hashes e recibos](evidence/macos-7746dc8-candidate.json).
 
 Depois de extrair em uma pasta gravável:
 

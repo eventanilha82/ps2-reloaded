@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "id": "C397-M7",
+  "date": "2026-12-04",
+  "version": "0.1.0",
+  "source_commit": "7746dc8eff55d4aecd75d1cfd46805d4d112c1a6",
+  "integrated_runtime_commit": "7aae638685902d061252dd855ab28ef404558fb2",
+  "source_worktree_clean": true,
+  "artifact": {
+    "file": "dist/ci/macos-aarch64/7746dc8eff55d4aecd75d1cfd46805d4d112c1a6-1796436226502873000/ps2-reloaded-macos-arm64-1796435435493707000.zip",
+    "sha256": "8b5fe43f4a38f1ea5ed32da8b11a0a519bc1665c7f1a08aefb87cde2c6da86d1",
+    "bytes": 48826181
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/7746dc8eff55d4aecd75d1cfd46805d4d112c1a6-1796436226502873000/candidate-receipt.json",
+    "sha256": "806442a35a3804e2b83ac50fe4d43a03359866154f4e6e29e1b73f34b75797a7",
+    "bytes": 1629
+  },
+  "qualification_archive": {
+    "file": ".work/m7-closeout/2026-12-04/C397-macos/qualification.zip",
+    "sha256": "4bc44724cf6dae5f0003ee4bab595a2ab17deb552bb9149caa99d57abe3fa9c2",
+    "bytes": 149679,
+    "result_sha256": "e688694db68a78fe631c5e6d679db7823e2d407cd6bff876aa7ce61d16936bf1"
+  },
+  "driver": {
+    "file": ".work/m7-closeout/2026-12-04/C397-macos/qualify.py",
+    "sha256": "7a7ea7b0ae366f1592fb08ac2ea57ed9d63008e4a2c1e4af24703eb11caddda1",
+    "bytes": 7618
+  },
+  "producer": {
+    "target": "aarch64-apple-darwin",
+    "launcher_sha256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324",
+    "command": "python3 scripts/package_macos.py --gs-input-package EXTRACTED_DONOR",
+    "pinned_donor_commit": "1f90a744f306528569039097c4b55052d8bc423c",
+    "pinned_donor_sha256": "2b25d38d0cf9d83cf228540dac7e19c7748593f8186e347a9b0e744ee2b567ae",
+    "initial_producer_capture": {
+      "file": ".work/m7-closeout/2026-12-04/C397-macos/failure-ps2rl-c383-yd3onki6.zip",
+      "sha256": "02a4c7bb86f337e2bdc79b2b806614d1b012e32cc4fde80eb76e2772765bbfac",
+      "bytes": 35370,
+      "closed_process_groups": 13
+    },
+    "recovery": "The first consumer driver used the older staged IPU digest. The qualification retry used the unchanged producer ZIP and the integrated IPU digest.",
+    "reproduction": "Use a separate clean main checkout pinned to the source commit with the private C397 driver, prior donor and documented source inputs. Run the driver with no existing qualification.zip."
+  },
+  "consumer": {
+    "scope": "Fresh extraction and offline bootstrap with pinned dependencies on the prepared Mac. CLI direct-ISO builds and headless GS/Metal runs use PCSX2 SPU2 and SDL dummy.",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "originals_preserved": true,
+    "inventory_files": 4916,
+    "ZIP_audit": {
+      "ZIP_regular_members": 4917,
+      "nested_GS_regular_members": 2934,
+      "private_prefixes_observed": 0
+    },
+    "verified_Mach_O_binary_signatures": 11,
+    "rejected_modified_README": true,
+    "closed_process_groups_this_retry": 27,
+    "standard_checks": {
+      "rust": 67,
+      "python": 130,
+      "test_launcher_sha256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324",
+      "command": "scripts/check.sh"
+    },
+    "staged_runtime_source_hashes": {
+      "vif.cpp": "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+      "dmac.cpp": "016d08668c3d9c80e16cf86ef3a95c8b035e3bb473e77bf62b9f39d9b63207f0",
+      "system.cpp": "dc843febe54a3103f13bad33d95a7e8dc323cf9f4ee520c5a4f569f9222fa221",
+      "ipu/ipu.cpp": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156"
+    },
+    "fixtures_and_retail_replays": {
+      "dma-chcr": {
+        "runner_sha256": "231fa510e89410d6bb2c599b2ab8055eb52231360ff1803b8dbf0848818d9414",
+        "origin_sha256": "95cc7ccdb93ebd8bf63e672374c6454239d79a2f25573993972c1b35cdb80bb8",
+        "snapshot_family": 47,
+        "runs": {
+          "1": {
+            "frames": 2,
+            "EE_cycles": 11796481,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0,
+            "mailbox": {
+              "cases": 14,
+              "bytes": 512,
+              "sha256": "455430457e7c09a2d0bf3a33b01669e7b12885a9baaf80eef571bc17fae81ab4"
+            }
+          },
+          "2": {
+            "frames": 2,
+            "EE_cycles": 11796481,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0,
+            "mailbox": {
+              "cases": 14,
+              "bytes": 512,
+              "sha256": "455430457e7c09a2d0bf3a33b01669e7b12885a9baaf80eef571bc17fae81ab4"
+            }
+          }
+        },
+        "source_inputs_unchanged": true
+      },
+      "ipu-command-data": {
+        "runner_sha256": "af06d3377d35f374facd1d90e633d9a4db7a4c0c314fd8ac60f5004c1125cf8e",
+        "origin_sha256": "9bfa526bb0020acbce02a277855bec6e18f8d49c559a42b317f8ab9aa5746e8a",
+        "snapshot_family": 47,
+        "runs": {
+          "1": {
+            "frames": 2,
+            "EE_cycles": 11796481,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0,
+            "mailbox": {
+              "cases": 30,
+              "bytes": 1024,
+              "sha256": "9d9845b5ed185bf40f53f9621ab83e3bb9116b3865114e9b79bfd96dfe5a1596"
+            }
+          },
+          "2": {
+            "frames": 2,
+            "EE_cycles": 11796481,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0,
+            "mailbox": {
+              "cases": 30,
+              "bytes": 1024,
+              "sha256": "9d9845b5ed185bf40f53f9621ab83e3bb9116b3865114e9b79bfd96dfe5a1596"
+            }
+          }
+        },
+        "source_inputs_unchanged": true
+      },
+      "gow1": {
+        "runner_sha256": "0e6a10ddb7bcff75e42cad9fa414a7a781b8769033fdfebbf95e97d5c9e7bd9d",
+        "origin_sha256": "1e85b7f33a910781d49bcf59e79a38afa5f93522dfeb2b8eebb15e3e7f70411f",
+        "snapshot_family": 47,
+        "runs": {
+          "1": {
+            "frames": 1500,
+            "EE_cycles": 7383114364,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          },
+          "2": {
+            "frames": 1500,
+            "EE_cycles": 7383114364,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          }
+        },
+        "source_inputs_unchanged": true
+      },
+      "gow2": {
+        "runner_sha256": "882b3e61cfde7df645b1c5fb4e595c013333ae1079283ebb00e2c1733e11f1e4",
+        "origin_sha256": "a8d5498c83040b6c6ad9df1ac18570cd3a473a25b21557a6b05f84e4f70a1827",
+        "snapshot_family": 47,
+        "runs": {
+          "1": {
+            "frames": 1500,
+            "EE_cycles": 7383114366,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          },
+          "2": {
+            "frames": 1500,
+            "EE_cycles": 7383114366,
+            "stop": "frame limit reached",
+            "backend": "metal",
+            "vu1_interpreted_calls": 0,
+            "host_errors": 0
+          }
+        },
+        "source_inputs_unchanged": true
+      }
+    }
+  },
+  "open_acceptance": [
+    "Interactive audio, focus changes and performance require attended runs.",
+    "Installation on another Mac and Developer ID/notarization retain their channel-dependent acceptance.",
+    "Linux x86_64 and Windows x86_64 native package and retail acceptance remain open."
+  ]
+}

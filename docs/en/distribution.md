@@ -139,16 +139,16 @@ distribution retain separate acceptance.
 [C170 isolation](../evidence/macos-c170-consumer.json) ·
 [Adapted cache controls](../evidence/macos-stock-bootstrap-consumer.json).
 
-The current local candidate is PS2 Reloaded 0.1.0, revision `a39a28c`,
-for macOS ARM64. The ZIP and its receipt pass `scripts/package_candidate.py
---verify` and are under `dist/ci/macos-aarch64/`. A fresh extraction builds
+The current local candidate is PS2 Reloaded 0.1.0, revision `7746dc8`,
+for macOS ARM64. The ZIP and its receipt are under `dist/ci/macos-aarch64/`
+and pass `scripts/package_candidate.py --verify`. A fresh extraction builds
 GoW I and II from ISO and completes 1,500 headless frames per scale at
-Metal 1×/2× with dummy audio. Runner origins report v47. An owned ISO
-matches all 704 bytes from 12 DMA/VIF tag cases at each scale. The suite
-passes 67 Rust tests and 128 Python tests, with the extracted launcher
-used by the Python execution tests. The candidate uses ad hoc signing and
-was qualified on a prepared Mac with pinned dependencies and network denied.
-[Version, digests and receipts](../evidence/macos-a39a28c-candidate.json).
+Metal 1×/2× with dummy audio. Runner origins report v47. Two owned ISOs
+match 14 CHCR cases and 30 `IPU_CMD` reads at each scale. The suite passes
+67 Rust and 130 Python tests, with the extracted launcher used for execution
+checks. The candidate uses ad hoc signing and was qualified on a prepared
+Mac with pinned dependencies and network denied.
+[Version, digests and receipts](../evidence/macos-7746dc8-candidate.json).
 
 After extracting into a writable folder:
 
