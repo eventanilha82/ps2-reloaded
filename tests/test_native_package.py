@@ -6,13 +6,17 @@ import shutil
 import struct
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
+from unittest import mock
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import package_common as common
 import package_framework as package
+import package_recovery_smoke as recovery
 
 
 def own_header(target):
@@ -223,6 +227,99 @@ archive_sha256 = "{common.digest(sdl)}"
                     common.package_member(root, name)
             self.assertEqual(common.package_member(root, 'folder/payload'), root.resolve() / 'folder/payload')
             self.assertEqual(list(root.iterdir()), [])
+
+    def test_reapply_repairs_the_partial_payload_without_copying_private_state(self):
+        for target, (triple, backend, launcher) in package.TARGETS.items():
+            if os.name == 'nt' and target == 'linux-x86_64':
+                continue
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                producer = root / ('ps2-reloaded-' + target)
+                owned_launcher = producer / launcher
+                owned_launcher.parent.mkdir(parents=True)
+                owned_launcher.write_bytes(own_header(target))
+                windows = target == 'windows-x86_64'
+                metadata = {'schema': 2, 'platform': target, 'target': triple, 'native_gs_target': backend,
+                            'launcher': launcher, 'signing': 'unsigned', 'notarized': False,
+                            'files': common.file_inventory(producer, windows=windows)}
+                (producer / 'package.json').write_text(json.dumps(metadata), encoding='utf-8')
+                archive = root / ('candidate.zip' if windows else 'candidate.tar.gz')
+                if windows:
+                    with zipfile.ZipFile(archive, 'w') as bundle:
+                        for member in producer.rglob('*'):
+                            if member.is_file():
+                                bundle.write(member, member.relative_to(root).as_posix())
+                else:
+                    with tarfile.open(archive, 'w:gz') as bundle:
+                        bundle.add(producer, arcname=producer.name)
+
+                def run(label, command, cwd, expected=0, seconds=60):
+                    if command[0] == 'tar':
+                        subprocess.run(command, cwd=cwd, check=True, timeout=seconds)
+                        return ''
+                    operation, path = command[-2:]
+                    if expected == 1:
+                        with self.assertRaises(ValueError) as failure:
+                            package.verify(Path(path), installed=operation == '--verify-installed')
+                        return str(failure.exception)
+                    package.verify(Path(path), installed=operation == '--verify-installed')
+                    return ''
+
+                consumer = root / 'consumer'
+                consumer.mkdir()
+                recovery.extract_candidate(archive, consumer, target, run, 'initial-extract')
+                project = consumer / producer.name
+                state = project / '.work' / 'owned-state'
+                receipt = state / 'games' / 'owned' / 'build-gs.json'
+                receipt.parent.mkdir(parents=True)
+                saves = state / 'saves' / 'owned' / 'owned-elf'
+                receipt.write_text(json.dumps({'build': {'game_id': 'owned', 'elf_sha256': 'owned-elf',
+                                                         'save_dir': str(saves)}}), encoding='utf-8')
+                cache = [receipt, *(state / name for name in ('runner', 'elf', 'origin', 'aot'))]
+                for member in cache[1:]:
+                    member.write_bytes(f'Owned {member.name}'.encode())
+                marker = project / '.work' / 'persistent-marker'
+                marker.write_bytes(b'Owned marker')
+                boot = {'backend': backend, 'spu2': 'pcsx2', 'cycles': 100, 'log_SHA256': 'owned'}
+                with mock.patch.object(recovery, 'cached_boot', return_value=boot) as boots:
+                    proof = recovery.check(archive, common.digest(archive), project, metadata, [(receipt, cache)],
+                                           marker, root, run, owned_root=consumer)
+                self.assertEqual(boots.call_count, 2)
+                self.assertTrue(proof['actual_partial_install_rejected'])
+                self.assertTrue(proof['preserved_SHA256_and_mtime'])
+                self.assertEqual(proof['preserved_cached_and_persistent_files'], 7)
+                self.assertEqual((project / launcher).read_bytes(), owned_launcher.read_bytes())
+
+    def test_cached_recovery_requires_the_card_that_was_frozen(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            state = Path(temporary).resolve()
+            logs = state / 'logs'
+            logs.mkdir()
+            card = state / 'expected.ps2'
+            other = state / 'other.ps2'
+            card.write_bytes(b'Owned card')
+            other.write_bytes(b'Another owned card')
+            receipt = {'build': {'game_id': 'owned'}, 'backend': 'vulkan', 'spu2': 'pcsx2'}
+            context = (state, receipt, card, set())
+
+            def run(label, command, cwd, seconds):
+                if 'verify' in command:
+                    return
+                mounted = str(other) if label == 'wrong' else str(card)
+                if label == 'unformatted':
+                    mounted += ' (new, unformatted)'
+                (logs / f'{label}.log').write_text(
+                    f'[mc] card in slot 1: {mounted}\n'
+                    '[gpu] internal scale: requested=1 effective=1 backend=GS/vulkan\n'
+                    '[spu2] backend=pcsx2\n[ee] stopped after 8 frames, 100 cycles: frame limit reached\n'
+                    '[aot] vu1_interpreted_calls=0\n[host-lifecycle] GS and surface destroyed on owner\n'
+                    'EXPLICIT_STOP: AOT GS/vulkan returned result=0\n', encoding='utf-8')
+
+            for label in ('wrong', 'unformatted'):
+                with self.subTest(label=label), self.assertRaisesRegex(RuntimeError, 'did not mount the preserved card'):
+                    recovery.cached_boot(state, state / 'launcher', context, state, run, label)
+            result = recovery.cached_boot(state, state / 'launcher', context, state, run, 'expected')
+            self.assertEqual(result['cycles'], 100)
 
     def test_windows_inventory_binds_readonly_flag_without_claiming_POSIX_modes(self):
         with tempfile.TemporaryDirectory() as scratch:

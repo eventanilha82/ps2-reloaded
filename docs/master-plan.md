@@ -1462,6 +1462,11 @@ esticar a saída não atende ao critério.
 - [ ] Qualificar instalação limpa e ampliar a recuperação de atualização nos
   demais alvos. O reparo manual macOS acima não homologa atomicidade ou
   updater automático.
+  O C422 acrescenta aos testes de consumo a recusa de uma cópia curta, a
+  reaplicação do mesmo archive e a reabertura do runner registrado. O Mac
+  preparado conserva o cartão e o cache. Linux TAR.GZ e Windows ZIP têm
+  controles portáveis. A execução nativa e a migração entre revisões nesses
+  alvos aguardam validação. [C422](evidence/native-installation-recovery.json).
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
   A configuração macOS ARM64 roda em `main` ou por disparo manual. Ela

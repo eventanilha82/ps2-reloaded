@@ -11,7 +11,6 @@ import subprocess
 import sys
 import tempfile
 import tomllib
-import zipfile
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +18,7 @@ sys.path.insert(0, str(ROOT / 'tests'))
 from synthetic import make_iso
 from package_common import digest, package_member
 from package_framework import native_platform
+from package_recovery_smoke import check as check_recovery, extract_candidate
 
 
 def retain_native_reports(consumer, work):
@@ -148,14 +148,7 @@ def exercise(args, work, consumer, platform, mac_gs):
     archive = ROOT / built['archive']
     if digest(archive) != built['sha256'] or built['platform'] != native_platform():
         raise RuntimeError('Native candidate archive/target identity differs')
-    if built['platform'] == 'macos-aarch64':
-        run('extract-Mac-ZIP', ['/usr/bin/ditto', '-xk', str(archive), str(consumer)], ROOT)
-    elif archive.suffix == '.zip':
-        with zipfile.ZipFile(archive) as bundle:
-            bundle.extractall(consumer)
-    else:
-        run('extract-Linux-TAR', ['tar', '-xzf', str(archive), '-C', str(consumer),
-                                  '--no-same-owner'], ROOT)
+    extract_candidate(archive, consumer, platform, run, 'extract-candidate')
     roots = list(consumer.iterdir())
     if len(roots) != 1 or not roots[0].is_dir():
         raise RuntimeError('Unexpected extracted package root')
@@ -218,10 +211,11 @@ def exercise(args, work, consumer, platform, mac_gs):
     inspected = json.loads(run('actual-inspect', [*cli, 'inspect', str(iso)], consumer))
     if inspected['revision_status'] != 'fingerprinted-unverified' or digest(iso) != frozen_iso:
         raise RuntimeError('Public inspection changed the owned ISO or overstated compatibility')
-    native_proof = None
+    native_proof = recovery = None
+    profiles = []
     if args.source_archive and platform == 'windows-x86_64':
         from windows_package_consumer import check as check_windows_consumer
-        native_proof = check_windows_consumer(project, executable, meta['native_gs'], args, env, run)
+        native_proof, profiles = check_windows_consumer(project, executable, meta['native_gs'], args, env, run)
     elif mac_gs or args.source_archive:
         # Use only native development tools and fresh package-owned inputs.
         # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
@@ -304,6 +298,13 @@ def exercise(args, work, consumer, platform, mac_gs):
         if (archive_frozen != (digest(consumer_archive), consumer_archive.stat().st_mtime_ns) or
                 (consumer / 'unused-cargo').exists() or (consumer / 'unused-target').exists()):
             raise RuntimeError('Consumer changed the original archive or invoked a Rust build')
+        cached = native_proof['cached_native_inputs']
+        profiles = [(cached['receipt']['path'], [item['path'] for item in cached.values()])]
+        if platform == 'linux-x86_64':
+            icd = native_proof['software_vulkan_icd']
+            if not Path(icd).is_file():
+                raise RuntimeError('Recovery lost the original software Vulkan ICD')
+            env['VK_ICD_FILENAMES'] = icd
         study = project / '.work/consumer-native-proof'
         native_proof = {'report': native_proof, 'report_SHA256': digest(report_path),
                         'retained_report': (Path('native-reports') / report_path.relative_to(study)).as_posix(),
@@ -315,6 +316,10 @@ def exercise(args, work, consumer, platform, mac_gs):
                         'fresh_native_compilers_and_AOT': True, 'Rust_build_not_used': True,
                         'original_GS_archive_SHA256_and_mtime_preserved': True}
     run('verify-prepared-installed', [*verifier, '--verify-installed', str(project)], consumer)
+    if native_proof:
+        env.update(SDL_AUDIODRIVER='dummy', PS2_VU_JIT='0')
+        recovery = check_recovery(archive, built['sha256'], project, meta, profiles, card, work, run,
+                                  owned_root=consumer)
     if frozen_card != (digest(card), card.stat().st_mtime_ns):
         raise RuntimeError('Public source preparation or inspection changed the owned card')
     if list((project / 'scripts').rglob('__pycache__')):
@@ -336,6 +341,7 @@ def exercise(args, work, consumer, platform, mac_gs):
               'build_and_run_ISO_from_package_qualified': native_proof is not None,
               'native_GS_inputs_from_package': bool(native_proof and meta.get('native_gs')),
               'native_ISO_consumer': native_proof,
+              'native_installation_recovery': recovery,
               'clean_install_or_retail_or_physical_devices_qualified': False,
               'consumer_directory': str(consumer) if args.keep_consumer else None}
     return built, result

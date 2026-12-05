@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "C422-M7",
+  "date": "2026-12-05",
+  "base_commit": "0a46def58eb733b5171d69c4d6991a76bc02ce9a",
+  "scope": "Manual reapplication of the same verified archive after a controlled short copy. The native consumer gate exercises installed verification and cached launch before and after reapplication.",
+  "native_mac_control": {
+    "host": "prepared macOS ARM64",
+    "package": "macos-7746dc8-candidate.json",
+    "archive_sha256": "8b5fe43f4a38f1ea5ed32da8b11a0a519bc1665c7f1a08aefb87cde2c6da86d1",
+    "cached_profile": "macos-athens-vu-package.json",
+    "runner_sha256": "f093dee4277f82a3923e78029d05caad4dca631db4018420b734edbf0fc89d64",
+    "card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+    "partial_launcher_bytes": 2461264,
+    "refusal": "Package integrity differs: bin/ps2-reloaded",
+    "windows_or_linux_native_execution": false,
+    "backend": "metal",
+    "spu2": "pcsx2",
+    "stop_before_and_after": [8, 42295515, "frame limit reached"],
+    "before_native_log_sha256": "5b0fa0877f7c9029025b2198b77d56848e899b3652e9298f4bfce169df27c991",
+    "after_native_log_sha256": "c730571733be867345cff3d8a3fdaf5007c3f111c84dfb4c3d1d3cd56bbd3336",
+    "interpreted_vu1_calls_before_and_after": 0,
+    "mounted_card_path_matches_preserved_file": true,
+    "same_SHA256_and_mtime": ["runner", "ELF", "origin", "receipt", "AOT archive", "mounted card", "persistent marker"],
+    "original_iso_unchanged": true,
+    "supervised_process_groups_closed": 9
+  },
+  "portable_controls": {
+    "command": "python3 -B -m unittest discover -s tests -p test_native_package.py -v",
+    "package_tests_passed": 9,
+    "both_formats": ["Linux TAR.GZ", "Windows ZIP"],
+    "checks": "Real archive extraction and installed inventory refusal/reapply on owned fixture payloads with an injected cached-boot result. The boot log check rejects a different card and a newly unformatted card at the expected path."
+  },
+  "private_evidence": {
+    "file": ".work/m7-closeout/2026-12-05/C422-package-recovery/C422-local-recovery.zip",
+    "sha256": "3c7825d393cb64dd64971c355947b2c291690a82f06c07da4f5c1788339bedac",
+    "bytes": 11384,
+    "members": 16,
+    "contents": "C420 reuse driver, bounded process records, full cached-boot logs and portable unit test log.",
+    "reproduction": "Extract macos-proof.py to a fresh owned work directory and invoke python3 -B WORK/macos-proof.py from the C422 project directory. The driver requires the sealed C397 package and the retained C420 consumer at its recorded Trash path. It restores that workbench to its original absolute path for the test and returns it to Trash. The C420 evidence documents rebuilding that private consumer if needed."
+  },
+  "limits": [
+    "The stop is imposed by the test at eight frames. Native Linux and Windows execution of the updated gate is pending.",
+    "The controlled short copy uses the same archive for repair. Clean-machine installation, migration between revisions or archive layouts, hard termination, automatic rollback and physical devices retain their own acceptance."
+  ]
+}

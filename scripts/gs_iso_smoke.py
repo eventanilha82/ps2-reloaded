@@ -498,6 +498,7 @@ def main():
         raise RuntimeError('Direct integration changed its input or ordinary build state')
     report = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
         'backend': selected['backend'], 'spu2': args.spu2, 'origin_format': origin['format'],
+              'software_vulkan_icd': env.get('VK_ICD_FILENAMES') if sys.platform == 'linux' else None,
         'origin_SHA256': sha(artifact / 'origin.json'), 'ISO_SHA256': iso_hash, 'boot': boot,
         'actual_ISO_to_Rust_to_AOT_to_native_GS': True, 'ordinary_receipt_absent': True,
         'doctor': doctor_report,

@@ -139,6 +139,24 @@ audio/GPU behavior. The immutable inventory and persistent marker are checked
 again at the end. Actual results of this gate are recorded separately from
 base package generation.
 
+The recovery test uses the same archive as an already prepared installation.
+A short copy leaves a partial launcher, and the verifier in the clean
+extraction confirms the rejection. Reapplying to the parent directory
+restores the managed package. Before and after, the CLI verifies and opens
+the same runner for eight frames. The mounted card, a persistent marker and
+the five AOT cache files retain their SHA-256 and mtime.
+
+To reapply the same package, close the game processes, check the archive
+against the distribution SHA-256 and verify a separate extraction. The
+installation folder must have the same name as the root inside the archive.
+Extract over the installation's parent directory using `tar -xzf ARCHIVE -C PARENT
+--no-same-owner` on Linux or `python -m zipfile -e ARCHIVE PARENT` on Windows. Check
+the installation with `package_framework.py --verify-installed` from the
+clean extraction. A prepared Mac ran the native recovery control. The Linux
+TAR.GZ and Windows ZIP controls use fixture payloads. The updated native
+matrix and cross-revision migration are pending.
+[C422 recovery](../evidence/native-installation-recovery.json).
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,

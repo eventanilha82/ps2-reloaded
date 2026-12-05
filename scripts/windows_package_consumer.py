@@ -93,7 +93,7 @@ def check(project, executable, native_gs, args, env, run):
     checker = project / 'scripts/windows_host_smoke.py'
     study = project / '.work/consumer-native-proof'
     inputs = json.loads(run('consumer-owned-ISO-prepare', [sys.executable, str(checker), 'prepare', str(study)], project))
-    reports, native_reports = [], []
+    reports, native_reports, profiles = [], [], []
     for mode in ('web-recomp', 'pcsx2'):
         state = study / ("Estado d'Ação " + mode)
         batch = study / ('native-proof-' + mode + '.cmd')
@@ -140,6 +140,8 @@ exit /b %errorlevel%
         native_reports.append({'mode': mode, 'native_report_SHA256': digest(native_file),
                                'verified_report_SHA256': digest(report_file)})
         reports.append(report)
+        receipt = state / 'games' / native['receipt']['game_id'] / 'build-gs.json'
+        profiles.append((receipt, list(native['frozen_cache'])))
     doctor = run('consumer-native-doctor', [*cli, 'doctor'], project)
     if 'Native generators: adapted-verified' not in doctor or diagnostic_state.exists():
         raise RuntimeError('Actual packaged native generators were not verified without state writes')
@@ -153,7 +155,7 @@ exit /b %errorlevel%
         raise RuntimeError('Windows consumer changed packaged title profiles')
     if instruments_frozen != {name: (digest(path), path.stat().st_mtime_ns) for name, path in instruments.items()}:
         raise RuntimeError('Windows consumer changed external CI instruments or installed vcvars')
-    return {'platform': 'windows-x86_64', 'reports': reports, 'report_identity': native_reports,
+    proof = {'platform': 'windows-x86_64', 'reports': reports, 'report_identity': native_reports,
             'extracted_CLI_SHA256': digest(executable), 'native_compiler_cache_initially_absent': True,
             'fresh_package_owned_dependencies_and_AOT': True, 'consumer_Rust_build_required': False,
             'native_GS_sources_from_package': True,
@@ -162,3 +164,4 @@ exit /b %errorlevel%
             'external_CI_instruments': {name: {'SHA256': value[0], 'path': str(instruments[name])}
                                         for name, value in instruments_frozen.items()},
             'physical_or_retail_or_clean_install_qualified': False}
+    return proof, profiles

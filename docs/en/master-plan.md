@@ -1446,6 +1446,11 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and extend interrupted-update recovery to
   the other hosts. Manual macOS repair above does not accept atomicity or
   an automatic updater.
+  C422 adds short-copy refusal, reapplication of the same archive and a
+  cached restart to the consumer tests. The prepared Mac retains the card
+  and cache. Linux TAR.GZ and Windows ZIP have portable controls. Native
+  runs and cross-revision migration on those targets await validation.
+  [C422](../evidence/native-installation-recovery.json).
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.

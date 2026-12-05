@@ -139,6 +139,24 @@ não demonstram save de progresso, campanha ou áudio/GPU físicos. O inventári
 imutável e o marcador persistente são conferidos ao final. O resultado real
 desse gate é registrado separadamente da geração básica do pacote.
 
+O teste de recuperação usa o mesmo archive de uma instalação já preparada.
+O executável recebe uma cópia curta e o verificador da extração íntegra
+confirma a recusa. A reaplicação no diretório pai repõe o pacote gerenciado.
+Antes e depois, a CLI verifica e abre o mesmo runner por oito quadros. O
+cartão montado, um marcador persistente e os cinco arquivos do cache AOT
+mantêm SHA-256 e mtime.
+
+Para reaplicar o mesmo pacote, encerre os processos do jogo, confira o
+archive pelo SHA-256 de distribuição e verifique uma extração separada.
+Use a pasta de instalação com o mesmo nome da raiz dentro do archive.
+Extraia sobre o diretório pai da instalação com `tar -xzf ARCHIVE -C PAI
+--no-same-owner` no Linux ou `python -m zipfile -e ARCHIVE PAI` no Windows.
+Confira a instalação com `package_framework.py --verify-installed` a partir
+da extração íntegra. A prova nativa do procedimento foi feita no Mac
+preparado. Os controles Linux TAR.GZ e Windows ZIP usam payloads de teste;
+a matriz nativa atualizada e a migração entre revisões seguem pendentes.
+[Recuperação no C422](evidence/native-installation-recovery.json).
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a
