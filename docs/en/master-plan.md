@@ -367,6 +367,16 @@ open while independent work may continue.
   other arms. Kratos's health reads 51 in the controls and 48 with attacks
   in both runtimes. The pulse edge and contact geometry retain their own checks.
   [C401](../evidence/gow1-hydra-ipu-bp-combat.json).
+  In C402, consecutive cuts find the first consumed Square edge at +17
+  in Reloaded and +16 in PCSX2. Advancing all twelve scripted events by
+  one frame matches the first reference edge in Reloaded. The second
+  enemy meter changes from 96 to 100 and all four final HUD values match
+  PCSX2. The memory watch records the original drop from 100 to 96 in
+  execution context `0x001d04e8`. In C403, the native observer preserves
+  the original replay results and records zero executions at the four contact
+  sites used by the historical route. The exact store instruction and
+  contact geometry retain their own checks.
+  [C402/C403](../evidence/gow1-hydra-pad-edge.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "id": "C402-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99, first Square edge and fixed-schedule Hydra combat in cold headless replays.",
+  "result": "Relative to each replay\u2019s anchor, GoW I consumes the selected input one labeled frame later in the native C401 replay. Advancing all 12 scripted presses by one frame matches the first observed edge and the final HUD in the PCSX2 reference.",
+  "first_edge": {
+    "native": {
+      "anchor": 8104,
+      "first_consumed_offset": 17,
+      "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+      "closed_process_groups": 3,
+      "cuts": [
+        {
+          "offset": 15,
+          "saved_frame": 8119,
+          "stop": [
+            8120,
+            39951359641,
+            "frame limit reached"
+          ],
+          "digital": 0,
+          "prior_digital": 0,
+          "selected_PAD": "ffff80808080000000000000000000000000"
+        },
+        {
+          "offset": 16,
+          "saved_frame": 8120,
+          "stop": [
+            8121,
+            39956279765,
+            "frame limit reached"
+          ],
+          "digital": 0,
+          "prior_digital": 0,
+          "selected_PAD": "ffff80808080000000000000000000000000"
+        },
+        {
+          "offset": 17,
+          "saved_frame": 8121,
+          "stop": [
+            8122,
+            39961199882,
+            "frame limit reached"
+          ],
+          "digital": 128,
+          "prior_digital": 0,
+          "selected_PAD": "ff7f8080808000000000000000ff00000000"
+        }
+      ]
+    },
+    "pcsx2": {
+      "anchor": 8108,
+      "first_consumed_offset": 16,
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "closed_process_groups": 2,
+      "cuts": [
+        {
+          "offset": 15,
+          "saved_frame": 8123,
+          "stop": [
+            8123,
+            39965810805,
+            "frame limit reached"
+          ],
+          "digital": 0,
+          "prior_digital": 0,
+          "selected_PAD": "ffff80808080000000000000000000000000"
+        },
+        {
+          "offset": 16,
+          "saved_frame": 8124,
+          "stop": [
+            8124,
+            39970730925,
+            "frame limit reached"
+          ],
+          "digital": 128,
+          "prior_digital": 0,
+          "selected_PAD": "ff7f8080808000000000000000ff00000000"
+        }
+      ]
+    }
+  },
+  "shift_test": {
+    "shift_per_press": -1,
+    "changed_press_count": 12,
+    "aligned_first_observed_offset": 16,
+    "matched_projection": {
+      "game": true,
+      "square_current": true,
+      "square_previous": true,
+      "packet_has_square": true,
+      "latest_matches": true,
+      "selected_packet": true
+    },
+    "unshifted_native_HUD": {
+      "HitCounter_Value": 0,
+      "EnemyMeter_Value2": 96,
+      "EnemyMeter_Value3": 100,
+      "HealthMeter_Value": 48
+    },
+    "aligned_native_HUD": {
+      "HitCounter_Value": 0,
+      "EnemyMeter_Value2": 100,
+      "EnemyMeter_Value3": 100,
+      "HealthMeter_Value": 48
+    },
+    "pcsx2_HUD": {
+      "HitCounter_Value": 0,
+      "EnemyMeter_Value2": 100,
+      "EnemyMeter_Value3": 100,
+      "HealthMeter_Value": 48
+    },
+    "unshifted_stop": [
+      8317,
+      40920623282,
+      "frame limit reached"
+    ],
+    "aligned_stop": [
+      8317,
+      40920623287,
+      "frame limit reached"
+    ],
+    "closed_process_groups": 3
+  },
+  "enemy_meter_watch": {
+    "address": "0x76d628",
+    "stock_parity": {
+      "stop": true,
+      "snapshot": true,
+      "card_sha256": true,
+      "audio": true,
+      "GS": true,
+      "vu_fallbacks": true,
+      "captures": true,
+      "guest": true
+    },
+    "writes": 867,
+    "changed_values": [
+      {
+        "old": 0,
+        "new": 100,
+        "guest_pc": "001D0490",
+        "guest_ra": "001D0490",
+        "width": "store"
+      },
+      {
+        "old": 100,
+        "new": 96,
+        "guest_pc": "001D04E8",
+        "guest_ra": "001D04E8",
+        "width": "store"
+      }
+    ]
+  },
+  "native_contact_observer": {
+    "scope": "The four historical contact sites had no hits in the cold C401 arm.",
+    "coverage": {
+      "001902c8": {
+        "total": 0,
+        "in_window": 0
+      },
+      "00190470": {
+        "total": 0,
+        "in_window": 0
+      },
+      "001905f8": {
+        "total": 0,
+        "in_window": 0
+      },
+      "00190770": {
+        "total": 0,
+        "in_window": 0
+      }
+    },
+    "enabled": true,
+    "stock_parity": {
+      "stop": true,
+      "snapshot": true,
+      "audio": true,
+      "card_sha256": true,
+      "vu_fallbacks": true,
+      "GS": true,
+      "guest": true
+    }
+  },
+  "independent_review": {
+    "record_evidence": "GO",
+    "checked": [
+      "Both first-edge replays, original PCSX2 input rows and consumed PAD values",
+      "The aligned schedule, final HUD and nominal enemy-meter writes",
+      "Native contact observer activation, coverage and final state parity",
+      "Archive integrity and process teardown"
+    ]
+  },
+  "ordinary_local_checks": {
+    "command": "scripts/check.sh",
+    "product_head": "0af027167efa62e7b1cea2903c8339709804d305",
+    "rust_tests": 67,
+    "python_tests": 130,
+    "test_command_exit": 0
+  },
+  "reproduction": [
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C402-hydra-pad-edge/edge.py",
+      "bytes": 7991,
+      "sha256": "5c251761f5718e8aba62e05103463db9bb298ac971e9951c524d056f6ed94028"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C402-hydra-pad-edge/align.py",
+      "bytes": 6855,
+      "sha256": "c84fd097ca1a0667dd58280123d1b826cf6f8ea3e2afbba78cb856793ebb958e"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C402-hydra-pad-edge/main-check.zip",
+      "bytes": 9959,
+      "sha256": "a277675faf238e6be99e29ef22652fc58223c8b5b0dabd81c10042ea30dffff1"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C402-hydra-pad-edge/native-edge.zip",
+      "bytes": 68149,
+      "sha256": "0076ab492b37521d5410e498f65f4f631c73eb36424794f5ff4027cfcbcd07ba"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/phase-native.zip",
+      "bytes": 72512,
+      "sha256": "930471a871923ff3d7ab384f2ab5d72b5c3fc25b2e430bb17d79679eedd0f5e4"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C402-hydra-pad-edge/pcsx2-edge.zip",
+      "bytes": 26156,
+      "sha256": "ebc11a95e66590f36d81dd92f2c7171567d2a80d90f75e488181e4c4bad273b1"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/phase-pcsx2.zip",
+      "bytes": 39340,
+      "sha256": "ffdf15a77e236f1fa1d1389ce240ae8268cdbcaab2fba8a4c908937954a35ea3"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C402-hydra-pad-edge/aligned.zip",
+      "bytes": 69608,
+      "sha256": "068477f94fba09c732f590330b7529aa4c7f2c64c507b9ad88a095e8a595c702"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C403-hydra-contact/contact.py",
+      "bytes": 13360,
+      "sha256": "070193ba0db3d809d0c7df6394f0da801131f8ce1d97492e1a37f58a9ac4c7aa"
+    },
+    {
+      "path": ".work/m5-hydra-phase/2026-12-04/C403-hydra-contact/native-contact.zip",
+      "bytes": 17781,
+      "sha256": "604222090b1ae2401c20c5aec8c0b6c1207fd669ab1a6f1f06d4fdb02f28ff0c"
+    }
+  ],
+  "limits": [
+    "The control changes the complete press schedule. The first consumed edge is measured in each runtime.",
+    "The watch reports the guest execution context that contains the write. The precise instruction requires separate verification.",
+    "The PCSX2 contact observer needs an independent activation marker before its empty trace can be interpreted.",
+    "The aligned result establishes the recorded HUD equality at its endpoint. The full machine state, later pulse edges, contact vectors, physical controller and campaign retain separate acceptance."
+  ]
+}

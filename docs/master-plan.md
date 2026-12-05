@@ -370,6 +370,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   braços. A saúde de Kratos tem 51 nos controles e 48 com ataques nos dois
   runtimes. A borda do pulso e a geometria de contato mantêm validação própria.
   [C401](evidence/gow1-hydra-ipu-bp-combat.json).
+  No C402, cortes consecutivos encontram a primeira borda consumida de
+  Quadrado em +17 no Reloaded e +16 no PCSX2. Adiantar os doze eventos em
+  um quadro reproduz a primeira borda da referência no Reloaded. A segunda
+  barra inimiga passa de 96 para 100 e o HUD final confere os quatro valores
+  medidos no PCSX2. A observação de memória registra a queda nominal de
+  100 para 96 no contexto `0x001d04e8`. No C403, a sonda nativa confirma
+  paridade com o replay nominal e registra zero passagens pelos quatro pontos
+  de contato da rota histórica. A instrução exata e a geometria mantêm
+  validação própria. [C402/C403](evidence/gow1-hydra-pad-edge.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
