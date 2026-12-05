@@ -44,11 +44,12 @@ Kratos entra na boca da Hydra no replay com movimento.
 
 No Reloaded, R2 aciona a cena do capitão. A confirmação da chave aparece
 na tela, e X e os saltos seguintes levam Kratos de volta ao convés. A
-entrada neutra deixa o aviso R2 ativo. O Reloaded também chega à
-plataforma da corda. O PCSX2 vence a Hydra com duas janelas de Círculo e
-reproduz a obtenção da chave e a volta ao convés com os comandos do
-Reloaded. O próximo save segue aberto.
-[Chave do capitão](evidence/gow1-hydra-captain-key.json) · [Vitória no PCSX2](evidence/gow1-hydra-reference-finish.json).
+entrada neutra deixa o aviso R2 ativo. O PCSX2 vence a Hydra com duas
+janelas de Círculo e reproduz a obtenção da chave e a volta ao convés
+com os comandos do Reloaded. A mesma sequência pelas caixas e pela rede
+leva ambos à plataforma da corda. A travessia e o próximo save seguem
+abertos.
+[Chave do capitão](evidence/gow1-hydra-captain-key.json) · [Vitória no PCSX2](evidence/gow1-hydra-reference-finish.json) · [Subida até a corda](evidence/gow1-hydra-rope-platform.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

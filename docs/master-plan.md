@@ -460,6 +460,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   obtém a chave e sai para o convés com os comandos já testados no
   Reloaded. O Reloaded sobe as caixas e a rede até a plataforma da corda.
   [C413](evidence/gow1-hydra-reference-finish.json).
+  No C414, os seis trechos da subida do Reloaded também levam o PCSX2 à
+  plataforma da corda em uma execução de 2.256 quadros. Com os mesmos
+  comandos relativos, dois ensaios de salto terminam no convés e nas
+  caixas, respectivamente, em ambos. O terceiro volta à ponta da
+  plataforma após um único salto. Essa sequência também termina na
+  plataforma quando executada inteira. Entre processo único e retomadas,
+  o Reloaded repete o snapshot, a parada e as cinco capturas comuns. Na
+  referência, o ciclo final coincide e os hashes do snapshot e das cinco
+  capturas diferem. A travessia e o próximo save seguem abertos.
+  [C414](evidence/gow1-hydra-rope-platform.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

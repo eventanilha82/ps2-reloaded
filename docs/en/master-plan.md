@@ -456,6 +456,15 @@ open while independent work may continue.
   exits to the deck using the inputs already tested in Reloaded.
   Reloaded climbs the crates and net to the rope platform.
   [C413](../evidence/gow1-hydra-reference-finish.json).
+  In C414, the six Reloaded climb segments take PCSX2 to the rope platform
+  in a single 2,256-frame run. With the same relative inputs, two jump
+  trials end on the deck and on the crates, respectively, in both runtimes.
+  The third returns to the tip after one jump. The full uninterrupted
+  sequence also ends at the platform. The Reloaded single and resumed
+  runs match the snapshot, stop and five shared captures. In the
+  reference, the final cycle matches and the snapshot and five capture
+  hashes differ. The crossing and the next save remain open.
+  [C414](../evidence/gow1-hydra-rope-platform.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

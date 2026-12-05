@@ -1,0 +1,501 @@
+{
+  "schema": 1,
+  "id": "C414-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99. Headless ARM64 Reloaded GS/Metal 2× and the installed PCSX2 2.8.2 reference with software rendering.",
+  "result": "Both runtimes reach the rope platform. The native six-part climb script also reaches the platform in one PCSX2 process. Identical scheduled jump inputs end at the same visible locations. The rope crossing remains open.",
+  "inputs": {
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "canonical_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "C413_archive_sha256": "546ac463e5b380095531576c7650113a36e4bf78f4f5fa48893dac2680ef0353",
+    "isolated_runs": {
+      "native": 31,
+      "pcsx2": 6
+    },
+    "source_disc_and_card_unchanged": true,
+    "process_groups_drained": true
+  },
+  "climb": {
+    "native_phases": [
+      "deck-low-right",
+      "crate-first-hop",
+      "crate-midair-cut",
+      "crate-nudge-right",
+      "crate-top-right",
+      "deck-net-up"
+    ],
+    "span": 2256,
+    "tape": {
+      "presses": [
+        "92:cross:13",
+        "112:cross:10",
+        "160:cross:12",
+        "177:cross:10",
+        "236:cross:11",
+        "254:cross:10",
+        "577:cross:14",
+        "596:cross:14",
+        "643:cross:14",
+        "662:cross:14",
+        "713:cross:14",
+        "731:cross:14",
+        "985:cross:13",
+        "1004:cross:12",
+        "1055:cross:13",
+        "1073:cross:12",
+        "1132:cross:13",
+        "1150:cross:2",
+        "1489:cross:12",
+        "1508:cross:13",
+        "1539:cross:9",
+        "1801:cross:13",
+        "1821:cross:12",
+        "1905:cross:10"
+      ],
+      "axes": [
+        "18:ly:255:91",
+        "75:lx:255:228",
+        "588:ly:0:41",
+        "655:ly:0:40",
+        "726:ly:0:39",
+        "994:lx:255:28",
+        "1062:ly:0:36",
+        "1140:ly:0:12",
+        "1153:lx:255:20",
+        "1167:ly:24:15",
+        "1498:lx:255:25",
+        "1508:ly:10:16",
+        "1810:ly:0:146"
+      ]
+    },
+    "pcsx2_receipt": {
+      "anchor": "pinned",
+      "start_frame": 48528,
+      "saved_frame": 50784,
+      "seed_sha256": "c4dd48b731b2de50d7a9da2a73b57ff0c348418ac61eb3c2e39b34b88fb5784e",
+      "state_sha256": "116d953e7a86bbb1663d938534d624f57fa9b8a43a127544dbca8a6edcfba8c7",
+      "stop": [
+        50784,
+        249863051433,
+        "frame limit reached"
+      ],
+      "captures": 31,
+      "player_health": 55
+    }
+  },
+  "paired_trials": [
+    {
+      "native": "rope-x-vertical",
+      "pcsx2": "ref-rope-x-vertical",
+      "relative_frames": 384,
+      "presses": [
+        "24:cross:13"
+      ],
+      "axes": [
+        "1:lx:255:23"
+      ],
+      "native_stop": [
+        50545,
+        248687450646,
+        "frame limit reached"
+      ],
+      "reference_stop": [
+        51168,
+        251752377513,
+        "frame limit reached"
+      ],
+      "observed_final_location": "Lower deck beside the defeated Hydra.",
+      "native_receipt": {
+        "anchor": "platform",
+        "start_frame": 50160,
+        "saved_frame": 50544,
+        "seed_sha256": "0f6a429ef35951156d1bd7003f13e21ee657e3e0e6ce477d0c5a27c344630d16",
+        "state_sha256": "7bbf237213bc01983ba4507b5157caec27d7043a299a97cde8e488c59484bdfd",
+        "stop": [
+          50545,
+          248687450646,
+          "frame limit reached"
+        ],
+        "captures": 16,
+        "player_health": 42,
+        "interpreted_vu1_calls": 0
+      },
+      "pcsx2_receipt": {
+        "anchor": "ref-platform-whole",
+        "start_frame": 50784,
+        "saved_frame": 51168,
+        "seed_sha256": "116d953e7a86bbb1663d938534d624f57fa9b8a43a127544dbca8a6edcfba8c7",
+        "state_sha256": "10d453521c9a985d7880e412aa6484428d2a68c3c29e25c4a8056091c049ba0c",
+        "stop": [
+          51168,
+          251752377513,
+          "frame limit reached"
+        ],
+        "captures": 15,
+        "player_health": 55
+      }
+    },
+    {
+      "native": "rope-x-up-short",
+      "pcsx2": "ref-rope-x-up",
+      "relative_frames": 408,
+      "presses": [
+        "25:cross:13",
+        "49:cross:11"
+      ],
+      "axes": [
+        "1:lx:255:32",
+        "1:ly:0:10"
+      ],
+      "native_stop": [
+        50569,
+        248805533524,
+        "frame limit reached"
+      ],
+      "reference_stop": [
+        51192,
+        251870460393,
+        "frame limit reached"
+      ],
+      "observed_final_location": "Upper crate beneath the climbing net.",
+      "native_receipt": {
+        "anchor": "platform",
+        "start_frame": 50160,
+        "saved_frame": 50568,
+        "seed_sha256": "0f6a429ef35951156d1bd7003f13e21ee657e3e0e6ce477d0c5a27c344630d16",
+        "state_sha256": "8e6207bfb2c10aad075ad5e1bb04106b63933aa5260c73b63875b323a234441d",
+        "stop": [
+          50569,
+          248805533524,
+          "frame limit reached"
+        ],
+        "captures": 17,
+        "player_health": 42,
+        "interpreted_vu1_calls": 0
+      },
+      "pcsx2_receipt": {
+        "anchor": "ref-platform-whole",
+        "start_frame": 50784,
+        "saved_frame": 51192,
+        "seed_sha256": "116d953e7a86bbb1663d938534d624f57fa9b8a43a127544dbca8a6edcfba8c7",
+        "state_sha256": "16e1304c97b41431aa8fce834735a9568c7016fa0f1ff8bc58ea006b7bf7f78e",
+        "stop": [
+          51192,
+          251870460393,
+          "frame limit reached"
+        ],
+        "captures": 16,
+        "player_health": 55
+      }
+    },
+    {
+      "native": "rope-tip-one",
+      "pcsx2": "ref-rope-tip-one",
+      "relative_frames": 624,
+      "presses": [
+        "5:cross:9"
+      ],
+      "axes": [],
+      "native_stop": [
+        51193,
+        251875688407,
+        "frame limit reached"
+      ],
+      "reference_stop": [
+        51816,
+        254940615273,
+        "frame limit reached"
+      ],
+      "observed_final_location": "Tip of the rope platform.",
+      "native_receipt": {
+        "anchor": "rope-air-short",
+        "start_frame": 50568,
+        "saved_frame": 51192,
+        "seed_sha256": "754a7fc461b6c9f795fd9e7911017fa87e88a535333c647f8632a4022634e15d",
+        "state_sha256": "d5a105a83fff54d18e4d3650082660338172210450c8ca588e7833fcce408c5b",
+        "stop": [
+          51193,
+          251875688407,
+          "frame limit reached"
+        ],
+        "captures": 26,
+        "player_health": 42,
+        "interpreted_vu1_calls": 0
+      },
+      "pcsx2_receipt": {
+        "anchor": "ref-rope-tip-ready",
+        "start_frame": 51192,
+        "saved_frame": 51816,
+        "seed_sha256": "a87f872a61502c68290d7ce9d84ef13f593f682cddf093c9bc6443b89831eb95",
+        "state_sha256": "b20874acc5ecc55d82bf249d7b4b899db033fa2ca512ebdc13774bc5b0c19703",
+        "stop": [
+          51816,
+          254940615273,
+          "frame limit reached"
+        ],
+        "captures": 25,
+        "player_health": 55
+      }
+    },
+    {
+      "native": "rope-whole-run",
+      "pcsx2": "ref-rope-whole-run",
+      "relative_frames": 3288,
+      "presses": [
+        "92:cross:13",
+        "112:cross:10",
+        "160:cross:12",
+        "177:cross:10",
+        "236:cross:11",
+        "254:cross:10",
+        "577:cross:14",
+        "596:cross:14",
+        "643:cross:14",
+        "662:cross:14",
+        "713:cross:14",
+        "731:cross:14",
+        "985:cross:13",
+        "1004:cross:12",
+        "1055:cross:13",
+        "1073:cross:12",
+        "1132:cross:13",
+        "1150:cross:2",
+        "1489:cross:12",
+        "1508:cross:13",
+        "1539:cross:9",
+        "1801:cross:13",
+        "1821:cross:12",
+        "1905:cross:10",
+        "2259:cross:13",
+        "2669:cross:9"
+      ],
+      "axes": [
+        "18:ly:255:91",
+        "75:lx:255:228",
+        "588:ly:0:41",
+        "655:ly:0:40",
+        "726:ly:0:39",
+        "994:lx:255:28",
+        "1062:ly:0:36",
+        "1140:ly:0:12",
+        "1153:lx:255:20",
+        "1167:ly:24:15",
+        "1498:lx:255:25",
+        "1508:ly:10:16",
+        "1810:ly:0:146",
+        "2257:lx:255:58",
+        "2260:ly:180:25"
+      ],
+      "native_stop": [
+        51193,
+        251875688407,
+        "frame limit reached"
+      ],
+      "reference_stop": [
+        51816,
+        254940615273,
+        "frame limit reached"
+      ],
+      "observed_final_location": "Tip of the rope platform after the entire climb and jump in a single process.",
+      "native_receipt": {
+        "anchor": "deck",
+        "start_frame": 47904,
+        "saved_frame": 51192,
+        "seed_sha256": "dc7e235733c947810d65e8c11c7bbed84ca7fd7359f378df6a36eed60389a585",
+        "state_sha256": "d5a105a83fff54d18e4d3650082660338172210450c8ca588e7833fcce408c5b",
+        "stop": [
+          51193,
+          251875688407,
+          "frame limit reached"
+        ],
+        "captures": 27,
+        "player_health": 42,
+        "interpreted_vu1_calls": 0
+      },
+      "pcsx2_receipt": {
+        "anchor": "pinned",
+        "start_frame": 48528,
+        "saved_frame": 51816,
+        "seed_sha256": "c4dd48b731b2de50d7a9da2a73b57ff0c348418ac61eb3c2e39b34b88fb5784e",
+        "state_sha256": "30434d40903006929f7af2476806bd6317a6ec493969c71415d648fc548d45ec",
+        "stop": [
+          51816,
+          254940615273,
+          "frame limit reached"
+        ],
+        "captures": 27,
+        "player_health": 55
+      }
+    }
+  ],
+  "whole_vs_resumed": {
+    "native": {
+      "whole": "rope-whole-run",
+      "resumed": "rope-tip-one",
+      "same_captures": [
+        "frame_50640.ppm",
+        "frame_50760.ppm",
+        "frame_50880.ppm",
+        "frame_51000.ppm",
+        "frame_51120.ppm"
+      ],
+      "different_captures": [],
+      "same_state": true,
+      "single_stop": [
+        51193,
+        251875688407,
+        "frame limit reached"
+      ],
+      "resumed_stop": [
+        51193,
+        251875688407,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "whole": "ref-rope-whole-run",
+      "resumed": "ref-rope-tip-one",
+      "same_captures": [],
+      "different_captures": [
+        "God of War_frame51240.png",
+        "God of War_frame51360.png",
+        "God of War_frame51480.png",
+        "God of War_frame51600.png",
+        "God of War_frame51720.png"
+      ],
+      "same_state": false,
+      "single_stop": [
+        51816,
+        254940615273,
+        "frame limit reached"
+      ],
+      "resumed_stop": [
+        51816,
+        254940615273,
+        "frame limit reached"
+      ]
+    }
+  },
+  "witnesses": [
+    {
+      "runtime": "pcsx2",
+      "run": "ref-platform-whole",
+      "frame": 50784,
+      "member": "witnesses/pcsx2/ref-platform-whole/Screenshot.png",
+      "sha256": "368ca67caaebb1131c0a88d86a4cd980ba0367b8ff13907a4443b49b1b0b142c"
+    },
+    {
+      "runtime": "native",
+      "run": "rope-x-vertical",
+      "frame": 50544,
+      "member": "witnesses/native/rope-x-vertical/frame_50544.png",
+      "sha256": "10375d53db85307e1f2a59a54fae00332ceea7d0b683ed55f47717672be98004",
+      "ppm_header": "P6\n1024 896\n255\n",
+      "source_capture_sha256": "8f13639e9e9b57cb72e0a2704b1fcef6b108cce8ee00b4dca3428b2f0b0fa29e"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-rope-x-vertical",
+      "frame": 51168,
+      "member": "witnesses/pcsx2/ref-rope-x-vertical/Screenshot.png",
+      "sha256": "0e865b668ed28ca80b739235ca7d56984d67ea7ee5783fb567fa91b4176a0777"
+    },
+    {
+      "runtime": "native",
+      "run": "rope-x-up-short",
+      "frame": 50568,
+      "member": "witnesses/native/rope-x-up-short/frame_50568.png",
+      "sha256": "cb469479011914684bc721d7eb5b8b504689c6b548a4d3f13fd9c993dd9a022f",
+      "ppm_header": "P6\n1024 896\n255\n",
+      "source_capture_sha256": "31bb2319bf6ce9dd687af14f320afd5e0c39a1f24e722044920413729b1d91fd"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-rope-x-up",
+      "frame": 51192,
+      "member": "witnesses/pcsx2/ref-rope-x-up/Screenshot.png",
+      "sha256": "f9e848c45ae6496a4f386306cc1266710fd16703e8a6253920041819b4a43384"
+    },
+    {
+      "runtime": "native",
+      "run": "rope-tip-one",
+      "frame": 51192,
+      "member": "witnesses/native/rope-tip-one/frame_51192.png",
+      "sha256": "0542d6cba5e409e5a415edff31803f79f13355ca709acab2e9f958019d6e10cd",
+      "ppm_header": "P6\n1024 896\n255\n",
+      "source_capture_sha256": "da555c92d25ef898864e682e4f7176392e96f27b0169e31a255a73530e9fb958"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-rope-tip-one",
+      "frame": 51816,
+      "member": "witnesses/pcsx2/ref-rope-tip-one/Screenshot.png",
+      "sha256": "8e3a1ca9d4e0a4cdd6250b387a9d77c55df5fbe8e60253547a79614c73181e2a"
+    },
+    {
+      "runtime": "native",
+      "run": "rope-whole-run",
+      "frame": 51120,
+      "member": "witnesses/native/rope-whole-run/frame_51120.png",
+      "sha256": "40eae7e69d5ac8ffd67b00ff39a9c281dfe2929d42981915ab1271a3d9638750",
+      "ppm_header": "P6\n1024 896\n255\n",
+      "source_capture_sha256": "297ac61d48d65e70f2160b21d8c2b1253f51bd5ca7663f5373d3ade581756008"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-rope-whole-run",
+      "frame": 51720,
+      "member": "witnesses/pcsx2/ref-rope-whole-run/God of War_frame51720.png",
+      "sha256": "b32a320d993ab11f382942c7574d168173723d51040beb1def8df42a5e231609"
+    },
+    {
+      "runtime": "pcsx2",
+      "run": "ref-rope-tip-one",
+      "frame": 51720,
+      "member": "witnesses/pcsx2/ref-rope-tip-one/God of War_frame51720.png",
+      "sha256": "b11542464fa45974c3b72d79a13c7c94a252d1504bde173fbd5e3ee491044ae6"
+    }
+  ],
+  "local_archive": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C414-hydra-rope/C414-hydra-rope.zip",
+    "bytes": 14949331,
+    "sha256": "15beaf3ec2c25f38c3e75e7e3538b3171e5350d250f9f2b87ec051eb73f1cbcb",
+    "initializer": ".work/m5-hydra-phase/2026-12-04/C414-hydra-rope/route.py",
+    "catalog_member": "catalog.json",
+    "replay_batch_member": "inputs/batches.json",
+    "resume": {
+      "native": {
+        "run": "rope-whole-run",
+        "frame": 51192,
+        "delta_member": "resume/native/rope-whole-run.state.zst",
+        "delta_sha256": "050750222583a9857746c1e76988008287aa0fb6223244680883469c4e80e97c",
+        "delta_bytes": 3299192,
+        "state_sha256": "d5a105a83fff54d18e4d3650082660338172210450c8ca588e7833fcce408c5b",
+        "state_bytes": 44312439,
+        "base_archive_sha256": "546ac463e5b380095531576c7650113a36e4bf78f4f5fa48893dac2680ef0353",
+        "base_checkpoint_run": "deck-net-up",
+        "base_state_sha256": "0f6a429ef35951156d1bd7003f13e21ee657e3e0e6ce477d0c5a27c344630d16"
+      },
+      "pcsx2": {
+        "run": "ref-rope-whole-run",
+        "frame": 51816,
+        "delta_member": "resume/pcsx2/ref-rope-whole-run.p2s.zst",
+        "delta_sha256": "42d7df7e0eb484153432c996116710c045d541af06a2c2712657cffd002452e5",
+        "delta_bytes": 6604934,
+        "state_sha256": "30434d40903006929f7af2476806bd6317a6ec493969c71415d648fc548d45ec",
+        "state_bytes": 16066656,
+        "base_archive_sha256": "546ac463e5b380095531576c7650113a36e4bf78f4f5fa48893dac2680ef0353",
+        "base_checkpoint_run": "ref-captain-exit",
+        "base_state_sha256": "c4dd48b731b2de50d7a9da2a73b57ff0c348418ac61eb3c2e39b34b88fb5784e"
+      }
+    }
+  },
+  "open": [
+    "Grab the rope to return to the previous ship, then write and reload the next in-game save.",
+    "Captain’s Cabin and the remaining campaign in both runtimes.",
+    "Overall state and timing acceptance, physical input, real audio, performance and platform distribution."
+  ]
+}
