@@ -3,11 +3,10 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import sys
 import tomllib
 
-from package_common import digest
+from package_common import digest, package_member
 
 
 def diagnostics(project, study):
@@ -30,7 +29,7 @@ def diagnostics(project, study):
                 print(source.read().decode('utf-8', errors='replace'), file=sys.stderr)
 
 
-def check(project, executable, args, env, run):
+def check(project, executable, native_gs, args, env, run):
     if os.name != 'nt':
         raise ValueError('The Windows consumer proof requires its native host')
     project, executable = project.resolve(), executable.resolve()
@@ -69,25 +68,14 @@ def check(project, executable, args, env, run):
                CARGO_HOME=str(consumer / 'unused-cargo'), CARGO_TARGET_DIR=str(consumer / 'unused-target'),
                CARGO_NET_OFFLINE='true', RUSTUP_AUTO_INSTALL='0', REA_NO_FETCH='1',
                PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1', PS2_GS_ADAPTER='warp')
-    pins = tomllib.loads((project / 'third_party/pins.toml').read_text(encoding='utf-8'))
-    gs_pin = next(pin for pin in pins['reference'] if pin['name'] == 'pcsx2-gs-metal-proof')
-    destination = project / '.cache/package-inputs'
-    destination.mkdir(parents=True)
-    originals = [('pcsx2-source.tar.gz', args.source_archive.resolve(), gs_pin['source_sha256'], None)]
-    for pin in [*pins['gs_windows']['dependency'], *pins['sdl_windows']['dependency']]:
-        originals.append((pin['archive'], args.dependency_archives.resolve() / pin['archive'],
-                          pin['archive_sha256'], pin['archive_bytes']))
+    source_archive = package_member(project, native_gs['source_archive'])
+    dependency_archives = package_member(project, native_gs['dependency_archives'], directory=True)
     frozen = {}
-    for name, source, expected, size in originals:
-        if (not source.is_file() or digest(source) != expected or
-                (size is not None and source.stat().st_size != size)):
-            raise RuntimeError('Original Windows source archive differs from packaged pin: ' + name)
-        target = destination / name
-        shutil.copyfile(source, target)
-        target.chmod(0o444)
-        if digest(target) != expected:
-            raise RuntimeError('Windows source archive copy changed bytes: ' + name)
-        frozen[name] = {'SHA256': expected, 'bytes': target.stat().st_size, 'mtime_ns': target.stat().st_mtime_ns}
+    for name, checksum in native_gs['files'].items():
+        archive = package_member(project, name)
+        if digest(archive) != checksum:
+            raise RuntimeError('Extracted Windows source archive differs from its pin: ' + name)
+        frozen[name] = {'SHA256': checksum, 'bytes': archive.stat().st_size, 'mtime_ns': archive.stat().st_mtime_ns}
     manifests = {path: (digest(path), path.stat().st_mtime_ns) for path in (project / 'games').glob('*.toml')}
     for path in manifests:
         profile = tomllib.loads(path.read_text(encoding='utf-8'))
@@ -118,8 +106,8 @@ exit /b %errorlevel%
         phase_env = {'PS2_RELOADED_PROOF_VCVARS': str(instruments['vcvars']),
                      'PS2_RELOADED_PROOF_EXE': str(instruments['driver']),
                      'PS2_RELOADED_PROOF_PROJECT': str(project),
-                     'PS2_RELOADED_PROOF_GS': str(destination / 'pcsx2-source.tar.gz'),
-                     'PS2_RELOADED_PROOF_DEPS': str(destination),
+                     'PS2_RELOADED_PROOF_GS': str(source_archive),
+                     'PS2_RELOADED_PROOF_DEPS': str(dependency_archives),
                      'PS2_RELOADED_PROOF_ISO': inputs['ISO'], 'PS2_RELOADED_PROOF_CONTROL': inputs['control_ISO'],
                      'PS2_RELOADED_PROOF_STATE': str(state), 'PS2_RELOADED_PROOF_CLI': str(executable),
                      'PS2_RELOADED_PROOF_MODE': mode, 'PS2_RELOADED_NATIVE_TRACE': '1'}
@@ -158,7 +146,7 @@ exit /b %errorlevel%
     if (consumer / 'unused-cargo').exists() or (consumer / 'unused-target').exists():
         raise RuntimeError('Windows consumer invoked a Rust build')
     for name, before in frozen.items():
-        target = destination / name
+        target = package_member(project, name)
         if before != {'SHA256': digest(target), 'bytes': target.stat().st_size, 'mtime_ns': target.stat().st_mtime_ns}:
             raise RuntimeError('Original Windows source archive changed: ' + name)
     if manifests != {path: (digest(path), path.stat().st_mtime_ns) for path in manifests}:
@@ -168,6 +156,7 @@ exit /b %errorlevel%
     return {'platform': 'windows-x86_64', 'reports': reports, 'report_identity': native_reports,
             'extracted_CLI_SHA256': digest(executable), 'native_compiler_cache_initially_absent': True,
             'fresh_package_owned_dependencies_and_AOT': True, 'consumer_Rust_build_required': False,
+            'native_GS_sources_from_package': True,
             'pinned_original_source_archives_preserved': frozen,
             'packaged_title_profiles_SHA256_mtime_preserved': True,
             'external_CI_instruments': {name: {'SHA256': value[0], 'path': str(instruments[name])}

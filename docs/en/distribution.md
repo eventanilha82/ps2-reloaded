@@ -64,8 +64,30 @@ python3 scripts/package_framework.py --verify-installed .
 On Windows use the installed Python. `--sources-only` fetches the three pinned
 open-source checkouts; it does not prepare compilers, SDL or GS dependencies.
 The initial build still needs the documented native tools and dependencies.
-The base candidate contains no GS/SDL archives, libraries or game AOT.
-The optional Metal package retains its [separate flow](#packaged-gsmetal-inputs).
+The base candidate remains available. On Linux and Windows, producers can
+build a native GS package with `package_framework.py --gs-source-archive
+PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The inventory binds the
+shipped archives to the pins and shader revision. Installed verification
+rejects leftover archives in the GS source directory after package or inventory
+changes. Use the SHA-256 obtained from the distribution channel to confirm
+package authenticity. The Metal package retains
+its [separate flow](#packaged-gsmetal-inputs).
+
+On Linux, run these commands from the extraction with native tools installed.
+
+```sh
+python3 scripts/package_framework.py --verify .
+./scripts/bootstrap.sh --dependencies-only
+./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso /path/to/game.iso
+```
+
+On Windows, use an x64 MSVC environment and the installed Python.
+
+```powershell
+python scripts/package_framework.py --verify .
+.\bin\ps2-reloaded.exe --project . prepare-runtime-sources
+.\bin\ps2-reloaded.exe --project . build-gs auto share/gs-source/pcsx2-source.tar.gz --iso C:\Games\game.iso --dependency-archives share/gs-source/dependencies
+```
 
 CI generates and extracts the candidate outside the checkout under a path
 with spaces and Unicode, verifies the inventory and executes the extracted
@@ -88,12 +110,11 @@ Native Windows consumption, other games, clean installation and update
 recovery retain their own criteria.
 [Artifacts, revisions and limits](../evidence/framework-packages.json).
 
-The Windows gate uses `--source-archive`, `--dependency-archives`,
-`--windows-proof-driver` and `--vcvars`, in addition to the test's Job
-supervisor. It reuses the existing owned-ISO driver as a CI instrument; CLI,
-helpers, sources, builds and state belong to the extracted package. The
-public build prepares GS/SDL/recompilers with installed x64 MSVC and pinned
-original archives; no compiled checkout prefix is provided. Both mixers
+The Windows gate takes `--source-archive` and `--dependency-archives` to
+produce the ZIP. The extraction provides the GS, pinned GS/SDL archives,
+CLI and scripts to the consumer. `--windows-proof-driver`, `--vcvars` and
+the Job supervisor remain CI instruments. The public build prepares
+GS/SDL/recompilers with installed x64 MSVC. Both mixers
 follow the same flow, with Win32/dummy audio and WARP. New dependency
 checkouts retain LF bytes through command-local Git options; global
 configuration and existing checkouts remain intact. For Windows tools,
@@ -105,12 +126,11 @@ long-path support: without aliases, a shorter installation path may be
 needed. The CI profile uses a local disk; UNC paths and clean installation
 retain separate acceptance.
 
-The Linux native-consumer gate is enabled with
-`scripts/package_smoke.py --work NEW_DIRECTORY --source-archive PCSX2_ARCHIVE`.
-The archive is an external open-source input checked against the package pin;
-it is absent from the base candidate. The test calls
-`bootstrap.sh --dependencies-only` inside the extraction and uses only its
-CLI, sources and freshly prepared native tools. An owned ISO without a title
+The Linux native-consumer gate uses `scripts/package_smoke.py --work NEW_DIRECTORY
+--source-archive PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The producer
+reads `shaderc-source.tar.gz` from that directory. The extraction provides both
+pinned archives. `bootstrap.sh --dependencies-only` verifies and prepares the
+packaged Shaderc and prepares the other pinned open dependencies. An owned ISO without a title
 profile goes through EE/VU discovery, AOT, registration, execution at 1×/2×
 and virtual X11. Runner, ELF, origin, receipt and AOT archive must retain
 SHA/mtime across cached openings. Snapshots use the registered runner and its

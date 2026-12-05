@@ -15,6 +15,10 @@ if [ "$BUILD_CLI" = 0 ] && [ ! -x "$ROOT/bin/ps2-reloaded" ]; then
   exit 1
 fi
 if [ "$(uname -s)" = Linux ]; then
+  GS_INPUTS="$ROOT/share/gs-source"
+  if [ -e "$ROOT/package.json" ] || [ -e "$GS_INPUTS" ] || [ -L "$GS_INPUTS" ]; then
+    python3 scripts/package_framework.py --verify-installed "$ROOT"
+  fi
   # Use the installed Debian development profile; never install system tools.
   # Only the translator executables use clang19/libc++. GS/runtime use the
   # existing clang/libstdc++ profile; do not export a different CXXFLAGS.
@@ -47,7 +51,12 @@ PYSDL
     CLI="$ROOT/bin/ps2-reloaded"
   fi
   "$CLI" --project "$ROOT" prepare-runtime-sources
-  python3 scripts/prepare_gs_vulkan.py --download
+  SHADERC_ARCHIVE="$GS_INPUTS/dependencies/shaderc-source.tar.gz"
+  if [ -f "$SHADERC_ARCHIVE" ]; then
+    python3 scripts/prepare_gs_vulkan.py --archive "$SHADERC_ARCHIVE"
+  else
+    python3 scripts/prepare_gs_vulkan.py --download
+  fi
   echo 'Linux native-GS dependencies ready; build-gs --iso performs the EE/VU build.'
   exit 0
 fi

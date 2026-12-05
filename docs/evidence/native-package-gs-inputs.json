@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "C421-M7",
+  "date": "2026-12-05",
+  "base_commit": "c37ff0241d4fd9232b9205f06481c9c0fb9e016d",
+  "scope": "Package producer, extracted inventory and CI wiring for native GS inputs. The archive staging and verifier were exercised on macOS ARM64 with the actual pinned source archives and owned launcher headers.",
+  "original_gs": {
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "packaged_path": "share/gs-source/pcsx2-source.tar.gz"
+  },
+  "archive_staging": {
+    "linux-x86_64": {
+      "backend": "vulkan",
+      "archives": 2,
+      "bytes": 23494985,
+      "shaderc_extraction_tree_sha256": "b0b7e27e9cea54d5433f34130d0ec40a8b5460e388ac1c8ce872bf1162b38faa"
+    },
+    "windows-x86_64": {
+      "backend": "direct3d12",
+      "archives": 9,
+      "bytes": 48913306
+    }
+  },
+  "tests": {
+    "command": "python3 -B -m unittest discover -s tests -p test_native_package.py -v",
+    "tests_passed": 7,
+    "controls": [
+      "The payload contains only the pin entries for its declared target.",
+      "Removing the native GS declaration is refused when archives remain in the inventory.",
+      "Installed verification rejects a base inventory over a native layout and rejects undeclared files in the GS source directory.",
+      "An archive altered at the same length is refused even when the inventory hash is updated.",
+      "The producer rejects an input with bytes that differ from the pin."
+    ],
+    "windows_test_driver": "Require a nonempty passing package inventory suite instead of a fixed test count. The existing suite already had six tests, while the driver expected four."
+  },
+  "limits": [
+    "Archive integrity is checked against the package's pins. Authenticity requires a trusted external distribution digest.",
+    "The portable staging proof does not execute native Linux or Windows binaries.",
+    "The updated CI jobs, clean-machine installation, upgrade recovery, commercial game runs and physical devices retain their own acceptance."
+  ]
+}

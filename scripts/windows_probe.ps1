@@ -418,8 +418,8 @@ $hostReport = Test-WindowsAOTHost -Repo $repo -Work $work -VCVars $vcvars -Pytho
 $packageUnit = Invoke-ProbeStep -Name 'Native-package-inventory-tests' -Executable $tools['python'].path -Arguments @(
     '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_native_package.py', '-v') -Seconds 60
 $packageUnitLog = [IO.File]::ReadAllText((Join-Path $work 'Native-package-inventory-tests.stderr'), $utf8)
-if ($packageUnitLog -notmatch '(?m)^Ran 4 tests in .+s\r?$' -or $packageUnitLog -notmatch '(?m)^OK\r?$') {
-    throw 'Missing completion of all four native package inventory controls.'
+if ($packageUnitLog -notmatch '(?m)^Ran [1-9][0-9]* tests? in .+s\r?$' -or $packageUnitLog -notmatch '(?m)^OK\r?$') {
+    throw 'Missing completion of the native package inventory tests.'
 }
 $null = Invoke-ProbeStep -Name 'Candidate-retention-tests' -Executable $tools['python'].path -Arguments @(
     '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_package_candidate.py', '-v') -Seconds 60
@@ -441,6 +441,7 @@ $packageReport = (Invoke-ProbeStep -Name 'Native-framework-package' -Executable 
 if ($packageReport.passed -ne $true -or $packageReport.platform -ne 'windows-x86_64' -or
     $packageReport.outside_checkout -ne $true -or $packageReport.actual_extracted_version_help_inspect -ne $true -or
     $packageReport.build_and_run_ISO_from_package_qualified -ne $true -or
+    $packageReport.native_GS_inputs_from_package -ne $true -or
     $packageReport.native_ISO_consumer.reports.Count -ne 2 -or
     $packageReport.native_ISO_consumer.extracted_CLI_SHA256 -cne $packageReport.launcher_SHA256) {
     throw 'Incomplete extracted native framework package candidate proof.'

@@ -109,26 +109,32 @@ jobs:
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable action revision
         with:
           toolchain: 1.100.0
-      - name: Verify original shader compiler source
-        run: python3 scripts/prepare_gs_vulkan.py --download
-      - name: Obtain pinned original GS source
+      - name: Obtain pinned original GS and Shaderc archives
         run: |
           python3 - <<'PYGS'
           from pathlib import Path
           import hashlib, tomllib, urllib.request
-          pin = tomllib.loads(Path('third_party/pins.toml').read_text())['reference']
-          pin = next(value for value in pin if value['name'] == 'pcsx2-gs-metal-proof')
-          request = urllib.request.Request(pin['source_url'], headers={'User-Agent': 'ps2-reloaded-native-ci'})
-          with urllib.request.urlopen(request, timeout=30) as response:
-              data = response.read(32 * 1024 * 1024 + 1)
-          if len(data) > 32 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != pin['source_sha256']:
-              raise SystemExit('Pinned GS archive mismatch')
-          output = Path('.work/ci-vulkan/pcsx2-source.tar.gz')
-          output.parent.mkdir(parents=True, exist_ok=True)
-          output.write_bytes(data)
+          pins = tomllib.loads(Path('third_party/pins.toml').read_text())
+          gs = next(value for value in pins['reference'] if value['name'] == 'pcsx2-gs-metal-proof')
+          shaderc = pins['gs_vulkan']['shaderc']
+          sources = (
+              ('pcsx2-source.tar.gz', gs['source_url'], gs['source_sha256'], 32 * 1024 * 1024),
+              ('shaderc-source.tar.gz', shaderc['source_url'], shaderc['archive_sha256'], shaderc['archive_bytes']),
+          )
+          directory = Path('.work/ci-vulkan')
+          directory.mkdir(parents=True, exist_ok=True)
+          for name, url, expected, limit in sources:
+              request = urllib.request.Request(url, headers={'User-Agent': 'ps2-reloaded-native-ci'})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  data = response.read(limit + 1)
+              if not 0 < len(data) <= limit or hashlib.sha256(data).hexdigest() != expected:
+                  raise SystemExit('Pinned archive mismatch: ' + name)
+              (directory / name).write_bytes(data)
           PYGS
       - name: Prepare pinned native host using installed development tools
-        run: ./scripts/bootstrap.sh
+        run: |
+          python3 scripts/prepare_gs_vulkan.py --archive .work/ci-vulkan/shaderc-source.tar.gz
+          ./scripts/bootstrap.sh
       - name: Rust ISO discovery, AOT, native Vulkan and virtual SDL window on own fixtures
         run: python3 scripts/gs_iso_smoke.py --source-archive .work/ci-vulkan/pcsx2-source.tar.gz --cli target/release/ps2-reloaded --component-checks --virtual-window
       - name: Extracted native framework candidate
@@ -156,7 +162,8 @@ jobs:
               raise RuntimeError('Source checkout inspection failed: ' + probe.stderr)
           subprocess.run([sys.executable, 'scripts/package_smoke.py', '--retain', '--work',
                           '.work/ci-framework-package', '--source-archive',
-                          '.work/ci-vulkan/pcsx2-source.tar.gz'], cwd=root, env=env, check=True)
+                          '.work/ci-vulkan/pcsx2-source.tar.gz', '--dependency-archives',
+                          '.work/ci-vulkan'], cwd=root, env=env, check=True)
           PYPACKBUILD
       - name: Retain verified Linux candidate
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2; MIT, reviewed source

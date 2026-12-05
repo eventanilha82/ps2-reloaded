@@ -64,8 +64,31 @@ python3 scripts/package_framework.py --verify-installed .
 No Windows, use o Python instalado. `--sources-only` obtém os três checkouts
 abertos fixados; não prepara compiladores, SDL ou dependências GS. O primeiro
 build continua exigindo as ferramentas e dependências nativas documentadas.
-O candidato básico não inclui archives GS/SDL, bibliotecas ou AOT dos jogos.
-O pacote Metal opcional mantém seu [fluxo próprio](#entradas-gsmetal-no-pacote).
+O candidato básico continua disponível. Em Linux e Windows, o produtor pode
+gerar o pacote GS nativo com `package_framework.py --gs-source-archive PCSX2_ARCHIVE
+--dependency-archives DIRETORIO`. O inventário vincula os arquivos entregues
+aos pins e à revisão dos shaders. A verificação instalada recusa sobras na
+pasta de fontes GS quando o pacote ou seu inventário muda. Para confirmar a
+autenticidade do pacote, use o SHA-256 obtido do canal de distribuição.
+O pacote Metal mantém seu
+[fluxo próprio](#entradas-gsmetal-no-pacote).
+
+Para consumir o pacote GS no Linux, execute na pasta extraída, com as
+ferramentas nativas instaladas.
+
+```sh
+python3 scripts/package_framework.py --verify .
+./scripts/bootstrap.sh --dependencies-only
+./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso /caminho/jogo.iso
+```
+
+No Windows, use o ambiente MSVC x64 e o Python instalado.
+
+```powershell
+python scripts/package_framework.py --verify .
+.\bin\ps2-reloaded.exe --project . prepare-runtime-sources
+.\bin\ps2-reloaded.exe --project . build-gs auto share/gs-source/pcsx2-source.tar.gz --iso C:\Jogos\jogo.iso --dependency-archives share/gs-source/dependencies
+```
 
 A CI gera e extrai o candidato fora do checkout, em caminho com espaço e
 Unicode, verifica o inventário e executa a CLI extraída. A prova cobre help,
@@ -88,12 +111,11 @@ Consumo nativo Windows, outros jogos, instalação limpa e recuperação de
 atualização mantêm seus critérios próprios.
 [Artefatos, revisões e limites](evidence/framework-packages.json).
 
-O gate Windows usa `--source-archive`, `--dependency-archives`,
-`--windows-proof-driver` e `--vcvars`, além do supervisor Job do teste.
-Reutiliza o driver de ISO própria existente como instrumento de CI; CLI,
-helpers, fontes, builds e estado pertencem ao pacote extraído. O build
-público prepara GS/SDL/recompiladores com MSVC x64 instalado e os archives
-originais fixados; não recebe prefixos compilados do checkout. Os dois mixers
+O gate Windows recebe `--source-archive` e `--dependency-archives` para
+produzir o ZIP. A extração fornece o GS, os arquivos GS/SDL fixados, a CLI e
+os scripts ao consumidor. `--windows-proof-driver`, `--vcvars` e o supervisor
+Job continuam sendo instrumentos de CI. O build público prepara
+GS/SDL/recompiladores com o MSVC x64 instalado. Os dois mixers
 percorrem o mesmo fluxo, com Win32/áudio dummy e WARP. O checkout novo das
 dependências conserva bytes LF por opções Git locais ao comando; configuração
 global e checkouts existentes permanecem intactos. Para ferramentas Windows,
@@ -105,11 +127,11 @@ suporte a caminhos longos: sem aliases, pode ser necessário um caminho de
 instalação mais curto. O perfil de CI usa disco local; caminhos UNC e
 instalação limpa mantêm aceite próprio.
 
-O gate Linux de consumo nativo é acionado com
-`scripts/package_smoke.py --work DIRETORIO_NOVO --source-archive PCSX2_ARCHIVE`.
-O archive é fonte aberta externa, conferida pelo pin do pacote; não integra
-o candidato básico. O teste chama `bootstrap.sh --dependencies-only` no
-extraído e usa apenas sua CLI, fontes e ferramentas nativas recém-preparadas.
+O gate Linux de consumo nativo usa `scripts/package_smoke.py --work DIRETORIO_NOVO
+--source-archive PCSX2_ARCHIVE --dependency-archives DIRETORIO`. O produtor
+recebe `shaderc-source.tar.gz` nesse diretório. A extração fornece os dois
+arquivos fixados. `bootstrap.sh --dependencies-only` verifica e prepara o
+Shaderc do pacote e prepara as demais dependências abertas fixadas.
 A ISO própria sem perfil percorre descoberta EE/VU, AOT, registro, execução
 em 1×/2× e X11 virtual. Runner, ELF, origem, receipt e archive AOT devem manter
 SHA/mtime nas reaberturas. Snapshots usam o runner registrado e seus recursos;

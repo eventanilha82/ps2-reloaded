@@ -120,6 +120,100 @@ class NativePackageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'executable'):
                     package.verify(root)
 
+    def test_bundled_native_gs_requires_the_pinned_source_and_dependencies(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            fixtures = Path(scratch).resolve() / 'archives'
+            fixtures.mkdir()
+            gs = fixtures / 'original-gs.tar.gz'
+            gs.write_bytes(b'Owned original GS archive fixture')
+            shaderc = fixtures / package.SHADERC_ARCHIVE
+            shaderc.write_bytes(b'Owned Shaderc archive fixture')
+            windows = fixtures / 'windows-source.zip'
+            windows.write_bytes(b'Owned Windows dependency archive fixture')
+            sdl = fixtures / 'sdl-source.tar.gz'
+            sdl.write_bytes(b'Owned SDL archive fixture')
+            source_sha = common.digest(gs)
+            pins = f'''[[reference]]
+name = "pcsx2-gs-metal-proof"
+commit = "owned-gs"
+version = "owned"
+source_url = "https://example.invalid/owned-gs"
+source_sha256 = "{source_sha}"
+license = "GPL-3.0+"
+[gs_vulkan]
+source_commit = "owned-gs"
+[gs_vulkan.shaderc]
+archive_bytes = {shaderc.stat().st_size}
+archive_sha256 = "{common.digest(shaderc)}"
+[gs_direct3d12]
+source_commit = "owned-gs"
+[gs_windows]
+source_commit = "owned-gs"
+[[gs_windows.dependency]]
+archive = "{windows.name}"
+archive_bytes = {windows.stat().st_size}
+archive_sha256 = "{common.digest(windows)}"
+[[sdl_windows.dependency]]
+archive = "{sdl.name}"
+archive_bytes = {sdl.stat().st_size}
+archive_sha256 = "{common.digest(sdl)}"
+'''
+            for target, (triple, backend, launcher) in package.TARGETS.items():
+                with self.subTest(target=target):
+                    root = Path(scratch) / target
+                    for name in (*package.GS_PIN_INPUTS, launcher):
+                        (root / name).parent.mkdir(parents=True, exist_ok=True)
+                    (root / launcher).write_bytes(own_header(target))
+                    (root / 'third_party/pins.toml').write_text(pins, encoding='utf-8')
+                    recipe = root / 'native/gs_wgpu/source.json'
+                    recipe.write_text(json.dumps({'pcsx2_commit': 'owned-gs', 'archive_sha256': source_sha}),
+                                      encoding='utf-8')
+                    spec, inputs = package.native_gs_inputs(root, target, gs, fixtures)
+                    self.assertEqual(spec['source_archive'], package.GS_ARCHIVE)
+                    expected = {gs, shaderc} if target.startswith('linux') else {gs, windows, sdl}
+                    self.assertEqual({row[0] for row in inputs}, expected)
+                    package.copy_gs_inputs(root, inputs)
+                    meta = {'schema': 2, 'platform': target, 'target': triple, 'native_gs_target': backend,
+                            'launcher': launcher, 'signing': 'unsigned', 'notarized': False, 'native_gs': spec}
+                    index = root / 'package.json'
+
+                    def write_inventory():
+                        meta['files'] = common.file_inventory(root, windows=target.startswith('windows'))
+                        meta['files'].pop('package.json', None)
+                        index.write_text(json.dumps(meta), encoding='utf-8')
+
+                    write_inventory()
+                    self.assertEqual(package.verify(root)['native_gs'], spec)
+                    del meta['native_gs']
+                    write_inventory()
+                    with self.assertRaisesRegex(ValueError, 'identity differs from pinned archives'):
+                        package.verify(root, installed=True)
+                    meta['files'] = {name: item for name, item in meta['files'].items()
+                                     if not name.startswith(package.GS_INPUTS + '/')}
+                    index.write_text(json.dumps(meta), encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, 'identity differs from pinned archives'):
+                        package.verify(root, installed=True)
+                    meta['native_gs'] = spec
+                    unexpected = root / package.GS_DEPENDENCIES / 'unlisted-source.zip'
+                    unexpected.write_bytes(b'Unlisted archive fixture')
+                    write_inventory()
+                    del meta['files'][unexpected.relative_to(root).as_posix()]
+                    index.write_text(json.dumps(meta), encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, 'unexpected files in its source directory'):
+                        package.verify(root, installed=True)
+                    write_inventory()
+                    with self.assertRaisesRegex(ValueError, 'identity differs from pinned archives'):
+                        package.verify(root)
+                    unexpected.unlink()
+                    relative = f'{package.GS_DEPENDENCIES}/{shaderc.name if target.startswith("linux") else windows.name}'
+                    archive = root / relative
+                    archive.write_bytes(b'x' * archive.stat().st_size)
+                    write_inventory()
+                    with self.assertRaisesRegex(ValueError, 'identity differs from pinned archives'):
+                        package.verify(root)
+                    with self.assertRaisesRegex(ValueError, 'archive differs from its pin'):
+                        package.native_gs_inputs(root, target, gs, archive.parent)
+
     def test_inventory_paths_are_portable_and_cannot_address_outside_or_ADS(self):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)

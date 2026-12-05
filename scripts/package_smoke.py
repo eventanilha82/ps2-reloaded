@@ -45,7 +45,7 @@ def main():
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--source-archive', type=Path, help='Also prove native ISO/AOT consumption using this original pinned GS archive')
     source.add_argument('--gs-input-package', type=Path, help='Prove native Metal consumption using pinned inputs from an extracted package')
-    parser.add_argument('--dependency-archives', type=Path, help='Original pinned Windows GS/SDL source archives')
+    parser.add_argument('--dependency-archives', type=Path, help='Pinned Shaderc or Windows GS/SDL source archives for the producer')
     parser.add_argument('--windows-proof-driver', type=Path, help='Existing native Windows own-ISO CI driver')
     parser.add_argument('--vcvars', type=Path, help='Installed x64 vcvars64.bat for the Windows consumer proof')
     args = parser.parse_args()
@@ -53,9 +53,13 @@ def main():
     if args.gs_input_package and platform != 'macos-aarch64':
         parser.error('--gs-input-package requires native macOS ARM64')
     mac_gs = platform == 'macos-aarch64' and bool(args.source_archive or args.gs_input_package)
-    windows_inputs = (args.dependency_archives, args.windows_proof_driver, args.vcvars)
+    windows_inputs = (args.windows_proof_driver, args.vcvars)
     if any(windows_inputs) and (not args.source_archive or platform != 'windows-x86_64'):
         parser.error('Windows proof inputs require --source-archive on native Windows x86_64')
+    if args.dependency_archives and (not args.source_archive or platform == 'macos-aarch64'):
+        parser.error('--dependency-archives requires --source-archive on Linux or Windows')
+    if args.source_archive and platform != 'macos-aarch64' and not args.dependency_archives:
+        parser.error('Native Linux and Windows consumers require --dependency-archives')
     if args.source_archive and platform == 'windows-x86_64' and not all((*windows_inputs, args.supervisor)):
         parser.error('Windows native consumer requires dependency archives, original CI driver, x64 vcvars and Job supervisor')
     work = args.work.resolve()
@@ -137,6 +141,9 @@ def exercise(args, work, consumer, platform, mac_gs):
             builder.extend(['--gs-input-package', str(args.gs_input_package.absolute())])
         else:
             builder.extend(['--gs-source-archive', str(args.source_archive.absolute())])
+    elif args.source_archive:
+        builder.extend(['--gs-source-archive', str(args.source_archive.absolute()),
+                        '--dependency-archives', str(args.dependency_archives.absolute())])
     built = json.loads(run('build-candidate', builder, ROOT, seconds=900).splitlines()[-1])
     archive = ROOT / built['archive']
     if digest(archive) != built['sha256'] or built['platform'] != native_platform():
@@ -162,6 +169,8 @@ def exercise(args, work, consumer, platform, mac_gs):
     if mac_gs and (built.get('native_gs_inputs') is not True or
                    meta.get('native_gs', {}).get('backend') != 'metal'):
         raise RuntimeError('The macOS consumer must receive the Metal package')
+    if args.source_archive and (built.get('native_gs_inputs') is not True or not meta.get('native_gs')):
+        raise RuntimeError('The native consumer must receive its GS input archives in the package')
     member = meta.get('launcher', 'bin/ps2-reloaded')
     executable = project / member
     if digest(executable) != meta['files'][member]['sha256']:
@@ -212,7 +221,7 @@ def exercise(args, work, consumer, platform, mac_gs):
     native_proof = None
     if args.source_archive and platform == 'windows-x86_64':
         from windows_package_consumer import check as check_windows_consumer
-        native_proof = check_windows_consumer(project, executable, args, env, run)
+        native_proof = check_windows_consumer(project, executable, meta['native_gs'], args, env, run)
     elif mac_gs or args.source_archive:
         # Use only native development tools and fresh package-owned inputs.
         # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
@@ -235,16 +244,7 @@ def exercise(args, work, consumer, platform, mac_gs):
             python.write_text('#!/bin/sh\nexec ' + shlex.quote(sys.executable) + ' "$@"\n', encoding='utf-8')
             python.chmod(0o755)
             env['PATH'] = str(host_bin) + os.pathsep + env['PATH']
-            consumer_archive = package_member(project, meta['native_gs']['source_archive'])
-        else:
-            original_archive = args.source_archive.resolve()
-            if (not original_archive.is_file() or not 0 < original_archive.stat().st_size <= 32 * 1024 * 1024 or
-                    digest(original_archive) != pin['source_sha256']):
-                raise RuntimeError('Consumer GS input differs from the packaged original source pin')
-            consumer_archive = project / '.cache/package-inputs/pcsx2-source.tar.gz'
-            consumer_archive.parent.mkdir(parents=True)
-            shutil.copyfile(original_archive, consumer_archive)
-            consumer_archive.chmod(0o444)
+        consumer_archive = package_member(project, meta['native_gs']['source_archive'])
         if digest(consumer_archive) != pin['source_sha256']:
             raise RuntimeError('Extracted consumer GS archive differs from its source pin')
         archive_frozen = digest(consumer_archive), consumer_archive.stat().st_mtime_ns
@@ -311,6 +311,7 @@ def exercise(args, work, consumer, platform, mac_gs):
                                                     options_report.relative_to(study)).as_posix(),
                         'owned_process_trees_closed': len(owned_processes),
                         'public_dependencies_only_bootstrap': True,
+                        'native_GS_source_from_package': True,
                         'fresh_native_compilers_and_AOT': True, 'Rust_build_not_used': True,
                         'original_GS_archive_SHA256_and_mtime_preserved': True}
     run('verify-prepared-installed', [*verifier, '--verify-installed', str(project)], consumer)
@@ -333,6 +334,7 @@ def exercise(args, work, consumer, platform, mac_gs):
               'tamper_and_unexpected_state_refused': True, 'restored_payload_verified': True,
               'binary_dependencies': meta.get('binary_dependencies'),
               'build_and_run_ISO_from_package_qualified': native_proof is not None,
+              'native_GS_inputs_from_package': bool(native_proof and meta.get('native_gs')),
               'native_ISO_consumer': native_proof,
               'clean_install_or_retail_or_physical_devices_qualified': False,
               'consumer_directory': str(consumer) if args.keep_consumer else None}

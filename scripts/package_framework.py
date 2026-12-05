@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import tomllib
 import zipfile
 
 sys.dont_write_bytecode = True
@@ -26,6 +27,11 @@ TARGETS = {
     'linux-x86_64': ('x86_64-unknown-linux-gnu', 'vulkan', 'bin/ps2-reloaded'),
     'windows-x86_64': ('x86_64-pc-windows-msvc', 'direct3d12', 'bin/ps2-reloaded.exe'),
 }
+GS_INPUTS = 'share/gs-source'
+GS_ARCHIVE = f'{GS_INPUTS}/pcsx2-source.tar.gz'
+GS_DEPENDENCIES = f'{GS_INPUTS}/dependencies'
+SHADERC_ARCHIVE = 'shaderc-source.tar.gz'
+GS_PIN_INPUTS = {'third_party/pins.toml', 'native/gs_wgpu/source.json'}
 
 
 def native_platform():
@@ -103,6 +109,64 @@ def inspect_dependencies(binary, name):
             'inspection_tool_SHA256': digest(Path(command)), 'runtime_closure_qualified': False}
 
 
+def native_gs_specification(root, name):
+    pins = tomllib.loads(package_member(root, 'third_party/pins.toml').read_text(encoding='utf-8'))
+    source = next(pin for pin in pins['reference'] if pin['name'] == 'pcsx2-gs-metal-proof')
+    recipe = json.loads(package_member(root, 'native/gs_wgpu/source.json').read_text(encoding='utf-8'))
+    windows = name == 'windows-x86_64'
+    resource_pin = pins['gs_direct3d12' if windows else 'gs_vulkan']
+    if (recipe['pcsx2_commit'] != source['commit'] or recipe['archive_sha256'] != source['source_sha256'] or
+            resource_pin['source_commit'] != source['commit'] or
+            (windows and pins['gs_windows']['source_commit'] != source['commit'])):
+        raise ValueError('Native GS source and resource revisions differ from the package pins')
+    if windows:
+        dependencies = [(pin['archive'], pin) for pin in
+                        (*pins['gs_windows']['dependency'], *pins['sdl_windows']['dependency'])]
+    else:
+        dependencies = [(SHADERC_ARCHIVE, pins['gs_vulkan']['shaderc'])]
+    files = {GS_ARCHIVE: source['source_sha256']}
+    sizes = {GS_ARCHIVE: None}
+    for member, pin in dependencies:
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', member):
+            raise ValueError('Invalid native GS dependency archive name')
+        relative = f'{GS_DEPENDENCIES}/{member}'
+        if relative in files:
+            raise ValueError('Duplicate native GS dependency archive')
+        files[relative] = pin['archive_sha256']
+        sizes[relative] = pin['archive_bytes']
+    return {'backend': TARGETS[name][1], 'experimental': True, 'default_backend_changed': False,
+            'version': source['version'], 'source_commit': source['commit'], 'source_url': source['source_url'],
+            'license': source['license'], 'source_archive': GS_ARCHIVE,
+            'dependency_archives': GS_DEPENDENCIES, 'files': files}, sizes
+
+
+def check_gs_archive(path, name, expected, size):
+    if (path.is_symlink() or not path.is_file() or
+            not 0 < path.stat().st_size <= 32 * 1024 * 1024 or
+            (size is not None and path.stat().st_size != size) or digest(path) != expected):
+        raise ValueError(f'Native GS archive differs from its pin: {name}')
+
+
+def native_gs_inputs(root, name, archive, dependencies):
+    specification, sizes = native_gs_specification(root, name)
+    rows = []
+    for member, checksum in specification['files'].items():
+        path = archive if member == GS_ARCHIVE else package_member(dependencies, Path(member).name)
+        check_gs_archive(path, member, checksum, sizes[member])
+        rows.append((path, member, checksum, sizes[member]))
+    return specification, rows
+
+
+def copy_gs_inputs(output, rows):
+    for source, relative, checksum, size in rows:
+        destination = package_member(output, relative)
+        if destination.exists():
+            raise ValueError(f'Native GS archive collides with a packaged file: {relative}')
+        copy_regular(source, destination)
+        destination.chmod(0o644)
+        check_gs_archive(destination, relative, checksum, size)
+
+
 def verify(directory, *, installed=False):
     root = directory.resolve()
     metadata = json.loads(package_member(root, 'package.json').read_text(encoding='utf-8'))
@@ -119,6 +183,24 @@ def verify(directory, *, installed=False):
         raise ValueError('Package launcher/target identity differs')
     verify_inventory(root, metadata['files'], installed=installed, windows=name == 'windows-x86_64')
     verify_binary(package_member(root, binary), name)
+    expected = metadata['files']
+    bundled_archives = {member: item['sha256'] for member, item in expected.items()
+                        if member.startswith(GS_INPUTS + '/')}
+    gs_directory = package_member(root, GS_INPUTS, directory=True)
+    if 'native_gs' in metadata or bundled_archives or gs_directory.exists():
+        if not GS_PIN_INPUTS <= expected.keys():
+            raise ValueError('Native GS package is missing its source pins')
+        specification, sizes = native_gs_specification(root, name)
+        if metadata.get('native_gs') != specification or bundled_archives != specification['files']:
+            raise ValueError('Native GS package identity differs from pinned archives')
+        dependency_directory = package_member(root, GS_DEPENDENCIES, directory=True)
+        shipped_dependencies = {Path(member).name for member in sizes if member != GS_ARCHIVE}
+        if ({path.name for path in gs_directory.iterdir()} != {Path(GS_ARCHIVE).name, dependency_directory.name} or
+                {path.name for path in dependency_directory.iterdir()} != shipped_dependencies):
+            raise ValueError('Native GS package contains unexpected files in its source directory')
+        for member, size in sizes.items():
+            if size is not None and package_member(root, member).stat().st_size != size:
+                raise ValueError(f'Native GS archive size differs from its pin: {member}')
     return metadata
 
 
@@ -128,11 +210,17 @@ def validate_output_paths(root):
     private_path(root, '.work/.task-created', directory=False)
 
 
-def build():
+def build(gs_source_archive=None, dependency_archives=None):
     name = native_platform()
     if name == 'macos-aarch64':
         from package_macos import build as build_macos
-        return build_macos()
+        if dependency_archives is not None:
+            raise ValueError('--dependency-archives applies to Linux and Windows packages')
+        return build_macos(gs_source_archive)
+    if (gs_source_archive is None) != (dependency_archives is None):
+        raise ValueError('Native GS packages require both --gs-source-archive and --dependency-archives')
+    native = (native_gs_inputs(ROOT, name, gs_source_archive.absolute(), dependency_archives.absolute())
+              if gs_source_archive is not None else None)
     target, backend, member = TARGETS[name]
     windows = name == 'windows-x86_64'
     validate_output_paths(ROOT)
@@ -159,6 +247,8 @@ def build():
     for source in names:
         copy_regular(ROOT / source, output / source)
     copy_regular(binary, output / member)
+    if native:
+        copy_gs_inputs(output, native[1])
     if not windows:
         wrapper = output / 'ps2-reloaded'
         wrapper.write_text('#!/bin/sh\nset -eu\nROOT="$(cd "$(dirname "$0")" && pwd)"\nexec "$ROOT/bin/ps2-reloaded" --project "$ROOT" "$@"\n')
@@ -173,6 +263,8 @@ def build():
                 'scope': 'Framework candidate. Requires installed native build tools and pinned open dependencies. No game, physical-device or clean-install certification.',
                 'dependency_closure_qualified': False, 'binary_dependencies': dependencies,
                 'files': file_inventory(output, windows=windows)}
+    if native:
+        metadata['native_gs'] = native[0]
     (output / 'package.json').write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     verify(output)
     (ROOT / 'dist').mkdir(exist_ok=True)
@@ -191,6 +283,7 @@ def build():
                'bytes': archive.stat().st_size, 'source_commit': commit,
                'source_worktree_dirty': dirty, 'platform': name, 'target': target,
                'signing': 'unsigned', 'files': len(metadata['files']), 'notarized': False,
+               'native_gs_inputs': native is not None,
                'dependency_closure_qualified': False, 'game_compatibility_qualified': False}
     (work / 'result.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(summary))
@@ -201,13 +294,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--verify', type=Path, help='Verify an untouched extracted candidate')
     mode.add_argument('--verify-installed', type=Path, help='Verify declared payload without traversing saves/caches')
+    mode.add_argument('--gs-source-archive', type=Path, help='Package the pinned original GS source archive')
+    parser.add_argument('--dependency-archives', type=Path,
+                        help='Pinned Shaderc (Linux) or direct GS/SDL source archives (Windows)')
     args = parser.parse_args()
     if args.verify or args.verify_installed:
+        if args.dependency_archives is not None:
+            parser.error('--dependency-archives applies only when building a native GS package')
         metadata = verify(args.verify or args.verify_installed, installed=bool(args.verify_installed))
         print(json.dumps({'integrity_passed': True, 'platform': metadata['platform'],
                           'files': len(metadata['files']), 'signing': metadata['signing']}))
     else:
-        build()
+        build(args.gs_source_archive, args.dependency_archives)
 
 
 if __name__ == '__main__':
