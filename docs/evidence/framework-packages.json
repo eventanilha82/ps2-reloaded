@@ -158,7 +158,7 @@
     "Windows CLI imports VCRUNTIME140.dll; the current runtime closure is not bundled or qualified.",
     "Mac signing is ad hoc; Developer ID/notarization remain pending.",
     "CI archives are generated/verified candidates, not a published downloadable release.",
-    "Retained transport is qualified only for a local macOS ZIP copy. Hosted action execution/download and native Windows/Linux execution of the new retention path remain pending; hashes are not source authentication."
+    "Private GitHub Actions transport is qualified for the macOS ARM64 baseline CLI in C432. Linux and Windows hosted native candidate execution and download remain open."
   ],
   "native_consumer": {
     "platform": "linux-x86_64",
@@ -228,6 +228,7 @@
     "requires_clean_source_and_completed_package_proof": true,
     "CI_revision_bound_to_GITHUB_SHA": true,
     "CI_platforms_configured": [
+      "macos-aarch64",
       "linux-x86_64",
       "windows-x86_64"
     ],
@@ -238,6 +239,13 @@
     "overwrite": false,
     "missing_files": "error",
     "cards_states_and_compiled_caches_uploaded": false,
-    "hosted_upload_download_qualified": false
+    "hosted_upload_download": {
+      "macos-aarch64": {
+        "scope": "Baseline CLI",
+        "evidence": "macos-hosted-candidate-4d7ff89.json"
+      },
+      "linux-x86_64": null,
+      "windows-x86_64": null
+    }
   }
 }

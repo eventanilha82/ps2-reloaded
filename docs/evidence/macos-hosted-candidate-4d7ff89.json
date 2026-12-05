@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "id": "C432-M7",
+  "date": "2026-12-05",
+  "scope": "Private GitHub Actions upload/download and local consumption of the received ARM64 baseline launcher.",
+  "source_commit": "4d7ff89e543188c4c9bcec1ef30a69e509a96ccd",
+  "hosted_workflow": {
+    "run": 47561906564,
+    "attempt": 1,
+    "job": 145804865166,
+    "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/47561906564",
+    "conclusion": "success",
+    "branch": "main",
+    "repository_private": true,
+    "build_and_upload_steps_succeeded": true
+  },
+  "transport": {
+    "artifact": 15950940243,
+    "name": "ps2-reloaded-macos-aarch64-4d7ff89e543188c4c9bcec1ef30a69e509a96ccd-1",
+    "expires_utc": "2026-12-12T19:51:12Z",
+    "archive": {
+      "file": ".work/m7-closeout/2026-12-05/C432-macos-hosted-transport/github-artifact.zip",
+      "sha256": "d4f58b81d1686531360347c2eb9802b169eae4edebf31120a513943c0eb87a81",
+      "bytes": 9493610
+    },
+    "archive_sha256_matches_github_metadata": true,
+    "delivered_candidate": {
+      "member": "ps2-reloaded-macos-arm64-1796500265616894000.zip",
+      "sha256": "76e27c96655bbd9bec44b16a5846c4ff2d6b2c115cb70eed97e0988c66f2813e",
+      "bytes": 9491597
+    },
+    "delivered_receipt": {
+      "member": "candidate-receipt.json",
+      "sha256": "6e6f1b3067a0a8f52baf69dda64f75899a4a13f1b9ad8595f69bc59190d80877",
+      "bytes": 1667
+    }
+  },
+  "consumer": {
+    "architecture": "arm64",
+    "cli_version": "ps2-reloaded 0.1.0",
+    "cli_sha256": "2ff7aef1f02f2d9df7e69ef7cf7d5159de0acb636b3f92ab003ecc9a95ba6b34",
+    "catalog_sha256": "0fe3f77e432474a55b6598ff5c272109b92c121141e6d8a9798c15fffb366293",
+    "managed_files": 941,
+    "signing": "ad-hoc-local",
+    "strict_signature_verified": true,
+    "notarized": false,
+    "cli_commands_passed": [
+      "--version",
+      "--help",
+      "shell wrapper",
+      "inspect",
+      "doctor"
+    ],
+    "unprepared_doctor_exit": 1,
+    "unprepared_inspect_exit": 1,
+    "prepared_doctor_native_generators_pending": true,
+    "only_open_source_dependencies_fetched": {
+      "rea-launcher-sdk": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+      "ps2-web-recomp": "e026b971324068773eed88bf502437de9e581b6b",
+      "SDL2": "5d249570393f7a37e037abf22cd6012a4cc56a71"
+    },
+    "own_iso": {
+      "sha256": "00ab5dddbe125891dc8052de33ac7941053d43dde677c22dd3d1758c265cfda5",
+      "bytes": 65536
+    },
+    "own_iso_revision_status": "fingerprinted-unverified",
+    "read_only_inputs_and_managed_payload_unchanged": true,
+    "cli_network_checkout_and_homebrew_denied": true,
+    "no_new_runtime_state": true,
+    "bounded_process_groups": 22
+  },
+  "private_evidence": {
+    "file": ".work/m7-closeout/2026-12-05/C432-macos-hosted-transport/qualification.zip",
+    "sha256": "67dce28ee92f00742efcd584c2b539d2297c1ef9a5a3206da1098dbbef166117",
+    "bytes": 28559,
+    "members": 71,
+    "recorded_acquisition": "The archived qualify.py records the exact acquisition and consumer commands. Its fetch phase checks the fixed local GitHub CLI identity and requires main at the recorded revision. GitHub's retention period applies to that acquisition.",
+    "offline_recheck": [
+      "Run shasum -a 256 on the preserved envelope and match transport.archive.sha256 before extracting it.",
+      "Run unzip -q ENVELOPE -d NEW_PAIR_DIRECTORY. The directory must contain only the inner macOS ZIP and candidate-receipt.json.",
+      "From the checkout, run python3 scripts/package_candidate.py --verify NEW_PAIR_DIRECTORY and match the source revision and inner ZIP SHA-256 to this record.",
+      "On macOS ARM64, use ditto -xk INNER_ZIP NEW_INSTALL_PARENT and run python3 INSTALL_ROOT/scripts/package_framework.py --verify INSTALL_ROOT from the extracted root. The archived logs record the separate source preparation and isolated commands used for the original CLI check."
+    ]
+  },
+  "remaining_acceptance": [
+    "Native build and launch from a hosted GS/Metal candidate.",
+    "Linux and Windows hosted native consumer packages and updates.",
+    "Clean-machine installation, physical devices, game progression and Apple distribution trust."
+  ]
+}

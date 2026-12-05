@@ -457,16 +457,23 @@ em `consumer_directory` no resultado.
 `package_smoke.py --retain` conserva o archive e seu recibo de produção em
 uma pasta nova de `dist/ci/`, depois dos checks, exigindo fonte limpa. O
 recibo vincula revisão, alvo, tamanho, SHA-256 e o escopo da prova. Os workflows
-Linux/Windows estão configurados para reter somente esses dois arquivos por
-sete dias no GitHub privado; caches, estados e cards ficam fora do upload.
+macOS, Linux e Windows estão configurados para reter esses dois arquivos
+por sete dias no GitHub privado. Caches, estados e cards ficam fora do upload.
 O archive interno conserva as permissões do pacote.
 
 Use `python3 scripts/package_candidate.py --verify DIRETORIO_RECEBIDO` de
 uma origem confiável para conferir os dois arquivos. Esse check verifica a
 integridade do transporte; depois da extração, `package_framework.py --verify`
-confere inventário, permissões e executável nativo. Hashes não autenticam por
-si a origem nem substituem assinatura. O primeiro ciclo de upload/download
-retido mantém aceite próprio.
+confere inventário, permissões e executável nativo. Use o canal autenticado
+para vincular o SHA-256 à revisão de origem.
+
+O C432 baixou o artefato macOS ARM64 de `4d7ff89` da CI privada, conferiu o
+SHA-256 informado pelo GitHub e verificou o ZIP interno, o recibo e os 941
+arquivos gerenciados. A CLI recebida passou em `--version`, `--help`,
+`doctor` e `inspect` fora do checkout. `inspect` passou após obter os três
+pins públicos e voltar ao modo offline. Esse ZIP contém a CLI base. O
+pacote GS/Metal permanece qualificado em ensaio local separado.
+[Transporte C432](evidence/macos-hosted-candidate-4d7ff89.json).
 
 O ZIP ARM64 `77ce2b8` passa o bootstrap e o primeiro build de uma ISO sintética
 em extração nova, com checkout indisponível e rede desativada após o

@@ -1356,8 +1356,10 @@ stretched output does not satisfy the requirement.
   extraction outside checkout, in-place source preparation, doctor/inspect and
   integrity/persistence controls. Package ISO→AOT and clean installation
   retain separate criteria. Mac includes retained ZIP/receipt, external copy,
-  native verification and CLI execution; hosted upload/download remains open.
-  [Scope](../evidence/framework-packages.json).
+  native verification and CLI execution. Private upload/download passes for
+  the ARM64 macOS baseline CLI candidate `4d7ff89`.
+  [Scope](../evidence/framework-packages.json) ·
+  [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json).
 - [x] Consume the macOS GS/Metal package from the GoW I ISO: fresh SDL/recompilers
   and AOT in the external copy, without Rust and with consumer checkout access
   denied. Two inputs preserve whole state/PCM/cycles/images; incremental VU,
@@ -1466,9 +1468,11 @@ stretched output does not satisfy the requirement.
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.
   It verifies the extracted baseline ZIP and retains the package and receipt.
-  The first hosted run passed on revision `76d1809`. The ARM64 ZIP prepared
-  for GS/Metal has separate GoW I and II evidence from the local Mac.
+  The first hosted run passed on revision `76d1809`. C432 verifies the
+  `4d7ff89` download against GitHub's SHA-256 and runs the received CLI.
+  The ARM64 ZIP prepared for GS/Metal has separate evidence for both GoWs.
   [macOS CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47557266562) ·
+  [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json) ·
   [Metal proof](../evidence/macos-d2651f4-candidate.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
