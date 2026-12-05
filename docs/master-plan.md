@@ -1478,10 +1478,11 @@ esticar a saída não atende ao critério.
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
   A configuração macOS ARM64 roda em `main` ou por disparo manual. Ela
-  verifica o ZIP básico extraído e retém o pacote e seu recibo. No Mac
-  preparado, passam inspeção, preparo das fontes fixadas, inventário e
-  preservação do cartão. A primeira execução hospedada segue pendente.
-  [Workflow](../.github/workflows/macos-native.yml) · [Prova local](evidence/macos-framework-ci.json).
+  verifica o ZIP básico extraído e retém o pacote e seu recibo. A primeira
+  execução hospedada passou na revisão `76d1809`. O ZIP ARM64 preparado para
+  GS/Metal tem a prova separada de GoW I e II no Mac local.
+  [CI macOS](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47557266562) ·
+  [Prova Metal](evidence/macos-d2651f4-candidate.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

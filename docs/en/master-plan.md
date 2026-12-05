@@ -1462,9 +1462,10 @@ stretched output does not satisfy the requirement.
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.
   It verifies the extracted baseline ZIP and retains the package and receipt.
-  Inspection, pinned source preparation, inventory, and card preservation
-  passed on a prepared Mac. The first hosted run is pending.
-  [Workflow](../../.github/workflows/macos-native.yml) · [Local proof](../evidence/macos-framework-ci.json).
+  The first hosted run passed on revision `76d1809`. The ARM64 ZIP prepared
+  for GS/Metal has separate GoW I and II evidence from the local Mac.
+  [macOS CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47557266562) ·
+  [Metal proof](../evidence/macos-d2651f4-candidate.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

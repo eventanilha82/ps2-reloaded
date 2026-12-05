@@ -9,6 +9,7 @@ on:
       - scripts/package_*.py
       - scripts/windows_package_consumer.py
       - scripts/gs_incremental_smoke.py
+      - scripts/gs_source_inventory.py
       - scripts/native_test_process.py
       - scripts/repo_check.py
       - scripts/workspace_paths.py

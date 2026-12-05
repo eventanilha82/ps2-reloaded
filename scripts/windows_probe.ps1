@@ -263,11 +263,16 @@ if ((ConvertTo-Json -InputObject $coldGs -Compress) -cne (ConvertTo-Json -InputO
 }
 $originPath = Join-Path $cacheBase 'origin.json'
 $origin = Get-Content -LiteralPath $originPath -Raw | ConvertFrom-Json
+$expectedGs = (Invoke-ProbeStep -Name 'GS-source-inventory' -Executable $tools['python'].path -Arguments @(
+    (Join-Path $repo 'scripts/gs_source_inventory.py'), $coldGs.source) -Seconds 60) | ConvertFrom-Json
+if ($origin.active_tree_sha256 -cne $expectedGs.active_tree_sha256) {
+    throw "Derived GS tree differs from the current patch pins (expected $($expectedGs.active_tree_sha256), found $($origin.active_tree_sha256))."
+}
 if ($origin.files_verified -ne $gsRecipe.files -or $origin.bytes_verified -ne $gsRecipe.bytes -or
     $origin.tree_sha256 -cne $gsRecipe.tree_sha256 -or $origin.source_files_changed -ne 0 -or
-    $origin.active_source_overrides -ne 8 -or $origin.active_tree_files -ne $gsRecipe.files -or
+    $origin.active_source_overrides -ne $expectedGs.active_source_overrides -or
+    $origin.active_tree_files -ne $gsRecipe.files -or
     $origin.active_tree_sha256 -cne $coldGs.active_tree_sha256 -or
-    $origin.active_tree_sha256 -cne 'fd1a77cbe3913859f95a224b68f4987746add681494953f81fd06d66e0cc4085' -or
     (Get-FileHash -LiteralPath $coldGs.helpers -Algorithm SHA256).Hash.ToLowerInvariant() -cne $gsRecipe.helpers_output_sha256 -or
     (Get-FileHash -LiteralPath $coldGs.frontend -Algorithm SHA256).Hash.ToLowerInvariant() -cne $frontendHash -or
     (Get-Item -LiteralPath $coldGs.frontend).LastWriteTimeUtc.Ticks -ne $frontendTime -or
