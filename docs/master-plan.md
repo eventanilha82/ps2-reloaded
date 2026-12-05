@@ -386,6 +386,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   VU1 interpretadas e seis gravações para ampliar o perfil AOT. Campanha
   contínua e equivalência temporal seguem abertas.
   [C404](evidence/gow1-hydra-left-head.json).
+  No C405, o gerador original preserva as 514 entradas VU1 e acrescenta
+  oito. Com os mesmos objetos fora da VU, o candidato reduz as 1.021
+  chamadas interpretadas a zero. Estado final, PCM, cinco capturas, ciclo
+  de parada e cartão coincidem. O candidato está isolado para validação.
+  [C405](evidence/gow1-hydra-vu-incremental.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -383,6 +383,11 @@ open while independent work may continue.
   Reloaded. The native segment records 1,021 interpreted VU1 calls and six
   recordings for AOT profile expansion. Continuous campaign and timing
   equivalence remain open. [C404](../evidence/gow1-hydra-left-head.json).
+  In C405, the original generator preserves all 514 VU1 registry entries
+  and adds eight. With the same non-VU objects, the candidate reduces
+  1,021 interpreted calls to zero. Final state, PCM, five captures, stop
+  cycle and card match. The candidate remains isolated for validation.
+  [C405](../evidence/gow1-hydra-vu-incremental.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

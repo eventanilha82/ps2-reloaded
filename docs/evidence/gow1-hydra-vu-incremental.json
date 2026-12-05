@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "C405-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I (SCUS_973.99), The Hydra Attacks. VU-only ARM64 relink and headless GS/Metal 2\u00d7 replays after restoring the same frame-8939 snapshot.",
+  "result": "The captured path drops from 1,021 interpreted VU1 calls to zero. The final snapshot, PCM, five sampled frames, exit cycle, card and GS reported work match byte for byte or by recorded value.",
+  "build": {
+    "compiler_sha256": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2",
+    "input_recordings_before": 435,
+    "input_recordings_added": 6,
+    "distinct_recording_contents_added": 2,
+    "original_vu_sources_regenerated_byte_exact": 34,
+    "registry_entries_before": 514,
+    "registry_entries_after": 522,
+    "new_recorded_start_keys": 6,
+    "new_emitted_jump_targets": 2,
+    "original_registry_entries_preserved": true,
+    "non_vu_link_inputs_unchanged": 447,
+    "original_vu_objects_replaced": 34,
+    "private_runner_codesign_strict": "passed, ad hoc",
+    "stock_runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+    "candidate_runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "stock_aot_archive_sha256": "261f951f1a50e6a319be7f89bd066a6f3a884b6c0a0b9e8126edf2c73e585828",
+    "control_link_map_sha256": "d11228b53488118d4a356fa35bf4d048edbbd32b68e7bfa6b414d69ef08954b2",
+    "candidate_link_map_sha256": "589429a77d154de308ee2430c067b825f76fb15233113fbd9159af7cf809003c"
+  },
+  "replay": {
+    "snapshot_saved_frame": 10305,
+    "original": {
+      "stop": [
+        10306,
+        50706741967,
+        "frame limit reached"
+      ],
+      "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+      "state_sha256": "e8e1085f47b59f5e16b7498392a984e95bd396967e376d037d51f0edcc8aef12",
+      "seed_sha256": "9cffe58ea375fd727ee0ff8b37728101843137f2bbe4d9dd8607454c6c8026c9",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "vu_interpreted_calls": 1021,
+      "gs": [
+        "10306",
+        "1488514959",
+        "165361563",
+        "0"
+      ],
+      "images": {
+        "frame_09000.ppm": "a3d6fb0f7169c8b6df224c264808554cb19118ec85f08b81e504f188f24d7672",
+        "frame_09300.ppm": "a5cd1b37469eb6226242976fceb26a82677c96bf9f8cc3872dc49f7de8a3174f",
+        "frame_09600.ppm": "5d3ea16bb2211c92841e073db93fe0cbf54fc1f26a76326474feb4f43a3f571c",
+        "frame_09900.ppm": "1c862475321aa57be16843769a1e329ce8d57259a8ff6482b417e9ff13155a93",
+        "frame_10200.ppm": "784f1591d02327a0ce6ea0e389a1aa73055e101de6e67f73ac1ad81f31904225"
+      },
+      "pcm": {
+        "sample_frames": 1094714,
+        "peak_s16": 32766,
+        "pcm_sha256": "f1d7b53403905fb864503fa02060410db3d89c43579b246220ec1fa907c40fd8"
+      }
+    },
+    "candidate": {
+      "stop": [
+        10306,
+        50706741967,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "state_sha256": "e8e1085f47b59f5e16b7498392a984e95bd396967e376d037d51f0edcc8aef12",
+      "seed_sha256": "9cffe58ea375fd727ee0ff8b37728101843137f2bbe4d9dd8607454c6c8026c9",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "vu_interpreted_calls": 0,
+      "gs": [
+        "10306",
+        "1488514959",
+        "165361563",
+        "0"
+      ],
+      "images": {
+        "frame_09000.ppm": "a3d6fb0f7169c8b6df224c264808554cb19118ec85f08b81e504f188f24d7672",
+        "frame_09300.ppm": "a5cd1b37469eb6226242976fceb26a82677c96bf9f8cc3872dc49f7de8a3174f",
+        "frame_09600.ppm": "5d3ea16bb2211c92841e073db93fe0cbf54fc1f26a76326474feb4f43a3f571c",
+        "frame_09900.ppm": "1c862475321aa57be16843769a1e329ce8d57259a8ff6482b417e9ff13155a93",
+        "frame_10200.ppm": "784f1591d02327a0ce6ea0e389a1aa73055e101de6e67f73ac1ad81f31904225"
+      },
+      "pcm": {
+        "sample_frames": 1094714,
+        "peak_s16": 32766,
+        "pcm_sha256": "f1d7b53403905fb864503fa02060410db3d89c43579b246220ec1fa907c40fd8"
+      }
+    },
+    "equal": {
+      "stop": true,
+      "state_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "images": true,
+      "pcm": true
+    },
+    "closed_process_groups": 46,
+    "disc_and_canonical_card_unchanged": true
+  },
+  "retained_private_evidence": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C405-hydra-vu-incremental/verification.zip",
+    "sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+    "bytes": 8859500,
+    "c392_input_kit_sha256": "5a2b13d6ee67fcaa62391103e054eb30cdbb8c0e137b4a571fa6b391cbe36141",
+    "c404_capture_kit_sha256": "584a06633740333389e0866a36098f83a74681066ba0ada210087133dccadc03",
+    "candidate_member": "candidate/ps2run",
+    "run_receipt": "result.json"
+  },
+  "reproduction": "Extract qualify.py into an empty sibling directory beside C405 and run PYTHONDONTWRITEBYTECODE=1 python3 with that script from the project root. It verifies the C392 kit, C404 recordings and 435 retained inputs, runs the original vurecomp and relinks only VU1 objects. It regenerates the frame-8939 anchor and applies the same C404 input sequence to both runners in separate processes.",
+  "limits": [
+    "The expanded runner is a private comparison candidate. The current distribution and game profile have not been promoted.",
+    "Replay stops during the left head sequence. Platform interaction and remaining campaign still need native coverage.",
+    "Headless PCM and sampled-image equality cover this replay. Physical audio, presentation FPS and window transitions require separate measurements."
+  ]
+}
