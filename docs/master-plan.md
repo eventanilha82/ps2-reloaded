@@ -488,8 +488,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   idêntica. As retomadas a partir do primeiro corredor chegam à segunda
   porta com os mesmos comandos. R2 aciona a cinemática nos dois e, quando
   o jogo devolve o controle, o mesmo direcional leva ao próximo altar.
-  A gravação nesse altar mantém aceite próprio.
   [C416](evidence/gow1-captains-cabin.json).
+  No C417, cada runtime grava Docks of Athens no quarto espaço da sua
+  cópia do cartão, substituindo Shipwrecked Vessel. O controle que cancela
+  a sobrescrita mantém cada cópia byte a byte. Em quatro processos novos,
+  os dois runtimes carregam as duas gravações pelo menu e voltam ao altar.
+  Os cartões de origem e as cópias usadas para leitura ficam intactos.
+  [C417](evidence/gow1-docks-of-athens-save.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

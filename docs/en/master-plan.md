@@ -482,9 +482,14 @@ open while independent work may continue.
   matches, the EE RAM and snapshot differ, and one of 19 captures is
   identical. The resumed runs from the first corridor reach the second
   door with the same inputs. R2 starts the cinematic in both. When play
-  resumes, the same stick commands reach the next altar. Saving there
-  retains its own acceptance criterion.
+  resumes, the same stick commands reach the next altar.
   [C416](../evidence/gow1-captains-cabin.json).
+  In C417, each runtime writes Docks of Athens to the fourth slot of its
+  card copy, replacing Shipwrecked Vessel. Canceling the overwrite leaves
+  each copy byte-for-byte unchanged. In four fresh processes, both runtimes
+  load both saves from the main menu and return to the altar. Source cards
+  and read copies remain intact.
+  [C417](../evidence/gow1-docks-of-athens-save.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

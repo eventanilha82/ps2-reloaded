@@ -57,6 +57,10 @@ the same movement and no R2 stop at the closed door.
 The resumed segments pass the second door, complete the cinematic and
 reach the next altar once the player regains control.
 [Captain's door](../evidence/gow1-captains-cabin.json).
+At that altar, both save Docks of Athens in the fourth slot of their
+copies. Canceling preserves the card byte for byte. Each runtime loads
+both saves from the main menu and returns to the altar with the card intact.
+[Docks of Athens save](../evidence/gow1-docks-of-athens-save.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

@@ -58,6 +58,10 @@ execuções com a mesma caminhada e sem R2 ficam diante da porta fechada.
 As retomadas cruzam a segunda porta, passam pela cinemática e chegam
 ao próximo altar após a devolução do controle.
 [Porta do capitão](evidence/gow1-captains-cabin.json).
+Nesse altar, os dois gravam Docks of Athens no quarto espaço de suas
+cópias. Cancelar conserva o cartão byte a byte. Cada runtime carrega as
+duas gravações pelo menu inicial e volta ao altar, com o cartão intacto.
+[Save em Docks of Athens](evidence/gow1-docks-of-athens-save.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
