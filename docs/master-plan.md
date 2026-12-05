@@ -723,9 +723,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   espera. O nativo atual usa o endereço antigo nos quatro casos.
   Limitar o orçamento do EE ao prazo do IPU reproduz os destinos e zera
   as quatro contagens DMA. Publicar o CBP do IDEC ao passar para a busca do marcador
-  faz os 384 bytes coincidirem com a referência no C398. Restam o
-  restauro de eventos pendentes e o confronto das cenas com a referência.
+  faz os 384 bytes coincidirem com a referência no C398.
   [C392–C396/C398](evidence/ipu-bdec-deadline.json).
+  O C399 grava BDEC e IDEC com o evento de início ainda pendente e
+  restabelece seu prazo na fila do EE. No mesmo runner v57, os quatro
+  checkpoints próprios reproduzem o snapshot final e a saída da
+  execução contínua. Os controles removem apenas o evento salvo e
+  deixam o DMA sem saída nos dois casos pendentes. Reset e substituição
+  por BCLR cancelam o evento. A abertura de um v47 antes da primeira
+  decodificação reproduz a saída e o snapshot final v57. As diferenças
+  da Hydra e de Prometeu ainda exigem confronto com a referência.
+  [C399](evidence/ipu-event-restore.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.

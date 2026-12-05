@@ -721,9 +721,17 @@ open while independent work may continue.
   wait. Current native code uses the old destination in all four cases.
   Bounding the EE budget at the IPU deadline matches the destinations and
   drains all four DMA counts. Publishing IDEC CBP at the transition
-  to the start-code scan matches all 384 reference bytes in C398. Pending-event restores and the
-  retail comparison with the reference remain open.
+  to the start-code scan matches all 384 reference bytes in C398.
   [C392–C396/C398](../evidence/ipu-bdec-deadline.json).
+  C399 saves BDEC and IDEC with the startup event still pending and
+  restores its deadline on the EE queue. On the same v57 runner, all
+  four owned checkpoints match the final snapshot and output of
+  continuous execution. The controls remove just the saved event and
+  leave the DMA without output in both pending cases. Reset and a
+  replacement BCLR cancel the event. Loading a v47 save taken before
+  the first decode reproduces the final output and v57 snapshot. The
+  Hydra and Prometheus differences still require comparison with the reference.
+  [C399](../evidence/ipu-event-restore.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with

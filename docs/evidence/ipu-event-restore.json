@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "id": "C399-M5",
+  "date": "2026-12-04",
+  "scope": "Owned fixture on macOS ARM64. Headless GS/Metal 2×, PCSX2 SPU2 and the native runner's regular save/load arguments. The revised IPU runtime is a local candidate.",
+  "tested_main_commit": "a2d52e6c0481e8455db013b27096f2bcb2b713f1",
+  "integrated_runtime_commit": "7aae638685902d061252dd855ab28ef404558fb2",
+  "proofs": {
+    "native": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/qualification.zip",
+      "bytes": 98316,
+      "sha256": "9418793742333b93ee226d83f9a759417bd50e7a04aba0a0a5f0dc3d06603f04",
+      "result_sha256": "a84adbf735f4264cd2d8102bc603faf49a659f005e5a64a31401d74aaf9e07f4",
+      "closed_process_groups": 30
+    },
+    "isolated": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/isolated-controls.zip",
+      "bytes": 7340,
+      "sha256": "7fd285418aebe3c50d06f036614de34d08db974fa3c9488761e09119127840d1",
+      "result_sha256": "3a02403cd5b778646f1743ca2bb30b71f1e3e80fd4f6a583c53db963c2dae388",
+      "closed_process_groups": 9
+    },
+    "standard": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/standard-check.zip",
+      "bytes": 11817,
+      "sha256": "9ea4b0337f0e6e0b3f45ba504614a9fb2e172af76bd620d2bc2303fb03ea5e76",
+      "result_sha256": "f8534b890b7bcba76fdf30aba6cb0a80aebfcf25409d0b5bcd494038a8f5a613",
+      "closed_process_groups": 6
+    },
+    "initial_CMake_preimage_refusal": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/failure-ps2rl-c399-s0p4p_x9.zip",
+      "bytes": 44323,
+      "sha256": "4ca1bb9b92b9e53adfca8550ee2eb25a597aa2cd6b0196a6072acde7b2630d45",
+      "reported_failure": "Error: Runtime source CMakeLists.txt differs from its audited preimage; re-audit upstream"
+    }
+  },
+  "reproduction": {
+    "commands": [
+      "python3 qualify.py --repeat",
+      "python3 controls.py --repeat",
+      "python3 standard.py --repeat"
+    ],
+    "location": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore",
+    "drivers": {
+      "qualify.py": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/qualify.py",
+        "bytes": 19166,
+        "sha256": "5fba161c8cff03d32e328d8226de8c9fa31059e9b80ec990e1d502f5f1334258"
+      },
+      "fixture.py": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/fixture.py",
+        "bytes": 4738,
+        "sha256": "244c22682dfaa8e598356db29ad37f6cca2c39a473b8e374d3eacc419893f7aa"
+      },
+      "sources.py": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/sources.py",
+        "bytes": 6685,
+        "sha256": "ed989a0bbc664ccd8f09b4df696127d88e27f33aa221e29c7c249cbc240d3a52"
+      },
+      "controls.py": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/controls.py",
+        "bytes": 6044,
+        "sha256": "afd1422367eb6a31586d05dab878ed99956ee4ac1b56df8237cf6a5586164190"
+      },
+      "test_clock.hpp": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/test_clock.hpp",
+        "bytes": 1229,
+        "sha256": "a94d7dabe79205c34ba43d22dd10786184e55107719729ec595492a397f89630"
+      },
+      "standard.py": {
+        "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/standard.py",
+        "bytes": 4714,
+        "sha256": "3efc232bad94d2eb53bfe9777bb0add9ba04e40f5ff4a77b48f4ad0a17b65565"
+      }
+    },
+    "candidate_delta": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/candidate-delta.patch",
+      "bytes": 9907,
+      "sha256": "d23f27c61e2b501a92dc86586bb9fa428a9f7733bb8cceb49dc27e893ed62572"
+    },
+    "candidate_delta_manifest": {
+      "file": ".work/m5-hydra-phase/2026-12-04/C399-ipu-event-restore/candidate-delta.json",
+      "bytes": 1369,
+      "sha256": "e184d04f37dd37acd96cb2d0f6e47ca47b57a624bca5d205c901b32deaf50251"
+    },
+    "package_input_sha256": "8b5fe43f4a38f1ea5ed32da8b11a0a519bc1665c7f1a08aefb87cde2c6da86d1",
+    "workspace_and_input_contract": "Use a separate clean main checkout at the recorded base with the private drivers, the C391 overlay, the C397 package and pinned macOS tools. Run repeats serially."
+  },
+  "scheduler": {
+    "event_id": -2,
+    "requested_startup_EE_cycles": 64,
+    "FPU_identity_used_by_the_GS_CMake_preimage": "fd2a8c2f8e7c1befd35e9f5f8877e4ba02f57c3c2fbf4a3ae009eca50cbf5a3a",
+    "initial_attempt_unrelated_FPU_identity": "f75dca9f62cee0719999e946a423c293e8b620220fceb8765fc0f215dde6ec73",
+    "correction": "IPU exposes its device-specific cancellation; the EE queue owns erasure and restores the named callback from the serialized ID.",
+    "staged_sources": {
+      "runtime/src/system.cpp": "3c743cca7f73aa62750c4a0b71d537eedf1c9c526d2aefbbbdb57727da1ae0f0",
+      "runtime/src/ipu/ipu.hpp": "f44764aa5e6818cadbadd958d340b9660889c661c047a03d4cf68500ac442676",
+      "runtime/src/ipu/ipu.cpp": "afcb6cfd600159c4e91b83e759d060aaccbccc4d1afabe7c5164b039e06e8a5e",
+      "runtime/include/ps2/system.hpp": "4a168ca30ccdfd39ece6c00ca7c975641cb8f862719ebaa9a49dca494834d401"
+    }
+  },
+  "owned_fixture": {
+    "ELF_sha256": "dfa209b35c5664e483d6bb7049c805ae3e1643c9e6248b7e1f7f8c744470544b",
+    "ISO_sha256": "c0f8b034362dc3282c422fd18c1fe8d1d3a6b428fb030ba7e2ee7c311d00ea1d",
+    "reference_C394_archive_sha256": "2e5fe347fc84e06cac163ab566fea169ab87e04635128703cb193a11e8f331b5",
+    "reference_BDEC_and_IDEC_immediate_records": "Both 64-byte C399 records match the immediate BDEC and IDEC records from both PCSX2 modes in C394.",
+    "candidate_runner_sha256": "c4c62710e249b575c475a10d42089ea979facb253f13721ee4520ffd70d69df3",
+    "candidate_AOT_sha256": "bdeb4de1a74ece062aa3b07477e029ecf61182aa466fda87c2d5a90c5740cc20",
+    "same_runner_and_AOT_for_all_v57_restores": true,
+    "continuous_final_snapshot": {
+      "sha256": "b94a9c1216ac2b8140d8025c3bf05fd8ebbdc23eb25378859678d14ac5efea04",
+      "bytes": 42093408,
+      "family": 57,
+      "frame": 6,
+      "ee_cycle": 29491202,
+      "iop_cycle": 29491202
+    },
+    "continuous_stop": [
+      7,
+      34406402,
+      "frame limit reached"
+    ],
+    "continuous_mailbox_sha256": "a597d6a135eb022d0418c6e296bb766eb59419d756f55d753ec35c6d3e1e9963",
+    "finished_DMA_outputs": {
+      "bdec": {
+        "d3_qwc": 0,
+        "A_written": false,
+        "B_written": true
+      },
+      "idec": {
+        "d3_qwc": 0,
+        "A_written": false,
+        "B_written": true
+      },
+      "reset": {
+        "d3_qwc": 48,
+        "A_written": false,
+        "B_written": false
+      },
+      "replacement": {
+        "d3_qwc": 64,
+        "A_written": false,
+        "B_written": false
+      }
+    },
+    "checkpoint_and_resume": {
+      "bdec": {
+        "frame": 2,
+        "EE_cycle": 9830403,
+        "saved_snapshot_sha256": "a514b9e4f5593f7b424380406ec1c7c3149a4605410b366fd298acc71a965dff",
+        "issue_count": 9830361,
+        "remaining_EE_cycles_to_start": 26,
+        "both_DMA_destinations_still_at_sentinel": true,
+        "last_frame_after_restore": [
+          7,
+          34406402,
+          "frame limit reached"
+        ],
+        "same_final_snapshot": true,
+        "same_final_mailbox": true,
+        "control_with_only_event_removed": {
+          "snapshot_sha256": "26809f197289847e98a5399961fadcfa5e2d73cd4d30ef8fab9493423970c26b",
+          "changed_bytes": "Scheduler count decremented and exactly one 12-byte entry removed.",
+          "DMA_destinations_before_register_reads": {
+            "A_written": false,
+            "B_written": false
+          },
+          "D3_QWC_read_after_IPU_status": 48,
+          "same_final_snapshot": false
+        }
+      },
+      "idec": {
+        "frame": 3,
+        "EE_cycle": 14745603,
+        "saved_snapshot_sha256": "dbc94ef2e40c8a52a4f0f84ca8c7e893169837ca5d7f60448963588f79f46b66",
+        "issue_count": 14745561,
+        "remaining_EE_cycles_to_start": 26,
+        "both_DMA_destinations_still_at_sentinel": true,
+        "last_frame_after_restore": [
+          7,
+          34406402,
+          "frame limit reached"
+        ],
+        "same_final_snapshot": true,
+        "same_final_mailbox": true,
+        "control_with_only_event_removed": {
+          "snapshot_sha256": "2abf1cabacf9af7b6c7cfe6c252369d22aa26cf72f24f4602d1b5c5f02b66ac7",
+          "changed_bytes": "Scheduler count decremented and exactly one 12-byte entry removed.",
+          "DMA_destinations_before_register_reads": {
+            "A_written": false,
+            "B_written": false
+          },
+          "D3_QWC_read_after_IPU_status": 64,
+          "same_final_snapshot": false
+        }
+      },
+      "reset": {
+        "frame": 4,
+        "EE_cycle": 19660802,
+        "saved_snapshot_sha256": "42e1cc93bbf20c717c5e6b707c4ef2cb591bba62fccff9010ea64cd30cd4beb8",
+        "issue_count": 19660763,
+        "remaining_EE_cycles_to_start": null,
+        "both_DMA_destinations_still_at_sentinel": true,
+        "last_frame_after_restore": [
+          7,
+          34406402,
+          "frame limit reached"
+        ],
+        "same_final_snapshot": true,
+        "same_final_mailbox": true
+      },
+      "replacement": {
+        "frame": 5,
+        "EE_cycle": 24576001,
+        "saved_snapshot_sha256": "07f431fe0f5e0bd7640fa9a05c80f86526e639a6873f4bb1b586452a1d7b4955",
+        "issue_count": 24575962,
+        "remaining_EE_cycles_to_start": null,
+        "both_DMA_destinations_still_at_sentinel": true,
+        "last_frame_after_restore": [
+          7,
+          34406402,
+          "frame limit reached"
+        ],
+        "same_final_snapshot": true,
+        "same_final_mailbox": true
+      }
+    }
+  },
+  "legacy": {
+    "family_and_frame": [
+      47,
+      1
+    ],
+    "decode_event_pending": false,
+    "legacy_seed_sha256": "a051f1d4e12a08d8c36fb0768ff5dd5a0d2c6eeb1ddb256e695b95e5f1cb1ee7",
+    "re_saved_family": 57,
+    "same_final_snapshot_as_v57_continuous": true,
+    "same_final_mailbox_as_v57_continuous": true
+  },
+  "isolated_controls": {
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "fifo": {
+      "pending_boundary_roundtrip": true,
+      "partial_roundtrip": true,
+      "legacy_pending_restore": true,
+      "invalid_prefetch_rejected": true,
+      "command_latch_roundtrip": true
+    },
+    "pipeline": {
+      "stock_44_read": true,
+      "stock_44_pending_output": true,
+      "separate_latches": true,
+      "pending_vdec": true,
+      "pending_bdec": true,
+      "held_request": true,
+      "open_request": true,
+      "first_burst_before_fdec": true,
+      "late_bdec_restore": true,
+      "late_idec_restore": true,
+      "soft_reset_busy": true,
+      "invalid_flags_rejected": true
+    }
+  },
+  "standard_checks": {
+    "rust": 67,
+    "python": 131,
+    "command": "scripts/check.sh",
+    "candidate_CLI_sha256": "b2b1f5aa18ac257310abee9c0c4828c34bbb543ebc1bb227e1d640c5cf566052",
+    "installed_cmake": {
+      "version": "cmake version 4.1.3",
+      "sha256": "9679a96529dc871dd2e628140fdcf876b1283a53674ddb4034f87d6f1a96771f"
+    },
+    "fixture_temporary_directory_on_workspace_filesystem": true
+  },
+  "open_acceptance": [
+    "Retail timing and image/PCM comparisons against PCSX2 in GoW I and II.",
+    "General snapshot migration and host qualification. The v47 fixture is captured before issuing the first decode. The tested v57 writer and reader are the same runner.",
+    "Exact hardware decode/IRQ deadlines and compatibility with other private prototypes."
+  ]
+}
