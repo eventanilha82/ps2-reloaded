@@ -1,0 +1,578 @@
+{
+  "schema": 1,
+  "id": "C391-M5",
+  "date": "2026-12-04",
+  "scope": {
+    "candidate": "Experimental runtime source staged by the macOS ARM64 CLI with fixed dependencies. Public owned-ISO gates run headless. Retail replays use GS/Metal 2×, PCSX2 SPU2 and SDL dummy.",
+    "timing": "The fixtures compare settled MMIO and DMA progress. Exact IRQ deadlines, the decode scheduling delay and reprogramming the output DMA immediately after CMD retain separate checks.",
+    "retail": "Finite matched-input replays and snapshot writes do not qualify campaign completion, playback through physical audio or acceptance on a different host."
+  },
+  "runtime": {
+    "tested_base": "5f1cd6ddd91f9a3fc7b62f4eacf3852fb1e92863",
+    "staged_ipu_sha256": "87741559603cab8840a53bc08efad6cbaef87ff0b6bf19a35ff1ebee0a3e8a88",
+    "source_sha256": {
+      "crates/runtime-bridge/src/source_patch.rs": "72b35a8ad748f9dcffcb62298bc5890284bf247220c8558282cb379d34d10e6c",
+      "crates/runtime-bridge/src/spu2.rs": "e6f13404c66d075bac12d59ad7b65641860bf897760715942ff3c2957e69a2d9",
+      "native/state_format.hpp": "6d1e8ede7966e5b8b6e8bf724381c6266e3d675429533bf4bdb363b090e8a892",
+      "patches/ps2-web-recomp-ipu-pipeline.toml": "1c15b9115664a3a568715e925cb5714f97fa2a1550eb4beccf934f9a5a7dec2f",
+      "scripts/check.sh": "819fd6c9d2b2b71a1a28e2cb7669a2318ce43f24c13b1fc0b00563bf2813b07a",
+      "scripts/ee_reference_smoke.py": "caa28ca79700525a2795ace2da524fdf330adc236bde0d71343a00f8b133cb82",
+      "scripts/gs_native_smoke.py": "10a21d5f0453b0cbb763be86ecbc2f99344adee9b15b2e575a64c6a35af8eff5",
+      "scripts/windows_host_smoke.py": "2c5058bc306058323e23035fe1333eeb97ad477fc4eba580da8aef7c8f41bd09",
+      "tests/fixtures/ipu-dma-refill-reference.json": "c8584448336f6058f99403cbeca591ac903dc704853aab624428dab0679aa2fd",
+      "tests/fixtures/ipu-pipeline-reference.json": "ebd743829b08499884d98d489fe33bed80aa4a561e5fa0cda4740fbb282aee8d",
+      "tests/ipu_fifo_fixture.py": "326f79fa17186650de1a67fd4d8e532f33c3d5c2c420bbe4bf55088a045983a9",
+      "tests/ipu_fifo_state.cpp": "9d587dd3bca8221dcd2c6c3d8fe014bab2d2b184d6eb5533dfd3c2939b281c32",
+      "tests/ipu_pipeline_fixture.py": "9010bb88182964cd1953e5626b74161754cb3b2fa2c138366650ee1a4e0d09d6",
+      "tests/ipu_pipeline_state.cpp": "6439c7ee5ad7a078a702353cdb6b404e191aec0e4765cc1a4ddbae68172bb59b",
+      "tests/test_ee_fixture.py": "e99609138546fc41acc807f5db6918a8229ec3879b12d67afc5dc98f8e134e0e"
+    },
+    "launcher_sha256": "ad1bc531dca33c34d694eefcf89beae30ba14dd6ff91faf803b89f74b53a649b",
+    "dependency_donor_sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+    "closed_process_groups": 25
+  },
+  "decision": "Hold the runtime change pending attribution and independent reference comparison of the divergent GoW I and II images and PCM.",
+  "candidate_patch": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/candidate.patch",
+    "bytes": 110119,
+    "sha256": "dbb9c670bce17f71e57734a99441304d98f004ecb4fcfa33909baf8c373f23c9"
+  },
+  "standard_check": {
+    "rust": 67,
+    "python": 131,
+    "command": "scripts/check.sh"
+  },
+  "public_gates": {
+    "ipu-dma": {
+      "cases": 3,
+      "mailbox_bytes": 208,
+      "fixture_sha256": "3a547d7548c0320c7b2f12256453ded94416518a35d5d433c217f3ab966b97d4",
+      "mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc",
+      "runner_sha256": "77556322d2d4e4e84aef1ee1e12467966034ebefcbaee7bb2e328398e4ecdfad",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+      "native_log_sha256": "4a87e089ea2061150f180819c5994cdbffac6423a21ff5892716aea798125e45",
+      "reference": "tests/fixtures/ipu-dma-reference.json"
+    },
+    "ipu-pipeline": {
+      "cases": 27,
+      "mailbox_bytes": 1360,
+      "fixture_sha256": "a9e3662a5c877365fecb48007abcd3e2f01cd84c5bd02d329e7dd7fdfdacda15",
+      "mailbox_sha256": "0474b0f6dc9adaa7421da43f8224b2096428059db05b1ac2de142c53d3b1fd3c",
+      "runner_sha256": "b9ec7535bf9fa97b339f72284be593fbbd3337c3135d08f3ffd50e72b2ce8d18",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached",
+      "native_log_sha256": "ab7dd05fe1d5dbbdbc8349c633695b81ac79a05f7c33a35b980673f225901faa",
+      "reference": "tests/fixtures/ipu-pipeline-reference.json"
+    },
+    "ipu-dma-refill": {
+      "cases": 72,
+      "mailbox_bytes": 2368,
+      "fixture_sha256": "b8ca50cd80cdfb9f703fa9305fca7e992a4a2960bfbc7888b7537ca4b7a60b72",
+      "mailbox_sha256": "a2ce240553e41efa15ab1443f9cb96edfa4a59b6b9892a0cf04bcc0ec5c3bbd7",
+      "runner_sha256": "9831ff873b5f1175f13cde0b210f40c94c6cc5c6df07283d7de4a28f53b06898",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+      "native_log_sha256": "b9c89bb596c4590499b7c45c65231b698a1b8f1efeb24d04719204560af865ea",
+      "reference": "tests/fixtures/ipu-dma-refill-reference.json"
+    },
+    "ipu-command-data": {
+      "cases": 30,
+      "mailbox_bytes": 1024,
+      "fixture_sha256": "b098e0a53c07491cdf3afde80c5f6201b736e2b4cdd80017c30d7ee22d752c65",
+      "mailbox_sha256": "9d9845b5ed185bf40f53f9621ab83e3bb9116b3865114e9b79bfd96dfe5a1596",
+      "runner_sha256": "c07e7459135d1873d8cfa2d6680fcb0614717eda3d088bf7e3582557d75ccbb8",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached",
+      "native_log_sha256": "7e57a1c31637e5859baaf4e943148e8234a3ffc8c14ff63e12691e5b60c04909",
+      "reference": "tests/fixtures/ipu-command-data-reference.json"
+    },
+    "dma-chcr": {
+      "cases": 14,
+      "mailbox_bytes": 512,
+      "fixture_sha256": "cbcfa68350cea832d0852083b4a6a5952e926550a046f02857eaa4cf635d5fa6",
+      "mailbox_sha256": "455430457e7c09a2d0bf3a33b01669e7b12885a9baaf80eef571bc17fae81ab4",
+      "runner_sha256": "99de4427cec85ea939aa891f07a7c38353c8eff53a623e115f6f153822e04d4d",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached",
+      "native_log_sha256": "51e604836fcd0afdd8af559ca30f6749b7de31c93e39a18f2280d48d1872b8f8",
+      "reference": "tests/fixtures/dma-chcr-reference.json"
+    },
+    "vif-tag": {
+      "cases": 12,
+      "mailbox_bytes": 704,
+      "fixture_sha256": "0deb367295c0aa4ce3506fcd33f82c248f23c07ea4c5f081584cb19223063443",
+      "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+      "runner_sha256": "4604e7c05efd21b159c4425cf61c0ebd98c15e50f8bfd822b183b3c64074ff76",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+      "native_log_sha256": "18271d703c3cec96287e83733215d15ba1c5476395ab738549e23401cb9da39e",
+      "reference": "tests/fixtures/vif-tag-reference.json"
+    }
+  },
+  "late_output_diagnostic": {
+    "reference_stops": {
+      "interpreter": [
+        90,
+        442368001,
+        "frame limit reached"
+      ],
+      "recompiler": [
+        90,
+        442368000,
+        "frame limit reached"
+      ]
+    },
+    "different_cases": {
+      "stock": 22,
+      "relink": 22,
+      "previous-candidate": 4,
+      "refined": 0
+    },
+    "late_rows": {
+      "bdec-output-dma-not-started": {
+        "top": 0,
+        "top_busy": 2147483648,
+        "ctrl": 2164276993,
+        "bp": 65872,
+        "cmd_busy": 0,
+        "in_qwc": 0,
+        "out_qwc": 0
+      },
+      "bdec-eight-output-qwords-drained": {
+        "top": 0,
+        "top_busy": 2147483648,
+        "ctrl": 2164277121,
+        "bp": 65900,
+        "cmd_busy": 0,
+        "in_qwc": 0,
+        "out_qwc": 0
+      },
+      "bdec-late-output-finished": {
+        "top": 439,
+        "top_busy": 0,
+        "ctrl": 16826112,
+        "bp": 131184,
+        "cmd_busy": 0,
+        "in_qwc": 0,
+        "out_qwc": 0
+      },
+      "idec-output-dma-not-started": {
+        "top": 0,
+        "top_busy": 2147483648,
+        "ctrl": 2164276993,
+        "bp": 65872,
+        "cmd_busy": 0,
+        "in_qwc": 0,
+        "out_qwc": 0
+      },
+      "idec-eight-output-qwords-drained": {
+        "top": 0,
+        "top_busy": 2147483648,
+        "ctrl": 2164276993,
+        "bp": 65901,
+        "cmd_busy": 0,
+        "in_qwc": 0,
+        "out_qwc": 0
+      },
+      "idec-late-output-finished": {
+        "top": 439,
+        "top_busy": 0,
+        "ctrl": 16826112,
+        "bp": 131184,
+        "cmd_busy": 0,
+        "in_qwc": 0,
+        "out_qwc": 0
+      }
+    },
+    "baseline_allocation_retry": "A 1 GiB RAM volume lacked backing space for GS. The existing runner and objects were replayed with a fresh scoped TMPDIR."
+  },
+  "initial_input_burst_isolated": {
+    "pre-burst-product": {
+      "source_sha256": "f09a63926c567522fdd47b891f702691d108763879ee31ca9028161a861bd795",
+      "before_busy": 2147483648,
+      "qwc": 65527,
+      "pointer": 67584,
+      "top": 305419896,
+      "after_busy": 0
+    },
+    "burst-product": {
+      "source_sha256": "87741559603cab8840a53bc08efad6cbaef87ff0b6bf19a35ff1ebee0a3e8a88",
+      "before_busy": 2147483648,
+      "qwc": 65528,
+      "pointer": 67328,
+      "top": 305419896,
+      "after_busy": 0
+    }
+  },
+  "isolated_ipu_section": {
+    "legacy_version": 44,
+    "current_version": 54,
+    "stock_44_read": true,
+    "stock_44_pending_output": true,
+    "separate_latches": true,
+    "pending_vdec": true,
+    "pending_bdec": true,
+    "held_request": true,
+    "open_request": true,
+    "first_burst_before_fdec": true,
+    "late_bdec_restore": true,
+    "late_idec_restore": true,
+    "soft_reset_busy": true,
+    "invalid_flags_rejected": true,
+    "legacy_sha256": "b1bb972b3b22a42f60b56a9080481b82b128f889debd6ce68e9041d5a7841b3f",
+    "runtime_source_sha256": "87741559603cab8840a53bc08efad6cbaef87ff0b6bf19a35ff1ebee0a3e8a88"
+  },
+  "snapshot_family_compile_only": {
+    "scope": "Compile-only C++ snapshot version policy on macOS; each family is checked from 0 through 64.",
+    "policy_sha256": "6d1e8ede7966e5b8b6e8bf724381c6266e3d675429533bf4bdb363b090e8a892",
+    "families": [
+      {
+        "family": "normal",
+        "target_arch": "arm64",
+        "defines": [],
+        "writer": 54,
+        "reader": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          14,
+          24,
+          34,
+          44,
+          54
+        ]
+      },
+      {
+        "family": "wgpu-web",
+        "target_arch": "arm64",
+        "defines": [
+          "PS2_RELOADED_GS_HW"
+        ],
+        "writer": 55,
+        "reader": [
+          10,
+          11,
+          15,
+          25,
+          35,
+          45,
+          55
+        ]
+      },
+      {
+        "family": "metal-web",
+        "target_arch": "arm64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_METAL"
+        ],
+        "writer": 56,
+        "reader": [
+          12,
+          16,
+          26,
+          36,
+          46,
+          56
+        ]
+      },
+      {
+        "family": "metal-pcsx2",
+        "target_arch": "arm64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_METAL",
+          "PS2_RELOADED_SPU2_PCSX2"
+        ],
+        "writer": 57,
+        "reader": [
+          13,
+          17,
+          27,
+          37,
+          47,
+          57
+        ]
+      },
+      {
+        "family": "vulkan-x86-web",
+        "target_arch": "x86_64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_VULKAN"
+        ],
+        "writer": 58,
+        "reader": [
+          18,
+          28,
+          38,
+          48,
+          58
+        ]
+      },
+      {
+        "family": "vulkan-x86-pcsx2",
+        "target_arch": "x86_64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_VULKAN",
+          "PS2_RELOADED_SPU2_PCSX2"
+        ],
+        "writer": 59,
+        "reader": [
+          19,
+          29,
+          39,
+          49,
+          59
+        ]
+      },
+      {
+        "family": "vulkan-arm-web",
+        "target_arch": "arm64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_VULKAN"
+        ],
+        "writer": 60,
+        "reader": [
+          20,
+          30,
+          40,
+          50,
+          60
+        ]
+      },
+      {
+        "family": "vulkan-arm-pcsx2",
+        "target_arch": "arm64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_VULKAN",
+          "PS2_RELOADED_SPU2_PCSX2"
+        ],
+        "writer": 61,
+        "reader": [
+          21,
+          31,
+          41,
+          51,
+          61
+        ]
+      },
+      {
+        "family": "d3d12-web",
+        "target_arch": "x86_64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_D3D12"
+        ],
+        "writer": 62,
+        "reader": [
+          22,
+          32,
+          42,
+          52,
+          62
+        ]
+      },
+      {
+        "family": "d3d12-pcsx2",
+        "target_arch": "x86_64",
+        "defines": [
+          "PS2_RELOADED_GS_HW",
+          "PS2_RELOADED_GS_D3D12",
+          "PS2_RELOADED_SPU2_PCSX2"
+        ],
+        "writer": 63,
+        "reader": [
+          23,
+          33,
+          43,
+          53,
+          63
+        ]
+      }
+    ]
+  },
+  "retail": {
+    "gow1": {
+      "stop": [
+        8105,
+        39877557843,
+        "frame limit reached"
+      ],
+      "retained_samples": 9,
+      "equal_capture_count": 2,
+      "same_capture_frames": true,
+      "previous_vs_integrated": {
+        "loaded_frame": true,
+        "stop": false,
+        "saved_frame": true,
+        "snapshot": false,
+        "card_sha256": true,
+        "audio": false,
+        "captures": false,
+        "vu_fallbacks": true,
+        "metal": false,
+        "EE_RAM_sha256": false,
+        "hud": true
+      },
+      "EE_cycle_delta": 1,
+      "PCM_equal": false,
+      "PCM": {
+        "sample_frames": 6490487,
+        "peak_s16": 32766,
+        "pcm_sha256": "5984b8ea5ec3c6ee1d879218fed1e972d3a9ac21d0bb500370312c843b8f543f"
+      },
+      "EE_RAM_sha256": "c4470595ac75c1bc7256a5c59dac54178de524f47483d0d75a90b0061ceb3128",
+      "state_load_frame": null,
+      "state_load_family": null,
+      "state_save_frame": 8104,
+      "state_save_family": 57,
+      "retail_iso_and_card_originals_match": true,
+      "vu1_fallbacks": 0,
+      "gs_host_errors": 0,
+      "retail_log_sha256": "5cfaa953fc0f3dfe430d12b985061699558e785a7ab6a27bc29bf397c875f9a2",
+      "origin_sha256": "f9e026fb947ed8171c396f7058a07d6832db64dda323a77e51bdf77c5b93efcd",
+      "earlier_native_comparison_at_2700": {
+        "same_early_events": true,
+        "image_sha256": {
+          "candidate": "da3d755150e24e25c761b957fbaf6592e6881634730bc2f5b8cb458f117179aa",
+          "v37": "f730f6c501e3f605a1a7025c04296a630df9a9485510873f607a69c18b47c93c",
+          "v47": "605f61fc1db0aa1a10705002271b59212ba71f75b4cdfcb8a98e60daf01d932e"
+        }
+      }
+    },
+    "gow2": {
+      "stop": [
+        14670,
+        72178145641,
+        "frame limit reached"
+      ],
+      "retained_samples": 21,
+      "equal_capture_count": 14,
+      "same_capture_frames": true,
+      "previous_vs_integrated": {
+        "loaded_frame": true,
+        "stop": false,
+        "saved_frame": true,
+        "snapshot": false,
+        "card_sha256": true,
+        "audio": false,
+        "captures": false,
+        "vu_fallbacks": true,
+        "metal": false,
+        "EE_RAM_sha256": false,
+        "ipu_output_qwords": true,
+        "ipu_commands": false
+      },
+      "EE_cycle_delta": -2,
+      "PCM_equal": false,
+      "PCM": {
+        "sample_frames": 3160769,
+        "peak_s16": 32766,
+        "pcm_sha256": "ec6afe87dc3817b2a9b560638b95f95631ace636724efbd97bda48a6d7533652"
+      },
+      "EE_RAM_sha256": "79fd7adf2f10a328d51bbab977ef76b71dbe941378c2037ee2a44134e8c7fcb7",
+      "state_load_frame": 10723,
+      "state_load_family": 27,
+      "state_save_frame": 14669,
+      "state_save_family": 57,
+      "retail_iso_and_card_originals_match": true,
+      "vu1_fallbacks": 0,
+      "gs_host_errors": 0,
+      "retail_log_sha256": "953b0dca1a7afca8695c1a1ae86aeb23d4b720011446cde323ab0ad454951170",
+      "origin_sha256": "91f008689ca75a81c72b94d9e7ba9d01a69c394275bb78e2ad0b9c804a4a436e",
+      "ipu_output_qwords": 124461168,
+      "ipu_commands": {
+        "0": 3248,
+        "2": 1042861,
+        "3": 3775266,
+        "4": 1905167,
+        "5": 134,
+        "7": 2076
+      }
+    }
+  },
+  "retained": {
+    "final": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/integrated.zip",
+      "bytes": 179781,
+      "sha256": "bbab719b76c3c99bd33db2f7ae600033f22597bf756d6227f0f855709b848ed4"
+    },
+    "late_output": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/late-output.zip",
+      "bytes": 102242,
+      "sha256": "e72d81c199a7d93233a7e825601acfdacfc3a389d607c7e5557d9b2657441cc4"
+    },
+    "previous_retail": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C389-dma-chcr/qualification.zip",
+      "bytes": 1295207,
+      "sha256": "ffbf60cba06eb96cf3b200969e4a4eab1a405d152e453e88fdea979d4f400832"
+    },
+    "fifo_reference": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C388-top-dma/qualification.zip",
+      "bytes": 88393,
+      "sha256": "4e130919964e1aaad6e74f1f07a7af4431436bf02d6974bfd4b388ad7f5fe188"
+    },
+    "hydra_earlier_window": {
+      "path": ".work/m5-hydra-phase/2026-12-04/qualification.zip",
+      "bytes": 202493,
+      "sha256": "fd8d4eef330bf7293eed65647c79d2f6659ebe5e99bd573439f59f2ba31c8055"
+    }
+  },
+  "supporting_local_files": {
+    "fixture_late.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/fixture_late.py",
+      "bytes": 5402,
+      "sha256": "c6b4beeca136a58d27d5ebb06c4e916ac0938593d7a404e1c71169c534533d7b"
+    },
+    "observe_late.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/observe_late.py",
+      "bytes": 2625,
+      "sha256": "9098c54df97df95d795313d7bce0092b98844041feb9a6e6eeb42955690fec42"
+    },
+    "recover_late.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/recover_late.py",
+      "bytes": 5836,
+      "sha256": "23339edef387a9253077815f305b2c8cab465ea08ee6913d5c3dff1d250b144e"
+    },
+    "late_model.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/late_model.py",
+      "bytes": 2246,
+      "sha256": "1720632920f773fe5cf315fe517407648713568e0ec6136a4cd89bccb0e72a62"
+    },
+    "first_burst_probe.cpp": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/first_burst_probe.cpp",
+      "bytes": 1209,
+      "sha256": "b851a22c0f6353deffa71986e264fd898ab6a72865eb5d49ceda5d3023e732d2"
+    },
+    "first-burst.json": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/first-burst.json",
+      "bytes": 463,
+      "sha256": "ce0310ef49cc52162148ebe82dd2e48b056ee081ddf174b33d10cb30a1625428"
+    },
+    "snapshot-families.json": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/snapshot-families.json",
+      "bytes": 3071,
+      "sha256": "ce5a89ab7314820a67c588bd9396a9e39b08bd9a9d3f8482151fbc68a4c5d94d"
+    },
+    "qualify.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C391-ipu-runtime/qualify.py",
+      "bytes": 14191,
+      "sha256": "0626488fd923e3749913a0979d1f3e40fb431aa191db77ca4d56e4ce4eda9e7b"
+    }
+  },
+  "reproduction": {
+    "preconditions": "Use the pinned retained package, reference and replay inputs and main at the measured source base or a documentation-only descendant. Apply the recorded candidate patch in a clean checkout of that source. Copy qualify.py to a new sibling directory without integrated.zip for a repeat.",
+    "check": "scripts/check.sh",
+    "native_regressions": [
+      "python3 -B scripts/ee_reference_smoke.py --suite ipu-dma",
+      "python3 -B scripts/ee_reference_smoke.py --suite ipu-pipeline",
+      "python3 -B scripts/ee_reference_smoke.py --suite ipu-dma-refill",
+      "python3 -B scripts/ee_reference_smoke.py --suite ipu-command-data",
+      "python3 -B scripts/ee_reference_smoke.py --suite dma-chcr",
+      "python3 -B scripts/ee_reference_smoke.py --suite vif-tag"
+    ],
+    "full_qualification": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B <new-C391-sibling-directory>/qualify.py"
+  }
+}

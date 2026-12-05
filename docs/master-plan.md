@@ -703,6 +703,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   de VDEC e BDEC e o pedido de recarga. Integração, snapshots
   completos e replays de jogos têm aceite próprio.
   [C390](evidence/ipu-top-command-phases.json).
+  A candidata C391 passa nos 6.176 bytes de seis suítes da CLI e
+  restaura isoladamente as fases do IPU, inclusive a saída parcial
+  gravada em v44. No replay da Hydra, o HUD e o cartão coincidem, e sete
+  de nove imagens e o PCM diferem do build anterior. Em Prometeu, sete
+  de 21 imagens e o PCM diferem. A retomada carrega v27, grava v57 e
+  conserva a contagem de quadwords de saída do IPU. O aceite da candidata
+  depende de atribuir as diferenças e confrontá-las com a referência.
+  [C391](evidence/ipu-pipeline-retail-comparison.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.

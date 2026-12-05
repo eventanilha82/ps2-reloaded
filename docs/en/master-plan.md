@@ -701,6 +701,14 @@ open while independent work may continue.
   The isolated test restores the VDEC and BDEC waits and the refill
   request. Integration, whole snapshots and game replays have
   their own acceptance checks. [C390](../evidence/ipu-top-command-phases.json).
+  The C391 candidate matches all 6,176 bytes across six CLI suites and
+  restores the IPU phases in isolation, including partial output saved in
+  v44. The Hydra replay matches the HUD and card, and seven of nine images
+  and PCM differ from the previous build. At Prometheus, seven of 21 images
+  and PCM differ. The replay loads v27, writes v57 and preserves the IPU
+  output count. Acceptance requires attributing the differences and
+  comparing them with the reference.
+  [C391](../evidence/ipu-pipeline-retail-comparison.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with
