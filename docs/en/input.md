@@ -42,6 +42,18 @@ boundary yields to live input.
 ```
 
 This holds the left stick left while operating the right stick.
+
+In a headless Reloaded restore, the snapshot at frame `f` already contains
+that vblank's input. The resumed segment applies new inputs starting at
+`f+1`. When combining segments in one process, a multi-frame event starting
+at `f` moves to `f+1` and keeps its original end. A one-frame event at `f`
+has zero active samples after the restore. Preserve the release or stick
+centering that the script would apply at `f+1`.
+
+After restoring frame 22171, `--axis 22171:lx:39:16` matches
+`--axis 22172:lx:39:15` in the verified single-process replay.
+[Comparison](../evidence/gow1-hydra-mast-recovery.json).
+
 `tests/window_input.cpp` covers keyboard/gamepad through SIO2;
 `tests/script_input.cpp` uses real parsing/application and frame boundaries.
 [Adaptations](CONTRIBUTIONS.md) · [Evidence](../evidence/scripted-input.json).

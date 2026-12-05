@@ -42,6 +42,18 @@ fim dos eventos devolve o pad à entrada ao vivo.
 ```
 
 O exemplo mantém o analógico esquerdo à esquerda enquanto aciona o direito.
+
+Na retomada headless do Reloaded, o estado salvo no quadro `f` já contém
+o input daquele vblank. O trecho retomado aplica novos comandos a partir
+de `f+1`. Ao juntar trechos em um processo, uma entrada de vários quadros
+que começava em `f` passa a começar em `f+1`, com o mesmo fim. Uma entrada
+de um quadro em `f` tem zero amostras ativas após a retomada. Preserve a
+soltura ou a recentralização que o roteiro aplicaria em `f+1`.
+
+Ao retomar o quadro 22171, `--axis 22171:lx:39:16` equivale a
+`--axis 22172:lx:39:15` no replay em processo único conferido.
+[Comparação](evidence/gow1-hydra-mast-recovery.json).
+
 `tests/window_input.cpp` cobre teclado/gamepad até SIO2;
 `tests/script_input.cpp` usa parser/aplicação reais e limites de frames.
 [Adaptações](CONTRIBUTIONS.md) · [Evidência](evidence/scripted-input.json).

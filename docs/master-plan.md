@@ -414,6 +414,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ARM64 repetem um trecho de 1.152 quadros com estado, ciclo e 16 capturas
   iguais. O primeiro golpe no Reloaded e a vitória seguem abertos.
   [C408](evidence/gow1-hydra-mast-circle.json).
+  No C409, o Reloaded também aciona o primeiro golpe com Círculo.
+  A entrada neutra deixa o aviso expirar. Em processo único, alinhar o
+  primeiro pulso após o quadro da retomada iguala cinco capturas, o
+  snapshot final e o ciclo de parada. Um segundo controle reproduz o
+  trecho de defesa e ataque ao aplicar a mesma fase ao analógico. As 14
+  capturas desse trecho igualam, ante 0/14 sem o alinhamento. O segundo
+  golpe e a vitória seguem abertos. [C409](evidence/gow1-hydra-mast-recovery.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

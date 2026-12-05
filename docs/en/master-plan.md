@@ -410,6 +410,13 @@ open while independent work may continue.
   the main meter reaches 65. Two ARM64 runners repeat a 1,152-frame segment
   with matching snapshots, stop cycles and 16 captures. The first strike
   in Reloaded and victory remain open. [C408](../evidence/gow1-hydra-mast-circle.json).
+  In C409, Circle also triggers the first mast strike in Reloaded. Neutral
+  input lets the prompt expire. In a single process, aligning the first
+  pulse after the checkpoint frame matches five captures, the final
+  snapshot and stop cycle. A second control reproduces the guard and
+  attack sequence by aligning its first analog-stick event. All 14 shared
+  captures match, up from 0/14 with the original schedule. The second strike
+  and victory remain open. [C409](../evidence/gow1-hydra-mast-recovery.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
