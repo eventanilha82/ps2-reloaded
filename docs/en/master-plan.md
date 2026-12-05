@@ -377,6 +377,12 @@ open while independent work may continue.
   sites used by the historical route. The exact store instruction and
   contact geometry retain their own checks.
   [C402/C403](../evidence/gow1-hydra-pad-edge.json).
+  In C404, both replays knock down the left head after restoring their own
+  checkpoints. PCSX2 also triggers the platform and keeps the left meter at
+  zero after 270 frames without input. The interaction remains open in
+  Reloaded. The native segment records 1,021 interpreted VU1 calls and six
+  recordings for AOT profile expansion. Continuous campaign and timing
+  equivalence remain open. [C404](../evidence/gow1-hydra-left-head.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

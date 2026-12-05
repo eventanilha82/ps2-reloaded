@@ -379,6 +379,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   paridade com o replay nominal e registra zero passagens pelos quatro pontos
   de contato da rota histórica. A instrução exata e a geometria mantêm
   validação própria. [C402/C403](evidence/gow1-hydra-pad-edge.json).
+  No C404, os dois replays derrubam a cabeça esquerda após restaurar
+  checkpoints próprios. O PCSX2 também aciona a plataforma e mantém a
+  barra esquerda em zero após 270 quadros sem comandos. O Reloaded ainda
+  precisa concluir essa interação. O trecho nativo registra 1.021 chamadas
+  VU1 interpretadas e seis gravações para ampliar o perfil AOT. Campanha
+  contínua e equivalência temporal seguem abertas.
+  [C404](evidence/gow1-hydra-left-head.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
