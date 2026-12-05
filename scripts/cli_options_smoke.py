@@ -61,8 +61,21 @@ def finish_observed_native(observer):
             current = remaining()
             if not any(current.values()):
                 break
-    return {'needed': any(initial.values()), 'initial': initial, 'signals': signals,
-            'final': current, 'complete': not any(current.values())}
+    result = {'needed': any(initial.values()), 'initial': initial, 'signals': signals,
+              'final': current, 'complete': not any(current.values())}
+    if not result['complete']:
+        try:
+            listing = subprocess.run(['ps', '-axo', 'pid=,ppid=,pgid=,stat='],
+                                     capture_output=True, text=True, check=True, timeout=3).stdout
+            members = []
+            for line in listing.splitlines():
+                pid, parent, group, status = line.split()
+                if int(group) == observer['pgid']:
+                    members.append({'pid': int(pid), 'parent_pid': int(parent), 'status': status})
+            result['remaining_group_members'] = members
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            result['member_list_error'] = str(error)
+    return result
 
 
 def main():
