@@ -46,6 +46,16 @@ com uma gravação truncada conserva o cache anterior. Os dois artefatos
 passam em `verify --native-gs`, e `run --native-gs` reabre o atualizado
 de 1× a 4× sem recompilar. [C420](evidence/macos-athens-vu-package.json).
 
+O teste de consumo Linux e Windows também exige a continuação de um perfil
+nativo registrado pelo pacote extraído. Uma ISO própria gera uma gravação VU.
+O teste cancela a primeira compilação após observar o preparo, repete com
+a mesma gravação e aplica `refresh-runtime`. As três aberturas comparam
+quadros, ciclos, RAM integral e cartão. Linux observa grupos POSIX. Windows
+exige o encerramento da árvore do Job e usa os arquivos de dependências
+extraídos. O controle ARM64 do teste passou em Metal com o mixer PCSX2.
+A execução dos gates atualizados nos hosts Linux e Windows permanece
+pendente. [C423](evidence/native-package-incremental.json).
+
 ## Reprodução
 
 Depois de preparar o programa próprio com

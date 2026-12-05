@@ -445,6 +445,8 @@ if ($packageReport.passed -ne $true -or $packageReport.platform -ne 'windows-x86
     $packageReport.native_installation_recovery.actual_partial_install_rejected -ne $true -or
     $packageReport.native_installation_recovery.preserved_SHA256_and_mtime -ne $true -or
     $packageReport.native_installation_recovery.after.Count -ne 2 -or
+    $packageReport.native_incremental.report.passed -ne $true -or
+    $packageReport.native_incremental.report.actual_mid_build_cancellation.cancelled_after_prepare -ne $true -or
     $packageReport.native_ISO_consumer.reports.Count -ne 2 -or
     $packageReport.native_ISO_consumer.extracted_CLI_SHA256 -cne $packageReport.launcher_SHA256) {
     throw 'Incomplete extracted native framework package candidate proof.'

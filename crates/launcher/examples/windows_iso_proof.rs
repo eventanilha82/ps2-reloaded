@@ -1,5 +1,8 @@
 //! Own-ISO qualification of the public Windows CLI and registered native runner.
 //! Uses the same production builder/Job; snapshots use original runner arguments.
+#[path = "support/stage_interrupt.rs"]
+mod stage_interrupt;
+
 use anyhow::{Result, ensure};
 use runtime_bridge::{ContextPaths, Receipt, gs_runner, spu2};
 use std::{
@@ -711,45 +714,15 @@ fn interrupted_build(
     directory: &Path,
     parent_cancel: &AtomicBool,
 ) -> Result<PathBuf> {
-    let root = native_stage_root(ctx);
-    let known = native_stages(ctx)?;
-    let stopped = AtomicBool::new(false);
     let log = directory.join("cli-interrupted-build.log");
-    std::thread::scope(|scope| -> Result<PathBuf> {
-        let observer = scope.spawn(|| -> Result<PathBuf> {
-            let until = std::time::Instant::now() + Duration::from_secs(45);
-            while std::time::Instant::now() < until {
-                if parent_cancel.load(Ordering::Relaxed) {
-                    stopped.store(true, Ordering::Relaxed);
-                    anyhow::bail!("Own proof interrupted");
-                }
-                for entry in fs::read_dir(&root)? {
-                    let path = entry?.path();
-                    if !known.contains(&path) && path.join("native-host.cmake").is_file() {
-                        stopped.store(true, Ordering::Relaxed);
-                        return Ok(path);
-                    }
-                }
-                std::thread::sleep(Duration::from_millis(10));
-            }
-            stopped.store(true, Ordering::Relaxed);
-            anyhow::bail!("Own cancellation did not observe actual native preparation")
-        });
-        let mut command = build_command(ctx, cli, archive, dependencies, &receipt.source, audio);
-        let outcome =
-            runtime_bridge::run_logged(&mut command, &log, Some(Duration::from_secs(60)), &stopped);
-        let stage = observer
-            .join()
-            .map_err(|_| anyhow::anyhow!("Own native-preparation observer panicked"))??;
-        let error = outcome
-            .err()
-            .ok_or_else(|| anyhow::anyhow!("Interrupted build was accepted"))?;
-        ensure!(
-            format!("{error:#}").contains("interrupted or time limit"),
-            "Unexpected interrupted build outcome: {error:#}"
-        );
-        Ok(stage)
-    })
+    let mut command = build_command(ctx, cli, archive, dependencies, &receipt.source, audio);
+    stage_interrupt::interrupt_after_prepare(
+        &native_stage_root(ctx),
+        &mut command,
+        &log,
+        Duration::from_secs(60),
+        parent_cancel,
+    )
 }
 
 // The same selected runtime and own generated game; no second SIO2/storage layer.

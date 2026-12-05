@@ -1,0 +1,42 @@
+"""Run and bind the incremental lifecycle to the native package under test."""
+import json
+from pathlib import Path
+import platform
+import sys
+
+from package_common import digest
+
+
+def consumer_command(project, cli, archive, work):
+    return [sys.executable, str(project / 'scripts/gs_incremental_smoke.py'), '--project', str(project),
+            '--cli', str(cli), '--source-archive', str(archive), '--spu2', 'pcsx2', '--work', str(work)]
+
+
+def verify_consumer_result(project, cli, archive, work, backend):
+    report = work / 'result.json'
+    result = json.loads(report.read_text(encoding='utf-8'))
+    processes = json.loads((work / 'processes.json').read_text(encoding='utf-8'))
+    cancellation = result['actual_mid_build_cancellation']
+    if sys.platform == 'win32':
+        ownership = all(row.get('root_reaped') is True and row.get('tree_closed') is True
+                        for row in processes)
+        cancelled = cancellation in processes and cancellation.get('cancelled_after_prepare') is True
+    else:
+        ownership = all(row.get('reaped') is True and row.get('group_absent') is True and
+                        row.get('forced_kill') is False for row in processes)
+        cancelled = (cancellation.get('SIGINT_sent_to_owned_CLI') is True and
+                     cancellation['cleanup']['complete'] is True and cancellation['cleanup']['needed'] is False)
+    if (result.get('passed') is not True or result['backend'] != backend or result['SPU2'] != 'pcsx2' or
+            result['host_os'] != sys.platform or result['host_arch'] != platform.machine() or
+            result['CLI_SHA256'] != digest(cli) or result['source_archive_SHA256'] != digest(archive) or
+            result['script_SHA256'] != digest(project / 'scripts/gs_incremental_smoke.py') or
+            Path(result['state']).resolve() != work.resolve() / 'state' or
+            [row['VU_interpreted_calls'] for row in result['observations']] != [1, 0, 0] or
+            [row['format'] for row in result['native_selections']] != [2, 3, 3] or
+            result['mounted_card_SHA256_mtime_preserved'] is not True or
+            result['whole_owned_RAM_and_cycles_equal'] is not True or
+            not processes or len(processes) != result['processes_reaped'] or not ownership or not cancelled or
+            any('expected_exit' not in row or row.get('exit') != row['expected_exit'] for row in processes)):
+        raise RuntimeError('Incremental result does not bind the extracted package and native update checks')
+    return {'report': result, 'report_SHA256': digest(report),
+            'retained_report': 'native-reports/incremental/result.json'}

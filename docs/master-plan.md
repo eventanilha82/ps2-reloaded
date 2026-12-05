@@ -1482,9 +1482,12 @@ esticar a saída não atende ao critério.
   O pacote Linux exige o gate completo. O driver do pacote Windows exige
   precedência, paradas em 1/5/8 quadros, recusa de limites inválidos e
   timeout com inicialização D3D12 observada e Job drenado.
+  Os dois pacotes também exigem atualização incremental com a CLI
+  extraída, incluindo cancelamento e preservação de cartão/cache.
   Os gates atualizados aguardam execução em seus hosts x86_64.
   [Integração Linux](evidence/linux-package-cli-options-gate.json) ·
-  [Matriz Windows](cli-validation.md#reprodução).
+  [Matriz Windows](cli-validation.md#reprodução) ·
+  [Continuação incremental](evidence/native-package-incremental.json).
 - [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
   ao canal de distribuição. O candidato local usa assinatura ad hoc.
   A identidade Developer ID segue pendente neste ambiente.

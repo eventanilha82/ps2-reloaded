@@ -7,7 +7,6 @@ import os
 import shlex
 import shutil
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import tomllib
@@ -16,8 +15,10 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 from synthetic import make_iso
+from native_test_process import windows_job
 from package_common import digest, package_member
 from package_framework import native_platform
+from package_incremental_smoke import consumer_command, verify_consumer_result
 from package_recovery_smoke import check as check_recovery, extract_candidate
 
 
@@ -27,7 +28,8 @@ def retain_native_reports(consumer, work):
             continue
         for pattern in ('run-*/result.json', 'run-*/**/*-process.json',
                         'run-*/cli-options/result.json', 'run-*/cli-options/*-cleanup.json',
-                        'Estado */result.json', 'Estado */native-result.json'):
+                        'Estado */result.json', 'Estado */native-result.json',
+                        'incremental/result.json', 'incremental/processes.json', 'incremental/interrupted-update.json'):
             for source in study.glob(pattern):
                 if source.is_file() and source.resolve() == source:
                     dest = work / 'native-reports' / source.relative_to(study)
@@ -102,18 +104,7 @@ def exercise(args, work, consumer, platform, mac_gs):
         if os.name == 'nt':
             if not args.supervisor:
                 raise ValueError('Windows proof requires its native build-Job adapter')
-            log = work / (label + '.log')
-            # The adapter uses run_logged's existing suspended-create/Job ownership.
-            # Killing this adapter also closes its non-inheritable Job handle.
-            completed = subprocess.run([str(args.supervisor.resolve()), str(log), str(seconds),
-                                        str(cwd), *command], env=env, cwd=cwd,
-                                       capture_output=True, text=True, encoding='utf-8', timeout=seconds+20)
-            output = log.read_text(encoding='utf-8') if log.exists() else ''
-            if completed.returncode:
-                raise RuntimeError(f'{label}: {completed.stderr[-2000:]} {output[-2000:]}')
-            record = json.loads(completed.stdout)
-            if record.get('root_reaped') is not True or record.get('tree_closed') is not True:
-                raise RuntimeError('Windows build Job did not confirm complete cleanup')
+            record, output = windows_job(args.supervisor.resolve(), label, command, cwd, work, env, seconds)
         else:
             from ee_reference_smoke import bounded
             failure = None
@@ -211,11 +202,11 @@ def exercise(args, work, consumer, platform, mac_gs):
     inspected = json.loads(run('actual-inspect', [*cli, 'inspect', str(iso)], consumer))
     if inspected['revision_status'] != 'fingerprinted-unverified' or digest(iso) != frozen_iso:
         raise RuntimeError('Public inspection changed the owned ISO or overstated compatibility')
-    native_proof = recovery = None
+    native_proof = recovery = incremental = None
     profiles = []
     if args.source_archive and platform == 'windows-x86_64':
         from windows_package_consumer import check as check_windows_consumer
-        native_proof, profiles = check_windows_consumer(project, executable, meta['native_gs'], args, env, run)
+        native_proof, profiles, incremental = check_windows_consumer(project, executable, meta['native_gs'], args, env, run)
     elif mac_gs or args.source_archive:
         # Use only native development tools and fresh package-owned inputs.
         # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
@@ -306,6 +297,10 @@ def exercise(args, work, consumer, platform, mac_gs):
                 raise RuntimeError('Recovery lost the original software Vulkan ICD')
             env['VK_ICD_FILENAMES'] = icd
         study = project / '.work/consumer-native-proof'
+        incremental_work = study / 'incremental'
+        run('consumer-native-incremental', consumer_command(project, executable, consumer_archive, incremental_work),
+            project, seconds=1200)
+        incremental = verify_consumer_result(project, executable, consumer_archive, incremental_work, expected_backend)
         native_proof = {'report': native_proof, 'report_SHA256': digest(report_path),
                         'retained_report': (Path('native-reports') / report_path.relative_to(study)).as_posix(),
                         'retained_options_report': (Path('native-reports') /
@@ -341,6 +336,7 @@ def exercise(args, work, consumer, platform, mac_gs):
               'build_and_run_ISO_from_package_qualified': native_proof is not None,
               'native_GS_inputs_from_package': bool(native_proof and meta.get('native_gs')),
               'native_ISO_consumer': native_proof,
+              'native_incremental': incremental,
               'native_installation_recovery': recovery,
               'clean_install_or_retail_or_physical_devices_qualified': False,
               'consumer_directory': str(consumer) if args.keep_consumer else None}

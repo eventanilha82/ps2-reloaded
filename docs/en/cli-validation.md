@@ -45,6 +45,16 @@ The truncated-recording control preserves the previous cache. Both artifacts
 pass `verify --native-gs`, and `run --native-gs` reopens the updated one from
 1× through 4× without recompiling. [C420](../evidence/macos-athens-vu-package.json).
 
+The Linux and Windows consumer tests also require continuation of a native
+profile registered by the extracted package. An owned ISO produces a VU
+recording. The test cancels the first compilation after observing preparation,
+retries with the same recording and applies `refresh-runtime`. All three
+boots compare frames, cycles, whole RAM and the memory card. Linux observes
+POSIX groups. Windows requires the Job process tree to close and uses the
+extracted dependency archives. The ARM64 control passed on Metal with the
+PCSX2 mixer. Runs of the updated gates on the Linux and Windows hosts are
+pending. [C423](../evidence/native-package-incremental.json).
+
 ## Reproduction
 
 After preparing the owned program with

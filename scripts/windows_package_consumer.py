@@ -7,6 +7,7 @@ import sys
 import tomllib
 
 from package_common import digest, package_member
+from package_incremental_smoke import consumer_command, verify_consumer_result
 
 
 def diagnostics(project, study):
@@ -93,33 +94,34 @@ def check(project, executable, native_gs, args, env, run):
     checker = project / 'scripts/windows_host_smoke.py'
     study = project / '.work/consumer-native-proof'
     inputs = json.loads(run('consumer-owned-ISO-prepare', [sys.executable, str(checker), 'prepare', str(study)], project))
-    reports, native_reports, profiles = [], [], []
-    for mode in ('web-recomp', 'pcsx2'):
-        state = study / ("Estado d'Ação " + mode)
-        batch = study / ('native-proof-' + mode + '.cmd')
+
+    def run_with_vcvars(label, command, *, trace=False):
+        arguments = {f'PS2_RELOADED_PROOF_ARG_{index}': str(value) for index, value in enumerate(command)}
+        invocation = ' '.join(f'"%{key}%"' for key in arguments)
+        batch = study / (label + '.cmd')
         batch.write_bytes(('''@echo off
 call "%PS2_RELOADED_PROOF_VCVARS%" >nul
 if errorlevel 1 exit /b 1
-"%PS2_RELOADED_PROOF_EXE%" "%PS2_RELOADED_PROOF_PROJECT%" "%PS2_RELOADED_PROOF_GS%" "%PS2_RELOADED_PROOF_DEPS%" "%PS2_RELOADED_PROOF_ISO%" "%PS2_RELOADED_PROOF_CONTROL%" "%PS2_RELOADED_PROOF_STATE%" "%PS2_RELOADED_PROOF_CLI%" "%PS2_RELOADED_PROOF_MODE%"
-exit /b %errorlevel%
-''').replace('\n', '\r\n').encode('ascii'))
-        phase_env = {'PS2_RELOADED_PROOF_VCVARS': str(instruments['vcvars']),
-                     'PS2_RELOADED_PROOF_EXE': str(instruments['driver']),
-                     'PS2_RELOADED_PROOF_PROJECT': str(project),
-                     'PS2_RELOADED_PROOF_GS': str(source_archive),
-                     'PS2_RELOADED_PROOF_DEPS': str(dependency_archives),
-                     'PS2_RELOADED_PROOF_ISO': inputs['ISO'], 'PS2_RELOADED_PROOF_CONTROL': inputs['control_ISO'],
-                     'PS2_RELOADED_PROOF_STATE': str(state), 'PS2_RELOADED_PROOF_CLI': str(executable),
-                     'PS2_RELOADED_PROOF_MODE': mode, 'PS2_RELOADED_NATIVE_TRACE': '1'}
-        env.update(phase_env)
+''' + invocation + '\nexit /b %errorlevel%\n').replace('\n', '\r\n').encode('ascii'))
+        phase = {**arguments, 'PS2_RELOADED_PROOF_VCVARS': str(instruments['vcvars'])}
+        if trace:
+            phase['PS2_RELOADED_NATIVE_TRACE'] = '1'
+        env.update(phase)
         try:
-            run('actual-consumer-native-ISO-' + mode, [env['COMSPEC'], '/d', '/c', batch.name], study, seconds=1200)
+            run(label, [env['COMSPEC'], '/d', '/c', batch.name], study, seconds=1200)
         except BaseException:
             diagnostics(project, study)
             raise
         finally:
-            for key in phase_env:
+            for key in phase:
                 env.pop(key, None)
+
+    reports, native_reports, profiles = [], [], []
+    for mode in ('web-recomp', 'pcsx2'):
+        state = study / ("Estado d'Ação " + mode)
+        run_with_vcvars('actual-consumer-native-ISO-' + mode,
+                        [instruments['driver'], project, source_archive, dependency_archives,
+                         inputs['ISO'], inputs['control_ISO'], state, executable, mode], trace=True)
         try:
             report = json.loads(run('consumer-native-verify-' + mode,
                                    [sys.executable, str(checker), 'verify', str(study), '--spu2', mode], project, seconds=180))
@@ -142,6 +144,11 @@ exit /b %errorlevel%
         reports.append(report)
         receipt = state / 'games' / native['receipt']['game_id'] / 'build-gs.json'
         profiles.append((receipt, list(native['frozen_cache'])))
+    incremental_work = study / 'incremental'
+    run_with_vcvars('consumer-native-incremental',
+                    [*consumer_command(project, executable, source_archive, incremental_work),
+                     '--dependency-archives', dependency_archives, '--supervisor', instruments['supervisor']])
+    incremental = verify_consumer_result(project, executable, source_archive, incremental_work, 'direct3d12')
     doctor = run('consumer-native-doctor', [*cli, 'doctor'], project)
     if 'Native generators: adapted-verified' not in doctor or diagnostic_state.exists():
         raise RuntimeError('Actual packaged native generators were not verified without state writes')
@@ -164,4 +171,4 @@ exit /b %errorlevel%
             'external_CI_instruments': {name: {'SHA256': value[0], 'path': str(instruments[name])}
                                         for name, value in instruments_frozen.items()},
             'physical_or_retail_or_clean_install_qualified': False}
-    return proof, profiles
+    return proof, profiles, incremental

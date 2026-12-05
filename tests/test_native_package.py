@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import package_common as common
 import package_framework as package
 import package_recovery_smoke as recovery
+from gs_incremental_smoke import json_result
+from native_test_process import windows_job
 
 
 def own_header(target):
@@ -320,6 +322,35 @@ archive_sha256 = "{common.digest(sdl)}"
                     recovery.cached_boot(state, state / 'launcher', context, state, run, label)
             result = recovery.cached_boot(state, state / 'launcher', context, state, run, 'expected')
             self.assertEqual(result['cycles'], 100)
+
+    def test_native_job_keeps_cancellation_distinct_from_a_cli_exit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = Path(temporary).resolve()
+            supervisor = work / 'own job adapter.exe'
+            stage = work / "owned d'Ação"
+            command = ['own cli.exe', 'compile-vu', 'owned', str(work / 'VU inputs')]
+            ownership = {'root_reaped': True, 'tree_closed': True, 'supervisor': 'native-build-job'}
+            completed = subprocess.CompletedProcess([], 0, json.dumps(ownership | {
+                'stage': str(stage), 'cancelled_after_prepare': True}), '')
+            (work / 'cancel.log').write_text('Owned stage preparation\n', encoding='utf-8')
+            with mock.patch('native_test_process.subprocess.run', return_value=completed) as process:
+                record, output = windows_job(supervisor, 'cancel', command, work, work, {}, 60, cancel_stage=stage)
+            self.assertNotIn('exit', record)
+            self.assertTrue(record['cancelled_after_prepare'])
+            self.assertEqual(output, 'Owned stage preparation\n')
+            self.assertEqual(process.call_args.args[0], [str(supervisor), '--cancel-on-prepared-stage', str(stage),
+                             str(work / 'cancel.log'), '60', str(work), *command])
+            completed.stdout = json.dumps(ownership | {'exit': 0, 'tree_closed': False})
+            with mock.patch('native_test_process.subprocess.run', return_value=completed):
+                with self.assertRaisesRegex(RuntimeError, 'did not confirm complete cleanup'):
+                    windows_job(supervisor, 'unclosed', command, work, work, {}, 60)
+
+    def test_incremental_receipt_accepts_combined_native_progress_and_json(self):
+        receipt = {'build': {'game_id': 'owned'}}
+        output = f'Recompiling owned with native GS/direct3d12.\n{json.dumps(receipt)}\n'
+        self.assertEqual(json_result(output), receipt)
+        with self.assertRaises(ValueError):
+            json_result(output + 'Unexpected additional output\n')
 
     def test_windows_inventory_binds_readonly_flag_without_claiming_POSIX_modes(self):
         with tempfile.TemporaryDirectory() as scratch:

@@ -1466,9 +1466,12 @@ stretched output does not satisfy the requirement.
   The Linux package requires the full option gate. The Windows package driver
   requires project precedence, stops at 1/5/8 frames, refusals of invalid
   bounds and a deadline with observed D3D12 startup and a drained Job.
+  Both packages also require an incremental update through the extracted
+  CLI, including cancellation and card/cache preservation.
   The updated gates await runs on their respective x86_64 hosts.
   [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
-  [Windows matrix](cli-validation.md#reproduction).
+  [Windows matrix](cli-validation.md#reproduction) ·
+  [Incremental continuation](../evidence/native-package-incremental.json).
 - [ ] Qualify Developer ID signing and notarization when applicable to
   the distribution channel. The local candidate uses ad hoc signing.
   A Developer ID identity is still pending in this environment.

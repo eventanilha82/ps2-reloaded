@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "C423-M7",
+  "date": "2026-12-05",
+  "base_commit": "2571cc5c27447bd439833af59d0babe6cfbb6638",
+  "scope": "Incremental direct-ISO build, cancellation, retry and runtime refresh through an extracted package on an owned fixture.",
+  "package_gates": {
+    "entrypoint": "scripts/package_smoke.py",
+    "incremental_driver": "scripts/gs_incremental_smoke.py",
+    "linux": "Extracted Linux x86_64 CLI, bundled GS source, Vulkan/Lavapipe and POSIX process groups. Native run pending.",
+    "windows": "Extracted Windows x86_64 CLI, bundled GS/SDL archives, installed x64 tools, D3D12/WARP and Windows Job supervision. Native run pending."
+  },
+  "native_mac_control": {
+    "host": "Prepared Apple M4 macOS ARM64, Metal, SDL dummy audio, headless, PCSX2 mixer",
+    "package": "macos-7746dc8-candidate.json",
+    "archive_sha256": "8b5fe43f4a38f1ea5ed32da8b11a0a519bc1665c7f1a08aefb87cde2c6da86d1",
+    "cli_sha256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324",
+    "script_sha256": "a7872cf7c379d23adef06ff158223db4e8eed3fa75a98fe035cafb16835fe964",
+    "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "owned_iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "stages": [
+      "Initial one-round discovery",
+      "compile-vu after cancellation/retry",
+      "refresh-runtime"
+    ],
+    "selected_origin_formats": [
+      2,
+      3,
+      3
+    ],
+    "interpreted_vu1_calls": [
+      1,
+      0,
+      0
+    ],
+    "frames_per_boot": [
+      8,
+      8,
+      8
+    ],
+    "ee_cycles_per_boot": [
+      40402403,
+      40402403,
+      40402403
+    ],
+    "whole_RAM_bytes": 37748736,
+    "whole_RAM_sha256": "7502e6d9ede36dad912f892ce64ad3eab8e04578bc97a5b87990aedd754cce49",
+    "cancellation": "Observed the original port.sh final-build process, then sent SIGINT to its owning CLI. The prior selection stayed in place and its process group was absent at return without forced cleanup.",
+    "preserved": "Mounted card, persistent marker, ISO, recorded VU and 90 protected AOT/headers/discovery files, checked by SHA-256 and mtime.",
+    "supervised_process_groups_closed": 16,
+    "result_sha256": "d8d3b8b1dd1c7ad1c0c35ff91fc0edff177653489a8ced96642074e0d4a9d8bb",
+    "refusals_and_cancellation_with_expected_exit": 8
+  },
+  "private_evidence": {
+    "file": ".work/m7-closeout/2026-12-05/C423-native-incremental/C423-local-incremental.zip",
+    "sha256": "1510cccd878f34a27e3015272ab786925f276bf72a683d4fe3fb3140be08337e",
+    "bytes": 18758,
+    "members": 22,
+    "reproduction": "Extract macos-proof.py into a new owned work directory and invoke python3 -B WORK/macos-proof.py from the project checkout. It requires the sealed C397 package and the prepared C420 workbench described in macos-athens-vu-package.json. It temporarily restores the workbench to its recorded /private/tmp path and returns it to Trash. Process observation needs permission to inspect the owned compiler group."
+  },
+  "limits": [
+    "The prepared macOS package was reused. An initial inner-sandbox run denied the process observer; the accepted run measured and waited for the real owned process group.",
+    "Retail games, physical audio and window behavior, FPS, clean installations and cross-revision migration have separate acceptance."
+  ]
+}
