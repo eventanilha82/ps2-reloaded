@@ -427,6 +427,17 @@ open while independent work may continue.
   input from the same state drops him to the deck. In PCSX2, the third impact
   breaks the mast. Breaking it in Reloaded and victory remain open.
   [C410](../evidence/gow1-hydra-second-strike.json).
+  In C411, the third impact in Reloaded also breaks the mast and exposes
+  the spike. The mast stays tall with neutral input. Aligning the first
+  pulse matches 24 captures before the cut, six after the restore, the
+  final snapshot and the stop. The Reloaded sequence that covers both
+  Circle prompts triggers the finisher, empties the Hydra's meter and
+  starts the victory scene. The single-process repeat matches 14 captures,
+  the stop and EE RAM, with nine differing snapshot bytes outside that RAM.
+  Input takes Kratos into the Hydra's mouth after the scene. Neutral input
+  leaves him on the deck. The PCSX2 descent and return preserve the final
+  phase meters. Victory there remains open.
+  [C411](../evidence/gow1-hydra-mast-break.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

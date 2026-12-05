@@ -432,6 +432,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ele cai ao convés. No PCSX2, o terceiro impacto quebra o mastro. A quebra
   no Reloaded e a vitória nos dois runtimes seguem abertas.
   [C410](evidence/gow1-hydra-second-strike.json).
+  No C411, o terceiro impacto no Reloaded também quebra o mastro e expõe
+  a ponta. Com entrada neutra, o mastro permanece alto. Ao alinhar o
+  primeiro pulso, o Reloaded iguala 24 capturas antes do corte, seis após
+  a retomada, o snapshot final e a parada. No Reloaded, o roteiro que cobre
+  os dois avisos de Círculo aciona a finalização, zera a barra da Hydra e
+  abre a cena de vitória. A repetição em processo único conserva 14
+  capturas, a parada e a RAM do EE, com nove bytes do snapshot diferentes
+  fora dessa RAM. Após a cena, os comandos levam Kratos à boca da Hydra.
+  No controle neutro ele permanece no convés. No PCSX2, a descida e a
+  subida mantêm os medidores da fase final. A vitória segue aberta.
+  [C411](evidence/gow1-hydra-mast-break.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

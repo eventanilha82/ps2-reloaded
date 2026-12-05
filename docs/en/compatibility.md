@@ -33,10 +33,13 @@ runtimes. In Reloaded, the single-process and resumed interaction match the
 final snapshot, stop cycle and five captures after aligning the first pulse.
 Both runtimes also reach the second impact. Reloaded repeats it with matching
 snapshots and six captures. Both PCSX2 replays reach the impact, with differences
-in all 13 shared captures after the restore. The third impact in PCSX2
-breaks the mast and exposes the spike. Breaking it in Reloaded and defeating
-the Hydra in both runtimes remain open.
-[Platforms](../evidence/gow1-hydra-platform-progression.json) · [Mast entry](../evidence/gow1-hydra-main-fight-entry.json) · [First impact on PCSX2](../evidence/gow1-hydra-mast-circle.json) · [First impact on Reloaded](../evidence/gow1-hydra-mast-recovery.json) · [Later impacts](../evidence/gow1-hydra-second-strike.json).
+in all 13 shared captures after the restore. The third impact breaks the
+mast and exposes the spike in both runtimes. In Reloaded, 30 captures, the
+snapshot and the stop match between single-process and resumed runs.
+Reloaded defeats the Hydra by answering both Circle prompts in the
+finisher and accepts new input after the scene. Kratos enters the Hydra's
+mouth in the movement replay. Victory in PCSX2 remains open.
+[Platforms](../evidence/gow1-hydra-platform-progression.json) · [Mast entry](../evidence/gow1-hydra-main-fight-entry.json) · [First impact on PCSX2](../evidence/gow1-hydra-mast-circle.json) · [First impact on Reloaded](../evidence/gow1-hydra-mast-recovery.json) · [Second impact](../evidence/gow1-hydra-second-strike.json) · [Mast break](../evidence/gow1-hydra-mast-break.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

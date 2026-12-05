@@ -1,0 +1,680 @@
+{
+  "schema": 1,
+  "id": "C411-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99, The Hydra Attacks. Headless continuations using Reloaded ARM64 GS/Metal 2\u00d7 and installed PCSX2 2.8.2 software rendering.",
+  "result": "Both runtimes break the mast. Reloaded defeats the Hydra, returns input to the player and enters its mouth. PCSX2 remains in the final phase and preserves the meters on descent and return.",
+  "inputs": {
+    "C410_archive_sha256": "7dfe2db4814a7c82de71659150ae21219798825cda277dfa1eb1743110c04bfe",
+    "C408_delta_basis_sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+    "C405_archive_sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "canonical_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "isolated_runs": {
+      "native": 17,
+      "pcsx2": 11
+    },
+    "source_disc_and_card_unchanged": true
+  },
+  "native_third_impact": {
+    "cue": {
+      "run": "native-third-cue",
+      "anchor": "mast",
+      "start_frame": 28660,
+      "saved_frame": 30972,
+      "seed_sha256": "dd337afcd213088bc6d9c457a0128b0e194ea42ab3c9eb745fbe7285f06c2ecf",
+      "state_sha256": "23ac59a13ea1f482ae50147c189ab9d5b8957153b131a095ba354fc27cf2a3e8",
+      "stop": [
+        30973,
+        152390862001,
+        "frame limit reached"
+      ],
+      "main_meter": 81,
+      "player_health": 100,
+      "captures": 24,
+      "interpreted_vu1_calls": 238
+    },
+    "circle": {
+      "run": "native-third-circle",
+      "anchor": "native-third-cue",
+      "start_frame": 30972,
+      "saved_frame": 31512,
+      "seed_sha256": "23ac59a13ea1f482ae50147c189ab9d5b8957153b131a095ba354fc27cf2a3e8",
+      "state_sha256": "509d99094e66e9d8fa049feef9f3bc67145de9139384c5cecb709a42d975c192",
+      "stop": [
+        31513,
+        155047726806,
+        "frame limit reached"
+      ],
+      "main_meter": 81,
+      "player_health": 100,
+      "captures": 23,
+      "interpreted_vu1_calls": 0,
+      "pulses": 100,
+      "observation": "Impact and debris at 31344, spike exposed at 31488."
+    },
+    "neutral_control": {
+      "run": "native-third-control",
+      "anchor": "native-third-cue",
+      "start_frame": 30972,
+      "saved_frame": 31512,
+      "seed_sha256": "23ac59a13ea1f482ae50147c189ab9d5b8957153b131a095ba354fc27cf2a3e8",
+      "state_sha256": "f681b759a4e353419e07e1a2dac399cc6c2dd8b542aa1c17eb57dacb7cb0e72a",
+      "stop": [
+        31513,
+        155047726806,
+        "frame limit reached"
+      ],
+      "main_meter": 81,
+      "player_health": 100,
+      "captures": 11,
+      "interpreted_vu1_calls": 0,
+      "observation": "The mast still extends upward at 31488."
+    },
+    "whole": {
+      "run": "native-third-whole",
+      "anchor": "mast",
+      "start_frame": 28660,
+      "saved_frame": 31512,
+      "seed_sha256": "dd337afcd213088bc6d9c457a0128b0e194ea42ab3c9eb745fbe7285f06c2ecf",
+      "state_sha256": "509d99094e66e9d8fa049feef9f3bc67145de9139384c5cecb709a42d975c192",
+      "stop": [
+        31513,
+        155047726806,
+        "frame limit reached"
+      ],
+      "main_meter": 81,
+      "player_health": 100,
+      "captures": 30,
+      "interpreted_vu1_calls": 238
+    },
+    "first_pulse_alignment": {
+      "resumed_requested": "30972:circle:2",
+      "single_process_effective": "30973:circle:1"
+    },
+    "before_checkpoint": {
+      "runs": [
+        "native-third-whole",
+        "native-third-cue"
+      ],
+      "equal_frames": [
+        28704,
+        28800,
+        28896,
+        28992,
+        29088,
+        29184,
+        29280,
+        29376,
+        29472,
+        29568,
+        29664,
+        29760,
+        29856,
+        29952,
+        30048,
+        30144,
+        30240,
+        30336,
+        30432,
+        30528,
+        30624,
+        30720,
+        30816,
+        30912
+      ],
+      "different_frames": [],
+      "same_stop": false,
+      "same_state_sha256": false,
+      "same_card_sha256": true,
+      "same_hud": true,
+      "same_ee_ram": false,
+      "same_scheduled_clocks": false
+    },
+    "after_checkpoint": {
+      "runs": [
+        "native-third-whole",
+        "native-third-circle"
+      ],
+      "equal_frames": [
+        31008,
+        31104,
+        31200,
+        31296,
+        31392,
+        31488
+      ],
+      "different_frames": [],
+      "same_stop": true,
+      "same_state_sha256": true,
+      "same_card_sha256": true,
+      "same_hud": true,
+      "same_ee_ram": true,
+      "same_scheduled_clocks": true
+    }
+  },
+  "final_phase": {
+    "same_programmed_inputs": true,
+    "native": {
+      "run": "native-finish-search",
+      "anchor": "native-third-circle",
+      "start_frame": 31512,
+      "saved_frame": 35961,
+      "seed_sha256": "509d99094e66e9d8fa049feef9f3bc67145de9139384c5cecb709a42d975c192",
+      "state_sha256": "f05cd9ef2e063f95fc3a38d3056fa27afb5f23a5ca5519e1e034798c440502dd",
+      "stop": [
+        35962,
+        176937340686,
+        "frame limit reached"
+      ],
+      "main_meter": 50,
+      "player_health": 92,
+      "captures": 31,
+      "interpreted_vu1_calls": 235
+    },
+    "pcsx2": {
+      "run": "ref-finish-search",
+      "anchor": "pinned",
+      "start_frame": 29625,
+      "saved_frame": 34074,
+      "seed_sha256": "1bbca9e003304343588de64ad9ee84f46ae31ddd572ccd3986d063f77289132b",
+      "state_sha256": "071909aeb61fe45c0253c21dce45aab991567b747244f04dbac9e85228af7987",
+      "stop": [
+        34074,
+        167647844925,
+        "frame limit reached"
+      ],
+      "main_meter": 52,
+      "player_health": 75,
+      "captures": 31
+    },
+    "scope": "The two runs start from separate post-impact states. This comparison records progress in the final phase."
+  },
+  "native_victory": {
+    "first_cue": {
+      "run": "native-final-cue",
+      "anchor": "native-finish-search",
+      "start_frame": 35961,
+      "saved_frame": 39636,
+      "seed_sha256": "f05cd9ef2e063f95fc3a38d3056fa27afb5f23a5ca5519e1e034798c440502dd",
+      "state_sha256": "981af9af29b3431e5c680ef804d2c6744fdcc041e5798ba337513ec33de09b5e",
+      "stop": [
+        39637,
+        195018781686,
+        "frame limit reached"
+      ],
+      "main_meter": 41,
+      "player_health": 42,
+      "captures": 31,
+      "interpreted_vu1_calls": 0
+    },
+    "first_window_only": {
+      "run": "native-final-circle",
+      "anchor": "native-final-cue",
+      "start_frame": 39636,
+      "saved_frame": 40428,
+      "seed_sha256": "981af9af29b3431e5c680ef804d2c6744fdcc041e5798ba337513ec33de09b5e",
+      "state_sha256": "2f15d39cf2ee07ecaac00167c718873f212149021db35a9d97d4d6bb62c427f9",
+      "stop": [
+        40429,
+        198915516725,
+        "frame limit reached"
+      ],
+      "main_meter": 45,
+      "player_health": 42,
+      "captures": 33,
+      "interpreted_vu1_calls": 0,
+      "observation": "The finisher starts and reaches the second Circle cue."
+    },
+    "late_second_window": {
+      "run": "native-impale-circle",
+      "anchor": "native-final-circle",
+      "start_frame": 40428,
+      "saved_frame": 41148,
+      "seed_sha256": "2f15d39cf2ee07ecaac00167c718873f212149021db35a9d97d4d6bb62c427f9",
+      "state_sha256": "7f29aa7b1bc90c4e5dcd47db11d2c5c60274cd2973cf6d6fae39b876525befe4",
+      "stop": [
+        41149,
+        202458003122,
+        "frame limit reached"
+      ],
+      "main_meter": 45,
+      "player_health": 25,
+      "captures": 30,
+      "interpreted_vu1_calls": 0,
+      "observation": "Combat resumes after the late continuation."
+    },
+    "neutral_control": {
+      "run": "native-final-control",
+      "anchor": "native-final-cue",
+      "start_frame": 39636,
+      "saved_frame": 40428,
+      "seed_sha256": "981af9af29b3431e5c680ef804d2c6744fdcc041e5798ba337513ec33de09b5e",
+      "state_sha256": "39e234879298e16be042a080a494f7c33a6962c3228c5ceb34f53f9fd787f49f",
+      "stop": [
+        40429,
+        198915516722,
+        "frame limit reached"
+      ],
+      "main_meter": 45,
+      "player_health": 42,
+      "captures": 17,
+      "interpreted_vu1_calls": 0,
+      "observation": "Ordinary combat at 40368."
+    },
+    "both_windows": {
+      "run": "native-finisher-full",
+      "anchor": "native-final-cue",
+      "start_frame": 39636,
+      "saved_frame": 40884,
+      "seed_sha256": "981af9af29b3431e5c680ef804d2c6744fdcc041e5798ba337513ec33de09b5e",
+      "state_sha256": "afa058e3d90c796bbb8c9a0ac58590008612169a0a970a7497a77ae208dbee14",
+      "stop": [
+        40885,
+        201159091654,
+        "frame limit reached"
+      ],
+      "main_meter": 0,
+      "player_health": 42,
+      "captures": 26,
+      "interpreted_vu1_calls": 0,
+      "observation": "Second Circle cue at 40368. The victory scene is active at 40752 and the final main meter is zero."
+    },
+    "circle_windows": {
+      "first_offset": 0,
+      "first_pulses": 144,
+      "second_offset": 644,
+      "second_pulses": 101,
+      "on_frames": 2,
+      "period_frames": 4
+    },
+    "whole": {
+      "run": "native-victory-whole",
+      "anchor": "native-finish-search",
+      "start_frame": 35961,
+      "saved_frame": 40884,
+      "seed_sha256": "f05cd9ef2e063f95fc3a38d3056fa27afb5f23a5ca5519e1e034798c440502dd",
+      "state_sha256": "9847a9085fbd59dddbcd64fdd8ac267ad2d84f9e47f842e16655e434549ff45d",
+      "stop": [
+        40885,
+        201159091654,
+        "frame limit reached"
+      ],
+      "main_meter": 0,
+      "player_health": 42,
+      "captures": 34,
+      "interpreted_vu1_calls": 0
+    },
+    "first_pulse_alignment": {
+      "resumed_requested": "39636:circle:2",
+      "single_process_effective": "39637:circle:1"
+    },
+    "before_checkpoint": {
+      "runs": [
+        "native-victory-whole",
+        "native-final-cue"
+      ],
+      "equal_frames": [
+        36000,
+        36720,
+        37440,
+        38160,
+        38880,
+        39600
+      ],
+      "different_frames": [],
+      "same_stop": false,
+      "same_state_sha256": false,
+      "same_card_sha256": true,
+      "same_hud": false,
+      "same_ee_ram": false,
+      "same_scheduled_clocks": false
+    },
+    "after_checkpoint": {
+      "runs": [
+        "native-victory-whole",
+        "native-finisher-full"
+      ],
+      "equal_frames": [
+        39744,
+        39888,
+        40032,
+        40176,
+        40320,
+        40464,
+        40608,
+        40752
+      ],
+      "different_frames": [],
+      "same_stop": true,
+      "same_state_sha256": false,
+      "same_card_sha256": true,
+      "same_hud": true,
+      "same_ee_ram": true,
+      "same_scheduled_clocks": true
+    },
+    "snapshot_comparison": {
+      "different_bytes": 9,
+      "different_ee_ram_bytes": 0,
+      "member": "comparison/native-victory.json",
+      "sha256": "51302a002577776da63cbee4251e7fca26e995ca2f5297d5a6fb817eb1831c8c",
+      "state_bytes": 43643793,
+      "base_state_sha256": "afa058e3d90c796bbb8c9a0ac58590008612169a0a970a7497a77ae208dbee14",
+      "other_state_sha256": "9847a9085fbd59dddbcd64fdd8ac267ad2d84f9e47f842e16655e434549ff45d"
+    },
+    "return_to_deck": {
+      "run": "native-back-in-play",
+      "anchor": "native-victory-tail",
+      "start_frame": 41604,
+      "saved_frame": 42444,
+      "seed_sha256": "aa6c10e0b6f7c56bcd78b727503e1fe960f32007e0abe5fe0c38165817632030",
+      "state_sha256": "df3cee964b6aa6a45fe1c50e08f8f45fbe61570d5eb0a41d5ce6e25903d6ceaf",
+      "stop": [
+        42445,
+        208834478642,
+        "frame limit reached"
+      ],
+      "main_meter": 0,
+      "player_health": 42,
+      "captures": 18,
+      "interpreted_vu1_calls": 0
+    },
+    "move": {
+      "run": "native-mouth-route",
+      "anchor": "native-back-in-play",
+      "start_frame": 42444,
+      "saved_frame": 42804,
+      "seed_sha256": "df3cee964b6aa6a45fe1c50e08f8f45fbe61570d5eb0a41d5ce6e25903d6ceaf",
+      "state_sha256": "8a7d5183fbd7e1b587c7bf7bda52f5d99a1858834e7aa77cf27139cd2cf24adb",
+      "stop": [
+        42805,
+        210605721843,
+        "frame limit reached"
+      ],
+      "main_meter": 0,
+      "player_health": 42,
+      "captures": 15,
+      "interpreted_vu1_calls": 0,
+      "observation": "Kratos stands within the mouth at 42768."
+    },
+    "deck_control": {
+      "run": "native-deck-control",
+      "anchor": "native-back-in-play",
+      "start_frame": 42444,
+      "saved_frame": 42804,
+      "seed_sha256": "df3cee964b6aa6a45fe1c50e08f8f45fbe61570d5eb0a41d5ce6e25903d6ceaf",
+      "state_sha256": "a53eecbca0ef738bbfe450daef7ce60a52f5b1c2960ca0b9fd082f17469de4fe",
+      "stop": [
+        42805,
+        210605721847,
+        "frame limit reached"
+      ],
+      "main_meter": 0,
+      "player_health": 42,
+      "captures": 7,
+      "interpreted_vu1_calls": 0,
+      "observation": "Kratos remains on the deck at 42768."
+    }
+  },
+  "pcsx2_final_phase": {
+    "pressure": {
+      "run": "ref-finish-pressure",
+      "anchor": "ref-finish-search",
+      "start_frame": 34074,
+      "saved_frame": 38523,
+      "seed_sha256": "071909aeb61fe45c0253c21dce45aab991567b747244f04dbac9e85228af7987",
+      "state_sha256": "e3250f21435bd6a9ce249388e1ae5643efa73b62a073312caaf1946e083902d2",
+      "stop": [
+        38523,
+        189537458805,
+        "frame limit reached"
+      ],
+      "main_meter": 41,
+      "player_health": 30,
+      "captures": 31
+    },
+    "rear_counter": {
+      "run": "ref-rear-counter",
+      "anchor": "ref-deck-retreat",
+      "start_frame": 39219,
+      "saved_frame": 41379,
+      "seed_sha256": "d40db63107965a47e52648482bd80dc6a0c9aae85cb1b7b85f27e594acb67ba6",
+      "state_sha256": "50e645320e6ef8a598b423980446e136f65a81b8f0ab7606ad55cfada527d691",
+      "stop": [
+        41379,
+        203589321525,
+        "frame limit reached"
+      ],
+      "main_meter": 39,
+      "player_health": 5,
+      "captures": 30
+    },
+    "pre_gust": {
+      "run": "ref-fall-cue",
+      "anchor": "ref-finish-search",
+      "start_frame": 34074,
+      "saved_frame": 37368,
+      "seed_sha256": "071909aeb61fe45c0253c21dce45aab991567b747244f04dbac9e85228af7987",
+      "state_sha256": "d1149b77dad4e80949ae9a7c186343391030361e2b6c6e3016dd0601e2b2a71b",
+      "stop": [
+        37368,
+        183854720205,
+        "frame limit reached"
+      ],
+      "main_meter": 41,
+      "player_health": 45,
+      "captures": 28
+    },
+    "retained": {
+      "run": "ref-fall-neutral",
+      "anchor": "ref-fall-cue",
+      "start_frame": 37368,
+      "saved_frame": 37848,
+      "seed_sha256": "d1149b77dad4e80949ae9a7c186343391030361e2b6c6e3016dd0601e2b2a71b",
+      "state_sha256": "31c4f65c3042057fa82638b8b1da54ef50abf77c6eb75c0e76f8d99d0f7d968c",
+      "stop": [
+        37848,
+        186216377805,
+        "frame limit reached"
+      ],
+      "main_meter": 41,
+      "player_health": 45,
+      "captures": 19,
+      "observation": "Kratos remains on the mast platform."
+    },
+    "descent": {
+      "run": "ref-net-attempt",
+      "anchor": "ref-fall-cue",
+      "start_frame": 37368,
+      "saved_frame": 37848,
+      "seed_sha256": "d1149b77dad4e80949ae9a7c186343391030361e2b6c6e3016dd0601e2b2a71b",
+      "state_sha256": "a6b606fbd25d63ab63ed872aa7cc39e78a5da9727d94f3a44a2c64ac9217ea10",
+      "stop": [
+        37848,
+        186216377805,
+        "frame limit reached"
+      ],
+      "main_meter": 41,
+      "player_health": 45,
+      "captures": 19,
+      "observation": "Kratos reaches the lower deck."
+    },
+    "net": {
+      "run": "ref-net-grab",
+      "anchor": "ref-chest-ledge",
+      "start_frame": 38112,
+      "saved_frame": 38448,
+      "seed_sha256": "dad3b256c2a9e1ea571af261db087c10a8c0102e20570d9440b6e6c69fc7b786",
+      "state_sha256": "5063d5da8afa715eda3b30c8545b1ad84f1662b674c4fabc4c6626eb47ea7ed9",
+      "stop": [
+        38448,
+        189168449805,
+        "frame limit reached"
+      ],
+      "main_meter": 41,
+      "player_health": 45,
+      "captures": 13,
+      "observation": "Kratos is attached to the net."
+    },
+    "return": {
+      "run": "ref-mast-return",
+      "anchor": "ref-net-grab",
+      "start_frame": 38448,
+      "saved_frame": 38808,
+      "seed_sha256": "5063d5da8afa715eda3b30c8545b1ad84f1662b674c4fabc4c6626eb47ea7ed9",
+      "state_sha256": "d862d3eb23507bc79720e54672b8d0003e53db2d86ba38fd39fdd69e71737116",
+      "stop": [
+        38808,
+        190939693005,
+        "frame limit reached"
+      ],
+      "main_meter": 41,
+      "player_health": 45,
+      "captures": 14,
+      "observation": "Kratos is back on the mast platform at 38616."
+    }
+  },
+  "reproduction": {
+    "setup": "Run journey.py init from its original C411 directory beside the ZIP. Keep the C410 and pinned ancestor directories in their original layout. The runner and both C410 restores are authenticated before execution.",
+    "batches": "Run journey.py batch serially within each runtime and in anchor order. Use the archived surveys for relative commands, captures and stop frames. For Native replays, record_vu was enabled except native-third-control, native-final-control and native-deck-control.",
+    "resume": "Decode the selected checkpoint deltas against the named C408 states. The native selection is the victory scene at 40884. The archived neutral runs and movement replay reproduce entry to the mouth from that state.",
+    "snapshot_comparison": "Decode the selected native checkpoint, verify its hash and apply the nine checked byte substitutions in comparison/native-victory.json. Hash the result and compare to the recorded single-process snapshot. The complete EE RAM range remains byte-identical.",
+    "witnesses": "Native PNGs use lossless RGB8. Concatenate the recorded PPM header with the decoded RGB samples to reproduce the original capture SHA-256. PCSX2 witnesses keep the original PNG bytes.",
+    "terminal_check": "Confirm frame limit reached, card hashes and absence of all launched process groups."
+  },
+  "retained_private_evidence": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C411-hydra-finish/C411-hydra-finish.zip",
+    "bytes": 20281329,
+    "sha256": "7bbe838f0074045694c022d6d845dca97a44be6cd99e9fca6dd8bcb6b457fccc",
+    "resume": {
+      "native": {
+        "run": "native-finisher-full",
+        "frame": 40884,
+        "delta_member": "resume/native/native-finisher-full.state.zst",
+        "delta_sha256": "a9c53602c632faf77a36f378857c157923b4239a025fc47c1cb6029f3cdc0ca6",
+        "delta_bytes": 5654976,
+        "state_sha256": "afa058e3d90c796bbb8c9a0ac58590008612169a0a970a7497a77ae208dbee14",
+        "state_bytes": 43643793,
+        "base_archive_sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+        "base_member": "resume/native/native-center-pressure.state",
+        "base_state_sha256": "d59225a61994fc495c50b2313150503ebaf7c89956ba0072058573cecd0da6b5"
+      },
+      "pcsx2": {
+        "run": "ref-fall-neutral",
+        "frame": 37848,
+        "delta_member": "resume/pcsx2/ref-fall-neutral.p2s.zst",
+        "delta_sha256": "48aacfd9a417dc6672a89759ce4b79fad5e9e64ba4cc47446f07e931a7266c12",
+        "delta_bytes": 6491547,
+        "state_sha256": "31c4f65c3042057fa82638b8b1da54ef50abf77c6eb75c0e76f8d99d0f7d968c",
+        "state_bytes": 16380716,
+        "base_archive_sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+        "base_member": "resume/pcsx2/ref-mast-single.p2s",
+        "base_state_sha256": "8136a021bd632f0f747080c82390740dbf7b68ba863b8c9cd85e98cf8259e250"
+      }
+    },
+    "compression": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+    "witnesses": [
+      {
+        "runtime": "native",
+        "run": "native-third-circle",
+        "frame": 31344,
+        "member": "witnesses/native/native-third-circle/frame_31344.png",
+        "sha256": "ab8684d515a3a38f147616d41c953bf7431ca3ee2adc64c8f2b3c9bf87f271e5",
+        "ppm_header": "P6\n1024 896\n255\n",
+        "source_capture_sha256": "9904ac6236ae5783fccca03b447cf51543ffbf334bfd8bcb00ec699b6481b67a"
+      },
+      {
+        "runtime": "native",
+        "run": "native-third-circle",
+        "frame": 31488,
+        "member": "witnesses/native/native-third-circle/frame_31488.png",
+        "sha256": "360e393f35a7d3573447aee5396dd12691958363b64bf93a40602dbddf88f9f4",
+        "ppm_header": "P6\n1024 896\n255\n",
+        "source_capture_sha256": "562a4e1f9ba4a357d00b70bef6fd6729acc6abef5b695a530586b9d1993d841b"
+      },
+      {
+        "runtime": "native",
+        "run": "native-third-control",
+        "frame": 31488,
+        "member": "witnesses/native/native-third-control/frame_31488.png",
+        "sha256": "9b18bed1848d0e379aec4192b48083363394a3be9395c1c92f5384718e253a4f",
+        "ppm_header": "P6\n1024 896\n255\n",
+        "source_capture_sha256": "4080f9666c5ae081437157bebe2a787992b07ed61a1ba2e36feead1362d19666"
+      },
+      {
+        "runtime": "native",
+        "run": "native-finisher-full",
+        "frame": 40368,
+        "member": "witnesses/native/native-finisher-full/frame_40368.png",
+        "sha256": "aea8023498ee322dfa67c90028b05ff096589e29a645ff5208655aef1e9871fe",
+        "ppm_header": "P6\n1024 896\n255\n",
+        "source_capture_sha256": "a29c2b7ba573142fd07eb37d656871f9a6199ff20c8ea3707694c53341dc185c"
+      },
+      {
+        "runtime": "native",
+        "run": "native-final-control",
+        "frame": 40368,
+        "member": "witnesses/native/native-final-control/frame_40368.png",
+        "sha256": "7ae1f32f5f8906b49d1f3a17cdcd14161e6d4a0fc049800ea90fc293c5d9b926",
+        "ppm_header": "P6\n1024 896\n255\n",
+        "source_capture_sha256": "9ed4c5b353c286a8f93f9ad0a65c60c0dec9fdb759e6ff639f3eab23a0faf425"
+      },
+      {
+        "runtime": "native",
+        "run": "native-finisher-full",
+        "frame": 40752,
+        "member": "witnesses/native/native-finisher-full/frame_40752.png",
+        "sha256": "a9444a584e20b2504aaf7efe54099f7775a99897400ba8924c7f9d90b278831b",
+        "ppm_header": "P6\n1280 960\n255\n",
+        "source_capture_sha256": "8f30205143db36e11632ca65174f8440525d3394a096cb6fe203ab4fea9052f6"
+      },
+      {
+        "runtime": "native",
+        "run": "native-mouth-route",
+        "frame": 42768,
+        "member": "witnesses/native/native-mouth-route/frame_42768.png",
+        "sha256": "4cd020d347b7da9d0430bf17fe7e07eb80d697d329c8e234e4359f501dfd91e6",
+        "ppm_header": "P6\n1024 896\n255\n",
+        "source_capture_sha256": "42719ead8b7adc2bfff8f43853cd4098dca9da191666ea81f35ae937b94bd939"
+      },
+      {
+        "runtime": "native",
+        "run": "native-deck-control",
+        "frame": 42768,
+        "member": "witnesses/native/native-deck-control/frame_42768.png",
+        "sha256": "2f03cd0d489e7db348d6a6eff9dcc66b9c1b22d212217cc76ebaffb130e12f64",
+        "ppm_header": "P6\n1024 896\n255\n",
+        "source_capture_sha256": "5b880c9a58f3c2c71969597bba647075c025d3c6bd54e6c816e014f98928affa"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-fall-neutral",
+        "frame": 37848,
+        "member": "witnesses/pcsx2/ref-fall-neutral/Screenshot.png",
+        "sha256": "3166cdf0d9ca9ff48541b8b7e06950d6c86444a70d097bfe781cb01d9510ef9e"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-net-attempt",
+        "frame": 37848,
+        "member": "witnesses/pcsx2/ref-net-attempt/Screenshot.png",
+        "sha256": "eed76ed615569c84e5958fe205ad87ccdc44b39fff098d93cd3961deb1317b6c"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-mast-return",
+        "frame": 38616,
+        "member": "witnesses/pcsx2/ref-mast-return/God of War_frame38616.png",
+        "sha256": "3ca467f5f0520d84eccf0d9b109ebcfbc1a473c9b0e82261e227523eaa262c99"
+      }
+    ]
+  },
+  "open_acceptance": [
+    "Hydra victory in PCSX2 and subsequent campaign progress on both runtimes.",
+    "Full campaigns, cross-runtime state and timing equivalence, and physical input.",
+    "Final performance, audio and window transitions, and native distribution."
+  ]
+}
