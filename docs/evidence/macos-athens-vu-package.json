@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "C420-M7",
+  "date": "2026-12-05",
+  "base_commit": "24ca9fb8f96ceb51405e5689d40abd8c5a8ce9ef",
+  "scope": "GoW I SCUS_973.99 direct ISO, installed ARM64 CLI, native Metal and PCSX2 SPU2 on a prepared Apple M4 Mac. Replays are headless with dummy audio.",
+  "package": {
+    "source_commit": "7746dc8eff55d4aecd75d1cfd46805d4d112c1a6",
+    "distribution_evidence": "macos-7746dc8-candidate.json",
+    "archive_sha256": "8b5fe43f4a38f1ea5ed32da8b11a0a519bc1665c7f1a08aefb87cde2c6da86d1",
+    "launcher_sha256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324",
+    "gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "zip_regular_members": 4917,
+    "nested_gs_regular_members": 2934,
+    "strict_packaged_mach_o_checks": 11,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "installation": "Fresh extraction outside the checkout, offline bootstrap, denied network and checkout reads. Inventory passes before and after the test and rejects a deliberately modified file."
+  },
+  "media": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "copied_card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+    "iso_and_shared_card_unchanged": true
+  },
+  "build": {
+    "command": "build-gs auto GS_ARCHIVE --iso ISO --frames 12000 --rounds 3 --spu2 pcsx2",
+    "discovery_stop": [12000, 59044374367, "frame limit reached"],
+    "runner_sha256": "7a4270bef171ff184f12a9d8808feb0a37c5be770b868fed022d9210ff5c2e92",
+    "origin_sha256": "0254f1b050bdd1d23225d9f4792f8028c48f5c46fcb3a65f6fde1ef2f8e55f49",
+    "origin_format": 2,
+    "origin_kind": "direct-iso"
+  },
+  "incremental_update": {
+    "command": "compile-vu gow1 RECORDINGS --native-gs --source-archive GS_ARCHIVE",
+    "runner_sha256": "f093dee4277f82a3923e78029d05caad4dca631db4018420b734edbf0fc89d64",
+    "origin_sha256": "902e85bf7728b6f2d6ce385011157e9ed6d8ba4313755f0e8e6ca8a389882cdf",
+    "origin_format": 3,
+    "origin_kind": "incremental-iso",
+    "origin_retains_parent_discovery": true,
+    "discovery_recordings_before": 421,
+    "additional_recordings": 52,
+    "overlapping_recordings_identical": 303,
+    "overlapping_names_with_different_memory_preserved_from_parent": 118,
+    "previous_bindings_preserved": 500,
+    "updated_bindings": 554,
+    "unchanged_non_vu1_generated_files": 107,
+    "updated_table_sha256": "e2ff883ce4ff806eb9e9b523336259b676b9c62a08e4024b78d8ad0b9081a319",
+    "C419_common_bindings_identical": 553,
+    "C418_athens_bindings_confirmed": 32,
+    "one_distinct_binding_in_each_table": true,
+    "short_recording_refused_with_parent_cache_preserved": true,
+    "both_runner_signatures_checked_strictly_and_verified_by_public_cli": true
+  },
+  "replay": {
+    "source": "gow1-gates-of-athens-dock.json",
+    "scale": 2,
+    "snapshot_frame": 8256,
+    "stop": [8257, 40625416086, "frame limit reached"],
+    "interpreted_vu1_calls": {"before": 68573, "after": 0},
+    "equal_2x_captures": 43,
+    "state_sha256": "756f2465b3ad59d6c4f248d9c2a3a4974734cc1fdf17f8cd055ae58ae297cb6c",
+    "pcm_sample_frames": 6612209,
+    "pcm_sha256": "2a64575964b0263f17f3a075145197ff689570568dce51c1e11d48cc1d824c63",
+    "same_gs_counts_with_zero_host_errors": true,
+    "same_card_and_ee_cycles": true,
+    "matches_C419_sampled_replay": true
+  },
+  "cache": {
+    "command": "run gow1 --native-gs --headless --scale SCALE --frames 1500 --timeout 90",
+    "tested_updated_scales": [1, 2, 3, 4],
+    "stop_per_run": [1500, 7383114364, "frame limit reached"],
+    "cache_and_card_hashes_and_mtimes_preserved": true,
+    "supervised_process_groups_exited_and_reaped": 26
+  },
+  "private_evidence": {
+    "file": ".work/m5-hydra-phase/2026-12-05/C420-athens-package/C420-athens-package.zip",
+    "bytes": 202061,
+    "sha256": "56a00a03e997c960f59f330798905a84f158fcdbe274d3ea0d6d654962d1aa6b",
+    "members": 63,
+    "reproduction": {
+      "checkout": "Use a separate local checkout with a clean main at base_commit. Place the scripts from inputs/ next to the private ZIP in its recorded .work directory. Make the retained C397 ZIP, C383 helpers, pinned offline installer archive and private game inputs available at the paths recorded by the scripts.",
+      "work": "Use a new, empty directory from mktemp -d /private/tmp/c420-go-macos-XXXXXXXX as WORK.",
+      "commands_from_driver_directory": [
+        "python3 -B consume.py WORK --wgpu-cache PINNED_INSTALLER_ZIP",
+        "python3 -B trial.py WORK"
+      ],
+      "resume": "Use python3 -B trial.py WORK --finish-registered only if the public CLI has already registered the incremental runner and the previous identity witness is present. This run resumed after the initial test driver expected the historical key set in full.",
+      "retention": "inputs/retain.py checks the 32 Athens bindings and archives command receipts, launch settings, origin records and sampled digests. Use a fresh destination when creating another private archive."
+    }
+  },
+  "limits": [
+    "The 554-entry tables belong to distinct discovery histories. The 32 Athens additions and the sampled gameplay agree; the complete generated tables differ.",
+    "This local extracted consumer proof does not measure presented FPS, output resolution, physical audio, controller behavior, or a full campaign.",
+    "Another Mac, Apple distribution trust and native Linux and Windows acceptance have separate criteria."
+  ]
+}

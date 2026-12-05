@@ -39,6 +39,12 @@ origin v3 separates initial discovery and current AOT. The original pipeline
 rebuilds EE/VU without exploring again; inputs, old artifacts and saves are
 preserved. Mac incremental qualification does not close the M7 matrix.
 
+In ARM64 package `7746dc8`, the extracted CLI runs `build-gs auto --iso`
+with GoW I and applies `compile-vu --native-gs` to the registered profile.
+The truncated-recording control preserves the previous cache. Both artifacts
+pass `verify --native-gs`, and `run --native-gs` reopens the updated one from
+1× through 4× without recompiling. [C420](../evidence/macos-athens-vu-package.json).
+
 ## Reproduction
 
 After preparing the owned program with

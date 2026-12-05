@@ -99,8 +99,14 @@ paired Metal 2× replays retain the whole state, EE cycles, PCM, card and
 43 captures. The Hydra regression retains five captures and the original
 segment's state, PCM and cycles. In four ABBA runs without a window, PCM
 recording or screen captures, mean CPU time falls from 65.78 s to 64.68 s
-(1.68%). Presented FPS, physical audio and CLI adoption retain separate
-acceptance. [C419](../evidence/gow1-athens-vu-aot.json).
+(1.68%). [C419](../evidence/gow1-athens-vu-aot.json).
+
+In the ARM64 package, the CLI starts from a direct ISO build and adds 52
+recordings with `compile-vu`. The registry grows from 500 to 554 bindings
+and includes C419's 32 Athens keys. The 2× replay goes from 68,573 interpreted
+calls to zero with matching 43 captures, state, cycles, PCM and card. The CLI
+reopens the cache headlessly from 1× through 4×. Presented FPS and physical
+audio retain separate acceptance. [C420](../evidence/macos-athens-vu-package.json).
 
 ### VU1 at Typhon's entrance and altar
 

@@ -52,9 +52,12 @@ permanece experimental, com condição de retirada documentada na
 
 ### Ordem de execução
 
-A fila define a prioridade; os checklists M5–M7 abaixo preservam o escopo
-completo. Trabalho independente pode avançar em paralelo. Uma correção só
-entra no produto depois de comparar a execução anterior e a candidata.
+A M7 é a prioridade atual. Empacotamento, instalação, atualização e CI dos
+três alvos podem avançar com as validações de M5 e M6 em andamento. A
+promoção do backend ao pacote padrão depende do aceite desse backend.
+A tabela organiza as dependências técnicas. Os checklists M5–M7 preservam o
+escopo completo. Uma correção só entra no produto depois de comparar a
+execução anterior e a candidata.
 M5–M7 usam GoW I e II como referências. A homologação do terceiro jogo
 integra a M8.
 
@@ -983,8 +986,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   estado inteiro, ciclos, PCM, cartão e 43 capturas iguais. A regressão
   da Hydra preserva cinco capturas e o estado original. A série ABBA sem
   captura mede 1,68% a menos de CPU. O binário do ensaio é recuperável
-  por delta verificado. Adoção pela CLI e aceite interativo seguem abertos.
-  [C419](evidence/gow1-athens-vu-aot.json).
+  por delta verificado. O C420 qualifica a atualização de Atenas com
+  `compile-vu` no pacote ARM64. O aceite interativo permanece aberto.
+  [C419](evidence/gow1-athens-vu-aot.json) ·
+  [C420](evidence/macos-athens-vu-package.json).
 - [x] Ampliar VU AOT de GoW II no Palace pelo compilador existente: 627
   gravações/704 entradas, preservando todas as 700 funções anteriores. Duas
   grades, elevador, olho do Colosso e transição para Eastern Ramparts em 2×:
@@ -1303,6 +1308,12 @@ esticar a saída não atende ao critério.
   cartões intactos. A CLI do ZIP passa nas verificações de execução da
   suíte padrão. Notarização e instalação em outro Mac mantêm aceite próprio.
   [C397](evidence/macos-7746dc8-candidate.json).
+  Na extração isolada do mesmo ZIP, o C420 registra GoW I após 12.000
+  quadros de descoberta. `compile-vu` incorpora as gravações de Atenas,
+  preserva o cartão e os vínculos anteriores e elimina 68.573 chamadas
+  VU1 interpretadas no replay em 2×. As 43 capturas, o estado inteiro,
+  os ciclos e o PCM coincidem. `run --native-gs` reabre o cache de 1× a 4×.
+  [C420](evidence/macos-athens-vu-package.json).
   A atualização manual `311863c` → `a39a28c` preserva as 1.163 entradas
   inventariadas do perfil de GoW I, incluindo seu cartão. A CLI atual
   verifica o cache v37 e faz o refresh explícito para v47. A prova cobre

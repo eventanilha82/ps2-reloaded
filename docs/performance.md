@@ -99,9 +99,15 @@ O par de replays Metal 2× conserva estado inteiro, ciclos do EE, PCM,
 cartão e 43 capturas. A regressão da Hydra conserva cinco capturas e os
 mesmos dados de estado, PCM e ciclos do trecho original. Na série ABBA
 de quatro execuções sem janela, gravação PCM ou captura de tela, o tempo
-médio de CPU cai de 65,78 s para 64,68 s (1,68%). FPS de apresentação,
-áudio físico e adoção pela CLI mantêm aceite próprio.
+médio de CPU cai de 65,78 s para 64,68 s (1,68%).
 [C419](evidence/gow1-athens-vu-aot.json).
+
+No pacote ARM64, a CLI parte de um build direto da ISO e incorpora 52
+gravações com `compile-vu`. A tabela vai de 500 para 554 vínculos e inclui
+as 32 chaves de Atenas do C419. O replay em 2× vai de 68.573 chamadas
+interpretadas a zero, com as mesmas 43 capturas, estado, ciclos, PCM e
+cartão. A CLI reabre o cache de 1× a 4× sem janela. FPS de apresentação
+e áudio físico mantêm aceite próprio. [C420](evidence/macos-athens-vu-package.json).
 
 ### VU1 na entrada e no altar de Typhon
 

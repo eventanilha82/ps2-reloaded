@@ -51,9 +51,12 @@ with its retirement condition recorded in the
 
 ### Execution order
 
-The queue sets priorities; the M5–M7 checklists below retain the full scope.
-Independent work may proceed in parallel. A fix enters the product only
-after comparing the previous execution and the candidate.
+M7 is the current priority. Packaging, installation, updates and CI for all
+three targets can proceed while M5 and M6 validation continues. Promoting a
+backend to the default package depends on that backend's acceptance.
+The table organizes technical dependencies. The M5–M7 checklists retain the
+full scope. A fix enters the product only after comparing the previous
+execution and the candidate.
 M5–M7 use GoW I and II as reference titles. Third-game acceptance belongs
 to M8.
 
@@ -978,8 +981,10 @@ and full campaigns explicit.
   whole state, cycles, PCM, card and 43 captures. The Hydra regression
   preserves five captures and the original state. The capture-free ABBA
   series measures a 1.68% CPU reduction. The test binary is recoverable
-  from a verified delta. CLI adoption and interactive acceptance remain open.
-  [C419](../evidence/gow1-athens-vu-aot.json).
+  from a verified delta. C420 qualifies the Athens update through `compile-vu`
+  in the ARM64 package. Interactive acceptance remains open.
+  [C419](../evidence/gow1-athens-vu-aot.json) ·
+  [C420](../evidence/macos-athens-vu-package.json).
 - [x] Extend GoW II Palace VU AOT through the existing compiler: 627
   recordings/704 entries, preserving all 700 prior whole functions. Both
   gates, lift, Colossus eye and Eastern Ramparts transition at 2×: four
@@ -1291,6 +1296,12 @@ stretched output does not satisfy the requirement.
   intact. The extracted CLI passes the standard execution tests. Notarization
   and installation on another Mac retain separate acceptance criteria.
   [C397](../evidence/macos-7746dc8-candidate.json).
+  In an isolated extraction of the same ZIP, C420 registers GoW I after
+  12,000 discovery frames. `compile-vu` adds the Athens recordings,
+  preserves the card and previous bindings, and removes 68,573 interpreted
+  VU1 calls in the 2× replay. All 43 captures, whole state, cycles and PCM
+  match. `run --native-gs` reopens the cache from 1× through 4×.
+  [C420](../evidence/macos-athens-vu-package.json).
   Manual update `311863c` → `a39a28c` preserves all 1,163 inventoried
   GoW I profile entries, including its card. The new CLI verifies the
   v37 cache and explicitly refreshes it to v47. This check covers one

@@ -40,6 +40,12 @@ descoberta inicial e AOT atual separados. O pipeline original refaz EE/VU
 sem explorar novamente; os inputs, artefato anterior e saves são preservados.
 A qualificação incremental Mac não encerra a matriz M7.
 
+No pacote ARM64 `7746dc8`, a CLI extraída executa `build-gs auto --iso`
+com GoW I e aplica `compile-vu --native-gs` ao perfil registrado. O controle
+com uma gravação truncada conserva o cache anterior. Os dois artefatos
+passam em `verify --native-gs`, e `run --native-gs` reabre o atualizado
+de 1× a 4× sem recompilar. [C420](evidence/macos-athens-vu-package.json).
+
 ## Reprodução
 
 Depois de preparar o programa próprio com
