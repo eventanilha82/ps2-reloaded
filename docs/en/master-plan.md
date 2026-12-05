@@ -1456,8 +1456,12 @@ stretched output does not satisfy the requirement.
   verifies two real archives from different revisions on the prepared Mac
   and exercises file collision and retirement in both portable formats.
   Native execution and migration on those targets await candidate pairs.
+  C431 updates `d2651f4` to `2a10dd4` at the same path and reopens the
+  GoW I/II runners at Metal 1×/2× for 1,500 frames per scale, retaining
+  identical cycles, caches and memory cards.
   [C422](../evidence/native-installation-recovery.json) ·
-  [C424](../evidence/native-package-upgrade.json).
+  [C424](../evidence/native-package-upgrade.json) ·
+  [C431](../evidence/macos-2a10dd4-upgrade.json).
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.

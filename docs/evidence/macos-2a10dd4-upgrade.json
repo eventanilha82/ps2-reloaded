@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "C431-M7",
+  "date": "2026-12-05",
+  "version": "0.1.0",
+  "source_commit": "2a10dd4e1c15feaffce4346e3c9df24be7ac7f4f",
+  "scope": "Prepared Apple Silicon Mac, manual same-path package update, existing GoW I/II AOT, headless GS/Metal 1x/2x.",
+  "artifact": {
+    "file": "dist/ci/macos-aarch64/2a10dd4e1c15feaffce4346e3c9df24be7ac7f4f-1796502769395020000/ps2-reloaded-macos-arm64-1796502346866000000.zip",
+    "sha256": "61843d17afb6bff20721d2fcd420df65bc3b69eaf1c4c60b47f7e1eeefc8a330",
+    "bytes": 49003206
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-aarch64/2a10dd4e1c15feaffce4346e3c9df24be7ac7f4f-1796502769395020000/candidate-receipt.json",
+    "sha256": "485bc7c3534be243906b7b2f6ca886cd832a209b52283eb95773d068706f4c89",
+    "bytes": 6040
+  },
+  "producer": {
+    "clean_source": true,
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "managed_files": 4949,
+    "catalog_sha256": "1921bc869dab6c499eb999c3ad2b7a6d4d3e807c4aef7b156bf39cc9fdb73d3d",
+    "strict_signed_Mach_O_members": 11
+  },
+  "upgrade": {
+    "predecessor_commit": "d2651f47f3145e49a537b103f29d0a72b217ca6e",
+    "predecessor_archive_sha256": "6713d41b0c0a1d12776036783d5927a6946a509d2097c02cd51857b9e2d6d72d",
+    "predecessor_proof_sha256": "5a2f171af2d33351792eea6af039b926e61e91bfccd5ad77fad1a1598b440f84",
+    "predecessor_catalog_sha256": "42461889ffb86f53f11ec59d27d2bec8f0366a22ef2399cc30c711bbc013fe42",
+    "launcher_before_sha256": "d5cd5d36df5359deca7b7a1dc20adfb01d908fa7efa5259ca914e607d2635324",
+    "launcher_after_sha256": "6a7a0deac13e79dccef46f22da0c9d61e59ba09cd2960bb4c04f4d94474605b5",
+    "mode": "Prepared C425 installation copied to the same absolute path with disposable state. The new ZIP was verified separately and its payload reapplied with ditto, then the installed inventory was verified.",
+    "mixed_manifest_refused_at": ".github/workflows/ci.yml",
+    "managed_delta": {
+      "added": 2,
+      "changed": 23,
+      "retired": 0
+    },
+    "bounded_process_groups_closed": 54,
+    "checkout_homebrew_and_archived_install_blocked_during_boot": true,
+    "network_blocked_during_boot": true,
+    "copied_AOT_entries_and_cards_preserved": 12,
+    "existing_state_marker_preserved": true,
+    "original_ISOs_unchanged": true,
+    "archived_AOT_entries_and_cards_unchanged": 12,
+    "new_AOT_build_stages": false
+  },
+  "games": {
+    "gow1": {
+      "1": {
+        "frames": 1500,
+        "cycles": 7383114364,
+        "stop": "frame limit reached",
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "vu1_interpreted": 0,
+        "GS_host_errors": 0,
+        "runner_sha256": "7718db375bfba0e5f7c2a37a7304374f22eb7c8da86d51ca3b334c5baf132cb4",
+        "before_log_sha256": "9087b3c9770fbea683b4b2157d6f26e46d0a8f7af20c5ce176d874ff96e6a9da",
+        "after_log_sha256": "37515b5a95e42ae8fd56e219a1cd97e02042f9bd282daae32160c9675d37a144"
+      },
+      "2": {
+        "frames": 1500,
+        "cycles": 7383114364,
+        "stop": "frame limit reached",
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "vu1_interpreted": 0,
+        "GS_host_errors": 0,
+        "runner_sha256": "7718db375bfba0e5f7c2a37a7304374f22eb7c8da86d51ca3b334c5baf132cb4",
+        "before_log_sha256": "245c36a899f87f4d81fa48d397707861aeadb7ce2397a0b5a98dff69d993b514",
+        "after_log_sha256": "5182124f5781a4bed6f00e1169df9c118cb23761a5efb63645f6aeb819349084"
+      }
+    },
+    "gow2": {
+      "1": {
+        "frames": 1500,
+        "cycles": 7383114366,
+        "stop": "frame limit reached",
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "vu1_interpreted": 0,
+        "GS_host_errors": 0,
+        "runner_sha256": "5203a89bd7d67cb5ed6181ec178ade8ac0be8ce559904133a3def37bcb613949",
+        "before_log_sha256": "674bff07940ff8464fdb301f5f12c2af31098e85537cb685056a4fc598cdb870",
+        "after_log_sha256": "4811d8fac0399200db0fbb819085030743c2d4da5cdac799997dceb3d3f3ad08"
+      },
+      "2": {
+        "frames": 1500,
+        "cycles": 7383114366,
+        "stop": "frame limit reached",
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "vu1_interpreted": 0,
+        "GS_host_errors": 0,
+        "runner_sha256": "5203a89bd7d67cb5ed6181ec178ade8ac0be8ce559904133a3def37bcb613949",
+        "before_log_sha256": "213f27c4ecf5d65c87766d66e25e2e3870cc37f12e151f3f5530d476614c151a",
+        "after_log_sha256": "14763df3fd07d64c0b65c048d74cce13ed528a8fde071d69a47c1dc4aa6e1aca"
+      }
+    }
+  },
+  "tests": {
+    "rust": 69,
+    "python": 137,
+    "bound_extracted_CLI_sha256": "6a7a0deac13e79dccef46f22da0c9d61e59ba09cd2960bb4c04f4d94474605b5"
+  },
+  "private_evidence": {
+    "file": ".work/m7-closeout/2026-12-05/C431-arm64-upgrade/qualification.zip",
+    "sha256": "375e701078f355146cb2661524cc44d544dda88a777a133604de9f3f25ae1807",
+    "bytes": 86174,
+    "members": 106,
+    "result_sha256": "ee890f39018a174ded059d9464942d390b3f2b72b5b2d5c352049fdb443920d1",
+    "reproduction": "On clean main at source_commit, extract the drivers into a fresh temporary directory with empty logs and tmp subdirectories. Run produce.py from the repository root to package with the verified C425 donor and offline Cargo inputs. Run upgrade.py from the same root with permission for the nested macOS sandbox. Recreate the disposable absolute C425 path only if vacant. Then run standard-linked.py and seal.py. The original C425 preserved install is read only."
+  },
+  "remaining_acceptance": [
+    "Installation on a separate Mac and Apple distribution trust.",
+    "Linux and Windows candidate consumer paths and native upgrades.",
+    "Physical controller, audio and window transitions, presented FPS and full campaigns."
+  ]
+}

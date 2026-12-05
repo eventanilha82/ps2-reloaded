@@ -203,15 +203,21 @@ distribution retain separate acceptance.
 [C170 isolation](../evidence/macos-c170-consumer.json) ·
 [Adapted cache controls](../evidence/macos-stock-bootstrap-consumer.json).
 
-The local candidate is PS2 Reloaded 0.1.0, revision `d2651f4`, for macOS
+The local candidate is PS2 Reloaded 0.1.0, revision `2a10dd4`, for macOS
 ARM64. The ZIP and receipt under `dist/ci/macos-aarch64/` pass
-`scripts/package_candidate.py --verify`. A fresh installation acquired the
-pinned public inputs, built GoW I and II with network access denied and ran
+`scripts/package_candidate.py --verify`. A disposable copy of `d2651f4`
+rejected a mixed inventory. Reapplying the payload with `ditto` at the
+same path restored the managed files. GoW I and II reopened with the same
+AOT runners at Metal 1×/2×, retaining identical cycles and memory cards.
+[C431 update](../evidence/macos-2a10dd4-upgrade.json).
+
+A fresh installation of `d2651f4` acquired the pinned public inputs,
+built GoW I and II with network access denied and ran
 1,500 headless frames per scale at Metal 1×/2× with dummy audio. Both loaded
 from cache with Homebrew and `/usr/local` blocked. The test Mac had Git,
-Python and Apple's command line tools. The ZIP uses ad hoc signing.
+Python and Apple's command line tools. Both ZIPs use ad hoc signing.
 Installation on another Mac and Apple trust retain separate acceptance.
-[Candidate and receipts](../evidence/macos-d2651f4-candidate.json) ·
+[C425 fresh installation](../evidence/macos-d2651f4-candidate.json) ·
 [CHCR and IPU_CMD proofs](../evidence/macos-7746dc8-candidate.json).
 
 After extracting into a writable folder:

@@ -1472,9 +1472,12 @@ esticar a saída não atende ao critério.
   controles portáveis. O C424 verifica dois archives reais de revisões
   distintas no Mac preparado e exercita colisão e retirada de arquivos nos
   dois formatos portáveis. A execução e a migração nativas nesses alvos
-  aguardam os pares de candidatos.
+  aguardam os pares de candidatos. O C431 atualiza `d2651f4` para `2a10dd4`
+  no mesmo caminho e reabre os runners de GoW I/II em Metal 1×/2× por 1.500
+  quadros por escala, com os mesmos ciclos, cache e cartões.
   [C422](evidence/native-installation-recovery.json) ·
-  [C424](evidence/native-package-upgrade.json).
+  [C424](evidence/native-package-upgrade.json) ·
+  [C431](evidence/macos-2a10dd4-upgrade.json).
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
   A configuração macOS ARM64 roda em `main` ou por disparo manual. Ela

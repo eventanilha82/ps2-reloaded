@@ -203,16 +203,22 @@ físicos e distribuição hospedada mantêm aceite separado.
 [Isolamento no C170](evidence/macos-c170-consumer.json) ·
 [Controles de cache adaptado](evidence/macos-stock-bootstrap-consumer.json).
 
-O candidato local é o PS2 Reloaded 0.1.0, revisão `d2651f4`, para macOS
+O candidato local é o PS2 Reloaded 0.1.0, revisão `2a10dd4`, para macOS
 ARM64. O ZIP e o recibo em `dist/ci/macos-aarch64/` passam em
-`scripts/package_candidate.py --verify`. A instalação nova obteve os
-insumos públicos pelos pins, compilou GoW I e II com a rede bloqueada e
+`scripts/package_candidate.py --verify`. Em uma cópia descartável de
+`d2651f4`, a instalação recusou um inventário misturado. A reaplicação com
+`ditto` no mesmo caminho repôs os arquivos gerenciados. GoW I e II reabriram
+pelos mesmos runners AOT em Metal 1×/2×, com os mesmos ciclos e cartões.
+[Atualização C431](evidence/macos-2a10dd4-upgrade.json).
+
+A instalação nova de `d2651f4` obteve os insumos públicos pelos pins,
+compilou GoW I e II com a rede bloqueada e
 executou 1.500 quadros por escala em Metal 1×/2×, sem janela e com áudio
 dummy. Os dois reabriram pelo cache com Homebrew e `/usr/local` bloqueados.
 O Mac de teste tinha Git, Python e as ferramentas de linha de comando
-da Apple. O ZIP tem assinatura ad hoc. Instalação em outro Mac e
+da Apple. Os dois ZIPs têm assinatura ad hoc. Instalação em outro Mac e
 confiança Apple mantêm aceite próprio.
-[Candidato e recibos](evidence/macos-d2651f4-candidate.json) ·
+[Instalação nova C425](evidence/macos-d2651f4-candidate.json) ·
 [Provas CHCR e IPU_CMD](evidence/macos-7746dc8-candidate.json).
 
 Depois de extrair em uma pasta gravável:
