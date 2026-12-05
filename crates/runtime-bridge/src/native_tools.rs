@@ -21,12 +21,39 @@ use std::{
     time::Duration,
 };
 
+const WINDOWS_GENERATOR_BUILD_DIR: &str = "b";
+
 pub(crate) fn directory(ctx: &ContextPaths) -> PathBuf {
-    host_cache(&ctx.project.join(".work/native-tools")).join("adapted")
+    let base = ctx.project.join(".work/native-tools");
+    if cfg!(windows) {
+        return windows_directory(&base, &revision());
+    }
+    host_cache(&base).join("adapted")
+}
+
+fn windows_directory(base: &Path, revision: &str) -> PathBuf {
+    let parent = base.join("windows-x86_64");
+    let current =
+        super::gs_windows::compact_build_slot(&parent, revision).join(WINDOWS_GENERATOR_BUILD_DIR);
+    let previous = parent.join(revision).join("adapted");
+    let unpublished = match fs::symlink_metadata(&current) {
+        Ok(meta) if meta.is_dir() => fs::symlink_metadata(current.join("origin.json"))
+            .is_err_and(|error| error.kind() == std::io::ErrorKind::NotFound),
+        Err(error) => error.kind() == std::io::ErrorKind::NotFound,
+        _ => false,
+    };
+    if unpublished && previous.is_dir() {
+        return previous;
+    }
+    current
 }
 
 pub(crate) fn executable(ctx: &ContextPaths, name: &str) -> PathBuf {
-    directory(ctx).join(if cfg!(windows) {
+    executable_in(&directory(ctx), name)
+}
+
+fn executable_in(directory: &Path, name: &str) -> PathBuf {
+    directory.join(if cfg!(windows) {
         format!("{name}.exe")
     } else {
         name.into()
@@ -37,16 +64,11 @@ fn host_cache(base: &Path) -> PathBuf {
     if cfg!(target_os = "macos") {
         base.to_owned() // Preserve existing warmed Mac caches and consumers.
     } else {
-        let base = base.join(format!(
+        base.join(format!(
             "{}-{}",
             std::env::consts::OS,
             std::env::consts::ARCH
-        ));
-        if cfg!(windows) {
-            base.join(revision())
-        } else {
-            base
-        }
+        ))
     }
 }
 
@@ -77,6 +99,38 @@ fn ee_revision() -> String {
 fn vu_revision() -> String {
     let source = format!("{RUNTIME_REV}\n{}", source_patch::VU_CODEGEN_PATCH);
     identify::hex(&identify::sha256(source.as_bytes()))
+}
+
+#[cfg(test)]
+mod layout_tests {
+    use super::*;
+
+    #[test]
+    fn previous_windows_generators_are_used_until_the_compact_receipt_is_written() -> Result<()> {
+        let base = std::env::temp_dir().join(format!(
+            "ps2-reloaded-build-layout-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_nanos()
+        ));
+        let revision = revision();
+        let parent = base.join("windows-x86_64");
+        let compact = crate::gs_windows::compact_build_slot(&parent, &revision)
+            .join(WINDOWS_GENERATOR_BUILD_DIR);
+        let previous = parent.join(&revision).join("adapted");
+        assert_eq!(windows_directory(&base, &revision), compact);
+        fs::create_dir_all(&previous)?;
+        assert_eq!(windows_directory(&base, &revision), previous);
+        fs::create_dir_all(&compact)?;
+        fs::write(compact.join("eerecomp.exe"), b"partial owned build")?;
+        assert_eq!(windows_directory(&base, &revision), previous);
+        fs::write(compact.join("origin.json"), "{}")?;
+        assert_eq!(windows_directory(&base, &revision), compact);
+        assert!(previous.is_dir());
+        fs::remove_dir_all(base)?;
+        Ok(())
+    }
 }
 
 pub(crate) fn prepare(ctx: &ContextPaths, log: &Path, cancel: &AtomicBool) -> Result<()> {

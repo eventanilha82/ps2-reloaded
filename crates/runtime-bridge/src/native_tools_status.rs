@@ -1,5 +1,7 @@
 //! Read-only inspection of the same compiler caches consumed by native builds.
-use super::{directory, executable, revision, windows};
+#[cfg(test)]
+use super::executable;
+use super::{directory, executable_in, revision, windows};
 use crate::{ContextPaths, RUNTIME_REV, gs_source, native_arch, sha256};
 use anyhow::{Result, ensure};
 use serde::Deserialize;
@@ -90,13 +92,14 @@ pub fn inspect(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Status> {
             "Native generator cache is not a private directory"
         );
     }
-    let found = tools(["eerecomp", "vurecomp"].map(|name| (name, executable(ctx, name))))?;
+    let found =
+        tools(["eerecomp", "vurecomp"].map(|name| (name, executable_in(&directory, name))))?;
     let origin = directory.join("origin.json");
     if exists(&origin)? {
         gs_source::private_mutable_file(&origin)?;
         ensure!(found.len() == 2, "Recorded native generator is missing");
         let (state, checks) = if cfg!(windows) {
-            windows::inspect_cached(ctx, cancel)?;
+            windows::inspect_cached(&directory, cancel)?;
             (
                 State::Verified,
                 "recorded source fingerprint, revisions, executable SHA-256 and native architecture",

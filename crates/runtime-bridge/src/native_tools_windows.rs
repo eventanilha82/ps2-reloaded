@@ -57,14 +57,16 @@ pub fn prepare(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Build> {
         base.push(part);
         gs_source::private_directory(&base)?;
     }
-    base.push(super::revision());
+    let revision = super::revision();
+    base = gs_windows::compact_build_slot(&base, &revision);
     gs_source::private_directory(&base)?;
     let lock = base.join("build.lock");
     gs_source::private_mutable_file(&lock)?;
     let guard = instance::single_at(&lock)?;
     ensure!(guard.is_held(), "Another native generator build is active");
+    gs_windows::claim_build_slot(&base, &revision)?;
     let source = base.join("adapted-source");
-    let directory = base.join("adapted");
+    let directory = base.join(super::WINDOWS_GENERATOR_BUILD_DIR);
     gs_source::private_directory(&directory)?;
     gs_source::private_tree(&directory)?;
     if source.exists() {
@@ -205,12 +207,11 @@ fn read_cached(
     }
     Ok(old)
 }
-pub(super) fn inspect_cached(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<()> {
-    let directory = super::directory(ctx);
+pub(super) fn inspect_cached(directory: &Path, cancel: &AtomicBool) -> Result<()> {
     let source = directory.with_file_name("adapted-source");
-    gs_source::private_tree(&directory)?;
+    gs_source::private_tree(directory)?;
     gs_source::private_tree(&source)?;
-    let old = read_cached(&source, &directory, &directory.join("origin.json"), cancel)?;
+    let old = read_cached(&source, directory, &directory.join("origin.json"), cancel)?;
     ensure!(
         old.inputs["runtime_rev"] == RUNTIME_REV
             && old.inputs["generator_revision"] == super::revision(),

@@ -370,13 +370,20 @@ pub(crate) fn component(
     let revision = identify::hex(&identify::sha256(&identity));
     let parent = gs_source::cache_base(ctx)?.join("component");
     gs_source::private_directory(&parent)?;
-    let directory = parent.join(revision);
+    let directory = if windows.is_some() {
+        gs_windows::compact_build_slot(&parent, &revision)
+    } else {
+        parent.join(&revision)
+    };
     gs_source::private_directory(&directory)?;
     gs_source::private_tree(&directory)?;
     let lock = directory.join("build.lock");
     gs_source::regular_or_absent(&lock)?;
     let guard = instance::single_at(&lock)?;
     ensure!(guard.is_held(), "Another GS component build is active");
+    if windows.is_some() {
+        gs_windows::claim_build_slot(&directory, &revision)?;
+    }
     let log = directory.join("build.log");
     gs_source::private_mutable_file(&log)?;
     let build = directory.join("build");

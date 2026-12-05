@@ -158,6 +158,28 @@ pub(crate) fn cmake_path(path: &Path) -> Result<String> {
         .context("CMake path must be Unicode")?
         .replace('\\', "/"))
 }
+
+// Only the filesystem name is compact. The lock holder checks the full
+// identity before creating or reusing any build output in this directory.
+pub(crate) fn compact_build_slot(parent: &Path, identity: &str) -> PathBuf {
+    parent.join(&identity[..16])
+}
+
+pub(crate) fn claim_build_slot(directory: &Path, identity: &str) -> Result<()> {
+    let marker = directory.join("identity");
+    gs_source::private_mutable_file(&marker)?;
+    if marker.try_exists()? {
+        ensure!(
+            fs::read_to_string(&marker)? == identity,
+            "Windows build directory is already bound to different inputs: {}",
+            directory.display()
+        );
+    } else {
+        fsx::write_atomic(&marker, identity)?;
+    }
+    Ok(())
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 struct FileInput {
     path: PathBuf,
@@ -577,7 +599,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let base = gs_source::cache_base(ctx)?.join("windows-deps");
     gs_source::private_directory(&base)?;
     let sources = prepare_sources(ctx, &base, archives, &inputs.recipe, false, cancel)?;
-    let directory = base.join(&identity);
+    let directory = compact_build_slot(&base, &identity);
     gs_source::private_directory(&directory)?;
     gs_source::private_tree(&directory)?;
     let lock = directory.join("build.lock");
@@ -587,6 +609,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         guard.is_held(),
         "Windows dependency build is already active"
     );
+    claim_build_slot(&directory, &identity)?;
     let prefix = directory.join("prefix");
     gs_source::private_directory(&prefix)?;
     let probe_dir = directory.join("probe");
@@ -619,7 +642,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     } else {
         let mut total = 0;
         for p in &inputs.recipe.dependency {
-            let build = directory.join(format!("build-{}", p.name));
+            let build = directory.join(format!("b-{}", p.name));
             gs_source::private_directory(&build)?;
             let mut args = configure_args(
                 &sources[&p.name].join(&p.cmake_subdir),
@@ -823,6 +846,35 @@ pub(crate) fn cmake_program(build: &Build) -> Result<&str> {
         .path
         .to_str()
         .context("Invalid installed CMake path")
+}
+
+#[cfg(test)]
+mod compact_build_tests {
+    use super::*;
+
+    #[test]
+    fn compact_cache_rejects_conflicting_full_identity_before_reusing_outputs() -> Result<()> {
+        let root = std::env::temp_dir().join(format!(
+            "ps2-reloaded-build-identity-{}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        fs::create_dir(&root)?;
+        let identity = format!("{}{}", "1".repeat(16), "2".repeat(48));
+        let conflict = format!("{}{}", "1".repeat(16), "3".repeat(48));
+        let slot = compact_build_slot(&root, &identity);
+        assert_eq!(slot, compact_build_slot(&root, &conflict));
+        fs::create_dir(&slot)?;
+        claim_build_slot(&slot, &identity)?;
+        let marker = slot.join("identity");
+        let stamp = fs::metadata(&marker)?.modified()?;
+        claim_build_slot(&slot, &identity)?;
+        assert!(claim_build_slot(&slot, &conflict).is_err());
+        assert_eq!(fs::read_to_string(&marker)?, identity);
+        assert_eq!(fs::metadata(&marker)?.modified()?, stamp);
+        fs::remove_dir_all(root)?;
+        Ok(())
+    }
 }
 
 #[cfg(all(test, windows))]
