@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "id": "C415-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99. Headless Reloaded ARM64 GS/Metal 2× with dummy host audio and original PCSX2 2.8.2 EE core with software GS 1× and null audio.",
+  "result": "The revised net jump holds the rope and reaches the next ship in both runtimes. The game writes Shipwrecked Vessel to the empty fourth logical slot on two isolated cards. Four new-process menu loads show Load Complete and return to the same post-Hydra altar.",
+  "inputs": {
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "route_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "save_seed_card_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "game_executable_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "source_disc_and_card_inputs_unchanged": true,
+    "runtime_and_game_logic_unchanged": true
+  },
+  "route": {
+    "isolated_route_runs": {
+      "native": 23,
+      "pcsx2": 5
+    },
+    "climb_start": {
+      "native": 47904,
+      "pcsx2": 48528
+    },
+    "matching_schedule": {
+      "presses": [
+        "92:cross:13",
+        "112:cross:10",
+        "160:cross:12",
+        "177:cross:10",
+        "236:cross:11",
+        "254:cross:10",
+        "577:cross:14",
+        "596:cross:14",
+        "643:cross:14",
+        "662:cross:14",
+        "713:cross:14",
+        "731:cross:14",
+        "985:cross:13",
+        "1004:cross:12",
+        "1055:cross:13",
+        "1073:cross:12",
+        "1132:cross:13",
+        "1150:cross:2",
+        "1489:cross:12",
+        "1508:cross:13",
+        "1539:cross:9",
+        "1801:cross:13",
+        "1821:cross:12",
+        "1905:cross:10",
+        "2001:cross:11"
+      ],
+      "axes": [
+        "18:ly:255:91",
+        "75:lx:255:228",
+        "588:ly:0:41",
+        "655:ly:0:40",
+        "726:ly:0:39",
+        "994:lx:255:28",
+        "1062:ly:0:36",
+        "1140:ly:0:12",
+        "1153:lx:255:20",
+        "1167:ly:24:15",
+        "1498:lx:255:25",
+        "1508:ly:10:16",
+        "1810:ly:0:176",
+        "1986:ly:255:51"
+      ]
+    },
+    "net_offset": 1800,
+    "relative_crossing_frames": 624,
+    "crossing_stops": {
+      "native": [
+        50329,
+        247624704722,
+        "frame limit reached"
+      ],
+      "pcsx2": [
+        50952,
+        250689631593,
+        "frame limit reached"
+      ]
+    },
+    "landing_stop": [
+      50569,
+      248805533525,
+      "frame limit reached"
+    ],
+    "native_held_up_controls": {
+      "net-early": {
+        "presses": [
+          "1:cross:13",
+          "21:cross:12",
+          "105:cross:10",
+          "181:cross:10"
+        ],
+        "axes": [
+          "10:ly:0:247"
+        ],
+        "stop": [
+          50329,
+          247624704722,
+          "frame limit reached"
+        ]
+      },
+      "net-mid": {
+        "presses": [
+          "1:cross:13",
+          "21:cross:12",
+          "105:cross:10",
+          "197:cross:10"
+        ],
+        "axes": [
+          "10:ly:0:254"
+        ],
+        "stop": [
+          50329,
+          247624704722,
+          "frame limit reached"
+        ]
+      },
+      "net-late": {
+        "presses": [
+          "1:cross:13",
+          "21:cross:12",
+          "105:cross:10",
+          "217:cross:10"
+        ],
+        "axes": [
+          "10:ly:0:263"
+        ],
+        "stop": [
+          50329,
+          247624704727,
+          "frame limit reached"
+        ]
+      },
+      "net-control": {
+        "presses": [
+          "1:cross:13",
+          "21:cross:12",
+          "105:cross:10"
+        ],
+        "axes": [
+          "10:ly:0:254"
+        ],
+        "stop": [
+          50329,
+          247624704724,
+          "frame limit reached"
+        ]
+      }
+    },
+    "native_crossing_and_landing_interpreted_vu1_calls": {
+      "net-turn-down": 3645,
+      "ship-landing": 29570
+    },
+    "native_control_outcome": "The four schedules holding Up from the same crate checkpoint remain on the original platform.",
+    "crossing_observation": "Kratos hangs from the rope in both runs. He lands aboard the next ship, with the lit altar visible.",
+    "reference_part": "The reference replays the five climb segments and the jump in a single process from its own deck checkpoint."
+  },
+  "persistence": {
+    "menu_label": "Shipwrecked Vessel",
+    "physical_memory_card_slot": 1,
+    "logical_save_slot": 4,
+    "before": "Both copies already have three entries. The fourth shows Empty before selection.",
+    "completion": "Both writers show Save Complete. Each reader shows the fourth entry, then Load Complete and live gameplay beside the altar.",
+    "displayed_game_time_by_writer": {
+      "native": "0:36:56",
+      "pcsx2": "0:37:03"
+    },
+    "load_controls": "New processes boot from frame zero and choose the fourth slot with the original menu. No machine snapshot is loaded. Every read leaves its private copy unchanged.",
+    "runs_and_card_hashes": {
+      "native": {
+        "authored_card": {
+          "member": "cards/native-slot4.ps2",
+          "sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8",
+          "bytes": 8650752
+        },
+        "runs": {
+          "prepared": {
+            "run": "save-slot4",
+            "inputs": [
+              "160:cross:10",
+              "420:right:6",
+              "480:right:6",
+              "540:right:6",
+              "600:cross:12",
+              "870:cross:10"
+            ],
+            "stop": [
+              52633,
+              258960661201,
+              "frame limit reached"
+            ],
+            "card_before_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+            "card_after_sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8",
+            "snapshot_loaded": true
+          },
+          "native": {
+            "run": "load-native",
+            "inputs": [
+              "300:start:6",
+              "600:down:6",
+              "900:cross:12",
+              "1300:right:6",
+              "1400:right:6",
+              "1500:right:6",
+              "1600:cross:12",
+              "1900:cross:12"
+            ],
+            "stop": [
+              2641,
+              12994022165,
+              "frame limit reached"
+            ],
+            "card_before_sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8",
+            "card_after_sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8",
+            "snapshot_loaded": false
+          },
+          "pcsx2": {
+            "run": "load-pcsx2",
+            "inputs": [
+              "300:start:6",
+              "600:down:6",
+              "900:cross:12",
+              "1300:right:6",
+              "1400:right:6",
+              "1500:right:6",
+              "1600:cross:12",
+              "1900:cross:12"
+            ],
+            "stop": [
+              2641,
+              12994022161,
+              "frame limit reached"
+            ],
+            "card_before_sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7",
+            "card_after_sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7",
+            "snapshot_loaded": false
+          }
+        }
+      },
+      "pcsx2": {
+        "authored_card": {
+          "member": "cards/pcsx2-slot4.ps2",
+          "sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7",
+          "bytes": 8650752
+        },
+        "runs": {
+          "prepared": {
+            "run": "ref-save-slot4",
+            "inputs": [
+              "160:cross:10",
+              "420:right:6",
+              "480:right:6",
+              "540:right:6",
+              "600:cross:12",
+              "870:cross:10"
+            ],
+            "stop": [
+              "53256",
+              "262025588073",
+              "frame limit reached"
+            ],
+            "card_before_sha256": "b77398f157df87190480a7b716bb291c620f865fcb5273e8464166bbaeb5291b",
+            "card_after_sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7",
+            "snapshot_loaded": true
+          },
+          "native": {
+            "run": "ref-load-native",
+            "inputs": [
+              "600:down:6",
+              "900:cross:12",
+              "1300:right:6",
+              "1400:right:6",
+              "1500:right:6",
+              "1600:cross:12",
+              "1900:cross:12"
+            ],
+            "stop": [
+              "2640",
+              "12988792191",
+              "frame limit reached"
+            ],
+            "card_before_sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8",
+            "card_after_sha256": "88561b87ef8e1530700d0e38b7c5372b132fb07e1015103956b277c6b9f837c8",
+            "snapshot_loaded": false
+          },
+          "pcsx2": {
+            "run": "ref-load-pcsx2",
+            "inputs": [
+              "600:down:6",
+              "900:cross:12",
+              "1300:right:6",
+              "1400:right:6",
+              "1500:right:6",
+              "1600:cross:12",
+              "1900:cross:12"
+            ],
+            "stop": [
+              "2640",
+              "12988792191",
+              "frame limit reached"
+            ],
+            "card_before_sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7",
+            "card_after_sha256": "e3cd2127c8162bd3ab24df0194f1911c09932907c3214c01dfb4e234ce5d4de7",
+            "snapshot_loaded": false
+          }
+        }
+      }
+    },
+    "blank_card_probe": {
+      "status": "Partial observation. No save was written in either replay.",
+      "blank_sha256": "47ebe237a3987f843fc19b0f801ce1edc1690768ef6b18e4b03a12ca6b298358",
+      "blank_bytes": 8650752,
+      "native_and_pcsx2_output_cards_unchanged": true,
+      "inputs": [
+        "24:cross:10",
+        "312:up:6",
+        "336:cross:10",
+        "672:cross:10"
+      ],
+      "observation": "The save was refused on an unformatted card swapped into the resumed session. Both runs reported insufficient free space and preserved the input bytes. The reference also reported temporary card ejection.",
+      "wrapper_result": "Both game processes reached the intended frame limit. The original wrappers failed their expectations. The Reloaded wrapper expected a changed card and the PCSX2 wrapper required a formatted mount."
+    }
+  },
+  "private_evidence": {
+    "archive": ".work/m5-hydra-phase/2026-12-04/C415-hydra-crossing/C415-hydra-crossing.zip",
+    "sha256": "b09a8df5c4c259c71f478d8d714840247cd8c2eba2ab162d8ebf983229baad74",
+    "bytes": 26670488,
+    "members": 200,
+    "parent_C414_archive_sha256": "15beaf3ec2c25f38c3e75e7e3538b3171e5350d250f9f2b87ec051eb73f1cbcb",
+    "witnesses": 27,
+    "resume_from_post_save_altar": {
+      "native": {
+        "run": "save-slot4",
+        "frame": 52632,
+        "delta_member": "resume/native/save-slot4.state.zst",
+        "delta_sha256": "a7bd01e87f3a9a93ca618ae2e1c5b38f16cf1a844423c3c6e848ce3fe6f6d1b2",
+        "delta_bytes": 5346126,
+        "state_sha256": "65b97077a5144c5969987ee2175acbcb46152ebfb8c92284296daf91b0ada8d5",
+        "state_bytes": 45412651,
+        "base_archive_sha256": "15beaf3ec2c25f38c3e75e7e3538b3171e5350d250f9f2b87ec051eb73f1cbcb",
+        "base_checkpoint_run": "rope-whole-run",
+        "base_state_sha256": "d5a105a83fff54d18e4d3650082660338172210450c8ca588e7833fcce408c5b"
+      },
+      "pcsx2": {
+        "run": "ref-save-slot4",
+        "frame": 53256,
+        "delta_member": "resume/pcsx2/ref-save-slot4.p2s.zst",
+        "delta_sha256": "36c525990b3050f6b700a457ea0b1cb5d24077a2f91401157d5cb5d94e177855",
+        "delta_bytes": 9684951,
+        "state_sha256": "42ced5eca30cc92f43cd6b915726297ddef4db52497f8dfef706bf61e84abd8f",
+        "state_bytes": 16435685,
+        "base_archive_sha256": "15beaf3ec2c25f38c3e75e7e3538b3171e5350d250f9f2b87ec051eb73f1cbcb",
+        "base_checkpoint_run": "ref-rope-whole-run",
+        "base_state_sha256": "30434d40903006929f7af2476806bd6317a6ec493969c71415d648fc548d45ec"
+      }
+    },
+    "distinct_recorded_vu_memory_images": 39,
+    "distinct_recorded_vu_dispatch_keys": 33,
+    "vu_dispatch_keys_with_multiple_memory_images": 12,
+    "both_snapshots_reconstructed_byte_for_byte": true
+  },
+  "limits": "Checkpoint-assisted sampling establishes a shared visible route, the next save and interoperability at this altar. The full campaigns, equivalent guest state and timing, physical input/audio and sustained graphics performance remain open."
+}

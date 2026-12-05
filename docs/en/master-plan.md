@@ -463,8 +463,16 @@ open while independent work may continue.
   sequence also ends at the platform. The Reloaded single and resumed
   runs match the snapshot, stop and five shared captures. In the
   reference, the final cycle matches and the snapshot and five capture
-  hashes differ. The crossing and the next save remain open.
+  hashes differ.
   [C414](../evidence/gow1-hydra-rope-platform.json).
+  In C415, jumping with the vertical axis reversed during the camera turn
+  catches the rope and takes both runtimes to the next ship. The game
+  saves Shipwrecked Vessel in the empty fourth slot of two formatted
+  card copies. Both runtimes load each card through the main menu and
+  return to the same altar. This establishes the crossing and persistence
+  at that point. State and timing equivalence and the rest of the campaign
+  retain separate acceptance criteria.
+  [C415](../evidence/gow1-hydra-rope-save.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

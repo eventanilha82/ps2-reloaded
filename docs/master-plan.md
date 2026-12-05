@@ -468,8 +468,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   plataforma quando executada inteira. Entre processo único e retomadas,
   o Reloaded repete o snapshot, a parada e as cinco capturas comuns. Na
   referência, o ciclo final coincide e os hashes do snapshot e das cinco
-  capturas diferem. A travessia e o próximo save seguem abertos.
+  capturas diferem.
   [C414](evidence/gow1-hydra-rope-platform.json).
+  No C415, o salto com o eixo vertical invertido durante a rotação
+  da câmera pega a corda e leva ambos ao navio seguinte. O jogo grava
+  Shipwrecked Vessel no quarto espaço vazio de duas cópias formatadas.
+  Os dois runtimes carregam cada cartão pelo menu inicial e voltam ao
+  mesmo altar. O trecho estabelece a travessia e a persistência nesse
+  ponto. Equivalência de estado e timing e o restante da campanha
+  mantêm critérios próprios.
+  [C415](evidence/gow1-hydra-rope-save.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
