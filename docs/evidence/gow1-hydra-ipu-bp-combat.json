@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "id": "C401-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99, cold Hydra combat at Metal 2x. Separate owned CPU FIFO oracle and late pressure pulses against the installed PCSX2 SW reference.",
+  "decision": "Keep the live IPU_BP read. Its old behavior restores the earlier native outcome in this route while introducing mismatches in the independent FIFO cases.",
+  "fixed_AOT": {
+    "source_head": "24ff62336bc24b3e0662eac2ffd88da7d3e66666",
+    "kit_sha256": "5a2b13d6ee67fcaa62391103e054eb30cdbb8c0e137b4a571fa6b391cbe36141",
+    "AOT_archive_sha256": "261f951f1a50e6a319be7f89bd066a6f3a884b6c0a0b9e8126edf2c73e585828",
+    "route_sha256": "258281319c10cbd10db3bce647a9637311c54fc286469258e64b30420ab29c35",
+    "source_inputs_unchanged": true,
+    "baseline_C389_repeat": {
+      "stop": true,
+      "snapshot": true,
+      "card_sha256": true,
+      "audio": true,
+      "captures": true,
+      "vu_fallbacks": true,
+      "EE_RAM": true,
+      "HUD": true
+    },
+    "closed_process_groups": 29,
+    "arms": {
+      "shipped": {
+        "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+        "stop": [
+          8105,
+          39877557842,
+          "frame limit reached"
+        ],
+        "EE_RAM_sha256": "1029ff02576d0dc64d8a5df0dadf5c54566284cd09f40e28f74c87b8bb6389d5",
+        "state_sha256": "f1d4664b8526b6cc8d668b55b8e23a70315309130bfc2b8b66bf81f30ab16b62",
+        "HUD": {
+          "HitCounter_Value": 0,
+          "EnemyMeter_Value2": 100,
+          "EnemyMeter_Value3": 100,
+          "HealthMeter_Value": 53
+        },
+        "RNG_model_steps": [
+          2951
+        ],
+        "PCM_sha256": "d1fcd770da3b086e708fef9f2bb0ccf7691c7e75b92d67c350b921ab0687fd6e",
+        "matching_v37_image_frames": [
+          900,
+          1800
+        ],
+        "matching_v37_EE_RAM": false,
+        "matching_v37_stop": false,
+        "comparison_to_shipped": null
+      },
+      "same-object": {
+        "runner_sha256": "808501cc36b8beddaca2b084e457e5a97ffebde4f2600344c29b0ad83d1dbb62",
+        "stop": [
+          8105,
+          39877557842,
+          "frame limit reached"
+        ],
+        "EE_RAM_sha256": "1029ff02576d0dc64d8a5df0dadf5c54566284cd09f40e28f74c87b8bb6389d5",
+        "state_sha256": "f1d4664b8526b6cc8d668b55b8e23a70315309130bfc2b8b66bf81f30ab16b62",
+        "HUD": {
+          "HitCounter_Value": 0,
+          "EnemyMeter_Value2": 100,
+          "EnemyMeter_Value3": 100,
+          "HealthMeter_Value": 53
+        },
+        "RNG_model_steps": [
+          2951
+        ],
+        "PCM_sha256": "d1fcd770da3b086e708fef9f2bb0ccf7691c7e75b92d67c350b921ab0687fd6e",
+        "matching_v37_image_frames": [
+          900,
+          1800
+        ],
+        "matching_v37_EE_RAM": false,
+        "matching_v37_stop": false,
+        "comparison_to_shipped": {
+          "equal": {
+            "stop": true,
+            "snapshot": true,
+            "guest": true,
+            "card_sha256": true,
+            "audio": true,
+            "GS": true
+          },
+          "different_frames": [],
+          "cycle_delta": 0
+        }
+      },
+      "legacy-CTRL-and-BP": {
+        "runner_sha256": "4e885b8d155feaea0004efd734ef242a2dc8a8af73226618d36de081b870eaae",
+        "stop": [
+          8105,
+          39877557847,
+          "frame limit reached"
+        ],
+        "EE_RAM_sha256": "f1c7df77c77daabe0db7081b75a8373ad6005d198310db2abe45fd29c8425328",
+        "state_sha256": "ed3ea2824e50e4a6911184a6a89c7b39d7b9e7f1a25315bd8b7d4a0c13c5b5d2",
+        "HUD": {
+          "HitCounter_Value": 2,
+          "EnemyMeter_Value2": 91,
+          "EnemyMeter_Value3": 100,
+          "HealthMeter_Value": 53
+        },
+        "RNG_model_steps": [
+          3098
+        ],
+        "PCM_sha256": "9fdaf14601e9fd9a686b135ce43bd3fa18e60de06566148ae4ba604528acbdda",
+        "matching_v37_image_frames": [
+          900,
+          1800,
+          2700,
+          3600,
+          4500,
+          5400,
+          6300,
+          7200,
+          8100
+        ],
+        "matching_v37_EE_RAM": true,
+        "matching_v37_stop": true,
+        "comparison_to_shipped": {
+          "equal": {
+            "stop": false,
+            "snapshot": false,
+            "guest": false,
+            "card_sha256": true,
+            "audio": false,
+            "GS": false
+          },
+          "different_frames": [
+            "frame_02700.ppm",
+            "frame_03600.ppm",
+            "frame_04500.ppm",
+            "frame_05400.ppm",
+            "frame_06300.ppm",
+            "frame_07200.ppm",
+            "frame_08100.ppm"
+          ],
+          "cycle_delta": 5
+        }
+      },
+      "legacy-CTRL": {
+        "runner_sha256": "50595a4a200d7cbc6d8e993db64b06a27bb384db232beaf98532701fe012f402",
+        "stop": [
+          8105,
+          39877557842,
+          "frame limit reached"
+        ],
+        "EE_RAM_sha256": "0697aaf8c78f21bd62702c5882f49181df9924ce7b9ea960457f2ac0d18fac03",
+        "state_sha256": "87aff0a7d41042bce850a72e22e1e907b57a12d120ffb92a4ee31ae1e27beb5f",
+        "HUD": {
+          "HitCounter_Value": 0,
+          "EnemyMeter_Value2": 100,
+          "EnemyMeter_Value3": 100,
+          "HealthMeter_Value": 53
+        },
+        "RNG_model_steps": [
+          2951
+        ],
+        "PCM_sha256": "d1fcd770da3b086e708fef9f2bb0ccf7691c7e75b92d67c350b921ab0687fd6e",
+        "matching_v37_image_frames": [
+          900,
+          1800
+        ],
+        "matching_v37_EE_RAM": false,
+        "matching_v37_stop": false,
+        "comparison_to_shipped": {
+          "equal": {
+            "stop": true,
+            "snapshot": false,
+            "guest": false,
+            "card_sha256": true,
+            "audio": true,
+            "GS": true
+          },
+          "different_frames": [],
+          "cycle_delta": 0
+        }
+      },
+      "legacy-BP": {
+        "runner_sha256": "621f17c9f58372cdb8878412931a441968a4a27a9e3b2f3a98d146c0ba1095f2",
+        "stop": [
+          8105,
+          39877557847,
+          "frame limit reached"
+        ],
+        "EE_RAM_sha256": "0d7e8380636830dbe630c700acbeb5c4e8fa768e21b9e895061d56abcb20813d",
+        "state_sha256": "fcde6ee18d28920d4248abddc7033fb5d080b507126ea018a7be5d3393ed2ed3",
+        "HUD": {
+          "HitCounter_Value": 2,
+          "EnemyMeter_Value2": 91,
+          "EnemyMeter_Value3": 100,
+          "HealthMeter_Value": 53
+        },
+        "RNG_model_steps": [
+          3098
+        ],
+        "PCM_sha256": "9fdaf14601e9fd9a686b135ce43bd3fa18e60de06566148ae4ba604528acbdda",
+        "matching_v37_image_frames": [
+          900,
+          1800,
+          2700,
+          3600,
+          4500,
+          5400,
+          6300,
+          7200,
+          8100
+        ],
+        "matching_v37_EE_RAM": false,
+        "matching_v37_stop": true,
+        "comparison_to_shipped": {
+          "equal": {
+            "stop": false,
+            "snapshot": false,
+            "guest": false,
+            "card_sha256": true,
+            "audio": false,
+            "GS": false
+          },
+          "different_frames": [
+            "frame_02700.ppm",
+            "frame_03600.ppm",
+            "frame_04500.ppm",
+            "frame_05400.ppm",
+            "frame_06300.ppm",
+            "frame_07200.ppm",
+            "frame_08100.ppm"
+          ],
+          "cycle_delta": 5
+        }
+      }
+    }
+  },
+  "CPU_FIFO": {
+    "scope": "Host-isolated staged IPU translation unit, 16 CPU FIFO cases projected from the original PCSX2 AOT fixture reference.",
+    "fixture_reference_sha256": "0f2011ee05e4278512f304ffad2dfd2cce9e865362c0a55477fc3d21272b3e70",
+    "checked_cases": 16,
+    "cases_with_differences": {
+      "stock": 0,
+      "legacy-CTRL-and-BP": 11,
+      "legacy-CTRL": 8,
+      "legacy-BP": 8
+    },
+    "differing_fields": {
+      "stock": [],
+      "legacy-CTRL-and-BP": [
+        "bp",
+        "ctrl"
+      ],
+      "legacy-CTRL": [
+        "ctrl"
+      ],
+      "legacy-BP": [
+        "bp"
+      ]
+    },
+    "legacy_BP_examples_reference_then_legacy": {
+      "waiting-with-partial-qword": [
+        65649,
+        0
+      ],
+      "empty-skip-waiting": [
+        8,
+        0
+      ]
+    }
+  },
+  "late_pulses": {
+    "offset_ticks": [
+      [
+        16,
+        "square",
+        8
+      ],
+      [
+        26,
+        "square",
+        4
+      ],
+      [
+        37,
+        "triangle",
+        4
+      ],
+      [
+        58,
+        "square",
+        4
+      ],
+      [
+        68,
+        "square",
+        4
+      ],
+      [
+        79,
+        "triangle",
+        4
+      ],
+      [
+        100,
+        "square",
+        4
+      ],
+      [
+        110,
+        "square",
+        4
+      ],
+      [
+        121,
+        "triangle",
+        4
+      ],
+      [
+        142,
+        "square",
+        4
+      ],
+      [
+        152,
+        "square",
+        4
+      ],
+      [
+        163,
+        "triangle",
+        4
+      ]
+    ],
+    "PAD_witness_offset": 19,
+    "final_readback_offset": 212,
+    "same_selected_PAD_packet": true,
+    "selected_PAD_packet_hex": "ff7f8080808000000000000000ff00000000",
+    "arms": {
+      "reloaded": {
+        "anchor_frame": 8104,
+        "anchor": {
+          "stop": [
+            8105,
+            39877557846,
+            "frame limit reached"
+          ],
+          "HUD": {
+            "HitCounter_Value": 0,
+            "EnemyMeter_Value2": 100,
+            "EnemyMeter_Value3": 100,
+            "HealthMeter_Value": 53
+          }
+        },
+        "anchor_is_retained_C374": false,
+        "PAD_witness_saved_frame": 8123,
+        "quiet": {
+          "stop": [
+            8317,
+            40920623283,
+            "frame limit reached"
+          ],
+          "HUD": {
+            "HitCounter_Value": 0,
+            "EnemyMeter_Value2": 100,
+            "EnemyMeter_Value3": 100,
+            "HealthMeter_Value": 51
+          }
+        },
+        "attack": {
+          "stop": [
+            8317,
+            40920623282,
+            "frame limit reached"
+          ],
+          "HUD": {
+            "HitCounter_Value": 0,
+            "EnemyMeter_Value2": 96,
+            "EnemyMeter_Value3": 100,
+            "HealthMeter_Value": 48
+          }
+        },
+        "HUD_attack_minus_quiet": {
+          "HitCounter_Value": 0,
+          "EnemyMeter_Value2": -4,
+          "EnemyMeter_Value3": 0,
+          "HealthMeter_Value": -3
+        }
+      },
+      "pcsx2": {
+        "anchor_frame": 8108,
+        "anchor": {
+          "stop": [
+            8108,
+            39892009005,
+            "frame limit reached"
+          ],
+          "HUD": {
+            "HitCounter_Value": 0,
+            "EnemyMeter_Value2": 100,
+            "EnemyMeter_Value3": 100,
+            "HealthMeter_Value": 53
+          }
+        },
+        "anchor_is_retained_C374": true,
+        "PAD_witness_saved_frame": 8127,
+        "quiet": {
+          "stop": [
+            8320,
+            40935074445,
+            "frame limit reached"
+          ],
+          "HUD": {
+            "HitCounter_Value": 0,
+            "EnemyMeter_Value2": 100,
+            "EnemyMeter_Value3": 100,
+            "HealthMeter_Value": 51
+          }
+        },
+        "attack": {
+          "stop": [
+            8320,
+            40935074445,
+            "frame limit reached"
+          ],
+          "HUD": {
+            "HitCounter_Value": 0,
+            "EnemyMeter_Value2": 100,
+            "EnemyMeter_Value3": 100,
+            "HealthMeter_Value": 48
+          }
+        },
+        "HUD_attack_minus_quiet": {
+          "HitCounter_Value": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "HealthMeter_Value": -3
+        }
+      }
+    }
+  },
+  "independent_review": {
+    "record_evidence": "GO",
+    "restore_legacy_BP": "NO-GO",
+    "checked": [
+      "Literal v37 images and the fixed-AOT comparisons",
+      "The isolated CPU FIFO rows and their PCSX2 mailbox",
+      "Both late input routes, controls and complete selected pad packet",
+      "Archive hashes and process termination"
+    ]
+  },
+  "ordinary_local_checks": {
+    "command": "scripts/check.sh",
+    "product_head": "24ff62336bc24b3e0662eac2ffd88da7d3e66666",
+    "rust_tests": 67,
+    "python_tests": 130,
+    "test_command_exit": 0
+  },
+  "reproduction": {
+    "native_driver": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/compare.py",
+      "sha256": "f4778b29f6e9e632f19b064dea08ae08171af8e95c7dc7915d3dcedd3f02cc47",
+      "bytes": 8043
+    },
+    "native_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/native.zip",
+      "sha256": "ec6301dbf6acea02e6ad59e7b12f89fe59c16b321fa3c89691981dd1ebf263aa",
+      "bytes": 49622
+    },
+    "probe_source": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/ipu_reads.cpp",
+      "sha256": "d68f03d2a5669a49a266a6fb555e15f5cf2763b22881d16add227d1c9b86f2b1",
+      "bytes": 2644
+    },
+    "oracle_driver": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/oracle_probe.py",
+      "sha256": "a803a45b0328bb9a13e4661c5ea57f1ff46896f402814c082165366c1022fd2c",
+      "bytes": 4598
+    },
+    "oracle_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/oracle.zip",
+      "sha256": "e523ea23f46638fab78c5fd4c060e8b6f93b3a8064a03dfa4ba4b1b9ac6f1b42",
+      "bytes": 7972
+    },
+    "phase_driver": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/phase.py",
+      "sha256": "1b8de54fae1ae0bdffb76837b93435e3ed3c28329ea9961d4097ee70c7788691",
+      "bytes": 8453
+    },
+    "phase_native_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/phase-native.zip",
+      "sha256": "930471a871923ff3d7ab384f2ab5d72b5c3fc25b2e430bb17d79679eedd0f5e4",
+      "bytes": 72512
+    },
+    "phase_pcsx2_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/phase-pcsx2.zip",
+      "sha256": "ffdf15a77e236f1fa1d1389ce240ae8268cdbcaab2fba8a4c908937954a35ea3",
+      "bytes": 39340
+    },
+    "v37_and_reference_route": {
+      "path": ".work/m7-closeout/2026-12-01/C374-hydra-cold-combat.zip",
+      "sha256": "258281319c10cbd10db3bce647a9637311c54fc286469258e64b30420ab29c35",
+      "bytes": 15015645
+    },
+    "check_proof": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C401-hydra-cold-isolation/main-check.zip",
+      "sha256": "f46ccebe26616ba70e89c0951d53fa63447539131c7eb707a8fcefad988401dc",
+      "bytes": 9954
+    }
+  },
+  "limits": [
+    "This is a fixed-AOT attribution for the Reloaded route. The PCSX2 clock differs. Collision state requires its own aligned measurements.",
+    "The owned probe selects CPU-FIFO cases with no external DMA and does not exercise full EE scheduling.",
+    "The late attack starts after both enemy meters are full. The sampled held button does not locate its exact leading edge or assert equal combat geometry.",
+    "These are headless checks. They do not qualify the controller, displayed cadence, physical audio or full campaign."
+  ]
+}

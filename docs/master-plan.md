@@ -358,6 +358,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Restaurar só o FDEC preserva as imagens e o PCM atuais. A conformidade
   dessas leituras e o efeito de cada registrador conservam aceite próprio.
   [C385](evidence/gow1-hydra-ipu-registers.json).
+  O C401 estende a comparação até o combate com o mesmo arquivo AOT. A
+  leitura antiga de `IPU_BP` isolada reproduz as nove imagens amostradas
+  do v37 e o HUD de 2 golpes e barra 91. A leitura antiga de `IPU_CTRL`
+  sozinha conserva as imagens, o PCM e o HUD do v47, com RAM final distinta.
+  A leitura atual confere os 16 casos isolados de FIFO da CPU em relação
+  ao PCSX2. A antiga de `IPU_BP` diverge em oito, o que descarta a reversão.
+  Com as duas barras ativas, os runtimes leem os mesmos 18 bytes do PAD
+  durante o primeiro pulso de Quadrado, no quadro relativo +19. Na amostra
+  final, a segunda barra tem 96 no Reloaded com ataques e 100 nos outros
+  braços. A saúde de Kratos tem 51 nos controles e 48 com ataques nos dois
+  runtimes. A borda do pulso e a geometria de contato mantêm validação própria.
+  [C401](evidence/gow1-hydra-ipu-bp-combat.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

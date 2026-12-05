@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 04/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 05/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -47,6 +47,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW I — Start e HUD da Hydra | O Reloaded registra 2 golpes e medidor 91 com e sem Start. O estado do gerador corresponde a 3.098/2.891 passos. O PCSX2 repete 0 golpes e medidor 96, com RAM EE e nove imagens iguais entre as duas agendas. Sem Start e sem ataques, o Reloaded registra 0 e 100. [C376](evidence/gow1-hydra-start-combat.json) |
 | GoW I — Janela da divergência da Hydra | Os replays v37 e v47 desde o boot coincidem em 24 capturas até a amostra 2.160 e diferem nas seis seguintes, a partir de 2.250. Em 2.700, os clocks EE/IOP diferem em um ciclo e a RAM EE também diverge. [C384](evidence/gow1-hydra-cold-sample-window.json) |
 | GoW I — Leituras do IPU na Hydra | Com o mesmo AOT e GS, restaurar em conjunto as leituras antigas de `IPU_CTRL`/`IPU_BP` repete as 30 imagens v37 e o PCM do IPU antigo. Restaurar apenas o FDEC conserva o resultado atual. [C385](evidence/gow1-hydra-ipu-registers.json) |
+| GoW I — `IPU_BP` e combate da Hydra | Só a leitura antiga de `IPU_BP`, com AOT e GS fixos, reproduz as nove imagens amostradas do v37 e os valores de 2 golpes e barra inimiga em 91. A leitura vigente confere os 16 casos de FIFO da CPU comparados com o PCSX2. A antiga diverge em oito. [C401](evidence/gow1-hydra-ipu-bp-combat.json) |
 | GoW I — Repetibilidade do PCSX2 | Três execuções da mesma entrada param no quadro 11.749 e ciclo EE 57.806.165.271. As 20 capturas e a RAM do EE coincidem nos três pares. Os bytes divergentes estão em ponteiros do host no GIF/SPU2 e na VRAM do GS. [Escopo](evidence/gow1-c137-reference-repeatability.json) |
 | GoW I — VU AOT até Poseidon | Com 514 gravações, o candidato zera 390.743 chamadas interpretadas até o menu de save e 14.501 na carga do slot 4 pelo menu. Os pares em 2× conservam estado inteiro, PCM, ciclos, imagens amostradas e card. [Escopo](evidence/gow1-vu-poseidon.json) |
 | GoW I/II — Builds atuais desde a ISO | Cada descoberta chega a 12.000 quadros. Em 2×, os dois replays carregam o slot 4 e preservam ciclos, estado, PCM, capturas amostradas e cards frente aos recibos nativos anteriores. Gravar e compilar 14 programas VU reduz as chamadas interpretadas de GoW I de 16.915 para zero. GoW II já chega a zero no trecho. A CLI ARM64 do ZIP reabre os dois pelo cache. [Escopo](evidence/gow-slot4-direct-requalification.json) |

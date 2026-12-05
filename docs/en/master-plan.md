@@ -355,6 +355,18 @@ open while independent work may continue.
   of the previous IPU. Restoring FDEC alone preserves the current images and
   PCM. Conformance and the effect of each register retain separate checks.
   [C385](../evidence/gow1-hydra-ipu-registers.json).
+  C401 extends the comparison through combat with the same AOT archive.
+  The previous `IPU_BP` read alone reproduces all nine sampled v37 images
+  and the HUD values of 2 hits and enemy meter 91. The previous `IPU_CTRL`
+  read alone preserves v47 images, PCM and HUD, with different final RAM.
+  The current read matches all 16 isolated CPU FIFO cases against PCSX2.
+  The old `IPU_BP` read differs in eight, ruling out that reversion.
+  With both enemy meters active, the runtimes read the same 18 PAD bytes
+  during the first Square pulse at relative frame +19. At the final sample,
+  the second enemy meter reads 96 in Reloaded with attacks and 100 in the
+  other arms. Kratos's health reads 51 in the controls and 48 with attacks
+  in both runtimes. The pulse edge and contact geometry retain their own checks.
+  [C401](../evidence/gow1-hydra-ipu-bp-combat.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

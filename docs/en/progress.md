@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated December 4, 2026. Technical pages record decisions and mechanisms.
+Updated December 5, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -47,6 +47,7 @@ engines and mechanisms with a third retail ISO.
 | GoW I — Start and the Hydra HUD | Reloaded reports 2 hits and a meter value of 91 with and without Start. Its generator state matches 3,098/2,891 model steps. PCSX2 repeats 0 hits and a meter value of 96, with matching EE RAM and nine captures between the two schedules. Reloaded reports 0 and 100 without Start or attacks. [C376](../evidence/gow1-hydra-start-combat.json) |
 | GoW I — Hydra divergence window | The cold v37 and v47 replays match 24 captures through sample 2,160 and differ in the next six, starting at 2,250. At 2,700, EE/IOP clocks are one cycle apart and EE RAM also differs. [C384](../evidence/gow1-hydra-cold-sample-window.json) |
 | GoW I — Hydra IPU reads | With the same AOT and GS, restoring the previous `IPU_CTRL`/`IPU_BP` reads together repeats all 30 v37 images and the PCM of the previous IPU. Restoring FDEC alone preserves the current result. [C385](../evidence/gow1-hydra-ipu-registers.json) |
+| GoW I — `IPU_BP` and Hydra combat | The old `IPU_BP` read alone, with AOT and GS fixed, reproduces all nine sampled v37 images and the HUD values of 2 hits and enemy meter 91. The current read matches all 16 CPU FIFO cases checked against PCSX2. The old read differs in eight. [C401](../evidence/gow1-hydra-ipu-bp-combat.json) |
 | GoW I — PCSX2 repeatability | Three runs with the same input stop at frame 11,749 and EE cycle 57,806,165,271. All 20 captures and EE RAM match in each pair. Differing bytes are in GIF/SPU2 host pointers and GS VRAM. [Scope](../evidence/gow1-c137-reference-repeatability.json) |
 | GoW I — VU AOT through Poseidon | With 514 recordings, the candidate removes 390,743 interpreted calls up to the save menu and 14,501 in the separate slot-4 menu load. Both 2× pairs retain whole state, PCM, cycles, sampled images and card. [Scope](../evidence/gow1-vu-poseidon.json) |
 | GoW I/II — Current builds from ISO | Discovery reaches 12,000 frames per game. At 2×, both replays load slot 4 and match cycles, state, PCM, sampled captures and cards from the earlier native receipts. Recording and compiling 14 VU programs reduces GoW I's interpreted calls from 16,915 to zero. GoW II already reaches zero in that replay. The ARM64 CLI from the ZIP reopens both cached builds. [Scope](../evidence/gow-slot4-direct-requalification.json) |
