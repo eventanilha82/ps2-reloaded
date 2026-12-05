@@ -25,11 +25,11 @@ input identity, not complete compatibility.
 | Timing | At The Hydra Attacks, two independent replays count 480 vblanks and 480 last-job entries. EE intervals differ by two cycles. Full timing acceptance remains open. [Altar](../evidence/gow1-hydra-altar-timing.json) | The boots reach different phases at the same raw frame. Generator state differs before menu commands and remains distinct at the slot-3 altar. Timing and AV sync remain open. [Boot phase](../evidence/gow2-boot-rng-phase.json) |
 | Complete campaign | Pending | Pending |
 
-In GoW I, resumed replays trigger the left platform and pin the Hydra's
-head in Reloaded and PCSX2. The left meter is zero after 270 frames without
-input in each run. PCSX2 also knocks down the right head and reaches the
-first red crate.
-[C404](../evidence/gow1-hydra-left-head.json) · [C406](../evidence/gow1-hydra-platform-progression.json).
+In GoW I, resumed replays pin both side heads in Reloaded and PCSX2. The
+two runtimes reach the mast and damage the main Hydra. With the same
+scheduled inputs, the main meter falls from 100 to 88 in Reloaded and from
+100 to 97 in PCSX2. Defeating the main Hydra remains open.
+[C406](../evidence/gow1-hydra-platform-progression.json) · [C407](../evidence/gow1-hydra-main-fight-entry.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

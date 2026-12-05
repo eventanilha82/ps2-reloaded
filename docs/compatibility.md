@@ -25,11 +25,11 @@ identificam a entrada; não certificam compatibilidade completa.
 | Timing | Em The Hydra Attacks, dois replays independentes contam 480 vblanks e 480 entradas do último job. O intervalo EE difere em dois ciclos. A homologação geral segue aberta. [Altar](evidence/gow1-hydra-altar-timing.json) | Os boots passam por fases diferentes no mesmo quadro bruto. O estado do gerador diverge antes dos comandos de menu e permanece distinto no altar do slot 3. Timing e AV sync seguem abertos. [Fase do boot](evidence/gow2-boot-rng-phase.json) |
 | Campanha completa | Pendente | Pendente |
 
-Em GoW I, replays retomados acionam a plataforma esquerda e prendem a
-cabeça da Hydra no Reloaded e no PCSX2, com a barra esquerda em zero após
-270 quadros sem comandos em cada execução. O PCSX2 também derruba a cabeça
-direita e chega à primeira caixa vermelha.
-[C404](evidence/gow1-hydra-left-head.json) · [C406](evidence/gow1-hydra-platform-progression.json).
+Em GoW I, replays retomados prendem as duas cabeças laterais da Hydra no
+Reloaded e no PCSX2. Os dois chegam ao mastro e causam dano à cabeça
+principal. Com os mesmos comandos programados, a barra principal cai de
+100 a 88 no Reloaded e de 100 a 97 no PCSX2. A vitória segue aberta.
+[C406](evidence/gow1-hydra-platform-progression.json) · [C407](evidence/gow1-hydra-main-fight-entry.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

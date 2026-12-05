@@ -397,9 +397,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   dez capturas, ciclos de parada e cartão coincidem. O candidato C405
   reduz 1.564 chamadas VU1 interpretadas a zero nos dois trechos. No PCSX2,
   a cabeça direita cai com a esquerda ainda presa, e Kratos alcança a
-  primeira caixa vermelha. Permanecem abertas a cabeça direita e a batalha
-  principal no Reloaded, além da campanha contínua.
-  [C406](evidence/gow1-hydra-platform-progression.json).
+  primeira caixa vermelha. [C406](evidence/gow1-hydra-platform-progression.json).
+  No C407, os dois runtimes prendem a cabeça direita e chegam ao mastro.
+  Os dois runners ARM64 repetem o acionamento e os 270 quadros neutros
+  com snapshots, onze capturas e ciclos de parada iguais. O candidato
+  reduz de 1.565 para zero as chamadas VU1 interpretadas nesses trechos.
+  Os mesmos comandos programados para o combate no mastro levam a barra
+  principal de 100 a 88 no Reloaded e de 100 a 97 no PCSX2. A partir dos
+  checkpoints próprios, o combate principal e a campanha seguem abertos.
+  [C407](evidence/gow1-hydra-main-fight-entry.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1,0 +1,563 @@
+{
+  "schema": 1,
+  "id": "C407-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99, The Hydra Attacks. Resumed headless replays with ARM64 GS/Metal 2\u00d7 and installed PCSX2 2.8.2 software rendering.",
+  "result": "Both runtimes pin the right head. Both side meters are zero after a 270-frame neutral tail. Both reach the mast platform and damage the main head. With the same scheduled opening inputs, its meter falls from 100 to 88 in Reloaded and from 100 to 97 in PCSX2.",
+  "inputs": {
+    "C406_archive_sha256": "28a7a04e2c2bbe41095f5f6576a73129160364cee9eef14e855c6e69740bbc80",
+    "C405_archive_sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "canonical_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "original_arm64_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "isolated_runs": {
+      "native": 21,
+      "pcsx2": 14
+    },
+    "source_disc_and_card_unchanged": true
+  },
+  "right_platform": {
+    "native_knockdown": {
+      "run": "native-right-cut",
+      "start_frame": 13642,
+      "saved_frame": 14020,
+      "seed_sha256": "61fbb7ba14b1af71af6fd12e5655a648af6dc508de60a5d61310f912cd3655e4",
+      "state_sha256": "bc711e127a7e251baa029690aa66d2e1e6b10092a2c22b1e97c7a4f2087c4b62",
+      "stop": [
+        14021,
+        68984987763,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 72,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 35,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          35,
+          72
+        ]
+      },
+      "samples": 9,
+      "vu1_interpreted_calls": 0
+    },
+    "native_original_drop": {
+      "run": "stock-right-disk",
+      "start_frame": 14710,
+      "saved_frame": 14846,
+      "seed_sha256": "8ea6125feb301ec49fde4642c2d1b4a669b0a71273bac1cd0ec5f096041e3f0c",
+      "state_sha256": "7e36d881f242cf79cc0a1b83a609c59e855fe53856526221d61f833d94d13a43",
+      "stop": [
+        14847,
+        73049006882,
+        "frame limit reached"
+      ],
+      "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 100,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 57,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 2,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          57,
+          100
+        ]
+      },
+      "samples": 6,
+      "vu1_interpreted_calls": 416
+    },
+    "native_candidate_drop": {
+      "run": "native-right-disk",
+      "start_frame": 14710,
+      "saved_frame": 14846,
+      "seed_sha256": "8ea6125feb301ec49fde4642c2d1b4a669b0a71273bac1cd0ec5f096041e3f0c",
+      "state_sha256": "7e36d881f242cf79cc0a1b83a609c59e855fe53856526221d61f833d94d13a43",
+      "stop": [
+        14847,
+        73049006882,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 100,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 57,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 2,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          57,
+          100
+        ]
+      },
+      "samples": 6,
+      "vu1_interpreted_calls": 0
+    },
+    "native_original_neutral_tail": {
+      "run": "stock-right-tail",
+      "start_frame": 14846,
+      "saved_frame": 15116,
+      "seed_sha256": "7e36d881f242cf79cc0a1b83a609c59e855fe53856526221d61f833d94d13a43",
+      "state_sha256": "4ff583d655184fdc73c006b9c25d34ec8212fea2be6715958915d58954e6e79d",
+      "stop": [
+        15117,
+        74377439286,
+        "frame limit reached"
+      ],
+      "runner_sha256": "04fd1a73c670b78b96f9b96d4cea9b2043e8e689a5d60c057a9747783563a966",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 100,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 2,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          0,
+          100
+        ]
+      },
+      "samples": 5,
+      "vu1_interpreted_calls": 1149
+    },
+    "native_candidate_neutral_tail": {
+      "run": "native-right-tail",
+      "start_frame": 14846,
+      "saved_frame": 15116,
+      "seed_sha256": "7e36d881f242cf79cc0a1b83a609c59e855fe53856526221d61f833d94d13a43",
+      "state_sha256": "4ff583d655184fdc73c006b9c25d34ec8212fea2be6715958915d58954e6e79d",
+      "stop": [
+        15117,
+        74377439286,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 100,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 2,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          0,
+          100
+        ]
+      },
+      "samples": 5,
+      "vu1_interpreted_calls": 0
+    },
+    "stock_candidate_pair_comparison": {
+      "disk": {
+        "equal": {
+          "start_frame": true,
+          "seed_sha256": true,
+          "state_sha256": true,
+          "stop": true,
+          "hud": true,
+          "captures": true,
+          "card_sha256": true,
+          "presses": true,
+          "axes": true
+        },
+        "captures": 6,
+        "stock_vu1": 416,
+        "candidate_vu1": 0
+      },
+      "tail": {
+        "equal": {
+          "start_frame": true,
+          "seed_sha256": true,
+          "state_sha256": true,
+          "stop": true,
+          "hud": true,
+          "captures": true,
+          "card_sha256": true,
+          "presses": true,
+          "axes": true
+        },
+        "captures": 5,
+        "stock_vu1": 1149,
+        "candidate_vu1": 0
+      }
+    },
+    "interpreted_vu1_total": {
+      "original": 1565,
+      "candidate": 0
+    },
+    "pcsx2_drop": {
+      "run": "right-disk-cross",
+      "start_frame": 15312,
+      "saved_frame": 15448,
+      "seed_sha256": "d0bba06cfe11718bb2c6d269c5ae1f0d7bd9de94f8f175b0d3f071b18c9296c8",
+      "state_sha256": "cecd3d88eec3467379ae6e1d94db2e5b9f6b5a14bd9084afe27715478fb1d213",
+      "stop": [
+        15448,
+        76005689805,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 100,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 57,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 2,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          57,
+          100
+        ]
+      },
+      "samples": 5
+    },
+    "pcsx2_neutral_tail": {
+      "run": "right-secured",
+      "start_frame": 15448,
+      "saved_frame": 15718,
+      "seed_sha256": "cecd3d88eec3467379ae6e1d94db2e5b9f6b5a14bd9084afe27715478fb1d213",
+      "state_sha256": "21e98d38fcded875688d4822c49b09904c8cabbfc13f541e80495bc0e33762a9",
+      "stop": [
+        15718,
+        77334122205,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "hud": {
+        "values": {
+          "HealthMeter_Value": 100,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 2,
+          "EnemyState_Value3": 2,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "ordered": [
+          0,
+          0,
+          0,
+          100
+        ]
+      },
+      "samples": 5
+    }
+  },
+  "main_fight": {
+    "frames_per_attack_run": 1056,
+    "same_relative_scheduled_buttons_and_axes": true,
+    "mast_platform_before_attack": {
+      "native": {
+        "run": "native-main-mantle",
+        "start_frame": 15865,
+        "saved_frame": 16201,
+        "seed_sha256": "0c31db9bde9ffa96932da73b345d53c197f38c7a0b3baf5855fe4a948dbd2b6e",
+        "state_sha256": "0d962a8002f1abb75e41da657e6e3a384b0215881f9f188f9d272371d852f2a0",
+        "stop": [
+          16202,
+          79715769481,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 100,
+            "EnemyMeter_Value1": 100,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 2,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            100
+          ]
+        },
+        "samples": 12,
+        "vu1_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "run": "ref-main-mantle",
+        "start_frame": 16467,
+        "saved_frame": 16803,
+        "seed_sha256": "cd5ec2898d203fc7116adbb01e46270eeded0d7652acec198ddcc43a4937bb73",
+        "state_sha256": "2753c64e43a54ac433ba117ef8a01e965d310376511de8b20b3d51e4511afeac",
+        "stop": [
+          16803,
+          82672452405,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 100,
+            "EnemyMeter_Value1": 100,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 2,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            100
+          ]
+        },
+        "samples": 12
+      }
+    },
+    "after_attack": {
+      "native": {
+        "run": "native-main-attack",
+        "start_frame": 16201,
+        "saved_frame": 17257,
+        "seed_sha256": "0d962a8002f1abb75e41da657e6e3a384b0215881f9f188f9d272371d852f2a0",
+        "state_sha256": "9926f7fe5ff9089aa12bd464904d257e84ba5a7b881a40c964c8db6e1796d519",
+        "stop": [
+          17258,
+          84911416207,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 92,
+            "EnemyMeter_Value1": 88,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 2,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            92
+          ]
+        },
+        "samples": 16,
+        "vu1_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "run": "ref-main-attack",
+        "start_frame": 16803,
+        "saved_frame": 17859,
+        "seed_sha256": "2753c64e43a54ac433ba117ef8a01e965d310376511de8b20b3d51e4511afeac",
+        "state_sha256": "e5bdbfff5f9b4beaa010765ec613ad070ea341b08bead9cf71206add7d31f672",
+        "stop": [
+          17859,
+          87868099125,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 85,
+            "EnemyMeter_Value1": 97,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 2,
+            "EnemyState_Value3": 2,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            85
+          ]
+        },
+        "samples": 16
+      }
+    }
+  },
+  "retained_private_evidence": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C407-hydra-right/C407-hydra-right.zip",
+    "sha256": "c4b2828ef8286171955acc65e8a917ba6e1be82da0739055664c7ad9669e69fb",
+    "bytes": 44243865,
+    "resume": {
+      "native": {
+        "run": "native-main-attack",
+        "frame": 17257,
+        "member": "resume/native/native-main-attack.state",
+        "sha256": "9926f7fe5ff9089aa12bd464904d257e84ba5a7b881a40c964c8db6e1796d519"
+      },
+      "pcsx2": {
+        "run": "ref-main-attack",
+        "frame": 17859,
+        "member": "resume/pcsx2/ref-main-attack.p2s",
+        "sha256": "e5bdbfff5f9b4beaa010765ec613ad070ea341b08bead9cf71206add7d31f672"
+      }
+    },
+    "witnesses": [
+      {
+        "runtime": "native",
+        "run": "native-right-fall",
+        "frame": 13932,
+        "member": "witnesses/native/native-right-fall/frame_13932.ppm",
+        "sha256": "8d202d267d083eaeea7bb39127794ed85b2db978ed431a3b8821d95526267429"
+      },
+      {
+        "runtime": "native",
+        "run": "native-right-disk",
+        "frame": 14832,
+        "member": "witnesses/native/native-right-disk/frame_14832.ppm",
+        "sha256": "9ad7251dde077cfdbd1da1afcedb30a25aa596d4472b19df581bf66aa77340af"
+      },
+      {
+        "runtime": "native",
+        "run": "native-right-tail",
+        "frame": 15066,
+        "member": "witnesses/native/native-right-tail/frame_15066.ppm",
+        "sha256": "c34fceefc63efb08becab8ecfa3b5eeae89482a950e61ece55e214231d4e2cb2"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "right-disk-cross",
+        "frame": 15408,
+        "member": "witnesses/pcsx2/right-disk-cross/God of War_frame15408.png",
+        "sha256": "f75958542a3583a2e5b005a37ee64709a4cc6c8cdb07f76f5a7547e617683727"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "right-secured",
+        "frame": 15718,
+        "member": "witnesses/pcsx2/right-secured/Screenshot.png",
+        "sha256": "3f058300014654ef6ca86ac8d41edc31e1873d90e3c645081cb2ee04a8a45079"
+      },
+      {
+        "runtime": "native",
+        "run": "native-main-mantle",
+        "frame": 16044,
+        "member": "witnesses/native/native-main-mantle/frame_16044.ppm",
+        "sha256": "09fef430895a65f7a78a44a35c577f628aaaef08d6d8f881d50697b648fbff73"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-main-mantle",
+        "frame": 16632,
+        "member": "witnesses/pcsx2/ref-main-mantle/God of War_frame16632.png",
+        "sha256": "ce7d3ac29db6a2808e843fe86e777a7a6defe92d7123ba2e142909f4536f7261"
+      },
+      {
+        "runtime": "native",
+        "run": "native-main-attack",
+        "frame": 17226,
+        "member": "witnesses/native/native-main-attack/frame_17226.ppm",
+        "sha256": "0d20c0fcf74eeeaa0eeef8f0a8e7b903b19ac6131537605505ecb90c4e3954a0"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-main-attack",
+        "frame": 17859,
+        "member": "witnesses/pcsx2/ref-main-attack/Screenshot.png",
+        "sha256": "0ce56cc405a11526d97c80bd1d9772b84a62193011f5f49a6ae80ef7e0ab4059"
+      }
+    ]
+  },
+  "reproduction": {
+    "setup": "Extract drive.py to an empty sibling directory beside C407. Keep the established C406 and C405 kits and the installed PCSX2. Run drive.py init from that script to stage the C406 checkpoints and verified runners.",
+    "replay": "Run drive.py batch WORKBENCH TRIAL_JSON. Each retained survey.json identifies the parent label, scheduled events, sample interval, runtime and observed stop. Use mode=pcsx2 or original=true for the matching replay.",
+    "native_chain": [
+      "pinned",
+      "native-cross",
+      "native-front-deck",
+      "native-right-combat",
+      "native-right-cut",
+      "native-right-base",
+      "native-right-climb",
+      "native-right-hop",
+      "native-right-red",
+      "native-right-edge",
+      "native-right-top",
+      "native-right-disk",
+      "native-right-tail",
+      "native-main-net",
+      "native-main-climb",
+      "native-main-mantle",
+      "native-main-attack"
+    ],
+    "reference_chain": [
+      "pinned",
+      "right-axis-x",
+      "right-mantle",
+      "right-disk-cross",
+      "right-secured",
+      "ref-main-net",
+      "ref-main-climb",
+      "ref-main-mantle",
+      "ref-main-attack"
+    ]
+  },
+  "limits": [
+    "The ARM64 original comparison begins at the exact top-crate state made by the candidate. That pair covers the right platform and its neutral tail.",
+    "The two runtimes enter the main fight from their own states. The scheduled input match and meter difference do not establish input consumption phase, cause of divergence or cross-runtime timing equivalence.",
+    "The main fight victory and continuous campaign remain open. Headless evidence leaves physical controller, playback audio, presentation performance and window transitions for their own acceptance runs."
+  ]
+}

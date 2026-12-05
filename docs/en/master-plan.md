@@ -393,9 +393,16 @@ open while independent work may continue.
   falls from 52 to zero during 270 frames without input. Snapshots, ten captures,
   stop cycles and card match. The C405 candidate reduces 1,564 interpreted
   VU1 calls to zero across those two segments. In PCSX2, the right head falls
-  with the left still pinned, and Kratos reaches the first red crate. The
-  right head and main fight in Reloaded and continuous campaign remain open.
+  with the left still pinned, and Kratos reaches the first red crate.
   [C406](../evidence/gow1-hydra-platform-progression.json).
+  In C407, both runtimes pin the right head and reach the mast platform.
+  Both ARM64 runners repeat the platform drop and the 270 neutral frames
+  with matching snapshots, eleven captures and stop cycles. The candidate
+  reduces interpreted VU1 calls from 1,565 to zero in those segments.
+  The same scheduled inputs for the mast fight take the main meter from
+  100 to 88 in Reloaded and from 100 to 97 in PCSX2. The rest of the main
+  fight and continuous campaign remain open from the separate checkpoints.
+  [C407](../evidence/gow1-hydra-main-fight-entry.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
