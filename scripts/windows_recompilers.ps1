@@ -141,12 +141,14 @@ exit /b %errorlevel%
         $badVU = Invoke-ProbeStep -Name 'VU-generator-wrong-key' -Executable $cold.vurecomp -Arguments @(
             (Join-Path $study 'bad-vu-input'), (Join-Path $study 'bad-vu')) -Seconds 120
         if ($badVU.Trim() -cne '0 VU1 programs, 0 of them jump targets') { throw 'Mismatched VU key was accepted.' }
-        $output = Invoke-ProbeStep -Name 'EE-VU-whole-output' -Executable $Python -Arguments @($fixture, 'verify', $study)
+        $output = Invoke-ProbeStep -Name 'EE-VU-whole-output' -Executable $Python -Arguments @(
+            $fixture, 'verify', $study, '--generator-revision', $cold.generator_revision)
         $marker = 'NATIVE_RECOMPILER_CHECK '
         $lines = @($output -split '\r?\n' | Where-Object { $_.StartsWith($marker, [StringComparison]::Ordinal) })
         if ($lines.Count -ne 1) { throw 'Missing single native generator report.' }
         $check = $lines[0].Substring($marker.Length) | ConvertFrom-Json
-        if ($check.passed -ne $true -or $check.host -cne 'windows' -or $check.EE_files -ne 3 -or
+        if ($check.passed -ne $true -or $check.host -cne 'windows' -or
+            $check.generator_revision -cne $cold.generator_revision -or $check.EE_files -ne 3 -or
             $check.VU_files -ne 2 -or $check.VU_emitted_entries -ne 2 -or
             $check.owned_inputs_unchanged -ne $true -or $check.wrong_VU_key_rejected -ne $true -or
             $check.actual_output_normalized -ne $false -or $check.guest_CPU_or_game_started -ne $false) {

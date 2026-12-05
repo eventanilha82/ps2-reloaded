@@ -58,16 +58,22 @@ def verify(work, value):
         output[kind] = {}
         for name, original in expected.items():
             data = (directory / name).read_bytes()
-            if len(data) != original[host + "_bytes"] or digest(data) != original[host + "_SHA256"]:
-                raise ValueError("Whole generated output differs: " + kind + "/" + name)
-            output[kind][name] = digest(data)
+            observed = digest(data)
+            expected_bytes = original[host + "_bytes"]
+            expected_sha = original[host + "_SHA256"]
+            if len(data) != expected_bytes or observed != expected_sha:
+                raise ValueError(f"Whole generated output differs: {kind}/{name}. "
+                                 f"Expected {expected_bytes} bytes, SHA-256 {expected_sha}. "
+                                 f"Found {len(data)} bytes, SHA-256 {observed}.")
+            output[kind][name] = observed
     negative = work / "bad-vu"
     if sorted(p.name for p in negative.iterdir()) != ["vu1_table.cpp"]:
         raise ValueError("Mismatched VU key emitted a program")
     table = (negative / "vu1_table.cpp").read_text()
     if "register_programs(gen::kVuPrograms, 0u)" not in table:
         raise ValueError("Mismatched VU key was not rejected")
-    return {"passed": True, "host": host, "EE_files": len(output["ee"]),
+    return {"passed": True, "host": host, "generator_revision": value["generator_revision"],
+            "EE_files": len(output["ee"]),
             "VU_files": len(output["vu"]), "VU_emitted_entries": value["fixture"]["VU_emitted_entries"],
             "whole_generated_files": output, "owned_inputs_unchanged": True,
             "wrong_VU_key_rejected": True, "actual_output_normalized": False,
@@ -78,8 +84,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["prepare", "verify"])
     parser.add_argument("work", type=Path)
+    parser.add_argument("--generator-revision", help="Revision reported by the tools under test")
     args = parser.parse_args()
     value = contract()
+    if args.generator_revision is not None and args.generator_revision != value["generator_revision"]:
+        parser.error(f'Whole-output reference expects generators {value["generator_revision"]}, '
+                     f"but the tools report {args.generator_revision}.")
     if args.mode == "prepare":
         prepare(args.work, value)
     else:

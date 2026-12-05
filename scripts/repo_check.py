@@ -94,6 +94,10 @@ def check(root=ROOT):
         if hashlib.sha256(read_bytes(path)).hexdigest() != metadata[hash_key]:
             issues.append(f"{path.relative_to(root)}: synthetic fixture digest mismatch")
     pins = tomllib.loads(read_bytes(root / "third_party/pins.toml").decode())
+    recompilers = json.loads(read_bytes(root / "tests/fixtures/recompiler-contract.json"))
+    for name, expected in recompilers["generator_patch_SHA256"].items():
+        if hashlib.sha256(read_bytes(root / name)).hexdigest() != expected:
+            issues.append(f"{name}: requalify the whole-output EE/VU fixture for this change")
     texture = json.loads(read_bytes(root / "tests/fixtures/texture-filter-reference.json"))
     for path, expected in [(root / "tests/fixtures" / texture["fixture"], texture["fixture_sha256"]),
                            (root / texture["generator"], texture["generator_sha256"])]:
@@ -103,6 +107,8 @@ def check(root=ROOT):
     for pin in pins["repository"]:
         if pin["name"] in ["rea-launcher-sdk", "ps2-web-recomp"] and pin["commit"] not in workflow:
             issues.append(f".github/workflows/ci.yml: stale pin for {pin['name']}")
+        if pin["name"] == "ps2-web-recomp" and recompilers["runtime_revision"] != pin["commit"]:
+            issues.append("tests/fixtures/recompiler-contract.json: stale PS2 Web Recomp revision")
     return names, issues
 
 
