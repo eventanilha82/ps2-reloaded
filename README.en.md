@@ -4,23 +4,27 @@
 
 [Português (Brasil)](README.md) · **English**
 
-PS2 Reloaded is a **static recompilation platform for PS2 games**,
-orchestrated in Rust on top of the PS2 Web Recomp runtime. A valid PS2 ISO
-receives an automatic profile, with builds, cache and saves separated by identity.
+**Your PS2 games, recompiled for your computer.**
 
-The product has one flow for any title: **ISO → identification → EE/VU
-discovery → native build → execution → save/load → cached launch**.
-Each game generates its own AOT on the shared runtime. GoW I/II are the first
-reference games; new titles enter without manual registration. Observed
-compatibility is recorded per game, edition and platform. The goal is to handle
-PS2 games in general through the same product, without a dedicated port per
-title. A third retail title will exercise the complete flow in M8.
+PS2 Reloaded builds a native executable from your ISO. Future sessions reuse
+that build and the same memory card. The original game logic still drives
+physics, collisions, AI and animation.
+
+On Apple Silicon Macs, *God of War* and *God of War II* already run as
+recompiled ARM64 code with Metal rendering. They are the first reference
+games for a platform designed to bring other titles through the same process.
+
+**ISO → identification → EE/VU discovery → native build → execution →
+save/load → cached launch**
+
+Rust orchestrates static recompilation on top of the PS2 Web Recomp runtime.
+Each valid PS2 ISO gets an automatic profile with its own build, cache and
+saves. We track compatibility per game, edition and platform. A third retail
+title will exercise the complete flow in M8.
 [Proposed test set](docs/en/compatibility.md#generalization-test-set).
 
-Physics, collisions, AI and animation continue to run through the recompiled
-original game logic. The shared runtime provides CPU/devices, rendering,
-audio, input and persistence. Each new title follows this same pipeline;
-fixes address the shared mechanism and enter regression checks for the
+The shared runtime provides CPU, devices, rendering, audio, input and
+persistence. Fixes to shared mechanisms enter regression checks for the
 previously verified games.
 
 We reuse most of the required technical foundation: EE/VU recompilers, PS2

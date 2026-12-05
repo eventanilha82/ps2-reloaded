@@ -4,25 +4,30 @@
 
 **Português (Brasil)** · [English](README.en.md)
 
-PS2 Reloaded é uma **plataforma de recompilação estática de jogos de PS2**,
-orquestrada em Rust sobre o runtime PS2 Web Recomp. Uma ISO PS2 válida recebe
-um perfil automático, com build, cache e saves separados por identidade.
+**Seus jogos de PS2, recompilados para a sua máquina.**
 
-O produto tem um único fluxo para qualquer título: **ISO → identificação →
-descoberta EE/VU → build nativo → execução → save/load → abertura pelo cache**.
-Cada jogo gera seu próprio AOT sobre o runtime compartilhado. GoW I/II são
-os primeiros jogos de referência; títulos novos entram sem cadastro manual.
-A meta é receber jogos de PS2 em geral pelo mesmo produto, sem um port
-dedicado por título. A compatibilidade observada é registrada por jogo,
-edição e plataforma. Um terceiro título comercial exercitará o fluxo
-completo na M8.
+A partir da sua ISO, o PS2 Reloaded prepara um executável nativo do jogo.
+Nas próximas sessões, o launcher reaproveita o build e carrega o mesmo
+cartão de memória. A física, as colisões, a IA e as animações seguem a
+lógica original do jogo.
+
+No Mac com Apple Silicon, *God of War* e *God of War II* já rodam com
+código recompilado para ARM64 e renderização Metal. São os primeiros
+jogos de referência de uma plataforma feita para receber outros títulos
+pelo mesmo fluxo.
+
+**ISO → identificação → descoberta EE/VU → build nativo → execução →
+save/load → abertura pelo cache**
+
+Rust orquestra a recompilação estática sobre o runtime PS2 Web Recomp.
+Cada ISO PS2 válida recebe um perfil automático com build, cache e saves
+próprios. Registramos a compatibilidade por jogo, edição e plataforma.
+Um terceiro título comercial exercitará o fluxo completo na M8.
 [Bancada proposta](docs/compatibility.md#bancada-de-generalização).
 
-Física, colisões, IA e animações continuam sendo calculadas pela lógica
-original recompilada. O runtime compartilhado fornece CPU/dispositivos,
-renderização, áudio, input e persistência. Cada novo título percorre esse
-mesmo fluxo; ajustes corrigem o mecanismo comum e entram na regressão dos
-jogos já verificados.
+O runtime compartilhado fornece CPU, dispositivos, renderização, áudio,
+input e persistência. As correções nos mecanismos comuns entram nos testes
+de regressão dos jogos já verificados.
 
 Reutilizamos a maior parte da base técnica necessária: recompiladores EE/VU,
 runtime PS2, GS, IOP, SPU2, IPU e host nativo do **PS2 Web Recomp, de Samir
