@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "id": "C390-M5",
+  "date": "2026-12-04",
+  "scope": "Experimental IPU object relinks on macOS ARM64, headless Metal 2×, PCSX2 SPU2 and dummy SDL. Only own synthetic ISO fixtures are run. The runtime continues to use v47 for these native comparisons.",
+  "runtime": {
+    "commit": "7aae638685902d061252dd855ab28ef404558fb2",
+    "launcher_sha256": "236c81bbd89a9071e61a463128157b85cdd4fde3585ad0d8909cd6cb8e9a29b2",
+    "build_entry_point": "build-gs auto --iso",
+    "aot_source": "direct-iso",
+    "staged_sha256": {
+      "runtime/src/ipu/ipu.cpp": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156",
+      "runtime/src/dmac.cpp": "016d08668c3d9c80e16cf86ef3a95c8b035e3bb473e77bf62b9f39d9b63207f0"
+    },
+    "dependency_donor_receipt": "docs/evidence/macos-a39a28c-candidate.json",
+    "dependency_donor_sha256": "29592fc7578bff5202bdfe93e9f34fad980cc0669b2ffe8428a82881bb2951f6",
+    "donor_overlay_files": 11,
+    "closed_process_groups": 59
+  },
+  "reference": {
+    "revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "mode": "PCSX2 EE recompiler and interpreter, software GS",
+    "phase_stops": {
+      "recompiler": [
+        90,
+        442368000,
+        "frame limit reached"
+      ],
+      "interpreter": [
+        90,
+        442368002,
+        "frame limit reached"
+      ]
+    },
+    "fifo_stops": {
+      "recompiler": [
+        90,
+        442368000,
+        "frame limit reached"
+      ],
+      "interpreter": [
+        90,
+        442368002,
+        "frame limit reached"
+      ]
+    },
+    "phase_mailboxes_retained_separately": true,
+    "fifo_mailbox_is_the_canonical_C388_result": true
+  },
+  "measurements": {
+    "phases": {
+      "cases": 21,
+      "mailbox_bytes": 1072,
+      "elf_sha256": "300d3c691dc6196a1e29ec0c9a83148ecc587c9d50dcda1afb5528d8fa1f598c",
+      "reference_mailbox_sha256": "ed4478cf4dd705ba229af88f16eb276cbe71e9602d628d65b5ef21c2a85b3716",
+      "aot_archive_sha256": "8f6467f2d81cc8c55891414295bf0f4cac09a8b6785ddbe38d125a59c378260f",
+      "common_link_input_paths": 24,
+      "matched_link_inputs_per_relink": 343,
+      "limited_model": "phase",
+      "ipu_source_sha256": {
+        "current": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156",
+        "phase": "30e2cbd28e81a027d6e4e88b01fb07bb30d8b27878de807a696fdfcaa6ed6bce",
+        "combined": "3c55fc306632f9ef5863b75f6a9c086b4519b0fc516afc8ab9d82b1b24a9b9a2"
+      },
+      "native": {
+        "stock": {
+          "different_cases": 16,
+          "stop": [
+            2,
+            9830401,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "62b2f5816b51046abb8506a4b50b2b3559366996769511d260cbe7d8404abfed"
+        },
+        "relink": {
+          "different_cases": 16,
+          "stop": [
+            2,
+            9830401,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "62b2f5816b51046abb8506a4b50b2b3559366996769511d260cbe7d8404abfed"
+        },
+        "limited": {
+          "different_cases": 0,
+          "stop": [
+            2,
+            9830401,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "ed4478cf4dd705ba229af88f16eb276cbe71e9602d628d65b5ef21c2a85b3716"
+        },
+        "combined": {
+          "different_cases": 0,
+          "stop": [
+            2,
+            9830401,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "ed4478cf4dd705ba229af88f16eb276cbe71e9602d628d65b5ef21c2a85b3716"
+        }
+      }
+    },
+    "fifo": {
+      "cases": 72,
+      "mailbox_bytes": 2368,
+      "elf_sha256": "b8ca50cd80cdfb9f703fa9305fca7e992a4a2960bfbc7888b7537ca4b7a60b72",
+      "reference_mailbox_sha256": "a2ce240553e41efa15ab1443f9cb96edfa4a59b6b9892a0cf04bcc0ec5c3bbd7",
+      "aot_archive_sha256": "15330d61efe4f70e58fdcc264af4f8208d1f6a410326dfc6cd7b59f88236a039",
+      "common_link_input_paths": 24,
+      "matched_link_inputs_per_relink": 343,
+      "limited_model": "prior-model",
+      "ipu_source_sha256": {
+        "current": "e35a142e7aba42b5d5951a6f09082d99db4cdd941bcd4c3af3ef2bc73ae52156",
+        "prior-model": "675e9c91e76efc1def3567d7b3dd771cdf79dda1535d1ec89abd3f6069815900",
+        "combined": "3c55fc306632f9ef5863b75f6a9c086b4519b0fc516afc8ab9d82b1b24a9b9a2"
+      },
+      "native": {
+        "stock": {
+          "different_cases": 23,
+          "stop": [
+            2,
+            9830402,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "dee8cc985e6dc94a92786a1f95a8bc91670c4e8667cec4ae05d1a790e6628bed"
+        },
+        "relink": {
+          "different_cases": 23,
+          "stop": [
+            2,
+            9830402,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "dee8cc985e6dc94a92786a1f95a8bc91670c4e8667cec4ae05d1a790e6628bed"
+        },
+        "limited": {
+          "different_cases": 0,
+          "stop": [
+            2,
+            9830402,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "a2ce240553e41efa15ab1443f9cb96edfa4a59b6b9892a0cf04bcc0ec5c3bbd7"
+        },
+        "combined": {
+          "different_cases": 0,
+          "stop": [
+            2,
+            9830402,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "a2ce240553e41efa15ab1443f9cb96edfa4a59b6b9892a0cf04bcc0ec5c3bbd7"
+        }
+      }
+    }
+  },
+  "selected_phase_reads_hex": {
+    "fdec-completed": {
+      "top": "0xb0203040",
+      "top_busy": "0x00000000",
+      "ctrl": "0x00000000",
+      "bp": "0x00010000",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000",
+      "data": "0xb0203040"
+    },
+    "fdec-waits-with-top": {
+      "top": "0xb0203040",
+      "top_busy": "0x80000000",
+      "ctrl": "0x80000000",
+      "bp": "0x00000008",
+      "cmd_busy": "0x80000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000",
+      "data": "0xb0203040"
+    },
+    "reset-during-fdec": {
+      "top": "0x00000000",
+      "top_busy": "0x80000000",
+      "ctrl": "0x00000000",
+      "bp": "0x00000000",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000"
+    },
+    "vdec-completed-from-short-window": {
+      "top": "0xabcd5678",
+      "top_busy": "0x00000000",
+      "ctrl": "0x00000000",
+      "bp": "0x00020070",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000",
+      "data": "0x00010001"
+    },
+    "vdec-decoded-waiting-for-top": {
+      "top": "0xabcd5678",
+      "top_busy": "0x80000000",
+      "ctrl": "0x80000000",
+      "bp": "0x00010061",
+      "cmd_busy": "0x80000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000",
+      "data": "0x00010001"
+    },
+    "vdec-completed-after-top": {
+      "top": "0xc48d159c",
+      "top_busy": "0x00000000",
+      "ctrl": "0x00000000",
+      "bp": "0x00020061",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000",
+      "data": "0x00010001"
+    },
+    "bdec-waiting-before-block": {
+      "top": "0x00000000",
+      "top_busy": "0x80000000",
+      "ctrl": "0x80000000",
+      "bp": "0x00000050",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000030"
+    },
+    "bdec-output-waiting-for-top": {
+      "top": "0x00000000",
+      "top_busy": "0x80000000",
+      "ctrl": "0x80003f00",
+      "bp": "0x00010070",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000"
+    },
+    "bdec-completed-after-top": {
+      "top": "0x000001b7",
+      "top_busy": "0x00000000",
+      "ctrl": "0x0000bf00",
+      "bp": "0x00020070",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000"
+    },
+    "idec-waiting-before-block": {
+      "top": "0x00000000",
+      "top_busy": "0x80000000",
+      "ctrl": "0x81003f00",
+      "bp": "0x00000050",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000040"
+    },
+    "idec-output-waiting-for-top": {
+      "top": "0x00000000",
+      "top_busy": "0x80000000",
+      "ctrl": "0x81003f00",
+      "bp": "0x00010070",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000"
+    },
+    "idec-completed-after-top": {
+      "top": "0x000001b7",
+      "top_busy": "0x00000000",
+      "ctrl": "0x0100bf00",
+      "bp": "0x00020070",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000"
+    },
+    "setiq-busy-leaves-top": {
+      "top": "0x000001b7",
+      "top_busy": "0x00000000",
+      "ctrl": "0x81003f00",
+      "bp": "0x00000000",
+      "cmd_busy": "0x00000000",
+      "in_qwc": "0x00000000",
+      "out_qwc": "0x00000000"
+    }
+  },
+  "isolated_state_section": {
+    "legacy_version": 44,
+    "proposed_section_threshold": 54,
+    "legacy_bytes": 259,
+    "legacy_sha256": "b1bb972b3b22a42f60b56a9080481b82b128f889debd6ce68e9041d5a7841b3f",
+    "experimental_source_sha256": "f6d477df361d382131a78bb3aeb5b15b0329b793b150992d4848f735bcfb3146",
+    "controls": {
+      "stock_44_read": true,
+      "separate_latches": true,
+      "pending_vdec": true,
+      "pending_bdec": true,
+      "held_request": true,
+      "open_request": true,
+      "soft_reset_busy": true,
+      "invalid_flags_rejected": true
+    },
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "closed_process_groups": 4,
+    "scope": "isolated IPU state section with deterministic DMA endpoint stubs"
+  },
+  "evidence": {
+    "oracle": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/oracle.zip",
+      "bytes": 10177,
+      "sha256": "834629093faabf8fcffa881f59b47adc3804b8248767f841eac0b1287db26c0a"
+    },
+    "qualification": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/qualification.zip",
+      "bytes": 146834,
+      "sha256": "273b2133e2b9db2a9f04c4d1763047a3a14b0fd029d87e8cb8ee7c9e38cd926b"
+    },
+    "state": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/state.zip",
+      "bytes": 3506,
+      "sha256": "e6b63d91311b36c585d100d0291be93e6ea24ceafab91c3cc382914121d7c1b7"
+    },
+    "fifo_fixture_inputs": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C386-fifo/qualification.zip",
+      "bytes": 73439,
+      "sha256": "a9f545eded13d2c1da28e476eceeb321945ab673536c5f2c4ed830e2aa1a402a"
+    },
+    "fifo_reference": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C388-top-dma/qualification.zip",
+      "bytes": 88393,
+      "sha256": "4e130919964e1aaad6e74f1f07a7af4431436bf02d6974bfd4b388ad7f5fe188"
+    },
+    "chcr_overlay": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C389-dma-chcr/qualification.zip",
+      "bytes": 1295207,
+      "sha256": "ffbf60cba06eb96cf3b200969e4a4eab1a405d152e453e88fdea979d4f400832"
+    }
+  },
+  "drivers": {
+    "fixture.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/fixture.py",
+      "bytes": 4987,
+      "sha256": "32bb25c827098682fb35ef851084ce6981e310427a2f922f2271674b9573a4fc"
+    },
+    "record_oracle.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/record_oracle.py",
+      "bytes": 2037,
+      "sha256": "b3dd49034d8576208de62364fb6b955caa855974e9985f2b1324b75478b11ef9"
+    },
+    "prototype.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/prototype.py",
+      "bytes": 7782,
+      "sha256": "d481184fa3a1964df47f4c1e29c80dda1479089772c4a749f84ad7fe4cec72c5"
+    },
+    "measure.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/measure.py",
+      "bytes": 9197,
+      "sha256": "67f1216092e0df282ca4eb920138403f2d07a83cc82e7b5dc8850caedf8f1808"
+    },
+    "state_probe.py": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/state_probe.py",
+      "bytes": 4599,
+      "sha256": "87ff633ea6a79b1e8a1401725df5d523b743af1d0124dac785e8896e498dcb6e"
+    },
+    "state_probe.cpp": {
+      "path": ".work/m5-hydra-phase/2026-12-04/C390-top-phases/state_probe.cpp",
+      "bytes": 6697,
+      "sha256": "6d4b7678f42e26f19386bc90aa6fd8544a22affbe675fde41397c2b70933dd9e"
+    }
+  },
+  "reproduction": {
+    "preconditions": "Keep the pinned local dependency donor, reference runner, BIOS and adjacent retained driver directories. From a clean main with the measured product source, the retained native diagnostic uses one temporary 2 GiB RAM disk and emits a new sibling proof. The state section probe requires an empty proof destination, so copy its driver directory without the ZIP outputs if repeating it. The original proof remains in place.",
+    "verify_retained_phase_reference": "python3 -B .work/m5-hydra-phase/2026-12-04/C390-top-phases/record_oracle.py --check",
+    "repeat_native": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B .work/m5-hydra-phase/2026-12-04/C390-top-phases/measure.py --repeat",
+    "repeat_isolated_state_from_proof_free_sibling": "python3 -B .work/disk-cleanup/check-workspace-budget.py python3 -B <proof-free-sibling>/state_probe.py"
+  },
+  "limits": [
+    "The output-wait cases allocate output DMA before BDEC and IDEC. Output backpressure and absolute IRQ and DMA timing retain separate checks.",
+    "The state probe compiles the actual IPU serializer in isolation with deterministic endpoint stubs. The full snapshot schema and commercial replays retain separate acceptance checks.",
+    "The experimental object is not installed by the product build."
+  ]
+}

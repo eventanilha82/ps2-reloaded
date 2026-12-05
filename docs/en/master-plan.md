@@ -695,6 +695,12 @@ open while independent work may continue.
   regressions pass. The 2× Hydra and Prometheus replays preserve all 30
   captures, PCM, cycles, EE RAM, v47 snapshots and cards. TOP and DMA
   refill retain their own checks. [C389](../evidence/dmac-chcr-integrated.json).
+  In C390, the experimental relink matches PCSX2 across 21 TOP phase
+  cases and 72 DMA refill cases. VDEC can decode before all 32 TOP bits
+  arrive. BDEC and IDEC can transfer output while TOP is still busy.
+  The isolated test restores the VDEC and BDEC waits and the refill
+  request. Integration, whole snapshots and game replays have
+  their own acceptance checks. [C390](../evidence/ipu-top-command-phases.json).
   In GoW II, C378 replays the route from the pulley through the Rage of the
   Titans award at Metal 2×. The IPU counters and card match across builds.
   The first 14 of 21 captures match and PCM differs. The v47 restore with

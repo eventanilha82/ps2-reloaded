@@ -696,6 +696,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   passam. Os replays 2× da Hydra e de Prometeu preservam as 30 capturas,
   PCM, ciclos, RAM do EE, snapshots v47 e cartões. TOP e recarga DMA
   mantêm aceite próprio. [C389](evidence/dmac-chcr-integrated.json).
+  No C390, o relink experimental coincide com o PCSX2 nos 21 casos de
+  fase de TOP e nos 72 casos de recarga DMA. VDEC pode decodificar antes
+  de receber os 32 bits de TOP. BDEC e IDEC podem transferir a saída
+  enquanto TOP ainda indica espera. O teste isolado restaura as esperas
+  de VDEC e BDEC e o pedido de recarga. Integração, snapshots
+  completos e replays de jogos têm aceite próprio.
+  [C390](evidence/ipu-top-command-phases.json).
   Em GoW II, o C378 repete a rota da roldana até a concessão de Rage of the
   Titans em Metal 2×. As contagens do IPU e o cartão coincidem entre os
   builds. As primeiras 14 de 21 capturas coincidem e o PCM diverge.
