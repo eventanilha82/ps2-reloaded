@@ -421,6 +421,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   trecho de defesa e ataque ao aplicar a mesma fase ao analógico. As 14
   capturas desse trecho igualam, ante 0/14 sem o alinhamento. O segundo
   golpe e a vitória seguem abertos. [C409](evidence/gow1-hydra-mast-recovery.json).
+  No C410, Círculo aciona o segundo impacto nos dois runtimes. Nos
+  controles neutros o aviso expira e o combate segue. No Reloaded, o
+  replay em processo único coincide com o retomado nas 20 capturas antes
+  do corte e nas seis posteriores, além do snapshot final e da parada.
+  No PCSX2, 1.162 linhas do filme de entrada e o ciclo final coincidem.
+  Após a retomada, as 13 capturas comuns divergem e 144.514 bytes da RAM do
+  EE diferem no estado final. No Reloaded, defender antes da rajada seguinte
+  mantém Kratos na plataforma. Com o mesmo estado inicial e entrada neutra,
+  ele cai ao convés. No PCSX2, o terceiro impacto quebra o mastro. A quebra
+  no Reloaded e a vitória nos dois runtimes seguem abertas.
+  [C410](evidence/gow1-hydra-second-strike.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

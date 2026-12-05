@@ -31,8 +31,12 @@ opening inputs take the meter from 100 to 88 in Reloaded and from 100 to 97
 in PCSX2. Circle pulses trigger the first strike against the mast in both
 runtimes. In Reloaded, the single-process and resumed interaction match the
 final snapshot, stop cycle and five captures after aligning the first pulse.
-The second strike and victory remain open.
-[Platforms](../evidence/gow1-hydra-platform-progression.json) · [Mast entry](../evidence/gow1-hydra-main-fight-entry.json) · [PCSX2](../evidence/gow1-hydra-mast-circle.json) · [Reloaded](../evidence/gow1-hydra-mast-recovery.json).
+Both runtimes also reach the second impact. Reloaded repeats it with matching
+snapshots and six captures. Both PCSX2 replays reach the impact, with differences
+in all 13 shared captures after the restore. The third impact in PCSX2
+breaks the mast and exposes the spike. Breaking it in Reloaded and defeating
+the Hydra in both runtimes remain open.
+[Platforms](../evidence/gow1-hydra-platform-progression.json) · [Mast entry](../evidence/gow1-hydra-main-fight-entry.json) · [First impact on PCSX2](../evidence/gow1-hydra-mast-circle.json) · [First impact on Reloaded](../evidence/gow1-hydra-mast-recovery.json) · [Later impacts](../evidence/gow1-hydra-second-strike.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

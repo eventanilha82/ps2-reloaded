@@ -1,0 +1,687 @@
+{
+  "schema": 1,
+  "id": "C410-M5",
+  "date": "2026-12-05",
+  "scope": "GoW I SCUS_973.99, The Hydra Attacks. Headless replays after the first mast impact using Reloaded ARM64 GS/Metal 2\u00d7 and the installed PCSX2 2.8.2 software renderer.",
+  "result": "Both runtimes trigger the second mast impact with Circle. Their neutral controls return to ordinary combat. Reloaded also passes the next gust with guard from an earlier post-impact checkpoint. PCSX2 reaches the third impact, breaks the mast and exposes the spike.",
+  "inputs": {
+    "C409_archive_sha256": "015b9a1279282955cfa944f5cb608ae7e8441edebc7f9e1fa5620d6fb53a241f",
+    "C408_delta_basis_sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+    "C405_archive_sha256": "87b40dbc3faa69c3644cf969899169f5581dd371e629e0762029d9cd9087b8d1",
+    "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "canonical_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "candidate_arm64_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "isolated_runs": {
+      "native": 11,
+      "pcsx2": 10
+    },
+    "source_disc_and_card_unchanged": true
+  },
+  "shared_circle_schedule": {
+    "pulses": 100,
+    "on_frames": 2,
+    "period_frames": 4,
+    "nominal_window_frames": 400
+  },
+  "second_impact": {
+    "native": {
+      "prompt_seed": {
+        "run": "native-second-seed",
+        "anchor": "native-mast-round",
+        "start_frame": 25903,
+        "saved_frame": 27760,
+        "seed_sha256": "b3af1f539525f44bf3be81872790ace6ec93b297b23dfa5194c0958515be25f5",
+        "state_sha256": "d11818421d979c321c74624b9bc11f3aa5275503c9835d3f99e341754b7ae1c1",
+        "stop": [
+          27761,
+          136587436565,
+          "frame limit reached"
+        ],
+        "main_meter": 80,
+        "player_health": 72,
+        "captures": 20,
+        "interpreted_vu1_calls": 0,
+        "observation": "Overhead prompt visible at 27744."
+      },
+      "resumed": {
+        "run": "native-second-circle",
+        "anchor": "native-second-seed",
+        "start_frame": 27760,
+        "saved_frame": 28408,
+        "seed_sha256": "d11818421d979c321c74624b9bc11f3aa5275503c9835d3f99e341754b7ae1c1",
+        "state_sha256": "c3e9016d6c1a2cd46b28e8340cf32f59745c0e4548394012a1847c3198e15d4c",
+        "stop": [
+          28409,
+          139775674321,
+          "frame limit reached"
+        ],
+        "main_meter": 80,
+        "player_health": 100,
+        "captures": 27,
+        "interpreted_vu1_calls": 0,
+        "observation": "Impact and fragments at 28128."
+      },
+      "neutral_control": {
+        "run": "native-second-neutral",
+        "anchor": "native-second-seed",
+        "start_frame": 27760,
+        "saved_frame": 28408,
+        "seed_sha256": "d11818421d979c321c74624b9bc11f3aa5275503c9835d3f99e341754b7ae1c1",
+        "state_sha256": "5407ab5db9d1a3d1a52dc6db86a208a5061947d42f112091049fd250a384daf1",
+        "stop": [
+          28409,
+          139775674324,
+          "frame limit reached"
+        ],
+        "main_meter": 80,
+        "player_health": 72,
+        "captures": 13,
+        "interpreted_vu1_calls": 0,
+        "observation": "Ordinary combat at 28128."
+      },
+      "single_process": {
+        "run": "native-second-whole",
+        "anchor": "native-mast-round",
+        "start_frame": 25903,
+        "saved_frame": 28408,
+        "seed_sha256": "b3af1f539525f44bf3be81872790ace6ec93b297b23dfa5194c0958515be25f5",
+        "state_sha256": "c3e9016d6c1a2cd46b28e8340cf32f59745c0e4548394012a1847c3198e15d4c",
+        "stop": [
+          28409,
+          139775674321,
+          "frame limit reached"
+        ],
+        "main_meter": 80,
+        "player_health": 100,
+        "captures": 26,
+        "interpreted_vu1_calls": 0
+      },
+      "first_pulse_alignment": {
+        "resumed_requested": "27760:circle:2",
+        "single_process_effective": "27761:circle:1"
+      },
+      "before_checkpoint": {
+        "runs": [
+          "native-second-whole",
+          "native-second-seed"
+        ],
+        "equal_frames": [
+          25920,
+          26016,
+          26112,
+          26208,
+          26304,
+          26400,
+          26496,
+          26592,
+          26688,
+          26784,
+          26880,
+          26976,
+          27072,
+          27168,
+          27264,
+          27360,
+          27456,
+          27552,
+          27648,
+          27744
+        ],
+        "different_frames": [],
+        "same_stop": false,
+        "same_clock": false,
+        "same_state_sha256": false,
+        "same_card_sha256": true,
+        "same_hud": false
+      },
+      "after_checkpoint": {
+        "runs": [
+          "native-second-whole",
+          "native-second-circle"
+        ],
+        "equal_frames": [
+          27840,
+          27936,
+          28032,
+          28128,
+          28224,
+          28320
+        ],
+        "different_frames": [],
+        "same_stop": true,
+        "same_clock": true,
+        "same_state_sha256": true,
+        "same_card_sha256": true,
+        "same_hud": true
+      }
+    },
+    "pcsx2": {
+      "prompt_seed": {
+        "run": "ref-second-seed",
+        "anchor": "pinned",
+        "start_frame": 22876,
+        "saved_frame": 23390,
+        "seed_sha256": "3f5477bf49e898513fb682c3a98b925f40d5f8299a4f68bb6e0be51d6a89ddd6",
+        "state_sha256": "770b1a4a56db387fca303e1f52bf71f9863be118a71087e2412f9a7b66684e20",
+        "stop": [
+          23390,
+          115081282845,
+          "frame limit reached"
+        ],
+        "main_meter": 81,
+        "player_health": 57,
+        "captures": 16
+      },
+      "resumed": {
+        "run": "ref-second-circle",
+        "anchor": "ref-second-seed",
+        "start_frame": 23390,
+        "saved_frame": 24038,
+        "seed_sha256": "770b1a4a56db387fca303e1f52bf71f9863be118a71087e2412f9a7b66684e20",
+        "state_sha256": "354e12b73a57314944930003f580d874746387f4857df4c6cad6e0bc51fd674e",
+        "stop": [
+          24038,
+          118269520605,
+          "frame limit reached"
+        ],
+        "main_meter": 81,
+        "player_health": 97,
+        "captures": 27,
+        "observation": "Impact debris and a split mast at 23808."
+      },
+      "neutral_control": {
+        "run": "ref-second-neutral",
+        "anchor": "ref-second-seed",
+        "start_frame": 23390,
+        "saved_frame": 24038,
+        "seed_sha256": "770b1a4a56db387fca303e1f52bf71f9863be118a71087e2412f9a7b66684e20",
+        "state_sha256": "e218ab70511517d8cfcf632881f59364e4de3982e1b43996a3dd4218a79e013f",
+        "stop": [
+          24038,
+          118269520605,
+          "frame limit reached"
+        ],
+        "main_meter": 81,
+        "player_health": 52,
+        "captures": 13,
+        "observation": "Ordinary combat and the mast still stands at 23808."
+      },
+      "single_process": {
+        "run": "ref-second-whole",
+        "anchor": "pinned",
+        "start_frame": 22876,
+        "saved_frame": 24038,
+        "seed_sha256": "3f5477bf49e898513fb682c3a98b925f40d5f8299a4f68bb6e0be51d6a89ddd6",
+        "state_sha256": "6e81130115dc45a3c1c719fba11d618873b3521d7625a42750bdb73543a4aecc",
+        "stop": [
+          24038,
+          118269520605,
+          "frame limit reached"
+        ],
+        "main_meter": 81,
+        "player_health": 97,
+        "captures": 24,
+        "observation": "The same impact is visible at 23808 with different debris."
+      },
+      "before_checkpoint": {
+        "runs": [
+          "ref-second-whole",
+          "ref-second-seed"
+        ],
+        "equal_frames": [
+          22944,
+          23040,
+          23136,
+          23232,
+          23328
+        ],
+        "different_frames": [],
+        "same_stop": false,
+        "same_clock": false,
+        "same_state_sha256": false,
+        "same_card_sha256": true,
+        "same_hud": false
+      },
+      "after_checkpoint": {
+        "runs": [
+          "ref-second-whole",
+          "ref-second-circle"
+        ],
+        "equal_frames": [],
+        "different_frames": [
+          23424,
+          23472,
+          23520,
+          23568,
+          23616,
+          23664,
+          23712,
+          23760,
+          23808,
+          23856,
+          23904,
+          23952,
+          24000
+        ],
+        "same_stop": true,
+        "same_clock": true,
+        "same_state_sha256": false,
+        "same_card_sha256": true,
+        "same_hud": true
+      },
+      "movie_comparison": {
+        "rows_before_cut": 514,
+        "rows_after_cut": 648,
+        "same_rows": 1162,
+        "bytes_per_row": 36,
+        "movie_section_sha256": "c82423134bb040320b2b7350c692b133fc03d41ecda415714ae169e7f4bac71f"
+      },
+      "raw_memory_members": {
+        "eeMemory.bin": {
+          "bytes": 33554432,
+          "different_bytes": 144514,
+          "whole_sha256": "5148da821598341ca186b98132dfb4060f39a18cb11e3936c35fa0ce4a857bb4",
+          "resumed_sha256": "0507b255f14038b5d0e1caa1e7b42747fccc0f2583d9a3540346f7a4b9709ce2"
+        },
+        "iopMemory.bin": {
+          "bytes": 2097152,
+          "different_bytes": 493,
+          "whole_sha256": "775ad023d21ad779ffcd3b707365acb333e485b3966a7b8119ba614827a100f8",
+          "resumed_sha256": "92a0c9219bbad421cb8dd95339531864546036deb54c6abd062ed1d73948a945"
+        },
+        "vu1Memory.bin": {
+          "bytes": 16384,
+          "different_bytes": 6445,
+          "whole_sha256": "9af4981b38a857d46d0cf59a8faeb2939e1900abb25cbcc623b6d2c6f2c81924",
+          "resumed_sha256": "fe8acc9b6e92835975653a7d02d8ed6b3a61f13f34d4c9a51ed152739a2ff9df"
+        },
+        "vu1MicroMem.bin": {
+          "bytes": 16384,
+          "different_bytes": 0,
+          "whole_sha256": "1337fd4d7931de6a60a463c6fbb95cdc0aff3a4f3a4a6e0f7319f9c00354dafd",
+          "resumed_sha256": "1337fd4d7931de6a60a463c6fbb95cdc0aff3a4f3a4a6e0f7319f9c00354dafd"
+        }
+      },
+      "memory_provenance": {
+        "basis_archive_sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+        "basis_state_member": "resume/pcsx2/ref-mast-single.p2s",
+        "basis_state_sha256": "8136a021bd632f0f747080c82390740dbf7b68ba863b8c9cd85e98cf8259e250",
+        "resumed_p2s_sha256": "354e12b73a57314944930003f580d874746387f4857df4c6cad6e0bc51fd674e",
+        "single_process_p2s_sha256": "6e81130115dc45a3c1c719fba11d618873b3521d7625a42750bdb73543a4aecc",
+        "regions": {
+          "eeMemory.bin": {
+            "resumed": {
+              "base_state_sha256": "d521ef010150a7aa5a8d6f4ab19d0b753937f6d6a61dccf8acb92ccb51d7d4ac",
+              "state_sha256": "0507b255f14038b5d0e1caa1e7b42747fccc0f2583d9a3540346f7a4b9709ce2",
+              "state_bytes": 33554432,
+              "delta_member": "comparison/pcsx2-second-ram/resumed/eeMemory.bin.zst",
+              "delta_sha256": "5b548104627f3210da9f78d1ab026dcc4eb91f29bb1f193a3f6859c05f27f35b",
+              "delta_bytes": 268001
+            },
+            "single_process": {
+              "base_state_sha256": "0507b255f14038b5d0e1caa1e7b42747fccc0f2583d9a3540346f7a4b9709ce2",
+              "state_sha256": "5148da821598341ca186b98132dfb4060f39a18cb11e3936c35fa0ce4a857bb4",
+              "state_bytes": 33554432,
+              "delta_member": "comparison/pcsx2-second-ram/single-process/eeMemory.bin.zst",
+              "delta_sha256": "0543eb6a91270abf8323845806f21771ba0884da90ccbd2f59a8bbb581604fc3",
+              "delta_bytes": 196510
+            }
+          },
+          "iopMemory.bin": {
+            "resumed": {
+              "base_state_sha256": "0daf30ca0cb18aaa2362449468025700a2f50b036e98b18eaefd567db1cd85b1",
+              "state_sha256": "92a0c9219bbad421cb8dd95339531864546036deb54c6abd062ed1d73948a945",
+              "state_bytes": 2097152,
+              "delta_member": "comparison/pcsx2-second-ram/resumed/iopMemory.bin.zst",
+              "delta_sha256": "668c8515cdb9df689c08413ec1ab82b23b2e0a42c55bf927a7adbeed407d7bfa",
+              "delta_bytes": 127584
+            },
+            "single_process": {
+              "base_state_sha256": "92a0c9219bbad421cb8dd95339531864546036deb54c6abd062ed1d73948a945",
+              "state_sha256": "775ad023d21ad779ffcd3b707365acb333e485b3966a7b8119ba614827a100f8",
+              "state_bytes": 2097152,
+              "delta_member": "comparison/pcsx2-second-ram/single-process/iopMemory.bin.zst",
+              "delta_sha256": "1ed184102b07d10f46f2c697f26cb8b4eb195a698b7aaf1f147fa401e1155759",
+              "delta_bytes": 1290
+            }
+          },
+          "vu1Memory.bin": {
+            "resumed": {
+              "base_state_sha256": "cec329669dd98ece7fd55cba05001119a44207a0e607eb0a77b3f92fc3127e01",
+              "state_sha256": "fe8acc9b6e92835975653a7d02d8ed6b3a61f13f34d4c9a51ed152739a2ff9df",
+              "state_bytes": 16384,
+              "delta_member": "comparison/pcsx2-second-ram/resumed/vu1Memory.bin.zst",
+              "delta_sha256": "342e83f5495c17551383c579cc36386df9813f6d148c2aa86a0c3161c96e61fc",
+              "delta_bytes": 2129
+            },
+            "single_process": {
+              "base_state_sha256": "fe8acc9b6e92835975653a7d02d8ed6b3a61f13f34d4c9a51ed152739a2ff9df",
+              "state_sha256": "9af4981b38a857d46d0cf59a8faeb2939e1900abb25cbcc623b6d2c6f2c81924",
+              "state_bytes": 16384,
+              "delta_member": "comparison/pcsx2-second-ram/single-process/vu1Memory.bin.zst",
+              "delta_sha256": "419d3f2340bbb962d94e154db75ca34564d7a99fea5e9defb10c0f8af6a19022",
+              "delta_bytes": 1409
+            }
+          },
+          "vu1MicroMem.bin": {
+            "resumed": {
+              "base_state_sha256": "728d0324836d2a07bce656b95b54d4a27449a7083aa08941b134f7a2614e713e",
+              "state_sha256": "1337fd4d7931de6a60a463c6fbb95cdc0aff3a4f3a4a6e0f7319f9c00354dafd",
+              "state_bytes": 16384,
+              "delta_member": "comparison/pcsx2-second-ram/resumed/vu1MicroMem.bin.zst",
+              "delta_sha256": "f0fb941dc91d7d2742e27bb63e43e7ea8d63b22ad03066e8508291edfb42d8c6",
+              "delta_bytes": 70
+            },
+            "single_process": {
+              "base_state_sha256": "1337fd4d7931de6a60a463c6fbb95cdc0aff3a4f3a4a6e0f7319f9c00354dafd",
+              "state_sha256": "1337fd4d7931de6a60a463c6fbb95cdc0aff3a4f3a4a6e0f7319f9c00354dafd",
+              "state_bytes": 16384,
+              "delta_member": "comparison/pcsx2-second-ram/single-process/vu1MicroMem.bin.zst",
+              "delta_sha256": "789e154d34fbbd55654e73dbdaf49875163051c43bc0dacdfa1337f9ae3d6aeb",
+              "delta_bytes": 27
+            }
+          }
+        }
+      }
+    }
+  },
+  "native_next_gust": {
+    "late_resume": {
+      "run": "native-third-approach",
+      "anchor": "native-second-circle",
+      "start_frame": 28408,
+      "saved_frame": 32857,
+      "seed_sha256": "c3e9016d6c1a2cd46b28e8340cf32f59745c0e4548394012a1847c3198e15d4c",
+      "state_sha256": "2ee3260397661d5b05616e242c790fb02c820cefd6c0cb64ebdbc438c175bc1c",
+      "stop": [
+        32858,
+        161665288207,
+        "frame limit reached"
+      ],
+      "main_meter": 80,
+      "player_health": 100,
+      "captures": 31,
+      "interpreted_vu1_calls": 60,
+      "observation": "Kratos falls to the deck during the gust."
+    },
+    "earlier_post_impact_seed": {
+      "run": "native-second-ready",
+      "anchor": "native-second-seed",
+      "start_frame": 27760,
+      "saved_frame": 28300,
+      "seed_sha256": "d11818421d979c321c74624b9bc11f3aa5275503c9835d3f99e341754b7ae1c1",
+      "state_sha256": "2a91317267b7e0a2fafb5ccc996733f9b12621c96bcd3117d384b14b47930f29",
+      "stop": [
+        28301,
+        139244301366,
+        "frame limit reached"
+      ],
+      "main_meter": 80,
+      "player_health": 100,
+      "captures": 15,
+      "interpreted_vu1_calls": 0
+    },
+    "guard": {
+      "run": "native-next-brace",
+      "anchor": "native-second-ready",
+      "start_frame": 28300,
+      "saved_frame": 28660,
+      "seed_sha256": "2a91317267b7e0a2fafb5ccc996733f9b12621c96bcd3117d384b14b47930f29",
+      "state_sha256": "dd337afcd213088bc6d9c457a0128b0e194ea42ab3c9eb745fbe7285f06c2ecf",
+      "stop": [
+        28661,
+        141015544567,
+        "frame limit reached"
+      ],
+      "main_meter": 80,
+      "player_health": 100,
+      "captures": 10,
+      "interpreted_vu1_calls": 0,
+      "press": "1:l1:326",
+      "observation": "Kratos remains on the mast platform at 28656."
+    },
+    "neutral_control": {
+      "run": "native-next-neutral",
+      "anchor": "native-second-ready",
+      "start_frame": 28300,
+      "saved_frame": 28660,
+      "seed_sha256": "2a91317267b7e0a2fafb5ccc996733f9b12621c96bcd3117d384b14b47930f29",
+      "state_sha256": "ee4949967cead3b32b27c9177739aa8dc3b2e470ed518a93ec041fbaafad2d9b",
+      "stop": [
+        28661,
+        141015544565,
+        "frame limit reached"
+      ],
+      "main_meter": 80,
+      "player_health": 100,
+      "captures": 10,
+      "interpreted_vu1_calls": 0,
+      "observation": "Kratos is on the lower deck at 28656."
+    },
+    "later_combat": {
+      "run": "native-third-braced",
+      "anchor": "native-next-brace",
+      "start_frame": 28660,
+      "saved_frame": 30580,
+      "seed_sha256": "dd337afcd213088bc6d9c457a0128b0e194ea42ab3c9eb745fbe7285f06c2ecf",
+      "state_sha256": "5c5585068c4c875b9d6ca11e407c55c213c9703cd8253b4418d4b3184220f60f",
+      "stop": [
+        30581,
+        150462174961,
+        "frame limit reached"
+      ],
+      "main_meter": 78,
+      "player_health": 90,
+      "captures": 32,
+      "interpreted_vu1_calls": 116,
+      "observation": "Combat remains on the mast. The third interaction is open."
+    }
+  },
+  "pcsx2_third_impact": {
+    "approach": {
+      "run": "ref-third-approach",
+      "anchor": "ref-second-circle",
+      "start_frame": 24038,
+      "saved_frame": 28487,
+      "seed_sha256": "354e12b73a57314944930003f580d874746387f4857df4c6cad6e0bc51fd674e",
+      "state_sha256": "5e0a7169c0e72e5f361ffeca484865fa4a2a193f3f0a988ca2d20ae61b85d3fe",
+      "stop": [
+        28487,
+        140159134485,
+        "frame limit reached"
+      ],
+      "main_meter": 65,
+      "player_health": 62,
+      "captures": 31
+    },
+    "prompt_seed": {
+      "run": "ref-third-seed",
+      "anchor": "ref-third-approach",
+      "start_frame": 28487,
+      "saved_frame": 29025,
+      "seed_sha256": "5e0a7169c0e72e5f361ffeca484865fa4a2a193f3f0a988ca2d20ae61b85d3fe",
+      "state_sha256": "03a7fa1cce52f4399298a991309ca7a521e00c9477b47def97d61f0f9bf0c737",
+      "stop": [
+        29025,
+        142806159045,
+        "frame limit reached"
+      ],
+      "main_meter": 81,
+      "player_health": 62,
+      "captures": 15
+    },
+    "circle": {
+      "run": "ref-third-circle",
+      "anchor": "ref-third-seed",
+      "start_frame": 29025,
+      "saved_frame": 29625,
+      "seed_sha256": "03a7fa1cce52f4399298a991309ca7a521e00c9477b47def97d61f0f9bf0c737",
+      "state_sha256": "1bbca9e003304343588de64ad9ee84f46ae31ddd572ccd3986d063f77289132b",
+      "stop": [
+        29625,
+        145758231045,
+        "frame limit reached"
+      ],
+      "main_meter": 81,
+      "player_health": 100,
+      "captures": 25,
+      "observation": "Impact and debris at 29448. The exposed spike is visible at 29568."
+    },
+    "neutral_control": {
+      "run": "ref-third-neutral",
+      "anchor": "ref-third-seed",
+      "start_frame": 29025,
+      "saved_frame": 29625,
+      "seed_sha256": "03a7fa1cce52f4399298a991309ca7a521e00c9477b47def97d61f0f9bf0c737",
+      "state_sha256": "7db47bc85a88333c525102dda5ca540688e3fad5c38b36e9b94daa59265e97be",
+      "stop": [
+        29625,
+        145758231045,
+        "frame limit reached"
+      ],
+      "main_meter": 81,
+      "player_health": 62,
+      "captures": 13,
+      "observation": "The mast still extends upward at 29568."
+    }
+  },
+  "reproduction": {
+    "setup": "Run journey.py init from its original C410 directory beside the ZIP. Keep the C409, C408 and pinned ancestor work directories in their original layout. The command restores and validates both C409 states before starting either runner.",
+    "batches": "Run journey.py batch serially within each runtime and in anchor order. Use the archived surveys for exact relative inputs and stopping frames. The reference movies retain the literal controller bytes. record_vu was enabled for native runs except native-second-neutral and native-next-neutral.",
+    "resume": "Decode the two retained zstd deltas against the indicated original C408 members. The helper inherited from C409 verifies both SHA-256 digests, final length and final SHA-256 before writing the new state.",
+    "raw_reference_memory": "For each named region, extract that member from the C408 basis P2S. Apply the resumed delta, then use its decoded member as the basis for the single-process delta. The recorded hashes and byte counts can be checked directly from the decoded regions.",
+    "terminal_check": "Confirm frame limit reached, fresh processes and absent process groups. Both card copies and the original protected files preserve their hashes."
+  },
+  "retained_private_evidence": {
+    "path": ".work/m5-hydra-phase/2026-12-04/C410-hydra-second/C410-hydra-second.zip",
+    "bytes": 21960898,
+    "sha256": "7dfe2db4814a7c82de71659150ae21219798825cda277dfa1eb1743110c04bfe",
+    "resume": {
+      "native": {
+        "run": "native-next-brace",
+        "frame": 28660,
+        "delta_member": "resume/native/native-next-brace.state.zst",
+        "delta_sha256": "b1ccbe3c3ff2e267575169dedc899a0298e7bd917b9f8527ea420fb8c52a0502",
+        "delta_bytes": 4423221,
+        "state_sha256": "dd337afcd213088bc6d9c457a0128b0e194ea42ab3c9eb745fbe7285f06c2ecf",
+        "state_bytes": 45043330,
+        "base_archive_sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+        "base_member": "resume/native/native-center-pressure.state",
+        "base_state_sha256": "d59225a61994fc495c50b2313150503ebaf7c89956ba0072058573cecd0da6b5"
+      },
+      "pcsx2": {
+        "run": "ref-third-circle",
+        "frame": 29625,
+        "delta_member": "resume/pcsx2/ref-third-circle.p2s.zst",
+        "delta_sha256": "bfd1447642b8da72eeecde212cb3d41abc6b1619c8f14673dd7dcfebe03331e3",
+        "delta_bytes": 6899250,
+        "state_sha256": "1bbca9e003304343588de64ad9ee84f46ae31ddd572ccd3986d063f77289132b",
+        "state_bytes": 16449049,
+        "base_archive_sha256": "bd97cb9aeb5e0948e9a54d7ccf08af5d58be4607995198dce51f5ebefd944495",
+        "base_member": "resume/pcsx2/ref-mast-single.p2s",
+        "base_state_sha256": "8136a021bd632f0f747080c82390740dbf7b68ba863b8c9cd85e98cf8259e250"
+      }
+    },
+    "compression": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+    "witnesses": [
+      {
+        "runtime": "native",
+        "run": "native-second-seed",
+        "frame": 27744,
+        "member": "witnesses/native/native-second-seed/frame_27744.ppm",
+        "sha256": "a5e92fec8b0e9ff8bf1046979e327feeccd0498b05ccfa070a5b6628681d60ff"
+      },
+      {
+        "runtime": "native",
+        "run": "native-second-circle",
+        "frame": 28128,
+        "member": "witnesses/native/native-second-circle/frame_28128.ppm",
+        "sha256": "8e8db4d27d5cd92a9a565b652ca1d936a1308e60e7fcfb40ff2c34dd570a819e"
+      },
+      {
+        "runtime": "native",
+        "run": "native-second-neutral",
+        "frame": 28128,
+        "member": "witnesses/native/native-second-neutral/frame_28128.ppm",
+        "sha256": "59df6df267deae86baa22d4d7cc57644b4e32e13f2af1a6c4d93d477db5fd990"
+      },
+      {
+        "runtime": "native",
+        "run": "native-next-brace",
+        "frame": 28656,
+        "member": "witnesses/native/native-next-brace/frame_28656.ppm",
+        "sha256": "fbe936799c7007613160acf8f846319bc82ce6dc3a8b5ebfb22ac0f5d43228b5"
+      },
+      {
+        "runtime": "native",
+        "run": "native-next-neutral",
+        "frame": 28656,
+        "member": "witnesses/native/native-next-neutral/frame_28656.ppm",
+        "sha256": "54ee65aa1c9bc9d7d66e14e9b565af848856e815c5226d09d4f50ef2fcedb3b7"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-second-seed",
+        "frame": 23390,
+        "member": "witnesses/pcsx2/ref-second-seed/Screenshot.png",
+        "sha256": "e8730acdc53346b8b041d6f2385d0e6f9636218fd074379b8198d9bebbba9dd1"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-second-circle",
+        "frame": 23808,
+        "member": "witnesses/pcsx2/ref-second-circle/God of War_frame23808.png",
+        "sha256": "b6d79bef1e389d90018dc0326b223e4311efbad18165bc3abe27e6587a88904e"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-second-whole",
+        "frame": 23808,
+        "member": "witnesses/pcsx2/ref-second-whole/God of War_frame23808.png",
+        "sha256": "9ad71392220f5293833c764f62aeb9f248a92312c90da87ac3b4d25baf93e243"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-second-neutral",
+        "frame": 23808,
+        "member": "witnesses/pcsx2/ref-second-neutral/God of War_frame23808.png",
+        "sha256": "9d236121d14cb65ff55ebb51035362a5f2889a741a15b8ef17326d49b99f8066"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-third-seed",
+        "frame": 29025,
+        "member": "witnesses/pcsx2/ref-third-seed/Screenshot.png",
+        "sha256": "2ab7bc8ae8dcd4ed76ec40bf5898a050afa4de0f18de55c7a2188e5cd2847580"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-third-circle",
+        "frame": 29448,
+        "member": "witnesses/pcsx2/ref-third-circle/God of War_frame29448.png",
+        "sha256": "2f307440499a7fc1dd690707f6be88b4be7a6ace7d6a52724e1c3c90febb1ea3"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-third-circle",
+        "frame": 29568,
+        "member": "witnesses/pcsx2/ref-third-circle/God of War_frame29568.png",
+        "sha256": "8e357f9612a28ab3710890f23c3413756b0c1be73985811e9d5c1ff038d01745"
+      },
+      {
+        "runtime": "pcsx2",
+        "run": "ref-third-neutral",
+        "frame": 29568,
+        "member": "witnesses/pcsx2/ref-third-neutral/God of War_frame29568.png",
+        "sha256": "14ed7b71dbcbad6e261de212f556c60153589012c02dd0d608a2f758d98f3313"
+      }
+    ]
+  },
+  "open_acceptance": [
+    "Third impact in Reloaded and Hydra victory in both runtimes.",
+    "Full campaigns, cross-runtime state and timing equivalence, physical input.",
+    "Final performance, audio and window transitions, and native distribution."
+  ]
+}

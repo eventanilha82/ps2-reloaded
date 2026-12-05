@@ -31,9 +31,13 @@ principal. Com os mesmos comandos programados na abertura, a barra cai de
 100 a 88 no Reloaded e de 100 a 97 no PCSX2. Nos dois runtimes, pulsos de
 Círculo acionam o primeiro golpe contra o mastro. No Reloaded, a mesma
 interação em processo único e por retomada conserva o snapshot final, o
-ciclo de parada e cinco capturas ao alinhar o primeiro pulso. O segundo
-golpe e a vitória seguem abertos.
-[Plataformas](evidence/gow1-hydra-platform-progression.json) · [Entrada no mastro](evidence/gow1-hydra-main-fight-entry.json) · [PCSX2](evidence/gow1-hydra-mast-circle.json) · [Reloaded](evidence/gow1-hydra-mast-recovery.json).
+ciclo de parada e cinco capturas ao alinhar o primeiro pulso. Os dois
+runtimes também chegam ao segundo impacto. O Reloaded repete a interação
+com snapshot e seis capturas iguais. No PCSX2, os dois replays chegam ao
+impacto com diferenças em todas as 13 capturas comuns após a retomada.
+No terceiro impacto do PCSX2, o mastro quebra e fica com a ponta exposta.
+A quebra no Reloaded e a vitória nos dois runtimes seguem abertas.
+[Plataformas](evidence/gow1-hydra-platform-progression.json) · [Entrada no mastro](evidence/gow1-hydra-main-fight-entry.json) · [Primeiro impacto no PCSX2](evidence/gow1-hydra-mast-circle.json) · [Primeiro impacto no Reloaded](evidence/gow1-hydra-mast-recovery.json) · [Impactos seguintes](evidence/gow1-hydra-second-strike.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

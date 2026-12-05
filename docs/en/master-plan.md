@@ -417,6 +417,16 @@ open while independent work may continue.
   attack sequence by aligning its first analog-stick event. All 14 shared
   captures match, up from 0/14 with the original schedule. The second strike
   and victory remain open. [C409](../evidence/gow1-hydra-mast-recovery.json).
+  In C410, Circle triggers the second impact in both runtimes. In the
+  neutral controls, the prompt expires and ordinary combat resumes. The
+  single-process Reloaded run matches the resumed run on 20 captures
+  before the cut and six after it, along with the final snapshot and stop.
+  In PCSX2, 1,162 input-movie rows and the final cycle match. All 13 shared
+  captures after the restore and 144,514 final EE RAM bytes differ. Guarding
+  before the next gust keeps Kratos on the platform in Reloaded. Neutral
+  input from the same state drops him to the deck. In PCSX2, the third impact
+  breaks the mast. Breaking it in Reloaded and victory remain open.
+  [C410](../evidence/gow1-hydra-second-strike.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
