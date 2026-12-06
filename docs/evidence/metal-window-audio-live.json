@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "id": "C520",
+  "date": "2026-12-06",
+  "scope": "GoW II at Rhodes Bathhouse on macOS ARM64, GS/Metal internal 2×, real CoreAudio and DualShock 4 connected via Bluetooth before each run. Scripted window actions with the same saved game and guest interval.",
+  "physical_audio": {
+    "driver": "CoreAudio",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "frames_per_callback": 1024
+  },
+  "matched_guest_interval": {
+    "save_frame": 2400,
+    "state_sha256": "ca810e065482840d6f80703af326c7739163349555ad0e236acbec91ee7eb883",
+    "stop": [
+      5040,
+      24797390046,
+      "frame limit reached"
+    ],
+    "GS_counters": {
+      "frames": 5040,
+      "qwords": 867523392,
+      "primitives": 100939601,
+      "host_errors": 0
+    },
+    "VU1_interpreted_calls": 0,
+    "preserved_original_iso_and_state": true
+  },
+  "instrumentation": {
+    "scope": "Diagnostic relink of the C511 runner. Tracing records each audio callback and dumps the trace after the device closes.",
+    "builder": {
+      "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/relink.py",
+      "sha256": "3f5a0783b725c7ad7429fba72cd4273cbdaa19179b56770456cf5da3febabde6"
+    },
+    "launcher": {
+      "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/launch.py",
+      "sha256": "e6514b0dced6ab14edbe8fa972d366748a357a6e86ecc962455c62423e0a565f"
+    },
+    "timeline_verifier": {
+      "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/timeline.py",
+      "sha256": "e0e2f4ea5580024782115d9048a34f0b05de5c8f5f18fda497bec2414fce5ddd"
+    }
+  },
+  "runs": {
+    "C511_fullscreen": {
+      "log": {
+        "file": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-fullscreen-1796593835418600000/stderr",
+        "sha256": "8014114208bf880f0c33bbe43a1866e8e4fc08710ba24f03eaab4e248fd3e343"
+      },
+      "command": {
+        "file": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-fullscreen-1796593835418600000/command.json",
+        "sha256": "271725540d6844d1d085b9edaee5f91616d504cfb37cfd3104fd1b531731906f"
+      },
+      "runner_sha256": "999243b1979799480d900b5871a94e2f3101443b3c7e2358e5b86d8c0445ec5a",
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2068,
+        "underruns": 1,
+        "concealed_frames": 3136,
+        "refill_callbacks": 3,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "scripted_actions": 6,
+      "focus_observed": true,
+      "drawable_dimensions": {
+        "1920x1440": 1613,
+        "4480x2520": 782
+      },
+      "focused_display_intervals": {
+        "count": 2379,
+        "duration_ms": {
+          "p50": 16.667,
+          "p95": 16.667,
+          "p99": 16.668
+        },
+        "largest_ms": 33.334
+      },
+      "fullscreen_transitions_observed": 6,
+      "shortage_timing": "Unavailable without per-callback timestamps."
+    },
+    "instrumented_fullscreen": {
+      "log": {
+        "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/production-native-qos-fullscreen-1796593965955051000/stderr",
+        "sha256": "50e45d2d7bfac9752405bb6aaf70c9dedf967dd3733695b61cdf8a4cb546da70"
+      },
+      "command": {
+        "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/production-native-qos-fullscreen-1796593965955051000/command.json",
+        "sha256": "dcee84626170a7bfda098a8beccd58505e29ae1231f63160a75be5337d5d277b"
+      },
+      "runner_sha256": "94c4bae4c0a081b69f92346a8a1227e8d74cda0a017a730835266eca5439206e",
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "scripted_actions": 6,
+      "focus_observed": true,
+      "drawable_dimensions": {
+        "1920x1440": 1656,
+        "4480x2520": 659
+      },
+      "focused_display_intervals": {
+        "count": 1978,
+        "duration_ms": {
+          "p50": 16.667,
+          "p95": 16.667,
+          "p99": 33.333
+        },
+        "largest_ms": 50.0
+      },
+      "callback_timing": {
+        "max_gap_ms": 21.724,
+        "first_queued_frames": 4032,
+        "min_queued_frames": 609,
+        "observed": 2065
+      },
+      "underruns_within_1500_ms_after_each_action": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fullscreen_transitions_observed": 6,
+      "appkit_transition_spans_ms_relative_to_first_callback": [
+        [
+          6808.198,
+          7358.289
+        ],
+        [
+          11793.591,
+          11814.42
+        ],
+        [
+          16797.019,
+          17358.195
+        ],
+        [
+          21797.101,
+          22346.24
+        ],
+        [
+          26780.608,
+          27333.586
+        ],
+        [
+          31783.131,
+          32350.409
+        ]
+      ]
+    },
+    "instrumented_background_minimize_restore": {
+      "log": {
+        "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/production-native-qos-minimize-1796594036420430000/stderr",
+        "sha256": "a410ab1a060d207d72c35bfa3dced071744aa2b93c7a21d64dd8912395fec6bb"
+      },
+      "command": {
+        "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/production-native-qos-minimize-1796594036420430000/command.json",
+        "sha256": "82df3cfe08f38031dea58f947c8d6aa06fc9459bb551513a6d481ea5755257d9"
+      },
+      "runner_sha256": "94c4bae4c0a081b69f92346a8a1227e8d74cda0a017a730835266eca5439206e",
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "scripted_actions": 6,
+      "focus_observed": false,
+      "drawable_dimensions": {
+        "1920x1440": 1628
+      },
+      "focused_display_intervals": null,
+      "callback_timing": {
+        "max_gap_ms": 21.628,
+        "first_queued_frames": 4032,
+        "min_queued_frames": 609,
+        "observed": 2065
+      },
+      "underruns_within_1500_ms_after_each_action": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimize_restore_cycles_observed": 3
+    },
+    "instrumented_focus_attempt_without_actual_focus_change": {
+      "log": {
+        "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/production-native-qos-focus-1796594132866112000/stderr",
+        "sha256": "daaf3c0024c725f3811bc174c2775f353d5f7a545bbf0b8a921548396912fa9a"
+      },
+      "command": {
+        "file": ".work/m6-native-window/2026-12-06/C520-window-audio-live/production-native-qos-focus-1796594132866112000/command.json",
+        "sha256": "5d8f66571b79e3371e307f7d7b5e09dec1698ea6117489e73607b1d8884cdc11"
+      },
+      "runner_sha256": "94c4bae4c0a081b69f92346a8a1227e8d74cda0a017a730835266eca5439206e",
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "scripted_actions": 6,
+      "focus_observed": false,
+      "drawable_dimensions": {
+        "1920x1440": 2627
+      },
+      "focused_display_intervals": null,
+      "focus_change_observed": false,
+      "qualifies_for_focus_test": false
+    }
+  },
+  "acceptance_limits": "One shortage remains in the C511 fullscreen run. The instrumented runs qualify the measured actions only. The app-focus attempt never acquired focus. Listening, a verified app switch and acceptance in both titles remain open."
+}

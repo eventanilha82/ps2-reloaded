@@ -1134,6 +1134,9 @@ and full campaigns explicit.
   The combined Metal/SDL dummy test preserves PCM during suspension at
   1×/2×/4×. The pause control requires measuring callback cadence as well
   as underruns. [C224](../evidence/metal-surface-audio-callback.json).
+  In GoW II 2×, C520 records CoreAudio callbacks during fullscreen and minimization.
+  Listening and app switching with observed focus remain open.
+  [C520](../evidence/metal-window-audio-live.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

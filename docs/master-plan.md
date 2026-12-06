@@ -1140,6 +1140,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O ensaio conjunto Metal/SDL dummy conserva PCM sob suspensão em 1×/2×/4×.
   O controle de pausa exige medir a cadência do callback, além de underruns.
   [C224](evidence/metal-surface-audio-callback.json).
+  Em GoW II 2×, o C520 mede os callbacks do CoreAudio durante tela cheia e minimização.
+  A escuta e a alternância de aplicativos com foco observado seguem abertas.
+  [C520](evidence/metal-window-audio-live.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
