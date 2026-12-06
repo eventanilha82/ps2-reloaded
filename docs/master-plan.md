@@ -539,11 +539,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   finais preservam a posição junto à borda.
   [C518](evidence/gow1-athens-crates.json).
   O C522 confirma a subida com X e preserva checkpoints no topo da
-  primeira caixa. A travessia para a próxima caixa continua aberta.
+  primeira caixa.
   [C522](evidence/gow1-athens-first-crate.json).
   O C526 confirma que os golpes revelam os patamares nos dois runtimes e
-  preserva o estado em cada um. A travessia e a escada seguem abertas.
+  preserva o estado em cada um.
   [C526](evidence/gow1-athens-platform-support.json).
+  O C531 parte desses estados e compara a subida das três caixas com os
+  controles neutros. Os dois runtimes chegam à cornija acima da escada.
+  A saída da sala e o próximo save do jogo continuam abertos.
+  [C531](evidence/gow1-athens-ladder-crest.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

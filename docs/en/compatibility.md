@@ -102,6 +102,10 @@ top end between the crates. [First crate](../evidence/gow1-athens-first-crate.js
 From the floor, matching strikes reveal the stepped platforms in both runtimes.
 The control with matching stick input retains the prior arrangement. The
 checkpoints preserve the room after the strikes. [Athens platforms](../evidence/gow1-athens-platform-support.json).
+From the post-strike checkpoints, both climb onto the low crate, the double
+stack and the chest crate. The neutral controls leave Kratos hanging from
+each rim. The same inputs take him up the ladder and onto the upper ledge.
+The room exit remains open. [Athens ladder](../evidence/gow1-athens-ladder-crest.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
