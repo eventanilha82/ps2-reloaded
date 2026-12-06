@@ -10,11 +10,15 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 ## Fluxo de release planejado
 
-| Pacote | Arquitetura inicial | Backend GS nativo | Candidato `c4ed8b1` |
+| Pacote | Arquitetura inicial | Backend GS nativo | Candidato verificado |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [ZIP verificado](evidence/macos-metal-c4ed8b1-candidate.json) |
-| Windows | x86_64 | Direct3D 12 | [ZIP verificado](evidence/windows-x86-package-c4ed8b1.json) |
-| Linux | x86_64 | Vulkan | [TAR.GZ verificado](evidence/linux-x86-package-c4ed8b1.json) |
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal `c4ed8b1`](evidence/macos-metal-c4ed8b1-candidate.json) |
+| Windows | x86_64 | Direct3D 12 | [ZIP `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602245/artifacts/16003221218) |
+| Linux | x86_64 | Vulkan | [TAR.GZ `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602273/artifacts/16002158086) |
+
+A CI também entrega o ZIP base macOS de `f96a410`. Sua CLI ARM64 assinada ad
+hoc passou no Mac local. Para compilar a partir da ISO com Metal, use o
+ZIP Metal da tabela. [Artefatos, hashes e testes de `f96a410`](evidence/native-packages-f96a410.json).
 
 Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
 identifica formato/edição, informa a cobertura conhecida e constrói EE/VU AOT

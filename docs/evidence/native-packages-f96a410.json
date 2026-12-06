@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "C503",
+  "date": "2026-12-06",
+  "source_commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+  "scope": "Hosted native candidate transport, local macOS base CLI launch, and owned-ISO consumption on Linux and Windows software GPUs",
+  "macos_arm64": {
+    "run": 47681602298,
+    "artifact": 16000769499,
+    "archive_SHA256": "ce4ee7f2ba97dbe8f9f00c8b7c90205ecc137d5252efbeffd0ac2230139db9d4",
+    "receipt_SHA256": "1a76dfa7099733277dce7d1426e11e37aa65bfa6cf159b641c2ff9d27db71152",
+    "launcher_SHA256": "d98277bb3617dd683866accaca10b7894fc4dc26fb04fcaf8e12dc1da0859c79",
+    "verified_files": 978,
+    "local_host": "Apple M4, macOS 27.2.1 ARM64",
+    "local_CLI_checks": ["extracted inventory", "ARM64 only", "strict ad hoc signature", "--version", "--help"],
+    "bundled_native_GS": false,
+    "notarized": false,
+    "Metal_package_for_retail_tests": "macos-metal-c4ed8b1-candidate.json",
+    "private_record": {
+      "path": ".work/m7-closeout/2026-12-06/C503-f96-macos-base/result.json",
+      "SHA256": "6aaa0c3d799ddffec7e7d0cabaa76d66bb6b7f7842d289eb7d39e474781e1913"
+    }
+  },
+  "linux_x86_64": {
+    "run": 47681602273,
+    "artifact": 16002158086,
+    "archive_SHA256": "331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e",
+    "receipt_SHA256": "61e55889833f1f72832bd7df321bcbc6e116ee6d5b77c2bee987ab0193a3352d",
+    "launcher_SHA256": "408edab457b81f98326bddba2a7de2f44bf20858e0f2d725c26bea8625cd597c",
+    "verified_files": 960,
+    "software_GPU": "Vulkan/Lavapipe",
+    "extracted_owned_ISO_build_run_and_incremental_passed": true,
+    "incremental_mixer": "pcsx2",
+    "same_archive_recovery_preserved_files_by_hash_and_mtime": 7,
+    "retail_VM_predecessor": "linux-x86-retail-local-vm.json",
+    "launcher_is_byte_equivalent_to_retail_predecessor": false
+  },
+  "windows_x86_64": {
+    "run": 47681602245,
+    "artifact": 16003221218,
+    "archive_SHA256": "f7ed8d6dbf55c1c4663d8911772c7c7929f78c300effc26f3120ab058f41f0a3",
+    "receipt_SHA256": "57420de81d791e6aba3f8a6326a2a689960f6fb01495b2d1685101398e7dd40a",
+    "launcher_SHA256": "85838c3af66055fbd4072ec007e77d697116f84cf7ca6ecf86243cc8ef02c14d",
+    "verified_files": 967,
+    "software_GPU": "Direct3D 12/WARP",
+    "extracted_owned_ISO_build_run_and_incremental_passed": true,
+    "owned_ISO_mixers": ["web-recomp", "pcsx2"],
+    "incremental_mixer": "pcsx2",
+    "same_archive_recovery_preserved_files_by_hash_and_mtime": 13
+  },
+  "limits": "The Windows and Linux CI package tests use owned synthetic inputs, software GPU and test audio. macOS local checks cover the base ZIP. Physical Linux/Windows graphics and audio, consumer clean installation and Developer ID/notarization remain separate."
+}
