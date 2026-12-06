@@ -85,13 +85,16 @@ autenticidade do pacote, use o SHA-256 obtido do canal de distribuição.
 O pacote Metal mantém seu
 [fluxo próprio](#entradas-gsmetal-no-pacote).
 
-Para consumir o pacote GS no Linux, execute na pasta extraída, com as
-ferramentas nativas instaladas.
+Use o valor de `build.game_id` retornado por `build-gs` no lugar de
+`GAME_ID` para verificar o perfil e abrir o jogo em uma janela a 2×.
+No Linux, execute na pasta extraída, com as ferramentas nativas instaladas.
 
 ```sh
 python3 scripts/package_framework.py --verify .
 ./scripts/bootstrap.sh --dependencies-only
 ./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso /caminho/jogo.iso
+./ps2-reloaded verify GAME_ID --native-gs
+./ps2-reloaded run GAME_ID --native-gs --scale 2
 ```
 
 No Windows, execute na pasta extraída em um PowerShell com o ambiente
@@ -103,6 +106,8 @@ python scripts/fetch_upstreams.py --sources-only
 .\bin\ps2-reloaded.exe --project . prepare-runtime-sources
 python scripts/package_framework.py --verify-installed .
 .\bin\ps2-reloaded.exe --project . build-gs auto share/gs-source/pcsx2-source.tar.gz --iso C:\Jogos\jogo.iso --dependency-archives share/gs-source/dependencies
+.\bin\ps2-reloaded.exe --project . verify GAME_ID --native-gs
+.\bin\ps2-reloaded.exe --project . run GAME_ID --native-gs --scale 2
 ```
 
 A CI gera e extrai o candidato fora do checkout, em caminho com espaço e

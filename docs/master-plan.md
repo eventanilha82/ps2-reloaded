@@ -1561,8 +1561,10 @@ esticar a saída não atende ao critério.
   extraída, incluindo cancelamento e preservação de cartão/cache.
   O TAR.GZ Linux e o ZIP Windows passaram na CI com ISO própria. As
   opções do ZIP Windows passaram nos dois mixers e o incremental em `pcsx2`.
+  Em `36ea06f`, a CLI Windows extraída retorna 3× efetivo nos dois mixers.
   [Integração Linux](evidence/linux-package-cli-options-gate.json) ·
   [Matriz Windows](cli-validation.md#reprodução) ·
+  [Prova Windows em 3×](evidence/windows-x86-cli-scale-36ea06f.json) ·
   [Continuação incremental](evidence/native-package-incremental.json) ·
   [Execução do pacote Linux](evidence/linux-x86-package-c4ed8b1.json) ·
   [Execução do pacote Windows](evidence/windows-x86-package-c4ed8b1.json).

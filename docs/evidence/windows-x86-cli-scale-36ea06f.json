@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "source_commit": "36ea06f4236a269adfcdd10a9c5daac59e0ad9aa",
+  "scope": "Native Windows x86_64 WARP, headless cached execution on an owned synthetic ISO, with dummy audio.",
+  "ci": {
+    "run": 47669858511,
+    "job": 146146205884,
+    "image": "win22",
+    "raw_log_SHA256": "c62bc2fc469ee08bf4316b46692417311ba0b103dfb91f1de79ac9e6b1e9b5d2",
+    "private_log": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/windows-ci-scale-36ea06f.log"
+  },
+  "package": {
+    "artifact": 15997408271,
+    "envelope_SHA256": "4581be32526f26a19b80be46988ccd68c3a3b645f3ff7f7908b46c58f8dc83b7",
+    "archive_SHA256": "1284c11ef348e76fb955b4eff43357fd8639ed9332085f7d99e54053084b6b48",
+    "launcher_SHA256": "f898a2e9c5bdb2a00231a1ec19218eed2f74d09c89e15629fd84708a0f86a6a1"
+  },
+  "command": "ps2-reloaded.exe run <own-fixture-profile> --native-gs --headless --scale 3 --frames 1 --timeout 30",
+  "inherited_PS2_SCALE": 8,
+  "runs": {
+    "checkout": {
+      "web-recomp": {
+        "frames": 1,
+        "cycles": 5898242,
+        "reason": "frame limit reached",
+        "requested_scale": 3,
+        "effective_scale": 3,
+        "warp_adapter_and_device_LUID": "00000000:00006081",
+        "matches_default_1x_cycles": true,
+        "verified_cache_files_SHA256_and_mtime_preserved": 5
+      },
+      "pcsx2": {
+        "frames": 1,
+        "cycles": 5898242,
+        "reason": "frame limit reached",
+        "requested_scale": 3,
+        "effective_scale": 3,
+        "warp_adapter_and_device_LUID": "00000000:00006081",
+        "matches_default_1x_cycles": true,
+        "verified_cache_files_SHA256_and_mtime_preserved": 5
+      }
+    },
+    "extracted_package": {
+      "web-recomp": {
+        "frames": 1,
+        "cycles": 5898242,
+        "reason": "frame limit reached",
+        "requested_scale": 3,
+        "effective_scale": 3,
+        "warp_adapter_and_device_LUID": "00000000:00006081",
+        "matches_default_1x_cycles": true,
+        "verified_cache_files_SHA256_and_mtime_preserved": 5
+      },
+      "pcsx2": {
+        "frames": 1,
+        "cycles": 5898242,
+        "reason": "frame limit reached",
+        "requested_scale": 3,
+        "effective_scale": 3,
+        "warp_adapter_and_device_LUID": "00000000:00006081",
+        "matches_default_1x_cycles": true,
+        "verified_cache_files_SHA256_and_mtime_preserved": 5
+      }
+    }
+  }
+}

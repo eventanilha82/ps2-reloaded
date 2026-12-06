@@ -16,7 +16,7 @@ Each result retains its revision and platform; global M7 coverage remains open.
 | `build-gs GAME ARCHIVE` | Mac AOT import with header binding, preserved ordinary build and separate artifact. | Import is not implemented on other hosts. |
 | `build-gs --dependency-archives DIR` | The Windows ZIP CLI prepares GS/SDL from pinned sources. Missing inputs are refused before staging. The other hosts refuse the option. | Clean-host installation and game coverage. |
 | `build-gs --spu2 MIXER` | Both mixers in the owned Windows flow and Mac components; the new Mac proof uses `pcsx2`. The declared default is `web-recomp`. | Complete defaults/combinations in native direct flows and game audio acceptance. |
-| `run GAME --native-gs --headless --frames N --timeout S --scale N` | All three packages check frame limits of 1/5/8 and the default 1× scale. Mac/Linux exercise 1×/3×/8× and a 3 s deadline with POSIX groups. Windows exercises 1×/2× and a 5 s deadline with a Job under both mixers. The tests confirm precedence under a conflicting environment and refusals before launch. | Physical window/audio/FPS and retail game scales/scenes. |
+| `run GAME --native-gs --headless --frames N --timeout S --scale N` | All three packages check frame limits of 1/5/8 and the default 1× scale. Mac/Linux exercise 1×/3×/8× and a 3 s deadline with POSIX groups. Windows exercises 1×/2×/3× and a 5 s deadline with a Job under both mixers. The tests confirm precedence under a conflicting environment and refusals before launch. | Physical window/audio/FPS and retail game scales/scenes. |
 | `run GAME` | Ordinary path retained; manifest scale, integrity and launch staging have separate proofs. | Final acceptance after native GS adoption and per-platform coverage. |
 | `verify GAME [--native-gs]` | Artifact hashes, architecture and GPU resources/libraries; corruption controls on all three hosts. | Keep verification aligned with future build origins. |
 | `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Without a selector, retain the ordinary receipt. With `--native-gs --source-archive`, update in a separate stage. On Windows, also pass `--dependency-archives DIR`. All three packages check VU 1→0→0, RAM/cycles and cancellation/retry with an owned ISO. The Windows ZIP uses `pcsx2` for this test. Both GoWs also have short Metal continuations. | Broader game coverage and distribution. [Owned ISO](../evidence/native-package-incremental.json) · [Windows](../evidence/windows-x86-package-8fa50bb.json) · [GoW I](../evidence/gow1-native-iso-lifecycle.json) · [GoW II](../evidence/gow2-native-iso-lifecycle.json) |
@@ -93,15 +93,17 @@ at `3983c6a` passed with the owned ISO.
 The Windows consumer proof uses the same native CI driver with the extracted
 CLI. For both mixers it requires identical inspection through the environment
 and explicit `--project`, actual stops at 1/5/8 frames, and default 1× and
-explicit 1×/2× scales with `PS2_SCALE=8` in the environment. Invalid bounds
+explicit 1×/2×/3× scales with `PS2_SCALE=8` in the environment. Invalid bounds
 must be refused before writing a runner log or starting discovery. For
 `--timeout 5`, the driver requires a D3D12 startup log while the CLI is
 running, a deadline error before the frame cap, and no active processes in
 the Windows Job on return. The verifier binds these results to the extracted
-CLI, the same WARP adapter and the registered cache. The extracted CLI at
-`c4ed8b1` passes with both mixers on D3D12/WARP.
+CLI, the same WARP adapter and the registered cache. At `36ea06f`, the
+3× frame takes 5,898,242 cycles, matching the 1× control. All five cache
+files retain their SHA-256 and mtime with both mixers.
 [CI driver](../../crates/launcher/examples/windows_iso_proof.rs) ·
-[Windows CI result](../evidence/windows-x86-package-c4ed8b1.json).
+[Windows package](../evidence/windows-x86-package-c4ed8b1.json) ·
+[Windows 3× proof](../evidence/windows-x86-cli-scale-36ea06f.json).
 
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·

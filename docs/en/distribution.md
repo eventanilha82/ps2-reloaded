@@ -85,12 +85,16 @@ changes. Use the SHA-256 obtained from the distribution channel to confirm
 package authenticity. The Metal package retains
 its [separate flow](#packaged-gsmetal-inputs).
 
+Use the `build.game_id` returned by `build-gs` in place of `GAME_ID` to
+verify the profile and open the game in a window at 2×.
 On Linux, run these commands from the extraction with native tools installed.
 
 ```sh
 python3 scripts/package_framework.py --verify .
 ./scripts/bootstrap.sh --dependencies-only
 ./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso /path/to/game.iso
+./ps2-reloaded verify GAME_ID --native-gs
+./ps2-reloaded run GAME_ID --native-gs --scale 2
 ```
 
 On Windows, run these commands from the extraction in a PowerShell session
@@ -103,6 +107,8 @@ python scripts/fetch_upstreams.py --sources-only
 .\bin\ps2-reloaded.exe --project . prepare-runtime-sources
 python scripts/package_framework.py --verify-installed .
 .\bin\ps2-reloaded.exe --project . build-gs auto share/gs-source/pcsx2-source.tar.gz --iso C:\Games\game.iso --dependency-archives share/gs-source/dependencies
+.\bin\ps2-reloaded.exe --project . verify GAME_ID --native-gs
+.\bin\ps2-reloaded.exe --project . run GAME_ID --native-gs --scale 2
 ```
 
 CI generates and extracts the candidate outside the checkout under a path

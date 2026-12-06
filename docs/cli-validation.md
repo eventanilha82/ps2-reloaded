@@ -17,7 +17,7 @@ continua aberta.
 | `build-gs GAME ARCHIVE` | Importação de AOT Mac com vínculo de headers, preservação do build ordinário e artefato separado. | Importação em outros hosts não é implementada. |
 | `build-gs --dependency-archives DIR` | A CLI do ZIP Windows prepara GS/SDL pelas fontes fixadas. A ausência recusa antes do staging. Os demais hosts recusam a opção. | Instalação em máquina limpa e cobertura de jogos. |
 | `build-gs --spu2 MIXER` | Ambos os mixers no fluxo próprio Windows e componentes Mac; a prova nova Mac usa `pcsx2`. O padrão declarado é `web-recomp`. | Completar padrões/combinações nos fluxos nativos diretos e aceites de áudio dos jogos. |
-| `run GAME --native-gs --headless --frames N --timeout S --scale N` | Os três pacotes conferem limites de 1/5/8 quadros e escala padrão 1×. Mac/Linux exercitam 1×/3×/8× e o prazo de 3 s em grupos POSIX. Windows exercita 1×/2× e o prazo de 5 s com Job nos dois mixers. Os testes confirmam precedência sob ambiente conflitante e recusas antes de lançar. | Janela/áudio/FPS reais e escalas/cenas dos jogos comerciais. |
+| `run GAME --native-gs --headless --frames N --timeout S --scale N` | Os três pacotes conferem limites de 1/5/8 quadros e escala padrão 1×. Mac/Linux exercitam 1×/3×/8× e o prazo de 3 s em grupos POSIX. Windows exercita 1×/2×/3× e o prazo de 5 s com Job nos dois mixers. Os testes confirmam precedência sob ambiente conflitante e recusas antes de lançar. | Janela/áudio/FPS reais e escalas/cenas dos jogos comerciais. |
 | `run GAME` | Caminho ordinário preservado; escala pelo manifest, integridade e staging têm provas próprias. | Aceite final após adoção do GS nativo e cobertura por plataforma. |
 | `verify GAME [--native-gs]` | Hashes, arquitetura e recursos/bibliotecas do artefato; controles de corrupção nos três hosts. | Manter a verificação alinhada às próximas origens de build. |
 | `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Sem seletor, mantêm o receipt ordinário. Com `--native-gs --source-archive`, atualizam em estágio separado. No Windows, passe também `--dependency-archives DIR`. Os três pacotes conferem VU 1→0→0, RAM/ciclos e cancelamento/retry em ISO própria. O ZIP Windows usa `pcsx2` nessa prova. Os GoWs também têm continuações curtas em Metal. | Cobertura ampliada de jogos e distribuição. [ISO própria](evidence/native-package-incremental.json) · [Windows](evidence/windows-x86-package-8fa50bb.json) · [GoW I](evidence/gow1-native-iso-lifecycle.json) · [GoW II](evidence/gow2-native-iso-lifecycle.json) |
@@ -94,14 +94,17 @@ O TAR.GZ Linux de `3983c6a` passou com a ISO própria.
 A prova de consumo Windows usa o mesmo driver nativo da CI com a CLI extraída.
 Para os dois mixers, ela exige inspeções idênticas pelo ambiente e por
 `--project` explícito, paradas reais em 1/5/8 quadros e escala padrão 1× e
-explícitas 1×/2× com `PS2_SCALE=8` no ambiente. Os controles recusam limites
+explícitas 1×/2×/3× com `PS2_SCALE=8` no ambiente. Os controles recusam limites
 inválidos antes de criar logs do runner ou iniciar a descoberta. Para
 `--timeout 5`, o driver exige o registro de inicialização D3D12 enquanto a
 CLI está em execução, erro de prazo antes do limite de quadros e Job Windows
 sem processos ativos no retorno. O verificador liga esses resultados à CLI
-extraída, ao mesmo adaptador WARP e ao cache registrado. A CLI extraída de `c4ed8b1` passa nos dois mixers em D3D12/WARP.
+extraída, ao mesmo adaptador WARP e ao cache registrado. Em `36ea06f`, o
+quadro a 3× tem 5.898.242 ciclos, igual ao controle em 1×, e os cinco
+arquivos do cache mantêm SHA-256 e mtime nos dois mixers.
 [Driver da CI](../crates/launcher/examples/windows_iso_proof.rs) ·
-[Resultado da CI Windows](evidence/windows-x86-package-c4ed8b1.json).
+[Pacote Windows](evidence/windows-x86-package-c4ed8b1.json) ·
+[Prova Windows em 3×](evidence/windows-x86-cli-scale-36ea06f.json).
 
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·

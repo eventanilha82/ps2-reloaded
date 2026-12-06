@@ -1547,9 +1547,11 @@ stretched output does not satisfy the requirement.
   CLI, including cancellation and card/cache preservation.
   The Linux TAR.GZ and Windows ZIP passed in CI with an owned ISO. The
   Windows ZIP passed the option proof for both mixers and incremental update
-  with `pcsx2`.
+  with `pcsx2`. At `36ea06f`, the extracted Windows CLI runs at an effective
+  scale of 3× with both mixers.
   [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
   [Windows matrix](cli-validation.md#reproduction) ·
+  [Windows 3× proof](../evidence/windows-x86-cli-scale-36ea06f.json) ·
   [Incremental continuation](../evidence/native-package-incremental.json) ·
   [Linux package execution](../evidence/linux-x86-package-c4ed8b1.json) ·
   [Windows package execution](../evidence/windows-x86-package-c4ed8b1.json).
