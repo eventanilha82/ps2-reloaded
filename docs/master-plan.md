@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `f96a410` verificados. GoW I/II abrem no ZIP Metal de `c4ed8b1` no Mac e pelo cache na VM Linux com `f96a410`. No Windows, os dois executáveis ligados em `ea78738` abrem em D3D12/WARP. Registro comercial pela CLI Windows, instalação em máquinas de usuário e hardware físico permanecem abertos |
+| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `f96a410` verificados. GoW I/II abrem no ZIP Metal de `c4ed8b1` no Mac e pelo cache na VM Linux com `f96a410`. A CLI Windows `f96a410` registra, verifica e reabre GoW II em D3D12/WARP. Registro de GoW I no Windows, instalação em máquinas de usuário e hardware físico permanecem abertos |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -1593,12 +1593,16 @@ esticar a saída não atende ao critério.
   offline. `--version` e `--help` passam sem o redistribuível MSVC instalado.
   [Primeira abertura](evidence/windows-clean-launch-2022.json) ·
   [Artefatos dos três alvos](evidence/native-packages-ea78738.json).
-- [ ] Registrar os dois GoWs com a CLI Windows empacotada, verificar os
-  perfis e reabrir o cache em 1×/2×. Os ensaios anteriores completam
-  1.800 quadros de descoberta por jogo em D3D12/WARP. Cada executável ligado
-  completa 300 quadros em 1× e em 2×, com os mesmos ciclos por jogo.
-  [GoW I na VM Windows](evidence/windows-x86-gow1-local-vm.json) ·
-  [GoW II na VM Windows](evidence/windows-x86-gow2-local-vm.json).
+- [x] Registrar GoW II com a CLI Windows `f96a410` em VM offline. A descoberta
+  para no limite de 1.800 quadros e o build publica o perfil direto com 128
+  unidades AOT. `verify` passa e o mesmo cache completa 300 quadros em cada
+  escala, 1× e 2×, com ciclos iguais. Os hashes do runner, ELF, origem,
+  registro e ISO em leitura são preservados. D3D12/WARP e áudio de teste.
+  [GoW II registrado](evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
+- [ ] Registrar GoW I pela CLI Windows empacotada, verificar o perfil e
+  reabrir em 1×/2×. O ensaio anterior completou 1.800 quadros de descoberta
+  e o executável ligado completou 300 quadros por escala em D3D12/WARP.
+  [GoW I na VM Windows](evidence/windows-x86-gow1-local-vm.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

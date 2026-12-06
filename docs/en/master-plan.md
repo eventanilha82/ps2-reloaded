@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | Three `f96a410` packages verified. Both GoWs start from the `c4ed8b1` Metal ZIP on Mac and from cache in the Linux VM with `f96a410`. On Windows, both executables linked in `ea78738` start on D3D12/WARP. Retail-profile registration through the Windows CLI, user-machine installation and physical hardware remain open |
+| M7 — Distribution | Candidates verified. Partial acceptance | Three `f96a410` packages verified. Both GoWs start from the `c4ed8b1` Metal ZIP on Mac and from cache in the Linux VM with `f96a410`. The `f96a410` Windows CLI registers, verifies and reopens GoW II on D3D12/WARP. GoW I registration on Windows, user-machine installation and physical hardware remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -1580,12 +1580,16 @@ stretched output does not satisfy the requirement.
   2022 x64. `--version` and `--help` pass without the MSVC redistributable installed.
   [First launch](../evidence/windows-clean-launch-2022.json) ·
   [Artifacts for all three targets](../evidence/native-packages-ea78738.json).
-- [ ] Register both GoWs through the packaged Windows CLI, verify both
-  profiles and reopen the cache at 1×/2×. Earlier runs complete 1,800
-  discovery frames per game on D3D12/WARP. Each linked executable completes
-  300 frames at each of 1× and 2×, with matching cycles per game.
-  [GoW I in the Windows VM](../evidence/windows-x86-gow1-local-vm.json) ·
-  [GoW II in the Windows VM](../evidence/windows-x86-gow2-local-vm.json).
+- [x] Register GoW II through the `f96a410` Windows CLI in an offline VM.
+  Discovery stops at the 1,800-frame limit and the build publishes a direct
+  profile with 128 AOT units. `verify` passes and the same cache completes
+  300 frames at each of 1× and 2× with matching cycles. The runner, ELF,
+  origin, registration and read-only ISO hashes remain unchanged. D3D12/WARP
+  and test audio. [Registered GoW II](../evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
+- [ ] Register GoW I through the packaged Windows CLI, verify the profile
+  and reopen it at 1×/2×. The earlier run completed 1,800 discovery frames
+  and the linked executable completed 300 frames per scale on D3D12/WARP.
+  [GoW I in the Windows VM](../evidence/windows-x86-gow1-local-vm.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and
