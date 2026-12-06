@@ -27,9 +27,9 @@ system keyboard/shortcut settings and may be intercepted by macOS.
 
 Keyboard axes use endpoints 0/255 and center 128; opposite directions cancel.
 Gamepad mappings retain the base's SDL/PS2 mapping. Synthetic validation
-covers the poller and SIO2 bytes. The user confirmed entering/exiting native
-fullscreen with ⌃⌘F in GoW I on Mac; replacement-controller validation remains open
-in the [matrix](compatibility.md).
+covers the poller and SIO2 bytes. The user confirmed fullscreen with ⌃⌘F in
+GoW I and movement, jumping, attacks and pause with a Bluetooth DualShock 4
+in GoW II on Mac. [Physical DualShock 4 test](../evidence/macos-dualshock4-physical.json).
 
 ## Scripts
 

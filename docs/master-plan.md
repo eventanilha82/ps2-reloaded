@@ -103,7 +103,7 @@ processos encerrados, controles negativos, revisão independente e limites.
 
 | Dependência do proprietário | Tratamento |
 |---|---|
-| Controle físico funcional | Aceite de input permanece pendente até o teste real |
+| Controle físico funcional | DualShock 4 por Bluetooth aceito em GoW II no Mac. [C499](evidence/macos-dualshock4-physical.json) |
 | Acompanhamento de janela/áudio | Combinar a rodada visível antes de abrir; probes automáticos continuam sem janela/áudio físico |
 | Ambientes Linux e Windows | Acesso e execução próprios precisam ser confirmados quando a etapa exigir; seleção de alvo não os substitui |
 | Credenciais Apple | Developer ID/notarização continuam pendentes enquanto não forem disponibilizadas |
@@ -955,7 +955,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Perfil regional e API OSD moderna completa exigem implementação própria.
 - [ ] Homologar campanhas e sessões prolongadas de GoW I/II nas edições
   identificadas, revalidando a progressão após alterações EE.
-- [ ] Validar o controle físico substituto quando estiver disponível.
+- [x] Validar o controle físico substituto. DualShock 4 por Bluetooth em
+  GoW II no Mac, com painel SDL2, respostas SIO2 e confirmação no jogo.
+  [C499](evidence/macos-dualshock4-physical.json).
 
 A comparação local cobre duas rotinas por jogo, com o archive normal próprio
 e a mesma entrada original. Uma coincide em todas as 171 palavras/32 MiB

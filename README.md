@@ -58,8 +58,9 @@ GoW I executa menu, cinematic e gameplay inicial no navio. GoW II atravessa
 as vigas de Eastern Ramparts e grava no altar, além dos saves no banho e no
 Palácio. O novo save carrega pelo menu no nativo e no núcleo original PCSX2.
 M4 está concluído como integração funcional inicial. A homologação completa
-é registrada por jogo; campanha, timing, controle físico e cobertura longa
-de áudio/renderização continuam abertos. [Matriz de compatibilidade](docs/compatibility.md).
+é registrada por jogo. O DualShock 4 com Bluetooth foi validado em GoW II no
+Mac. Campanha, timing e cobertura longa de áudio/renderização continuam
+abertos. [Matriz de compatibilidade](docs/compatibility.md).
 
 Plataforma validada: Apple Silicon/macOS ARM64, renderização interna padrão
 1×. Escalas 2×/3× têm cobertura sintética; 4K e homologação dos jogos em

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "C499",
+  "date": "2026-12-06",
+  "scope": "Physical controller acceptance in GoW II on macOS",
+  "host": {"chip": "Apple M4", "os": "macOS 27.2.1", "architecture": "arm64"},
+  "controller": {"name": "Sony DualShock 4 Wireless Controller", "transport": "Bluetooth", "vendor_id": "054c", "product_id": "09cc"},
+  "panel": {
+    "sdl": "2.32.10",
+    "digital_inputs": ["select", "l3", "r3", "start", "up", "right", "down", "left", "l1", "r1", "triangle", "circle", "cross", "square"],
+    "all_four_stick_axes_range": [-32768, 32767],
+    "each_trigger_range": [0, 32767],
+    "private_log": ".work/m5-physical-controller/2026-12-06/C499/panel.stdout",
+    "SHA256": "160d22c47a465d88aaebc3f7c0c80a6c6207d82c4f6659b93455112f2616ed6e"
+  },
+  "game": {
+    "edition": "SCUS_974.81",
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+    "initial_state_SHA256": "6fbb486a4204170b91657deb51c81de3bc33121da13d7c21800050dc4bc93f8c",
+    "backend": "GS/Metal",
+    "internal_scale": 2,
+    "window": true,
+    "scripted_input": false,
+    "card": "fresh isolated test card",
+    "frame_range": [20007, 27207],
+    "stop": "frame limit reached",
+    "host_GS_errors": 0,
+    "port_1_analog_response_polls": 7200,
+    "left_stick_axes_range": [0, 255],
+    "observed_buttons": ["l2", "r2", "l1", "r1", "triangle", "circle", "cross", "square"],
+    "user_confirmed": ["movement", "jump", "attack", "pause"],
+    "private_log": ".work/m5-physical-controller/2026-12-06/C499/gow2-window/runner.stderr",
+    "SHA256": "8dacfad8996178d6e573f1fd593dcb75b571c5ff03f65c8013c26814b9894fa7"
+  },
+  "limits": "The panel recorded Start and the full right-stick range. In the game, pause is user-confirmed and Start was absent from the sampled SIO2 polls. The per-poll trace is scoped to input; GoW I and physical audio acceptance are separate."
+}

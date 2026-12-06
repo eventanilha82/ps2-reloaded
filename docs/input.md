@@ -27,9 +27,9 @@ teclado/atalhos do sistema e pode ser interceptado pelo macOS.
 
 Eixos do teclado usam extremos 0/255 e centro 128; opostos se anulam.
 Botões/eixos do gamepad mantêm o mapa SDL/PS2 da base. A validação sintética
-cobre poller e bytes SIO2. Entrada e saída de fullscreen nativo com ⌃⌘F
-foram confirmadas pelo usuário em GoW I no Mac; controle físico substituto segue
-pendente na [matriz](compatibility.md).
+cobre poller e bytes SIO2. O usuário confirmou o fullscreen com ⌃⌘F em
+GoW I e movimento, pulo, ataque e pausa com um DualShock 4 Bluetooth em
+GoW II no Mac. [Teste físico do DualShock 4](evidence/macos-dualshock4-physical.json).
 
 ## Scripts
 

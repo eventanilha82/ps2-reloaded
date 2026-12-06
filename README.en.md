@@ -55,9 +55,9 @@ GoW I runs its menu, cinematic and initial ship gameplay. GoW II crosses the
 Eastern Ramparts beams and saves at the altar, alongside the Bathhouse/Palace
 saves. The new save loads through menus in native AOT and the original PCSX2
 core. M4 is complete
-for initial functional integration. Full acceptance remains per game;
-campaigns, timing, physical input and extended audio/rendering coverage
-remain open. [Compatibility matrix](docs/en/compatibility.md).
+for initial functional integration. Full acceptance remains per game.
+Bluetooth DualShock 4 was validated in GoW II on Mac. Campaigns, timing and
+extended audio/rendering coverage remain open. [Compatibility matrix](docs/en/compatibility.md).
 
 Validated platform: Apple Silicon/macOS ARM64, default internal 1× rendering.
 Scales 2×/3× have synthetic coverage; 4K and Linux/Windows game acceptance remain goals.

@@ -102,7 +102,7 @@ processes, negative controls, independent review and limits.
 
 | Owner dependency | Handling |
 |---|---|
-| Working physical controller | Input acceptance remains pending until an actual device test |
+| Working physical controller | Bluetooth DualShock 4 accepted in GoW II on Mac. [C499](../evidence/macos-dualshock4-physical.json) |
 | Window/audio observation | Arrange the visible session before opening; automated probes remain without windows or physical audio |
 | Linux and Windows environments | Own access/execution must be confirmed when required; target selection is not a substitute |
 | Apple credentials | Developer ID/notarization remain pending until provided |
@@ -951,7 +951,9 @@ open while independent work may continue.
   Regional profile and full modern OSD API require their own implementation.
 - [ ] Accept full campaigns and extended GoW I/II sessions for the identified
   editions, revalidating progression after EE changes.
-- [ ] Validate a replacement physical controller when available.
+- [x] Validate the replacement physical controller. Bluetooth DualShock 4 in
+  GoW II on Mac, with the SDL2 panel, SIO2 responses and in-game confirmation.
+  [C499](../evidence/macos-dualshock4-physical.json).
 
 Local comparison covers two functions per game, reusing each normal archive
 and identical original input. One agrees on all 171 words/32 MiB per title;
