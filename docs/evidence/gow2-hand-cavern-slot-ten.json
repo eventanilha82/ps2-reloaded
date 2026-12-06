@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "id": "C512",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481, after Prometheus at The Hand Cavern. PCSX2 writes empty slot 10 on an isolated copy of the C487 card; Reloaded/Metal and PCSX2 read it from the main menu.",
+  "slot": {
+    "logical_index": 10,
+    "memory_card_port": 1,
+    "was_empty": true,
+    "title": "The Hand Cavern",
+    "game_time_both": "1:46:01",
+    "calendar_text": {
+      "native": "2020-03-04 00:01:05",
+      "pcsx2": "2020-03-03 15:01:05"
+    }
+  },
+  "starting_card_sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+  "original_card_unchanged_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "control_without_confirmation": {
+    "actual_stop": [
+      4184,
+      20585432872,
+      "frame limit reached"
+    ],
+    "unchanged_card_sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+    "changed_bytes": 0,
+    "artifacts": {
+      "command.json": {
+        "member": "c512-ref-empty-ten/command.json",
+        "sha256": "3838ae86d86398c85c899f5c40685425ccd1b8afa2eb8dc5d34eef5f482fb6dd"
+      },
+      "result.json": {
+        "member": "c512-ref-empty-ten/result.json",
+        "sha256": "d148d51003eba72d63813b6d9ebcc93abf0d5364af6845c8f40d51f3bb5a00c6"
+      },
+      "run-process.json": {
+        "member": "c512-ref-empty-ten/run-process.json",
+        "sha256": "4e5bca4f4fbcd48ce186b7d4e055844578b2c9d230892096832d6e05ca6082cc"
+      },
+      "card-evidence.json": {
+        "member": "c512-ref-empty-ten/card-evidence.json",
+        "sha256": "253decf02490590f51630063454fda4179f71d760bcfbfad1cf76ad4c668859d"
+      },
+      "run.stdout": {
+        "member": "c512-ref-empty-ten/run.stdout",
+        "sha256": "96c8bc1c9736f3a26374e25b0bd0d46ccd4cae41bfd79b9571a1ca1487047dc8"
+      },
+      "empty_slot": {
+        "member": "c512-ref-empty-ten/frames/God of War II_frame03900.png",
+        "sha256": "e328f6154e88121441b52ed9ce7503a6efd426684e90d9650dfdab2a7dd8612c"
+      }
+    }
+  },
+  "pcsx2_write": {
+    "actual_stop": [
+      4604,
+      22651883271,
+      "frame limit reached"
+    ],
+    "card": {
+      "member": "card/hand-cavern-slot-ten.ps2",
+      "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "bytes": 8650752
+    },
+    "changed_bytes": 11126,
+    "artifacts": {
+      "command.json": {
+        "member": "c512-ref-commit-ten/command.json",
+        "sha256": "0316c5b81ac881cd85f7619a7c9107e97ebc5fcda1c3ff105fa4f6069b300933"
+      },
+      "result.json": {
+        "member": "c512-ref-commit-ten/result.json",
+        "sha256": "a8309a1814d750aeaaffaf5800c2db19d01683ca032a571298a5eca041f680eb"
+      },
+      "run-process.json": {
+        "member": "c512-ref-commit-ten/run-process.json",
+        "sha256": "9bf552c7dbd2a50a6d4828099a196953d383c9cabe1f52eebe67416e2dfb17a6"
+      },
+      "card-evidence.json": {
+        "member": "c512-ref-commit-ten/card-evidence.json",
+        "sha256": "fcf2c4a7ac3b897b2e94141717b2c636da721a2c25ba16b4dff30de20e91895f"
+      },
+      "run.stdout": {
+        "member": "c512-ref-commit-ten/run.stdout",
+        "sha256": "5fe6444afcefd69bed683e0203ffe6fa2a7b97aaaf50e6012757ac6075f661e8"
+      },
+      "empty_slot": {
+        "member": "c512-ref-commit-ten/frames/God of War II_frame03900.png",
+        "sha256": "e328f6154e88121441b52ed9ce7503a6efd426684e90d9650dfdab2a7dd8612c"
+      },
+      "save_complete": {
+        "member": "c512-ref-commit-ten/frames/God of War II_frame04134.png",
+        "sha256": "18c895f73a1c99686685a9abba68744e7bdd8fce460c9842cda05832b9bef34b"
+      },
+      "after_continue": {
+        "member": "c512-ref-commit-ten/frames/God of War II_frame04524.png",
+        "sha256": "5d1f0d5f5dfacf0eb16a39814735e13d651499af90872c52496bfabc6a9c52dc"
+      }
+    }
+  },
+  "short_attempt": {
+    "actual_stop": [
+      4184,
+      20585432871,
+      "frame limit reached"
+    ],
+    "runner_exit": 1,
+    "checkpoint": "refused while the card was busy",
+    "card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+    "artifacts": {
+      "command.json": {
+        "member": "c512-ref-write-ten/command.json",
+        "sha256": "ac9634f3a6998ae4fbda3b8eb99d7110bd79235585abf54b34286bb7c269bb50"
+      },
+      "run-process.json": {
+        "member": "c512-ref-write-ten/run-process.json",
+        "sha256": "15a5a86301d12651dc6f2e504d22293847bbe0c8f561e753d76667808d483a7b"
+      },
+      "run.stdout": {
+        "member": "c512-ref-write-ten/run.stdout",
+        "sha256": "472bb177a4811c7adc6ecc058956dff72faf33f3eefba572f748e1276862a3d5"
+      },
+      "save_complete": {
+        "member": "c512-ref-write-ten/frames/God of War II_frame04080.png",
+        "sha256": "dde08f607af75e6478b9263f82e6ca867af97fe753b9a15dd1a80b44447886f8"
+      }
+    }
+  },
+  "cold_reads": {
+    "native": {
+      "actual_stop": [
+        3176,
+        15626286364,
+        "frame limit reached"
+      ],
+      "initial_snapshot": false,
+      "unchanged_card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "runner_sha256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+      "artifacts": {
+        "command.json": {
+          "member": "c512-native-read-ten/command.json",
+          "sha256": "04f0f7445c4467b46988d89ffb96a3b4d252d40dbc8247c6ef6a49200b94a1f7"
+        },
+        "result.json": {
+          "member": "c512-native-read-ten/result.json",
+          "sha256": "4bb6193fa46b221136609b326823e5b504a887691506a70aef58a43f06aca3eb"
+        },
+        "card-evidence.json": {
+          "member": "c512-native-read-ten/card-evidence.json",
+          "sha256": "9f2c261468edaba4db85d845013132f15a844a87de4803e95920f50d7972ea92"
+        },
+        "runner-process.json": {
+          "member": "c512-native-read-ten/runner-process.json",
+          "sha256": "577c03c18a44df0fe9721ff2143d0e44f220e9c6cbe10fdf31c735dcc89efe74"
+        },
+        "runner.stdout": {
+          "member": "c512-native-read-ten/runner.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "runner.stderr": {
+          "member": "c512-native-read-ten/runner.stderr",
+          "sha256": "ed1e18d9f2f66cd42735d503c0e522de5c3312c5de125fad65de3d32c1e31996"
+        },
+        "slot_menu": {
+          "member": "c512-native-read-ten/frames/frame_01200.ppm",
+          "sha256": "775ec8d4b4241b576612d5a0eab52e4528888baec96ad95ce45678ae91181433"
+        },
+        "load_complete": {
+          "member": "c512-native-read-ten/frames/frame_01500.ppm",
+          "sha256": "671f8531b3583d05b87d490789450b4276e0b3e1f0427d1e267c1419707aea74"
+        },
+        "gameplay": {
+          "member": "c512-native-read-ten/frames/frame_03000.ppm",
+          "sha256": "83154e06caa1e5e98e5d690f89a61afa4d842f468dbcb3d15242ba3f2cf49a8c"
+        }
+      },
+      "checkpoint": {
+        "member": "checkpoints/native-slot-ten.state",
+        "sha256": "92975186f1dfcbfedd632780fa142ee8c3095924aec8f0df60d49cbfe126eb43"
+      }
+    },
+    "pcsx2": {
+      "actual_stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ],
+      "initial_snapshot": false,
+      "unchanged_card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "artifacts": {
+        "command.json": {
+          "member": "c512-ref-read-checked/command.json",
+          "sha256": "487c94eac6a0005ea74d8786fee2b4d425eda7bd115c22271cb51975fae147be"
+        },
+        "result.json": {
+          "member": "c512-ref-read-checked/result.json",
+          "sha256": "d3752ba660fc19d5d782af6f1cddcca001cd52c14778e6d7f02bec4efd644814"
+        },
+        "card-evidence.json": {
+          "member": "c512-ref-read-checked/card-evidence.json",
+          "sha256": "484393f39ba46dc671b26b0447e436ba67aa5359291b86cc45b58be1ea13e732"
+        },
+        "run-process.json": {
+          "member": "c512-ref-read-checked/run-process.json",
+          "sha256": "8acdee9f9905940954fce0391e1e2eba49a86a08a8ad69e0a06974d7893e830a"
+        },
+        "run.stdout": {
+          "member": "c512-ref-read-checked/run.stdout",
+          "sha256": "25c68bf241eb731b7a5779611a34757d44c4bc1decff283ca6cf26fa379005bd"
+        },
+        "slot_menu": {
+          "member": "c512-ref-read-checked/frames/God of War II_frame02380.png",
+          "sha256": "5a31dc9abad1fdeada93bdcdc812d61661242f7b84ffa748288bf94313178e3f"
+        },
+        "after_selection": {
+          "member": "c512-ref-read-checked/frames/God of War II_frame02720.png",
+          "sha256": "cb500a5291ab9ce27a10bef73ba0083e3ad0f421f800ea9137cff95761957d5a"
+        },
+        "gameplay": {
+          "member": "c512-ref-read-checked/frames/God of War II_frame03400.png",
+          "sha256": "1b55741e31813835de04ad71af77275104e495282992f231aa79fd3ffa1f3911"
+        }
+      },
+      "checkpoint": {
+        "member": "checkpoints/pcsx2-slot-ten.p2s",
+        "sha256": "6292b8a4b5ff034123b95671df3aa401b95d28d72a88ae288d14d4711594ee3d"
+      }
+    }
+  },
+  "reference_menu_input": {
+    "movie": {
+      "member": "recipe/slot-ten-checked.p2m2",
+      "sha256": "d1023c4524819f541945676751a3bd884c8d214724064172161bbffc4663fac6"
+    },
+    "inherited_movie": {
+      "member": "recipe/slot-ten-inherited.p2m2",
+      "sha256": "a00e4a6edf414b728db6f2f524b34a18e8939e82b48e02cfe61418f2c4cf1629"
+    },
+    "cleared_early_confirmation_frames": [
+      2200,
+      2201,
+      2202,
+      2203,
+      2204,
+      2205
+    ],
+    "selection_capture_frame": 2380,
+    "confirmation_in_movie_at_frame": 2400
+  },
+  "limits": [
+    "This exchange covers the altar after Prometheus. Whole-campaign, equivalent timing and physical AV acceptance remain open."
+  ],
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C512-hand-cavern-roundtrip/C512-hand-cavern-roundtrip.zip",
+      "bytes": 46482094,
+      "sha256": "e671b6981005ef0d89db3cc0799f5420a70f570b15fe5c5c49111e544a305528",
+      "entries": 49
+    },
+    "parent_archive": {
+      "file": ".work/m5-campaign/2026-12-06/C487-hand-cavern-card/C487-hand-cavern-card.zip",
+      "bytes": 48753361,
+      "sha256": "00abc84f939e864cf91367b107b908005b614cc1088eb169e5291ae30db16eaf",
+      "entries": 136
+    },
+    "driver": {
+      "member": "recipe/replay.py",
+      "sha256": "a9e62b4546444f897e36a1692f9775f81f14de8457ac0792e61424c59dbd82fa"
+    },
+    "workspace_driver": ".work/m5-campaign/2026-12-06/C512-hand-cavern-roundtrip/replay.py"
+  }
+}

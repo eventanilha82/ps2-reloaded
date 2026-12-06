@@ -863,9 +863,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C486](evidence/gow2-prometheus-hand-cavern.json).
   No C487, o Reloaded grava The Hand Cavern no slot 9 vazio de uma cópia
   do cartão. Metal e PCSX2 partem do menu inicial em processos novos,
-  leem o slot e retomam o gameplay no altar. A continuação da campanha
-  e a gravação independente no PCSX2 mantêm critérios próprios.
+  leem o slot e retomam o gameplay no altar.
   [C487](evidence/gow2-hand-cavern-card.json).
+  No C512, o PCSX2 grava o slot 10 vazio e os dois runtimes reabrem esse
+  slot pelo menu em processos novos. O controle sem confirmação e as
+  leituras mantêm o hash dos cartões. A campanha conserva seu critério
+  de aceite. [C512](evidence/gow2-hand-cavern-slot-ten.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

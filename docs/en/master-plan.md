@@ -861,9 +861,12 @@ open while independent work may continue.
   [C486](../evidence/gow2-prometheus-hand-cavern.json).
   In C487, Reloaded writes The Hand Cavern to empty slot 9 on a card copy.
   Metal and PCSX2 start from the main menu in fresh processes, read the
-  slot and resume gameplay by the altar. Campaign continuation and an
-  independent PCSX2 write retain their own acceptance checks.
+  slot and resume gameplay by the altar.
   [C487](../evidence/gow2-hand-cavern-card.json).
+  In C512, PCSX2 writes empty slot 10 and both runtimes reopen it from
+  the menu in fresh processes. The unconfirmed control and both reads
+  retain the card hashes. Campaign acceptance has its own check.
+  [C512](../evidence/gow2-hand-cavern-slot-ten.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

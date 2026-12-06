@@ -156,11 +156,11 @@ front, fight during the crossing and descend into the Rage door area.
 Both replays break the door with Rage, grapple across the cavern and reach
 the altar area.
 [Cavern](../evidence/gow2-prometheus-hand-cavern.json).
-Reloaded writes slot 9, The Hand Cavern, to a copy of the memory card.
-Metal and PCSX2 reopen that slot from the main menu in fresh processes and
-return to the altar. The original card and the file used for both reads
-retain their hashes.
-[Save and reload](../evidence/gow2-hand-cavern-card.json).
+After Prometheus, Reloaded writes The Hand Cavern in slot 9 and PCSX2
+writes it in slot 10 on a copy. Both runtimes load each save from the
+menu in fresh processes and return to the altar. The original card and
+the copies used for reading retain their hashes.
+[Slot 9](../evidence/gow2-hand-cavern-card.json) · [Slot 10](../evidence/gow2-hand-cavern-slot-ten.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

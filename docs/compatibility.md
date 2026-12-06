@@ -157,10 +157,11 @@ pela frente, combatem durante a travessia e descem na área da porta de Rage.
 Os dois replays quebram a porta com Rage, usam o gancho para atravessar a
 caverna e chegam à área do altar.
 [Caverna](evidence/gow2-prometheus-hand-cavern.json).
-O Reloaded grava o slot 9, The Hand Cavern, em uma cópia do cartão. Metal e
-PCSX2 reabrem esse slot pelo menu inicial em processos novos e voltam ao
-altar. O cartão original e o arquivo usado nas duas leituras preservam o hash.
-[Save e reabertura](evidence/gow2-hand-cavern-card.json).
+Após Prometeu, o Reloaded grava The Hand Cavern no slot 9 e o PCSX2 grava
+no slot 10 de uma cópia. Em processos novos, ambos leem cada gravação pelo
+menu e voltam ao altar. O cartão original e as cópias usadas nas leituras
+preservam seus hashes. [Slot 9](evidence/gow2-hand-cavern-card.json) ·
+[Slot 10](evidence/gow2-hand-cavern-slot-ten.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
