@@ -147,6 +147,13 @@ audio/GPU behavior. The immutable inventory and persistent marker are checked
 again at the end. Actual results of this gate are recorded separately from
 base package generation.
 
+Linux CI uses independent checkout and extracted-package jobs with the same
+pins and 40 minutes each. The package job prepares inputs in its own consumer
+and logs each step's start, time limit and duration. The supervisor supplies
+the exit code when available. The incremental and recovery gates use the
+extracted installation.
+[Linux CI time budget](../evidence/linux-package-ci-budget.json).
+
 The recovery test uses the same archive as an already prepared installation.
 A short copy leaves a partial launcher, and the verifier in the clean
 extraction confirms the rejection. Reapplying to the parent directory

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "C435-M7",
+  "date": "2026-12-05",
+  "scope": "Independent Linux checkout and extracted-package jobs with phase diagnostics.",
+  "baseline": {
+    "source_commit": "2a10dd4e1c15feaffce4346e3c9df24be7ac7f4f",
+    "run": 47594236204,
+    "job": 145907392898,
+    "job_timeout_seconds": 2400,
+    "setup_and_checkout_seconds_before_package": 762,
+    "checkout_native_proof": "success",
+    "package_seconds_before_job_cancellation": 1639,
+    "package_result": "cancelled",
+    "candidate_uploaded": false
+  },
+  "candidate": {
+    "linux_jobs": [
+      "checkout",
+      "package"
+    ],
+    "each_job_timeout_seconds": 2400,
+    "shared_matrix_preserves_pins": true,
+    "checkout_bootstrap_only_in_checkout_job": true,
+    "extracted_package_builds_its_own_dependencies_and_runner": true,
+    "keeps_incremental_timeout_and_recovery_checks": true,
+    "package_phase_diagnostics": "stderr start and limit, elapsed and supervisor exit when available on return or exception",
+    "keeps_machine_readable_stdout": true,
+    "hosted_native_rerun": "pending"
+  },
+  "private_log": {
+    "compressed_log": ".work/m7-closeout/2026-12-05/C433-hosted-native/linux-native-cancellation.log.gz",
+    "raw_sha256": "8e1ef47446a3b5b97a7243758640401568178e3451b12b8b2e90b7213e402ff4",
+    "compressed_sha256": "09333a98a86632aa994ab9b2278c09ad28521a5487ba7758bda62ed3df072479"
+  }
+}

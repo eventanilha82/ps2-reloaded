@@ -147,6 +147,13 @@ não demonstram save de progresso, campanha ou áudio/GPU físicos. O inventári
 imutável e o marcador persistente são conferidos ao final. O resultado real
 desse gate é registrado separadamente da geração básica do pacote.
 
+Na CI Linux, checkout e pacote extraído usam jobs independentes com os
+mesmos pins e 40 minutos para cada um. O job do pacote prepara os insumos
+no próprio consumidor e registra início, limite e duração das etapas.
+O código de saída vem do supervisor quando disponível. Os gates incremental
+e de recuperação partem da instalação extraída.
+[Orçamento da CI Linux](evidence/linux-package-ci-budget.json).
+
 O teste de recuperação usa o mesmo archive de uma instalação já preparada.
 O executável recebe uma cópia curta e o verificador da extração íntegra
 confirma a recusa. A reaplicação no diretório pai repõe o pacote gerenciado.

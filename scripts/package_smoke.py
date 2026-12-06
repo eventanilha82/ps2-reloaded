@@ -7,8 +7,10 @@ import os
 import shlex
 import shutil
 from pathlib import Path
+from subprocess import TimeoutExpired
 import sys
 import tempfile
+import time
 import tomllib
 
 sys.dont_write_bytecode = True
@@ -101,24 +103,37 @@ def exercise(args, work, consumer, platform, mac_gs):
     records = []
 
     def run(label, command, cwd, expected=0, seconds=60):
-        if os.name == 'nt':
-            if not args.supervisor:
-                raise ValueError('Windows proof requires its native build-Job adapter')
-            record, output = windows_job(args.supervisor.resolve(), label, command, cwd, work, env, seconds)
-        else:
-            from ee_reference_smoke import bounded
-            failure = None
-            try:
-                bounded(command, work, env, label, seconds, cwd=cwd)
-            except RuntimeError as error:
-                failure = error
-            record = json.loads((work / (label + '-process.json')).read_text())
-            if (record.get('reaped') is not True or record.get('group_absent') is not True or
-                    record.get('forced_kill') is not False):
-                raise RuntimeError('POSIX proof group did not close cleanly') from failure
-            if failure and record.get('exit') != expected:
-                raise failure
-            output = (work / (label + '.stdout')).read_text(encoding='utf-8')
+        started = time.monotonic()
+        print(f'PACKAGE_PHASE start {label} limit={seconds}s', file=sys.stderr, flush=True)
+        record = {}
+        try:
+            if os.name == 'nt':
+                if not args.supervisor:
+                    raise ValueError('Windows proof requires its native build-Job adapter')
+                record, output = windows_job(args.supervisor.resolve(), label, command, cwd, work, env, seconds)
+            else:
+                from ee_reference_smoke import bounded
+                failure = None
+                report = work / (label + '-process.json')
+                try:
+                    bounded(command, work, env, label, seconds, cwd=cwd)
+                except TimeoutExpired:
+                    record = json.loads(report.read_text())
+                    raise
+                except RuntimeError as error:
+                    failure = error
+                record = json.loads(report.read_text())
+                if (record.get('reaped') is not True or record.get('group_absent') is not True or
+                        record.get('forced_kill') is not False):
+                    raise RuntimeError('POSIX proof group did not close cleanly') from failure
+                if failure and record.get('exit') != expected:
+                    raise failure
+                output = (work / (label + '.stdout')).read_text(encoding='utf-8')
+        finally:
+            elapsed = time.monotonic() - started
+            status = record.get('exit', 'unavailable')
+            print(f'PACKAGE_PHASE end {label} elapsed={elapsed:.2f}s exit={status}',
+                  file=sys.stderr, flush=True)
         records.append({'name': label, 'expected': expected, **record})
         (work / 'processes.json').write_text(json.dumps(records, indent=2) + '\n', encoding='utf-8')
         if record.get('exit') != expected:

@@ -86,13 +86,21 @@ jobs:
         run: third_party/rea-launcher-sdk/scripts/prepush-scan --all .
 
   vulkan-component:
-    name: Native Vulkan and AOT host (Linux x86_64, Mesa software)
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - proof: checkout
+            label: Native Vulkan and AOT host (Linux x86_64, Mesa software)
+          - proof: package
+            label: Extracted Linux x86_64 framework package (Mesa software)
     runs-on: ubuntu-24.04
     container:
       image: debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
       # Reap orphaned compiler processes when the native build is interrupted.
       options: --init
-    # An uncached run also compiles and refreshes a runner from the extracted package.
+    # Each cold proof has its own time budget and builds its own inputs.
     timeout-minutes: 40
     steps:
       - name: Component development dependencies (isolated CI container)
@@ -135,12 +143,15 @@ jobs:
               (directory / name).write_bytes(data)
           PYGS
       - name: Prepare pinned native host using installed development tools
+        if: ${{ matrix.proof == 'checkout' }}
         run: |
           python3 scripts/prepare_gs_vulkan.py --archive .work/ci-vulkan/shaderc-source.tar.gz
           ./scripts/bootstrap.sh
       - name: Rust ISO discovery, AOT, native Vulkan and virtual SDL window on own fixtures
+        if: ${{ matrix.proof == 'checkout' }}
         run: python3 scripts/gs_iso_smoke.py --source-archive .work/ci-vulkan/pcsx2-source.tar.gz --cli target/release/ps2-reloaded --component-checks --virtual-window
       - name: Extracted native framework candidate
+        if: ${{ matrix.proof == 'package' }}
         id: framework_candidate
         run: |
           python3 - <<'PYPACKBUILD'
@@ -169,6 +180,7 @@ jobs:
                           '.work/ci-vulkan'], cwd=root, env=env, check=True)
           PYPACKBUILD
       - name: Retain verified Linux candidate
+        if: ${{ matrix.proof == 'package' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2; MIT, reviewed source
         with:
           name: ps2-reloaded-linux-x86_64-${{ github.sha }}-${{ github.run_attempt }}
@@ -179,7 +191,7 @@ jobs:
           if-no-files-found: error
           overwrite: false
       - name: Preserve native package failure diagnostics
-        if: failure()
+        if: ${{ failure() && matrix.proof == 'package' }}
         run: |
           python3 - <<'PYPACK'
           from pathlib import Path
