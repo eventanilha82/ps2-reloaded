@@ -371,7 +371,7 @@ pub(crate) fn component(
     let parent = gs_source::cache_base(ctx)?.join("component");
     gs_source::private_directory(&parent)?;
     let directory = if windows.is_some() {
-        gs_windows::compact_build_slot(&parent, &revision)
+        gs_windows::compact_cache_slot(&parent, &revision)
     } else {
         parent.join(&revision)
     };
@@ -382,7 +382,7 @@ pub(crate) fn component(
     let guard = instance::single_at(&lock)?;
     ensure!(guard.is_held(), "Another GS component build is active");
     if windows.is_some() {
-        gs_windows::claim_build_slot(&directory, &revision)?;
+        gs_windows::claim_cache_slot(&directory, &revision)?;
     }
     let log = directory.join("build.log");
     gs_source::private_mutable_file(&log)?;

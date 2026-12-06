@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "C434-M7",
+  "date": "2026-12-05",
+  "scope": "Pinned Windows GS/SDL dependency extraction path and cache identity.",
+  "baseline": {
+    "source_commit": "2a10dd4e1c15feaffce4346e3c9df24be7ac7f4f",
+    "run": 47594236243,
+    "job": 145907392472,
+    "checked_out_WARP_mixers_passed": [
+      "pcsx2",
+      "web-recomp"
+    ],
+    "extracted_package_stage": "first owned ISO build, web-recomp mixer",
+    "observed_failure": "Ninja reported path too long in FreeType compilation",
+    "failed_objects": [
+      "freetype.dir/src/base/ftbase.c.obj",
+      "freetype.dir/src/autofit/autofit.c.obj"
+    ],
+    "observed_include_member": "include/freetype/internal/services/svprop.h"
+  },
+  "source_path": {
+    "previous_layout": "sources/ARCHIVE_SHA256/UPSTREAM_ROOT",
+    "candidate_layout": "sources/ARCHIVE_SHA256_PREFIX/src",
+    "prefix_hex_digits": 16,
+    "observed_include_UTF16_units": 265,
+    "candidate_layout_UTF16_units_for_same_include": 205,
+    "archive_bytes_and_full_digest_checked": true,
+    "full_digest_bound_under_preparation_lock": true,
+    "exact_tree_fingerprint_checked_after_extraction_and_reuse": true,
+    "legacy_source_directories_preserved": true
+  },
+  "local_control": "Owned TAR follows actual preparation, reuses the verified tree and leaves the legacy layout intact.",
+  "native_candidate_execution": "Pending a Windows rerun on this change.",
+  "private_log": {
+    "compressed_log": ".work/m7-closeout/2026-12-05/C433-hosted-native/windows-native-failure.log.gz",
+    "raw_sha256": "0b6ef53fd560ada163909ea802dcd60506031cffa8a88810d66223afd4c4de8d",
+    "compressed_sha256": "e155795a48cd846c6ea3deac928ed22f231490cd19ed6508d24054d37bc7176a"
+  }
+}

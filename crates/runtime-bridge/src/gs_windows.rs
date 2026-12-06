@@ -160,18 +160,18 @@ pub(crate) fn cmake_path(path: &Path) -> Result<String> {
 }
 
 // Only the filesystem name is compact. The lock holder checks the full
-// identity before creating or reusing any build output in this directory.
-pub(crate) fn compact_build_slot(parent: &Path, identity: &str) -> PathBuf {
+// identity before preparing or reusing any source or build output.
+pub(crate) fn compact_cache_slot(parent: &Path, identity: &str) -> PathBuf {
     parent.join(&identity[..16])
 }
 
-pub(crate) fn claim_build_slot(directory: &Path, identity: &str) -> Result<()> {
+pub(crate) fn claim_cache_slot(directory: &Path, identity: &str) -> Result<()> {
     let marker = directory.join("identity");
     gs_source::private_mutable_file(&marker)?;
     if marker.try_exists()? {
         ensure!(
             fs::read_to_string(&marker)? == identity,
-            "Windows build directory is already bound to different inputs: {}",
+            "Windows cache directory is already bound to different inputs: {}",
             directory.display()
         );
     } else {
@@ -332,7 +332,6 @@ pub(crate) fn prepare_sources(
     parent: &Path,
     archives: &Path,
     recipe: &Recipe,
-    compact_root: bool,
     cancel: &AtomicBool,
 ) -> Result<BTreeMap<String, PathBuf>> {
     let base = parent.join("sources");
@@ -366,11 +365,10 @@ pub(crate) fn prepare_sources(
             "Windows dependency archive differs: {}",
             p.name
         );
-        let container = base.join(&p.archive_sha256);
+        let container = compact_cache_slot(&base, &p.archive_sha256);
         gs_source::private_directory(&container)?;
-        // Keep the complete archive identity; avoid repeating its long root
-        // in compiler dependency paths. Existing GS dependency paths stay put.
-        let source = container.join(if compact_root { "src" } else { &p.root });
+        claim_cache_slot(&container, &p.archive_sha256)?;
+        let source = container.join("src");
         if !source.try_exists()? {
             let stage = container.join(format!(
                 "unpack-{}-{}",
@@ -598,8 +596,8 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let identity = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let base = gs_source::cache_base(ctx)?.join("windows-deps");
     gs_source::private_directory(&base)?;
-    let sources = prepare_sources(ctx, &base, archives, &inputs.recipe, false, cancel)?;
-    let directory = compact_build_slot(&base, &identity);
+    let sources = prepare_sources(ctx, &base, archives, &inputs.recipe, cancel)?;
+    let directory = compact_cache_slot(&base, &identity);
     gs_source::private_directory(&directory)?;
     gs_source::private_tree(&directory)?;
     let lock = directory.join("build.lock");
@@ -609,7 +607,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         guard.is_held(),
         "Windows dependency build is already active"
     );
-    claim_build_slot(&directory, &identity)?;
+    claim_cache_slot(&directory, &identity)?;
     let prefix = directory.join("prefix");
     gs_source::private_directory(&prefix)?;
     let probe_dir = directory.join("probe");
@@ -849,7 +847,7 @@ pub(crate) fn cmake_program(build: &Build) -> Result<&str> {
 }
 
 #[cfg(test)]
-mod compact_build_tests {
+mod compact_cache_tests {
     use super::*;
 
     #[test]
@@ -862,17 +860,90 @@ mod compact_build_tests {
         fs::create_dir(&root)?;
         let identity = format!("{}{}", "1".repeat(16), "2".repeat(48));
         let conflict = format!("{}{}", "1".repeat(16), "3".repeat(48));
-        let slot = compact_build_slot(&root, &identity);
-        assert_eq!(slot, compact_build_slot(&root, &conflict));
+        let slot = compact_cache_slot(&root, &identity);
+        assert_eq!(slot, compact_cache_slot(&root, &conflict));
         fs::create_dir(&slot)?;
-        claim_build_slot(&slot, &identity)?;
+        claim_cache_slot(&slot, &identity)?;
         let marker = slot.join("identity");
         let stamp = fs::metadata(&marker)?.modified()?;
-        claim_build_slot(&slot, &identity)?;
-        assert!(claim_build_slot(&slot, &conflict).is_err());
+        claim_cache_slot(&slot, &identity)?;
+        assert!(claim_cache_slot(&slot, &conflict).is_err());
         assert_eq!(fs::read_to_string(&marker)?, identity);
         assert_eq!(fs::metadata(&marker)?.modified()?, stamp);
         fs::remove_dir_all(root)?;
+        Ok(())
+    }
+
+    #[test]
+    fn pinned_dependency_is_extracted_and_reused_in_a_short_source_directory() -> Result<()> {
+        let project = std::env::temp_dir().join(format!(
+            "ps2-reloaded-source-{}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        let ctx = ContextPaths {
+            state: project.join("state"),
+            project,
+        };
+        let cancel = AtomicBool::new(false);
+        let mut recipe = recipe()?;
+        recipe.dependency.retain(|item| item.name == "freetype");
+        let [dependency] = recipe.dependency.as_mut_slice() else {
+            anyhow::bail!("Missing FreeType recipe for the source layout regression");
+        };
+        let checkout = ctx.project.join("owned");
+        let original = checkout.join(&dependency.root);
+        let header = Path::new("include/freetype/internal/services/owned.h");
+        fs::create_dir_all(original.join(header.parent().context("Missing header directory")?))?;
+        fs::write(original.join(header), b"/* own header */\n")?;
+        let tree = gs_source::fingerprint(&original, 1, 1024, &cancel)?;
+        dependency.files = tree.files;
+        dependency.bytes = tree.bytes;
+        dependency.tree_sha256 = tree.sha256;
+        dependency.archive = "owned.tar".into();
+        dependency.exclude.clear();
+        let archive = ctx.project.join(&dependency.archive);
+        assert!(
+            std::process::Command::new("tar")
+                .arg("-cf")
+                .arg(&archive)
+                .arg("-C")
+                .arg(&checkout)
+                .arg(&dependency.root)
+                .status()?
+                .success()
+        );
+        dependency.archive_bytes = fs::metadata(&archive)?.len();
+        dependency.archive_sha256 = sha256(&archive)?;
+        let identity = dependency.archive_sha256.clone();
+        let parent = ctx.project.join("dependencies");
+        let legacy = parent
+            .join("sources")
+            .join(&identity)
+            .join(&dependency.root);
+        fs::create_dir_all(&legacy)?;
+        fs::write(legacy.join("old-local-file"), b"preserve previous layout")?;
+
+        let expected = parent.join("sources").join(&identity[..16]).join("src");
+        let staged = prepare_sources(&ctx, &parent, &ctx.project, &recipe, &cancel)?;
+        assert_eq!(staged["freetype"], expected);
+        assert_eq!(fs::read(expected.join(header))?, b"/* own header */\n");
+        let marker = expected.with_file_name("identity");
+        assert_eq!(fs::read_to_string(&marker)?, identity);
+        let initial_header = fs::metadata(expected.join(header))?.modified()?;
+        assert_eq!(
+            prepare_sources(&ctx, &parent, &ctx.project, &recipe, &cancel)?,
+            staged
+        );
+        assert_eq!(
+            fs::metadata(expected.join(header))?.modified()?,
+            initial_header
+        );
+        assert_eq!(
+            fs::read(legacy.join("old-local-file"))?,
+            b"preserve previous layout"
+        );
+        fs::remove_dir_all(ctx.project)?;
         Ok(())
     }
 }

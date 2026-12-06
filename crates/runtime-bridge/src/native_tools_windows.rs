@@ -58,13 +58,13 @@ pub fn prepare(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Build> {
         gs_source::private_directory(&base)?;
     }
     let revision = super::revision();
-    base = gs_windows::compact_build_slot(&base, &revision);
+    base = gs_windows::compact_cache_slot(&base, &revision);
     gs_source::private_directory(&base)?;
     let lock = base.join("build.lock");
     gs_source::private_mutable_file(&lock)?;
     let guard = instance::single_at(&lock)?;
     ensure!(guard.is_held(), "Another native generator build is active");
-    gs_windows::claim_build_slot(&base, &revision)?;
+    gs_windows::claim_cache_slot(&base, &revision)?;
     let source = base.join("adapted-source");
     let directory = base.join(super::WINDOWS_GENERATOR_BUILD_DIR);
     gs_source::private_directory(&directory)?;

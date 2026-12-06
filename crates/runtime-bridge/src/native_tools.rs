@@ -34,7 +34,7 @@ pub(crate) fn directory(ctx: &ContextPaths) -> PathBuf {
 fn windows_directory(base: &Path, revision: &str) -> PathBuf {
     let parent = base.join("windows-x86_64");
     let current =
-        super::gs_windows::compact_build_slot(&parent, revision).join(WINDOWS_GENERATOR_BUILD_DIR);
+        super::gs_windows::compact_cache_slot(&parent, revision).join(WINDOWS_GENERATOR_BUILD_DIR);
     let previous = parent.join(revision).join("adapted");
     let unpublished = match fs::symlink_metadata(&current) {
         Ok(meta) if meta.is_dir() => fs::symlink_metadata(current.join("origin.json"))
@@ -116,7 +116,7 @@ mod layout_tests {
         ));
         let revision = revision();
         let parent = base.join("windows-x86_64");
-        let compact = crate::gs_windows::compact_build_slot(&parent, &revision)
+        let compact = crate::gs_windows::compact_cache_slot(&parent, &revision)
             .join(WINDOWS_GENERATOR_BUILD_DIR);
         let previous = parent.join(&revision).join("adapted");
         assert_eq!(windows_directory(&base, &revision), compact);

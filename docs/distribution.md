@@ -127,6 +127,14 @@ suporte a caminhos longos: sem aliases, pode ser necessário um caminho de
 instalação mais curto. O perfil de CI usa disco local; caminhos UNC e
 instalação limpa mantêm aceite próprio.
 
+A extração de fontes GS/SDL no Windows usa `sources/<16 hex>/src`. O lock
+de preparação protege o SHA-256 completo do archive, que é conferido antes
+de extrair. A árvore extraída passa pela mesma verificação integral ao
+reabrir. O caminho do header FreeType mais longo no log de `2a10dd4` tem 265
+unidades UTF-16 e fica com 205 nesse layout no mesmo diretório de instalação.
+O reensaio do ZIP no Windows mantém seu aceite próprio.
+[Falha e controle de caminho](evidence/windows-dependency-source-paths.json).
+
 O gate Linux de consumo nativo usa `scripts/package_smoke.py --work DIRETORIO_NOVO
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRETORIO`. O produtor
 recebe `shaderc-source.tar.gz` nesse diretório. A extração fornece os dois

@@ -126,6 +126,14 @@ long-path support: without aliases, a shorter installation path may be
 needed. The CI profile uses a local disk; UNC paths and clean installation
 retain separate acceptance.
 
+Windows GS/SDL sources extract under `sources/<16 hex>/src`. The preparation
+lock protects the full archive SHA-256, which is checked before extraction.
+The extracted tree passes the same full verification on reuse. The longest
+FreeType header path in the `2a10dd4` log drops from 265 to 205 UTF-16 units
+under this layout at the same install location. The Windows ZIP rerun has
+its own acceptance.
+[Failure and path control](../evidence/windows-dependency-source-paths.json).
+
 The Linux native-consumer gate uses `scripts/package_smoke.py --work NEW_DIRECTORY
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The producer
 reads `shaderc-source.tar.gz` from that directory. The extraction provides both
