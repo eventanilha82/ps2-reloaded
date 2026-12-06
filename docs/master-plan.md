@@ -517,6 +517,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   completam o percurso na referência. O controle nativo sem R2 permanece
   no piso inferior. As retomadas preservam o cartão.
   [C470](evidence/gow1-athens-first-lift.json).
+  No C472, os dois runtimes finalizam o primeiro Minotauro e recuperam
+  vida. O controle com apenas X perde dez pontos em cada runtime. A mesma
+  agenda relativa em processo único repete a primeira finalização, com
+  vida, RAM e capturas finais diferentes das retomadas. Após ajustar os
+  comandos às posições do restante do combate, ambos chegam ao baú azul.
+  [C472](evidence/gow1-athens-minotaur-encounter.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

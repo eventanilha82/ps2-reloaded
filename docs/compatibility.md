@@ -76,6 +76,15 @@ mantém o elevador embaixo. Ao ajustar o avanço, o salto e os pulsos de R2
 à posição da referência, Kratos chega ao topo também no PCSX2.
 [Primeiro elevador de Atenas](evidence/gow1-athens-first-lift.json).
 
+Após o elevador, os dois runtimes entram no primeiro combate dos
+Minotauros. A primeira finalização usa X para fechar o tutorial e Círculo
+para executar o golpe e recuperar vida. No controle com apenas X, o
+Minotauro derruba Kratos. Os dois chegam ao baú azul após sequências
+ajustadas às posições do restante do combate. Em processo único desde
+o checkpoint da arena, ambos repetem a primeira finalização com
+medidores finais diferentes dos replays por retomadas.
+[Encontro dos Minotauros](evidence/gow1-athens-minotaur-encounter.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

@@ -512,6 +512,12 @@ open while independent work may continue.
   complete the route on the reference. The native control without R2 stays
   at the lower level. The resumed runs preserve the memory card.
   [C470](../evidence/gow1-athens-first-lift.json).
+  In C472, both runtimes finish the first Minotaur and recover health.
+  The Cross-only control loses ten points in each runtime. The same
+  relative sequence in a single process repeats the first finisher with
+  final health, RAM and captures that differ from the segmented runs.
+  Both reach the blue chest after adapting inputs to their positions during
+  the remaining fight. [C472](../evidence/gow1-athens-minotaur-encounter.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

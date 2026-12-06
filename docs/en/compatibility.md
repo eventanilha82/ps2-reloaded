@@ -75,6 +75,15 @@ at the lower level. Adjusting movement, jump and R2 pulses to the reference
 position takes Kratos to the top on PCSX2 as well.
 [First Athens lift](../evidence/gow1-athens-first-lift.json).
 
+After the lift, both runtimes enter the first Minotaur encounter. For the
+first finisher, Cross closes the tutorial and Circle pulses deliver the
+finishing move and recover health. In the Cross-only control, the Minotaur
+throws Kratos. Both reach the blue chest using sequences adjusted to their
+positions during the remaining fight. Single-process runs from the arena
+checkpoint repeat the first finisher with different final health readings
+from the segmented runs.
+[Minotaur encounter](../evidence/gow1-athens-minotaur-encounter.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

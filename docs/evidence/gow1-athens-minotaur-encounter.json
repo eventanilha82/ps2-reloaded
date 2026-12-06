@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "id": "C472-M5",
+  "date": "2026-12-06",
+  "scope": "GoW I SCUS_973.99, first Minotaur encounter in Athens. Headless Metal 2x on Apple M4 and pinned PCSX2 software 1x. Scripted game controls from separate gameplay checkpoints.",
+  "source": {
+    "previous_evidence": "gow1-athens-first-lift.json",
+    "checkpoint_archive": ".work/m5-hydra-phase/2026-12-06/C471-lift-checkpoint-reopen/C471-first-minotaur.zip",
+    "checkpoint_archive_SHA256": "f08e82a6ec13987d27c115295aa28c1cfaa8699410c8845ac634d8525c9a1a23",
+    "starting_checkpoints": {
+      "native": {
+        "seed_SHA256": "e4d4faf34e354148db75c5406a4dd31c9b03ed9e06346401c044a5302161f469",
+        "frame": 14562,
+        "runner_SHA256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "core_SHA256": null
+      },
+      "pcsx2": {
+        "seed_SHA256": "cb30ac72c5b5a5d72072c4316e9af4deda3d87cbf3eb436e1f4bd3471d9744b5",
+        "frame": 14646,
+        "runner_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "core_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+      }
+    },
+    "shared_card_SHA256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+    "sources_and_test_cards_preserved": true
+  },
+  "first_finisher": {
+    "same_relative_inputs_to_tutorial": true,
+    "same_seed_per_control_pair": true,
+    "Cross_only": {
+      "health": {
+        "Metal": 64,
+        "PCSX2": 6
+      },
+      "Kratos_thrown_in_both": true
+    },
+    "Cross_and_Circle": {
+      "health_at_same_stop": {
+        "Metal": 74,
+        "PCSX2": 16
+      },
+      "stop": {
+        "Metal": [
+          16663,
+          81983944807,
+          "frame limit reached"
+        ],
+        "PCSX2": [
+          16746,
+          82392005565,
+          "frame limit reached"
+        ]
+      },
+      "finisher_and_health_orbs_observed_in_both": true
+    },
+    "health_after_recovery": {
+      "Metal": 94,
+      "PCSX2": 46
+    }
+  },
+  "continuous_from_arena_checkpoint": {
+    "frames": 2940,
+    "same_relative_button_and_axis_schedule_as_segmented_run": true,
+    "first_finisher_observed_in_both": true,
+    "runs": {
+      "Metal": {
+        "once_stop": [
+          17503,
+          86116845607,
+          "frame limit reached"
+        ],
+        "segmented_stop": [
+          17503,
+          86116845605,
+          "frame limit reached"
+        ],
+        "once_and_segmented_health": [
+          100,
+          94
+        ],
+        "final_EE_RAM_identical": false,
+        "final_snapshot_identical": false,
+        "shared_frames": {
+          "first-volley": {
+            "equal": 2,
+            "compared": 2
+          },
+          "combat-grabs": {
+            "equal": 0,
+            "compared": 2
+          },
+          "grab-finish": {
+            "equal": 0,
+            "compared": 1
+          },
+          "recover-second": {
+            "equal": 0,
+            "compared": 6
+          }
+        }
+      },
+      "PCSX2": {
+        "once_stop": [
+          17586,
+          86524906365,
+          "frame limit reached"
+        ],
+        "segmented_stop": [
+          17586,
+          86524906365,
+          "frame limit reached"
+        ],
+        "once_and_segmented_health": [
+          53,
+          46
+        ],
+        "final_EE_RAM_identical": false,
+        "final_snapshot_identical": false,
+        "shared_frames": {
+          "first-volley": {
+            "equal": 1,
+            "compared": 2
+          },
+          "combat-grabs": {
+            "equal": 0,
+            "compared": 2
+          },
+          "grab-finish": {
+            "equal": 0,
+            "compared": 1
+          },
+          "recover-second": {
+            "equal": 0,
+            "compared": 6
+          }
+        }
+      }
+    }
+  },
+  "PCSX2_capture_controls": {
+    "same_controller_records_before_first_resume": 720,
+    "movie_prefix_SHA256": "bc146f53ce8ed2915cbd5e06f6d8e8d6e93658d15714fad06b6502d795616d89",
+    "same_seed_and_movie_for_short_controls": true,
+    "repeat_at_60_frames": {
+      "EE_RAM_and_health_equal": true,
+      "frames": {
+        "equal": 11,
+        "compared": 12
+      }
+    },
+    "capture_at_140_frames": {
+      "EE_RAM_and_health_equal": true,
+      "frames": {
+        "equal": 2,
+        "compared": 2
+      }
+    },
+    "capture_difference_with_same_checkpoint_movie_and_cadence": true
+  },
+  "arena_exit": {
+    "inputs_adjusted_to_each_runtime_after_first_finisher": true,
+    "both_reach_blue_magic_chest_after_last_enemy": true,
+    "checkpoints": {
+      "Metal": {
+        "saved_frame": 25542,
+        "stop": [
+          25543,
+          125674610405,
+          "frame limit reached"
+        ],
+        "health": 41,
+        "state_SHA256": "a80c664785cc417a1c654a06142be3e7a78c7eb2e95428d7d67719142ab781ca",
+        "archive_member": "checkpoints/native-reach-alcove.state"
+      },
+      "PCSX2": {
+        "saved_frame": 22206,
+        "stop": [
+          22206,
+          109255860765,
+          "frame limit reached"
+        ],
+        "health": 23,
+        "state_SHA256": "9ae785d679f75fc1eb8ff6b2ca6886c74a87b677bd891842068b32792d91eaf0",
+        "archive_member": "checkpoints/pcsx2-exit-probe.p2s"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C472-minotaur-fight/C472-minotaur-fight.zip",
+      "SHA256": "e0389d8737d6a3a912f37b73a6001c56909a6de9582b3b86730041127cb0c31d",
+      "bytes": 59797670,
+      "entries": 157
+    },
+    "verified_processes": {
+      "Metal": 16,
+      "PCSX2": 14
+    },
+    "contents": "Original input schedules, stop and teardown receipts, selected unchanged captures and the two after-battle checkpoints. Restore each C471 checkpoint with the matching runner and card, then apply input events in the order recorded in each survey."
+  },
+  "limits": [
+    "The battle can be reproduced by resumed segments with separate routes after the first finisher. The single-process proof ends after the first finisher and health recovery.",
+    "The cause of the divergence between single-process and resumed runs remains unverified. Captures with the same controller input and cadence can differ on the reference.",
+    "Full campaign, new in-game save, physical input, audio/window behavior and FPS require separate acceptance."
+  ]
+}
