@@ -203,6 +203,13 @@ O aceite cobre esses ambientes. Instalação em máquinas de usuário, jogos
 comerciais e GPU/áudio físicos mantêm provas próprias.
 [Runners hospedados do GitHub](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners).
 
+O TAR.GZ `c4ed8b1` passou com GoW I e II em uma VM local no M4. O kernel
+Linux é ARM64 e o Debian x86_64 roda com tradução de CPU. Depois do
+preparo, a VM sem rede recompilou os dois jogos a partir das ISOs comerciais
+em leitura. A CLI abriu cada jogo pelo cache em 1× e 2× com Vulkan/Lavapipe,
+sem janela e com áudio dummy.
+[Prova local](evidence/linux-x86-retail-local-vm.json).
+
 O teste de recuperação usa o mesmo archive de uma instalação já preparada.
 O executável recebe uma cópia curta e o verificador da extração íntegra
 confirma a recusa. A reaplicação no diretório pai repõe o pacote gerenciado.

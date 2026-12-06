@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "id": "C482-C483",
+  "date": "2026-12-06",
+  "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+  "scope": "Linux package consumption and bounded retail boots in a local VM on Apple Silicon.",
+  "environment": {
+    "host": "Apple M4",
+    "hypervisor": "vfkit 0.6.1",
+    "guest_kernel": "Alpine arm64 6.12.94",
+    "userland": "Debian Bookworm x86_64 via Rosetta",
+    "graphics": "Vulkan/Lavapipe",
+    "audio": "dummy"
+  },
+  "linux_candidate": {
+    "transport_artifact": 15970428107,
+    "envelope_SHA256": "4c4e7417e7f6d24720168279c8c3e8f4448833ae1ba24e3a8a49c815c658c7b4",
+    "archive_SHA256": "ad63f12829117f843d3b861e6a3ed03ee9f538e1771f316db13a78c168530b37",
+    "warm_tools_from_extracted_package": true
+  },
+  "games": {
+    "gow1": {
+      "edition": "SCUS-97399",
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "offline": true,
+      "original_and_clone_unchanged": true,
+      "fresh_native_AOT_build": true,
+      "discovery_frames": 1800,
+      "AOT_SHA256": {
+        "runner": "c9ec4fcc9682c19f49722522207042f4fa27285fc2e6cd073e014317ef9e563d",
+        "ELF": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "origin": "ea87ddefdf70ca6cec3744da0c215438940de7c2dd99b7bc7d941cdaeee187e1",
+        "build_gs": "413e6e2108bd773f8b064378ef2dbb239ebdad06c842a16e87d1369a89aa159c"
+      },
+      "boots": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "cycles": 7383114361,
+          "stop": "frame limit reached",
+          "boot_log_sha256": "ef3de7a1d36651b2e4f8314baf4913dc9caddf567bacb57e38edee5a2721021e",
+          "aot_metadata_unchanged": true,
+          "interpreted_vu1_calls": 0,
+          "GS_host_errors": 0,
+          "log_member": "guest-gow1-1796547121944024340.log"
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "cycles": 7383114361,
+          "stop": "frame limit reached",
+          "boot_log_sha256": "9cbdae4b5abe9444b1a82b4cd6b646de49a104bcd792a68bd4dc7d1aa136e564",
+          "aot_metadata_unchanged": true,
+          "interpreted_vu1_calls": 0,
+          "GS_host_errors": 0,
+          "log_member": "guest-gow1-1796547220709387054.log"
+        }
+      ],
+      "proof_archive": {
+        "file": ".work/m7-closeout/2026-12-06/C482-local-linux-vm/C482-vm-evidence.zip",
+        "size_bytes": 62432,
+        "sha256": "8afeac9ad617ffa13000370f35d7ce1e05e553fbdbc224366da8e2203e123c93",
+        "entries": 35
+      }
+    },
+    "gow2": {
+      "edition": "SCUS-97481",
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "offline": true,
+      "original_and_clone_unchanged": true,
+      "fresh_native_AOT_build": true,
+      "discovery_frames": 1800,
+      "AOT_SHA256": {
+        "runner": "4813c3277de341961a367c108b127354a26a9ebe84521d4d0fe0eb3cf323c0b5",
+        "ELF": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "origin": "c82469b4512319174350b46540b433060370edec8bf1ab4b7261040fb1a78571",
+        "build_gs": "8cf2efe318e40b8af4d8b32da1c8aae6032669aedbb163dccca4949e1ae011dc"
+      },
+      "boots": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "cycles": 7383114363,
+          "stop": "frame limit reached",
+          "boot_log_sha256": "66879f8e381ae5bd7f221301a8f8164b29d61148b8375172b654213fd0f62004",
+          "aot_metadata_unchanged": true,
+          "interpreted_vu1_calls": 0,
+          "GS_host_errors": 0,
+          "log_member": "guest-gow2-1796548300516265507.log"
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "cycles": 7383114363,
+          "stop": "frame limit reached",
+          "boot_log_sha256": "4e4bf16ff8bee9fb850426fe1c106e9d66f9014dc01a3b5defa46983987e61e9",
+          "aot_metadata_unchanged": true,
+          "interpreted_vu1_calls": 0,
+          "GS_host_errors": 0,
+          "log_member": "guest-gow2-1796548410225447476.log"
+        }
+      ],
+      "proof_archive": {
+        "file": ".work/m7-closeout/2026-12-06/C483-local-linux-gow2/C483-vm-gow2-evidence.zip",
+        "size_bytes": 21248,
+        "sha256": "0128bdd39904c6774053ba1504b88d5078bf0f750535d3615c914a89d47443c8",
+        "entries": 17
+      }
+    }
+  },
+  "open_checks": [
+    "Retail boots of both titles on Windows.",
+    "Gameplay progression, campaigns and physical input.",
+    "Installation on physical Linux and Windows x86_64 consumer hosts, physical GPU and audio, window behavior and performance."
+  ]
+}

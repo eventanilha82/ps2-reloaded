@@ -202,6 +202,13 @@ acceptance covers these environments. Installation on user machines,
 retail games and physical GPU/audio retain separate proofs.
 [GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners).
 
+The `c4ed8b1` TAR.GZ passed with GoW I and II in a local VM on the M4.
+The Linux kernel is ARM64 and Debian x86_64 runs through CPU translation.
+After setup, the offline VM rebuilt both games from the read-only retail
+ISOs. The CLI reopened each game from cache at 1× and 2× on Vulkan/Lavapipe
+with headless output and dummy audio.
+[Local proof](../evidence/linux-x86-retail-local-vm.json).
+
 The recovery test uses the same archive as an already prepared installation.
 A short copy leaves a partial launcher, and the verifier in the clean
 extraction confirms the rejection. Reapplying to the parent directory

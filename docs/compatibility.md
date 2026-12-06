@@ -194,6 +194,12 @@ não comprova GPU/áudio físicos ou desempenho. Os replays curtos 2× dos GoWs
 pela importação legada conservam imagens/PCM/ciclos; não validam os jogos
 pelo novo modo direto ou no Linux. [Escopo](evidence/native-iso-build.json).
 
+Em uma VM Linux local, a CLI extraída de `c4ed8b1` gera AOT separado
+para GoW I e II a partir das ISOs comerciais em leitura. Em Vulkan/Lavapipe,
+cada jogo completa 1.500 quadros em 1× e em 2×, com os mesmos ciclos entre
+escalas e cache intacto. Gameplay, janela, áudio físico e desempenho
+mantêm aceite próprio. [GoWs na VM Linux](evidence/linux-x86-retail-local-vm.json).
+
 GoW II/SCUS_974.81 também passou pelo fluxo direto no Mac: descoberta de
 12.000 frames até o combate inicial de Rhodes, AOT/registro/verificação,
 VU incremental e refresh. Entre os snapshots 3005 e 3030, em 2×, estado

@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes e migrações para `c4ed8b1`. GoW I/II no Mac preparado e ISO própria nas VMs x86_64. Aceite pendente em máquinas de usuário, jogos em Linux e Windows e hardware físico |
+| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes e migrações para `c4ed8b1`. Boots de GoW I/II no Mac preparado e na VM Linux local. ISO sintética nas VMs x86_64 da CI. Aceite de jogos e hardware físico em máquinas de usuário pendente |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
@@ -45,7 +45,7 @@ Direct3D 12/Windows. O componente GS/Vulkan isolado passou pelo builder
 Rust e por testes próprios na CI Linux x86_64/Lavapipe. O fluxo direto
 `build-gs --iso` passou de descoberta/AOT a registro, execução e retomada
 com ISO própria no Mac e Linux x86_64, incluindo X11 virtual normal/com
-aquecimento. Jogos Linux, GPU física, áudio e desempenho mantêm aceite próprio.
+aquecimento. Gameplay no Linux, GPU física, áudio e desempenho mantêm aceite próprio.
 Os runners normais são preservados até o aceite do substituto. GS/wgpu
 permanece experimental, com condição de retirada documentada na
 [arquitetura](architecture.md#backend-gráfico-por-hardware--em-avaliação).
@@ -1429,6 +1429,9 @@ esticar a saída não atende ao critério.
   O TAR.GZ de `c4ed8b1` passou em CI com recuperação do mesmo archive e
   atualização incremental. O download passou em SHA-256, recibo e inventário
   de 935 arquivos. [Pacote Linux](evidence/linux-x86-package-c4ed8b1.json).
+  Em VM local no M4, o mesmo TAR.GZ recompila GoW I e II offline das ISOs
+  em leitura e abre cada cache em Vulkan/Lavapipe 1×/2×. O Debian x86_64
+  roda por tradução de CPU. [Prova local](evidence/linux-x86-retail-local-vm.json).
 
 - [x] Qualificar o fluxo público ISO→EE/VU AOT→GS/D3D12 no Windows
   x86_64/WARP: registro/run/verify, ambos os mixers, Win32/áudio dummy,

@@ -192,6 +192,13 @@ qualify physical GPU/audio or performance. Both GoWs' short 2× legacy-import
 replays retain images/PCM/cycles; they do not qualify games through the new
 direct mode or Linux. [Scope](../evidence/native-iso-build.json).
 
+In a local Linux VM, the extracted CLI at `c4ed8b1` generates separate
+AOT for GoW I and II from the read-only retail ISOs. On Vulkan/Lavapipe,
+each game reaches 1,500 frames at 1× and 2×, with matching cycles across
+scales and intact caches. Gameplay, window behavior, physical audio and
+performance retain separate acceptance.
+[GoWs in the Linux VM](../evidence/linux-x86-retail-local-vm.json).
+
 GoW II/SCUS_974.81 also passed the direct flow on Mac: 12,000-frame discovery
 to the initial Rhodes combat, AOT/registration/verification, incremental VU
 and refresh. Between snapshots3005 and3030 at 2×, whole

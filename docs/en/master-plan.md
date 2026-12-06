@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | Three packages and migrations to `c4ed8b1`. GoW I/II on the prepared Mac and an owned ISO on x86_64 VMs. User hosts, the GoWs on Linux and Windows, and physical hardware still require acceptance |
+| M7 — Distribution | Candidates verified. Partial acceptance | Three packages and migrations to `c4ed8b1`. GoW I/II boots on the prepared Mac and in the local Linux VM. Synthetic ISO on x86_64 CI VMs. Retail and physical hardware still require user-host acceptance |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
@@ -43,7 +43,7 @@ and the SDL/audio host. Rust selects Metal/macOS, Vulkan/Linux and Direct3D 12/
 Windows. The isolated GS/Vulkan component passed the Rust builder and own
 fixtures in Linux x86_64/Lavapipe CI. Direct `build-gs --iso` passed discovery/
 AOT, registration, execution and continuation with an own ISO on Mac and Linux
-x86_64, including normal/warm virtual X11 windows. Linux games, physical GPU,
+x86_64, including normal/warm virtual X11 windows. Linux gameplay, physical GPU,
 audio and performance retain their own acceptance. Ordinary runners stay
 preserved until the replacement is accepted. GS/wgpu remains experimental,
 with its retirement condition recorded in the
@@ -1417,6 +1417,10 @@ stretched output does not satisfy the requirement.
   The `c4ed8b1` TAR.GZ passed CI with same-archive recovery and incremental
   update. The download passed SHA-256, receipt and 935-file inventory checks.
   [Linux package](../evidence/linux-x86-package-c4ed8b1.json).
+  The same TAR.GZ in a local VM on the M4 rebuilds GoW I and II offline
+  from read-only ISOs and opens each cache on Vulkan/Lavapipe at 1×/2×.
+  Debian x86_64 runs through CPU translation.
+  [Local proof](../evidence/linux-x86-retail-local-vm.json).
 
 - [x] Qualify the public ISO→EE/VU AOT→GS/D3D12 flow on Windows x86_64/
   WARP: registration/run/verify, both mixers, Win32/dummy audio, whole states
