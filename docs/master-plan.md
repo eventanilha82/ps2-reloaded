@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `ea78738` e primeira abertura Windows x64 em VM limpa. GoW I/II abrem com `c4ed8b1` no Mac preparado e na VM Linux local, e pelos executáveis ligados com `ea78738` em D3D12/WARP. Registro dos GoWs pela CLI no Windows e hardware físico pendentes |
+| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `f96a410` verificados. GoW I/II abrem no ZIP Metal de `c4ed8b1` no Mac e pelo cache na VM Linux com `f96a410`. No Windows, os dois executáveis ligados em `ea78738` abrem em D3D12/WARP. Registro comercial pela CLI Windows, instalação em máquinas de usuário e hardware físico permanecem abertos |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -1453,6 +1453,12 @@ esticar a saída não atende ao critério.
   Em VM local no M4, o mesmo TAR.GZ recompila GoW I e II offline das ISOs
   em leitura e abre cada cache em Vulkan/Lavapipe 1×/2×. O Debian x86_64
   roda por tradução de CPU. [Prova local](evidence/linux-x86-retail-local-vm.json).
+  A CLI do TAR.GZ `f96a410` passa o inventário em extração nova e reabre
+  os dois jogos em 1×/2×, com 120 quadros por escala. O runner, o ELF,
+  a origem e o `build-gs.json` de cada jogo conservam SHA-256 e mtime.
+  A VM ARM64 usa 4 GiB, ambiente Debian x86_64 via Rosetta,
+  Vulkan/Lavapipe e áudio de teste.
+  [Prova de cache](evidence/host-memory-observations.json).
 
 - [x] Qualificar o fluxo público ISO→EE/VU AOT→GS/D3D12 no Windows
   x86_64/WARP: registro/run/verify, ambos os mixers, Win32/áudio dummy,
@@ -1551,6 +1557,11 @@ esticar a saída não atende ao critério.
   (Lavapipe) e Windows x86_64/D3D12 (WARP) compilam e executam uma ISO
   própria pelo pacote extraído. Os três workflows retêm o pacote e o
   recibo por revisão. A prova do pacote Metal ocorre no Mac preparado.
+  Os downloads da revisão `f96a410` passam SHA-256, recibos e extração.
+  No Mac, a CLI do ZIP base passa assinatura ad hoc, versão e ajuda. Linux
+  e Windows passam build, execução, atualização incremental e recuperação
+  com ISO própria pela CLI do pacote extraído.
+  [Pacotes `f96a410`](evidence/native-packages-f96a410.json) ·
   [Artefatos da CI](evidence/native-packages-ea78738.json) ·
   [Transporte C432](evidence/macos-hosted-candidate-4d7ff89.json) ·
   [Pacote Metal e boots dos GoWs](evidence/macos-metal-c4ed8b1-candidate.json).
@@ -1575,20 +1586,23 @@ esticar a saída não atende ao critério.
   [Execução do pacote Linux](evidence/linux-x86-package-c4ed8b1.json) ·
   [Execução do pacote Windows](evidence/windows-x86-package-c4ed8b1.json).
 - [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
-  ao canal de distribuição. O candidato local usa assinatura ad hoc.
-  A identidade Developer ID segue pendente neste ambiente.
+  ao canal de distribuição. O ZIP local com assinatura ad hoc passou a
+  verificação estrita. O canal que exige notarização aguarda uma identidade
+  Developer ID e a validação do pacote após aceite pela Apple.
 - [x] Abrir a CLI extraída de `ea78738` em Windows Server 2022 x64 limpo e
   offline. `--version` e `--help` passam sem o redistribuível MSVC instalado.
   [Primeira abertura](evidence/windows-clean-launch-2022.json) ·
   [Artefatos dos três alvos](evidence/native-packages-ea78738.json).
-- [ ] Entregar pacotes Linux x86_64/Vulkan e Windows x86_64/Direct3D 12,
-  com instalação/atualização, jogos e GPU/áudio físicos qualificados.
-  Os builders e o fluxo público com ISOs próprias têm qualificação em CI.
-  Cada GoW completa 1.800 quadros na descoberta D3D12/WARP. Os executáveis
-  ligados completam 300 quadros em 1× e em 2×, com ciclos iguais entre
-  escalas por jogo. O registro pela CLI e o aceite físico permanecem abertos.
+- [ ] Registrar os dois GoWs com a CLI Windows empacotada, verificar os
+  perfis e reabrir o cache em 1×/2×. Os ensaios anteriores completam
+  1.800 quadros de descoberta por jogo em D3D12/WARP. Cada executável ligado
+  completa 300 quadros em 1× e em 2×, com os mesmos ciclos por jogo.
   [GoW I na VM Windows](evidence/windows-x86-gow1-local-vm.json) ·
   [GoW II na VM Windows](evidence/windows-x86-gow2-local-vm.json).
+- [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
+  com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
+  recuperação em ambientes preparados já passam com ISO própria, GPU por
+  software e áudio de teste. [Pacotes verificados](evidence/native-packages-f96a410.json).
 
 ### M8 — Generalização
 

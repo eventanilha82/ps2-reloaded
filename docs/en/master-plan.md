@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | Three `ea78738` packages and first launch in a clean Windows x64 VM. GoW I/II boot with `c4ed8b1` on the prepared Mac and in the local Linux VM, and from executables linked by `ea78738` on D3D12/WARP. Windows CLI registration for both GoWs and physical hardware remain open |
+| M7 — Distribution | Candidates verified. Partial acceptance | Three `f96a410` packages verified. Both GoWs start from the `c4ed8b1` Metal ZIP on Mac and from cache in the Linux VM with `f96a410`. On Windows, both executables linked in `ea78738` start on D3D12/WARP. Retail-profile registration through the Windows CLI, user-machine installation and physical hardware remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -1442,6 +1442,12 @@ stretched output does not satisfy the requirement.
   from read-only ISOs and opens each cache on Vulkan/Lavapipe at 1×/2×.
   Debian x86_64 runs through CPU translation.
   [Local proof](../evidence/linux-x86-retail-local-vm.json).
+  The `f96a410` TAR.GZ CLI passes the inventory check after a fresh extraction
+  and reopens both games at 1×/2×, with 120 frames per scale. Each game's
+  runner, ELF, origin and `build-gs.json` retain their SHA-256 and mtime.
+  The ARM64 VM uses 4 GiB, Debian x86_64 user space via
+  Rosetta, Vulkan/Lavapipe and test audio.
+  [Cache proof](../evidence/host-memory-observations.json).
 
 - [x] Qualify the public ISO→EE/VU AOT→GS/D3D12 flow on Windows x86_64/
   WARP: registration/run/verify, both mixers, Win32/dummy audio, whole states
@@ -1537,6 +1543,11 @@ stretched output does not satisfy the requirement.
   (Lavapipe) and Windows x86_64/D3D12 (WARP) build and run an owned ISO
   through the extracted package. All three workflows retain the package
   and receipt by revision. The Metal package is tested on the prepared Mac.
+  The `f96a410` downloads pass SHA-256, receipt and extraction checks. The
+  macOS baseline ZIP CLI passes ad hoc signature, version and help checks.
+  Linux and Windows pass the owned-ISO build, execution, incremental update
+  and recovery through the extracted package CLI.
+  [`f96a410` packages](../evidence/native-packages-f96a410.json) ·
   [CI artifacts](../evidence/native-packages-ea78738.json) ·
   [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json) ·
   [Metal package and GoW boots](../evidence/macos-metal-c4ed8b1-candidate.json).
@@ -1562,20 +1573,23 @@ stretched output does not satisfy the requirement.
   [Linux package execution](../evidence/linux-x86-package-c4ed8b1.json) ·
   [Windows package execution](../evidence/windows-x86-package-c4ed8b1.json).
 - [ ] Qualify Developer ID signing and notarization when applicable to
-  the distribution channel. The local candidate uses ad hoc signing.
-  A Developer ID identity is still pending in this environment.
+  the distribution channel. The local ZIP passed strict verification with
+  an ad hoc signature. A channel requiring notarization is pending a
+  Developer ID identity and package validation after Apple accepts it.
 - [x] Launch the extracted `ea78738` CLI on clean, offline Windows Server
   2022 x64. `--version` and `--help` pass without the MSVC redistributable installed.
   [First launch](../evidence/windows-clean-launch-2022.json) ·
   [Artifacts for all three targets](../evidence/native-packages-ea78738.json).
-- [ ] Deliver Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 packages,
-  with qualified install/update, games and physical GPU/audio.
-  CI qualifies the builders and public flow with owned ISOs. Each GoW
-  completes 1,800 discovery frames on D3D12/WARP. The linked executables
-  complete 300 frames at each of 1× and 2×, with matching cycles across
-  scales per game. CLI profile registration and physical hardware acceptance
-  remain open. [GoW I in the Windows VM](../evidence/windows-x86-gow1-local-vm.json) ·
+- [ ] Register both GoWs through the packaged Windows CLI, verify both
+  profiles and reopen the cache at 1×/2×. Earlier runs complete 1,800
+  discovery frames per game on D3D12/WARP. Each linked executable completes
+  300 frames at each of 1× and 2×, with matching cycles per game.
+  [GoW I in the Windows VM](../evidence/windows-x86-gow1-local-vm.json) ·
   [GoW II in the Windows VM](../evidence/windows-x86-gow2-local-vm.json).
+- [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
+  a physical GPU and audio device. The builders, installation and recovery
+  pass in prepared environments with an owned ISO, software graphics and
+  test audio. [Verified packages](../evidence/native-packages-f96a410.json).
 
 ### M8 — Generalization
 
