@@ -49,16 +49,59 @@
     "build_target": "x86_64-pc-windows-msvc",
     "cargo_flag": "-Ctarget-feature=+crt-static",
     "PE_guard": "Reject PE imports from the versioned vcruntime, msvcp, concrt and vcomp DLL families",
-    "rebuilt_package_clean_VM_check": "pending"
+    "rebuilt_package_clean_VM_check": "passed"
   },
   "limits": [
     "The local test covers the packaged launcher entry point and help in the offline guest.",
-    "Retail AOT, actual GS execution, performance and audio acceptance remain open."
+    "Retail AOT and GS execution with the games on Windows, physical GPU, performance and audio acceptance remain open."
   ],
   "reproduction": {
     "host_runner": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/vm.py",
     "guest_control": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/guest-runtime-control.ps1",
     "serial_receipt": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/runtime-control.serial.log",
-    "serial_SHA256": "d94d02cbf6acc3f1e166f5b8d35f2c06f8032da9a171e5e75061f5686834509e"
+    "serial_SHA256": "d94d02cbf6acc3f1e166f5b8d35f2c06f8032da9a171e5e75061f5686834509e",
+    "clean_retest_guest": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/guest-clean-retest.ps1",
+    "clean_retest_boot": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/prepare-clean-retest.py",
+    "clean_retest_verify": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/verify-clean-serial.py"
+  },
+  "clean_retest": {
+    "source_commit": "ea787385c6679c66a07ce1b51dfccce704a6af43",
+    "CI_run": 47640544594,
+    "CI_artifact": 15984329437,
+    "archive_SHA256": "6dac75602a19f7a62fed8f0adb884b5e6c069bcdd8851f57719862bbca7384fa",
+    "launcher_SHA256": "b2387ec10cfd1898a519f349b2dcd1d28e444c1ec849370f095b08743d9d1cc9",
+    "envelope_SHA256": "ad2a999b9ead284ab3c892ac647baf6d92f3cf3fd5bfb5ceb3498fbd954ce63e",
+    "launcher_imports": [
+      "api-ms-win-core-synch-l1-2-0.dll",
+      "kernel32.dll",
+      "KERNEL32.dll",
+      "ntdll.dll"
+    ],
+    "read_only_media_SHA256": "5f86bfea8edaaff06d2b1418f57eed8a703167e3038c99752936b0d23e620bf5",
+    "guest": {
+      "redist_installed": false,
+      "build": "20348",
+      "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+      "enabled_network_adapters": 0,
+      "system_runtime_files": [],
+      "os_clr_runtime_files": [
+        "msvcp140_clr0400.dll",
+        "vcruntime140_clr0400.dll"
+      ],
+      "processor_architecture": 9
+    },
+    "cli": {
+      "version": "ps2-reloaded 0.1.0",
+      "windows_only_path": true,
+      "isolated_working_directory": true,
+      "help_has_build_gs": true,
+      "version_exit": 0,
+      "help_exit": 0
+    },
+    "source_guest_disk_unchanged": true,
+    "guest_exit": 0,
+    "no_guest_bound_reached": true,
+    "serial_receipt": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/clean-retest.serial.log",
+    "serial_SHA256": "7b3db7a7cef5e773df0cfd2887fabc1e4e60425d8e0f5642606839ee8e531ec0"
   }
 }

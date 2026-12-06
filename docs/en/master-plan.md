@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | Three packages and migrations to `c4ed8b1`. GoW I/II boots on the prepared Mac and in the local Linux VM. Synthetic ISO on x86_64 CI VMs. Retail and physical hardware still require user-host acceptance |
+| M7 — Distribution | Candidates verified. Partial acceptance | Three `ea78738` packages and first launch in a clean Windows x64 VM. GoW I/II ran with `c4ed8b1` on the prepared Mac and in the local Linux VM. GoWs on Windows and physical hardware acceptance remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
@@ -1560,14 +1560,14 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify Developer ID signing and notarization when applicable to
   the distribution channel. The local candidate uses ad hoc signing.
   A Developer ID identity is still pending in this environment.
+- [x] Launch the extracted `ea78738` CLI on clean, offline Windows Server
+  2022 x64. `--version` and `--help` pass without the MSVC redistributable installed.
+  [First launch](../evidence/windows-clean-launch-2022.json) ·
+  [Artifacts for all three targets](../evidence/native-packages-ea78738.json).
 - [ ] Deliver Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 packages,
   with qualified install/update, games and physical GPU/audio.
-  Builders and the public own-ISO flow already have CI qualification;
-  consumer delivery retains these additional criteria.
-  The Windows ZIP must launch on a fresh installation. C488 reproduced
-  the failure in `c4ed8b1` and isolated it with the official redistributable.
-  The rebuilt launcher with a static C runtime is awaiting its clean-VM check.
-  [C488](../evidence/windows-clean-launch-2022.json).
+  CI qualifies the builders and the public flow with owned ISOs. Running
+  GoW I/II on Windows and accepting physical hardware remain open.
 
 ### M8 — Generalization
 

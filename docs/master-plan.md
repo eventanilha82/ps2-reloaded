@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes e migrações para `c4ed8b1`. Boots de GoW I/II no Mac preparado e na VM Linux local. ISO sintética nas VMs x86_64 da CI. Aceite de jogos e hardware físico em máquinas de usuário pendente |
+| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `ea78738` e primeira abertura Windows x64 em VM limpa. GoW I/II executados com `c4ed8b1` no Mac preparado e na VM Linux local. GoWs no Windows e aceite em hardware físico pendentes |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
@@ -1574,14 +1574,14 @@ esticar a saída não atende ao critério.
 - [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
   ao canal de distribuição. O candidato local usa assinatura ad hoc.
   A identidade Developer ID segue pendente neste ambiente.
+- [x] Abrir a CLI extraída de `ea78738` em Windows Server 2022 x64 limpo e
+  offline. `--version` e `--help` passam sem o redistribuível MSVC instalado.
+  [Primeira abertura](evidence/windows-clean-launch-2022.json) ·
+  [Artefatos dos três alvos](evidence/native-packages-ea78738.json).
 - [ ] Entregar pacotes Linux x86_64/Vulkan e Windows x86_64/Direct3D 12,
   com instalação/atualização, jogos e GPU/áudio físicos qualificados.
   Os builders e o fluxo público com ISOs próprias já têm qualificação em CI;
-  a entrega de consumo mantém esses critérios adicionais.
-  O ZIP Windows deve abrir em instalação limpa. O controle C488 reproduziu
-  a falha em `c4ed8b1` e a isolou com o redistribuível oficial. A abertura
-  do launcher recompilado com runtime C estático segue em validação.
-  [C488](evidence/windows-clean-launch-2022.json).
+  a execução de GoW I/II no Windows e o aceite físico permanecem abertos.
 
 ### M8 — Generalização
 

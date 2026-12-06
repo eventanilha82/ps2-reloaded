@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "source_commit": "ea787385c6679c66a07ce1b51dfccce704a6af43",
+  "scope": "Verified CI deliveries and bounded consumer checks tied to ea78738.",
+  "macos_arm64": {
+    "run": 47640544666,
+    "artifact": 15984330022,
+    "envelope_SHA256": "1dd14144d98f1ae4674a259efd52a8958f0b191a0bf0a4baa111f6a0a8dbdaa1",
+    "archive_SHA256": "376930d2a4fbec27e6a89e3748d3d0382e08f0fe34a301de0d9f488d8f257a93",
+    "launcher_SHA256": "cb2233237916a1ea79839eb3a18c48e77141a821d506663b604cfe6ae61b178b",
+    "managed_files": 974,
+    "native_GS_inputs_bundled": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "local_cli_version": "ps2-reloaded 0.1.0",
+    "local_CLI_checks": [
+      "strict signature",
+      "version",
+      "help",
+      "inspect after pinned source preparation"
+    ],
+    "owned_ISO_boot_id": "SMOK_000.00",
+    "owned_ISO_unchanged": true,
+    "prepared_Metal_retail_predecessor": "macos-metal-c4ed8b1-candidate.json"
+  },
+  "linux_x86_64": {
+    "run": 47640544385,
+    "artifact": 15984840593,
+    "envelope_SHA256": "c69cefa9869a1751063a9250ca06102ce4e8d0d2250b051549fed5445e9d655d",
+    "archive_SHA256": "23e935d11aa4ec3f2c2b238cbd795c2a56c59494d67e1fa9d6bf1572983290db",
+    "launcher_SHA256": "610f763768e29408fb4deb045392962159bbfce30c2cd66925bf8f487cad1a4c",
+    "managed_files": 956,
+    "native_GS_backend": "vulkan",
+    "CI_extracted_package_owned_ISO_build_and_run": true,
+    "retail_predecessor": "linux-x86-retail-local-vm.json",
+    "retail_predecessor_source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "same_launcher_SHA256_as_retail_predecessor": true,
+    "same_native_GS_inputs_as_retail_predecessor": true,
+    "unchanged_payload_entries": 921,
+    "changed_payload_entries": 35,
+    "retail_executions_of_this_archive": 0
+  },
+  "windows_x86_64": {
+    "run": 47640544594,
+    "artifact": 15984329437,
+    "envelope_SHA256": "ad2a999b9ead284ab3c892ac647baf6d92f3cf3fd5bfb5ceb3498fbd954ce63e",
+    "archive_SHA256": "6dac75602a19f7a62fed8f0adb884b5e6c069bcdd8851f57719862bbca7384fa",
+    "launcher_SHA256": "b2387ec10cfd1898a519f349b2dcd1d28e444c1ec849370f095b08743d9d1cc9",
+    "managed_files": 963,
+    "native_GS_backend": "direct3d12",
+    "CI_extracted_package_owned_ISO_build_and_run": true,
+    "CI_software_D3D12_mixers": [
+      "web-recomp",
+      "pcsx2"
+    ],
+    "CI_same_archive_reapplication_preserved_SHA256_and_mtime": true,
+    "clean_offline_CLI_first_launch": "windows-clean-launch-2022.json",
+    "retail_executions_of_this_archive": 0
+  },
+  "open_checks": [
+    "GoW I/II on Windows",
+    "Physical Linux and Windows GPU/audio and window tests",
+    "Developer ID and notarization for applicable macOS distribution"
+  ]
+}

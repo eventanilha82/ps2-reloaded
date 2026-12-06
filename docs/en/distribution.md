@@ -53,12 +53,11 @@ Linux `readelf` records libraries/interpreter/ABI versions; Windows
 `llvm-readobj` records PE imports. These reports do not certify a complete
 library closure on a clean machine.
 
-The Windows producer requests static linkage of the MSVC C runtime into the CLI and
-checks the executable imports before archiving. In a fresh Windows Server
-2022 VM, the `c4ed8b1` ZIP failed to launch because `VCRUNTIME140.dll` was
-absent. After installing the official redistributable, the same executable
-passed `--version` and `--help`. The rebuilt ZIP retains its own clean-VM
-launch check. [C488](../evidence/windows-clean-launch-2022.json).
+The Windows producer requests static linkage of the MSVC C runtime into the CLI
+and checks PE imports. The `ea78738` ZIP passes `--version` and `--help` in an
+offline Windows Server 2022 x64 VM without installing the redistributable.
+[Windows first launch](../evidence/windows-clean-launch-2022.json) ·
+[Artifacts for all three targets](../evidence/native-packages-ea78738.json).
 
 Check the extraction before preparing dependencies:
 
