@@ -106,7 +106,11 @@ preservam a sala após os golpes. [Patamares de Atenas](evidence/gow1-athens-pla
 Dos checkpoints após os golpes, ambos sobem no caixote baixo, na pilha
 dupla e na caixa do baú. Os controles neutros mantêm Kratos agarrado a cada
 borda. Os mesmos comandos levam Kratos pela escada até a cornija superior.
-A saída da sala segue em aberto. [Escada de Atenas](evidence/gow1-athens-ladder-crest.json).
+[Escada de Atenas](evidence/gow1-athens-ladder-crest.json).
+Nos dois runtimes, soltar o analógico a tempo deixa Kratos em cima do
+caixote adjacente. O salto alcança a rede. Na borda superior, dois pulsos
+de X deixam Kratos no topo. A saída da sala e o próximo save seguem em aberto.
+[Rede de Atenas](evidence/gow1-athens-netting.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

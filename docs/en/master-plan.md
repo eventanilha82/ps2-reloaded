@@ -541,8 +541,12 @@ open while independent work may continue.
   and preserves the state in each.
   [C526](../evidence/gow1-athens-platform-support.json).
   C531 starts from those states and checks the three Cross climbs against
-  neutral controls. Both runtimes reach the ledge above the ladder. The
-  room exit and the next in-game save remain open. [C531](../evidence/gow1-athens-ladder-crest.json).
+  neutral controls. Both runtimes reach the ledge above the ladder.
+  [C531](../evidence/gow1-athens-ladder-crest.json).
+  C535 verifies reaching the adjacent crate, jumping to the net and climbing
+  to the top with Cross in both runtimes. Replays with the same Cross presses
+  and Up held end in a fall. The room exit and the next in-game save remain
+  open. [C535](../evidence/gow1-athens-netting.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

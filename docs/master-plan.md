@@ -546,8 +546,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C526](evidence/gow1-athens-platform-support.json).
   O C531 parte desses estados e compara a subida das três caixas com os
   controles neutros. Os dois runtimes chegam à cornija acima da escada.
-  A saída da sala e o próximo save do jogo continuam abertos.
   [C531](evidence/gow1-athens-ladder-crest.json).
+  O C535 verifica a chegada ao caixote adjacente, o salto para a rede e a
+  subida ao topo com X nos dois runtimes. Os replays com os mesmos pulsos
+  de X e o analógico para cima acabam em queda. A saída da sala e o próximo
+  save do jogo continuam abertos. [C535](evidence/gow1-athens-netting.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

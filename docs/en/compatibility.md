@@ -105,7 +105,11 @@ checkpoints preserve the room after the strikes. [Athens platforms](../evidence/
 From the post-strike checkpoints, both climb onto the low crate, the double
 stack and the chest crate. The neutral controls leave Kratos hanging from
 each rim. The same inputs take him up the ladder and onto the upper ledge.
-The room exit remains open. [Athens ladder](../evidence/gow1-athens-ladder-crest.json).
+[Athens ladder](../evidence/gow1-athens-ladder-crest.json).
+In both runtimes, releasing the stick in time keeps Kratos on the adjacent
+crate. The jump reaches the net. At the upper lip, two Cross presses leave
+Kratos at the top. The room exit and the next in-game save remain open.
+[Athens net](../evidence/gow1-athens-netting.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
