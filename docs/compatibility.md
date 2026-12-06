@@ -92,6 +92,11 @@ No combate seguinte, ambos vencem os Cíclopes e entram no corredor de
 pedra. No Reloaded, repetir a sequência de quatro botões da finalização
 em processo único conserva o estado final, os ciclos e 11 capturas em comum.
 [Cíclopes de Atenas](evidence/gow1-athens-cyclopes.json).
+Do corredor, ambos chegam à sala de caixas com os mesmos comandos relativos.
+Dentro de cada runtime, os replays de ataque e neutro começam no mesmo estado
+e duram 600 quadros. Uma caixa baixa após os golpes e fica apoiada no controle
+neutro. A tentativa de salto duplo termina no piso nos dois runtimes.
+[Sala de caixas](evidence/gow1-athens-crates.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

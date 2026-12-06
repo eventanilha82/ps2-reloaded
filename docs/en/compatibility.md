@@ -91,6 +91,11 @@ In the next encounter, both defeat the Cyclopes and enter the stone hallway.
 On Reloaded, replaying the four-button finisher in one process preserves the
 final state, cycles and 11 common captures.
 [Athens Cyclopes](../evidence/gow1-athens-cyclopes.json).
+From the hallway, both reach the crate room with matching relative inputs.
+Within each runtime, the attack and neutral replays start from the same
+state and last 600 frames. A crate falls after the attacks and stays
+supported in the neutral control. The tested double jump ends on the floor
+on both runtimes. [Crate room](../evidence/gow1-athens-crates.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

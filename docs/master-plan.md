@@ -534,6 +534,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   combate divergem após os comandos iniciais comuns. O QTE do Reloaded em
   processo único conserva o estado final, ciclos e 11 capturas das retomadas.
   [C474](evidence/gow1-athens-cyclopes.json).
+  O C518 confirma a chegada à sala de caixas e a queda de uma caixa após
+  golpes no apoio, com controle neutro nos dois runtimes. Os checkpoints
+  finais preservam a posição no piso para retomar a escalada.
+  [C518](evidence/gow1-athens-crates.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

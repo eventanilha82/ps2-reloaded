@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "id": "C518",
+  "date": "2026-12-06",
+  "scope": "GoW I, the corridor from the Athens Cyclopes and the crate room. Segmented paired runs on GS/Metal at 2× and PCSX2 software at 1×, starting at the independent C474 checkpoints.",
+  "shared_memory_card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+  "original_iso_and_card_unchanged": true,
+  "comparison": {
+    "frames_per_room_control": 600,
+    "buttons_relative_to_room_checkpoint": [
+      "8:square:7",
+      "40:square:7",
+      "72:square:7",
+      "104:triangle:7",
+      "136:square:7",
+      "178:triangle:7",
+      "220:square:7",
+      "266:triangle:7"
+    ],
+    "visual_observations": {
+      "no_input": "The crate stays supported in both runtimes.",
+      "attacks": "Wooden debris is visible and the same crate drops in both runtimes.",
+      "double_jump_continuation": "Both characters return to the room floor after the tested double jump and remain below the crates."
+    }
+  },
+  "runtimes": {
+    "Metal_2x": {
+      "room": {
+        "stop": [
+          37519,
+          184597967524,
+          "frame limit reached"
+        ],
+        "start_frame": 37068,
+        "saved_frame": 37518,
+        "seed_sha256": "a5dc0bc12b5571df41c3e76dc15f562a80c3eda5068b498e2309b94a77c660d2",
+        "state_sha256": "565b6ebf7691ef0996bdde8519a2f87be9855643e2fd94e36c3256a74a8471ce",
+        "retained_frames": {
+          "frame_37485.ppm": "096c07d42dab4ec5ab4f3113a35d9c4de0f7fa9acdadcd5fee122943babd6e99"
+        }
+      },
+      "no_input": {
+        "stop": [
+          38119,
+          187550039523,
+          "frame limit reached"
+        ],
+        "start_frame": 37518,
+        "saved_frame": 38118,
+        "seed_sha256": "565b6ebf7691ef0996bdde8519a2f87be9855643e2fd94e36c3256a74a8471ce",
+        "state_sha256": "d1caed93f533cf3418c1503b537747623387fd50b2be0535fd279cdb3eaf6a8f",
+        "retained_frames": {
+          "frame_38064.ppm": "71dee18be6b89bec0ff4810e28a6f93db67b6bf3fcca5b7e6c8f602f15778db1"
+        }
+      },
+      "attacks": {
+        "stop": [
+          38119,
+          187550039521,
+          "frame limit reached"
+        ],
+        "start_frame": 37518,
+        "saved_frame": 38118,
+        "seed_sha256": "565b6ebf7691ef0996bdde8519a2f87be9855643e2fd94e36c3256a74a8471ce",
+        "state_sha256": "68fdec96c3a53f829bca96b98f2fe691571a8a9d8e3d1598ff4a546a1ca4dcea",
+        "retained_frames": {
+          "frame_38064.ppm": "5b5cbcc17e4d84d5e2717377640d0dcc720878a17d654218dde9a34fa55202e9"
+        }
+      },
+      "double_jump_continuation": {
+        "stop": [
+          38767,
+          190738277285,
+          "frame limit reached"
+        ],
+        "start_frame": 38578,
+        "saved_frame": 38766,
+        "seed_sha256": "696e4e61062f01095ef1c1a1ef175860e2b7614a4b9810dcf18f2c7d0096bb21",
+        "state_sha256": "79ece18dec9f618cc5ff02f92987aab56fddcc5265983c8fc39fce9b8e4e2cd4",
+        "retained_frames": {
+          "frame_38616.ppm": "2dc4e403e1b929502f9f43958807d55b6801e4bfcb2c917713624fe29105a861",
+          "frame_38760.ppm": "7fd2c10bde6efdccac62f53ca14979585948889c22436b664558ac71c28b748a"
+        },
+        "archive_member": "checkpoints/native-jump-left-crate.state"
+      }
+    },
+    "PCSX2_software_1x": {
+      "room": {
+        "stop": [
+          34206,
+          168297300765,
+          "frame limit reached"
+        ],
+        "start_frame": 33756,
+        "saved_frame": 34206,
+        "seed_sha256": "96c718bcd24380cf98ee1e836f62ebf29230422eccc3ce438299435ae91a597b",
+        "state_sha256": "51eb35eed23072de9b1fced40e71271d359e36d49845b7187ab1c5617bb18baa",
+        "retained_frames": {
+          "God of War_frame34200.png": "9e90d42f5fc0f6354949f3330ef59438508fceab5f36fe11b3ecc8070a0afeec"
+        }
+      },
+      "no_input": {
+        "stop": [
+          34806,
+          171249372765,
+          "frame limit reached"
+        ],
+        "start_frame": 34206,
+        "saved_frame": 34806,
+        "seed_sha256": "51eb35eed23072de9b1fced40e71271d359e36d49845b7187ab1c5617bb18baa",
+        "state_sha256": "5a5cdc05a4393533f5de7b9129df24f675d12448f48fa952d23c4524745e1753",
+        "retained_frames": {
+          "God of War_frame34788.png": "82142665ae104205b03c752800bfec33fd2e4672a4090098b3ef00597cbafc90"
+        }
+      },
+      "attacks": {
+        "stop": [
+          34806,
+          171249372765,
+          "frame limit reached"
+        ],
+        "start_frame": 34206,
+        "saved_frame": 34806,
+        "seed_sha256": "51eb35eed23072de9b1fced40e71271d359e36d49845b7187ab1c5617bb18baa",
+        "state_sha256": "770595e7293c9f1d929cda7adeb152240c1d71457ff325fcd8c962b083fa87bb",
+        "retained_frames": {
+          "God of War_frame34788.png": "70409416e9b574353a129cda3ba9c236a4b147aea0d1d688435c79de09bf0ae8"
+        }
+      },
+      "double_jump_continuation": {
+        "stop": [
+          35454,
+          174437610525,
+          "frame limit reached"
+        ],
+        "start_frame": 35266,
+        "saved_frame": 35454,
+        "seed_sha256": "ec821a3f67d3aaba55ed333c2662360838e676d07e62080b696256967aa2d1d0",
+        "state_sha256": "55bf8b476fd96fc26bdc39ba2c6053c7525033220953b42573c2649d664444d1",
+        "retained_frames": {
+          "God of War_frame35304.png": "530928285b82646fd243b60068bcf7716b89f81de25ea9b01953bb1ede009011",
+          "God of War_frame35448.png": "13699ace903a5e1c5d486e294c2c3addc631c727cb2e3b4a3de939dd8c5ca88a"
+        },
+        "archive_member": "checkpoints/pcsx2-jump-left-crate.p2s"
+      }
+    }
+  },
+  "reproduction": {
+    "parent_archive": {
+      "path": ".work/m5-hydra-phase/2026-12-06/C474-athens-cyclopes/C474-athens-cyclopes.zip",
+      "sha256": "e2e81b56ef951b6120969ef3590636c4910cf63c424cc54581b92ab2a66fdfd5",
+      "bytes": 97063580,
+      "entries": 204
+    },
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C518-athens-corridor/C518-athens-crates.zip",
+      "sha256": "ba1d7950f74ecd998a7824ca55a88b358479907b008bb2aa8b178e72960773a2",
+      "bytes": 48704960,
+      "entries": 94
+    },
+    "receipt": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C518-athens-corridor/result.json",
+      "sha256": "db212d22e846ba78806bcb350c99aae2bd2ccfb27b200bff750a7cdd228001d2"
+    },
+    "replay": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C518-athens-corridor/replay.py",
+      "sha256": "049c4d9522395c00d0dbc6020658c11b0b0df119bdbdaa623b1a1988fe83936a"
+    },
+    "seal": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C518-athens-corridor/seal.py",
+      "sha256": "4fc0385795d2e6ca0c5330386546470f895b8c4ecb59c95d1930a3592d8540db"
+    },
+    "wooden_debris_frames": [
+      {
+        "file": ".work/m5-hydra-phase/2026-12-06/C518-athens-corridor/impact/frame_37840.ppm",
+        "sha256": "91e1dfefd6192d1f26fb4fad03080ad2c01a7ba84101c9525079dd8e1660b04e"
+      },
+      {
+        "file": ".work/m5-hydra-phase/2026-12-06/C518-athens-corridor/impact/God of War_frame34540.png",
+        "sha256": "07718d6c0d6fc9597dc8246163af5d6b599a44726526d9615e64dbe33f9337e2"
+      }
+    ]
+  },
+  "limits": "Matched relative input and visual progression observations. The two checkpoints use different guest frame indices. The crate climb and campaign completion remain open."
+}

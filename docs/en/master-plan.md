@@ -530,6 +530,10 @@ open while independent work may continue.
   routes diverge after the shared opening inputs. Reloaded's single-process
   QTE preserves the final state, cycles and 11 captures from the segmented run.
   [C474](../evidence/gow1-athens-cyclopes.json).
+  C518 confirms arrival at the crate room and a crate dropping after attacks
+  on its support, with a neutral control in both runtimes. The final
+  checkpoints retain the floor position for resuming the climb.
+  [C518](../evidence/gow1-athens-crates.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
