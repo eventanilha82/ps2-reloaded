@@ -299,7 +299,10 @@ mod tests {
         sync::Arc,
         time::{SystemTime, UNIX_EPOCH},
     };
-    use windows_sys::Win32::System::Threading::GetExitCodeProcess;
+    use windows_sys::Win32::{
+        Foundation::{ERROR_ACCESS_DENIED, ERROR_SHARING_VIOLATION},
+        System::Threading::GetExitCodeProcess,
+    };
 
     const FIXTURE: &str = "windows_process::tests::child_fixture";
     const ROOT_ENV: &str = "PS2_OWN_PROCESS_FIXTURE_DIR";
@@ -483,6 +486,12 @@ mod tests {
             if mode == "helper" {
                 ensure!(exit == index as u32, "Unexpected optional helper exit");
             }
+            // SAFETY: the observer opened a synchronize handle while the process was alive.
+            let signaled = unsafe { WaitForSingleObject(handle.as_raw_handle(), 5_000) };
+            ensure!(
+                signaled == WAIT_OBJECT_0,
+                "Fixture process did not signal exit"
+            );
         }
         if matches!(mode, "normal" | "helper") {
             ensure!(outcome?.success(), "Normal process tree failed");
@@ -498,14 +507,29 @@ mod tests {
             );
         }
         drop(handles);
-        // Only this fresh own fixture, after both handles prove exit.
-        fs::remove_dir_all(&root).with_context(|| {
-            format!(
-                "Cannot remove exited own process fixture: {}",
-                root.display()
-            )
-        })?;
-        Ok(())
+        // Windows can briefly retain the copied executable's image mapping.
+        // Retry removal only after confirming the owned processes have exited.
+        let until = Instant::now() + Duration::from_secs(3);
+        loop {
+            match fs::remove_dir_all(&root) {
+                Err(error)
+                    if Instant::now() < until
+                        && error.raw_os_error().is_some_and(|code| {
+                            matches!(code as u32, ERROR_ACCESS_DENIED | ERROR_SHARING_VIOLATION)
+                        }) =>
+                {
+                    thread::sleep(Duration::from_millis(50));
+                }
+                result => {
+                    return result.with_context(|| {
+                        format!(
+                            "Cannot remove exited own process fixture: {}",
+                            root.display()
+                        )
+                    });
+                }
+            }
+        }
     }
     #[test]
     fn normal_tree_completes_and_all_handles_report_exit() -> Result<()> {
