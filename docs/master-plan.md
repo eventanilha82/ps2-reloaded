@@ -1145,8 +1145,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O controle de pausa exige medir a cadência do callback, além de underruns.
   [C224](evidence/metal-surface-audio-callback.json).
   Em GoW II 2×, o C520 mede os callbacks do CoreAudio durante tela cheia e minimização.
-  A escuta e a alternância de aplicativos com foco observado seguem abertas.
+  Na tentativa de alternar aplicativos, a janela permanece em segundo plano.
   [C520](evidence/metal-window-audio-live.json).
+  O C521 confirma as perdas e os retornos de foco em GoW II de 1× a 4×,
+  com zero faltas no CoreAudio. A escuta segue aberta. [C521](evidence/metal-rhodes-live-scales.json).
+  O C523 faz o controle de foco, tela cheia e minimizar/restaurar em
+  GoW I 2× com zero faltas no CoreAudio. O teste usa um bundle de diagnóstico.
+  [C523](evidence/metal-hydra-window-focus.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
@@ -1215,6 +1220,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   [Rhodes](evidence/metal-rhodes-scale-checkpoints.json) ·
   [Hydra](evidence/metal-hydra-scale-checkpoints.json) ·
   [Protocolo](performance.md).
+  Rhodes tem a primeira matriz com apresentação e CoreAudio no M4,
+  com drawable de 1920×1440. A saída 4K mantém medição própria.
+  [Matriz em janela](evidence/metal-rhodes-live-scales.json).
 - [x] Diagnosticar SPU2 offline com entradas próprias e referência original:
   diferenças estritas de roteamento/envelope preservadas, sem alterar o mixer.
   [Método e falhas](evidence/spu2-routing.json).

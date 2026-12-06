@@ -1139,8 +1139,13 @@ and full campaigns explicit.
   1×/2×/4×. The pause control requires measuring callback cadence as well
   as underruns. [C224](../evidence/metal-surface-audio-callback.json).
   In GoW II 2×, C520 records CoreAudio callbacks during fullscreen and minimization.
-  Listening and app switching with observed focus remain open.
+  The window stays in the background during the attempted app switch.
   [C520](../evidence/metal-window-audio-live.json).
+  C521 confirms focus loss and return in GoW II at 1× through 4×,
+  with zero CoreAudio underruns. Listening remains open. [C521](../evidence/metal-rhodes-live-scales.json).
+  C523 checks focus, fullscreen and minimize/restore in GoW I at 2×
+  with zero CoreAudio underruns. The test uses a diagnostic app bundle.
+  [C523](../evidence/metal-hydra-window-focus.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).
@@ -1208,6 +1213,9 @@ and full campaigns explicit.
   [Rhodes](../evidence/metal-rhodes-scale-checkpoints.json) ·
   [Hydra](../evidence/metal-hydra-scale-checkpoints.json) ·
   [Protocol](performance.md).
+  Rhodes has a first presented-frame and CoreAudio matrix on the M4,
+  with a 1920×1440 drawable. 4K output retains its own measurement.
+  [Windowed matrix](../evidence/metal-rhodes-live-scales.json).
 - [x] Diagnose SPU2 offline with own inputs and an original-source reference:
   strict routing/envelope differences retained, without changing the mixer.
   [Method and failures](../evidence/spu2-routing.json).

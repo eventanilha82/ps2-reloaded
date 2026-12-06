@@ -91,6 +91,33 @@ total. A separate 600-frame headless control generated PCM identical to
 `c4ed8b1`.
 [Attended runs and PCM control](../evidence/metal-window-drawable-audio.json)
 
+### Rhodes with focus and CoreAudio at 1×–4×
+
+On the Apple M4, each run uses its own scale checkpoint and measures three
+focus losses and three returns. macOS records the app switches and the
+game window confirms each event. All four runs stop at frame 5,040 with
+matching EE cycles and GS qwords and zero interpreted VU1 calls.
+
+| Measurement with the window focused | 1× | 2× | 3× | 4× |
+|---|---:|---:|---:|---:|
+| p99 between Metal presentations | 16.67 ms | 16.67 ms | 16.67 ms | 16.67 ms |
+| Median GPU command time per frame | 3.49 ms | 4.56 ms | 7.28 ms | 9.62 ms |
+| Median process CPU relative to one core | 87% | 87% | 87% | 87% |
+
+Presentation intervals cover continuous focus. The largest interval was
+33.334 ms. Each run's 2,065 CoreAudio callbacks record zero
+underruns. The window produces a 1920×1440 drawable. Listening, 4K output
+and longer sessions retain their own validation. [Raw data and reproduction](../evidence/metal-rhodes-live-scales.json).
+
+### Hydra transitions at 2×
+
+GoW I uses The Hydra Attacks checkpoint. Three runs confirm three cycles
+each of app switching, fullscreen and minimize/restore. Each run records
+zero underruns in 2,065 CoreAudio callbacks. The drawable is 1920×1440
+windowed and 4480×2520 fullscreen. The p99 between focused presentations
+is 16.67 ms in each run. The replay still executes 44,880 interpreted VU1
+calls. Listening remains open. [Hydra measurements](../evidence/metal-hydra-window-focus.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

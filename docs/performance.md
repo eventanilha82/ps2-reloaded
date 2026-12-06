@@ -91,6 +91,35 @@ e o segundo teve uma. A sessão registrou 49 ao todo. Um controle separado em
 600 quadros sem janela gerou PCM idêntico ao build `c4ed8b1`.
 [Sessões e controle PCM](evidence/metal-window-drawable-audio.json)
 
+### Rhodes com foco e CoreAudio em 1×–4×
+
+No Apple M4, cada rodada usa o checkpoint da sua escala e mede três perdas
+e três retornos de foco. O macOS registra a alternância de aplicativos e
+a janela do jogo confirma cada evento. As quatro rodadas terminam no
+quadro 5.040 com os mesmos ciclos EE e qwords GS e zero chamadas VU1 interpretadas.
+
+| Medida com a janela em foco | 1× | 2× | 3× | 4× |
+|---|---:|---:|---:|---:|
+| p99 entre apresentações Metal | 16,67 ms | 16,67 ms | 16,67 ms | 16,67 ms |
+| Mediana do tempo de comandos GPU por quadro | 3,49 ms | 4,56 ms | 7,28 ms | 9,62 ms |
+| Mediana de CPU do processo em relação a um núcleo | 87% | 87% | 87% | 87% |
+
+Os intervalos de apresentação usam os trechos de foco contínuo. O maior
+intervalo foi de 33,334 ms. Em cada rodada, os 2.065
+callbacks do CoreAudio registram zero faltas. A janela produz um drawable
+de 1920×1440. A escuta, a saída 4K e as sessões prolongadas mantêm
+validação própria. [Dados brutos e reprodução](evidence/metal-rhodes-live-scales.json).
+
+### Transições na Hydra em 2×
+
+GoW I usa o checkpoint de The Hydra Attacks. Três rodadas confirmam três
+ciclos de alternar aplicativos, três de tela cheia e três de minimizar e
+restaurar. Nas três rodadas o CoreAudio registra zero faltas em 2.065
+callbacks por rodada. O drawable é de 1920×1440 em janela e 4480×2520 na tela
+cheia. O p99 entre apresentações em foco é de 16,67 ms em cada rodada. O
+replay ainda executa 44.880 chamadas VU1 pelo interpretador. A escuta
+continua pendente. [Medições da Hydra](evidence/metal-hydra-window-focus.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,

@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "id": "C523",
+  "date": "2026-12-06",
+  "scope": "GoW I, The Hydra Attacks, on Apple M4/GS Metal at 2× from the C519 per-scale checkpoint. CoreAudio and AppKit in a private diagnostic app bundle.",
+  "runner": {
+    "bundle": {
+      "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/Hydra Focus Runner.app/Contents/MacOS/ps2run",
+      "sha256": "8b4ff677e3ade588419f4d83b320dc670bf350c593e9be045921b73fff10d379"
+    },
+    "relink_receipt": {
+      "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/linked.json",
+      "sha256": "da43c94dbe65e7fecf21a5d1567be081bc114baeef41857ecc2d3e6c4fa98123"
+    },
+    "bundle_receipt": {
+      "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/game-bundle.json",
+      "sha256": "8d27dc3a4b778eb15f76ee1b231a87addf07efa948a7739991dcb07098ff43a8"
+    },
+    "Mach_O_sections_equal_to_relink": 31
+  },
+  "runs": {
+    "app_switch": {
+      "log": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-2x-1796595645107901000/stderr",
+        "sha256": "36be03284626a23b6902092ad9d89a47290892fc581a4bdc207e77a6fcf9b7ea"
+      },
+      "activation_log": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-2x-1796595645107901000/activation.log",
+        "sha256": "127d48fb445f12f796a5f3b1c6d601b93691a2910631f73389f7a4309827f2f2"
+      },
+      "activation_receipt": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-2x-1796595645107901000/activation-receipt.json",
+        "sha256": "0d561452146cf8dd2a299734205c58a3e5e488041c96d4f5db7ac765343795dd"
+      },
+      "command": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-2x-1796595645107901000/command.json",
+        "sha256": "8eb27c3fa37e6704b7979b69f186f1fe2d52a2bcf5efd7a8e948a778d9e61575"
+      },
+      "runner_sha256": "8b4ff677e3ade588419f4d83b320dc670bf350c593e9be045921b73fff10d379",
+      "checkpoint_sha256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+      "matched_scales": false,
+      "scene": "hydra",
+      "scale": 2,
+      "stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": {
+        "frames": 5760,
+        "qwords": 843878514,
+        "primitives": 100976942,
+        "host_errors": 0
+      },
+      "VU1_interpreted_calls": 44880,
+      "window_mode": "focus",
+      "verified_appkit_switches": [
+        {
+          "action": "loss",
+          "workspace_time_since_first_callback_ms": 10261.802,
+          "window_time_since_first_callback_ms": 10266.863,
+          "window_delta_ms": 5.061,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "gain",
+          "workspace_time_since_first_callback_ms": 15221.072,
+          "window_time_since_first_callback_ms": 15228.101,
+          "window_delta_ms": 7.029,
+          "callbacks_next_1500_ms": 71,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "loss",
+          "workspace_time_since_first_callback_ms": 20205.9,
+          "window_time_since_first_callback_ms": 20209.2,
+          "window_delta_ms": 3.3,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "gain",
+          "workspace_time_since_first_callback_ms": 25223.672,
+          "window_time_since_first_callback_ms": 25230.932,
+          "window_delta_ms": 7.26,
+          "callbacks_next_1500_ms": 71,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "loss",
+          "workspace_time_since_first_callback_ms": 30197.939,
+          "window_time_since_first_callback_ms": 30211.149,
+          "window_delta_ms": 13.21,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "gain",
+          "workspace_time_since_first_callback_ms": 35208.558,
+          "window_time_since_first_callback_ms": 35210.924,
+          "window_delta_ms": 2.366,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        }
+      ],
+      "verified_window_actions": [],
+      "CoreAudio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "callback_intervals_ms": {
+        "samples": 2064,
+        "p50": 21.333,
+        "p95": 21.435,
+        "p99": 21.483,
+        "largest": 21.521
+      },
+      "audio_shortages": [],
+      "positive_unique_metal_presentations": 2629,
+      "drawable_dimensions": {
+        "1920x1440": 2629
+      },
+      "focused_SDL_telemetry": {
+        "GS_frames_per_second": {
+          "samples": 25,
+          "p50": 59.9,
+          "p95": 60.7,
+          "p99": 60.8,
+          "largest": 60.8,
+          "smallest": 58.9
+        },
+        "CPU_percent_of_one_core": {
+          "samples": 25,
+          "p50": 83.0,
+          "p95": 86.0,
+          "p99": 90.0,
+          "largest": 90.0,
+          "smallest": 78.0
+        },
+        "GPU_command_ms_per_frame": {
+          "samples": 25,
+          "p50": 5.36,
+          "p95": 6.73,
+          "p99": 6.76,
+          "largest": 6.76,
+          "smallest": 4.22
+        },
+        "VU_worker_wait_pct_of_window": {
+          "samples": 25,
+          "p50": 66.0,
+          "p95": 67.0,
+          "p99": 68.0,
+          "largest": 68.0,
+          "smallest": 63.0
+        },
+        "resident_MB": {
+          "samples": 25,
+          "p50": 372.0,
+          "p95": 373.0,
+          "p99": 373.0,
+          "largest": 373.0,
+          "smallest": 372.0
+        },
+        "audio_queued_ms": {
+          "samples": 25,
+          "p50": 79.0,
+          "p95": 95.0,
+          "p99": 96.0,
+          "largest": 96.0,
+          "smallest": 61.0
+        }
+      },
+      "intervals_between_presentations_during_continuous_focus_ms": {
+        "samples": 1543,
+        "p50": 16.667,
+        "p95": 16.667,
+        "p99": 16.667,
+        "largest": 33.334
+      }
+    },
+    "fullscreen": {
+      "log": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-fullscreen-2x-1796595725846064000/stderr",
+        "sha256": "526af76ba5a953aced48e3356e91a077649e3f4b15c37302424ca4e3ecedb7f2"
+      },
+      "activation_log": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-fullscreen-2x-1796595725846064000/activation.log",
+        "sha256": "fbf9db18c5b4bb5d1de37254ed16a7f10a17355115dca281d23b6e63d12d915a"
+      },
+      "activation_receipt": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-fullscreen-2x-1796595725846064000/activation-receipt.json",
+        "sha256": "c3ff40c95ac600f1f64ad94b36661d0c264cf7604e1e491eb2d55d696e577225"
+      },
+      "command": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-fullscreen-2x-1796595725846064000/command.json",
+        "sha256": "afc8676194ea2c019292c50a7407a4fecdba91ccc50e7b7d0115cc3d4defbb4d"
+      },
+      "runner_sha256": "8b4ff677e3ade588419f4d83b320dc670bf350c593e9be045921b73fff10d379",
+      "checkpoint_sha256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+      "matched_scales": false,
+      "scene": "hydra",
+      "scale": 2,
+      "stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": {
+        "frames": 5760,
+        "qwords": 843878514,
+        "primitives": 100976942,
+        "host_errors": 0
+      },
+      "VU1_interpreted_calls": 44880,
+      "window_mode": "fullscreen",
+      "verified_appkit_switches": [],
+      "verified_window_actions": [
+        {
+          "action": "enter",
+          "window_time_since_first_callback_ms": 6869.073,
+          "window_event_delay_ms": 16.955,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 71,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872,
+          "transition_duration_ms": 580.643
+        },
+        {
+          "action": "leave",
+          "window_time_since_first_callback_ms": 11856.047,
+          "window_event_delay_ms": 12.639,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 71,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872,
+          "transition_duration_ms": 537.487
+        },
+        {
+          "action": "enter",
+          "window_time_since_first_callback_ms": 16841.965,
+          "window_event_delay_ms": 6.316,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872,
+          "transition_duration_ms": 560.767
+        },
+        {
+          "action": "leave",
+          "window_time_since_first_callback_ms": 21859.401,
+          "window_event_delay_ms": 9.572,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3168,
+          "transition_duration_ms": 548.916
+        },
+        {
+          "action": "enter",
+          "window_time_since_first_callback_ms": 26841.472,
+          "window_event_delay_ms": 2.085,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872,
+          "transition_duration_ms": 542.916
+        },
+        {
+          "action": "leave",
+          "window_time_since_first_callback_ms": 31843.765,
+          "window_event_delay_ms": 13.751,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872,
+          "transition_duration_ms": 545.874
+        }
+      ],
+      "CoreAudio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "callback_intervals_ms": {
+        "samples": 2064,
+        "p50": 21.333,
+        "p95": 21.437,
+        "p99": 21.481,
+        "largest": 22.368
+      },
+      "audio_shortages": [],
+      "positive_unique_metal_presentations": 2409,
+      "drawable_dimensions": {
+        "1920x1440": 1623,
+        "4480x2520": 788
+      },
+      "focused_SDL_telemetry": {
+        "GS_frames_per_second": {
+          "samples": 40,
+          "p50": 59.9,
+          "p95": 60.8,
+          "p99": 60.9,
+          "largest": 60.9,
+          "smallest": 59.7
+        },
+        "CPU_percent_of_one_core": {
+          "samples": 40,
+          "p50": 82.0,
+          "p95": 86.0,
+          "p99": 90.0,
+          "largest": 90.0,
+          "smallest": 75.0
+        },
+        "GPU_command_ms_per_frame": {
+          "samples": 40,
+          "p50": 5.44,
+          "p95": 7.25,
+          "p99": 7.28,
+          "largest": 7.28,
+          "smallest": 4.25
+        },
+        "VU_worker_wait_pct_of_window": {
+          "samples": 40,
+          "p50": 65.0,
+          "p95": 68.0,
+          "p99": 69.0,
+          "largest": 69.0,
+          "smallest": 57.0
+        },
+        "resident_MB": {
+          "samples": 40,
+          "p50": 259.0,
+          "p95": 372.0,
+          "p99": 373.0,
+          "largest": 373.0,
+          "smallest": 258.0
+        },
+        "audio_queued_ms": {
+          "samples": 40,
+          "p50": 75.0,
+          "p95": 91.0,
+          "p99": 95.0,
+          "largest": 95.0,
+          "smallest": 60.0
+        }
+      },
+      "intervals_between_presentations_during_continuous_focus_ms": {
+        "samples": 2175,
+        "p50": 16.667,
+        "p95": 16.667,
+        "p99": 16.667,
+        "largest": 50.0
+      }
+    },
+    "minimize_restore": {
+      "log": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-minimize-2x-1796595770684457000/stderr",
+        "sha256": "36ad584abf9629fe6a3c42e51eed6a3ec2ed2b68028f3af1fe6418a4c530cec4"
+      },
+      "activation_log": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-minimize-2x-1796595770684457000/activation.log",
+        "sha256": "cc1001cad01a83fe1d5551204456f33ed65da7d8ede5f5d91ec67fd05cfbf29b"
+      },
+      "activation_receipt": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-minimize-2x-1796595770684457000/activation-receipt.json",
+        "sha256": "03c344001fb9d0356562f90874c58d476f6003ececfd926aed00770b0cfa6825"
+      },
+      "command": {
+        "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/hydra-minimize-2x-1796595770684457000/command.json",
+        "sha256": "8eaef839dfa7fe4646b14820b25d7873de57369740ca31469d0cc200b24e1751"
+      },
+      "runner_sha256": "8b4ff677e3ade588419f4d83b320dc670bf350c593e9be045921b73fff10d379",
+      "checkpoint_sha256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+      "matched_scales": false,
+      "scene": "hydra",
+      "scale": 2,
+      "stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": {
+        "frames": 5760,
+        "qwords": 843878514,
+        "primitives": 100976942,
+        "host_errors": 0
+      },
+      "VU1_interpreted_calls": 44880,
+      "window_mode": "minimize",
+      "verified_appkit_switches": [],
+      "verified_window_actions": [
+        {
+          "action": "minimize",
+          "window_time_since_first_callback_ms": 6879.984,
+          "window_event_delay_ms": 6.703,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "restore",
+          "window_time_since_first_callback_ms": 12418.917,
+          "window_event_delay_ms": 552.734,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "minimize",
+          "window_time_since_first_callback_ms": 16882.468,
+          "window_event_delay_ms": 5.319,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "restore",
+          "window_time_since_first_callback_ms": 22429.875,
+          "window_event_delay_ms": 559.38,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "minimize",
+          "window_time_since_first_callback_ms": 26865.961,
+          "window_event_delay_ms": 5.338,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        },
+        {
+          "action": "restore",
+          "window_time_since_first_callback_ms": 32437.193,
+          "window_event_delay_ms": 564.585,
+          "key_and_active_at_observation": true,
+          "callbacks_next_1500_ms": 70,
+          "audio_underruns_next_1500_ms": 0,
+          "min_queued_frames_next_1500_ms": 3872
+        }
+      ],
+      "CoreAudio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "callback_intervals_ms": {
+        "samples": 2064,
+        "p50": 21.334,
+        "p95": 21.432,
+        "p99": 21.479,
+        "largest": 21.574
+      },
+      "audio_shortages": [],
+      "positive_unique_metal_presentations": 1623,
+      "drawable_dimensions": {
+        "1920x1440": 1623
+      },
+      "focused_SDL_telemetry": {
+        "GS_frames_per_second": {
+          "samples": 25,
+          "p50": 59.9,
+          "p95": 60.0,
+          "p99": 60.8,
+          "largest": 60.8,
+          "smallest": 59.7
+        },
+        "CPU_percent_of_one_core": {
+          "samples": 25,
+          "p50": 82.0,
+          "p95": 85.0,
+          "p99": 87.0,
+          "largest": 87.0,
+          "smallest": 77.0
+        },
+        "GPU_command_ms_per_frame": {
+          "samples": 25,
+          "p50": 5.08,
+          "p95": 6.88,
+          "p99": 6.96,
+          "largest": 6.96,
+          "smallest": 4.32
+        },
+        "VU_worker_wait_pct_of_window": {
+          "samples": 25,
+          "p50": 66.0,
+          "p95": 67.0,
+          "p99": 67.0,
+          "largest": 67.0,
+          "smallest": 64.0
+        },
+        "resident_MB": {
+          "samples": 25,
+          "p50": 372.0,
+          "p95": 373.0,
+          "p99": 373.0,
+          "largest": 373.0,
+          "smallest": 371.0
+        },
+        "audio_queued_ms": {
+          "samples": 25,
+          "p50": 89.0,
+          "p95": 95.0,
+          "p99": 96.0,
+          "largest": 96.0,
+          "smallest": 67.0
+        }
+      },
+      "intervals_between_presentations_during_continuous_focus_ms": {
+        "samples": 1394,
+        "p50": 16.667,
+        "p95": 16.667,
+        "p99": 16.667,
+        "largest": 33.334
+      }
+    }
+  },
+  "reproduction": {
+    "launcher": {
+      "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/launch.py",
+      "sha256": "d6ab5e32912cf6178f4a49eee57548bd8c1fb41fc57c5faf14c766fc55828b31"
+    },
+    "relinker": {
+      "file": ".work/m6-native-window/2026-12-06/C523-hydra-live/relink.py",
+      "sha256": "1daccc3bfd803a9e59d360d25e1c41b8abf887fdfdfd3a75791c7a2b607ded28"
+    },
+    "verifier": {
+      "file": ".work/m6-native-window/2026-12-06/C521-focus-activation/verify.py",
+      "sha256": "594f8cd93d55e4ad6527e856268f15da0d6491a172b4041cd1ae0c8aef8a2d5c"
+    },
+    "harness": {
+      "file": ".work/m6-native-window/2026-12-06/C521-focus-activation/run.py",
+      "sha256": "b25b7c63d53997dadf6990479c61eb329d72fdaad3f0998fd097d6593a762df1"
+    }
+  },
+  "limits": "Three 2,640-frame neutral intervals. The VU1 interpreter was still used. CoreAudio callbacks and Metal actual presentation are measured. Listening, exact UHD output, extended play and integrated launcher acceptance remain open."
+}
