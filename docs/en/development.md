@@ -159,6 +159,7 @@ repeats that check with an already built release binary.
 | `.work/native-tools/adapted*` | Audited tool/source staging; original bootstrap tools preserved |
 | `.work/gs-wgpu/resources/` | Adapted GS shaders, header and receipt per manifest hash; outside the current runner |
 | `.work/gs-wgpu/source/`, `component/` | Verified source, objects, libraries and GS fixture; pinned developer prerequisites |
+| `.work/gs/` | Windows GS objects and libraries, with short slots bound to the full SHA-256 |
 | `.work/gs-wgpu/runners/` | Experimental GS/AOT staging and executables per game/revision; do not replace normal receipts |
 | `<state-dir>/native-gs/artifacts/` | Verified native GS copies by origin hash; independent of mutable AOT build objects |
 | `.work/ps2recomp/games/` | Active receipts identifying builds and hashes |

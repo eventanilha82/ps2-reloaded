@@ -120,7 +120,7 @@ exit /b %errorlevel%
             original_GS_started = $true; guest_CPU_started = $false; physical_GPU_AV_FPS_or_game_acceptance = $false
         }
     } catch {
-        $root = Join-Path $Repo '.work/gs-wgpu/component'
+        $root = Join-Path $Repo '.work/gs'
         if (Test-Path -LiteralPath $root) {
             Get-ChildItem -LiteralPath $root -Filter 'build.log' -File -Recurse | ForEach-Object {
                 Write-Host $_.FullName

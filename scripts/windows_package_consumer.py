@@ -12,7 +12,7 @@ from package_incremental_smoke import consumer_command, verify_consumer_result
 
 def diagnostics(project, study):
     """Retain bounded errors/tails of this consumer's own native logs on failure."""
-    for root in (project / '.work/win-aot', project / '.work/gs-wgpu', study):
+    for root in (project / '.work/win-aot', project / '.work/gs-wgpu', project / '.work/gs', study):
         for path in sorted(root.rglob('*.log')):
             if not path.is_file() or not path.stat().st_size:
                 continue
@@ -34,7 +34,7 @@ def check(project, executable, native_gs, args, env, run):
     if os.name != 'nt':
         raise ValueError('The Windows consumer proof requires its native host')
     project, executable = project.resolve(), executable.resolve()
-    for name in ('.work/native-tools', '.work/gs-wgpu', '.work/win-aot', '.tools/native'):
+    for name in ('.work/native-tools', '.work/gs-wgpu', '.work/gs', '.work/win-aot', '.tools/native'):
         if (project / name).exists():
             raise RuntimeError('Fresh consumer already contains compiled dependency/cache data: ' + name)
     if executable.resolve() != project / 'bin/ps2-reloaded.exe':

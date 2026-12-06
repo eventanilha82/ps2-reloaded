@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "C445-M7",
+  "date": "2026-12-06",
+  "baseline": {
+    "source_commit": "909d48d134f48879e0be4912a3ec64dc9387e3cb",
+    "run": 47600859200,
+    "job": 145928516482,
+    "job_log_SHA256": "64a43047987cf523a3723cd3ccc3850fedf5c1433be710cf37ae665499493fd5",
+    "checkout_warp_mixers_passed": ["web-recomp", "pcsx2"],
+    "extracted_ISO_phase": "actual-consumer-native-ISO-web-recomp",
+    "elapsed_seconds": 223.39,
+    "supervisor_exit": 1,
+    "failure": "lib.exe LNK1181 archiving ps2_reloaded_gs_core.lib",
+    "object_name": "GSDrawScanlineCodeGenerator.all.cpp.obj",
+    "compilation_step_in_log": "133/191",
+    "object_path_from_build_directory_UTF16": 108,
+    "object_absolute_path_UTF16": 261,
+    "candidate_uploaded": false
+  },
+  "candidate": {
+    "windows_component_build": ".work/gs/<slot>/build",
+    "same_install_and_object_path_UTF16": 246,
+    "full_identity_checked_under_component_lock": true,
+    "native_windows_rerun": "pending"
+  }
+}

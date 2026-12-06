@@ -138,10 +138,18 @@ reported `path too long` again when compiling two Direct3D objects with
 `/showIncludes`. The shared Windows configuration makes `clang-cl` write
 dependency files, following upstream CMake. The local control compiled C
 and C++ COFF objects, recorded a header with a 327-byte path in Ninja, and
-rebuilt both objects after changing the header. The extracted ZIP still
-needs to pass on Windows CI.
+rebuilt both objects after changing the header.
 [Evidence](../evidence/windows-clang-depfiles.json) ·
 [Upstream CMake rule](https://github.com/Kitware/CMake/commit/ed0f48e79bd7cffe1fcc18cc6b8539219f14f6d6).
+
+The `909d48d` ZIP cleared SDL. The `lib.exe` tool could not open a GS
+static library object. The reconstructed absolute path has 261 UTF-16 units,
+including CMake's `build` directory. The Windows component now uses
+`.work/gs/<slot>/build`, giving the same path 246 units at the test
+location. The slot remains bound to the full SHA-256 and locked during the
+build. The extracted ZIP still needs to complete the consumer test on CI.
+[CI evidence](../evidence/windows-gs-component-path.json) ·
+[Win32 path limits](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
 
 The Linux native-consumer gate uses `scripts/package_smoke.py --work NEW_DIRECTORY
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The producer

@@ -139,10 +139,19 @@ voltou a registrar `path too long` ao compilar dois objetos Direct3D no
 modo `/showIncludes`. A configuração comum do Windows passa a fazer o
 `clang-cl` gravar as dependências em arquivo, seguindo o CMake upstream.
 O controle local compilou objetos COFF de C e C++, registrou no Ninja um
-header com caminho de 327 bytes e recompilou os dois ao alterá-lo. O
-consumo do ZIP no Windows ainda precisa passar na CI.
+header com caminho de 327 bytes e recompilou os dois ao alterá-lo.
 [Evidência](evidence/windows-clang-depfiles.json) ·
 [Regra upstream do CMake](https://github.com/Kitware/CMake/commit/ed0f48e79bd7cffe1fcc18cc6b8539219f14f6d6).
+
+O ZIP de `909d48d` passou do SDL. O `lib.exe` falhou ao abrir um
+objeto da biblioteca estática do GS. O caminho absoluto reconstruído tem
+261 unidades UTF-16, contando o diretório `build` do CMake. O componente
+Windows passa a usar `.work/gs/<slot>/build`, que deixa o mesmo caminho com
+246 unidades no diretório do ensaio. O slot segue vinculado ao SHA-256
+completo e bloqueado durante a compilação. A CI ainda precisa concluir o
+consumo do ZIP.
+[Evidência da CI](evidence/windows-gs-component-path.json) ·
+[Limite de caminhos Win32](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
 
 O gate Linux de consumo nativo usa `scripts/package_smoke.py --work DIRETORIO_NOVO
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRETORIO`. O produtor

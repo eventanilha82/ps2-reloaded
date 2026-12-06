@@ -368,7 +368,13 @@ pub(crate) fn component(
     };
     let input_revision = identify::hex(&identify::sha256(&serde_json::to_vec(&inputs)?));
     let revision = identify::hex(&identify::sha256(&identity));
-    let parent = gs_source::cache_base(ctx)?.join("component");
+    let cache = gs_source::cache_base(ctx)?;
+    let parent = if windows.is_some() {
+        // MSVC's librarian opens CMake's nested object paths relative to build/.
+        cache.with_file_name("gs")
+    } else {
+        cache.join("component")
+    };
     gs_source::private_directory(&parent)?;
     let directory = if windows.is_some() {
         gs_windows::compact_cache_slot(&parent, &revision)
