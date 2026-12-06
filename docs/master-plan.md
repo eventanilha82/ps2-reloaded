@@ -526,6 +526,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Do baú ao pátio, C473 confirma a abertura e o segundo elevador com R2,
   a cena do portão e o retorno ao controle com retomadas e em processo único
   a partir dos checkpoints após o combate. [C473](evidence/gow1-athens-courtyard.json).
+  No C474, ambos vencem os Cíclopes e entram no corredor. Os dois roteiros de
+  combate divergem após os comandos iniciais comuns. O QTE do Reloaded em
+  processo único conserva o estado final, ciclos e 11 capturas das retomadas.
+  [C474](evidence/gow1-athens-cyclopes.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "C474-M5",
+  "date": "2026-12-06",
+  "scope": "GoW I SCUS_973.99; Reloaded headless Metal 2x and pinned PCSX2 software 1x from the C473 courtyard snapshots.",
+  "source_evidence": "gow1-athens-courtyard.json",
+  "source_archive_sha256": "6d62e3e759ec141f5229f9e04bcb2852b8c575d0026acae329cbc8ed4ea5d364",
+  "shared_card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+  "source_ISO_and_card_preserved": true,
+  "initial_590_frame_control": {
+    "same_seed_movement_and_capture_cadence_in_each_control_pair": true,
+    "same_nominal_attack_schedule_between_runtimes": true,
+    "sampled_hit_counters": {
+      "Metal": {
+        "hits": 19,
+        "frame": 30408
+      },
+      "PCSX2": {
+        "hits": 31,
+        "frame": 27384
+      }
+    },
+    "health_with_and_without_attacks": {
+      "Metal": [
+        35,
+        39
+      ],
+      "PCSX2": [
+        43,
+        22
+      ]
+    },
+    "Metal_interpreted_VU1_calls": {
+      "first_offense": 121,
+      "near_blades": 60
+    }
+  },
+  "native_QTE": {
+    "buttons": [
+      "Triangle",
+      "Cross",
+      "Triangle",
+      "Cross"
+    ],
+    "first_button_control": {
+      "same_seed_and_timing": true,
+      "correct_health": 63,
+      "wrong_button_health": 48,
+      "wrong_button_result": "Kratos is thrown after Square instead of Triangle."
+    },
+    "last_button_control": "Omitting the last Cross leaves the finishing strike incomplete within the same replay budget.",
+    "one_process": {
+      "frames_from_first_prompt": 426,
+      "presses_relative_to_prompt_snapshot": [
+        "4:triangle:8",
+        "100:cross:8",
+        "208:triangle:8",
+        "259:cross:8"
+      ],
+      "identical_captures_by_stage": {
+        "qte-first": 4,
+        "qte-second": 5,
+        "qte-last": 2
+      },
+      "identical_captures_total": 11,
+      "same_final_snapshot_sha256": "af2e0245dbb575f0205e612f39de83c40a3516ecefeac2e86d08738792dba734",
+      "same_stop": [
+        34049,
+        167525151124,
+        "frame limit reached"
+      ]
+    }
+  },
+  "exit": {
+    "observation": "Both finish the encounter and enter the same stone corridor. The late reference route uses blade attacks and shows downed foes and orbs.",
+    "different_late_input_schedules": true,
+    "retained_checkpoints": {
+      "Metal": {
+        "saved_frame": 36698,
+        "state_sha256": "9eadbdad5a4d4a483a89b84a2db1d665a71cfd9b440e1e001046f0e0ebcd9022",
+        "archive_member": "checkpoints/native-doorway.state",
+        "health": 98,
+        "stop": [
+          36699,
+          180563469126,
+          "frame limit reached"
+        ]
+      },
+      "PCSX2": {
+        "saved_frame": 33386,
+        "state_sha256": "d39b98a596b684b0e07b3ba2d2d3047854187071357f2db0533b6300e82d75b2",
+        "archive_member": "checkpoints/pcsx2-doorway.p2s",
+        "health": 66,
+        "stop": [
+          33386,
+          164262802365,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "path": ".work/m5-hydra-phase/2026-12-06/C474-athens-cyclopes/C474-athens-cyclopes.zip",
+      "sha256": "e2e81b56ef951b6120969ef3590636c4910cf63c424cc54581b92ab2a66fdfd5",
+      "bytes": 97063580,
+      "entries": 204
+    },
+    "verified_processes": {
+      "Metal": 16,
+      "PCSX2": 11
+    },
+    "instructions": "Reopen each C473 endpoint in its verified C418 host and use the authored card copy. The archive contains input plans, receipts, selected unmodified frames and both endpoint snapshots."
+  },
+  "limits": [
+    "The one-process comparison covers only the native QTE, from its first button prompt. The PCSX2 route uses resumed snapshots and does not establish QTE equivalence.",
+    "The whole encounter uses separate game states and adjusted inputs. Differences in health, hit count and timing are observations without an attributed runtime cause.",
+    "The checkpoint is after entering the corridor. No new in-game save, full campaign, physical controller, window audio or FPS was accepted."
+  ]
+}

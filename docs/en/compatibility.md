@@ -87,6 +87,10 @@ From the blue chest to the courtyard, both replays open the chest with R2,
 take the second lift and pass the gate cutscene. Both respond to movement
 afterward, including in single-process runs from the after-battle checkpoints.
 [Athens courtyard](../evidence/gow1-athens-courtyard.json).
+In the next encounter, both defeat the Cyclopes and enter the stone hallway.
+On Reloaded, replaying the four-button finisher in one process preserves the
+final state, cycles and 11 common captures.
+[Athens Cyclopes](../evidence/gow1-athens-cyclopes.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

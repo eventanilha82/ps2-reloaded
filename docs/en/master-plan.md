@@ -522,6 +522,10 @@ open while independent work may continue.
   the second lift with R2, the gate cutscene and return to player control in
   segmented and single-process runs from the after-battle checkpoints.
   [C473](../evidence/gow1-athens-courtyard.json).
+  In C474, both runtimes defeat the Cyclopes and enter the hallway. Combat
+  routes diverge after the shared opening inputs. Reloaded's single-process
+  QTE preserves the final state, cycles and 11 captures from the segmented run.
+  [C474](../evidence/gow1-athens-cyclopes.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
