@@ -673,15 +673,22 @@ The tool supervisor uses a private Windows Job Object. The process starts
 suspended, joins the job, then its main thread resumes. Children such as Ninja
 and Clang therefore belong to the same tree from the first instruction.
 Cancellation and deadlines terminate the job, reap the root and check for zero
-active processes. A root that exits leaving active children is rejected. RAII
-owns the handles; closing the last job handle also terminates its processes as
-a final backstop. Unix process groups retain their existing contract.
+active processes. After a successful root exit in the native AOT build, the
+supervisor can stop `vctip.exe` if it is the job's sole active process. The full
+helper path must match the installed executable beside the selected linker in
+an installation registered with Visual Studio Installer. The build
+continues once the telemetry helper exits and the job is empty. Other surviving
+processes fail the command and trigger job cleanup. RAII owns the handles.
+Closing the last job handle also terminates its processes as a final backstop.
+Unix process groups retain their existing contract.
 
 Rust 1.100 is the minimum for stable `ChildExt::main_thread_handle`. Windows CI
 uses its existing installation; Linux pins the same version. Native tests cover
 normal completion, error status, cancellation, deadline and a root abandoning
-a grandchild. Handles acquired while both processes are alive prove that both
-have exited after the supervisor returns.
+a grandchild. They also cover the selected helper, a process with the same name
+at a different path, an additional survivor and cancellation during drain.
+Handles acquired while the processes are alive prove that each has exited when
+the supervisor returns.
 
 Component preparation uses the same Rust API as the build:
 

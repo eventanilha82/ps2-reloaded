@@ -477,6 +477,23 @@ pub fn run_logged(
     timeout: Option<Duration>,
     cancel: &AtomicBool,
 ) -> Result<ExitStatus> {
+    run_logged_inner(
+        command,
+        log,
+        timeout,
+        cancel,
+        #[cfg(windows)]
+        None,
+    )
+}
+
+fn run_logged_inner(
+    command: &mut Command,
+    log: &Path,
+    timeout: Option<Duration>,
+    cancel: &AtomicBool,
+    #[cfg(windows)] optional_helper: Option<&Path>,
+) -> Result<ExitStatus> {
     if let Some(parent) = log.parent() {
         fs::create_dir_all(parent)?;
     }
@@ -502,7 +519,7 @@ pub fn run_logged(
         .stderr(file);
     #[cfg(windows)]
     {
-        windows_process::run(command, timeout, cancel)
+        windows_process::run(command, timeout, cancel, optional_helper)
             .with_context(|| format!("Windows process failed; log: {}", log.display()))
     }
     #[cfg(not(windows))]
@@ -1291,7 +1308,8 @@ mod tests {
         old.stdin(Stdio::null())
             .stdout(file.try_clone()?)
             .stderr(file);
-        let baseline = windows_process::run(&mut old, Some(Duration::from_secs(15)), &cancel)?;
+        let baseline =
+            windows_process::run(&mut old, Some(Duration::from_secs(15)), &cancel, None)?;
         let baseline_text = fs::read_to_string(&old_log)?;
         let log = root.join("production.log");
         fs::write(&log, "prior-log\n")?;

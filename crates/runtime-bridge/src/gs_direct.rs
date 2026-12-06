@@ -380,6 +380,15 @@ fn build_locked(
         backend.name(),
         log.display()
     );
+    #[cfg(windows)]
+    let status = {
+        let tools = windows
+            .as_ref()
+            .context("Missing Windows native build tools")?;
+        let telemetry = tools.optional_linker_telemetry(ctx, &stage, cancel);
+        crate::run_logged_inner(&mut command, &log, None, cancel, telemetry.as_deref())?
+    };
+    #[cfg(not(windows))]
     let status = run_logged(&mut command, &log, None, cancel)?;
     ensure!(
         status.success(),

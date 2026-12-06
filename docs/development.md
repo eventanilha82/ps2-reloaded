@@ -677,15 +677,21 @@ O supervisor de ferramentas usa um Job Object privado no Windows. O processo
 nasce suspenso, entra no job e só então sua thread principal é liberada. Assim,
 filhos como Ninja e Clang pertencem à mesma árvore desde a primeira instrução.
 Cancelamento e prazo encerram o job, aguardam a raiz e conferem zero processos
-ativos. Uma raiz que termina deixando filhos ativos é recusada. Os handles
-ficam sob RAII, com encerramento do job ao fechar o último handle como proteção
-adicional. Os grupos de processos Unix mantêm seu contrato existente.
+ativos. Depois que o build AOT termina com sucesso, o supervisor pode encerrar
+`vctip.exe` quando ele é o único processo ativo no job. O caminho completo do
+auxiliar deve corresponder ao executável instalado ao lado do linker selecionado,
+em uma instalação registrada no Visual Studio Installer.
+O build só prossegue após o auxiliar encerrar e o job esvaziar. Outros processos
+residuais causam falha e limpeza do job. Os handles ficam sob RAII, com
+encerramento do job ao fechar o último handle como proteção adicional. Os grupos
+de processos Unix mantêm seu contrato existente.
 
 Rust 1.100 é o mínimo para usar `ChildExt::main_thread_handle` estável. A CI
 Windows usa a instalação existente; Linux fixa a mesma versão. Os testes nativos
-cobrem conclusão normal, status de erro, cancelamento, prazo e raiz que abandona
-um neto. Handles obtidos enquanto os dois processos estão vivos comprovam a
-saída de ambos após o retorno do supervisor.
+cobrem conclusão normal, status de erro, cancelamento, prazo, raiz que abandona
+um neto. Também conferem o auxiliar selecionado, um homônimo em outro caminho,
+um processo adicional e o cancelamento durante a drenagem. Handles obtidos com
+os processos vivos comprovam que todos encerraram quando o supervisor retorna.
 
 A preparação do componente passa pela mesma API Rust usada no build:
 

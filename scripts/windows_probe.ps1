@@ -377,14 +377,18 @@ $gsSourceReport = [ordered]@{
 $processTests = Invoke-ProbeStep -Name 'Windows-build-process-trees' -Executable $tools['cargo'].path -Arguments @(
     'test', '--release', '--locked', '-p', 'runtime-bridge', 'windows_process::tests::',
     '--', '--test-threads=1') -Seconds 120
-if ($processTests -notmatch '(?m)^test result: ok[.] 5 passed; 0 failed; 1 ignored;') {
-    throw 'Missing five native Windows process-tree contracts; the ignored case is the child-only fixture.'
+if ($processTests -notmatch '(?m)^test result: ok[.] 9 passed; 0 failed; 1 ignored;') {
+    throw 'Missing nine native Windows process-tree contracts; the ignored case is the child-only fixture.'
 }
 $processReport = [ordered]@{
-    passed = $true; cases = 5; child_only_fixture_ignored_in_parent = 1
+    passed = $true; cases = 9; child_only_fixture_ignored_in_parent = 1
     normal_completion = $true; nonzero_status_preserved = $true
     cancellation_stops_root_and_grandchild = $true; deadline_stops_root_and_grandchild = $true
     successful_root_with_live_grandchild_rejected = $true
+    selected_optional_helper_stopped_after_success = $true
+    same_named_helper_from_another_path_rejected = $true
+    selected_helper_with_unrelated_survivor_rejected = $true
+    cancelled_drain_with_selected_helper_rejected = $true
     handles_acquired_while_both_processes_alive_and_checked_after_return = $true
     starts_suspended_then_joins_private_kill_on_close_job = $true
 }

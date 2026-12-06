@@ -1,26 +1,38 @@
 //! Own every build-tool descendant from creation through completion.
 //! The initial thread stays suspended until the process belongs to our job.
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Result, ensure};
 use std::{
+    ffi::OsString,
     mem::{MaybeUninit, size_of},
     os::windows::{
+        ffi::OsStringExt,
         io::{AsRawHandle, FromRawHandle, OwnedHandle},
         process::{ChildExt, CommandExt},
     },
+    path::Path,
     process::{Child, Command, ExitStatus},
     ptr::{null, null_mut},
     sync::atomic::{AtomicBool, Ordering},
     thread,
     time::{Duration, Instant},
 };
-use windows_sys::Win32::System::{
-    JobObjects::{
-        AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
-        JOBOBJECT_BASIC_ACCOUNTING_INFORMATION, JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
-        JobObjectBasicAccountingInformation, JobObjectExtendedLimitInformation,
-        QueryInformationJobObject, SetInformationJobObject, TerminateJobObject,
+use windows_sys::Win32::{
+    Foundation::WAIT_OBJECT_0,
+    System::{
+        JobObjects::{
+            AssignProcessToJobObject, CreateJobObjectW, IsProcessInJob,
+            JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, JOBOBJECT_BASIC_ACCOUNTING_INFORMATION,
+            JOBOBJECT_BASIC_PROCESS_ID_LIST, JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+            JobObjectBasicAccountingInformation, JobObjectBasicProcessIdList,
+            JobObjectExtendedLimitInformation, QueryInformationJobObject, SetInformationJobObject,
+            TerminateJobObject,
+        },
+        Threading::{
+            CREATE_SUSPENDED, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE,
+            PROCESS_TERMINATE, QueryFullProcessImageNameW, ResumeThread, TerminateProcess,
+            WaitForSingleObject,
+        },
     },
-    Threading::{CREATE_SUSPENDED, ResumeThread},
 };
 
 struct Job(OwnedHandle);
@@ -84,6 +96,63 @@ impl Job {
         // SAFETY: the successful query initialized the complete structure.
         Ok(unsafe { info.assume_init() }.ActiveProcesses)
     }
+    fn optional_helper(&self, expected: &Path) -> Option<OwnedHandle> {
+        let mut list = MaybeUninit::<JOBOBJECT_BASIC_PROCESS_ID_LIST>::uninit();
+        // SAFETY: the buffer fits one member. Treat failure or truncation as
+        // unknown survivors so the ordinary failure and cleanup still apply.
+        let complete = unsafe {
+            QueryInformationJobObject(
+                self.0.as_raw_handle(),
+                JobObjectBasicProcessIdList,
+                list.as_mut_ptr().cast(),
+                size_of::<JOBOBJECT_BASIC_PROCESS_ID_LIST>() as u32,
+                null_mut(),
+            )
+        };
+        if complete == 0 {
+            return None;
+        }
+        // SAFETY: the query succeeded with the correct output size.
+        let list = unsafe { list.assume_init() };
+        if list.NumberOfAssignedProcesses != 1 || list.NumberOfProcessIdsInList != 1 {
+            return None;
+        }
+        let pid = u32::try_from(list.ProcessIdList[0]).ok()?;
+        // SAFETY: the non-inheritable handle is used only after checking
+        // membership on that same handle, which also guards against PID reuse.
+        let raw = unsafe {
+            OpenProcess(
+                PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | PROCESS_SYNCHRONIZE,
+                0,
+                pid,
+            )
+        };
+        if raw.is_null() {
+            return None;
+        }
+        // SAFETY: the handle is fresh and non-null.
+        let process = unsafe { OwnedHandle::from_raw_handle(raw) };
+        let mut owned = 0;
+        // SAFETY: both handles are live and owned is valid writable storage.
+        if unsafe { IsProcessInJob(process.as_raw_handle(), self.0.as_raw_handle(), &mut owned) }
+            == 0
+            || owned == 0
+        {
+            return None;
+        }
+        let mut image = vec![0u16; 32_768];
+        let mut length = image.len() as u32;
+        // SAFETY: the buffer capacity and the writable length match the API.
+        if unsafe {
+            QueryFullProcessImageNameW(process.as_raw_handle(), 0, image.as_mut_ptr(), &mut length)
+        } == 0
+        {
+            return None;
+        }
+        let image = OsString::from_wide(&image[..length as usize]);
+        (rea_launcher::paths::simplify_extended_length(Path::new(&image)) == expected)
+            .then_some(process)
+    }
     fn wait_empty(&self, limit: Duration) -> Result<bool> {
         let until = Instant::now() + limit;
         loop {
@@ -127,6 +196,7 @@ pub(crate) fn run(
     command: &mut Command,
     timeout: Option<Duration>,
     cancel: &AtomicBool,
+    optional_helper: Option<&Path>,
 ) -> Result<ExitStatus> {
     let job = Job::new()?;
     command.creation_flags(CREATE_SUSPENDED);
@@ -135,6 +205,17 @@ pub(crate) fn run(
         .with_context(|| format!("Cannot start {:?}", command.get_program()))?;
     let outcome = (|| {
         job.assign(&child)?;
+        let started = Instant::now();
+        let check_limit = || -> Result<()> {
+            ensure!(
+                !cancel.load(Ordering::Relaxed)
+                    && timeout.is_none_or(|limit| started.elapsed() < limit),
+                "Process stopped (interrupted or time limit reached)"
+            );
+            Ok(())
+        };
+        // The caller can be cancelled while preparing the command.
+        check_limit()?;
         // SAFETY: std owns the suspended main thread, borrowed for this call.
         let suspended = unsafe { ResumeThread(child.main_thread_handle().as_raw_handle()) };
         ensure!(
@@ -146,20 +227,47 @@ pub(crate) fn run(
             suspended == 1,
             "Build main thread has an unexpected suspend count"
         );
-        let started = Instant::now();
+        let mut drain_until = None;
+        let mut stopping_helper: Option<OwnedHandle> = None;
         loop {
+            check_limit()?;
             if let Some(status) = child.try_wait()? {
-                ensure!(
-                    job.wait_empty(Duration::from_secs(1))?,
-                    "Build root exited with active descendants"
-                );
-                child.wait()?;
-                return Ok(status);
-            }
-            if cancel.load(Ordering::Relaxed)
-                || timeout.is_some_and(|limit| started.elapsed() >= limit)
-            {
-                bail!("Process stopped (interrupted or time limit reached)");
+                let drained = || -> Result<bool> {
+                    Ok(job.active()? == 0
+                        && stopping_helper.as_ref().is_none_or(|process| {
+                            // SAFETY: the retained handle has synchronize access.
+                            (unsafe { WaitForSingleObject(process.as_raw_handle(), 0) })
+                                == WAIT_OBJECT_0
+                        }))
+                };
+                if drained()? {
+                    child.wait()?;
+                    check_limit()?;
+                    if stopping_helper.is_some() {
+                        eprintln!("Stopped the MSVC telemetry helper after the native build");
+                    }
+                    return Ok(status);
+                }
+                let deadline =
+                    drain_until.get_or_insert_with(|| Instant::now() + Duration::from_secs(1));
+                if Instant::now() >= *deadline {
+                    let helper = if status.success() && stopping_helper.is_none() {
+                        optional_helper.and_then(|expected| job.optional_helper(expected))
+                    } else {
+                        None
+                    };
+                    check_limit()?;
+                    // SAFETY: the same handle proved identity and job membership.
+                    if let Some(process) = helper.filter(|process| unsafe {
+                        TerminateProcess(process.as_raw_handle(), 1) != 0
+                    }) {
+                        stopping_helper = Some(process);
+                        *deadline = Instant::now() + Duration::from_secs(5);
+                    } else {
+                        // The last process can exit during the identity check.
+                        ensure!(drained()?, "Build root exited with active descendants");
+                    }
+                }
             }
             thread::sleep(Duration::from_millis(25));
         }
@@ -191,9 +299,7 @@ mod tests {
         sync::Arc,
         time::{SystemTime, UNIX_EPOCH},
     };
-    use windows_sys::Win32::System::Threading::{
-        GetExitCodeProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
-    };
+    use windows_sys::Win32::System::Threading::GetExitCodeProcess;
 
     const FIXTURE: &str = "windows_process::tests::child_fixture";
     const ROOT_ENV: &str = "PS2_OWN_PROCESS_FIXTURE_DIR";
@@ -201,12 +307,18 @@ mod tests {
     const ROLE_ENV: &str = "PS2_OWN_PROCESS_FIXTURE_ROLE";
 
     fn fixture_command(root: &Path, mode: &str, role: &str) -> Result<Command> {
-        let executable = std::env::current_exe().with_context(|| {
-            format!(
-                "Cannot locate own {mode}/{role} process fixture: {}",
-                root.display()
-            )
-        })?;
+        let executable = match (mode, role) {
+            ("helper" | "helper-and-orphan" | "cancel-helper", "leaf") => {
+                root.join("selected/vctip.exe")
+            }
+            ("same-name", "leaf") => root.join("other/vctip.exe"),
+            _ => std::env::current_exe().with_context(|| {
+                format!(
+                    "Cannot locate own {mode}/{role} process fixture: {}",
+                    root.display()
+                )
+            })?,
+        };
         let mut command = Command::new(executable);
         command
             .args([FIXTURE, "--exact", "--ignored", "--nocapture"])
@@ -236,23 +348,30 @@ mod tests {
         let root =
             PathBuf::from(std::env::var_os(ROOT_ENV).context("Missing owned fixture directory")?);
         let mode = std::env::var(MODE_ENV)?;
-        if std::env::var(ROLE_ENV)? == "leaf" {
+        let role = std::env::var(ROLE_ENV)?;
+        if matches!(role.as_str(), "leaf" | "extra") {
             rea_launcher::fsx::write_atomic(
-                &root.join("leaf.pid"),
+                &root.join(format!("{role}.pid")),
                 std::process::id().to_string(),
             )?;
             wait_file(&root.join("leaf-stop"))?;
         } else {
+            ensure!(role == "root", "Unknown process fixture role");
             rea_launcher::fsx::write_atomic(
                 &root.join("root.pid"),
                 std::process::id().to_string(),
             )?;
             let mut leaf = fixture_command(&root, &mode, "leaf")?.spawn()?;
+            if mode == "helper-and-orphan" {
+                let mut extra = fixture_command(&root, &mode, "extra")?.spawn()?;
+                // Deliberately leave this owned grandchild running too.
+                ensure!(extra.try_wait()?.is_none(), "Extra fixture exited too soon");
+            }
             wait_file(&root.join("observed"))?;
             if matches!(mode.as_str(), "normal" | "failure") {
                 fs::write(root.join("leaf-stop"), "stop")?;
             }
-            if mode != "orphan" {
+            if matches!(mode.as_str(), "normal" | "failure" | "cancel" | "deadline") {
                 ensure!(leaf.wait()?.success(), "Own leaf failed");
             }
             ensure!(mode != "failure", "Intentional own fixture failure");
@@ -260,10 +379,13 @@ mod tests {
         Ok(())
     }
     fn observe(root: PathBuf, cancel: Arc<AtomicBool>, mode: String) -> Result<Vec<OwnedHandle>> {
-        wait_file(&root.join("root.pid"))?;
-        wait_file(&root.join("leaf.pid"))?;
+        let mut files = vec!["root.pid", "leaf.pid"];
+        if mode == "helper-and-orphan" {
+            files.push("extra.pid");
+        }
         let mut handles = Vec::new();
-        for name in ["root.pid", "leaf.pid"] {
+        for name in files {
+            wait_file(&root.join(name))?;
             let pid = fs::read_to_string(root.join(name))
                 .with_context(|| {
                     format!(
@@ -273,7 +395,13 @@ mod tests {
                 })?
                 .parse::<u32>()?;
             // SAFETY: observation only; these PIDs came from this owned fixture.
-            let raw = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
+            let raw = unsafe {
+                OpenProcess(
+                    PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SYNCHRONIZE,
+                    0,
+                    pid,
+                )
+            };
             ensure!(
                 !raw.is_null(),
                 "Cannot observe live own process: {}",
@@ -288,6 +416,12 @@ mod tests {
         if mode == "cancel" {
             cancel.store(true, Ordering::Relaxed);
         }
+        if mode == "cancel-helper" {
+            // SAFETY: the root handle has synchronize access and is owned here.
+            let stopped = unsafe { WaitForSingleObject(handles[0].as_raw_handle(), 5_000) };
+            ensure!(stopped == WAIT_OBJECT_0, "Root did not exit before cancel");
+            cancel.store(true, Ordering::Relaxed);
+        }
         Ok(handles)
     }
     fn exercise(mode: &str) -> Result<()> {
@@ -300,6 +434,25 @@ mod tests {
             ));
         fs::create_dir_all(&root)
             .with_context(|| format!("Cannot create own process fixture: {}", root.display()))?;
+        let helper = if matches!(
+            mode,
+            "helper" | "same-name" | "helper-and-orphan" | "cancel-helper"
+        ) {
+            let selected = root.join("selected");
+            fs::create_dir(&selected)?;
+            let helper = selected.join("vctip.exe");
+            fs::copy(std::env::current_exe()?, &helper)?;
+            if mode == "same-name" {
+                let other = root.join("other");
+                fs::create_dir(&other)?;
+                fs::copy(&helper, other.join("vctip.exe"))?;
+            }
+            Some(rea_launcher::paths::simplify_extended_length(
+                &helper.canonicalize()?,
+            ))
+        } else {
+            None
+        };
         let cancel = Arc::new(AtomicBool::new(false));
         let observer = {
             let root = root.clone();
@@ -308,17 +461,18 @@ mod tests {
             thread::spawn(move || observe(root, cancel, mode))
         };
         let mut command = fixture_command(&root, mode, "root")?;
-        let outcome = crate::run_logged(
+        let outcome = crate::run_logged_inner(
             &mut command,
             &root.join("process.log"),
             Some(Duration::from_secs(if mode == "deadline" { 5 } else { 15 })),
             &cancel,
+            helper.as_deref(),
         );
         let handles = observer
             .join()
             .map_err(|_| anyhow::anyhow!("Own process observer panicked"))?
             .with_context(|| format!("Own process observer failed: {}", root.display()))?;
-        for handle in &handles {
+        for (index, handle) in handles.iter().enumerate() {
             let mut exit = 259u32; // STILL_ACTIVE
             // SAFETY: handles were acquired while both own processes were live.
             let ok = unsafe { GetExitCodeProcess(handle.as_raw_handle(), &mut exit) };
@@ -326,11 +480,17 @@ mod tests {
                 ok != 0 && exit != 259,
                 "Owned process is still active after run_logged returned"
             );
+            if mode == "helper" {
+                ensure!(exit == index as u32, "Unexpected optional helper exit");
+            }
         }
-        if mode == "normal" {
+        if matches!(mode, "normal" | "helper") {
             ensure!(outcome?.success(), "Normal process tree failed");
         } else if mode == "failure" {
             ensure!(!outcome?.success(), "Nonzero root status was lost");
+        } else if mode == "cancel-helper" {
+            let error = outcome.expect_err("Cancelled drain was accepted");
+            ensure!(format!("{error:#}").contains("interrupted or time limit reached"));
         } else {
             ensure!(
                 outcome.is_err(),
@@ -366,5 +526,21 @@ mod tests {
     #[test]
     fn successful_root_cannot_leave_a_live_grandchild() -> Result<()> {
         exercise("orphan")
+    }
+    #[test]
+    fn successful_root_can_finish_after_stopping_the_selected_helper() -> Result<()> {
+        exercise("helper")
+    }
+    #[test]
+    fn successful_root_cannot_leave_same_named_helper_from_another_path() -> Result<()> {
+        exercise("same-name")
+    }
+    #[test]
+    fn selected_helper_does_not_allow_an_unrelated_survivor() -> Result<()> {
+        exercise("helper-and-orphan")
+    }
+    #[test]
+    fn cancellation_during_drain_keeps_the_build_failed() -> Result<()> {
+        exercise("cancel-helper")
     }
 }
