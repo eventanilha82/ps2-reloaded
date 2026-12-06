@@ -1377,9 +1377,9 @@ stretched output does not satisfy the requirement.
   1×/2×, virtual X11 and whole-state continuation. Five cached files retain
   SHA/mtime; six GS states and guest cycles match the control. Installed tools,
   Lavapipe/dummy audio; games and clean installation retain separate acceptance.
-  The `3983c6a` TAR.GZ passed CI with same-archive recovery and incremental
-  update. The download passed SHA-256, receipt and 927-file inventory checks.
-  [Linux package](../evidence/linux-x86-package-3983c6a.json).
+  The `c4ed8b1` TAR.GZ passed CI with same-archive recovery and incremental
+  update. The download passed SHA-256, receipt and 935-file inventory checks.
+  [Linux package](../evidence/linux-x86-package-c4ed8b1.json).
 
 - [x] Qualify the public ISO→EE/VU AOT→GS/D3D12 flow on Windows x86_64/
   WARP: registration/run/verify, both mixers, Win32/dummy audio, whole states
@@ -1508,7 +1508,7 @@ stretched output does not satisfy the requirement.
   [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
   [Windows matrix](cli-validation.md#reproduction) ·
   [Incremental continuation](../evidence/native-package-incremental.json) ·
-  [Linux package execution](../evidence/linux-x86-package-3983c6a.json) ·
+  [Linux package execution](../evidence/linux-x86-package-c4ed8b1.json) ·
   [Windows package execution](../evidence/windows-x86-package-8fa50bb.json).
 - [ ] Qualify Developer ID signing and notarization when applicable to
   the distribution channel. The local candidate uses ad hoc signing.

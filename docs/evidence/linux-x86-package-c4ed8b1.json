@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "C455-M7-Linux",
+  "date": "2026-12-06",
+  "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+  "scope": "Linux x86_64 in private CI. Verified TAR.GZ and owned ISO on Vulkan/Lavapipe, virtual X11 and dummy audio.",
+  "ci": {
+    "run": 47607006661,
+    "job": 145947795987,
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "job_seconds": 1607,
+    "archive_SHA256": "ad63f12829117f843d3b861e6a3ed03ee9f538e1771f316db13a78c168530b37",
+    "package_files": 935,
+    "raw_log_SHA256": "4437ba1338227e485f1ab85a6e6e5b8121d760530013519734768bbd831fdeff",
+    "log_gzip_SHA256": "ca93a820d86911521f5dab3f13185b6702cab7b8dcb72af5b4c8f28337283308",
+    "checkout_job": 145947796137,
+    "private_log": ".work/m7-closeout/2026-12-06/C455-doc-batch-c4ed8b1/linux-native-success.log.gz",
+    "native_ISO_seconds": 760.66,
+    "incremental_seconds": 659.37
+  },
+  "transport": {
+    "github_artifact": 15970428107,
+    "envelope_SHA256": "4c4e7417e7f6d24720168279c8c3e8f4448833ae1ba24e3a8a49c815c658c7b4",
+    "archive": "dist/ci/linux-x86_64/c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d-github-47607006661-1/ps2-reloaded-linux-x86_64-1796530434760871399.tar.gz",
+    "archive_bytes": 31102457,
+    "archive_SHA256": "ad63f12829117f843d3b861e6a3ed03ee9f538e1771f316db13a78c168530b37",
+    "receipt_SHA256": "2d2f48986c9c183619779f339858e1085ab3c65dbbee51fb41c6486b9eb96b9b",
+    "catalog_SHA256": "723eabf7d7666728e68b5d698805bd6735cb914098afa08d6d8b7eedf099a605",
+    "launcher_SHA256": "610f763768e29408fb4deb045392962159bbfce30c2cd66925bf8f487cad1a4c",
+    "launcher_architecture": "ELF64 x86_64",
+    "verified_payload_files": 935
+  },
+  "consumer": {
+    "owned_ISO_SHA256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "mixer": "pcsx2",
+    "scales": [
+      1,
+      2
+    ],
+    "cached_frames_per_scale": 8,
+    "cached_cycles_per_scale": 40402403,
+    "both_whole_state_resumes_equal": true,
+    "native_option_report_SHA256": "b849a62c421066f094f801225a1b04877cb8d21c779e3cac95ef9d84f11e7568",
+    "interpreted_VU1_calls": [
+      1,
+      0,
+      0
+    ],
+    "incremental_RAM_and_cycles_equal": true,
+    "mid_build_cancellation_reaped": true,
+    "same_archive_recovery_preserved_card_marker_and_cache": 7,
+    "supervised_process_groups_closed": 28
+  },
+  "retail_or_physical_devices_or_clean_host_qualified": false
+}

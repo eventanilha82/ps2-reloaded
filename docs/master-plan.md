@@ -1390,9 +1390,9 @@ esticar a saída não atende ao critério.
   X11 virtual e retomada integral. Cinco arquivos em cache mantêm SHA/mtime;
   seis estados GS e ciclos coincidem com o controle. Ferramentas instaladas,
   Lavapipe/áudio dummy; jogos e instalação limpa mantêm aceite separado.
-  O TAR.GZ de `3983c6a` passou em CI com recuperação do mesmo archive e
+  O TAR.GZ de `c4ed8b1` passou em CI com recuperação do mesmo archive e
   atualização incremental. O download passou em SHA-256, recibo e inventário
-  de 927 arquivos. [Pacote Linux](evidence/linux-x86-package-3983c6a.json).
+  de 935 arquivos. [Pacote Linux](evidence/linux-x86-package-c4ed8b1.json).
 
 - [x] Qualificar o fluxo público ISO→EE/VU AOT→GS/D3D12 no Windows
   x86_64/WARP: registro/run/verify, ambos os mixers, Win32/áudio dummy,
@@ -1524,7 +1524,7 @@ esticar a saída não atende ao critério.
   [Integração Linux](evidence/linux-package-cli-options-gate.json) ·
   [Matriz Windows](cli-validation.md#reprodução) ·
   [Continuação incremental](evidence/native-package-incremental.json) ·
-  [Execução do pacote Linux](evidence/linux-x86-package-3983c6a.json) ·
+  [Execução do pacote Linux](evidence/linux-x86-package-c4ed8b1.json) ·
   [Execução do pacote Windows](evidence/windows-x86-package-8fa50bb.json).
 - [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
   ao canal de distribuição. O candidato local usa assinatura ad hoc.

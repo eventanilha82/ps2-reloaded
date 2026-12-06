@@ -184,13 +184,13 @@ base package generation.
 Linux CI uses independent checkout and extracted-package jobs with the same
 pins and 40 minutes each. The package job prepares inputs in its own consumer
 and logs each step's start, time limit and duration. The supervisor supplies
-the exit code when available. At `552ad17`, the package job passed in
-19 min 16 s with Lavapipe, virtual X11 and dummy audio. `compile-vu`
+the exit code when available. At `c4ed8b1`, the package job passed in
+26 min 47 s with Lavapipe, virtual X11 and dummy audio. `compile-vu`
 and `refresh-runtime` preserved RAM and cycles and cut interpreted VU1
 calls from 1 to 0. The received pair passed SHA-256, receipt and
-931-file inventory checks.
+935-file inventory checks.
 [Linux CI time budget](../evidence/linux-package-ci-budget.json) ·
-[Verified Linux package](../evidence/linux-x86-package-552ad17.json).
+[Verified Linux package](../evidence/linux-x86-package-c4ed8b1.json).
 
 The recovery test uses the same archive as an already prepared installation.
 A short copy leaves a partial launcher, and the verifier in the clean

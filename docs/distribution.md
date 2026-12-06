@@ -185,13 +185,13 @@ desse gate é registrado separadamente da geração básica do pacote.
 Na CI Linux, checkout e pacote extraído usam jobs independentes com os
 mesmos pins e 40 minutos para cada um. O job do pacote prepara os insumos
 no próprio consumidor e registra início, limite e duração das etapas.
-O código de saída vem do supervisor quando disponível. Em `552ad17`, o job
-do pacote passou em 19 min 16 s com Lavapipe, X11 virtual e áudio dummy.
+O código de saída vem do supervisor quando disponível. Em `c4ed8b1`, o job
+do pacote passou em 26 min 47 s com Lavapipe, X11 virtual e áudio dummy.
 `compile-vu` e `refresh-runtime` conservaram RAM e ciclos e levaram as
 chamadas VU1 interpretadas de 1 para 0. O par recebido passou em SHA-256,
-recibo e inventário de 931 arquivos.
+recibo e inventário de 935 arquivos.
 [Orçamento da CI Linux](evidence/linux-package-ci-budget.json) ·
-[Pacote Linux verificado](evidence/linux-x86-package-552ad17.json).
+[Pacote Linux verificado](evidence/linux-x86-package-c4ed8b1.json).
 
 O teste de recuperação usa o mesmo archive de uma instalação já preparada.
 O executável recebe uma cópia curta e o verificador da extração íntegra
