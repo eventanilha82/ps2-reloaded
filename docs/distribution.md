@@ -228,9 +228,11 @@ pacote, use `scripts/package_smoke.py --upgrade PAR_ANTIGO PAR_NOVO
 própria. A prova usa o mesmo runner e cartão antes e depois de aplicar o
 segundo pacote. No Windows, passe também `--vcvars`,
 `--windows-proof-driver` e `--supervisor` do perfil x64.
-A CI Linux permite a mesma prova por disparo manual do workflow `ci`.
-Preencha `upgrade` com duas referências `RUN/ARTEFATO/SHA256_DO_TAR_GZ`
-separadas por espaço, começando pelo pacote anterior.
+O workflow `ci` oferece a mesma prova por disparo manual em
+`linux-x86_64` ou `windows-x86_64`, conforme `upgrade_platform`.
+Preencha `upgrade` com duas referências `RUN/ARTEFATO/SHA256_DO_ARCHIVE`
+separadas por espaço, começando pelo pacote anterior. O job Windows prepara
+o supervisor e exercita os dois mixers em D3D12/WARP.
 
 ## Candidato local macOS
 

@@ -226,9 +226,11 @@ To prepare a disposable predecessor profile from its delivery pair, use
 The CLI shipped in the predecessor builds the owned ISO. The check uses the
 same runner and memory card before and after applying the second package.
 On Windows, also pass the x64 `--vcvars`, `--windows-proof-driver` and
-`--supervisor` inputs. The Linux `ci` workflow also accepts a manual
-upgrade test. Enter two space-separated `RUN/ARTIFACT/TAR_GZ_SHA256`
-references in `upgrade`, starting with the predecessor.
+`--supervisor` inputs. The `ci` workflow accepts a manual upgrade test
+when `upgrade_platform` selects `linux-x86_64` or `windows-x86_64`.
+Enter two space-separated `RUN/ARTIFACT/ARCHIVE_SHA256` references in
+`upgrade`, starting with the predecessor. The Windows job prepares the
+supervisor and exercises both mixers on D3D12/WARP.
 
 ## Local macOS candidate
 

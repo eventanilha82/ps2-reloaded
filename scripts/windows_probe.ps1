@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Use installed tools only. The native CLI is separate from the pending GS/game builder.
 [CmdletBinding()]
-param()
+param([string]$UpgradePrevious, [string]$UpgradeCandidate)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows -or -not [Environment]::Is64BitProcess) {
@@ -9,6 +9,33 @@ if (-not $IsWindows -or -not [Environment]::Is64BitProcess) {
 }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $work = Join-Path $repo ('.work/windows-native/' + [Guid]::NewGuid().ToString('N'))
+$upgradeRequested = $PSBoundParameters.ContainsKey('UpgradePrevious') -or $PSBoundParameters.ContainsKey('UpgradeCandidate')
+if ($upgradeRequested) {
+    if ([string]::IsNullOrWhiteSpace($UpgradePrevious) -or [string]::IsNullOrWhiteSpace($UpgradeCandidate)) {
+        throw 'Supply both verified Windows delivery pairs.'
+    }
+    $previousPair = (Resolve-Path -LiteralPath $UpgradePrevious).Path
+    $candidatePair = (Resolve-Path -LiteralPath $UpgradeCandidate).Path
+    $installedPython = (Get-Command python.exe -CommandType Application | Select-Object -First 1).Source
+    $checkPaths = @'
+from pathlib import Path
+import sys
+
+previous, candidate, work, target, cache, temporary = (Path(name).resolve() for name in sys.argv[1:])
+
+def within(path, directory):
+    return directory.is_dir() and any(parent.is_dir() and parent.samefile(directory)
+                                      for parent in (path, *path.parents))
+
+for pair in (previous, candidate):
+    if (any(within(root, pair) for root in (work, target, cache, temporary)) or
+            any(within(pair, root) for root in (target, cache))):
+        raise SystemExit('Windows proof output must be outside both candidate directories')
+'@
+    & $installedPython -B -c $checkPaths $previousPair $candidatePair $work `
+        (Join-Path $repo 'target') (Join-Path $repo '.cache/cargo') ([IO.Path]::GetTempPath())
+    if ($LASTEXITCODE -ne 0) { throw 'Windows proof outputs overlap a delivery pair or could not be verified.' }
+}
 $null = New-Item -ItemType Directory -Path $work
 $utf8 = [Text.UTF8Encoding]::new($false)
 $records = [Collections.Generic.List[object]]::new()
@@ -72,6 +99,17 @@ function Invoke-ProbeStep {
     } finally { $process.Dispose() }
 }
 
+function Assert-NativeAmd64 {
+    param([string]$Path)
+    $data = [IO.File]::ReadAllBytes($Path)
+    if ($data.Length -lt 256 -or $data[0] -ne 0x4d -or $data[1] -ne 0x5a) { throw "Not a PE executable: $Path" }
+    $pe = [BitConverter]::ToInt32($data, 0x3c)
+    if ($pe -lt 0 -or $pe -gt $data.Length - 26 -or
+        [BitConverter]::ToUInt32($data, $pe) -ne 0x4550 -or
+        [BitConverter]::ToUInt16($data, $pe + 4) -ne 0x8664 -or
+        [BitConverter]::ToUInt16($data, $pe + 24) -ne 0x20b) { throw "Not PE32+ AMD64: $Path" }
+}
+
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
 if (-not (Test-Path -LiteralPath $vswhere -PathType Leaf)) { throw 'Installed vswhere is missing.' }
 $visualStudio = (Invoke-ProbeStep -Name 'visual-studio' -Executable $vswhere -Arguments @(
@@ -97,6 +135,53 @@ foreach ($entry in @(
     $tools[$entry.name] = [ordered]@{
         path = $command; version = $version.Trim(); SHA256 = (Get-FileHash -LiteralPath $command -Algorithm SHA256).Hash.ToLowerInvariant()
     }
+}
+if ($upgradeRequested) {
+    $null = Invoke-ProbeStep -Name 'Upgrade-instrument-build' -Executable $tools['cargo'].path -Arguments @(
+        'build', '--release', '--locked', '--target', 'x86_64-pc-windows-msvc', '-p', 'ps2-reloaded',
+        '--example', 'windows_iso_proof', '--example', 'supervised_command') -Seconds 600
+    $examples = Join-Path $repo 'target/x86_64-pc-windows-msvc/release/examples'
+    $driver = Join-Path $examples 'windows_iso_proof.exe'
+    $supervisor = Join-Path $examples 'supervised_command.exe'
+    Assert-NativeAmd64 -Path $driver
+    Assert-NativeAmd64 -Path $supervisor
+    $output = Invoke-ProbeStep -Name 'Native-package-upgrade' -Executable $tools['python'].path -Arguments @(
+        (Join-Path $repo 'scripts/package_smoke.py'), '--upgrade', $previousPair, $candidatePair,
+        '--work', (Join-Path $work 'framework-upgrade'), '--supervisor', $supervisor,
+        '--windows-proof-driver', $driver, '--vcvars', $vcvars) -Seconds 1800
+    $report = $output | ConvertFrom-Json
+    $upgrade = $report.native_cross_revision_upgrade
+    if ($report.passed -ne $true -or $upgrade.platform -cne 'windows-x86_64' -or
+        $upgrade.mixed_manifest_rejected -ne $true -or $upgrade.preserved_SHA256_and_mtime -ne $true -or
+        $upgrade.preserved_cached_and_persistent_files -ne 13 -or
+        (($upgrade.after.spu2 | Sort-Object) -join ',') -cne 'pcsx2,web-recomp') {
+        throw 'Missing cross-revision recovery of both cached Windows runners.'
+    }
+    $luidByMixer = @{}
+    foreach ($native in $report.native_ISO_consumer.reports) {
+        $luidByMixer[$native.SPU2] = $native.actual_software_adapter_LUID
+    }
+    $adapterMarker = '(?m)^\[GS/direct3d12-adapter\] flags=(\d+) adapter_luid=([0-9a-f]{8}:[0-9a-f]{8}) device_luid=([0-9a-f]{8}:[0-9a-f]{8})\r?$'
+    $warpChecks = foreach ($phase in @('before', 'after')) {
+        $runs = @($upgrade.$phase)
+        for ($i = 0; $i -lt $runs.Count; $i++) {
+            $run = $runs[$i]
+            $log = Join-Path $work ('framework-upgrade/upgrade-{0}-{1}-native.log' -f $phase, ($i + 1))
+            $hash = (Get-FileHash -LiteralPath $log -Algorithm SHA256).Hash.ToLowerInvariant()
+            $found = [regex]::Matches([IO.File]::ReadAllText($log, $utf8), $adapterMarker)
+            if ($hash -cne $run.log_SHA256 -or $found.Count -ne 1 -or
+                ([int]$found[0].Groups[1].Value -band 2) -eq 0 -or
+                $found[0].Groups[2].Value -cne $found[0].Groups[3].Value -or
+                $found[0].Groups[2].Value -cne $luidByMixer[$run.spu2]) {
+                throw "Upgrade boot did not use its verified WARP adapter: $phase $($run.spu2)"
+            }
+            [ordered]@{ phase = $phase; mixer = $run.spu2; LUID = $luidByMixer[$run.spu2]; log_SHA256 = $hash }
+        }
+    }
+    if ($warpChecks.Count -ne 4) { throw 'Missing a before/after WARP observation for either mixer.' }
+    Write-Host ('WINDOWS_UPGRADE_WARP ' + (ConvertTo-Json -InputObject @($warpChecks) -Compress))
+    Write-Host $output
+    return
 }
 $sourcePreparationUnit = Invoke-ProbeStep -Name 'Pinned-source-materialization-tests' -Executable $tools['python'].path -Arguments @(
     '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_fetch_sources.py', '-v') -Seconds 60
@@ -145,16 +230,6 @@ $sdk = [ordered]@{
     version = $sdkVersion; directory = $metadata['SDK_DIR']; VC_tools_version = $metadata['VC_VERSION']
     d3d12_header = $sdkHeader; d3d12_header_SHA256 = (Get-FileHash -LiteralPath $sdkHeader -Algorithm SHA256).Hash.ToLowerInvariant()
     linker = $linker; linker_SHA256 = (Get-FileHash -LiteralPath $linker -Algorithm SHA256).Hash.ToLowerInvariant()
-}
-function Assert-NativeAmd64 {
-    param([string]$Path)
-    $data = [IO.File]::ReadAllBytes($Path)
-    if ($data.Length -lt 256 -or $data[0] -ne 0x4d -or $data[1] -ne 0x5a) { throw "Not a PE executable: $Path" }
-    $pe = [BitConverter]::ToInt32($data, 0x3c)
-    if ($pe -lt 0 -or $pe -gt $data.Length - 26 -or
-        [BitConverter]::ToUInt32($data, $pe) -ne 0x4550 -or
-        [BitConverter]::ToUInt16($data, $pe + 4) -ne 0x8664 -or
-        [BitConverter]::ToUInt16($data, $pe + 24) -ne 0x20b) { throw "Not PE32+ AMD64: $Path" }
 }
 Assert-NativeAmd64 -Path $executable
 $device = (Invoke-ProbeStep -Name 'D3D12-WARP-queue-fence' -Executable $executable -Arguments @() -Seconds 30) | ConvertFrom-Json

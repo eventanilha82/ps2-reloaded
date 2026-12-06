@@ -7,15 +7,20 @@ on:
   workflow_dispatch:
     inputs:
       upgrade:
-        description: 'Two Linux delivery pairs as run/artifact/SHA-256, oldest first'
+        description: 'Two delivery pairs as run/artifact/SHA-256, oldest first'
         type: string
         required: false
+      upgrade_platform:
+        description: 'Native platform for an upgrade test'
+        type: choice
+        default: linux-x86_64
+        options: [linux-x86_64, windows-x86_64]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}${{ inputs.upgrade && '-upgrade' || '' }}
+  group: ci-${{ github.ref }}${{ inputs.upgrade && format('-upgrade-{0}', inputs.upgrade_platform) || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -115,7 +120,7 @@ jobs:
         run: |
           apt-get update
           apt-get install --no-install-recommends -y ca-certificates curl git python3 clang clang-19 libc++-19-dev libc++abi-19-dev cmake ninja-build pkg-config libfreetype6-dev libpng-dev libjpeg62-turbo-dev libzstd-dev libwebp-dev zlib1g-dev libshaderc-dev libvulkan1 mesa-vulkan-drivers libdbus-1-dev libx11-dev libxrandr-dev libxi-dev libwayland-dev libxkbcommon-dev libasound2-dev libpulse-dev libegl-dev xvfb xauth procps
-      - &linux-package-checkout
+      - &native-package-checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -218,22 +223,28 @@ jobs:
 
   linux-upgrade:
     name: Linux x86_64 framework package upgrade (Mesa software)
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.upgrade }}
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+          inputs.upgrade && inputs.upgrade_platform == 'linux-x86_64' }}
     permissions:
       contents: read
       actions: read
     runs-on: ubuntu-24.04
     container: *linux-package-container
     timeout-minutes: 40
+    env:
+      UPGRADE_PYTHON: python3
     steps:
       - *linux-package-dependencies
-      - *linux-package-checkout
-      - name: Select the two verified Linux deliveries
+      - *native-package-checkout
+      - &select-upgrade-pairs
+        name: Select the two verified deliveries
         id: upgrade_pairs
+        shell: bash
         env:
           UPGRADE: ${{ inputs.upgrade }}
         run: |
-          python3 - <<'PYUPGRADE'
+          "$UPGRADE_PYTHON" - <<'PYUPGRADE'
           import os, re
           pairs = os.environ['UPGRADE'].split()
           if len(pairs) != 2 or any(not re.fullmatch(r'[1-9][0-9]{0,19}/[1-9][0-9]{0,19}/[0-9a-f]{64}', pair)
@@ -247,7 +258,8 @@ jobs:
                   for key, value in zip(('run', 'artifact', 'sha256'), values):
                       print(f'{end}_{key}={value}', file=output)
           PYUPGRADE
-      - name: Download the predecessor Linux pair
+      - &download-upgrade-predecessor
+        name: Download the predecessor pair
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, MIT
         with:
           github-token: ${{ github.token }}
@@ -256,7 +268,8 @@ jobs:
           path: .work/ci-upgrade/previous
           merge-multiple: true
           digest-mismatch: error
-      - name: Download the replacement Linux pair
+      - &download-upgrade-candidate
+        name: Download the replacement pair
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, MIT
         with:
           github-token: ${{ github.token }}
@@ -265,24 +278,52 @@ jobs:
           path: .work/ci-upgrade/candidate
           merge-multiple: true
           digest-mismatch: error
-      - name: Reopen the cached runner after upgrading the Linux package
+      - &verify-upgrade-pairs
+        name: Verify both delivery archive hashes
+        shell: bash
         env:
           PREVIOUS_SHA256: ${{ steps.upgrade_pairs.outputs.previous_sha256 }}
           CANDIDATE_SHA256: ${{ steps.upgrade_pairs.outputs.candidate_sha256 }}
         run: |
-          PYTHONPATH=scripts python3 -B - <<'PYUPGRADE'
-          import os, subprocess, sys
+          PYTHONPATH=scripts "$UPGRADE_PYTHON" -B - <<'PYUPGRADE'
+          import os
           from pathlib import Path
           from package_candidate import verify
           previous, candidate = (Path('.work/ci-upgrade') / name for name in ('previous', 'candidate'))
           for pair, key in ((previous, 'PREVIOUS_SHA256'), (candidate, 'CANDIDATE_SHA256')):
               if verify(pair)['candidate']['SHA256'] != os.environ[key]:
                   raise SystemExit(f'Delivery archive differs from its requested SHA-256: {pair.name}')
-          subprocess.run([sys.executable, 'scripts/package_smoke.py', '--work',
-                          '.work/ci-framework-upgrade', '--upgrade', str(previous), str(candidate)], check=True)
           PYUPGRADE
+      - name: Reopen the cached runner after upgrading the Linux package
+        run: |
+          python3 scripts/package_smoke.py --work .work/ci-framework-upgrade \
+            --upgrade .work/ci-upgrade/previous .work/ci-upgrade/candidate
       - name: Preserve native package failure diagnostics
         if: ${{ failure() }}
         env:
           PROOF_DIRECTORY: .work/ci-framework-upgrade
         run: *native-package-diagnostics
+
+  windows-upgrade:
+    name: Windows x86_64 framework package upgrade (WARP)
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+          inputs.upgrade && inputs.upgrade_platform == 'windows-x86_64' }}
+    permissions:
+      contents: read
+      actions: read
+    runs-on: windows-2022
+    timeout-minutes: 40
+    env:
+      UPGRADE_PYTHON: python
+    steps:
+      - *native-package-checkout
+      - *select-upgrade-pairs
+      - *download-upgrade-predecessor
+      - *download-upgrade-candidate
+      - *verify-upgrade-pairs
+      - name: Reopen both cached runners after upgrading the Windows package
+        shell: pwsh
+        run: |
+          ./scripts/windows_probe.ps1 -UpgradePrevious .work/ci-upgrade/previous `
+            -UpgradeCandidate .work/ci-upgrade/candidate
