@@ -213,6 +213,16 @@ arquivos em Linux TAR.GZ e Windows ZIP. As migrações com os executáveis
 nativos Linux e Windows aguardam seus pares de candidatos.
 [Migração C424](evidence/native-package-upgrade.json).
 
+Para preparar o perfil descartável da revisão anterior a partir do próprio
+pacote, use `scripts/package_smoke.py --upgrade PAR_ANTIGO PAR_NOVO
+--work DIRETORIO_NOVO`. A CLI que veio no pacote anterior constrói a ISO
+própria. A prova usa o mesmo runner e cartão antes e depois de aplicar o
+segundo pacote. No Windows, passe também `--vcvars`,
+`--windows-proof-driver` e `--supervisor` do perfil x64.
+A CI Linux permite a mesma prova por disparo manual do workflow `ci`.
+Preencha `upgrade` com duas referências `RUN/ARTEFATO/SHA256_DO_TAR_GZ`
+separadas por espaço, começando pelo pacote anterior.
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a

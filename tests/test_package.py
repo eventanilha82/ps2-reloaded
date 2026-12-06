@@ -34,7 +34,9 @@ class PackageTests(unittest.TestCase):
                         'Estado de teste/native-result.json': '{"SPU2":"pcsx2"}',
                     }
 
-                    def exercise(args, work, consumer, platform, mac_gs):
+                    def exercise(args, work, consumer, platform, native, upgrade):
+                        self.assertFalse(native)
+                        self.assertIsNone(upgrade)
                         scratch.append(consumer)
                         (consumer / 'temporary-build').write_text('owned')
                         (work / 'proof.log').write_text('retained')

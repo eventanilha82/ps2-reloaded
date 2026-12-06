@@ -213,6 +213,15 @@ with Linux TAR.GZ and Windows ZIP. Migrations using the Linux and Windows
 native executables await their candidate pairs.
 [C424 migration](../evidence/native-package-upgrade.json).
 
+To prepare a disposable predecessor profile from its delivery pair, use
+`scripts/package_smoke.py --upgrade OLD_PAIR NEW_PAIR --work NEW_DIRECTORY`.
+The CLI shipped in the predecessor builds the owned ISO. The check uses the
+same runner and memory card before and after applying the second package.
+On Windows, also pass the x64 `--vcvars`, `--windows-proof-driver` and
+`--supervisor` inputs. The Linux `ci` workflow also accepts a manual
+upgrade test. Enter two space-separated `RUN/ARTIFACT/TAR_GZ_SHA256`
+references in `upgrade`, starting with the predecessor.
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,

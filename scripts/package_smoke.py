@@ -21,7 +21,7 @@ from native_test_process import windows_job
 from package_common import digest, package_member
 from package_framework import native_platform
 from package_incremental_smoke import consumer_command, verify_consumer_result
-from package_recovery_smoke import check as check_recovery, extract_candidate
+from package_recovery_smoke import check as check_recovery, check_upgrade, extract_candidate, read_archive_catalog
 
 
 def retain_native_reports(consumer, work):
@@ -49,6 +49,8 @@ def main():
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--source-archive', type=Path, help='Also prove native ISO/AOT consumption using this original pinned GS archive')
     source.add_argument('--gs-input-package', type=Path, help='Prove native Metal consumption using pinned inputs from an extracted package')
+    source.add_argument('--upgrade', type=Path, nargs=2, metavar=('PREVIOUS', 'CANDIDATE'),
+                        help='Prepare a disposable installation from a verified delivery pair and upgrade it to another')
     parser.add_argument('--dependency-archives', type=Path, help='Pinned Shaderc or Windows GS/SDL source archives for the producer')
     parser.add_argument('--windows-proof-driver', type=Path, help='Existing native Windows own-ISO CI driver')
     parser.add_argument('--vcvars', type=Path, help='Installed x64 vcvars64.bat for the Windows consumer proof')
@@ -56,29 +58,56 @@ def main():
     platform = native_platform()
     if args.gs_input_package and platform != 'macos-aarch64':
         parser.error('--gs-input-package requires native macOS ARM64')
-    mac_gs = platform == 'macos-aarch64' and bool(args.source_archive or args.gs_input_package)
+    native = bool(args.source_archive or args.gs_input_package or args.upgrade)
     windows_inputs = (args.windows_proof_driver, args.vcvars)
-    if any(windows_inputs) and (not args.source_archive or platform != 'windows-x86_64'):
-        parser.error('Windows proof inputs require --source-archive on native Windows x86_64')
+    if any(windows_inputs) and (not native or platform != 'windows-x86_64'):
+        parser.error('Windows proof inputs require --source-archive or --upgrade on native Windows x86_64')
     if args.dependency_archives and (not args.source_archive or platform == 'macos-aarch64'):
         parser.error('--dependency-archives requires --source-archive on Linux or Windows')
     if args.source_archive and platform != 'macos-aarch64' and not args.dependency_archives:
         parser.error('Native Linux and Windows consumers require --dependency-archives')
-    if args.source_archive and platform == 'windows-x86_64' and not all((*windows_inputs, args.supervisor)):
-        parser.error('Windows native consumer requires dependency archives, original CI driver, x64 vcvars and Job supervisor')
+    if native and platform == 'windows-x86_64' and not all((*windows_inputs, args.supervisor)):
+        parser.error('Windows native consumer requires the original CI driver, x64 vcvars and Job supervisor')
     work = args.work.resolve()
+    upgrade = None
+    temporary = None
+    if args.upgrade:
+        from package_candidate import verify
+
+        if args.retain:
+            parser.error('--upgrade consumes retained delivery pairs and does not produce a candidate')
+        directories = [path.resolve(strict=True) for path in args.upgrade]
+        temporary = Path(tempfile.gettempdir()).resolve()
+        for location, label in ((work, '--work'), (temporary, 'Temporary directory')):
+            if any(ancestor.is_dir() and any(ancestor.samefile(directory) for directory in directories)
+                   for ancestor in (location, *location.parents)):
+                parser.error(f'{label} must be outside both candidate directories')
+        receipts = [verify(directory) for directory in directories]
+        if any(receipt['platform'] != platform for receipt in receipts):
+            parser.error('--upgrade requires two delivery pairs for this host')
+        if receipts[0]['source_commit'] == receipts[1]['source_commit']:
+            parser.error('--upgrade requires different source revisions')
+        upgrade = [(directory / receipt['candidate']['file'], receipt)
+                   for directory, receipt in zip(directories, receipts, strict=True)]
+        root_name = 'ps2-reloaded-macos-arm64' if platform == 'macos-aarch64' else 'ps2-reloaded-' + platform
+        for archive, receipt in upgrade:
+            catalog = read_archive_catalog(archive, root_name, platform)
+            if (not catalog.get('native_gs') or catalog.get('platform') != platform or
+                    catalog.get('source_commit') != receipt['source_commit'] or
+                    catalog.get('source_worktree_dirty') is not False):
+                parser.error('--upgrade requires native GS payloads matching both producer receipts')
     work.mkdir(parents=True, exist_ok=False)
     prefix = "ps2-reloaded consumer d'Ação "
     with ExitStack() as scratch:
         if args.keep_consumer:
-            consumer = Path(tempfile.mkdtemp(prefix=prefix)).resolve()
+            consumer = Path(tempfile.mkdtemp(prefix=prefix, dir=temporary)).resolve()
             print(f'Retaining consumer installation at {consumer}', file=sys.stderr)
         else:
-            consumer = Path(scratch.enter_context(tempfile.TemporaryDirectory(prefix=prefix))).resolve()
+            consumer = Path(scratch.enter_context(tempfile.TemporaryDirectory(prefix=prefix, dir=temporary))).resolve()
         if consumer.is_relative_to(ROOT):
             raise RuntimeError('Consumer must be outside the source checkout')
         try:
-            built, result = exercise(args, work, consumer, platform, mac_gs)
+            built, result = exercise(args, work, consumer, platform, native, upgrade)
         finally:
             retain_native_reports(consumer, work)
     if args.retain:
@@ -95,7 +124,8 @@ def main():
     print(json.dumps(result))
 
 
-def exercise(args, work, consumer, platform, mac_gs):
+def exercise(args, work, consumer, platform, native, upgrade):
+    mac_gs = platform == 'macos-aarch64' and native
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1',
                REA_NO_FETCH='1', RUSTUP_AUTO_INSTALL='0')
     # A conflicting ambient target must not select a stale target/release executable.
@@ -140,18 +170,24 @@ def exercise(args, work, consumer, platform, mac_gs):
             raise RuntimeError(f'{label}: expected exit {expected}, observed {record.get("exit")}: {output[-2000:]}')
         return output
 
-    builder = [sys.executable, str(ROOT / 'scripts/package_framework.py')]
-    if mac_gs:
-        builder = [sys.executable, str(ROOT / 'scripts/package_macos.py')]
-        if args.gs_input_package:
-            builder.extend(['--gs-input-package', str(args.gs_input_package.absolute())])
-        else:
-            builder.extend(['--gs-source-archive', str(args.source_archive.absolute())])
-    elif args.source_archive:
-        builder.extend(['--gs-source-archive', str(args.source_archive.absolute()),
-                        '--dependency-archives', str(args.dependency_archives.absolute())])
-    built = json.loads(run('build-candidate', builder, ROOT, seconds=900).splitlines()[-1])
-    archive = ROOT / built['archive']
+    if upgrade:
+        archive, predecessor = upgrade[0]
+        built = {'platform': predecessor['platform'], 'source_commit': predecessor['source_commit'],
+                 'source_worktree_dirty': predecessor['qualification']['source_worktree_dirty'],
+                 'sha256': predecessor['candidate']['SHA256'], 'native_gs_inputs': True}
+    else:
+        builder = [sys.executable, str(ROOT / 'scripts/package_framework.py')]
+        if mac_gs:
+            builder = [sys.executable, str(ROOT / 'scripts/package_macos.py')]
+            if args.gs_input_package:
+                builder.extend(['--gs-input-package', str(args.gs_input_package.absolute())])
+            else:
+                builder.extend(['--gs-source-archive', str(args.source_archive.absolute())])
+        elif args.source_archive:
+            builder.extend(['--gs-source-archive', str(args.source_archive.absolute()),
+                            '--dependency-archives', str(args.dependency_archives.absolute())])
+        built = json.loads(run('build-candidate', builder, ROOT, seconds=900).splitlines()[-1])
+        archive = ROOT / built['archive']
     if digest(archive) != built['sha256'] or built['platform'] != native_platform():
         raise RuntimeError('Native candidate archive/target identity differs')
     extract_candidate(archive, consumer, platform, run, 'extract-candidate')
@@ -168,11 +204,12 @@ def exercise(args, work, consumer, platform, mac_gs):
     if mac_gs and (built.get('native_gs_inputs') is not True or
                    meta.get('native_gs', {}).get('backend') != 'metal'):
         raise RuntimeError('The macOS consumer must receive the Metal package')
-    if args.source_archive and (built.get('native_gs_inputs') is not True or not meta.get('native_gs')):
+    if native and (built.get('native_gs_inputs') is not True or not meta.get('native_gs')):
         raise RuntimeError('The native consumer must receive its GS input archives in the package')
     member = meta.get('launcher', 'bin/ps2-reloaded')
     executable = project / member
-    if digest(executable) != meta['files'][member]['sha256']:
+    launcher_sha = digest(executable)
+    if launcher_sha != meta['files'][member]['sha256']:
         raise RuntimeError('Extracted native launcher differs')
     state = consumer / 'state-must-remain-absent'
     cli = [str(executable), '--project', str(project), '--state-dir', str(state)]
@@ -219,10 +256,10 @@ def exercise(args, work, consumer, platform, mac_gs):
         raise RuntimeError('Public inspection changed the owned ISO or overstated compatibility')
     native_proof = recovery = incremental = None
     profiles = []
-    if args.source_archive and platform == 'windows-x86_64':
+    if native and platform == 'windows-x86_64':
         from windows_package_consumer import check as check_windows_consumer
         native_proof, profiles, incremental = check_windows_consumer(project, executable, meta['native_gs'], args, env, run)
-    elif mac_gs or args.source_archive:
+    elif native:
         # Use only native development tools and fresh package-owned inputs.
         # No source checkout tools, compiled prefix, AOT cache or Rust compiler is borrowed.
         native_home, native_tmp = consumer / 'native-home', consumer / 'native-tmp'
@@ -330,13 +367,20 @@ def exercise(args, work, consumer, platform, mac_gs):
         env.update(SDL_AUDIODRIVER='dummy', PS2_VU_JIT='0')
         recovery = check_recovery(archive, built['sha256'], project, meta, profiles, card, work, run,
                                   owned_root=consumer)
+    if upgrade:
+        incoming, replacement = upgrade[1]
+        migration = check_upgrade(incoming, replacement['candidate']['SHA256'], project, meta,
+                                  replacement['source_commit'], profiles, card, work, run,
+                                  owned_root=consumer)
+        if digest(archive) != built['sha256']:
+            raise RuntimeError('Verified predecessor archive changed')
     if frozen_card != (digest(card), card.stat().st_mtime_ns):
         raise RuntimeError('Public source preparation or inspection changed the owned card')
     if list((project / 'scripts').rglob('__pycache__')):
         raise RuntimeError('Extracted verifier mutated its inventory with bytecode')
     result = {'format': 1, 'passed': True, 'platform': built['platform'],
               'source_commit': built['source_commit'], 'source_worktree_dirty': built['source_worktree_dirty'],
-              'archive_SHA256': built['sha256'], 'launcher_SHA256': digest(executable),
+              'archive_SHA256': built['sha256'], 'launcher_SHA256': launcher_sha,
               'package_files': len(meta['files']), 'rust_notice_packages': len(meta['rust_notices']),
               'outside_checkout': True, 'Unicode_space_paths': True,
               'process_supervision': 'native-build-job' if os.name == 'nt' else 'bounded-posix-group',
@@ -355,6 +399,10 @@ def exercise(args, work, consumer, platform, mac_gs):
               'native_installation_recovery': recovery,
               'clean_install_or_retail_or_physical_devices_qualified': False,
               'consumer_directory': str(consumer) if args.keep_consumer else None}
+    if upgrade:
+        result['native_cross_revision_upgrade'] = {
+            **migration, 'from_archive_SHA256': built['sha256'],
+            'to_archive_SHA256': replacement['candidate']['SHA256']}
     return built, result
 
 

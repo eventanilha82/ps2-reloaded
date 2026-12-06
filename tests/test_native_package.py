@@ -407,18 +407,44 @@ archive_sha256 = "{common.digest(sdl)}"
             previous, candidate = root / 'previous', root / 'candidate'
             previous.mkdir()
             candidate.mkdir()
-            args = [sys.executable, '-B', str(ROOT / 'scripts/package_recovery_smoke.py'),
-                    '--previous', str(previous), '--candidate', str(candidate), '--project', str(root / 'test-install'),
-                    '--receipt', str(root / 'build-gs.json'), '--marker', str(root / 'marker')]
+            recovery_args = [sys.executable, '-B', str(ROOT / 'scripts/package_recovery_smoke.py'),
+                             '--previous', str(previous), '--candidate', str(candidate),
+                             '--project', str(root / 'test-install'), '--receipt', str(root / 'build-gs.json'),
+                             '--marker', str(root / 'marker')]
+            smoke_args = [sys.executable, '-B', str(ROOT / 'scripts/package_smoke.py'),
+                          '--upgrade', str(previous), str(candidate)]
+            if os.name == 'nt':
+                smoke_args += ['--vcvars', str(root / 'vcvars.bat'), '--windows-proof-driver', str(root / 'driver.exe'),
+                               '--supervisor', str(root / 'supervisor.exe')]
             rejected = [previous / 'logs', candidate / 'logs']
             case_alias = root / 'PREVIOUS'
             if case_alias.is_dir() and case_alias.samefile(previous):
                 rejected.append(case_alias / 'logs')
-            for work in rejected:
-                checked = subprocess.run([*args, '--work', str(work)], capture_output=True, text=True, timeout=20)
-                self.assertEqual(checked.returncode, 2)
-                self.assertIn('--work must be outside both candidate directories', checked.stderr)
-                self.assertFalse(work.exists())
+            commands = [recovery_args]
+            try:
+                package.native_platform()
+            except ValueError:
+                pass
+            else:
+                commands.append(smoke_args)
+            for args in commands:
+                for work in rejected:
+                    with self.subTest(script=args[2], work=work):
+                        checked = subprocess.run([*args, '--work', str(work)], capture_output=True, text=True, timeout=20)
+                        self.assertEqual(checked.returncode, 2)
+                        self.assertIn('--work must be outside both candidate directories', checked.stderr)
+                        self.assertFalse(work.exists())
+            if smoke_args in commands:
+                for directory in (previous, candidate):
+                    with self.subTest(temporary=directory):
+                        env = dict(os.environ, TMPDIR=str(directory), TEMP=str(directory), TMP=str(directory))
+                        work = root / 'safe-logs'
+                        checked = subprocess.run([*smoke_args, '--work', str(work), '--keep-consumer'],
+                                                 env=env, capture_output=True, text=True, timeout=20)
+                        self.assertEqual(checked.returncode, 2)
+                        self.assertIn('Temporary directory must be outside both candidate directories', checked.stderr)
+                        self.assertEqual(list(directory.iterdir()), [])
+                        self.assertFalse(work.exists())
 
     def test_cached_recovery_requires_the_card_that_was_frozen(self):
         with tempfile.TemporaryDirectory() as temporary:
