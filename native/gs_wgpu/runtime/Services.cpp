@@ -132,6 +132,7 @@ void release_gs_host_memory() {
 }
 namespace Host {
 bool IsPresentationAvailable() { return ps2::host::presentation_available(); }
+std::uint64_t PresentationEpoch() { return ps2::host::presentation_epoch(); }
 std::optional<WindowInfo> AcquireRenderWindow(bool) {
     return gs_window;
 }

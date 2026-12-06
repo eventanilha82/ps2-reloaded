@@ -159,6 +159,7 @@ else()
     target_compile_options(ps2_reloaded_gs_core PUBLIC "$<$<COMPILE_LANGUAGE:CXX>:-msse4.1>")
 endif()
 if(APPLE)
+    target_include_directories(ps2_reloaded_gs_core PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
     target_link_libraries(ps2_reloaded_gs_core PUBLIC
         "-framework AppKit" "-framework Metal" "-framework QuartzCore" "-framework IOKit")
     set_source_files_properties("${PS2_RELOADED_PCSX2_SOURCE}/common/CocoaTools.mm"

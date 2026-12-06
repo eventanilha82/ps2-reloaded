@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "id": "C505",
+  "date": "2026-12-06",
+  "scope": "Original GS/Metal, GoW II bathhouse at 2×, Apple M4 macOS 27.2.1, SDL CoreAudio 48 kHz stereo and 1024-frame callbacks.",
+  "original_runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "input": {
+    "state_frame": 2400,
+    "run_frames": 2640,
+    "original_ISO_read_only": true,
+    "game_AOT_archives_unchanged": true
+  },
+  "previous_interactive_sessions": {
+    "gow1_opening_scene_accepted": {
+      "private_path": ".work/m5-physical-controller/2026-12-06/C500-opening-scenes/gow1-user-validation.json",
+      "SHA256": "9d06877e33907f92de48396dcd062aa4ae5e74bf55da04c43e5794cbcc56d7c4"
+    },
+    "gow2_opening_and_controller_accepted_audio_cuts_reported": {
+      "private_path": ".work/m5-physical-controller/2026-12-06/C500-opening-scenes/gow2-user-validation-and-memory.json",
+      "SHA256": "27b3bfeb894daa8f46e9e847a59b590521f6754db89b6199ac9afbf2d883abf8"
+    }
+  },
+  "original_trace": {
+    "external_focus_loss": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/direct-cover-1796585114800253000/stderr",
+        "SHA256": "470a68c2560c7ed39442557ac6702f6cbdc7173e72fa50a86e7521632d475833"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/direct-cover-1796585114800253000/command.json",
+        "SHA256": "6fa9add9c0342b4dd15468819ff0bbfa4d4b7ef9a293f64c88d4d1b8a75e2aed"
+      },
+      "callbacks": 2115,
+      "underruns": 3,
+      "concealed_PCM_frames": 51424,
+      "PCM_written_and_consumed": 2114145,
+      "required_resume_frames_completed": 2640,
+      "stop": "frame limit reached",
+      "ee_cycles": 24797390046,
+      "max_EE_present_wait_ms": 1015.14,
+      "max_CoreAudio_callback_interval_ms": 22.427,
+      "AppKit_fullscreen_starts": 0,
+      "AppKit_availability_changes": 1,
+      "underruns_within_1500ms_of_actions": 0,
+      "visible_drawable_encodes_per_second": null,
+      "long_drawable_waits": [
+        {
+          "start_ms": 3469.975,
+          "duration_ms": 1018.63,
+          "acquired": 1,
+          "available_after": 0,
+          "gate_dropped_during": true,
+          "overlapping_ee_waits_ms": [
+            1015.14
+          ],
+          "empty_PCM_callbacks_during": 44
+        }
+      ],
+      "host_intervals": {
+        "unfocused": {
+          "samples": 40,
+          "median_GS_frames_per_second": 59.85,
+          "minimum_GS_frames_per_second": 35.0
+        }
+      }
+    },
+    "AppKit_fullscreen": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/direct-fullscreen-1796585206134340000/stderr",
+        "SHA256": "c4213a9b3d325bf313f6a848ae1f212bfe4989ede70b2d2b1b277805b9f8afd4"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/direct-fullscreen-1796585206134340000/command.json",
+        "SHA256": "6c3b072c8dfcf7ac08a4d14e074a0dcf4e58ea5b05959c12c7faefa708686e9a"
+      },
+      "callbacks": 2144,
+      "underruns": 6,
+      "concealed_PCM_frames": 80992,
+      "PCM_written_and_consumed": 2114145,
+      "required_resume_frames_completed": 2640,
+      "stop": "frame limit reached",
+      "ee_cycles": 24797390046,
+      "max_EE_present_wait_ms": 805.062,
+      "max_CoreAudio_callback_interval_ms": 23.184,
+      "AppKit_fullscreen_starts": 6,
+      "AppKit_availability_changes": 12,
+      "underruns_within_1500ms_of_actions": 3,
+      "visible_drawable_encodes_per_second": null,
+      "long_drawable_waits": [
+        {
+          "start_ms": 6001.827,
+          "duration_ms": 808.033,
+          "acquired": 1,
+          "available_after": 0,
+          "gate_dropped_during": true,
+          "overlapping_ee_waits_ms": [
+            805.062
+          ],
+          "empty_PCM_callbacks_during": 33
+        },
+        {
+          "start_ms": 16170.067,
+          "duration_ms": 604.333,
+          "acquired": 1,
+          "available_after": 0,
+          "gate_dropped_during": true,
+          "overlapping_ee_waits_ms": [
+            602.262
+          ],
+          "empty_PCM_callbacks_during": 25
+        }
+      ],
+      "host_intervals": {
+        "unfocused": {
+          "samples": 2,
+          "median_GS_frames_per_second": 16.45,
+          "minimum_GS_frames_per_second": 12.0
+        },
+        "focused": {
+          "samples": 39,
+          "median_GS_frames_per_second": 59.9,
+          "minimum_GS_frames_per_second": 53.9
+        }
+      }
+    }
+  },
+  "off_owner_prototype": {
+    "log": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/candidate-fullscreen-1796585307714628000/stderr",
+      "SHA256": "125fde3c0ae59760224a14f9f89284e6a90505082ca533855cd236ee172f8447"
+    },
+    "command": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/candidate-fullscreen-1796585307714628000/command.json",
+      "SHA256": "21c6eb60f0f03b24321a3fcaf9df0c66fdaff0c9616c94e751f0e47335b08c54"
+    },
+    "callbacks": 2079,
+    "underruns": 5,
+    "concealed_PCM_frames": 14176,
+    "PCM_written_and_consumed": 2114145,
+    "required_resume_frames_completed": 2640,
+    "stop": "frame limit reached",
+    "ee_cycles": 24797390047,
+    "max_EE_present_wait_ms": 51.954,
+    "max_CoreAudio_callback_interval_ms": 24.54,
+    "AppKit_fullscreen_starts": 6,
+    "AppKit_availability_changes": 9,
+    "underruns_within_1500ms_of_actions": 2,
+    "visible_drawable_encodes_per_second": 59.356,
+    "long_drawable_waits": [
+      {
+        "start_ms": 7987.33,
+        "duration_ms": 1026.432,
+        "acquired": 1,
+        "available_after": 0,
+        "gate_dropped_during": true,
+        "overlapping_ee_waits_ms": [],
+        "empty_PCM_callbacks_during": 0
+      },
+      {
+        "start_ms": 17870.921,
+        "duration_ms": 1024.652,
+        "acquired": 1,
+        "available_after": 0,
+        "gate_dropped_during": true,
+        "overlapping_ee_waits_ms": [],
+        "empty_PCM_callbacks_during": 0
+      },
+      {
+        "start_ms": 28013.357,
+        "duration_ms": 1018.811,
+        "acquired": 1,
+        "available_after": 0,
+        "gate_dropped_during": true,
+        "overlapping_ee_waits_ms": [],
+        "empty_PCM_callbacks_during": 0
+      }
+    ],
+    "host_intervals": {
+      "unfocused": {
+        "samples": 40,
+        "median_GS_frames_per_second": 59.8,
+        "minimum_GS_frames_per_second": 55.0
+      }
+    }
+  },
+  "control_relink": {
+    "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/build/result.json",
+    "SHA256": "b900dbdcaccbc962e281343eaf64f0caeb1e5464e7e3fb16496ee77930b0f60f"
+  },
+  "checked_production_sources": {
+    "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2/result.json",
+    "SHA256": "e9948ebbf2f84763f52eb0f0d27ca6b72a0815ab630cac383347371c0756489f"
+  },
+  "surface_regression": [
+    {
+      "internal_scale": 1,
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2/surface-1.log",
+        "SHA256": "7504758c2039b6391adf810911dca43d10de4a288fca18d8610c3299c26244a2"
+      },
+      "result": {
+        "unavailable_ms": 12.568,
+        "unavailable_finished_before_ui": true,
+        "frames_before_ui": 8,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": true,
+        "restore_resize_and_frame_ms": 9.491167,
+        "restore_frame_finished_before_ui": true,
+        "layer_same_after_restore": true,
+        "restore_drawable_width": 80,
+        "restore_drawable_height": 64,
+        "snapshot_bytes": 4195551,
+        "owner_stop_detached": true,
+        "drawable_worker_wait_bounded": true,
+        "stale_drawable_rejected": true,
+        "window_created": false,
+        "audio_device_opened": false
+      }
+    },
+    {
+      "internal_scale": 2,
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2/surface-2.log",
+        "SHA256": "0f53b6724ba663d3ccba49cffcbfcc90192f5acbbf8e63a83a3990e30ae134c4"
+      },
+      "result": {
+        "unavailable_ms": 10.799208,
+        "unavailable_finished_before_ui": true,
+        "frames_before_ui": 8,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": true,
+        "restore_resize_and_frame_ms": 9.446917,
+        "restore_frame_finished_before_ui": true,
+        "layer_same_after_restore": true,
+        "restore_drawable_width": 80,
+        "restore_drawable_height": 64,
+        "snapshot_bytes": 4195551,
+        "owner_stop_detached": true,
+        "drawable_worker_wait_bounded": true,
+        "stale_drawable_rejected": true,
+        "window_created": false,
+        "audio_device_opened": false
+      }
+    },
+    {
+      "internal_scale": 4,
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2/surface-4.log",
+        "SHA256": "17ea4470673c3dc63f2c348f3e4f549be54cd5877d7e6e87f0b8a11f0fc92821"
+      },
+      "result": {
+        "unavailable_ms": 8.236125,
+        "unavailable_finished_before_ui": true,
+        "frames_before_ui": 8,
+        "frames_total": 8,
+        "pixels_per_frame": 4096,
+        "layer_retained": true,
+        "restore_resize_and_frame_ms": 9.254667,
+        "restore_frame_finished_before_ui": true,
+        "layer_same_after_restore": true,
+        "restore_drawable_width": 80,
+        "restore_drawable_height": 64,
+        "snapshot_bytes": 4195565,
+        "owner_stop_detached": true,
+        "drawable_worker_wait_bounded": true,
+        "stale_drawable_rejected": true,
+        "window_created": false,
+        "audio_device_opened": false
+      }
+    }
+  ],
+  "current_relinks": {
+    "initial_fullscreen_under_stress": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-fullscreen-1796585989985292000/stderr",
+        "SHA256": "d6987650dcb4151543960460049fd96899b39fd6b509418f1fe4ebdc2a0a12a9"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-fullscreen-1796585989985292000/command.json",
+        "SHA256": "b0d1317803cad398275a27b8459381a4b8bf91df05f5dfbbbfbc6f5dd53b1fac"
+      },
+      "callbacks": 2752,
+      "underruns": 132,
+      "concealed_PCM_frames": 703360,
+      "PCM_written_and_consumed": 2114145,
+      "required_resume_frames_completed": 2640,
+      "stop": "frame limit reached",
+      "ee_cycles": 24797390046,
+      "max_EE_present_wait_ms": 356.954,
+      "max_CoreAudio_callback_interval_ms": 42.956,
+      "AppKit_fullscreen_starts": 6,
+      "AppKit_availability_changes": 15,
+      "underruns_within_1500ms_of_actions": 33,
+      "visible_drawable_encodes_per_second": 42.959,
+      "long_drawable_waits": [],
+      "host_intervals": {
+        "unfocused": {
+          "samples": 24,
+          "median_GS_frames_per_second": 59.8,
+          "minimum_GS_frames_per_second": 19.9
+        },
+        "focused": {
+          "samples": 30,
+          "median_GS_frames_per_second": 42.45,
+          "minimum_GS_frames_per_second": 18.0
+        }
+      }
+    },
+    "minimize_restore": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-minimize-1796586052320623000/stderr",
+        "SHA256": "ce5384e6aa1c1a302ffdb19fdffcca70d67b24d694b9db0b74a5bb43536461e9"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-minimize-1796586052320623000/command.json",
+        "SHA256": "c7f9e453fdeca4db65d90170004a8f17fdcbe9db59df5f90cd033ba860dee677"
+      },
+      "callbacks": 2071,
+      "underruns": 2,
+      "concealed_PCM_frames": 5632,
+      "PCM_written_and_consumed": 2114145,
+      "required_resume_frames_completed": 2640,
+      "stop": "frame limit reached",
+      "ee_cycles": 24797390046,
+      "max_EE_present_wait_ms": 37.045,
+      "max_CoreAudio_callback_interval_ms": 21.716,
+      "AppKit_fullscreen_starts": 0,
+      "AppKit_availability_changes": 7,
+      "underruns_within_1500ms_of_actions": 1,
+      "visible_drawable_encodes_per_second": 59.635,
+      "long_drawable_waits": [],
+      "host_intervals": {
+        "unfocused": {
+          "samples": 37,
+          "median_GS_frames_per_second": 59.9,
+          "minimum_GS_frames_per_second": 54.9
+        },
+        "focused": {
+          "samples": 2,
+          "median_GS_frames_per_second": 60.35,
+          "minimum_GS_frames_per_second": 59.9
+        }
+      }
+    },
+    "steady": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-steady-1796586097293880000/stderr",
+        "SHA256": "0c221d515fd8afdf39e49ddd41d55be74b5b414dad5c3e79d68dc1d1c81cd09d"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-steady-1796586097293880000/command.json",
+        "SHA256": "4b1ab422ce3d88c4c06245b2e3b8d686f5df42a5334561f129b1bedbfdedd194"
+      },
+      "callbacks": 2071,
+      "underruns": 2,
+      "concealed_PCM_frames": 5888,
+      "PCM_written_and_consumed": 2114145,
+      "required_resume_frames_completed": 2640,
+      "stop": "frame limit reached",
+      "ee_cycles": 24797390046,
+      "max_EE_present_wait_ms": 35.204,
+      "max_CoreAudio_callback_interval_ms": 21.527,
+      "AppKit_fullscreen_starts": 0,
+      "AppKit_availability_changes": 1,
+      "underruns_within_1500ms_of_actions": 0,
+      "visible_drawable_encodes_per_second": 59.535,
+      "long_drawable_waits": [],
+      "host_intervals": {
+        "unfocused": {
+          "samples": 31,
+          "median_GS_frames_per_second": 59.8,
+          "minimum_GS_frames_per_second": 54.9
+        },
+        "focused": {
+          "samples": 8,
+          "median_GS_frames_per_second": 59.85,
+          "minimum_GS_frames_per_second": 56.9
+        }
+      }
+    }
+  },
+  "latest_sequential_comparison": {
+    "exact_original_steady": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/reference-steady-1796586142824598000/stderr",
+        "SHA256": "9d7878243cafd1565515a4063b59185a5338aafaa777cdf82731bbbeefe8cfd6"
+      },
+      "host_intervals": {
+        "focused": {
+          "samples": 39,
+          "median_GS_frames_per_second": 59.8,
+          "minimum_GS_frames_per_second": 58.0
+        }
+      }
+    },
+    "original_GS_fullscreen": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/build-fullscreen-1796586194277663000/stderr",
+        "SHA256": "f1088d35c5b940837f0be8c2e155fc428bad5502c3c890b4626b264807a23e69"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/build-fullscreen-1796586194277663000/command.json",
+        "SHA256": "102ef721ad742fa4e24f4849db5b19a2d2e7fb066941e875e0d1bb4a1e1e78c3"
+      },
+      "callbacks": 2071,
+      "underruns": 2,
+      "concealed_PCM_frames": 5600,
+      "PCM_written_and_consumed": 2114145,
+      "required_resume_frames_completed": 2640,
+      "stop": "frame limit reached",
+      "ee_cycles": 24797390046,
+      "max_EE_present_wait_ms": 54.053,
+      "max_CoreAudio_callback_interval_ms": 21.497,
+      "AppKit_fullscreen_starts": 6,
+      "AppKit_availability_changes": 12,
+      "underruns_within_1500ms_of_actions": 2,
+      "visible_drawable_encodes_per_second": null,
+      "long_drawable_waits": [],
+      "host_intervals": {
+        "focused": {
+          "samples": 40,
+          "median_GS_frames_per_second": 59.8,
+          "minimum_GS_frames_per_second": 54.9
+        }
+      }
+    },
+    "bounded_handoff_fullscreen": {
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-fullscreen-1796586239322728000/stderr",
+        "SHA256": "1cd78502cbebfa0e557e922cd3580cdcbe7891c765f5515a3538c8ef8473c9ca"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-v2-fullscreen-1796586239322728000/command.json",
+        "SHA256": "de7514d4e2a0b7be182e2a1621dc88eaeedeed5206cb0fcf212a3c61c86ff9a6"
+      },
+      "callbacks": 2068,
+      "underruns": 1,
+      "concealed_PCM_frames": 2528,
+      "PCM_written_and_consumed": 2114145,
+      "required_resume_frames_completed": 2640,
+      "stop": "frame limit reached",
+      "ee_cycles": 24797390046,
+      "max_EE_present_wait_ms": 43.129,
+      "max_CoreAudio_callback_interval_ms": 22.002,
+      "AppKit_fullscreen_starts": 6,
+      "AppKit_availability_changes": 12,
+      "underruns_within_1500ms_of_actions": 0,
+      "visible_drawable_encodes_per_second": 59.427,
+      "long_drawable_waits": [],
+      "host_intervals": {
+        "focused": {
+          "samples": 39,
+          "median_GS_frames_per_second": 59.9,
+          "minimum_GS_frames_per_second": 55.0
+        }
+      }
+    }
+  },
+  "limits": [
+    "Window exposure and host workload varied, including concurrent Windows VM work. The owner reported a drop to about 30 FPS and confirmed the cut in the previous interactive build.",
+    "Host intervals measure GS cadence, and encode counts measure submitted work in visible intervals. Physical display frame times and separate audio listening remain distinct.",
+    "PCM sample counts agree after the true frame-limit stop. No byte-level PCM comparison was made in these visible runs."
+  ]
+}

@@ -68,11 +68,21 @@ two GS waits are recorded separately. Presented FPS, physical audio and
 
 The 2× sessions are prepared for The Hydra Attacks in GoW I and the Rhodes
 bathhouse in GoW II. Headless controls retain final state, PCM and cycles
-with instrumentation. During the session, correlate AppKit transitions
-with PCM gaps and measure the first displayed frame submitted after
-restore. The report records p95, p99 and pending presentation records at
-shutdown. The visible run and listening assessment remain pending.
-[Preparation and controls](../evidence/metal-attended-preparation.json).
+with instrumentation. The visible GoW II session measured `nextDrawable`
+at 1,019 ms on focus loss and 604–808 ms during fullscreen changes.
+CoreAudio kept requesting samples while the GS queue held up the PCM producer.
+[Preparation](../evidence/metal-attended-preparation.json) ·
+[Rhodes transitions](../evidence/metal-window-drawable-audio.json)
+
+The GS prefetches one drawable at a time off its render queue and waits up
+to 8 ms for the result while the window can display. If it is still pending,
+the original frame-skip path keeps GS work moving. Requests from before a
+suspension, resize or detach are discarded. Surface tests cover 1×, 2× and
+4×. In the repeat, the GS queue had a median of 59.9 FPS, and audio had no
+underruns in the 1.5 seconds after each of six fullscreen commands. One
+underrun fell outside those intervals. An earlier run had a frame-rate drop
+and audio underruns. M6 requires listening and presented frame times across
+transitions in both games. [Evidence and scope](../evidence/metal-window-drawable-audio.json)
 
 ### CPU time in The Hydra Attacks replay
 

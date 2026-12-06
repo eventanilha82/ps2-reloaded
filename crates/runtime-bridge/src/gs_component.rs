@@ -237,6 +237,10 @@ pub(crate) fn component(
     ] {
         inputs.insert(name.to_owned(), sha256(&component.join(name))?);
     }
+    if cfg!(target_os = "macos") {
+        let name = "MetalDrawableHandoff.h";
+        inputs.insert(name.to_owned(), sha256(&component.join(name))?);
+    }
     if macos_build_prefix.is_some() {
         for name in [
             "dependencies/macos/packages.cmake",

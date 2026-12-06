@@ -2,6 +2,7 @@
 #import <AppKit/AppKit.h>
 #include <CoreFoundation/CoreFoundation.h>
 #import <QuartzCore/CAMetalLayer.h>
+#include "gs_wgpu/MetalDrawableHandoff.h"
 #include "gs_wgpu/runtime/RuntimeBridge.h"
 #include "gs_wgpu/runtime/Services.h"
 #include "GS/GSRegs.h"
@@ -20,9 +21,95 @@
 #include <stdexcept>
 #include <thread>
 
+// Only identity and lifetime are used. The fixture never presents this token.
+@interface PS2ReloadedDrawableToken : NSObject <CAMetalDrawable>
+@end
+@implementation PS2ReloadedDrawableToken
+- (id<MTLTexture>)texture { return nil; }
+- (CAMetalLayer*)layer { return nil; }
+- (void)present {}
+- (void)presentAtTime:(CFTimeInterval)time { (void)time; }
+- (void)presentAfterMinimumDuration:(CFTimeInterval)duration { (void)duration; }
+- (void)addPresentedHandler:(MTLDrawablePresentedHandler)handler { (void)handler; }
+- (CFTimeInterval)presentedTime { return 0; }
+- (NSUInteger)drawableID { return 0; }
+@end
+
+@interface PS2ReloadedHeldDrawableLayer : CAMetalLayer {
+@public
+    dispatch_semaphore_t entered, resume, returned;
+    BOOL first_requested;
+}
+@end
+
+@implementation PS2ReloadedHeldDrawableLayer
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        entered = dispatch_semaphore_create(0);
+        resume = dispatch_semaphore_create(0);
+        returned = dispatch_semaphore_create(0);
+    }
+    return self;
+}
+- (void)dealloc {
+    dispatch_release(entered);
+    dispatch_release(resume);
+    dispatch_release(returned);
+    [super dealloc];
+}
+- (id<CAMetalDrawable>)nextDrawable {
+    dispatch_semaphore_signal(entered);
+    if (first_requested) return nil;
+    first_requested = YES;
+    dispatch_semaphore_wait(resume, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC));
+    dispatch_semaphore_signal(returned);
+    return [[[PS2ReloadedDrawableToken alloc] init] autorelease];
+}
+@end
+
 namespace gs = ps2::gs::native_backend;
 using Clock = std::chrono::steady_clock;
 void require(bool ok, const char* message) { if (!ok) throw std::runtime_error(message); }
+
+void check_drawable_wait() {
+    auto owned_layer = MRCTransfer([[PS2ReloadedHeldDrawableLayer alloc] init]);
+    auto* layer = owned_layer.Get();
+    ps2::gs::MetalDrawableHandoff handoff;
+    handoff.request(layer);
+    require(dispatch_semaphore_wait(layer->entered, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC)) == 0,
+        "drawable worker did not start");
+    require(!handoff.take(layer), "held drawable was returned");
+    handoff.detach();
+    require(dispatch_semaphore_wait(layer->returned, DISPATCH_TIME_NOW) != 0,
+        "drawable take or detach waited for the blocked worker");
+    dispatch_semaphore_signal(layer->resume);
+    require(dispatch_semaphore_wait(layer->returned, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC)) == 0,
+        "drawable worker did not finish");
+}
+
+void check_drawable_epoch() {
+    auto owned_layer = MRCTransfer([[PS2ReloadedHeldDrawableLayer alloc] init]);
+    auto* layer = owned_layer.Get();
+    ps2::gs::MetalDrawableHandoff handoff;
+    handoff.request(layer);
+    require(dispatch_semaphore_wait(layer->entered, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC)) == 0,
+        "initial drawable request did not start");
+    // No GS call observes the suspended state. The first request returns a token
+    // only after the surface is available again.
+    ps2::host::set_presentation_available(false);
+    ps2::host::set_presentation_available(true);
+    dispatch_semaphore_signal(layer->resume);
+    require(dispatch_semaphore_wait(layer->returned, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC)) == 0,
+        "initial drawable request did not return");
+    const auto deadline = Clock::now() + std::chrono::seconds(1);
+    do {
+        require(!handoff.take(layer), "old drawable escaped after suspend/resume");
+        require(Clock::now() < deadline, "new drawable request did not start");
+    } while (dispatch_semaphore_wait(layer->entered, DISPATCH_TIME_NOW) != 0);
+    handoff.detach();
+}
+
 struct alignas(16) Qword { u64 lo, hi; };
 void ad(std::initializer_list<std::pair<u8, u64>> values) {
     std::vector<Qword> words{{u64(values.size()) | (1ULL << 15) | (1ULL << 60), GIF_REG_A_D}};
@@ -100,6 +187,8 @@ int main(int argc, char** argv) {
     const ps2::host::AutoreleasePool pool;
     try {
         require(argc == 3, "usage: surface-probe RESOURCES STATE");
+        check_drawable_wait();
+        check_drawable_epoch();
         setenv("PS2_GS_RESOURCES", argv[1], 1);
         gs::init(); gs::reset(true);
         draw(0x80553311, 1); pixels(0x80553311); // Warm actual shaders while surfaceless.
@@ -151,7 +240,8 @@ int main(int argc, char** argv) {
             "\"layer_retained\":%s,\"restore_resize_and_frame_ms\":%.6f,"
             "\"restore_frame_finished_before_ui\":%s,\"layer_same_after_restore\":%s,"
             "\"restore_drawable_width\":80,\"restore_drawable_height\":64,\"snapshot_bytes\":%zu,"
-            "\"owner_stop_detached\":true,\"window_created\":false,\"audio_device_opened\":false}\n",
+            "\"owner_stop_detached\":true,\"drawable_worker_wait_bounded\":true,"
+            "\"stale_drawable_rejected\":true,\"window_created\":false,\"audio_device_opened\":false}\n",
             minimized.elapsed_ms, minimized.before_ui ? "true" : "false", minimized.completed_before_ui,
             retained ? "true" : "false", restored.elapsed_ms, restored.before_ui ? "true" : "false",
             same_after_restore ? "true" : "false", state.out.size());

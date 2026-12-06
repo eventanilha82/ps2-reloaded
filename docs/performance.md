@@ -68,11 +68,22 @@ com duas esperas do GS são registrados separadamente. FPS de apresentação,
 
 As sessões em 2× estão preparadas para The Hydra Attacks em GoW I e o
 banho de Rhodes em GoW II. Os controles sem janela preservam estado final,
-PCM e ciclos com a instrumentação. Durante a sessão, correlacione as
-transições do AppKit com as faltas de PCM e meça o primeiro quadro exibido
-cuja submissão ocorreu após restaurar. O relatório registra p95, p99 e
-registros de apresentação pendentes no encerramento. A rodada visível e a
-escuta permanecem pendentes. [Preparação e controles](evidence/metal-attended-preparation.json).
+PCM e ciclos com a instrumentação. A sessão visível de GoW II mediu
+`nextDrawable` em 1.019 ms ao perder foco e 604–808 ms em tela cheia. O
+CoreAudio continuou pedindo amostras enquanto a fila do GS atrasava o
+produtor de PCM. [Preparação](evidence/metal-attended-preparation.json) ·
+[Transições em Rhodes](evidence/metal-window-drawable-audio.json)
+
+O GS prepara um drawable por vez fora da fila de render e espera até 8 ms
+pelo resultado quando a janela pode exibir. Se o resultado ainda estiver
+pendente, o caminho original de quadro pulado mantém o processamento do GS.
+Pedidos anteriores a suspensão, resize ou detach são descartados. Os testes
+de superfície cobrem 1×, 2× e 4×. Na repetição, a fila do GS ficou em 59,9
+FPS de mediana e não houve faltas nos 1,5 s após cada um dos seis comandos de
+tela cheia. Houve uma falta fora desses intervalos. Uma rodada anterior
+registrou queda de FPS e faltas de áudio. A M6 exige escuta e tempos dos
+quadros exibidos nas transições dos dois jogos.
+[Prova e limites](evidence/metal-window-drawable-audio.json)
 
 ### CPU no replay de The Hydra Attacks
 

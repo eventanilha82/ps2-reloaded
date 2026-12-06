@@ -3,7 +3,7 @@
 [[files]]
 path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
 before_sha256 = "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3"
-after_sha256 = "3afac82b39e7d3bfc9d9656ed7f5fbb8933cb585461902f0e67a78224ad0b100"
+after_sha256 = "f801550f89b8192f5c48ac4caa976ba2d42033c99ce7196204abe7894a7708d6"
 
 [[files.edits]]
 before = '''
@@ -22,16 +22,19 @@ after = '''
 					GSVector4 color = GSVector4::rgba32(config.rt->GetClearColor()) / GSVector4::cxpr(65535.f, 65535.f, 65535.f, 255.f);
 '''
 
-# Keep the existing surface through temporary AppKit unavailability. This host
-# callback only enters the original skipped-presentation branch; GS work remains.
+# Keep the existing surface through temporary AppKit unavailability. A bounded
+# host handoff uses the original skipped-presentation branch when no drawable
+# is ready. GS work and the original Metal submission path remain intact.
 [[files.edits]]
 before = '''
-static bool s_capture_next = false;
+#include "GSMTLSharedHeader.h"
 '''
 after = '''
-namespace Host { bool IsPresentationAvailable(); }
+#include "GSMTLSharedHeader.h"
+#include "MetalDrawableHandoff.h"
 
-static bool s_capture_next = false;
+// The original GS owns one active device. Drop its slot before detaching.
+static ps2::gs::MetalDrawableHandoff s_drawables;
 '''
 
 [[files.edits]]
@@ -39,7 +42,47 @@ before = '''
 	if (frame_skip || m_window_info.type == WindowInfo::Type::Surfaceless || !g_gs_device)
 '''
 after = '''
-	if (frame_skip || !Host::IsPresentationAvailable() || m_window_info.type == WindowInfo::Type::Surfaceless || !g_gs_device)
+	const bool presentation_available = Host::IsPresentationAvailable();
+	if (!presentation_available)
+		s_drawables.invalidate();
+	if (frame_skip || !presentation_available || m_window_info.type == WindowInfo::Type::Surfaceless || !g_gs_device)
+'''
+
+[[files.edits]]
+before = '''
+	OnMainThread([this]{ DetachSurfaceOnMainThread(); });
+'''
+after = '''
+	s_drawables.detach();
+	OnMainThread([this]{ DetachSurfaceOnMainThread(); });
+'''
+
+[[files.edits]]
+before = '''
+	m_window_info.surface_width = new_window_width;
+'''
+after = '''
+	s_drawables.invalidate();
+	m_window_info.surface_width = new_window_width;
+'''
+
+[[files.edits]]
+before = '''
+	m_current_drawable = MRCRetain([m_layer nextDrawable]);
+'''
+after = '''
+	m_current_drawable = s_drawables.take(m_layer);
+'''
+
+[[files.edits]]
+before = '''
+	m_current_drawable = nullptr;
+	if (m_capture_start_frame)
+'''
+after = '''
+	m_current_drawable = nullptr;
+	s_drawables.request(m_layer);
+	if (m_capture_start_frame)
 '''
 
 # Early teardown reads the device feature flags even when Create fails.

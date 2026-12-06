@@ -97,6 +97,7 @@ void release_gs_host_memory() {
 }
 namespace Host {
 bool IsPresentationAvailable() { return true; }
+std::uint64_t PresentationEpoch() { return 1; }
 std::optional<WindowInfo> AcquireRenderWindow(bool) {
     return gs_window;
 }
