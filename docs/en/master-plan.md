@@ -1587,6 +1587,11 @@ stretched output does not satisfy the requirement.
   [CI artifacts](../evidence/native-packages-ea78738.json) ·
   [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json) ·
   [Metal package and GoW boots](../evidence/macos-metal-c4ed8b1-candidate.json).
+  The `4890034` Metal ZIP builds GoW I in a fresh extraction with network and
+  checkout access denied. The extracted CLI applies two VU1 updates and reopens
+  the profile headless at 1×/2×. The Hydra resume preserves state, PCM, captures,
+  card and cycles, with zero interpreted VU1 calls after the updates.
+  [C527–C528](../evidence/macos-metal-4890034-candidate.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

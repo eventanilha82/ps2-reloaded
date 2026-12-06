@@ -12,7 +12,7 @@ game executables, cards or developer caches.
 
 | Package | Initial architecture | Native GS backend | Verified candidate |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [Metal ZIP `c4ed8b1`](../evidence/macos-metal-c4ed8b1-candidate.json) |
+| macOS | ARM64 / Apple Silicon | Metal | [GoW I and II at `c4ed8b1`](../evidence/macos-metal-c4ed8b1-candidate.json) · [GoW I at `4890034`](../evidence/macos-metal-4890034-candidate.json) |
 | Windows | x86_64 | Direct3D 12 | [ZIP `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602245/artifacts/16003221218) |
 | Linux | x86_64 | Vulkan | [TAR.GZ `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602273/artifacts/16002158086) |
 
@@ -377,6 +377,14 @@ Builds and boots use the extraction with checkout and network access
 denied. Original ISOs and cards are intact. Campaigns, physical audio and
 sustained performance keep separate criteria.
 [Package and GoW runs](../evidence/macos-metal-c4ed8b1-candidate.json).
+
+A fresh extraction of the `4890034` Metal ZIP uses pinned inputs on a
+prepared Mac and builds GoW I with network and checkout access denied. Two
+`compile-vu --native-gs` calls register successive profiles. In the 2,640-frame
+Hydra replay at Metal 2×, interpreted VU1 calls fall from 572,905 to zero,
+with identical whole state, captures, PCM and card. The extracted CLI reopens
+the last profile at 1× and 2× for 1,500 frames per scale, headless with dummy
+audio. The ZIP uses ad hoc signing. [C527–C528](../evidence/macos-metal-4890034-candidate.json).
 
 A disposable copy of `d2651f4` rejected a mixed inventory. Reapplying
 the payload with `ditto` at the

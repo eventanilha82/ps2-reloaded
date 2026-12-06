@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": [
+    "C527",
+    "C528"
+  ],
+  "date": "2026-12-06",
+  "scope": "Prepared local macOS ARM64 on Apple M4. Fresh GS/Metal package extraction, GoW I build and successive VU1 updates, direct headless Hydra replay and public CLI cached boots.",
+  "package": {
+    "source_commit": "489003414b22931d9cc6a71790d4647117bd7fe3",
+    "clean_source": true,
+    "archive": "dist/ps2-reloaded-macos-arm64-1796596815546440000.zip",
+    "SHA256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+    "bytes": 49155502,
+    "target": "aarch64-apple-darwin",
+    "catalog_files": 5006,
+    "ZIP_regular_members": 5007,
+    "nested_GS_source_files": 2934,
+    "detected_private_prefixes": 0,
+    "verified_ARM64_MachO_files": 11,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "launcher_SHA256": "3afe41e040ba189ab22809dde348d0bb9aa8af82fbd3cae95fe80ed2887d3101",
+    "GS_source_archive_SHA256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+  },
+  "consumer": {
+    "fresh_extraction": true,
+    "bootstrap": "Pinned sources and caches seeded locally on a prepared Mac.",
+    "network_and_checkout_denied_for_offline_runs": true,
+    "altered_payload_rejected_then_restored": true,
+    "installed_files_verified_before_and_after": true,
+    "process_groups_reaped": 23,
+    "window_host_patch_SHA256": "4cf0e3555994f927c128c47d77750c54607510fbd074b421f23f85f0dc38bd4a"
+  },
+  "gow1": {
+    "edition": "SCUS_973.99",
+    "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "build_discovery_frames_per_round": 1800,
+    "build_discovery_round_limit": 3,
+    "spu2": "pcsx2",
+    "recorded_VU1_inputs_by_stage": [
+      234,
+      248,
+      346
+    ],
+    "new_recordings_per_update": [
+      14,
+      98
+    ],
+    "raw_origin_SHA256_by_stage": [
+      "554a6ed88af279014ba9fa2d0cce5bc1246379ffe20fb28ec9a45bbf75bf72ef",
+      "1b404008a20e540a07d2fa9ddda39e5ca0e8c3232b442429b9ec77d44288c741",
+      "581da19ca1039ace59c7eaafbce1b2700b2f233b2c26b8477af1d26919f353de"
+    ],
+    "runner_SHA256_by_stage": [
+      "a5fd338c318668cb4eed920523a6d88e22d687bf2d1816afba3dc3ffcd0ac027",
+      "151078f9107f2915171dfdb69899a4e86c234a48b1cddc28de722606a1faa4db",
+      "4b760f92f8be6adf5139b0e8616ac58bbcb66a48a5f542fc27b324fbef711a26"
+    ],
+    "hydra_replay": {
+      "mode": "The three registered runners executed directly with the same neutral input and isolated card. Metal 2x headless, dummy audio and PCM dump.",
+      "start_frame": 3120,
+      "state_input_SHA256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+      "frames_replayed": 2640,
+      "stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "interpreted_VU1_calls_by_stage": [
+        572905,
+        528025,
+        0
+      ],
+      "same_across_stages": {
+        "stop": true,
+        "GS": true,
+        "state_sha256": true,
+        "audio_sha256": true,
+        "wave": true,
+        "images": true,
+        "card_sha256": true
+      },
+      "GS_frames_qwords_primitives_host_errors": [
+        5760,
+        843878514,
+        100976942,
+        0
+      ],
+      "end_state_SHA256": "a8977b09a8d37eb15b9e61ecfa3544936420f944407ff7a039dd3ad649bd89ae",
+      "PCM_WAV_SHA256": "9b9f2a10e58c61041879195fb6e9fda8ae316c5473e82569db53887c4fbd2929",
+      "PCM_channels_sample_bytes_rate_frames": [
+        2,
+        2,
+        48000,
+        2114114
+      ],
+      "capture_SHA256": {
+        "frame_03600.ppm": "f62528eefecf4202252e4c048a3d2c45857a130eb9760593064958e3370507b9",
+        "frame_04200.ppm": "ed7035b78255c2904ac5c3f5483d0e7472876bec96f78a70a10fb4c43f43a417",
+        "frame_04800.ppm": "7ddad6a4e6f4dc6a1fbb2074c8ed441a53515de8076229e5a4ef2ad563569126",
+        "frame_05400.ppm": "ae3199f39b70dc651c27cc5b5893d8b848e0adba50e7ee97cfb96fd408ce7fcf"
+      },
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+    },
+    "cached_boots": {
+      "mode": "Public CLI run on the final profile, headless Metal and dummy audio.",
+      "scale": {
+        "1": {
+          "stop": [
+            1500,
+            7383114364,
+            "frame limit reached"
+          ],
+          "vu1_interpreted_calls": 0,
+          "GS_host_errors": 0,
+          "log_sha256": "09e36b026bfeb420de7804b80481a3160b434a69e9a54e0b31416b2ad36efd3c"
+        },
+        "2": {
+          "stop": [
+            1500,
+            7383114364,
+            "frame limit reached"
+          ],
+          "vu1_interpreted_calls": 0,
+          "GS_host_errors": 0,
+          "log_sha256": "f9a7b4d97d70a35c52005a82ba26588a757618053f4bcc8c5cba4268eba81082"
+        }
+      },
+      "card_runner_and_registered_receipt_unchanged": true
+    },
+    "original_ISO_card_checkpoint_unchanged": true
+  },
+  "reproduction": {
+    "driver": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/consume.py",
+    "remaining_capture_driver": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/record_installed.py",
+    "incremental_completion_driver": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/complete_installed.py",
+    "cached_boot_driver": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/run_installed_cache.py",
+    "private_capsule": {
+      "file": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/C527-C528-arm64-product-proof.tar.gz",
+      "sha256": "44941d9eba75d9500820ce460f6dfcd44e41db53ce9ade87f0e99e93320ae3de",
+      "bytes": 60420859,
+      "members": 242
+    }
+  },
+  "limits": "The replay covers one Hydra interval. Cached boots cover 1,500 frames per scale. This prepared-Mac test leaves physical audio, full campaigns, Mac installation on another machine and distribution trust open."
+}

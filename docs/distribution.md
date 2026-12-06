@@ -12,7 +12,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato verificado |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal `c4ed8b1`](evidence/macos-metal-c4ed8b1-candidate.json) |
+| macOS | ARM64 / Apple Silicon | Metal | [GoW I e II em `c4ed8b1`](evidence/macos-metal-c4ed8b1-candidate.json) · [GoW I em `4890034`](evidence/macos-metal-4890034-candidate.json) |
 | Windows | x86_64 | Direct3D 12 | [ZIP `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602245/artifacts/16003221218) |
 | Linux | x86_64 | Vulkan | [TAR.GZ `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602273/artifacts/16002158086) |
 
@@ -378,6 +378,14 @@ Os processos de build e execução usam a extração, com checkout e rede
 bloqueados. As ISOs originais e os cartões ficam intactos. Campanha,
 áudio físico e desempenho sustentado conservam seus critérios próprios.
 [Pacote e execução dos GoWs](evidence/macos-metal-c4ed8b1-candidate.json).
+
+Com o ZIP Metal de `4890034`, uma extração nova usa os insumos fixados de
+um Mac preparado e compila GoW I com rede e checkout bloqueados. Duas chamadas
+de `compile-vu --native-gs` registram perfis sucessivos. No replay de 2.640
+quadros da Hydra em Metal 2×, as chamadas VU1 interpretadas caem de 572.905 a
+zero, com estado integral, capturas, PCM e cartão idênticos. A CLI extraída
+reabre o último perfil a 1× e 2× em 1.500 quadros por escala, sem janela e com
+áudio dummy. O ZIP tem assinatura ad hoc. [C527–C528](evidence/macos-metal-4890034-candidate.json).
 
 Em uma cópia descartável de `d2651f4`, a instalação recusou um inventário
 misturado. A reaplicação com

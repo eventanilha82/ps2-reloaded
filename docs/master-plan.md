@@ -1601,6 +1601,11 @@ esticar a saída não atende ao critério.
   [Artefatos da CI](evidence/native-packages-ea78738.json) ·
   [Transporte C432](evidence/macos-hosted-candidate-4d7ff89.json) ·
   [Pacote Metal e boots dos GoWs](evidence/macos-metal-c4ed8b1-candidate.json).
+  O ZIP Metal `4890034` compila GoW I em uma extração nova com rede e
+  checkout bloqueados. A CLI extraída aplica duas atualizações VU1 e reabre
+  o perfil a 1×/2×, sem janela. A retomada observada na Hydra conserva estado,
+  PCM, capturas, cartão e ciclos, com zero chamadas VU1 interpretadas após as
+  atualizações. [C527–C528](evidence/macos-metal-4890034-candidate.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
