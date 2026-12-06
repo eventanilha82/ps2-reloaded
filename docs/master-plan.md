@@ -1165,6 +1165,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O C523 faz o controle de foco, tela cheia e minimizar/restaurar em
   GoW I 2× com zero faltas no CoreAudio. O teste usa um bundle de diagnóstico.
   [C523](evidence/metal-hydra-window-focus.json).
+  O C534 confirma foco, tela cheia do macOS, minimizar/restaurar e F11 nos
+  runners gerados pelo ZIP `4890034`. Quatro rodadas na saída integrada
+  registram zero faltas na fila de áudio. A escuta e os tempos entre
+  apresentações mantêm aceite próprio. [C534](evidence/metal-package-window-coreaudio.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

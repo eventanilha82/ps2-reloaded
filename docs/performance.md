@@ -120,6 +120,30 @@ cheia. O p99 entre apresentações em foco é de 16,67 ms em cada rodada. O
 replay ainda executa 44.880 chamadas VU1 pelo interpretador. A escuta
 continua pendente. [Medições da Hydra](evidence/metal-hydra-window-focus.json).
 
+### Runners do ZIP ARM64 em janela
+
+Os runners gerados pelo ZIP `4890034` reproduzem The Hydra Attacks e Rhodes
+em Metal 2×, com CoreAudio na saída integrada do Mac. Os bundles de teste
+recebem assinatura ad hoc. As seções Mach-O e os bytes das bibliotecas do
+runner registrado são conferidos. Em cada jogo, uma rodada confirma troca
+de aplicativo, tela cheia do macOS e minimizar/restaurar. Outra confirma
+a entrada e a saída por F11 antes e depois de minimizar/restaurar, com foco
+da janela verificado antes de cada tecla.
+
+| Trecho | Rodada | Mediana da cadência GS em foco | Mediana do tempo de comandos Metal por quadro do host | Mediana de CPU em relação a um núcleo |
+|---|---|---:|---:|---:|
+| Hydra | Ações do macOS | 59,8 FPS | 5,23 ms | 80% |
+| Hydra | F11 | 59,9 FPS | 5,49 ms | 79% |
+| Rhodes | Ações do macOS | 59,9 FPS | 5,085 ms | 86% |
+| Rhodes | F11 | 59,9 FPS | 4,92 ms | 85% |
+
+Cada rodada completa 2.640 quadros convidados, com os mesmos ciclos EE da
+retomada sem janela do pacote e zero chamadas VU1 interpretadas. A fila de
+áudio registra zero faltas nas 2.065 solicitações por rodada. A cadência GS
+usa amostras de cerca de um segundo. A escuta e os tempos individuais dos
+quadros exibidos mantêm validação própria.
+[Dados e comandos](evidence/metal-package-window-coreaudio.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

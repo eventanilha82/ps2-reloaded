@@ -118,6 +118,29 @@ windowed and 4480×2520 fullscreen. The p99 between focused presentations
 is 16.67 ms in each run. The replay still executes 44,880 interpreted VU1
 calls. Listening remains open. [Hydra measurements](../evidence/metal-hydra-window-focus.json).
 
+### Windowed runners from the ARM64 ZIP
+
+The runners produced by the `4890034` ZIP replay The Hydra Attacks and
+Rhodes at Metal 2× with CoreAudio on the Mac's built-in output. The lab app
+bundles use ad hoc signing. They preserve the registered runner's Mach-O
+sections and library bytes. For each game, one run confirms app switching,
+macOS fullscreen and minimize/restore. The other confirms F11 entry and
+exit before and after minimize/restore, with window focus checked before
+each key event.
+
+| Scene | Run | Focused median GS cadence | Median Metal command time per host frame | Median CPU relative to one core |
+|---|---|---:|---:|---:|
+| Hydra | macOS actions | 59.8 FPS | 5.23 ms | 80% |
+| Hydra | F11 | 59.9 FPS | 5.49 ms | 79% |
+| Rhodes | macOS actions | 59.9 FPS | 5.085 ms | 86% |
+| Rhodes | F11 | 59.9 FPS | 4.92 ms | 85% |
+
+Each run completes 2,640 guest frames with the same EE cycles as the
+package's headless replay and zero interpreted VU1 calls. The audio queue
+records zero underruns in 2,065 callbacks per run. GS cadence uses roughly
+one-second samples. Listening and individual displayed frame times retain
+separate acceptance. [Data and commands](../evidence/metal-package-window-coreaudio.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the
