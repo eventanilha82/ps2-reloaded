@@ -84,6 +84,13 @@ underrun fell outside those intervals. An earlier run had a frame-rate drop
 and audio underruns. M6 requires listening and presented frame times across
 transitions in both games. [Evidence and scope](../evidence/metal-window-drawable-audio.json)
 
+During play with the DualShock 4, the owner still heard cuts. Three
+underruns occurred within 1.5 seconds of the AppKit transitions starting in
+the first fullscreen cycle, and one in the second. The session recorded 49 in
+total. A separate 600-frame headless control generated PCM identical to
+`c4ed8b1`.
+[Attended runs and PCM control](../evidence/metal-window-drawable-audio.json)
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

@@ -85,6 +85,12 @@ registrou queda de FPS e faltas de áudio. A M6 exige escuta e tempos dos
 quadros exibidos nas transições dos dois jogos.
 [Prova e limites](evidence/metal-window-drawable-audio.json)
 
+Na sessão jogada com o DualShock 4, o usuário ainda ouviu cortes. O primeiro
+ciclo de tela cheia teve três faltas nos 1,5 s após o início das transições
+e o segundo teve uma. A sessão registrou 49 ao todo. Um controle separado em
+600 quadros sem janela gerou PCM idêntico ao build `c4ed8b1`.
+[Sessões e controle PCM](evidence/metal-window-drawable-audio.json)
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,

@@ -458,6 +458,17 @@
       }
     }
   },
+  "attended_followup": {
+    "receipt": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/attended-result.json",
+      "SHA256": "b4127873cd3d9b822562322cd7e17cc3fbfe126928a7b2b68bf6fe0b10534b8d"
+    },
+    "controller_port_1": {"device": "DUALSHOCK 4 Wireless Controller", "analog_polls": 3600, "distinct_stick_reports": 862, "button_polls": 626},
+    "controller_session": {"game_frames": 3600, "underruns": 49, "maximum_callback_interval_ms": 51.595, "fullscreen_cycle_underruns_within_1500ms_of_AppKit_fullscreen_starts": [3, 1], "focused_GS_median_fps": 59.8, "focused_GS_minimum_fps": 37.9},
+    "owner_feedback": "Controller worked. Audio still cut. The second fullscreen cycle felt better. One earlier cut was heard with regular callbacks and zero recorded underruns.",
+    "headless_generated_PCM_control": {"game_frames": 600, "pcm_frames": 480511, "reference_revision": "c4ed8b1", "matched_original": true, "PCM_SHA256": "281144b4e4dc3a58d6d77717a2f753125889b11dc118f7388e4c2b6256aaa77a"},
+    "interactive_audio_accepted": false
+  },
   "limits": [
     "Window exposure and host workload varied, including concurrent Windows VM work. The owner reported a drop to about 30 FPS and confirmed the cut in the previous interactive build.",
     "Host intervals measure GS cadence, and encode counts measure submitted work in visible intervals. Physical display frame times and separate audio listening remain distinct.",
