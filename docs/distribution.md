@@ -148,10 +148,19 @@ objeto da biblioteca estática do GS. O caminho absoluto reconstruído tem
 261 unidades UTF-16, contando o diretório `build` do CMake. O componente
 Windows passa a usar `.work/gs/<slot>/build`, que deixa o mesmo caminho com
 246 unidades no diretório do ensaio. O slot segue vinculado ao SHA-256
-completo e bloqueado durante a compilação. A CI ainda precisa concluir o
-consumo do ZIP.
+completo e bloqueado durante a compilação. A CI de `552ad17` passou pela
+biblioteca do GS.
 [Evidência da CI](evidence/windows-gs-component-path.json) ·
 [Limite de caminhos Win32](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
+
+O primeiro build AOT pelo ZIP de `552ad17` avançou até o teste do
+compilador em CMake, onde `rc.exe` retornou `RC1109` ao gravar
+`manifest.res`. O estágio Windows agora usa `.work/win-aot/<slot>` com
+16 dígitos do SHA-256 no nome e a identidade inteira registrada dentro
+do diretório. A criação exclusiva recusa colisão antes de tocar no
+estágio existente. No caminho do log, a saída cai de 267 para 219
+unidades UTF-16. O reensaio do ZIP permanece aberto.
+[Evidência do estágio AOT](evidence/windows-aot-stage-path.json).
 
 O gate Linux de consumo nativo usa `scripts/package_smoke.py --work DIRETORIO_NOVO
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRETORIO`. O produtor

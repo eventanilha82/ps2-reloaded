@@ -171,9 +171,53 @@ impl Prepared {
 }
 pub(crate) fn stage_directory(ctx: &ContextPaths, identity: &str) -> Result<PathBuf> {
     let mut root = paths::simplify_extended_length(&ctx.project);
-    for name in [".work", "win-aot", identity] {
+    for name in [".work", "win-aot"] {
         root.push(name);
         gs_source::private_directory(&root)?;
     }
-    Ok(root)
+    let stage = gs_windows::compact_cache_slot(&root, identity);
+    // Each direct or incremental attempt owns a fresh stage. A compact-name
+    // collision must fail before the previous attempt's files can be touched.
+    std::fs::create_dir(&stage)
+        .with_context(|| format!("Cannot create fresh Windows AOT stage: {}", stage.display()))?;
+    gs_windows::claim_cache_slot(&stage, identity)?;
+    Ok(stage)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+
+    #[test]
+    fn windows_aot_stages_are_short_and_never_reuse_an_existing_attempt() -> Result<()> {
+        let project = std::env::temp_dir().join(format!(
+            "ps2-reloaded-win-stage-{}-{}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+        ));
+        fs::create_dir(&project)?;
+        let ctx = ContextPaths {
+            state: project.join("state"),
+            project,
+        };
+        let identity = format!("{}{}", "1".repeat(16), "2".repeat(48));
+        let conflicting = format!("{}{}", "1".repeat(16), "3".repeat(48));
+        let stage = stage_directory(&ctx, &identity)?;
+        let root = paths::simplify_extended_length(&ctx.project).join(".work/win-aot");
+        assert_eq!(stage, root.join(&identity[..16]));
+        let legacy = root.join(&identity);
+        fs::create_dir(&legacy)?;
+        let prior = legacy.join("build.log");
+        fs::write(&prior, b"legacy stage")?;
+        let owned = stage.join("build.log");
+        fs::write(&owned, b"first attempt")?;
+        assert!(stage_directory(&ctx, &identity).is_err());
+        assert!(stage_directory(&ctx, &conflicting).is_err());
+        assert_eq!(fs::read_to_string(stage.join("identity"))?, identity);
+        assert_eq!(fs::read(&owned)?, b"first attempt");
+        assert_eq!(fs::read(&prior)?, b"legacy stage");
+        fs::remove_dir_all(&ctx.project)?;
+        Ok(())
+    }
 }

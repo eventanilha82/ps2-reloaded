@@ -147,9 +147,18 @@ static library object. The reconstructed absolute path has 261 UTF-16 units,
 including CMake's `build` directory. The Windows component now uses
 `.work/gs/<slot>/build`, giving the same path 246 units at the test
 location. The slot remains bound to the full SHA-256 and locked during the
-build. The extracted ZIP still needs to complete the consumer test on CI.
+build. CI at `552ad17` cleared the GS library step.
 [CI evidence](../evidence/windows-gs-component-path.json) ·
 [Win32 path limits](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
+
+The first AOT build from the `552ad17` ZIP reached CMake's compiler test,
+where `rc.exe` reported `RC1109` while writing `manifest.res`. The
+Windows stage now uses `.work/win-aot/<slot>`, with 16 SHA-256 digits
+in the directory name and the full identity recorded inside. Exclusive
+creation refuses a collision before touching the existing stage. At
+the test location, the output drops from 267 to 219 UTF-16 units. The
+extracted ZIP still needs its native rerun.
+[AOT stage evidence](../evidence/windows-aot-stage-path.json).
 
 The Linux native-consumer gate uses `scripts/package_smoke.py --work NEW_DIRECTORY
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The producer

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "C450-M7",
+  "date": "2026-12-06",
+  "baseline": {
+    "source_commit": "552ad17dbe40c83308c2e8772428810b5522af3f",
+    "workflow_run": 47602802083,
+    "job": 145934621246,
+    "job_log_SHA256": "435b6d71fc275c589755a987828a02a3b96bb3c11c1a9d9a52597078a3a158c4",
+    "checkout_WARP_mixers_passed": ["web-recomp", "pcsx2"],
+    "extracted_ISO_phase": "actual-consumer-native-ISO-web-recomp",
+    "elapsed_seconds": 285.39,
+    "supervisor_exit": 1,
+    "failure": "rc.exe RC1109 writing manifest.res in the CMake compiler test",
+    "reconstructed_absolute_resource_path_UTF16": 267,
+    "candidate_uploaded": false
+  },
+  "candidate": {
+    "stage": ".work/win-aot/<16 hex>",
+    "same_resource_path_UTF16": 219,
+    "exclusive_directory_creation": true,
+    "full_identity_recorded": true,
+    "existing_stage_outputs_preserved": true,
+    "native_Windows_rerun": "pending"
+  }
+}
