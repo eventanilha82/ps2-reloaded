@@ -841,6 +841,10 @@ open while independent work may continue.
   the fight along separate routes, cross the passage and reach the same
   brazier. The memory cards remain byte-identical throughout these replays.
   [C479](../evidence/gow2-prometheus-arena-clear.json).
+  In C481, both climb the ledges, open the health chest and reach the
+  rope base from their own checkpoints at the Fire of Olympus.
+  The climb and next in-game save remain open.
+  [C481](../evidence/gow2-prometheus-rope-base.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

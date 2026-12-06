@@ -144,6 +144,9 @@ O Reloaded e o PCSX2 liberam o nível 2 do arco de Typhon no menu original.
 Os roteiros de combate derrubam a barreira e os dois chegam ao braseiro
 além da arena. O ensaio conserva um checkpoint por runtime e os cartões.
 [Arena após Prometeu](evidence/gow2-prometheus-arena-clear.json).
+Do Fogo do Olimpo, os dois runtimes sobem os dois patamares nevados,
+abrem o baú de vida e chegam à base da corda. A subida e o próximo save
+do jogo seguem pendentes. [Base da corda](evidence/gow2-prometheus-rope-base.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

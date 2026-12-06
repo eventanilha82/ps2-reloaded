@@ -143,6 +143,9 @@ Reloaded and PCSX2 unlock level 2 of Typhon's Bane through the original menu.
 The combat routes bring down the barrier and both reach the brazier beyond
 the arena. The run retains one checkpoint per runtime and preserves the cards.
 [Arena after Prometheus](../evidence/gow2-prometheus-arena-clear.json).
+From the Fire of Olympus, both runtimes climb the two snowy ledges, open
+the health chest and reach the rope base. The climb and next in-game save
+remain open. [Rope base](../evidence/gow2-prometheus-rope-base.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

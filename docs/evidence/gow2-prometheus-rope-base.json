@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "C481",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481. Bounded resumed gameplay from the Fire of Olympus, on the GS/Metal 2\u00d7 package runner and the PCSX2 software reference.",
+  "Metal_release_runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "shared_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "verified_runs_and_card_copies": 26,
+  "landmarks": {
+    "native": {
+      "second_ledge_grab": 29079,
+      "upper_platform": 29276,
+      "health_orbs": 29535,
+      "rope_base": 30720
+    },
+    "pcsx2": {
+      "second_ledge_grab": 29268,
+      "upper_platform": 29458,
+      "health_orbs": 29733,
+      "rope_base": 30880
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "member": "checkpoints/native-c481-plank-rope.state",
+      "sha256": "6f7a5fa1a0cb6f9206cab9f994c95a00ecc40b5e97f938339e3280919a8005a1",
+      "saved_frame": 30721,
+      "stop": [
+        30722,
+        151155911886,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "member": "checkpoints/pcsx2-c481-plank-rope.p2s",
+      "sha256": "a59b4f16775669c8b2eaf3996f490f6dc75f6ba8b402fea83fcfc195e92b7951",
+      "saved_frame": 30906,
+      "stop": [
+        30906,
+        152060880165,
+        "frame limit reached"
+      ]
+    }
+  },
+  "limits": [
+    "Rope ascent and the next in-game memory-card save remain open.",
+    "The runtimes load separate states and have independent frame counters. State equality is untested.",
+    "Headless replays cover neither physical input and audio nor presentation performance."
+  ],
+  "reproduction": {
+    "driver": ".work/m5-campaign/2026-12-06/C481-prometheus-rope/replay.py",
+    "seal": ".work/m5-campaign/2026-12-06/C481-prometheus-rope/seal.py",
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C481-prometheus-rope/C481-prometheus-rope.zip",
+      "bytes": 64740464,
+      "sha256": "fb572f115532d66d867f78bf91de3e6c2d3aa11a10f8dda2e5a3f86aa1b207b7",
+      "entries": 125
+    },
+    "route_archive": {
+      "file": ".work/m5-campaign/2026-12-06/C481-prometheus-rope/route-evidence.zip",
+      "bytes": 4638766,
+      "sha256": "c6d99d6da44bd99b704d4836474697e8b39cae3c8d1839fa58915ecb31aeaae9",
+      "entries": 93
+    },
+    "source_archive": {
+      "file": ".work/m5-campaign/2026-12-06/C480-typhon-return/C480-typhon-return.zip",
+      "bytes": 58325875,
+      "sha256": "20073e23715a06a1c375e89ccea77d2159c132acd799aa803b4d0c8bd6860e9d",
+      "entries": 151
+    }
+  }
+}

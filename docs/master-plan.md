@@ -843,6 +843,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   combate por roteiros próprios, cruzam a passagem e alcançam o mesmo
   braseiro. Os cartões mantêm o hash ao final dos trechos.
   [C479](evidence/gow2-prometheus-arena-clear.json).
+  No C481, os dois sobem os patamares, abrem o baú de vida e alcançam a
+  base da corda a partir de checkpoints próprios no Fogo do Olimpo.
+  A subida e o próximo save do jogo seguem pendentes.
+  [C481](evidence/gow2-prometheus-rope-base.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
