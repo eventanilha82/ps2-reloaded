@@ -101,6 +101,10 @@ D3D12/WARP with dummy audio.
 [GoW I](../evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
 [GoW II](../evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
 
+A separate test uses the same GoW I cache in the CLI's default window mode.
+The log confirms Win32, 120 frames at 1×, D3D12/WARP and dummy audio.
+[Win32 test](../evidence/windows-x86-package-f96a410-retail-gow1-win32.json).
+
 Check the extraction before preparing dependencies:
 
 ```sh

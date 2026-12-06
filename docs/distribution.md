@@ -102,6 +102,10 @@ dummy.
 [GoW I](evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
 [GoW II](evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
 
+Um teste separado usa o mesmo cache de GoW I no modo janela padrão da CLI.
+O log confirma Win32, 120 quadros em 1×, D3D12/WARP e áudio dummy.
+[Teste Win32](evidence/windows-x86-package-f96a410-retail-gow1-win32.json).
+
 Antes da preparação, confira o extraído:
 
 ```sh

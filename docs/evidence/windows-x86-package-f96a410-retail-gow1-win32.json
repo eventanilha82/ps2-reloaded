@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "C502-WIN32",
+  "date": "2026-12-06",
+  "scope": "Bounded cached Win32 window of the registered GoW I profile in the prepared x64 guest.",
+  "candidate": {
+    "commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+    "launcher_SHA256": "85838c3af66055fbd4072ec007e77d697116f84cf7ca6ecf86243cc8ef02c14d",
+    "package_SHA256": "f7ed8d6dbf55c1c4663d8911772c7c7929f78c300effc26f3120ab058f41f0a3",
+    "github_run": 47681602245,
+    "artifact": 16003221218
+  },
+  "command": "run gow1 --native-gs --frames 120 --timeout 300 --scale 1",
+  "runner_backend": "D3D12/WARP",
+  "physical_acceptance": false,
+  "frame_image_captured": false,
+  "result": {
+    "scale": 1,
+    "stop": "frame limit reached",
+    "video": "Win32",
+    "audio": "SDL dummy",
+    "frames": 120,
+    "log_SHA256": "365f1cb7f7deff73b986672084b645bbba0320ab82a820dfd7ce1df75ba93c8f",
+    "cache": {
+      "runner": {
+        "sha256": "9f9bbad1c3c2ba58bc998619e591e6028a9767ac3a57d88cb3c34f46d557c321",
+        "bytes": 26295296,
+        "mtime": 639321878345855570
+      },
+      "elf": {
+        "sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "bytes": 1911580,
+        "mtime": 639321845455796060
+      },
+      "origin": {
+        "sha256": "69a8e274b20550b22ab5f265348697f5a7998c277d7ef45cce8ce9b766b88bc6",
+        "bytes": 78198,
+        "mtime": 639321879336458080
+      },
+      "registration": {
+        "sha256": "059e0cf81e358df7c25ec6aab03c3f0623d05c216e11eb2cb42c4c1ecd61ea00",
+        "bytes": 1463,
+        "mtime": 639321879877408330
+      }
+    },
+    "card_unchanged": true,
+    "physical_audio": false,
+    "game": "gow1",
+    "warp_luid": "00000000:0000419c",
+    "readonly_disc_metadata_unchanged": true,
+    "cycles": 593348763
+  },
+  "private_evidence": {
+    "serial_path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c502-gow1-window-complete.serial",
+    "serial_SHA256": "eeed6a9e7713e4aa1d6a8659a9ffbab685171e0eb34f7ddc0bf168a06c0f8396",
+    "guest_script": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c502-window-probe-media/Window.ps1",
+    "guest_script_SHA256": "f8453d60b53c15fb83debf90b813ecd0d5b66e2e490c482b796e72c866607778",
+    "temporary_medium_SHA256": "f4db7e85fe86021d3029b0c0e447719a22f4225db112f9db1cd17a3bb94f30d2"
+  },
+  "original_read_only_control_media_restored": true,
+  "restored_UTC": "2026-12-06T21:25:39.892546+00:00",
+  "effective_runner_option": "--window",
+  "CLI_exit_code": 0,
+  "observed_log_markers": [
+    "[window] presenting through WebGPU",
+    "[windows-host] video=windows audio=dummy device=1",
+    "[gpu] internal scale: requested=1 effective=1 backend=GS/direct3d12",
+    "[host-lifecycle] GS and surface destroyed on owner",
+    "EXPLICIT_STOP: AOT GS/direct3d12 returned result=0"
+  ],
+  "backend_log_context": "The reused SDL window host uses the historical WebGPU label whenever a GPU presenter attaches. GS/direct3d12 and the WARP adapter identify the native backend in this run.",
+  "hash_size_mtime_before_equal_after": true
+}
