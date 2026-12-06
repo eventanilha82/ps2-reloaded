@@ -94,8 +94,11 @@ final state, cycles and 11 common captures.
 From the hallway, both reach the crate room with matching relative inputs.
 Within each runtime, the attack and neutral replays start from the same
 state and last 600 frames. A crate falls after the attacks and stays
-supported in the neutral control. The tested double jump ends on the floor
-on both runtimes. [Crate room](../evidence/gow1-athens-crates.json).
+supported in the neutral control. The double jump leaves Kratos beside the
+crate rim. [Crate room](../evidence/gow1-athens-crates.json).
+From the rim, Cross puts Kratos on top of the first crate in both runtimes.
+In the neutral replay, Kratos keeps hanging. Both tested jumps from the
+top end between the crates. [First crate](../evidence/gow1-athens-first-crate.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

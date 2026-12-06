@@ -536,8 +536,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C474](evidence/gow1-athens-cyclopes.json).
   O C518 confirma a chegada à sala de caixas e a queda de uma caixa após
   golpes no apoio, com controle neutro nos dois runtimes. Os checkpoints
-  finais preservam a posição no piso para retomar a escalada.
+  finais preservam a posição junto à borda.
   [C518](evidence/gow1-athens-crates.json).
+  O C522 confirma a subida com X e preserva checkpoints no topo da
+  primeira caixa. A travessia para a próxima caixa continua aberta.
+  [C522](evidence/gow1-athens-first-crate.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

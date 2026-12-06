@@ -95,8 +95,11 @@ em processo único conserva o estado final, os ciclos e 11 capturas em comum.
 Do corredor, ambos chegam à sala de caixas com os mesmos comandos relativos.
 Dentro de cada runtime, os replays de ataque e neutro começam no mesmo estado
 e duram 600 quadros. Uma caixa baixa após os golpes e fica apoiada no controle
-neutro. A tentativa de salto duplo termina no piso nos dois runtimes.
+neutro. O salto duplo deixa Kratos junto à borda da caixa.
 [Sala de caixas](evidence/gow1-athens-crates.json).
+Da borda, X leva Kratos ao topo da primeira caixa nos dois runtimes. No
+replay neutro, Kratos continua agarrado. Os dois testes de salto a partir
+do topo terminam entre as caixas. [Primeira caixa](evidence/gow1-athens-first-crate.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

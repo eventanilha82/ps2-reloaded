@@ -20,7 +20,7 @@
     "visual_observations": {
       "no_input": "The crate stays supported in both runtimes.",
       "attacks": "Wooden debris is visible and the same crate drops in both runtimes.",
-      "double_jump_continuation": "Both characters return to the room floor after the tested double jump and remain below the crates."
+      "double_jump_continuation": "Both characters end beside the crate rim. After the C522 crate-south approach, a neutral control observes the ledge grab and Cross produces a climb."
     }
   },
   "runtimes": {
@@ -181,5 +181,5 @@
       }
     ]
   },
-  "limits": "Matched relative input and visual progression observations. The two checkpoints use different guest frame indices. The crate climb and campaign completion remain open."
+  "limits": "Matched relative input and visual progression observations. The two checkpoints use different guest frame indices. C522 continues from this point and verifies the first climb. Crossing the crate room and campaign completion remain open."
 }

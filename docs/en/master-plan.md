@@ -532,8 +532,11 @@ open while independent work may continue.
   [C474](../evidence/gow1-athens-cyclopes.json).
   C518 confirms arrival at the crate room and a crate dropping after attacks
   on its support, with a neutral control in both runtimes. The final
-  checkpoints retain the floor position for resuming the climb.
+  checkpoints retain the position beside the rim.
   [C518](../evidence/gow1-athens-crates.json).
+  C522 confirms the climb with Cross and preserves checkpoints on top of
+  the first crate. Crossing to the next crate remains open.
+  [C522](../evidence/gow1-athens-first-crate.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

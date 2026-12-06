@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "id": "C522",
+  "date": "2026-12-06",
+  "scope": "GoW I, first crate in Athens, segmented GS/Metal at 2× and PCSX2 software at 1× from the two C518 endpoints.",
+  "old_observation_corrected": "The C518 endpoints were beside the crate rim. After the 176-frame analog approach, the crate-south control stays hanging without input and climbs with Cross.",
+  "paired_control": {
+    "checkpoint": "crate-south",
+    "frames": 150,
+    "cross_pulses": [
+      "4:cross:6",
+      "38:cross:6"
+    ],
+    "neutral_outcome": "Kratos stays suspended at the side of the crate in both runtimes.",
+    "cross_outcome": "Kratos pulls up and stands on the first crate in both runtimes.",
+    "follow_up": "Each of the two follow-up jump paths lands between the crates. Use the retained ledge-cross state to retry from the top."
+  },
+  "input_card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+  "protected_original_inputs_unchanged": true,
+  "runtimes": {
+    "Metal_2x": {
+      "crate-south": {
+        "anchor": "crate-floor",
+        "stop": [
+          38943,
+          191604218407,
+          "frame limit reached"
+        ],
+        "axes": [
+          "4:ly:255:37",
+          "43:lx:0:54",
+          "101:ly:0:12"
+        ],
+        "presses": [],
+        "start_frame": 38766,
+        "saved_frame": 38942,
+        "seed_sha256": "79ece18dec9f618cc5ff02f92987aab56fddcc5265983c8fc39fce9b8e4e2cd4",
+        "state_sha256": "bd45cb20c456d5164de0aedb848663b48f8b26cf13789854645db8dd190ec8e1",
+        "retained_frames": {
+          "frame_38928.ppm": "8b241d0950413c92262ea577c5e73ce9a289854fb9ebacd299103b02929dd395"
+        }
+      },
+      "ledge-cross": {
+        "anchor": "crate-south",
+        "stop": [
+          39093,
+          192342236404,
+          "frame limit reached"
+        ],
+        "axes": [],
+        "presses": [
+          "4:cross:6",
+          "38:cross:6"
+        ],
+        "start_frame": 38942,
+        "saved_frame": 39092,
+        "seed_sha256": "bd45cb20c456d5164de0aedb848663b48f8b26cf13789854645db8dd190ec8e1",
+        "state_sha256": "6a2438a30c7b8829a5e464a09e3541c4d654c2750811098b6f618aa4ee8b2ac2",
+        "retained_frames": {
+          "frame_38976.ppm": "5b88810b5956b546968da9c7d9437b2e2b2ea6f2ef123428915ce7d04d328d03",
+          "frame_39072.ppm": "bc07191b2475d50a5413ba36d6469530dc019f5ad465e6799619f160cc1b9353"
+        },
+        "archive_member": "checkpoints/native-ledge-cross.state"
+      },
+      "ledge-neutral": {
+        "anchor": "crate-south",
+        "stop": [
+          39093,
+          192342236407,
+          "frame limit reached"
+        ],
+        "axes": [],
+        "presses": [],
+        "start_frame": 38942,
+        "saved_frame": 39092,
+        "seed_sha256": "bd45cb20c456d5164de0aedb848663b48f8b26cf13789854645db8dd190ec8e1",
+        "state_sha256": "86bf7e24ccf478ca474c39c6f15e1fcfba3931c7ff6d72f7c0be8e2df6d5afd6",
+        "retained_frames": {
+          "frame_39072.ppm": "9d6dbeb3ba613130397a25daff2959eac50f27964f2eff568aa8ea6f62964645"
+        }
+      },
+      "jump-next-left": {
+        "anchor": "ledge-cross",
+        "stop": [
+          39281,
+          193267218961,
+          "frame limit reached"
+        ],
+        "axes": [
+          "4:ly:0:43",
+          "4:lx:0:23"
+        ],
+        "presses": [
+          "4:cross:5",
+          "23:cross:5"
+        ],
+        "start_frame": 39092,
+        "saved_frame": 39280,
+        "seed_sha256": "6a2438a30c7b8829a5e464a09e3541c4d654c2750811098b6f618aa4ee8b2ac2",
+        "state_sha256": "d52ce08df64e9c1481685bc4db5b08c8f3eab0c792a458b933ca8a1eb63de419",
+        "retained_frames": {
+          "frame_39144.ppm": "f5d0d8b91d7005c375a9db3874083a3fb498b88ff0e3390ae55c393fb43fb00b",
+          "frame_39264.ppm": "93be5a8853f2ae5923fa28916a151a805ad85880d849b4cded533eafb0633853"
+        }
+      },
+      "jump-next-right": {
+        "anchor": "ledge-cross",
+        "stop": [
+          39281,
+          193267218964,
+          "frame limit reached"
+        ],
+        "axes": [
+          "4:ly:0:43",
+          "4:lx:255:30"
+        ],
+        "presses": [
+          "4:cross:5",
+          "23:cross:5"
+        ],
+        "start_frame": 39092,
+        "saved_frame": 39280,
+        "seed_sha256": "6a2438a30c7b8829a5e464a09e3541c4d654c2750811098b6f618aa4ee8b2ac2",
+        "state_sha256": "9d71bdc224b3a2a74e0ca09241d94473c5adcc0a4d2fec6a8ab2eb9417f359f6",
+        "retained_frames": {
+          "frame_39144.ppm": "9a59fda80748bddc34038ff994ee88f5a85fed2ebb7853c55c35d30d89e71ff4",
+          "frame_39264.ppm": "b470542ca052bcb9927a119ec67df31f047e33936d2905ef81525cbed7fc5813"
+        }
+      }
+    },
+    "PCSX2_software_1x": {
+      "crate-south": {
+        "anchor": "crate-floor",
+        "stop": [
+          35630,
+          175303551645,
+          "frame limit reached"
+        ],
+        "axes": [
+          "4:ly:255:37",
+          "43:lx:0:54",
+          "101:ly:0:12"
+        ],
+        "presses": [],
+        "start_frame": 35454,
+        "saved_frame": 35630,
+        "seed_sha256": "55bf8b476fd96fc26bdc39ba2c6053c7525033220953b42573c2649d664444d1",
+        "state_sha256": "bab118ed8f1d1a201d73dc4c881aa8fa615d905a4324246072d8c1c97066dd42",
+        "retained_frames": {
+          "God of War_frame35616.png": "28dcfbb3a982421a5417bca006c6e92cb86521d333496dc3697b178755415f91"
+        }
+      },
+      "ledge-cross": {
+        "anchor": "crate-south",
+        "stop": [
+          35780,
+          176041569645,
+          "frame limit reached"
+        ],
+        "axes": [],
+        "presses": [
+          "4:cross:6",
+          "38:cross:6"
+        ],
+        "start_frame": 35630,
+        "saved_frame": 35780,
+        "seed_sha256": "bab118ed8f1d1a201d73dc4c881aa8fa615d905a4324246072d8c1c97066dd42",
+        "state_sha256": "17dbbb6012035c9f9ff53f3e54f1b674c91e9edfb1ea9d1945b9f43196c53d96",
+        "retained_frames": {
+          "God of War_frame35664.png": "d0765399ec261671d6280305a62e50c8d0fae437986290352f1b56aac9c157cc",
+          "God of War_frame35760.png": "f40ef3fe9c29e25083f8ffd490239654279ae2ec2d6a4eaa9cbb10aea681188e"
+        },
+        "archive_member": "checkpoints/pcsx2-ledge-cross.p2s"
+      },
+      "ledge-neutral": {
+        "anchor": "crate-south",
+        "stop": [
+          35780,
+          176041569645,
+          "frame limit reached"
+        ],
+        "axes": [],
+        "presses": [],
+        "start_frame": 35630,
+        "saved_frame": 35780,
+        "seed_sha256": "bab118ed8f1d1a201d73dc4c881aa8fa615d905a4324246072d8c1c97066dd42",
+        "state_sha256": "c6bac94a17f83bb07a7abe5190631bcded1d26a9e26af3f038da832377c03a99",
+        "retained_frames": {
+          "God of War_frame35760.png": "19a4f77b8fd7144149f2f56617afe0ac8e2caeb1b3f3aae5b1ac6ec9b6888b03"
+        }
+      },
+      "jump-next-left": {
+        "anchor": "ledge-cross",
+        "stop": [
+          35968,
+          176966552205,
+          "frame limit reached"
+        ],
+        "axes": [
+          "4:ly:0:43",
+          "4:lx:0:23"
+        ],
+        "presses": [
+          "4:cross:5",
+          "23:cross:5"
+        ],
+        "start_frame": 35780,
+        "saved_frame": 35968,
+        "seed_sha256": "17dbbb6012035c9f9ff53f3e54f1b674c91e9edfb1ea9d1945b9f43196c53d96",
+        "state_sha256": "1e5a729f9cbacde457b0ad38453e93db32f81a2651472ffe5acaee5d8266663c",
+        "retained_frames": {
+          "God of War_frame35832.png": "b2810d444465d51d511906444badac0c7203756d8a462fef24ae2659b76621e9",
+          "God of War_frame35952.png": "76bd9a24ecd3f3d303bcbfc7d51e260c8d750002725f07036f344ae700a9f011"
+        }
+      },
+      "jump-next-right": {
+        "anchor": "ledge-cross",
+        "stop": [
+          35968,
+          176966552205,
+          "frame limit reached"
+        ],
+        "axes": [
+          "4:ly:0:43",
+          "4:lx:255:30"
+        ],
+        "presses": [
+          "4:cross:5",
+          "23:cross:5"
+        ],
+        "start_frame": 35780,
+        "saved_frame": 35968,
+        "seed_sha256": "17dbbb6012035c9f9ff53f3e54f1b674c91e9edfb1ea9d1945b9f43196c53d96",
+        "state_sha256": "266d4fda2ff7aaba7de5c4fb3646b4337f2ae1778d76b75b1b83fe637a2582da",
+        "retained_frames": {
+          "God of War_frame35832.png": "b037896ee4948ce6b2ecf28dfc34b6e894de3105ba50986b86f135fee4984811",
+          "God of War_frame35952.png": "a5d8fc6540f1ec88f4b060595da121e3fb4b226779bdea19671d08d644ebc8e2"
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C522-athens-crate-approach/C522-athens-first-crate.zip",
+      "sha256": "81413464ed54a300071a42a26116be5d9807ebd7e69247e84cb14d80d34d2335",
+      "bytes": 50136040,
+      "entries": 70
+    },
+    "parent_archive": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C518-athens-corridor/C518-athens-crates.zip",
+      "sha256": "ba1d7950f74ecd998a7824ca55a88b358479907b008bb2aa8b178e72960773a2",
+      "bytes": 48704960,
+      "entries": 94
+    },
+    "receipt": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C522-athens-crate-approach/result.json",
+      "sha256": "9eaa05c7c29dbadfe4c570e049e9ea1e5bd5d90779dd662475ed564d140296d8"
+    },
+    "replay": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C522-athens-crate-approach/replay.py",
+      "sha256": "3b2fd5be07ccd9848e5735fec9bdaf46f46c2f6d2a45ac90c34a4dc5f7c508eb"
+    },
+    "seal": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C522-athens-crate-approach/seal.py",
+      "sha256": "346a9b6b22fe809917b014863818dfa3c587d0ccbae8cc23972c959aa90b0971"
+    }
+  },
+  "limits": "Paired visual and input evidence. Each runtime has its own guest time and continuation state. Passage across the remaining crates and full campaign acceptance remain open."
+}
