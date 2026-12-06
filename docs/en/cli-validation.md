@@ -8,18 +8,18 @@ Each result retains its revision and platform; global M7 coverage remains open.
 
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|
-| `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | On Mac, environment project selection outside its directory, explicit precedence and isolated state; Unicode paths in all three host proofs. Default state also has a process fixture. | Repeat the new precedence controls natively on Linux/Windows. |
+| `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac and Linux confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Complete the Windows ZIP gate. |
 | `-h`/`--help`, `-V`/`--version` | Aliases in the shared CLI suite; ten snapshots and actual extracted package CLI execution. | Preserve the surface when adding modes/options. |
 | `inspect ISO` | Generic/known identity, ELF, hashes, read-only input and malformed-metadata refusals. | Identity feeds the per-edition compatibility matrix. |
 | `build ISO --frames N --rounds N` | Ordinary PS2 Web flow in the Mac smoke, including AOT and incremental lifecycle; invalid bounds refused. | Broader current requalification and ordinary Linux/Windows lifecycle. |
-| `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Owned discovery/AOT/registration on all three hosts; `auto` needs no title registration. On Mac, one round is compared with convergence in two under a ceiling of three; invalid bounds create no state. | Retail titles through direct mode and new Linux/Windows controls. |
+| `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Owned discovery/AOT/registration on all three hosts. `auto` needs no title registration. Mac and Linux compare one round with convergence in two under a ceiling of three. Invalid bounds create no state. | Broaden retail coverage in direct mode and complete the Windows ZIP gate. |
 | `build-gs GAME ARCHIVE` | Mac AOT import with header binding, preserved ordinary build and separate artifact. | Import is not implemented on other hosts. |
 | `build-gs --dependency-archives DIR` | Windows prepares GS/SDL from pinned sources; absence refuses before staging. Other hosts reject the option. | Windows native package consumption and clean installation. |
 | `build-gs --spu2 MIXER` | Both mixers in the owned Windows flow and Mac components; the new Mac proof uses `pcsx2`. The declared default is `web-recomp`. | Complete defaults/combinations in native direct flows and game audio acceptance. |
-| `run GAME --native-gs --headless --frames N --timeout S --scale N` | On Mac, frames 1/5/8, default scale 1× and explicit 1×/3×/8× despite conflicting environment; literal FIFO/VU. The three-second deadline observes live PID/PGID and then their absence. Invalid bounds refuse before launch. | Physical window/audio/FPS, game scales/scenes and new Linux/Windows controls. |
+| `run GAME --native-gs --headless --frames N --timeout S --scale N` | Mac and Linux confirm frames 1/5/8, default scale 1×, explicit 1×/3×/8×, precedence over conflicting environment and literal FIFO/VU. The three-second deadline observes live PID/PGID and then their absence. Invalid bounds refuse before launch. | Physical window/audio/FPS, game scales/scenes and the Windows ZIP gate. |
 | `run GAME` | Ordinary path retained; manifest scale, integrity and launch staging have separate proofs. | Final acceptance after native GS adoption and per-platform coverage. |
 | `verify GAME [--native-gs]` | Artifact hashes, architecture and GPU resources/libraries; corruption controls on all three hosts. | Keep verification aligned with future build origins. |
-| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Without a selector, retain the ordinary receipt. With `--native-gs --source-archive`, update direct ISO profiles in a separate stage; Mac/both mixers check VU 1→0, EE/IOP/SPU2 dumps/cycles, refusals and cancellation/retry. Both GoWs also check short Metal continuations with whole state/PCM/cycles/images. | Native Linux/Windows repetition, broader game coverage and distribution. [Own input](../evidence/native-incremental.json) · [GoW I](../evidence/gow1-native-iso-lifecycle.json) · [GoW II](../evidence/gow2-native-iso-lifecycle.json) |
+| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Without a selector, retain the ordinary receipt. With `--native-gs --source-archive`, update direct ISO profiles in a separate stage. Mac and Linux check VU 1→0, RAM/cycles, refusals and cancellation/retry. Both GoWs also check short Metal continuations with whole state/PCM/cycles/images. | Windows ZIP gate, broader game coverage and distribution. [Own input](../evidence/native-incremental.json) · [GoW I](../evidence/gow1-native-iso-lifecycle.json) · [GoW II](../evidence/gow2-native-iso-lifecycle.json) |
 | `doctor` | Real states of the same caches on all three hosts; read-only inspection without preparation. | Broader distribution readiness and clean installation. |
 | `prepare-runtime-sources` (hidden bootstrap) | Public acquisition/verification of pinned numeric sources in preparation flows. | Clean installation and final-package preparation coverage. |
 
@@ -52,8 +52,9 @@ retries with the same recording and applies `refresh-runtime`. All three
 boots compare frames, cycles, whole RAM and the memory card. Linux observes
 POSIX groups. Windows requires the Job process tree to close and uses the
 extracted dependency archives. The ARM64 control passed on Metal with the
-PCSX2 mixer. Runs of the updated gates on the Linux and Windows hosts are
-pending. [C423](../evidence/native-package-incremental.json).
+PCSX2 mixer. The Linux TAR.GZ at `3983c6a` passed with Lavapipe and the PCSX2
+mixer. The Windows ZIP gate still needs its full result.
+[C423](../evidence/native-package-incremental.json) · [C436](../evidence/linux-x86-package-3983c6a.json).
 
 ## Reproduction
 
@@ -73,8 +74,8 @@ cached files in each profile and removes its temporary RAM dump. The test
 observes the real runner PID and fails if it must clean up a group left
 alive by the deadline.
 Failure cleanup is bounded, records TERM/KILL and confirms final PID/PGID
-absence. Linux repetition needs the installed Lavapipe ICD; qualified execution
-here is Mac ARM64. Games, FPS, AV and campaigns retain M5/M6 gates.
+absence. The control passes on Mac ARM64 with Metal and on Linux x86_64 with
+the installed Lavapipe ICD. Games, FPS, AV and campaigns retain M5/M6 gates.
 
 The macOS `1c055c0` ZIP passed the frame, 1×/3×/8×, discovery and timeout
 controls with the mixed-case variant and the test included in the ZIP. The
@@ -83,9 +84,10 @@ offline. The inventory remained intact. [Package proof](../evidence/macos-stock-
 
 The Linux package gate runs this test from the extracted installation,
 using its CLI and owned state. Candidate retention requires the x86_64
-host report and hashes for the script, CLI and result. The call passed
-against the previously prepared ARM64 ZIP. Execution on the Linux host
-remains pending. [Integration and scope](../evidence/linux-package-cli-options-gate.json).
+host report and hashes for the script, CLI and result. The Linux TAR.GZ
+at `3983c6a` passed with the owned ISO.
+[Integration and scope](../evidence/linux-package-cli-options-gate.json) ·
+[CI result](../evidence/linux-x86-package-3983c6a.json).
 
 The Windows consumer proof uses the same native CI driver with the extracted
 CLI. For both mixers it requires identical inspection through the environment
