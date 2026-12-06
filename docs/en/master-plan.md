@@ -1476,13 +1476,12 @@ stretched output does not satisfy the requirement.
   It verifies the extracted baseline ZIP and retains the package and receipt.
   The first hosted run passed on revision `76d1809`. C432 verifies the
   `4d7ff89` download against GitHub's SHA-256 and runs the received CLI.
-  The ARM64 ZIP at `552ad17` passes on the prepared Mac with an owned ISO,
-  incremental update and same-archive recovery. Both GoWs have separate
-  evidence in the `d2651f4` package.
+  The ARM64 ZIP at `c4ed8b1` passes on the prepared Mac with an owned ISO,
+  incremental update and same-archive recovery. The same CLI builds both
+  GoWs with fresh state and completes 1,500 frames per scale at Metal 1×/2×.
   [macOS CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47557266562) ·
   [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json) ·
-  [Current Metal package](../evidence/macos-metal-552ad17-candidate.json) ·
-  [GoW Metal proof](../evidence/macos-d2651f4-candidate.json).
+  [Current Metal package and GoW boots](../evidence/macos-metal-c4ed8b1-candidate.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

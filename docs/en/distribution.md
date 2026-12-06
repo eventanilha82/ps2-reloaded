@@ -270,12 +270,18 @@ distribution retain separate acceptance.
 [Adapted cache controls](../evidence/macos-stock-bootstrap-consumer.json).
 
 The local PS2 Reloaded 0.1.0 candidate runs on macOS ARM64. The GS/Metal ZIP
-and receipt at `552ad17` pass `scripts/package_candidate.py --verify`.
+and receipt at `c4ed8b1` pass `scripts/package_candidate.py --verify`.
 A fresh extraction builds the owned ISO, reopens it at 1×/2×, exercises
 `compile-vu` and `refresh-runtime`, and recovers from a partial launcher
 copy while preserving the card, marker and five AOT files. The proof uses
 native Metal headless with dummy audio. The ZIP uses ad hoc signing.
-[C447 package and results](../evidence/macos-metal-552ad17-candidate.json).
+
+The same CLI builds GoW I and II with fresh state. Each title completes
+1,500 frames at Metal 1× and 2× with identical cycles across scales.
+Builds and boots use the extraction with checkout and network access
+denied. Original ISOs and cards are intact. Campaigns, physical audio and
+sustained performance keep separate criteria.
+[Package and GoW runs](../evidence/macos-metal-c4ed8b1-candidate.json).
 
 A disposable copy of `d2651f4` rejected a mixed inventory. Reapplying
 the payload with `ditto` at the

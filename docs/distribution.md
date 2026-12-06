@@ -272,12 +272,18 @@ físicos e distribuição hospedada mantêm aceite separado.
 [Controles de cache adaptado](evidence/macos-stock-bootstrap-consumer.json).
 
 O candidato local PS2 Reloaded 0.1.0 roda em macOS ARM64. O ZIP GS/Metal de
-`552ad17` e o recibo passam em `scripts/package_candidate.py --verify`.
+`c4ed8b1` e o recibo passam em `scripts/package_candidate.py --verify`.
 A extração nova compila a ISO própria, reabre em 1×/2×, exercita
 `compile-vu` e `refresh-runtime` e recupera uma cópia parcial do
 executável preservando cartão, marcador e cinco arquivos AOT. A prova
 usa Metal real sem janela e áudio dummy. O ZIP usa assinatura ad hoc.
-[Pacote e resultados C447](evidence/macos-metal-552ad17-candidate.json).
+
+A mesma CLI recompila GoW I e II em estados novos. Cada título completa
+1.500 quadros em Metal 1× e 2×, com os mesmos ciclos nas duas escalas.
+Os processos de build e execução usam a extração, com checkout e rede
+bloqueados. As ISOs originais e os cartões ficam intactos. Campanha,
+áudio físico e desempenho sustentado conservam seus critérios próprios.
+[Pacote e execução dos GoWs](evidence/macos-metal-c4ed8b1-candidate.json).
 
 Em uma cópia descartável de `d2651f4`, a instalação recusou um inventário
 misturado. A reaplicação com
