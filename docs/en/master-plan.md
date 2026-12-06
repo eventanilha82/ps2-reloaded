@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial preparation | Three packages at `c4ed8b1`. Installation and owned ISO on x86_64 VMs, GoW I/II on the prepared Mac. User hosts, x86_64 games, physical hardware and Windows migration remain open |
+| M7 — Distribution | Candidates verified. Partial acceptance | Three packages and migrations to `c4ed8b1`. GoW I/II on the prepared Mac and an owned ISO on x86_64 VMs. User hosts, the GoWs on Linux and Windows, and physical hardware still require acceptance |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
@@ -51,9 +51,9 @@ with its retirement condition recorded in the
 
 ### Execution order
 
-M7 is the current priority. Packaging, installation, updates and CI for all
-three targets can proceed while M5 and M6 validation continues. Promoting a
-backend to the default package depends on that backend's acceptance.
+M7 takes precedence. With all three candidates verified, M5 moves forward
+on tests that can run independently of the distribution environments.
+Promoting the backend to the default package depends on backend acceptance.
 The table organizes technical dependencies. The M5–M7 checklists retain the
 full scope. A fix enters the product only after comparing the previous
 execution and the candidate.
@@ -1459,29 +1459,17 @@ stretched output does not satisfy the requirement.
 
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
-- [ ] Qualify clean installation and extend interrupted-update recovery to
-  the other hosts. Manual macOS repair above does not accept atomicity or
-  an automatic updater.
-  C422 adds short-copy refusal, reapplication of the same archive and a
-  cached restart to the consumer tests. The prepared Mac retains the card
-  and cache. Linux TAR.GZ and Windows ZIP have portable controls. C424
-  verifies two real archives from different revisions on the prepared Mac
-  and exercises file collision and retirement in both portable formats.
-  Linux CI passed same-archive recovery and migration from `3983c6a` to
-  `909d48d` on Vulkan/Lavapipe, retaining the card, marker and cache. The
-  Windows ZIP at `8fa50bb` passes same-archive recovery. Native Windows
-  migration remains open.
-  C431 updates `d2651f4` to `2a10dd4` at the same path and reopens the
-  GoW I/II runners at Metal 1×/2× for 1,500 frames per scale, retaining
-  identical cycles, caches and memory cards.
-  Migration from `552ad17` to `c4ed8b1` reuses a prepared Metal profile
-  with the owned ISO and keeps the runner, memory card, marker and cache.
-  [C422](../evidence/native-installation-recovery.json) ·
-  [C424](../evidence/native-package-upgrade.json) ·
-  [C431](../evidence/macos-2a10dd4-upgrade.json) ·
-  [Metal C462](../evidence/macos-metal-package-upgrade-c4ed8b1.json) ·
-  [Linux C446](../evidence/linux-x86-package-upgrade.json) ·
-  [Windows C452](../evidence/windows-x86-package-8fa50bb.json).
+- [x] Recover from a truncated copy and migrate the prepared installation to
+  `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed
+  manifest and retains the memory card, marker and AOT files. Linux and
+  Windows use software graphics in VMs. Windows restarts both mixers on WARP.
+  [Recovery](../evidence/native-installation-recovery.json) ·
+  [Metal](../evidence/macos-metal-package-upgrade-c4ed8b1.json) ·
+  [Linux](../evidence/linux-x86-package-upgrade-c4ed8b1.json) ·
+  [Windows](../evidence/windows-x86-package-upgrade-c4ed8b1.json).
+- [ ] Qualify clean installation and update recovery on user hosts. The
+  current tests cover manual repair and cache migration.
+  [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.

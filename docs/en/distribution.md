@@ -258,15 +258,22 @@ Enter two space-separated `RUN/ARTIFACT/ARCHIVE_SHA256` references in
 `upgrade`, starting with the predecessor. The Windows job prepares the
 supervisor and exercises both mixers on D3D12/WARP.
 
-In Linux CI, `3983c6a` → `909d48d` used two verified TAR.GZ packages and
-the owned ISO on Vulkan/Lavapipe, virtual X11 and dummy audio. The test
-rejected a mixed manifest, replaced six managed files and added two.
-The same cached runner ran headless at 1× and stopped at eight frames and
-40,402,403 cycles before and after. The card, marker and five cache files
-retained their SHA-256 and mtime. The equivalent Windows ZIP test,
-clean-host setup and execution on physical graphics hardware retain
-separate acceptance.
-[Linux migration](../evidence/linux-x86-package-upgrade.json).
+The Linux TAR.GZ migrates from `552ad17` to `c4ed8b1` in an x86_64 VM
+with Vulkan/Lavapipe. The test rejects a mixed manifest and observes eight
+frames and 40,402,403 cycles when reopening the cached runner headless at
+1×. Seven items retain their SHA-256 and mtime, including the card and cache.
+[Linux migration](../evidence/linux-x86-package-upgrade-c4ed8b1.json).
+
+The Windows ZIP migrates from `8fa50bb` to `c4ed8b1` in an x86_64 VM with
+Direct3D 12/WARP. The test rejects a mixed manifest and restarts both mixers
+headless at 1×, with eight frames and 40,402,403 cycles per run. Thirteen
+items retain their SHA-256 and mtime, including both cards, both caches and
+the marker. All four runs confirm the same WARP adapter used during setup.
+[Windows migration](../evidence/windows-x86-package-upgrade-c4ed8b1.json).
+
+The VM migrations use an owned ISO and dummy audio. User-host installation,
+the two GoW games, and physical GPU and audio retain separate acceptance.
+[Delivery criteria](#delivery-criteria).
 
 ## Local macOS candidate
 
@@ -619,15 +626,15 @@ clean-machine installation and trusted delivery remain open.
 
 ## Delivery criteria
 
-The ad hoc candidate enables local testing; it has no Developer ID signature
-or notarization. macOS distribution requires a configured signing identity,
-distribution signing, an actual Apple submission and validation of the
-resulting artifact. No Developer ID certificate is available on the current
-development host. The public ISO→EE/VU AOT→GS flow passed on own programs
-in Linux/Vulkan and Windows/D3D12 CI using software GPUs and dummy audio.
-Consumer packages, clean installation, games and physical devices on those
-targets retain separate acceptance. [Linux](../evidence/native-iso-build.json) ·
-[Windows](../evidence/windows-aot-host.json).
+The macOS candidate is signed ad hoc for local tests. A channel that requires
+notarization needs Developer ID signing, Apple approval and verification of
+the notarized package. The identity remains unavailable on this host.
+
+The x86_64 packages pass installation and upgrade in CI VMs with an owned
+ISO, software graphics and dummy audio. User-host acceptance with the GoW
+games and physical GPU and audio remains pending.
+[Linux](../evidence/linux-x86-package-c4ed8b1.json) ·
+[Windows](../evidence/windows-x86-package-c4ed8b1.json).
 
 [Package evidence](../evidence/macos-package.json) ·
 [Platforms and games](compatibility.md) · [Master plan](master-plan.md).

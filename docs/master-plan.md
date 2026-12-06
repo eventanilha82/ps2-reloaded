@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Preparação parcial | Três pacotes em `c4ed8b1`. Instalação e ISO própria em VMs x86_64, GoW I/II no Mac preparado. Máquina de usuário, jogos x86_64, hardware físico e migração Windows seguem abertos |
+| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes e migrações para `c4ed8b1`. GoW I/II no Mac preparado e ISO própria nas VMs x86_64. Aceite pendente em máquinas de usuário, jogos em Linux e Windows e hardware físico |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
@@ -52,9 +52,9 @@ permanece experimental, com condição de retirada documentada na
 
 ### Ordem de execução
 
-A M7 é a prioridade atual. Empacotamento, instalação, atualização e CI dos
-três alvos podem avançar com as validações de M5 e M6 em andamento. A
-promoção do backend ao pacote padrão depende do aceite desse backend.
+A M7 tem precedência. Com os três candidatos verificados, a M5 avança
+nos testes que independem dos ambientes de distribuição. A promoção do
+backend ao pacote padrão depende do aceite desse backend.
 A tabela organiza as dependências técnicas. Os checklists M5–M7 preservam o
 escopo completo. Uma correção só entra no produto depois de comparar a
 execução anterior e a candidata.
@@ -1475,29 +1475,17 @@ esticar a saída não atende ao critério.
 
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
-- [ ] Qualificar instalação limpa e ampliar a recuperação de atualização nos
-  demais alvos. O reparo manual macOS acima não homologa atomicidade ou
-  updater automático.
-  O C422 acrescenta aos testes de consumo a recusa de uma cópia curta, a
-  reaplicação do mesmo archive e a reabertura do runner registrado. O Mac
-  preparado conserva o cartão e o cache. Linux TAR.GZ e Windows ZIP têm
-  controles portáveis. O C424 verifica dois archives reais de revisões
-  distintas no Mac preparado e exercita colisão e retirada de arquivos nos
-  dois formatos portáveis. O Linux passou em CI na recuperação do mesmo
-  archive e na migração `3983c6a` → `909d48d` com Vulkan/Lavapipe, cartão,
-  marcador e cache preservados. O ZIP Windows de `8fa50bb` passa na
-  recuperação do mesmo archive. A migração nativa do Windows segue aberta.
-  O C431 atualiza `d2651f4` para `2a10dd4`
-  no mesmo caminho e reabre os runners de GoW I/II em Metal 1×/2× por 1.500
-  quadros por escala, com os mesmos ciclos, cache e cartões.
-  A migração `552ad17` → `c4ed8b1` reutiliza um perfil Metal preparado com
-  ISO própria e preserva o runner, o cartão, o marcador e o cache.
-  [C422](evidence/native-installation-recovery.json) ·
-  [C424](evidence/native-package-upgrade.json) ·
-  [C431](evidence/macos-2a10dd4-upgrade.json) ·
-  [Metal C462](evidence/macos-metal-package-upgrade-c4ed8b1.json) ·
-  [Linux C446](evidence/linux-x86-package-upgrade.json) ·
-  [Windows C452](evidence/windows-x86-package-8fa50bb.json).
+- [x] Recuperar uma cópia curta e migrar a instalação preparada para
+  `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto
+  misto e preserva cartão, marcador e arquivos AOT. Linux e Windows usam
+  GPU por software em VMs. O Windows reabre ambos os mixers em WARP.
+  [Recuperação](evidence/native-installation-recovery.json) ·
+  [Metal](evidence/macos-metal-package-upgrade-c4ed8b1.json) ·
+  [Linux](evidence/linux-x86-package-upgrade-c4ed8b1.json) ·
+  [Windows](evidence/windows-x86-package-upgrade-c4ed8b1.json).
+- [ ] Qualificar a instalação limpa e a recuperação de atualização em
+  máquinas de usuário. Os ensaios atuais cobrem o reparo manual e a
+  migração do cache. [Atualização dos GoWs](evidence/macos-2a10dd4-upgrade.json).
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
   A configuração macOS ARM64 roda em `main` ou por disparo manual. Ela

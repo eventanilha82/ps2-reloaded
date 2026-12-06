@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "C466-M7-Windows-upgrade",
+  "date": "2026-12-06",
+  "scope": "Migration between two native Windows x86_64 delivery archives in a private Windows Server 2022 CI VM. Owned synthetic ISO, Direct3D 12/WARP and dummy audio.",
+  "ci": {
+    "run": 47611047796,
+    "attempt": 1,
+    "job": 145960570773,
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "seconds": 1183,
+    "log_SHA256": "5025908f0058224180efdf1e779a89fc25f96c9d5a3ed497ee5ffa1b4f4b7153"
+  },
+  "predecessor": {
+    "run": 47604990642,
+    "artifact": 15970685581,
+    "SHA256": "ede58f72874086d4be767464b0d4595fb78c07b1b5bd08c8eb8bb04d4005f7f0",
+    "source_commit": "8fa50bbd9c58f2e9f70b5f7e2f09f2fbc25e96fa",
+    "verified_pair": "dist/ci/windows-x86_64/8fa50bbd9c58f2e9f70b5f7e2f09f2fbc25e96fa-github-47604990642-1",
+    "receipt_SHA256": "5d8554d2017ceb66d21ba13f100c852ac8af8b10a9548e35382c794248cb28b4",
+    "launcher_SHA256": "00827a950f08134b507c56f0a18503663ddf4009cc966100a47d7827177c4ed4"
+  },
+  "replacement": {
+    "run": 47608336881,
+    "artifact": 15971755451,
+    "SHA256": "0cb87922f67b7c7d13493d2d6a3c6c5a3a3eef18a7ca96fb2f517e1795c7b18d",
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "verified_pair": "dist/ci/windows-x86_64/c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d-github-47608336881-1",
+    "receipt_SHA256": "c63eaaab5c02766e47549ab8834b63d7a8a3d21859145c0aa35c54c4671e7dc7",
+    "launcher_SHA256": "ff309078742bb85c18517ad4a90b47e0eef84d51a19a4723691e815bfecd4c20"
+  },
+  "migration": {
+    "mixed_manifest_rejected": true,
+    "replaced": 7,
+    "added": 2,
+    "retired": 0,
+    "cached_run_mode": "headless at 1x",
+    "frames_before_and_after_per_mixer": 8,
+    "cycles_before_and_after_per_mixer": 40402403,
+    "WARP_adapter_LUID": "00000000:000061c1",
+    "boot_log_SHA256": {
+      "before": {
+        "web-recomp": "ada7804d586116440f34cfd62f9c5dc0a394cc91936ce7c26d885743d49e34aa",
+        "pcsx2": "e3c86a4267d5e8c767f2deae753f0a788f4ade7b9154e421f9c56aeb4c423093"
+      },
+      "after": {
+        "web-recomp": "45e3ab663095fb4c10c61e9903330e605422d64e8f1846c03f3de64175ab1a65",
+        "pcsx2": "2add3d83e336b131c7b765c791f2fc9db9a4deff7044da36238805e661cb6d54"
+      }
+    },
+    "preserved_SHA256_and_mtime": 13,
+    "retained_items_per_mixer": [
+      "runner",
+      "ELF",
+      "origin",
+      "build receipt",
+      "AOT archive",
+      "memory card"
+    ],
+    "retained_shared_marker": true,
+    "supervised_process_trees_closed": 44
+  },
+  "reproduction": {
+    "workflow": "ci.yml",
+    "ref": "main",
+    "inputs": {
+      "upgrade_platform": "windows-x86_64",
+      "upgrade": "47604990642/15970685581/ede58f72874086d4be767464b0d4595fb78c07b1b5bd08c8eb8bb04d4005f7f0 47608336881/15971755451/0cb87922f67b7c7d13493d2d6a3c6c5a3a3eef18a7ca96fb2f517e1795c7b18d"
+    },
+    "consumer_command": "./scripts/windows_probe.ps1 -UpgradePrevious .work/ci-upgrade/previous -UpgradeCandidate .work/ci-upgrade/candidate",
+    "private_log": ".work/m7-closeout/2026-12-06/C466-windows-upgrade-common/hosted-job.log.gz",
+    "private_log_gzip_SHA256": "b64008d66560cde2c4a370b72b84584b2e893aad586dc0f458422b3ca0b49384"
+  },
+  "clean_host_or_retail_or_physical_graphics_qualified": false
+}
