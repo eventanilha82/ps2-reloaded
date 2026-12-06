@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial preparation | CLI candidates on all three hosts, Linux owned-ISO consumption and Mac GoW I/II; broader games, install/update and distribution trust remain open |
+| M7 — Distribution | Partial preparation | Owned-ISO packages on Linux/Vulkan and Windows/WARP. GoW I/II on Metal on the prepared Mac. Clean hosts, games on x86_64, physical hardware and Windows migration remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
@@ -1387,6 +1387,13 @@ stretched output does not satisfy the requirement.
   rebuild and SHA/mtime cache checked; physical hardware and commercial
   games retain separate acceptance. [Scope](../evidence/windows-aot-host.json).
 
+- [x] Consume the Windows x86_64 ZIP outside the checkout on D3D12/WARP.
+  The CLI at `8fa50bb` builds the owned ISO from the packaged sources,
+  passes the tested options and resumes whole state with both mixers.
+  Incremental update with `pcsx2` retains RAM and cycles. Reapplying the
+  same ZIP preserves 13 items. SHA-256, PE32+ AMD64 and the 940-file
+  inventory were checked after download. [ZIP and CI](../evidence/windows-x86-package-8fa50bb.json).
+
 - [x] Qualify `build-gs --iso` with an own ISO on Mac and Linux x86_64/
   Lavapipe CI: EE/VU discovery, direct origin v2, publication, execution,
   VU effect37/control0, FIFO and whole-state continuation. Linux adds 172 GS
@@ -1461,15 +1468,17 @@ stretched output does not satisfy the requirement.
   verifies two real archives from different revisions on the prepared Mac
   and exercises file collision and retirement in both portable formats.
   Linux CI passed same-archive recovery and migration from `3983c6a` to
-  `909d48d` on Vulkan/Lavapipe, retaining the card, marker and cache.
-  Native Windows migration remains open.
+  `909d48d` on Vulkan/Lavapipe, retaining the card, marker and cache. The
+  Windows ZIP at `8fa50bb` passes same-archive recovery. Native Windows
+  migration remains open.
   C431 updates `d2651f4` to `2a10dd4` at the same path and reopens the
   GoW I/II runners at Metal 1×/2× for 1,500 frames per scale, retaining
   identical cycles, caches and memory cards.
   [C422](../evidence/native-installation-recovery.json) ·
   [C424](../evidence/native-package-upgrade.json) ·
   [C431](../evidence/macos-2a10dd4-upgrade.json) ·
-  [Linux C446](../evidence/linux-x86-package-upgrade.json).
+  [Linux C446](../evidence/linux-x86-package-upgrade.json) ·
+  [Windows C452](../evidence/windows-x86-package-8fa50bb.json).
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.
@@ -1486,19 +1495,21 @@ stretched output does not satisfy the requirement.
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
   [Mac/both-mixer proof](../evidence/native-incremental.json).
-  Linux passes with the PCSX2 mixer. Windows, games and other combinations
-  retain separate acceptance.
+  Linux passes with the PCSX2 mixer. Games and other combinations retain
+  separate acceptance.
   The Linux package requires the full option gate. The Windows package driver
   requires project precedence, stops at 1/5/8 frames, refusals of invalid
   bounds and a deadline with observed D3D12 startup and a drained Job.
   Both packages also require an incremental update through the extracted
   CLI, including cancellation and card/cache preservation.
-  The Linux TAR.GZ passed in CI with an owned ISO. The Windows ZIP
-  gate still needs a complete run.
+  The Linux TAR.GZ and Windows ZIP passed in CI with an owned ISO. The
+  Windows ZIP passed the option proof for both mixers and incremental update
+  with `pcsx2`.
   [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
   [Windows matrix](cli-validation.md#reproduction) ·
   [Incremental continuation](../evidence/native-package-incremental.json) ·
-  [Linux package execution](../evidence/linux-x86-package-3983c6a.json).
+  [Linux package execution](../evidence/linux-x86-package-3983c6a.json) ·
+  [Windows package execution](../evidence/windows-x86-package-8fa50bb.json).
 - [ ] Qualify Developer ID signing and notarization when applicable to
   the distribution channel. The local candidate uses ad hoc signing.
   A Developer ID identity is still pending in this environment.

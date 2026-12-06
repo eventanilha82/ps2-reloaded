@@ -9,18 +9,18 @@ continua aberta.
 
 | Superfície | Efeito conferido | Cobertura restante |
 |---|---|---|
-| `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac e Linux confirmam seleção por ambiente fora do diretório do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Completar o gate do ZIP Windows. |
+| `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux e Windows confirmam seleção por ambiente fora da pasta do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Instalação em máquina limpa e combinações com jogos. |
 | `-h`/`--help`, `-V`/`--version` | Aliases na suíte CLI compartilhada; dez snapshots e execução da CLI extraída dos pacotes. | Preservar a superfície ao acrescentar modos/opções. |
 | `inspect ISO` | Identidade genérica/conhecida, ELF, hashes, entrada somente leitura e recusas de metadados inválidos. | A identidade alimenta a matriz de compatibilidade por edição. |
 | `build ISO --frames N --rounds N` | Fluxo ordinário PS2 Web no smoke Mac, incluindo AOT e ciclo incremental; limites inválidos recusados. | Requalificação atual ampliada e ciclo ordinário Linux/Windows. |
-| `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Descoberta/AOT/registro próprios nos três hosts. `auto` dispensa cadastro do título. Mac e Linux comparam uma rodada à convergência em duas, sob teto três. Limites inválidos recusam sem criar estado. | Ampliar a cobertura de títulos reais pelo modo direto e completar o gate do ZIP Windows. |
+| `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Descoberta/AOT/registro próprios nos três hosts. `auto` dispensa cadastro do título. Mac e Linux comparam uma rodada à convergência em duas, sob teto três. Limites inválidos recusados antes de criar estado. | Ampliar a cobertura de jogos comerciais no modo direto. |
 | `build-gs GAME ARCHIVE` | Importação de AOT Mac com vínculo de headers, preservação do build ordinário e artefato separado. | Importação em outros hosts não é implementada. |
-| `build-gs --dependency-archives DIR` | Windows prepara GS/SDL pelas fontes fixadas; ausência recusa antes do staging. Outros hosts recusam a opção. | Consumo nativo do pacote Windows e instalação limpa. |
+| `build-gs --dependency-archives DIR` | A CLI do ZIP Windows prepara GS/SDL pelas fontes fixadas. A ausência recusa antes do staging. Os demais hosts recusam a opção. | Instalação em máquina limpa e cobertura de jogos. |
 | `build-gs --spu2 MIXER` | Ambos os mixers no fluxo próprio Windows e componentes Mac; a prova nova Mac usa `pcsx2`. O padrão declarado é `web-recomp`. | Completar padrões/combinações nos fluxos nativos diretos e aceites de áudio dos jogos. |
-| `run GAME --native-gs --headless --frames N --timeout S --scale N` | Mac e Linux confirmam quadros 1/5/8, escala padrão 1×, escalas explícitas 1×/3×/8×, precedência sob ambiente conflitante e FIFO/VU literais. O prazo de três segundos observa PID/PGID vivos e depois ausentes. Limites inválidos recusam antes do lançamento. | Janela/áudio/FPS reais, escalas/cenas dos jogos e gate do ZIP Windows. |
+| `run GAME --native-gs --headless --frames N --timeout S --scale N` | Os três pacotes conferem limites de 1/5/8 quadros e escala padrão 1×. Mac/Linux exercitam 1×/3×/8× e o prazo de 3 s em grupos POSIX. Windows exercita 1×/2× e o prazo de 5 s com Job nos dois mixers. Os testes confirmam precedência sob ambiente conflitante e recusas antes de lançar. | Janela/áudio/FPS reais e escalas/cenas dos jogos comerciais. |
 | `run GAME` | Caminho ordinário preservado; escala pelo manifest, integridade e staging têm provas próprias. | Aceite final após adoção do GS nativo e cobertura por plataforma. |
 | `verify GAME [--native-gs]` | Hashes, arquitetura e recursos/bibliotecas do artefato; controles de corrupção nos três hosts. | Manter a verificação alinhada às próximas origens de build. |
-| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Sem seletor, mantêm o receipt ordinário. Com `--native-gs --source-archive`, atualizam o perfil ISO direto em stage separado. Mac e Linux conferem VU 1→0, RAM/ciclos, recusas e cancelamento/retry. Os GoWs também conferem continuações curtas Metal com estado inteiro/PCM/ciclos/imagens. | Gate do ZIP Windows, cobertura ampliada de jogos e distribuição. [Input próprio](evidence/native-incremental.json) · [GoW I](evidence/gow1-native-iso-lifecycle.json) · [GoW II](evidence/gow2-native-iso-lifecycle.json) |
+| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Sem seletor, mantêm o receipt ordinário. Com `--native-gs --source-archive`, atualizam em estágio separado. No Windows, passe também `--dependency-archives DIR`. Os três pacotes conferem VU 1→0→0, RAM/ciclos e cancelamento/retry em ISO própria. O ZIP Windows usa `pcsx2` nessa prova. Os GoWs também têm continuações curtas em Metal. | Cobertura ampliada de jogos e distribuição. [ISO própria](evidence/native-package-incremental.json) · [Windows](evidence/windows-x86-package-8fa50bb.json) · [GoW I](evidence/gow1-native-iso-lifecycle.json) · [GoW II](evidence/gow2-native-iso-lifecycle.json) |
 | `doctor` | Estados reais dos mesmos caches nos três hosts; leitura sem preparo ou alteração de estado. | Readiness ampliada de distribuição e instalação limpa. |
 | `prepare-runtime-sources` (bootstrap, oculto) | Obtenção/verificação da fonte numérica fixada pelo comando público nos fluxos de preparo. | Instalação limpa e cobertura da preparação no pacote final. |
 
@@ -54,7 +54,8 @@ quadros, ciclos, RAM integral e cartão. Linux observa grupos POSIX. Windows
 exige o encerramento da árvore do Job e usa os arquivos de dependências
 extraídos. O controle ARM64 passou em Metal com o mixer PCSX2.
 O TAR.GZ Linux de `3983c6a` passou com Lavapipe e o mixer PCSX2.
-O gate do ZIP Windows ainda aguarda resultado completo.
+O ZIP Windows de `8fa50bb` passa a mesma atualização com D3D12/WARP e
+o mixer `pcsx2`. [Prova Windows](evidence/windows-x86-package-8fa50bb.json).
 [C423](evidence/native-package-incremental.json) · [C436](evidence/linux-x86-package-3983c6a.json).
 
 ## Reprodução
@@ -98,8 +99,9 @@ inválidos antes de criar logs do runner ou iniciar a descoberta. Para
 `--timeout 5`, o driver exige o registro de inicialização D3D12 enquanto a
 CLI está em execução, erro de prazo antes do limite de quadros e Job Windows
 sem processos ativos no retorno. O verificador liga esses resultados à CLI
-extraída, ao mesmo adaptador WARP e ao cache registrado. A execução do gate
-atualizado em Windows x86_64 segue pendente. [Driver da CI](../crates/launcher/examples/windows_iso_proof.rs).
+extraída, ao mesmo adaptador WARP e ao cache registrado. A CLI extraída de `8fa50bb` passa nos dois mixers em D3D12/WARP.
+[Driver da CI](../crates/launcher/examples/windows_iso_proof.rs) ·
+[Resultado da CI Windows](evidence/windows-x86-package-8fa50bb.json).
 
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·

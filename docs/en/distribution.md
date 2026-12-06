@@ -106,8 +106,8 @@ Ninja reuse copies of installed versions without a Rust build. Whole state,
 PCM, cycles and images from two input sequences match retained references.
 Card/marker persist through updates and cached 1×/2× boots; ZIP/receipt and
 received copy are verified. [Mac proof and limits](../evidence/macos-native-consumer.json).
-Native Windows consumption, other games, clean installation and update
-recovery retain their own criteria.
+Retail games on Linux and Windows, clean-host installation and physical
+hardware retain separate criteria.
 [Artifacts, revisions and limits](../evidence/framework-packages.json).
 
 The Windows gate takes `--source-archive` and `--dependency-archives` to
@@ -156,9 +156,17 @@ where `rc.exe` reported `RC1109` while writing `manifest.res`. The
 Windows stage now uses `.work/win-aot/<slot>`, with 16 SHA-256 digits
 in the directory name and the full identity recorded inside. Exclusive
 creation refuses a collision before touching the existing stage. At
-the test location, the output drops from 267 to 219 UTF-16 units. The
-extracted ZIP still needs its native rerun.
+the test location, the output drops from 267 to 219 UTF-16 units. CI
+at `8fa50bb` cleared the stage and qualified the ZIP.
 [AOT stage evidence](../evidence/windows-aot-stage-path.json).
+
+The Windows ZIP at `8fa50bb` passed on Direct3D 12/WARP with an owned ISO
+and the `web-recomp` and `pcsx2` mixers. The extracted CLI passed project,
+scale, frame and deadline options. With `pcsx2`, `compile-vu` and
+`refresh-runtime` retained RAM and cycles and cut interpreted VU1 calls
+from 1 to 0. The test closed the process tree after cancelling the rebuild.
+The received pair passed SHA-256, receipt, PE32+ AMD64 and 940-file
+inventory checks. [Verified Windows package](../evidence/windows-x86-package-8fa50bb.json).
 
 The Linux native-consumer gate uses `scripts/package_smoke.py --work NEW_DIRECTORY
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The producer
@@ -198,10 +206,11 @@ Extract over the installation's parent directory using `tar -xzf ARCHIVE -C PARE
 --no-same-owner` on Linux or `python -m zipfile -e ARCHIVE PARENT` on Windows. Check
 the installation with `package_framework.py --verify-installed` from the
 clean extraction. The procedure passed on a prepared Mac and on CI with
-the Linux TAR.GZ at `3983c6a`. The portable Windows ZIP control passed
-with a fixture. Native Windows recovery retains separate acceptance.
+the Linux TAR.GZ at `3983c6a`. With the Windows ZIP at `8fa50bb`, the test
+reopened both mixers on WARP and kept 13 profile, card and marker files.
 [C422 recovery](../evidence/native-installation-recovery.json) ·
-[Linux CI recovery](../evidence/linux-x86-package-3983c6a.json).
+[Linux CI recovery](../evidence/linux-x86-package-3983c6a.json) ·
+[Windows CI recovery](../evidence/windows-x86-package-8fa50bb.json).
 
 To qualify a cross-revision migration, prepare a disposable installation
 of the old revision with an owned ISO, an existing memory card and a

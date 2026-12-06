@@ -107,8 +107,8 @@ Ninja reutilizam cópias das versões instaladas, sem build Rust. Estado inteiro
 PCM, ciclos e imagens de duas sequências conferem com a referência retida.
 Card/marcador persistem nas atualizações e aberturas 1×/2×; ZIP/recibo e cópia
 recebida são verificados. [Prova e limites Mac](evidence/macos-native-consumer.json).
-Consumo nativo Windows, outros jogos, instalação limpa e recuperação de
-atualização mantêm seus critérios próprios.
+Jogos comerciais no Linux e Windows, instalação em máquina limpa e
+hardware físico mantêm critérios próprios.
 [Artefatos, revisões e limites](evidence/framework-packages.json).
 
 O gate Windows recebe `--source-archive` e `--dependency-archives` para
@@ -159,8 +159,16 @@ compilador em CMake, onde `rc.exe` retornou `RC1109` ao gravar
 16 dígitos do SHA-256 no nome e a identidade inteira registrada dentro
 do diretório. A criação exclusiva recusa colisão antes de tocar no
 estágio existente. No caminho do log, a saída cai de 267 para 219
-unidades UTF-16. O reensaio do ZIP permanece aberto.
+unidades UTF-16. A CI de `8fa50bb` passou pelo estágio e qualificou o ZIP.
 [Evidência do estágio AOT](evidence/windows-aot-stage-path.json).
+
+O ZIP Windows de `8fa50bb` passou em Direct3D 12/WARP com ISO própria e os
+mixers `web-recomp` e `pcsx2`. A CLI extraída passou as opções de projeto,
+escala, quadros e prazo. Com `pcsx2`, `compile-vu` e `refresh-runtime`
+preservaram RAM e ciclos e reduziram VU1 interpretada de 1 para 0. O
+teste encerrou a árvore após cancelar a recompilação. O par recebido
+passou em SHA-256, recibo, PE32+ AMD64 e inventário de 940 arquivos.
+[Pacote Windows verificado](evidence/windows-x86-package-8fa50bb.json).
 
 O gate Linux de consumo nativo usa `scripts/package_smoke.py --work DIRETORIO_NOVO
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRETORIO`. O produtor
@@ -199,10 +207,11 @@ Extraia sobre o diretório pai da instalação com `tar -xzf ARCHIVE -C PAI
 --no-same-owner` no Linux ou `python -m zipfile -e ARCHIVE PAI` no Windows.
 Confira a instalação com `package_framework.py --verify-installed` a partir
 da extração íntegra. O procedimento passou no Mac preparado e na CI do
-TAR.GZ Linux em `3983c6a`. O controle portável do ZIP Windows passou com
-fixture. A execução nativa do procedimento no Windows mantém aceite próprio.
+TAR.GZ Linux em `3983c6a`. No ZIP Windows de `8fa50bb`, a prova reabriu os
+dois mixers em WARP e preservou 13 arquivos dos perfis, cartões e marcador.
 [Recuperação no C422](evidence/native-installation-recovery.json) ·
-[Recuperação Linux em CI](evidence/linux-x86-package-3983c6a.json).
+[Recuperação Linux em CI](evidence/linux-x86-package-3983c6a.json) ·
+[Recuperação Windows em CI](evidence/windows-x86-package-8fa50bb.json).
 
 Para qualificar a migração entre revisões, prepare uma instalação
 descartável da revisão antiga com uma ISO própria, um cartão existente e
