@@ -99,9 +99,9 @@ inválidos antes de criar logs do runner ou iniciar a descoberta. Para
 `--timeout 5`, o driver exige o registro de inicialização D3D12 enquanto a
 CLI está em execução, erro de prazo antes do limite de quadros e Job Windows
 sem processos ativos no retorno. O verificador liga esses resultados à CLI
-extraída, ao mesmo adaptador WARP e ao cache registrado. A CLI extraída de `8fa50bb` passa nos dois mixers em D3D12/WARP.
+extraída, ao mesmo adaptador WARP e ao cache registrado. A CLI extraída de `c4ed8b1` passa nos dois mixers em D3D12/WARP.
 [Driver da CI](../crates/launcher/examples/windows_iso_proof.rs) ·
-[Resultado da CI Windows](evidence/windows-x86-package-8fa50bb.json).
+[Resultado da CI Windows](evidence/windows-x86-package-c4ed8b1.json).
 
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·

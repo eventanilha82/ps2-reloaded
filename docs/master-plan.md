@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Preparação parcial | Pacotes com ISO própria em Linux/Vulkan e Windows/WARP. GoW I/II em Metal no Mac preparado. Instalação em máquina limpa, jogos nos alvos x86_64, hardware físico e migração Windows seguem abertos |
+| M7 — Distribuição | Preparação parcial | Três pacotes em `c4ed8b1`. Instalação e ISO própria em VMs x86_64, GoW I/II no Mac preparado. Máquina de usuário, jogos x86_64, hardware físico e migração Windows seguem abertos |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
@@ -1401,11 +1401,11 @@ esticar a saída não atende ao critério.
   físico e jogos comerciais mantêm aceite próprio. [Escopo](evidence/windows-aot-host.json).
 
 - [x] Consumir o ZIP Windows x86_64 fora do checkout em D3D12/WARP. A CLI
-  de `8fa50bb` recompila a ISO própria com as fontes distribuídas, passa
+  de `c4ed8b1` gera o runner da ISO própria com as fontes distribuídas, passa
   as opções testadas e retoma o estado integral nos dois mixers. O
   incremental com `pcsx2` preserva RAM e ciclos. A reaplicação do mesmo
-  ZIP conserva 13 itens. SHA-256, PE32+ AMD64 e inventário de 940 arquivos
-  conferidos na cópia recebida. [ZIP e CI](evidence/windows-x86-package-8fa50bb.json).
+  ZIP conserva 13 itens. SHA-256, PE32+ AMD64 e inventário de 942 arquivos
+  conferidos na cópia recebida. [ZIP e CI](evidence/windows-x86-package-c4ed8b1.json).
 
 - [x] Qualificar `build-gs --iso` com ISO própria no Mac e na CI Linux
   x86_64/Lavapipe: descoberta EE/VU, origem direta v2, publicação, execução,
@@ -1528,7 +1528,7 @@ esticar a saída não atende ao critério.
   [Matriz Windows](cli-validation.md#reprodução) ·
   [Continuação incremental](evidence/native-package-incremental.json) ·
   [Execução do pacote Linux](evidence/linux-x86-package-c4ed8b1.json) ·
-  [Execução do pacote Windows](evidence/windows-x86-package-8fa50bb.json).
+  [Execução do pacote Windows](evidence/windows-x86-package-c4ed8b1.json).
 - [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
   ao canal de distribuição. O candidato local usa assinatura ad hoc.
   A identidade Developer ID segue pendente neste ambiente.

@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "id": "C458-M7-Windows",
+  "date": "2026-12-06",
+  "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+  "scope": "Windows x86_64 ZIP build and fresh extracted consumption on a GitHub-hosted Windows VM with installed x64 toolchain. Owned synthetic ISO, Direct3D 12/WARP, Win32 and dummy audio.",
+  "ci": {
+    "run": 47608336881,
+    "job": 145952018181,
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "job_seconds": 1926,
+    "raw_log_SHA256": "d51c3566d79822e86230ab55d2e896f9829bf1dc452448c36219f6e7528e0599",
+    "gzip_SHA256": "8d9254ab74dd98646a885e4c74444854bcd9a4e68999cc15bcf5af0ce8100ae5",
+    "private_log": ".work/m7-closeout/2026-12-06/C458-windows-common/windows-native-success.log.gz",
+    "workflow": ".github/workflows/windows-native.yml",
+    "image_OS": "win22",
+    "image_version": "20261129.381.1"
+  },
+  "transport": {
+    "github_artifact": 15971755451,
+    "envelope_SHA256": "c6fc1df989b00c27ad9eaebd856cd473e07e6aec61217d8da39251a2002df0cc",
+    "archive": "dist/ci/windows-x86_64/c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d-github-47608336881-1/ps2-reloaded-windows-x86_64-1796532323737885400.zip",
+    "archive_bytes": 57009017,
+    "archive_SHA256": "0cb87922f67b7c7d13493d2d6a3c6c5a3a3eef18a7ca96fb2f517e1795c7b18d",
+    "receipt_SHA256": "c63eaaab5c02766e47549ab8834b63d7a8a3d21859145c0aa35c54c4671e7dc7",
+    "catalog_SHA256": "367ce5eaeb37ee86d156d2dfb782583d52cbaf661eba03756a98249547b5572f",
+    "launcher_SHA256": "ff309078742bb85c18517ad4a90b47e0eef84d51a19a4723691e815bfecd4c20",
+    "launcher_architecture": "PE32+ AMD64",
+    "verified_payload_files": 942
+  },
+  "consumer": {
+    "fresh_state_and_AOT_from_extracted_package": true,
+    "owned_ISO_SHA256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "mixers": {
+      "web-recomp": {
+        "actual_WARP_adapter_LUID": "00000000:00007086",
+        "scales": {
+          "1": {
+            "frames": 8,
+            "cycles": 40402403,
+            "reason": "frame limit reached",
+            "requested_scale": 1,
+            "effective_scale": 1
+          },
+          "2": {
+            "frames": 5,
+            "cycles": 25614905,
+            "reason": "frame limit reached",
+            "requested_scale": 2,
+            "effective_scale": 2
+          }
+        },
+        "whole_state_continuations_equal": true,
+        "memory_card_SIO2_cases": 9,
+        "virtual_Win32_dummy_audio_modes": [
+          "normal",
+          "warm"
+        ],
+        "CLI_options": {
+          "project_choices": [
+            "environment",
+            "explicit-precedence"
+          ],
+          "rejected_bounds": [
+            "nine-scale",
+            "too-many-rounds",
+            "unbounded",
+            "zero-discovery-frames",
+            "zero-frames",
+            "zero-rounds",
+            "zero-scale",
+            "zero-timeout"
+          ],
+          "cached_frame_limits": [
+            1,
+            5,
+            8
+          ],
+          "deadline": {
+            "seconds": 5,
+            "cli_exit": 1,
+            "elapsed_millis": 5134,
+            "runner_ready_millis": 147,
+            "owned_job_closed": true
+          }
+        }
+      },
+      "pcsx2": {
+        "actual_WARP_adapter_LUID": "00000000:00007086",
+        "scales": {
+          "1": {
+            "frames": 8,
+            "cycles": 40402403,
+            "reason": "frame limit reached",
+            "requested_scale": 1,
+            "effective_scale": 1
+          },
+          "2": {
+            "frames": 5,
+            "cycles": 25614905,
+            "reason": "frame limit reached",
+            "requested_scale": 2,
+            "effective_scale": 2
+          }
+        },
+        "whole_state_continuations_equal": true,
+        "memory_card_SIO2_cases": 9,
+        "virtual_Win32_dummy_audio_modes": [
+          "normal",
+          "warm"
+        ],
+        "CLI_options": {
+          "project_choices": [
+            "environment",
+            "explicit-precedence"
+          ],
+          "rejected_bounds": [
+            "nine-scale",
+            "too-many-rounds",
+            "unbounded",
+            "zero-discovery-frames",
+            "zero-frames",
+            "zero-rounds",
+            "zero-scale",
+            "zero-timeout"
+          ],
+          "cached_frame_limits": [
+            1,
+            5,
+            8
+          ],
+          "deadline": {
+            "seconds": 5,
+            "cli_exit": 1,
+            "elapsed_millis": 5068,
+            "runner_ready_millis": 82,
+            "owned_job_closed": true
+          }
+        }
+      }
+    },
+    "incremental": {
+      "mixer": "pcsx2",
+      "interpreted_VU1_calls": [
+        1,
+        0,
+        0
+      ],
+      "RAM_and_cycles_equal": true,
+      "mid_build_cancellation_reaped": true,
+      "report_SHA256": "d3582ba24f18ea075b270a51922891c37a0fa0101c1baed5d5a34385b82e8f13"
+    },
+    "same_archive_recovery": {
+      "both_mixers": true,
+      "partial_launcher_refused": true,
+      "preserved_items_SHA256_and_mtime": 13,
+      "cached_frames": 8,
+      "cycles": 40402403
+    },
+    "supervised_process_trees_closed": 33
+  },
+  "retail_or_unprepared_host_or_physical_AV_qualified": false
+}

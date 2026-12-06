@@ -10,11 +10,11 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 ## Fluxo de release planejado
 
-| Pacote | Arquitetura inicial | Backend GS nativo |
-|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal |
-| Windows | x86_64 | Direct3D 12 |
-| Linux | x86_64 | Vulkan |
+| Pacote | Arquitetura inicial | Backend GS nativo | Candidato `c4ed8b1` |
+|---|---|---|---|
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP verificado](evidence/macos-metal-c4ed8b1-candidate.json) |
+| Windows | x86_64 | Direct3D 12 | [ZIP verificado](evidence/windows-x86-package-c4ed8b1.json) |
+| Linux | x86_64 | Vulkan | [TAR.GZ verificado](evidence/linux-x86-package-c4ed8b1.json) |
 
 Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
 identifica formato/edição, informa a cobertura conhecida e constrói EE/VU AOT
@@ -162,13 +162,13 @@ estágio existente. No caminho do log, a saída cai de 267 para 219
 unidades UTF-16. A CI de `8fa50bb` passou pelo estágio e qualificou o ZIP.
 [Evidência do estágio AOT](evidence/windows-aot-stage-path.json).
 
-O ZIP Windows de `8fa50bb` passou em Direct3D 12/WARP com ISO própria e os
+O ZIP Windows de `c4ed8b1` passou em Direct3D 12/WARP com ISO própria e os
 mixers `web-recomp` e `pcsx2`. A CLI extraída passou as opções de projeto,
 escala, quadros e prazo. Com `pcsx2`, `compile-vu` e `refresh-runtime`
 preservaram RAM e ciclos e reduziram VU1 interpretada de 1 para 0. O
 teste encerrou a árvore após cancelar a recompilação. O par recebido
-passou em SHA-256, recibo, PE32+ AMD64 e inventário de 940 arquivos.
-[Pacote Windows verificado](evidence/windows-x86-package-8fa50bb.json).
+passou em SHA-256, recibo, PE32+ AMD64 e inventário de 942 arquivos.
+[Pacote Windows verificado](evidence/windows-x86-package-c4ed8b1.json).
 
 O gate Linux de consumo nativo usa `scripts/package_smoke.py --work DIRETORIO_NOVO
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRETORIO`. O produtor
@@ -193,6 +193,16 @@ recibo e inventário de 935 arquivos.
 [Orçamento da CI Linux](evidence/linux-package-ci-budget.json) ·
 [Pacote Linux verificado](evidence/linux-x86-package-c4ed8b1.json).
 
+A CI usa VMs x86_64 descartáveis. O job Linux instala as dependências e o
+Rust no contêiner Debian executado na VM Ubuntu. O job Windows usa o
+MSVC, LLVM e as ferramentas presentes na imagem Windows Server 2022.
+Cada job parte de uma extração nova e gera o runner da ISO sintética.
+Linux usa Vulkan/Lavapipe e X11 virtual. Windows usa Direct3D 12/WARP
+e Win32. Ambos usam áudio dummy.
+O aceite cobre esses ambientes. Instalação em máquinas de usuário, jogos
+comerciais e GPU/áudio físicos mantêm provas próprias.
+[Runners hospedados do GitHub](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners).
+
 O teste de recuperação usa o mesmo archive de uma instalação já preparada.
 O executável recebe uma cópia curta e o verificador da extração íntegra
 confirma a recusa. A reaplicação no diretório pai repõe o pacote gerenciado.
@@ -207,11 +217,11 @@ Extraia sobre o diretório pai da instalação com `tar -xzf ARCHIVE -C PAI
 --no-same-owner` no Linux ou `python -m zipfile -e ARCHIVE PAI` no Windows.
 Confira a instalação com `package_framework.py --verify-installed` a partir
 da extração íntegra. O procedimento passou no Mac preparado e na CI do
-TAR.GZ Linux em `3983c6a`. No ZIP Windows de `8fa50bb`, a prova reabriu os
+TAR.GZ Linux em `3983c6a`. No ZIP Windows de `c4ed8b1`, a prova reabriu os
 dois mixers em WARP e preservou 13 arquivos dos perfis, cartões e marcador.
 [Recuperação no C422](evidence/native-installation-recovery.json) ·
 [Recuperação Linux em CI](evidence/linux-x86-package-3983c6a.json) ·
-[Recuperação Windows em CI](evidence/windows-x86-package-8fa50bb.json).
+[Recuperação Windows em CI](evidence/windows-x86-package-c4ed8b1.json).
 
 Para qualificar a migração entre revisões, prepare uma instalação
 descartável da revisão antiga com uma ISO própria, um cartão existente e

@@ -99,9 +99,9 @@ must be refused before writing a runner log or starting discovery. For
 running, a deadline error before the frame cap, and no active processes in
 the Windows Job on return. The verifier binds these results to the extracted
 CLI, the same WARP adapter and the registered cache. The extracted CLI at
-`8fa50bb` passes with both mixers on D3D12/WARP.
+`c4ed8b1` passes with both mixers on D3D12/WARP.
 [CI driver](../../crates/launcher/examples/windows_iso_proof.rs) ·
-[Windows CI result](../evidence/windows-x86-package-8fa50bb.json).
+[Windows CI result](../evidence/windows-x86-package-c4ed8b1.json).
 
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·

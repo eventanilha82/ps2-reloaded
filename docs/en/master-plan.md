@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial preparation | Owned-ISO packages on Linux/Vulkan and Windows/WARP. GoW I/II on Metal on the prepared Mac. Clean hosts, games on x86_64, physical hardware and Windows migration remain open |
+| M7 — Distribution | Partial preparation | Three packages at `c4ed8b1`. Installation and owned ISO on x86_64 VMs, GoW I/II on the prepared Mac. User hosts, x86_64 games, physical hardware and Windows migration remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
@@ -1388,11 +1388,11 @@ stretched output does not satisfy the requirement.
   games retain separate acceptance. [Scope](../evidence/windows-aot-host.json).
 
 - [x] Consume the Windows x86_64 ZIP outside the checkout on D3D12/WARP.
-  The CLI at `8fa50bb` builds the owned ISO from the packaged sources,
+  The CLI at `c4ed8b1` builds the runner from the owned ISO and packaged sources,
   passes the tested options and resumes whole state with both mixers.
   Incremental update with `pcsx2` retains RAM and cycles. Reapplying the
-  same ZIP preserves 13 items. SHA-256, PE32+ AMD64 and the 940-file
-  inventory were checked after download. [ZIP and CI](../evidence/windows-x86-package-8fa50bb.json).
+  same ZIP preserves 13 items. SHA-256, PE32+ AMD64 and the 942-file
+  inventory were checked after download. [ZIP and CI](../evidence/windows-x86-package-c4ed8b1.json).
 
 - [x] Qualify `build-gs --iso` with an own ISO on Mac and Linux x86_64/
   Lavapipe CI: EE/VU discovery, direct origin v2, publication, execution,
@@ -1512,7 +1512,7 @@ stretched output does not satisfy the requirement.
   [Windows matrix](cli-validation.md#reproduction) ·
   [Incremental continuation](../evidence/native-package-incremental.json) ·
   [Linux package execution](../evidence/linux-x86-package-c4ed8b1.json) ·
-  [Windows package execution](../evidence/windows-x86-package-8fa50bb.json).
+  [Windows package execution](../evidence/windows-x86-package-c4ed8b1.json).
 - [ ] Qualify Developer ID signing and notarization when applicable to
   the distribution channel. The local candidate uses ad hoc signing.
   A Developer ID identity is still pending in this environment.

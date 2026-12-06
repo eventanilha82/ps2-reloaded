@@ -10,11 +10,11 @@ game executables, cards or developer caches.
 
 ## Planned release flow
 
-| Package | Initial architecture | Native GS backend |
-|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal |
-| Windows | x86_64 | Direct3D 12 |
-| Linux | x86_64 | Vulkan |
+| Package | Initial architecture | Native GS backend | `c4ed8b1` candidate |
+|---|---|---|---|
+| macOS | ARM64 / Apple Silicon | Metal | [Verified ZIP](../evidence/macos-metal-c4ed8b1-candidate.json) |
+| Windows | x86_64 | Direct3D 12 | [Verified ZIP](../evidence/windows-x86-package-c4ed8b1.json) |
+| Linux | x86_64 | Vulkan | [Verified TAR.GZ](../evidence/linux-x86-package-c4ed8b1.json) |
 
 Each package delivers the framework. The user points it at their ISO;
 preparation identifies format/edition, reports known coverage and builds
@@ -160,13 +160,13 @@ the test location, the output drops from 267 to 219 UTF-16 units. CI
 at `8fa50bb` cleared the stage and qualified the ZIP.
 [AOT stage evidence](../evidence/windows-aot-stage-path.json).
 
-The Windows ZIP at `8fa50bb` passed on Direct3D 12/WARP with an owned ISO
+The Windows ZIP at `c4ed8b1` passed on Direct3D 12/WARP with an owned ISO
 and the `web-recomp` and `pcsx2` mixers. The extracted CLI passed project,
 scale, frame and deadline options. With `pcsx2`, `compile-vu` and
 `refresh-runtime` retained RAM and cycles and cut interpreted VU1 calls
 from 1 to 0. The test closed the process tree after cancelling the rebuild.
-The received pair passed SHA-256, receipt, PE32+ AMD64 and 940-file
-inventory checks. [Verified Windows package](../evidence/windows-x86-package-8fa50bb.json).
+The received pair passed SHA-256, receipt, PE32+ AMD64 and 942-file
+inventory checks. [Verified Windows package](../evidence/windows-x86-package-c4ed8b1.json).
 
 The Linux native-consumer gate uses `scripts/package_smoke.py --work NEW_DIRECTORY
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The producer
@@ -192,6 +192,16 @@ calls from 1 to 0. The received pair passed SHA-256, receipt and
 [Linux CI time budget](../evidence/linux-package-ci-budget.json) ·
 [Verified Linux package](../evidence/linux-x86-package-c4ed8b1.json).
 
+CI uses disposable x86_64 VMs. The Linux job installs dependencies and
+Rust in a Debian container on the Ubuntu VM. The Windows job uses MSVC,
+LLVM and the other tools in the Windows Server 2022 image. Each job starts
+with a fresh extraction and builds the runner from the synthetic ISO.
+Linux uses Vulkan/Lavapipe and virtual X11. Windows uses Direct3D 12/WARP
+and Win32. Both use dummy audio. This
+acceptance covers these environments. Installation on user machines,
+retail games and physical GPU/audio retain separate proofs.
+[GitHub-hosted runners](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners).
+
 The recovery test uses the same archive as an already prepared installation.
 A short copy leaves a partial launcher, and the verifier in the clean
 extraction confirms the rejection. Reapplying to the parent directory
@@ -206,11 +216,11 @@ Extract over the installation's parent directory using `tar -xzf ARCHIVE -C PARE
 --no-same-owner` on Linux or `python -m zipfile -e ARCHIVE PARENT` on Windows. Check
 the installation with `package_framework.py --verify-installed` from the
 clean extraction. The procedure passed on a prepared Mac and on CI with
-the Linux TAR.GZ at `3983c6a`. With the Windows ZIP at `8fa50bb`, the test
+the Linux TAR.GZ at `3983c6a`. With the Windows ZIP at `c4ed8b1`, the test
 reopened both mixers on WARP and kept 13 profile, card and marker files.
 [C422 recovery](../evidence/native-installation-recovery.json) ·
 [Linux CI recovery](../evidence/linux-x86-package-3983c6a.json) ·
-[Windows CI recovery](../evidence/windows-x86-package-8fa50bb.json).
+[Windows CI recovery](../evidence/windows-x86-package-c4ed8b1.json).
 
 To qualify a cross-revision migration, prepare a disposable installation
 of the old revision with an owned ISO, an existing memory card and a
