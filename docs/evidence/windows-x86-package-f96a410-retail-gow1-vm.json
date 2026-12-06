@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "C502",
+  "date": "2026-12-06",
+  "scope": "Exact packaged Windows launcher registers the listed retail AOT profiles in a prepared, offline x64 Windows VM.",
+  "candidate": {
+    "commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+    "launcher_SHA256": "85838c3af66055fbd4072ec007e77d697116f84cf7ca6ecf86243cc8ef02c14d",
+    "package_SHA256": "f7ed8d6dbf55c1c4663d8911772c7c7929f78c300effc26f3120ab058f41f0a3",
+    "github_run": 47681602245,
+    "artifact": 16003221218
+  },
+  "verified_source_closure": {
+    "prepared_source_commit": "ea787385c6679c66a07ce1b51dfccce704a6af43",
+    "file_count": 170,
+    "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c502-verified-package-closure.json",
+    "SHA256": "a3971a2869de55fffd58a829c8e0a49a91c3e8413339379632848cacec78e898"
+  },
+  "environment": "Windows Server 2022 x64 under QEMU TCG on Apple M4, 4 vCPUs, 6 GiB; D3D12/WARP, web-recomp mixer and SDL dummy audio",
+  "cli_contract": [
+    "build-gs auto ARCHIVE --iso ISO --dependency-archives DIR --frames 1800 --spu2 web-recomp",
+    "verify GAME --native-gs",
+    "run GAME --native-gs --headless --frames 300 --timeout 1200 --scale N (N = 1, 2)"
+  ],
+  "games": [
+    {
+      "game": "gow1",
+      "new_direct_ISO_registration": true,
+      "origin_format": 2,
+      "CLI_stage_exit_codes": {
+        "build": 0,
+        "verify": 0,
+        "run-1x": 0,
+        "run-2x": 0
+      },
+      "build": {
+        "launcher_sha256": "85838c3af66055fbd4072ec007e77d697116f84cf7ca6ecf86243cc8ef02c14d",
+        "backend": "direct3d12",
+        "aot": {
+          "runner": "9f9bbad1c3c2ba58bc998619e591e6028a9767ac3a57d88cb3c34f46d557c321",
+          "elf": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+          "origin": "69a8e274b20550b22ab5f265348697f5a7998c277d7ef45cce8ce9b766b88bc6",
+          "registration": "059e0cf81e358df7c25ec6aab03c3f0623d05c216e11eb2cb42c4c1ecd61ea00"
+        },
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "units": 125,
+        "network": 0
+      },
+      "discovery": {
+        "cycles": 8859150450,
+        "frames": 1800,
+        "log_SHA256": "fabb0b25f86e66dd3e5dfde7b7772aa71b86581e66dbaf9e587bba5af6a4f332",
+        "stop": "frame limit reached"
+      },
+      "supervisor": {
+        "installed_linker_found": true,
+        "locator_log_SHA256": "f05ab1e3a8124705eb55d033c0e21942ec94ae8d29e730c470f04b786deb4946",
+        "helper_stopped": false
+      },
+      "verified_and_reopened_from_cache": [
+        {
+          "native_log_sha256": "1ec60949aa7752f1493d6d31ddc0564b09ae0c9a4a43c67345bf145617fa3910",
+          "stop": "frame limit reached",
+          "warp_luid": "00000000:0000419c",
+          "cycles": 1478970364,
+          "audio": "dummy",
+          "scale": 1,
+          "frames": 300,
+          "cached": true
+        },
+        {
+          "native_log_sha256": "e3f6db56018768c412473e8411e27f5f7f888313537f8afe9c7320b6f2b53dd6",
+          "stop": "frame limit reached",
+          "warp_luid": "00000000:0000419c",
+          "cycles": 1478970364,
+          "audio": "dummy",
+          "scale": 2,
+          "frames": 300,
+          "cached": true
+        }
+      ],
+      "unchanged_read_only_guest_ISO": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338"
+    }
+  ],
+  "limits": "Prepared VM, headless boots. Physical GPU, audio, frame rates, campaign validation and installation on user machines remain separate.",
+  "private_evidence": {
+    "serial_SHA256": "8383fcab4d0f30fbb46fc3d83b732708398c49ba47e77af07c62f88828b28b16",
+    "serial_path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c502-f96-gow1-complete.serial",
+    "guest_script": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/guest-c496-windows-package-retail.ps1",
+    "guest_script_SHA256": "07b0b586269f7cbe084ec22a9422a10d43895a6349a80b179674c9586c163f38"
+  },
+  "observed_versions": {
+    "launcher_version": "ps2-reloaded 0.1.0",
+    "Windows_version": "10.0.20348.587",
+    "private_screen": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c502-gow1-cli-and-os-version.png",
+    "SHA256": "ea7822da807a23720da31355d7c6b234dfe5af38e474ddfc2144aa6f2b0a86b9"
+  }
+}

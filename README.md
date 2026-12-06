@@ -81,10 +81,11 @@ para os dois jogos. `build-gs --iso` reutiliza a descoberta EE/VU para compilar
 diretamente em Metal/macOS, Vulkan/Linux e D3D12/Windows. O fluxo público com
 ISO própria passou no Mac e nas CIs nativas Linux x86_64/Lavapipe e Windows
 x86_64/WARP, com descoberta EE/VU, registro, execução e retomada integral.
-Linux inclui X11 virtual; Windows inclui Win32 normal/com aquecimento e ambos
-os mixers. Áudio dummy e GPU por software na CI; jogos, dispositivos físicos,
-FPS e consumo de jogos pelos pacotes mantêm homologação própria.
-[Metal/Vulkan](docs/evidence/native-iso-build.json) · [Windows](docs/evidence/windows-aot-host.json).
+Linux inclui X11 virtual. Windows inclui Win32 normal e com aquecimento e
+os dois mixers. GoW I e II também abrem pelos pacotes em ambientes preparados
+com Metal no Mac, Vulkan/Lavapipe na VM Linux e D3D12/WARP na VM Windows.
+Desempenho e dispositivos físicos mantêm homologação própria.
+[Distribuição](docs/distribution.md) · [Metal/Vulkan](docs/evidence/native-iso-build.json) · [Windows](docs/evidence/windows-aot-host.json).
 O build Windows exige também `--dependency-archives`.
 [Pré-requisitos](docs/development.md#prova-do-host-aot-windows).
 A opção `--spu2 pcsx2` liga o DSP original do PCSX2; o

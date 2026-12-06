@@ -94,13 +94,12 @@ offline Windows Server 2022 x64 VM without installing the redistributable.
 [Windows first launch](../evidence/windows-clean-launch-2022.json) ·
 [Artifacts for all three targets](../evidence/native-packages-ea78738.json).
 
-In the prepared, offline VM, the same ZIP completes 1,800 discovery frames
-per title for GoW I and II on D3D12/WARP. Each linked executable runs
-directly, headless, for 300 frames at each of 1× and 2× with dummy audio.
-The CLI stops before registering either profile with
-`Build root exited with active descendants`.
-[GoW I](../evidence/windows-x86-gow1-local-vm.json) ·
-[GoW II](../evidence/windows-x86-gow2-local-vm.json).
+In the prepared, offline VM, the CLI from the `f96a410` ZIP registers GoW I
+and II from their ISOs and verifies the profiles. Each game reopens from its
+cache and stops at the 300-frame limit at both 1× and 2×, headless on
+D3D12/WARP with dummy audio.
+[GoW I](../evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
+[GoW II](../evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
 
 Check the extraction before preparing dependencies:
 
@@ -623,10 +622,10 @@ inventory, permissions, a card marker and process ownership.
 | Linux x86_64 | TAR.GZ | Unsigned; libraries and ABI versions recorded |
 | Windows x86_64 | ZIP | Unsigned; PE imports recorded |
 
-The Windows CLI imports `VCRUNTIME140.dll`, available in the test environment.
-Completing and shipping its runtime closure remains a clean-install gate.
-CI archives are generated/verified candidates; they are not yet a published
-downloadable release.
+The `ea78738` Windows CLI launched in the clean VM without the MSVC
+redistributable. The build and runner retain their own dependency checks on
+user machines. CI archives are delivery candidates.
+[Windows first launch](../evidence/windows-clean-launch-2022.json).
 
 The package smoke test removes its temporary installation on exit and keeps
 validation logs and reports under `--work`. Use `--keep-consumer` when a
@@ -697,10 +696,12 @@ notarization needs Developer ID signing, Apple approval and verification of
 the notarized package. The identity remains unavailable on this host.
 
 The x86_64 packages pass installation and upgrade in CI VMs with an owned
-ISO, software graphics and dummy audio. User-host acceptance with the GoW
-games and physical GPU and audio remains pending.
-[Linux](../evidence/linux-x86-package-c4ed8b1.json) ·
-[Windows](../evidence/windows-x86-package-c4ed8b1.json).
+ISO, software graphics and dummy audio. GoW I and II also launch in prepared
+VMs with Vulkan/Lavapipe and D3D12/WARP. User-machine installation and
+physical GPU and audio validation remain open.
+[Linux](../evidence/linux-x86-retail-local-vm.json) ·
+[Windows GoW I](../evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
+[Windows GoW II](../evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
 
 [Package evidence](../evidence/macos-package.json) ·
 [Platforms and games](compatibility.md) · [Master plan](master-plan.md).

@@ -95,12 +95,12 @@ em uma VM Windows Server 2022 x64 offline, sem instalar o redistribuível.
 [Primeira abertura Windows](evidence/windows-clean-launch-2022.json) ·
 [Artefatos dos três alvos](evidence/native-packages-ea78738.json).
 
-Na VM preparada e offline, o mesmo ZIP completa 1.800 quadros de descoberta
-por título em GoW I e II com D3D12/WARP. Cada executável ligado roda
-diretamente, sem janela, por 300 quadros em 1× e 2× com áudio dummy. A CLI
-interrompe o registro dos perfis com `Build root exited with active descendants`.
-[GoW I](evidence/windows-x86-gow1-local-vm.json) ·
-[GoW II](evidence/windows-x86-gow2-local-vm.json).
+Na VM preparada e offline, a CLI do ZIP `f96a410` registra GoW I e II a
+partir das ISOs e verifica os perfis. Cada jogo reabre pelo cache e para
+no limite de 300 quadros em 1× e 2×, sem janela, com D3D12/WARP e áudio
+dummy.
+[GoW I](evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
+[GoW II](evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
 
 Antes da preparação, confira o extraído:
 
@@ -624,10 +624,10 @@ preserva inventário, permissões, marcador de card e ownership dos processos.
 | Linux x86_64 | TAR.GZ | Sem assinatura; bibliotecas e versões ABI registradas |
 | Windows x86_64 | ZIP | Sem assinatura; imports PE registrados |
 
-A CLI Windows importa `VCRUNTIME140.dll`, disponível no ambiente de teste.
-Fechar e distribuir suas dependências continua no gate de instalação limpa.
-Os archives da CI são candidatos gerados/verificados; ainda não constituem
-uma release publicada para download.
+A CLI Windows de `ea78738` abriu sem o redistribuível MSVC na VM limpa.
+O build e o runner ainda têm verificação própria de dependências em máquinas
+de usuário. Os archives da CI são candidatos de entrega.
+[Primeira abertura Windows](evidence/windows-clean-launch-2022.json).
 
 O teste de pacote remove a instalação temporária ao encerrar e guarda em
 `--work` os logs e relatórios de validação. Use `--keep-consumer` se o próximo
@@ -697,11 +697,13 @@ O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e
 validação do pacote notarizado. A identidade segue indisponível neste host.
 
-Os pacotes x86_64 passam pela instalação e atualização nas VMs de CI,
-com uma ISO própria, GPU por software e áudio dummy. O aceite em máquina
-de usuário, com os GoWs e GPU e áudio físicos, segue pendente.
-[Linux](evidence/linux-x86-package-c4ed8b1.json) ·
-[Windows](evidence/windows-x86-package-c4ed8b1.json).
+Os pacotes x86_64 passam pela instalação e atualização nas VMs de CI
+com uma ISO própria, GPU por software e áudio dummy. GoW I e II também
+abrem em VMs preparadas com Vulkan/Lavapipe e D3D12/WARP. Instalação em
+máquina de usuário e GPU e áudio físicos seguem em validação.
+[Linux](evidence/linux-x86-retail-local-vm.json) ·
+[Windows GoW I](evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
+[Windows GoW II](evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
 
 [Evidência do pacote](evidence/macos-package.json) ·
 [Plataformas e jogos](compatibility.md) · [Plano mestre](master-plan.md).
