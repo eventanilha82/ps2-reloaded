@@ -29,6 +29,24 @@ profiles for unregistered titles; known profiles add metadata/options.
 third retail game.
 A CLI existing on a target does not qualify its game, GS or package.
 
+## CPU, GPU and system requirements
+
+| Target | GS candidate requirements | Tested environment |
+|---|---|---|
+| macOS | Apple Silicon (ARM64) with Metal. The GS/Metal package dylibs require macOS 27.0 or later. | Apple M4 with 24 GB of unified memory, macOS 27.2.1. [Metal package](../evidence/macos-metal-c4ed8b1-candidate.json) · [Dylib minimum](../evidence/macos-metal-pinned-inputs.json) |
+| Linux | x86-64 CPU with SSE4.1, glibc 2.34 or later for the CLI. Vulkan 1.1 GPU and driver with swapchain support for windowed output. | Debian 12 x86-64 in CI. In the ARM64 VM, Debian x86-64 user space ran through Rosetta. Both used Vulkan/Lavapipe. [GoW I/II in the VM](../evidence/linux-x86-retail-local-vm.json) |
+| Windows | x86-64 CPU with SSE4.1. Direct3D 12 GPU and driver, feature level 11_0 (12_0 for Intel GPUs in release builds). | Windows Server 2022 x64 in CI and in a VM, with D3D12/WARP. [GoW I](../evidence/windows-x86-gow1-local-vm.json) · [GoW II](../evidence/windows-x86-gow2-local-vm.json) |
+
+The first build from an ISO uses the target's native C/C++ tools and caches
+the game binaries. The [build guide](development.md#generic-identification-and-builds)
+lists the tools. Later launches reuse the cache.
+
+Start at the default internal scale of 1×. The CPU, RAM and graphics memory
+needed for 60 FPS depend on the game and scale. The minimum remains to be
+measured on entry-level hardware. 4K output (3840 × 2160) and 4× internal
+scale are separate settings with different costs. The cited Linux/Windows
+tests use software GPUs and test audio; physical GPU performance remains open.
+
 ## Shared candidate contract
 
 `scripts/check.sh` runs the same source validator used by package builders:

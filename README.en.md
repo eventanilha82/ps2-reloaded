@@ -69,6 +69,7 @@ and cache prepared in place. On Mac, a GS/Metal package also completes the
 GoW I direct ISO/incremental/cache flow on a prepared host, preserving its
 persistent card. [Mac consumer scope](docs/evidence/macos-native-consumer.json).
 Clean installation, physical AV/FPS and distribution trust retain their gates.
+[CPU, GPU and system requirements](docs/en/distribution.md#cpu-gpu-and-system-requirements).
 
 Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.
 The [experimental CLI](docs/en/development.md#experimental-gs-runner-build)

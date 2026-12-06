@@ -29,6 +29,25 @@ metadados/opções. A [M8](master-plan.md#m8--generalização) aplica esse
 mesmo fluxo a um terceiro jogo comercial.
 A existência da CLI em um alvo não qualifica o jogo, o GS ou seu pacote.
 
+## Requisitos de CPU, GPU e sistema
+
+| Alvo | Requisitos dos candidatos GS | Ambiente já testado |
+|---|---|---|
+| macOS | Apple Silicon (ARM64) com Metal. As dylibs do pacote GS/Metal exigem macOS 27.0 ou posterior. | Apple M4 com 24 GB de memória unificada, macOS 27.2.1. [Pacote Metal](evidence/macos-metal-c4ed8b1-candidate.json) · [Piso das dylibs](evidence/macos-metal-pinned-inputs.json) |
+| Linux | CPU x86-64 com SSE4.1, glibc 2.34 ou posterior para a CLI. GPU e driver com Vulkan 1.1 e suporte a swapchain para janela. | Debian 12 x86-64 na CI. Na VM ARM64, o ambiente Debian x86-64 rodou via Rosetta. Ambos usaram Vulkan/Lavapipe. [GoW I/II na VM](evidence/linux-x86-retail-local-vm.json) |
+| Windows | CPU x86-64 com SSE4.1. GPU e driver com Direct3D 12, feature level 11_0 (12_0 nas GPUs Intel no build de release). | Windows Server 2022 x64 em CI e em VM, com D3D12/WARP. [GoW I](evidence/windows-x86-gow1-local-vm.json) · [GoW II](evidence/windows-x86-gow2-local-vm.json) |
+
+A primeira compilação a partir da ISO usa ferramentas nativas C/C++ do alvo
+e grava os binários do jogo em cache. O [guia de build](development.md#identificação-e-build-genéricos)
+lista as ferramentas. As aberturas seguintes reutilizam o cache.
+
+Comece em 1× interno, a escala padrão. O mínimo de CPU, RAM e memória
+gráfica para 60 FPS depende do jogo e da escala. Falta medir esse mínimo em
+hardware de entrada. A saída 4K (3840 × 2160) e a escala interna 4× são
+configurações diferentes, com custo próprio. Os testes Linux/Windows citados
+usam GPU por software e áudio de teste; os resultados de desempenho em GPU
+física seguem em aberto.
+
 ## Contrato comum dos candidatos
 
 `scripts/check.sh` executa o mesmo validador de fontes usado pelos
