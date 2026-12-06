@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": "C487",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481. Write a new original-game save at The Hand Cavern in the Metal package and cold-load the exact card through the original menu in Metal and PCSX2.",
+  "slot": {
+    "logical_index": 9,
+    "memory_card_port": 1,
+    "was_empty": true,
+    "title": "The Hand Cavern",
+    "game_time_both": "1:45:55"
+  },
+  "Metal_release_runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "original_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "private_saved_card": {
+    "member": "card/hand-cavern-slot-nine.ps2",
+    "sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+    "bytes": 8650752
+  },
+  "card_runs": {
+    "c487-native-write-nine": {
+      "phase": "write",
+      "runtime": "native",
+      "actual_stop": [
+        45075,
+        221774394241,
+        "frame limit reached"
+      ],
+      "runtime_snapshot_restored": true,
+      "card_before_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "card_after_sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+      "changed_bytes": 11128,
+      "frames": {
+        "44775": {
+          "member": "native/c487-native-write-nine/frames/frame_44775.ppm",
+          "sha256": "108f0111ddf9585aae1170a409202dfa832b41af017da015bbcbf777ee03810f"
+        },
+        "44825": {
+          "member": "native/c487-native-write-nine/frames/frame_44825.ppm",
+          "sha256": "a961da87df6a771667b1907a02d0329320041e57745e06f92f04109370032bf0"
+        },
+        "44925": {
+          "member": "native/c487-native-write-nine/frames/frame_44925.ppm",
+          "sha256": "e241488c448cd27a2b22ceb06eff6d08c6a089cd83f115097e15e63946608677"
+        }
+      }
+    },
+    "c487-native-cold-nine": {
+      "phase": "cold_read",
+      "runtime": "native",
+      "actual_stop": [
+        2601,
+        12797217362,
+        "frame limit reached"
+      ],
+      "runtime_snapshot_restored": false,
+      "card_before_sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+      "card_after_sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+      "changed_bytes": 0,
+      "frames": {
+        "1140": {
+          "member": "native/c487-native-cold-nine/frames/frame_01140.ppm",
+          "sha256": "86b4a6a2957d3458f0487cb2f707b186bea3efc60f3ac7b121e1973c74c55b22"
+        },
+        "1368": {
+          "member": "native/c487-native-cold-nine/frames/frame_01368.ppm",
+          "sha256": "057c6815be132e188d69d0693686bbb11632ef15651de8ea125cf87c34590178"
+        },
+        "2508": {
+          "member": "native/c487-native-cold-nine/frames/frame_02508.ppm",
+          "sha256": "eff8a81fdecf748ac814c4433410d853af2e5e71408a9eedb0a09f750274eb64"
+        }
+      }
+    },
+    "c487-ref-cold-nine": {
+      "phase": "cold_read",
+      "runtime": "pcsx2",
+      "actual_stop": [
+        3350,
+        16482052791,
+        "frame limit reached"
+      ],
+      "runtime_snapshot_restored": false,
+      "card_before_sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+      "card_after_sha256": "3b2867282d04706dc06dfae936c591abba1db8b6703139552c0f575339df9070",
+      "changed_bytes": 0,
+      "frames": {
+        "2190": {
+          "member": "pcsx2/c487-ref-cold-nine/frames/God of War II_frame02190.png",
+          "sha256": "c180c47c7ac6087ec2f959961ac31334c6adce7f4f9c7112e4d6926294d212af"
+        },
+        "2336": {
+          "member": "pcsx2/c487-ref-cold-nine/frames/God of War II_frame02336.png",
+          "sha256": "a69934ce157e2e58fb3a9e0124a1eaef9874e5dfa9365c6b6b6201998b15f0ec"
+        },
+        "3212": {
+          "member": "pcsx2/c487-ref-cold-nine/frames/God of War II_frame03212.png",
+          "sha256": "69f59693d103f71d40cc1aea98ff1655a0d863d161a60fd88575ca99b371db25"
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "member": "checkpoints/native-cold-slot-nine.state",
+      "sha256": "9eb7143bae3c4c60fa6e0612d6ec1320167ca94f0ade7aaaa5f47e7ce0ee4512",
+      "saved_frame": 2600,
+      "stop": [
+        2601,
+        12797217362,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "member": "checkpoints/pcsx2-cold-slot-nine.p2s",
+      "sha256": "4a413b12ea27d2b7bb5284480def8c77e3d1c4ef95963fa416f7d818c42787b3",
+      "saved_frame": 3350,
+      "stop": [
+        3350,
+        16482052791,
+        "frame limit reached"
+      ]
+    }
+  },
+  "verified_route_runs": 13,
+  "limits": [
+    "The original input card was unchanged. Reloaded wrote the empty slot on an isolated copy and both cold reads left that copy unchanged.",
+    "Both cold reads showed slot 9 at 1:45:55, Load Complete and playable frames by the same altar. The PCSX2 read uses the Reloaded-written card.",
+    "This does not certify an independent PCSX2 write at this altar, whole-campaign continuity, equivalent timing or physical audio and controls."
+  ],
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C487-hand-cavern-card/C487-hand-cavern-card.zip",
+      "bytes": 48753361,
+      "sha256": "00abc84f939e864cf91367b107b908005b614cc1088eb169e5291ae30db16eaf",
+      "entries": 136
+    },
+    "parent_archive": {
+      "file": ".work/m5-campaign/2026-12-06/C486-rage-door-and-save/C486-hand-cavern.zip",
+      "bytes": 64657938,
+      "sha256": "14c4ece0d38a5a6114be9965853325d10bcc5346e9ede030bed104d25b3f1c81",
+      "entries": 301
+    },
+    "card_driver": ".work/m5-campaign/2026-12-06/C487-hand-cavern-card/card-probe.py",
+    "seal": ".work/m5-campaign/2026-12-06/C487-hand-cavern-card/seal.py"
+  }
+}

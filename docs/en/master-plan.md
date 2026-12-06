@@ -853,8 +853,13 @@ open while independent work may continue.
   [C485](../evidence/gow2-prometheus-rage-door.json).
   In C486, both break the door with Rage, swing across the cavern using
   the same inputs and reach the altar approach. Each runtime has a
-  checkpoint. Writing and reloading the next in-game save remain open.
+  checkpoint.
   [C486](../evidence/gow2-prometheus-hand-cavern.json).
+  In C487, Reloaded writes The Hand Cavern to empty slot 9 on a card copy.
+  Metal and PCSX2 start from the main menu in fresh processes, read the
+  slot and resume gameplay by the altar. Campaign continuation and an
+  independent PCSX2 write retain their own acceptance checks.
+  [C487](../evidence/gow2-hand-cavern-card.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

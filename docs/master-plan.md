@@ -855,8 +855,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C485](evidence/gow2-prometheus-rage-door.json).
   No C486, os dois quebram a porta com Rage, atravessam a caverna pelo
   gancho com os mesmos comandos e chegam perto do altar. Há um checkpoint
-  por runtime. A gravação e a leitura do próximo save continuam abertas.
+  por runtime.
   [C486](evidence/gow2-prometheus-hand-cavern.json).
+  No C487, o Reloaded grava The Hand Cavern no slot 9 vazio de uma cópia
+  do cartão. Metal e PCSX2 partem do menu inicial em processos novos,
+  leem o slot e retomam o gameplay no altar. A continuação da campanha
+  e a gravação independente no PCSX2 mantêm critérios próprios.
+  [C487](evidence/gow2-hand-cavern-card.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

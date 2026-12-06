@@ -155,9 +155,12 @@ Os degraus seguintes levam ao andaime. Os dois replays agarram a corrente
 pela frente, combatem durante a travessia e descem na área da porta de Rage.
 [Travessia](evidence/gow2-prometheus-rage-door.json).
 Os dois replays quebram a porta com Rage, usam o gancho para atravessar a
-caverna e chegam à área do altar. O combate junto ao altar e a gravação e
-leitura do próximo save seguem abertos.
+caverna e chegam à área do altar.
 [Caverna](evidence/gow2-prometheus-hand-cavern.json).
+O Reloaded grava o slot 9, The Hand Cavern, em uma cópia do cartão. Metal e
+PCSX2 reabrem esse slot pelo menu inicial em processos novos e voltam ao
+altar. O cartão original e o arquivo usado nas duas leituras preservam o hash.
+[Save e reabertura](evidence/gow2-hand-cavern-card.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
