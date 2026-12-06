@@ -1078,6 +1078,9 @@ and full campaigns explicit.
   The C210 runner also loads slot 7 in headless Metal 2×. Over the same
   2,700 frames, interpreted calls fall from 1,608,578 to zero and outputs
   match. [C217](../evidence/gow2-typhon-slot7-vu-aot.json).
+  For the GoW I Hydra replay, the SDK adds fourteen VU1 recordings. C524
+  eliminates 44,880 interpreted calls while preserving whole state, PCM,
+  cycles, card and four captures. [C524](../evidence/metal-hydra-vu-window-span.json).
   At the entrance to Typhon's Cavern after the chest, 14 new recordings
   bring the C210 set to 307 and eliminate 107 interpreted calls. The 520-frame
   replay and a regression from slot-7 boot preserve whole state, PCM,
@@ -1216,9 +1219,12 @@ and full campaigns explicit.
   [Rhodes](../evidence/metal-rhodes-scale-checkpoints.json) ·
   [Hydra](../evidence/metal-hydra-scale-checkpoints.json) ·
   [Protocol](performance.md).
-  Rhodes has a first presented-frame and CoreAudio matrix on the M4,
-  with a 1920×1440 drawable. 4K output retains its own measurement.
+  Rhodes has a first presented-frame and CoreAudio matrix on the M4
+  with a 1920×1440 drawable.
   [Windowed matrix](../evidence/metal-rhodes-live-scales.json).
+  C525 measures 3840×2160 drawables at the Hydra in 2×/4× and at Rhodes
+  in 4×. The diagnostic window provides presentation intervals and
+  CoreAudio counters. [UHD](../evidence/metal-uhd-presentation.json).
 - [x] Diagnose SPU2 offline with own inputs and an original-source reference:
   strict routing/envelope differences retained, without changing the mixer.
   [Method and failures](../evidence/spu2-routing.json).

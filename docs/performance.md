@@ -120,6 +120,24 @@ cheia. O p99 entre apresentações em foco é de 16,67 ms em cada rodada. O
 replay ainda executa 44.880 chamadas VU1 pelo interpretador. A escuta
 continua pendente. [Medições da Hydra](evidence/metal-hydra-window-focus.json).
 
+### Apresentação em UHD
+
+O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables
+apresentados pelo Metal. Cada rodada no Apple M4 usa um checkpoint da
+escala interna e registra 2.640 quadros convidados e 2.065 callbacks do
+CoreAudio. As três rodadas registram zero faltas de áudio e zero chamadas
+VU1 interpretadas.
+
+| Trecho | Escala interna | Apresentações por segundo em foco | p99 entre apresentações | p50 do tempo de comandos GPU por quadro |
+|---|---:|---:|---:|---:|
+| Hydra | 2× | 59,85 | 16,67 ms | 5,10 ms |
+| Hydra | 4× | 59,68 | 16,67 ms | 8,92 ms |
+| Rhodes | 4× | 59,83 | 16,67 ms | 9,60 ms |
+
+As métricas de apresentação usam intervalos de foco contínuo em UHD. O
+teste da Hydra usa o AOT ampliado de C524. A escuta e o launcher integrado
+mantêm aceite próprio. [Replay VU1](evidence/metal-hydra-vu-window-span.json) · [Medições UHD](evidence/metal-uhd-presentation.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,

@@ -118,6 +118,24 @@ windowed and 4480×2520 fullscreen. The p99 between focused presentations
 is 16.67 ms in each run. The replay still executes 44,880 interpreted VU1
 calls. Listening remains open. [Hydra measurements](../evidence/metal-hydra-window-focus.json).
 
+### UHD presentation
+
+The test resizes the window through SDL and confirms 3840×2160 on the
+drawables presented by Metal. Each run on the Apple M4 uses the matching
+internal-scale checkpoint and records 2,640 guest frames and 2,065
+CoreAudio callbacks. All three runs record zero audio underruns and zero
+interpreted VU1 calls.
+
+| Scene | Internal scale | Focused presentations per second | p99 between presentations | p50 GPU command time per frame |
+|---|---:|---:|---:|---:|
+| Hydra | 2× | 59.85 | 16.67 ms | 5.10 ms |
+| Hydra | 4× | 59.68 | 16.67 ms | 8.92 ms |
+| Rhodes | 4× | 59.83 | 16.67 ms | 9.60 ms |
+
+Presentation metrics cover continuous focused intervals in UHD. The Hydra
+test uses C524's expanded AOT. Listening and integrated launcher acceptance
+remain open. [VU1 replay](../evidence/metal-hydra-vu-window-span.json) · [UHD measurements](../evidence/metal-uhd-presentation.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

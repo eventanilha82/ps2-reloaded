@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "id": "C524",
+  "date": "2026-12-06",
+  "scope": "GoW I, The Hydra Attacks, GS/Metal 2×, same C523 checkpoint and 2,640 guest frames without a window.",
+  "SDK_relink": {
+    "original_sha256": "be44eb036946f71e1cfe16264dbac5d1a7362743665a6b2257453b1da7b785e8",
+    "candidate_sha256": "95057190a60610fce7a49394a98a860329a02109a3e40cd8fe1e1a5a17fcfec7",
+    "same_control_Mach_O_sections": 29,
+    "equivalent_control_stub_loads": {
+      "__stubs": 1,
+      "__objc_stubs": 691
+    },
+    "control_stub_binding": "libobjc/_objc_msgSend [weak-import]",
+    "stub_verifier_sha256": "7d1aeae9547b1784c8ac584e7fc6690e57d9cc3230c876fb2a0257f6d31fb8d0",
+    "sdk_vurecomp_sha256": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2",
+    "bound_runtime_headers_verified": 13,
+    "origin_sha256": "54a4f5f0176ae1baf6b28cb757a492c6b1437e9cc71d0eccf217f7619967b82c",
+    "stock_game_archive_sha256": "1fa58a00e1a5482c2db47845bd409d673715ba81995ffe6c79b786d424c6b2ff",
+    "original_recordings": 421,
+    "added_recordings": {
+      "1750962C2020FEA8_2F88.bin": "5fdc27107594688f0d80596cd7e33d395864d04fe0424a6d1915dbebd5538e34",
+      "38E8A3309DD0D86A_3960.bin": "7b3e9e91d0c63e5b82d2469c0728cefaef86d50c73673e73dd2549d1da1385e9",
+      "3BC4346466EB86AB_32D8.bin": "9943c070edf96d56d6b1d9bec6962352ad91009883e8afd0603f69dc31a3411b",
+      "40CDD3211ABF3C0A_3610.bin": "0642bce858fb437e492529c1d1c2425a53dd7808bf693d109908ef528637c8ee",
+      "4DA97A93B080CD12_3978.bin": "7b3e9e91d0c63e5b82d2469c0728cefaef86d50c73673e73dd2549d1da1385e9",
+      "7C10D67FC3565519_28E8.bin": "5840e3c68d560041d63819827d408beb7b4d029829f21b440fabcc842c05cca8",
+      "7F4C0960CA53E4A1_3CC8.bin": "f73dd59f0315110005c7f9c80f756e3977c4dbaaaa71c4277ceafde46bd98ec5",
+      "98BFEB04030AC7AA_28D0.bin": "5840e3c68d560041d63819827d408beb7b4d029829f21b440fabcc842c05cca8",
+      "AFB3A496023DEDFA_2C20.bin": "f6bf1c76ec13b550b4708ff18d2d0af656775f6b65a7cecb9f955f1ffbfe7448",
+      "BC4ABE784BF96B66_32C0.bin": "9943c070edf96d56d6b1d9bec6962352ad91009883e8afd0603f69dc31a3411b",
+      "E69B5196A09FD3CD_2C38.bin": "f6bf1c76ec13b550b4708ff18d2d0af656775f6b65a7cecb9f955f1ffbfe7448",
+      "F1443AC3C4B22ACE_2F70.bin": "5fdc27107594688f0d80596cd7e33d395864d04fe0424a6d1915dbebd5538e34",
+      "F41B16072FEE2676_3CB0.bin": "f73dd59f0315110005c7f9c80f756e3977c4dbaaaa71c4277ceafde46bd98ec5",
+      "FA3BC75CD6702BDB_3628.bin": "0642bce858fb437e492529c1d1c2425a53dd7808bf693d109908ef528637c8ee"
+    },
+    "existing_generated_files_reproduced": 33,
+    "old_registry_entries": 500,
+    "new_registry_entries": 514,
+    "new_registry_keys": [
+      "1750962C2020FEA8",
+      "38E8A3309DD0D86A",
+      "3BC4346466EB86AB",
+      "40CDD3211ABF3C0A",
+      "4DA97A93B080CD12",
+      "7C10D67FC3565519",
+      "7F4C0960CA53E4A1",
+      "98BFEB04030AC7AA",
+      "AFB3A496023DEDFA",
+      "BC4ABE784BF96B66",
+      "E69B5196A09FD3CD",
+      "F1443AC3C4B22ACE",
+      "F41B16072FEE2676",
+      "FA3BC75CD6702BDB"
+    ],
+    "maps": {
+      "control": "752f3f8fa1506839c227ba806a384dbb9bc23e30233592b6d3ac0f78a9a98edb",
+      "candidate": "f75986d49a2e76ba026efd9596e5ae72a933a5a0cf31a9101f684788a6a1f175"
+    },
+    "replaced_vu_objects": 33,
+    "new_vu_objects": 34,
+    "common_link_map_entries": 447,
+    "common_link_map_object_entries": 446,
+    "common_link_map_synthesized_entries": 1
+  },
+  "same_stop": [
+    5760,
+    28339876442,
+    "frame limit reached"
+  ],
+  "same_GS_final_counters": [
+    5760,
+    843878514,
+    100976942,
+    0
+  ],
+  "guest_input_sha256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+  "same_full_state_sha256": "a8977b09a8d37eb15b9e61ecfa3544936420f944407ff7a039dd3ad649bd89ae",
+  "same_audio_file_sha256": "9b9f2a10e58c61041879195fb6e9fda8ae316c5473e82569db53887c4fbd2929",
+  "PCM_format_channels_bytes_hz_frames": [
+    2,
+    2,
+    48000,
+    2114114
+  ],
+  "same_frame_capture_SHA256": {
+    "frame_03600.ppm": "f62528eefecf4202252e4c048a3d2c45857a130eb9760593064958e3370507b9",
+    "frame_04200.ppm": "ed7035b78255c2904ac5c3f5483d0e7472876bec96f78a70a10fb4c43f43a417",
+    "frame_04800.ppm": "7ddad6a4e6f4dc6a1fbb2074c8ed441a53515de8076229e5a4ef2ad563569126",
+    "frame_05400.ppm": "ae3199f39b70dc651c27cc5b5893d8b848e0adba50e7ee97cfb96fd408ce7fcf"
+  },
+  "same_copied_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+  "interpreted_VU1_calls": {
+    "original": 44880,
+    "expanded": 0
+  },
+  "process_observations": {
+    "record": {
+      "vu1_interpreted_calls": 44880,
+      "cpu_seconds": 21.8435,
+      "runner_sha256": "be44eb036946f71e1cfe16264dbac5d1a7362743665a6b2257453b1da7b785e8",
+      "process_reaped": true,
+      "originals_unchanged": true
+    },
+    "original": {
+      "vu1_interpreted_calls": 44880,
+      "cpu_seconds": 21.7393,
+      "runner_sha256": "be44eb036946f71e1cfe16264dbac5d1a7362743665a6b2257453b1da7b785e8",
+      "process_reaped": true,
+      "originals_unchanged": true
+    },
+    "candidate-run": {
+      "vu1_interpreted_calls": 0,
+      "cpu_seconds": 19.8646,
+      "runner_sha256": "95057190a60610fce7a49394a98a860329a02109a3e40cd8fe1e1a5a17fcfec7",
+      "process_reaped": true,
+      "originals_unchanged": true
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m6-native-window/2026-12-06/C524-hydra-vu-window-span/C524-hydra-vu-window-span.zip",
+      "sha256": "e233cc5ed9f1eff009bdde2ac4e43c4ff273d303ff92a25f8d693db5d33b9656",
+      "bytes": 28570156,
+      "members": 35
+    },
+    "member_SHA256": {
+      "record/command.json": "6fc155ab73e5a6b09b1df87ecdcf9c3f0659e965cd791d8585e1be1ac552ba89",
+      "record/result.json": "619659c595ab4072059aaa42e400f61f36077be0a6f51850b980a50336089930",
+      "record/stderr": "761db73293ffe04a7d4145a256460ff285659b8d9a573f1d9c1bfb03ba5a325c",
+      "original/command.json": "5f496da69d8e431b771a6d23cb721263f2f06b110fe2980b9a6bc168f1228e99",
+      "original/result.json": "325e1a21a1b04f788b99201c73045da3b23a724bd99d61377ca0afdabfdfa0cd",
+      "original/stderr": "8bb7c480490953554870da3178f8afc23aa06e44dbe9b8b21a6774330d3d47d9",
+      "candidate-run/command.json": "d07006fbf27196be2941314f315dffd57284b3bef32b582f07ad5d4dd62f0157",
+      "candidate-run/result.json": "dc9c7259238059dfcadea043d380db5ab59735f0fec8299eefc5dc59fd802f89",
+      "candidate-run/stderr": "5aa83c1cc1b097e1d2bd94152273c987867aedfa26da6ab0803334fed3f21124",
+      "record/recorded/1750962C2020FEA8_2F88.bin": "5fdc27107594688f0d80596cd7e33d395864d04fe0424a6d1915dbebd5538e34",
+      "record/recorded/38E8A3309DD0D86A_3960.bin": "7b3e9e91d0c63e5b82d2469c0728cefaef86d50c73673e73dd2549d1da1385e9",
+      "record/recorded/3BC4346466EB86AB_32D8.bin": "9943c070edf96d56d6b1d9bec6962352ad91009883e8afd0603f69dc31a3411b",
+      "record/recorded/40CDD3211ABF3C0A_3610.bin": "0642bce858fb437e492529c1d1c2425a53dd7808bf693d109908ef528637c8ee",
+      "record/recorded/4DA97A93B080CD12_3978.bin": "7b3e9e91d0c63e5b82d2469c0728cefaef86d50c73673e73dd2549d1da1385e9",
+      "record/recorded/7C10D67FC3565519_28E8.bin": "5840e3c68d560041d63819827d408beb7b4d029829f21b440fabcc842c05cca8",
+      "record/recorded/7F4C0960CA53E4A1_3CC8.bin": "f73dd59f0315110005c7f9c80f756e3977c4dbaaaa71c4277ceafde46bd98ec5",
+      "record/recorded/98BFEB04030AC7AA_28D0.bin": "5840e3c68d560041d63819827d408beb7b4d029829f21b440fabcc842c05cca8",
+      "record/recorded/AFB3A496023DEDFA_2C20.bin": "f6bf1c76ec13b550b4708ff18d2d0af656775f6b65a7cecb9f955f1ffbfe7448",
+      "record/recorded/BC4ABE784BF96B66_32C0.bin": "9943c070edf96d56d6b1d9bec6962352ad91009883e8afd0603f69dc31a3411b",
+      "record/recorded/E69B5196A09FD3CD_2C38.bin": "f6bf1c76ec13b550b4708ff18d2d0af656775f6b65a7cecb9f955f1ffbfe7448",
+      "record/recorded/F1443AC3C4B22ACE_2F70.bin": "5fdc27107594688f0d80596cd7e33d395864d04fe0424a6d1915dbebd5538e34",
+      "record/recorded/F41B16072FEE2676_3CB0.bin": "f73dd59f0315110005c7f9c80f756e3977c4dbaaaa71c4277ceafde46bd98ec5",
+      "record/recorded/FA3BC75CD6702BDB_3628.bin": "0642bce858fb437e492529c1d1c2425a53dd7808bf693d109908ef528637c8ee",
+      "relink.py": "85718fae76286541aea4a9c2de8e772601cb65cfeff273fc8d2b832c821bf3ff",
+      "stubs.py": "7d1aeae9547b1784c8ac584e7fc6690e57d9cc3230c876fb2a0257f6d31fb8d0",
+      "play.py": "f164bb7e51aa428b07873cfd2d7c4ec61963701b9d499e7d4f4ce70723e59c11",
+      "relink.json": "2be99b965c978e5b827f2f94720cabe3ae9c8c2ab498fd469b4447c3f8baebfe",
+      "pair.json": "9ec89d0af84a7cec20ffb154d4a76ad286d973d3d56ea3b51a66d58c6e10a4f4",
+      "control.map": "752f3f8fa1506839c227ba806a384dbb9bc23e30233592b6d3ac0f78a9a98edb",
+      "candidate.map": "f75986d49a2e76ba026efd9596e5ae72a933a5a0cf31a9101f684788a6a1f175",
+      "generate-control.json": "4f9c7d5c6a8074354c95eaaae489f431230de0076aee166e6dfd0bd57cbca7da",
+      "generate-expanded.json": "7cea86da3571259b426fa6adc49c35d22bcc4a2a8cecd2659c016d1490fce097",
+      "candidate-run/end.state": "a8977b09a8d37eb15b9e61ecfa3544936420f944407ff7a039dd3ad649bd89ae",
+      "candidate-run/audio.wav": "9b9f2a10e58c61041879195fb6e9fda8ae316c5473e82569db53887c4fbd2929",
+      "candidate-run/frames/frame_05400.ppm": "ae3199f39b70dc651c27cc5b5893d8b848e0adba50e7ee97cfb96fd408ce7fcf"
+    },
+    "runner": {
+      "file": ".work/m6-native-window/2026-12-06/C524-hydra-vu-window-span/candidate/ps2run",
+      "sha256": "95057190a60610fce7a49394a98a860329a02109a3e40cd8fe1e1a5a17fcfec7",
+      "bytes": 23741232
+    },
+    "sealed_relink": {
+      "file": ".work/m6-native-window/2026-12-06/C524-hydra-vu-window-span/relink.json",
+      "sha256": "2be99b965c978e5b827f2f94720cabe3ae9c8c2ab498fd469b4447c3f8baebfe",
+      "bytes": 2996
+    },
+    "seal_script": {
+      "file": ".work/m6-native-window/2026-12-06/C524-hydra-vu-window-span/seal.py",
+      "sha256": "304a732774f7ec6925d899c699581a44ee0adae5ec9b74d513d6756143c85d90",
+      "bytes": 4984
+    }
+  },
+  "limits": "Process CPU timings come from one execution per variant. This checkpoint comparison uses recorded VU1 bindings and checks a finite interval with dummy device audio. C525 separately measures Metal drawable presentation and CoreAudio callbacks."
+}
