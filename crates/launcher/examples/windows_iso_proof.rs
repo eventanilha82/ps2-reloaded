@@ -890,20 +890,22 @@ fn main() -> Result<()> {
         false,
         &cancel,
     )?;
-    public_run(
-        &ctx,
-        cli,
-        &built,
-        &receipt,
-        &directory,
-        "run-2x",
-        5,
-        Some(2),
-        None,
-        false,
-        false,
-        &cancel,
-    )?;
+    for (label, frames, scale) in [("run-2x", 5, 2), ("run-3x", 1, 3)] {
+        public_run(
+            &ctx,
+            cli,
+            &built,
+            &receipt,
+            &directory,
+            label,
+            frames,
+            Some(scale),
+            None,
+            false,
+            false,
+            &cancel,
+        )?;
+    }
     let mut states = std::collections::BTreeMap::new();
     for (label, end, at, load) in [
         ("continuous", 8, 7, None),

@@ -1526,18 +1526,14 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
-- [ ] Extend CI to native builds and packages, retaining verifiable tests
-  and pins. The SDK's Win32/GUI template is not this framework's criterion.
-  The macOS ARM64 configuration runs on `main` or via manual dispatch.
-  It verifies the extracted baseline ZIP and retains the package and receipt.
-  The first hosted run passed on revision `76d1809`. C432 verifies the
-  `4d7ff89` download against GitHub's SHA-256 and runs the received CLI.
-  The ARM64 ZIP at `c4ed8b1` passes on the prepared Mac with an owned ISO,
-  incremental update and same-archive recovery. The same CLI builds both
-  GoWs with fresh state and completes 1,500 frames per scale at Metal 1×/2×.
-  [macOS CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47557266562) ·
+- [x] Build and verify native packages in CI with pinned dependencies.
+  macOS ARM64 CI verifies the extracted baseline ZIP. Linux x86_64/Vulkan
+  (Lavapipe) and Windows x86_64/D3D12 (WARP) build and run an owned ISO
+  through the extracted package. All three workflows retain the package
+  and receipt by revision. The Metal package is tested on the prepared Mac.
+  [CI artifacts](../evidence/native-packages-ea78738.json) ·
   [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json) ·
-  [Current Metal package and GoW boots](../evidence/macos-metal-c4ed8b1-candidate.json).
+  [Metal package and GoW boots](../evidence/macos-metal-c4ed8b1-candidate.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

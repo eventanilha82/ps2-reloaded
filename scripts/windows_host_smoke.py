@@ -150,10 +150,11 @@ def verify(directory, mode):
     adapter_pattern = r'\[GS/direct3d12-adapter\] flags=(\d+) adapter_luid=([0-9a-f:]+) device_luid=([0-9a-f:]+)'
     adapter_luids = set()
     execution_observations = {}
-    for label in ['run-1x', 'run-2x', 'continuous', 'split', 'resumed', 'terminal', 'terminal-resumed', 'window', 'window-warm', 'cached-default', 'no-VU']:
+    public_runs = ('run-1x', 'run-2x', 'run-3x', 'window', 'window-warm', 'cached-default', 'no-VU')
+    for label in (*public_runs, 'continuous', 'split', 'resumed', 'terminal', 'terminal-resumed'):
         log = (state / (label + '.log')).read_text(encoding='utf-8')
-        frames = {'cached-default': 1, 'run-2x': 5, 'split': 6, 'terminal': 6}.get(label, 8)
-        scale = 2 if label == 'run-2x' else 1
+        frames = {'cached-default': 1, 'run-2x': 5, 'run-3x': 1, 'split': 6, 'terminal': 6}.get(label, 8)
+        scale = {'run-2x': 2, 'run-3x': 3}.get(label, 1)
         scales = re.findall(r'^\[gpu\] internal scale: requested=(\d+) effective=(\d+) backend=(.+)$', log, re.M)
         stops = re.findall(r'^\[ee\] stopped after (\d+) frames, (\d+) cycles: (.+)$', log, re.M)
         if scales != [(str(scale), str(scale), 'GS/direct3d12')]:
@@ -162,7 +163,7 @@ def verify(directory, mode):
             raise ValueError('Native Windows EE frame limit/stop differs: ' + label)
         if re.findall(r'^\[spu2\] backend=(.+)$', log, re.M) != [mode]:
             raise ValueError('Native Windows SPU2 differs: ' + label)
-        if label in ('run-1x', 'run-2x', 'window', 'window-warm', 'cached-default', 'no-VU'):
+        if label in public_runs:
             cli_log = (state / ('cli-' + label + '.log')).read_text(encoding='utf-8')
             native_paths = re.findall(r'^Process exited\. Log: (.+)$', cli_log, re.M)
             if len(native_paths) != 1 or Path(native_paths[0]).read_bytes() != (state / (label + '.log')).read_bytes():
