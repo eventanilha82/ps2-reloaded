@@ -99,6 +99,9 @@ crate rim. [Crate room](../evidence/gow1-athens-crates.json).
 From the rim, Cross puts Kratos on top of the first crate in both runtimes.
 In the neutral replay, Kratos keeps hanging. Both tested jumps from the
 top end between the crates. [First crate](../evidence/gow1-athens-first-crate.json).
+From the floor, matching strikes reveal the stepped platforms in both runtimes.
+The control with matching stick input retains the prior arrangement. The
+checkpoints preserve the room after the strikes. [Athens platforms](../evidence/gow1-athens-platform-support.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

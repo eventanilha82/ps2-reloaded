@@ -537,6 +537,9 @@ open while independent work may continue.
   C522 confirms the climb with Cross and preserves checkpoints on top of
   the first crate. Crossing to the next crate remains open.
   [C522](../evidence/gow1-athens-first-crate.json).
+  C526 confirms that the strikes reveal stepped platforms in both runtimes
+  and preserves the state in each. The crossing and ladder remain open.
+  [C526](../evidence/gow1-athens-platform-support.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

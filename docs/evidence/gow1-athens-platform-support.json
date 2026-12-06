@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "id": "C526",
+  "date": "2026-12-06",
+  "scope": "GoW I Athens. Paired segmented GS/Metal 2x and PCSX2 software 1x from the first-crate endpoints in C522.",
+  "input_card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+  "protected_original_inputs_unchanged": true,
+  "observation": "The strike sequence reveals the stepped platforms in both runtimes. The control retains the prior arrangement. Landing on the next platform and reaching the ladder remain open.",
+  "runtime_stop_basis": {
+    "GS_Metal": "One frame after the retained native snapshot.",
+    "PCSX2": "The retained reference snapshot is at the stopping frame."
+  },
+  "runner_sha256": {
+    "Metal_2x": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "PCSX2_software_1x": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "runtimes": {
+    "Metal_2x": {
+      "jump-east-biased": {
+        "start_frame": 39092,
+        "saved_frame": 39246,
+        "stop": [
+          39247,
+          193099934887,
+          "frame limit reached"
+        ],
+        "state_sha256": "a9a4f98f75822d513ab9d63a57cc3cb5d827be46c52988153a0efbd22bc9bd47",
+        "seed_sha256": "6a2438a30c7b8829a5e464a09e3541c4d654c2750811098b6f618aa4ee8b2ac2",
+        "presses": [
+          "4:cross:6",
+          "31:cross:6"
+        ],
+        "axes": [
+          "4:lx:255:58",
+          "4:ly:80:48"
+        ],
+        "clock": {
+          "format": 47,
+          "frame": 39246,
+          "ee_cycle": 193095014763,
+          "iop_cycle": 193095014763,
+          "snapshot_sha256": "a9a4f98f75822d513ab9d63a57cc3cb5d827be46c52988153a0efbd22bc9bd47",
+          "ram_sha256": "00779584bfc945c389b77c7b8a9060ca887eb104a4583ac608ec19e30838cb9e",
+          "event_deadline": {
+            "-1": 193095080361,
+            "0": 193099934880,
+            "1": 193095436484,
+            "101": 193095436484
+          }
+        },
+        "archive_member": "native/jump-east-biased/end.state",
+        "frames": {
+          "native/jump-east-biased/frames/frame_39240.ppm": "8f70df00aa330fe4e77817cb7598241369b9d9344b3f78eb4998a2b3e8ee57d5"
+        }
+      },
+      "support-strike": {
+        "start_frame": 39246,
+        "saved_frame": 39596,
+        "stop": [
+          39597,
+          194821976883,
+          "frame limit reached"
+        ],
+        "state_sha256": "c958503e8a8cb829c6ec8efaf88215ac8a75216d604407b0abe0529e44816fd6",
+        "seed_sha256": "a9a4f98f75822d513ab9d63a57cc3cb5d827be46c52988153a0efbd22bc9bd47",
+        "presses": [
+          "18:square:8",
+          "42:square:8",
+          "73:triangle:8",
+          "112:square:8",
+          "160:triangle:8",
+          "204:square:8",
+          "243:triangle:8",
+          "283:square:8"
+        ],
+        "axes": [
+          "4:lx:255:10",
+          "4:ly:0:9"
+        ],
+        "clock": {
+          "format": 47,
+          "frame": 39596,
+          "ee_cycle": 194817056765,
+          "iop_cycle": 194817056765,
+          "snapshot_sha256": "c958503e8a8cb829c6ec8efaf88215ac8a75216d604407b0abe0529e44816fd6",
+          "ram_sha256": "c520bf3846a32c767e5ff45fb47693e0331552e3e3ef3dbc5b8f20db435abc3f",
+          "event_deadline": {
+            "-1": 194817122361,
+            "0": 194821976880,
+            "1": 194817478484,
+            "101": 194817478484
+          }
+        },
+        "archive_member": "native/support-strike/end.state",
+        "frames": {
+          "native/support-strike/frames/frame_39270.ppm": "24f95431ecc048059556ade8494fccbbd0700d2c7ae229d409eaa108029fa568",
+          "native/support-strike/frames/frame_39480.ppm": "61f32f67f7f7691c7e0efe83cf5b6def05037fe0ac947a3bfe16a3b404a5de7d",
+          "native/support-strike/frames/frame_39585.ppm": "091e514042e4cae561ee65821824c1f35780c5ac26bc80bf8a64d6c3c9d892d9"
+        }
+      },
+      "support-control": {
+        "start_frame": 39246,
+        "saved_frame": 39596,
+        "stop": [
+          39597,
+          194821976885,
+          "frame limit reached"
+        ],
+        "state_sha256": "1f772821bdf0c8e48df2b9f2e0e1ea7dfea369e2aaa8315f8359b18db9426a01",
+        "seed_sha256": "a9a4f98f75822d513ab9d63a57cc3cb5d827be46c52988153a0efbd22bc9bd47",
+        "presses": [],
+        "axes": [
+          "4:lx:255:10",
+          "4:ly:0:9"
+        ],
+        "clock": {
+          "format": 47,
+          "frame": 39596,
+          "ee_cycle": 194817056767,
+          "iop_cycle": 194817056767,
+          "snapshot_sha256": "1f772821bdf0c8e48df2b9f2e0e1ea7dfea369e2aaa8315f8359b18db9426a01",
+          "ram_sha256": "d0c88e68ebe81d8c7e90b4393e643c80aec979487d76c226c9864f3b4f48d827",
+          "event_deadline": {
+            "-1": 194817122361,
+            "0": 194821976880,
+            "1": 194817478484,
+            "101": 194817478484
+          }
+        },
+        "archive_member": "native/support-control/end.state",
+        "frames": {
+          "native/support-control/frames/frame_39270.ppm": "e4ccc036755852cb5d13310d2425055bc6b19951ed681f2f56dcb731fb7594cd",
+          "native/support-control/frames/frame_39480.ppm": "89f8a7171c4241709a98707ca76144f83a31969b4f150895e73b73a540191352",
+          "native/support-control/frames/frame_39585.ppm": "20c0b45a7bea966c464a099574ab2edc7389f1277db00e38e4e7eaf777b8c72c"
+        }
+      }
+    },
+    "PCSX2_software_1x": {
+      "jump-east-biased": {
+        "start_frame": 35780,
+        "saved_frame": 35934,
+        "stop": [
+          35934,
+          176799268125,
+          "frame limit reached"
+        ],
+        "state_sha256": "de780f286137ee6332726fc2231d5e56bfcbb8978309e06d1e6f7e22d5dfbc91",
+        "seed_sha256": "17dbbb6012035c9f9ff53f3e54f1b674c91e9edfb1ea9d1945b9f43196c53d96",
+        "presses": [
+          "4:cross:6",
+          "31:cross:6"
+        ],
+        "axes": [
+          "4:lx:255:58",
+          "4:ly:80:48"
+        ],
+        "clock": {
+          "frame": 35934,
+          "ee_cycle": 176799268125,
+          "scheduled_vsync_start": 176799268125,
+          "cycles_after_vsync_start": 0,
+          "render_cycles": 4498396,
+          "blank_cycles": 421724
+        },
+        "archive_member": "pcsx2/jump-east-biased/reference-end.p2s",
+        "frames": {
+          "pcsx2/jump-east-biased/frames/God of War_frame35928.png": "14301f1a22c87af7bf52350e9069e2d863c0e5b4fdb39b11665fb71ebf891e45"
+        }
+      },
+      "support-strike": {
+        "start_frame": 35934,
+        "saved_frame": 36284,
+        "stop": [
+          36284,
+          178521310125,
+          "frame limit reached"
+        ],
+        "state_sha256": "3d9ba0025ba75d74a01d906a6029f8957c1d64e57b8e8dbd244380f877bc81b7",
+        "seed_sha256": "de780f286137ee6332726fc2231d5e56bfcbb8978309e06d1e6f7e22d5dfbc91",
+        "presses": [
+          "18:square:8",
+          "42:square:8",
+          "73:triangle:8",
+          "112:square:8",
+          "160:triangle:8",
+          "204:square:8",
+          "243:triangle:8",
+          "283:square:8"
+        ],
+        "axes": [
+          "4:lx:255:10",
+          "4:ly:0:9"
+        ],
+        "clock": {
+          "frame": 36284,
+          "ee_cycle": 178521310125,
+          "scheduled_vsync_start": 178521310125,
+          "cycles_after_vsync_start": 0,
+          "render_cycles": 4498396,
+          "blank_cycles": 421724
+        },
+        "archive_member": "pcsx2/support-strike/reference-end.p2s",
+        "frames": {
+          "pcsx2/support-strike/frames/God of War_frame35945.png": "0cba02d07888508371367cc9aecc977a4c6562c4f7e9921ee4fdeb1fae7e5f3b",
+          "pcsx2/support-strike/frames/God of War_frame36155.png": "6c54db75ab36b681d8a3f50c2ad1bc60be51bbc27c1dfc933707b892df288e20",
+          "pcsx2/support-strike/frames/God of War_frame36260.png": "cc8f676aca84500f9e6fdc4db25e6ae3c510bec5f79598657a10030e140b091d"
+        }
+      },
+      "support-control": {
+        "start_frame": 35934,
+        "saved_frame": 36284,
+        "stop": [
+          36284,
+          178521310125,
+          "frame limit reached"
+        ],
+        "state_sha256": "cea690f6549241a6f391feda132e6ac6f92a08a5e03d5517cf94f2b649a7555a",
+        "seed_sha256": "de780f286137ee6332726fc2231d5e56bfcbb8978309e06d1e6f7e22d5dfbc91",
+        "presses": [],
+        "axes": [
+          "4:lx:255:10",
+          "4:ly:0:9"
+        ],
+        "clock": {
+          "frame": 36284,
+          "ee_cycle": 178521310125,
+          "scheduled_vsync_start": 178521310125,
+          "cycles_after_vsync_start": 0,
+          "render_cycles": 4498396,
+          "blank_cycles": 421724
+        },
+        "archive_member": "pcsx2/support-control/reference-end.p2s",
+        "frames": {
+          "pcsx2/support-control/frames/God of War_frame35945.png": "0cba02d07888508371367cc9aecc977a4c6562c4f7e9921ee4fdeb1fae7e5f3b",
+          "pcsx2/support-control/frames/God of War_frame36155.png": "f05d27d0c35efa780586a53f8d38788b87e8b0edb6fceaed6622d7625f018203",
+          "pcsx2/support-control/frames/God of War_frame36260.png": "274b1f4add66ce6b65614b7cdf099e49d87a1c81760d5fcff7140920d788e5f7"
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "source_archive": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C522-athens-crate-approach/C522-athens-first-crate.zip",
+      "sha256": "81413464ed54a300071a42a26116be5d9807ebd7e69247e84cb14d80d34d2335",
+      "bytes": 50136040,
+      "entries": 70
+    },
+    "driver": ".work/m5-hydra-phase/2026-12-06/C526-athens-next-crate/replay.py",
+    "plan": ".work/m5-hydra-phase/2026-12-06/C526-athens-next-crate/support.json",
+    "comparison": "method/platform-final.jpg",
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C526-athens-next-crate/C526-athens-platform-support.zip",
+      "sha256": "22edb87dbe25f1a27fb3106f1b2a8d6f3d1f9978a47effbb30949b7340249c00",
+      "bytes": 129938209,
+      "entries": 56
+    }
+  }
+}

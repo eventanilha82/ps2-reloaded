@@ -100,6 +100,9 @@ neutro. O salto duplo deixa Kratos junto à borda da caixa.
 Da borda, X leva Kratos ao topo da primeira caixa nos dois runtimes. No
 replay neutro, Kratos continua agarrado. Os dois testes de salto a partir
 do topo terminam entre as caixas. [Primeira caixa](evidence/gow1-athens-first-crate.json).
+Do piso, os mesmos golpes revelam os patamares nos dois runtimes. O
+controle com os mesmos eixos conserva o arranjo anterior. Os checkpoints
+preservam a sala após os golpes. [Patamares de Atenas](evidence/gow1-athens-platform-support.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

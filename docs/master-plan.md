@@ -541,6 +541,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O C522 confirma a subida com X e preserva checkpoints no topo da
   primeira caixa. A travessia para a próxima caixa continua aberta.
   [C522](evidence/gow1-athens-first-crate.json).
+  O C526 confirma que os golpes revelam os patamares nos dois runtimes e
+  preserva o estado em cada um. A travessia e a escada seguem abertas.
+  [C526](evidence/gow1-athens-platform-support.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
