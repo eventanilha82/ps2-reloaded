@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "C488",
+  "date": "2026-12-06",
+  "scope": "First startup of the extracted Windows candidate in an offline, fresh x86_64 Windows Server 2022 VM on Apple M4.",
+  "candidate": {
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "archive_SHA256": "0cb87922f67b7c7d13493d2d6a3c6c5a3a3eef18a7ca96fb2f517e1795c7b18d",
+    "launcher_SHA256": "ff309078742bb85c18517ad4a90b47e0eef84d51a19a4723691e815bfecd4c20",
+    "initial_import": "VCRUNTIME140.dll",
+    "ci_evidence": "windows-x86-package-c4ed8b1.json"
+  },
+  "environment": {
+    "guest": {
+      "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+      "d3d12_dll_present": true,
+      "processor_architecture": 9,
+      "build": "20348",
+      "architecture": "64-bit"
+    },
+    "hypervisor": "QEMU 10.0.12 through the UTM 5.0.8 bundle",
+    "execution": "x86_64 TCG on Apple M4",
+    "guest_network": "disabled",
+    "Microsoft_evaluation_ISO_SHA256": "3e4fa6d8507b554856fc9ca6079cc402df11a8b79344871669f0251535255325"
+  },
+  "clean_VM": {
+    "version": "",
+    "os_dll_present": false,
+    "app_dll_present": false,
+    "status_hex": "0xC0000135",
+    "status_signed": -1073741515,
+    "exe_sha256": "ff309078742bb85c18517ad4a90b47e0eef84d51a19a4723691e815bfecd4c20"
+  },
+  "official_runtime_installer": {
+    "sha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+    "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "exit": 0
+  },
+  "same_launcher_after_install": {
+    "version": "ps2-reloaded 0.1.0",
+    "os_dll_present": true,
+    "app_dll_present": false,
+    "status_hex": "0x00000000",
+    "status_signed": 0,
+    "exe_sha256": "ff309078742bb85c18517ad4a90b47e0eef84d51a19a4723691e815bfecd4c20"
+  },
+  "help_has_build_gs_after_install": true,
+  "production_change": {
+    "build_target": "x86_64-pc-windows-msvc",
+    "cargo_flag": "-Ctarget-feature=+crt-static",
+    "PE_guard": "Reject PE imports from the versioned vcruntime, msvcp, concrt and vcomp DLL families",
+    "rebuilt_package_clean_VM_check": "pending"
+  },
+  "limits": [
+    "The local test covers the packaged launcher entry point and help in the offline guest.",
+    "Retail AOT, actual GS execution, performance and audio acceptance remain open."
+  ],
+  "reproduction": {
+    "host_runner": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/vm.py",
+    "guest_control": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/guest-runtime-control.ps1",
+    "serial_receipt": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/runtime-control.serial.log",
+    "serial_SHA256": "d94d02cbf6acc3f1e166f5b8d35f2c06f8032da9a171e5e75061f5686834509e"
+  }
+}

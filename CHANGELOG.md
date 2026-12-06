@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Primeira abertura no Windows:** a CLI do ZIP passa a pedir o vínculo
+  estático do runtime C do MSVC. O empacotador confere os imports PE.
+  [Diagnóstico em VM limpa](docs/evidence/windows-clean-launch-2022.json).
+
 - **DMA de entrada do IPU** agora percorre o contador de 16 bits ao iniciar
   uma transferência normal com `QWC=0`. GoW II volta ao gameplay após a
   cinemática de Prometeu. [Evidência](docs/evidence/ipu-dma-normal-zero.json).

@@ -104,6 +104,11 @@ def inspect_dependencies(binary, name):
         libraries = sorted(set(re.findall(r'^\s+Name: (\S+)', result.stdout, re.M)))
         if not libraries or any(not value.lower().endswith('.dll') for value in libraries):
             raise ValueError('Incomplete PE import inspection')
+        redistributable = [value for value in libraries if re.fullmatch(
+            r'(?:vcruntime|msvcp|concrt|vcomp)\d+[a-z0-9_]*\.dll', value, re.I)]
+        if redistributable:
+            names = ', '.join(redistributable)
+            raise ValueError(f'Windows launcher imports versioned MSVC runtime DLLs ({names})')
         abi = {}
     return {'libraries': libraries, **abi, 'inspection_tool': Path(command).name,
             'inspection_tool_SHA256': digest(Path(command)), 'runtime_closure_qualified': False}
@@ -231,6 +236,9 @@ def build(gs_source_archive=None, dependency_archives=None):
                        CARGO_TARGET_DIR=str(ROOT / 'target'), RUSTUP_AUTO_INSTALL='0')
     cargo = ['cargo.exe'] if windows else [str(ROOT / 'scripts/cargo.sh')]
     environment = release_cargo_environment(ROOT, target, cargo, env=environment)
+    if windows:
+        # The release CLI starts before the Windows C++ build tools are installed.
+        environment['CARGO_ENCODED_RUSTFLAGS'] += '\x1f-Ctarget-feature=+crt-static'
     subprocess.run([*cargo, 'build', '--release', '--locked', '--target', target, '-p', 'ps2-reloaded'],
                    cwd=ROOT, env=environment, check=True, timeout=600)
     binary = ROOT / 'target' / target / 'release' / Path(member).name

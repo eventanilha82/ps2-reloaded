@@ -1578,6 +1578,10 @@ esticar a saída não atende ao critério.
   com instalação/atualização, jogos e GPU/áudio físicos qualificados.
   Os builders e o fluxo público com ISOs próprias já têm qualificação em CI;
   a entrega de consumo mantém esses critérios adicionais.
+  O ZIP Windows deve abrir em instalação limpa. O controle C488 reproduziu
+  a falha em `c4ed8b1` e a isolou com o redistribuível oficial. A abertura
+  do launcher recompilado com runtime C estático segue em validação.
+  [C488](evidence/windows-clean-launch-2022.json).
 
 ### M8 — Generalização
 

@@ -53,6 +53,13 @@ POSIX; Windows confere o atributo somente leitura, sem certificar ACLs.
 `llvm-readobj` registra os imports PE no Windows. Esses relatórios não
 certificam o fechamento de bibliotecas em uma máquina limpa.
 
+O produtor Windows pede o vínculo estático do runtime C do MSVC na CLI e
+confere os imports do executável antes de arquivar. Em uma VM Windows Server
+2022 limpa, o ZIP de `c4ed8b1` falhou ao abrir porque `VCRUNTIME140.dll`
+estava ausente. Após instalar o redistribuível oficial, o mesmo executável
+passou em `--version` e `--help`. A abertura do ZIP recompilado em uma VM
+limpa mantém aceite próprio. [C488](evidence/windows-clean-launch-2022.json).
+
 Antes da preparação, confira o extraído:
 
 ```sh

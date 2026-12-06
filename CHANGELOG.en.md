@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **First Windows launch:** the packaged CLI now requests static linkage of
+  the MSVC C runtime. The packager checks PE imports.
+  [Clean-VM diagnosis](docs/evidence/windows-clean-launch-2022.json).
+
 - **IPU input DMA** now wraps the 16-bit counter when a normal transfer
   starts with `QWC=0`. GoW II returns to gameplay after the Prometheus
   cutscene. [Evidence](docs/evidence/ipu-dma-normal-zero.json).

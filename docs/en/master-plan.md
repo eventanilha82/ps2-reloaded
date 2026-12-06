@@ -1564,6 +1564,10 @@ stretched output does not satisfy the requirement.
   with qualified install/update, games and physical GPU/audio.
   Builders and the public own-ISO flow already have CI qualification;
   consumer delivery retains these additional criteria.
+  The Windows ZIP must launch on a fresh installation. C488 reproduced
+  the failure in `c4ed8b1` and isolated it with the official redistributable.
+  The rebuilt launcher with a static C runtime is awaiting its clean-VM check.
+  [C488](../evidence/windows-clean-launch-2022.json).
 
 ### M8 — Generalization
 

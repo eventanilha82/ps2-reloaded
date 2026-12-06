@@ -101,6 +101,21 @@ class NativePackageTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         package.verify_binary(path, target)
 
+    def test_windows_launcher_rejects_external_vc_runtime_imports(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            inspector = Path(scratch) / 'llvm-readobj.exe'
+            inspector.write_bytes(b'owned inspector fixture')
+            launcher = Path(scratch) / 'ps2-reloaded.exe'
+            with mock.patch.object(package.shutil, 'which', return_value=str(inspector)), \
+                    mock.patch.object(package.subprocess, 'run') as read_imports:
+                output = '  Name: KERNEL32.dll\n  Name: api-ms-win-crt-runtime-l1-1-0.dll\n'
+                read_imports.return_value = subprocess.CompletedProcess([], 0, stdout=output)
+                self.assertEqual(package.inspect_dependencies(launcher, 'windows-x86_64')['libraries'],
+                                 ['KERNEL32.dll', 'api-ms-win-crt-runtime-l1-1-0.dll'])
+                read_imports.return_value.stdout += '  Name: VCRUNTIME140.dll\n'
+                with self.assertRaisesRegex(ValueError, 'VCRUNTIME140.dll'):
+                    package.inspect_dependencies(launcher, 'windows-x86_64')
+
     def test_schema2_target_and_container_are_checked_beyond_inventory_hashes(self):
         with tempfile.TemporaryDirectory() as scratch:
             for target, (triple, backend, member) in package.TARGETS.items():
