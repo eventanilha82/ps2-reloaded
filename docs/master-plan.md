@@ -523,6 +523,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   vida, RAM e capturas finais diferentes das retomadas. Após ajustar os
   comandos às posições do restante do combate, ambos chegam ao baú azul.
   [C472](evidence/gow1-athens-minotaur-encounter.json).
+  Do baú ao pátio, C473 confirma a abertura e o segundo elevador com R2,
+  a cena do portão e o retorno ao controle com retomadas e em processo único
+  a partir dos checkpoints após o combate. [C473](evidence/gow1-athens-courtyard.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

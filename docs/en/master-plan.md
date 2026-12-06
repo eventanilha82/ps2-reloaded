@@ -518,6 +518,10 @@ open while independent work may continue.
   final health, RAM and captures that differ from the segmented runs.
   Both reach the blue chest after adapting inputs to their positions during
   the remaining fight. [C472](../evidence/gow1-athens-minotaur-encounter.json).
+  From the chest to the courtyard, C473 confirms opening the chest and taking
+  the second lift with R2, the gate cutscene and return to player control in
+  segmented and single-process runs from the after-battle checkpoints.
+  [C473](../evidence/gow1-athens-courtyard.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

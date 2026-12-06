@@ -84,6 +84,10 @@ ajustadas às posições do restante do combate. Em processo único desde
 o checkpoint da arena, ambos repetem a primeira finalização com
 medidores finais diferentes dos replays por retomadas.
 [Encontro dos Minotauros](evidence/gow1-athens-minotaur-encounter.json).
+Do baú azul ao pátio, os dois replays abrem o baú com R2, sobem o segundo
+elevador e passam pela cena do portão. Ambos voltam a responder aos comandos,
+inclusive em processo único a partir dos checkpoints após o combate.
+[Pátio de Atenas](evidence/gow1-athens-courtyard.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

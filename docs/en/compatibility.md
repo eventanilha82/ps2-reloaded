@@ -83,6 +83,10 @@ positions during the remaining fight. Single-process runs from the arena
 checkpoint repeat the first finisher with different final health readings
 from the segmented runs.
 [Minotaur encounter](../evidence/gow1-athens-minotaur-encounter.json).
+From the blue chest to the courtyard, both replays open the chest with R2,
+take the second lift and pass the gate cutscene. Both respond to movement
+afterward, including in single-process runs from the after-battle checkpoints.
+[Athens courtyard](../evidence/gow1-athens-courtyard.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

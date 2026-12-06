@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "C473-M5",
+  "date": "2026-12-06",
+  "scope": "GoW I SCUS_973.99 from the C472 after-battle snapshots. Reloaded with headless Metal 2x on Apple M4; pinned PCSX2 software 1x.",
+  "source_evidence": "gow1-athens-minotaur-encounter.json",
+  "source_archive_sha256": "e0389d8737d6a3a912f37b73a6001c56909a6de9582b3b86730041127cb0c31d",
+  "unchanged_card_sha256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+  "observed": {
+    "chest": "Both open the blue chest with R2, collect orbs and show a larger blue meter. PCSX2 requires a different approach from its own checkpoint.",
+    "lift": "Both operate the second lift with the same relative R2 pulses and leave it at the top.",
+    "paired_controls": "Each control uses the same seed, movement, capture interval and frame budget as its R2 run. Without R2 the chest remains closed and the lift stays at the bottom.",
+    "courtyard": "Both complete the gate cutscene and move in the courtyard. This agrees in the segmented and single-process routes."
+  },
+  "runtimes": {
+    "Metal": {
+      "starting_snapshot_sha256": "a80c664785cc417a1c654a06142be3e7a78c7eb2e95428d7d67719142ab781ca",
+      "retained_courtyard_checkpoint": {
+        "frame": 29932,
+        "sha256": "65e160f2db1fdf10c32552225b63a28164d27985454d04a11daf781283df90c3",
+        "archive_member": "checkpoints/native-courtyard.state",
+        "stop": [
+          29933,
+          147273937204,
+          "frame limit reached"
+        ]
+      },
+      "single_process": {
+        "frames_from_start": 4390,
+        "stop": [
+          29933,
+          147273937206,
+          "frame limit reached"
+        ],
+        "health_in_both_routes": 41,
+        "snapshot_sha256": "3287500ab33fc7de2764b28bb6c01c754525d5bd76023b079237642e1d6f0251",
+        "EE_RAM_bytes_different_from_segmented": 269207
+      }
+    },
+    "PCSX2": {
+      "starting_snapshot_sha256": "9ae785d679f75fc1eb8ff6b2ca6886c74a87b677bd891842068b32792d91eaf0",
+      "retained_courtyard_checkpoint": {
+        "frame": 26836,
+        "sha256": "66816d969540fc59b4a4c13e7fc99fb4cf00933dbce5ea5f0033e1835348fe9b",
+        "archive_member": "checkpoints/pcsx2-courtyard.p2s",
+        "stop": [
+          26836,
+          132036016365,
+          "frame limit reached"
+        ]
+      },
+      "single_process": {
+        "frames_from_start": 4630,
+        "stop": [
+          26836,
+          132036016365,
+          "frame limit reached"
+        ],
+        "health_in_both_routes": 23,
+        "snapshot_sha256": "69e28a7583b3582f851b84f2336451bbdcca6fd289e6608af0ba321f2a7f8742",
+        "EE_RAM_bytes_different_from_segmented": 293443
+      }
+    }
+  },
+  "archives": {
+    "segmented": {
+      "path": ".work/m5-hydra-phase/2026-12-06/C473-blue-chest/C473-blue-chest.zip",
+      "sha256": "6d62e3e759ec141f5229f9e04bcb2852b8c575d0026acae329cbc8ed4ea5d364",
+      "bytes": 65416958,
+      "entries": 174
+    },
+    "continuous": {
+      "path": ".work/m5-hydra-phase/2026-12-06/C473-blue-chest/C473-continuous.zip",
+      "sha256": "263537be4822205339495ad0a2346be6c779013f52e8f3bfa016114a98367a0f",
+      "bytes": 7074628,
+      "entries": 24
+    }
+  },
+  "verified_processes": {
+    "segmented": 26,
+    "single_process": 2
+  },
+  "limits": [
+    "Single-process runs start after the Minotaur fight. Final snapshots and EE RAM vary with replay mode in both runtimes.",
+    "The endpoint is the courtyard after the gate scene. Cyclops combat, a new in-game save, campaign completion, controller input, window transitions, audio and FPS require separate validation."
+  ]
+}
