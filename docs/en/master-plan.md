@@ -1460,14 +1460,16 @@ stretched output does not satisfy the requirement.
   and cache. Linux TAR.GZ and Windows ZIP have portable controls. C424
   verifies two real archives from different revisions on the prepared Mac
   and exercises file collision and retirement in both portable formats.
-  Same-archive recovery passed in Linux CI. Cross-revision migration
-  remains open on both x86_64 targets.
+  Linux CI passed same-archive recovery and migration from `3983c6a` to
+  `909d48d` on Vulkan/Lavapipe, retaining the card, marker and cache.
+  Native Windows migration remains open.
   C431 updates `d2651f4` to `2a10dd4` at the same path and reopens the
   GoW I/II runners at Metal 1×/2× for 1,500 frames per scale, retaining
   identical cycles, caches and memory cards.
   [C422](../evidence/native-installation-recovery.json) ·
   [C424](../evidence/native-package-upgrade.json) ·
-  [C431](../evidence/macos-2a10dd4-upgrade.json).
+  [C431](../evidence/macos-2a10dd4-upgrade.json) ·
+  [Linux C446](../evidence/linux-x86-package-upgrade.json).
 - [ ] Extend CI to native builds and packages, retaining verifiable tests
   and pins. The SDK's Win32/GUI template is not this framework's criterion.
   The macOS ARM64 configuration runs on `main` or via manual dispatch.

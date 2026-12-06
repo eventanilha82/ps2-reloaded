@@ -1476,14 +1476,16 @@ esticar a saída não atende ao critério.
   preparado conserva o cartão e o cache. Linux TAR.GZ e Windows ZIP têm
   controles portáveis. O C424 verifica dois archives reais de revisões
   distintas no Mac preparado e exercita colisão e retirada de arquivos nos
-  dois formatos portáveis. O Linux passou na recuperação do mesmo archive
-  em CI. A migração entre revisões permanece aberta nos dois alvos x86_64.
+  dois formatos portáveis. O Linux passou em CI na recuperação do mesmo
+  archive e na migração `3983c6a` → `909d48d` com Vulkan/Lavapipe, cartão,
+  marcador e cache preservados. A migração nativa do Windows segue aberta.
   O C431 atualiza `d2651f4` para `2a10dd4`
   no mesmo caminho e reabre os runners de GoW I/II em Metal 1×/2× por 1.500
   quadros por escala, com os mesmos ciclos, cache e cartões.
   [C422](evidence/native-installation-recovery.json) ·
   [C424](evidence/native-package-upgrade.json) ·
-  [C431](evidence/macos-2a10dd4-upgrade.json).
+  [C431](evidence/macos-2a10dd4-upgrade.json) ·
+  [Linux C446](evidence/linux-x86-package-upgrade.json).
 - [ ] Ampliar a CI para builds e pacotes nativos, mantendo testes e pins
   verificáveis. O template Win32/GUI do SDK não é critério deste framework.
   A configuração macOS ARM64 roda em `main` ou por disparo manual. Ela

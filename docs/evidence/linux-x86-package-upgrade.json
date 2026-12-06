@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "C446-M7-Linux-upgrade",
+  "date": "2026-12-06",
+  "scope": "Migration between two native Linux x86_64 delivery archives in private CI. Owned synthetic ISO, Vulkan/Lavapipe, virtual X11 and dummy audio.",
+  "ci": {
+    "run": 47602819767,
+    "job": 145934681324,
+    "source_commit": "552ad17dbe40c83308c2e8772428810b5522af3f",
+    "seconds": 1729,
+    "log_SHA256": "926303683ae8ee5ee95fc0fee5fd33ad1259cb2e09490241ac500790cec7c97f"
+  },
+  "predecessor": {
+    "run": 47598311925,
+    "artifact": 15966975772,
+    "SHA256": "e8504b9457fb4f16b613492f47c9f91d989bd2f8b564bf9634d2a36918a818e3",
+    "source_commit": "3983c6a5d7c9f821506c8d3727d84ea437c37694",
+    "verified_pair": "dist/ci/linux-x86_64/3983c6a5d7c9f821506c8d3727d84ea437c37694-github-47598311925-1",
+    "receipt_SHA256": "da3f811970fc8f00a8235fcdc16b4561b39cf2b257d8e94f34e35b2640be0db8",
+    "launcher_SHA256": "04876aebb39db9002b2053a0a9914bc65bb46f1439f1c7f203ffb80d4cf8ad3b"
+  },
+  "replacement": {
+    "run": 47600859156,
+    "artifact": 15968145486,
+    "SHA256": "8a695f17901750003c61b771870b4091c293a4a68ea668cba2ca86d1eef2835e",
+    "source_commit": "909d48d134f48879e0be4912a3ec64dc9387e3cb",
+    "verified_pair": "dist/ci/linux-x86_64/909d48d134f48879e0be4912a3ec64dc9387e3cb-github-47600859156-1",
+    "receipt_SHA256": "83f4c6514909b7b80e6d637b508284b4659071b2d2e1894ed65011a1e8648de6",
+    "launcher_SHA256": "bec792cfea3030b58e5e2a1a42dcd0dbf2bf31485bcaf7864d4c84b20c2d6150"
+  },
+  "migration": {
+    "owned_ISO_SHA256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "mixed_manifest_rejected": true,
+    "replaced": 6,
+    "added": 2,
+    "retired": 0,
+    "cached_run_mode": "headless at 1x",
+    "frames_before_and_after": 8,
+    "cycles_before_and_after": 40402403,
+    "boot_log_SHA256": [
+      "1799012ddd393b44ce87188d4f1ce044a66516c9e23cb475471ae768cabd1f35",
+      "eac62555e8d4b0bb37276f97746e8c0f2198e098c1f217c2d51830b54d374548"
+    ],
+    "preserved_SHA256_and_mtime": [
+      "runner",
+      "ELF",
+      "origin",
+      "build receipt",
+      "AOT archive",
+      "memory card",
+      "persistent marker"
+    ],
+    "supervised_process_groups_closed": 36
+  },
+  "reproduction": {
+    "workflow": "ci.yml",
+    "ref": "main",
+    "inputs": {
+      "upgrade_platform": "linux-x86_64",
+      "upgrade": "47598311925/15966975772/e8504b9457fb4f16b613492f47c9f91d989bd2f8b564bf9634d2a36918a818e3 47600859156/15968145486/8a695f17901750003c61b771870b4091c293a4a68ea668cba2ca86d1eef2835e"
+    },
+    "consumer_command": "python3 scripts/package_smoke.py --work .work/ci-framework-upgrade --upgrade .work/ci-upgrade/previous .work/ci-upgrade/candidate",
+    "private_log": ".work/m7-closeout/2026-12-06/C446-native-qualification/linux-upgrade-job.log.gz",
+    "private_log_gzip_SHA256": "0dd98b5934879f6d4a524464391b4249578d883a0f09759c108ed15e8c30e277"
+  },
+  "clean_host_or_retail_or_physical_graphics_qualified": false
+}

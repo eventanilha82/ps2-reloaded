@@ -199,8 +199,7 @@ Extract over the installation's parent directory using `tar -xzf ARCHIVE -C PARE
 the installation with `package_framework.py --verify-installed` from the
 clean extraction. The procedure passed on a prepared Mac and on CI with
 the Linux TAR.GZ at `3983c6a`. The portable Windows ZIP control passed
-with a fixture. Native Windows recovery and cross-revision migration on
-both x86_64 targets retain separate acceptance.
+with a fixture. Native Windows recovery retains separate acceptance.
 [C422 recovery](../evidence/native-installation-recovery.json) ·
 [Linux CI recovery](../evidence/linux-x86-package-3983c6a.json).
 
@@ -226,8 +225,7 @@ delivery pairs.
 On ARM64, `a39a28c` → `7746dc8` added 13 managed files and replaced 16.
 The same Metal runner stopped at eight frames with identical cycles
 before and after. Portable controls exercise file collisions and retirement
-with Linux TAR.GZ and Windows ZIP. Migrations using the Linux and Windows
-native executables await their candidate pairs.
+with Linux TAR.GZ and Windows ZIP.
 [C424 migration](../evidence/native-package-upgrade.json).
 
 To prepare a disposable predecessor profile from its delivery pair, use
@@ -240,6 +238,16 @@ when `upgrade_platform` selects `linux-x86_64` or `windows-x86_64`.
 Enter two space-separated `RUN/ARTIFACT/ARCHIVE_SHA256` references in
 `upgrade`, starting with the predecessor. The Windows job prepares the
 supervisor and exercises both mixers on D3D12/WARP.
+
+In Linux CI, `3983c6a` → `909d48d` used two verified TAR.GZ packages and
+the owned ISO on Vulkan/Lavapipe, virtual X11 and dummy audio. The test
+rejected a mixed manifest, replaced six managed files and added two.
+The same cached runner ran headless at 1× and stopped at eight frames and
+40,402,403 cycles before and after. The card, marker and five cache files
+retained their SHA-256 and mtime. The equivalent Windows ZIP test,
+clean-host setup and execution on physical graphics hardware retain
+separate acceptance.
+[Linux migration](../evidence/linux-x86-package-upgrade.json).
 
 ## Local macOS candidate
 

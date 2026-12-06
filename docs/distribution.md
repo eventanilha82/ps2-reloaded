@@ -200,8 +200,7 @@ Extraia sobre o diretório pai da instalação com `tar -xzf ARCHIVE -C PAI
 Confira a instalação com `package_framework.py --verify-installed` a partir
 da extração íntegra. O procedimento passou no Mac preparado e na CI do
 TAR.GZ Linux em `3983c6a`. O controle portável do ZIP Windows passou com
-fixture. A execução do procedimento no Windows e a migração entre revisões
-nos dois alvos x86_64 mantêm aceite próprio.
+fixture. A execução nativa do procedimento no Windows mantém aceite próprio.
 [Recuperação no C422](evidence/native-installation-recovery.json) ·
 [Recuperação Linux em CI](evidence/linux-x86-package-3983c6a.json).
 
@@ -227,8 +226,7 @@ e os logs fora dos pares de entrega.
 Em ARM64, `a39a28c` → `7746dc8` acrescentou 13 arquivos gerenciados e
 trocou 16. Antes e depois, o mesmo runner Metal parou em oito quadros com
 os mesmos ciclos. Os controles portáveis exercitam colisão e retirada de
-arquivos em Linux TAR.GZ e Windows ZIP. As migrações com os executáveis
-nativos Linux e Windows aguardam seus pares de candidatos.
+arquivos em Linux TAR.GZ e Windows ZIP.
 [Migração C424](evidence/native-package-upgrade.json).
 
 Para preparar o perfil descartável da revisão anterior a partir do próprio
@@ -242,6 +240,16 @@ O workflow `ci` oferece a mesma prova por disparo manual em
 Preencha `upgrade` com duas referências `RUN/ARTEFATO/SHA256_DO_ARCHIVE`
 separadas por espaço, começando pelo pacote anterior. O job Windows prepara
 o supervisor e exercita os dois mixers em D3D12/WARP.
+
+Na CI Linux, `3983c6a` → `909d48d` usou dois TAR.GZ verificados e a ISO
+própria em Vulkan/Lavapipe, X11 virtual e áudio dummy. A prova recusou um
+manifesto misto, substituiu seis arquivos gerenciados e acrescentou dois.
+Antes e depois, o mesmo runner em cache abriu em 1× sem janela e parou
+em oito quadros e 40.402.403 ciclos. Cartão, marcador e cinco arquivos de
+cache conservaram SHA-256 e mtime. O ensaio equivalente do ZIP Windows, a
+instalação em máquina limpa e a execução em hardware gráfico físico têm
+aceite próprio.
+[Migração Linux](evidence/linux-x86-package-upgrade.json).
 
 ## Candidato local macOS
 
