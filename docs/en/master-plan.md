@@ -832,6 +832,11 @@ open while independent work may continue.
   with Circle pulses in both runtimes. The no-input control throws Kratos
   off. The full combat wave retains its own acceptance.
   [C475](../evidence/gow2-prometheus-restart-finisher.json).
+  C477 loads the v27 combat checkpoint on the `c4ed8b1` Metal package
+  runner. Cutting at v47 matches the final state, stop cycle count and
+  corresponding PCM from the continuous replay. With the same inputs,
+  the v27 and v47 runners differ in two of four captures and in PCM.
+  The arena gate remains closed. [C477](../evidence/gow2-prometheus-metal-package-resume.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

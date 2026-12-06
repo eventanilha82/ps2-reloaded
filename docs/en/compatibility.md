@@ -135,6 +135,10 @@ After defeat, both runtimes use the game menu to return to the tutorial
 and reactivate Rage. Circle pulses complete a Minotaur finisher. In the
 no-input control, Kratos is thrown off in both runtimes.
 [Restart and finisher](../evidence/gow2-prometheus-restart-finisher.json).
+The `c4ed8b1` Metal package runner continues combat from the v27 checkpoint
+and saves as v47. Resuming from v47 matches the final state, stop cycle count
+and PCM from the continuous replay on the same runner. Arena clearance is pending.
+[Package resume](../evidence/gow2-prometheus-metal-package-resume.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

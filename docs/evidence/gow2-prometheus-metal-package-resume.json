@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "C477",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481. Prepared Apple Silicon Mac, bounded headless GS/Metal 2\u00d7 with SPU2/PCSX2 and dummy audio. A normal local replay after the C475 Minotaur finisher. The arena gate remains closed.",
+  "package_source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+  "package_archive_SHA256": "3b3df007516c45059da53f5421fe9360d943722f93e39e74a87c6d2200a23937",
+  "runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "old_runner_SHA256": "9677d2d1fbb27dc15752f21af21b046cc6d97b7dd25303cc8752fd574565d0b5",
+  "seed": {
+    "from": "C475",
+    "frame": 19369,
+    "snapshot_version": 27,
+    "snapshot_SHA256": "7c501c024609a7902602771d537ba59d472f630c4dbd8731ba083fc820e55eec"
+  },
+  "legacy_phase_inputs": {
+    "buttons": [
+      "164:l1:214"
+    ],
+    "axes": [
+      "53:rx:0:12",
+      "72:lx:0:89"
+    ]
+  },
+  "runs": {
+    "old-runner-control": {
+      "loaded_frame": 19369,
+      "stop": [
+        19859,
+        97708648325,
+        "frame limit reached"
+      ],
+      "saved_frame": 19858,
+      "saved_version": 27,
+      "state_SHA256": "d08c3ca00526ef961eaba93b61b7390af5d2ba597b5eb7e28fa87a07c0b19ec4",
+      "VU1_interpreted_calls": 2184,
+      "PCM_SHA256": "e3554600f8857525065123e8958626f94f2b8e62a2aa19f61a9a4fcc0e2524f9",
+      "PCM_stereo_frames": 392412,
+      "capture_SHA256": {
+        "frame_19440.ppm": "553ede6d2e69850cde8ab8eedda0c77bc29e780360000119478d4611ce1b2ab9",
+        "frame_19560.ppm": "5ebfe4a619bc641c1a5b9844504bc2baee479c0d3813d5c87c568a97777db532",
+        "frame_19680.ppm": "660a36ad154ab6a3f9cdf52178e5f5af0838d6ce679fd1fbc17a9dce0bad6218",
+        "frame_19800.ppm": "c093f0f22c97fee9d7cda8c2f147c2374b43a4c752125d89a8619168ce2518b5"
+      }
+    },
+    "legacy-load": {
+      "loaded_frame": 19369,
+      "stop": [
+        19859,
+        97708648325,
+        "frame limit reached"
+      ],
+      "saved_frame": 19858,
+      "saved_version": 47,
+      "state_SHA256": "cff04762968629297ba904773f4f3893a82c3abadec9c82c4a63dc20c13a4599",
+      "VU1_interpreted_calls": 4257,
+      "PCM_SHA256": "5b0322048f215b91f3630dc085766fb20b4abbec6a5a138f138ea2855293edad",
+      "PCM_stereo_frames": 392412,
+      "capture_SHA256": {
+        "frame_19440.ppm": "553ede6d2e69850cde8ab8eedda0c77bc29e780360000119478d4611ce1b2ab9",
+        "frame_19560.ppm": "5ebfe4a619bc641c1a5b9844504bc2baee479c0d3813d5c87c568a97777db532",
+        "frame_19680.ppm": "281000d9fd39ca7143ff2a4d0c93b41658eff0b150863f9573da832dc3df5c36",
+        "frame_19800.ppm": "e4480e4f8e83f7ab5cec6ff660dc55e34cd377a89d1ec8f9ac806bd6382693a9"
+      }
+    },
+    "current-resume": {
+      "loaded_frame": 19858,
+      "stop": [
+        20008,
+        98441746205,
+        "frame limit reached"
+      ],
+      "saved_frame": 20007,
+      "saved_version": 47,
+      "state_SHA256": "6fbb486a4204170b91657deb51c81de3bc33121da13d7c21800050dc4bc93f8c",
+      "VU1_interpreted_calls": 1200,
+      "PCM_SHA256": "24ef76f7d64ef4b7421d245f7a027e31d50e36fb66d48c98de3791af13608cd0",
+      "PCM_stereo_frames": 120147,
+      "capture_SHA256": {
+        "frame_19920.ppm": "74d42d1b4f414ba226c319d97ee2c1addddac5916d494b9c928dd8e698804089"
+      }
+    },
+    "without-cut": {
+      "loaded_frame": 19369,
+      "stop": [
+        20008,
+        98441746205,
+        "frame limit reached"
+      ],
+      "saved_frame": 20007,
+      "saved_version": 47,
+      "state_SHA256": "6fbb486a4204170b91657deb51c81de3bc33121da13d7c21800050dc4bc93f8c",
+      "VU1_interpreted_calls": 5449,
+      "PCM_SHA256": "adb2a5d7d916b5009eb61c26358c256390b1936c2ea7229332e77be39d35e55f",
+      "PCM_stereo_frames": 511731,
+      "capture_SHA256": {
+        "frame_19440.ppm": "553ede6d2e69850cde8ab8eedda0c77bc29e780360000119478d4611ce1b2ab9",
+        "frame_19560.ppm": "5ebfe4a619bc641c1a5b9844504bc2baee479c0d3813d5c87c568a97777db532",
+        "frame_19680.ppm": "281000d9fd39ca7143ff2a4d0c93b41658eff0b150863f9573da832dc3df5c36",
+        "frame_19800.ppm": "e4480e4f8e83f7ab5cec6ff660dc55e34cd377a89d1ec8f9ac806bd6382693a9",
+        "frame_19920.ppm": "74d42d1b4f414ba226c319d97ee2c1addddac5916d494b9c928dd8e698804089"
+      }
+    }
+  },
+  "comparison": {
+    "same_runner_v47_resume": {
+      "EE_stop_cycles_equal": true,
+      "final_state_equal": true,
+      "common_capture_frames": [
+        19920
+      ],
+      "resumed_PCM_matches_continuous_tail": true,
+      "continuous_prefix_matches_first_process": true,
+      "PCM_resume_offset_stereo_frames": 391584,
+      "PCM_overlap_stereo_frames": 828
+    },
+    "v27_vs_v47_runner": {
+      "inputs_and_observation_settings_equal": true,
+      "EE_stop_cycles_equal": true,
+      "matching_capture_frames": [
+        19440,
+        19560
+      ],
+      "differing_capture_frames": [
+        19680,
+        19800
+      ],
+      "PCM_SHA256_equal": false,
+      "PCM_stereo_frame_count_equal": true
+    }
+  },
+  "shared_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "original_inputs_and_copied_cards_unchanged": true,
+  "Metal_process_groups_closed": 4,
+  "checkpoint_archive_members": {
+    "legacy-load": {
+      "archive_member": "checkpoints/metal-legacy-load-v47.state",
+      "frame": 19858,
+      "state_SHA256": "cff04762968629297ba904773f4f3893a82c3abadec9c82c4a63dc20c13a4599"
+    },
+    "current-resume": {
+      "archive_member": "checkpoints/metal-current-resume-v47.state",
+      "frame": 20007,
+      "state_SHA256": "6fbb486a4204170b91657deb51c81de3bc33121da13d7c21800050dc4bc93f8c"
+    },
+    "pcsx2_living_branch": {
+      "start": 22155,
+      "stop": [
+        23115,
+        113728225245,
+        "frame limit reached"
+      ],
+      "snapshot_SHA256": "ba00233ecb942e14a106ee86dec084b3564c1d8f8a73094a564be633818e6519",
+      "archive_member": "checkpoints/pcsx2-c476-recover.p2s",
+      "retained_witnesses": [
+        "God of War II_frame22560.png",
+        "God of War II_frame23100.png"
+      ],
+      "observed": "Brutal Kill on a Sentry, remains in the arena"
+    }
+  },
+  "limits": [
+    "Frame-limit stops and combat in progress. No arena clearance or campaign completion.",
+    "Current-runner replay consistency and legacy load do not establish equivalence between runtime versions.",
+    "PCM captured from the runtime. Physical playback, performance and other operating systems are outside this replay."
+  ],
+  "reproduction": {
+    "run": ".work/m5-campaign/2026-12-06/C477-prometheus-current/replay.py",
+    "seal": ".work/m5-campaign/2026-12-06/C477-prometheus-current/seal.py",
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C477-prometheus-current/C477-prometheus-current.zip",
+      "bytes": 87171080,
+      "SHA256": "4954631523454f9c56bc9fa85cc41f7533df1efacb84170d99de844232c38dac",
+      "entries": 101
+    }
+  }
+}

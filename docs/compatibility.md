@@ -136,6 +136,10 @@ Após derrota, os dois runtimes voltam ao tutorial pelo menu do jogo e
 reativam a habilidade. Pulsos de Círculo completam uma finalização de
 Minotauro. No controle sem botões, Kratos é derrubado nos dois.
 [Reinício e finalização](evidence/gow2-prometheus-restart-finisher.json).
+O runner do pacote Metal `c4ed8b1` retoma o combate do checkpoint v27 e
+salva em v47. Reabrir em v47 preserva o estado final, os ciclos na parada
+e o PCM do replay contínuo do mesmo runner. A passagem da arena segue pendente.
+[Retomada no pacote](evidence/gow2-prometheus-metal-package-resume.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
