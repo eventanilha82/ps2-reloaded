@@ -511,6 +511,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   retomadas. O PCSX2 conserva o ciclo de parada e diverge no snapshot,
   na RAM do EE e nas 26 capturas comuns.
   [C418](evidence/gow1-gates-of-athens-dock.json).
+  O C470 retoma os estados do cais e chega ao topo do primeiro elevador nos
+  dois runtimes. A sequência comum alcança a passarela em ambos e termina
+  com uma queda na água no PCSX2. Ajustes de aproximação, salto e R2
+  completam o percurso na referência. O controle nativo sem R2 permanece
+  no piso inferior. As retomadas preservam o cartão.
+  [C470](evidence/gow1-athens-first-lift.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

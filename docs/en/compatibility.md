@@ -68,6 +68,13 @@ combat inputs, an enemy is still visible on PCSX2 after Kratos reaches
 the barrier.
 [The Gates of Athens](../evidence/gow1-gates-of-athens-dock.json).
 
+Resumed runs from the dock checkpoint cross the bridge and reach the wooden
+walkway. Reloaded reaches the top of the first lift with R2. On PCSX2, the
+same jump falls into the water and the same lever approach leaves the lift
+at the lower level. Adjusting movement, jump and R2 pulses to the reference
+position takes Kratos to the top on PCSX2 as well.
+[First Athens lift](../evidence/gow1-athens-first-lift.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

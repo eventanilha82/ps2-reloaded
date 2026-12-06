@@ -506,6 +506,12 @@ open while independent work may continue.
   snapshot, EE RAM and all 30 shared captures. PCSX2 matches its stop cycle,
   with differences in the snapshot, EE RAM and all 26 shared captures.
   [C418](../evidence/gow1-gates-of-athens-dock.json).
+  C470 resumes the dock states and reaches the top of the first lift on both
+  runtimes. The common sequence reaches the wooden walkway on both and ends
+  with a fall into the water on PCSX2. Adjusted movement, jump and R2 timing
+  complete the route on the reference. The native control without R2 stays
+  at the lower level. The resumed runs preserve the memory card.
+  [C470](../evidence/gow1-athens-first-lift.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

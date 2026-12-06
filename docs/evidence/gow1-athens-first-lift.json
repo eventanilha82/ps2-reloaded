@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "id": "C470-M5",
+  "date": "2026-12-06",
+  "scope": "GoW I SCUS_973.99, Docks of Athens slot 4. Apple M4 with Metal 2x and the pinned PCSX2 software 1x reference. Scripted ordinary controls, headless, using per-runtime snapshots after the shared save is loaded.",
+  "source": {
+    "previous_evidence": "gow1-gates-of-athens-dock.json",
+    "prior_archive_SHA256": "cb79ad8276be51511406bf1786a92265ff83e7fa18f2fab7dfdd0c9ab643489c",
+    "card_SHA256": "906da7f35038628f9761e47dc769e8b9d7fa4ed54c9dc5e081adef66f0530951",
+    "source_and_test_cards_preserved": true,
+    "Metal_runner_SHA256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+    "PCSX2_runner_SHA256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "PCSX2_core_SHA256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "start": {
+    "frame": 8256,
+    "recreated_from_cold_menu_replay": true,
+    "new_replays": {
+      "native": {
+        "snapshot_SHA256": "756f2465b3ad59d6c4f248d9c2a3a4974734cc1fdf17f8cd055ae58ae297cb6c",
+        "stop": [
+          8257,
+          40625416086,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "snapshot_SHA256": "76d1a81f153bdf5edd78932013e05a129b5232b8c77948b1feeafdf7fcbc5265",
+        "stop": [
+          8256,
+          40620186111,
+          "frame limit reached"
+        ]
+      }
+    },
+    "Metal_repeats_original_snapshot": true,
+    "PCSX2_repeats_42_original_captures_and_EE_RAM": true,
+    "PCSX2_raw_snapshot_matches_original": false
+  },
+  "same_relative_inputs": {
+    "segments": [
+      {
+        "segment": "dock-back",
+        "Metal": [
+          8617,
+          42396659282,
+          "frame limit reached"
+        ],
+        "PCSX2": [
+          8616,
+          42391429311,
+          "frame limit reached"
+        ]
+      },
+      {
+        "segment": "bridge-fight",
+        "Metal": [
+          9397,
+          46234352883,
+          "frame limit reached"
+        ],
+        "PCSX2": [
+          9396,
+          46229122911,
+          "frame limit reached"
+        ]
+      },
+      {
+        "segment": "dock-end",
+        "Metal": [
+          10057,
+          49481632086,
+          "frame limit reached"
+        ],
+        "PCSX2": [
+          10056,
+          49476402111,
+          "frame limit reached"
+        ]
+      },
+      {
+        "segment": "rail-left",
+        "Metal": [
+          10477,
+          51548082485,
+          "frame limit reached"
+        ],
+        "PCSX2": [
+          10476,
+          51542852511,
+          "frame limit reached"
+        ]
+      },
+      {
+        "segment": "plank-left",
+        "Metal": [
+          10807,
+          53171722086,
+          "frame limit reached"
+        ],
+        "PCSX2": [
+          10806,
+          53166492111,
+          "frame limit reached"
+        ]
+      },
+      {
+        "segment": "jump-late",
+        "Metal": [
+          11023,
+          54234468002,
+          "frame limit reached"
+        ],
+        "PCSX2": [
+          11022,
+          54229238031,
+          "frame limit reached"
+        ]
+      }
+    ],
+    "both_crossed_bridge_and_reached_wooden_walkway": true,
+    "health_after_dock_end": {
+      "Metal": 79,
+      "PCSX2": 31
+    },
+    "same_jump": {
+      "Metal": "landed on lift platform",
+      "PCSX2": "fell into the water"
+    },
+    "Metal_interpreted_VU1_calls": {
+      "dock-back": 0,
+      "bridge-fight": 326,
+      "dock-end": 652,
+      "rail-left": 54,
+      "plank-left": 0,
+      "jump-late": 0
+    }
+  },
+  "lift": {
+    "Metal": {
+      "jump_and_R2_raised_lift": true,
+      "same_movement_without_R2_stayed_below": true,
+      "R2_offsets": [
+        60,
+        120
+      ],
+      "top_observed_frame": 11580
+    },
+    "PCSX2": {
+      "adjusted_jump_landed_frame": 10950,
+      "Metal_lever_approach_stayed_below": true,
+      "adjusted_lx_duration": 9,
+      "adjusted_ly_duration": 24,
+      "adjusted_R2_offsets": [
+        59,
+        118
+      ],
+      "top_observed_frame": 11622
+    }
+  },
+  "latest_checkpoints": {
+    "Metal": {
+      "snapshot_frame": 11802,
+      "snapshot_SHA256": "c27ecfbe45502b97967fc96d34f8ea1ce6f3bc2100bba4809881916a7adc249c",
+      "stop": [
+        11803,
+        58072161602,
+        "frame limit reached"
+      ],
+      "archive_member": "checkpoints/native-lift-top.state"
+    },
+    "PCSX2": {
+      "snapshot_frame": 11886,
+      "snapshot_SHA256": "4cf99d99e9b5ce657725b89ef8fd4cc52a3bcd36f1aa09e8e867c9a71a777b35",
+      "stop": [
+        11886,
+        58480221711,
+        "frame limit reached"
+      ],
+      "archive_member": "checkpoints/pcsx2-ref-lever-aligned.p2s"
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-06/C470-athens-dock-continuation/C470-athens-dock-continuation.zip",
+      "SHA256": "1d715970a16fc5f3b043b7888a1392f23993a485f2a8ca1a26b734835c2a087f",
+      "bytes": 81554894,
+      "entries": 119
+    },
+    "contents": "Input schedules, paired stop logs, raw witness frames, start and end checkpoints for both runtimes. Begin from the per-runtime start snapshot or load the shared source card and replay the C418 menu-to-dock route. Each survey records its seed and relative inputs.",
+    "initial_PCSX2_attempt": {
+      "frame": 7317,
+      "reason": "requested stop after 200-second supervisor limit",
+      "process_reaped": true
+    },
+    "accepted_PCSX2_restart": "Same input and frame target, fresh IPC and 320-second supervisor limit."
+  },
+  "limits": [
+    "The two runtimes use their own snapshot formats and begin this extension from different gameplay states. The outcomes do not identify a cause of the divergence.",
+    "The extension uses resumed segments. No continuous extension with matching state or timing, campaign completion, new in-game save or physical-input or AV/FPS acceptance was verified."
+  ]
+}

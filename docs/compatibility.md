@@ -69,6 +69,13 @@ sequência de combate deixa um inimigo ainda visível no PCSX2 depois de
 Kratos seguir até a barreira.
 [The Gates of Athens](evidence/gow1-gates-of-athens-dock.json).
 
+Do checkpoint do cais, os replays por retomadas cruzam a ponte e alcançam a
+passarela de madeira. O Reloaded chega ao topo do primeiro elevador com R2.
+No PCSX2, o mesmo salto cai na água e a mesma aproximação à alavanca
+mantém o elevador embaixo. Ao ajustar o avanço, o salto e os pulsos de R2
+à posição da referência, Kratos chega ao topo também no PCSX2.
+[Primeiro elevador de Atenas](evidence/gow1-athens-first-lift.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.
