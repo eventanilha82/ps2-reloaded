@@ -123,29 +123,33 @@ impl Prepared {
         use std::os::windows::ffi::OsStringExt;
         use windows_sys::Win32::{
             Foundation::{MAX_PATH, S_OK},
-            UI::Shell::{CSIDL_PROGRAM_FILESX86, SHGFP_TYPE_CURRENT, SHGetFolderPathW},
+            UI::Shell::{
+                CSIDL_COMMON_APPDATA, CSIDL_PROGRAM_FILESX86, SHGFP_TYPE_CURRENT, SHGetFolderPathW,
+            },
         };
 
-        let mut program_files = [0u16; MAX_PATH as usize];
-        let null = std::ptr::null_mut();
-        // SAFETY: the writable buffer has the MAX_PATH capacity required by the API.
-        let result = unsafe {
-            SHGetFolderPathW(
-                null,
-                CSIDL_PROGRAM_FILESX86 as i32,
-                null,
-                SHGFP_TYPE_CURRENT as u32,
-                program_files.as_mut_ptr(),
-            )
+        let known_folder = |folder| {
+            let mut buffer = [0u16; MAX_PATH as usize];
+            let null = std::ptr::null_mut();
+            // SAFETY: the writable buffer has the MAX_PATH capacity required by the API.
+            let result = unsafe {
+                SHGetFolderPathW(
+                    null,
+                    folder,
+                    null,
+                    SHGFP_TYPE_CURRENT as u32,
+                    buffer.as_mut_ptr(),
+                )
+            };
+            if result != S_OK {
+                return None;
+            }
+            let end = buffer.iter().position(|&unit| unit == 0)?;
+            let path = PathBuf::from(std::ffi::OsString::from_wide(&buffer[..end]));
+            path.is_absolute().then_some(path)
         };
-        if result != S_OK {
-            return None;
-        }
-        let end = program_files.iter().position(|&unit| unit == 0)?;
-        let program_files = PathBuf::from(std::ffi::OsString::from_wide(&program_files[..end]));
-        if !program_files.is_absolute() {
-            return None;
-        }
+        let program_files = known_folder(CSIDL_PROGRAM_FILESX86 as i32)?;
+        let program_data = known_folder(CSIDL_COMMON_APPDATA as i32)?;
         let vswhere = program_files.join("Microsoft Visual Studio/Installer/vswhere.exe");
         if !std::fs::symlink_metadata(&vswhere).ok()?.is_file() {
             return None;
@@ -156,13 +160,18 @@ impl Prepared {
             .ok()?;
         let log = directory.join("vswhere.log");
         let mut locate = gs_source::command(ctx, directory, vswhere.to_str()?).ok()?;
-        locate.current_dir(directory).args([
-            "-products",
-            "*",
-            "-utf8",
-            "-find",
-            r"VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe",
-        ]);
+        // Setup Configuration keeps the registered instances under the Windows data folder.
+        locate
+            .current_dir(directory)
+            .env("ProgramData", &program_data)
+            .env("ALLUSERSPROFILE", &program_data)
+            .args([
+                "-products",
+                "*",
+                "-utf8",
+                "-find",
+                r"VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe",
+            ]);
         if !crate::run_logged(&mut locate, &log, Some(Duration::from_secs(5)), cancel)
             .ok()?
             .success()
