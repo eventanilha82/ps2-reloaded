@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "C446-M7-Linux",
+  "date": "2026-12-06",
+  "source_commit": "552ad17dbe40c83308c2e8772428810b5522af3f",
+  "scope": "Native Linux x86_64 CLI and package consumption with software Vulkan in private CI.",
+  "ci": {
+    "run": 47602801968,
+    "package_job": 145934620788,
+    "checkout_job": 145934620571,
+    "package_job_seconds": 1156,
+    "native_ISO_seconds": 554.64,
+    "incremental_seconds": 466.49,
+    "log_SHA256": "5ff7b7127855b64d11aa44fb7f7242898c10974233db29ddf6a9c87e2fcf7fc5"
+  },
+  "transport": {
+    "github_artifact": 15967909095,
+    "envelope_SHA256": "80b4b7e82ada1adb91d90c01178966f6fb32a0aba664b794b80ec2965758ec9b",
+    "archive": "dist/ci/linux-x86_64/552ad17dbe40c83308c2e8772428810b5522af3f-github-47602801968-1/ps2-reloaded-linux-x86_64-1796527354697122694.tar.gz",
+    "archive_bytes": 31095543,
+    "archive_SHA256": "4a6853420d307fb7387500c198df3e3ef77f55175725cd56293672913cbc93ae",
+    "receipt_SHA256": "f211734222d8b51418fc2558dce8bae46f7e1e4db71de77eee211ac4e0b407e4",
+    "catalog_SHA256": "8c96c3fc6097b4a66381d27eda84b7e69407ffed0b1473a889c863628a5b372b",
+    "launcher_SHA256": "3c7b00e5db545cf8aeb45253cf34cd53572e0130fa0d77bfaee4b2f13f9a7e55",
+    "verified_payload_files": 931
+  },
+  "consumer": {
+    "profile": "Owned synthetic ISO, no packaged title manifest",
+    "backend": "Vulkan/Lavapipe, virtual X11, dummy audio",
+    "internal_scales": [1, 2],
+    "cached_frames_per_scale": 8,
+    "cached_cycles_per_scale": 40402403,
+    "native_option_report_SHA256": "e6e7dea750b85a54fb7d00dbc435b0b7729a80354a64577356eabf46811126e4",
+    "interpreted_VU1_calls": [1, 0, 0],
+    "incremental_RAM_and_cycles_equal": true,
+    "mid_build_cancellation_reaped": true,
+    "same_archive_recovery_preserved_card_marker_and_cache": 7
+  },
+  "retail_or_physical_devices_or_clean_host_qualified": false
+}
