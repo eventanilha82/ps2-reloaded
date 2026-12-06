@@ -45,12 +45,25 @@ A primeira compilação a partir da ISO usa ferramentas nativas C/C++ do alvo
 e grava os binários do jogo em cache. O [guia de build](development.md#identificação-e-build-genéricos)
 lista as ferramentas. As aberturas seguintes reutilizam o cache.
 
-Comece em 1× interno, a escala padrão. O mínimo de CPU, RAM e memória
-gráfica para 60 FPS depende do jogo e da escala. Falta medir esse mínimo em
-hardware de entrada. A saída 4K (3840 × 2160) e a escala interna 4× são
-configurações diferentes, com custo próprio. Os testes Linux/Windows citados
-usam GPU por software e áudio de teste; os resultados de desempenho em GPU
-física seguem em aberto.
+### Configuração de referência para Windows e Linux
+
+- Para validar 1× e 2× após compilar o jogo, comece com **8 GB de RAM**, um
+  **Core i5-10400** e uma **GeForce GTX 1650 de 4 GB**. Use Direct3D 12 no
+  Windows e Vulkan no Linux, com o driver NVIDIA. Essa configuração é o
+  ponto de partida da validação. O mínimo de RAM e a taxa de quadros ainda
+  precisam ser medidos em um PC físico. [CPU Intel](https://www.intel.com/content/www/us/en/products/sku/199271/intel-core-i510400-processor-12m-cache-up-to-4-30-ghz/specifications.html) · [GPUs GeForce](https://www.nvidia.com/en-au/geforce/graphics-cards/compare/) · [Driver Vulkan](https://developer.nvidia.com/vulkan-driver)
+- Para medir escala interna 4× e saída 4K (3840 × 2160), use uma
+  **GeForce RTX 5060 de 8 GB** como referência. Meça as duas opções
+  separadamente e registre FPS e tempo por quadro em cada jogo.
+  [Especificações NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/)
+
+Em GoW II a 2×, durante o gameplay em Rhodes, o `vmmap` reportou cerca de
+441 MiB de footprint físico para o processo do jogo no Mac, com pico de
+661 MiB. Em uma VM Linux com 4 GiB, a CLI de `f96a410` reabriu
+GoW I e II em 1×/2× a partir do cache, com Lavapipe e áudio de teste.
+A primeira compilação a partir da ISO, o consumo total do sistema e o
+desempenho em GPU física ainda exigem medições próprias.
+[Medições e escopo](evidence/host-memory-observations.json)
 
 ## Contrato comum dos candidatos
 

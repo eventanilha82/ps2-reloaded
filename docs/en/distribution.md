@@ -45,11 +45,24 @@ The first build from an ISO uses the target's native C/C++ tools and caches
 the game binaries. The [build guide](development.md#generic-identification-and-builds)
 lists the tools. Later launches reuse the cache.
 
-Start at the default internal scale of 1×. The CPU, RAM and graphics memory
-needed for 60 FPS depend on the game and scale. The minimum remains to be
-measured on entry-level hardware. 4K output (3840 × 2160) and 4× internal
-scale are separate settings with different costs. The cited Linux/Windows
-tests use software GPUs and test audio; physical GPU performance remains open.
+### Windows and Linux reference hardware
+
+- To validate 1× and 2× after compiling the game, start with **8 GB of RAM**,
+  a **Core i5-10400** and a **4 GB GeForce GTX 1650**. Use Direct3D 12 on
+  Windows and Vulkan on Linux with the NVIDIA driver. This configuration is
+  a starting point for validation. Minimum RAM and frame rates still need
+  measurement on a physical PC. [Intel CPU](https://www.intel.com/content/www/us/en/products/sku/199271/intel-core-i510400-processor-12m-cache-up-to-4-30-ghz/specifications.html) · [GeForce GPUs](https://www.nvidia.com/en-au/geforce/graphics-cards/compare/) · [Vulkan driver](https://developer.nvidia.com/vulkan-driver)
+- Use an **8 GB GeForce RTX 5060** as the reference for measuring 4× internal
+  scale and 4K output (3840 × 2160). Measure the two options separately and
+  record FPS and frame times for each game.
+  [NVIDIA specifications](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/)
+
+During GoW II gameplay in Rhodes at 2×, `vmmap` reported a physical footprint
+of about 441 MiB for the game process on Mac, with a 661 MiB peak. In a
+4 GiB Linux VM, the `f96a410` CLI reopened GoW I and II at
+1×/2× from cache with Lavapipe and test audio. First-build memory use, total
+system memory and physical GPU performance still need separate measurements.
+[Measurements and scope](../evidence/host-memory-observations.json)
 
 ## Shared candidate contract
 

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "scope": "Runtime memory observation and cached Linux VM boots.",
+  "macos": {
+    "run": "C500",
+    "source_revision": "c4ed8b1",
+    "host": "Apple M4, macOS 27.2.1",
+    "host_memory_GiB": 24,
+    "game": "gow2",
+    "scene": "Rhodes bathhouse opening checkpoint",
+    "renderer": "GS/Metal",
+    "internal_scale": 2,
+    "runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+    "method": "vmmap -summary for the active ps2run process",
+    "physical_footprint_MiB": [440.6, 440.8],
+    "peak_physical_footprint_MiB": 660.9,
+    "private_receipt": ".work/m5-physical-controller/2026-12-06/C500-opening-scenes/gow2-user-validation-and-memory.json",
+    "receipt_SHA256": "27b3bfeb894daa8f46e9e847a59b590521f6754db89b6199ac9afbf2d883abf8"
+  },
+  "linux": {
+    "run": "C504",
+    "source_revision": "f96a4101142860b57e30265ae1587799c2da9e79",
+    "guest": "Debian Bookworm x86_64 userland via Rosetta, ARM64 guest kernel",
+    "guest_vcpus": 2,
+    "guest_memory_MiB": 4096,
+    "renderer": "Vulkan/Lavapipe",
+    "audio": "dummy",
+    "boots": [
+      {"game": "gow1", "internal_scale": 1, "frames": 120, "ee_cycles": 593348763},
+      {"game": "gow1", "internal_scale": 2, "frames": 120, "ee_cycles": 593348763},
+      {"game": "gow2", "internal_scale": 1, "frames": 120, "ee_cycles": 593348765},
+      {"game": "gow2", "internal_scale": 2, "frames": 120, "ee_cycles": 593348765}
+    ],
+    "all_stops": "frame limit reached",
+    "unchanged_by_SHA256_and_mtime_for_each_game": ["runner", "ELF", "origin", "build_gs"],
+    "private_receipt": ".work/m7-closeout/2026-12-06/C504-f96-linux-warm/run.json",
+    "receipt_SHA256": "c50eb512f5280d4fcded3f153a267fd8ec6b0f8e47d2004eb66fca8e7c8cdf4a"
+  },
+  "unmeasured": ["minimum system memory", "first-build memory", "dedicated GPU memory", "physical PC frame rates"]
+}
