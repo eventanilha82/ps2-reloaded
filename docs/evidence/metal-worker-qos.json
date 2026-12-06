@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "id": "C509–C511",
+  "date": "2026-12-06",
+  "scope": "GoW II Rhodes bathhouse in windowed Metal at 2×, macOS ARM64 on an Apple M4; both local VMs running.",
+  "between_frames": {
+    "pace_probe": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/pace-probe-result.json",
+      "SHA256": "43e2a5ff5d129e0e045a87c58b931d99546b345ab28b01941492a82dbf6cf11c"
+    },
+    "maximum_wall_ms": 183.31,
+    "CPU_ms": 8.311,
+    "pace_calls_at_least_24ms": 0,
+    "interpretation": "In the later trace, the EE had no recorded runtime queue wait during the longest intervals. The residual time includes host scheduling and any other uninstrumented work or wait."
+  },
+  "same_runner_qos_comparison": {
+    "input": "Neutral guest replay with a DualShock connected, six scripted AppKit fullscreen transitions in each run.",
+    "class_sequence": [
+      "default",
+      "user initiated",
+      "default"
+    ],
+    "runs": [
+      {
+        "label": "default",
+        "summary": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/c510-default.json",
+          "SHA256": "468da16833fd3847f5e47c16171cea335f792509a7eb485a432753a924c603c8"
+        },
+        "log": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-waits-replay-fullscreen-1796589045198323000/stderr",
+          "SHA256": "11812bedadfbdb1ee8c8f528b291e108ffcbdf535a94f6b6c9f3a5e9d400a56e"
+        },
+        "command": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-waits-replay-fullscreen-1796589045198323000/command.json",
+          "SHA256": "1d76874b15a93880eebd28971a60aba0ac31f995c5a97dcf4f23b976e8a14e35"
+        },
+        "runner_SHA256": "2d986731a098c7b3433c504c25505196dd2db8037baee5c7bfdc08f6b8042946",
+        "worker_qos": {
+          "AppKit": "0x21",
+          "VU": "0x15",
+          "EE": "0x15",
+          "GS": "0x15"
+        },
+        "stop": [
+          5040,
+          24797390046,
+          "frame limit reached"
+        ],
+        "GS_counters": {
+          "frames": 5040,
+          "qwords": 867523392,
+          "primitives": 100939601,
+          "host_errors": 0
+        },
+        "fullscreen_starts": 6,
+        "VU1_interpreted_calls": 0,
+        "audio_underruns": 4,
+        "transition_underruns": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "focused_GS_fps_minimum": 45.8,
+        "maximum_between_frame_interval": {
+          "wall_ms": 224.342,
+          "CPU_ms": 10.868,
+          "queue_wait_ms": 0.0
+        },
+        "between_frame_intervals_at_least_24ms": 27,
+        "between_frame_intervals_with_at_least_8ms_in_runtime_wait": 0
+      },
+      {
+        "label": "initiated",
+        "summary": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/c510-initiated.json",
+          "SHA256": "daa7160371b9cbb3aa6298bb55a58d51aea4b5cbdc3ad32b488ea524c82d4f8b"
+        },
+        "log": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-waits-replay-fullscreen-1796589109537078000/stderr",
+          "SHA256": "4fca7f5bcc00e795b97fc0f21df002b2095ed4487811d2cb69cd30aff3844d42"
+        },
+        "command": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-waits-replay-fullscreen-1796589109537078000/command.json",
+          "SHA256": "34cb52e85b1d42ddeb47cb603ff0157c1b6cd7f8e6baa73032894894f26909bc"
+        },
+        "runner_SHA256": "2d986731a098c7b3433c504c25505196dd2db8037baee5c7bfdc08f6b8042946",
+        "worker_qos": {
+          "AppKit": "0x21",
+          "VU": "0x19",
+          "EE": "0x19",
+          "GS": "0x19"
+        },
+        "stop": [
+          5040,
+          24797390046,
+          "frame limit reached"
+        ],
+        "GS_counters": {
+          "frames": 5040,
+          "qwords": 867523392,
+          "primitives": 100939601,
+          "host_errors": 0
+        },
+        "fullscreen_starts": 6,
+        "VU1_interpreted_calls": 0,
+        "audio_underruns": 1,
+        "transition_underruns": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "focused_GS_fps_minimum": 58.9,
+        "maximum_between_frame_interval": {
+          "wall_ms": 51.458,
+          "CPU_ms": 6.209,
+          "queue_wait_ms": 0.0
+        },
+        "between_frame_intervals_at_least_24ms": 11,
+        "between_frame_intervals_with_at_least_8ms_in_runtime_wait": 0
+      },
+      {
+        "label": "default-repeat",
+        "summary": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/c510-default-repeat.json",
+          "SHA256": "eac8653a53bfc21eaba6acf14e337cac67f945bb2163e45c97bf9357788f5950"
+        },
+        "log": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-waits-replay-fullscreen-1796589154825503000/stderr",
+          "SHA256": "fac55421e2dcdc0b21600261850d0a85156f34611fc74201d767d330a571fc3b"
+        },
+        "command": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-waits-replay-fullscreen-1796589154825503000/command.json",
+          "SHA256": "0999a4bf3f5b9529f38ec3e4f97343a01e894d07cfdda01d46daec036c356ffc"
+        },
+        "runner_SHA256": "2d986731a098c7b3433c504c25505196dd2db8037baee5c7bfdc08f6b8042946",
+        "worker_qos": {
+          "AppKit": "0x21",
+          "VU": "0x15",
+          "EE": "0x15",
+          "GS": "0x15"
+        },
+        "stop": [
+          5040,
+          24797390046,
+          "frame limit reached"
+        ],
+        "GS_counters": {
+          "frames": 5040,
+          "qwords": 867523392,
+          "primitives": 100939601,
+          "host_errors": 0
+        },
+        "fullscreen_starts": 6,
+        "VU1_interpreted_calls": 0,
+        "audio_underruns": 3,
+        "transition_underruns": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "focused_GS_fps_minimum": 36.0,
+        "maximum_between_frame_interval": {
+          "wall_ms": 121.377,
+          "CPU_ms": 8.513,
+          "queue_wait_ms": 0.0
+        },
+        "between_frame_intervals_at_least_24ms": 19,
+        "between_frame_intervals_with_at_least_8ms_in_runtime_wait": 0
+      }
+    ],
+    "host_load": [
+      {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/c510-default-host.txt",
+        "SHA256": "cb93035ab0ff0b255babdb635c62bd9c6b3d706b2d3239b53fe13eb632033bb8"
+      },
+      {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/c510-qos-pair-host.txt",
+        "SHA256": "683fc0badfe177704d235729498f78236f608df588f0d48545f39688337f0c8a"
+      }
+    ],
+    "notes": "Finite A/B/A comparison. Process load and focus timing differ among runs. FPS fields in this comparison measure GS output cadence."
+  },
+  "staged_host": {
+    "runner_SHA256": "999243b1979799480d900b5871a94e2f3101443b3c7e2358e5b86d8c0445ec5a",
+    "macOS_window_source_SHA256": "4cf0e3555994f927c128c47d77750c54607510fbd074b421f23f85f0dc38bd4a",
+    "windows_window_source_SHA256": "e7bb1ca7a8ec8a3a52cacfa77b9775b4fd2fda124c0bf14d4375c6fb4e93ef6b",
+    "normal_check": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/check-c511-final.log",
+      "SHA256": "12ead94f3443b6ab690378309a5972fae6c5fd2cd87d3e832b9f795dc0873877"
+    },
+    "headless_equivalence": {
+      "case": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-pcm-1796589521051393000",
+      "stderr_SHA256": "faf7b05b865b486986dc1ceb5a6b1d2b3c43df9ee353b6b4926b10e1b6f479aa",
+      "frames": 600,
+      "EE_cycles": 14760345241,
+      "PCM_frames": 480511,
+      "generated_PCM_SHA256": "281144b4e4dc3a58d6d77717a2f753125889b11dc118f7388e4c2b6256aaa77a",
+      "matches_C505_headless_control": true
+    },
+    "cold_boot_scale_tests": [
+      {
+        "scale": 1,
+        "cycles": 2952057246,
+        "stop": "600 frames, frame limit reached",
+        "log": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589593886268000/stderr",
+          "SHA256": "ba08e98f82acdaad4238c6afe5cfd28529767a165eac30a9ad67262c1575386f"
+        },
+        "command": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589593886268000/command.json",
+          "SHA256": "3c4b83c4404649e94647a039056e2a1da081af515af29add799c1462e13f4366"
+        }
+      },
+      {
+        "scale": 2,
+        "cycles": 2952057246,
+        "stop": "600 frames, frame limit reached",
+        "log": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589599535618000/stderr",
+          "SHA256": "17f799bcab8b25d48b63185340de6b109560b35e88c287023d76ded70fb12ef7"
+        },
+        "command": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589599535618000/command.json",
+          "SHA256": "72cd65a8317775eaae8680893ba942f9a01f7d15f1981eb7ade5944493c2f19a"
+        }
+      },
+      {
+        "scale": 3,
+        "cycles": 2952057246,
+        "stop": "600 frames, frame limit reached",
+        "log": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589604736912000/stderr",
+          "SHA256": "934fc475549201b11c0d2ba2fa0c5618b65ac31f0efbc708247b8562671e0722"
+        },
+        "command": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589604736912000/command.json",
+          "SHA256": "38b80b92f8f3b14944d5ff908f1abfd65db88e3e5df59b22504af6e1b7305e37"
+        }
+      },
+      {
+        "scale": 4,
+        "cycles": 2952057246,
+        "stop": "600 frames, frame limit reached",
+        "log": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589609991426000/stderr",
+          "SHA256": "0594d497a5b7b504e2991a6b4e8b7865294b73bb473b8dedf6993e2940ce9adc"
+        },
+        "command": {
+          "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos-scale-smoke-1796589609991426000/command.json",
+          "SHA256": "e8b1f27ffa4bed397a0903ddf5dd03691dc10c30d3df08a8f5c653784c9c88c6"
+        }
+      }
+    ],
+    "scope": "Local linker reuse of the same AOT and native GS dependencies. The Mac patch compiles from the audited host stage. Cold boots certify the selected internal scales and identical stops."
+  },
+  "open_acceptance": [
+    "Audible validation, timing of physically presented frames, and the full M6 matrix for both games."
+  ]
+}

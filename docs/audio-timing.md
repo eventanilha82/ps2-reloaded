@@ -228,6 +228,14 @@ input. A abertura pública em cache preserva AOT/cards. É uma regressão finita
 no mesmo runtime; a validação interativa permanece aberta.
 [Regressão dos jogos](evidence/metal-surface-games.json).
 
+### Agendamento dos workers Metal
+
+Com a superfície Metal anexada, o host macOS solicita a classe
+`QOS_CLASS_USER_INITIATED` ao iniciar os workers do EE, da VU e do GS
+que recebem a classe padrão ou indefinida. Esses três workers sustentam
+o jogo em janela e a produção de PCM. [Classes de serviço da Apple](https://developer.apple.com/documentation/apple-silicon/tuning-your-code-s-performance-for-apple-silicon/) ·
+[Medições em Rhodes](evidence/metal-worker-qos.json).
+
 ## Estado e limites
 
 Uma sessão GoW II com captura externa registrou uma falta curta; o trace sem

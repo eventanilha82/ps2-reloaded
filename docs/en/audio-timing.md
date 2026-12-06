@@ -223,6 +223,14 @@ paired 2× continuations, including an input control. Public cached launch
 preserves AOT/cards. This is a finite regression within the same runtime;
 interactive acceptance remains open. [Game regression](../evidence/metal-surface-games.json).
 
+### Metal worker scheduling
+
+With a Metal surface attached, the macOS host requests
+`QOS_CLASS_USER_INITIATED` when starting the EE, VU and GS workers with
+default or unspecified classes. These workers sustain windowed execution
+and PCM production. [Apple service classes](https://developer.apple.com/documentation/apple-silicon/tuning-your-code-s-performance-for-apple-silicon/) ·
+[Rhodes measurements](../evidence/metal-worker-qos.json).
+
 ## Status and limits
 
 One GoW II session with external capture recorded a short shortage; the

@@ -963,7 +963,7 @@ class Ring {
 [[files]]
 path = "host/window.cpp"
 before_sha256 = "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4"
-after_sha256 = "6569046a77d55f511bc8777dfc37863e1b2fd08b286d733c049f3c43b355c187"
+after_sha256 = "4cf0e3555994f927c128c47d77750c54607510fbd074b421f23f85f0dc38bd4a"
 [[files.edits]]
 before = '''
 #include "window.hpp"
@@ -983,6 +983,10 @@ after = '''
 #include "render_handoff.hpp"
 #include "macos_autorelease.hpp"
 #include "macos_window.hpp"
+
+#if defined(__APPLE__) && defined(PS2_RELOADED_GS_METAL)
+#include <pthread/qos.h>
+#endif
 
 #include "ps2/system.hpp"
 
@@ -1218,6 +1222,59 @@ after = '''
     ps2::gs::native_backend::report_exit(result);
     std::fflush(nullptr);
     std::_Exit(result);
+'''
+
+[[files.edits]]
+before = '''
+void pace() {
+    const PaceTimer timer;
+'''
+after = '''
+void set_game_worker_qos() {
+#if defined(__APPLE__) && defined(PS2_RELOADED_GS_METAL)
+    if (!g_gpu_present) return;
+    const auto qos = qos_class_self();
+    // These workers feed the live game window and its audio.
+    if (qos == QOS_CLASS_DEFAULT || qos == QOS_CLASS_UNSPECIFIED)
+        (void)pthread_set_qos_class_self_np(QOS_CLASS_USER_INITIATED, 0);
+#endif
+}
+
+void pace() {
+    const PaceTimer timer;
+'''
+
+[[files.edits]]
+before = '''
+        std::thread(ps2::run_vu_thread).detach();
+'''
+after = '''
+        std::thread([] {
+            set_game_worker_qos();
+            ps2::run_vu_thread();
+        }).detach();
+'''
+
+[[files.edits]]
+before = '''
+    std::thread emulation([&] {
+#ifdef __APPLE__
+'''
+after = '''
+    std::thread emulation([&] {
+        set_game_worker_qos();
+#ifdef __APPLE__
+'''
+
+[[files.edits]]
+before = '''
+    if (g_render_worker) renderer = std::thread([&] {
+        while (!done.load()) {
+'''
+after = '''
+    if (g_render_worker) renderer = std::thread([&] {
+        set_game_worker_qos();
+        while (!done.load()) {
 '''
 
 [[files]]

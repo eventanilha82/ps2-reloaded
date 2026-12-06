@@ -1,8 +1,8 @@
 # Windows host portability only; applied in a private tree after shared adaptations.
 [[files]]
 path = "window.cpp"
-before_sha256 = "6569046a77d55f511bc8777dfc37863e1b2fd08b286d733c049f3c43b355c187"
-after_sha256 = "740867a0a06cb170a4f6aa6aaf151050b23750e3cec6f470631174eff113fce5"
+before_sha256 = "4cf0e3555994f927c128c47d77750c54607510fbd074b421f23f85f0dc38bd4a"
+after_sha256 = "e7bb1ca7a8ec8a3a52cacfa77b9775b4fd2fda124c0bf14d4375c6fb4e93ef6b"
 
 [[files.edits]]
 before = "#include <sys/resource.h>\n#include <unistd.h>"
