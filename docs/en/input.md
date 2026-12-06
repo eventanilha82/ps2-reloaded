@@ -31,6 +31,21 @@ covers the poller and SIO2 bytes. The user confirmed fullscreen with ⌃⌘F in
 GoW I and movement, jumping, attacks and pause with a Bluetooth DualShock 4
 in GoW II on Mac. [Physical DualShock 4 test](../evidence/macos-dualshock4-physical.json).
 
+## PS button on macOS
+
+On a DualShock 4, **OPTIONS** is in-game **Start**. The system owns the
+**PS** button and can use it to open Games, Game Overlay or Spotlight,
+depending on macOS settings.
+
+With the controller connected, open **System Settings → Game Controllers**
+and look for the **Home Button** settings. If macOS offers the option,
+disable its action while the game has focus. To disable the shortcut
+throughout the Mac, turn off the system action. Availability varies with
+the macOS version and controller. [Apple controller settings](https://support.apple.com/en-us/111099).
+
+The SDL/SIO2 test confirms that PS preserves the in-game controller state
+and that OPTIONS activates Start.
+
 ## Scripts
 
 `--press` and `--axis` compose both sticks. Explicit axes override their

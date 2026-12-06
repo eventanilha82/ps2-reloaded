@@ -31,6 +31,21 @@ cobre poller e bytes SIO2. O usuário confirmou o fullscreen com ⌃⌘F em
 GoW I e movimento, pulo, ataque e pausa com um DualShock 4 Bluetooth em
 GoW II no Mac. [Teste físico do DualShock 4](evidence/macos-dualshock4-physical.json).
 
+## Botão PS no macOS
+
+No DualShock 4, **OPTIONS** corresponde a **Start** no jogo. O botão
+**PS** fica reservado ao sistema e pode abrir o app Jogos, a sobreposição
+ou o Spotlight conforme os ajustes do macOS.
+
+Com o controle conectado, abra **Ajustes do Sistema → Controles de
+Videogame** e procure **Botão de Início**. Se o macOS oferecer a opção,
+desative a ação enquanto o jogo estiver em foco. Para desativar o atalho em
+todo o Mac, selecione a ação desativada do sistema. A disponibilidade varia
+com a versão do macOS e o controle. [Ajustes de controle da Apple](https://support.apple.com/pt-br/111099).
+
+O teste SDL/SIO2 confirma que PS preserva o estado do controle do jogo e
+que OPTIONS aciona Start.
+
 ## Scripts
 
 `--press` e `--axis` compõem o estado dos dois analógicos. Um eixo explícito

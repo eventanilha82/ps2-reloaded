@@ -92,6 +92,13 @@ int main() {
     press({SDL_SCANCODE_A, SDL_SCANCODE_U, SDL_SCANCODE_RIGHT});
     expect("controller Cross wins over keyboard buttons and axes", 0xBFFF, 192, 64, 0, 255);
     buttons[SDL_CONTROLLER_BUTTON_A] = 0;
+    press({});
+    buttons[SDL_CONTROLLER_BUTTON_GUIDE] = 1;
+    expect("Guide preserves the PS2 controller state", 0xFFFF, 192, 64, 0, 255);
+    buttons[SDL_CONTROLLER_BUTTON_GUIDE] = 0;
+    buttons[SDL_CONTROLLER_BUTTON_START] = 1;
+    expect("Options maps to PS2 Start", 0xFFF7, 192, 64, 0, 255);
+    buttons[SDL_CONTROLLER_BUTTON_START] = 0;
     g_pads[1] = reinterpret_cast<SDL_GameController *>(2);
     poll_port(1);
     transfer(0x43, 1, 1); transfer(0x44, 1, 1); transfer(0x43, 0, 1);

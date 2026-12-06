@@ -282,7 +282,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | Ordem dos uploads | C33: 432 cenários Metal em 1–8×, 92 pares CPU, quatro controles de encerramento e replays dos dois jogos; cards e 588 arquivos AOT preservados |
 | Origem e amostragem | C34: regressões de mecanismo e estados verificadas; GoW II em 2× mediu 47,9/47,8 FPS com falhas de áudio. Controle parcial em 59,8; protocolo ABBA completo não atendido |
 | Áudio/UI | C20 preserva trabalho GS durante indisponibilidade AppKit; controles e limites na evidência |
-| Input | Teclado/scripts com regressões SIO2. DualShock 4 Bluetooth validado no painel SDL2 e em GoW II no Mac. [C499](evidence/macos-dualshock4-physical.json) |
+| Input | DualShock 4 Bluetooth validado no painel SDL2 e em GoW II no Mac. A suíte SDL/SIO2 passa 20 casos e distingue OPTIONS → Start de PS, que preserva o estado. [C499](evidence/macos-dualshock4-physical.json) · [Atalho PS no macOS](input.md#botão-ps-no-macos) |
 | Relógio CDVD | C21 conserva o calendário GMT+9. A diferença GoW I de nove horas foi isolada na versão/fuso OSD, com o mesmo card intacto; padrão do produto preservado. [Causa e limites](evidence/osd-calendar.json) |
 | Próximo fechamento | Validar GS/Metal em 2× com foco, áudio e transições nos dois jogos; ampliar 4× após esse aceite. Ampliar fases CRT e estados/timing dos jogos na M5 |
 

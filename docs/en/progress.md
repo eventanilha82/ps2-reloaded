@@ -282,7 +282,7 @@ engines and mechanisms with a third retail ISO.
 | Copy ordering | C32: 184 Metal copies at 1–8×, resource controls and return to decode, native gates and both game replays verified; cards and generated code preserved |
 | Upload ordering | C33: 432 Metal cases at 1–8×, 92 CPU pairs, four lifecycle controls and both game replays; cards and 588 AOT files preserved |
 | Audio/UI | C20 preserves GS work during AppKit unavailability; controls and limits in evidence |
-| Input | Keyboard/scripts with SIO2 regressions. Bluetooth DualShock 4 validated in the SDL2 panel and in GoW II on Mac. [C499](../evidence/macos-dualshock4-physical.json) |
+| Input | Bluetooth DualShock 4 validated in the SDL2 panel and in GoW II on Mac. The SDL/SIO2 suite passes 20 cases and distinguishes OPTIONS → Start from PS, which preserves state. [C499](../evidence/macos-dualshock4-physical.json) · [PS shortcut on macOS](input.md#ps-button-on-macos) |
 | CDVD clock | C21 preserves the GMT+9 calendar. The GoW I nine-hour difference was isolated to OSD version/timezone with the same intact card; production default preserved. [Cause and limits](../evidence/osd-calendar.json) |
 | Next closure | Validate focused GS/Metal 2×, audio and window transitions in both games; expand to 4× after acceptance. Extend CRT phases and game state/timing comparisons in M5 |
 
