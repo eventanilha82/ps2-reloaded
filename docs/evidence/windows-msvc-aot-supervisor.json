@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "C497",
+  "date": "2026-12-06",
+  "source_commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+  "scope": "Native Windows process supervision for the AOT build",
+  "observed_linker_helper": {
+    "retail_control": "windows-x86-gow2-local-vm.json",
+    "parent": "link.exe",
+    "sole_observed_survivor": "vctip.exe",
+    "natural_drain_time_measured": false,
+    "private_record": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c492-windows-gow2-archive-link.serial",
+      "SHA256": "aad8d0f18eb138236200fa52945d78a1602b37626f94c9d25b5ff4b3a5178d65"
+    }
+  },
+  "registered_linker_lookup": {
+    "scope": "isolated vswhere probe, separate from the native process-test suite",
+    "variant": "same locator arguments with Windows ProgramData and ALLUSERSPROFILE",
+    "baseline_matches": 0,
+    "matches_after_addition": 1,
+    "matched_selected_linker": true,
+    "elapsed_ms": 340,
+    "private_record": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c496-vswhere-environment.serial",
+      "SHA256": "7f487e4c3c584e9e0c597d1a99f2ab9cc7acfa8cb1e35171e40a6b520a49a6be"
+    }
+  },
+  "native_process_tests": {
+    "host": "Windows Server 2022 x86_64 guest, offline QEMU TCG on Apple M4",
+    "rust_version": "1.100.0",
+    "command": "cargo test --offline --release --locked -p runtime-bridge windows_process::tests:: -- --test-threads=1",
+    "diagnostic_profile": {"jobs": 1, "opt_level": 1, "lto": false, "static_CRT": true},
+    "passed": 9,
+    "failed": 0,
+    "child_fixture_ignored_in_parent": 1,
+    "selected_helper_stopped_after_success": true,
+    "same_named_helper_from_another_path_rejected": true,
+    "unrelated_survivor_rejected": true,
+    "cancelled_drain_rejected": true,
+    "private_record": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/c497-windows-native-process.serial",
+      "SHA256": "6d7411f790a2ef0ec8ee5e403ed87c2eba736a0189d137580841432ed723629f"
+    }
+  },
+  "subsequent_launcher_build": {
+    "exit_code": 101,
+    "compiler_failure": "rustc reported 0xc0000005 STATUS_ACCESS_VIOLATION while compiling syn",
+    "retail_profile_registration_verified": false
+  }
+}
