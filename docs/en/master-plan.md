@@ -828,6 +828,10 @@ open while independent work may continue.
   PCSX2, both recordings contain the same 1,710 pad rows and cycles match.
   Two of nine captures repeat and 792,218 bytes of EE RAM differ in the
   final snapshot. [C296–C300](../evidence/gow2-post-prometheus-rage.json).
+  C475 confirms the tutorial restart after defeat and a Minotaur finisher
+  with Circle pulses in both runtimes. The no-input control throws Kratos
+  off. The full combat wave retains its own acceptance.
+  [C475](../evidence/gow2-prometheus-restart-finisher.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

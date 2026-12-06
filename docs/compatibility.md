@@ -132,6 +132,10 @@ em Metal 2×, com diferenças nas capturas amostradas e no PCM do trecho.
 Depois da concessão, os mesmos comandos relativos por trecho passam pelo
 tutorial de Rage of the Titans, ativam a habilidade e produzem golpes
 com contagem de acertos nos dois runtimes. [C296–C300](evidence/gow2-post-prometheus-rage.json).
+Após derrota, os dois runtimes voltam ao tutorial pelo menu do jogo e
+reativam a habilidade. Pulsos de Círculo completam uma finalização de
+Minotauro. No controle sem botões, Kratos é derrubado nos dois.
+[Reinício e finalização](evidence/gow2-prometheus-restart-finisher.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

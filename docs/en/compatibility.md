@@ -131,6 +131,10 @@ differences in sampled captures and PCM for the segment.
 After the award, the same relative inputs in each segment progress through
 the Rage of the Titans tutorial, activate the ability, and produce attacks
 with visible hit counts in both runtimes. [C296–C300](../evidence/gow2-post-prometheus-rage.json).
+After defeat, both runtimes use the game menu to return to the tutorial
+and reactivate Rage. Circle pulses complete a Minotaur finisher. In the
+no-input control, Kratos is thrown off in both runtimes.
+[Restart and finisher](../evidence/gow2-prometheus-restart-finisher.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

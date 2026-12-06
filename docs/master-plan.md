@@ -830,6 +830,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   PCSX2, os dois roteiros gravam as mesmas 1.710 linhas de controle e os
   ciclos coincidem. Duas das nove capturas se repetem e 792.218 bytes de
   RAM do EE divergem no estado final. [C296–C300](evidence/gow2-post-prometheus-rage.json).
+  O C475 confirma o reinício no tutorial após derrota e uma finalização de
+  Minotauro com pulsos de Círculo nos dois runtimes. O controle sem botões
+  derruba Kratos. A onda completa mantém seu aceite próprio.
+  [C475](evidence/gow2-prometheus-restart-finisher.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

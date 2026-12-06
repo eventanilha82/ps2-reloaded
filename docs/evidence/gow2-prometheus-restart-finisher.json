@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "C475-M5",
+  "date": "2026-12-06",
+  "scope": "GoW II SCUS_974.81 after Prometheus. Replay from authenticated C298 endpoints with the previously verified native runner in Metal 2x and PCSX2 2.8.2 software 1x.",
+  "source_evidence": "gow2-post-prometheus-rage.json",
+  "starting_checkpoints": {
+    "Metal": {
+      "frame": 16376,
+      "sha256": "0c1c4a083355c60efc85427dedec9da776377edec92c7cfdd5b2fa53f1243189"
+    },
+    "PCSX2": {
+      "frame": 17140,
+      "sha256": "bf924defa0e1fdfe8d504d8b410b56528ee2ed9dd0520f084d28f36f0ef7a6ae"
+    }
+  },
+  "shared_card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "source_inputs_preserved": true,
+  "seeded_guard_probe": {
+    "Metal": "Reaches the defeat screen.",
+    "PCSX2": "Still in combat at the same relative cutoff, then reaches defeat in a continuation."
+  },
+  "restart_and_rage": {
+    "both_return_to_tutorial_from_defeat_menu": true,
+    "matched_button_for_restart": "14:cross:9",
+    "both_reactivate_and_remain_in_combat_in_the_earlier_route": true,
+    "sampled_hit_counters": {
+      "Metal": 54,
+      "PCSX2": 40
+    }
+  },
+  "first_minotaur_finisher": {
+    "equal_seed_movement_frame_budget_and_capture_cadence_in_each_runtime_control_pair": true,
+    "circle_pulses_result_in_both": "Finishing strike, Ruthless Kill and green orbs.",
+    "neutral_result_in_both": "Kratos is thrown off the Minotaur.",
+    "PCSX2_earlier_snapshot_lead_frames": 70,
+    "PCSX2_first_210_approach_movie_rows_sha256": "f889b20e49d8cc1ff03ed3e193dd9f469067ce92734750bfffc210edd8e3c1cb",
+    "PCSX2_later_snapshot_result": "Its first attempt misses the finisher. The earlier snapshot succeeds with Circle in the recorded route."
+  },
+  "retained_checkpoints": {
+    "Metal": {
+      "archive_member": "checkpoints/native-c475-minotaur-finish.state",
+      "state_sha256": "7c501c024609a7902602771d537ba59d472f630c4dbd8731ba083fc820e55eec",
+      "stop": [
+        19370,
+        95302709645,
+        "frame limit reached"
+      ],
+      "neutral_stop": [
+        19370,
+        95302709644,
+        "frame limit reached"
+      ]
+    },
+    "PCSX2": {
+      "archive_member": "checkpoints/pcsx2-c475-short-window.p2s",
+      "state_sha256": "edd1040b04c478dbe108541a01871f491a21c7bc0bba0b54ab6064ad2bb6c805",
+      "stop": [
+        21225,
+        104429198445,
+        "frame limit reached"
+      ],
+      "neutral_stop": [
+        21225,
+        104429198445,
+        "frame limit reached"
+      ]
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C475-prometheus-route/C475-prometheus-route.zip",
+      "sha256": "b79729d0b4e69b1c8aba794fc18a9e0b50250e0fca2929697f4e5ec37b227d0b",
+      "bytes": 95521156,
+      "entries": 186
+    },
+    "verified_processes": {
+      "Metal": 9,
+      "PCSX2": 12
+    },
+    "instructions": "Reuse the verified C298 states and drivers. The archive contains the relocation receipt, matching reference stick masks, scripted inputs, process receipts, original frame samples and both post-finisher snapshots."
+  },
+  "limits": [
+    "The native test uses a verified earlier runner recovered with the exact pinned dependency bundle.",
+    "The late inputs and source states differ between runtimes. The observations establish restart and one finisher in each runtime.",
+    "The full combat wave, new in-game save, campaigns, physical input, window transitions, audio and FPS require separate acceptance."
+  ]
+}
