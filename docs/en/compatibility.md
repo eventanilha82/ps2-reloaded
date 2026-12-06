@@ -234,10 +234,12 @@ The same cycle also passed through an extracted GS/Metal package on a prepared
 Mac, with fresh AOT and a preserved persistent card. [Mac consumption](../evidence/macos-native-consumer.json).
 
 The public Windows x86_64/D3D12 flow also passed with an own ISO and
-WARP adapter: both mixers, Win32/dummy audio, states and SIO2 persistence.
-This qualifies the generic pipeline; GoWs and other Windows titles retain
-per-edition, physical-GPU and audio/performance acceptance.
-[Windows scope](../evidence/windows-aot-host.json).
+WARP adapter, with both mixers, Win32/dummy audio, states and SIO2 persistence.
+GoW I and II boot directly at 1× and 2× for 300 frames per scale in the
+Windows VM. Profile registration, physical GPU, audio and performance
+remain open. [Owned ISO proof](../evidence/windows-aot-host.json) ·
+[GoW I](../evidence/windows-x86-gow1-local-vm.json) ·
+[GoW II](../evidence/windows-x86-gow2-local-vm.json).
 
 The GoW I candidate with extended VU AOT retains the previous 500 entries
 and adds seven through the existing compiler. Qualified 2× replays have

@@ -234,10 +234,12 @@ O mesmo ciclo também passou pelo pacote GS/Metal extraído em um Mac preparado,
 com AOT novo e card persistente preservado. [Consumo Mac](evidence/macos-native-consumer.json).
 
 O fluxo público Windows x86_64/D3D12 também passou com ISO própria e
-adaptador WARP: ambos os mixers, Win32/áudio dummy, estados e persistência
-SIO2. A prova cobre o pipeline genérico; os GoWs e outros títulos no Windows
-mantêm homologação por edição, GPU física e áudio/desempenho.
-[Escopo Windows](evidence/windows-aot-host.json).
+adaptador WARP, com ambos os mixers, Win32/áudio dummy, estados e persistência
+SIO2. GoW I e II abrem diretamente em 1× e 2× por 300 quadros por escala na
+VM Windows. O registro dos perfis, a GPU física, o áudio e o desempenho
+continuam abertos. [Prova da ISO própria](evidence/windows-aot-host.json) ·
+[GoW I](evidence/windows-x86-gow1-local-vm.json) ·
+[GoW II](evidence/windows-x86-gow2-local-vm.json).
 
 O candidato GoW I com VU AOT ampliada conserva as 500 entradas anteriores
 e acrescenta sete pelo compilador existente. Nos replays qualificados em 2×,

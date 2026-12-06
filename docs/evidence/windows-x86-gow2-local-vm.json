@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "id": "C490",
+  "date": "2026-12-06",
+  "scope": "Retail GoW II discovery, AOT link and direct execution in the prepared offline Windows VM.",
+  "prepared_host": "windows-x86-gow1-local-vm.json",
+  "candidate": {
+    "source_commit": "ea787385c6679c66a07ce1b51dfccce704a6af43",
+    "launcher_SHA256": "b2387ec10cfd1898a519f349b2dcd1d28e444c1ec849370f095b08743d9d1cc9"
+  },
+  "inputs": {
+    "edition": "SCUS-97481",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "ISO_bytes": 8533671936,
+    "guest_ISO_matches_read_only_media": true,
+    "network_adapters": 0,
+    "guest_ISO_unchanged_after_both_runs": true
+  },
+  "discovery": {
+    "scale": 1,
+    "frames": 1800,
+    "cycles": 8859150366,
+    "stop": "frame limit reached",
+    "GS_host_errors": 0,
+    "warp_adapter_and_device_LUID": "00000000:0000418b",
+    "mixer": "web-recomp",
+    "first_AOT_CXX_units": 118,
+    "new_EE_entry_points_in_round": 0,
+    "new_window_images_in_round": 0,
+    "VU1_programs_generated": 114,
+    "VU1_jump_targets_added": 34,
+    "private_log_SHA256": "a106091dfe56e63af857bcabf5ca34b1dca37c240dce2afd181f1d48e1edf175"
+  },
+  "final_link": {
+    "architecture": "Windows PE AMD64",
+    "runner_SHA256": "40227e7391daf39bde61930cc22bc71c7400f27f9bc79bd7fbc918e274583682",
+    "game_library_SHA256": "d92097024e50762fb4299b1551023ede00e7f10c1e669c7ff1e8ec45b1e0b46f",
+    "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "cli_build_exit": 1,
+    "cli_stop": "Build root exited with active descendants",
+    "profile_registered": false
+  },
+  "supervisor_observation": {
+    "mechanism": "Read-only Toolhelp process ancestry and samples, relative to the first sample without the root.",
+    "only_remaining_observed_process": "vctip.exe",
+    "observed_active_ms": [
+      0,
+      261,
+      530
+    ],
+    "first_empty_sample_ms": 856,
+    "natural_drain_duration_confirmed_by_this_observation": false,
+    "private_log_SHA256": "98b9d74fa6ca8f3e5a2cc496c911967cdb67b572ce40a9383b998e2510799a85"
+  },
+  "staged_runner_boots": {
+    "launch": "direct from the unregistered AOT stage",
+    "headless": true,
+    "fresh_card_per_scale": true,
+    "build_hashes_unchanged": true,
+    "audio_output": "SDL dummy",
+    "backend": "D3D12/WARP",
+    "mixer": "web-recomp",
+    "results": [
+      {
+        "scale": 1,
+        "frames": 300,
+        "cycles": 1478970363,
+        "stop": "frame limit reached",
+        "GS_host_errors": 0,
+        "private_log_SHA256": "2c01bb0c49642fe03a85fece04194da62d52e8670bf593ed03205c7f4edddeb0",
+        "vu1_interpreted_calls": 0
+      },
+      {
+        "scale": 2,
+        "frames": 300,
+        "cycles": 1478970363,
+        "stop": "frame limit reached",
+        "GS_host_errors": 0,
+        "private_log_SHA256": "4b84cb042dab8d35d03b2c8cf3de189f37362b114c6b720f0ca47538498634d7",
+        "vu1_interpreted_calls": 0
+      }
+    ]
+  },
+  "private_evidence": {
+    "discovery_and_process_samples": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/retail-gow2.discovery.serial",
+      "SHA256": "5c1ea8a45fb1b0c72c6b83ae1b05e5fa3bd33dabd4e6e003e211a427cd89c1d2"
+    },
+    "discovery_summary": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/retailgow2discoveryoutcome.jpg",
+      "SHA256": "de04296ce64bbffed1367e75cb53465afcf4fc2ec125b88223fd363d46e67848"
+    },
+    "direct_boots": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/retail-gow2.direct-proof.serial",
+      "SHA256": "c4b7f5efbcd8935210893c84d5cb8bd41b4a60d431dce42c35d7f3b152c24bf4"
+    }
+  },
+  "limits": [
+    "Both boots run the linked executable directly before CLI profile registration.",
+    "The VM uses software graphics and dummy audio. Physical acceptance, gameplay and performance remain open."
+  ]
+}

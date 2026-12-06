@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | Three `ea78738` packages and first launch in a clean Windows x64 VM. GoW I/II ran with `c4ed8b1` on the prepared Mac and in the local Linux VM. GoW I ran directly from the linked executable on D3D12/WARP. CLI registration, GoW II on Windows and physical hardware remain open |
+| M7 — Distribution | Candidates verified. Partial acceptance | Three `ea78738` packages and first launch in a clean Windows x64 VM. GoW I/II boot with `c4ed8b1` on the prepared Mac and in the local Linux VM, and from executables linked by `ea78738` on D3D12/WARP. Windows CLI registration for both GoWs and physical hardware remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
@@ -1564,11 +1564,12 @@ stretched output does not satisfy the requirement.
   [Artifacts for all three targets](../evidence/native-packages-ea78738.json).
 - [ ] Deliver Linux x86_64/Vulkan and Windows x86_64/Direct3D 12 packages,
   with qualified install/update, games and physical GPU/audio.
-  CI qualifies the builders and the public flow with owned ISOs. GoW I
-  completes 1,800 discovery frames on D3D12/WARP. The Windows executable
-  completes 300 frames each at 1× and 2×, with matching cycles. CLI profile
-  registration, GoW II and physical hardware acceptance remain open.
-  [GoW I proof in the Windows VM](../evidence/windows-x86-gow1-local-vm.json).
+  CI qualifies the builders and public flow with owned ISOs. Each GoW
+  completes 1,800 discovery frames on D3D12/WARP. The linked executables
+  complete 300 frames at each of 1× and 2×, with matching cycles across
+  scales per game. CLI profile registration and physical hardware acceptance
+  remain open. [GoW I in the Windows VM](../evidence/windows-x86-gow1-local-vm.json) ·
+  [GoW II in the Windows VM](../evidence/windows-x86-gow2-local-vm.json).
 
 ### M8 — Generalization
 
