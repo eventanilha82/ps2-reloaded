@@ -197,6 +197,7 @@ pub(crate) struct Toolchain {
     tools: BTreeMap<String, FileInput>,
     sdk_files: BTreeMap<String, FileInput>,
     environment: BTreeMap<String, String>,
+    clang_depfiles: FileInput,
 }
 fn find_tool(ctx: &ContextPaths, name: &str) -> Result<Option<FileInput>> {
     for directory in std::env::split_paths(&tool_path(ctx)?) {
@@ -305,10 +306,22 @@ pub(crate) fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
     ] {
         sdk_files.insert(name.into(), file_input(&path)?);
     }
+    let rules = ctx
+        .project
+        .join("native/gs_wgpu/dependencies/windows/clang-cl-depfiles.cmake");
+    gs_source::regular_or_absent(&rules)?;
+    let clang_depfiles = file_input(&rules)?;
+    let expected_rules =
+        include_bytes!("../../../native/gs_wgpu/dependencies/windows/clang-cl-depfiles.cmake");
+    ensure!(
+        clang_depfiles.sha256 == identify::hex(&identify::sha256(expected_rules)),
+        "Windows CMake dependency rules differ from the launcher"
+    );
     Ok(Toolchain {
         tools,
         sdk_files,
         environment,
+        clang_depfiles,
     })
 }
 /// Inspect the installed build environment without preparing any dependency cache.
@@ -318,7 +331,12 @@ pub fn inspect_build_environment(ctx: &ContextPaths) -> Result<()> {
 }
 
 pub(crate) fn verify_toolchain(tools: &Toolchain) -> Result<()> {
-    for item in tools.tools.values().chain(tools.sdk_files.values()) {
+    for item in tools
+        .tools
+        .values()
+        .chain(tools.sdk_files.values())
+        .chain(std::iter::once(&tools.clang_depfiles))
+    {
         ensure!(
             sha256(&item.path)? == item.sha256,
             "Installed Windows build input changed: {}",
@@ -506,6 +524,12 @@ pub(crate) fn configure_args(
     }
     args.push(format!("-DCMAKE_PREFIX_PATH={}", cmake_path(prefix)?));
     args.push(format!("-DCMAKE_INSTALL_PREFIX={}", cmake_path(prefix)?));
+    // Match CMake's upstream clang-cl depfile rules. Ninja reads dependencies
+    // from the compiler's file instead of normalizing /showIncludes output.
+    args.push(format!(
+        "-DCMAKE_USER_MAKE_RULES_OVERRIDE={}",
+        cmake_path(&tc.clang_depfiles.path)?
+    ));
     Ok(args)
 }
 pub(crate) fn crt_units(build: &Path) -> Result<usize> {

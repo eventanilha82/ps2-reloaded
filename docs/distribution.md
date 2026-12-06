@@ -132,8 +132,17 @@ de preparação protege o SHA-256 completo do archive, que é conferido antes
 de extrair. A árvore extraída passa pela mesma verificação integral ao
 reabrir. O caminho do header FreeType mais longo no log de `2a10dd4` tem 265
 unidades UTF-16 e fica com 205 nesse layout no mesmo diretório de instalação.
-O reensaio do ZIP no Windows mantém seu aceite próprio.
 [Falha e controle de caminho](evidence/windows-dependency-source-paths.json).
+
+O ZIP Windows de `3983c6a` passou dessa etapa e parou no SDL. O Ninja
+voltou a registrar `path too long` ao compilar dois objetos Direct3D no
+modo `/showIncludes`. A configuração comum do Windows passa a fazer o
+`clang-cl` gravar as dependências em arquivo, seguindo o CMake upstream.
+O controle local compilou objetos COFF de C e C++, registrou no Ninja um
+header com caminho de 327 bytes e recompilou os dois ao alterá-lo. O
+consumo do ZIP no Windows ainda precisa passar na CI.
+[Evidência](evidence/windows-clang-depfiles.json) ·
+[Regra upstream do CMake](https://github.com/Kitware/CMake/commit/ed0f48e79bd7cffe1fcc18cc6b8539219f14f6d6).
 
 O gate Linux de consumo nativo usa `scripts/package_smoke.py --work DIRETORIO_NOVO
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRETORIO`. O produtor

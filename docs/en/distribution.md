@@ -130,9 +130,18 @@ Windows GS/SDL sources extract under `sources/<16 hex>/src`. The preparation
 lock protects the full archive SHA-256, which is checked before extraction.
 The extracted tree passes the same full verification on reuse. The longest
 FreeType header path in the `2a10dd4` log drops from 265 to 205 UTF-16 units
-under this layout at the same install location. The Windows ZIP rerun has
-its own acceptance.
+under this layout at the same install location.
 [Failure and path control](../evidence/windows-dependency-source-paths.json).
+
+The Windows ZIP at `3983c6a` passed that stage and stopped in SDL. Ninja
+reported `path too long` again when compiling two Direct3D objects with
+`/showIncludes`. The shared Windows configuration makes `clang-cl` write
+dependency files, following upstream CMake. The local control compiled C
+and C++ COFF objects, recorded a header with a 327-byte path in Ninja, and
+rebuilt both objects after changing the header. The extracted ZIP still
+needs to pass on Windows CI.
+[Evidence](../evidence/windows-clang-depfiles.json) ·
+[Upstream CMake rule](https://github.com/Kitware/CMake/commit/ed0f48e79bd7cffe1fcc18cc6b8539219f14f6d6).
 
 The Linux native-consumer gate uses `scripts/package_smoke.py --work NEW_DIRECTORY
 --source-archive PCSX2_ARCHIVE --dependency-archives DIRECTORY`. The producer

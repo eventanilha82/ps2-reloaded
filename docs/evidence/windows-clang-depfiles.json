@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "C437-M7",
+  "date": "2026-12-05",
+  "scope": "Use clang-cl dependency files in Windows Ninja builds.",
+  "baseline": {
+    "source_commit": "3983c6a5d7c9f821506c8d3727d84ea437c37694",
+    "run": 47598311866,
+    "job": 145920459285,
+    "checkout_warp_mixers_passed": ["web-recomp", "pcsx2"],
+    "extracted_iso_phase": "actual-consumer-native-ISO-web-recomp",
+    "elapsed_seconds": 142.12,
+    "supervisor_exit": 1,
+    "failure": "Ninja path too long",
+    "failed_objects": ["SDL_render_d3d.c.obj", "SDL_render_d3d11.c.obj"],
+    "maximum_visible_include_path_utf16_units": 202,
+    "offending_include_identified": false,
+    "candidate_uploaded": false,
+    "job_log_sha256": "461b4a187d07aca6bda160f41dfcb9a8bddbc394960dd5cb7fe357893e9563cd"
+  },
+  "local_control": {
+    "cmake": "4.1.3",
+    "ninja": "1.13.0",
+    "clang_cl": "23.1.6",
+    "cross_target": "x86_64-pc-windows-msvc",
+    "object_format": "AMD64 COFF",
+    "languages": ["C", "CXX"],
+    "baseline_rule": "msvc + showIncludes",
+    "candidate_rule": "clang-cl depfile + gcc",
+    "candidate_rules_sha256": "14c9603f5bace0d45eb0b29a85b0c83bf614b2f02d8b6d144025e0a6076ab7a2",
+    "owned_header_path_utf8_bytes": 327,
+    "idle_build_no_work": true,
+    "header_edit_rebuilds_both_objects": true,
+    "native_windows_execution": false
+  },
+  "upstream_cmake": "https://github.com/Kitware/CMake/commit/ed0f48e79bd7cffe1fcc18cc6b8539219f14f6d6",
+  "hosted_native_rerun": "pending"
+}
