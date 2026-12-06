@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | Three `f96a410` packages verified. Both GoWs start from the `c4ed8b1` Metal ZIP on Mac and from cache in the Linux VM with `f96a410`. The `f96a410` Windows CLI registers, verifies and reopens both games on D3D12/WARP. User-machine installation and physical hardware remain open |
+| M7 — Distribution | Candidates verified. Partial acceptance | The `4890034` Metal ZIP builds and runs both GoWs on Mac. The `f96a410` packages reopen both games in the Linux VM via Lavapipe and on Windows via D3D12/WARP. User-machine installation and physical hardware remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -1590,11 +1590,11 @@ stretched output does not satisfy the requirement.
   [CI artifacts](../evidence/native-packages-ea78738.json) ·
   [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json) ·
   [Metal package and GoW boots](../evidence/macos-metal-c4ed8b1-candidate.json).
-  The `4890034` Metal ZIP builds GoW I in a fresh extraction with network and
-  checkout access denied. The extracted CLI applies two VU1 updates and reopens
-  the profile headless at 1×/2×. The Hydra resume preserves state, PCM, captures,
-  card and cycles, with zero interpreted VU1 calls after the updates.
-  [C527–C528](../evidence/macos-metal-4890034-candidate.json).
+  The `4890034` Metal ZIP builds GoW I and II in a fresh extraction with
+  network and checkout access denied. The extracted CLI reopens both profiles
+  headless from cache at 1×/2×. After updating VU1, the Hydra and Rhodes resumes
+  record zero interpreted calls and preserve state, PCM, captures, card and
+  cycles within each replay. [ARM64 proof](../evidence/macos-metal-4890034-candidate.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

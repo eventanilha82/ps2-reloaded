@@ -2,10 +2,12 @@
   "schema": 1,
   "id": [
     "C527",
-    "C528"
+    "C528",
+    "C530",
+    "C532"
   ],
   "date": "2026-12-06",
-  "scope": "Prepared local macOS ARM64 on Apple M4. Fresh GS/Metal package extraction, GoW I build and successive VU1 updates, direct headless Hydra replay and public CLI cached boots.",
+  "scope": "Prepared local macOS ARM64 on Apple M4. GS/Metal package extraction, GoW I and II builds from ISO, incremental VU1, headless replays and CLI cached boots.",
   "package": {
     "source_commit": "489003414b22931d9cc6a71790d4647117bd7fe3",
     "clean_source": true,
@@ -131,6 +133,126 @@
     },
     "original_ISO_card_checkpoint_unchanged": true
   },
+  "gow2": {
+    "edition": "SCUS_974.81",
+    "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "spu2": "pcsx2",
+    "default_discovery_used": true,
+    "recorded_VU1_inputs_by_stage": [
+      532,
+      550
+    ],
+    "discovery": {
+      "frames_per_round": 12000,
+      "max_rounds": 8,
+      "observed_cycles": 59044374363,
+      "observed_frames": 12000,
+      "observed_halt": "frame limit reached"
+    },
+    "new_recordings_from_Rhodes": 18,
+    "recordings_also_observed_in_C507": 14,
+    "raw_origin_SHA256_by_stage": [
+      "e663d8496f2918eba87a7134a1bd6dc7e1e6212215df58d95812d0e302e51025",
+      "53999d9b1d9263e7caef839f939dbde7a802c71538fab5c6d8f5c03513cedb04"
+    ],
+    "runner_SHA256_by_stage": [
+      "7a7ac71f03482bb3c93e18fa868e522e8744d8516f76abb6fa3297074534ccd9",
+      "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0"
+    ],
+    "cached_boots": {
+      "mode": "Public CLI run on the direct ISO profile, headless Metal with dummy audio.",
+      "scale": {
+        "1": {
+          "stop": [
+            1500,
+            7383114366,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            285480592,
+            4774740,
+            0
+          ],
+          "VU1_interpreted_calls": 0,
+          "log_SHA256": "d715d432beeae25afe51a2db82cd1d29beee7f8bb149addaff7b37ae6268d80e"
+        },
+        "2": {
+          "stop": [
+            1500,
+            7383114366,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            285480592,
+            4790110,
+            0
+          ],
+          "VU1_interpreted_calls": 0,
+          "log_SHA256": "d9a25ea925c67878b7ee647fad77de12fb160c439bbe97c3d28d3718bae18019"
+        }
+      },
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "card_runner_ELF_origin_and_registered_receipt_unchanged_during_boots": true
+    },
+    "rhodes_replay": {
+      "mode": "The registered baseline and expanded runners used the same neutral input and copied card. Metal 2× headless, dummy audio and PCM dump.",
+      "start_frame": 2400,
+      "frames_replayed": 2640,
+      "stop": [
+        5040,
+        24797390042,
+        "frame limit reached"
+      ],
+      "interpreted_VU1_calls_by_stage": [
+        29686,
+        0
+      ],
+      "GS_frames_qwords_primitives_host_errors": [
+        5040,
+        868593587,
+        100965968,
+        0
+      ],
+      "same_across_stages": {
+        "stop": true,
+        "GS": true,
+        "state_input_SHA256": true,
+        "state_final_SHA256": true,
+        "audio_SHA256": true,
+        "wave": true,
+        "frames": true,
+        "card_SHA256": true
+      },
+      "state_input_SHA256": "2f86abc5a0730245ea012c453ed2ee092a4352568bc47341c2b0eb55b21663c8",
+      "end_state_SHA256": "a02bea28f71195adcb1a584b032feacbb05cd25943be3de3b099461080b22778",
+      "PCM_WAV_SHA256": "30e2ac6b59ce67501c634a2795a3a8ba5b47d3d8a25ff0e87b3d44cd16aedfc8",
+      "PCM_channels_sample_bytes_rate_frames": [
+        2,
+        2,
+        48000,
+        2114145
+      ],
+      "capture_SHA256": {
+        "frame_03600.ppm": "8ab6e47e96b08ed6bf322cd65d293db497b539c97459c237aadb0817d473d67f",
+        "frame_04800.ppm": "d003cf2c727354ace2e7e01f2e15c4f43ddb59154a4f5ffa39fcf735c369e6be"
+      },
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+    },
+    "closed_process_groups": 12,
+    "GoW_I_registered_profile_and_GoW_II_source_ISO_and_cards_unchanged": true,
+    "reproduction": {
+      "driver": ".work/m7-closeout/2026-12-06/C530-arm64-gow2/qualify.py",
+      "VU1_update_driver": ".work/m7-closeout/2026-12-06/C532-arm64-gow2-vu/verify.py",
+      "private_capsule": {
+        "file": ".work/m7-closeout/2026-12-06/C532-arm64-gow2-vu/C530-C532-arm64-gow2-proof.tar.gz",
+        "SHA256": "2e81f544277da92eca8939dc8a02f20cdf6f14d7ad933d5718096c283205bd78",
+        "bytes": 44184693,
+        "members": 99
+      }
+    }
+  },
   "reproduction": {
     "driver": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/consume.py",
     "remaining_capture_driver": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/record_installed.py",
@@ -143,5 +265,5 @@
       "members": 242
     }
   },
-  "limits": "The replay covers one Hydra interval. Cached boots cover 1,500 frames per scale. This prepared-Mac test leaves physical audio, full campaigns, Mac installation on another machine and distribution trust open."
+  "limits": "The paired replays cover one Hydra interval and one Rhodes interval. Cached boots cover 1,500 frames per scale. This prepared-Mac test leaves physical audio, full campaigns, Mac installation on another machine and distribution trust open."
 }

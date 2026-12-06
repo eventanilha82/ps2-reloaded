@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `f96a410` verificados. GoW I/II abrem no ZIP Metal de `c4ed8b1` no Mac e pelo cache na VM Linux com `f96a410`. A CLI Windows `f96a410` registra, verifica e reabre os dois jogos em D3D12/WARP. Instalação em máquinas de usuário e hardware físico permanecem abertos |
+| M7 — Distribuição | Candidatos verificados. Aceite parcial | GoW I/II compilam e abrem pelo ZIP Metal `4890034` no Mac. Os pacotes `f96a410` reabrem ambos os jogos na VM Linux via Lavapipe e no Windows via D3D12/WARP. Instalação em máquinas de usuário e hardware físico permanecem abertos |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -1604,11 +1604,11 @@ esticar a saída não atende ao critério.
   [Artefatos da CI](evidence/native-packages-ea78738.json) ·
   [Transporte C432](evidence/macos-hosted-candidate-4d7ff89.json) ·
   [Pacote Metal e boots dos GoWs](evidence/macos-metal-c4ed8b1-candidate.json).
-  O ZIP Metal `4890034` compila GoW I em uma extração nova com rede e
-  checkout bloqueados. A CLI extraída aplica duas atualizações VU1 e reabre
-  o perfil a 1×/2×, sem janela. A retomada observada na Hydra conserva estado,
-  PCM, capturas, cartão e ciclos, com zero chamadas VU1 interpretadas após as
-  atualizações. [C527–C528](evidence/macos-metal-4890034-candidate.json).
+  O ZIP Metal `4890034` compila GoW I e II em uma extração nova com rede e
+  checkout bloqueados. A CLI extraída reabre os perfis pelo cache a 1×/2×,
+  sem janela. Após atualizar a VU1, as retomadas na Hydra e em Rhodes
+  registram zero chamadas interpretadas e conservam estado, PCM, capturas,
+  cartão e ciclos dentro de cada replay. [Prova ARM64](evidence/macos-metal-4890034-candidate.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
