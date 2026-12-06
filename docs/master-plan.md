@@ -1490,15 +1490,19 @@ esticar a saída não atende ao critério.
   verifica o ZIP básico extraído e retém o pacote e seu recibo. A primeira
   execução hospedada passou na revisão `76d1809`. O C432 verifica o download
   da revisão `4d7ff89` contra o SHA-256 do GitHub e executa a CLI recebida.
-  O ZIP ARM64 preparado para GS/Metal tem prova separada dos dois GoWs.
+  O ZIP ARM64 de `552ad17` passa no Mac preparado com ISO própria,
+  atualização incremental e recuperação do mesmo archive. Os dois GoWs
+  têm prova separada no pacote `d2651f4`.
   [CI macOS](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47557266562) ·
   [Transporte C432](evidence/macos-hosted-candidate-4d7ff89.json) ·
-  [Prova Metal](evidence/macos-d2651f4-candidate.json).
+  [Pacote Metal atual](evidence/macos-metal-552ad17-candidate.json) ·
+  [Prova Metal dos GoWs](evidence/macos-d2651f4-candidate.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
-  [prova Mac/ambos os mixers](evidence/native-incremental.json); repetição
-  Linux/Windows, jogos e demais combinações permanecem abertas.
+  [prova Mac/ambos os mixers](evidence/native-incremental.json).
+  Linux passa com o mixer PCSX2. Windows, jogos e demais combinações
+  mantêm aceite próprio.
   O pacote Linux exige o gate completo. O driver do pacote Windows exige
   precedência, paradas em 1/5/8 quadros, recusa de limites inválidos e
   timeout com inicialização D3D12 observada e Job drenado.

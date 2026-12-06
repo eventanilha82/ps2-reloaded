@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "C447-M7",
+  "date": "2026-12-06",
+  "version": "0.1.0",
+  "source_commit": "552ad17dbe40c83308c2e8772428810b5522af3f",
+  "scope": "Standalone native GS/Metal package on the prepared Apple Silicon Mac.",
+  "artifact": {
+    "file": "dist/ci/macos-aarch64/552ad17dbe40c83308c2e8772428810b5522af3f-1796527622692189000/ps2-reloaded-macos-arm64-1796527331134551000.zip",
+    "bytes": 49029859,
+    "SHA256": "ce682c5d7e8757d90ce849d6aa7d2e63ea0088d284d2200b02c7a6d4e0d30b40",
+    "receipt_SHA256": "239feb644c89ae3275d5119ad84be60cef92acf508524d22cb0fe8c1bebbf2de",
+    "catalog_SHA256": "afc5c4f216db575cf810ecefdd65b4d841f3152dcb3b074f435b216be1a87fd3",
+    "launcher_SHA256": "04cec46dfb0f6cd1abcd861aa4a7899fe59e32cecd7b06cf8487cf3c1df7275e",
+    "verified_files": 4957,
+    "strict_signed_Mach_O_members_with_arm64": 11,
+    "launcher_arm64_only": true,
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "owned_ISO": {
+    "fresh_extraction_outside_checkout": true,
+    "pinned_inputs_from_package": true,
+    "consumer_Rust_build": false,
+    "backend": "GS/Metal",
+    "mixer": "pcsx2",
+    "audio": "dummy",
+    "headless": true,
+    "internal_scales": [1, 2],
+    "cached_frames_per_scale": 8,
+    "cycles_per_final_boot": 40402403,
+    "stop": "frame limit reached",
+    "whole_state_resumes_equal": true,
+    "interpreted_VU1_calls": [1, 0, 0],
+    "incremental_RAM_and_cycles_equal": true,
+    "partial_launch_copy_rejected": true,
+    "same_archive_recovery_preserved_card_marker_and_cache": 7,
+    "supervised_processes_closed": 28
+  },
+  "prior_cross_revision_upgrade": {
+    "from": "d2651f47f3145e49a537b103f29d0a72b217ca6e",
+    "to": "2a10dd4e1c15feaffce4346e3c9df24be7ac7f4f",
+    "owned_ISO_and_same_runner": true,
+    "mixed_inventory_rejected": true,
+    "card_marker_and_cache_preserved_SHA256_mtime": 7,
+    "cycles_before_and_after": 40402403,
+    "proof_bundle_SHA256": "0e28aa5ff5ed9f842a162e1cc86e43879d4918c5bceac16aa7a83d71b91175f2"
+  },
+  "qualification_proof_bundle_SHA256": "7a6c354e4dc076cd29d27e684b58bf41874d17e5323c7d3131351b8b3d47580b"
+}

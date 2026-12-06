@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 05/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 06/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -13,7 +13,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | Área | Estado |
 |---|---|
 | Suítes | O C431 passa em 69 testes Rust e 137 Python, com a CLI extraída do ZIP nos testes de execução. A suíte nativa completa anterior cobre as regressões diferenciais e 30 casos CRT. [C431](evidence/macos-2a10dd4-upgrade.json) · [Suíte nativa completa anterior](evidence/macos-5526f6f-candidate.json) |
-| Candidato M7 | Em macOS ARM64, a instalação nova de `d2651f4` compila GoW I/II offline. A atualização manual para `2a10dd4` reabre os dois runners por 1.500 quadros por escala em Metal 1×/2×, sem janela, e preserva cache e cartões. [Instalação C425](evidence/macos-d2651f4-candidate.json) · [Atualização C431](evidence/macos-2a10dd4-upgrade.json) · [CI Linux/Windows](evidence/framework-packages.json) |
+| Pacote macOS ARM64 | O ZIP Metal de `552ad17` tem 4.957 arquivos verificados e passa em extração nova com ISO própria em 1×/2×, atualização incremental e recuperação. A migração `d2651f4`→`2a10dd4` preserva o cache e os cartões no ensaio próprio e nos boots GoW I/II de 1.500 quadros por escala. [Pacote C447](evidence/macos-metal-552ad17-candidate.json) · [Instalação dos GoWs C425](evidence/macos-d2651f4-candidate.json) · [Atualização dos GoWs C431](evidence/macos-2a10dd4-upgrade.json) |
 | Transporte pela CI | O download privado de `4d7ff89` passa em SHA-256, recibo e inventário. A CLI base macOS ARM64 executa fora do checkout, com `inspect` offline após obter as fontes fixadas. [C432](evidence/macos-hosted-candidate-4d7ff89.json) |
 | Fontes do pacote Windows | `2a10dd4` passa com os dois mixers no checkout. O ZIP extraído para no FreeType com `path too long`. O C434 encurta a extração GS/SDL, mantém o SHA completo sob lock e reduz o caminho observado de 265 a 205 unidades UTF-16. O novo layout passa do FreeType em `3983c6a`. [C434](evidence/windows-dependency-source-paths.json) |
 | Dependências C/C++ do Windows | O ZIP de `3983c6a` para em dois objetos do SDL com `path too long`. O C437 configura `clang-cl` e Ninja para usar arquivos de dependências. O controle local registra um header com caminho de 327 bytes em C e C++. A CI de `909d48d` passa dessa etapa. [C437](evidence/windows-clang-depfiles.json) |

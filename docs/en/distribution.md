@@ -250,13 +250,22 @@ distribution retain separate acceptance.
 [C170 isolation](../evidence/macos-c170-consumer.json) ·
 [Adapted cache controls](../evidence/macos-stock-bootstrap-consumer.json).
 
-The local candidate is PS2 Reloaded 0.1.0, revision `2a10dd4`, for macOS
-ARM64. The ZIP and receipt under `dist/ci/macos-aarch64/` pass
-`scripts/package_candidate.py --verify`. A disposable copy of `d2651f4`
-rejected a mixed inventory. Reapplying the payload with `ditto` at the
+The local PS2 Reloaded 0.1.0 candidate runs on macOS ARM64. The GS/Metal ZIP
+and receipt at `552ad17` pass `scripts/package_candidate.py --verify`.
+A fresh extraction builds the owned ISO, reopens it at 1×/2×, exercises
+`compile-vu` and `refresh-runtime`, and recovers from a partial launcher
+copy while preserving the card, marker and five AOT files. The proof uses
+native Metal headless with dummy audio. The ZIP uses ad hoc signing.
+[C447 package and results](../evidence/macos-metal-552ad17-candidate.json).
+
+A disposable copy of `d2651f4` rejected a mixed inventory. Reapplying
+the payload with `ditto` at the
 same path restored the managed files. GoW I and II reopened with the same
 AOT runners at Metal 1×/2×, retaining identical cycles and memory cards.
-[C431 update](../evidence/macos-2a10dd4-upgrade.json).
+The automated migration test also verified the same move from `d2651f4` to
+`2a10dd4` with an owned ISO and the same runner.
+[C431 GoW upgrade](../evidence/macos-2a10dd4-upgrade.json) ·
+[C440 migration control](../evidence/macos-metal-552ad17-candidate.json).
 
 A fresh installation of `d2651f4` acquired the pinned public inputs,
 built GoW I and II with network access denied and ran
