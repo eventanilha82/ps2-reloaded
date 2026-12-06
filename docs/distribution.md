@@ -159,9 +159,13 @@ desse gate é registrado separadamente da geração básica do pacote.
 Na CI Linux, checkout e pacote extraído usam jobs independentes com os
 mesmos pins e 40 minutos para cada um. O job do pacote prepara os insumos
 no próprio consumidor e registra início, limite e duração das etapas.
-O código de saída vem do supervisor quando disponível. Os gates incremental
-e de recuperação partem da instalação extraída.
-[Orçamento da CI Linux](evidence/linux-package-ci-budget.json).
+O código de saída vem do supervisor quando disponível. Em `3983c6a`, o job
+do pacote passou em 21 min 43 s com Lavapipe, X11 virtual e áudio dummy.
+`compile-vu` e `refresh-runtime` conservaram RAM e ciclos e levaram as
+chamadas VU1 interpretadas de 1 para 0. O par recebido passou em SHA-256,
+recibo e inventário de 927 arquivos.
+[Orçamento da CI Linux](evidence/linux-package-ci-budget.json) ·
+[Pacote Linux verificado](evidence/linux-x86-package-3983c6a.json).
 
 O teste de recuperação usa o mesmo archive de uma instalação já preparada.
 O executável recebe uma cópia curta e o verificador da extração íntegra
@@ -176,10 +180,12 @@ Use a pasta de instalação com o mesmo nome da raiz dentro do archive.
 Extraia sobre o diretório pai da instalação com `tar -xzf ARCHIVE -C PAI
 --no-same-owner` no Linux ou `python -m zipfile -e ARCHIVE PAI` no Windows.
 Confira a instalação com `package_framework.py --verify-installed` a partir
-da extração íntegra. A prova nativa do procedimento foi feita no Mac
-preparado. Os controles Linux TAR.GZ e Windows ZIP usam payloads de teste;
-a matriz nativa atualizada e a migração entre revisões seguem pendentes.
-[Recuperação no C422](evidence/native-installation-recovery.json).
+da extração íntegra. O procedimento passou no Mac preparado e na CI do
+TAR.GZ Linux em `3983c6a`. O controle portável do ZIP Windows passou com
+fixture. A execução do procedimento no Windows e a migração entre revisões
+nos dois alvos x86_64 mantêm aceite próprio.
+[Recuperação no C422](evidence/native-installation-recovery.json) ·
+[Recuperação Linux em CI](evidence/linux-x86-package-3983c6a.json).
 
 Para qualificar a migração entre revisões, prepare uma instalação
 descartável da revisão antiga com uma ISO própria, um cartão existente e

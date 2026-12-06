@@ -159,9 +159,13 @@ base package generation.
 Linux CI uses independent checkout and extracted-package jobs with the same
 pins and 40 minutes each. The package job prepares inputs in its own consumer
 and logs each step's start, time limit and duration. The supervisor supplies
-the exit code when available. The incremental and recovery gates use the
-extracted installation.
-[Linux CI time budget](../evidence/linux-package-ci-budget.json).
+the exit code when available. At `3983c6a`, the package job passed in
+21 min 43 s with Lavapipe, virtual X11 and dummy audio. `compile-vu`
+and `refresh-runtime` preserved RAM and cycles and cut interpreted VU1
+calls from 1 to 0. The received pair passed SHA-256, receipt and
+927-file inventory checks.
+[Linux CI time budget](../evidence/linux-package-ci-budget.json) ·
+[Verified Linux package](../evidence/linux-x86-package-3983c6a.json).
 
 The recovery test uses the same archive as an already prepared installation.
 A short copy leaves a partial launcher, and the verifier in the clean
@@ -176,10 +180,12 @@ installation folder must have the same name as the root inside the archive.
 Extract over the installation's parent directory using `tar -xzf ARCHIVE -C PARENT
 --no-same-owner` on Linux or `python -m zipfile -e ARCHIVE PARENT` on Windows. Check
 the installation with `package_framework.py --verify-installed` from the
-clean extraction. A prepared Mac ran the native recovery control. The Linux
-TAR.GZ and Windows ZIP controls use fixture payloads. The updated native
-matrix and cross-revision migration are pending.
-[C422 recovery](../evidence/native-installation-recovery.json).
+clean extraction. The procedure passed on a prepared Mac and on CI with
+the Linux TAR.GZ at `3983c6a`. The portable Windows ZIP control passed
+with a fixture. Native Windows recovery and cross-revision migration on
+both x86_64 targets retain separate acceptance.
+[C422 recovery](../evidence/native-installation-recovery.json) ·
+[Linux CI recovery](../evidence/linux-x86-package-3983c6a.json).
 
 To qualify a cross-revision migration, prepare a disposable installation
 of the old revision with an owned ISO, an existing memory card and a

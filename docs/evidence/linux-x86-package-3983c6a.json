@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "C436-M7-Linux",
+  "date": "2026-12-05",
+  "scope": "Private CI and independent transport verification of the Linux x86_64 package with software Vulkan.",
+  "source_commit": "3983c6a5d7c9f821506c8d3727d84ea437c37694",
+  "ci": {
+    "run": 47598311925,
+    "package_job": 145920459551,
+    "checkout_job": 145920459754,
+    "both_jobs_passed": true,
+    "package_job_seconds": 1303,
+    "native_ISO_seconds": 634.03,
+    "incremental_seconds": 502.34,
+    "package_job_log_SHA256": "f38527270fa65b0c52e78e1535dea55f30e277dd3359726fe3c7a8c07d1c767c"
+  },
+  "transport": {
+    "github_artifact": 15966975772,
+    "envelope_SHA256": "a5686419031b9dae779b466efe0d017b232de85cd4e7dcb2ed3c95a6135ff8b1",
+    "archive": "ps2-reloaded-linux-x86_64-1796524148948721427.tar.gz",
+    "archive_bytes": 31087779,
+    "archive_SHA256": "e8504b9457fb4f16b613492f47c9f91d989bd2f8b564bf9634d2a36918a818e3",
+    "receipt_SHA256": "da3f811970fc8f00a8235fcdc16b4561b39cf2b257d8e94f34e35b2640be0db8",
+    "inventory_SHA256": "da45dfcd3356e0f4a8b5ee8337817f9f222c4018485a2a387e4d903b5d9cd17d",
+    "launcher_SHA256": "04876aebb39db9002b2053a0a9914bc65bb46f1439f1c7f203ffb80d4cf8ad3b",
+    "verified_payload_files": 927,
+    "ELF64_x86_64_and_archive_modes_verified": true
+  },
+  "extracted_consumer": {
+    "profile": "Owned synthetic ISO, no packaged title manifest",
+    "backend": "Lavapipe Vulkan, virtual X11, dummy audio",
+    "native_dependencies_prepared_in_consumer": true,
+    "internal_scales": [1, 2],
+    "cache_files_unchanged_SHA256_mtime": 5,
+    "stop": "frame limit reached",
+    "final_frames_per_scale": 8,
+    "cycles_per_final_boot": 40402403,
+    "whole_resumed_and_terminal_states_equal": true,
+    "cli_option_test_report_SHA256": "72ea2d50acfe90fa530e2329388e754d51a770fc9c9d37546c2a03f6724001be",
+    "compile_vu_then_refresh_VU1_interpreted_calls": [1, 0, 0],
+    "mid_build_cancellation_reaped": true,
+    "incremental_RAM_and_cycles_equal": true,
+    "same_archive_recovery": {
+      "partial_install_rejected": true,
+      "cached_boot_repeated": true,
+      "card_marker_and_cache_files_unchanged_SHA256_mtime": 7
+    }
+  },
+  "pending": [
+    "Cross-revision native upgrade",
+    "Clean consumer machine",
+    "Physical GPU and audio",
+    "Retail titles"
+  ]
+}

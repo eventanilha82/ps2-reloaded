@@ -1377,6 +1377,9 @@ stretched output does not satisfy the requirement.
   1×/2×, virtual X11 and whole-state continuation. Five cached files retain
   SHA/mtime; six GS states and guest cycles match the control. Installed tools,
   Lavapipe/dummy audio; games and clean installation retain separate acceptance.
+  The `3983c6a` TAR.GZ passed CI with same-archive recovery and incremental
+  update. The download passed SHA-256, receipt and 927-file inventory checks.
+  [Linux package](../evidence/linux-x86-package-3983c6a.json).
 
 - [x] Qualify the public ISO→EE/VU AOT→GS/D3D12 flow on Windows x86_64/
   WARP: registration/run/verify, both mixers, Win32/dummy audio, whole states
@@ -1457,7 +1460,8 @@ stretched output does not satisfy the requirement.
   and cache. Linux TAR.GZ and Windows ZIP have portable controls. C424
   verifies two real archives from different revisions on the prepared Mac
   and exercises file collision and retirement in both portable formats.
-  Native execution and migration on those targets await candidate pairs.
+  Same-archive recovery passed in Linux CI. Cross-revision migration
+  remains open on both x86_64 targets.
   C431 updates `d2651f4` to `2a10dd4` at the same path and reopens the
   GoW I/II runners at Metal 1×/2× for 1,500 frames per scale, retaining
   identical cycles, caches and memory cards.
@@ -1484,10 +1488,12 @@ stretched output does not satisfy the requirement.
   bounds and a deadline with observed D3D12 startup and a drained Job.
   Both packages also require an incremental update through the extracted
   CLI, including cancellation and card/cache preservation.
-  The updated gates await runs on their respective x86_64 hosts.
+  The Linux TAR.GZ passed in CI with an owned ISO. The Windows ZIP
+  gate still needs a complete run.
   [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
   [Windows matrix](cli-validation.md#reproduction) ·
-  [Incremental continuation](../evidence/native-package-incremental.json).
+  [Incremental continuation](../evidence/native-package-incremental.json) ·
+  [Linux package execution](../evidence/linux-x86-package-3983c6a.json).
 - [ ] Qualify Developer ID signing and notarization when applicable to
   the distribution channel. The local candidate uses ad hoc signing.
   A Developer ID identity is still pending in this environment.

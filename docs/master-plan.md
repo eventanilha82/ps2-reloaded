@@ -1390,6 +1390,9 @@ esticar a saída não atende ao critério.
   X11 virtual e retomada integral. Cinco arquivos em cache mantêm SHA/mtime;
   seis estados GS e ciclos coincidem com o controle. Ferramentas instaladas,
   Lavapipe/áudio dummy; jogos e instalação limpa mantêm aceite separado.
+  O TAR.GZ de `3983c6a` passou em CI com recuperação do mesmo archive e
+  atualização incremental. O download passou em SHA-256, recibo e inventário
+  de 927 arquivos. [Pacote Linux](evidence/linux-x86-package-3983c6a.json).
 
 - [x] Qualificar o fluxo público ISO→EE/VU AOT→GS/D3D12 no Windows
   x86_64/WARP: registro/run/verify, ambos os mixers, Win32/áudio dummy,
@@ -1473,8 +1476,9 @@ esticar a saída não atende ao critério.
   preparado conserva o cartão e o cache. Linux TAR.GZ e Windows ZIP têm
   controles portáveis. O C424 verifica dois archives reais de revisões
   distintas no Mac preparado e exercita colisão e retirada de arquivos nos
-  dois formatos portáveis. A execução e a migração nativas nesses alvos
-  aguardam os pares de candidatos. O C431 atualiza `d2651f4` para `2a10dd4`
+  dois formatos portáveis. O Linux passou na recuperação do mesmo archive
+  em CI. A migração entre revisões permanece aberta nos dois alvos x86_64.
+  O C431 atualiza `d2651f4` para `2a10dd4`
   no mesmo caminho e reabre os runners de GoW I/II em Metal 1×/2× por 1.500
   quadros por escala, com os mesmos ciclos, cache e cartões.
   [C422](evidence/native-installation-recovery.json) ·
@@ -1500,10 +1504,12 @@ esticar a saída não atende ao critério.
   timeout com inicialização D3D12 observada e Job drenado.
   Os dois pacotes também exigem atualização incremental com a CLI
   extraída, incluindo cancelamento e preservação de cartão/cache.
-  Os gates atualizados aguardam execução em seus hosts x86_64.
+  O TAR.GZ Linux passou na CI com ISO própria. O gate do ZIP Windows
+  aguarda sua execução completa.
   [Integração Linux](evidence/linux-package-cli-options-gate.json) ·
   [Matriz Windows](cli-validation.md#reprodução) ·
-  [Continuação incremental](evidence/native-package-incremental.json).
+  [Continuação incremental](evidence/native-package-incremental.json) ·
+  [Execução do pacote Linux](evidence/linux-x86-package-3983c6a.json).
 - [ ] Qualificar assinatura Developer ID e notarização quando aplicáveis
   ao canal de distribuição. O candidato local usa assinatura ad hoc.
   A identidade Developer ID segue pendente neste ambiente.
