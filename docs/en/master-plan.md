@@ -1474,9 +1474,12 @@ stretched output does not satisfy the requirement.
   C431 updates `d2651f4` to `2a10dd4` at the same path and reopens the
   GoW I/II runners at Metal 1×/2× for 1,500 frames per scale, retaining
   identical cycles, caches and memory cards.
+  Migration from `552ad17` to `c4ed8b1` reuses a prepared Metal profile
+  with the owned ISO and keeps the runner, memory card, marker and cache.
   [C422](../evidence/native-installation-recovery.json) ·
   [C424](../evidence/native-package-upgrade.json) ·
   [C431](../evidence/macos-2a10dd4-upgrade.json) ·
+  [Metal C462](../evidence/macos-metal-package-upgrade-c4ed8b1.json) ·
   [Linux C446](../evidence/linux-x86-package-upgrade.json) ·
   [Windows C452](../evidence/windows-x86-package-8fa50bb.json).
 - [ ] Extend CI to native builds and packages, retaining verifiable tests

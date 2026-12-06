@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "C462-M7-Metal-upgrade",
+  "date": "2026-12-06",
+  "scope": "Manual same-path upgrade of a disposable prepared ARM64 installation with an owned ISO. Local GS/Metal, pcsx2 mixer, headless at 1x and dummy audio.",
+  "predecessor": {
+    "source_commit": "552ad17dbe40c83308c2e8772428810b5522af3f",
+    "artifact": "dist/ci/macos-aarch64/552ad17dbe40c83308c2e8772428810b5522af3f-1796527622692189000/ps2-reloaded-macos-arm64-1796527331134551000.zip",
+    "archive_SHA256": "ce682c5d7e8757d90ce849d6aa7d2e63ea0088d284d2200b02c7a6d4e0d30b40",
+    "receipt": "dist/ci/macos-aarch64/552ad17dbe40c83308c2e8772428810b5522af3f-1796527622692189000/candidate-receipt.json",
+    "receipt_SHA256": "239feb644c89ae3275d5119ad84be60cef92acf508524d22cb0fe8c1bebbf2de"
+  },
+  "replacement": {
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "artifact": "dist/ci/macos-aarch64/c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d-1796529833561369000/ps2-reloaded-macos-arm64-1796529543653775000.zip",
+    "archive_SHA256": "3b3df007516c45059da53f5421fe9360d943722f93e39e74a87c6d2200a23937",
+    "receipt": "dist/ci/macos-aarch64/c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d-1796529833561369000/candidate-receipt.json",
+    "receipt_SHA256": "2d1c461c9be943c5c3ffb068aede8d74aa894bec05e2994a043f69cd21942b7d"
+  },
+  "migration": {
+    "previous_launcher_SHA256": "04cec46dfb0f6cd1abcd861aa4a7899fe59e32cecd7b06cf8487cf3c1df7275e",
+    "replacement_launcher_SHA256": "885701da380792671ebe761502acb8865c2963c65de6301d2a5884104c625107",
+    "mixed_manifest_refused_before_overlay": true,
+    "managed_inventory": {
+      "replaced": 10,
+      "added": 4,
+      "retired": 0
+    },
+    "cached_frames_before_and_after": 8,
+    "cached_cycles_before_and_after": 40402403,
+    "boot_log_SHA256": [
+      "7b2af84c0ac1b4a17c4716b2048d8a6ce29d30f09153bec1454eaf2f6d54c09a",
+      "91abb7e0f839fbca0ebf9cdd618927468b698b1805753cfd5eb5241bd7a06e7e"
+    ],
+    "unchanged_items_SHA256_and_mtime": 7,
+    "retained_items": [
+      "runner",
+      "ELF",
+      "origin",
+      "build receipt",
+      "AOT archive",
+      "memory card",
+      "persistent marker"
+    ],
+    "new_build_stage_created": false,
+    "closed_process_groups": 9
+  },
+  "reproduction": {
+    "command": "python3 -B scripts/package_recovery_smoke.py --previous OLD_PAIR --candidate NEW_PAIR --project PREPARED_DISPOSABLE_INSTALL --receipt BUILD_GS_JSON --marker PRIVATE_MARKER --work NEW_DIRECTORY",
+    "private_invocation": ".work/m7-closeout/2026-12-06/C462-current-metal-upgrade/invocation.json",
+    "private_proof": ".work/m7-closeout/2026-12-06/C462-current-metal-upgrade/migration-runtime-proof.zip",
+    "private_proof_SHA256": "51ffd349700711c5c691415da8a1023558044abec810dd019aa3b65c78136319",
+    "disposable_installation_reused_and_returned_to_trash": true
+  },
+  "clean_host_or_retail_or_physical_audio_qualified": false
+}

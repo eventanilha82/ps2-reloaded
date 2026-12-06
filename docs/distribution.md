@@ -303,6 +303,13 @@ O teste automatizado de migração também conferiu a mesma mudança de
 [Atualização dos GoWs C431](evidence/macos-2a10dd4-upgrade.json) ·
 [Controle de migração C440](evidence/macos-metal-552ad17-candidate.json).
 
+Na migração de `552ad17` para `c4ed8b1`, a instalação Metal preparada
+recusou o manifesto misto, substituiu dez arquivos gerenciados e acrescentou
+quatro. O mesmo runner em cache abriu em 1× sem janela e parou em oito
+quadros e 40.402.403 ciclos antes e depois. Cartão, marcador e cinco
+arquivos AOT mantiveram SHA-256 e mtime.
+[Migração do pacote atual](evidence/macos-metal-package-upgrade-c4ed8b1.json).
+
 A instalação nova de `d2651f4` obteve os insumos públicos pelos pins,
 compilou GoW I e II com a rede bloqueada e
 executou 1.500 quadros por escala em Metal 1×/2×, sem janela e com áudio

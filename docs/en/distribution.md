@@ -301,6 +301,13 @@ The automated migration test also verified the same move from `d2651f4` to
 [C431 GoW upgrade](../evidence/macos-2a10dd4-upgrade.json) ·
 [C440 migration control](../evidence/macos-metal-552ad17-candidate.json).
 
+In the migration from `552ad17` to `c4ed8b1`, the prepared Metal installation
+rejected a mixed manifest, replaced ten managed files and added four.
+The same cached runner stopped at eight frames and 40,402,403 cycles in
+headless 1× boots before and after. The card, marker and five AOT files
+retained their SHA-256 and mtime.
+[Current package migration](../evidence/macos-metal-package-upgrade-c4ed8b1.json).
+
 A fresh installation of `d2651f4` acquired the pinned public inputs,
 built GoW I and II with network access denied and ran
 1,500 headless frames per scale at Metal 1×/2× with dummy audio. Both loaded
