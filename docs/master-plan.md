@@ -13,6 +13,7 @@
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
 | M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `ea78738` e primeira abertura Windows x64 em VM limpa. GoW I/II abrem com `c4ed8b1` no Mac preparado e na VM Linux local, e pelos executáveis ligados com `ea78738` em D3D12/WARP. Registro dos GoWs pela CLI no Windows e hardware físico pendentes |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
+| M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
 comum PS2 Web foi selecionada pelo proprietário para os dois títulos.
@@ -61,6 +62,8 @@ execução anterior e a candidata.
 Depois da M7, a sequência segue com a M5, incluindo o controle físico,
 e com a M6 para áudio, janela e desempenho. M5–M7 usam GoW I e II como
 referências. A M8 homologa um terceiro título independente dos GoWs.
+A M9 usa as medições da M6 e os jogos da M8 para qualificar a configuração
+automática na interface.
 
 | Ordem | Trabalho | Evidência exigida para avançar |
 |---|---|---|
@@ -85,6 +88,7 @@ prioridade imediata do renderer.
 | M6 | Fidelidade e coerência de estado aceitas, áudio/DSP e transições validados, desempenho medido no caminho final e integração padrão qualificada; preservar os critérios de retirada dos componentes |
 | M7 | Pacotes, fontes, licenças e inventários verificáveis, instalação e atualização qualificadas, execução nos três alvos, confiança Apple quando aplicável, CI nativa e cobertura das opções |
 | M8 | Um terceiro jogo validado pelo mesmo fluxo de distribuição, desde a ISO até gameplay, save/load e abertura pelo cache |
+| M9 | A interface recomenda e aplica o perfil gráfico mais alto que sustenta a cadência original nas cenas medidas, mapeia o controle detectado e permite ajustar ou restaurar as preferências |
 
 Programas próprios, boots, replays curtos e pacotes no mesmo Mac preparado
 comprovam apenas seu escopo. Comparações conservam campos e bytes originais;
@@ -1629,3 +1633,30 @@ observada, sem certificar automaticamente todo o catálogo.
 Retomar dos saves preservados e ampliar as cenas por jogo. Não há percentual
 único de conclusão da campanha. [Decisões](research.md) ·
 [Desenvolvimento](development.md).
+
+### M9 — Interface e configuração automática
+
+Ao apontar para a ISO, a pessoa vê o progresso da primeira compilação e
+pode jogar com uma configuração inicial segura. A interface reutiliza o
+launcher Rust e os mesmos builds, caches e saves da CLI. Após uma medição,
+aplica o perfil recomendado de vídeo e oferece os ajustes compatíveis.
+
+- [ ] Detectar CPU, RAM, GPU, backend, orçamento de memória gráfica quando
+  disponível e modo da tela. Escolher um ponto de partida com essas capacidades.
+- [ ] Medir cenas representativas com o jogo aquecido. Subir a escala interna
+  e os efeitos gráficos enquanto a imagem e o áudio sustentarem a cadência
+  original. Em títulos de 60 FPS, verificar a cadência de 60 (59,94 em NTSC)
+  com os tempos dos quadros apresentados (incluindo p95 e p99). No áudio,
+  medir faltas de amostras e intervalos entre callbacks. Medir a resolução de
+  saída separadamente e manter as cadências originais dos demais jogos.
+- [ ] Salvar localmente a recomendação por jogo, hardware, backend, driver e
+  modo de tela. Revalidar quando essas condições mudarem. Mostrar a maior
+  configuração verificada, permitir ajuste manual e recuperar o último perfil
+  estável se uma tentativa falhar.
+- [ ] Detectar e priorizar o controle conectado, aplicar o mapa da família do
+  dispositivo e mostrar os botões correspondentes. Cobrir conexão, reconexão,
+  teste dos comandos, remapeamento e atalhos reservados pelo sistema.
+- [ ] Qualificar o fluxo completo em macOS/Metal, Linux/Vulkan e Windows/D3D12
+  com hardware de entrada e com folga. Usar GoW I, GoW II e o terceiro título
+  validado na M8. Conferir a recomendação contra medições manuais e verificar
+  os caminhos de troca de GPU, tela e controle. [Hardware de referência](distribution.md#configuração-de-referência-para-windows-e-linux)

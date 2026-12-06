@@ -13,6 +13,7 @@
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
 | M7 — Distribution | Candidates verified. Partial acceptance | Three `ea78738` packages and first launch in a clean Windows x64 VM. GoW I/II boot with `c4ed8b1` on the prepared Mac and in the local Linux VM, and from executables linked by `ea78738` on D3D12/WARP. Windows CLI registration for both GoWs and physical hardware remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
+| M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
 Original M4 requires integration, runtime reuse and gameplay. The owner
 selected shared PS2 Web for both titles. Functional integration closure
@@ -60,6 +61,8 @@ execution and the candidate.
 After M7, the sequence continues with M5, including the physical controller,
 and then M6 for audio, window behavior and performance. M5–M7 use GoW I
 and II as reference titles. M8 qualifies a third title outside the GoW series.
+M9 uses M6 measurements and the M8 game set to qualify automatic setup
+in the frontend.
 
 | Order | Work | Evidence required to advance |
 |---|---|---|
@@ -84,6 +87,7 @@ immediate priority.
 | M6 | Accepted fidelity/state coherence, validated audio/DSP and transitions, measured final-path performance and qualified default integration; retain component retirement conditions |
 | M7 | Verifiable packages, sources, licenses and inventories, qualified installation and updates, execution on all three targets, Apple trust where applicable, native CI and option coverage |
 | M8 | A third game validated through the same distribution flow, from ISO through gameplay, save/load and cached launch |
+| M9 | The frontend recommends and applies the highest graphics profile that sustains the original cadence in measured scenes, maps the detected controller, and lets the user adjust or restore preferences |
 
 Own programs, boots, short replays and packages on the same prepared Mac
 prove only their stated scope. Comparisons retain original fields and bytes;
@@ -1616,3 +1620,31 @@ implicitly certifying the entire catalog.
 Resume from preserved saves and extend per-game scenes. There is no single
 campaign-completion percentage. [Decisions](research.md) ·
 [Development](development.md).
+
+### M9 — Frontend and automatic setup
+
+After selecting an ISO, the user sees first-build progress and can play with
+a safe initial configuration. The frontend reuses the Rust launcher and the
+CLI's builds, caches and saves. After calibration it applies the recommended
+video profile and offers compatible settings.
+
+- [ ] Detect CPU, RAM, GPU, backend, graphics memory budget when available,
+  and display mode. Select an initial profile based on those capabilities.
+- [ ] Measure representative scenes after warm-up. Increase internal scale
+  and graphics effects while video and audio sustain the original cadence.
+  For 60 FPS titles, verify the 60 FPS cadence (59.94 for NTSC) using the
+  times of presented frames, including p95 and p99. Measure audio underruns
+  and callback intervals. Measure output resolution separately and preserve
+  other games' original cadences.
+- [ ] Save the recommendation locally per game, hardware, backend, driver and
+  display mode. Revalidate when those conditions change. Show the highest
+  verified setting, allow manual adjustment, and restore the last stable
+  profile if a trial fails.
+- [ ] Detect and prioritize the connected controller, apply the mapping for
+  its device family, and display matching button labels. Cover connection,
+  reconnection, input testing, remapping and system-reserved shortcuts.
+- [ ] Qualify the full flow on macOS/Metal, Linux/Vulkan and Windows/D3D12 with
+  entry-level hardware and machines with headroom. Use GoW I, GoW II and the
+  third title qualified in M8. Check recommendations against manual
+  measurements and verify GPU, display and controller changes.
+  [Reference hardware](distribution.md#windows-and-linux-reference-hardware)
