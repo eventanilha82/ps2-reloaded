@@ -1203,7 +1203,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   a candidata não foi adotada. [Diagnóstico](evidence/gs-preload-phase.json).
 - [ ] Medir CPU/GPU/VU e frame times no caminho final em 1×/2×/3×/4× e saída
   4K, declarando resolução interna e de saída. Captura headless não aceita
-  FPS/áudio. [Protocolo](performance.md).
+  FPS/áudio. Rhodes já tem um checkpoint próprio por escala, partindo do
+  mesmo cartão e reaberto em processo novo. [C517](evidence/metal-rhodes-scale-checkpoints.json) ·
+  [Protocolo](performance.md).
 - [x] Diagnosticar SPU2 offline com entradas próprias e referência original:
   diferenças estritas de roteamento/envelope preservadas, sem alterar o mixer.
   [Método e falhas](evidence/spu2-routing.json).

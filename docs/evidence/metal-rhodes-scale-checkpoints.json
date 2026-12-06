@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "id": "C517",
+  "date": "2026-12-06",
+  "scope": "Same GoW II Rhodes Bathhouse save and menu input, offline Metal 1× through 4×, with cold save and fresh state resume per scale.",
+  "runner": {
+    "file": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-native-qos/ps2run",
+    "sha256": "999243b1979799480d900b5871a94e2f3101443b3c7e2358e5b86d8c0445ec5a"
+  },
+  "base_runner": {
+    "file": ".work/m5-campaign/2026-12-06/C477-prometheus-current/runner-c4ed8b1/ps2run",
+    "sha256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f"
+  },
+  "card": {
+    "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-from-hades-continuous-save/card.ps2",
+    "sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+  },
+  "regular_menu_input": [
+    "650:down:6",
+    "740:cross:6",
+    "920:left:6",
+    "980:left:6",
+    "1040:left:6",
+    "1280:cross:6"
+  ],
+  "scales": {
+    "1": {
+      "scale": 1,
+      "runner_sha256": "999243b1979799480d900b5871a94e2f3101443b3c7e2358e5b86d8c0445ec5a",
+      "input_sha256": "0f87779e3d58b6161b2bb1dd90060187a3224be5da8dd6230d635963392ca749",
+      "unchanged_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          2401,
+          11813193366,
+          "frame limit reached"
+        ],
+        "GS": [
+          2401,
+          321039599,
+          25244715,
+          0
+        ],
+        "stderr_sha256": "40730a2545459599cb9d707d0152cd114e84de766b199b2adb75eeb30c0ba198",
+        "process_reaped": true
+      },
+      "resume": {
+        "stop": [
+          2520,
+          12398687641,
+          "frame limit reached"
+        ],
+        "GS": [
+          2520,
+          345728823,
+          28249221,
+          0
+        ],
+        "stderr_sha256": "ed33dfeb888ca021ee18767161729b20ce9b5df67df5feaed9c7fabb79370a0d",
+        "process_reaped": true
+      },
+      "state": {
+        "sha256": "1c1c5b3f4cc92d395904319ea17e0b3b28c86463ff7dc68afc547f19876264a5",
+        "bytes": 43209279,
+        "frame": 2400,
+        "archive_member": "scale-1/rhodes.state"
+      },
+      "image": {
+        "name": "frame_02400.ppm",
+        "dimensions": [
+          512,
+          448
+        ],
+        "sha256": "3bc08b782e6ce67c0910b6efc2712ac59b29b1383596495e2a55380927558726",
+        "archive_member": "scale-1/capture/frame_02400.ppm"
+      }
+    },
+    "2": {
+      "scale": 2,
+      "runner_sha256": "999243b1979799480d900b5871a94e2f3101443b3c7e2358e5b86d8c0445ec5a",
+      "input_sha256": "0f87779e3d58b6161b2bb1dd90060187a3224be5da8dd6230d635963392ca749",
+      "unchanged_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          2401,
+          11813193366,
+          "frame limit reached"
+        ],
+        "GS": [
+          2401,
+          321039599,
+          27106908,
+          0
+        ],
+        "stderr_sha256": "0fd3d3df954218744eaae889c3421f84394e7bb1b0be447aed4d00a87a74a96e",
+        "process_reaped": true
+      },
+      "resume": {
+        "stop": [
+          2520,
+          12398687641,
+          "frame limit reached"
+        ],
+        "GS": [
+          2520,
+          345728823,
+          30437987,
+          0
+        ],
+        "stderr_sha256": "7be4dd795c2b3c6606af190d10c9a8616242d58539f325021a0c1562d39f4b87",
+        "process_reaped": true
+      },
+      "state": {
+        "sha256": "2f86abc5a0730245ea012c453ed2ee092a4352568bc47341c2b0eb55b21663c8",
+        "bytes": 45970627,
+        "frame": 2400,
+        "archive_member": "scale-2/rhodes.state"
+      },
+      "image": {
+        "name": "frame_02400.ppm",
+        "dimensions": [
+          1024,
+          896
+        ],
+        "sha256": "1558a9b855afc86aedce950345addd5b6dab19ae0201d8a5c0304af6dbac64ca",
+        "archive_member": "scale-2/capture/frame_02400.ppm"
+      }
+    },
+    "3": {
+      "scale": 3,
+      "runner_sha256": "999243b1979799480d900b5871a94e2f3101443b3c7e2358e5b86d8c0445ec5a",
+      "input_sha256": "0f87779e3d58b6161b2bb1dd90060187a3224be5da8dd6230d635963392ca749",
+      "unchanged_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          2401,
+          11813193366,
+          "frame limit reached"
+        ],
+        "GS": [
+          2401,
+          321039599,
+          27106908,
+          0
+        ],
+        "stderr_sha256": "681a01b5ef9d601d9752618316d791a804160820216b348ebc4da20c8eed6d28",
+        "process_reaped": true
+      },
+      "resume": {
+        "stop": [
+          2520,
+          12398687641,
+          "frame limit reached"
+        ],
+        "GS": [
+          2520,
+          345728823,
+          30437987,
+          0
+        ],
+        "stderr_sha256": "66af4f47f8449adcf5d99843ea6a4da1ed1bd48c39ab6ee1ed516bc1cbc58cfc",
+        "process_reaped": true
+      },
+      "state": {
+        "sha256": "a4eb3497570fa3a998ae4c906cf1c9d3b1e91beb82ec538755d0c9719624d3c0",
+        "bytes": 50365349,
+        "frame": 2400,
+        "archive_member": "scale-3/rhodes.state"
+      },
+      "image": {
+        "name": "frame_02400.ppm",
+        "dimensions": [
+          1536,
+          1344
+        ],
+        "sha256": "ab1e19e83a44db5b6e9daa4aaef52861cf8c7d7fb28d8fb12ea77c3515c2ef8a",
+        "archive_member": "scale-3/capture/frame_02400.ppm"
+      }
+    },
+    "4": {
+      "scale": 4,
+      "runner_sha256": "999243b1979799480d900b5871a94e2f3101443b3c7e2358e5b86d8c0445ec5a",
+      "input_sha256": "0f87779e3d58b6161b2bb1dd90060187a3224be5da8dd6230d635963392ca749",
+      "unchanged_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          2401,
+          11813193366,
+          "frame limit reached"
+        ],
+        "GS": [
+          2401,
+          321039599,
+          27106908,
+          0
+        ],
+        "stderr_sha256": "898b3588fedfee000b6a09c0a3e9c5c7e796de396f49d4503f0b1fd0c495b367",
+        "process_reaped": true
+      },
+      "resume": {
+        "stop": [
+          2520,
+          12398687641,
+          "frame limit reached"
+        ],
+        "GS": [
+          2520,
+          345728823,
+          30437987,
+          0
+        ],
+        "stderr_sha256": "afe567e4fa0fb31629e5a5ea06981cc194d64baff1d6c4d3ca65d77d517c94bc",
+        "process_reaped": true
+      },
+      "state": {
+        "sha256": "69fde470685269470e48fd12dc4f4612a0fa9daa8d7ddbb31b7abfa783f0aecd",
+        "bytes": 55185536,
+        "frame": 2400,
+        "archive_member": "scale-4/rhodes.state"
+      },
+      "image": {
+        "name": "frame_02400.ppm",
+        "dimensions": [
+          2048,
+          1792
+        ],
+        "sha256": "d5ea0ea335e6a79da57cc66cad0e8e242a4b133aa75e6aaf3c609aed45e1ad5d",
+        "archive_member": "scale-4/capture/frame_02400.ppm"
+      }
+    }
+  },
+  "limits": "Headless scene and state preparation. Real window presentation, UHD output, cadence and listening are separate M6 tests.",
+  "reproduction": {
+    "archive": {
+      "file": ".work/m6-native-window/2026-12-06/C517-rhodes-scale-seeds/C517-rhodes-scale-seeds.zip",
+      "sha256": "787567aac8f3b54dfed9b17fbb357bb05b2a168d45a5fc98f3d9c3dd662f1ce3",
+      "bytes": 100500388,
+      "entries": 28
+    },
+    "archive_members": {
+      "scale-1/result.json": "07ad50c27052a86397d7cdd35e65a23ba3a88234563d766020dafc73cadab0bf",
+      "scale-1/boot.command.json": "d885ae81c0cf17cb29ebe0e4c4054940edc86f10ea5e44ad71ba9584dd6be88d",
+      "scale-1/resume.command.json": "52aa4054a6cef521cdf86a52f4f92e29c85d734f4536ac7fabd2dc87bc305b16",
+      "scale-1/boot.stderr": "40730a2545459599cb9d707d0152cd114e84de766b199b2adb75eeb30c0ba198",
+      "scale-1/resume.stderr": "ed33dfeb888ca021ee18767161729b20ce9b5df67df5feaed9c7fabb79370a0d",
+      "scale-1/rhodes.state": "1c1c5b3f4cc92d395904319ea17e0b3b28c86463ff7dc68afc547f19876264a5",
+      "scale-1/capture/frame_02400.ppm": "3bc08b782e6ce67c0910b6efc2712ac59b29b1383596495e2a55380927558726",
+      "scale-2/result.json": "fb74623344e00d3fce42ae1477dbe7cb4d769724ba7251014b4082e95e63f82b",
+      "scale-2/boot.command.json": "c8608a0dbd284dc9e44b2630cfc068bc02cda011290b9f1a124c6de05c2da263",
+      "scale-2/resume.command.json": "4d2cf4391f38a30020ed24fe010338090dd69c4e085ff4963ebb83723ad39e0a",
+      "scale-2/boot.stderr": "0fd3d3df954218744eaae889c3421f84394e7bb1b0be447aed4d00a87a74a96e",
+      "scale-2/resume.stderr": "7be4dd795c2b3c6606af190d10c9a8616242d58539f325021a0c1562d39f4b87",
+      "scale-2/rhodes.state": "2f86abc5a0730245ea012c453ed2ee092a4352568bc47341c2b0eb55b21663c8",
+      "scale-2/capture/frame_02400.ppm": "1558a9b855afc86aedce950345addd5b6dab19ae0201d8a5c0304af6dbac64ca",
+      "scale-3/result.json": "bdaeb34a105c9710dd05984f3d7db46b7bc48bb7f9a6c5fb8e4b2c6e2271e1f0",
+      "scale-3/boot.command.json": "bc743f6df17c67ab1740b309112ed8a4f763b0e9502edc087e376dc4bb674dd8",
+      "scale-3/resume.command.json": "a228ac5602f1bd42b004ce717f2ceab2629f53d999943c6e88b33dea2cec53ae",
+      "scale-3/boot.stderr": "681a01b5ef9d601d9752618316d791a804160820216b348ebc4da20c8eed6d28",
+      "scale-3/resume.stderr": "66af4f47f8449adcf5d99843ea6a4da1ed1bd48c39ab6ee1ed516bc1cbc58cfc",
+      "scale-3/rhodes.state": "a4eb3497570fa3a998ae4c906cf1c9d3b1e91beb82ec538755d0c9719624d3c0",
+      "scale-3/capture/frame_02400.ppm": "ab1e19e83a44db5b6e9daa4aaef52861cf8c7d7fb28d8fb12ea77c3515c2ef8a",
+      "scale-4/result.json": "85efaf03cab9148ca63b53022b3fc2643a07dc89cadcecbaa1aa3f6a25351289",
+      "scale-4/boot.command.json": "ee9dfc48a0e73fc046245757369b2611abc67b17d28da6ff4f475f3f635bdbe3",
+      "scale-4/resume.command.json": "0bda00b827e5ca8676dccafb26ad53126791004e5736330af34443a6372dbb63",
+      "scale-4/boot.stderr": "898b3588fedfee000b6a09c0a3e9c5c7e796de396f49d4503f0b1fd0c495b367",
+      "scale-4/resume.stderr": "afe567e4fa0fb31629e5a5ea06981cc194d64baff1d6c4d3ca65d77d517c94bc",
+      "scale-4/rhodes.state": "69fde470685269470e48fd12dc4f4612a0fa9daa8d7ddbb31b7abfa783f0aecd",
+      "scale-4/capture/frame_02400.ppm": "d5ea0ea335e6a79da57cc66cad0e8e242a4b133aa75e6aaf3c609aed45e1ad5d"
+    },
+    "original_input": {
+      "file": ".work/m5-gow2-cold-bridge/2026-11-24/C130-return-hades-saved-card-slot1/command.json",
+      "sha256": "0f87779e3d58b6161b2bb1dd90060187a3224be5da8dd6230d635963392ca749"
+    },
+    "prepare": {
+      "file": ".work/m6-native-window/2026-12-06/C517-rhodes-scale-seeds/prepare.py",
+      "sha256": "9a4c34681f95ccdb0fdd76268e3370d5ef0721dba5eb603ed6827d1a553b32a4"
+    },
+    "launch": {
+      "file": ".work/m6-native-window/2026-12-06/C517-rhodes-scale-seeds/launch.py",
+      "sha256": "834c1fad8865ff544609528fd3a8ca441895243ffe2022e8073b3994ecd21025"
+    },
+    "verification": "python3 .work/m6-native-window/2026-12-06/C517-rhodes-scale-seeds/launch.py verify"
+  }
+}
