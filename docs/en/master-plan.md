@@ -1199,8 +1199,10 @@ and full campaigns explicit.
   candidate not adopted. [Diagnostic](../evidence/gs-preload-phase.json).
 - [ ] Measure CPU/GPU/VU and frame times on the final path at 1×/2×/3×/4× and
   4K output, declaring both internal and output resolution. Headless capture
-  does not accept FPS/audio. Rhodes has a checkpoint for each scale from
-  the same card, reopened in a fresh process. [C517](../evidence/metal-rhodes-scale-checkpoints.json) ·
+  does not accept FPS/audio. At Rhodes and The Hydra Attacks, loading the card
+  save from the menu produces a checkpoint per scale, reopened in a fresh process.
+  [Rhodes](../evidence/metal-rhodes-scale-checkpoints.json) ·
+  [Hydra](../evidence/metal-hydra-scale-checkpoints.json) ·
   [Protocol](performance.md).
 - [x] Diagnose SPU2 offline with own inputs and an original-source reference:
   strict routing/envelope differences retained, without changing the mixer.

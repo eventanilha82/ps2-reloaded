@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "id": "C519",
+  "date": "2026-12-06",
+  "scope": "GoW I slot 4, The Hydra Attacks, loaded from the regular game menu. Apple M4 headless GS/Metal at 1× through 4× with per-scale save and restart in a fresh process.",
+  "runner": {
+    "file": ".work/m6-native-window/2026-12-06/C519-gow1-metal-host/runner/ps2run",
+    "sha256": "11296f385868c971e7ce671b7a695dd20a816864f743001654b9134420aecf2f"
+  },
+  "relink_receipt": {
+    "file": ".work/m6-native-window/2026-12-06/C519-gow1-metal-host/linked.json",
+    "sha256": "fc805fca1afcc981c613ec97b5c7912060d88ca9e6822ffa949dd2af5f2d9391"
+  },
+  "card": {
+    "file": ".work/m5-gow1-continuation/2026-11-27/C139-ref-hydra-rebased/profile/PCSX2/memcards/shipwreck-private.ps2",
+    "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+  },
+  "scales": {
+    "1": {
+      "scale": 1,
+      "runner_sha256": "11296f385868c971e7ce671b7a695dd20a816864f743001654b9134420aecf2f",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "iso_sha256_before": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          3121,
+          15355679763,
+          "frame limit reached"
+        ],
+        "GS": [
+          3121,
+          406719666,
+          34477862,
+          0
+        ],
+        "stderr_sha256": "e5ba87d8adfa7f153b032eb1de284c758d5d442b929a2db4f3fb4c602042a881",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 16915
+      },
+      "resume": {
+        "stop": [
+          3240,
+          15941174047,
+          "frame limit reached"
+        ],
+        "GS": [
+          3240,
+          426429828,
+          36904701,
+          0
+        ],
+        "stderr_sha256": "6d5647faaf63f22c84cf1d0157ddb3fbeca74f7b87ba730b06ac3b781e27393e",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 2040
+      },
+      "state": {
+        "frame": 3120,
+        "sha256": "3c43466c15d743df28d9efab1006754c3b39c1cc3b508d11f2ee7dd9412979dc",
+        "bytes": 42860877,
+        "archive_member": "scale-1/hydra.state"
+      },
+      "image": {
+        "dimensions": [
+          512,
+          448
+        ],
+        "sha256": "d2d8e3c328663cd099b595b6b3217a8b37d3889e5dcd0a1f982eb766cc6f4a0b",
+        "archive_member": "scale-1/frames/frame_03120.ppm"
+      }
+    },
+    "2": {
+      "scale": 2,
+      "runner_sha256": "11296f385868c971e7ce671b7a695dd20a816864f743001654b9134420aecf2f",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "iso_sha256_before": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          3121,
+          15355679763,
+          "frame limit reached"
+        ],
+        "GS": [
+          3121,
+          406719666,
+          38208431,
+          0
+        ],
+        "stderr_sha256": "ad7dce01911b975b0643a3d81db699fb0ca898dc771320b37f48f4cc51e3777f",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 16915
+      },
+      "resume": {
+        "stop": [
+          3240,
+          15941174047,
+          "frame limit reached"
+        ],
+        "GS": [
+          3240,
+          426429828,
+          41039492,
+          0
+        ],
+        "stderr_sha256": "34a39c8598157b65b97438abad537e55c3171c075c762333c4d68d45e28b96ad",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 2040
+      },
+      "state": {
+        "frame": 3120,
+        "sha256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+        "bytes": 44540184,
+        "archive_member": "scale-2/hydra.state"
+      },
+      "image": {
+        "dimensions": [
+          1024,
+          896
+        ],
+        "sha256": "4ba8f4df9e33b56e9e98e05060e77224623a4f58ee65a8fbaf18ad554034fb87",
+        "archive_member": "scale-2/frames/frame_03120.ppm"
+      }
+    },
+    "3": {
+      "scale": 3,
+      "runner_sha256": "11296f385868c971e7ce671b7a695dd20a816864f743001654b9134420aecf2f",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "iso_sha256_before": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          3121,
+          15355679763,
+          "frame limit reached"
+        ],
+        "GS": [
+          3121,
+          406719666,
+          38208431,
+          0
+        ],
+        "stderr_sha256": "99e5991ad7fb3af06f3bfe1099348fa59054db036778cf76402f8ea42d2aefa8",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 16915
+      },
+      "resume": {
+        "stop": [
+          3240,
+          15941174047,
+          "frame limit reached"
+        ],
+        "GS": [
+          3240,
+          426429828,
+          41039492,
+          0
+        ],
+        "stderr_sha256": "73f014c6eba754b485816e33183f94dd4740a4f7459168a606954be19989baa5",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 2040
+      },
+      "state": {
+        "frame": 3120,
+        "sha256": "c7c515a5789da781f6847f26725d91cee7c0bf26e9c4cc7e3f78d0d28bf96fdb",
+        "bytes": 46750124,
+        "archive_member": "scale-3/hydra.state"
+      },
+      "image": {
+        "dimensions": [
+          1536,
+          1344
+        ],
+        "sha256": "3817d7ed95e65ba7347883c2764802a0b3082e8f76d8132d76a5b7148b291b8f",
+        "archive_member": "scale-3/frames/frame_03120.ppm"
+      }
+    },
+    "4": {
+      "scale": 4,
+      "runner_sha256": "11296f385868c971e7ce671b7a695dd20a816864f743001654b9134420aecf2f",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "iso_sha256_before": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "iso_identity_unchanged": true,
+      "boot": {
+        "stop": [
+          3121,
+          15355679763,
+          "frame limit reached"
+        ],
+        "GS": [
+          3121,
+          406719666,
+          38208431,
+          0
+        ],
+        "stderr_sha256": "b94915b9bf004e09c3c3e20787e37e4439bc8beb46aa61a26e3b8e8610ccbd05",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 16915
+      },
+      "resume": {
+        "stop": [
+          3240,
+          15941174047,
+          "frame limit reached"
+        ],
+        "GS": [
+          3240,
+          426429828,
+          41039492,
+          0
+        ],
+        "stderr_sha256": "cda97b0f20e6a0592ef543993e3a89acae65bb87b8395705ac39620996930fe5",
+        "process_reaped": true,
+        "vu1_interpreted_calls": 2040
+      },
+      "state": {
+        "frame": 3120,
+        "sha256": "09e018a21555e0befcf4c7cf8c060ef9ead78f836ac129a1f36a8bb12f6eed15",
+        "bytes": 49423985,
+        "archive_member": "scale-4/hydra.state"
+      },
+      "image": {
+        "dimensions": [
+          2048,
+          1792
+        ],
+        "sha256": "a9ff7db08a96afe8ae699914fc19fcc378d24efabcc9a056ea087e6f0bb0d1f3",
+        "archive_member": "scale-4/frames/frame_03120.ppm"
+      }
+    }
+  },
+  "limits": "Diagnostic relink of C456 GoW I AOT with the C511 host. The scene and restart still use the interpreter for some VU1 calls. Native window, physical audio, frame cadence and 4K output require separate measurements.",
+  "reproduction": {
+    "regular_menu_input": [
+      "300:start:6",
+      "600:down:6",
+      "900:cross:12",
+      "1300:right:6",
+      "1400:right:6",
+      "1500:right:6",
+      "1600:cross:12",
+      "1900:cross:12"
+    ],
+    "input_origin": {
+      "file": ".work/m5-gow1-continuation/2026-11-27/C145-gow1-slot4-candidate/command.json",
+      "sha256": "2eddc40ff9f96bb3c4c038226a511ae3602d3919d1889e3c6cfb2b4383b9e54f"
+    },
+    "prepare_runner": {
+      "file": ".work/m6-native-window/2026-12-06/C519-gow1-metal-host/relink.py",
+      "sha256": "8cf3ba59455c4a36bca9808f667aacf3cd5907c93f83dfb277ca3d8e129955c6"
+    },
+    "check_scene": {
+      "file": ".work/m6-native-window/2026-12-06/C519-gow1-metal-host/qualify.py",
+      "sha256": "21df127a1eb90f34f397ccc17e72fa8c41d229ab4f261e2342e1517514899179"
+    },
+    "seal": {
+      "file": ".work/m6-native-window/2026-12-06/C519-gow1-metal-host/seal.py",
+      "sha256": "291fc3848cbfe009af58188e7a2926e75d4fb6b82e990438408e9829f3fe927c"
+    },
+    "archive": {
+      "file": ".work/m6-native-window/2026-12-06/C519-gow1-metal-host/C519-hydra-checkpoints.zip",
+      "sha256": "3d19dc4528f575ab8564adc6565b4695c82c6730737ecda57e23cb7425d57c58",
+      "bytes": 81953517,
+      "entries": 28
+    },
+    "members": {
+      "scale-1/result.json": "025577bacbc7c7e73fc07ace41f640adf06ff84df860e0ccbf75bc6a3600c365",
+      "scale-1/boot.command.json": "8c732893e8269227664ae1264d7b5d77d9d1062cbecf3929b7987fb3df405ee5",
+      "scale-1/resume.command.json": "5b1e55239dd426cb9c38c642752d7825f27e024f14d96dae7bdbaee6cd705658",
+      "scale-1/boot.stderr": "e5ba87d8adfa7f153b032eb1de284c758d5d442b929a2db4f3fb4c602042a881",
+      "scale-1/resume.stderr": "6d5647faaf63f22c84cf1d0157ddb3fbeca74f7b87ba730b06ac3b781e27393e",
+      "scale-1/hydra.state": "3c43466c15d743df28d9efab1006754c3b39c1cc3b508d11f2ee7dd9412979dc",
+      "scale-1/frames/frame_03120.ppm": "d2d8e3c328663cd099b595b6b3217a8b37d3889e5dcd0a1f982eb766cc6f4a0b",
+      "scale-2/result.json": "bb7326d21525eb308d82dfe90b73efa8e690977264d40e40460aee31aef7fd48",
+      "scale-2/boot.command.json": "54e0d0799110b59ab7a28a35884fc77220e09dfbd5d41acddd19177b0fcba42f",
+      "scale-2/resume.command.json": "112f7ba2e051cea51e9909756d873b192b888f7dfaccc1c933138b8037328cc4",
+      "scale-2/boot.stderr": "ad7dce01911b975b0643a3d81db699fb0ca898dc771320b37f48f4cc51e3777f",
+      "scale-2/resume.stderr": "34a39c8598157b65b97438abad537e55c3171c075c762333c4d68d45e28b96ad",
+      "scale-2/hydra.state": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+      "scale-2/frames/frame_03120.ppm": "4ba8f4df9e33b56e9e98e05060e77224623a4f58ee65a8fbaf18ad554034fb87",
+      "scale-3/result.json": "c62d7a0760b4350eb180f093dbaafda84a22f9a3f1754003a642b7fecaebcb59",
+      "scale-3/boot.command.json": "d36ddbc47738606d1424bf18be3c7312c80791b7ca3633eaad911ff4327ec2a2",
+      "scale-3/resume.command.json": "3c6a58a29b9a800b789a24739310ff0fc171c81fb05fc3e6df87ebea2e8190b7",
+      "scale-3/boot.stderr": "99e5991ad7fb3af06f3bfe1099348fa59054db036778cf76402f8ea42d2aefa8",
+      "scale-3/resume.stderr": "73f014c6eba754b485816e33183f94dd4740a4f7459168a606954be19989baa5",
+      "scale-3/hydra.state": "c7c515a5789da781f6847f26725d91cee7c0bf26e9c4cc7e3f78d0d28bf96fdb",
+      "scale-3/frames/frame_03120.ppm": "3817d7ed95e65ba7347883c2764802a0b3082e8f76d8132d76a5b7148b291b8f",
+      "scale-4/result.json": "abc9818772cdb62fa79d6c281f946cdf2b4db0010bff14743129629f10a09d2b",
+      "scale-4/boot.command.json": "ae4090bc1b2f07eb2448019d3e12fafe8fd303416fc7f873e56fc6e7f1518b3c",
+      "scale-4/resume.command.json": "4e49e08aa232c8aef1adcbef54cc40487b393e7292d724f3ae3147b833fef613",
+      "scale-4/boot.stderr": "b94915b9bf004e09c3c3e20787e37e4439bc8beb46aa61a26e3b8e8610ccbd05",
+      "scale-4/resume.stderr": "cda97b0f20e6a0592ef543993e3a89acae65bb87b8395705ac39620996930fe5",
+      "scale-4/hydra.state": "09e018a21555e0befcf4c7cf8c060ef9ead78f836ac129a1f36a8bb12f6eed15",
+      "scale-4/frames/frame_03120.ppm": "a9ff7db08a96afe8ae699914fc19fcc378d24efabcc9a056ea087e6f0bb0d1f3"
+    }
+  }
+}
