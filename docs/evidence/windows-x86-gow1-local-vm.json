@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "id": "C489",
+  "date": "2026-12-06",
+  "scope": "Retail GoW I discovery, AOT link and direct execution from the extracted Windows package in a prepared offline VM.",
+  "environment": {
+    "host": "Apple M4",
+    "virtualization": "QEMU 10.0.12, x86_64 TCG",
+    "guest": "Windows Server 2022 x64, build 20348",
+    "virtual_cpus": 4,
+    "memory_MiB": 6144,
+    "network_adapters": 0,
+    "graphics": "D3D12/WARP",
+    "audio_output": "SDL dummy"
+  },
+  "candidate": {
+    "source_commit": "ea787385c6679c66a07ce1b51dfccce704a6af43",
+    "ci_run": 47640544594,
+    "transport_artifact": 15984329437,
+    "windows_ZIP_SHA256": "6dac75602a19f7a62fed8f0adb884b5e6c069bcdd8851f57719862bbca7384fa",
+    "launcher_SHA256": "b2387ec10cfd1898a519f349b2dcd1d28e444c1ec849370f095b08743d9d1cc9",
+    "installed_inventory_verified": true
+  },
+  "inputs": {
+    "edition": "SCUS-97399",
+    "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "ISO_bytes": 8522792960,
+    "guest_ISO_matches_read_only_media": true,
+    "guest_ISO_unchanged_after_both_runs": true,
+    "windows_clang_version": "19.1.5"
+  },
+  "procedure": {
+    "launcher": "bin/ps2-reloaded.exe --project <extracted-package> --state-dir <fresh-state> build-gs auto <bundled-gs-source> --iso <own-iso> --dependency-archives <bundled-gs-dependencies> --frames 1800 --spu2 web-recomp",
+    "staged_runner": "ps2run.exe <boot-elf> --disc <own-iso> --memcard <fresh-card> --frames 300",
+    "staged_environment": {
+      "PS2_GS": "off",
+      "PS2_GS_ADAPTER": "warp",
+      "PS2_GS_RESOURCES": "<verified-d3d12-resource-directory>",
+      "PS2_SCALE": [1, 2],
+      "SDL_AUDIODRIVER": "dummy"
+    }
+  },
+  "preparation": {
+    "SDL_tree_files": 1757,
+    "SDL_tree_SHA256": "2f4f6a9ce5740a3aee7dd2eb9ed7dd21adc2030cf4ac9293c2fc297401fca27c",
+    "SDL_configure_seconds": 301.791,
+    "SDL_compile_seconds": 370.325,
+    "GS_tree_files": 2934,
+    "GS_tree_SHA256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "GS_extraction_seconds": 143.258,
+    "native_dependency_cache_resumed_after_emulated_host_deadlines": true
+  },
+  "discovery": {
+    "scale": 1,
+    "frames": 1800,
+    "cycles": 8859150450,
+    "stop": "frame limit reached",
+    "GS_host_errors": 0,
+    "warp_adapter_flags": 2,
+    "warp_adapter_and_device_LUID": "00000000:00004185",
+    "mixer": "web-recomp",
+    "renderer_teardown_on_owner": true,
+    "runtime_result": 0,
+    "first_AOT_CXX_units": 103,
+    "new_EE_entry_points_in_round": 0,
+    "new_window_images_in_round": 0,
+    "VU1_programs_generated": 316,
+    "VU1_jump_targets_added": 82,
+    "private_log_SHA256": "5b4d6252237012bfd1eb895067ac1896290e092731c99175add5aa5c86756171"
+  },
+  "final_link": {
+    "architecture": "Windows PE AMD64",
+    "runner_SHA256": "0a40edd8aacea67cb06c9b35ce07c56d2c360da8ea423667981220b67325f9e4",
+    "game_library_SHA256": "17f68ba41ef10b6b4f8bbf64051878d0eb1dc7f241c8f1b49370ec803603d19c",
+    "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "cli_build_exit": 1,
+    "cli_stop": "Build root exited with active descendants",
+    "profile_registered": false
+  },
+  "staged_runner_boots": {
+    "launch": "direct from the unregistered AOT stage",
+    "headless": true,
+    "fresh_card_per_scale": true,
+    "build_hashes_unchanged": true,
+    "results": [
+      {
+        "scale": 1,
+        "frames": 300,
+        "cycles": 1478970364,
+        "stop": "frame limit reached",
+        "GS_host_errors": 0,
+        "warp_adapter_and_device_LUID": "00000000:00004185",
+        "private_log_SHA256": "d1ea8e0b1df2cebb407a8a34060b8c2ea0f2f5b7ebd2a63ef91ef4dd2135427d"
+      },
+      {
+        "scale": 2,
+        "frames": 300,
+        "cycles": 1478970364,
+        "stop": "frame limit reached",
+        "GS_host_errors": 0,
+        "warp_adapter_and_device_LUID": "00000000:00004185",
+        "private_log_SHA256": "f270d4d03e1864e7359205ceaee1d6429141020cf5055dec6297cd04838aad32"
+      }
+    ]
+  },
+  "private_evidence": {
+    "transcript": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/retail-gow1.serial",
+      "SHA256": "57930cca0846f854e4a4887c529ca86c8f1b46a17e236bedc1ebdc9438941b1d"
+    },
+    "discovery_summary": {
+      "path": ".work/m7-closeout/2026-12-06/C488-local-windows-vm/retailgowdiscoverystop.jpg",
+      "SHA256": "5c0808ac3847e48e5b82b21b835a270710444a8c68e746dbc36d91e8b05271af"
+    }
+  },
+  "limits": [
+    "The archived launcher and native dependencies ran on a prepared emulated x64 host.",
+    "The released CLI stopped before post-build verification and profile registration.",
+    "GoW II on Windows, clean-host build, physical GPU/audio, performance, and campaign acceptance remain open."
+  ]
+}

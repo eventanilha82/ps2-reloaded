@@ -59,6 +59,12 @@ em uma VM Windows Server 2022 x64 offline, sem instalar o redistribuível.
 [Primeira abertura Windows](evidence/windows-clean-launch-2022.json) ·
 [Artefatos dos três alvos](evidence/native-packages-ea78738.json).
 
+Na VM preparada e offline, o mesmo ZIP chega a 1.800 quadros na descoberta
+de GoW I em D3D12/WARP. O executável ligado roda diretamente, sem janela,
+por 300 quadros em 1× e 2× com áudio dummy. A CLI interrompe o registro do
+perfil com o erro `Build root exited with active descendants`.
+[Prova e limites](evidence/windows-x86-gow1-local-vm.json).
+
 Antes da preparação, confira o extraído:
 
 ```sh

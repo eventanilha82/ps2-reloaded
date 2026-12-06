@@ -59,6 +59,12 @@ offline Windows Server 2022 x64 VM without installing the redistributable.
 [Windows first launch](../evidence/windows-clean-launch-2022.json) ·
 [Artifacts for all three targets](../evidence/native-packages-ea78738.json).
 
+In the prepared, offline VM, the same ZIP reaches 1,800 discovery frames
+for GoW I on D3D12/WARP. The linked executable runs directly, headless, for
+300 frames each at 1× and 2× with dummy audio. The CLI stops before profile
+registration with `Build root exited with active descendants`.
+[Proof and scope](../evidence/windows-x86-gow1-local-vm.json).
+
 Check the extraction before preparing dependencies:
 
 ```sh

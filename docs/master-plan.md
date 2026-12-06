@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `ea78738` e primeira abertura Windows x64 em VM limpa. GoW I/II executados com `c4ed8b1` no Mac preparado e na VM Linux local. GoWs no Windows e aceite em hardware físico pendentes |
+| M7 — Distribuição | Candidatos verificados. Aceite parcial | Três pacotes de `ea78738` e primeira abertura Windows x64 em VM limpa. GoW I/II executados com `c4ed8b1` no Mac preparado e na VM Linux local. GoW I abriu pelo executável direto em D3D12/WARP. Registro pela CLI, GoW II no Windows e hardware físico pendentes |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
@@ -1580,8 +1580,11 @@ esticar a saída não atende ao critério.
   [Artefatos dos três alvos](evidence/native-packages-ea78738.json).
 - [ ] Entregar pacotes Linux x86_64/Vulkan e Windows x86_64/Direct3D 12,
   com instalação/atualização, jogos e GPU/áudio físicos qualificados.
-  Os builders e o fluxo público com ISOs próprias já têm qualificação em CI;
-  a execução de GoW I/II no Windows e o aceite físico permanecem abertos.
+  Os builders e o fluxo público com ISOs próprias têm qualificação em CI.
+  GoW I completa 1.800 quadros na descoberta D3D12/WARP. O executável
+  Windows completa 300 quadros por escala em 1× e 2×, com ciclos iguais.
+  O registro pela CLI, GoW II e o aceite físico permanecem abertos.
+  [Prova de GoW I na VM Windows](evidence/windows-x86-gow1-local-vm.json).
 
 ### M8 — Generalização
 
