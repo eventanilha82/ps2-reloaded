@@ -87,11 +87,15 @@ python3 scripts/package_framework.py --verify .
 ./ps2-reloaded build-gs auto share/gs-source/pcsx2-source.tar.gz --iso /path/to/game.iso
 ```
 
-On Windows, use an x64 MSVC environment and the installed Python.
+On Windows, run these commands from the extraction in a PowerShell session
+with the x64 MSVC environment. The build uses `clang-cl`, CMake, Ninja, Python
+and Git for Windows with Bash.
 
 ```powershell
 python scripts/package_framework.py --verify .
+python scripts/fetch_upstreams.py --sources-only
 .\bin\ps2-reloaded.exe --project . prepare-runtime-sources
+python scripts/package_framework.py --verify-installed .
 .\bin\ps2-reloaded.exe --project . build-gs auto share/gs-source/pcsx2-source.tar.gz --iso C:\Games\game.iso --dependency-archives share/gs-source/dependencies
 ```
 
