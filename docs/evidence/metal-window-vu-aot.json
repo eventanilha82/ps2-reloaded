@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "id": "C507–C508",
+  "date": "2026-12-06",
+  "scope": "GoW II Rhodes bathhouse, ARM64 Apple M4 macOS 27.2.1, GS/Metal at 2×, checkpoint frame 2400; 2,640 guest frames per run.",
+  "queue_trace": {
+    "log": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-fullscreen-1796587659686225000/stderr",
+      "SHA256": "8efb737d5fd7e3a717fae022fd843350faedc0469c38992ec629a72fc098e688"
+    },
+    "analysis": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/queue-timings.json",
+      "SHA256": "880845a5ce9c6265f7ac49d3bc3caaf14c926e9507b54cb7b44569eeef88b574"
+    },
+    "sideband_records": {
+      "0:post_start": 2640,
+      "0:publish": 2640,
+      "1:post_start": 2640,
+      "1:publish": 2640,
+      "2:consume": 2640
+    },
+    "longest_wait": {
+      "session_ms": 12252.156,
+      "wall_ms": 164.353,
+      "EE_to_VU_ms_entire_frame": 198.787,
+      "VU_to_GS_ms_entire_frame": 4.406,
+      "spent_from_wait_start_to_VU_forward_ms": 159.84,
+      "spent_from_wait_start_in_GS_ms": 4.406,
+      "EE_resumed_after_GS_consume_ms": 0.067,
+      "audio_underruns_during_wait": 1
+    },
+    "scope": "The interval before VU forwarding can include earlier work, queue pressure and host scheduling."
+  },
+  "incremental_AOT": {
+    "build_receipt": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm/result.json",
+      "SHA256": "1a097d1d8111209b60025a0ca2cff0bd740e1a9b6e4cee6040324e1d2504da8a"
+    },
+    "original_AOT_archive_SHA256": "9a8356465f7952f7fc206c7476e2481be102b1b843ecd213ef6c408fbfb5c39e",
+    "translator_SHA256": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2",
+    "initial_recordings": 532,
+    "added_recordings": 18,
+    "merged_recordings": 550,
+    "initial_VU_programs": 597,
+    "final_VU_programs": 615,
+    "method": "Use the pinned VU compiler with the existing recordings plus the privately captured missing programs. Reuse the EE AOT archive and runtime objects. No game-derived binaries or recordings are committed."
+  },
+  "headless_equivalence": {
+    "analysis": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/vu-equality-result.json",
+      "SHA256": "d5f58c0d66da9b05a90db8b395492ee6d395b63cc8446cda596fafdb8d84de77"
+    },
+    "baseline_log": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-vu-equality-1796587916376775000/stderr",
+      "SHA256": "b3db1f7fcb16739773a53e143eefef25539a96c47a1e5574a07dce31928b034f"
+    },
+    "warmed_log": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-vu-equality-1796587962737406000/stderr",
+      "SHA256": "305f52583bd114b06061256a4a291d64f09c1c82f61bb36e7ab8debdc7b0a845"
+    },
+    "equal": {
+      "cycles": 24797390046,
+      "snapshot_SHA256": "a00500c51d33e0868224c6ea3f40ba92a26c670b8e9f00761d5f6161a3ad811e",
+      "snapshot_size": 45930158,
+      "PCM_frames": 2114145,
+      "PCM_SHA256": "d8744ddd99951cc6f6183ebd5c3ac8513b48ceaa6dd377a8b59256434333eab8"
+    },
+    "snapshot_frame": 5039,
+    "VU1_interpreted_calls": [
+      29762,
+      0
+    ]
+  },
+  "live_controller_pair": {
+    "analysis": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/vu-window-comparison.json",
+      "SHA256": "12d2f6b167976abb75107d3bd644566c491f2a08224f61aa853f27a35ac5ddcb"
+    },
+    "underruns_baseline_and_warmed": [
+      25,
+      2
+    ],
+    "focused_GS_minimum_FPS_baseline_and_warmed": [
+      40.9,
+      56.8
+    ],
+    "limits": "Live DualShock input and host workload differed between these runs."
+  },
+  "exclusive_replay_window_pair": {
+    "host_workload_receipt": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/vu-exclusive-window-pair.uWeeTm",
+      "SHA256": "cd0650bb4feb40b0a2091b682e40043cec5036e8fef783fe9c0aea42bef841f9"
+    },
+    "baseline": {
+      "runner_SHA256": "e2bddd81835a27de572887b241f78552c02678c76f8dc2c9492bd919152144d4",
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-replay-fullscreen-1796588505457509000/stderr",
+        "SHA256": "fd947e289995dba0cd5867c5666f281651bd4ce70d51dfe11cb110ed3f10ff09"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-replay-fullscreen-1796588505457509000/command.json",
+        "SHA256": "ca5f7a1fa2264652c9cec3722a58056de7b70bc58452b716a73cc0a6de7aac70"
+      },
+      "stop": [
+        5040,
+        24797390046,
+        "frame limit reached"
+      ],
+      "GS_counters": {
+        "frames": 5040,
+        "qwords": 867523392,
+        "primitives": 100939601,
+        "host_errors": 0
+      },
+      "fullscreen_transition_starts": 6,
+      "VU1_interpreted_calls": 29762,
+      "EE_waits_at_least_8_ms": 378,
+      "longest_recorded_EE_wait_ms": 84.715,
+      "CoreAudio_max_callback_interval_ms": 33.465,
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "underruns": 12,
+        "concealed_frames": 93120,
+        "refill_callbacks": 86
+      },
+      "missing_PCM_frames": 5056,
+      "underruns_in_1500ms_by_fullscreen_command": [
+        2,
+        3,
+        1,
+        2,
+        0,
+        2
+      ],
+      "longest_successful_PCM_push_age_at_shortage_ms": 70.588,
+      "focused_GS_FPS": {
+        "samples": 38,
+        "median": 59.8,
+        "min": 7.0,
+        "below_55": 8
+      },
+      "port_1": {
+        "polls": 2634,
+        "noncentered_polls": 0,
+        "polls_with_buttons": 0
+      }
+    },
+    "warmed": {
+      "runner_SHA256": "ddb3d58fac95ceb60aec01b57a3dfc197ecb072f627f3a91b020d9386dbc8491",
+      "log": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-replay-fullscreen-1796588552996461000/stderr",
+        "SHA256": "07c081bf1a0f2c52493f150aaa3079e67e812da0b194129f22d1e8120f854519"
+      },
+      "command": {
+        "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/production-queue-warm-replay-fullscreen-1796588552996461000/command.json",
+        "SHA256": "ce568afde1439c5b61515418559893fb3f815bb6b4e0c5dfa225b6cba635c1c2"
+      },
+      "stop": [
+        5040,
+        24797390046,
+        "frame limit reached"
+      ],
+      "GS_counters": {
+        "frames": 5040,
+        "qwords": 867523392,
+        "primitives": 100939601,
+        "host_errors": 0
+      },
+      "fullscreen_transition_starts": 6,
+      "VU1_interpreted_calls": 0,
+      "EE_waits_at_least_8_ms": 2,
+      "longest_recorded_EE_wait_ms": 17.157,
+      "CoreAudio_max_callback_interval_ms": 22.038,
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "underruns": 3,
+        "concealed_frames": 27744,
+        "refill_callbacks": 26
+      },
+      "missing_PCM_frames": 1120,
+      "underruns_in_1500ms_by_fullscreen_command": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "longest_successful_PCM_push_age_at_shortage_ms": 77.551,
+      "focused_GS_FPS": {
+        "samples": 37,
+        "median": 59.8,
+        "min": 46.9,
+        "below_55": 4
+      },
+      "port_1": {
+        "polls": 2623,
+        "noncentered_polls": 0,
+        "polls_with_buttons": 0
+      }
+    },
+    "input": "The DualShock 4 was connected to SDL port 1 as PS4 Controller. Only the existing neutral replay reached the guest. Six AppKit fullscreen commands per case.",
+    "audio_device": "SDL CoreAudio at 48 kHz stereo, callback block 1024 frames.",
+    "output_integrity": "Visible runs check stop condition, EE cycles and sample counts. The separate headless pair checks complete state and PCM content.",
+    "GS_counters_match": true
+  },
+  "remaining_shortages": {
+    "analysis": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/vu-window-exclusive-summary.json",
+      "SHA256": "164c4177057822a894efeb95818addf49cca4d48a63f40df13e5941711cb2219"
+    },
+    "latest_PCM_push_ages_ms": [
+      66.652,
+      12.2,
+      77.551
+    ],
+    "callback_intervals_at_shortage_ms": [
+      21.336,
+      21.334,
+      21.924
+    ],
+    "intervals_between_EE_publishes_overlapping_the_two_long_PCM_gaps_ms": [
+      198.813,
+      335.732
+    ],
+    "GS_render_queue_wall_interval_overlapping_first_gap_ms": 130.168,
+    "GS_render_queue_CPU_in_that_interval_ms": 0.136,
+    "scope": "No recorded EE present-call wait of at least 8 ms overlapped the shortages. Another producer wait or scheduling delay remains possible."
+  },
+  "reproduction": {
+    "case_runner": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/run.py",
+      "SHA256": "3f360e69084b77a6bbaa5629a6408a4a38cd4d896896db7f907a309d122cf626"
+    },
+    "private_relink": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/replay_input_probe.py",
+      "SHA256": "bdb03ab84910700b0e52849e3c53c9b9174394e45840904170db86a1c9759f9d"
+    },
+    "analysis": {
+      "private_path": ".work/m6-native-window/2026-12-06/C505-rhodes-transition-trace/window_comparison.py",
+      "SHA256": "20e912f5c8d1d1c7a3da3433d143d710ded5fb48b8e460c51b3aa554b10cf63a"
+    },
+    "args": [
+      "fullscreen",
+      "--require-dualshock",
+      "--fixed-input"
+    ],
+    "builds": [
+      "production-queue-replay",
+      "production-queue-warm-replay"
+    ]
+  },
+  "limits": [
+    "Diagnostic builds on a host also running Windows QEMU and the DSP VM. Host load and actual window timing can vary.",
+    "Host FPS measures GS cadence. Physical presentation times, subjective listening and broader M6 acceptance are open."
+  ]
+}
