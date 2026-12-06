@@ -849,9 +849,12 @@ open while independent work may continue.
   on the upper stone shelf. The card hashes match the input.
   [C484](../evidence/gow2-prometheus-rope-ascent.json).
   In C485, both climb the steps, go around the scaffold, fight during
-  the crossing and descend into the Rage door area. Door opening
-  and the next in-game save remain open.
+  the crossing and descend into the Rage door area.
   [C485](../evidence/gow2-prometheus-rage-door.json).
+  In C486, both break the door with Rage, swing across the cavern using
+  the same inputs and reach the altar approach. Each runtime has a
+  checkpoint. Writing and reloading the next in-game save remain open.
+  [C486](../evidence/gow2-prometheus-hand-cavern.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

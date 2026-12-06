@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "C486",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481. Bounded checkpoint continuation through the Rage-marked door and Hand Cavern grapple to the approach to the next in-game altar in the Metal package and PCSX2 reference.",
+  "landmarks": {
+    "native": {
+      "guard_defeated": 36048,
+      "harpy_defeated": 37298,
+      "rage_orbs": 37603,
+      "sealed_door": 37888,
+      "breached_door": 38036,
+      "inside_cavern": 38378,
+      "cavern_combat": 39396,
+      "grapple_prompt": 40086,
+      "airborne_grapple": 40311,
+      "opposite_bank": 40527,
+      "blue_chest": 41366,
+      "altar_in_sight": 41922,
+      "altar_with_second_sentries": 42440,
+      "altar_checkpoint": 42705
+    },
+    "pcsx2": {
+      "guard_defeated": 36822,
+      "rage_orbs": 37275,
+      "sealed_door": 37800,
+      "rage_strike": 37881,
+      "breached_door": 38065,
+      "inside_cavern": 38409,
+      "cavern_combat": 39438,
+      "grapple_prompt": 40086,
+      "airborne_grapple": 40338,
+      "opposite_bank": 40554,
+      "blue_chest": 41409,
+      "altar_in_sight": 42098,
+      "altar_checkpoint": 42760
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "case": "c486-native-altar-interact",
+      "member": "checkpoints/native-hand-cavern.state",
+      "sha256": "0db89d01cd63fd5ac0d54f5d287e07a7ea0dc52bb15d6f137e4694e148d88727",
+      "saved_frame": 42705,
+      "stop": [
+        42706,
+        210118629964,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "case": "c486-ref-altar-bank",
+      "member": "checkpoints/pcsx2-hand-cavern.p2s",
+      "sha256": "f7181df7cb455f0d9537aa40ebea88eb8fcafbbeface66d7c29f5c4824418f5c",
+      "saved_frame": 42761,
+      "stop": [
+        42761,
+        210388902765,
+        "frame limit reached"
+      ]
+    }
+  },
+  "Metal_release_runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "shared_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "verified_route_runs": 48,
+  "limits": [
+    "Both runs opened the original door in Rage and reached the Hand Cavern altar approach by ordinary controller input. The second Sentry group and in-game altar write/readback remain open.",
+    "Each case stopped at its configured frame limit. Memory cards were copied and unchanged. A retained runtime state is separate from an in-game save.",
+    "Different combat inputs and starting frame phases were retained. The shared grapple input shows the same landmark progression without establishing full state equality, a continuous campaign or physical AV/input acceptance."
+  ],
+  "reproduction": {
+    "driver": ".work/m5-campaign/2026-12-06/C486-rage-door-and-save/replay.py",
+    "seal": ".work/m5-campaign/2026-12-06/C486-rage-door-and-save/seal.py",
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C486-rage-door-and-save/C486-hand-cavern.zip",
+      "bytes": 64657938,
+      "sha256": "14c4ece0d38a5a6114be9965853325d10bcc5346e9ede030bed104d25b3f1c81",
+      "entries": 301
+    },
+    "guard-probes": {
+      "file": ".work/m5-campaign/2026-12-06/C486-rage-door-and-save/guard-probes.zip",
+      "bytes": 7686919,
+      "sha256": "bba4d4fc4d930c50f55983fb83dd0e48a10d76cb770d1d485303ea8cdaab66ca",
+      "entries": 59
+    },
+    "chest-probes": {
+      "file": ".work/m5-campaign/2026-12-06/C486-rage-door-and-save/chest-probes.zip",
+      "bytes": 4945543,
+      "sha256": "de2ea776b0ac9e26289050e82543514a9ccdc9aaffe5110f8ef6cf12ea2d1aca",
+      "entries": 34
+    },
+    "parent": {
+      "file": ".work/m5-campaign/2026-12-06/C485-return-chain/C485-return-chain.zip",
+      "bytes": 67530016,
+      "sha256": "b5575fb055cce8c57b4bcff47a3312972996cb8915d8161c06b58d3ae9ea2d8a",
+      "entries": 110
+    }
+  }
+}

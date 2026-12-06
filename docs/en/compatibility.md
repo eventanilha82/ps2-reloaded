@@ -152,8 +152,11 @@ Each runtime retains its own checkpoint and preserves the card.
 [Ascent](../evidence/gow2-prometheus-rope-ascent.json).
 The next steps lead to the scaffold. Both replays grab the chain from the
 front, fight during the crossing and descend into the Rage door area.
-Door opening and the next in-game save remain open.
 [Crossing](../evidence/gow2-prometheus-rage-door.json).
+Both replays break the door with Rage, grapple across the cavern and reach
+the altar area. Combat by the altar and writing and reloading the next
+in-game save remain open.
+[Cavern](../evidence/gow2-prometheus-hand-cavern.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

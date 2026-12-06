@@ -852,8 +852,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C484](evidence/gow2-prometheus-rope-ascent.json).
   No C485, os dois sobem os degraus, contornam o andaime, combatem
   durante a travessia e descem na área da porta de Rage.
-  Abertura da porta e save pelo jogo seguem abertos.
   [C485](evidence/gow2-prometheus-rage-door.json).
+  No C486, os dois quebram a porta com Rage, atravessam a caverna pelo
+  gancho com os mesmos comandos e chegam perto do altar. Há um checkpoint
+  por runtime. A gravação e a leitura do próximo save continuam abertas.
+  [C486](evidence/gow2-prometheus-hand-cavern.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
