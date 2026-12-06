@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "id": "C513",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481, wall and ceiling approach after the C512 cold loads of The Hand Cavern slot 10.",
+  "setup": {
+    "parent": "docs/evidence/gow2-hand-cavern-slot-ten.json",
+    "retail_iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "isolated_card_unchanged_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+    "original_card_unchanged_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+    "native": {
+      "backend": "Metal 2×, headless, opt-in PCSX2 mixer",
+      "runner_sha256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+      "start_snapshot_sha256": "92975186f1dfcbfedd632780fa142ee8c3095924aec8f0df60d49cbfe126eb43"
+    },
+    "pcsx2": {
+      "backend": "PCSX2 2.8.2 x86_64, software GS 1×, original EE recompiler",
+      "runner": {
+        "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+        "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      },
+      "core": {
+        "file": ".work/m5-headless-reference/2026-11-17/build/pcsx2/libPCSX2.a",
+        "sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+      },
+      "start_snapshot_sha256": "6292b8a4b5ff034123b95671df3aa401b95d28d72a88ae288d14d4711594ee3d"
+    }
+  },
+  "observations": {
+    "same_relative_inputs": "Both pass the sentries, reach the wall, climb and register a Brutal Kill while hanging.",
+    "high_wall": "Separate attempts reach the underside of the stalactites in both runtimes.",
+    "retry": "Each run returns to the lit altar via the in-game restart after a defeat. The two defeats occur in different attempts and at different positions.",
+    "limits": "Checkpoint resumes; game state, timing, further route progression and physical audio remain separate acceptance areas."
+  },
+  "runs": {
+    "native": {
+      "c513-native-leave-altar": {
+        "from": "base",
+        "actual_stop": [
+          3475,
+          17097402245,
+          "frame limit reached"
+        ],
+        "result_sha256": "614abf7b52d499f873a744aeeca2ca3f007b2481152107160569f96f753acc77",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "frame_03200.ppm",
+          "frame_03440.ppm"
+        ]
+      },
+      "c513-native-climb-wall": {
+        "from": "c513-native-leave-altar",
+        "actual_stop": [
+          3834,
+          18863725326,
+          "frame limit reached"
+        ],
+        "result_sha256": "d2100511dbff258cb5493d6c032d6224bbf5718d9e5f5533317c01b9d5865d44",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "frame_03560.ppm",
+          "frame_03760.ppm"
+        ]
+      },
+      "c513-native-wall-guards": {
+        "from": "c513-native-climb-wall",
+        "actual_stop": [
+          4393,
+          21614072405,
+          "frame limit reached"
+        ],
+        "result_sha256": "09f0a19dc7b889aec60a8885b517d60e21fe7aedbbf5907cd128338a924e78f1",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "frame_04144.ppm",
+          "frame_04368.ppm"
+        ]
+      },
+      "c513-native-ceiling-turn": {
+        "from": "c513-native-wall-guards",
+        "actual_stop": [
+          4912,
+          24167614682,
+          "frame limit reached"
+        ],
+        "result_sha256": "11b8a9093dfc28ad1a627d97b9137b07d8260f87d3d1245438520568f16cfa0e",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "frame_04628.ppm",
+          "frame_04888.ppm"
+        ]
+      },
+      "c513-native-ceiling-up": {
+        "from": "c513-native-ceiling-turn",
+        "actual_stop": [
+          5351,
+          26327547365,
+          "frame limit reached"
+        ],
+        "result_sha256": "3debf2f042639a64278ac5dda115d6ad7667beb4ddba0d71c9458ec66863c7cc",
+        "archive": "ceiling-phase",
+        "retained_captures": [
+          "frame_05115.ppm",
+          "frame_05335.ppm"
+        ]
+      },
+      "c513-native-upper-left": {
+        "from": "c513-native-ceiling-up",
+        "actual_stop": [
+          5974,
+          29392782124,
+          "frame limit reached"
+        ],
+        "result_sha256": "beeed007a9a9a0396554dc46db4d5cf837157967bc7e92ef3c302dab2481ae6e",
+        "archive": "ceiling-phase",
+        "retained_captures": [
+          "frame_05376.ppm",
+          "frame_05712.ppm",
+          "frame_05936.ppm"
+        ]
+      },
+      "c513-native-ridge-up": {
+        "from": "c513-native-upper-left",
+        "actual_stop": [
+          6621,
+          32576099766,
+          "frame limit reached"
+        ],
+        "result_sha256": "b7e4f10d2b165290e771388604162c180459da99f75ef8c818e09b74bf3f16d8",
+        "archive": "return-phase",
+        "retained_captures": [
+          "frame_06420.ppm",
+          "frame_06600.ppm"
+        ]
+      },
+      "c513-native-ceiling-left": {
+        "from": "c513-native-ridge-up",
+        "actual_stop": [
+          7295,
+          35892260646,
+          "frame limit reached"
+        ],
+        "result_sha256": "0b556f72c9f1976cf036ac5ecd20bf058e9b94c0daf5dd923fc191a14ff06af2",
+        "archive": "return-phase",
+        "retained_captures": [
+          "frame_06868.ppm",
+          "frame_07208.ppm"
+        ]
+      },
+      "c513-native-retry": {
+        "from": "c513-native-ceiling-left",
+        "actual_stop": [
+          7582,
+          37304335083,
+          "frame limit reached"
+        ],
+        "result_sha256": "d35ebe5c40a1c5f1f07e3acfce34990f7f37221a0b8f3ba440cb152cd6094eef",
+        "archive": "return-phase",
+        "retained_captures": [
+          "frame_07392.ppm",
+          "frame_07440.ppm",
+          "frame_07488.ppm"
+        ]
+      }
+    },
+    "pcsx2": {
+      "c513-ref-leave-altar": {
+        "from": "base",
+        "actual_stop": [
+          4050,
+          19926136791,
+          "frame limit reached"
+        ],
+        "result_sha256": "cb9e00534194b1e1ea09188dcccf1420de3f4bda484111ec3a241f0811a4fd71",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "God of War II_frame03760.png",
+          "God of War II_frame04040.png"
+        ]
+      },
+      "c513-ref-climb-wall": {
+        "from": "c513-ref-leave-altar",
+        "actual_stop": [
+          4410,
+          21697379991,
+          "frame limit reached"
+        ],
+        "result_sha256": "d1ca7b76dd2a74ef261961b1f0a4168cd6ffc0f9de83fb07004c095f34eda184",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "God of War II_frame04160.png",
+          "God of War II_frame04400.png"
+        ]
+      },
+      "c513-ref-wall-guards": {
+        "from": "c513-ref-climb-wall",
+        "actual_stop": [
+          4970,
+          24452647191,
+          "frame limit reached"
+        ],
+        "result_sha256": "8b6b8cdc60ba55e8647f67f6de2646ac6f36ea6cd8a513f7d6b7c48881968e23",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "God of War II_frame04536.png",
+          "God of War II_frame04928.png"
+        ]
+      },
+      "c513-ref-ceiling-turn": {
+        "from": "c513-ref-wall-guards",
+        "actual_stop": [
+          5490,
+          27011109591,
+          "frame limit reached"
+        ],
+        "result_sha256": "04108c0142940c52d3901f42f841ef51a0dff229f94ffd78586b917e2f8adebd",
+        "archive": "wall-phase",
+        "retained_captures": [
+          "God of War II_frame05252.png",
+          "God of War II_frame05460.png"
+        ]
+      },
+      "c513-ref-retry": {
+        "from": "c513-ref-ceiling-turn",
+        "actual_stop": [
+          5778,
+          28428104151,
+          "frame limit reached"
+        ],
+        "result_sha256": "e528b5854345f958fd44dab8256633c7de812dcb983a21f73aa42a94bb7b9733",
+        "archive": "ceiling-phase",
+        "retained_captures": [
+          "God of War II_frame05520.png",
+          "God of War II_frame05664.png",
+          "God of War II_frame05760.png"
+        ]
+      },
+      "c513-ref-reclimb": {
+        "from": "c513-ref-retry",
+        "actual_stop": [
+          6398,
+          31478578551,
+          "frame limit reached"
+        ],
+        "result_sha256": "6ce427ac0379e202aae84f49460992c9c9ce8b0915f2b2a65cb2bfe64e00fe7c",
+        "archive": "ceiling-phase",
+        "retained_captures": [
+          "God of War II_frame05824.png",
+          "God of War II_frame06160.png",
+          "God of War II_frame06384.png"
+        ]
+      },
+      "c513-ref-ridge-fight": {
+        "from": "c513-ref-reclimb",
+        "actual_stop": [
+          7046,
+          34666816311,
+          "frame limit reached"
+        ],
+        "result_sha256": "0352abf5455f7174db854dd700c039a5c410364db83af482bfb6fae8ac728c38",
+        "archive": "return-phase",
+        "retained_captures": [
+          "God of War II_frame06540.png",
+          "God of War II_frame07020.png"
+        ]
+      },
+      "c513-ref-upper-left": {
+        "from": "c513-ref-ridge-fight",
+        "actual_stop": [
+          7670,
+          37736971191,
+          "frame limit reached"
+        ],
+        "result_sha256": "3724ab079e4d5c4a72576b52a0060aec01eff76f6fbe6b8f685cfbc31136ae2e",
+        "archive": "return-phase",
+        "retained_captures": [
+          "God of War II_frame07392.png",
+          "God of War II_frame07616.png"
+        ]
+      },
+      "c513-ref-ridge-up": {
+        "from": "c513-ref-upper-left",
+        "actual_stop": [
+          8318,
+          40925208951,
+          "frame limit reached"
+        ],
+        "result_sha256": "7c591835c1a612de4cea89fc8a830e11b54e8c9e3196cfcc4c181d01593bf109",
+        "archive": "return-phase",
+        "retained_captures": [
+          "God of War II_frame08040.png",
+          "God of War II_frame08280.png"
+        ]
+      }
+    }
+  },
+  "checkpoints_for_next_replay": {
+    "native": {
+      "case": "c513-native-ridge-up",
+      "snapshot_member": "native/c513-native-ridge-up/end.state",
+      "snapshot_sha256": "9835a7b241eade064a890f60ae60786d0a027d5c5f55cc72e95095272dedaaa1",
+      "result_sha256": "b7e4f10d2b165290e771388604162c180459da99f75ef8c818e09b74bf3f16d8"
+    },
+    "pcsx2": {
+      "case": "c513-ref-ridge-up",
+      "snapshot_member": "pcsx2/c513-ref-ridge-up/profile/reference-end.p2s",
+      "snapshot_sha256": "a81399d25c6109cb6ba73e578140f5c3d54c6a150d2662929dcc4c2eee02f652",
+      "result_sha256": "7c591835c1a612de4cea89fc8a830e11b54e8c9e3196cfcc4c181d01593bf109"
+    }
+  },
+  "reproduction": {
+    "archives": {
+      "wall-phase": {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/wall-phase.zip",
+        "sha256": "45a4317a64472e1e3240b97d846659c279ef8037ab2d2ca18fdb46d716583367",
+        "bytes": 15925097,
+        "entries": 56
+      },
+      "ceiling-phase": {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/ceiling-phase.zip",
+        "sha256": "f6e4e81e55eeb9d201ab847faa99d31f68d6dfe26dc1b5242a85838bded0d577",
+        "bytes": 9385790,
+        "entries": 33
+      },
+      "return-phase": {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/return-phase.zip",
+        "sha256": "567720d41a100877a184162fa76c77376007eafd1c778e1a10980cf52d36d16d",
+        "bytes": 50908919,
+        "entries": 48
+      }
+    },
+    "parent_archive": {
+      "file": ".work/m5-campaign/2026-12-06/C512-hand-cavern-roundtrip/C512-hand-cavern-roundtrip.zip",
+      "bytes": 46482094,
+      "sha256": "e671b6981005ef0d89db3cc0799f5420a70f570b15fe5c5c49111e544a305528",
+      "entries": 49
+    },
+    "local_replay_driver": {
+      "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/replay.py",
+      "sha256": "a369dfc880248be630a740dbccd559a707952ef0cd7b0629c68e619e98e31205"
+    },
+    "local_receipt_generator": {
+      "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/evidence.py",
+      "sha256": "750ce1e716ed615ee96471f61c0193767bd3e1df6b618d24f2ba415ec8e641a9"
+    },
+    "reference_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    },
+    "ordered_plans": [
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/leave-altar.json",
+        "sha256": "b5e04387cb520dffe5e10b1ae0f987ee1fce2d690877623f0740f28e638cb942"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/climb-wall.json",
+        "sha256": "f5098cd4a506f1c8cf926dde3b6a93bf327da9d6c9554962c6903f87ba51d78b"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/wall-guards.json",
+        "sha256": "661831bd08241756e88b360b29ec3ba935025d8816071ed0780579352c928c5d"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/turn-ceiling.json",
+        "sha256": "df335e69e3906ad11eb6319f93540ffbb22b756acdf54a5f8b1fba5964d055fd"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/ceiling-and-retry.json",
+        "sha256": "20f5e50dadd1e31792243820f6b730936d00d34da1ec0be9c8d047e314668fc8"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/upper-wall.json",
+        "sha256": "29add9f30d4cdb9d62f9148d0d4dfc1b241795943701944f3b37646d66c28d7e"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/ceiling-route.json",
+        "sha256": "f027c69aee533b02b0eb5185f34341f74fef03dbd2db78776cf46bab1d93d011"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/ceiling-traverse.json",
+        "sha256": "1036ce82adf974fb36ecdff73a72e2b206caf363f5bd722cefd6b3037cfb668e"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/retry-and-rise.json",
+        "sha256": "17e617db73ef130eb259b29c8c14aedbc9ec6b44f6a0e53e0fa5c18e467cdc9f"
+      }
+    ],
+    "restore_command_from_project_root": "python3 .work/m5-campaign/2026-12-06/C513-pegasus-return/replay.py restore-frontier"
+  }
+}

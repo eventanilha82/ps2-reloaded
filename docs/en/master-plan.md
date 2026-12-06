@@ -867,6 +867,11 @@ open while independent work may continue.
   the menu in fresh processes. The unconfirmed control and both reads
   retain the card hashes. Campaign acceptance has its own check.
   [C512](../evidence/gow2-hand-cavern-slot-ten.json).
+  In C513, matched inputs take both runtimes to the wall and register a
+  finishing move during the climb. Both reach the stalactites and return
+  to the altar by restarting after defeats at different points. There is
+  an upper-wall checkpoint for each runtime.
+  [C513](../evidence/gow2-hand-cavern-wall.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

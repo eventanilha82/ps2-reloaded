@@ -162,6 +162,10 @@ no slot 10 de uma cópia. Em processos novos, ambos leem cada gravação pelo
 menu e voltam ao altar. O cartão original e as cópias usadas nas leituras
 preservam seus hashes. [Slot 9](evidence/gow2-hand-cavern-card.json) ·
 [Slot 10](evidence/gow2-hand-cavern-slot-ten.json).
+Dos checkpoints do slot 10, os mesmos comandos levam os dois runtimes à
+parede e acionam uma finalização durante a escalada. Em tentativas próprias,
+ambos alcançam as estalactites. Cada runtime volta ao altar ao confirmar o
+reinício depois de uma derrota. [Escalada e reinício](evidence/gow2-hand-cavern-wall.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

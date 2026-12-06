@@ -869,6 +869,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   slot pelo menu em processos novos. O controle sem confirmação e as
   leituras mantêm o hash dos cartões. A campanha conserva seu critério
   de aceite. [C512](evidence/gow2-hand-cavern-slot-ten.json).
+  No C513, os mesmos comandos levam os dois runtimes à parede e registram
+  uma finalização durante a escalada. Ambos chegam às estalactites e
+  voltam ao altar por reinício após derrotas em pontos diferentes. Há
+  um checkpoint de retomada na parte alta por runtime.
+  [C513](evidence/gow2-hand-cavern-wall.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

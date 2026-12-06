@@ -161,6 +161,10 @@ writes it in slot 10 on a copy. Both runtimes load each save from the
 menu in fresh processes and return to the altar. The original card and
 the copies used for reading retain their hashes.
 [Slot 9](../evidence/gow2-hand-cavern-card.json) · [Slot 10](../evidence/gow2-hand-cavern-slot-ten.json).
+From the slot 10 checkpoints, matched inputs take both runtimes to the wall
+and trigger a finishing move during the climb. Both reach the stalactites in
+separate attempts. Each runtime returns to the altar after confirming a
+restart following defeat. [Climb and restart](../evidence/gow2-hand-cavern-wall.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
