@@ -843,8 +843,11 @@ open while independent work may continue.
   [C479](../evidence/gow2-prometheus-arena-clear.json).
   In C481, both climb the ledges, open the health chest and reach the
   rope base from their own checkpoints at the Fire of Olympus.
-  The climb and next in-game save remain open.
   [C481](../evidence/gow2-prometheus-rope-base.json).
+  C484 uses the same relative inputs on both runtimes. After retreating
+  to the chest, the replays jump on the move, climb the rope and land
+  on the upper stone shelf. The card hashes match the input, and the
+  next in-game save remains open. [C484](../evidence/gow2-prometheus-rope-ascent.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

@@ -144,8 +144,12 @@ The combat routes bring down the barrier and both reach the brazier beyond
 the arena. The run retains one checkpoint per runtime and preserves the cards.
 [Arena after Prometheus](../evidence/gow2-prometheus-arena-clear.json).
 From the Fire of Olympus, both runtimes climb the two snowy ledges, open
-the health chest and reach the rope base. The climb and next in-game save
-remain open. [Rope base](../evidence/gow2-prometheus-rope-base.json).
+the health chest and reach the rope base.
+[Rope base](../evidence/gow2-prometheus-rope-base.json).
+After retreating to the chest and jumping on the move, both replays grab
+the rope, climb to the pulley and jump to the stone shelf on the right.
+Each runtime retains its own checkpoint and preserves the card. The next
+in-game save remains open. [Ascent](../evidence/gow2-prometheus-rope-ascent.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

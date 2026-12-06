@@ -145,8 +145,12 @@ Os roteiros de combate derrubam a barreira e os dois chegam ao braseiro
 além da arena. O ensaio conserva um checkpoint por runtime e os cartões.
 [Arena após Prometeu](evidence/gow2-prometheus-arena-clear.json).
 Do Fogo do Olimpo, os dois runtimes sobem os dois patamares nevados,
-abrem o baú de vida e chegam à base da corda. A subida e o próximo save
-do jogo seguem pendentes. [Base da corda](evidence/gow2-prometheus-rope-base.json).
+abrem o baú de vida e chegam à base da corda.
+[Base da corda](evidence/gow2-prometheus-rope-base.json).
+Recuando até o baú e saltando em movimento, os dois replays agarram a
+corda, sobem à roldana e saltam para a plataforma de pedra à direita.
+Cada runtime retém seu checkpoint e preserva o cartão. O próximo save
+do jogo segue aberto. [Subida](evidence/gow2-prometheus-rope-ascent.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
