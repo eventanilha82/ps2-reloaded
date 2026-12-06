@@ -837,8 +837,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O C477 carrega o checkpoint de combate v27 no runner do pacote Metal
   `c4ed8b1`. O corte em v47 repete o estado final, os ciclos na parada e
   o trecho PCM do replay contínuo. Com os mesmos comandos, os runners v27
-  e v47 divergem em duas de quatro capturas e no PCM. A barreira da
-  arena segue fechada. [C477](evidence/gow2-prometheus-metal-package-resume.json).
+  e v47 divergem em duas de quatro capturas e no PCM.
+  [C477](evidence/gow2-prometheus-metal-package-resume.json).
+  No C479, ambos gastam 2.500 orbes no nível 2 do arco de Typhon, vencem o
+  combate por roteiros próprios, cruzam a passagem e alcançam o mesmo
+  braseiro. Os cartões mantêm o hash ao final dos trechos.
+  [C479](evidence/gow2-prometheus-arena-clear.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

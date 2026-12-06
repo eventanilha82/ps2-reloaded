@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "C479",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481 after Prometheus. AOT GS/Metal 2\u00d7 on the prepared Mac and original PCSX2 software reference. Headless gameplay from the separately recorded C477 checkpoints.",
+  "comparison": {
+    "shared_menu_inputs": true,
+    "Typhons_Bane_final_level": 2,
+    "red_orb_cost_per_runner": 2500,
+    "red_orbs_before_after": {
+      "Metal": [
+        2613,
+        113
+      ],
+      "PCSX2": [
+        2713,
+        213
+      ]
+    },
+    "shared_final_analog_inputs": [
+      "6:ly:245:72",
+      "60:lx:255:78"
+    ],
+    "combat_routes_use_distinct_inputs_and_anchors": true
+  },
+  "landmarks": {
+    "Metal": {
+      "last_minotaur_finisher": 24352,
+      "sentinel_finisher": 24672,
+      "last_barrier_visible_sample": 24783,
+      "barrier_absent": 24816,
+      "brazier": 25228
+    },
+    "PCSX2": {
+      "sentinel_finisher": 24624,
+      "barrier_absent": 24738,
+      "brazier": 25396
+    }
+  },
+  "Metal_release_runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "shared_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "checkpoints": {
+    "native": {
+      "case": "c479-native-snow-path",
+      "member": "checkpoints/native-c479-native-snow-path.state",
+      "state_sha256": "3569f3a8b14acbe6113db1bfcaddbdeab5da9819cd0e4679f7b4796f5b2b483a",
+      "saved_frame": 25237,
+      "stop": [
+        25238,
+        124173973802,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "case": "c479-snow-path",
+      "member": "checkpoints/pcsx2-c479-snow-path.p2s",
+      "state_sha256": "cbe576a56a8fc8941616ec105132416f955dc3669508e48560a8f668a0ad7f9d",
+      "saved_frame": 25403,
+      "stop": [
+        25403,
+        124985459805,
+        "frame limit reached"
+      ]
+    }
+  },
+  "verified_processes_and_cards": 30,
+  "limits": [
+    "Scoped arena and traversable exit. No campaign completion or new in-game memory-card save.",
+    "Separate combat routes and runtime snapshots. Equality across runtimes is untested.",
+    "No window, physical input, physical audio or presentation-performance test."
+  ],
+  "reproduction": {
+    "driver": ".work/m5-campaign/2026-12-06/C479-prometheus-arena/replay.py",
+    "seal": ".work/m5-campaign/2026-12-06/C479-prometheus-arena/seal.py",
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C479-prometheus-arena/C479-prometheus-arena.zip",
+      "bytes": 82194378,
+      "sha256": "72ccd636bae3e042d04a63bff3e5193da232110843882b978282112b8d02e289",
+      "entries": 184
+    },
+    "menu": {
+      "archive": ".work/m5-campaign/2026-12-06/C479-prometheus-arena/menu-evidence.zip",
+      "size_bytes": 2523072,
+      "sha256": "878c95d1b1d5a9db797b2bcca53d2d12974b89432d9f97d758930f2deef6d50d",
+      "entries": 55,
+      "verified_cases": {
+        "native": 5,
+        "pcsx2": 4
+      },
+      "scope": "Pre-upgrade menu navigation. The upgrade and arena continuation are in the main C479 archive."
+    },
+    "parent_archive": {
+      "file": ".work/m5-campaign/2026-12-06/C477-prometheus-current/C477-prometheus-current.zip",
+      "bytes": 87171080,
+      "SHA256": "4954631523454f9c56bc9fa85cc41f7533df1efacb84170d99de844232c38dac",
+      "entries": 101
+    }
+  }
+}

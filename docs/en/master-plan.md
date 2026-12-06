@@ -836,7 +836,11 @@ open while independent work may continue.
   runner. Cutting at v47 matches the final state, stop cycle count and
   corresponding PCM from the continuous replay. With the same inputs,
   the v27 and v47 runners differ in two of four captures and in PCM.
-  The arena gate remains closed. [C477](../evidence/gow2-prometheus-metal-package-resume.json).
+  [C477](../evidence/gow2-prometheus-metal-package-resume.json).
+  In C479, both spend 2,500 orbs to reach level 2 of Typhon's Bane, win
+  the fight along separate routes, cross the passage and reach the same
+  brazier. The memory cards remain byte-identical throughout these replays.
+  [C479](../evidence/gow2-prometheus-arena-clear.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
