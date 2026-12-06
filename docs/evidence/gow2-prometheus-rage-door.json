@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "C485",
+  "date": "2026-12-06",
+  "scope": "God of War II SCUS-97481. Bounded resumed gameplay from the C484 upper shelf to the far bank of the return chain, beside the Rage-marked door, in Metal and PCSX2.",
+  "Metal_release_runner_SHA256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "shared_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "shared_relative_inputs": true,
+  "verified_route_runs": 22,
+  "landmarks": {
+    "native": {
+      "grab_horizontal_chain": 33005,
+      "chain_combat": 33761,
+      "far_bank_rage_door": 34916
+    },
+    "pcsx2": {
+      "grab_horizontal_chain": 33189,
+      "chain_combat": 33920,
+      "far_bank_rage_door": 35119
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "member": "checkpoints/native-rage-door.state",
+      "sha256": "65e7eb7ee4cac9241045dec04696e295abf855e1c1deacde60cb9b959a16393f",
+      "saved_frame": 34935,
+      "stop": [
+        34936,
+        171889297565,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "member": "checkpoints/pcsx2-rage-door.p2s",
+      "sha256": "4b1214e000f0226de8e3ecf5e5ca6e196d4af58c2255b7e4d7280d4d2e0a8169",
+      "saved_frame": 35135,
+      "stop": [
+        35135,
+        172868067645,
+        "frame limit reached"
+      ]
+    }
+  },
+  "limits": [
+    "The crossing reaches the Rage-marked door area. Door opening and the next in-game save remain open.",
+    "Separate states and frame phases. The result establishes landmarks and gameplay inputs in this segment. Campaign, cross-runtime state equality and physical device tests retain separate acceptance."
+  ],
+  "reproduction": {
+    "driver": ".work/m5-campaign/2026-12-06/C485-return-chain/replay.py",
+    "seal": ".work/m5-campaign/2026-12-06/C485-return-chain/seal.py",
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-06/C485-return-chain/C485-return-chain.zip",
+      "bytes": 67530016,
+      "sha256": "b5575fb055cce8c57b4bcff47a3312972996cb8915d8161c06b58d3ae9ea2d8a",
+      "entries": 110
+    },
+    "upper-steps": {
+      "file": ".work/m5-campaign/2026-12-06/C485-return-chain/upper-steps.zip",
+      "bytes": 8568437,
+      "sha256": "9a4e19a317c5d87f5becc45f82887c5fd774994dae30269890b713d890236515",
+      "entries": 68
+    },
+    "platform-walk": {
+      "file": ".work/m5-campaign/2026-12-06/C485-return-chain/platform-walk.zip",
+      "bytes": 4137234,
+      "sha256": "2513d0a2bd0e8441968acd73ebdf2bc24ed1b05f0f9b7d98dba941b7fcf69d9d",
+      "entries": 37
+    },
+    "chain-probes": {
+      "file": ".work/m5-campaign/2026-12-06/C485-return-chain/chain-probes.zip",
+      "bytes": 9275463,
+      "sha256": "f120ea127219ea2b9a8bcafb913f08e4bb16af82251327b8d55efa18ec7f3122",
+      "entries": 43
+    },
+    "combat-probes": {
+      "file": ".work/m5-campaign/2026-12-06/C485-return-chain/combat-probes.zip",
+      "bytes": 3154469,
+      "sha256": "a01b5c439acd2a38bd8e1db7f374eeba628fb588e48485f899cb7294bd7da596",
+      "entries": 17
+    },
+    "parent": {
+      "file": ".work/m5-campaign/2026-12-06/C484-prometheus-rope-ascent/C484-rope-ascent.zip",
+      "bytes": 66177650,
+      "sha256": "fb531777b885972dc426173a1d086c5757f9dafd75cb9045ed0920e15628bbc2",
+      "entries": 106
+    }
+  }
+}

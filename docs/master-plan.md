@@ -848,8 +848,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C481](evidence/gow2-prometheus-rope-base.json).
   O C484 usa os mesmos comandos relativos nos dois runtimes. Após recuar
   até o baú, os replays saltam em movimento, sobem a corda e pousam na
-  plataforma de pedra acima. Os cartões mantêm o hash e o próximo save
-  segue aberto. [C484](evidence/gow2-prometheus-rope-ascent.json).
+  plataforma de pedra acima. Os cartões mantêm o hash.
+  [C484](evidence/gow2-prometheus-rope-ascent.json).
+  No C485, os dois sobem os degraus, contornam o andaime, combatem
+  durante a travessia e descem na área da porta de Rage.
+  Abertura da porta e save pelo jogo seguem abertos.
+  [C485](evidence/gow2-prometheus-rage-door.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

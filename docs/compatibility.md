@@ -149,8 +149,12 @@ abrem o baú de vida e chegam à base da corda.
 [Base da corda](evidence/gow2-prometheus-rope-base.json).
 Recuando até o baú e saltando em movimento, os dois replays agarram a
 corda, sobem à roldana e saltam para a plataforma de pedra à direita.
-Cada runtime retém seu checkpoint e preserva o cartão. O próximo save
-do jogo segue aberto. [Subida](evidence/gow2-prometheus-rope-ascent.json).
+Cada runtime retém seu checkpoint e preserva o cartão.
+[Subida](evidence/gow2-prometheus-rope-ascent.json).
+Os degraus seguintes levam ao andaime. Os dois replays agarram a corrente
+pela frente, combatem durante a travessia e descem na área da porta de Rage.
+A abertura da porta e o próximo save seguem abertos.
+[Travessia](evidence/gow2-prometheus-rage-door.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

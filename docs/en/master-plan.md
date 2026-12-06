@@ -846,8 +846,12 @@ open while independent work may continue.
   [C481](../evidence/gow2-prometheus-rope-base.json).
   C484 uses the same relative inputs on both runtimes. After retreating
   to the chest, the replays jump on the move, climb the rope and land
-  on the upper stone shelf. The card hashes match the input, and the
-  next in-game save remains open. [C484](../evidence/gow2-prometheus-rope-ascent.json).
+  on the upper stone shelf. The card hashes match the input.
+  [C484](../evidence/gow2-prometheus-rope-ascent.json).
+  In C485, both climb the steps, go around the scaffold, fight during
+  the crossing and descend into the Rage door area. Door opening
+  and the next in-game save remain open.
+  [C485](../evidence/gow2-prometheus-rage-door.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

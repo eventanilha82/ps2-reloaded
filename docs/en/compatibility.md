@@ -148,8 +148,12 @@ the health chest and reach the rope base.
 [Rope base](../evidence/gow2-prometheus-rope-base.json).
 After retreating to the chest and jumping on the move, both replays grab
 the rope, climb to the pulley and jump to the stone shelf on the right.
-Each runtime retains its own checkpoint and preserves the card. The next
-in-game save remains open. [Ascent](../evidence/gow2-prometheus-rope-ascent.json).
+Each runtime retains its own checkpoint and preserves the card.
+[Ascent](../evidence/gow2-prometheus-rope-ascent.json).
+The next steps lead to the scaffold. Both replays grab the chain from the
+front, fight during the crossing and descend into the Rage door area.
+Door opening and the next in-game save remain open.
+[Crossing](../evidence/gow2-prometheus-rage-door.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
