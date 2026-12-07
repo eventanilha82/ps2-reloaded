@@ -618,6 +618,10 @@ open while independent work may continue.
   saved-state members differing and health of 31 in the segmented run and
   41 in the uninterrupted run. The landing, door and save remain open.
   [C549](../evidence/gow1-athens-second-ballista.json).
+  In C550, analog-stick trials started after the grab end in a fall in
+  both profiles. A preemptive Square and Circle sequence throws an enemy
+  in each. The resulting states reload to attempt the far-side platform.
+  The door and save remain open. [C550](../evidence/gow1-athens-rope-combat.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

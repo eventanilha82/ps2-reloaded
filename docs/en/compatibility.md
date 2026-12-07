@@ -178,6 +178,11 @@ the bolt and sets the rope. A double jump with forward movement grabs
 the rope from below. Both replays enter the suspended fight. The
 far-side landing remains open.
 [Second ballista](../evidence/gow1-athens-second-ballista.json).
+In runs resumed from different points on the rope, Square followed by
+Circle throws an enemy and leaves Kratos hanging in both profiles. In the
+660-frame extension, the final capture shows another grab in Reloaded
+and Kratos hanging freely in PCSX2. The far-side platform and next save
+remain open. [Rope combat](../evidence/gow1-athens-rope-combat.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

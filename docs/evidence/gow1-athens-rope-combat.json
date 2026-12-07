@@ -1,0 +1,290 @@
+{
+  "id": "C550",
+  "date": "2026-12-07",
+  "scope": "Bounded GoW I rope-combat continuations on Reloaded Metal 2\u00d7 and PCSX2 software 1\u00d7 from C549.",
+  "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "source_inputs_unchanged": true,
+  "observation": {
+    "grips": "Both runtimes show a lethal fall in the neutral, fast cardinal, fast perimeter and fast left/right trials once the hold has begun.",
+    "preempt": "The short preemptive Square then Circle sequence throws an enemy and leaves Kratos on the rope in both profiles. Reloaded at 37224 is hanging with health 18; PCSX2 is hanging at the last capture 37152, with health 44 at the 37198 state.",
+    "direction_control": "With the initial direction inverted, Reloaded is still held in the last capture at 37224. The two PCSX2 directions show the same landmarks on their local start.",
+    "extension": "Loading the exact preemptive state and continuing right through the common 660-frame plan keeps the two routes at the rope. Reloaded is grabbed in the last capture at 37840; in PCSX2 Kratos is hanging freely in the 37840 capture.",
+    "scope_limit": "The far ledge, door and in-game save were not reached. The independently seeded profiles do not establish equivalence of state, AI timing or HP."
+  },
+  "completed_frame_limited_runs": {
+    "native": 14,
+    "pcsx2": 14
+  },
+  "grip_controls": {
+    "native": {
+      "grip-neutral": [
+        {
+          "frame": 36192,
+          "member": "runs/native/grip-neutral/frames/frame_36192.ppm",
+          "sha256": "c13164ebe23ef145b7997205528bcf33c3d2f98a7a0af4b516d0906dedda59e3"
+        },
+        {
+          "frame": 36240,
+          "member": "runs/native/grip-neutral/frames/frame_36240.ppm",
+          "sha256": "bfcc4ca0dd643bf55ee9c997321fa3e44acb346d31d1eddd2ad7506f8cbaa64b"
+        }
+      ],
+      "grip-cardinal-fast": [
+        {
+          "frame": 36240,
+          "member": "runs/native/grip-cardinal-fast/frames/frame_36240.ppm",
+          "sha256": "3475a37fecaaeeea8637633c7e32b1dd37dcd17fd31c4b0030b6c00ad8394a07"
+        }
+      ],
+      "grip-perimeter-fast": [
+        {
+          "frame": 36240,
+          "member": "runs/native/grip-perimeter-fast/frames/frame_36240.ppm",
+          "sha256": "73918758fcdf04080e3ff63391662e6b322a267996df97f086ee837444d5939c"
+        }
+      ],
+      "grip-flicks-fast": [
+        {
+          "frame": 36240,
+          "member": "runs/native/grip-flicks-fast/frames/frame_36240.ppm",
+          "sha256": "e9b41819a858ad2789baa6e70272507a83003932c3f50126e826b489980d2b4f"
+        }
+      ]
+    },
+    "pcsx2": {
+      "grip-neutral": [
+        {
+          "frame": 37056,
+          "member": "runs/pcsx2/grip-neutral/frames/God of War_frame37056.png",
+          "sha256": "091c781a28c90d3fd92b423151a45bc2701308514958a0f44451c963d874c242"
+        }
+      ],
+      "grip-cardinal-fast": [
+        {
+          "frame": 37056,
+          "member": "runs/pcsx2/grip-cardinal-fast/frames/God of War_frame37056.png",
+          "sha256": "589494b0af8bf09d31c68143cb9346e463678a839a93c9b1263a524962e4208d"
+        }
+      ],
+      "grip-perimeter-fast": [
+        {
+          "frame": 37056,
+          "member": "runs/pcsx2/grip-perimeter-fast/frames/God of War_frame37056.png",
+          "sha256": "1bda774cdece0f13998b144065aacccde0c83077f86afea78cb032681bf8726d"
+        }
+      ],
+      "grip-flicks-fast": [
+        {
+          "frame": 37056,
+          "member": "runs/pcsx2/grip-flicks-fast/frames/God of War_frame37056.png",
+          "sha256": "79bb85598e58b7866ff65895a3d289e573346c91da9e7bd2ee63184268dd8c58"
+        }
+      ]
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "preempt-likely": {
+        "anchor": "preempt-rope",
+        "start_frame": 36792,
+        "end_frame": 37224,
+        "stop": [
+          37225,
+          183151452241,
+          "frame limit reached"
+        ],
+        "health_at_state": 18,
+        "state_sha256": "5d5f66710ed879ad050343a8369bfab88fd15789bd56c28cde6566a78686e928",
+        "seed_sha256": "5bc408f774bd439a66b86dcbab149273bbe0594ccef2766c483538165f30527c",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "capture_count": 6,
+        "process_receipt": "runs/native/preempt-likely/process.json",
+        "retained_captures": [
+          {
+            "frame": 37152,
+            "member": "runs/native/preempt-likely/frames/frame_37152.ppm",
+            "sha256": "e26559d3c7b1ef3b2f6502396c336765989101d6476758d485581f1f8c02aaac"
+          },
+          {
+            "frame": 37224,
+            "member": "runs/native/preempt-likely/frames/frame_37224.ppm",
+            "sha256": "f734767f2f0066913a80252436f705b7a2f7bb26265ef442cdc5a03fce9fe532"
+          }
+        ],
+        "retained_state": {
+          "bytes": 45207734,
+          "member": "runs/native/preempt-likely/end.state",
+          "sha256": "5d5f66710ed879ad050343a8369bfab88fd15789bd56c28cde6566a78686e928"
+        },
+        "vu1_fallback_calls": 1732
+      },
+      "preempt-inverse": {
+        "anchor": "preempt-rope",
+        "start_frame": 36792,
+        "end_frame": 37224,
+        "stop": [
+          37225,
+          183151452245,
+          "frame limit reached"
+        ],
+        "health_at_state": 26,
+        "state_sha256": "5fc14424ba3a55fa3c57f31c66c910f82f854c87c23a08dc59537f12c364f5a8",
+        "seed_sha256": "5bc408f774bd439a66b86dcbab149273bbe0594ccef2766c483538165f30527c",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "capture_count": 6,
+        "process_receipt": "runs/native/preempt-inverse/process.json",
+        "retained_captures": [
+          {
+            "frame": 37224,
+            "member": "runs/native/preempt-inverse/frames/frame_37224.ppm",
+            "sha256": "95edd3cfc6c0925d4c76f6f3ca9caa77ab055f03c41d5fc811363d3bb9c63287"
+          }
+        ],
+        "vu1_fallback_calls": 1732
+      },
+      "rope-nahead": {
+        "anchor": "preempt-likely",
+        "start_frame": 37224,
+        "end_frame": 37884,
+        "stop": [
+          37885,
+          186398731442,
+          "frame limit reached"
+        ],
+        "health_at_state": 28,
+        "state_sha256": "6594ae4d9a845011cde0dead750d29dd8517506e5990d897d24d32b24f4446be",
+        "seed_sha256": "5d5f66710ed879ad050343a8369bfab88fd15789bd56c28cde6566a78686e928",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "capture_count": 6,
+        "process_receipt": "runs/native/rope-nahead/process.json",
+        "retained_captures": [
+          {
+            "frame": 37840,
+            "member": "runs/native/rope-nahead/frames/frame_37840.ppm",
+            "sha256": "219b802ecbbcd4897c64ac6599e533a6fb68614efb166fea71f199fdab5474a6"
+          }
+        ],
+        "vu1_fallback_calls": 2644
+      }
+    },
+    "pcsx2": {
+      "preempt-likely": {
+        "anchor": "preempt-rope",
+        "start_frame": 36766,
+        "end_frame": 37198,
+        "stop": [
+          37198,
+          183018299151,
+          "frame limit reached"
+        ],
+        "health_at_state": 44,
+        "state_sha256": "01ad157800dbac0148fdbdaadebc9e31938dd841256272cfcaf676fa1d3df637",
+        "seed_sha256": "1de76a7854fe19e2e997f144887152148faf0344982d53a9903f29dc93d14258",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "capture_count": 6,
+        "process_receipt": "runs/pcsx2/preempt-likely/process.json",
+        "retained_captures": [
+          {
+            "frame": 36936,
+            "member": "runs/pcsx2/preempt-likely/frames/God of War_frame36936.png",
+            "sha256": "b808ac5bddbefb7ee12fc89a7668a4a79de0ae2003bebb49d9241499a784e6e5"
+          },
+          {
+            "frame": 37152,
+            "member": "runs/pcsx2/preempt-likely/frames/God of War_frame37152.png",
+            "sha256": "6638ad8760a1b6fd8feeeb27773904acd875280b639826b5bbc017ae8550d242"
+          }
+        ],
+        "retained_state": {
+          "bytes": 18175280,
+          "member": "runs/pcsx2/preempt-likely/reference-end.p2s",
+          "sha256": "01ad157800dbac0148fdbdaadebc9e31938dd841256272cfcaf676fa1d3df637"
+        }
+      },
+      "preempt-inverse": {
+        "anchor": "preempt-rope",
+        "start_frame": 36766,
+        "end_frame": 37198,
+        "stop": [
+          37198,
+          183018299151,
+          "frame limit reached"
+        ],
+        "health_at_state": 44,
+        "state_sha256": "cd3277be185981fd99c8c0bccb32ac5bd6ff15aa97fa93d331ee9b9d1d363e74",
+        "seed_sha256": "1de76a7854fe19e2e997f144887152148faf0344982d53a9903f29dc93d14258",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "capture_count": 6,
+        "process_receipt": "runs/pcsx2/preempt-inverse/process.json",
+        "retained_captures": [
+          {
+            "frame": 36936,
+            "member": "runs/pcsx2/preempt-inverse/frames/God of War_frame36936.png",
+            "sha256": "8e0e44b0c3dd75ad4183db9645911406c2cbde71257035437d298309312334c7"
+          },
+          {
+            "frame": 37152,
+            "member": "runs/pcsx2/preempt-inverse/frames/God of War_frame37152.png",
+            "sha256": "3486d73f6c0cd7e153f82ec503570599e6d3e0055a4cc7435055d0b8c1387759"
+          }
+        ]
+      },
+      "rope-nahead": {
+        "anchor": "preempt-likely",
+        "start_frame": 37198,
+        "end_frame": 37858,
+        "stop": [
+          37858,
+          186265578351,
+          "frame limit reached"
+        ],
+        "health_at_state": 34,
+        "state_sha256": "eedb2b50548a90624c552a50ced07298c73db0f3a74b381d0caeeb4b5daab06d",
+        "seed_sha256": "01ad157800dbac0148fdbdaadebc9e31938dd841256272cfcaf676fa1d3df637",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "capture_count": 6,
+        "process_receipt": "runs/pcsx2/rope-nahead/process.json",
+        "retained_captures": [
+          {
+            "frame": 37840,
+            "member": "runs/pcsx2/rope-nahead/frames/God of War_frame37840.png",
+            "sha256": "e2092dae424c22f92762552ea1202263022531eecfdc3b12268a0d4e67cf1532"
+          }
+        ],
+        "retained_state": {
+          "bytes": 18228104,
+          "member": "runs/pcsx2/rope-nahead/reference-end.p2s",
+          "sha256": "eedb2b50548a90624c552a50ced07298c73db0f3a74b381d0caeeb4b5daab06d"
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "base_commit": "bba68cd",
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C549": {
+        "file": ".work/m5-hydra-phase/2026-12-07/C549-second-ballista/C549-second-ballista.zip",
+        "sha256": "40121cf81ff32160317cac6a477144f25d4389014ada1c3e9ef52d5781c91fac",
+        "bytes": 348933271,
+        "files": 475
+      }
+    },
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-07/C550-rope-crossing/C550-athens-rope-combat.zip",
+      "files": 138,
+      "bytes": 70804844,
+      "sha256": "29711c63958f2830a7e8e7da1a00443ee00d46b81d1dfa4ffe386549d808ccbf"
+    },
+    "verified_retained_state_members": {
+      "runs/native/preempt-likely/end.state": "5d5f66710ed879ad050343a8369bfab88fd15789bd56c28cde6566a78686e928",
+      "runs/pcsx2/preempt-likely/reference-end.p2s": "01ad157800dbac0148fdbdaadebc9e31938dd841256272cfcaf676fa1d3df637",
+      "runs/pcsx2/rope-nahead/reference-end.p2s": "eedb2b50548a90624c552a50ced07298c73db0f3a74b381d0caeeb4b5daab06d"
+    }
+  }
+}

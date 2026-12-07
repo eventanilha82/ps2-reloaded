@@ -176,6 +176,11 @@ dispara o projétil e estende a corda. O salto duplo com avanço agarra a
 corda a partir do piso. Os replays entram no combate suspenso, com a
 chegada à plataforma oposta ainda pendente.
 [Segunda balista](evidence/gow1-athens-second-ballista.json).
+Em retomadas a partir de pontos distintos na corda, Quadrado seguido de
+Círculo derruba um inimigo e deixa Kratos pendurado em ambos os perfis.
+Na extensão de 660 quadros, a última captura mostra um novo agarrão no
+Reloaded e Kratos livre na referência. A plataforma e o próximo save
+seguem pendentes. [Combate na corda](evidence/gow1-athens-rope-combat.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

@@ -621,6 +621,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   final coincide, dez componentes do estado divergem e a vida é 31 no
   segmentado e 41 no contínuo. Pouso, porta e save seguem abertos.
   [C549](evidence/gow1-athens-second-ballista.json).
+  No C550, controles de analógico aplicados após o início do agarrão
+  terminam em queda nos dois perfis. Antecipar Quadrado e Círculo derruba
+  um inimigo em cada um. Os estados dessa sequência reabrem para a tentativa
+  de avançar à plataforma. Porta e save seguem abertos.
+  [C550](evidence/gow1-athens-rope-combat.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
