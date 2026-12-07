@@ -593,6 +593,12 @@ open while independent work may continue.
   Both runtimes topple the statue, regain control after the scene and use
   the same input to descend to the courtyard and read the damaged gate.
   [C546](../evidence/gow1-athens-fortress-statue.json).
+  C547 repeats the 1,776-frame route from the gate to the upper
+  terrace via the statue head and both ladders. The uninterrupted run
+  reaches the same playable area and preserves Reloaded’s final state
+  byte for byte. PCSX2 matches cycles and HUD, with eight of its 16
+  saved-state members differing, including EE RAM.
+  [C547](../evidence/gow1-athens-fortress-high-ladder.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

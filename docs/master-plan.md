@@ -597,6 +597,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   próprios. Os dois derrubam a estátua, retomam o controle depois da cena
   e usam os mesmos comandos para descer ao pátio e ler o portão danificado.
   [C546](evidence/gow1-athens-fortress-statue.json).
+  O C547 repete o trajeto de 1.776 quadros do portão ao terraço, pela
+  cabeça da estátua e pelas duas escadas. A rodada contínua chega ao
+  mesmo ponto jogável e conserva o estado final do Reloaded byte a
+  byte. No PCSX2, ciclos e HUD coincidem e oito dos 16 componentes
+  salvos divergem, incluindo a RAM EE.
+  [C547](evidence/gow1-athens-fortress-high-ladder.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

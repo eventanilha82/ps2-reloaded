@@ -161,6 +161,12 @@ In the continuation, the same R2 sequence topples the statue from each
 runtime's own starting state. Both regain control after the scene, descend
 the ladder and reach the damaged gate. R2 opens the same message.
 [Fortress statue](../evidence/gow1-athens-fortress-statue.json).
+The same input reaches the fallen head and climbs both ladders in both
+runtimes. On the upper terrace, the first pillar breaks in both. The
+uninterrupted replay preserves Reloaded’s full final state. PCSX2 reaches
+the same area with the same cycles and differs in its saved state across
+the two runs.
+[Fortress ladders](../evidence/gow1-athens-fortress-high-ladder.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

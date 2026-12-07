@@ -1,0 +1,1737 @@
+{
+  "schema": 1,
+  "id": "C547",
+  "date": "2026-12-07",
+  "scope": "GoW I from the damaged Fortress gate to the upper terrace, replayed in isolated Metal 2\u00d7 and PCSX2 software 1\u00d7 profiles using a common C542 card.",
+  "observed": [
+    "The same replay follows the fallen statue, lands on its head and climbs the two ladders to the upper terrace in both runtimes.",
+    "The 1776-frame continuous run reaches the upper terrace in each runtime. It preserves Reloaded\u2019s complete serialized state, stop, HUD and 95 interpreted calls. The PCSX2 runs have matching stops and HUD, with differences in eight of sixteen stored checkpoint members, including EE RAM.",
+    "The first pillar breaks under the shared attack sequence on the upper terrace in both runtimes."
+  ],
+  "limits": [
+    "The root cause of the PCSX2 checkpoint-member differences is open.",
+    "The upper terrace fight, second pillar, rooftop exit and next in-game save remain open.",
+    "The comparisons use runtime-specific starting states and headless laboratory builds."
+  ],
+  "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "source_inputs_unchanged": true,
+  "checkpoints": {
+    "native": {
+      "head": "head-top-north",
+      "upper_terrace": "early-wide-ladder",
+      "first_pillar_lowered": "first-pillar-short"
+    },
+    "pcsx2": {
+      "head": "head-top-north",
+      "upper_terrace": "early-wide-ladder",
+      "first_pillar_lowered": "first-pillar-short",
+      "continuous_upper_terrace": "courtyard-continuous"
+    }
+  },
+  "common_input": [
+    [
+      "scout-gate-front",
+      "scout-gate-front"
+    ],
+    [
+      "rubble-left-end",
+      "rubble-left-end"
+    ],
+    [
+      "jump-to-head",
+      "jump-to-head"
+    ],
+    [
+      "hold-climb",
+      "hold-climb"
+    ],
+    [
+      "head-top-north",
+      "head-top-north"
+    ],
+    [
+      "head-ladder",
+      "head-ladder"
+    ],
+    [
+      "gorgon-balcony-exit",
+      "gorgon-balcony-exit"
+    ],
+    [
+      "early-second-ladder",
+      "early-second-ladder"
+    ],
+    [
+      "early-wide-ladder",
+      "early-wide-ladder"
+    ],
+    [
+      "courtyard-continuous",
+      "courtyard-continuous"
+    ],
+    [
+      "upper-pillar-sweep",
+      "upper-pillar-sweep"
+    ],
+    [
+      "first-pillar-short",
+      "first-pillar-short"
+    ],
+    [
+      "pillar-far-hit",
+      "pillar-far-hit"
+    ]
+  ],
+  "continuity": {
+    "Metal_2x": {
+      "segments": [
+        "scout-gate-front",
+        "rubble-left-end",
+        "head-top-north",
+        "early-wide-ladder"
+      ],
+      "continuous": "courtyard-continuous",
+      "frames": 1776,
+      "matched": {
+        "state_sha256": true,
+        "stop": true,
+        "hud": true
+      },
+      "health": [
+        42,
+        42
+      ],
+      "interpreted_calls": [
+        95,
+        95
+      ]
+    },
+    "PCSX2_software_1x": {
+      "segments": [
+        "scout-gate-front",
+        "rubble-left-end",
+        "head-top-north",
+        "early-wide-ladder"
+      ],
+      "continuous": "courtyard-continuous",
+      "frames": 1776,
+      "matched": {
+        "state_sha256": false,
+        "stop": true,
+        "hud": true
+      },
+      "health": [
+        30,
+        30
+      ],
+      "checkpoint_member_count": 16,
+      "different_checkpoint_members": {
+        "PCSX2 Internal Structures.dat": {
+          "size_bytes": [
+            129962,
+            129962
+          ],
+          "sha256": [
+            "de1e7ec2756efec22b474e878b688b1b6cb4ba30174ea7a340f32a43f969b612",
+            "9bdabbf93830cf715b3f4fbfd6804fec8887bde3e55f86c32b8c0f6bca0125e5"
+          ],
+          "different_bytes": 926
+        },
+        "eeMemory.bin": {
+          "size_bytes": [
+            33554432,
+            33554432
+          ],
+          "sha256": [
+            "75b3bebd1586413d878d278a9d46f7f4ccb226f02c82549836268a29539071d2",
+            "4b05a2e50c3c2e352049375486710f0db2e5b91d1d6dec9c320d4828aa592de7"
+          ],
+          "different_bytes": 4837183
+        },
+        "iopMemory.bin": {
+          "size_bytes": [
+            2097152,
+            2097152
+          ],
+          "sha256": [
+            "d43ff804f812399e0f4f2c5739cacd0f80c12d178b0b2d5fd93270ac0f2bd846",
+            "5618e569080866c8dfac13333be9bfc0dff8d7c9aaf078358ad9c64e973b8342"
+          ],
+          "different_bytes": 954
+        },
+        "eeHwRegs.bin": {
+          "size_bytes": [
+            65536,
+            65536
+          ],
+          "sha256": [
+            "b5be38058d5053f1e77bf0466c87aee1a2d8e93a5ad38e19178fd37dfe5c8e7a",
+            "eeb194e7e7e205829e836ed8ae624b064626491809d883c67e3a3ab90adc7df7"
+          ],
+          "different_bytes": 9
+        },
+        "vu1Memory.bin": {
+          "size_bytes": [
+            16384,
+            16384
+          ],
+          "sha256": [
+            "945dbd75a9623ab4fb89624e1517718bddb10a0b6ac4880c41fe972e70334d58",
+            "04bf34634090726ddd9132171a057c5e95e1a7375af9a4194303b991ea889bfc"
+          ],
+          "different_bytes": 3884
+        },
+        "SPU2.bin": {
+          "size_bytes": [
+            2178992,
+            2178992
+          ],
+          "sha256": [
+            "15b65ba2a14a07606ca3c17097f5eaa35d911d3811cca8e0804dcb5a2bf50743",
+            "d7a1352778bdba6986fb34b068469db8d99b945eb4a1192356e67fea3229c38c"
+          ],
+          "different_bytes": 39065
+        },
+        "GS.bin": {
+          "size_bytes": [
+            4194813,
+            4194813
+          ],
+          "sha256": [
+            "81a88e2481e06fc2d9cb5a325b842479a4955efc37eb89b8d9d3315e1d312747",
+            "47d4c694801714cb74b2994c88c94cf8f1c8235fd67aed8a95a1e95bbf3bb78a"
+          ],
+          "different_bytes": 813757
+        },
+        "Screenshot.png": {
+          "size_bytes": [
+            282499,
+            282573
+          ],
+          "sha256": [
+            "b82515d37aa46d8171d9294bad26b537538af68e1347140df2feaeb79d388831",
+            "58b3b99f9fb7638c5887cd0b82bcd8c540bea0f9032e453d6e2a061e96f27221"
+          ],
+          "different_bytes": 281135
+        }
+      }
+    }
+  },
+  "runtimes": {
+    "Metal_2x": {
+      "chest-approach": {
+        "state_sha256": "19896ab75a182ceac8dc95a5bd7e3fc4c4e5b2bb70b221132596ffe88b383d4f",
+        "saved_frame": 23712,
+        "archive_member": "native/native-statue-rubble/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "gate": {
+        "state_sha256": "551069d6118ff8643b47ead18231ef3ce46cdc70e2eba7a24e8658b8763d5d67",
+        "saved_frame": 22416,
+        "archive_member": "native/native-find-head/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "ladder-base": {
+        "state_sha256": "7ab89c224886e388a2e5fbda50fc0f9fa23af98b5a4c107c23694a40691d6658",
+        "saved_frame": 21936,
+        "archive_member": "native/native-ladder-base/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "scout-gate-front": {
+        "anchor": "gate",
+        "start_frame": 22416,
+        "span": 396,
+        "every": 24,
+        "presses": [
+          "72:cross:8",
+          "94:cross:8",
+          "160:cross:8",
+          "183:cross:8"
+        ],
+        "axes": [
+          "4:ly:255:143",
+          "46:lx:54:69"
+        ],
+        "saved_frame": 22812,
+        "stop": [
+          22813,
+          112242682801,
+          "frame limit reached"
+        ],
+        "state_sha256": "52be1cbe41e976132d2691dc217f739ae3f99d8dd08b605c9e033192bb6d7382",
+        "seed_sha256": "551069d6118ff8643b47ead18231ef3ce46cdc70e2eba7a24e8658b8763d5d67",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 95,
+        "captures": {
+          "native/scout-gate-front/frames/frame_22440.ppm": "70924d996c2983722278f94b1c22d7df0878ea204f82a3b2a1c4f433ba27366b",
+          "native/scout-gate-front/frames/frame_22584.ppm": "952ee5f6cd00e8e99ea83fbdb5eabb45e04519ddf6bd64a8837963248dbc3d67",
+          "native/scout-gate-front/frames/frame_22800.ppm": "e5b01ed562c5b41c9a5d2cddfdc2abb58171fbcc5030dbf85e014490c12ed386"
+        }
+      },
+      "rubble-left-end": {
+        "anchor": "scout-gate-front",
+        "start_frame": 22812,
+        "span": 396,
+        "every": 24,
+        "presses": [],
+        "axes": [
+          "4:ly:238:20",
+          "27:lx:0:158"
+        ],
+        "saved_frame": 23208,
+        "stop": [
+          23209,
+          114191050325,
+          "frame limit reached"
+        ],
+        "state_sha256": "1955203e6b5c75172489f2f4b14473fa282be76fd327719aa7fca70d3d1c1ae9",
+        "seed_sha256": "52be1cbe41e976132d2691dc217f739ae3f99d8dd08b605c9e033192bb6d7382",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 0,
+        "captures": {
+          "native/rubble-left-end/frames/frame_22824.ppm": "c70fd323e2c4524467f3f9127bffa30cf1a432dc0a76c320ed808aca49817115",
+          "native/rubble-left-end/frames/frame_22968.ppm": "0d8fb3b5ef6cc1e788c4f9adda15f1b3f7c714123059255c89c73e1050599159",
+          "native/rubble-left-end/frames/frame_23016.ppm": "674174e3ccf6fca8566b1339879703267fccdd5095f0ea1e53023ce117f20fe7",
+          "native/rubble-left-end/frames/frame_23208.ppm": "81f391ce304298bcb9751c66585209bc3f77b62e3bcca79a4bee0f681afc2d1d"
+        }
+      },
+      "jump-to-head": {
+        "anchor": "rubble-left-end",
+        "start_frame": 23208,
+        "span": 288,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "29:cross:8"
+        ],
+        "axes": [
+          "4:lx:18:34",
+          "30:ly:26:22"
+        ],
+        "saved_frame": 23496,
+        "stop": [
+          23497,
+          115608044881,
+          "frame limit reached"
+        ],
+        "state_sha256": "12c168acfb630e92e2bada8893cd20e21f797a023afe8b8cf78b1e5627c1fad9",
+        "seed_sha256": "1955203e6b5c75172489f2f4b14473fa282be76fd327719aa7fca70d3d1c1ae9",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 0,
+        "captures": {
+          "native/jump-to-head/frames/frame_23256.ppm": "91ce550159163221a22ccf1527a979e458635394dc1b2da76f40c268000d571e",
+          "native/jump-to-head/frames/frame_23280.ppm": "2b5a07da14b6980629b3494a99c75b99b1c070c9651a2c545fa414ceb8e5c4a5",
+          "native/jump-to-head/frames/frame_23496.ppm": "4ca5518c1832320ba3e1f4de0ca5379ed35fcf81e145152cd157a0d226440e74"
+        }
+      },
+      "hold-climb": {
+        "anchor": "rubble-left-end",
+        "start_frame": 23208,
+        "span": 516,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "29:cross:8"
+        ],
+        "axes": [
+          "4:lx:18:34",
+          "30:ly:0:402"
+        ],
+        "saved_frame": 23724,
+        "stop": [
+          23725,
+          116729832245,
+          "frame limit reached"
+        ],
+        "state_sha256": "dfdae4a5f7c94ab8700b331510670af7d7cd513e9f1e7287a69775cc3dffa4cf",
+        "seed_sha256": "1955203e6b5c75172489f2f4b14473fa282be76fd327719aa7fca70d3d1c1ae9",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 0,
+        "captures": {
+          "native/hold-climb/frames/frame_23256.ppm": "f89501ed1becfccb2ce206eda35b5531470fe5259c0767681c77f37fa115560b",
+          "native/hold-climb/frames/frame_23280.ppm": "813ea5ffef21c9fe293557d74c4eaad2496f6a4bb2226085dbc08875e04015d0",
+          "native/hold-climb/frames/frame_23712.ppm": "581db3159973e0b00bded0aa1093d0d76a139af2483431a030f0a4667d5a51a1"
+        }
+      },
+      "head-top-north": {
+        "anchor": "rubble-left-end",
+        "start_frame": 23208,
+        "span": 312,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "31:cross:8"
+        ],
+        "axes": [
+          "4:lx:0:17",
+          "22:ly:0:29"
+        ],
+        "saved_frame": 23520,
+        "stop": [
+          23521,
+          115726127765,
+          "frame limit reached"
+        ],
+        "state_sha256": "d6d6247a05a47cc3eef0d3f3d43c80e009b3c55ebfd7608db1e2ad995a8d8912",
+        "seed_sha256": "1955203e6b5c75172489f2f4b14473fa282be76fd327719aa7fca70d3d1c1ae9",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 0,
+        "state_member": "native/head-top-north/end.state",
+        "captures": {
+          "native/head-top-north/frames/frame_23256.ppm": "a42870decbdd31a7595d4d22f8bdac62fda11101b547f163aee8e4556fb98774",
+          "native/head-top-north/frames/frame_23280.ppm": "5ec8e2c48e3efe981ad324741cc608292605ce952209214b49dd27fee28256a3",
+          "native/head-top-north/frames/frame_23520.ppm": "cc6b4c7e1687e65476b476ae4b1c0043845a5d1b06b740af558a1e9b0f8fc0f1"
+        }
+      },
+      "head-ladder": {
+        "anchor": "head-top-north",
+        "start_frame": 23520,
+        "span": 552,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "30:cross:8"
+        ],
+        "axes": [
+          "4:lx:0:21",
+          "32:ly:0:465"
+        ],
+        "saved_frame": 24072,
+        "stop": [
+          24073,
+          118442034003,
+          "frame limit reached"
+        ],
+        "state_sha256": "369e16fda15b54325df55792487bd7525e8f838ef44a4385edb2fcfe754ca6d1",
+        "seed_sha256": "d6d6247a05a47cc3eef0d3f3d43c80e009b3c55ebfd7608db1e2ad995a8d8912",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 0,
+        "captures": {
+          "native/head-ladder/frames/frame_23568.ppm": "a72e77ccc586590294e1696efc4fd8bcd63f895b8d8c939656139fe5657b8b2f",
+          "native/head-ladder/frames/frame_23688.ppm": "6c4cb498131b8f5a02b05a5ef440b71c9105e01e95debc4b7a187ee6264383a5",
+          "native/head-ladder/frames/frame_23736.ppm": "f2c62cdb0c1a1a6d867322fbd9c6b4276e44769706a59459dc41306bfaffac0b",
+          "native/head-ladder/frames/frame_24072.ppm": "c4cc52153ba989cf23c01ce4a600c4fa645a9cfe8b7c83b95a18f4fefb870ca5"
+        }
+      },
+      "gorgon-balcony-exit": {
+        "anchor": "head-ladder",
+        "start_frame": 24072,
+        "span": 564,
+        "every": 36,
+        "presses": [
+          "7:l1:16",
+          "68:square:8",
+          "229:l1:60"
+        ],
+        "axes": [
+          "26:lx:0:56",
+          "70:ly:0:343"
+        ],
+        "saved_frame": 24636,
+        "stop": [
+          24637,
+          121216981685,
+          "frame limit reached"
+        ],
+        "state_sha256": "de1e4643f8005bfeb9cabdbedbea537675ecd63aca1bde49d86d3dff09bade89",
+        "seed_sha256": "369e16fda15b54325df55792487bd7525e8f838ef44a4385edb2fcfe754ca6d1",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 38,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            38
+          ]
+        },
+        "vu_fallbacks": 43,
+        "captures": {
+          "native/gorgon-balcony-exit/frames/frame_24084.ppm": "ec50b18752632e0355e3ef458fe59abeef6abda3f94e08305d320cfd20304fe5",
+          "native/gorgon-balcony-exit/frames/frame_24300.ppm": "c7c12efdb582d6f05a172603b9e923ba7afcc84cd159246405dff914b8309092",
+          "native/gorgon-balcony-exit/frames/frame_24624.ppm": "4c520d70a64134a534558244200d791360360ba8e3b13e721053de8041529d1f"
+        }
+      },
+      "early-second-ladder": {
+        "anchor": "head-top-north",
+        "start_frame": 23520,
+        "span": 660,
+        "every": 36,
+        "presses": [
+          "7:cross:8",
+          "30:cross:8",
+          "322:l1:28"
+        ],
+        "axes": [
+          "4:lx:0:21",
+          "32:ly:0:183",
+          "224:lx:0:40",
+          "267:ly:0:354"
+        ],
+        "saved_frame": 24180,
+        "stop": [
+          24181,
+          118973406964,
+          "frame limit reached"
+        ],
+        "state_sha256": "5cdbfa8a9e3593e861504a7dfcdaa6cbcbec2b10b90040ac33562be34dff7b04",
+        "seed_sha256": "d6d6247a05a47cc3eef0d3f3d43c80e009b3c55ebfd7608db1e2ad995a8d8912",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 378,
+        "captures": {
+          "native/early-second-ladder/frames/frame_23760.ppm": "7ade41b26d3ad719a68b9a1242699c890340d967e91b7eea61cdf983bc7f38f2",
+          "native/early-second-ladder/frames/frame_24156.ppm": "d9767681c1895c5284764fcc0854ff053a6c99ee1e2d144d22cbdc1975032890"
+        }
+      },
+      "early-wide-ladder": {
+        "anchor": "head-top-north",
+        "start_frame": 23520,
+        "span": 672,
+        "every": 36,
+        "presses": [
+          "7:cross:8",
+          "30:cross:8",
+          "334:l1:18"
+        ],
+        "axes": [
+          "4:lx:0:21",
+          "32:ly:0:181",
+          "223:lx:0:64",
+          "288:ly:0:338"
+        ],
+        "saved_frame": 24192,
+        "stop": [
+          24193,
+          119032448405,
+          "frame limit reached"
+        ],
+        "state_sha256": "2f5fadda7f0c5146b7fde28d9bf066f1abb463da6f0b17a3b30722a1e6e234ad",
+        "seed_sha256": "d6d6247a05a47cc3eef0d3f3d43c80e009b3c55ebfd7608db1e2ad995a8d8912",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 0,
+        "state_member": "native/early-wide-ladder/end.state",
+        "captures": {
+          "native/early-wide-ladder/frames/frame_23760.ppm": "088303ad7dc52b6ee4db6daadc5d04c1a97ca7989e2db54eb54fb52b93ccd185",
+          "native/early-wide-ladder/frames/frame_23868.ppm": "6a56440824adc38b4d9fc695df6887118531901d2ef30b974c95c3af18ccb02d",
+          "native/early-wide-ladder/frames/frame_23976.ppm": "5915a5e46570ee11d0815b56b37e352ee0a0b8704cc456dc010c15dc60b1da8e",
+          "native/early-wide-ladder/frames/frame_24120.ppm": "dbdefa405731af9f6316253f1e4e5b257bcf8278a26061631cf15f2840820ccc",
+          "native/early-wide-ladder/frames/frame_24192.ppm": "9f31e78779aa5650923a94bc46b07801dae570e1c7e769694a644676b4ca988d"
+        }
+      },
+      "courtyard-continuous": {
+        "anchor": "gate",
+        "start_frame": 22416,
+        "span": 1776,
+        "every": 84,
+        "presses": [
+          "72:cross:8",
+          "94:cross:8",
+          "160:cross:8",
+          "183:cross:8",
+          "799:cross:8",
+          "823:cross:8",
+          "1111:cross:8",
+          "1134:cross:8",
+          "1438:l1:18"
+        ],
+        "axes": [
+          "4:ly:255:143",
+          "46:lx:54:69",
+          "400:ly:238:20",
+          "423:lx:0:158",
+          "796:lx:0:17",
+          "814:ly:0:29",
+          "1108:lx:0:21",
+          "1136:ly:0:181",
+          "1327:lx:0:64",
+          "1392:ly:0:338"
+        ],
+        "saved_frame": 24192,
+        "stop": [
+          24193,
+          119032448405,
+          "frame limit reached"
+        ],
+        "state_sha256": "2f5fadda7f0c5146b7fde28d9bf066f1abb463da6f0b17a3b30722a1e6e234ad",
+        "seed_sha256": "551069d6118ff8643b47ead18231ef3ce46cdc70e2eba7a24e8658b8763d5d67",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 95,
+        "captures": {
+          "native/courtyard-continuous/frames/frame_22428.ppm": "916f4968e75496dc9b3925cb73100059f5924f9835ed5f549f17ecbad4544c3d",
+          "native/courtyard-continuous/frames/frame_23184.ppm": "9dd05d2b83fbd416b7a412389dbf8d6a4849b47a6dc1c94e9ad543296497abe0",
+          "native/courtyard-continuous/frames/frame_23604.ppm": "12e8295a1c6e42a445c7da6f7d114db8a4bf95978fb7db3b357b1f984c2fc839",
+          "native/courtyard-continuous/frames/frame_23940.ppm": "a1927300ebe540b1b2cdc7555d484fc38720ccdca262a0cd2b5438a57cf53272",
+          "native/courtyard-continuous/frames/frame_24192.ppm": "9f31e78779aa5650923a94bc46b07801dae570e1c7e769694a644676b4ca988d"
+        }
+      },
+      "upper-pillar-sweep": {
+        "anchor": "early-wide-ladder",
+        "start_frame": 24192,
+        "span": 720,
+        "every": 36,
+        "presses": [
+          "4:l1:20",
+          "61:square:8",
+          "84:square:8",
+          "106:triangle:8",
+          "147:l1:18",
+          "194:square:8",
+          "216:square:8",
+          "239:triangle:8",
+          "289:circle:8",
+          "352:square:8",
+          "381:triangle:8",
+          "480:square:8",
+          "508:triangle:8"
+        ],
+        "axes": [
+          "26:lx:0:112",
+          "51:rx:0:7",
+          "163:lx:0:44",
+          "330:lx:0:19",
+          "438:ly:0:30"
+        ],
+        "saved_frame": 24912,
+        "stop": [
+          24913,
+          122574934804,
+          "frame limit reached"
+        ],
+        "state_sha256": "44fb644ec560aea4db1d800022df79165e0923749f9b5d61d02f8c4d908970a9",
+        "seed_sha256": "2f5fadda7f0c5146b7fde28d9bf066f1abb463da6f0b17a3b30722a1e6e234ad",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 32,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            32
+          ]
+        },
+        "vu_fallbacks": 656,
+        "captures": {
+          "native/upper-pillar-sweep/frames/frame_24228.ppm": "f4bcd8f53dd5771d1906399ba7cb87326cca827410cb968182baabc05c675b03",
+          "native/upper-pillar-sweep/frames/frame_24444.ppm": "0128cf291fefdce01d71060b9394f890c21d25b312adcfaa13d1783cd4bf676d",
+          "native/upper-pillar-sweep/frames/frame_24516.ppm": "04e123cf91c102073e75154b595d18bb06fc5ac089e82e493e0e0ea852b1e98a",
+          "native/upper-pillar-sweep/frames/frame_24912.ppm": "165e3eae2bc797e71834d4d05ef0a231aa5faceb9adca84b4deeab7089445732"
+        }
+      },
+      "first-pillar-short": {
+        "anchor": "early-wide-ladder",
+        "start_frame": 24192,
+        "span": 372,
+        "every": 36,
+        "presses": [
+          "4:l1:20",
+          "61:square:8",
+          "84:square:8",
+          "106:triangle:8",
+          "147:l1:18",
+          "194:square:8",
+          "216:square:8",
+          "239:triangle:8",
+          "289:circle:8",
+          "352:square:8"
+        ],
+        "axes": [
+          "26:lx:0:112",
+          "51:rx:0:7",
+          "163:lx:0:44",
+          "330:lx:0:19"
+        ],
+        "saved_frame": 24564,
+        "stop": [
+          24565,
+          120862733046,
+          "frame limit reached"
+        ],
+        "state_sha256": "0adb60a3621af8f54c54c015b69f07fd8b54c158b585f6ebc48c077265f81634",
+        "seed_sha256": "2f5fadda7f0c5146b7fde28d9bf066f1abb463da6f0b17a3b30722a1e6e234ad",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 42,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            42
+          ]
+        },
+        "vu_fallbacks": 342,
+        "state_member": "native/first-pillar-short/end.state",
+        "captures": {
+          "native/first-pillar-short/frames/frame_24372.ppm": "5cbf42cc1cc1b00229ca075ce6be893127a1a059e8cb8fb0bff9a2862e364d28",
+          "native/first-pillar-short/frames/frame_24516.ppm": "04e123cf91c102073e75154b595d18bb06fc5ac089e82e493e0e0ea852b1e98a",
+          "native/first-pillar-short/frames/frame_24552.ppm": "f1de018c4aecc10f8f8f637943e905962967603352a3d611150430068d0ba690"
+        }
+      },
+      "pillar-far-hit": {
+        "anchor": "first-pillar-short",
+        "start_frame": 24564,
+        "span": 588,
+        "every": 36,
+        "presses": [
+          "4:l1:18",
+          "63:square:8",
+          "86:square:8",
+          "108:triangle:8",
+          "156:square:8",
+          "178:square:8",
+          "202:triangle:8",
+          "269:circle:8",
+          "318:square:8",
+          "342:triangle:8",
+          "411:square:8",
+          "444:square:8",
+          "470:triangle:8"
+        ],
+        "axes": [
+          "28:ly:0:58",
+          "42:lx:80:35",
+          "208:ly:0:42",
+          "370:ly:0:40"
+        ],
+        "saved_frame": 25152,
+        "stop": [
+          25153,
+          123755763605,
+          "frame limit reached"
+        ],
+        "state_sha256": "8538bf78ac8ee5dbffa22960ae3a0e9f24ed719d5008e658f0ef7c141db44478",
+        "seed_sha256": "0adb60a3621af8f54c54c015b69f07fd8b54c158b585f6ebc48c077265f81634",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 27,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            27
+          ]
+        },
+        "vu_fallbacks": 333,
+        "captures": {
+          "native/pillar-far-hit/frames/frame_25128.ppm": "fb87a29b18cb2845d1a3bf1db5e1dc329e5b0d422259f4f979e731bfabf401b0"
+        }
+      }
+    },
+    "PCSX2_software_1x": {
+      "chest-approach": {
+        "state_sha256": "5b85e00901b9e67b1c9eab2e07e03b68dcddc3870f9d455378ae638034887463",
+        "saved_frame": 24276,
+        "archive_member": "pcsx2/ref-statue-rubble/reference-end.p2s",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "gate": {
+        "state_sha256": "3a61aead64c6e447ced3283b764c9aca66aed43393e787a3f3ba95c056a52834",
+        "saved_frame": 22980,
+        "archive_member": "pcsx2/ref-find-head/reference-end.p2s",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "ladder-base": {
+        "state_sha256": "eb7af2cc3329788bab10b832b85a86433aa509f8665cb0bf9d7319c1ae770dee",
+        "saved_frame": 22500,
+        "archive_member": "pcsx2/ref-ladder-base/reference-end.p2s",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "scout-gate-front": {
+        "anchor": "gate",
+        "start_frame": 22980,
+        "span": 396,
+        "every": 24,
+        "presses": [
+          "72:cross:8",
+          "94:cross:8",
+          "160:cross:8",
+          "183:cross:8"
+        ],
+        "axes": [
+          "4:ly:255:143",
+          "46:lx:54:69"
+        ],
+        "saved_frame": 23376,
+        "stop": [
+          23376,
+          115012400511,
+          "frame limit reached"
+        ],
+        "state_sha256": "a08b3f719b65514bea9cef3d4dfab00b1f3d5d5c8524035755526d83f79aa470",
+        "seed_sha256": "3a61aead64c6e447ced3283b764c9aca66aed43393e787a3f3ba95c056a52834",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/scout-gate-front/frames/God of War_frame22992.png": "4479e5ab556d61b7c8dd7d731c5f63a87c95a789dbcd5eba7bfd56a6991a1c1b",
+          "pcsx2/scout-gate-front/frames/God of War_frame23136.png": "45cad7f2c1b80158bc603816d1f106ecd085162148de109fbadff9542007888a",
+          "pcsx2/scout-gate-front/frames/God of War_frame23352.png": "bb8827bc9ae70f45c77726bfe1688fe919ceb05a46fd7d9eb8654898c9e337cd"
+        }
+      },
+      "rubble-left-end": {
+        "anchor": "scout-gate-front",
+        "start_frame": 23376,
+        "span": 396,
+        "every": 24,
+        "presses": [],
+        "axes": [
+          "4:ly:238:20",
+          "27:lx:0:158"
+        ],
+        "saved_frame": 23772,
+        "stop": [
+          23772,
+          116960768031,
+          "frame limit reached"
+        ],
+        "state_sha256": "578c6029c58cc0c1b1ddd5c806bbb5dfedf93053fcdb47910a3a50ff08e0c41d",
+        "seed_sha256": "a08b3f719b65514bea9cef3d4dfab00b1f3d5d5c8524035755526d83f79aa470",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/rubble-left-end/frames/God of War_frame23400.png": "94aa3983509bbe645f0e3b473fb40b8ba6386d80cc8e6cbea04624abb98dc6f5",
+          "pcsx2/rubble-left-end/frames/God of War_frame23544.png": "70c43009e212fc83273125640d673e51f023799cec956982ca10ae3a80c88f84",
+          "pcsx2/rubble-left-end/frames/God of War_frame23592.png": "0028da93787473454237e538e36289f3e9589a562a3f136d41f4bea2629e651e",
+          "pcsx2/rubble-left-end/frames/God of War_frame23760.png": "287119f6d5e47af42f5d96112306565d57af2110ea6b59589b7416e188da2868"
+        }
+      },
+      "jump-to-head": {
+        "anchor": "rubble-left-end",
+        "start_frame": 23772,
+        "span": 288,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "29:cross:8"
+        ],
+        "axes": [
+          "4:lx:18:34",
+          "30:ly:26:22"
+        ],
+        "saved_frame": 24060,
+        "stop": [
+          24060,
+          118377762591,
+          "frame limit reached"
+        ],
+        "state_sha256": "8d6ea9fb29a59e0a574afc096bc8ab484a0f2a2e9a5ef9a38cf3cf4c5f31a6fc",
+        "seed_sha256": "578c6029c58cc0c1b1ddd5c806bbb5dfedf93053fcdb47910a3a50ff08e0c41d",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/jump-to-head/frames/God of War_frame23808.png": "57050897203a532c61b867a8da107cc8ffeada21135cda03935bcd4daf889170",
+          "pcsx2/jump-to-head/frames/God of War_frame23832.png": "f0d59d0539b5cb70e8e3c9834d3fa7913ded1228c55896537ad55775339c05d4",
+          "pcsx2/jump-to-head/frames/God of War_frame24048.png": "b7ace7d3a70b30a90c141449587d056d5695dc7b84bd9f84b1fcd2e0adc6bffc"
+        }
+      },
+      "hold-climb": {
+        "anchor": "rubble-left-end",
+        "start_frame": 23772,
+        "span": 516,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "29:cross:8"
+        ],
+        "axes": [
+          "4:lx:18:34",
+          "30:ly:0:402"
+        ],
+        "saved_frame": 24288,
+        "stop": [
+          24288,
+          119499549951,
+          "frame limit reached"
+        ],
+        "state_sha256": "5d0e2301de1c192941c93f98723d773c65fd5921e3caa62736852b7b9337f26a",
+        "seed_sha256": "578c6029c58cc0c1b1ddd5c806bbb5dfedf93053fcdb47910a3a50ff08e0c41d",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/hold-climb/frames/God of War_frame23808.png": "6a048e935cc307adab5c0d709c7e95609b814dce13077ba3a5da7eddd63fadc2",
+          "pcsx2/hold-climb/frames/God of War_frame23832.png": "e4e995f4bc13606b2cad81dae5c976b11a7afe993b8b7b68e9b57ea731a8f962",
+          "pcsx2/hold-climb/frames/God of War_frame24264.png": "baa55d0df585a383006de7c5e474d7a3342baf91229ddcab0aecc9f4be09b654"
+        }
+      },
+      "head-top-north": {
+        "anchor": "rubble-left-end",
+        "start_frame": 23772,
+        "span": 312,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "31:cross:8"
+        ],
+        "axes": [
+          "4:lx:0:17",
+          "22:ly:0:29"
+        ],
+        "saved_frame": 24084,
+        "stop": [
+          24084,
+          118495845471,
+          "frame limit reached"
+        ],
+        "state_sha256": "72b7950830a2d5e7cecb0ba3e6697cf1f2daa46678cd508cb404df0e8b45c169",
+        "seed_sha256": "578c6029c58cc0c1b1ddd5c806bbb5dfedf93053fcdb47910a3a50ff08e0c41d",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "state_member": "pcsx2/head-top-north/reference-end.p2s",
+        "captures": {
+          "pcsx2/head-top-north/frames/God of War_frame23808.png": "7256b129e2ca1ba81205fb5b65436595d939f7f5a61524ddc24d9cdf03a910c1",
+          "pcsx2/head-top-north/frames/God of War_frame23832.png": "276269b728306c003c8763d12250a613845aa50e7e15a01d35bb9b778b4abe42",
+          "pcsx2/head-top-north/frames/God of War_frame24072.png": "1113ea070917ac141de9cf713d75da8a1ed05fddb50d69364286d0defdbd8108"
+        }
+      },
+      "head-ladder": {
+        "anchor": "head-top-north",
+        "start_frame": 24084,
+        "span": 552,
+        "every": 24,
+        "presses": [
+          "7:cross:8",
+          "30:cross:8"
+        ],
+        "axes": [
+          "4:lx:0:21",
+          "32:ly:0:465"
+        ],
+        "saved_frame": 24636,
+        "stop": [
+          24636,
+          121211751711,
+          "frame limit reached"
+        ],
+        "state_sha256": "377e31501bfda67c79f679397b5ab6240b4670c485e754e06e86b1bd78b19f49",
+        "seed_sha256": "72b7950830a2d5e7cecb0ba3e6697cf1f2daa46678cd508cb404df0e8b45c169",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/head-ladder/frames/God of War_frame24120.png": "0cc7e268591d48ab7504303c879e3355ef020cf117e6496f8912d965fdf4e6c3",
+          "pcsx2/head-ladder/frames/God of War_frame24240.png": "285cc27580a15c0310fcd38e9f143791453c109441ee43bacf46171ccff7969f",
+          "pcsx2/head-ladder/frames/God of War_frame24288.png": "57d999738af8a53b8e66bb08ef0e8afa376c21d3dda12cbb1afa9db1b73f5cb3",
+          "pcsx2/head-ladder/frames/God of War_frame24624.png": "b2e2c0a9ad75e01150fc7c86f1cef3ec4dbfee4c9bd585f53e83a3d40528682c"
+        }
+      },
+      "gorgon-balcony-exit": {
+        "anchor": "head-ladder",
+        "start_frame": 24636,
+        "span": 564,
+        "every": 36,
+        "presses": [
+          "7:l1:16",
+          "68:square:8",
+          "229:l1:60"
+        ],
+        "axes": [
+          "26:lx:0:56",
+          "70:ly:0:343"
+        ],
+        "saved_frame": 25200,
+        "stop": [
+          25200,
+          123986699391,
+          "frame limit reached"
+        ],
+        "state_sha256": "90bf4e8e8bc3e0682ec69406d1503019f15bf1da0404178fa3593296cb895201",
+        "seed_sha256": "377e31501bfda67c79f679397b5ab6240b4670c485e754e06e86b1bd78b19f49",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/gorgon-balcony-exit/frames/God of War_frame24660.png": "5926954b0cf50ae957e25c0faa754c63f0647016a2d42302a6b549987be358af",
+          "pcsx2/gorgon-balcony-exit/frames/God of War_frame24876.png": "67168621db8da530551c8f8f9e3802451a06a2cbb47f10c233aaa69894626d7d",
+          "pcsx2/gorgon-balcony-exit/frames/God of War_frame25164.png": "d9543a51b7f0ec108196f48c60bad2064b59f637f46cc764deb8a02c938f0e8d"
+        }
+      },
+      "early-second-ladder": {
+        "anchor": "head-top-north",
+        "start_frame": 24084,
+        "span": 660,
+        "every": 36,
+        "presses": [
+          "7:cross:8",
+          "30:cross:8",
+          "322:l1:28"
+        ],
+        "axes": [
+          "4:lx:0:21",
+          "32:ly:0:183",
+          "224:lx:0:40",
+          "267:ly:0:354"
+        ],
+        "saved_frame": 24744,
+        "stop": [
+          24744,
+          121743124671,
+          "frame limit reached"
+        ],
+        "state_sha256": "f4587cdd3979b02311e8c6d056d7da9c727b75e134efa29a14896ba36673b072",
+        "seed_sha256": "72b7950830a2d5e7cecb0ba3e6697cf1f2daa46678cd508cb404df0e8b45c169",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 26,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            26
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/early-second-ladder/frames/God of War_frame24336.png": "616309edbebf8ca59f135d8743c68764611acf506d4b01210392a935ce3280db",
+          "pcsx2/early-second-ladder/frames/God of War_frame24732.png": "75c3588242c3f726af4d7a9944e2675f4b4d00b8aeadb344ed54ab5f2ef27332"
+        }
+      },
+      "early-wide-ladder": {
+        "anchor": "head-top-north",
+        "start_frame": 24084,
+        "span": 672,
+        "every": 36,
+        "presses": [
+          "7:cross:8",
+          "30:cross:8",
+          "334:l1:18"
+        ],
+        "axes": [
+          "4:lx:0:21",
+          "32:ly:0:181",
+          "223:lx:0:64",
+          "288:ly:0:338"
+        ],
+        "saved_frame": 24756,
+        "stop": [
+          24756,
+          121802166111,
+          "frame limit reached"
+        ],
+        "state_sha256": "fcd1c0df92bce11cbbba001bf8fc90f81ed01a2e9b1c09a6c694be616e767893",
+        "seed_sha256": "72b7950830a2d5e7cecb0ba3e6697cf1f2daa46678cd508cb404df0e8b45c169",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "state_member": "pcsx2/early-wide-ladder/reference-end.p2s",
+        "captures": {
+          "pcsx2/early-wide-ladder/frames/God of War_frame24336.png": "30dd6560d239ecc1da8677348b20e15ad5f87311fddb90a60d84f772cd31dc8d",
+          "pcsx2/early-wide-ladder/frames/God of War_frame24444.png": "5dfc0ab1111c3025928d3530b34d7b82c683c2070818a685851f1714c81c4f5c",
+          "pcsx2/early-wide-ladder/frames/God of War_frame24552.png": "68037059dffc3cdd26a6c946cd071307be334a5eab20370558977733d3fde1fc",
+          "pcsx2/early-wide-ladder/frames/God of War_frame24696.png": "a7dd0e3eff1dc959b30c94e568477f0ced4b3c1b05f9e1ee27e0f4efe5da0120",
+          "pcsx2/early-wide-ladder/frames/God of War_frame24732.png": "b812c4c0e0d2addea015465fa351f404376b185dbb1cde259b36351a2dab62b7"
+        }
+      },
+      "courtyard-continuous": {
+        "anchor": "gate",
+        "start_frame": 22980,
+        "span": 1776,
+        "every": 84,
+        "presses": [
+          "72:cross:8",
+          "94:cross:8",
+          "160:cross:8",
+          "183:cross:8",
+          "799:cross:8",
+          "823:cross:8",
+          "1111:cross:8",
+          "1134:cross:8",
+          "1438:l1:18"
+        ],
+        "axes": [
+          "4:ly:255:143",
+          "46:lx:54:69",
+          "400:ly:238:20",
+          "423:lx:0:158",
+          "796:lx:0:17",
+          "814:ly:0:29",
+          "1108:lx:0:21",
+          "1136:ly:0:181",
+          "1327:lx:0:64",
+          "1392:ly:0:338"
+        ],
+        "saved_frame": 24756,
+        "stop": [
+          24756,
+          121802166111,
+          "frame limit reached"
+        ],
+        "state_sha256": "96abd52766e36c56e8ffdc0d8aa39330fe2db8e7621e6f2762b0104efca13c03",
+        "seed_sha256": "3a61aead64c6e447ced3283b764c9aca66aed43393e787a3f3ba95c056a52834",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 30,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            30
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "state_member": "pcsx2/courtyard-continuous/reference-end.p2s",
+        "captures": {
+          "pcsx2/courtyard-continuous/frames/God of War_frame23016.png": "b26dd9ff619f221295f9c2e51e31e3a572a445dbdfac4320004f7f8c6c64c19f",
+          "pcsx2/courtyard-continuous/frames/God of War_frame23772.png": "b0352a887318eef793d10b8e403a3d445208ffa690549a1a70280afc17e8bb8c",
+          "pcsx2/courtyard-continuous/frames/God of War_frame24192.png": "b931ad1bed3ca8c1d09455765bd112789870c23e4648f649b1abe741d566a8b5",
+          "pcsx2/courtyard-continuous/frames/God of War_frame24528.png": "38517ad166cd12c6e18686e52823f9c0933be876c789092c698588d123b95076",
+          "pcsx2/courtyard-continuous/frames/God of War_frame24696.png": "0f900a874d69de3543142fb2f84b1ee765e3436029257871182d5a752ff40115"
+        }
+      },
+      "upper-pillar-sweep": {
+        "anchor": "early-wide-ladder",
+        "start_frame": 24756,
+        "span": 720,
+        "every": 36,
+        "presses": [
+          "4:l1:20",
+          "61:square:8",
+          "84:square:8",
+          "106:triangle:8",
+          "147:l1:18",
+          "194:square:8",
+          "216:square:8",
+          "239:triangle:8",
+          "289:circle:8",
+          "352:square:8",
+          "381:triangle:8",
+          "480:square:8",
+          "508:triangle:8"
+        ],
+        "axes": [
+          "26:lx:0:112",
+          "51:rx:0:7",
+          "163:lx:0:44",
+          "330:lx:0:19",
+          "438:ly:0:30"
+        ],
+        "saved_frame": 25476,
+        "stop": [
+          25476,
+          125344652511,
+          "frame limit reached"
+        ],
+        "state_sha256": "93f049dc1c22ed1c7b764aa396a2691723d281e395a45991d040edd8584894c9",
+        "seed_sha256": "fcd1c0df92bce11cbbba001bf8fc90f81ed01a2e9b1c09a6c694be616e767893",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 14,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            14
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/upper-pillar-sweep/frames/God of War_frame24768.png": "e150669eeb194a62766b7ad7c2f825e3b43bb2f90e30f64722d4f91f6a51ca87",
+          "pcsx2/upper-pillar-sweep/frames/God of War_frame24984.png": "66cf75341b5aa70fb2acf88f73e4a8e2eff9f7e20e147198906a5237ff6990c7",
+          "pcsx2/upper-pillar-sweep/frames/God of War_frame25056.png": "ba580adf1c2aca139e058ba7c92094b67f1d85dcda97a4c5ba070838c092a106",
+          "pcsx2/upper-pillar-sweep/frames/God of War_frame25452.png": "1ebb880bdec2dea1992eabad152927d81a63a6454ff9b14af64b2813b1aa6ad9"
+        }
+      },
+      "first-pillar-short": {
+        "anchor": "early-wide-ladder",
+        "start_frame": 24756,
+        "span": 372,
+        "every": 36,
+        "presses": [
+          "4:l1:20",
+          "61:square:8",
+          "84:square:8",
+          "106:triangle:8",
+          "147:l1:18",
+          "194:square:8",
+          "216:square:8",
+          "239:triangle:8",
+          "289:circle:8",
+          "352:square:8"
+        ],
+        "axes": [
+          "26:lx:0:112",
+          "51:rx:0:7",
+          "163:lx:0:44",
+          "330:lx:0:19"
+        ],
+        "saved_frame": 25128,
+        "stop": [
+          25128,
+          123632450751,
+          "frame limit reached"
+        ],
+        "state_sha256": "ac3b705995db4216dba24d3c3780c6b62c8a657d2a636d0e1c4e431c598814f2",
+        "seed_sha256": "fcd1c0df92bce11cbbba001bf8fc90f81ed01a2e9b1c09a6c694be616e767893",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 24,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            24
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "state_member": "pcsx2/first-pillar-short/reference-end.p2s",
+        "captures": {
+          "pcsx2/first-pillar-short/frames/God of War_frame24912.png": "add6bf4e37fda709a5e636b3ca2a5fe76203c6b30cbecbb8069a54ed4e5c8890",
+          "pcsx2/first-pillar-short/frames/God of War_frame25056.png": "ba580adf1c2aca139e058ba7c92094b67f1d85dcda97a4c5ba070838c092a106",
+          "pcsx2/first-pillar-short/frames/God of War_frame25092.png": "37cff4c0c4c8ecd9795cbd8d0d024836d107bfeeb43c7fdbac7ab80410faa4ee"
+        }
+      },
+      "pillar-far-hit": {
+        "anchor": "first-pillar-short",
+        "start_frame": 25128,
+        "span": 588,
+        "every": 36,
+        "presses": [
+          "4:l1:18",
+          "63:square:8",
+          "86:square:8",
+          "108:triangle:8",
+          "156:square:8",
+          "178:square:8",
+          "202:triangle:8",
+          "269:circle:8",
+          "318:square:8",
+          "342:triangle:8",
+          "411:square:8",
+          "444:square:8",
+          "470:triangle:8"
+        ],
+        "axes": [
+          "28:ly:0:58",
+          "42:lx:80:35",
+          "208:ly:0:42",
+          "370:ly:0:40"
+        ],
+        "saved_frame": 25716,
+        "stop": [
+          25716,
+          126525481311,
+          "frame limit reached"
+        ],
+        "state_sha256": "5b799add2b2f10d3dbdc01e0441ae3d93d2b18d7983777359ac757b961293a7e",
+        "seed_sha256": "ac3b705995db4216dba24d3c3780c6b62c8a657d2a636d0e1c4e431c598814f2",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "hud": {
+          "values": {
+            "HealthMeter_Value": 13,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "ordered": [
+            0,
+            0,
+            0,
+            13
+          ]
+        },
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "captures": {
+          "pcsx2/pillar-far-hit/frames/God of War_frame25704.png": "8a89c3667f77905f68aa0ab00ebfdb15b74d0b45e25094235ff71c27c10c55ba"
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "working_directory": ".work/m5-hydra-phase/2026-12-07/C547-fortress-high-ladder",
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C546": {
+        "file": ".work/m5-hydra-phase/2026-12-07/C546-fortress-statue/C546-fortress-statue.zip",
+        "sha256": "bf7bb8cc7b3b3ae5bb4405508d4e768990af02b61810595a40d703ff4659e107",
+        "bytes": 242571469,
+        "files": 316
+      }
+    },
+    "previous_private_host_ledger": "docs/evidence/gow1-athens-fortress-statue.json",
+    "driver": {
+      "file": ".work/m5-hydra-phase/2026-12-07/C546-fortress-statue/replay.py",
+      "sha256": "1b01382175268f94678368fa49ff90ac0d794ad5f4e045217a48679204444ab5",
+      "archive": ".work/m5-hydra-phase/2026-12-07/C546-fortress-statue/C546-fortress-statue.zip",
+      "archive_sha256": "bf7bb8cc7b3b3ae5bb4405508d4e768990af02b61810595a40d703ff4659e107",
+      "member": "method/replay.py"
+    },
+    "preparation": "Use the private C418 host and transitive inputs documented in C546 and C545. Restore the C546 driver from its listed archive member if absent. Restore the C547 method files under working_directory, then use the same new absolute session path with an existing parent for the replay commands.",
+    "argv": [
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "init"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "shared-route.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "shared-route.json"
+      ]
+    ],
+    "montages": [
+      "comparison/scout-gate-front.jpg",
+      "comparison/rubble-left-end.jpg",
+      "comparison/head-top-north.jpg",
+      "comparison/head-ladder.jpg",
+      "comparison/early-wide-ladder.jpg",
+      "comparison/courtyard-continuous.jpg",
+      "comparison/first-pillar-short.jpg",
+      "comparison/upper-pillar-sweep.jpg"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-07/C547-fortress-high-ladder/C547-fortress-high-ladder.zip",
+      "sha256": "8f5bb5ab828f48313ae11632c79d295d73a8681575820a3ce6ba9ffb34867f98",
+      "bytes": 192510153,
+      "files": 238
+    }
+  }
+}

@@ -159,6 +159,12 @@ Na continuação, a mesma sequência de R2 derruba a estátua a partir de
 estados próprios de cada runtime. Ambos retomam o controle depois da cena,
 descem a escada e chegam ao portão danificado. R2 abre o mesmo bilhete.
 [Estátua da Fortaleza](evidence/gow1-athens-fortress-statue.json).
+Os dois chegam à cabeça caída e sobem as duas escadas com o mesmo
+roteiro. No terraço, o primeiro pilar cede aos golpes nos dois runtimes.
+A rodada contínua preserva o estado final inteiro no Reloaded. O PCSX2
+chega ao mesmo ponto com os mesmos ciclos e apresenta divergências no
+arquivo de estado entre as duas rodadas.
+[Escadas da Fortaleza](evidence/gow1-athens-fortress-high-ladder.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
