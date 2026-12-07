@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "id": "C554",
+  "date": "2026-12-07",
+  "base_commit": "11c0f3a",
+  "scope": "Bounded input controls at the Hand Cavern ceiling and Titan hand platform in GoW II.",
+  "setup": {
+    "card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "native": "Metal 2x with PCSX2 SPU2 and dummy audio",
+    "reference": "PCSX2 2.8.2 original EE recompiler, software GS 1x"
+  },
+  "runs": {
+    "native": 3,
+    "pcsx2": 21
+  },
+  "native_R1": {
+    "c554-native-r1": {
+      "source_C553_case": "c553-native-down-r1",
+      "port_1_polls": 330,
+      "r1_polls": 76,
+      "r1_relative_offsets": [
+        34,
+        109
+      ],
+      "payload_sha256": "6700045aefbe326956a905181d3d2eb3b72996966be16827e1c3597bc44cf915",
+      "input_trace_sha256": "047530c53b1bd6fb16d569cbd8ce5e1ed8bbb333f850feac2cfd3a20b86eca1f",
+      "untraced_replay_fields_equal": [
+        "stop",
+        "saved_SHA256",
+        "captures",
+        "audio_SHA256",
+        "card_SHA256"
+      ]
+    },
+    "c554-native-no-r1": {
+      "source_C553_case": "c553-native-no-r1",
+      "port_1_polls": 330,
+      "r1_polls": 0,
+      "r1_relative_offsets": null,
+      "payload_sha256": "934fe38917cd758be503d596e4877254561b1a185e3b683206bb3d4b1e2e75fe",
+      "input_trace_sha256": "5a47dc3e3a6fd5cbc74e9118ac029b98dc8cf9df01f25e37136c144c5f0be28a",
+      "untraced_replay_fields_equal": [
+        "stop",
+        "saved_SHA256",
+        "captures",
+        "audio_SHA256",
+        "card_SHA256"
+      ]
+    }
+  },
+  "reference_Rage_control": {
+    "different_rows_from_checkpoint": [
+      18,
+      25
+    ],
+    "changed_row_byte": 0,
+    "neutral": "ff",
+    "L3_and_R3": "f9"
+  },
+  "observations": {
+    "native_R1": "The traced and untraced runs match individually in stop, full state, PCM, all captures and card. Exactly 76 of 330 pressure-mode Port 1 responses carry R1 in the button trial. The sampled direct-down run still shows Kratos hanging from the ceiling.",
+    "reference_Rage_control": "The two replays start from the same frame-14980 reference checkpoint and stop at the same frame and cycle. At the terminal frame, two fingers have retracted in the input movie with L3+R3, while both are down in the other movie. The next recorded Rage activation lifts a third finger.",
+    "reference_edge": "Two trajectories from frame 16714 stop at the same frame and cycle. The direction-only control stays at the near rim. The branch with a double jump and revised stick directions reaches the platform beside the chest.",
+    "reference_thumb": "The reference crosses the platform and climbs two rock ledges to reach the thumb shelf at frame 18011. Pegasus is visible above the shelf. The later attack trials do not establish a release.",
+    "limits": "Each runtime uses its own state. Native gameplay remains on the ceiling in the tested route. Release, flight and campaign completion remain open."
+  },
+  "retained": {
+    "native": {
+      "c554-native-r1": {
+        "anchor": "base",
+        "start_frame": 9733,
+        "seed_sha256": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19",
+        "stop": [
+          10063,
+          49511152801,
+          "frame limit reached"
+        ],
+        "saved_frame": 10062,
+        "state_sha256": "4b27f0001f3aaef74e189d8767b672a8cf2e22756a824ac7689d1a449a0eb639",
+        "receipt": {
+          "member": "runs/native/c554-native-r1/result.json",
+          "sha256": "2dfa94575eed70f4e3a9bb24e8b907ecabdf58dcd76f31667a870885c5d2b35a"
+        },
+        "command": {
+          "member": "runs/native/c554-native-r1/command.json",
+          "sha256": "428c8cb023244191adaba4db0e839ca797951a9792acba13bcd3abfb136055d1"
+        },
+        "process": {
+          "member": "runs/native/c554-native-r1/process.json",
+          "sha256": "d98696dd713eeec014f40c0507f4b4ae4c0801aadc70c4cfcc4536021920e866"
+        },
+        "input": {
+          "member": "runs/native/c554-native-r1/runner.stderr",
+          "sha256": "047530c53b1bd6fb16d569cbd8ce5e1ed8bbb333f850feac2cfd3a20b86eca1f"
+        },
+        "capture": {
+          "member": "runs/native/c554-native-r1/frames/frame_10032.ppm",
+          "sha256": "947f54533ed91359ceaf6784c22d2261a07f1b6bbe76760d98e9a858fdebaf6b"
+        }
+      },
+      "c554-native-no-r1": {
+        "anchor": "base",
+        "start_frame": 9733,
+        "seed_sha256": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19",
+        "stop": [
+          10063,
+          49511152804,
+          "frame limit reached"
+        ],
+        "saved_frame": 10062,
+        "state_sha256": "6b382e15f82bb5fcbaceb6aa63c85d66d938e8a89a14c3fb076e51bb49dbad45",
+        "receipt": {
+          "member": "runs/native/c554-native-no-r1/result.json",
+          "sha256": "92cc4c4e566d5ad7051ecc714a5676cb3091320265e2ca1a2fded5d0bc0e6143"
+        },
+        "command": {
+          "member": "runs/native/c554-native-no-r1/command.json",
+          "sha256": "5c7956d0c63231acf0c3a57d6622cdf4dbf0834adce4f11814bffd002e88e569"
+        },
+        "process": {
+          "member": "runs/native/c554-native-no-r1/process.json",
+          "sha256": "0cd73272eff457374bd7435139125d3897d3ffaaab86309fec7ce838d1c2328e"
+        },
+        "input": {
+          "member": "runs/native/c554-native-no-r1/runner.stderr",
+          "sha256": "5a47dc3e3a6fd5cbc74e9118ac029b98dc8cf9df01f25e37136c144c5f0be28a"
+        },
+        "capture": {
+          "member": "runs/native/c554-native-no-r1/frames/frame_10032.ppm",
+          "sha256": "4b31125510ec89662764587fc175541468439e57a0db2b765b0d7e19c0e22b6d"
+        }
+      },
+      "c554-native-pure-down": {
+        "anchor": "base",
+        "start_frame": 9733,
+        "seed_sha256": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19",
+        "stop": [
+          10093,
+          49658756404,
+          "frame limit reached"
+        ],
+        "saved_frame": 10092,
+        "state_sha256": "c107405e45c7ec514512d7a857f795fda8f95e9d25f06dc88772501baa24030a",
+        "receipt": {
+          "member": "runs/native/c554-native-pure-down/result.json",
+          "sha256": "2c8297da0d7e5ded6723a144925448deb66889817bd04a0f8aed8cfe663b4e7e"
+        },
+        "command": {
+          "member": "runs/native/c554-native-pure-down/command.json",
+          "sha256": "09f3911c8596d61bec6f844caa490eba29c3ec67f210b8da3293829d4ac591b8"
+        },
+        "process": {
+          "member": "runs/native/c554-native-pure-down/process.json",
+          "sha256": "6dedd2c8e5c3a1a20747119d4f380acc84d2295565ece2ee599d87e60495a783"
+        },
+        "input": {
+          "member": "runs/native/c554-native-pure-down/runner.stderr",
+          "sha256": "8059fa2b1047a7c4b85492e1eba8f90e855f2a367be5af3f63cdaba5cf36a312"
+        },
+        "capture": {
+          "member": "runs/native/c554-native-pure-down/frames/frame_10080.ppm",
+          "sha256": "46578dcd5a82c81cc7b0b3a4f2a4aa08a02d71ae37f2821456d512a35069f89e"
+        }
+      }
+    },
+    "pcsx2": {
+      "c554-ref-align-first": {
+        "anchor": "base",
+        "start_frame": 14760,
+        "seed_sha256": "9379eea50cfc6fe26313c108ee63248f25ee0997517ae77bfc9fa019c49644ca",
+        "stop": [
+          14980,
+          73703048391,
+          "frame limit reached"
+        ],
+        "saved_frame": 14980,
+        "state_sha256": "13bc9caf8696227e8b88ab5a2beb9b30657e0fe6d0474ed596700a545cc98055",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-align-first/result.json",
+          "sha256": "f05cf62ea5f44540fc86bfa314059ecf0e5cf8c70334ef3f588bf49ac584bee4"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-align-first/command.json",
+          "sha256": "edc0bf96f5d7d2d3771b0f41841b4d5ee3c559e6b027b7c8538e04f92ff4cb98"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-align-first/process.json",
+          "sha256": "32d296e73914c3aeb1192b86ba0dfe1123ea4f8f0e2d14a62444f42cf613f2af"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-align-first/Pad.p2m2",
+          "sha256": "48af364c5b91373b4e6201b303eb831c39bd5224595ce2f1091dca65d5e8ff12"
+        },
+        "checkpoint": {
+          "bytes": 19755808,
+          "member": "runs/pcsx2/c554-ref-align-first/reference-end.p2s",
+          "sha256": "13bc9caf8696227e8b88ab5a2beb9b30657e0fe6d0474ed596700a545cc98055"
+        }
+      },
+      "c554-ref-first-plain": {
+        "anchor": "c554-ref-align-first",
+        "start_frame": 14980,
+        "seed_sha256": "13bc9caf8696227e8b88ab5a2beb9b30657e0fe6d0474ed596700a545cc98055",
+        "stop": [
+          15364,
+          75592374471,
+          "frame limit reached"
+        ],
+        "saved_frame": 15364,
+        "state_sha256": "3a92ad89584a4d5992f4d1c0c5bdc5f56550d1a81cfb9f63b1671ec0e437712f",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-first-plain/result.json",
+          "sha256": "b4d0a9886ce590869877edf027aa72e8f1a1a3e4151c27cda7a6dafb62d693c5"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-first-plain/command.json",
+          "sha256": "98c0961bfbd1036d47a22159c82953f838c5747d72e684891e05eac6fe3dedbe"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-first-plain/process.json",
+          "sha256": "aba89296fc6c50d27d387e62170b2ead0b351f80c73149591cd69e68ef4028f8"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-first-plain/Pad.p2m2",
+          "sha256": "68b78a5a92e618216108da4c7371bc894e24ab439347218a95a0210f16723320"
+        },
+        "terminal": {
+          "member": "runs/pcsx2/c554-ref-first-plain/terminal.png",
+          "sha256": "a9e9d7f8f68040debc68f729ff60ab1368da829196f9915d3d19f31125ffb2ed",
+          "source_state_sha256": "3a92ad89584a4d5992f4d1c0c5bdc5f56550d1a81cfb9f63b1671ec0e437712f"
+        }
+      },
+      "c554-ref-first-rage": {
+        "anchor": "c554-ref-align-first",
+        "start_frame": 14980,
+        "seed_sha256": "13bc9caf8696227e8b88ab5a2beb9b30657e0fe6d0474ed596700a545cc98055",
+        "stop": [
+          15364,
+          75592374471,
+          "frame limit reached"
+        ],
+        "saved_frame": 15364,
+        "state_sha256": "cbf0fd1d9b200ee1b47e40794aa145945f243c3d1054c8e3e3c11231bff6120a",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-first-rage/result.json",
+          "sha256": "b3f96cced755f06a30373ec498602af5a0d98ccd3f6b911c41db514e5b20fd5f"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-first-rage/command.json",
+          "sha256": "b61d562108445e759f0a6f71d53e570eb6e9968c23d36dea2e55109f99d7b7a4"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-first-rage/process.json",
+          "sha256": "06d369b49e008dec19b14ceb106211b82630583bcc94130699937ef93f939087"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-first-rage/Pad.p2m2",
+          "sha256": "a4a44f06cb30573c906fa3f032fa6465501253449318ec46f071c021153ccca8"
+        },
+        "terminal": {
+          "member": "runs/pcsx2/c554-ref-first-rage/terminal.png",
+          "sha256": "a606577b738ae9d1fc4485cf603251d9380468b0cf2785b38e09b5fb369a0cc2",
+          "source_state_sha256": "cbf0fd1d9b200ee1b47e40794aa145945f243c3d1054c8e3e3c11231bff6120a"
+        }
+      },
+      "c554-ref-pinky-rage": {
+        "anchor": "c554-ref-align-pinky",
+        "start_frame": 15700,
+        "seed_sha256": "9b7f6c7f2139b24ac43fd62f119ceb60614df3e7b9a4f92b30bc44bf46d3a720",
+        "stop": [
+          15964,
+          78544446471,
+          "frame limit reached"
+        ],
+        "saved_frame": 15964,
+        "state_sha256": "45e0faad9e18ef067fa63c44a715f5ed1394f8984c098ac532ecc59c539ff27b",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-pinky-rage/result.json",
+          "sha256": "1b8d5277214e206b5b82e85d57c34a54f072e496891201273901ca8e79c89c9c"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-pinky-rage/command.json",
+          "sha256": "3ae08d9afcbe7de6bc945b377850ce095e4dfbdfc848c3fe5d0bcbb5566a276b"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-pinky-rage/process.json",
+          "sha256": "95240a3c418482c08b4ba4108d5f74d163fe74920e0ff0e86c30db1c8f21dd6f"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-pinky-rage/Pad.p2m2",
+          "sha256": "7dc4090e81fffb54ff81eb398d50108aff8b517db628f27396888ab47ca81406"
+        },
+        "terminal": {
+          "member": "runs/pcsx2/c554-ref-pinky-rage/terminal.png",
+          "sha256": "d051e8b23bb68d7eb477814a5f9c94b2fce003b19943bf42ec2130ad2a129cc8",
+          "source_state_sha256": "45e0faad9e18ef067fa63c44a715f5ed1394f8984c098ac532ecc59c539ff27b"
+        }
+      },
+      "c554-ref-index-edge": {
+        "anchor": "c554-ref-index-around",
+        "start_frame": 16714,
+        "seed_sha256": "e0d4dd466392113867beac64ed90a3a8263163e0f3f2d8a222a2f9970f91f87f",
+        "stop": [
+          16894,
+          83120158071,
+          "frame limit reached"
+        ],
+        "saved_frame": 16894,
+        "state_sha256": "b2e62534ea9e0ed3ab23a92226343bed31ae9ae565275b799a6b8038d84755d7",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-index-edge/result.json",
+          "sha256": "59db18ba36c7fde486545a76f6e574b5fab04efb05a9fe3fdf631fb0b100c0a2"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-index-edge/command.json",
+          "sha256": "c35ec43be57bd980ae07938a2f2418f6588814dad56534ced6c0214a73bc3042"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-index-edge/process.json",
+          "sha256": "faf7ebd13f10fb12e96068142919a615ba845e22b503179f9484308da1fc5d25"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-index-edge/Pad.p2m2",
+          "sha256": "e16ac6644b6ce7d639d5d09fa4ec6d365e88ac7658c232f6bd8b3b0595f3893b"
+        },
+        "terminal": {
+          "member": "runs/pcsx2/c554-ref-index-edge/terminal.png",
+          "sha256": "26c9bc4d984b70694da111e33613f9c36af1640ebb092496ab641e0a3e969ec1",
+          "source_state_sha256": "b2e62534ea9e0ed3ab23a92226343bed31ae9ae565275b799a6b8038d84755d7"
+        }
+      },
+      "c554-ref-index-hop": {
+        "anchor": "c554-ref-index-around",
+        "start_frame": 16714,
+        "seed_sha256": "e0d4dd466392113867beac64ed90a3a8263163e0f3f2d8a222a2f9970f91f87f",
+        "stop": [
+          16894,
+          83120158071,
+          "frame limit reached"
+        ],
+        "saved_frame": 16894,
+        "state_sha256": "997ab1a98b04935329af6afaac7fcb3867cc959cb876700840fc072541c804d7",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-index-hop/result.json",
+          "sha256": "84fd7ac6a251ff4a6b39a3e0e1abdf6b3c9c6b641828bec2465eff346170ef70"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-index-hop/command.json",
+          "sha256": "b8b5bdb00e158cbeb290e5139a50316d4e761a56a2cba1213d8e871671923d8a"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-index-hop/process.json",
+          "sha256": "09d419fffa54eb64eaea2040e98cef06eb57886884cff46b7f2eaaadcb513c9b"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-index-hop/Pad.p2m2",
+          "sha256": "d4d1b0f44f722ea92bd963f3f77cc66c92867c8002ec1eac28df69336b5f9adb"
+        },
+        "terminal": {
+          "member": "runs/pcsx2/c554-ref-index-hop/terminal.png",
+          "sha256": "bb5414d8e67077e3b3f5bd02ce6cda675a38e9b13d30660ac579686c9a17c077",
+          "source_state_sha256": "997ab1a98b04935329af6afaac7fcb3867cc959cb876700840fc072541c804d7"
+        }
+      },
+      "c554-ref-thumb-upper": {
+        "anchor": "c554-ref-thumb-leap",
+        "start_frame": 17819,
+        "seed_sha256": "fc0da7163b73ba4115d0f2398819b7ec91c4c13afe9584aaf56bfa5bde9a5dfb",
+        "stop": [
+          18011,
+          88615932111,
+          "frame limit reached"
+        ],
+        "saved_frame": 18011,
+        "state_sha256": "d867d1fbe9d7b2e530e5d86923a2815d45e03083f587d0882c6a37d2f4830ef2",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-thumb-upper/result.json",
+          "sha256": "bf5b33a785080cae05a6e0ea59365749fbf9a8487a1c03c7771aa3e52e036399"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-thumb-upper/command.json",
+          "sha256": "743c52477b52f9752def843b8f2c88ad27877780411d85427e4c47559b9a3b5f"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-thumb-upper/process.json",
+          "sha256": "5b38198c86907b56b57bb1feaf8f2371946954390b34c969028a88d058a2e41c"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-thumb-upper/Pad.p2m2",
+          "sha256": "b69f5214a279503c5753fa0aeed61a73d990f8613e195ffc2cbc7c855dabb834"
+        },
+        "checkpoint": {
+          "bytes": 19804949,
+          "member": "runs/pcsx2/c554-ref-thumb-upper/reference-end.p2s",
+          "sha256": "d867d1fbe9d7b2e530e5d86923a2815d45e03083f587d0882c6a37d2f4830ef2"
+        },
+        "terminal": {
+          "member": "runs/pcsx2/c554-ref-thumb-upper/terminal.png",
+          "sha256": "2368c5c865b6a3ee4cf31908378b5dd8da793a1395d7129640a64a727a0dff38",
+          "source_state_sha256": "d867d1fbe9d7b2e530e5d86923a2815d45e03083f587d0882c6a37d2f4830ef2"
+        }
+      },
+      "c554-ref-thumb-face-left": {
+        "anchor": "c554-ref-thumb-near-charge",
+        "start_frame": 18401,
+        "seed_sha256": "c371f8ab2217bb1a1a8a431c1184798ec9445457f8cb0835f102e669df7c55ee",
+        "stop": [
+          18741,
+          92207619711,
+          "frame limit reached"
+        ],
+        "saved_frame": 18741,
+        "state_sha256": "d2f3280c9cee34e193c1467cdb119218397a0cbcc9fc9cc5cbd67f6ff5bf7310",
+        "receipt": {
+          "member": "runs/pcsx2/c554-ref-thumb-face-left/result.json",
+          "sha256": "5ba1775a0151cd0547a132a7a51717696c1fbed335ef881db3b7b8de5a51e1ed"
+        },
+        "command": {
+          "member": "runs/pcsx2/c554-ref-thumb-face-left/command.json",
+          "sha256": "4cb3932448ba81f34aa7883e5ae0604f42cacd25ce1ccfcf018888f6aeeb8e2a"
+        },
+        "process": {
+          "member": "runs/pcsx2/c554-ref-thumb-face-left/process.json",
+          "sha256": "52e7f61f9df5d089f8cce4b59b4c0759194596c123b61ac8d32de591d411ebb2"
+        },
+        "input": {
+          "member": "runs/pcsx2/c554-ref-thumb-face-left/Pad.p2m2",
+          "sha256": "6d31507d460a3fdf7454aa8e4bd8ac0b5150b0f491a1e08a0cdd8511bc9b85a2"
+        },
+        "terminal": {
+          "member": "runs/pcsx2/c554-ref-thumb-face-left/terminal.png",
+          "sha256": "24fa484efcf3a3f8521f5dcd563f8ff02eadee55666179844363910162ab8e08",
+          "source_state_sha256": "d2f3280c9cee34e193c1467cdb119218397a0cbcc9fc9cc5cbd67f6ff5bf7310"
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-07/C554-free-pegasus/C554-hand-puzzle.zip",
+      "sha256": "60b0bb30c58e384fe22125906173902819998c333843e373b5b93551f00f83a4",
+      "bytes": 47287805,
+      "entries": 154
+    },
+    "upstream": {
+      "C553": {
+        "file": ".work/m5-campaign/2026-12-07/C553-pegasus-ceiling/C553-hand-cavern-ceiling.zip",
+        "sha256": "8ecae1bda8df8ef7f31c276090e34edb0ab54058348a7a45f546e567e4b3a136",
+        "bytes": 88333767,
+        "entries": 300
+      },
+      "C512": {
+        "file": ".work/m5-campaign/2026-12-06/C512-hand-cavern-roundtrip/C512-hand-cavern-roundtrip.zip",
+        "bytes": 46482094,
+        "sha256": "e671b6981005ef0d89db3cc0799f5420a70f570b15fe5c5c49111e544a305528",
+        "entries": 49
+      }
+    },
+    "run_index": "method/runs.json",
+    "native_driver": {
+      "file": ".work/m5-campaign/2026-12-06/C477-prometheus-current/replay.py",
+      "sha256": "7fb41c5083ad64b2e12b1096ab22dba627284339ac3bf985e435a9997b106f82"
+    },
+    "reference_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    }
+  }
+}

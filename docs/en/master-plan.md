@@ -973,6 +973,12 @@ open while independent work may continue.
   lands under the Titan's hand. Each runtime uses its own checkpoints.
   The Reloaded transition and Pegasus release remain open.
   [C553](../evidence/gow2-hand-cavern-crossing.json).
+  In C554, Reloaded delivers R1 on the 76 expected reads and tracing
+  preserves the earlier replay results. On PCSX2, adding only L3+R3 to
+  the same inputs raises two fingers. A later pass raises a third. A
+  double jump at the edge and a ledge climb reach the thumb platform.
+  Pegasus release and the Reloaded crossing remain open.
+  [C554](../evidence/gow2-hand-puzzle.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

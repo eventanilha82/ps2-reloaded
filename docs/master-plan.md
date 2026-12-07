@@ -976,6 +976,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   desembarca sob a mão do Titã. Os checkpoints eram próprios de cada
   runtime. A transição no Reloaded e a liberação de Pégaso seguem abertas.
   [C553](evidence/gow2-hand-cavern-crossing.json).
+  No C554, o Reloaded entrega R1 nas 76 leituras previstas e a
+  instrumentação conserva os resultados dos replays anteriores. No PCSX2,
+  acrescentar apenas L3+R3 aos mesmos comandos faz dois dedos se erguerem.
+  Uma segunda passagem ergue um terceiro. O salto duplo pela borda e a
+  escalada das saliências chegam à plataforma do polegar. A liberação de
+  Pégaso e a travessia no Reloaded permanecem abertas.
+  [C554](evidence/gow2-hand-puzzle.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
