@@ -122,8 +122,14 @@ input, Kratos keeps fighting in Reloaded and dies from petrification in
 PCSX2. The test starts from separate checkpoints and the cause of the
 difference remains open. Both petrify Minotaurs with L2 and Square and
 shatter the statues.
-Clearing the training and writing the next in-game save remain open.
 [Medusa](../evidence/gow1-athens-medusa.json).
+Reloaded clears the training, crosses the passage and climbs to the
+ballista room. The altar writes *Fortress of Athens* to slot 4 on an
+isolated card. Declining the overwrite preserves the control card.
+Reloaded and PCSX2 load the save from the game menu in fresh processes
+and return to the altar. Completing the training and writing a save
+along the PCSX2 route remain open.
+[Fortress of Athens](../evidence/gow1-athens-fortress-save.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

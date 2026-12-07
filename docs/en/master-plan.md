@@ -555,8 +555,12 @@ open while independent work may continue.
   In C541, the shared opening leaves Kratos fighting in Reloaded and ends
   in death by petrification in PCSX2. Both finish Medusa and acquire the
   magic through their own input routes, then shatter petrified Minotaurs.
-  Completing the training and checking the next in-game save remain open.
   [C541](../evidence/gow1-athens-medusa.json).
+  C542 confirms that Reloaded clears the training, crosses the corridor and
+  writes *Fortress of Athens* to slot 4 beside the ballista. Declining the
+  overwrite preserves the control card. Both runtimes load that save in
+  fresh processes and return to the altar. PCSX2 still needs to complete
+  the training and write its own save. [C542](../evidence/gow1-athens-fortress-save.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

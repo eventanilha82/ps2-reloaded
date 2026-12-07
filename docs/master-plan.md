@@ -559,8 +559,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C541, a abertura comum mantém Kratos em combate no Reloaded e
   termina em morte por petrificação no PCSX2. Com rotas próprias, ambos
   finalizam Medusa, recebem a magia e quebram minotauros petrificados.
-  Concluir o treino e validar o próximo save seguem em aberto.
   [C541](evidence/gow1-athens-medusa.json).
+  O C542 confirma que o Reloaded encerra o treino, passa pelo corredor e
+  grava *Fortress of Athens* no slot 4 junto à balista. Rejeitar a confirmação
+  conserva o cartão de controle. Os dois runtimes carregam essa gravação
+  em processos novos e voltam ao altar. O PCSX2 ainda precisa concluir o
+  treino e gravar pela própria rota. [C542](evidence/gow1-athens-fortress-save.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
