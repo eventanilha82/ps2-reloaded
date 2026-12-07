@@ -1650,6 +1650,9 @@ esticar a saída não atende ao critério.
   escala, 1× e 2×, com ciclos iguais. Os hashes do runner, ELF, origem,
   registro e ISO em leitura são preservados. D3D12/WARP e áudio de teste.
   [GoW II registrado](evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
+  O C539 observa o menu em Win32 e PCM no dispositivo virtual via WASAPI.
+  A sonda atinge o limite de 410 s. A parada normal aos 600 quadros fica
+  pendente. [C539](evidence/windows-x86-package-f96a410-retail-gow2-wasapi.json).
 - [x] Registrar GoW I com a CLI Windows `f96a410` em VM offline. A descoberta
   para no limite de 1.800 quadros e o perfil direto tem 125 unidades AOT.
   `verify` passa e o mesmo cache completa 300 quadros em cada escala, 1× e

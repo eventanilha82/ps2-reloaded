@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "C539",
+  "date": "2026-12-06",
+  "scope": "Observed Win32 menu and virtual WASAPI signal before the watchdog in the prepared offline guest.",
+  "candidate": {
+    "commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+    "launcher_SHA256": "85838c3af66055fbd4072ec007e77d697116f84cf7ca6ecf86243cc8ef02c14d",
+    "package_SHA256": "f7ed8d6dbf55c1c4663d8911772c7c7929f78c300effc26f3120ab058f41f0a3",
+    "github_run": 47681602245,
+    "artifact": 16003221218
+  },
+  "environment": {
+    "guest": "Microsoft Windows Server 2022 Standard Evaluation",
+    "isolated_offline": true,
+    "host": "Apple M4",
+    "virtualization": "QEMU TCG with a disposable QCOW2 overlay",
+    "graphics": "D3D12/WARP",
+    "audio_device": {
+      "devices": [
+        {
+          "Name": "High Definition Audio Device",
+          "Status": "OK"
+        }
+      ],
+      "service": "Running"
+    }
+  },
+  "command": "run gow2 --native-gs --frames 600 --timeout 390 --scale 1",
+  "runner_SHA256": "83deb8b87e57f7ac7412564e3eb80c6b38a9e1f062c34a135150758509b169b4",
+  "window_menu_observation": {
+    "archive_member": "private/gow2-menu.jpg",
+    "sha256": "90f22d28b3e2e458eb0b00778020cf6127ea5751d811879d194f3d88924e47d2",
+    "sampled_before_watchdog": true
+  },
+  "runner_log": {
+    "file_name": "gow2-1796603649379013900.log",
+    "SHA256": "d60a0906f9cc80ba61a1a07ab50fc5dc9e6c1508995534a52f6a00b60a360947",
+    "markers": [
+      "[windows-host] video=windows audio=wasapi device=1 frequency=48000 channels=2",
+      "[GS/direct3d12-adapter] flags=2 adapter_luid=00000000:0000493e device_luid=00000000:0000493e",
+      "[GS/direct3d12] experimental AOT host ready; original GS, guest CPU=WebRecomp AOT; GPU command timing available",
+      "[gpu] internal scale: requested=1 effective=1 backend=GS/direct3d12"
+    ],
+    "runner_count_after_watchdog": 0
+  },
+  "stop": {
+    "wrapper_limit_seconds": 410,
+    "requested_frame_count": 600,
+    "proved_normal_stop": false,
+    "message": "The launcher exceeded its expected deadline",
+    "host_vm_stop": "elapsed limit"
+  },
+  "wav": {
+    "capture_format": {
+      "channels": 2,
+      "frame_count": 16649358,
+      "sample_width": 2,
+      "rate": 44100,
+      "sha256": "d606f6042a6f28ae4e6c46ed0ab98a1e2072e964f8fc98fa54bb5243221400c5"
+    },
+    "marker_range": {
+      "START": {
+        "wav_container_bytes": 0,
+        "host_time_ns": 1796603615545385000
+      },
+      "ERROR": {
+        "wav_container_bytes": 66134016,
+        "host_time_ns": 1796604027745429000
+      }
+    },
+    "pcm_in_observed_range": {
+      "frames": 16533493,
+      "starting_frame": 0,
+      "ending_frame_exclusive": 16533493,
+      "rate_hz": 44100,
+      "channels": 2,
+      "nonzero_int16_samples": 1446113,
+      "int16_peak": 8540,
+      "int16_samples_above_32_abs": 443862,
+      "payload_SHA256": "2a4d7f3e021ad7a5cfa2072b656a37de887a53c7e4326290661c5a24ea1ae67e"
+    }
+  },
+  "preservation": {
+    "base_disks_unchanged_by_stat": true,
+    "base_returned_to_Trash": true,
+    "vm_process_reaped": true
+  },
+  "limits": "Partial VM observation. The requested frame count and normal stop remain unverified. Physical sound, sustained frame rate and clean-install acceptance remain open.",
+  "setup": {
+    "requires": "Existing prepared C488 Windows lab image and C502 GoW II cache, with the procedural control script elevated only in the overlay to start guest audio services.",
+    "host_driver": ".work/m7-closeout/2026-12-06/C539-f96-windows-window/run.py",
+    "qmp_controller": ".work/m7-closeout/2026-12-06/C539-f96-windows-window/control.py",
+    "receiver": ".work/m7-closeout/2026-12-06/C539-f96-windows-window/audio-range.py"
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m7-closeout/2026-12-06/C539-f96-windows-window/C539-windows-window-deadline.zip",
+      "sha256": "f49ef160da6ba42e3d1e43010c4a0f7fcdd47ae258235c8b690072c9a191cc70",
+      "bytes": 236674,
+      "entries": 14
+    }
+  }
+}

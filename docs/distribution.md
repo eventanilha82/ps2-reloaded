@@ -106,6 +106,12 @@ Um teste separado usa o mesmo cache de GoW I no modo janela padrão da CLI.
 O log confirma Win32, 120 quadros em 1×, D3D12/WARP e áudio dummy.
 [Teste Win32](evidence/windows-x86-package-f96a410-retail-gow1-win32.json).
 
+GoW II chega ao menu em Win32 com o cache de `f96a410`. Na VM Windows
+offline, o runner abre WASAPI a 48 kHz em um dispositivo virtual. O WAV
+do QEMU contém amostras não nulas na faixa observada. A sonda atingiu seu
+limite de 410 s. A parada normal aos 600 quadros segue pendente.
+[Janela, áudio virtual e limite](evidence/windows-x86-package-f96a410-retail-gow2-wasapi.json).
+
 Na VM Linux offline, a verificação do TAR.GZ `f96a410` confere 960 arquivos
 extraídos. A CLI verifica e reabre os caches dos dois GoWs no modo janela
 padrão. Em 1× com Vulkan/Lavapipe, cada jogo completa 900 quadros e
