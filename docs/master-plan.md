@@ -626,6 +626,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   um inimigo em cada um. Os estados dessa sequência reabrem para a tentativa
   de avançar à plataforma. Porta e save seguem abertos.
   [C550](evidence/gow1-athens-rope-combat.json).
+  O C552 confere os 384 quadros de cada teste vertical e diagonal na
+  resposta SIO2 do Reloaded e no filme ativo do PCSX2. Ambos mostram a
+  derrota. Dois checkpoints mais adiantados reabrem nos respectivos
+  runtimes para comparar a próxima aproximação.
+  [C552](evidence/gow1-athens-rope-input.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

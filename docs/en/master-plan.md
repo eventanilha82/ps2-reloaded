@@ -622,6 +622,10 @@ open while independent work may continue.
   both profiles. A preemptive Square and Circle sequence throws an enemy
   in each. The resulting states reload to attempt the far-side platform.
   The door and save remain open. [C550](../evidence/gow1-athens-rope-combat.json).
+  C552 checks all 384 frames of each vertical and diagonal trial against
+  Reloaded’s SIO2 responses and the active PCSX2 movie. Both profiles show
+  defeat. Two later checkpoints reload in their respective runtimes to
+  compare the next approach. [C552](../evidence/gow1-athens-rope-input.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
