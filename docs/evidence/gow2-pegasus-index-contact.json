@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "C558",
+  "date": "2026-12-07",
+  "scope": "GoW II Hand Cavern in Metal 2× without a window, compared with the C556 retail replay in PCSX2 2.8.2.",
+  "base_commit": "13ad0141b941558398e13d5e1a69a0a959b886f9",
+  "runner": {
+    "source_commit": "c4ed8b1ddb00f6c731a272c41f0f1b00b2823f2d",
+    "sha256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f"
+  },
+  "compared_route": {
+    "pcsx2": {"start": 18885, "stop": 20581, "release_sample": 20575},
+    "reloaded": {
+      "start": 15941,
+      "stop": 17637,
+      "copied_route_input": "16498:lx:255:14",
+      "left_input_control": "16498:lx:0:14",
+      "equal_capture_frames_before_input": [15950, 16095, 16240, 16385],
+      "observations": [
+        {"frame": 16675, "copied_route": "index down", "left_input_control": "index retracted"},
+        {"frame": 16820, "left_input_control": "index down again"}
+      ],
+      "neutral_followups": {
+        "start": 17636,
+        "stops": {"copied_route": 18056, "left_input_control": 17776},
+        "common_capture_frames": [17640, 17710],
+        "observed": "Both routes still show Kratos below the hand with the index down."
+      }
+    }
+  },
+  "first_two_fingers_at_rest": {
+    "reloaded": {"start": 13491, "raised": 15010, "down": 15168, "relative_interval": [1519, 1677]},
+    "pcsx2": {"start": 15364, "raised": 16884, "down": 16964, "relative_interval": [1520, 1600]}
+  },
+  "input_integrity": "The native runs used a copied slot 10 card and verified the original card and disc identity. Each run stopped at its explicit frame limit and reaped its process group.",
+  "limits": "The runtimes start from their own checkpoints. The idle intervals overlap and leave the exact timer and origin of the different index response open. Release and campaign acceptance remain pending in Reloaded.",
+  "reproduction": {
+    "reference": "docs/evidence/gow2-pegasus-release.json",
+    "local_archive": {
+      "file": ".work/m5-campaign/2026-12-07/C558-pegasus-differential/C558-pegasus-index-contact.zip",
+      "bytes": 33761893,
+      "entries": 61,
+      "sha256": "5ef7ef8a8e96eb9d1e3285f86496d7c90ab3ada5a6b3d99081a96171fa6f4a80"
+    },
+    "idle_seed": "Rebuild c556-native-first-rage from the C555 crossing checkpoint with the align-first and first-rage commands preserved in the C556 archive. The C558 origin records the expected state digest."
+  }
+}
