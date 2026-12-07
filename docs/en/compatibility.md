@@ -257,6 +257,10 @@ From the slot 10 checkpoints, matched inputs take both runtimes to the wall
 and trigger a finishing move during the climb. Both reach the stalactites in
 separate attempts. Each runtime returns to the altar after confirming a
 restart following defeat. [Climb and restart](../evidence/gow2-hand-cavern-wall.json).
+From their own checkpoints, PCSX2 and Reloaded cross the gap and land under
+the Titan's hand. Reloaded repeats the arrival in one process from the
+ceiling checkpoint. Pegasus remains trapped.
+[PCSX2](../evidence/gow2-hand-cavern-crossing.json) · [Reloaded](../evidence/gow2-hand-cavern-native.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

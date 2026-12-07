@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "id": "C555",
+  "date": "2026-12-07",
+  "base_commit": "bde2287",
+  "scope": "Retail GoW II Hand Cavern from the native ceiling checkpoint to the Titan hand.",
+  "setup": {
+    "native": "Metal 2x with PCSX2 SPU2 and dummy output",
+    "reference": "PCSX2 2.8.2 original EE recompiler, software GS 1x",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+    "native_seed": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19"
+  },
+  "observations": {
+    "wall": "Holding only Up from the C553 native ceiling seed reaches the facing-away wall pose. From the same new wall state, R1 by itself descends while the idle control remains at its level.",
+    "gap": "From the same native edge state, both branches hold the same left direction. With two Cross pulses, as in C553 on PCSX2, Kratos reaches the opposite wall. The control remains on the starting side.",
+    "landing": "At the upper ledge, right plus Cross leaves Kratos hanging. Both routes that landed included downward input, one with R1 and one without. The staged route follows the R1 branch to the Titan hand.",
+    "reference_R1_control": "Only R1 changes in the two reference input movies for offsets 8 through 99. A sentry intervenes and both trials show a fall. The C553 reference crossing uses a separate route.",
+    "limits": "The input-controlled branch comparisons are within each runtime. The retained native point is on the ground beside the fingers. Pegasus release, flight and full campaign acceptance remain open."
+  },
+  "runs": {
+    "native": 16,
+    "pcsx2": 2
+  },
+  "continuous": {
+    "chain": [
+      "c555-native-up",
+      "c555-native-wall-r1",
+      "c555-native-gap-aim",
+      "c555-native-gap-cross",
+      "c555-native-gap-ascent",
+      "c555-native-reach-ledge",
+      "c555-native-ledge-slide",
+      "c555-native-under-hand"
+    ],
+    "start": 9733,
+    "events": {
+      "--axis": [
+        "9735:ly:0:211",
+        "10143:lx:0:218",
+        "10382:lx:0:326",
+        "10741:ly:0:835",
+        "11604:lx:255:570",
+        "11604:ly:0:115",
+        "12203:lx:255:293",
+        "12203:ly:220:108",
+        "12532:ly:0:319",
+        "12532:lx:98:136"
+      ],
+      "--press": [
+        "9970:r1:92",
+        "10394:cross:8",
+        "10503:cross:8",
+        "12226:r1:78"
+      ]
+    },
+    "stop_segmented": [
+      12890,
+      63420332041,
+      "frame limit reached"
+    ],
+    "stop_continuous": [
+      12890,
+      63420332041,
+      "frame limit reached"
+    ],
+    "full_final_state_equal": true,
+    "card_equal": true,
+    "pcm_final_leg_frames": 288303,
+    "pcm_final_leg_matches_continuous_suffix": true,
+    "shared_captures": [
+      {
+        "segment": "c555-native-up",
+        "file": "frame_09936.ppm",
+        "segmented_sha256": "656bf7d3efc0c9e5bd98beab824723e2c700d6b58c219f9d9a9767d9d0821bea",
+        "continuous_sha256": "656bf7d3efc0c9e5bd98beab824723e2c700d6b58c219f9d9a9767d9d0821bea"
+      },
+      {
+        "segment": "c555-native-gap-aim",
+        "file": "frame_10368.ppm",
+        "segmented_sha256": "133d53f12736fb1418d957db33248b0d16e26737d5fb01efd71d6a92d6f64601",
+        "continuous_sha256": "133d53f12736fb1418d957db33248b0d16e26737d5fb01efd71d6a92d6f64601"
+      },
+      {
+        "segment": "c555-native-gap-cross",
+        "file": "frame_10584.ppm",
+        "segmented_sha256": "0c6fe279c3612fb2aaf954700819edbfd6edbe07dced1b265c14ab50e0b8bf5d",
+        "continuous_sha256": "0c6fe279c3612fb2aaf954700819edbfd6edbe07dced1b265c14ab50e0b8bf5d"
+      },
+      {
+        "segment": "c555-native-gap-ascent",
+        "file": "frame_10800.ppm",
+        "segmented_sha256": "b1ad310aa42a76adf086c503936dbeecaa28e6ca13b906ea8796d3ba8f6dd0dd",
+        "continuous_sha256": "b1ad310aa42a76adf086c503936dbeecaa28e6ca13b906ea8796d3ba8f6dd0dd"
+      },
+      {
+        "segment": "c555-native-gap-ascent",
+        "file": "frame_11016.ppm",
+        "segmented_sha256": "e9062e4aa8c0062e9bd401241f2e98a0197ef00648a9d36c704c6dfb6dbf46cb",
+        "continuous_sha256": "e9062e4aa8c0062e9bd401241f2e98a0197ef00648a9d36c704c6dfb6dbf46cb"
+      },
+      {
+        "segment": "c555-native-gap-ascent",
+        "file": "frame_11232.ppm",
+        "segmented_sha256": "07d4c5c089b15e9edbf3d5ad35e84297e10f23d93567fd97e012ae708b6adc0b",
+        "continuous_sha256": "07d4c5c089b15e9edbf3d5ad35e84297e10f23d93567fd97e012ae708b6adc0b"
+      },
+      {
+        "segment": "c555-native-gap-ascent",
+        "file": "frame_11448.ppm",
+        "segmented_sha256": "5dfb988844898cd7c43d7020a13db4c149004e861dbaebf63d5c4f29a027c656",
+        "continuous_sha256": "5dfb988844898cd7c43d7020a13db4c149004e861dbaebf63d5c4f29a027c656"
+      },
+      {
+        "segment": "c555-native-reach-ledge",
+        "file": "frame_11880.ppm",
+        "segmented_sha256": "aaa6fb04b94fe1ded0ed23ea43460ca97b1268024da4df1718d026cd0cd14d84",
+        "continuous_sha256": "aaa6fb04b94fe1ded0ed23ea43460ca97b1268024da4df1718d026cd0cd14d84"
+      },
+      {
+        "segment": "c555-native-under-hand",
+        "file": "frame_12744.ppm",
+        "segmented_sha256": "c86fbf6e9ed8b58d5aea9ab986679e059782d550694534ab48a861bc060f9af8",
+        "continuous_sha256": "c86fbf6e9ed8b58d5aea9ab986679e059782d550694534ab48a861bc060f9af8"
+      }
+    ],
+    "interpreted_VU1_calls_single_process": 414510
+  },
+  "retained": {
+    "c555-native-up": {
+      "anchor": "base",
+      "start_frame": 9733,
+      "seed_sha256": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19",
+      "stop": [
+        9963,
+        49019140806,
+        "frame limit reached"
+      ],
+      "saved_frame": 9962,
+      "state_sha256": "4845d1c127a98bc2643593819fc4727611c077d294b7fdf02338c7af1ebbe300",
+      "receipt": {
+        "member": "runs/native/c555-native-up/result.json",
+        "sha256": "cecf735f312a01b1a5136108f9970e81d0cff941a95a43a3578dc9b5aa5cc0a6"
+      },
+      "command": {
+        "member": "runs/native/c555-native-up/command.json",
+        "sha256": "174cda99342b619518f43ee40b3f47b8900b51258bd5c8950226e7377e1d2d94"
+      },
+      "process": {
+        "member": "runs/native/c555-native-up/process.json",
+        "sha256": "0ba876dcdf32f2dc3b1dd1b7da59e80511db39194e7ef49df747b5f794b6a3cc"
+      },
+      "log": {
+        "member": "runs/native/c555-native-up/runner.stderr",
+        "sha256": "f59ac80f736d48049365c6a98dec552055faf534e82bd4bf5f2b15d59bd0adea"
+      },
+      "frames": {
+        "9844": {
+          "member": "runs/native/c555-native-up/frames/frame_09844.ppm",
+          "sha256": "040e3dcdbdb3e3e2a17525da0ed5a5af356b4a03a7ec999f1647dc3372e8ad31"
+        },
+        "9936": {
+          "member": "runs/native/c555-native-up/frames/frame_09936.ppm",
+          "sha256": "656bf7d3efc0c9e5bd98beab824723e2c700d6b58c219f9d9a9767d9d0821bea"
+        }
+      },
+      "interpreted_VU1_calls": 0
+    },
+    "c555-native-wall-idle": {
+      "anchor": "c555-native-up",
+      "start_frame": 9962,
+      "seed_sha256": "4845d1c127a98bc2643593819fc4727611c077d294b7fdf02338c7af1ebbe300",
+      "stop": [
+        10142,
+        49899842287,
+        "frame limit reached"
+      ],
+      "saved_frame": 10141,
+      "state_sha256": "8014070e2297c78f4293e69769e7358261f776efd922548e82a0f8d2d59adce2",
+      "receipt": {
+        "member": "runs/native/c555-native-wall-idle/result.json",
+        "sha256": "52ccb86d9842b03c65f7f6bf6396b7f0bb1d8d717e52cef6750f4bb4e0687f61"
+      },
+      "command": {
+        "member": "runs/native/c555-native-wall-idle/command.json",
+        "sha256": "c6c5f7904dcd0ae754a22e493cd10b7d98facdd3edb53c9e3c54dd23c1e0d80b"
+      },
+      "process": {
+        "member": "runs/native/c555-native-wall-idle/process.json",
+        "sha256": "c417ba3993cce74ca4458df69ca1a2efff1c66d9dc1dd7397e41d8aa535704b8"
+      },
+      "log": {
+        "member": "runs/native/c555-native-wall-idle/runner.stderr",
+        "sha256": "4f033d9053c8b77dd5cb69a678c748e201910eb2fdad493bc6d669d57ffde3bd"
+      },
+      "frames": {
+        "10044": {
+          "member": "runs/native/c555-native-wall-idle/frames/frame_10044.ppm",
+          "sha256": "8fb1da2fb3f197471be2338509030d9709b200dd71c467d9449066e2bc5f5d91"
+        },
+        "10116": {
+          "member": "runs/native/c555-native-wall-idle/frames/frame_10116.ppm",
+          "sha256": "dde2ed4b05c56ed8add632799ea03f8260c81ae2b31ec86a67a39269a21b1140"
+        }
+      },
+      "interpreted_VU1_calls": 0
+    },
+    "c555-native-wall-r1": {
+      "anchor": "c555-native-up",
+      "start_frame": 9962,
+      "seed_sha256": "4845d1c127a98bc2643593819fc4727611c077d294b7fdf02338c7af1ebbe300",
+      "stop": [
+        10142,
+        49899842285,
+        "frame limit reached"
+      ],
+      "saved_frame": 10141,
+      "state_sha256": "00b925a777f81910a86176a5636cee8aeb4cff16d6ed12e14e2213480c13eb36",
+      "receipt": {
+        "member": "runs/native/c555-native-wall-r1/result.json",
+        "sha256": "443998af2f7801981e80ff139f372bd8632bf7a097079893fd9fd109759aae66"
+      },
+      "command": {
+        "member": "runs/native/c555-native-wall-r1/command.json",
+        "sha256": "2922b55ce1b6f57bd43e52660c28d7459d9c94c544c12a17a4fcbecf0476a9ca"
+      },
+      "process": {
+        "member": "runs/native/c555-native-wall-r1/process.json",
+        "sha256": "40596640942b4f4b02e2e6bef467d1b84aee665644348b72cfdfc01bc51d5304"
+      },
+      "log": {
+        "member": "runs/native/c555-native-wall-r1/runner.stderr",
+        "sha256": "c6b913a7d06798027536762b87ae68250e54da52b64ef21522659f503f2c406c"
+      },
+      "frames": {
+        "10044": {
+          "member": "runs/native/c555-native-wall-r1/frames/frame_10044.ppm",
+          "sha256": "40f3b88bb06f103ab6abd51afc95ff115f6485fce8045aabfa07fe5061c86b53"
+        },
+        "10116": {
+          "member": "runs/native/c555-native-wall-r1/frames/frame_10116.ppm",
+          "sha256": "a621d55d696d9a39adb66250e5d77490e8b708a1d5add93d42a2e43e3669f557"
+        }
+      },
+      "interpreted_VU1_calls": 0
+    },
+    "c555-native-gap-no-cross": {
+      "anchor": "c555-native-gap-aim",
+      "start_frame": 10380,
+      "seed_sha256": "cd9f8bf430e90a9d2ed40f570eff3e95fff2aee9e18bce205dc7eb0c6ad46155",
+      "stop": [
+        10740,
+        52842074044,
+        "frame limit reached"
+      ],
+      "saved_frame": 10739,
+      "state_sha256": "bd18b728d794945543bf9f41e4477e0c5ab01bd104505b9ca3315927be8bf00f",
+      "receipt": {
+        "member": "runs/native/c555-native-gap-no-cross/result.json",
+        "sha256": "6f17c63c82d008db2ddb350909183b768918cd0427af724e6cd252926be69f9b"
+      },
+      "command": {
+        "member": "runs/native/c555-native-gap-no-cross/command.json",
+        "sha256": "d62dc7256404b05b4d13412be66623b4666ec8ca46d1c1d2f8b25fc19cb676c9"
+      },
+      "process": {
+        "member": "runs/native/c555-native-gap-no-cross/process.json",
+        "sha256": "5185f4e4377c2e459c82c0f49b64eb32e04062eb7fb138d3339c78d00c36ed32"
+      },
+      "log": {
+        "member": "runs/native/c555-native-gap-no-cross/runner.stderr",
+        "sha256": "778bc4cd6ee0abd9365cf5fe5a720ad67fae45c14d6724498ff0f41d2399bc5c"
+      },
+      "frames": {
+        "10728": {
+          "member": "runs/native/c555-native-gap-no-cross/frames/frame_10728.ppm",
+          "sha256": "fda9c0ef8da5a963747eb3b594669dacc1580c8c31c50e4b9f76936c80b156be"
+        }
+      },
+      "interpreted_VU1_calls": 0
+    },
+    "c555-native-gap-cross": {
+      "anchor": "c555-native-gap-aim",
+      "start_frame": 10380,
+      "seed_sha256": "cd9f8bf430e90a9d2ed40f570eff3e95fff2aee9e18bce205dc7eb0c6ad46155",
+      "stop": [
+        10740,
+        52842074046,
+        "frame limit reached"
+      ],
+      "saved_frame": 10739,
+      "state_sha256": "02c0a7897c23ea11c63728563b9d0bcaf721f042a20359ba5aaca84c22f11fef",
+      "receipt": {
+        "member": "runs/native/c555-native-gap-cross/result.json",
+        "sha256": "4f1eed452c704c21eff36846dbbdeb425262fc78776e84213a36920ebcce76fa"
+      },
+      "command": {
+        "member": "runs/native/c555-native-gap-cross/command.json",
+        "sha256": "16ca875d12c22e2af01cf28543debfeeb76b176bef657369f23291aa2657f690"
+      },
+      "process": {
+        "member": "runs/native/c555-native-gap-cross/process.json",
+        "sha256": "18c679d94d668218dde2f5444b21acbe54d8b154098707927fa022e98b1d03e4"
+      },
+      "log": {
+        "member": "runs/native/c555-native-gap-cross/runner.stderr",
+        "sha256": "846c43ca0b8a1768f6b89f689a0a58e6a7858ae74bd9c17f9fd9b9a6067e41cf"
+      },
+      "frames": {
+        "10440": {
+          "member": "runs/native/c555-native-gap-cross/frames/frame_10440.ppm",
+          "sha256": "cd437e72942fb9424215fdd9322b1074fc50b43f430aa2cfb63032cea3f30fca"
+        },
+        "10584": {
+          "member": "runs/native/c555-native-gap-cross/frames/frame_10584.ppm",
+          "sha256": "0c6fe279c3612fb2aaf954700819edbfd6edbe07dced1b265c14ab50e0b8bf5d"
+        },
+        "10728": {
+          "member": "runs/native/c555-native-gap-cross/frames/frame_10728.ppm",
+          "sha256": "88342bc47c932a5886f9406d204f74d8444821c6596fa7e8b918dc06055f8272"
+        }
+      },
+      "interpreted_VU1_calls": 0
+    },
+    "c555-native-ledge-cross": {
+      "anchor": "c555-native-reach-ledge",
+      "start_frame": 12201,
+      "seed_sha256": "5d5fad09891c582d8436f0bb2aec1090aced1893669b3f1a8ff36b98fa615988",
+      "stop": [
+        12531,
+        61654008967,
+        "frame limit reached"
+      ],
+      "saved_frame": 12530,
+      "state_sha256": "12e78f5fc4471773614a54fdfb65a5ea1030a8b9f8dc8645106ab926954820d8",
+      "receipt": {
+        "member": "runs/native/c555-native-ledge-cross/result.json",
+        "sha256": "2a6a52b5ebd7dd804311cd57b516ba27920e7bd6ac0fe07982324aeecfabe859"
+      },
+      "command": {
+        "member": "runs/native/c555-native-ledge-cross/command.json",
+        "sha256": "217d6b14bb7119c401dbcf5927b88f29f20f1765f185fe22d13380c0016aaf30"
+      },
+      "process": {
+        "member": "runs/native/c555-native-ledge-cross/process.json",
+        "sha256": "5561fb96c267212cd73d28915a78ae64a1c5da8b48ba0af73dc45ae5f4a88a2e"
+      },
+      "log": {
+        "member": "runs/native/c555-native-ledge-cross/runner.stderr",
+        "sha256": "14614002221fe63c2b5a171f070736b48fdf49c093ffe603958b0b0cdef4ef06"
+      },
+      "frames": {
+        "12474": {
+          "member": "runs/native/c555-native-ledge-cross/frames/frame_12474.ppm",
+          "sha256": "b6b74db56205bed0ed74acfa65340075e7f96cedb3c03330b499a520d46e94d7"
+        }
+      },
+      "interpreted_VU1_calls": 98340
+    },
+    "c555-native-ledge-slide": {
+      "anchor": "c555-native-reach-ledge",
+      "start_frame": 12201,
+      "seed_sha256": "5d5fad09891c582d8436f0bb2aec1090aced1893669b3f1a8ff36b98fa615988",
+      "stop": [
+        12531,
+        61654008964,
+        "frame limit reached"
+      ],
+      "saved_frame": 12530,
+      "state_sha256": "faf6440dde620f379f4c476bd824c2966d53edb7dbf6424c38594ee0c535f817",
+      "receipt": {
+        "member": "runs/native/c555-native-ledge-slide/result.json",
+        "sha256": "ad64a832e490d4273b4617ad6fcc27a82f3b2542a9a86c71e2971aeea0444ba0"
+      },
+      "command": {
+        "member": "runs/native/c555-native-ledge-slide/command.json",
+        "sha256": "6196cebc887d2578e5b94cf469061e9ef055a141aaf56b0695a639d979aa1121"
+      },
+      "process": {
+        "member": "runs/native/c555-native-ledge-slide/process.json",
+        "sha256": "92bf01b106384c61921bc85a96aa99a64f6af15bd76d22ba026cfeb2cfcc4fd3"
+      },
+      "log": {
+        "member": "runs/native/c555-native-ledge-slide/runner.stderr",
+        "sha256": "76e2a61ee4969bd06244f829c0ca03001fc6095da989b82b7c7b9fe86d24bff7"
+      },
+      "frames": {
+        "12276": {
+          "member": "runs/native/c555-native-ledge-slide/frames/frame_12276.ppm",
+          "sha256": "2bd5b2e619d4f0d416f592494c1730e858c2b5c264954e8e488deacf0387cfd2"
+        },
+        "12474": {
+          "member": "runs/native/c555-native-ledge-slide/frames/frame_12474.ppm",
+          "sha256": "b3cc5a3e1a6918af73a848c91771049aef09a5420cda235937ae5699cf9c9046"
+        }
+      },
+      "interpreted_VU1_calls": 98340
+    },
+    "c555-native-ledge-low": {
+      "anchor": "c555-native-reach-ledge",
+      "start_frame": 12201,
+      "seed_sha256": "5d5fad09891c582d8436f0bb2aec1090aced1893669b3f1a8ff36b98fa615988",
+      "stop": [
+        12531,
+        61654008962,
+        "frame limit reached"
+      ],
+      "saved_frame": 12530,
+      "state_sha256": "74bee6738ed6d5fa5c6c2352789f53413ef5169133a06dd3482ff01a442b4208",
+      "receipt": {
+        "member": "runs/native/c555-native-ledge-low/result.json",
+        "sha256": "520fa0dfc131d3de6133ed52f432c6a791c546462d9906490604d0add0f2b1f1"
+      },
+      "command": {
+        "member": "runs/native/c555-native-ledge-low/command.json",
+        "sha256": "b5ce6f4ba8f09fc42477f256d9bf571fc2c3cb0ba35212c415a6dddc0b1135a1"
+      },
+      "process": {
+        "member": "runs/native/c555-native-ledge-low/process.json",
+        "sha256": "1d6be95fe4ee3c1c6b42bcd82f068642046c4e6922faaf7c1725ad2962a9a6cc"
+      },
+      "log": {
+        "member": "runs/native/c555-native-ledge-low/runner.stderr",
+        "sha256": "78867069084a7c20a0e4f151a9080787969f536431214dcba6c3cc34179dc38a"
+      },
+      "frames": {
+        "12474": {
+          "member": "runs/native/c555-native-ledge-low/frames/frame_12474.ppm",
+          "sha256": "a59ae09ada8643702f053efa591e777fbfa4872824e1aa90d9a0212cd361409a"
+        }
+      },
+      "interpreted_VU1_calls": 98340
+    },
+    "c555-native-under-hand": {
+      "anchor": "c555-native-ledge-slide",
+      "start_frame": 12530,
+      "seed_sha256": "faf6440dde620f379f4c476bd824c2966d53edb7dbf6424c38594ee0c535f817",
+      "stop": [
+        12890,
+        63420332041,
+        "frame limit reached"
+      ],
+      "saved_frame": 12889,
+      "state_sha256": "de79ff4153c72e3f7791b6f2f873ecc5ea504b46077c70e012e91a2f19c89da3",
+      "receipt": {
+        "member": "runs/native/c555-native-under-hand/result.json",
+        "sha256": "23dfb46cea5605e0d080e4a173bb367ecd27cbd7c69f1a6ea05470b5d10ac562"
+      },
+      "command": {
+        "member": "runs/native/c555-native-under-hand/command.json",
+        "sha256": "5dea3c9635d52d4576da8d9c79ef681dd02b074c7a047c551ee842d57fadf29f"
+      },
+      "process": {
+        "member": "runs/native/c555-native-under-hand/process.json",
+        "sha256": "9604c1216aea3639ee6f8dc303b591bb6e6b880edf8b7d1abbf605c37c19e176"
+      },
+      "log": {
+        "member": "runs/native/c555-native-under-hand/runner.stderr",
+        "sha256": "9fb242d23de559f5a78354ec0c49598d0e280685d4a3a9ba2e14c1083b900ee6"
+      },
+      "frames": {
+        "12744": {
+          "member": "runs/native/c555-native-under-hand/frames/frame_12744.ppm",
+          "sha256": "c86fbf6e9ed8b58d5aea9ab986679e059782d550694534ab48a861bc060f9af8"
+        },
+        "12888": {
+          "member": "runs/native/c555-native-under-hand/frames/frame_12888.ppm",
+          "sha256": "3a9d6d0c7c6e0dcaa80fc007156202ac4f43a756d9cb8217fc40c419cb627c74"
+        }
+      },
+      "interpreted_VU1_calls": 107023,
+      "pcm": {
+        "member": "runs/native/c555-native-under-hand/audio.wav",
+        "sha256": "774f938f9254ef4043429ccf89cca83d900ee89331e6b7375a33b3a011471910"
+      }
+    },
+    "c555-native-continuous": {
+      "anchor": "base",
+      "start_frame": 9733,
+      "seed_sha256": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19",
+      "stop": [
+        12890,
+        63420332041,
+        "frame limit reached"
+      ],
+      "saved_frame": 12889,
+      "state_sha256": "de79ff4153c72e3f7791b6f2f873ecc5ea504b46077c70e012e91a2f19c89da3",
+      "receipt": {
+        "member": "runs/native/c555-native-continuous/result.json",
+        "sha256": "9f4a4d6271f86f6d8ffce3611f1e7e85ef944d2fcce175e87ddd49e657d455b4"
+      },
+      "command": {
+        "member": "runs/native/c555-native-continuous/command.json",
+        "sha256": "9fd17fdf7e35e5f3ddc658ae5e382f84653b5d4ee1a4d954c37f95c4ce1fbb76"
+      },
+      "process": {
+        "member": "runs/native/c555-native-continuous/process.json",
+        "sha256": "24ed6721ad4c41e4e5a54dce2192b946961ec02b96709c058fb7651993ffc3dd"
+      },
+      "log": {
+        "member": "runs/native/c555-native-continuous/runner.stderr",
+        "sha256": "3ebe88d505f19ec84bcbce2c70e2fa0ce9c1d91c18a8dd8c237ef0fe286ce8f1"
+      },
+      "checkpoint": {
+        "bytes": 46473655,
+        "member": "runs/native/c555-native-continuous/end.state",
+        "sha256": "de79ff4153c72e3f7791b6f2f873ecc5ea504b46077c70e012e91a2f19c89da3"
+      },
+      "frames": {
+        "10584": {
+          "member": "runs/native/c555-native-continuous/frames/frame_10584.ppm",
+          "sha256": "0c6fe279c3612fb2aaf954700819edbfd6edbe07dced1b265c14ab50e0b8bf5d"
+        },
+        "11448": {
+          "member": "runs/native/c555-native-continuous/frames/frame_11448.ppm",
+          "sha256": "5dfb988844898cd7c43d7020a13db4c149004e861dbaebf63d5c4f29a027c656"
+        },
+        "12744": {
+          "member": "runs/native/c555-native-continuous/frames/frame_12744.ppm",
+          "sha256": "c86fbf6e9ed8b58d5aea9ab986679e059782d550694534ab48a861bc060f9af8"
+        }
+      },
+      "interpreted_VU1_calls": 414510,
+      "pcm": {
+        "member": "runs/native/c555-native-continuous/audio.wav",
+        "sha256": "b260f52aa1f12ad0ed3d429864f75ecc0c76b48fc72c455eaa51a18d93b2b4a4"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-07/C555-native-wall/C555-hand-cavern-native.zip",
+      "sha256": "65fb1f0465b4439b349ff6a9c96ec5ef0174233f26991d2969a55d007d47e9e9",
+      "bytes": 72022648,
+      "entries": 121
+    },
+    "upstream": {
+      "C553": {
+        "file": ".work/m5-campaign/2026-12-07/C553-pegasus-ceiling/C553-hand-cavern-ceiling.zip",
+        "sha256": "8ecae1bda8df8ef7f31c276090e34edb0ab54058348a7a45f546e567e4b3a136",
+        "bytes": 88333767,
+        "entries": 300
+      },
+      "C512": {
+        "file": ".work/m5-campaign/2026-12-06/C512-hand-cavern-roundtrip/C512-hand-cavern-roundtrip.zip",
+        "bytes": 46482094,
+        "sha256": "e671b6981005ef0d89db3cc0799f5420a70f570b15fe5c5c49111e544a305528",
+        "entries": 49
+      }
+    },
+    "run_index": "method/runs.json",
+    "native_driver": {
+      "file": ".work/m5-campaign/2026-12-06/C477-prometheus-current/replay.py",
+      "sha256": "7fb41c5083ad64b2e12b1096ab22dba627284339ac3bf985e435a9997b106f82"
+    },
+    "reference_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    }
+  }
+}
