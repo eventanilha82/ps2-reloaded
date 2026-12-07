@@ -599,6 +599,15 @@ open while independent work may continue.
   byte for byte. PCSX2 matches cycles and HUD, with eight of its 16
   saved-state members differing, including EE RAM.
   [C547](../evidence/gow1-athens-fortress-high-ladder.json).
+  In C548, the same attacks lower the second pillar. The successful first
+  climb in PCSX2 uses a wait and adjusted steering. From there the same
+  inputs reach the roof and the second ballista’s R2 prompt. The
+  uninterrupted 984- and 1,104-frame
+  replays also reach the roof. Reloaded’s state matches the segmented run
+  byte for byte. PCSX2 matches the final cycles, with ten saved-state
+  members differing and health of 13 and 11. Firing the ballista, crossing
+  the rope and reaching the next save remain open.
+  [C548](../evidence/gow1-athens-fortress-rooftop.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

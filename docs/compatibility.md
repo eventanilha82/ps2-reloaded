@@ -165,6 +165,11 @@ A rodada contínua preserva o estado final inteiro no Reloaded. O PCSX2
 chega ao mesmo ponto com os mesmos ciclos e apresenta divergências no
 arquivo de estado entre as duas rodadas.
 [Escadas da Fortaleza](evidence/gow1-athens-fortress-high-ladder.json).
+O segundo pilar cede aos mesmos golpes. Na referência, o salto que alcança
+o primeiro pilar inclui uma espera e um ajuste de direção. Os mesmos saltos
+e o comando X na borda do pilar alto levam ao telhado. Os dois chegam
+à balista e mostram R2. A patrulha interrompe a tentativa de armar a balista.
+[Telhado da Fortaleza](evidence/gow1-athens-fortress-rooftop.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

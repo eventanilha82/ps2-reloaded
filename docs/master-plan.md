@@ -603,6 +603,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   byte. No PCSX2, ciclos e HUD coincidem e oito dos 16 componentes
   salvos divergem, incluindo a RAM EE.
   [C547](evidence/gow1-athens-fortress-high-ladder.json).
+  No C548, os mesmos ataques rebaixam o segundo pilar. A subida ao
+  primeiro pilar no PCSX2 usa uma espera e um ajuste de direção. Dali,
+  os mesmos comandos levam ao telhado e ao R2 da segunda balista. Os replays contínuos de
+  984 e 1.104 quadros também chegam ao telhado. O estado do Reloaded
+  coincide byte a byte com o replay segmentado. No PCSX2, os ciclos
+  finais coincidem, dez componentes salvos divergem e a vida é 13 e 11.
+  O disparo, a corda e o próximo save seguem abertos.
+  [C548](evidence/gow1-athens-fortress-rooftop.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

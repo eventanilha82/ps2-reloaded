@@ -1,0 +1,1012 @@
+{
+  "schema": 1,
+  "id": "C548",
+  "date": "2026-12-07",
+  "scope": "GoW I from the first lowered Fortress pillar to the rooftop ballista prompt, using isolated Metal 2\u00d7 and PCSX2 software 1\u00d7 profiles with the C542 card.",
+  "observed": [
+    "The same attack schedule lowers the second pillar in both runtimes. The successful first climb in PCSX2 uses a wait and adjusted steering.",
+    "After the first pillar, shared inputs catch the taller pillar, pull up with Cross, and jump to the roof in both runtimes.",
+    "Continuous replays also reach the roof, using 984 frames for Reloaded and 1104 for PCSX2. Reloaded serializes the same final state. PCSX2 preserves the stop frame and cycles but differs in ten checkpoint members, with health 13 in the segmented run and 11 in the continuous run.",
+    "The same controls move around the staircase and jump to the ballista platform in both runtimes. Both show the R2 interaction prompt. A shared early pull is interrupted by soldiers. A 948-frame combat replay ends with the patrol still active in both runtimes and health at 40 and 2."
+  ],
+  "limits": [
+    "These headless replays use runtime-specific starting states and the pinned C418 laboratory builds.",
+    "The cause of the PCSX2 checkpoint discrepancies is open.",
+    "Ballista firing, rope crossing and the next in-game save remain open."
+  ],
+  "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "source_inputs_unchanged": true,
+  "checkpoints": {
+    "native": {
+      "second_pillar_lowered": "roll-to-pillar",
+      "roof": "roof-forward",
+      "continuous_roof": "roof-continuous",
+      "ballista_prompt": "ballista-prompt",
+      "after_ballista_combat": "clear-ballista-deck"
+    },
+    "pcsx2": {
+      "second_pillar_lowered": "roll-to-pillar",
+      "roof": "roof-forward",
+      "continuous_roof": "roof-continuous",
+      "ballista_prompt": "ballista-prompt"
+    }
+  },
+  "common_input": [
+    "roll-to-pillar",
+    "climb-first-left",
+    "top-approach-diagonal",
+    "top-pull-jump",
+    "roof-forward",
+    "ballista-side",
+    "ballista-wrap",
+    "ballista-deck",
+    "ballista-prompt",
+    "ballista-fast-pull",
+    "clear-ballista-deck"
+  ],
+  "continuity": {
+    "Metal_2x": {
+      "segments": [
+        "roll-to-pillar",
+        "climb-first-left",
+        "top-approach-diagonal",
+        "top-pull-jump",
+        "roof-forward"
+      ],
+      "continuous": "roof-continuous",
+      "frames": 984,
+      "same_stop": true,
+      "same_state": true,
+      "health_segmented_and_continuous": [
+        39,
+        39
+      ],
+      "interpreted_calls_segmented_and_continuous": [
+        582,
+        580
+      ]
+    },
+    "PCSX2_software_1x": {
+      "segments": [
+        "roll-to-pillar",
+        "stump-after-guard",
+        "top-approach-diagonal",
+        "top-pull-jump",
+        "roof-forward"
+      ],
+      "continuous": "roof-continuous",
+      "frames": 1104,
+      "same_stop": true,
+      "same_state": false,
+      "health_segmented_and_continuous": [
+        13,
+        11
+      ],
+      "checkpoint_member_count": 16,
+      "changed_member_hashes": {
+        "PCSX2 Internal Structures.dat": [
+          "3c1b77c2f0b09dc010c2908e2367fd22eef053ed4d3616597d04993e862f80a7",
+          "cf76e28df35d939c290ca73084be52ce5f7904a52b5ca94d6ca9c5b19ae4b9b2"
+        ],
+        "eeMemory.bin": [
+          "2bccdb1dddf11b877dff5620f88ed788f57952c68721627ace8c1235e7878e16",
+          "83625dbe7d71560bcaf5266858e0f4d3d288e91c1d537ce93b43f18cb259bb45"
+        ],
+        "iopMemory.bin": [
+          "52fa5bd8525ef4eeb989c22c0946c14f3226c71bf2818a895fa5dd621e3bfd9f",
+          "9319ff9d074d6215533b8b2eb6710bfa2d18fcfeaf8c901085d7c1e2aad71792"
+        ],
+        "eeHwRegs.bin": [
+          "ee9b42ad786bd768d08ea61870803b148c70c6b7f0516354818abd481bb7dc1f",
+          "a2c9ad50d9ba6caa1dc4dc787a4af0aa10ccb5fa2ced4c290875efca40f3e9fe"
+        ],
+        "iopHwRegs.bin": [
+          "0c4e2b138defb769c9f49a152608dd3583bfffdcaf77136d0c69ddbbe6abecb7",
+          "fb9aa9f971734aaf9220e696d49984d6969ce6cd524d2c3b990d9e60ff6dbeb8"
+        ],
+        "vu1Memory.bin": [
+          "5381b4d19691c3eeabe542ce495eedeebbcb092697de35d42e93ff282159ddd9",
+          "776e5db44f12fec079cb1145bbd2e9a1f4357bf1ed89a582955eb22818180722"
+        ],
+        "vu1MicroMem.bin": [
+          "a75de943d941d9d2aba5d44166c185aa8be83a2e761b1a33021c79236ac2ba29",
+          "f44daa2d6ecf18f76cfed89345634c002254c8a2ea836f6a976f1c95d90d6aea"
+        ],
+        "SPU2.bin": [
+          "9bab3363e745257e03a2c83828efd1ba31d28002793b62c224f4fd536c87e9ee",
+          "00f26845d327b4f938e9dd351f7d8225e9e4467a4eb8f0571192ef4a8b78642a"
+        ],
+        "GS.bin": [
+          "24ffaf98d396bb8bae41d99d9368636054f2f6a10c3ff703215d5e220ea402be",
+          "f61d7e61120729ce3f3020c4b516b4f366829758beba3fc81d0a968fb0a79f47"
+        ],
+        "Screenshot.png": [
+          "e148e6e8ae42389b3b71b60ccf5327ecb4e0417ce187af855bd1916b1c8ece6b",
+          "ca689dd409f13570a3b909696ebae72cd69309d98e38da359320cd6c2db280f1"
+        ]
+      }
+    }
+  },
+  "runtimes": {
+    "Metal_2x": {
+      "upper-terrace": {
+        "state_sha256": "2f5fadda7f0c5146b7fde28d9bf066f1abb463da6f0b17a3b30722a1e6e234ad",
+        "saved_frame": 24192,
+        "archive_member": "native/early-wide-ladder/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "first-pillar": {
+        "state_sha256": "0adb60a3621af8f54c54c015b69f07fd8b54c158b585f6ebc48c077265f81634",
+        "saved_frame": 24564,
+        "archive_member": "native/first-pillar-short/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "roll-to-pillar": {
+        "anchor": "first-pillar",
+        "start_frame": 24564,
+        "span": 360,
+        "stop": [
+          24925,
+          122633976243,
+          "frame limit reached"
+        ],
+        "saved_frame": 24924,
+        "state_sha256": "d3f683bab163e9959d56ae57e49f0d68e729e843a7331138c6642593f372ead7",
+        "seed_sha256": "0adb60a3621af8f54c54c015b69f07fd8b54c158b585f6ebc48c077265f81634",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 497,
+        "plan": "pillar-approach.json",
+        "health": 42,
+        "state_member": "native/roll-to-pillar/end.state",
+        "captures": {
+          "native/roll-to-pillar/frames/frame_24588.ppm": "e2f8cf04b735fe1d0cd7dc2c2fc436081a552924904f838ca46707dada559b7d",
+          "native/roll-to-pillar/frames/frame_24660.ppm": "1e6d08df2f6662670339344564ee635c412184645de0e116ded6c69269c16ee8",
+          "native/roll-to-pillar/frames/frame_24732.ppm": "cadb9c5087b02ed960982676b85b4eb726fafedfdd46032e98437b15217abf65",
+          "native/roll-to-pillar/frames/frame_24804.ppm": "2fa5587a723b5f3fcfaf4a20297fe09582881f4afc9bcb24ce51b7d31660e8fa",
+          "native/roll-to-pillar/frames/frame_24912.ppm": "a797e27e6201b1e0873ee8c5c6ffc576d0a8e8d76b5080bb77d1f5e3a6feeec5"
+        }
+      },
+      "climb-first-left": {
+        "anchor": "roll-to-pillar",
+        "start_frame": 24924,
+        "span": 168,
+        "stop": [
+          25093,
+          123460556405,
+          "frame limit reached"
+        ],
+        "saved_frame": 25092,
+        "state_sha256": "ed2448738986d8efa1bc884e1591a5ba6635d905b813531ffe7cf75dbe52af24",
+        "seed_sha256": "d3f683bab163e9959d56ae57e49f0d68e729e843a7331138c6642593f372ead7",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 85,
+        "plan": "first-stump.json",
+        "health": 42,
+        "captures": {
+          "native/climb-first-left/frames/frame_24960.ppm": "b0cd685283a77489eaad804e10986cf0c6e5995f40b8d73c483f622e6f207309",
+          "native/climb-first-left/frames/frame_25008.ppm": "66bd176f8792309b0e811d23b75d8632f8a48d2e96a8051f281199a433d6d0cc",
+          "native/climb-first-left/frames/frame_25080.ppm": "151b814615d9eb90e7acf06f0bdc798587f7fa9c19749a72e99418920718ae43"
+        }
+      },
+      "top-approach-diagonal": {
+        "anchor": "climb-first-left",
+        "start_frame": 25092,
+        "span": 144,
+        "stop": [
+          25237,
+          124169053681,
+          "frame limit reached"
+        ],
+        "saved_frame": 25236,
+        "state_sha256": "03ab690fc18f6a445e6441f5bc9d8f65633b6e5e3eeae0b4d6f51f151adef04a",
+        "seed_sha256": "ed2448738986d8efa1bc884e1591a5ba6635d905b813531ffe7cf75dbe52af24",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "native-high-pillar.json",
+        "health": 42,
+        "captures": {
+          "native/top-approach-diagonal/frames/frame_25104.ppm": "d3a80ab92189c28ecac16191359b39343840cb03d0b0b52322aa55f26869a345",
+          "native/top-approach-diagonal/frames/frame_25152.ppm": "436ecb63b88db79b2721ca58f4325cb57a4705636392eae31e7e3432e32c95e3",
+          "native/top-approach-diagonal/frames/frame_25224.ppm": "d973119370783f5b8fbeded5b9aa364dfc16697b66b1dce6f144d61885cc9b3b"
+        }
+      },
+      "top-pull-jump": {
+        "anchor": "top-approach-diagonal",
+        "start_frame": 25236,
+        "span": 120,
+        "stop": [
+          25357,
+          124759468086,
+          "frame limit reached"
+        ],
+        "saved_frame": 25356,
+        "state_sha256": "fef7b0cef0d303bd58a0c2500487cb9a90b588612c871aa10d5176888e1256d2",
+        "seed_sha256": "03ab690fc18f6a445e6441f5bc9d8f65633b6e5e3eeae0b4d6f51f151adef04a",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "native-climb-high.json",
+        "health": 42,
+        "captures": {
+          "native/top-pull-jump/frames/frame_25248.ppm": "5e9060f562e2346a25a6846660e71919fa6297ed765b11688274547578a95677",
+          "native/top-pull-jump/frames/frame_25272.ppm": "84869e95595b548b60db007d5f2b14a44f5e1257c24e238ce4c4c5e64f54ed3b",
+          "native/top-pull-jump/frames/frame_25344.ppm": "5776e5042743cf1ecff2ef8260704b5c2e752b566af4edfca0e77733587a6cb5"
+        }
+      },
+      "roof-forward": {
+        "anchor": "top-pull-jump",
+        "start_frame": 25356,
+        "span": 192,
+        "stop": [
+          25549,
+          125704131124,
+          "frame limit reached"
+        ],
+        "saved_frame": 25548,
+        "state_sha256": "272627cd34425daa31fbb573259c4f375c15df477493ab5e499531b07c3239ad",
+        "seed_sha256": "fef7b0cef0d303bd58a0c2500487cb9a90b588612c871aa10d5176888e1256d2",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "roof-jumps.json",
+        "health": 39,
+        "state_member": "native/roof-forward/end.state",
+        "captures": {
+          "native/roof-forward/frames/frame_25368.ppm": "29d4ec78892ad9c8953de2e8e7ec306d129ff1edb9bd8e256533619e4424abf4",
+          "native/roof-forward/frames/frame_25416.ppm": "877ef9b36ea56b2ec6f67410341d0674a40dfbe79d5b218a4eaf4347fe2db954",
+          "native/roof-forward/frames/frame_25464.ppm": "27e7aa6b4d42b257f83ab65a278bb15e43c12af69b071cea11abd2567cec7b4e",
+          "native/roof-forward/frames/frame_25536.ppm": "db4525ae1f8d90f503a0a3413ea1d0ae3bee4e4d7c475206618d7e39f5c69bbb"
+        }
+      },
+      "roof-continuous": {
+        "anchor": "first-pillar",
+        "start_frame": 24564,
+        "span": 984,
+        "stop": [
+          25549,
+          125704131124,
+          "frame limit reached"
+        ],
+        "saved_frame": 25548,
+        "state_sha256": "272627cd34425daa31fbb573259c4f375c15df477493ab5e499531b07c3239ad",
+        "seed_sha256": "0adb60a3621af8f54c54c015b69f07fd8b54c158b585f6ebc48c077265f81634",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 580,
+        "plan": "roof-continuous-native.json",
+        "health": 39,
+        "state_member": "native/roof-continuous/end.state",
+        "captures": {
+          "native/roof-continuous/frames/frame_24624.ppm": "c4c59c882d223a5d8ed8eb7bf8c007ef12613bdae3e57a5d719a235661a73f63",
+          "native/roof-continuous/frames/frame_24840.ppm": "acf1b7d1511a731128ad0d7743c771093d7dc597c46f83d27f1a39656f607c00",
+          "native/roof-continuous/frames/frame_25200.ppm": "466b6612d00d7105289de443045464749e4f2d3206a50262a1b91aebf04c0264",
+          "native/roof-continuous/frames/frame_25488.ppm": "5e2c12e15f22d1aab9c657d639704ee045ea9ea5740bac8777465ec9cde18974"
+        }
+      },
+      "ballista-side": {
+        "anchor": "roof-forward",
+        "start_frame": 25548,
+        "span": 312,
+        "stop": [
+          25861,
+          127239208563,
+          "frame limit reached"
+        ],
+        "saved_frame": 25860,
+        "state_sha256": "0c7a73937be2f96ba9716a479d6a5b5827b9f088af2ac8dd4f3b220a6bec87f4",
+        "seed_sha256": "272627cd34425daa31fbb573259c4f375c15df477493ab5e499531b07c3239ad",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "roof-ballista-approach.json",
+        "health": 39,
+        "captures": {
+          "native/ballista-side/frames/frame_25560.ppm": "c1ec18049e167c1232801f2b7e75ec52225787b86f4db9561712aed5fb0419d7",
+          "native/ballista-side/frames/frame_25704.ppm": "e0ccf4046202ad00c31da4ab2cc51c3cb2861397b5f847fff412e5179225ca5e",
+          "native/ballista-side/frames/frame_25848.ppm": "bfb7a0eed90b85021fe3329630f48fff5915476f66cf4fd0ab14b81cd1b9d553"
+        }
+      },
+      "ballista-wrap": {
+        "anchor": "ballista-side",
+        "start_frame": 25860,
+        "span": 312,
+        "stop": [
+          26173,
+          128774286004,
+          "frame limit reached"
+        ],
+        "saved_frame": 26172,
+        "state_sha256": "da352a05f88e2752a42d6f2701710a8e0c005ccfb1cf79aebc78acfbbbdb6355",
+        "seed_sha256": "0c7a73937be2f96ba9716a479d6a5b5827b9f088af2ac8dd4f3b220a6bec87f4",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "ballista-platform.json",
+        "health": 37,
+        "captures": {
+          "native/ballista-wrap/frames/frame_25884.ppm": "ec7af716cad9067f8d583ef5decf00fb6178651b716490b5abdc4fbf2ab7cb3b",
+          "native/ballista-wrap/frames/frame_25992.ppm": "afe0d0f7aca7e28bba519b0d0175c3e256c5c9fdcaf1cfec860afe51e254cedc",
+          "native/ballista-wrap/frames/frame_26172.ppm": "f757579d2463601197393dec1334bf4a7959d2f3cd1d3d1681def8e906b41625"
+        }
+      },
+      "ballista-deck": {
+        "anchor": "ballista-wrap",
+        "start_frame": 26172,
+        "span": 144,
+        "stop": [
+          26317,
+          129482783285,
+          "frame limit reached"
+        ],
+        "saved_frame": 26316,
+        "state_sha256": "6f1bc96af9b796aaf4146293eb11b5f4dc5163f43e289c520339ea87e7a0757a",
+        "seed_sha256": "da352a05f88e2752a42d6f2701710a8e0c005ccfb1cf79aebc78acfbbbdb6355",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "ballista-deck.json",
+        "health": 37,
+        "captures": {
+          "native/ballista-deck/frames/frame_26184.ppm": "7867c8f2300b0dfe89d6f05e392328b257104c29bcd2dc25eb06acfeddbbb16f",
+          "native/ballista-deck/frames/frame_26232.ppm": "921ce2feb7bcc01fb2e27d071f20854d6ebc7142afd7da652cb8e6ad5be6287e",
+          "native/ballista-deck/frames/frame_26304.ppm": "7c98133b51215efd52b05ba4e97c797cd08fd1c3f12dddd5ad1fe63cc98661ef"
+        }
+      },
+      "ballista-prompt": {
+        "anchor": "ballista-deck",
+        "start_frame": 26316,
+        "span": 48,
+        "stop": [
+          26365,
+          129718949043,
+          "frame limit reached"
+        ],
+        "saved_frame": 26364,
+        "state_sha256": "bef9e4f2beafd645e8ccd5f9193ae8a8563a610a913c68ae2b282b5c1ae7b32c",
+        "seed_sha256": "6f1bc96af9b796aaf4146293eb11b5f4dc5163f43e289c520339ea87e7a0757a",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "ballista-quick.json",
+        "health": 37,
+        "state_member": "native/ballista-prompt/end.state",
+        "captures": {
+          "native/ballista-prompt/frames/frame_26352.ppm": "44669d473ef6d69422a33fcdd499a602f8a9228b12945a25527c8ecde8b0843b"
+        }
+      },
+      "ballista-fast-pull": {
+        "anchor": "ballista-deck",
+        "start_frame": 26316,
+        "span": 240,
+        "stop": [
+          26557,
+          130663612083,
+          "frame limit reached"
+        ],
+        "saved_frame": 26556,
+        "state_sha256": "69850a9254c66f8c2d75df68c16c08c2e46504151a25effb0e2a7933556b33cb",
+        "seed_sha256": "6f1bc96af9b796aaf4146293eb11b5f4dc5163f43e289c520339ea87e7a0757a",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "ballista-quick.json",
+        "health": 34,
+        "captures": {
+          "native/ballista-fast-pull/frames/frame_26352.ppm": "474a5f9fa586db168f8c207be33e724bc00259b4ec32cdbc31a0c9d2a8a17827",
+          "native/ballista-fast-pull/frames/frame_26400.ppm": "35d4a6e97cf02a3e0d84ddd9dfd3069b9bc19de6e635240e8c7f95e8e2090aa9",
+          "native/ballista-fast-pull/frames/frame_26448.ppm": "2604d45114b5e67fb84b0d106cd0eaeca63565303b9f72fc84c97b4e9019ae5e",
+          "native/ballista-fast-pull/frames/frame_26544.ppm": "ea86f45273528271f70d1268e8917ddba54fb0552b877609e242b3ce18fc0092"
+        }
+      },
+      "clear-ballista-deck": {
+        "anchor": "ballista-prompt",
+        "start_frame": 26364,
+        "span": 948,
+        "stop": [
+          27313,
+          134383222805,
+          "frame limit reached"
+        ],
+        "saved_frame": 27312,
+        "state_sha256": "e0d8c628dc2e6e2b84c067d190f13ceabf597b7a55d5bc60b793164c9c5e6842",
+        "seed_sha256": "bef9e4f2beafd645e8ccd5f9193ae8a8563a610a913c68ae2b282b5c1ae7b32c",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "clear-ballista.json",
+        "health": 40,
+        "state_member": "native/clear-ballista-deck/end.state",
+        "captures": {
+          "native/clear-ballista-deck/frames/frame_26400.ppm": "3779008d43b852c28d1796b2b8c7b0815e73f78f2e64b642d67710683a0e7c04",
+          "native/clear-ballista-deck/frames/frame_26880.ppm": "908ca970e6c9dfb1c6d4645ac6364dabc184e71c015e29af703d95299ce0aefa",
+          "native/clear-ballista-deck/frames/frame_27060.ppm": "f88d3660cf701423a2cf55697958ff1593f412c18880b037b3bef0f82df8f62d",
+          "native/clear-ballista-deck/frames/frame_27300.ppm": "ecda85be77970be95ed0f95d53e742c0a1fcd18d5ac4ea85b320c2a7ea2ba1a8"
+        }
+      }
+    },
+    "PCSX2_software_1x": {
+      "upper-terrace": {
+        "state_sha256": "fcd1c0df92bce11cbbba001bf8fc90f81ed01a2e9b1c09a6c694be616e767893",
+        "saved_frame": 24756,
+        "archive_member": "pcsx2/early-wide-ladder/reference-end.p2s",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "first-pillar": {
+        "state_sha256": "ac3b705995db4216dba24d3c3780c6b62c8a657d2a636d0e1c4e431c598814f2",
+        "saved_frame": 25128,
+        "archive_member": "pcsx2/first-pillar-short/reference-end.p2s",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "roll-to-pillar": {
+        "anchor": "first-pillar",
+        "start_frame": 25128,
+        "span": 360,
+        "stop": [
+          25488,
+          125403693951,
+          "frame limit reached"
+        ],
+        "saved_frame": 25488,
+        "state_sha256": "25b5c352dd6073eb78c9aaf3a757f95dcc32175096f1688af7f34e4a640b9208",
+        "seed_sha256": "ac3b705995db4216dba24d3c3780c6b62c8a657d2a636d0e1c4e431c598814f2",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "pillar-approach.json",
+        "health": 14,
+        "state_member": "pcsx2/roll-to-pillar/reference-end.p2s",
+        "captures": {
+          "pcsx2/roll-to-pillar/frames/God of War_frame25164.png": "b337bc8aa349b260179118abb86aad4265ef1ce2ea32ea29192a7d21df8b03a5",
+          "pcsx2/roll-to-pillar/frames/God of War_frame25308.png": "17604f9589354d19c1d0f9ad362d46e7e73a928c28c255e15d2f73ecb1efd9b9",
+          "pcsx2/roll-to-pillar/frames/God of War_frame25380.png": "3d315368629490da1de045dd686751a4ca263b6adaa0b68cb54ec0513a5ad687",
+          "pcsx2/roll-to-pillar/frames/God of War_frame25416.png": "08ab00705f4d28f9a29ca8384c92829c48731ee81683777fae837c2ce1dcdf24",
+          "pcsx2/roll-to-pillar/frames/God of War_frame25452.png": "a7c1daacdd2ed3ad979a3de57145e2cd77f8abadcd492f08e626e39d46bfd07b"
+        }
+      },
+      "climb-first-left": {
+        "anchor": "roll-to-pillar",
+        "start_frame": 25488,
+        "span": 168,
+        "stop": [
+          25656,
+          126230274111,
+          "frame limit reached"
+        ],
+        "saved_frame": 25656,
+        "state_sha256": "1227213fd96a87eb6e12536ef79490502f07b7b5d8cf665ed5e1e82da7db527b",
+        "seed_sha256": "25b5c352dd6073eb78c9aaf3a757f95dcc32175096f1688af7f34e4a640b9208",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "first-stump.json",
+        "health": 14,
+        "captures": {
+          "pcsx2/climb-first-left/frames/God of War_frame25512.png": "bd77bb2d63493653a70a170a0d4687f1de715d8520e043a6c7f3774706c9c760",
+          "pcsx2/climb-first-left/frames/God of War_frame25560.png": "224e3c8fc2374cbe3050e7f47b17e7a3779b99e2f1bb2722ef357edbbf760cc5",
+          "pcsx2/climb-first-left/frames/God of War_frame25632.png": "f94d054238cdd2519bca9eaa7626f0cac14d9d91728b44deda4b399da437df4d"
+        }
+      },
+      "stump-after-guard": {
+        "anchor": "roll-to-pillar",
+        "start_frame": 25488,
+        "span": 288,
+        "stop": [
+          25776,
+          126820688511,
+          "frame limit reached"
+        ],
+        "saved_frame": 25776,
+        "state_sha256": "5f5693d37a71409d4fc3af77ef63485a57eb6b8169fd71d4c80c5a74e1d076bc",
+        "seed_sha256": "25b5c352dd6073eb78c9aaf3a757f95dcc32175096f1688af7f34e4a640b9208",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-late-stump.json",
+        "health": 14,
+        "captures": {
+          "pcsx2/stump-after-guard/frames/God of War_frame25608.png": "9ec480d340734876f11b346ff305a20ada20e9586accc7b1f77ace56fc7f250f",
+          "pcsx2/stump-after-guard/frames/God of War_frame25656.png": "6516781769040ee96dc3350a7ceef5aea1de64e2e78e714ca615b9ddf0af281b",
+          "pcsx2/stump-after-guard/frames/God of War_frame25704.png": "8d7a289c3272c49fd204a82fd9b0891d0cdfecad07e1f3cc7bc0c54e4205d316",
+          "pcsx2/stump-after-guard/frames/God of War_frame25752.png": "48ef152a35a7d9d6d35ffbb8e90082c8feb1b4dbe4537843c3d6c0e0cbccb728"
+        }
+      },
+      "top-approach-diagonal": {
+        "anchor": "stump-after-guard",
+        "start_frame": 25776,
+        "span": 144,
+        "stop": [
+          25920,
+          127529185791,
+          "frame limit reached"
+        ],
+        "saved_frame": 25920,
+        "state_sha256": "5476022b25181962658c51252cc97abcf2dc7db100007df02fed709d06b24bbe",
+        "seed_sha256": "5f5693d37a71409d4fc3af77ef63485a57eb6b8169fd71d4c80c5a74e1d076bc",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-high-pillar.json",
+        "health": 14,
+        "captures": {
+          "pcsx2/top-approach-diagonal/frames/God of War_frame25800.png": "b10959da911e3d02ebb4466f866809c6529bb981e0b1c224c2d0239ca435f92a",
+          "pcsx2/top-approach-diagonal/frames/God of War_frame25848.png": "a633b7baa1b10304b68ad531b2f5977a5b494270a12c580d6dac992773766854",
+          "pcsx2/top-approach-diagonal/frames/God of War_frame25896.png": "206ecf8d671b95d7174ac192a544b2da47ce51447ef2ca5e729372d06d2be96c"
+        }
+      },
+      "top-pull-jump": {
+        "anchor": "top-approach-diagonal",
+        "start_frame": 25920,
+        "span": 120,
+        "stop": [
+          26040,
+          128119600191,
+          "frame limit reached"
+        ],
+        "saved_frame": 26040,
+        "state_sha256": "e44f96f927b5810dedc5c0583a115dfa6135e3bc74db1e73162d795355228672",
+        "seed_sha256": "5476022b25181962658c51252cc97abcf2dc7db100007df02fed709d06b24bbe",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-pull-jump.json",
+        "health": 14,
+        "captures": {
+          "pcsx2/top-pull-jump/frames/God of War_frame25944.png": "967d6d30609f471fbda12d09c011406a8022dd6b6c8067c0e15b0d7dc971452d",
+          "pcsx2/top-pull-jump/frames/God of War_frame25968.png": "59cf2a4bcac6201096216a90f8fb2b9e28d816faa42a57f0c5f9c0af7d776eed",
+          "pcsx2/top-pull-jump/frames/God of War_frame26016.png": "c7c4e94f1b592e8f8f564a8a40aeaf5c653d76ebc3043fb5a408d4963c4d8a6a"
+        }
+      },
+      "roof-forward": {
+        "anchor": "top-pull-jump",
+        "start_frame": 26040,
+        "span": 192,
+        "stop": [
+          26232,
+          129064263231,
+          "frame limit reached"
+        ],
+        "saved_frame": 26232,
+        "state_sha256": "489635e8849aae239a5b826f1d4617b37e7456b8da0567e6dce22f3428ced555",
+        "seed_sha256": "e44f96f927b5810dedc5c0583a115dfa6135e3bc74db1e73162d795355228672",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-roof.json",
+        "health": 13,
+        "state_member": "pcsx2/roof-forward/reference-end.p2s",
+        "captures": {
+          "pcsx2/roof-forward/frames/God of War_frame26064.png": "6f06d7f5fb0cb0c656c4ce7976add473bd073d14450f029531be334111a9248a",
+          "pcsx2/roof-forward/frames/God of War_frame26112.png": "02a98e744975d41dddc0f3ce0f5c46d4e4b7e08396e63c15f6effaf8c9f8a59c",
+          "pcsx2/roof-forward/frames/God of War_frame26160.png": "487113efe5d1a372c5432e9932d196408ddc02b1cb94ac0e9e4234c086178474",
+          "pcsx2/roof-forward/frames/God of War_frame26208.png": "075f658b119b5807f5ebda6038607801a1a1ff7ca6415c9aab4d37e9df6c88d7"
+        }
+      },
+      "roof-continuous": {
+        "anchor": "first-pillar",
+        "start_frame": 25128,
+        "span": 1104,
+        "stop": [
+          26232,
+          129064263231,
+          "frame limit reached"
+        ],
+        "saved_frame": 26232,
+        "state_sha256": "24061903e52fdc0136894393595e8b2a5f94f48115d5eff1f52eb0340f644340",
+        "seed_sha256": "ac3b705995db4216dba24d3c3780c6b62c8a657d2a636d0e1c4e431c598814f2",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "roof-continuous-pcsx2.json",
+        "health": 11,
+        "state_member": "pcsx2/roof-continuous/reference-end.p2s",
+        "captures": {
+          "pcsx2/roof-continuous/frames/God of War_frame25200.png": "d5ea7f4e8b9b6646cdaa16861704968d9bb70aefae644a8bb6b56f71595d2557",
+          "pcsx2/roof-continuous/frames/God of War_frame25416.png": "08ab00705f4d28f9a29ca8384c92829c48731ee81683777fae837c2ce1dcdf24",
+          "pcsx2/roof-continuous/frames/God of War_frame25776.png": "69ebe03596825fc0cb2b238a886abed884474490e726103db9f6450f506a4994",
+          "pcsx2/roof-continuous/frames/God of War_frame26208.png": "975de29a67b97ebabb0260f0cb63e375fb9aba8544a9c8679af5127564e3c22a"
+        }
+      },
+      "ballista-side": {
+        "anchor": "roof-forward",
+        "start_frame": 26232,
+        "span": 312,
+        "stop": [
+          26544,
+          130599340671,
+          "frame limit reached"
+        ],
+        "saved_frame": 26544,
+        "state_sha256": "4b5d81860be8480b78f2439de15cd0d4a1d759466f5a2b2c1c78d24c7defe6bf",
+        "seed_sha256": "489635e8849aae239a5b826f1d4617b37e7456b8da0567e6dce22f3428ced555",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-ballista-side.json",
+        "health": 11,
+        "captures": {
+          "pcsx2/ballista-side/frames/God of War_frame26244.png": "2c06500faba89c7ffd5e97aca5cb83102146e640723650b29b41ca31787f84e4",
+          "pcsx2/ballista-side/frames/God of War_frame26388.png": "f54053e79d8eea253fa903a02247eea1e59b3cd4564ea876dcf9e1519a48c105",
+          "pcsx2/ballista-side/frames/God of War_frame26532.png": "eba0d525e5e78ca70cf5450a94ed65ea3754729bcc10855826d43ef6d442a754"
+        }
+      },
+      "ballista-wrap": {
+        "anchor": "ballista-side",
+        "start_frame": 26544,
+        "span": 312,
+        "stop": [
+          26856,
+          132134418111,
+          "frame limit reached"
+        ],
+        "saved_frame": 26856,
+        "state_sha256": "fc09b7f9c7f346d7572970c20720bfcc4718a82cbb96df5e3d83467668540091",
+        "seed_sha256": "4b5d81860be8480b78f2439de15cd0d4a1d759466f5a2b2c1c78d24c7defe6bf",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-ballista-wrap.json",
+        "health": 10,
+        "captures": {
+          "pcsx2/ballista-wrap/frames/God of War_frame26568.png": "77051444cafb999590ca5be9524a24d70babe860e6deb62cb582337f309046e6",
+          "pcsx2/ballista-wrap/frames/God of War_frame26676.png": "07e9f384b74cfdd1e337df9e9650f5b8cd00521d87bbacd2138f26b8e21dc9c5",
+          "pcsx2/ballista-wrap/frames/God of War_frame26820.png": "5b28fc3235bf7dff82db0a90bfd53a60531675354f02a3f4401edf7ac6b51f80"
+        }
+      },
+      "ballista-deck": {
+        "anchor": "ballista-wrap",
+        "start_frame": 26856,
+        "span": 144,
+        "stop": [
+          27000,
+          132842915391,
+          "frame limit reached"
+        ],
+        "saved_frame": 27000,
+        "state_sha256": "ec8a581e9aef1c3ee0d4e5ece968269162c00fe5031904170081267b98ce3ad0",
+        "seed_sha256": "fc09b7f9c7f346d7572970c20720bfcc4718a82cbb96df5e3d83467668540091",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ballista-deck.json",
+        "health": 10,
+        "captures": {
+          "pcsx2/ballista-deck/frames/God of War_frame26880.png": "036967a417e1f20e691663d3b8cc5d97bde118d754d24a9026da3525960bd366",
+          "pcsx2/ballista-deck/frames/God of War_frame26928.png": "fe05de0f300086c963dc28e3d333bdab082d00de3ba0328c3c6fac2ea7f699e0",
+          "pcsx2/ballista-deck/frames/God of War_frame26976.png": "7e5468b4eb444ac84a860cd0bdf15eab9ba2540c4f37b323631e1b75a6945592"
+        }
+      },
+      "ballista-prompt": {
+        "anchor": "ballista-deck",
+        "start_frame": 27000,
+        "span": 48,
+        "stop": [
+          27048,
+          133079081151,
+          "frame limit reached"
+        ],
+        "saved_frame": 27048,
+        "state_sha256": "f3fb2576dd3b3e24bceb2571e211ac6ca9279238462a93f6a1367ed1b62028fc",
+        "seed_sha256": "ec8a581e9aef1c3ee0d4e5ece968269162c00fe5031904170081267b98ce3ad0",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ballista-quick.json",
+        "health": 10,
+        "state_member": "pcsx2/ballista-prompt/reference-end.p2s",
+        "captures": {
+          "pcsx2/ballista-prompt/frames/God of War_frame27024.png": "9e8500d87a797a1f3c04233c69a30e22a4cfea26d9313a9ece5719967cdb9e42"
+        }
+      },
+      "ballista-fast-pull": {
+        "anchor": "ballista-deck",
+        "start_frame": 27000,
+        "span": 240,
+        "stop": [
+          27240,
+          134023744191,
+          "frame limit reached"
+        ],
+        "saved_frame": 27240,
+        "state_sha256": "ea09d399d485c4edf3b9c43aec8b18d1eabce50cd8542364fc56dd6acd17efcb",
+        "seed_sha256": "ec8a581e9aef1c3ee0d4e5ece968269162c00fe5031904170081267b98ce3ad0",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ballista-quick.json",
+        "health": 7,
+        "captures": {
+          "pcsx2/ballista-fast-pull/frames/God of War_frame27024.png": "9e8500d87a797a1f3c04233c69a30e22a4cfea26d9313a9ece5719967cdb9e42",
+          "pcsx2/ballista-fast-pull/frames/God of War_frame27096.png": "45b33764e2966fbc3d7f9fb1e64f1d17c64eea83afb4b220f0120fb6916c0295",
+          "pcsx2/ballista-fast-pull/frames/God of War_frame27120.png": "e6a0d752fc70e56057f7fcbfa7e34bfc1140c72d1f3ad6bdb4cd360c6ccbdd7c",
+          "pcsx2/ballista-fast-pull/frames/God of War_frame27216.png": "27940d6d5c27e4eb76632d4e7274120579c6b6d5de587c2b31309b8b8ca81ff1"
+        }
+      },
+      "clear-ballista-deck": {
+        "anchor": "ballista-prompt",
+        "start_frame": 27048,
+        "span": 948,
+        "stop": [
+          27996,
+          137743354911,
+          "frame limit reached"
+        ],
+        "saved_frame": 27996,
+        "state_sha256": "91f77e29ca6485f219b3beab47a73265d331b703a399eb4b963dba5c0491375f",
+        "seed_sha256": "f3fb2576dd3b3e24bceb2571e211ac6ca9279238462a93f6a1367ed1b62028fc",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "clear-ballista.json",
+        "health": 2,
+        "captures": {
+          "pcsx2/clear-ballista-deck/frames/God of War_frame27060.png": "68102f6eaf6aed0881ea9cb3634eb9ea58c066cfe7aea5d42a698bb75c1d294b",
+          "pcsx2/clear-ballista-deck/frames/God of War_frame27540.png": "71814eabc66006164cc16529407a79f02e8197143da8148feb6593ac41105302",
+          "pcsx2/clear-ballista-deck/frames/God of War_frame27720.png": "aeb52ba7805269ebe5a8ef74b23dd1d99ee1f13092e44a5bf187749a4ae1f83e",
+          "pcsx2/clear-ballista-deck/frames/God of War_frame27960.png": "1cd9abb65cc68f32e8acbc8530251a8b63284c4f6566731b2750358ec927521e"
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "working_directory": ".work/m5-hydra-phase/2026-12-07/C548-fortress-rooftop",
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C547": {
+        "file": ".work/m5-hydra-phase/2026-12-07/C547-fortress-high-ladder/C547-fortress-high-ladder.zip",
+        "sha256": "8f5bb5ab828f48313ae11632c79d295d73a8681575820a3ce6ba9ffb34867f98",
+        "bytes": 192510153,
+        "files": 238
+      }
+    },
+    "previous_private_host_ledger": "docs/evidence/gow1-athens-fortress-high-ladder.json",
+    "preparation": "Use the private C418 host and source files documented in C547. Restore the C547 replay driver from its archive if needed. Restore the C548 method files into working_directory and substitute a new absolute session path in each command.",
+    "argv": [
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "init"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "pillar-approach.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "first-stump.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "native-high-pillar.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "native-climb-high.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "roof-jumps.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "roof-continuous-native.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "roof-ballista-approach.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "ballista-platform.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "ballista-deck.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "ballista-quick.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "clear-ballista.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "pillar-approach.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "first-stump.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-late-stump.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-high-pillar.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-pull-jump.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-roof.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "roof-continuous-pcsx2.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-ballista-side.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-ballista-wrap.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ballista-deck.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ballista-quick.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "clear-ballista.json"
+      ]
+    ],
+    "montages": [
+      "comparison/second-pillar.jpg",
+      "comparison/first-stump-native.jpg",
+      "comparison/first-stump-pcsx2.jpg",
+      "comparison/late-stump-pcsx2.jpg",
+      "comparison/advance-high-native.jpg",
+      "comparison/approach-high-pcsx2.jpg",
+      "comparison/pull-high-native.jpg",
+      "comparison/roof-shared.jpg",
+      "comparison/roof-continuous.jpg",
+      "comparison/ballista-side-shared.jpg",
+      "comparison/ballista-wrap-shared.jpg",
+      "comparison/ballista-deck-shared.jpg",
+      "comparison/ballista-prompt-shared.jpg",
+      "comparison/ballista-quick-review.jpg",
+      "comparison/ballista-fight-shared.jpg"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-07/C548-fortress-rooftop/C548-fortress-rooftop.zip",
+      "sha256": "95afaaee27f7fbe54ff6319012e1cc795d5abf1044b42c88d5c332c8c6b6d6f6",
+      "bytes": 237409828,
+      "files": 257
+    }
+  }
+}

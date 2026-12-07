@@ -167,6 +167,11 @@ uninterrupted replay preserves Reloaded’s full final state. PCSX2 reaches
 the same area with the same cycles and differs in its saved state across
 the two runs.
 [Fortress ladders](../evidence/gow1-athens-fortress-high-ladder.json).
+The same attacks lower the second pillar. The successful first climb in the
+reference uses a wait and adjusted steering. Both runtimes use the same
+jumps and Cross at the taller pillar’s ledge to reach the roof. Both reach
+the ballista and show R2. The patrol interrupts the attempt to load it.
+[Fortress rooftop](../evidence/gow1-athens-fortress-rooftop.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
