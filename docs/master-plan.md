@@ -1170,8 +1170,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   [C523](evidence/metal-hydra-window-focus.json).
   O C534 confirma foco, tela cheia do macOS, minimizar/restaurar e F11 nos
   runners gerados pelo ZIP `4890034`. Quatro rodadas na saída integrada
-  registram zero faltas na fila de áudio. A escuta e os tempos entre
-  apresentações mantêm aceite próprio. [C534](evidence/metal-package-window-coreaudio.json).
+  registram zero faltas na fila de áudio. [C534](evidence/metal-package-window-coreaudio.json).
+  No C537, os dois jogos voltam a apresentar quadros após cada retorno e
+  registram zero faltas no CoreAudio. A escuta permanece pendente.
+  [C537](evidence/metal-package-presentation.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
@@ -1233,19 +1235,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   interações ampliadas continuam em validação; Flush estrito é conferido em C66. [C58](evidence/gs-readback-center.json).
   Deslocar o upload filtrado recupera valores, mas piora o registro físico;
   a candidata não foi adotada. [Diagnóstico](evidence/gs-preload-phase.json).
-- [ ] Medir CPU/GPU/VU e frame times no caminho final em 1×/2×/3×/4× e saída
-  4K, declarando resolução interna e de saída. Captura headless não aceita
-  FPS/áudio. Em Rhodes e The Hydra Attacks, a carga do save pelo menu gera
-  um checkpoint por escala, retomado em processo novo.
-  [Rhodes](evidence/metal-rhodes-scale-checkpoints.json) ·
-  [Hydra](evidence/metal-hydra-scale-checkpoints.json) ·
-  [Protocolo](performance.md).
-  Rhodes tem a primeira matriz com apresentação e CoreAudio no M4,
-  com drawable de 1920×1440.
-  [Matriz em janela](evidence/metal-rhodes-live-scales.json).
-  O C525 mede drawables de 3840×2160 na Hydra em 2×/4× e em Rhodes
-  em 4×. A janela de diagnóstico fornece tempos de apresentação e
-  contadores de CoreAudio. [UHD](evidence/metal-uhd-presentation.json).
+- [x] Medir CPU, GPU, VU e intervalos entre quadros exibidos no GS/Metal do
+  pacote `4890034`. A sonda `MTLDrawable` dos bundles de medição do C537
+  cobre Hydra e Rhodes em 1×/2×/3×/4× com saída de 1920×1440, e ambos em 4×
+  com saída de 3840×2160 por 5.280 quadros convidados
+  cada. Os dados registram a escala interna, a resolução dos checkpoints,
+  as dimensões do drawable e os contadores do CoreAudio.
+  [C537](evidence/metal-package-presentation.json) · [Protocolo](performance.md).
 - [x] Diagnosticar SPU2 offline com entradas próprias e referência original:
   diferenças estritas de roteamento/envelope preservadas, sem alterar o mixer.
   [Método e falhas](evidence/spu2-routing.json).

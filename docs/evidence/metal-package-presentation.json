@@ -1,0 +1,1316 @@
+{
+  "schema": 1,
+  "id": "C537",
+  "date": "2026-12-06",
+  "scope": "Visible GS/Metal gameplay with neutral scripted input, on the Apple M4 and integrated 60 Hz display, through the runners built by the prepared ARM64 ZIP.",
+  "machine": {
+    "hardware_model": "Mac16,3",
+    "arch": "arm64",
+    "macOS": "27.2.1",
+    "product_build": "26B131",
+    "display_fields": [
+      "Chipset Model: Apple M4",
+      "Resolution: 4480 x 2520",
+      "UI Looks like: 2240 x 1260 @ 60.00Hz"
+    ],
+    "display_source": "system_profiler SPDisplaysDataType"
+  },
+  "package_commit": "489003414b22931d9cc6a71790d4647117bd7fe3",
+  "package_SHA256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+  "measurement": {
+    "signal": "MTLDrawable.presentedTime from addPresentedHandler, clock aligned to CACurrentMediaTime and AppKit window states.",
+    "sampling": "Positive, unique timestamps, selected output dimensions and continuous focus. Intervals across actions and hidden spans are excluded. Quantiles use nearest rank, with the ordinary median for p50. The 25 ms threshold counts intervals longer than one and a half nominal refresh periods of the test display.",
+    "counters": "Host medians are built-in roughly one-second samples. CPU is relative to one core, GPU is command time per completed host frame and VU is wait percentage. CoreAudio counters cover the whole run.",
+    "comparison": "The plain and probed 600-frame GoW II 2× controls use the same package runner, match guest stop and GS counters and match the seven audio delivery counters. No gameplay bytes in the package runner were changed."
+  },
+  "scope_limits": "The bounded scenes do not certify subjective audio, AV sync over a whole campaign, general compatibility, sustained performance in every scene, or 8×.",
+  "profiles": {
+    "transitions-gow1-2x": {
+      "game": "gow1",
+      "scene": "The Hydra Attacks",
+      "scale": 2,
+      "mode": "transitions",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": [
+        5760,
+        843878514,
+        100976942,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 34,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.8,
+        "CPU_pct_one_core": 75.0,
+        "GPU_command_ms_per_host_frame": 6.515,
+        "EE_wait_pct": 75.0,
+        "VU_wait_pct": 72.0,
+        "GS_wait_pct": 84.0,
+        "resident_MB": 208.0,
+        "audio_queue_ms": 86.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        1024,
+        896
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "4b760f92f8be6adf5139b0e8616ac58bbcb66a48a5f542fc27b324fbef711a26",
+      "signed_runner_sha256": "d55a8f9b5a005ffd8e80ad49b4eaf26d89fd6be92fc9b523df338327ee5baad6",
+      "checkpoint_sha256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 1412,
+        "measured_seconds": 23.65,
+        "presentations_per_second": 59.704,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667542,
+        "max_ms": 33.3335,
+        "over_25_ms": 7
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2198,
+        "published_acquisitions": 2198,
+        "callbacks": 2198,
+        "callbacks_with_zero_presented_time": 16,
+        "positive_callbacks": 2182,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 6.541417,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 1922,
+        "4480x2520": 260
+      },
+      "recovered_windows": {
+        "focus_return": {
+          "state_verified_ms_after_request": 589.683,
+          "first_expected_drawable_ms_after_confirmation": 2.464,
+          "last_pre_action_to_first_post_confirmation_ms": 600.001,
+          "output_px": [
+            1920,
+            1440
+          ]
+        },
+        "fullscreen_enter": {
+          "state_verified_ms_after_request": 1011.624,
+          "first_expected_drawable_ms_after_confirmation": 14.696,
+          "last_pre_action_to_first_post_confirmation_ms": 1033.336,
+          "output_px": [
+            4480,
+            2520
+          ]
+        },
+        "fullscreen_exit": {
+          "state_verified_ms_after_request": 1197.443,
+          "first_expected_drawable_ms_after_confirmation": 7.634,
+          "last_pre_action_to_first_post_confirmation_ms": 1216.669,
+          "output_px": [
+            1920,
+            1440
+          ]
+        },
+        "restore": {
+          "state_verified_ms_after_request": 1020.559,
+          "first_expected_drawable_ms_after_confirmation": 5.262,
+          "last_pre_action_to_first_post_confirmation_ms": 5883.35,
+          "output_px": [
+            1920,
+            1440
+          ]
+        }
+      },
+      "minimized_stable_presentations": 0,
+      "fullscreen_display_time": {
+        "intervals": 193,
+        "measured_seconds": 3.217,
+        "presentations_per_second": 60.0,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.66725,
+        "max_ms": 16.667375,
+        "over_25_ms": 0
+      }
+    },
+    "transitions-gow2-2x": {
+      "game": "gow2",
+      "scene": "Rhodes bathhouse",
+      "scale": 2,
+      "mode": "transitions",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5040,
+        24797390042,
+        "frame limit reached"
+      ],
+      "GS": [
+        5040,
+        868593587,
+        100965968,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 34,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 84.0,
+        "GPU_command_ms_per_host_frame": 5.62,
+        "EE_wait_pct": 76.0,
+        "VU_wait_pct": 67.0,
+        "GS_wait_pct": 78.5,
+        "resident_MB": 223.0,
+        "audio_queue_ms": 87.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        1024,
+        896
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+      "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+      "checkpoint_sha256": "2f86abc5a0730245ea012c453ed2ee092a4352568bc47341c2b0eb55b21663c8",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 1404,
+        "measured_seconds": 23.667,
+        "presentations_per_second": 59.324,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 33.333208,
+        "max_ms": 33.333833,
+        "over_25_ms": 16
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2192,
+        "published_acquisitions": 2192,
+        "callbacks": 2192,
+        "callbacks_with_zero_presented_time": 16,
+        "positive_callbacks": 2176,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 2.403167,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 1919,
+        "4480x2520": 257
+      },
+      "recovered_windows": {
+        "focus_return": {
+          "state_verified_ms_after_request": 571.927,
+          "first_expected_drawable_ms_after_confirmation": 1.711,
+          "last_pre_action_to_first_post_confirmation_ms": 583.335,
+          "output_px": [
+            1920,
+            1440
+          ]
+        },
+        "fullscreen_enter": {
+          "state_verified_ms_after_request": 1071.944,
+          "first_expected_drawable_ms_after_confirmation": 3.426,
+          "last_pre_action_to_first_post_confirmation_ms": 1083.337,
+          "output_px": [
+            4480,
+            2520
+          ]
+        },
+        "fullscreen_exit": {
+          "state_verified_ms_after_request": 1185.856,
+          "first_expected_drawable_ms_after_confirmation": 8.406,
+          "last_pre_action_to_first_post_confirmation_ms": 1200.004,
+          "output_px": [
+            1920,
+            1440
+          ]
+        },
+        "restore": {
+          "state_verified_ms_after_request": 1001.924,
+          "first_expected_drawable_ms_after_confirmation": 7.357,
+          "last_pre_action_to_first_post_confirmation_ms": 5850.022,
+          "output_px": [
+            1920,
+            1440
+          ]
+        }
+      },
+      "minimized_stable_presentations": 0,
+      "fullscreen_display_time": {
+        "intervals": 189,
+        "measured_seconds": 3.167,
+        "presentations_per_second": 59.684,
+        "p50_ms": 16.666709,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.66725,
+        "max_ms": 33.333458,
+        "over_25_ms": 1
+      }
+    },
+    "uhd-gow1-4x": {
+      "game": "gow1",
+      "scene": "The Hydra Attacks",
+      "scale": 4,
+      "mode": "uhd",
+      "guest_frames_in_run": 5280,
+      "guest_stop": [
+        8400,
+        41328993242,
+        "frame limit reached"
+      ],
+      "GS": [
+        8400,
+        1281208638,
+        163773663,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 4228228,
+        "consumed": 4228228,
+        "callbacks": 4130,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 87,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 78.0,
+        "GPU_command_ms_per_host_frame": 9.28,
+        "EE_wait_pct": 75.0,
+        "VU_wait_pct": 70.0,
+        "GS_wait_pct": 86.0,
+        "resident_MB": 212.0,
+        "audio_queue_ms": 84.0
+      },
+      "net_display_surface_px": [
+        3840,
+        2160
+      ],
+      "internal_checkpoint_image_px": [
+        2048,
+        1792
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "4b760f92f8be6adf5139b0e8616ac58bbcb66a48a5f542fc27b324fbef711a26",
+      "signed_runner_sha256": "d55a8f9b5a005ffd8e80ad49b4eaf26d89fd6be92fc9b523df338327ee5baad6",
+      "checkpoint_sha256": "09e018a21555e0befcf4c7cf8c060ef9ead78f836ac129a1f36a8bb12f6eed15",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 5054,
+        "measured_seconds": 84.534,
+        "presentations_per_second": 59.787,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667125,
+        "max_ms": 33.333667,
+        "over_25_ms": 18
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 5258,
+        "published_acquisitions": 5258,
+        "callbacks": 5258,
+        "callbacks_with_zero_presented_time": 11,
+        "positive_callbacks": 5247,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.5625,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 141,
+        "3840x2160": 5106
+      },
+      "recovered_windows": {}
+    },
+    "uhd-gow2-4x": {
+      "game": "gow2",
+      "scene": "Rhodes bathhouse",
+      "scale": 4,
+      "mode": "uhd",
+      "guest_frames_in_run": 5280,
+      "guest_stop": [
+        7680,
+        37786506842,
+        "frame limit reached"
+      ],
+      "GS": [
+        7680,
+        1416482596,
+        174876528,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 4228259,
+        "consumed": 4228259,
+        "callbacks": 4130,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 87,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.8,
+        "CPU_pct_one_core": 86.0,
+        "GPU_command_ms_per_host_frame": 9.36,
+        "EE_wait_pct": 76.0,
+        "VU_wait_pct": 65.0,
+        "GS_wait_pct": 82.0,
+        "resident_MB": 237.0,
+        "audio_queue_ms": 87.0
+      },
+      "net_display_surface_px": [
+        3840,
+        2160
+      ],
+      "internal_checkpoint_image_px": [
+        2048,
+        1792
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+      "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+      "checkpoint_sha256": "69fde470685269470e48fd12dc4f4612a0fa9daa8d7ddbb31b7abfa783f0aecd",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 5059,
+        "measured_seconds": 84.584,
+        "presentations_per_second": 59.811,
+        "p50_ms": 16.666709,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667167,
+        "max_ms": 33.333542,
+        "over_25_ms": 16
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 5263,
+        "published_acquisitions": 5263,
+        "callbacks": 5263,
+        "callbacks_with_zero_presented_time": 11,
+        "positive_callbacks": 5252,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 1.972916,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 141,
+        "3840x2160": 5111
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow1-1x": {
+      "game": "gow1",
+      "scene": "The Hydra Attacks",
+      "scale": 1,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": [
+        5760,
+        843878514,
+        88277967,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 82.0,
+        "GPU_command_ms_per_host_frame": 3.95,
+        "EE_wait_pct": 73.0,
+        "VU_wait_pct": 70.0,
+        "GS_wait_pct": 86.0,
+        "resident_MB": 236.0,
+        "audio_queue_ms": 84.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        512,
+        448
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "4b760f92f8be6adf5139b0e8616ac58bbcb66a48a5f542fc27b324fbef711a26",
+      "signed_runner_sha256": "d55a8f9b5a005ffd8e80ad49b4eaf26d89fd6be92fc9b523df338327ee5baad6",
+      "checkpoint_sha256": "3c43466c15d743df28d9efab1006754c3b39c1cc3b508d11f2ee7dd9412979dc",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2563,
+        "measured_seconds": 42.8,
+        "presentations_per_second": 59.883,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667208,
+        "max_ms": 33.333708,
+        "over_25_ms": 5
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2636,
+        "published_acquisitions": 2636,
+        "callbacks": 2636,
+        "callbacks_with_zero_presented_time": 9,
+        "positive_callbacks": 2627,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.509167,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2627
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow2-1x": {
+      "game": "gow2",
+      "scene": "Rhodes bathhouse",
+      "scale": 1,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5040,
+        24797390042,
+        "frame limit reached"
+      ],
+      "GS": [
+        5040,
+        868593587,
+        91867576,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 87.0,
+        "GPU_command_ms_per_host_frame": 3.58,
+        "EE_wait_pct": 75.0,
+        "VU_wait_pct": 65.0,
+        "GS_wait_pct": 82.0,
+        "resident_MB": 216.0,
+        "audio_queue_ms": 89.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        512,
+        448
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+      "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+      "checkpoint_sha256": "1c1c5b3f4cc92d395904319ea17e0b3b28c86463ff7dc68afc547f19876264a5",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2558,
+        "measured_seconds": 42.783,
+        "presentations_per_second": 59.789,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667125,
+        "max_ms": 33.333542,
+        "over_25_ms": 9
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2631,
+        "published_acquisitions": 2631,
+        "callbacks": 2631,
+        "callbacks_with_zero_presented_time": 10,
+        "positive_callbacks": 2621,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.501292,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2621
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow1-2x": {
+      "game": "gow1",
+      "scene": "The Hydra Attacks",
+      "scale": 2,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": [
+        5760,
+        843878514,
+        100976942,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 82.0,
+        "GPU_command_ms_per_host_frame": 5.39,
+        "EE_wait_pct": 73.0,
+        "VU_wait_pct": 69.0,
+        "GS_wait_pct": 85.0,
+        "resident_MB": 258.0,
+        "audio_queue_ms": 85.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        1024,
+        896
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "4b760f92f8be6adf5139b0e8616ac58bbcb66a48a5f542fc27b324fbef711a26",
+      "signed_runner_sha256": "d55a8f9b5a005ffd8e80ad49b4eaf26d89fd6be92fc9b523df338327ee5baad6",
+      "checkpoint_sha256": "3b556ea293d89c38467f8eca7f9a3d8a843a98eb543700b480fd168c2fb1c1c2",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2559,
+        "measured_seconds": 42.817,
+        "presentations_per_second": 59.766,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667167,
+        "max_ms": 33.333542,
+        "over_25_ms": 10
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2630,
+        "published_acquisitions": 2630,
+        "callbacks": 2630,
+        "callbacks_with_zero_presented_time": 10,
+        "positive_callbacks": 2620,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.5405,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2620
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow2-2x": {
+      "game": "gow2",
+      "scene": "Rhodes bathhouse",
+      "scale": 2,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5040,
+        24797390042,
+        "frame limit reached"
+      ],
+      "GS": [
+        5040,
+        868593587,
+        100965968,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 86.0,
+        "GPU_command_ms_per_host_frame": 4.68,
+        "EE_wait_pct": 76.0,
+        "VU_wait_pct": 65.0,
+        "GS_wait_pct": 83.0,
+        "resident_MB": 264.0,
+        "audio_queue_ms": 83.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        1024,
+        896
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+      "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+      "checkpoint_sha256": "2f86abc5a0730245ea012c453ed2ee092a4352568bc47341c2b0eb55b21663c8",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2563,
+        "measured_seconds": 42.85,
+        "presentations_per_second": 59.813,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667167,
+        "max_ms": 33.333542,
+        "over_25_ms": 8
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2635,
+        "published_acquisitions": 2635,
+        "callbacks": 2635,
+        "callbacks_with_zero_presented_time": 10,
+        "positive_callbacks": 2625,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.533292,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2625
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow1-3x": {
+      "game": "gow1",
+      "scene": "The Hydra Attacks",
+      "scale": 3,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": [
+        5760,
+        843878514,
+        100976942,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 75.0,
+        "GPU_command_ms_per_host_frame": 8.28,
+        "EE_wait_pct": 75.0,
+        "VU_wait_pct": 73.0,
+        "GS_wait_pct": 83.0,
+        "resident_MB": 215.0,
+        "audio_queue_ms": 85.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        1536,
+        1344
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "4b760f92f8be6adf5139b0e8616ac58bbcb66a48a5f542fc27b324fbef711a26",
+      "signed_runner_sha256": "d55a8f9b5a005ffd8e80ad49b4eaf26d89fd6be92fc9b523df338327ee5baad6",
+      "checkpoint_sha256": "c7c515a5789da781f6847f26725d91cee7c0bf26e9c4cc7e3f78d0d28bf96fdb",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2546,
+        "measured_seconds": 42.817,
+        "presentations_per_second": 59.463,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.668125,
+        "max_ms": 50.000333,
+        "over_25_ms": 21
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2619,
+        "published_acquisitions": 2619,
+        "callbacks": 2619,
+        "callbacks_with_zero_presented_time": 10,
+        "positive_callbacks": 2609,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.510834,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2609
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow2-3x": {
+      "game": "gow2",
+      "scene": "Rhodes bathhouse",
+      "scale": 3,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5040,
+        24797390042,
+        "frame limit reached"
+      ],
+      "GS": [
+        5040,
+        868593587,
+        100965968,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.8,
+        "CPU_pct_one_core": 83.0,
+        "GPU_command_ms_per_host_frame": 7.94,
+        "EE_wait_pct": 76.0,
+        "VU_wait_pct": 67.0,
+        "GS_wait_pct": 82.0,
+        "resident_MB": 229.0,
+        "audio_queue_ms": 84.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        1536,
+        1344
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+      "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+      "checkpoint_sha256": "a4eb3497570fa3a998ae4c906cf1c9d3b1e91beb82ec538755d0c9719624d3c0",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2545,
+        "measured_seconds": 42.75,
+        "presentations_per_second": 59.532,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667417,
+        "max_ms": 50.000166,
+        "over_25_ms": 19
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2614,
+        "published_acquisitions": 2614,
+        "callbacks": 2613,
+        "callbacks_with_zero_presented_time": 11,
+        "positive_callbacks": 2602,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 2.436125,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2602
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow1-4x": {
+      "game": "gow1",
+      "scene": "The Hydra Attacks",
+      "scale": 4,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5760,
+        28339876442,
+        "frame limit reached"
+      ],
+      "GS": [
+        5760,
+        843878514,
+        100976942,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114114,
+        "consumed": 2114114,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 80.0,
+        "GPU_command_ms_per_host_frame": 8.77,
+        "EE_wait_pct": 74.0,
+        "VU_wait_pct": 70.0,
+        "GS_wait_pct": 86.0,
+        "resident_MB": 272.0,
+        "audio_queue_ms": 73.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        2048,
+        1792
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "4b760f92f8be6adf5139b0e8616ac58bbcb66a48a5f542fc27b324fbef711a26",
+      "signed_runner_sha256": "d55a8f9b5a005ffd8e80ad49b4eaf26d89fd6be92fc9b523df338327ee5baad6",
+      "checkpoint_sha256": "09e018a21555e0befcf4c7cf8c060ef9ead78f836ac129a1f36a8bb12f6eed15",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2559,
+        "measured_seconds": 42.8,
+        "presentations_per_second": 59.789,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667208,
+        "max_ms": 33.333625,
+        "over_25_ms": 9
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2630,
+        "published_acquisitions": 2630,
+        "callbacks": 2629,
+        "callbacks_with_zero_presented_time": 10,
+        "positive_callbacks": 2619,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.436042,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2619
+      },
+      "recovered_windows": {}
+    },
+    "focus-gow2-4x": {
+      "game": "gow2",
+      "scene": "Rhodes bathhouse",
+      "scale": 4,
+      "mode": "focus",
+      "guest_frames_in_run": 2640,
+      "guest_stop": [
+        5040,
+        24797390042,
+        "frame limit reached"
+      ],
+      "GS": [
+        5040,
+        868593587,
+        100965968,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 2114145,
+        "consumed": 2114145,
+        "callbacks": 2065,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 43,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 86.0,
+        "GPU_command_ms_per_host_frame": 9.41,
+        "EE_wait_pct": 76.0,
+        "VU_wait_pct": 65.0,
+        "GS_wait_pct": 81.0,
+        "resident_MB": 233.0,
+        "audio_queue_ms": 88.0
+      },
+      "net_display_surface_px": [
+        1920,
+        1440
+      ],
+      "internal_checkpoint_image_px": [
+        2048,
+        1792
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+      "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+      "checkpoint_sha256": "69fde470685269470e48fd12dc4f4612a0fa9daa8d7ddbb31b7abfa783f0aecd",
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "display_time": {
+        "intervals": 2566,
+        "measured_seconds": 42.867,
+        "presentations_per_second": 59.86,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667125,
+        "max_ms": 33.333541,
+        "over_25_ms": 6
+      },
+      "display_probe": {
+        "capacity": 16384,
+        "acquisition_count": 2633,
+        "published_acquisitions": 2633,
+        "callbacks": 2632,
+        "callbacks_with_zero_presented_time": 6,
+        "positive_callbacks": 2626,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.484542,
+        "repeated_timestamps": 0
+      },
+      "actual_drawable_dimensions": {
+        "1920x1440": 2626
+      },
+      "recovered_windows": {}
+    },
+    "control-gow2-2x": {
+      "game": "gow2",
+      "scene": "Rhodes bathhouse",
+      "scale": 2,
+      "mode": "focus",
+      "guest_frames_in_run": 600,
+      "guest_stop": [
+        3000,
+        14760345243,
+        "frame limit reached"
+      ],
+      "GS": [
+        3000,
+        445308373,
+        43867539,
+        0
+      ],
+      "VU1_interpreted_calls": 0,
+      "audio": {
+        "written": 480511,
+        "consumed": 480511,
+        "callbacks": 470,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "focused_host_samples": 9,
+      "host_focused_medians": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 86.0,
+        "GPU_command_ms_per_host_frame": 4.7,
+        "EE_wait_pct": 76.0,
+        "VU_wait_pct": 65.0,
+        "GS_wait_pct": 83.0,
+        "resident_MB": 267.0,
+        "audio_queue_ms": 90.0
+      },
+      "net_display_surface_px": null,
+      "internal_checkpoint_image_px": [
+        1024,
+        896
+      ],
+      "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+      "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+      "checkpoint_sha256": "2f86abc5a0730245ea012c453ed2ee092a4352568bc47341c2b0eb55b21663c8",
+      "probe_sha256": null
+    }
+  },
+  "probed_reference": {
+    "game": "gow2",
+    "scene": "Rhodes bathhouse",
+    "scale": 2,
+    "mode": "focus",
+    "guest_frames_in_run": 600,
+    "guest_stop": [
+      3000,
+      14760345243,
+      "frame limit reached"
+    ],
+    "GS": [
+      3000,
+      445308373,
+      43867539,
+      0
+    ],
+    "VU1_interpreted_calls": 0,
+    "audio": {
+      "written": 480511,
+      "consumed": 480511,
+      "callbacks": 470,
+      "underruns": 0,
+      "concealed_frames": 0,
+      "refill_callbacks": 0,
+      "write_stalls": 0,
+      "peak_frames": 4640,
+      "queued_frames": 0
+    },
+    "focused_host_samples": 3,
+    "host_focused_medians": {
+      "GS_cadence_fps": 59.9,
+      "CPU_pct_one_core": 87.0,
+      "GPU_command_ms_per_host_frame": 5.01,
+      "EE_wait_pct": 76.0,
+      "VU_wait_pct": 65.0,
+      "GS_wait_pct": 83.0,
+      "resident_MB": 266.0,
+      "audio_queue_ms": 87.0
+    },
+    "net_display_surface_px": [
+      1920,
+      1440
+    ],
+    "internal_checkpoint_image_px": [
+      1024,
+      896
+    ],
+    "package_sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+    "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+    "signed_runner_sha256": "5e5523a680d80c40a215b234318476925baf5d5011aa2fb2150a70c3a23aa741",
+    "checkpoint_sha256": "2f86abc5a0730245ea012c453ed2ee092a4352568bc47341c2b0eb55b21663c8",
+    "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+    "display_time": {
+      "intervals": 172,
+      "measured_seconds": 2.867,
+      "presentations_per_second": 60.0,
+      "p50_ms": 16.666625,
+      "p95_ms": 16.666792,
+      "p99_ms": 16.666917,
+      "max_ms": 16.666958,
+      "over_25_ms": 0
+    },
+    "display_probe": {
+      "capacity": 16384,
+      "acquisition_count": 573,
+      "published_acquisitions": 573,
+      "callbacks": 573,
+      "callbacks_with_zero_presented_time": 7,
+      "positive_callbacks": 566,
+      "presented_layers": 1,
+      "max_callback_delay_ms": 0.542834,
+      "repeated_timestamps": 0
+    },
+    "actual_drawable_dimensions": {
+      "1920x1440": 566
+    },
+    "recovered_windows": {}
+  },
+  "reproduction": {
+    "private_archive": {
+      "file": ".work/m6-native-window/2026-12-06/C537-package-present/C537-package-present.zip",
+      "bytes": 695422,
+      "sha256": "4e49ec39eb07eb9ac6dd07095e63c0eb5a278defb2d37332f955fe8f56fccb0d",
+      "entries": 120
+    },
+    "private_sources": {
+      "present.m": {
+        "file": ".work/m6-native-window/2026-12-06/C537-package-present/present.m",
+        "sha256": "213f1da66a9c5f204624bd7c42f1426ca06e564d4975b28c31a073fb435b5155"
+      },
+      "resize.m": {
+        "file": ".work/m6-native-window/2026-12-06/C537-package-present/resize.m",
+        "sha256": "62453f5e704325bc336af1ec2a5ae13c1c82d61789c33b8f3ef614be6c7d1cae"
+      },
+      "run.py": {
+        "file": ".work/m6-native-window/2026-12-06/C537-package-present/run.py",
+        "sha256": "6ec44a662f04e1f2bad5b2e59896d1a49f56028da7c228082c30146a8b501fac"
+      },
+      "analyse.py": {
+        "file": ".work/m6-native-window/2026-12-06/C537-package-present/analyse.py",
+        "sha256": "d37b0c1a1cd4382d6cf36043af673266b50a55548a894a0af095d41c715eb933"
+      },
+      "matrix.py": {
+        "file": ".work/m6-native-window/2026-12-06/C537-package-present/matrix.py",
+        "sha256": "94dae28f8a3c534553fc2383c86dfaf1b55169fe7ea5ade02a3fbaa00ecff481"
+      },
+      "seal.py": {
+        "file": ".work/m6-native-window/2026-12-06/C537-package-present/seal.py",
+        "sha256": "0386e4949e00b4d8d79eaced5656e77a8334e9b87b3b1944a61c53c54b8c75c7"
+      },
+      "machine.json": {
+        "file": ".work/m6-native-window/2026-12-06/C537-package-present/machine.json",
+        "sha256": "42f6e852034ca944db51bb358d360b5cf65e4f0cc1e9b9059d1e091803f3b4f9"
+      }
+    },
+    "dependencies": {
+      "prepared_ARM64_installation_receipt": ".work/m7-closeout/2026-12-06/C527-macos-current-metal/installation.json",
+      "package_and_final_C528_C532_game_profiles": "docs/evidence/macos-metal-4890034-candidate.json",
+      "prepared_package": {
+        "file": "dist/ps2-reloaded-macos-arm64-1796596815546440000.zip",
+        "sha256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df"
+      },
+      "base_window_harness": ".work/m6-native-window/2026-12-06/C534-package-window/measure.py",
+      "window_probe": ".work/m6-native-window/2026-12-06/C534-package-window/window-probe",
+      "scale_checkpoints": [
+        "docs/evidence/metal-hydra-scale-checkpoints.json",
+        "docs/evidence/metal-rhodes-scale-checkpoints.json"
+      ]
+    },
+    "commands": {
+      "build_probe": [
+        "/usr/bin/clang",
+        "-arch",
+        "arm64",
+        "-fblocks",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-dynamiclib",
+        "-framework",
+        "Metal",
+        "-framework",
+        "QuartzCore",
+        "-framework",
+        "Foundation",
+        "present.m",
+        "-o",
+        "present.dylib"
+      ],
+      "sign_probe": [
+        "/usr/bin/codesign",
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "present.dylib"
+      ],
+      "build_window_resize": [
+        "/usr/bin/clang",
+        "-fobjc-arc",
+        "-arch",
+        "arm64",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-framework",
+        "AppKit",
+        "-framework",
+        "ApplicationServices",
+        "resize.m",
+        "-o",
+        "resize"
+      ],
+      "replay": [
+        "/usr/bin/caffeinate",
+        "-di",
+        "python3",
+        "-B",
+        "matrix.py",
+        "--session",
+        "new-validation-session"
+      ]
+    },
+    "note": "Run these commands from the C537 directory with the verified C527 installation, its final C528/C532 title profiles including the 2× seeds, and the scale-checkpoint archives available. Use a new session directory for another pass. The two title runners are reused throughout."
+  }
+}

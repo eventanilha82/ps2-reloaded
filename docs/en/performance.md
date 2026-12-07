@@ -138,8 +138,8 @@ each key event.
 Each run completes 2,640 guest frames with the same EE cycles as the
 package's headless replay and zero interpreted VU1 calls. The audio queue
 records zero underruns in 2,065 callbacks per run. GS cadence uses roughly
-one-second samples. Listening and individual displayed frame times retain
-separate acceptance. [Data and commands](../evidence/metal-package-window-coreaudio.json).
+one-second samples. C537 measures displayed frames with the same package.
+Listening remains open. [Data and commands](../evidence/metal-package-window-coreaudio.json).
 
 ### UHD presentation
 
@@ -158,6 +158,37 @@ interpreted VU1 calls.
 Presentation metrics cover continuous focused intervals in UHD. The Hydra
 test uses C524's expanded AOT. Listening and integrated launcher acceptance
 remain open. [VU1 replay](../evidence/metal-hydra-vu-window-span.json) · [UHD measurements](../evidence/metal-uhd-presentation.json).
+
+### ARM64 package presentation cadence
+
+C537 reads `MTLDrawable.presentedTime` in measurement bundles containing the
+runners built by the `4890034` ZIP. The probe uses Metal's reported display
+time for each frame.
+Hydra and Rhodes use neutral input and the checkpoint for the corresponding
+scale. Each windowed run executes 2,640 guest frames. Each UHD run executes
+5,280, with about 85 s of focused presentation measured.
+[Metal presentation API](https://developer.apple.com/documentation/metal/mtldrawable/presentedtime).
+
+| Internal scale | Output | Hydra (presentations/s) | Rhodes (presentations/s) | p99 in both games |
+|---|---|---:|---:|---:|
+| 1× | 1920×1440 | 59.88 | 59.79 | 16.67 ms |
+| 2× | 1920×1440 | 59.77 | 59.81 | 16.67 ms |
+| 3× | 1920×1440 | 59.46 | 59.53 | 16.67 ms |
+| 4× | 1920×1440 | 59.79 | 59.86 | 16.67 ms |
+| 4× | 3840×2160 | 59.79 | 59.81 | 16.67 ms |
+
+The longest interval is about 33.3 ms in UHD and 50 ms at 3× in both
+games. The UHD median Metal command time per host frame is 9.28 ms at
+the Hydra and 9.36 ms at Rhodes. The data also records median CPU and
+VU wait figures and the sampled raster dimensions for each checkpoint.
+
+In the Rhodes 2× window transition run, the p99 in focused windowed
+intervals was 33.33 ms. Presentation resumed during restoration. After a
+second Accessibility read confirmed the restored window, the next 1920×1440
+drawable appeared after 5.26 ms at the Hydra and 7.36 ms at Rhodes. CoreAudio
+recorded zero underruns across 28,910 callbacks in the 12 measured runs. In-game
+listening remains open.
+[Matrix, raw data and reproduction](../evidence/metal-package-presentation.json).
 
 ### CPU time in The Hydra Attacks replay
 

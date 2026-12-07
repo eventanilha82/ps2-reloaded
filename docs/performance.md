@@ -140,8 +140,8 @@ da janela verificado antes de cada tecla.
 Cada rodada completa 2.640 quadros convidados, com os mesmos ciclos EE da
 retomada sem janela do pacote e zero chamadas VU1 interpretadas. A fila de
 áudio registra zero faltas nas 2.065 solicitações por rodada. A cadência GS
-usa amostras de cerca de um segundo. A escuta e os tempos individuais dos
-quadros exibidos mantêm validação própria.
+usa amostras de cerca de um segundo. O C537 mede os quadros exibidos no
+mesmo pacote. A escuta segue aberta.
 [Dados e comandos](evidence/metal-package-window-coreaudio.json).
 
 ### Apresentação em UHD
@@ -161,6 +161,37 @@ VU1 interpretadas.
 As métricas de apresentação usam intervalos de foco contínuo em UHD. O
 teste da Hydra usa o AOT ampliado de C524. A escuta e o launcher integrado
 mantêm aceite próprio. [Replay VU1](evidence/metal-hydra-vu-window-span.json) · [Medições UHD](evidence/metal-uhd-presentation.json).
+
+### Cadência de apresentação do pacote ARM64
+
+O C537 lê `MTLDrawable.presentedTime` nos bundles de medição montados com
+os runners gerados pelo ZIP `4890034`. A sonda usa os horários em que o Metal
+informa ter exibido cada quadro. Os ensaios da Hydra e de Rhodes usam
+entrada neutra e o checkpoint da escala. Cada rodada em janela executa 2.640
+quadros do jogo. Em UHD,
+cada rodada executa 5.280 quadros, com cerca de 85 s medidos em foco.
+[API de apresentação do Metal](https://developer.apple.com/documentation/metal/mtldrawable/presentedtime).
+
+| Escala interna | Saída | Hydra (apresentações/s) | Rhodes (apresentações/s) | p99 nos dois jogos |
+|---|---|---:|---:|---:|
+| 1× | 1920×1440 | 59,88 | 59,79 | 16,67 ms |
+| 2× | 1920×1440 | 59,77 | 59,81 | 16,67 ms |
+| 3× | 1920×1440 | 59,46 | 59,53 | 16,67 ms |
+| 4× | 1920×1440 | 59,79 | 59,86 | 16,67 ms |
+| 4× | 3840×2160 | 59,79 | 59,81 | 16,67 ms |
+
+O maior intervalo fica em cerca de 33,3 ms em UHD e de 50 ms em 3× nos
+dois jogos. Em UHD, a mediana do tempo de comandos Metal por quadro do host
+é de 9,28 ms na Hydra e de 9,36 ms em Rhodes. Os dados também registram as
+medianas de CPU e espera da VU e a dimensão do raster em cada checkpoint.
+
+Na rodada de Rhodes com trocas de janela em 2×, o p99 dos trechos em janela
+com foco foi de 33,33 ms. A apresentação voltou durante a restauração. Após
+a segunda leitura do Accessibility confirmar a janela restaurada, o próximo
+drawable de 1920×1440 apareceu em 5,26 ms na Hydra e em 7,36 ms em Rhodes.
+O CoreAudio registrou zero faltas em 28.910 callbacks nas 12 rodadas medidas.
+A confirmação por escuta durante o jogo segue aberta.
+[Matriz, dados brutos e reprodução](evidence/metal-package-presentation.json).
 
 ### CPU no replay de The Hydra Attacks
 
