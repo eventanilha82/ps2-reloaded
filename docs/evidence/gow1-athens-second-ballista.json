@@ -1,0 +1,1783 @@
+{
+  "schema": 1,
+  "id": "C549",
+  "date": "2026-12-07",
+  "scope": "GoW I from the C548 rooftop checkpoints through the second ballista and onto the rope, with isolated Metal 2\u00d7 and PCSX2 software 1\u00d7 profiles and the same C542 card.",
+  "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "source_inputs_unchanged": true,
+  "observed": [
+    "In PCSX2, Restart from Last Checkpoint after defeat on the roof returns to the statue head at 30 health.",
+    "Both runtimes use 1500 red orbs to raise the Blades of Chaos to level 2 through the original game menu. The shared L3+R3 sequence activates Rage of the Gods after dismissing the tutorial.",
+    "The 3672-frame combat replay clears the visible rooftop patrol in both runtimes. The same R2 hold and backward-stick schedule launches the bolt and attaches the rope on both sides.",
+    "Jumping under the rope while moving forward attaches Kratos in both runtimes. The control with vertical jump alone returns to the floor. The shared forward and combat input moves off the platform and into the rope fight.",
+    "From the sampled grapple states, the lateral alternation and full-stick rotations in both directions end in a fall and defeat in both runtimes.",
+    "The shared 2244-frame continuous replay goes from the clean ballista to the rope fight. Reloaded preserves the final state byte for byte. PCSX2 preserves the final frame and cycles, with ten changed save-state members and health of 31 in the segmented run and 41 in the continuous run.",
+    "Turning to attack the pursuer before continuing advances the Reloaded run farther along the rope. A later grab ends the corresponding PCSX2 run in a fall."
+  ],
+  "limits": [
+    "The tests use pinned C418 headless runners and runtime-specific starting states.",
+    "The far-side landing, door, and next save remain open."
+  ],
+  "checkpoints": {
+    "native": {
+      "roof_cleared": "roof-extended-patrol",
+      "rope_ready": "native-rope-set",
+      "rope_approach": "rope-traverse",
+      "rope_approach_continuous": "rope-continuous",
+      "rope_grabbed": "rope-grabbed",
+      "rope_advanced": "rope-clear-rear"
+    },
+    "pcsx2": {
+      "statue_restart": "roof-restart",
+      "roof_cleared": "roof-extended-patrol",
+      "rope_ready": "reference-rope-set",
+      "rope_approach": "rope-traverse",
+      "rope_approach_continuous": "rope-continuous",
+      "rope_grabbed": "rope-grabbed"
+    }
+  },
+  "common_input": [
+    [
+      "roof-powers",
+      "roof-powers"
+    ],
+    [
+      "blades-level2",
+      "blades-level2"
+    ],
+    [
+      "blades-upgraded",
+      "blades-upgraded"
+    ],
+    [
+      "roof-level2",
+      "roof-level2"
+    ],
+    [
+      "early-rage-patrol",
+      "early-rage-patrol"
+    ],
+    [
+      "roof-center-rage",
+      "roof-center-rage"
+    ],
+    [
+      "roof-extended-patrol",
+      "roof-extended-patrol"
+    ],
+    [
+      "native-shot",
+      "reference-shot"
+    ],
+    [
+      "native-rope-set",
+      "reference-rope-set"
+    ],
+    [
+      "rope-left-around",
+      "rope-left-around"
+    ],
+    [
+      "rope-under-vertical",
+      "rope-under-vertical"
+    ],
+    [
+      "rope-under-forward",
+      "rope-under-forward"
+    ],
+    [
+      "rope-traverse",
+      "rope-traverse"
+    ],
+    [
+      "rope-forward-fight",
+      "rope-forward-fight"
+    ],
+    [
+      "rope-escape",
+      "rope-escape"
+    ],
+    [
+      "rope-circle-escape",
+      "rope-circle-escape"
+    ],
+    [
+      "rope-reverse-escape",
+      "rope-reverse-escape"
+    ],
+    [
+      "rope-continuous",
+      "rope-continuous"
+    ],
+    [
+      "rope-clear-rear",
+      "rope-clear-rear"
+    ],
+    [
+      "rope-no-combat",
+      "rope-no-combat"
+    ]
+  ],
+  "continuity": {
+    "Metal_2x": {
+      "frames": 2244,
+      "segments": [
+        "native-shot",
+        "native-rope-set",
+        "rope-left-around",
+        "rope-under-forward",
+        "rope-traverse"
+      ],
+      "continuous": "rope-continuous",
+      "same_state": true,
+      "same_stop": true,
+      "health_segmented_and_continuous": [
+        23,
+        23
+      ],
+      "interpreted_calls_segmented_and_continuous": [
+        19333,
+        19292
+      ]
+    },
+    "PCSX2_software_1x": {
+      "frames": 2244,
+      "segments": [
+        "reference-shot",
+        "reference-rope-set",
+        "rope-left-around",
+        "rope-under-forward",
+        "rope-traverse"
+      ],
+      "continuous": "rope-continuous",
+      "same_state": false,
+      "same_stop": true,
+      "health_segmented_and_continuous": [
+        31,
+        41
+      ],
+      "checkpoint_member_count": 16,
+      "changed_member_hashes": {
+        "PCSX2 Internal Structures.dat": [
+          "9bfa0f3620b8209e10a0df20fed22d0ea60d98a89a0956bd0e875622dadff1e6",
+          "ace82f83d81712101cdb01511e0932d824840950382b60c2eb751552ea092efb"
+        ],
+        "eeMemory.bin": [
+          "e3c17678934b8b519003371149c207e8d96578be4bb515cfed2e0fe54cb81088",
+          "2ea1c4bbbd44fc29b7eeedcb7c15954a5f2970fbf5ef301ccea3030fc5034490"
+        ],
+        "iopMemory.bin": [
+          "9435d78567b544698475c6c3fb61ff6d5381936bed28be88c59cdc85c8662884",
+          "86161aa6bb720f1a05d0b1efc2ab55bd6fc37b9014e43344ecbd1ff00694c89c"
+        ],
+        "eeHwRegs.bin": [
+          "5d935c548b38d7403e94235f1f30d42cd16a951315dc100cf153434ac106bdc4",
+          "542f11b982f82d7ee50d74f95e5bd90c45c8001afb0bb499c25e387f8f9a62e8"
+        ],
+        "iopHwRegs.bin": [
+          "afa3d1fb5e81df77b537d09641162659b0d1fe0c34dd73b35e6cb3f8eff19489",
+          "d4ee5f327914ec0f07ac220705e4f6f75833fb4ef85db33cae54058038a7a418"
+        ],
+        "vu1Memory.bin": [
+          "dd8327e95203d923b15cbfc5554fc3323ba5d3713eb84a9a52e859e16a8418f7",
+          "91083ca41bc11b61346133c1d986027b72f803368c88e75e758f0e4d532ce9fc"
+        ],
+        "SPU2.bin": [
+          "4191984dcafd097783dda96e7dd626f3be11b358e629fa80bff2e53fa330eafd",
+          "f1b29c1e6260c79dcbef6d328f6a766a2833fc197df88a9e4c3af952dc31f82a"
+        ],
+        "PAD.bin": [
+          "977855bf7d2829a5267f707355342bb29f1477fbd9661b56c25af95e7f8f724e",
+          "07ccb6b8ba32a4c1aa2b1f26a2227ec73a58c74375a93059838cd3fc0b857abd"
+        ],
+        "GS.bin": [
+          "d6e81c8aa255449414aba563cc39b2b11814c74b224e62e1c2abea9def6c96a7",
+          "ae153c76bbe5d3e911b87adb32f15aab446a315696b881619c97292b8b441f7a"
+        ],
+        "Screenshot.png": [
+          "2d68fa7b889b7a89dc1272072da5d9076eadadd34b514dc36971605a1f85a90e",
+          "b98d51754e8a82f4a69368c33d124b36e6a358d896f8017a6a82be03cb9f7482"
+        ]
+      }
+    }
+  },
+  "runtimes": {
+    "Metal_2x": {
+      "roof": {
+        "state_sha256": "272627cd34425daa31fbb573259c4f375c15df477493ab5e499531b07c3239ad",
+        "saved_frame": 25548,
+        "archive_member": "native/roof-forward/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "ballista-prompt": {
+        "state_sha256": "bef9e4f2beafd645e8ccd5f9193ae8a8563a610a913c68ae2b282b5c1ae7b32c",
+        "saved_frame": 26364,
+        "archive_member": "native/ballista-prompt/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "patrol": {
+        "state_sha256": "e0d8c628dc2e6e2b84c067d190f13ceabf597b7a55d5bc60b793164c9c5e6842",
+        "saved_frame": 27312,
+        "archive_member": "native/clear-ballista-deck/end.state",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "roof-powers": {
+        "anchor": "roof",
+        "span": 144,
+        "start_frame": 25548,
+        "saved_frame": 25692,
+        "stop": [
+          25693,
+          126412628407,
+          "frame limit reached"
+        ],
+        "state_sha256": "db1ef3125cfcfab556f66d834f05d02643c8a0f281751e082401acb11fd9fe98",
+        "seed_sha256": "272627cd34425daa31fbb573259c4f375c15df477493ab5e499531b07c3239ad",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "power-menu.json",
+        "health": 39,
+        "captures": {
+          "native/roof-powers/frames/frame_25584.ppm": "6e5bbfd584f79a0a1b950abf666289d982c6b5bc1b47edb310d4026ca1d7b6e9",
+          "native/roof-powers/frames/frame_25680.ppm": "db19500813f4faee7668797a05611f63bb69ab0bf9b04b930e13356fc7687485"
+        }
+      },
+      "blades-level2": {
+        "anchor": "roof-powers",
+        "span": 420,
+        "start_frame": 25692,
+        "saved_frame": 26112,
+        "stop": [
+          26113,
+          128479078807,
+          "frame limit reached"
+        ],
+        "state_sha256": "b32bf036b93369f2571f99fe8851e8099bca6d54ce45b1f95457ced83cf295cd",
+        "seed_sha256": "db1ef3125cfcfab556f66d834f05d02643c8a0f281751e082401acb11fd9fe98",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "upgrade-blades.json",
+        "health": 39,
+        "captures": {
+          "native/blades-level2/frames/frame_25776.ppm": "52ac04dc7ccfc3acdf6810713d5c06519aa82dc52129c6f7e24178f29f7a2732",
+          "native/blades-level2/frames/frame_26100.ppm": "33b756ec76e61967adb95e0220702c284d94bcea07a4bc612b4535d464ba3fd7"
+        }
+      },
+      "blades-upgraded": {
+        "anchor": "blades-level2",
+        "span": 432,
+        "start_frame": 26112,
+        "saved_frame": 26544,
+        "stop": [
+          26545,
+          130604570641,
+          "frame limit reached"
+        ],
+        "state_sha256": "1359b981de69c9270c9bb4e72e0706ff759f72d65f9dd4fc301068ffe50dc241",
+        "seed_sha256": "b32bf036b93369f2571f99fe8851e8099bca6d54ce45b1f95457ced83cf295cd",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 0,
+        "plan": "finish-upgrade.json",
+        "health": 39,
+        "captures": {
+          "native/blades-upgraded/frames/frame_26352.ppm": "4718685fc85ba458b64a9345833eb38b0f65ec1475854fa7ab522a8cf1ce820f",
+          "native/blades-upgraded/frames/frame_26448.ppm": "9c2d23f58783027b519c9c3eb94af52d77663d2b022839269cb0ca2897c6cd1e",
+          "native/blades-upgraded/frames/frame_26544.ppm": "50d5f1448dd379f6f4da6e39a500d5d585164bced2c1f3e83d1bffbf388075b0"
+        }
+      },
+      "roof-level2": {
+        "anchor": "blades-upgraded",
+        "span": 96,
+        "start_frame": 26544,
+        "saved_frame": 26640,
+        "stop": [
+          26641,
+          131076902167,
+          "frame limit reached"
+        ],
+        "state_sha256": "6c860519dd5ff0a23214da2cb24f35431415ae9008b34a1df9908380f5ae9cc1",
+        "seed_sha256": "1359b981de69c9270c9bb4e72e0706ff759f72d65f9dd4fc301068ffe50dc241",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 120,
+        "plan": "combat-level2.json",
+        "health": 39,
+        "captures": {
+          "native/roof-level2/frames/frame_26568.ppm": "dde49b34474ce72e55e84f3c67739e8f327df87dba8abb160c1267eb58423556",
+          "native/roof-level2/frames/frame_26640.ppm": "5c39829f80278363345df7f7bbce9f08c057760cf98d95cc4abee408c68c52f7"
+        }
+      },
+      "early-rage-patrol": {
+        "anchor": "roof-level2",
+        "span": 1320,
+        "start_frame": 26640,
+        "saved_frame": 27960,
+        "stop": [
+          27961,
+          137571460561,
+          "frame limit reached"
+        ],
+        "state_sha256": "c2127f463b54924d39143c49e1a8c668dd73ec22d4e9f6149a2693bb6f0dfc67",
+        "seed_sha256": "6c860519dd5ff0a23214da2cb24f35431415ae9008b34a1df9908380f5ae9cc1",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 5284,
+        "plan": "rage-early.json",
+        "health": 39,
+        "captures": {
+          "native/early-rage-patrol/frames/frame_26760.ppm": "b7f1066673327622c155df0db61bc8489c921e53017c17dadc0ce7da47204b57",
+          "native/early-rage-patrol/frames/frame_27960.ppm": "92f0d378fbc5df68a6c5d020cec42304fcd2ba1386b0989ae500fa404d58a214"
+        }
+      },
+      "roof-center-rage": {
+        "anchor": "early-rage-patrol",
+        "span": 1296,
+        "start_frame": 27960,
+        "saved_frame": 29256,
+        "stop": [
+          29257,
+          143947936086,
+          "frame limit reached"
+        ],
+        "state_sha256": "4d4df34a6e2ab117dbbb6e713a506d5ecdfe57d61f162c3327d7457c502235a2",
+        "seed_sha256": "c2127f463b54924d39143c49e1a8c668dd73ec22d4e9f6149a2693bb6f0dfc67",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 33472,
+        "plan": "center-and-approach.json",
+        "health": 53,
+        "captures": {
+          "native/roof-center-rage/frames/frame_28020.ppm": "df33ac1326976495bab363fac05f883926b77f618f8d7a4351e098476bbf72d3",
+          "native/roof-center-rage/frames/frame_28140.ppm": "0a28b8e4465fb44ccbd29514636eb52f9fac9932655f5928a0106c9befd64354",
+          "native/roof-center-rage/frames/frame_28440.ppm": "ad74289ee75208090a88c1067342a5fb1dd3f22039732b24e0df74f1e9e8cfaf",
+          "native/roof-center-rage/frames/frame_29220.ppm": "15b1647a5c2c1bdf2152ccf2b94946ff155611bfcca9325686728fbc5862853b"
+        }
+      },
+      "roof-extended-patrol": {
+        "anchor": "roof-center-rage",
+        "span": 3672,
+        "start_frame": 29256,
+        "saved_frame": 32928,
+        "stop": [
+          32929,
+          162014616724,
+          "frame limit reached"
+        ],
+        "state_sha256": "13a537c811c648d5a79697c80b8d946e15dc66a323f699fb92428d0e73f9967d",
+        "seed_sha256": "4d4df34a6e2ab117dbbb6e713a506d5ecdfe57d61f162c3327d7457c502235a2",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 15897,
+        "plan": "extended-patrol.json",
+        "health": 38,
+        "captures": {
+          "native/roof-extended-patrol/frames/frame_29400.ppm": "0cf9f47321d5de6c9b35f4e5553457d8553aa1921f742e79a991b2289568316a",
+          "native/roof-extended-patrol/frames/frame_30912.ppm": "d84d0b61bb0662e6aca73f57010cfc162f30392ebcb8c5c078437b6178d8b6ec",
+          "native/roof-extended-patrol/frames/frame_31416.ppm": "285cfcdcdc701bc13c18d9b55e05c32447a0ed79970402f4b0a14b12a567b537",
+          "native/roof-extended-patrol/frames/frame_31920.ppm": "336e9f7badaa0087e9e2833e9eccc8bfd614dfd8a667026bc5267f6079e7ab31",
+          "native/roof-extended-patrol/frames/frame_32928.ppm": "3c9d10a91fc10bbd1cd16668c822144db5a99d5b6853b2c1efbc85e67b30aa1c"
+        },
+        "state_member": "native/roof-extended-patrol/end.state"
+      },
+      "clean-climb-steps": {
+        "anchor": "roof-extended-patrol",
+        "span": 216,
+        "start_frame": 32928,
+        "saved_frame": 33144,
+        "stop": [
+          33145,
+          163077362645,
+          "frame limit reached"
+        ],
+        "state_sha256": "7e5f22706ad3c245a7d31adb476c54543ecb05db2e4972b3aade18ea913dbad9",
+        "seed_sha256": "13a537c811c648d5a79697c80b8d946e15dc66a323f699fb92428d0e73f9967d",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 868,
+        "plan": "native-clean-deck.json",
+        "health": 38,
+        "captures": {
+          "native/clean-climb-steps/frames/frame_32952.ppm": "e0c71ffbd243cf55ef567c72787cdb0b92f8b1c18d0f6d2e34421dc3afdff271",
+          "native/clean-climb-steps/frames/frame_33000.ppm": "3ec569d9867db94a0fdb3678cbe8bd3544e94f066e31b80bbf2140a24ae20cf8",
+          "native/clean-climb-steps/frames/frame_33144.ppm": "0e84efed778c855ef6e841617e055db1d6cc0bf3b1a2690f4a879425950b10bd"
+        }
+      },
+      "native-shot": {
+        "anchor": "clean-climb-steps",
+        "span": 432,
+        "start_frame": 33144,
+        "saved_frame": 33576,
+        "stop": [
+          33577,
+          165202854484,
+          "frame limit reached"
+        ],
+        "state_sha256": "61676ac04dc59aa4ad5f86955fc37087c1edb5838c9e82821c30e54fb9d48273",
+        "seed_sha256": "7e5f22706ad3c245a7d31adb476c54543ecb05db2e4972b3aade18ea913dbad9",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 1666,
+        "plan": "native-clean-shot.json",
+        "health": 38,
+        "captures": {
+          "native/native-shot/frames/frame_33168.ppm": "7f26afe09a78470558c8d20f1f2ce3246ad577cee50cbd2479e0683dbe9e2abd",
+          "native/native-shot/frames/frame_33216.ppm": "c4e8b9e6a02fc91fa654ef249c90ebff3cd3dcc77524f367ae8196f3742a4092",
+          "native/native-shot/frames/frame_33360.ppm": "c7657556a598306b83a9cfd8080bb06d536ed49e7fb8ddb173aa1d2dab180bff",
+          "native/native-shot/frames/frame_33456.ppm": "07409ecbfb45cb8d9d929b5f5caf1509ae90f9f63dcfe23cd6f7ba0458bfc3d6",
+          "native/native-shot/frames/frame_33576.ppm": "dcde5d0e9a91a19270c843cc531247272d5a4db29ff5330e393b97896e3b1f4d"
+        }
+      },
+      "native-rope-set": {
+        "anchor": "native-shot",
+        "span": 432,
+        "start_frame": 33576,
+        "saved_frame": 34008,
+        "stop": [
+          34009,
+          167328346321,
+          "frame limit reached"
+        ],
+        "state_sha256": "0ddf691cb186f6ef862b3149d48954878ac4e45f8bb24e3168b0310e9dd1ff75",
+        "seed_sha256": "61676ac04dc59aa4ad5f86955fc37087c1edb5838c9e82821c30e54fb9d48273",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 8481,
+        "plan": "rope-catch-native.json",
+        "health": 38,
+        "captures": {
+          "native/native-rope-set/frames/frame_33588.ppm": "d9ad0081cd301432a7754b2782c405a1203248f5d0cc33180748004218831f4d",
+          "native/native-rope-set/frames/frame_33660.ppm": "7d6f57acb8d91863e34260973e16f5cd45231873eaee830651ca4a0ab5c7a501",
+          "native/native-rope-set/frames/frame_33768.ppm": "65a8b79a566aeb4d18187ccfcddfdd5876492aa4cabe4bb6c80aea5a2ea75321",
+          "native/native-rope-set/frames/frame_33984.ppm": "31260c1dc0b7f02d321eb931e95549a79e18a300eadd2a914b219edd06b5ce59"
+        },
+        "state_member": "native/native-rope-set/end.state"
+      },
+      "rope-left-around": {
+        "anchor": "native-rope-set",
+        "span": 288,
+        "start_frame": 34008,
+        "saved_frame": 34296,
+        "stop": [
+          34297,
+          168745340887,
+          "frame limit reached"
+        ],
+        "state_sha256": "2c85b8b499d7b0d2416ec61f08117db4a658d25c8443063fa195f42252671c5b",
+        "seed_sha256": "0ddf691cb186f6ef862b3149d48954878ac4e45f8bb24e3168b0310e9dd1ff75",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 4810,
+        "plan": "rope-catch-native.json",
+        "health": 38,
+        "captures": {
+          "native/rope-left-around/frames/frame_34032.ppm": "bb04d75b5997ac12a3fe023d674d4bfc3aebaf54eef0e4a3a41e7f6bec56bb9e",
+          "native/rope-left-around/frames/frame_34104.ppm": "aa51f6eb5c0db681a6f8cbb8a96cde5f6660efbba1078239d06d56294c364dc0",
+          "native/rope-left-around/frames/frame_34296.ppm": "49b791bffb636e1101804a47e3fef904d16d3b2b1262f811b7a6898b705039c7"
+        }
+      },
+      "rope-under-vertical": {
+        "anchor": "rope-left-around",
+        "span": 216,
+        "start_frame": 34296,
+        "saved_frame": 34512,
+        "stop": [
+          34513,
+          169808086803,
+          "frame limit reached"
+        ],
+        "state_sha256": "c3d4ed16a8f17eee0dcd65e44ffd56bb39a5ab6211b38f978760628c277de5e2",
+        "seed_sha256": "2c85b8b499d7b0d2416ec61f08117db4a658d25c8443063fa195f42252671c5b",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 868,
+        "plan": "rope-under.json",
+        "health": 38,
+        "captures": {
+          "native/rope-under-vertical/frames/frame_34344.ppm": "6ecc16a10ffa71fcf3ca40b918b098391dce20bb99df146008b39b8e3a315306",
+          "native/rope-under-vertical/frames/frame_34512.ppm": "5b15f1f731d1e69f941da23b4fec7e13d9dd6ce2611802706f2ab013bc6e833c"
+        }
+      },
+      "rope-under-forward": {
+        "anchor": "rope-left-around",
+        "span": 216,
+        "start_frame": 34296,
+        "saved_frame": 34512,
+        "stop": [
+          34513,
+          169808086802,
+          "frame limit reached"
+        ],
+        "state_sha256": "a0ed3daa3978d9d712e99541efc2a536446cb0186ab60e642e74dcfa60ec46a2",
+        "seed_sha256": "2c85b8b499d7b0d2416ec61f08117db4a658d25c8443063fa195f42252671c5b",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 868,
+        "plan": "rope-under.json",
+        "health": 38,
+        "captures": {
+          "native/rope-under-forward/frames/frame_34320.ppm": "ba47d38d0e63d9e94c60a83af2356c0e4f16012d5c7fd3d279d3acade1899461",
+          "native/rope-under-forward/frames/frame_34344.ppm": "cce06093f6d037aa703237b92364bd04a1896379506221c8294aaedada649ae7",
+          "native/rope-under-forward/frames/frame_34392.ppm": "87f66f7533f2a3331baa29747d0f1160d2bfce30bff05551b2d0fd8361280a62",
+          "native/rope-under-forward/frames/frame_34512.ppm": "8ded2d3810863abfd97dc822be0726cd4aa3ec43142d7318307e571866c35f9c"
+        }
+      },
+      "rope-traverse": {
+        "anchor": "rope-under-forward",
+        "span": 876,
+        "start_frame": 34512,
+        "saved_frame": 35388,
+        "stop": [
+          35389,
+          174118111923,
+          "frame limit reached"
+        ],
+        "state_sha256": "fe7515de6e6b2a2d6622d4deade7e311a88db05883e0b557de025fe53cad2e43",
+        "seed_sha256": "a0ed3daa3978d9d712e99541efc2a536446cb0186ab60e642e74dcfa60ec46a2",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 3508,
+        "plan": "rope-cross.json",
+        "health": 23,
+        "captures": {
+          "native/rope-traverse/frames/frame_34560.ppm": "82e3170ca40bdd31e208634d13fa34b94480e79e69fb0ff66b307f896c17dcab",
+          "native/rope-traverse/frames/frame_34704.ppm": "cab7a3145ae2b9f8d1fe0d103f4d98c4f1018e6cadc99aa81c9ccb3d0614253b",
+          "native/rope-traverse/frames/frame_34848.ppm": "942253656bbadd9e8014fa41ef3f5ecb7092a1468f080ecdad6a0aa7c4d115e3",
+          "native/rope-traverse/frames/frame_35040.ppm": "2a0c4988e436929d1c2d4e6ab11040b47bab99f465663c6d621a684eefdad6d5",
+          "native/rope-traverse/frames/frame_35376.ppm": "e1b56535a14b6c077c89b11e32eed0b2990f01132ac0f7a59a630361d0b6a34f"
+        },
+        "state_member": "native/rope-traverse/end.state"
+      },
+      "rope-forward-fight": {
+        "anchor": "rope-traverse",
+        "span": 1152,
+        "start_frame": 35388,
+        "saved_frame": 36540,
+        "stop": [
+          36541,
+          179786090165,
+          "frame limit reached"
+        ],
+        "state_sha256": "4d223e45a275feca33d73eb98bffed99ea5105df3b73d881d9a557da290c50cf",
+        "seed_sha256": "fe7515de6e6b2a2d6622d4deade7e311a88db05883e0b557de025fe53cad2e43",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 3816,
+        "plan": "rope-forward.json",
+        "health": 16,
+        "captures": {
+          "native/rope-forward-fight/frames/frame_35400.ppm": "eb7eabcdb363919d96cdaa6d6c9ebbb7d53c57bc295c5e4900886cdba792d432",
+          "native/rope-forward-fight/frames/frame_35880.ppm": "890e8eef0925c917cedfbabeaeafe025fc27a45f27994d21942079b6cd6af640",
+          "native/rope-forward-fight/frames/frame_36240.ppm": "1b33be87d2871042db33b752250517af02872bfb17c6e949f215c783e48b27ea",
+          "native/rope-forward-fight/frames/frame_36540.ppm": "f558d04270de079c25dc0bc039dee2e5f51827a6debd3290e2c5a2470a8ed09a"
+        }
+      },
+      "rope-grabbed": {
+        "anchor": "rope-traverse",
+        "span": 540,
+        "start_frame": 35388,
+        "saved_frame": 35928,
+        "stop": [
+          35929,
+          176774976722,
+          "frame limit reached"
+        ],
+        "state_sha256": "c1819d87e2fcfc030e1ec38fb7da37120519525f949bbf243d5f05f64c2d17cb",
+        "seed_sha256": "fe7515de6e6b2a2d6622d4deade7e311a88db05883e0b557de025fe53cad2e43",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 2164,
+        "plan": "rope-grabbed-native.json",
+        "health": 16,
+        "captures": {
+          "native/rope-grabbed/frames/frame_35424.ppm": "97ee8ed7782eb7eac18051e22f5d1a57b7eb8d2eef1ed497399fbd6ce77ede85",
+          "native/rope-grabbed/frames/frame_35904.ppm": "67bb1aa5030978223a99660d47f451f71ab80541701ce4b8058c9a893ec62f10"
+        },
+        "state_member": "native/rope-grabbed/end.state"
+      },
+      "rope-escape": {
+        "anchor": "rope-grabbed",
+        "span": 672,
+        "start_frame": 35928,
+        "saved_frame": 36600,
+        "stop": [
+          36601,
+          180081297367,
+          "frame limit reached"
+        ],
+        "state_sha256": "5022e090089a73ef7e8a79677daccb062160d65364dd87572f759ac2fe1dfb8c",
+        "seed_sha256": "c1819d87e2fcfc030e1ec38fb7da37120519525f949bbf243d5f05f64c2d17cb",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 1656,
+        "plan": "rope-escape.json",
+        "health": 16,
+        "captures": {
+          "native/rope-escape/frames/frame_35964.ppm": "95d6124661f82ef069a81d377c71a92dd57431707f22c69f8ddbb37261b6e20d",
+          "native/rope-escape/frames/frame_36036.ppm": "5b318318f68c87a337354b5ac1fdf40ff5d9c8b85fadf03d2d62c3b4bcd9e26d",
+          "native/rope-escape/frames/frame_36180.ppm": "715038f88257853e9470b498fc6074d6380863f7dd13663325fcc5b795054091",
+          "native/rope-escape/frames/frame_36576.ppm": "e95d610f347eefc2444c4215e5ab204d9c9582f01737602041db0c3b5582eefb"
+        }
+      },
+      "rope-circle-escape": {
+        "anchor": "rope-grabbed",
+        "span": 408,
+        "start_frame": 35928,
+        "saved_frame": 36336,
+        "stop": [
+          36337,
+          178782385684,
+          "frame limit reached"
+        ],
+        "state_sha256": "13c6a2601962961717153236288542fdf96f28faae750b9c73d532dd0b779a55",
+        "seed_sha256": "c1819d87e2fcfc030e1ec38fb7da37120519525f949bbf243d5f05f64c2d17cb",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 1636,
+        "plan": "rope-circle-escape.json",
+        "health": 16,
+        "captures": {
+          "native/rope-circle-escape/frames/frame_35952.ppm": "413befa801b47affe8f559ece331651cfdb4fb91d669d53531975c574533679e",
+          "native/rope-circle-escape/frames/frame_36144.ppm": "15db534f27ea05748c0ea5834bf0d74811407eceb3c5f60f06598c4cf818adec",
+          "native/rope-circle-escape/frames/frame_36192.ppm": "ef99de7eb9fa03e87aa263c7ae40065c32b6b86a8811a4e714c45cadcaa05a1d",
+          "native/rope-circle-escape/frames/frame_36240.ppm": "260ae8d37d8b80e4c8456560ffc9874ec3bc53b009fc9ba78c94f46a3bbb252a"
+        }
+      },
+      "rope-reverse-escape": {
+        "anchor": "rope-grabbed",
+        "span": 408,
+        "start_frame": 35928,
+        "saved_frame": 36336,
+        "stop": [
+          36337,
+          178782385682,
+          "frame limit reached"
+        ],
+        "state_sha256": "4c9a7338dcc548a549576024cafd3045625b7397b6bc7137fca2f5684e924d03",
+        "seed_sha256": "c1819d87e2fcfc030e1ec38fb7da37120519525f949bbf243d5f05f64c2d17cb",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 1636,
+        "plan": "rope-circle-escape.json",
+        "health": 16,
+        "captures": {
+          "native/rope-reverse-escape/frames/frame_35952.ppm": "d27d8d09ddb9e3a804f56a5524ce32a8de1b9a6c723e8a9aef3724b43b6ea05e",
+          "native/rope-reverse-escape/frames/frame_36144.ppm": "eec09973f78095dfcd52c2c3768ea16c9808e711123f22e4aacf5f6ef7504113",
+          "native/rope-reverse-escape/frames/frame_36192.ppm": "a62e148e97fd08f41a2c4475d5d63d706cca1b1254f7d067c62df43236c8cf75",
+          "native/rope-reverse-escape/frames/frame_36240.ppm": "f02ce3e93db203d81a1a2cf769a25a3cbc8da110436580cd81b6e128798f03be"
+        }
+      },
+      "rope-continuous": {
+        "anchor": "clean-climb-steps",
+        "span": 2244,
+        "start_frame": 33144,
+        "saved_frame": 35388,
+        "stop": [
+          35389,
+          174118111923,
+          "frame limit reached"
+        ],
+        "state_sha256": "fe7515de6e6b2a2d6622d4deade7e311a88db05883e0b557de025fe53cad2e43",
+        "seed_sha256": "7e5f22706ad3c245a7d31adb476c54543ecb05db2e4972b3aade18ea913dbad9",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 19292,
+        "plan": "rope-continuous-native.json",
+        "health": 23,
+        "captures": {
+          "native/rope-continuous/frames/frame_33240.ppm": "967f2ed832c74ce6936fd554d3611ef1ef8b9fe4ebcd45ed26e7194c47f51ea6",
+          "native/rope-continuous/frames/frame_33600.ppm": "f975bc5602516770d2f24e935234e1ccb7b635ff492bdd22f050a71facc93754",
+          "native/rope-continuous/frames/frame_33960.ppm": "4099162c5cb161f373d379db8a2c6cbe219b6fba2d84de3541336e3d8147f7e1",
+          "native/rope-continuous/frames/frame_34440.ppm": "571a60bdfb535dae98ddae51f64ca8bce87c43265f61f7ec2bc7c0580bf5b3ae",
+          "native/rope-continuous/frames/frame_34800.ppm": "3dd928d309e8464af4d0b6d5fb2a247daa84715662d3e9156638cb4d391bf913",
+          "native/rope-continuous/frames/frame_35280.ppm": "7164b2bcf79855f07e0aaac180fe79c846db5eb77930f312e776aec0550e1858"
+        },
+        "state_member": "native/rope-continuous/end.state"
+      },
+      "rope-clear-rear": {
+        "anchor": "rope-traverse",
+        "span": 1080,
+        "start_frame": 35388,
+        "saved_frame": 36468,
+        "stop": [
+          36469,
+          179431841524,
+          "frame limit reached"
+        ],
+        "state_sha256": "14b984d74505591da9e587b08ca556f11f3d6f75b2483c576fbf3503bc1bb300",
+        "seed_sha256": "fe7515de6e6b2a2d6622d4deade7e311a88db05883e0b557de025fe53cad2e43",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 4324,
+        "plan": "rope-avoid-grabs.json",
+        "health": 36,
+        "captures": {
+          "native/rope-clear-rear/frames/frame_35400.ppm": "23417bdf713a3c2fc03349fc01b62f2b3711ca5d964d1cccf97c5f39e8014654",
+          "native/rope-clear-rear/frames/frame_35520.ppm": "1ea997108b835cdf4948b003382e3b9b7ac7c44421df446e42798345b751d4d5",
+          "native/rope-clear-rear/frames/frame_35760.ppm": "394af1e00555809cd695f2dc7f66cb8a5e1d8bb39beb2790e4f3266adfa3de6c",
+          "native/rope-clear-rear/frames/frame_35940.ppm": "59c2509c0ed41722083af5227c75192cda8695ea574e554d869183a5ec8bc4bc",
+          "native/rope-clear-rear/frames/frame_36420.ppm": "2fc38c106b749e2036fcabf5aa161ff6bef6fb1392f11c67cfa1ba4b023ba8ae"
+        },
+        "state_member": "native/rope-clear-rear/end.state"
+      },
+      "rope-no-combat": {
+        "anchor": "rope-under-forward",
+        "span": 804,
+        "start_frame": 34512,
+        "saved_frame": 35316,
+        "stop": [
+          35317,
+          173763863284,
+          "frame limit reached"
+        ],
+        "state_sha256": "33f787c8a956e90992bb00cac0751bf519e264a32c701ee348fc0374f2837c2f",
+        "seed_sha256": "a0ed3daa3978d9d712e99541efc2a536446cb0186ab60e642e74dcfa60ec46a2",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 3220,
+        "plan": "rope-avoid-grabs.json",
+        "health": 33,
+        "captures": {
+          "native/rope-no-combat/frames/frame_34560.ppm": "82e3170ca40bdd31e208634d13fa34b94480e79e69fb0ff66b307f896c17dcab",
+          "native/rope-no-combat/frames/frame_35040.ppm": "db8a392c0cbd4f1a52565f38c5a2973c3ea631311f0d5e5e86c094ea34b9efd4",
+          "native/rope-no-combat/frames/frame_35184.ppm": "93c8a444e84ebfe68883360b92baa04943706c29dcc7844251b4bce69fffe787",
+          "native/rope-no-combat/frames/frame_35280.ppm": "c8a5309c80c9c7b5aa1b8cc7a0d10592116db2f07ed75ca1cfaf4b2666f5c6eb"
+        }
+      },
+      "rope-second-wave": {
+        "anchor": "rope-clear-rear",
+        "span": 1080,
+        "start_frame": 36468,
+        "saved_frame": 37548,
+        "stop": [
+          37549,
+          184745571125,
+          "frame limit reached"
+        ],
+        "state_sha256": "931ae90c142767d137a09d57eac6a6fac15225db360ff55a2908448b205cf534",
+        "seed_sha256": "14b984d74505591da9e587b08ca556f11f3d6f75b2483c576fbf3503bc1bb300",
+        "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "vu_fallbacks": 4324,
+        "plan": "rope-next-native.json",
+        "health": 41,
+        "captures": {
+          "native/rope-second-wave/frames/frame_36480.ppm": "79f1e42d0d6c05d65a85e5c583c4abd90f082d4e4ef5db5b753e5fe9d9dfa5c3",
+          "native/rope-second-wave/frames/frame_36840.ppm": "08c58e8480d546cfbcca995d47ed154c4c2314153f02685238847bee00daa0e6",
+          "native/rope-second-wave/frames/frame_36960.ppm": "c1c4cf7f0bff64eff068fafe3a946b34092c07b8d4e134dcdf22afe11c416d67",
+          "native/rope-second-wave/frames/frame_37080.ppm": "d8bd477af226bc242158b64ba8e37fe75ebc4edb428aec822b5af4b98f4b8de3",
+          "native/rope-second-wave/frames/frame_37440.ppm": "97fac2ddc39411d9ec0572e345ca3c04753a138213d7d23024f14fc6f0970bd5"
+        }
+      }
+    },
+    "PCSX2_software_1x": {
+      "roof": {
+        "state_sha256": "489635e8849aae239a5b826f1d4617b37e7456b8da0567e6dce22f3428ced555",
+        "saved_frame": 26232,
+        "archive_member": "pcsx2/roof-forward/reference-end.p2s",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "ballista-prompt": {
+        "state_sha256": "f3fb2576dd3b3e24bceb2571e211ac6ca9279238462a93f6a1367ed1b62028fc",
+        "saved_frame": 27048,
+        "archive_member": "pcsx2/ballista-prompt/reference-end.p2s",
+        "source_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "roof-defeat-probe": {
+        "anchor": "ballista-prompt",
+        "span": 1560,
+        "start_frame": 27048,
+        "saved_frame": 28608,
+        "stop": [
+          28608,
+          140754468351,
+          "frame limit reached"
+        ],
+        "state_sha256": "81edd05a2073b70873e5a867802602308a7c5e111b6022e5db560fce3c6f4ef9",
+        "seed_sha256": "f3fb2576dd3b3e24bceb2571e211ac6ca9279238462a93f6a1367ed1b62028fc",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-patrol.json",
+        "health": 1,
+        "captures": {
+          "pcsx2/roof-defeat-probe/frames/God of War_frame27132.png": "17c86aed1552b95011e01488234c4babe0abb8b1c9081efd8db9708ab4a06c3d",
+          "pcsx2/roof-defeat-probe/frames/God of War_frame28392.png": "eed6f72c04877201c5201832131105224f5c438220ee934b27d4b62751118737",
+          "pcsx2/roof-defeat-probe/frames/God of War_frame28560.png": "05f8574cae70164c1905ae7cd919575103050c614071bda3ed8c67b9d9ff21d9"
+        }
+      },
+      "roof-restart": {
+        "anchor": "roof-defeat-probe",
+        "span": 648,
+        "start_frame": 28608,
+        "saved_frame": 29256,
+        "stop": [
+          29256,
+          143942706111,
+          "frame limit reached"
+        ],
+        "state_sha256": "440abe98a58b299ed56060a7d3464f68c06de64a326e09463cfabfbc78fea2c4",
+        "seed_sha256": "81edd05a2073b70873e5a867802602308a7c5e111b6022e5db560fce3c6f4ef9",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-restart.json",
+        "health": 30,
+        "captures": {
+          "pcsx2/roof-restart/frames/God of War_frame28656.png": "77b69b914e49331b44cb4b996d5cb4e3fa0c08f500ebfb68e7d9c08360e2cdc7",
+          "pcsx2/roof-restart/frames/God of War_frame28704.png": "d19759197acc4d2f42b8a59afca0a6180da53ec8a3b709282b44f4ffc38fb26b",
+          "pcsx2/roof-restart/frames/God of War_frame28848.png": "793740ea626b0c8294ba52a98f451ae7f064765c506ed3face131fe56d13e162",
+          "pcsx2/roof-restart/frames/God of War_frame29232.png": "cb1c4b71e7ab77d1178dc61afbc1754ec74fc34fb20dfe51cf9a619b15900eae"
+        },
+        "state_member": "pcsx2/roof-restart/reference-end.p2s"
+      },
+      "roof-powers": {
+        "anchor": "roof",
+        "span": 144,
+        "start_frame": 26232,
+        "saved_frame": 26376,
+        "stop": [
+          26376,
+          129772760511,
+          "frame limit reached"
+        ],
+        "state_sha256": "467919a84064cef54c9ef37d9a930b6980c99e7f420cb7497e126ad2254faecd",
+        "seed_sha256": "489635e8849aae239a5b826f1d4617b37e7456b8da0567e6dce22f3428ced555",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "power-menu.json",
+        "health": 13,
+        "captures": {
+          "pcsx2/roof-powers/frames/God of War_frame26256.png": "8c40efa9a6cfd5302c3ea00b82dc5e022dbdd8951efe167e3a4fc0cdfbc2d6e3",
+          "pcsx2/roof-powers/frames/God of War_frame26352.png": "a9745be6d7346b89abe12f0e80f422bb8729b5600b6d9b8816a659d5820447f6"
+        }
+      },
+      "blades-level2": {
+        "anchor": "roof-powers",
+        "span": 420,
+        "start_frame": 26376,
+        "saved_frame": 26796,
+        "stop": [
+          26796,
+          131839210911,
+          "frame limit reached"
+        ],
+        "state_sha256": "6c50af221556a1883c6d9602b7b2b2cdb484bca95a79ac45eea00a5f973515dc",
+        "seed_sha256": "467919a84064cef54c9ef37d9a930b6980c99e7f420cb7497e126ad2254faecd",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "upgrade-blades.json",
+        "health": 13,
+        "captures": {
+          "pcsx2/blades-level2/frames/God of War_frame26460.png": "7763ca0ead56a837b95fd71b527103138cb46d874348ae76244f60d44a1a8c80",
+          "pcsx2/blades-level2/frames/God of War_frame26784.png": "907674a9e906502dd663bf0ffb481c97e19b28424646b2f93d86bf60dbaf272b"
+        }
+      },
+      "blades-upgraded": {
+        "anchor": "blades-level2",
+        "span": 432,
+        "start_frame": 26796,
+        "saved_frame": 27228,
+        "stop": [
+          27228,
+          133964702751,
+          "frame limit reached"
+        ],
+        "state_sha256": "7f57781ad49f36707da971c6215d6ba7da2bac8cc24adafb88a16408182d4ee6",
+        "seed_sha256": "6c50af221556a1883c6d9602b7b2b2cdb484bca95a79ac45eea00a5f973515dc",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "finish-upgrade.json",
+        "health": 13,
+        "captures": {
+          "pcsx2/blades-upgraded/frames/God of War_frame27024.png": "f6d34039d995e3340bf5d2a3c02a78b9dc771c3d251a3fdfca42c3b6a107321a",
+          "pcsx2/blades-upgraded/frames/God of War_frame27120.png": "49b6b2ed338fab69fc5ae282153c10d86c127322b0c52a612c5622d43041b794",
+          "pcsx2/blades-upgraded/frames/God of War_frame27216.png": "52b458e87fd395d2e16649f4ec7a35f943abde925d47cda5f921df173f62bc96"
+        }
+      },
+      "roof-level2": {
+        "anchor": "blades-upgraded",
+        "span": 96,
+        "start_frame": 27228,
+        "saved_frame": 27324,
+        "stop": [
+          27324,
+          134437034271,
+          "frame limit reached"
+        ],
+        "state_sha256": "c1cddc659526d4ce7beab36f9c6877d6d1c0b07b21410314d249dd7b83eacd3c",
+        "seed_sha256": "7f57781ad49f36707da971c6215d6ba7da2bac8cc24adafb88a16408182d4ee6",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "combat-level2.json",
+        "health": 13,
+        "captures": {
+          "pcsx2/roof-level2/frames/God of War_frame27240.png": "83c4c104c422b66f656ef132a8d4cbeacfe3133902754626d4d1cdc760902c79",
+          "pcsx2/roof-level2/frames/God of War_frame27312.png": "f3e51f748fce128f07995fc5e2819d99b2e753af1fc50145909a4b6edef2e6e2"
+        }
+      },
+      "early-rage-patrol": {
+        "anchor": "roof-level2",
+        "span": 1320,
+        "start_frame": 27324,
+        "saved_frame": 28644,
+        "stop": [
+          28644,
+          140931592671,
+          "frame limit reached"
+        ],
+        "state_sha256": "3f049199a66d8ce61d20e8ae417f6df1aa72b5480039192ff3f6c21b55e5f173",
+        "seed_sha256": "c1cddc659526d4ce7beab36f9c6877d6d1c0b07b21410314d249dd7b83eacd3c",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rage-early.json",
+        "health": 13,
+        "captures": {
+          "pcsx2/early-rage-patrol/frames/God of War_frame27420.png": "387261f6b940d16f510beffff9c5e9751b21ff339e01dcab4d7310a70cfc4631",
+          "pcsx2/early-rage-patrol/frames/God of War_frame28620.png": "9c89179a651421fb5e48c67c1554532824c1a19841d721261b3788df1ecd3920"
+        }
+      },
+      "roof-center-rage": {
+        "anchor": "early-rage-patrol",
+        "span": 1296,
+        "start_frame": 28644,
+        "saved_frame": 29940,
+        "stop": [
+          29940,
+          147308068191,
+          "frame limit reached"
+        ],
+        "state_sha256": "242b57e1b508cad7580a9a618ea3bb56c10b66220d4a4f274350da7359e677c9",
+        "seed_sha256": "3f049199a66d8ce61d20e8ae417f6df1aa72b5480039192ff3f6c21b55e5f173",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "center-and-approach.json",
+        "health": 20,
+        "captures": {
+          "pcsx2/roof-center-rage/frames/God of War_frame28680.png": "f6661a12527a553424395643354b4e974e80951df001ee2324f4959edd79315d",
+          "pcsx2/roof-center-rage/frames/God of War_frame28800.png": "2632e3517ecc440550d0a3d9d7c7b435354a9d06f8c4018dbeafef555a92f2d9",
+          "pcsx2/roof-center-rage/frames/God of War_frame29100.png": "f74c6b29776f82a2af950b1c23386c210d12cc74b863c373efcec386bccede21",
+          "pcsx2/roof-center-rage/frames/God of War_frame29880.png": "533e64f8b11e613d9beb64ccd12cfd09ddec907e3a60c9dee8c0fa8099c16701"
+        }
+      },
+      "roof-extended-patrol": {
+        "anchor": "roof-center-rage",
+        "span": 3672,
+        "start_frame": 29940,
+        "saved_frame": 33612,
+        "stop": [
+          33612,
+          165374748831,
+          "frame limit reached"
+        ],
+        "state_sha256": "7c51d43c63b2699779ecd6792a51b58b809acd234f20e049600691b1e32930c1",
+        "seed_sha256": "242b57e1b508cad7580a9a618ea3bb56c10b66220d4a4f274350da7359e677c9",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "extended-patrol.json",
+        "health": 44,
+        "captures": {
+          "pcsx2/roof-extended-patrol/frames/God of War_frame30072.png": "53770c548e9e513692a8ecf560103291c1f9c0e75259734c04b239ff2080d407",
+          "pcsx2/roof-extended-patrol/frames/God of War_frame31416.png": "2e7c69e4c9551002fd42e9226b8a3b82be23cccf02a2b1dccdbdea78b0fa8608",
+          "pcsx2/roof-extended-patrol/frames/God of War_frame32088.png": "1327c5a29f915ebd92d9f00dba3af856c353794b52954e2f4a56811da05cca4c",
+          "pcsx2/roof-extended-patrol/frames/God of War_frame32592.png": "7aaffaec1d3afafbc3a38d92550a5b61e2bec915909b5f3625a46a3ae0b89b65",
+          "pcsx2/roof-extended-patrol/frames/God of War_frame33600.png": "a609cdd73f2c23606c84b9cefb5c43f0dbc69d20231b6fbd542b22f90a2d1e20"
+        },
+        "state_member": "pcsx2/roof-extended-patrol/reference-end.p2s"
+      },
+      "reference-shot": {
+        "anchor": "roof-extended-patrol",
+        "span": 432,
+        "start_frame": 33612,
+        "saved_frame": 34044,
+        "stop": [
+          34044,
+          167500240671,
+          "frame limit reached"
+        ],
+        "state_sha256": "e7c4d12cb599790d239ebd9edcace4ccb1e16b5fe6d8eaaf48b6ddd909f1957c",
+        "seed_sha256": "7c51d43c63b2699779ecd6792a51b58b809acd234f20e049600691b1e32930c1",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-clean-shot.json",
+        "health": 44,
+        "captures": {
+          "pcsx2/reference-shot/frames/God of War_frame33624.png": "fe7b660e06af0e3a38ea387cc94a6e13afbee13c43c497c8ffd3e63992ec5505",
+          "pcsx2/reference-shot/frames/God of War_frame33672.png": "ebb74417d7c06bf95689b834292cc76ebcd117796c72c7924fde20055229de42",
+          "pcsx2/reference-shot/frames/God of War_frame33816.png": "625b8c72458d8799b157ab520be884885f21027e6ff665a1dd0bbc6e38c195b2",
+          "pcsx2/reference-shot/frames/God of War_frame33912.png": "0b6038f0157a5b75a19e3a4551bee64e9e0f8c73b4aae38cb04e6602e6e6887d",
+          "pcsx2/reference-shot/frames/God of War_frame34032.png": "4ab7627f0f02f2f2bf26c36b0059186621c3bd6c22caed7327f72da476f17a2f"
+        }
+      },
+      "reference-rope-set": {
+        "anchor": "reference-shot",
+        "span": 432,
+        "start_frame": 34044,
+        "saved_frame": 34476,
+        "stop": [
+          34476,
+          169625732511,
+          "frame limit reached"
+        ],
+        "state_sha256": "40da069da203bab53d569c01310482238d46bec452d55233d703f1506573020f",
+        "seed_sha256": "e7c4d12cb599790d239ebd9edcace4ccb1e16b5fe6d8eaaf48b6ddd909f1957c",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "ref-bolt.json",
+        "health": 44,
+        "captures": {
+          "pcsx2/reference-rope-set/frames/God of War_frame34056.png": "5831ec4384ef104fa52c4f9d4c0f7ef52ba6cc01154568ae2658e3f54779f11c",
+          "pcsx2/reference-rope-set/frames/God of War_frame34128.png": "fab5272d098321a6428ed1ea576b7e5f7a73fa55c19f2043dda73eff2cf91feb",
+          "pcsx2/reference-rope-set/frames/God of War_frame34236.png": "28936a7755f803a15c471b47482701147e25faff22f306073f4391049941feb7",
+          "pcsx2/reference-rope-set/frames/God of War_frame34452.png": "79c3c32606e9d3c3dee28cad3037c997c3e972598ba6487f8c3a15fb0c42ac72"
+        },
+        "state_member": "pcsx2/reference-rope-set/reference-end.p2s"
+      },
+      "rope-left-around": {
+        "anchor": "reference-rope-set",
+        "span": 288,
+        "start_frame": 34476,
+        "saved_frame": 34764,
+        "stop": [
+          34764,
+          171042727071,
+          "frame limit reached"
+        ],
+        "state_sha256": "e6072547cb9d6ae746ff73d5be3ddb1f8f644875fbb28c171a0b69065a170f7e",
+        "seed_sha256": "40da069da203bab53d569c01310482238d46bec452d55233d703f1506573020f",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-catch-pcsx2.json",
+        "health": 44,
+        "captures": {
+          "pcsx2/rope-left-around/frames/God of War_frame34488.png": "ca3f15510e7fe9e2e3cb517482d25f1fcf0873d5c4f474bb80992e318f8d87cb",
+          "pcsx2/rope-left-around/frames/God of War_frame34560.png": "6bc0bb9f792656bcfd2ef770b6bf0daf10c0937aec7c82a9c2fe27426c86e53f",
+          "pcsx2/rope-left-around/frames/God of War_frame34752.png": "061df0b8263dfbf20602831baee7d8fabee31b0aeb340e251544c100b8ab49da"
+        }
+      },
+      "rope-under-vertical": {
+        "anchor": "rope-left-around",
+        "span": 216,
+        "start_frame": 34764,
+        "saved_frame": 34980,
+        "stop": [
+          34980,
+          172105472991,
+          "frame limit reached"
+        ],
+        "state_sha256": "f27cba2ea6efe838bcead3d80f28727738e05a0dafd53e6a3d5f7c0be34e24c8",
+        "seed_sha256": "e6072547cb9d6ae746ff73d5be3ddb1f8f644875fbb28c171a0b69065a170f7e",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-under.json",
+        "health": 44,
+        "captures": {
+          "pcsx2/rope-under-vertical/frames/God of War_frame34800.png": "8c78c5155d8928dcdd29d190ce2435d51d02e10c4ab898c6ef60d0ed3da08157",
+          "pcsx2/rope-under-vertical/frames/God of War_frame34968.png": "dae3e9325592e59337b6f4b2b4de60ee5e03fc1d89720d551d5f78571e9e2ca7"
+        }
+      },
+      "rope-under-forward": {
+        "anchor": "rope-left-around",
+        "span": 216,
+        "start_frame": 34764,
+        "saved_frame": 34980,
+        "stop": [
+          34980,
+          172105472991,
+          "frame limit reached"
+        ],
+        "state_sha256": "237b6538a92249fba0e34fb75821a242e198ba2f077008c6a0678e14422dffea",
+        "seed_sha256": "e6072547cb9d6ae746ff73d5be3ddb1f8f644875fbb28c171a0b69065a170f7e",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-under.json",
+        "health": 44,
+        "captures": {
+          "pcsx2/rope-under-forward/frames/God of War_frame34776.png": "1ffa55862372c35885f9e920a1930244269ee9705e15b2f234c9fda2e7710ade",
+          "pcsx2/rope-under-forward/frames/God of War_frame34800.png": "12314bbd1ec54b5e0c4a9be4eeed7a58e98d61d18e299f52ae9def0a9d109b31",
+          "pcsx2/rope-under-forward/frames/God of War_frame34848.png": "1afa600964d8095e7302442d8132421a51c71ab7a672e0a19935096d9167a4eb",
+          "pcsx2/rope-under-forward/frames/God of War_frame34968.png": "005acfce8af88924b50123adf21a323bccbeb84e22ba19c2f5e812420ece4ae7"
+        }
+      },
+      "rope-traverse": {
+        "anchor": "rope-under-forward",
+        "span": 876,
+        "start_frame": 34980,
+        "saved_frame": 35856,
+        "stop": [
+          35856,
+          176415498111,
+          "frame limit reached"
+        ],
+        "state_sha256": "dc8d61b266a1bbb0238694f45d9a6f96aa4184a56e3b83e0faa359468764fb43",
+        "seed_sha256": "237b6538a92249fba0e34fb75821a242e198ba2f077008c6a0678e14422dffea",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-cross.json",
+        "health": 31,
+        "captures": {
+          "pcsx2/rope-traverse/frames/God of War_frame34992.png": "0c0f8aa13b3eb5e4717802ae4425d0d0189ddd1df9ece14a1ab0279d4e45fff8",
+          "pcsx2/rope-traverse/frames/God of War_frame35136.png": "664c89c857badfb2a6afe5c73a74faf85ead824c86d516dd243d65b7baf1e54b",
+          "pcsx2/rope-traverse/frames/God of War_frame35280.png": "dcd4f9aeff3f9f901e890fd6706dc0c9cea020278300f238eaca9197296620c1",
+          "pcsx2/rope-traverse/frames/God of War_frame35472.png": "6b7c5c741d138522737798e556399663122112e59399fff906392ff186ae2e9b",
+          "pcsx2/rope-traverse/frames/God of War_frame35808.png": "eae026678bd9151efd34e295ba03612f1202527967663fec8d98971ec708997f"
+        },
+        "state_member": "pcsx2/rope-traverse/reference-end.p2s"
+      },
+      "rope-forward-fight": {
+        "anchor": "rope-traverse",
+        "span": 1152,
+        "start_frame": 35856,
+        "saved_frame": 37008,
+        "stop": [
+          37008,
+          182083476351,
+          "frame limit reached"
+        ],
+        "state_sha256": "87627e289bd650d6688c011301a3033cb098278601bae540a037e12afc1dce5a",
+        "seed_sha256": "dc8d61b266a1bbb0238694f45d9a6f96aa4184a56e3b83e0faa359468764fb43",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-forward.json",
+        "health": 29,
+        "captures": {
+          "pcsx2/rope-forward-fight/frames/God of War_frame35880.png": "1893377d65ab00e36c57ed369e72d1b1e11850d81c10874da1827c55a4995cd6",
+          "pcsx2/rope-forward-fight/frames/God of War_frame36360.png": "b8f52cb9c9b9345239e1aca4b9017f1660f94d5f15bc6d146e2315fcfd78a932",
+          "pcsx2/rope-forward-fight/frames/God of War_frame36720.png": "66aa956b728bb1019c1338acc1d8d70bf73a34a2a7a2d069b1d410269e5e5ce3",
+          "pcsx2/rope-forward-fight/frames/God of War_frame36960.png": "cc07845c350ac9cc73277700acd0ebeabd173c47ede2a50dfc6ea3022dba4790"
+        }
+      },
+      "rope-grabbed": {
+        "anchor": "rope-traverse",
+        "span": 924,
+        "start_frame": 35856,
+        "saved_frame": 36780,
+        "stop": [
+          36780,
+          180961688991,
+          "frame limit reached"
+        ],
+        "state_sha256": "44637b1d0ae673ab3fc173d79aaaa0a2eee9d2581e40d911d20a0c8ac88ecf63",
+        "seed_sha256": "dc8d61b266a1bbb0238694f45d9a6f96aa4184a56e3b83e0faa359468764fb43",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-grabbed-pcsx2.json",
+        "health": 29,
+        "captures": {
+          "pcsx2/rope-grabbed/frames/God of War_frame35904.png": "02cc1b42d95db73628257c6bd682f9370d242d8b40778348c1bbb8d0a04bb747",
+          "pcsx2/rope-grabbed/frames/God of War_frame36768.png": "07a54aea2bd6224857cd9462a217348772c0ee3a266ceb2050727c510509e5cf"
+        },
+        "state_member": "pcsx2/rope-grabbed/reference-end.p2s"
+      },
+      "rope-escape": {
+        "anchor": "rope-grabbed",
+        "span": 672,
+        "start_frame": 36780,
+        "saved_frame": 37452,
+        "stop": [
+          37452,
+          184268009631,
+          "frame limit reached"
+        ],
+        "state_sha256": "fed4ac17c7c4877b793ee8d80e0e6937097138be361108759400bc4d4fc89f1e",
+        "seed_sha256": "44637b1d0ae673ab3fc173d79aaaa0a2eee9d2581e40d911d20a0c8ac88ecf63",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-escape.json",
+        "health": 29,
+        "captures": {
+          "pcsx2/rope-escape/frames/God of War_frame36792.png": "30ebbf90f228e874e6b4e35ee2359479bd93321965c6efc9b21b0678411edd1e",
+          "pcsx2/rope-escape/frames/God of War_frame36864.png": "82fecac4610a405e6981433fcf6de3cbefac2048f4e27397bf6bcfd923389260",
+          "pcsx2/rope-escape/frames/God of War_frame37008.png": "53a56c6311266dbb6331c6344d616faca2a4958494bbcefb2229ac5353ed4e0f",
+          "pcsx2/rope-escape/frames/God of War_frame37440.png": "23cc08bfc4c9cb248de3d57fd4ef23bae8874d1409e01c19649a7711b77cdfc8"
+        }
+      },
+      "rope-circle-escape": {
+        "anchor": "rope-grabbed",
+        "span": 408,
+        "start_frame": 36780,
+        "saved_frame": 37188,
+        "stop": [
+          37188,
+          182969097951,
+          "frame limit reached"
+        ],
+        "state_sha256": "c3ae831ea3394cc0969df599497c1db83eab025aa96012b7ef80f905ef369406",
+        "seed_sha256": "44637b1d0ae673ab3fc173d79aaaa0a2eee9d2581e40d911d20a0c8ac88ecf63",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-circle-escape.json",
+        "health": 29,
+        "captures": {
+          "pcsx2/rope-circle-escape/frames/God of War_frame36792.png": "4c74db29fa3daf12bd39de28ebc8933368ac97ac80fead47ebac95bfee5f9d9b",
+          "pcsx2/rope-circle-escape/frames/God of War_frame36984.png": "8f1be3349eb2299cf2a79ac09be1dc1b36c38a8596b07cf34ae4ff258640f3d9",
+          "pcsx2/rope-circle-escape/frames/God of War_frame37032.png": "242c88d0c04b558c7ebb48aebc58bcb8c026d5d19ced9ca15ab8ebf575c22c2c",
+          "pcsx2/rope-circle-escape/frames/God of War_frame37080.png": "5be054a2f06cb2e91247b576ab94903bfd825fb951a5c0e7f9c37acaf85f7ce1"
+        }
+      },
+      "rope-reverse-escape": {
+        "anchor": "rope-grabbed",
+        "span": 408,
+        "start_frame": 36780,
+        "saved_frame": 37188,
+        "stop": [
+          37188,
+          182969097951,
+          "frame limit reached"
+        ],
+        "state_sha256": "58c84d4c7387fb521bff5e50bd403891a73059a33c7a9f6b83168113d0e99ecc",
+        "seed_sha256": "44637b1d0ae673ab3fc173d79aaaa0a2eee9d2581e40d911d20a0c8ac88ecf63",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-circle-escape.json",
+        "health": 29,
+        "captures": {
+          "pcsx2/rope-reverse-escape/frames/God of War_frame36792.png": "fb8d1d8d64df90f2b489bbc34d061a6acf95f7e8bfb2a85078cff351acd4e40f",
+          "pcsx2/rope-reverse-escape/frames/God of War_frame36984.png": "c6d7b169ff432a2ebe71d1e1f8700e9fd2b87e5295292f747d0a27dc9b456a14",
+          "pcsx2/rope-reverse-escape/frames/God of War_frame37032.png": "f3d7de349814000a44ab9d5567e7ecb7d071e70b681b7911709d9b1d51c308a1",
+          "pcsx2/rope-reverse-escape/frames/God of War_frame37080.png": "0d5ba652d1eba30128b0fcc99b4def919d4197cbd71c786d92037fa5a40ec09a"
+        }
+      },
+      "rope-continuous": {
+        "anchor": "roof-extended-patrol",
+        "span": 2244,
+        "start_frame": 33612,
+        "saved_frame": 35856,
+        "stop": [
+          35856,
+          176415498111,
+          "frame limit reached"
+        ],
+        "state_sha256": "e03ecd184b4f3ad1e2222f53e8b64b19c520dfc43bdc628c9012723aa80e1cd6",
+        "seed_sha256": "7c51d43c63b2699779ecd6792a51b58b809acd234f20e049600691b1e32930c1",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-continuous-pcsx2.json",
+        "health": 41,
+        "captures": {
+          "pcsx2/rope-continuous/frames/God of War_frame33720.png": "cf22de283060e58327b3085168677ace89ab78178ecb3ece6472ca8a49835f92",
+          "pcsx2/rope-continuous/frames/God of War_frame34080.png": "7fe30adebc1b3b19eb02613356111fb91626de5a2c981a64cece5cd4c635809e",
+          "pcsx2/rope-continuous/frames/God of War_frame34440.png": "c50f41e03d783446ad90e290a8f42380d169ec9b05fc2da43919990fd8b4b894",
+          "pcsx2/rope-continuous/frames/God of War_frame34920.png": "535acf5966973b0bfea1c850840d4e80cd07e3e895fd5a2bd59ee4e83d06b77c",
+          "pcsx2/rope-continuous/frames/God of War_frame35280.png": "c1d97789f92f5b9cd2ec88ba97a724060ac858a75256d2713f0c25d7092890a4",
+          "pcsx2/rope-continuous/frames/God of War_frame35760.png": "045285bd00ddc60c4115b53a1639a6a53f3df2259e094eb2c5cc502dc00f65ac"
+        },
+        "state_member": "pcsx2/rope-continuous/reference-end.p2s"
+      },
+      "rope-clear-rear": {
+        "anchor": "rope-traverse",
+        "span": 1080,
+        "start_frame": 35856,
+        "saved_frame": 36936,
+        "stop": [
+          36936,
+          181729227711,
+          "frame limit reached"
+        ],
+        "state_sha256": "889050098cab0e76bd4a9dbd94a13ca0fa655dad0875291e52eefb760a13f678",
+        "seed_sha256": "dc8d61b266a1bbb0238694f45d9a6f96aa4184a56e3b83e0faa359468764fb43",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-avoid-grabs.json",
+        "health": 49,
+        "captures": {
+          "pcsx2/rope-clear-rear/frames/God of War_frame35880.png": "a7ffe09eb461330959d87e87ce5d7e434e4aadc47b3100ce7188bd22e78cc1da",
+          "pcsx2/rope-clear-rear/frames/God of War_frame36000.png": "b69751392324d486c3ffad82be77b73188921d8ea4856532f09335fbe0d399c4",
+          "pcsx2/rope-clear-rear/frames/God of War_frame36240.png": "a2da0dff78f11cb9cdb1126a8e0e9008b326b4eb9bdc1537c155bf1808677b1b",
+          "pcsx2/rope-clear-rear/frames/God of War_frame36420.png": "f62c23dc2ade2397eab3627a1cf947d9b8a2b38ed2eec21bb8db54258f801d8b",
+          "pcsx2/rope-clear-rear/frames/God of War_frame36900.png": "e6cad8ddf188539f7c564714b1f455c7a92b30e0815adc776b88d9f93d69d687"
+        }
+      },
+      "rope-no-combat": {
+        "anchor": "rope-under-forward",
+        "span": 804,
+        "start_frame": 34980,
+        "saved_frame": 35784,
+        "stop": [
+          35784,
+          176061249471,
+          "frame limit reached"
+        ],
+        "state_sha256": "2416382c3580eb4f3c4bfe59fe4a78e92a0eb2abb93b4d988ed3c36480ad4089",
+        "seed_sha256": "237b6538a92249fba0e34fb75821a242e198ba2f077008c6a0678e14422dffea",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-avoid-grabs.json",
+        "health": 41,
+        "captures": {
+          "pcsx2/rope-no-combat/frames/God of War_frame34992.png": "0c0f8aa13b3eb5e4717802ae4425d0d0189ddd1df9ece14a1ab0279d4e45fff8",
+          "pcsx2/rope-no-combat/frames/God of War_frame35472.png": "0ef6c5a4f8927d42ac570ba0f662eb74b3379ffc875e5dac1ebbb1b304f3a84c",
+          "pcsx2/rope-no-combat/frames/God of War_frame35616.png": "140a2a0693b18d195426262f75e096620dfc0ec1781dc6c19ef46473bef5b592",
+          "pcsx2/rope-no-combat/frames/God of War_frame35760.png": "24716baa98663faa277c1a40d0a716689a5685914acb5626ac70a29c09558863"
+        }
+      },
+      "rope-two-sweeps": {
+        "anchor": "rope-traverse",
+        "span": 1080,
+        "start_frame": 35856,
+        "saved_frame": 36936,
+        "stop": [
+          36936,
+          181729227711,
+          "frame limit reached"
+        ],
+        "state_sha256": "6296a2ce68c34ad3c950e8690137c4b606828159c6e50d8b0f3f0d0eca1a765b",
+        "seed_sha256": "dc8d61b266a1bbb0238694f45d9a6f96aa4184a56e3b83e0faa359468764fb43",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+        "plan": "rope-next-pcsx2.json",
+        "health": 36,
+        "captures": {
+          "pcsx2/rope-two-sweeps/frames/God of War_frame35880.png": "a7ffe09eb461330959d87e87ce5d7e434e4aadc47b3100ce7188bd22e78cc1da",
+          "pcsx2/rope-two-sweeps/frames/God of War_frame36240.png": "a2da0dff78f11cb9cdb1126a8e0e9008b326b4eb9bdc1537c155bf1808677b1b",
+          "pcsx2/rope-two-sweeps/frames/God of War_frame36480.png": "72dfe650c17aeb7be537c9908d6162416e566882ac7ef23e281f04f2b5630541",
+          "pcsx2/rope-two-sweeps/frames/God of War_frame36660.png": "5e2fb338ae656bdadfccd0fd063b5205cf9d3cfa92ebab25e1bc95b567786bc7",
+          "pcsx2/rope-two-sweeps/frames/God of War_frame36900.png": "e058e2971b76952a52c490c0e7722ba94a3922b0d6f8ec614e6879e8e4c5dc28"
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "working_directory": ".work/m5-hydra-phase/2026-12-07/C549-second-ballista",
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C548": {
+        "file": ".work/m5-hydra-phase/2026-12-07/C548-fortress-rooftop/C548-fortress-rooftop.zip",
+        "sha256": "95afaaee27f7fbe54ff6319012e1cc795d5abf1044b42c88d5c332c8c6b6d6f6",
+        "bytes": 237409828,
+        "files": 257
+      }
+    },
+    "previous_private_host_ledger": "docs/evidence/gow1-athens-fortress-rooftop.json",
+    "preparation": "Use the pinned private C418 inputs and C548 driver. Restore the C548 driver from the parent archive if absent. Extract method files here and supply the same new session path for the listed commands.",
+    "argv": [
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "init"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "power-menu.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "upgrade-blades.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "finish-upgrade.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "combat-level2.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rage-early.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "center-and-approach.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "extended-patrol.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "native-clean-deck.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "native-clean-shot.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-catch-native.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-under.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-cross.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-forward.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-grabbed-native.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-escape.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-circle-escape.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-continuous-native.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-avoid-grabs.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "native",
+        "rope-next-native.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-patrol.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-restart.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "power-menu.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "upgrade-blades.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "finish-upgrade.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "combat-level2.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rage-early.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "center-and-approach.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "extended-patrol.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-clean-shot.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "ref-bolt.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-catch-pcsx2.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-under.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-cross.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-forward.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-grabbed-pcsx2.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-escape.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-circle-escape.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-continuous-pcsx2.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-avoid-grabs.json"
+      ],
+      [
+        "python3",
+        "-B",
+        "replay.py",
+        "--session",
+        "{new_session}",
+        "pcsx2",
+        "rope-next-pcsx2.json"
+      ]
+    ],
+    "montages": [
+      "comparison/ref-defeat.jpg",
+      "comparison/roof-restart.jpg",
+      "comparison/roof-powers.jpg",
+      "comparison/blades-upgraded.jpg",
+      "comparison/rage-early.jpg",
+      "comparison/next-ballista.jpg",
+      "comparison/native-extended-clear.jpg",
+      "comparison/reference-extended-clear.jpg",
+      "comparison/native-shot.jpg",
+      "comparison/reference-shot.jpg",
+      "comparison/reference-rope.jpg",
+      "comparison/rope-under-preview.jpg",
+      "comparison/rope-grab.jpg",
+      "comparison/rope-traverse.jpg",
+      "comparison/rope-forward-both.jpg",
+      "comparison/rope-escape.jpg",
+      "comparison/rope-circles.jpg",
+      "comparison/rope-continuous.jpg",
+      "comparison/rope-clear-rear.jpg",
+      "comparison/rope-no-combat.jpg",
+      "comparison/rope-second-wave.jpg",
+      "comparison/rope-two-sweeps.jpg"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-07/C549-second-ballista/C549-second-ballista.zip",
+      "sha256": "40121cf81ff32160317cac6a477144f25d4389014ada1c3e9ef52d5781c91fac",
+      "bytes": 348933271,
+      "files": 475
+    }
+  }
+}

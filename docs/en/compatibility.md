@@ -172,6 +172,12 @@ reference uses a wait and adjusted steering. Both runtimes use the same
 jumps and Cross at the taller pillar’s ledge to reach the roof. Both reach
 the ballista and show R2. The patrol interrupts the attempt to load it.
 [Fortress rooftop](../evidence/gow1-athens-fortress-rooftop.json).
+After upgrading the Blades of Chaos to level 2 and activating Rage,
+both replays clear the second ballista platform. The same input fires
+the bolt and sets the rope. A double jump with forward movement grabs
+the rope from below. Both replays enter the suspended fight. The
+far-side landing remains open.
+[Second ballista](../evidence/gow1-athens-second-ballista.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

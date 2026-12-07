@@ -170,6 +170,12 @@ o primeiro pilar inclui uma espera e um ajuste de direção. Os mesmos saltos
 e o comando X na borda do pilar alto levam ao telhado. Os dois chegam
 à balista e mostram R2. A patrulha interrompe a tentativa de armar a balista.
 [Telhado da Fortaleza](evidence/gow1-athens-fortress-rooftop.json).
+Após a melhoria das Lâminas do Caos para o nível 2 e a ativação da Fúria,
+os replays dos dois runtimes liberam a segunda balista. O mesmo comando
+dispara o projétil e estende a corda. O salto duplo com avanço agarra a
+corda a partir do piso. Os replays entram no combate suspenso, com a
+chegada à plataforma oposta ainda pendente.
+[Segunda balista](evidence/gow1-athens-second-ballista.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

@@ -609,8 +609,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   984 e 1.104 quadros também chegam ao telhado. O estado do Reloaded
   coincide byte a byte com o replay segmentado. No PCSX2, os ciclos
   finais coincidem, dez componentes salvos divergem e a vida é 13 e 11.
-  O disparo, a corda e o próximo save seguem abertos.
+  A patrulha interrompeu a preparação da balista nessa rodada.
   [C548](evidence/gow1-athens-fortress-rooftop.json).
+  No C549, o reinício após a derrota no telhado retorna à cabeça da estátua
+  com 30 de vida no PCSX2. Os dois gastam 1.500 orbes no nível 2 das Lâminas
+  do Caos e ativam a Fúria depois de fechar o tutorial. O roteiro de
+  combate de 3.672 quadros vence a patrulha. Os mesmos comandos disparam a
+  segunda balista, armam a corda e a agarram com um salto duplo com avanço.
+  O roteiro contínuo comum de 2.244 quadros também chega ao combate
+  suspenso e preserva o estado completo do Reloaded. No PCSX2, o ciclo
+  final coincide, dez componentes do estado divergem e a vida é 31 no
+  segmentado e 41 no contínuo. Pouso, porta e save seguem abertos.
+  [C549](evidence/gow1-athens-second-ballista.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

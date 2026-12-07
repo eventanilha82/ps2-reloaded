@@ -605,9 +605,19 @@ open while independent work may continue.
   uninterrupted 984- and 1,104-frame
   replays also reach the roof. Reloaded’s state matches the segmented run
   byte for byte. PCSX2 matches the final cycles, with ten saved-state
-  members differing and health of 13 and 11. Firing the ballista, crossing
-  the rope and reaching the next save remain open.
+  members differing and health of 13 and 11. The patrol interrupted the
+  attempt to ready the ballista in this run.
   [C548](../evidence/gow1-athens-fortress-rooftop.json).
+  In C549, restarting after the rooftop defeat returns to the statue head
+  with 30 health in PCSX2. Both runtimes spend 1,500 orbs to upgrade the
+  Blades of Chaos to level 2 and activate Rage after dismissing the tutorial.
+  The 3,672-frame combat replay clears the patrol. The same inputs fire
+  the second ballista, set the rope, and grab it with a forward double jump.
+  The shared 2,244-frame uninterrupted run also reaches the rope fight and
+  preserves Reloaded’s whole state. PCSX2 matches the final cycle, with ten
+  saved-state members differing and health of 31 in the segmented run and
+  41 in the uninterrupted run. The landing, door and save remain open.
+  [C549](../evidence/gow1-athens-second-ballista.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
