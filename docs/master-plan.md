@@ -971,6 +971,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   voltam ao altar por reinício após derrotas em pontos diferentes. Há
   um checkpoint de retomada na parte alta por runtime.
   [C513](evidence/gow2-hand-cavern-wall.json).
+  No C553, o controle pareado no PCSX2 mostra queda sem R1 e descida à
+  parede com R1. A referência finaliza o sentinela, cruza o vão e
+  desembarca sob a mão do Titã. Os checkpoints eram próprios de cada
+  runtime. A transição no Reloaded e a liberação de Pégaso seguem abertas.
+  [C553](evidence/gow2-hand-cavern-crossing.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

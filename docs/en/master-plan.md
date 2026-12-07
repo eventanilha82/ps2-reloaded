@@ -968,6 +968,11 @@ open while independent work may continue.
   to the altar by restarting after defeats at different points. There is
   an upper-wall checkpoint for each runtime.
   [C513](../evidence/gow2-hand-cavern-wall.json).
+  The C553 PCSX2 control shows a fall without R1 and a descent to the
+  wall with R1. The reference finishes the sentry, crosses the gap and
+  lands under the Titan's hand. Each runtime uses its own checkpoints.
+  The Reloaded transition and Pegasus release remain open.
+  [C553](../evidence/gow2-hand-cavern-crossing.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

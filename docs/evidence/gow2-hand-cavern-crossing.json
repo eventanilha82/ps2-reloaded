@@ -1,0 +1,514 @@
+{
+  "id": "C553",
+  "date": "2026-12-07",
+  "base_commit": "f1181c4",
+  "scope": "The Hand Cavern ceiling and vertical-wall transition after the C513 frontier.",
+  "setup": {
+    "card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "backend_native": "Metal 2x with PCSX2 SPU2 and dummy audio",
+    "backend_reference": "PCSX2 2.8.2 original EE recompiler, software GS 1x"
+  },
+  "verified_runs": {
+    "native": 19,
+    "pcsx2": 28
+  },
+  "observation": {
+    "reference_r1_control": "From the same reference checkpoint with identical axes, holding R1 at offset 24 leads to a vertical wall. The control with no R1 shows defeat. The capture at 11550 and the final frame and EE cycle match. The later selected captures differ.",
+    "reference_gap": "After turning toward the sentry and recording a Brutal Kill, two ordinary Cross pulses while holding left lead across the gap to the opposite wall at captured frame 12600.",
+    "reference_platform": "The reference climbs the second wall and reaches the lit ledge. Both continuations from that wall, one with Cross and one with R1, show Kratos standing on the platform under the giant fingers at frame 14388.",
+    "reference_hand": "The reference reaches the approach to the fingers. The two attack trials stop at 15288, with the hand still in place and Pegasus release and departure remaining open.",
+    "native_limit": "The staged native descent remains on the ceiling. Adding R1 at either tested phase of the separate native fall still shows a fall. The two runtimes started these comparisons from their own local checkpoints.",
+    "backtrack": "Going right on the unobstructed native ceiling returns to the vertical strip identified by the landmarks from the entrance climb.",
+    "setup_adjustment": "The PCSX2 movie composer expects separate button events. The combined L3+R3 notation failed in the reference preflight before launch. The retried case uses same-frame individual events."
+  },
+  "retained": {
+    "native": {
+      "c553-diagonal-stun": {
+        "anchor": "base",
+        "start_frame": 8081,
+        "seed_sha256": "06ac355080d43dde749e9f4772cbd55171ee78807972d575c74d82d56b2be9f7",
+        "stop": [
+          8609,
+          42357298327,
+          "frame limit reached"
+        ],
+        "saved_frame": 8608,
+        "state_sha256": "653954b6a0dbcd50ea0946354bd07a5065beff6387f64c791fb6bfc20cda4530",
+        "receipt": {
+          "member": "runs/native/c553-diagonal-stun/result.json",
+          "sha256": "b3c270c700a4fc38357a5503933121f3d88e80bc4d433cd78a0b70e86cb7f5ea"
+        },
+        "input_record": {
+          "member": "runs/native/c553-diagonal-stun/runner.stderr",
+          "sha256": "5f0188bada5311e38c3349b9dc335b96e6983cca27065c6ee368d6926b9a5208"
+        },
+        "captures": [
+          {
+            "frame": 8536,
+            "member": "runs/native/c553-diagonal-stun/frames/frame_08536.ppm",
+            "sha256": "ddf94e19ad0d6dc384288e2c943e88e3b7f20b99ace645c6b6026f538b81c578"
+          }
+        ],
+        "vu1_interpreted_calls": 179
+      },
+      "c553-native-far-right": {
+        "anchor": "c553-native-right-carry",
+        "start_frame": 10261,
+        "seed_sha256": "64094d987e817adf1169ad02cec1fbb1571e461460a4ea6ab02e58f906a3089d",
+        "stop": [
+          11421,
+          56192675761,
+          "frame limit reached"
+        ],
+        "saved_frame": 11420,
+        "state_sha256": "1d011fa394aa804e66609fe95d20abbce3781302a9424401a6a026615eac95f8",
+        "receipt": {
+          "member": "runs/native/c553-native-far-right/result.json",
+          "sha256": "ba5538350250afbacd85c93d461d2f502b6ae25a6233af51d6ca2191816eecf0"
+        },
+        "input_record": {
+          "member": "runs/native/c553-native-far-right/runner.stderr",
+          "sha256": "80a5021ea1c910ba9b00f52faa899a8ab861de21c2f2ee0daf2f8a4af47c4db2"
+        },
+        "captures": [
+          {
+            "frame": 11368,
+            "member": "runs/native/c553-native-far-right/frames/frame_11368.ppm",
+            "sha256": "cd125afa5cdf455abcd0063911744e2e045949430667a4c197de4d576a164328"
+          }
+        ],
+        "vu1_interpreted_calls": 0
+      },
+      "c553-seam-slide": {
+        "anchor": "c553-edge-left-up",
+        "start_frame": 9470,
+        "seed_sha256": "b016b49032a8b38e3d26aae9f037df08ce82aa71d7d46c55a4acbbd50a88d3cf",
+        "stop": [
+          9734,
+          47892433321,
+          "frame limit reached"
+        ],
+        "saved_frame": 9733,
+        "state_sha256": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19",
+        "receipt": {
+          "member": "runs/native/c553-seam-slide/result.json",
+          "sha256": "422cf20721d406905aa8b41b7d1578bc6c8f75377080e6ffa59748e9c952a392"
+        },
+        "input_record": {
+          "member": "runs/native/c553-seam-slide/runner.stderr",
+          "sha256": "e59b615bd66955263fd88ae95edee0292f93b0b6a50e035e54f7d74a6dd60318"
+        },
+        "captures": [
+          {
+            "frame": 9636,
+            "member": "runs/native/c553-seam-slide/frames/frame_09636.ppm",
+            "sha256": "45a323783785bfb2204bfeb376a8d4c34d4970f669bd71737a530cc48d59d244"
+          },
+          {
+            "frame": 9702,
+            "member": "runs/native/c553-seam-slide/frames/frame_09702.ppm",
+            "sha256": "aa82f7cb4de00714e2309246b13c70577ad8dfd24f266a825fdcb03f48f09411"
+          }
+        ],
+        "state": {
+          "bytes": 45821366,
+          "member": "runs/native/c553-seam-slide/end.state",
+          "sha256": "3217bbcfc7954470dd2517a16b958b612d2985002f5959635d65bf6974201c19"
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "c553-native-r1-early": {
+        "anchor": "c553-diagonal-stun",
+        "start_frame": 8608,
+        "seed_sha256": "653954b6a0dbcd50ea0946354bd07a5065beff6387f64c791fb6bfc20cda4530",
+        "stop": [
+          9268,
+          45599657403,
+          "frame limit reached"
+        ],
+        "saved_frame": 9267,
+        "state_sha256": "10053886d9d99fa742cd39d56622d62ec0d8bbdb5f447574adfef320c2eb1391",
+        "receipt": {
+          "member": "runs/native/c553-native-r1-early/result.json",
+          "sha256": "a7e8c3285a59ba55879871eab9ecb5a7da52a8295ebfa21613431b07645fe4e6"
+        },
+        "input_record": {
+          "member": "runs/native/c553-native-r1-early/runner.stderr",
+          "sha256": "aa256006e823fe2a772c891dd76cf94a92e4b0d61356cc260aedf333aacb6110"
+        },
+        "captures": [
+          {
+            "frame": 9240,
+            "member": "runs/native/c553-native-r1-early/frames/frame_09240.ppm",
+            "sha256": "d8e35f3eff74c7ed0acb655c831acf7562aa9f5e9a35039fc7bf08a56bddfdd7"
+          }
+        ],
+        "vu1_interpreted_calls": 80
+      },
+      "c553-native-r1-late": {
+        "anchor": "c553-diagonal-stun",
+        "start_frame": 8608,
+        "seed_sha256": "653954b6a0dbcd50ea0946354bd07a5065beff6387f64c791fb6bfc20cda4530",
+        "stop": [
+          9268,
+          45599657404,
+          "frame limit reached"
+        ],
+        "saved_frame": 9267,
+        "state_sha256": "00423b5fb206a204b736ca02ac391c7364408f0eae8038a99e4d4ead56f8ef46",
+        "receipt": {
+          "member": "runs/native/c553-native-r1-late/result.json",
+          "sha256": "feda0a73f4e5dd1245d676cb79e00caac362e5cb586669e2fc66a6683b07f227"
+        },
+        "input_record": {
+          "member": "runs/native/c553-native-r1-late/runner.stderr",
+          "sha256": "82dcf64b081003b88b7ec8d3241a65ed783621d2faaf6432787a4a20e4e468b9"
+        },
+        "captures": [
+          {
+            "frame": 9240,
+            "member": "runs/native/c553-native-r1-late/frames/frame_09240.ppm",
+            "sha256": "68cec9c59318efde3b3163b12cfbc32131dc9ea027671f9e2edb6e09233c3794"
+          }
+        ],
+        "vu1_interpreted_calls": 80
+      }
+    },
+    "pcsx2": {
+      "c553-seam-slide": {
+        "anchor": "c553-edge-left-up",
+        "start_frame": 11526,
+        "seed_sha256": "9ab6d7731fe7db2aa8f893b05e7e9325ef660f9c9d3f4cd6bba2ec62ef3a2142",
+        "stop": [
+          11790,
+          58007865591,
+          "frame limit reached"
+        ],
+        "saved_frame": 11790,
+        "state_sha256": "33b46e450bdd69f26c5b13104e02c5901876309098f8c9742b12dfeec9943920",
+        "receipt": {
+          "member": "runs/pcsx2/c553-seam-slide/result.json",
+          "sha256": "e8313440d88093207a1dc45394abe1fa03eee4a1e2501231c8296f3511784410"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-seam-slide/Pad.p2m2",
+          "sha256": "627b994a394dba74c1a30aa2a8e70abb7a7446cfb6f8aa64f228a8c32d912023"
+        },
+        "captures": [
+          {
+            "frame": 11550,
+            "member": "runs/pcsx2/c553-seam-slide/frames/God of War II_frame11550.png",
+            "sha256": "09f1941bc12e50e3e8e67be9f95c0c7d96680577fa4a1888d4735db83ae8b1a0"
+          },
+          {
+            "frame": 11616,
+            "member": "runs/pcsx2/c553-seam-slide/frames/God of War II_frame11616.png",
+            "sha256": "d3481e4cc08cd1e06584aa7022947f77748592c09759c2092bb9a9ab3b593e6a"
+          },
+          {
+            "frame": 11748,
+            "member": "runs/pcsx2/c553-seam-slide/frames/God of War II_frame11748.png",
+            "sha256": "a834ba4ec7082890c703419b05a36a15d25b9bfbd2fb590f9ab48aed868bee4a"
+          }
+        ],
+        "state": {
+          "bytes": 19145684,
+          "member": "runs/pcsx2/c553-seam-slide/reference-end.p2s",
+          "sha256": "33b46e450bdd69f26c5b13104e02c5901876309098f8c9742b12dfeec9943920"
+        }
+      },
+      "c553-ref-seam-no-r1": {
+        "anchor": "c553-edge-left-up",
+        "start_frame": 11526,
+        "seed_sha256": "9ab6d7731fe7db2aa8f893b05e7e9325ef660f9c9d3f4cd6bba2ec62ef3a2142",
+        "stop": [
+          11790,
+          58007865591,
+          "frame limit reached"
+        ],
+        "saved_frame": 11790,
+        "state_sha256": "9f6d3fc9af4faf9f170468a768f38eade09fec40970b6dcf2510bd078f797044",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-seam-no-r1/result.json",
+          "sha256": "3077533ea4d3ccbf60567eccf1e24467d43bb8a7c628eb153c36f2605201a3c9"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-seam-no-r1/Pad.p2m2",
+          "sha256": "6fe9c805323c8e33d8582d933edeeab5699aded9eb01a145c243a5084ae5c62a"
+        },
+        "captures": [
+          {
+            "frame": 11550,
+            "member": "runs/pcsx2/c553-ref-seam-no-r1/frames/God of War II_frame11550.png",
+            "sha256": "09f1941bc12e50e3e8e67be9f95c0c7d96680577fa4a1888d4735db83ae8b1a0"
+          },
+          {
+            "frame": 11616,
+            "member": "runs/pcsx2/c553-ref-seam-no-r1/frames/God of War II_frame11616.png",
+            "sha256": "537a9ee9e80f2bca22605aa2644be17283038fbae257e6ef1707b43be8dfc377"
+          },
+          {
+            "frame": 11748,
+            "member": "runs/pcsx2/c553-ref-seam-no-r1/frames/God of War II_frame11748.png",
+            "sha256": "54f490bbd18385b5a3d765dcfa197a85a078f87b799caad9bccbf0343ac5f55c"
+          }
+        ]
+      },
+      "c553-ref-face-sentry": {
+        "anchor": "c553-seam-slide",
+        "start_frame": 11790,
+        "seed_sha256": "33b46e450bdd69f26c5b13104e02c5901876309098f8c9742b12dfeec9943920",
+        "stop": [
+          12102,
+          59542943031,
+          "frame limit reached"
+        ],
+        "saved_frame": 12102,
+        "state_sha256": "39f2e2a9d16545529704f2e7bd509ea057aeaf44d05bd302511b12c46ef28aa9",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-face-sentry/result.json",
+          "sha256": "3783673b78def32bab3d0878e3992f0807d2dca89591868fca94a5f042479301"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-face-sentry/Pad.p2m2",
+          "sha256": "cecda2de1309b136c33cd05c7bdc2dffd12f75bb57c23cc759f8d6211c13c8e2"
+        },
+        "captures": [
+          {
+            "frame": 12012,
+            "member": "runs/pcsx2/c553-ref-face-sentry/frames/God of War II_frame12012.png",
+            "sha256": "99614cffe98c49c8d7952bd27839ca6c71f6560a262cde27a79fd327f9bc084c"
+          },
+          {
+            "frame": 12090,
+            "member": "runs/pcsx2/c553-ref-face-sentry/frames/God of War II_frame12090.png",
+            "sha256": "5c5182f48b5b67e6340e774b177c5a66b560c70dab6317d9351fca43cf6125d4"
+          }
+        ]
+      },
+      "c553-ref-gap-aim": {
+        "anchor": "c553-ref-face-sentry",
+        "start_frame": 12102,
+        "seed_sha256": "39f2e2a9d16545529704f2e7bd509ea057aeaf44d05bd302511b12c46ef28aa9",
+        "stop": [
+          12246,
+          60251440311,
+          "frame limit reached"
+        ],
+        "saved_frame": 12246,
+        "state_sha256": "ca2e15251325fca5728610d0e11d19ae8262a3ff1dd9b2dcbc5dd5d40e8e8ebe",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-gap-aim/result.json",
+          "sha256": "29355f3ebc11c4754aaedaba7ddfbbfde3399fe121095e556880dd35dcb0b78c"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-gap-aim/Pad.p2m2",
+          "sha256": "aba8e52213a870b19bf9498f6898ca860b5416f9794fb3dadc85818a2d38ac23"
+        },
+        "captures": [
+          {
+            "frame": 12240,
+            "member": "runs/pcsx2/c553-ref-gap-aim/frames/God of War II_frame12240.png",
+            "sha256": "e40ad7442fe97f01f7321e1594e595879fd49fc4b8c8967e0c149f6867b748b1"
+          }
+        ]
+      },
+      "c553-ref-gap-jump": {
+        "anchor": "c553-ref-gap-aim",
+        "start_frame": 12246,
+        "seed_sha256": "ca2e15251325fca5728610d0e11d19ae8262a3ff1dd9b2dcbc5dd5d40e8e8ebe",
+        "stop": [
+          12606,
+          62022683511,
+          "frame limit reached"
+        ],
+        "saved_frame": 12606,
+        "state_sha256": "402a79b03e4e57f7732964ba19ee14984b0e2adeb24143932c35b524c42432e9",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-gap-jump/result.json",
+          "sha256": "a8cc4ab25575152d31344ad9f9f548d07f0f2cf12508047fc8451aed51b9532c"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-gap-jump/Pad.p2m2",
+          "sha256": "c4232abe5c4c400c99e6e3d06f04ae7145f938e6106aa4dedb83d0ebcdd4196e"
+        },
+        "captures": [
+          {
+            "frame": 12312,
+            "member": "runs/pcsx2/c553-ref-gap-jump/frames/God of War II_frame12312.png",
+            "sha256": "c81813dd0d969dad94c5c8c49479673a967ad0462b00c647a746759494b02d0f"
+          },
+          {
+            "frame": 12600,
+            "member": "runs/pcsx2/c553-ref-gap-jump/frames/God of War II_frame12600.png",
+            "sha256": "03465434cb4fabceb223809918d60d6fdaf75eb106fd56f0f8f6fed2c8f5fc0a"
+          }
+        ]
+      },
+      "c553-ref-ascent": {
+        "anchor": "c553-ref-gap-jump",
+        "start_frame": 12606,
+        "seed_sha256": "402a79b03e4e57f7732964ba19ee14984b0e2adeb24143932c35b524c42432e9",
+        "stop": [
+          13470,
+          66273667191,
+          "frame limit reached"
+        ],
+        "saved_frame": 13470,
+        "state_sha256": "54e1f2a0bde15a2b673185a6d4f90d3c192ec31de55fbdf1341e7b19002003cc",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-ascent/result.json",
+          "sha256": "fc0613de82d4a69e1329fce9e2162a5e394182946307ce0bee91ca871fef1ca1"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-ascent/Pad.p2m2",
+          "sha256": "1b3ee8ff71c2d728345527abc4e69d11fc29ce50432fbec3e103923584ccc80c"
+        },
+        "captures": [
+          {
+            "frame": 13392,
+            "member": "runs/pcsx2/c553-ref-ascent/frames/God of War II_frame13392.png",
+            "sha256": "e061877509f8edb75b528d7438bb11472eefa5dabb231ff59a631c28778d8639"
+          }
+        ]
+      },
+      "c553-ref-ledge-cross": {
+        "anchor": "c553-ref-reach-ledge",
+        "start_frame": 14070,
+        "seed_sha256": "8b8791aebd30ab818a53c2bf68ee174db6cd8a6e504c3753d00f38cce5044e44",
+        "stop": [
+          14400,
+          70849378791,
+          "frame limit reached"
+        ],
+        "saved_frame": 14400,
+        "state_sha256": "10a59b612d802066fffb4d6c575891add6a6e4fd79931c77e22fd4c6c025e1f3",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-ledge-cross/result.json",
+          "sha256": "2c312bbcd000b741ac51edf4ef56fbc9f849b7fad1dea54b6f96b3c38c0e8fd6"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-ledge-cross/Pad.p2m2",
+          "sha256": "c4040971789203006b3ec239f1d1cb0dab71a882af10d4e77e97bed7caca22d6"
+        },
+        "captures": [
+          {
+            "frame": 14124,
+            "member": "runs/pcsx2/c553-ref-ledge-cross/frames/God of War II_frame14124.png",
+            "sha256": "6d1e8057c3fbb632e3b1e9c7ee717d841dbcb076fe18b725043716bea64e7247"
+          },
+          {
+            "frame": 14388,
+            "member": "runs/pcsx2/c553-ref-ledge-cross/frames/God of War II_frame14388.png",
+            "sha256": "25ecb0465a408d56ba3df50989f587ac4affc7600c01746949287af32698864a"
+          }
+        ]
+      },
+      "c553-ref-ledge-slide": {
+        "anchor": "c553-ref-reach-ledge",
+        "start_frame": 14070,
+        "seed_sha256": "8b8791aebd30ab818a53c2bf68ee174db6cd8a6e504c3753d00f38cce5044e44",
+        "stop": [
+          14400,
+          70849378791,
+          "frame limit reached"
+        ],
+        "saved_frame": 14400,
+        "state_sha256": "f755e283af0509252e3cf775670db0ad3fd0ab1316d67a835ff78b107f16b110",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-ledge-slide/result.json",
+          "sha256": "d083838dbd1853071b83565b83f36ee6547ba2a2a0a41b9301bf4161520b4f87"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-ledge-slide/Pad.p2m2",
+          "sha256": "0e9a0f87667b6545b36b8a1a687f173343a09d683eb081e485c846cab3254755"
+        },
+        "captures": [
+          {
+            "frame": 14388,
+            "member": "runs/pcsx2/c553-ref-ledge-slide/frames/God of War II_frame14388.png",
+            "sha256": "7b05062fc838b17a6553827cfae14635b2dc0bb7053c360bd805c37328420405"
+          }
+        ]
+      },
+      "c553-ref-fingers-approach": {
+        "anchor": "c553-ref-ledge-cross",
+        "start_frame": 14400,
+        "seed_sha256": "10a59b612d802066fffb4d6c575891add6a6e4fd79931c77e22fd4c6c025e1f3",
+        "stop": [
+          14760,
+          72620621991,
+          "frame limit reached"
+        ],
+        "saved_frame": 14760,
+        "state_sha256": "9379eea50cfc6fe26313c108ee63248f25ee0997517ae77bfc9fa019c49644ca",
+        "receipt": {
+          "member": "runs/pcsx2/c553-ref-fingers-approach/result.json",
+          "sha256": "e4a2df67e1c886db2c332d94444937f76b2ccb1a927522d3fcaf069017a40003"
+        },
+        "input_record": {
+          "member": "runs/pcsx2/c553-ref-fingers-approach/Pad.p2m2",
+          "sha256": "cc7573f9db6ebe48ed2ff76b1f71f3c447841a2f6fc09f567a85d2bad8308df6"
+        },
+        "captures": [
+          {
+            "frame": 14688,
+            "member": "runs/pcsx2/c553-ref-fingers-approach/frames/God of War II_frame14688.png",
+            "sha256": "2e6287db00f0f82cdb8acd42463d3e7a7e6ca1b0e6fcf371750c3cb1b49ddb93"
+          }
+        ],
+        "state": {
+          "bytes": 19846026,
+          "member": "runs/pcsx2/c553-ref-fingers-approach/reference-end.p2s",
+          "sha256": "9379eea50cfc6fe26313c108ee63248f25ee0997517ae77bfc9fa019c49644ca"
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "native": [
+      "c553-seam-slide"
+    ],
+    "pcsx2": [
+      "c553-seam-slide",
+      "c553-ref-fingers-approach"
+    ]
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-campaign/2026-12-07/C553-pegasus-ceiling/C553-hand-cavern-ceiling.zip",
+      "sha256": "8ecae1bda8df8ef7f31c276090e34edb0ab54058348a7a45f546e567e4b3a136",
+      "bytes": 88333767,
+      "entries": 300
+    },
+    "upstream": {
+      "C512": {
+        "file": ".work/m5-campaign/2026-12-06/C512-hand-cavern-roundtrip/C512-hand-cavern-roundtrip.zip",
+        "bytes": 46482094,
+        "sha256": "e671b6981005ef0d89db3cc0799f5420a70f570b15fe5c5c49111e544a305528",
+        "entries": 49
+      },
+      "C513": {
+        "file": ".work/m5-campaign/2026-12-06/C513-pegasus-return/hop-phase.zip",
+        "sha256": "597cc8cff67aeac6bdbbe9fc00259cbb61403071348d5e85c8301d44c1066da1",
+        "bytes": 51396690,
+        "entries": 28
+      }
+    },
+    "prior_wall_observation": {
+      "member": "observations/c513-entrance-wall.jpg",
+      "sha256": "fa7089a8fd687d28b0d16adcf037050abb0202c04676a8dba1865c543c34ef48"
+    },
+    "run_index_member": "method/runs.json",
+    "native_driver": {
+      "file": ".work/m5-campaign/2026-12-06/C477-prometheus-current/replay.py",
+      "sha256": "7fb41c5083ad64b2e12b1096ab22dba627284339ac3bf985e435a9997b106f82"
+    },
+    "reference_driver": {
+      "file": ".work/m5-campaign/2026-11-30/C194/reference.py",
+      "sha256": "08dbb7ce0b34aadedc6f148e97d73bdbc042ce1b24498a179931d6fcd0582c2d"
+    },
+    "terminal_screenshots_member": "method/terminal-screenshots.json"
+  }
+}
