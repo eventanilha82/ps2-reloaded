@@ -105,11 +105,11 @@ A separate test uses the same GoW I cache in the CLI's default window mode.
 The log confirms Win32, 120 frames at 1×, D3D12/WARP and dummy audio.
 [Win32 test](../evidence/windows-x86-package-f96a410-retail-gow1-win32.json).
 
-GoW II reaches its Win32 menu from the `f96a410` cache. In the offline
-Windows VM, the runner opens 48 kHz WASAPI on a virtual device. QEMU's WAV
-contains nonzero samples in the observed range. The probe hits its 410 s
-deadline. A normal stop at 600 frames remains open.
-[Window, virtual audio and deadline](../evidence/windows-x86-package-f96a410-retail-gow2-wasapi.json).
+GoW II reaches its Win32 menu from the `f96a410` cache and stops normally
+at 600 frames at 1×. In the offline Windows VM, the runner opens 48 kHz
+WASAPI on a virtual device. QEMU's WAV contains a signal in the observed
+foreground interval, and the audio queue records 138 underruns.
+[Window and virtual audio](../evidence/windows-x86-package-f96a410-retail-gow2-wasapi-completion.json).
 
 In the offline Linux VM, verification checks 960 files extracted from the
 `f96a410` TAR.GZ. The CLI verifies and reopens both GoW caches in its

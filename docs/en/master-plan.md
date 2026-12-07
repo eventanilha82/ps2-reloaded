@@ -1693,9 +1693,12 @@ stretched output does not satisfy the requirement.
   300 frames at each of 1× and 2× with matching cycles. The runner, ELF,
   origin, registration and read-only ISO hashes remain unchanged. D3D12/WARP
   and test audio. [Registered GoW II](../evidence/windows-x86-package-f96a410-retail-gow2-vm.json).
-  C539 observes the Win32 menu and PCM on the virtual device through WASAPI.
-  The probe hits its 410 s deadline. The normal 600-frame stop remains
-  open. [C539](../evidence/windows-x86-package-f96a410-retail-gow2-wasapi.json).
+- [x] Reopen GoW II in a Win32 window from the `f96a410` package in the
+  offline VM. On D3D12/WARP at 1×, C547W reaches the menu and stops at the
+  600-frame limit with zero GS errors. WASAPI delivers PCM to the virtual
+  device and the audio queue records 138 underruns. C539 had reached its
+  410 s external deadline. [C547W](../evidence/windows-x86-package-f96a410-retail-gow2-wasapi-completion.json) ·
+  [C539](../evidence/windows-x86-package-f96a410-retail-gow2-wasapi.json).
 - [x] Register GoW I through the `f96a410` Windows CLI in an offline VM.
   Discovery stops at the 1,800-frame limit and the direct profile has 125
   AOT units. `verify` passes and the same cache completes 300 frames at

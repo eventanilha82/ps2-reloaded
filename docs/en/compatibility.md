@@ -313,13 +313,16 @@ between snapshots; campaigns, listening, windows and FPS retain separate accepta
 The same cycle also passed through an extracted GS/Metal package on a prepared
 Mac, with fresh AOT and a preserved persistent card. [Mac consumption](../evidence/macos-native-consumer.json).
 
-The public Windows x86_64/D3D12 flow also passed with an own ISO and
-WARP adapter, with both mixers, Win32/dummy audio, states and SIO2 persistence.
-GoW I and II boot directly at 1× and 2× for 300 frames per scale in the
-Windows VM. Profile registration, physical GPU, audio and performance
-remain open. [Owned ISO proof](../evidence/windows-aot-host.json) ·
-[GoW I](../evidence/windows-x86-gow1-local-vm.json) ·
-[GoW II](../evidence/windows-x86-gow2-local-vm.json).
+The public Windows x86_64/D3D12 flow passed with an owned ISO and WARP,
+with both mixers, Win32 with dummy audio, and state and SIO2 persistence.
+In the prepared VM, the `f96a410` ZIP registers GoW I and II from ISO and
+reopens each cache for 300 frames at 1× and 2×. GoW II also completes 600
+frames in a Win32 window with virtual WASAPI and 138 audio queue underruns.
+Performance and testing on physical GPUs and audio devices remain open.
+[Owned ISO proof](../evidence/windows-aot-host.json) ·
+[GoW I](../evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
+[GoW II](../evidence/windows-x86-package-f96a410-retail-gow2-vm.json) ·
+[GoW II window](../evidence/windows-x86-package-f96a410-retail-gow2-wasapi-completion.json).
 
 The GoW I candidate with extended VU AOT retains the previous 500 entries
 and adds seven through the existing compiler. Qualified 2× replays have

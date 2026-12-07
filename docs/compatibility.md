@@ -311,13 +311,16 @@ próprio. [Edição, execução e limites](evidence/gow1-native-iso-lifecycle.js
 O mesmo ciclo também passou pelo pacote GS/Metal extraído em um Mac preparado,
 com AOT novo e card persistente preservado. [Consumo Mac](evidence/macos-native-consumer.json).
 
-O fluxo público Windows x86_64/D3D12 também passou com ISO própria e
-adaptador WARP, com ambos os mixers, Win32/áudio dummy, estados e persistência
-SIO2. GoW I e II abrem diretamente em 1× e 2× por 300 quadros por escala na
-VM Windows. O registro dos perfis, a GPU física, o áudio e o desempenho
-continuam abertos. [Prova da ISO própria](evidence/windows-aot-host.json) ·
-[GoW I](evidence/windows-x86-gow1-local-vm.json) ·
-[GoW II](evidence/windows-x86-gow2-local-vm.json).
+O fluxo público Windows x86_64/D3D12 passou com ISO própria e WARP, com
+ambos os mixers, Win32 com áudio dummy e persistência de estados e SIO2.
+Na VM preparada, o ZIP `f96a410` registra GoW I e II a partir das ISOs e
+reabre cada cache por 300 quadros em 1× e 2×. GoW II também completa 600
+quadros em Win32 com WASAPI virtual e 138 faltas na fila de áudio.
+Desempenho e validação com GPU e áudio físicos seguem em aberto.
+[Prova da ISO própria](evidence/windows-aot-host.json) ·
+[GoW I](evidence/windows-x86-package-f96a410-retail-gow1-vm.json) ·
+[GoW II](evidence/windows-x86-package-f96a410-retail-gow2-vm.json) ·
+[GoW II em janela](evidence/windows-x86-package-f96a410-retail-gow2-wasapi-completion.json).
 
 O candidato GoW I com VU AOT ampliada conserva as 500 entradas anteriores
 e acrescenta sete pelo compilador existente. Nos replays qualificados em 2×,

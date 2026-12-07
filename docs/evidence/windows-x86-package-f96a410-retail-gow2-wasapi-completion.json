@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "C547W",
+  "date": "2026-12-07",
+  "scope": "Bounded GoW II menu launch and normal stop from the exact f96a410 package in a prepared offline VM.",
+  "candidate": {
+    "commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+    "package_SHA256": "f7ed8d6dbf55c1c4663d8911772c7c7929f78c300effc26f3120ab058f41f0a3",
+    "launcher_SHA256": "85838c3af66055fbd4072ec007e77d697116f84cf7ca6ecf86243cc8ef02c14d",
+    "runner_SHA256": "83deb8b87e57f7ac7412564e3eb80c6b38a9e1f062c34a135150758509b169b4",
+    "github_run": 47681602245,
+    "artifact": 16003221218
+  },
+  "environment": {
+    "host": "Apple M4",
+    "guest": "Windows Server 2022 x64, build 20348, 4 vCPUs, 6 GiB RAM",
+    "virtualization": "QEMU TCG, read-only backing chain, disposable QCOW2 overlay",
+    "guest_network_adapters": 0,
+    "graphics": "D3D12/WARP",
+    "audio": "WASAPI through virtual Intel HDA"
+  },
+  "command": "run gow2 --native-gs --frames 600 --timeout 960 --scale 1",
+  "wrapper_limit_seconds": 1100,
+  "stop": {
+    "reason": "frame limit reached",
+    "frames": 600,
+    "guest_ee_cycles": 2955006365,
+    "CLI_exit": 0,
+    "scale": 1,
+    "gs_host_errors": 0,
+    "launcher_start_to_runtime_marker_seconds": 726.42,
+    "runner_log_member": "private/gow2-runtime-full.log",
+    "runner_log_SHA256": "9bbb998a931c1bc3fd525e2d407a95257aef9d3f0f817b43dabb82c1f2fcf1b9"
+  },
+  "window": {
+    "backend": "Win32",
+    "outer_size_px": [976, 759],
+    "foreground_samples": 494,
+    "sampled_handle": 196990,
+    "menu_capture": {
+      "archive_member": "private/gow2-active-window.jpg",
+      "SHA256": "36060bd5f5ce97bb10e662dc0b452156f8ca2e73f0ea2ae71e5d9bd1c23e7f79"
+    }
+  },
+  "audio": {
+    "guest_output_rate_hz": 48000,
+    "qemu_wave_rate_hz": 44100,
+    "channels": 2,
+    "queued_frames_written": 476832,
+    "queued_frames_consumed": 476832,
+    "queue_underruns": 138,
+    "concealed_frames": 28807520,
+    "wave_capture_SHA256": "ad492840ae8ad2301ab11fbcadd6ece9e008c2e2b889af8a347694aa469c6d46",
+    "observed_foreground_PCM": {
+      "first_window_sample": 284,
+      "last_window_sample": 585,
+      "first_wave_frame": 10687477,
+      "end_wave_frame_exclusive": 27228149,
+      "nonzero_int16_samples": 1363696,
+      "int16_samples_above_32_abs": 363307,
+      "int16_peak": 7933,
+      "PCM_SHA256": "b5f3ef4e7ee21b607dffc201778182f04eec2adcd233a0e7a8d6fbe70eaa6bde"
+    },
+    "retained_PCM_excerpt": {
+      "archive_member": "private/gow2-wasapi-foreground.wav",
+      "first_wave_frame": 22293357,
+      "end_wave_frame_exclusive": 22469757,
+      "WAV_SHA256": "66e0f603de73f5fffbc5800c0a74b3b817cb09f803d49f85723801fa82a12545",
+      "PCM_SHA256": "186149fb3ac4fd5f53d2f78e462a0df530d575413af3a9bc7f7953a67f8cd662"
+    }
+  },
+  "preservation": {
+    "read_only_ISO_and_card_unchanged": true,
+    "cached_runner_ELF_origin_and_registration_match_C502": true,
+    "backing_layers_read_only": 5,
+    "base_disks_unchanged_by_stat": true,
+    "base_returned_to_Trash": true,
+    "vm_ACPI_shutdown_exit": 0,
+    "vm_process_group_absent": true
+  },
+  "reproduction": {
+    "requires": "Prepared C488 Windows lab image, installed f96a410 ZIP and retained C502 GoW II cache.",
+    "command_and_telemetry_members": ["method/run.py", "method/media/Window.ps1", "run/command.json", "run/guest.serial", "run/events.jsonl"],
+    "archive": {
+      "file": ".work/m7-closeout/2026-12-07/C547W-wasapi-completion/C547W-windows-wasapi.zip",
+      "SHA256": "e1b9d7438e85848874ca28f3240e0df44ce346d53d3c55d7870da7dcae9de4a3",
+      "bytes": 210352,
+      "members": 22
+    }
+  },
+  "limits": "The test qualifies bounded Win32 startup, rendering through WARP and PCM output through virtual WASAPI. Physical GPU and audio, real-time performance and user-machine installation remain open."
+}
