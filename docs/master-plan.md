@@ -593,6 +593,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   termina em queda e morte no mesmo quadro, com a mesma vida lida no HUD.
   A gravação VU1 da descida no Reloaded coleta sete blocos e preserva
   estado, ciclos e as 16 imagens. [C545](evidence/gow1-athens-fortress-wall.json).
+  O C546 aplica a mesma sequência de R2 a partir de estados de aproximação
+  próprios. Os dois derrubam a estátua, retomam o controle depois da cena
+  e usam os mesmos comandos para descer ao pátio e ler o portão danificado.
+  [C546](evidence/gow1-athens-fortress-statue.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -1138,6 +1142,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   No replay da Hydra de GoW I, o SDK acrescenta quatorze gravações à
   VU1. O C524 zera 44.880 chamadas interpretadas e preserva estado completo,
   PCM, ciclos, cartão e quatro capturas. [C524](evidence/metal-hydra-vu-window-span.json).
+  Na Fortaleza de GoW I, sete blocos VU1 ampliam a tabela de 522 para 529
+  entradas. Os replays sem janela em Metal 2× zeram 172 chamadas na descida
+  e 6.960 na estátua, preservando estado, ciclos, contadores do GS, PCM,
+  cartão e 37 capturas. [C546](evidence/gow1-athens-fortress-statue.json).
   Na entrada de Typhon's Cavern após o baú, 14 novas gravações ampliam o
   conjunto do C210 para 307 e zeram 107 chamadas interpretadas. O replay de 520
   quadros e o controle desde o boot do slot 7 preservam estado inteiro,

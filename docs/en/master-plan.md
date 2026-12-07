@@ -589,6 +589,10 @@ open while independent work may continue.
   with the same HUD health value. Recording the Reloaded descent yields
   seven VU1 blocks and preserves state, cycles and all 16 images.
   [C545](../evidence/gow1-athens-fortress-wall.json).
+  C546 applies the same R2 sequence from separate approach states.
+  Both runtimes topple the statue, regain control after the scene and use
+  the same input to descend to the courtyard and read the damaged gate.
+  [C546](../evidence/gow1-athens-fortress-statue.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -1133,6 +1137,10 @@ and full campaigns explicit.
   For the GoW I Hydra replay, the SDK adds fourteen VU1 recordings. C524
   eliminates 44,880 interpreted calls while preserving whole state, PCM,
   cycles, card and four captures. [C524](../evidence/metal-hydra-vu-window-span.json).
+  In the GoW I Fortress, seven VU1 blocks expand the table from 522 to
+  529 entries. The headless Metal 2× replays eliminate 172 calls in the
+  descent and 6,960 at the statue, preserving state, cycles, GS counters,
+  PCM, card and 37 captures. [C546](../evidence/gow1-athens-fortress-statue.json).
   At the entrance to Typhon's Cavern after the chest, 14 new recordings
   bring the C210 set to 307 and eliminate 107 interpreted calls. The 520-frame
   replay and a regression from slot-7 boot preserve whole state, PCM,

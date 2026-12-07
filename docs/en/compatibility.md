@@ -157,6 +157,10 @@ own checkpoint. Reloaded's first long descent records 172 interpreted
 VU1 calls. Recording seven blocks preserves the final state, stop and
 all 16 captures from that replay.
 [Fortress wall](../evidence/gow1-athens-fortress-wall.json).
+In the continuation, the same R2 sequence topples the statue from each
+runtime's own starting state. Both regain control after the scene, descend
+the ladder and reach the damaged gate. R2 opens the same message.
+[Fortress statue](../evidence/gow1-athens-fortress-statue.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

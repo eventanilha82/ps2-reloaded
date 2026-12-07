@@ -155,6 +155,10 @@ checkpoint próprio de cada runtime. A primeira descida longa do Reloaded
 registra 172 chamadas VU1 interpretadas. A gravação de sete blocos preserva
 o estado final, a parada e as 16 capturas desse replay.
 [Muro da Fortaleza](evidence/gow1-athens-fortress-wall.json).
+Na continuação, a mesma sequência de R2 derruba a estátua a partir de
+estados próprios de cada runtime. Ambos retomam o controle depois da cena,
+descem a escada e chegam ao portão danificado. R2 abre o mesmo bilhete.
+[Estátua da Fortaleza](evidence/gow1-athens-fortress-statue.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
