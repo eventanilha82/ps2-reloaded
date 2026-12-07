@@ -986,7 +986,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   cruzam o vão. As duas rotas que pousam sob a mão incluem entrada para
   baixo. A retomada desde o teto em processo único conserva a parada,
   o estado final, o cartão, nove capturas e o PCM da última etapa.
-  A liberação de Pégaso segue aberta. [C555](evidence/gow2-hand-cavern-native.json).
+  [C555](evidence/gow2-hand-cavern-native.json).
+  No C556, o par com L3+R3 ergue dois dedos no Reloaded. A continuação
+  ergue cada um dos demais em etapas próprias. No PCSX2, o polegar só
+  sobe no braço com X do par. Os dois primeiros dedos voltam a baixar
+  entre as amostras dos quadros 16.884 e 16.964 em repouso. A referência
+  liberta Pégaso, retoma o controle e chega aos degraus da saliência.
+  A montagem e o voo na referência e a liberação no Reloaded seguem abertos.
+  [C556](evidence/gow2-pegasus-release.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

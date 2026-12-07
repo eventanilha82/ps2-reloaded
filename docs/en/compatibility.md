@@ -259,8 +259,12 @@ separate attempts. Each runtime returns to the altar after confirming a
 restart following defeat. [Climb and restart](../evidence/gow2-hand-cavern-wall.json).
 From their own checkpoints, PCSX2 and Reloaded cross the gap and land under
 the Titan's hand. Reloaded repeats the arrival in one process from the
-ceiling checkpoint. Pegasus remains trapped.
+ceiling checkpoint.
 [PCSX2](../evidence/gow2-hand-cavern-crossing.json) · [Reloaded](../evidence/gow2-hand-cavern-native.json).
+PCSX2 frees Pegasus, returns control and reaches the steps below the ledge.
+Reloaded raises the fingers in separate legs. Mounting in PCSX2 and release
+in Reloaded remain open.
+[Release in PCSX2](../evidence/gow2-pegasus-release.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

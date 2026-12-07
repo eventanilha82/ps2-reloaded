@@ -981,8 +981,15 @@ open while independent work may continue.
   R1 slides down, and the two Cross pulses from C553 cross the gap.
   Both routes that land under the hand include downward stick input.
   The single-process run from the ceiling matches the stop, final state,
-  card, nine captures and the last leg's PCM. Pegasus release remains open.
+  card, nine captures and the last leg's PCM.
   [C555](../evidence/gow2-hand-cavern-native.json).
+  In C556, adding L3+R3 raises two fingers in the paired Reloaded run.
+  The continuation raises each remaining finger in separate legs. On
+  PCSX2, the thumb lifts in the Cross arm of the matched pair. The first
+  two fingers return between frames 16884 and 16964 with neutral input.
+  PCSX2 frees Pegasus, resumes player control and reaches the steps below
+  the ledge. Mounting and flight in PCSX2 and release in Reloaded remain open.
+  [C556](../evidence/gow2-pegasus-release.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

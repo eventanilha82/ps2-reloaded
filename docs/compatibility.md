@@ -257,8 +257,12 @@ ambos alcançam as estalactites. Cada runtime volta ao altar ao confirmar o
 reinício depois de uma derrota. [Escalada e reinício](evidence/gow2-hand-cavern-wall.json).
 Em retomadas próprias, PCSX2 e Reloaded cruzam o vão e chegam ao chão sob a
 mão do Titã. O Reloaded repete a chegada em processo único, partindo do
-checkpoint do teto. Pégaso permanece preso.
+checkpoint do teto.
 [PCSX2](evidence/gow2-hand-cavern-crossing.json) · [Reloaded](evidence/gow2-hand-cavern-native.json).
+O PCSX2 liberta Pégaso, devolve o controle e chega aos degraus da saliência.
+O Reloaded ergue os dedos em etapas próprias. A montagem no PCSX2 e a
+soltura no Reloaded seguem abertas.
+[Soltura no PCSX2](evidence/gow2-pegasus-release.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
