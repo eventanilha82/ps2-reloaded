@@ -563,8 +563,7 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O C542 confirma que o Reloaded encerra o treino, passa pelo corredor e
   grava *Fortress of Athens* no slot 4 junto à balista. Rejeitar a confirmação
   conserva o cartão de controle. Os dois runtimes carregam essa gravação
-  em processos novos e voltam ao altar. O PCSX2 ainda precisa concluir o
-  treino e gravar pela própria rota. [C542](evidence/gow1-athens-fortress-save.json).
+  em processos novos e voltam ao altar. [C542](evidence/gow1-athens-fortress-save.json).
   O C543 compara a balista a partir desse cartão. Segurar R2 agarra a arma
   nos dois runtimes. Puxar o analógico até o disparo rompe a parede lateral.
   A alavanca gira a balista. O segundo disparo abre a primeira porta de
@@ -574,6 +573,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   estado do Reloaded coincide byte a byte. A divergência entre os estados
   do PCSX2 inclui a RAM do EE.
   [C543](evidence/gow1-athens-fortress-ballista.json).
+  O C544 confirma a subida e a entrada no terraço com 69 de vida nos dois
+  runtimes. A divergência de posição durante o combate aparece antes do
+  primeiro golpe programado. Os replays segmentado e contínuo registram
+  61 e 64 de vida no PCSX2. No Reloaded, o estado final coincide byte a byte.
+  Um controle a partir de outro estado do PCSX2 no mesmo quadro segue para
+  outro pátio. O Reloaded cruza o primeiro vão da parede. Na rota anterior
+  do PCSX2, reiniciar após a derrota restaura o treino com 100 de vida e com
+  o Olhar da Medusa. A referência conclui o combate e grava *Fortress of
+  Athens* no slot 4 junto à balista. Confirmar altera a cópia e cancelar
+  conserva o cartão de controle. Os dois runtimes carregam o save do PCSX2
+  pelo menu e retornam ao altar em processos novos.
+  [C544](evidence/gow1-athens-fortress-terrace.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

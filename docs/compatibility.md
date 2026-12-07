@@ -125,9 +125,14 @@ Os dois petrificam minotauros com L2 e Quadrado e quebram as estátuas.
 O Reloaded conclui o treino, atravessa a passagem e sobe à sala da balista.
 O altar grava *Fortress of Athens* no slot 4 de um cartão isolado. Cancelar
 a sobrescrita conserva o cartão de controle. Reloaded e PCSX2 carregam o
-save pelo menu em processos novos e voltam ao altar. A conclusão do treino
-e a gravação própria do PCSX2 seguem abertas.
+save pelo menu em processos novos e voltam ao altar.
 [Fortaleza de Atenas](evidence/gow1-athens-fortress-save.json).
+O reinício após a derrota no PCSX2 volta ao treino com 100 de vida e com o
+Olhar da Medusa. O PCSX2 conclui o combate, atravessa a passagem liberada
+por Afrodite e grava *Fortress of Athens* no slot 4 de uma cópia do cartão.
+Cancelar conserva o cartão de controle. Os dois runtimes carregam a gravação
+pelo menu em processos novos e voltam ao altar.
+[Gravação pela referência](evidence/gow1-athens-fortress-terrace.json).
 No save da Fortaleza, os mesmos comandos agarram a balista e disparam
 contra a parede lateral nos dois runtimes. O controle com R2 mantém a
 balista carregada. Depois de acionar a alavanca, os mesmos comandos rompem
@@ -136,6 +141,15 @@ O replay contínuo de 4.344 quadros chega ao mesmo ponto em cada runtime.
 O estado final do Reloaded coincide com o do replay segmentado. Os estados
 do PCSX2 divergem em componentes que incluem a RAM do EE.
 [Balista da Fortaleza](evidence/gow1-athens-fortress-ballista.json).
+Os dois runtimes saltam para o terraço e enfrentam a patrulha. No quadro
+9.576, o roteiro segmentado registra 60 de vida no Reloaded e 61 no PCSX2.
+Em cada runtime, a rodada contínua repete a entrada desde o mesmo estado
+inicial. O Reloaded preserva o estado final. O PCSX2 registra 64 de vida.
+A rodada contínua com outro estado do PCSX2 salvo no mesmo quadro passa por
+outro pátio. Ambos agarram a parede pelo roteiro de acesso antecipado. O
+Reloaded cruza o primeiro vão. A causa da divergência e a travessia pela
+referência seguem abertas.
+[Terraço da Fortaleza](evidence/gow1-athens-fortress-terrace.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

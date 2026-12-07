@@ -127,9 +127,14 @@ Reloaded clears the training, crosses the passage and climbs to the
 ballista room. The altar writes *Fortress of Athens* to slot 4 on an
 isolated card. Declining the overwrite preserves the control card.
 Reloaded and PCSX2 load the save from the game menu in fresh processes
-and return to the altar. Completing the training and writing a save
-along the PCSX2 route remain open.
+and return to the altar.
 [Fortress of Athens](../evidence/gow1-athens-fortress-save.json).
+Restarting after defeat in PCSX2 returns to training with 100 health and
+Medusa’s Gaze. PCSX2 clears the fight, crosses the doorway opened by
+Aphrodite and writes *Fortress of Athens* to slot 4 on a card copy.
+Declining preserves the control card. Both runtimes load the save from
+the menu in fresh processes and return to the altar.
+[Reference-authored save](../evidence/gow1-athens-fortress-terrace.json).
 From the Fortress save, the same input grabs the ballista and fires through
 the side wall in both runtimes. The R2 control keeps the ballista loaded.
 After operating the lever, the same input breaks the first wooden door
@@ -138,6 +143,15 @@ The continuous 4,344-frame replay reaches the same point in each runtime.
 Reloaded's final state matches the segmented replay. The PCSX2 states
 differ in components including EE RAM.
 [Fortress ballista](../evidence/gow1-athens-fortress-ballista.json).
+Both runtimes jump onto the terrace and fight the patrol. At frame 9,576,
+the segmented route records 60 health in Reloaded and 61 in PCSX2. Each
+runtime repeats its input from its own initial state in the continuous
+run. Reloaded preserves the final state. PCSX2 records 64 health. The
+continuous run with a second PCSX2 state saved at the same frame goes
+through a different courtyard. Both grab the wall on the early route.
+Reloaded crosses the first gap. The cause of the divergence and the
+reference route across the gap remain open.
+[Fortress terrace](../evidence/gow1-athens-fortress-terrace.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

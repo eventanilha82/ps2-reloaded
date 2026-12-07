@@ -559,8 +559,7 @@ open while independent work may continue.
   C542 confirms that Reloaded clears the training, crosses the corridor and
   writes *Fortress of Athens* to slot 4 beside the ballista. Declining the
   overwrite preserves the control card. Both runtimes load that save in
-  fresh processes and return to the altar. PCSX2 still needs to complete
-  the training and write its own save. [C542](../evidence/gow1-athens-fortress-save.json).
+  fresh processes and return to the altar. [C542](../evidence/gow1-athens-fortress-save.json).
   C543 compares the ballista from that card. Holding R2 grabs it in both
   runtimes. Pulling the stick back until it fires breaks the side wall.
   The lever rotates the ballista. The second shot opens the first wooden
@@ -570,6 +569,18 @@ open while independent work may continue.
   The Reloaded states match byte for byte. The PCSX2 states differ,
   including in EE RAM.
   [C543](../evidence/gow1-athens-fortress-ballista.json).
+  C544 confirms the climb and terrace entry with 69 health in both
+  runtimes. The combat positions diverge before the first scripted
+  strike. The segmented and continuous PCSX2 replays record 61 and 64
+  health. The Reloaded final states match byte for byte. A control from
+  another PCSX2 state at the same frame leads to a different courtyard.
+  Reloaded crosses the first wall gap. On the earlier PCSX2 route,
+  restarting after defeat returns to training with 100 health and Medusa’s
+  Gaze. The reference clears the fight and writes *Fortress of Athens* to
+  slot 4 beside the ballista. Confirming changes the copy and declining
+  preserves the control card. Both runtimes load the PCSX2 save from the
+  menu and return to the altar in fresh processes.
+  [C544](../evidence/gow1-athens-fortress-terrace.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
