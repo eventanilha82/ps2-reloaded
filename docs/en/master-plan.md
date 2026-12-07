@@ -561,6 +561,15 @@ open while independent work may continue.
   overwrite preserves the control card. Both runtimes load that save in
   fresh processes and return to the altar. PCSX2 still needs to complete
   the training and write its own save. [C542](../evidence/gow1-athens-fortress-save.json).
+  C543 compares the ballista from that card. Holding R2 grabs it in both
+  runtimes. Pulling the stick back until it fires breaks the side wall.
+  The lever rotates the ballista. The second shot opens the first wooden
+  door, and the shared route reaches the corridor ladder.
+  The continuous 4,344-frame run also reaches the ladder. The segmented
+  and continuous runs record the same terminal cycle in each runtime.
+  The Reloaded states match byte for byte. The PCSX2 states differ,
+  including in EE RAM.
+  [C543](../evidence/gow1-athens-fortress-ballista.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

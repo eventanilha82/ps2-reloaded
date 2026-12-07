@@ -130,6 +130,14 @@ Reloaded and PCSX2 load the save from the game menu in fresh processes
 and return to the altar. Completing the training and writing a save
 along the PCSX2 route remain open.
 [Fortress of Athens](../evidence/gow1-athens-fortress-save.json).
+From the Fortress save, the same input grabs the ballista and fires through
+the side wall in both runtimes. The R2 control keeps the ballista loaded.
+After operating the lever, the same input breaks the first wooden door
+and reaches the corridor ladder.
+The continuous 4,344-frame replay reaches the same point in each runtime.
+Reloaded's final state matches the segmented replay. The PCSX2 states
+differ in components including EE RAM.
+[Fortress ballista](../evidence/gow1-athens-fortress-ballista.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

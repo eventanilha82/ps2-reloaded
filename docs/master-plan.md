@@ -565,6 +565,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   conserva o cartão de controle. Os dois runtimes carregam essa gravação
   em processos novos e voltam ao altar. O PCSX2 ainda precisa concluir o
   treino e gravar pela própria rota. [C542](evidence/gow1-athens-fortress-save.json).
+  O C543 compara a balista a partir desse cartão. Segurar R2 agarra a arma
+  nos dois runtimes. Puxar o analógico até o disparo rompe a parede lateral.
+  A alavanca gira a balista. O segundo disparo abre a primeira porta de
+  madeira, e o roteiro comum alcança a escada do corredor.
+  A rodada contínua de 4.344 quadros também chega à escada. Replays
+  segmentado e contínuo registram o mesmo ciclo final em cada runtime. O
+  estado do Reloaded coincide byte a byte. A divergência entre os estados
+  do PCSX2 inclui a RAM do EE.
+  [C543](evidence/gow1-athens-fortress-ballista.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

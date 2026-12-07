@@ -128,6 +128,14 @@ a sobrescrita conserva o cartão de controle. Reloaded e PCSX2 carregam o
 save pelo menu em processos novos e voltam ao altar. A conclusão do treino
 e a gravação própria do PCSX2 seguem abertas.
 [Fortaleza de Atenas](evidence/gow1-athens-fortress-save.json).
+No save da Fortaleza, os mesmos comandos agarram a balista e disparam
+contra a parede lateral nos dois runtimes. O controle com R2 mantém a
+balista carregada. Depois de acionar a alavanca, os mesmos comandos rompem
+a primeira porta de madeira e chegam à escada do corredor.
+O replay contínuo de 4.344 quadros chega ao mesmo ponto em cada runtime.
+O estado final do Reloaded coincide com o do replay segmentado. Os estados
+do PCSX2 divergem em componentes que incluem a RAM do EE.
+[Balista da Fortaleza](evidence/gow1-athens-fortress-ballista.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
