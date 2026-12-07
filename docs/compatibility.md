@@ -109,8 +109,14 @@ borda. Os mesmos comandos levam Kratos pela escada até a cornija superior.
 [Escada de Atenas](evidence/gow1-athens-ladder-crest.json).
 Nos dois runtimes, soltar o analógico a tempo deixa Kratos em cima do
 caixote adjacente. O salto alcança a rede. Na borda superior, dois pulsos
-de X deixam Kratos no topo. A saída da sala e o próximo save seguem em aberto.
+de X deixam Kratos no topo.
 [Rede de Atenas](evidence/gow1-athens-netting.json).
+Os golpes no apoio de madeira junto à parede rebaixam a pilha e abrem a
+passagem nos dois runtimes. O controle sem golpes conserva o apoio. O
+mesmo roteiro atravessa a porta, aciona a cena de Afrodite e chega ao
+combate com Medusa. Há um checkpoint por runtime antes da petrificação.
+A vitória e o próximo save seguem em aberto.
+[Passagem de Atenas](evidence/gow1-athens-crate-doorway.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

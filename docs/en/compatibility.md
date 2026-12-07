@@ -108,8 +108,14 @@ each rim. The same inputs take him up the ladder and onto the upper ledge.
 [Athens ladder](../evidence/gow1-athens-ladder-crest.json).
 In both runtimes, releasing the stick in time keeps Kratos on the adjacent
 crate. The jump reaches the net. At the upper lip, two Cross presses leave
-Kratos at the top. The room exit and the next in-game save remain open.
+Kratos at the top.
 [Athens net](../evidence/gow1-athens-netting.json).
+Striking the wooden support near the wall lowers the stack and exposes the
+doorway in both runtimes. The control without strikes keeps the support
+intact. The same input route crosses the doorway, triggers the Aphrodite
+scene and reaches the Medusa fight. Each runtime has a checkpoint before
+petrification. Victory and the next in-game save remain open.
+[Athens doorway](../evidence/gow1-athens-crate-doorway.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

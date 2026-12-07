@@ -549,8 +549,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C531](evidence/gow1-athens-ladder-crest.json).
   O C535 verifica a chegada ao caixote adjacente, o salto para a rede e a
   subida ao topo com X nos dois runtimes. Os replays com os mesmos pulsos
-  de X e o analógico para cima acabam em queda. A saída da sala e o próximo
-  save do jogo continuam abertos. [C535](evidence/gow1-athens-netting.json).
+  de X e o analógico para cima acabam em queda. [C535](evidence/gow1-athens-netting.json).
+  O C540 confirma que os golpes no apoio junto à parede rebaixam a pilha
+  e revelam a passagem nos dois runtimes. Os controles com os mesmos eixos
+  e sem golpes conservam o apoio. O mesmo roteiro volta pela escada e pela
+  rede, atravessa a porta e aciona a cena de Afrodite. Os dois chegam ao
+  combate com Medusa e têm um checkpoint anterior à petrificação. A
+  vitória e o próximo save seguem em aberto. [C540](evidence/gow1-athens-crate-doorway.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

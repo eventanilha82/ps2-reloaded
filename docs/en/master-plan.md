@@ -545,8 +545,14 @@ open while independent work may continue.
   [C531](../evidence/gow1-athens-ladder-crest.json).
   C535 verifies reaching the adjacent crate, jumping to the net and climbing
   to the top with Cross in both runtimes. Replays with the same Cross presses
-  and Up held end in a fall. The room exit and the next in-game save remain
-  open. [C535](../evidence/gow1-athens-netting.json).
+  and Up held end in a fall. [C535](../evidence/gow1-athens-netting.json).
+  C540 confirms that striking the wooden support near the wall lowers the
+  stack and exposes the doorway in both runtimes. The controls use the same
+  stick input and keep the support intact. The same input route returns via
+  the ladder and net, crosses the doorway and triggers the Aphrodite scene.
+  Both reach the Medusa fight and have a checkpoint before petrification.
+  Victory and the next in-game save remain open.
+  [C540](../evidence/gow1-athens-crate-doorway.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
