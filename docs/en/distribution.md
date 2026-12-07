@@ -105,6 +105,14 @@ A separate test uses the same GoW I cache in the CLI's default window mode.
 The log confirms Win32, 120 frames at 1×, D3D12/WARP and dummy audio.
 [Win32 test](../evidence/windows-x86-package-f96a410-retail-gow1-win32.json).
 
+In the offline Linux VM, verification checks 960 files extracted from the
+`f96a410` TAR.GZ. The CLI verifies and reopens both GoW caches in its
+default windowed mode. Each game completes 900 frames at 1× with
+Vulkan/Lavapipe and presents image
+content in a 960×720 X11 window. ALSA delivers PCM to a virtual consumer
+paced at 48 kHz. The queue records 156 underruns in GoW I and 155 in GoW II
+in this environment. [Video, audio and reproduction](../evidence/linux-x86-package-f96a410-retail-window.json).
+
 Check the extraction before preparing dependencies:
 
 ```sh

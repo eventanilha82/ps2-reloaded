@@ -1642,6 +1642,11 @@ stretched output does not satisfy the requirement.
   AOT units. `verify` passes and the same cache completes 300 frames at
   each of 1× and 2× with matching cycles. D3D12/WARP and test audio.
   [Registered GoW I](../evidence/windows-x86-package-f96a410-retail-gow1-vm.json).
+- [x] Reopen GoW I and II in windows through the `f96a410` Linux CLI in the
+  offline VM. C538 verifies extraction and observes content in the 960×720
+  X11 window, with 900 frames per game at 1×. ALSA delivers PCM to a virtual
+  consumer paced at 48 kHz and the queue records underruns in both games.
+  [C538](../evidence/linux-x86-package-f96a410-retail-window.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

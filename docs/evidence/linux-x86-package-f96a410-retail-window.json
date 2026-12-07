@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "C538",
+  "date": "2026-12-06",
+  "scope": "Retail cached standard CLI window startup and bounded guest presentation through X11/Lavapipe with PCM delivered through ALSA.",
+  "candidate": {
+    "source_commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+    "archive_SHA256": "331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e",
+    "launcher_SHA256": "408edab457b81f98326bddba2a7de2f44bf20858e0f2d725c26bea8625cd597c",
+    "files_verified_after_fresh_extraction": 960
+  },
+  "guest": {
+    "host": "Apple M4",
+    "hypervisor": "vfkit",
+    "kernel_and_userland": "Alpine ARM64 kernel with Debian x86_64 userland via Rosetta",
+    "isolated_offline": true,
+    "video": "X11 with Xvfb",
+    "gpu": "Vulkan/Lavapipe",
+    "mixer": "web-recomp",
+    "capture": "ALSA file PCM to a bounded named pipe, with a software consumer paced at nominal 48 kHz. The consumer stores only a digest and counts."
+  },
+  "games": {
+    "gow1": {
+      "frames": 900,
+      "cycles": 4431042366,
+      "stop": "frame limit reached",
+      "scale": 1,
+      "X11": {
+        "max_distinct_colours": 228,
+        "max_nonblack_sample_points": 256,
+        "seen": 77,
+        "sizes": [
+          [
+            960,
+            720
+          ]
+        ],
+        "window_gone_after_run": true
+      },
+      "ALSA_pcm_capture": {
+        "bytes": 9605120,
+        "channels": 2,
+        "int16_nonzero": 1227886,
+        "int16_peak": 18163,
+        "rate_hz": 48000,
+        "sha256": "6d0a81230fd8342c272766dd0ade6db679b66056ad184c0ee618af98ea86615d",
+        "stream_format": "s16le"
+      },
+      "audio_counters": {
+        "callbacks": 2267,
+        "concealed_frames": 1603104,
+        "consumed": 716256,
+        "peak_frames": 4640,
+        "queued_frames": 0,
+        "refill_callbacks": 1537,
+        "underruns": 156,
+        "write_stalls": 0,
+        "written": 716256
+      },
+      "cache_SHA256": {
+        "ELF": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "build_gs": "413e6e2108bd773f8b064378ef2dbb239ebdad06c842a16e87d1369a89aa159c",
+        "origin": "ea87ddefdf70ca6cec3744da0c215438940de7c2dd99b7bc7d941cdaeee187e1",
+        "runner": "c9ec4fcc9682c19f49722522207042f4fa27285fc2e6cd073e014317ef9e563d"
+      },
+      "card_unchanged": true,
+      "runtime_log_SHA256": "162c7cea8588bc2207d817ca37bd51ad3176912da575017cbd9783aae000a399",
+      "command": "run gow1 --native-gs --frames 900 --timeout 360 --scale 1"
+    },
+    "gow2": {
+      "frames": 900,
+      "cycles": 4431042363,
+      "stop": "frame limit reached",
+      "scale": 1,
+      "X11": {
+        "max_distinct_colours": 249,
+        "max_nonblack_sample_points": 256,
+        "seen": 89,
+        "sizes": [
+          [
+            960,
+            720
+          ]
+        ],
+        "window_gone_after_run": true
+      },
+      "ALSA_pcm_capture": {
+        "bytes": 11206656,
+        "channels": 2,
+        "int16_nonzero": 1092583,
+        "int16_peak": 8818,
+        "rate_hz": 48000,
+        "sha256": "f14e9cfc881c91f17cea83229656131d6b6bc82658dd8e9fae9f2d5d34505295",
+        "stream_format": "s16le"
+      },
+      "audio_counters": {
+        "callbacks": 2693,
+        "concealed_frames": 2038496,
+        "consumed": 717088,
+        "peak_frames": 4640,
+        "queued_frames": 0,
+        "refill_callbacks": 1894,
+        "underruns": 155,
+        "write_stalls": 0,
+        "written": 717088
+      },
+      "cache_SHA256": {
+        "ELF": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "build_gs": "8cf2efe318e40b8af4d8b32da1c8aae6032669aedbb163dccca4949e1ae011dc",
+        "origin": "c82469b4512319174350b46540b433060370edec8bf1ab4b7261040fb1a78571",
+        "runner": "4813c3277de341961a367c108b127354a26a9ebe84521d4d0fe0eb3cf323c0b5"
+      },
+      "card_unchanged": true,
+      "runtime_log_SHA256": "b9182e5b4058df27afa6363c16152a7d039f4201aeddbeece675826599df6d38",
+      "command": "run gow2 --native-gs --frames 900 --timeout 360 --scale 1"
+    }
+  },
+  "control_failures": {
+    "first": "The unpaced file PCM consumed guest storage and ALSA reported ENOSPC. Its result is excluded.",
+    "ram": "With storage isolated via tmpfs, the unpaced sink accumulated 492650496 bytes and the CLI recorded SIGBUS. Its result is excluded."
+  },
+  "isolation": {
+    "host_process_reaped": true,
+    "host_process_group_absent": true,
+    "guest_disk_inode_restored": true,
+    "readonly_clones_unchanged": true,
+    "originals_unchanged": true
+  },
+  "limits": "This is bounded cached execution on software graphics with a virtual X display and synthetic ALSA sink. Physical GPU, audio output, subjective sound, performance, and installation on a clean user machine remain separate.",
+  "reproduction": {
+    "executor": ".work/m7-closeout/2026-12-06/C538-f96-linux-window/run.py",
+    "argv": [
+      "python3",
+      "-B",
+      ".work/m7-closeout/2026-12-06/C538-f96-linux-window/run.py",
+      "replay"
+    ],
+    "inputs": [
+      "Existing prepared, parked C482/C483 VM and its read-only ISO clones",
+      "dist/ci/linux-x86_64/f96a4101142860b57e30265ae1587799c2da9e79-github-47681602273-1/ps2-reloaded-linux-x86_64-1796579580553933445.tar.gz"
+    ],
+    "archive": {
+      "file": ".work/m7-closeout/2026-12-06/C538-f96-linux-window/C538-linux-window-proof.zip",
+      "sha256": "ad8381354a5bde867741ab63571832c7d7a5c560793450a147e3e3946d24af1c",
+      "bytes": 26081,
+      "entries": 16
+    }
+  }
+}

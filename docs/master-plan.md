@@ -1655,6 +1655,11 @@ esticar a saída não atende ao critério.
   `verify` passa e o mesmo cache completa 300 quadros em cada escala, 1× e
   2×, com os mesmos ciclos. D3D12/WARP e áudio de teste.
   [GoW I registrado](evidence/windows-x86-package-f96a410-retail-gow1-vm.json).
+- [x] Reabrir GoW I e II em janela pela CLI Linux de `f96a410` na VM offline.
+  O C538 verifica a extração e observa conteúdo na janela X11 de 960×720,
+  com 900 quadros por jogo em 1×. O ALSA entrega PCM a um consumidor virtual
+  ritmado a 48 kHz e os contadores registram faltas nos dois jogos.
+  [C538](evidence/linux-x86-package-f96a410-retail-window.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

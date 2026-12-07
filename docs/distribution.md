@@ -106,6 +106,14 @@ Um teste separado usa o mesmo cache de GoW I no modo janela padrão da CLI.
 O log confirma Win32, 120 quadros em 1×, D3D12/WARP e áudio dummy.
 [Teste Win32](evidence/windows-x86-package-f96a410-retail-gow1-win32.json).
 
+Na VM Linux offline, a verificação do TAR.GZ `f96a410` confere 960 arquivos
+extraídos. A CLI verifica e reabre os caches dos dois GoWs no modo janela
+padrão. Em 1× com Vulkan/Lavapipe, cada jogo completa 900 quadros e
+apresenta imagem em uma janela X11
+de 960×720. A saída ALSA entrega PCM a um consumidor virtual ritmado a
+48 kHz. A fila registra 156 faltas em GoW I e 155 em GoW II nessa bancada.
+[Imagem, áudio e reprodução](evidence/linux-x86-package-f96a410-retail-window.json).
+
 Antes da preparação, confira o extraído:
 
 ```sh
