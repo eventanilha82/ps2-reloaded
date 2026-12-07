@@ -581,6 +581,14 @@ open while independent work may continue.
   preserves the control card. Both runtimes load the PCSX2 save from the
   menu and return to the altar in fresh processes.
   [C544](../evidence/gow1-athens-fortress-terrace.json).
+  C545 extends the C544 evidence through all three gaps and the lower
+  ledge in both runtimes. At the second gap, the same sequence works from
+  a separate starting state for each runtime. During the PCSX2 descent, the
+  route with alternating horizontal stick input escapes the grapple. The
+  control without the alternation ends in a fatal fall at the same frame,
+  with the same HUD health value. Recording the Reloaded descent yields
+  seven VU1 blocks and preserves state, cycles and all 16 images.
+  [C545](../evidence/gow1-athens-fortress-wall.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -146,10 +146,15 @@ Os dois runtimes saltam para o terraço e enfrentam a patrulha. No quadro
 Em cada runtime, a rodada contínua repete a entrada desde o mesmo estado
 inicial. O Reloaded preserva o estado final. O PCSX2 registra 64 de vida.
 A rodada contínua com outro estado do PCSX2 salvo no mesmo quadro passa por
-outro pátio. Ambos agarram a parede pelo roteiro de acesso antecipado. O
-Reloaded cruza o primeiro vão. A causa da divergência e a travessia pela
-referência seguem abertas.
+outro pátio. A causa da divergência segue aberta.
 [Terraço da Fortaleza](evidence/gow1-athens-fortress-terrace.json).
+A prova iniciada no C544 confirma três saltos laterais e a chegada à
+plataforma inferior nos dois runtimes.
+No segundo vão, a mesma sequência de comandos funciona a partir de um
+checkpoint próprio de cada runtime. A primeira descida longa do Reloaded
+registra 172 chamadas VU1 interpretadas. A gravação de sete blocos preserva
+o estado final, a parada e as 16 capturas desse replay.
+[Muro da Fortaleza](evidence/gow1-athens-fortress-wall.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

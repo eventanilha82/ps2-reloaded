@@ -585,6 +585,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   conserva o cartão de controle. Os dois runtimes carregam o save do PCSX2
   pelo menu e retornam ao altar em processos novos.
   [C544](evidence/gow1-athens-fortress-terrace.json).
+  O C545 completa a travessia iniciada no C544. Ambos cruzam os três vãos
+  e alcançam a plataforma inferior. No segundo vão, a mesma sequência de
+  comandos funciona a partir de um estado próprio de cada runtime. Na
+  descida do PCSX2, o roteiro com alternância
+  horizontal do analógico escapa do agarrão. O controle sem alternância
+  termina em queda e morte no mesmo quadro, com a mesma vida lida no HUD.
+  A gravação VU1 da descida no Reloaded coleta sete blocos e preserva
+  estado, ciclos e as 16 imagens. [C545](evidence/gow1-athens-fortress-wall.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

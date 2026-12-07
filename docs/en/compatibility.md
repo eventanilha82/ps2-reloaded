@@ -148,10 +148,15 @@ the segmented route records 60 health in Reloaded and 61 in PCSX2. Each
 runtime repeats its input from its own initial state in the continuous
 run. Reloaded preserves the final state. PCSX2 records 64 health. The
 continuous run with a second PCSX2 state saved at the same frame goes
-through a different courtyard. Both grab the wall on the early route.
-Reloaded crosses the first gap. The cause of the divergence and the
-reference route across the gap remain open.
+through a different courtyard. The cause of the divergence remains open.
 [Fortress terrace](../evidence/gow1-athens-fortress-terrace.json).
+The evidence from C544 onward confirms three lateral jumps and a live
+landing on the lower ledge in both runtimes.
+At the second gap, the same input sequence works from each runtime's
+own checkpoint. Reloaded's first long descent records 172 interpreted
+VU1 calls. Recording seven blocks preserves the final state, stop and
+all 16 captures from that replay.
+[Fortress wall](../evidence/gow1-athens-fortress-wall.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
