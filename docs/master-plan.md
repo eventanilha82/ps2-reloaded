@@ -554,8 +554,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   e revelam a passagem nos dois runtimes. Os controles com os mesmos eixos
   e sem golpes conservam o apoio. O mesmo roteiro volta pela escada e pela
   rede, atravessa a porta e aciona a cena de Afrodite. Os dois chegam ao
-  combate com Medusa e têm um checkpoint anterior à petrificação. A
-  vitória e o próximo save seguem em aberto. [C540](evidence/gow1-athens-crate-doorway.json).
+  combate com Medusa e têm um checkpoint anterior à petrificação.
+  [C540](evidence/gow1-athens-crate-doorway.json).
+  No C541, a abertura comum mantém Kratos em combate no Reloaded e
+  termina em morte por petrificação no PCSX2. Com rotas próprias, ambos
+  finalizam Medusa, recebem a magia e quebram minotauros petrificados.
+  Concluir o treino e validar o próximo save seguem em aberto.
+  [C541](evidence/gow1-athens-medusa.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -115,8 +115,14 @@ Os golpes no apoio de madeira junto à parede rebaixam a pilha e abrem a
 passagem nos dois runtimes. O controle sem golpes conserva o apoio. O
 mesmo roteiro atravessa a porta, aciona a cena de Afrodite e chega ao
 combate com Medusa. Há um checkpoint por runtime antes da petrificação.
-A vitória e o próximo save seguem em aberto.
 [Passagem de Atenas](evidence/gow1-athens-crate-doorway.json).
+Reloaded e PCSX2 vencem Medusa e recebem a magia pelos respectivos roteiros
+e sinais de rotação do analógico. Na abertura com a mesma entrada, Kratos
+continua em combate no Reloaded e morre por petrificação no PCSX2. O
+teste parte de checkpoints próprios e a causa da diferença segue em aberto.
+Os dois petrificam minotauros com L2 e Quadrado e quebram as estátuas.
+Concluir o treino e gravar o próximo save seguem pendentes.
+[Medusa](evidence/gow1-athens-medusa.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

@@ -551,8 +551,12 @@ open while independent work may continue.
   stick input and keep the support intact. The same input route returns via
   the ladder and net, crosses the doorway and triggers the Aphrodite scene.
   Both reach the Medusa fight and have a checkpoint before petrification.
-  Victory and the next in-game save remain open.
   [C540](../evidence/gow1-athens-crate-doorway.json).
+  In C541, the shared opening leaves Kratos fighting in Reloaded and ends
+  in death by petrification in PCSX2. Both finish Medusa and acquire the
+  magic through their own input routes, then shatter petrified Minotaurs.
+  Completing the training and checking the next in-game save remain open.
+  [C541](../evidence/gow1-athens-medusa.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

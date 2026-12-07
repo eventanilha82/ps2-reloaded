@@ -114,8 +114,16 @@ Striking the wooden support near the wall lowers the stack and exposes the
 doorway in both runtimes. The control without strikes keeps the support
 intact. The same input route crosses the doorway, triggers the Aphrodite
 scene and reaches the Medusa fight. Each runtime has a checkpoint before
-petrification. Victory and the next in-game save remain open.
+petrification.
 [Athens doorway](../evidence/gow1-athens-crate-doorway.json).
+Reloaded and PCSX2 defeat Medusa and acquire the magic using their
+respective input routes and analog rotation prompts. With the same opening
+input, Kratos keeps fighting in Reloaded and dies from petrification in
+PCSX2. The test starts from separate checkpoints and the cause of the
+difference remains open. Both petrify Minotaurs with L2 and Square and
+shatter the statues.
+Clearing the training and writing the next in-game save remain open.
+[Medusa](../evidence/gow1-athens-medusa.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
