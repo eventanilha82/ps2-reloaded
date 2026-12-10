@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "C585",
+  "date": "2026-12-08",
+  "parent": "C584",
+  "scope": "Counts guest reads through the first clear CHCR.STR on both VIF DMAs. The same program then captures the C576 observations.",
+  "fixture_sha256": "778baf8bfc0009d022f2d0bf888b1dd4dfd8191e1edf25529e8832fb6ee37054",
+  "runs": {
+    "aot": {
+      "stop": [
+        5,
+        29491201,
+        "frame limit reached"
+      ],
+      "poll_reads_until_clear": [
+        1,
+        1
+      ],
+      "mailbox_sha256": "a8bc49e4e4c0b5c5ffda2996afb78ab4bf5862608d299ebb508076fb90a81974",
+      "matched_other_bytes": 312,
+      "runner_sha256": "ac313024e7125cf47b28e0976bf3b276128181a51f1d8cf18a14d39cef941562",
+      "elf_sha256": "778baf8bfc0009d022f2d0bf888b1dd4dfd8191e1edf25529e8832fb6ee37054",
+      "iso_sha256": "0f0e39ab04f2b8d4fa8569a017bb81d6a6ac20f564cecb818aed103265545bdd"
+    },
+    "poll-recompiler": {
+      "stop": [
+        90,
+        442368000,
+        "frame limit reached"
+      ],
+      "poll_reads_until_clear": [
+        1,
+        1
+      ],
+      "mailbox_sha256": "a8bc49e4e4c0b5c5ffda2996afb78ab4bf5862608d299ebb508076fb90a81974",
+      "matched_other_bytes": 312
+    },
+    "poll-interpreter": {
+      "stop": [
+        90,
+        442368002,
+        "frame limit reached"
+      ],
+      "poll_reads_until_clear": [
+        2,
+        2
+      ],
+      "mailbox_sha256": "a4751e38d93d3d0ff41d26e82ca3c6950cfcb7dfdeba49999381168ac881bc21",
+      "matched_other_bytes": 312
+    }
+  },
+  "different_pcsx2_interpreter_bytes": [
+    16,
+    20
+  ],
+  "unchanged_other_mailbox_bytes": 312,
+  "observation": "AOT and the PCSX2 recompiler see clear STR on the first poll in this instrumented program. The PCSX2 interpreter sees STR set once in each VIF channel. The remaining 312 bytes agree in all three runs.",
+  "limits": "The poll changes the guest instruction sequence. It distinguishes post-completion behavior from earlier reads without establishing cycle-exact or physical-console completion timing.",
+  "archive": {
+    "file": ".work/m5-vif-tag/2026-12-08/C585-vif-irq-poll/C585-vif-str-poll.zip",
+    "sha256": "8ed38c165d6397779d34245665b81a16be4b5d794f5a47c767c3d76fae0a0c9e",
+    "bytes": 27591,
+    "entries": 27
+  }
+}

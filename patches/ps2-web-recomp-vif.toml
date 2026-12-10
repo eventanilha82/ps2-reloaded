@@ -155,3 +155,17 @@ after = '''
 void transfer(int unit, const std::uint8_t *data, std::uint32_t qwc);
 void transfer_words(int unit, const std::uint8_t *data, std::uint32_t count);
 '''
+
+[[files]]
+path = "dmac.hpp"
+before_sha256 = "7b2dd82c952a3fe4bd5dfbf59672764c644390b52f383e8fb4e8b608b4b1ffb8"
+after_sha256 = "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea"
+
+[[files.edits]]
+before = '''
+void resume(int ch);
+'''
+after = '''
+void resume(int ch);
+bool vif1_mfifo_payload_waiting();
+'''

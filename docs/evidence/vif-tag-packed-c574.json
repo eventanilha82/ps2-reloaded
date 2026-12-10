@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "C574",
+  "date": "2026-12-08",
+  "host": "macOS ARM64",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Owned unmasked V4-16, V4-8 and V4-5 fixtures over two DMAC tags on VIF0 and VIF1, using the public release CLI and AOT.",
+  "provenance": {
+    "kind": "owned-literal-format-expectations",
+    "first_vector_source": "Packed inputs and first vectors confirmed on both VIFs by the pinned console observations in vif-reference.json.",
+    "completion_registers": "Completion values follow the same two-tag control contract as vif-tag-reference.json.",
+    "additional_values": "Remaining packed vectors and gap canaries use literal sign extension, RGB5A1 expansion and STCYCL skip expectations fixed before the AOT run.",
+    "new_stock_reference_capture": false
+  },
+  "previous_tag_expectation": {
+    "file": "tests/fixtures/vif-tag-reference.json",
+    "sha256": "511824c44d7dcb935d3a1dd9ba959b1875fbf67fa44d08eebc9e02c84523f3c3"
+  },
+  "fixture": {
+    "inputs": {
+      "file": "tests/vif_tag_fixture.py",
+      "sha256": "d78541b720249e1aa9fe19113c53a739f1cca28c6904acbd09ff34a7d4051b1e"
+    },
+    "expectations": {
+      "file": "tests/fixtures/vif-tag-packed-reference.json",
+      "sha256": "52765c1d69e7b80db27e6a1ab9b45c78a4d617778636c91d3ce463d138fd77a7"
+    },
+    "elf_sha256": "a9784edf964c09d841aacae994f9772694b5e085828a6f2b1136f6f133f5b3ee",
+    "cases": 24,
+    "paired_partitions": 12,
+    "mailbox_sha256": "cb6abae808c958bd672765500ef31a067cd193ff1be09862123b69279185d9b9",
+    "bytes_equal": 2816,
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "release_cli_sha256": "5c462a14fd0742a51bd182bdf23c4eff467f2f7c63e49b9aafef609f6dfae2d5",
+    "runner_sha256": "bae3b52bd9e1d5f39eed629b6818652d4d1529162a0b9e8b46a1f31ee2aac384"
+  },
+  "control": {
+    "case": "vif0-v4-16-unsigned-split",
+    "before_tag_word": "bbbbaaaa",
+    "after_tag_word": "bbbbaaab",
+    "changed_bits": [
+      0
+    ],
+    "output_field": "vu_0_z",
+    "before_output": "0000aaaa",
+    "after_output": "0000aaab",
+    "mailbox_sha256": "b6c03aff77b48d3fff07e0b130e8180ec3cb830cba9c7bc378769eed59126c43",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+  },
+  "reference_recapture": {
+    "attempted_control": "original V4-32 fixture C381",
+    "stop": "shm_open failed: 1",
+    "exit": -6,
+    "snapshot_created": false,
+    "group_reaped": true
+  },
+  "reproduction": {
+    "aot": "python3 scripts/ee_reference_smoke.py --cli target/release/ps2-reloaded --suite vif-tag-packed",
+    "archive": {
+      "file": ".work/m5-vif-tag/2026-12-08/C574-vif-tag-packed/C574-packed-vif.zip",
+      "sha256": "961bc2a735ba285084403baae44ad2cab2fbc1a8751a4a3c5ed2cace06648d45",
+      "entries": 15,
+      "bytes": 12296
+    }
+  },
+  "scope_limits": "The remainder of the matrix uses owned literal expectations. New independent execution of the packed-tag fixture, mid-transfer RAM visibility, fill cycles and retail timing remain open.",
+  "native_check": {
+    "command": "scripts/check.sh --native",
+    "exit": 0,
+    "rust_tests": 71,
+    "python_tests": 139,
+    "ee_suites": 26,
+    "video_cadence_runs": 30,
+    "video_phase_modes": 5,
+    "log": {
+      "file": ".work/m5-vif-tag/2026-12-08/C574-vif-tag-packed/check-native.log",
+      "sha256": "534110d7d945a20600735323d75476eba950e9eb4cf84e7758f9d1eb1f1d8a60"
+    }
+  }
+}

@@ -31,6 +31,7 @@ from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox a
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
 from vif_tag_fixture import fixture as vif_tag_fixture
+from vif_tag_fixture import packed_fixture as vif_tag_packed_fixture, TAGS as VIF_TAGS
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -249,6 +250,25 @@ class EeReferenceTests(unittest.TestCase):
         self.assertEqual(len(raw), 704)
         self.assertEqual(raw[-64:], b"\xA5" * 64)
         self.assertEqual(len(layout["cases"]), 12)
+
+    def test_vif_packed_tag_partitions_carry_identical_words(self):
+        elf, layout = vif_tag_packed_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-tag-packed-reference.json").read_text())
+        words = [int(word, 16) for word in frozen["mailbox_words"]]
+        raw = struct.pack(f"<{len(words)}I", *words)
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        self.assertEqual(layout, frozen["layout"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen["mailbox_sha256"])
+        self.assertEqual(len(raw), 2816)
+        self.assertEqual(raw[-64:], b"\xA5" * 64)
+        tags_start = 0x100 + VIF_TAGS - layout["entry"]
+        self.assertEqual(len(layout["cases"]), 24)
+        for index in range(0, len(layout["cases"]), 2):
+            contiguous = struct.unpack_from("<12I", elf, tags_start + index * 0x40)
+            split = struct.unpack_from("<12I", elf, tags_start + (index + 1) * 0x40)
+            self.assertEqual((contiguous[0], contiguous[4]), (0x10000000, 0x70000001))
+            self.assertEqual((split[0], split[8]), (0x10000001, 0x70000000))
+            self.assertEqual(contiguous[2:4] + contiguous[6:12], split[2:8] + split[10:12])
 
     def test_dma_chcr_reference_identity_and_guards(self):
         elf, layout = dma_chcr_fixture()

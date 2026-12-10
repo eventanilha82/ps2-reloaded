@@ -8,7 +8,6 @@ from synthetic import instruction as ins, make_elf
 
 TAGS = 0x104000
 MAILBOX = 0x108000
-STRIDE = 0x30
 STCYCL = 0x01000101
 UNPACK = 0x6C010000
 MARK = 0x07005678
@@ -33,6 +32,32 @@ def fixture():
         ("tag-irq-disabled", 0x145, tags((STCYCL, UNPACK), (A, B, C, D), (MARK, 0), (), irq=True)),
         ("tag-irq-enabled", 0x1C5, tags((STCYCL, UNPACK), (A, B, C, D), (MARK, 0), (), irq=True)),
     )
+    return _build(streams, 1)
+
+
+def packed_fixture():
+    """Use identical unmasked VIF words with the payload in one or two tags."""
+    formats = (
+        ("v4-16-signed", STCYCL, 0x6D010000, 0x99998888, 0xBBBBAAAA),
+        ("v4-16-unsigned", STCYCL, 0x6D014000, 0x99998888, 0xBBBBAAAA),
+        ("v4-8-signed", STCYCL, 0x6E020000, 0xBBAA9988, 0x7F8001FF),
+        ("v4-8-unsigned-skip", 0x01000102, 0x6E024000, 0xBBAA9988, 0x7F8001FF),
+        ("v4-5-four", STCYCL, 0x6F040000, 0x801FFFFF, 0x001F03E0),
+        ("v4-5-three-skip", 0x01000102, 0x6F030000, 0x801FFFFF, 0xFC0003E0),
+    )
+    streams = []
+    for name, cycle, unpack, first, last in formats:
+        contiguous = tags((cycle, 0), (), (0, 0), (unpack, first, last, MARK))
+        split = tags((cycle, 0), (0, 0, unpack, first), (last, MARK), ())
+        streams.extend(((name + "-contiguous", 0x145, contiguous), (name + "-split", 0x145, split)))
+    return _build(streams, 5)
+
+
+def _build(streams, vectors):
+    fields = FIELDS
+    if vectors != 1:
+        fields = FIELDS[:5] + tuple(f"vu_{vector}_{lane}" for vector in range(vectors) for lane in "xyzw")
+    stride = (len(fields) * 4 + 15) & ~15
     code, cases, packets = [], [], []
     vif, dma, vu, global_dma, mailbox, tmp, loop = range(8, 15)
 
@@ -57,16 +82,16 @@ def fixture():
         literal(dma, 0x10008000 + unit * 0x1000)
         literal(vu, 0x11004000 + unit * 0x8000)
         for name, chcr, packet in streams:
-            out = 0x40 + len(cases) * STRIDE
+            out = 0x40 + len(cases) * stride
             tag = TAGS + len(cases) * 0x40
-            cases.append({"name": f"vif{unit}-{name}", "offset": out, "fields": list(FIELDS),
-                          "bytes_written": 4 * len(FIELDS)})
+            cases.append({"name": f"vif{unit}-{name}", "offset": out, "fields": list(fields),
+                          "bytes_written": 4 * len(fields)})
             packets.append((tag, packet))
             store(dma, 0, 1)
             store(global_dma, 0x10, 1 << unit)
             store(vif, 0x10, 1)
             store(vif, 0x30, 0x1234)
-            for lane in range(4):
+            for lane in range(4 * vectors):
                 store(vu, lane * 4, 0xDEADC0DE)
             store(dma, 0x10, 0)
             store(dma, 0x20, 0)
@@ -79,12 +104,12 @@ def fixture():
             observe(vif, 0x60, out + 8)
             observe(dma, 0, out + 12, 0x100)
             observe(global_dma, 0x10, out + 16, 1 << unit)
-            for lane in range(4):
+            for lane in range(4 * vectors):
                 observe(vu, lane * 4, out + 20 + lane * 4)
 
     store(mailbox, 0, DONE)
     code.extend((ins(4, 0, 0, -1), 0))
-    length = 0x40 + len(cases) * STRIDE + 0x40
+    length = 0x40 + len(cases) * stride + 0x40
     size = MAILBOX - ENTRY + length
     elf = make_elf()[:0x100] + bytes(size)
     struct.pack_into("<8I", elf, 52, 1, 0x100, ENTRY, ENTRY, size, size, 7, 16)

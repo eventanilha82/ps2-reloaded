@@ -38,7 +38,10 @@ from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
+from vif_mfifo_fixture import fixture as vif_mfifo_fixture
+from vif_mfifo_irq_fixture import fixture as vif_mfifo_irq_fixture
 from vif_tag_fixture import fixture as vif_tag_fixture
+from vif_tag_fixture import packed_fixture as vif_tag_packed_fixture
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from vu_fdiv_fixture import fixture as vu_fdiv_fixture, expected_mailbox as vu_fdiv_expected_mailbox
 from vu_efu_fixture import fixture as vu_efu_fixture, expected_mailbox as vu_efu_expected_mailbox
@@ -54,7 +57,8 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
               "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
-              "vif-irq": vif_irq_fixture, "vif-tag": vif_tag_fixture,
+              "vif-irq": vif_irq_fixture, "vif-tag": vif_tag_fixture, "vif-tag-packed": vif_tag_packed_fixture,
+              "vif-mfifo": vif_mfifo_fixture, "vif-mfifo-irq": vif_mfifo_irq_fixture,
               "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
               "vu-p-timing": vu_p_fixture,
               "dma-chcr": dma_chcr_fixture,
@@ -242,9 +246,11 @@ def accumulator_controls(receipt, work, env):
         return json.loads(bounded([str(helper), *map(str, arguments)], work, environment,
                                   "accumulator-" + name, 20, expected_exit=expected_exit))
     controls = run("semantic")
-    if controls != {"checks": 356, "failures": 0, "legacy_CPU_bytes": 1440,
+    # CPU and thread codecs exercise 25 checks per format from v24 to v53,
+    # plus 106 primitive, arithmetic-status and legacy codec checks.
+    if controls != {"checks": 856, "failures": 0, "legacy_CPU_bytes": 1440,
                     "legacy_Thread_bytes": 768, "new_thread_payload_bytes": 760}:
-        raise RuntimeError("Accumulator semantic controls did not complete")
+        raise RuntimeError(f"Unexpected accumulator semantic controls {controls!r}")
     records = {}
     for name, option in (("current", "--write"), ("legacy", "--write-legacy")):
         path = work / ("accumulator-" + name + ".bin")
@@ -638,12 +644,16 @@ def main():
     if args.suite == "vif":
         native = Path(receipt["runner"]).parent
         stage = native.parents[1]
-        vif_patch = tomllib.loads((ROOT / "patches/ps2-web-recomp-vif.toml").read_text())["files"][0]
+        vif_patch, mfifo_patch = (
+            next(row for row in tomllib.loads((ROOT / recipe).read_text())["files"] if row["path"] == "vif.cpp")
+            for recipe in ("patches/ps2-web-recomp-vif.toml", "patches/ps2-web-recomp-dmac-mfifo.toml")
+        )
         original_vif = ROOT / "third_party/ps2-web-recomp/runtime/src/vif.cpp"
         staged_vif = stage / "runtime/src/vif.cpp"
-        if (staged_vif.is_symlink() or staged_vif.stat().st_nlink != 1
+        if (vif_patch["after_sha256"] != mfifo_patch["before_sha256"]
+                or staged_vif.is_symlink() or staged_vif.stat().st_nlink != 1
                 or hashlib.sha256(original_vif.read_bytes()).hexdigest() != vif_patch["before_sha256"]
-                or hashlib.sha256(staged_vif.read_bytes()).hexdigest() != vif_patch["after_sha256"]):
+                or hashlib.sha256(staged_vif.read_bytes()).hexdigest() != mfifo_patch["after_sha256"]):
             raise RuntimeError("VIF adaptation must be a verified private file with unchanged upstream")
         libraries = shlex.split(next(line.split("=", 1)[1] for line in (native / "build.ninja").read_text().splitlines()
                                     if line.startswith("  LINK_LIBRARIES =") and "libps2game.a" in line))
@@ -660,7 +670,7 @@ def main():
         if "[vif-state] checks=366 failures=0;" not in control_log.read_text():
             raise RuntimeError("VIF state/role controls did not complete")
         vif_controls = {"checks": 366, "failures": 0, "private_staged_source_verified": True,
-                        "source_sha256": vif_patch["after_sha256"], "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
+                        "source_sha256": mfifo_patch["after_sha256"], "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
                         "scope": "Packed modes, pending UNPACK/IRQ and split-tag state roundtrips, MRK/ERR.MII and deterministic roles; no real threads or additional console execution."}
     cpcond_controls = None
     if args.suite == "cpcond":

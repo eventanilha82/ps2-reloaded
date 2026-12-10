@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "C589",
+  "date": "2026-12-08",
+  "base_commit": "d6382fb",
+  "scope": "VIF1 ring producer gaps before a tag and during its payload, including wrap, CNT and END.",
+  "reproduction": "python3 scripts/ee_reference_smoke.py --suite vif-mfifo",
+  "changes": {
+    "patches/ps2-web-recomp-dmac-mfifo.toml": "ffbaa94eb814d6369117ff23d3deb3753cd2081d14fcb05ef62636c94e825a69",
+    "patches/ps2-web-recomp-vif.toml": "d68fab790e7efa1c63cc9912a4e871eb165489c4d6cfce7e8284241e1805dee3"
+  },
+  "reduced_fixture": {
+    "elf_sha256": "1628c97a81bdc5c277df6bcfdfef8a4911fcecd9798f79c8b2f4d0945c55ca3d",
+    "divergent_bytes_before": 59,
+    "divergent_bytes_after": 0,
+    "bytes": 304,
+    "stop_before": [
+      2,
+      11796482,
+      "frame limit reached"
+    ],
+    "stop_after": [
+      2,
+      11796482,
+      "frame limit reached"
+    ],
+    "reference_stops": [
+      [
+        90,
+        442368000,
+        "frame limit reached"
+      ],
+      [
+        90,
+        442368001,
+        "frame limit reached"
+      ]
+    ]
+  },
+  "extended_fixture": {
+    "elf_sha256": "ea5ddb79eb77d8956d838f4c7bfb4f6d78d6c3acd806c56f08c47596d2c0b56d",
+    "phases": 10,
+    "bytes_equal": 864,
+    "mailbox_sha256": "8eae031bf69fce6cae432a51c043b5b5eceda38679a525e8b0d0d0eaf8e9ea9b",
+    "stops": {
+      "aot": [
+        2,
+        11796482,
+        "frame limit reached"
+      ],
+      "mfifo-recompiler": [
+        90,
+        442368000,
+        "frame limit reached"
+      ],
+      "mfifo-interpreter": [
+        90,
+        442368003,
+        "frame limit reached"
+      ]
+    }
+  },
+  "snapshot": {
+    "pending": {
+      "frame": 1,
+      "chcr": 268435781,
+      "madr": 1097728,
+      "qwc": 1,
+      "tadr": 1097728,
+      "producer": 1097728
+    },
+    "runs": {
+      "seed": {
+        "stop": [
+          2,
+          11796481,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "1f1e915f1fcc7177a9a79a2a5d915674de2d294d3a806d7879ac88d70532c574",
+        "loaded": [],
+        "group_absent": true
+      },
+      "continuous": {
+        "stop": [
+          5,
+          29491202,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "2980b0437212350a5ba946a3240949b950855a728d9bd3889da7e847954dea4c",
+        "loaded": [],
+        "group_absent": true
+      },
+      "resumed": {
+        "stop": [
+          5,
+          29491202,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "2980b0437212350a5ba946a3240949b950855a728d9bd3889da7e847954dea4c",
+        "loaded": [
+          "1"
+        ],
+        "group_absent": true
+      }
+    },
+    "states_equal": true,
+    "snapshot_bytes": 42025387,
+    "mailbox": "31414552010000000a000000e4040000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001000000c010000100000000c0100000c0100000400000030000000100000034120000dec0addedec0addedec0addedec0addedec0addedec0addedec0addedec0addea5a5a5a5a5a5a5a5a5a5a5a50000000020c010000000000010c0100020c010000241000000000000000000007856000044332211887766557856341289674523aa998877debc9a7801efcdab3412f0dea5a5a5a5a5a5a5a5a5a5a5a50000000020c010000000000010c0100020c010000200000000000000000000007856000044332211887766557856341289674523aa998877debc9a7801efcdab3412f0dea5a5a5a5a5a5a5a5a5a5a5a50001000070c010000200000060c0100070c0100000400000030000000200000034120000dec0addedec0addedec0addedec0addedec0addedec0addedec0addedec0addea5a5a5a5a5a5a5a5a5a5a5a50001000000c010000100000000c0100000c0100000410000030000000100000034120000dec0addedec0addedec0addedec0addedec0addedec0addedec0addedec0addea5a5a5a5a5a5a5a5a5a5a5a50000000010c010000000000010c0100010c010000241000000000000000000003412000044332211887766557856341289674523aa998877debc9a7801efcdab3412f0dea5a5a5a5a5a5a5a5a5a5a5a50000000010c010000000000010c0100010c010000240000000000000000000003412000044332211887766557856341289674523aa998877debc9a7801efcdab3412f0dea5a5a5a5a5a5a5a5a5a5a5a500010000000000000000000060c0100060c0100000400000000000000000000034120000dec0addedec0addedec0addedec0addedec0addedec0addedec0addedec0addea5a5a5a5a5a5a5a5a5a5a5a50001000000c010000100000000c0100000c0100000410000030000000100000034120000dec0addedec0addedec0addedec0addedec0addedec0addedec0addedec0addea5a5a5a5a5a5a5a5a5a5a5a50000000020c010000000000010c0100020c010000241000000000000000000007856000044332211887766557856341289674523aa998877debc9a7801efcdab3412f0dea5a5a5a5a5a5a5a5a5a5a5a5",
+    "mailbox_sha256": "51f988f62ec93fdbf28735766f6b46b4d43549b46b11cd88abc0fd54de2f4b9d",
+    "mailbox_bytes": 864,
+    "runner_sha256": "b12451559dcae4f1af06ba8a07d7960b689c24e8c0af1002475d5de32c48a2be",
+    "elf_sha256": "8c44e02c94fe6987c8697e5857cc1385c0f4446fa928d09f57ec6fb86c999c05",
+    "iso_sha256": "6fd36ddfc40c036e8b3c4612f3923dc6fee26dcae88b9de203c17f374fe9833e"
+  },
+  "archive": {
+    "file": ".work/m5-vif-tag/2026-12-08/C589-mfifo-snapshot/C589-mfifo-reference-and-state.zip",
+    "bytes": 433669,
+    "sha256": "e6ac991034a2e42ca8133b9e178dfdadc3319617a91d2d40096f818486ed4eb4",
+    "entries": 75
+  },
+  "limits": "The suite covers the sampled guest registers, VU RAM, ring wrap and fresh-process restoration. Other DMA chains, physical timing, and retail regression use separate criteria."
+}

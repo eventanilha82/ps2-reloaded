@@ -1,0 +1,193 @@
+# Limit VIF1 MFIFO reads to qwords written by fromSPR and dispatch MFIFO-empty IRQs.
+
+[[files]]
+path = "dmac.cpp"
+before_sha256 = "016d08668c3d9c80e16cf86ef3a95c8b035e3bb473e77bf62b9f39d9b63207f0"
+after_sha256 = "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872"
+
+[[files.edits]]
+before = '''
+bool g_mfifo_waiting = false;
+'''
+after = '''
+bool g_mfifo_waiting = false;
+constexpr unsigned kMfifoEmpty = 14;
+'''
+
+[[files.edits]]
+before = '''
+bool tag_data_in_ring(std::uint32_t chcr) {
+'''
+after = '''
+void wait_for_mfifo() {
+    g_mfifo_waiting = true;
+    hw::dmac_raise(kMfifoEmpty);
+}
+
+bool tag_data_in_ring(std::uint32_t chcr) {
+'''
+
+[[files.edits]]
+before = '''
+    if (ch == 1) gif::vif1_idle();
+    hw::dmac_raise(static_cast<unsigned>(ch));
+'''
+after = '''
+    if (ch == 1) {
+        if (mfifo_vif1() && ((c.chcr >> 2) & 3u) == 1u && ring(c.tadr) == ring(g_ch[8].madr))
+            hw::dmac_raise(kMfifoEmpty);
+        gif::vif1_idle();
+    }
+    hw::dmac_raise(static_cast<unsigned>(ch));
+'''
+
+[[files.edits]]
+before = '''
+void run_chain(int ch) {
+'''
+after = '''
+bool transfer_chain_payload(int ch, bool mfifo, bool end) {
+    Channel &c = g_ch[ch];
+    if (mfifo && tag_data_in_ring(c.chcr)) {
+        const std::uint32_t available = ((g_ch[8].madr - c.madr) & g_rbsr) >> 4;
+        const std::uint32_t count = std::min(c.qwc, available);
+        if (count) {
+            deliver_ring(ch, c.madr, count);
+            c.madr = ring(c.madr + count * 16);
+            c.tadr = c.madr;
+            c.qwc -= count;
+        }
+    } else {
+        deliver(ch, c.madr, c.qwc);
+        c.madr += c.qwc * 16;
+        c.qwc = 0;
+    }
+    if (vif_stalled(ch)) {
+        pause(ch, end && !c.qwc);
+        return false;
+    }
+    if (c.qwc) {
+        wait_for_mfifo();
+        return false;
+    }
+    return true;
+}
+
+void run_chain(int ch) {
+'''
+
+[[files.edits]]
+before = '''
+        if (mfifo && tag_data_in_ring(c.chcr)) {
+            deliver_ring(ch, c.madr, c.qwc);
+            c.madr = ring(c.madr + c.qwc * 16);
+        } else {
+            deliver(ch, c.madr, c.qwc);
+            c.madr += c.qwc * 16;
+        }
+        c.qwc = 0;
+        if (vif_stalled(ch)) {
+            pause(ch, end);
+            return;
+        }
+'''
+after = '''
+        if (!transfer_chain_payload(ch, mfifo, end)) return;
+'''
+
+[[files.edits]]
+before = '''
+        if (mfifo && ring(c.tadr) == ring(g_ch[8].madr)) {
+            g_mfifo_waiting = true;
+'''
+after = '''
+        if (mfifo && ring(c.tadr) == ring(g_ch[8].madr)) {
+            wait_for_mfifo();
+'''
+
+[[files.edits]]
+before = '''
+                if (id == 1) c.tadr = data + qwc * 16;
+'''
+after = '''
+                if (id == 1) c.tadr = data;
+'''
+
+[[files.edits]]
+before = '''
+        if (mfifo && (id == 1 || id == 7)) {
+            deliver_ring(ch, data, qwc);
+            c.madr = ring(data + qwc * 16);
+        } else {
+            deliver(ch, data, qwc);
+            c.madr = data + qwc * 16;
+        }
+        if (vif_stalled(ch)) {
+            pause(ch, end || (tie && irq));
+            return;
+        }
+        if (end || (tie && irq)) break;
+'''
+after = '''
+        c.qwc = qwc;
+        end = end || (tie && irq);
+        if (!transfer_chain_payload(ch, mfifo, end)) return;
+        if (end) break;
+'''
+
+[[files.edits]]
+before = '''
+void resume(int ch) {
+'''
+after = '''
+bool vif1_mfifo_payload_waiting() {
+    return g_mfifo_waiting && mfifo_vif1() && g_ch[1].qwc != 0;
+}
+
+void resume(int ch) {
+'''
+
+[[files.edits]]
+before = '''
+        g_mfifo_waiting = mfifo_vif1() && (v.chcr & 0x100u) && !v.paused && !v.qwc && ring(v.tadr) == ring(g_ch[8].madr);
+'''
+after = '''
+        const bool ring_payload = v.qwc && tag_data_in_ring(v.chcr);
+        const std::uint32_t cursor = ring_payload ? v.madr : v.tadr;
+        g_mfifo_waiting = mfifo_vif1() && (v.chcr & 0x100u) && !v.paused &&
+                          (!v.qwc || ring_payload) && ring(cursor) == ring(g_ch[8].madr);
+'''
+
+[[files]]
+path = "vif.cpp"
+before_sha256 = "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f"
+after_sha256 = "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27"
+
+[[files.edits]]
+before = '''
+        std::uint32_t stat = u.stat | (u.dbf ? 0x80u : 0u);
+'''
+after = '''
+        std::uint32_t stat = u.stat | (u.dbf ? 0x80u : 0u);
+        if (unit == 1 && (stat & 3u) == 1u && !on_vu_thread() && dmac::vif1_mfifo_payload_waiting())
+            stat |= 3u;
+'''
+
+[[files]]
+path = "hw.cpp"
+before_sha256 = "9215d05b3bc4a805546171b570c6059ed72ccbb9b8ba378710ea66c39146a3dc"
+after_sha256 = "cdc9ea253a27bcaffc0e2c6b84b298a6041e26666c123a90d2dab40398e23367"
+
+[[files.edits]]
+before = '''
+std::uint32_t dmac_pending() {
+    const std::uint32_t cis = g_dmac_stat & 0x3FFu, cim = (g_dmac_stat >> 16) & 0x3FFu;
+    return cis & cim;
+}
+'''
+after = '''
+std::uint32_t dmac_pending() {
+    constexpr std::uint32_t supported = 0x43FFu; // Channels 0-9 and MFIFO empty.
+    return g_dmac_stat & (g_dmac_stat >> 16) & supported;
+}
+'''

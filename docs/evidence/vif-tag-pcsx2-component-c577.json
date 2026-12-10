@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "C577",
+  "date": "2026-12-08",
+  "host": "macOS ARM64",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Isolated execution of the unchanged PCSX2 UNPACK setup and buffering functions from the pinned source. A test callback records the payload delivered to the decoder.",
+  "upstream": {
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "upstream_file_sha256": "3ea4634ef1019627327cf25ac3a4f3a996146d2d6a1cf0c0c0c22afefbc6ecfa",
+    "definitions": {
+      "alignas(16) const u8 nVifT[16]": {
+        "lines": [
+          268,
+          286
+        ],
+        "sha256": "7d50728b4adff14d919350bcd4d024db0c8dc9e0aea3966e040c611ca92b42fe"
+      },
+      "_vifT void vifUnpackSetup(": {
+        "lines": [
+          184,
+          251
+        ],
+        "sha256": "d45f638e284185f60df29893042f128d582c6128b2a0d2e781296b1223b97837"
+      },
+      "_vifT int nVifUnpack(": {
+        "lines": [
+          330,
+          397
+        ],
+        "sha256": "97f78c688e060eee907c6f8e906630f8093c038409eea7ed59ab2d5ff67d2215"
+      }
+    }
+  },
+  "result": {
+    "prior_fixture_sha256": "52765c1d69e7b80db27e6a1ab9b45c78a4d617778636c91d3ce463d138fd77a7",
+    "complete_vs_split": 12,
+    "dispatches_before_resume": 0,
+    "executed_groups_closed": 2,
+    "output_sha256": "ee65f46396d0862888e8122389b10de2981ac4d3de36b461c55491254035567d"
+  },
+  "checked": [
+    "VIF0 and VIF1",
+    "V4-16 signed and unsigned",
+    "V4-8 signed and unsigned",
+    "V4-5 with and without a STCYCL skip",
+    "the pending NUM reported in C575",
+    "the two original data words at decoder dispatch in both partitions"
+  ],
+  "reproduction": {
+    "script": {
+      "file": ".work/m5-vif-tag/2026-12-08/C577-pcsx2-vif-component/run.py",
+      "sha256": "d89a9c2bac85cd1c76fb0ce74d9389898cd2576601155c1ce1aa3958d1b9171f"
+    },
+    "harness": {
+      "file": ".work/m5-vif-tag/2026-12-08/C577-pcsx2-vif-component/probe.cpp",
+      "sha256": "d17935e2395bed46846042a70530153fdcc1d9a57e1d6359d043407927e3bac6"
+    },
+    "result": {
+      "file": ".work/m5-vif-tag/2026-12-08/C577-pcsx2-vif-component/replay-01/result.json",
+      "sha256": "a49ee91ebb8a75aac6e4ff8b9f7dcf1d3c3bf7b3a5ae7a19b497b187c9b75e15"
+    },
+    "linked_probe_sha256": "01e2823d852aa62d2786a41d27d4927549bb313d5bc4adb90e7112dc7eeb95a9"
+  },
+  "pending": [
+    "Full PCSX2 recapture of the fixture including DMAC IRQ handling and MMIO timing.",
+    "Independent console observation of VU RAM during the pause."
+  ]
+}

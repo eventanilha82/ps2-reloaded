@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "id": "C616",
+  "date": "2026-12-10",
+  "scope": "Reloaded VIF1 MFIFO-empty IRQ through D_STAT and the guest DMAC handler.",
+  "changes": {
+    "patches/ps2-web-recomp-dmac-mfifo.toml": "5d910ad93ae78748f1749fbcb4fc05efb634011abe23cf302c23fadd754dff7b",
+    "tests/vif_mfifo_irq_fixture.py": "c60db34d9f67763898f2d8534be8dfbecebf7ba6f3944336c732215fa1944054",
+    "tests/fixtures/vif-mfifo-irq-reference.json": "83767299de480ead8f0c0bcadb0f6ec1d76b95b8574511b083a11315ac6468aa"
+  },
+  "reproduction": "python3 scripts/ee_reference_smoke.py --suite vif-mfifo-irq",
+  "before": {
+    "stop": [
+      2,
+      11796482,
+      "frame limit reached"
+    ],
+    "elf_sha256": "05aab9bc0b9cb9c8df9fb2c1599621f914e3a619db2b707d09793494d1ca64be",
+    "runner_sha256": "f11b61b2524bfb7e89bbe709ab01c6a6a2a20b1e42596ae05846293c6f2085fc",
+    "mailbox": "314145520100000006000000bc000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000ffffffffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50040000000000000ffffffffa5a5a5a50040004000000000ffffffffa5a5a5a50040004000000000ffffffffa5a5a5a50040004000000000ffffffffa5a5a5a50040000000000000ffffffffa5a5a5a50000004000000000ffffffffa5a5a5a5",
+    "rows": {
+      "raised-while-masked": {
+        "d_stat": 16384,
+        "calls": 0,
+        "cause": 4294967295
+      },
+      "unmasked-pending": {
+        "d_stat": 1073758208,
+        "calls": 0,
+        "cause": 4294967295
+      },
+      "no-repeat-after-ack": {
+        "d_stat": 1073758208,
+        "calls": 0,
+        "cause": 4294967295
+      },
+      "raised-while-unmasked": {
+        "d_stat": 1073758208,
+        "calls": 0,
+        "cause": 4294967295
+      },
+      "raised-after-remask": {
+        "d_stat": 16384,
+        "calls": 0,
+        "cause": 4294967295
+      },
+      "cleared-before-unmask": {
+        "d_stat": 1073741824,
+        "calls": 0,
+        "cause": 4294967295
+      }
+    },
+    "mailbox_sha256": "b572aeb0d8cff5941994df7aa98aa2b315dcd754f1925e6cb8a2bef313ea9b81"
+  },
+  "candidate": {
+    "stop": [
+      2,
+      11796482,
+      "frame limit reached"
+    ],
+    "elf_sha256": "05aab9bc0b9cb9c8df9fb2c1599621f914e3a619db2b707d09793494d1ca64be",
+    "runner_sha256": "ed778e2f7f5fe3146559f00929877ff7f59dccf0dcfa224ac8a17e8b31fdc3b7",
+    "mailbox": "314145520100000006000000bc000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5020000000e000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50040000000000000ffffffffa5a5a5a500000040010000000e000000a5a5a5a500000040010000000e000000a5a5a5a500000040020000000e000000a5a5a5a500400000020000000e000000a5a5a5a500000040020000000e000000a5a5a5a5",
+    "rows": {
+      "raised-while-masked": {
+        "d_stat": 16384,
+        "calls": 0,
+        "cause": 4294967295
+      },
+      "unmasked-pending": {
+        "d_stat": 1073741824,
+        "calls": 1,
+        "cause": 14
+      },
+      "no-repeat-after-ack": {
+        "d_stat": 1073741824,
+        "calls": 1,
+        "cause": 14
+      },
+      "raised-while-unmasked": {
+        "d_stat": 1073741824,
+        "calls": 2,
+        "cause": 14
+      },
+      "raised-after-remask": {
+        "d_stat": 16384,
+        "calls": 2,
+        "cause": 14
+      },
+      "cleared-before-unmask": {
+        "d_stat": 1073741824,
+        "calls": 2,
+        "cause": 14
+      }
+    },
+    "mailbox_sha256": "b84663adc7a28f50f92d1632ffaeb3136a6c7660a09e338e60a3aef8d260de38"
+  },
+  "cli_suites": {
+    "irq": {
+      "work": ".work/ee-differential/1796880103743161000",
+      "result": "passed",
+      "suite": "vif-mfifo-irq",
+      "cases": 6,
+      "mailbox_bytes": 160,
+      "mailbox_sha256": "b84663adc7a28f50f92d1632ffaeb3136a6c7660a09e338e60a3aef8d260de38",
+      "runner_sha256": "258a8c58f591521d84a7a519fa73a8f0ac0be129953555d6d6b39feff693d692",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "producer": {
+      "work": ".work/ee-differential/1796880118015219000",
+      "result": "passed",
+      "suite": "vif-mfifo",
+      "cases": 10,
+      "mailbox_bytes": 864,
+      "mailbox_sha256": "8eae031bf69fce6cae432a51c043b5b5eceda38679a525e8b0d0d0eaf8e9ea9b",
+      "runner_sha256": "8d346b4cc337f82d237cd7883035aaa953d08fc319ecfb11ccdc8ffbbdf9b4c0",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    }
+  },
+  "stock_pcsx2_control": {
+    "core": "PCSX2 2.8.2",
+    "results": {
+      "mfifo-interpreter": {
+        "stop": [
+          90,
+          442368002,
+          "frame limit reached"
+        ],
+        "elf_sha256": "05aab9bc0b9cb9c8df9fb2c1599621f914e3a619db2b707d09793494d1ca64be",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "mailbox": "314145520100000006000000bc000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000ffffffffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000000000000000ffffffffa5a5a5a50000004000000000ffffffffa5a5a5a50040004000000000ffffffffa5a5a5a50000000000000000ffffffffa5a5a5a50000000000000000ffffffffa5a5a5a50040004000000000ffffffffa5a5a5a5",
+        "rows": {
+          "raised-while-masked": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "unmasked-pending": {
+            "d_stat": 1073741824,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "no-repeat-after-ack": {
+            "d_stat": 1073758208,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "raised-while-unmasked": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "raised-after-remask": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "cleared-before-unmask": {
+            "d_stat": 1073758208,
+            "calls": 0,
+            "cause": 4294967295
+          }
+        },
+        "mailbox_sha256": "a9c25673defef24ccceb4c3baffeef9769ab3afdf0c89a39b7aa4c8cf36c55dd"
+      },
+      "mfifo-recompiler": {
+        "stop": [
+          90,
+          442368000,
+          "frame limit reached"
+        ],
+        "elf_sha256": "05aab9bc0b9cb9c8df9fb2c1599621f914e3a619db2b707d09793494d1ca64be",
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "mailbox": "314145520100000006000000bc000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000ffffffffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000000000000000ffffffffa5a5a5a50000000000000000ffffffffa5a5a5a50000000000000000ffffffffa5a5a5a50000000000000000ffffffffa5a5a5a50000000000000000ffffffffa5a5a5a50000000000000000ffffffffa5a5a5a5",
+        "rows": {
+          "raised-while-masked": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "unmasked-pending": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "no-repeat-after-ack": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "raised-while-unmasked": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "raised-after-remask": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          },
+          "cleared-before-unmask": {
+            "d_stat": 0,
+            "calls": 0,
+            "cause": 4294967295
+          }
+        },
+        "mailbox_sha256": "023d5c63741940716e6188f3065fc672bfbe947fc47af2126882cbb0daa8caae"
+      }
+    },
+    "interpretation": "Both modes record zero guest callbacks, and raw D_STAT differs between modes and from the AOT. This control does not settle the BIOS delivery or cycle timing of the MFIFO-empty interrupt."
+  },
+  "other_controls_in_archive": [
+    "Empty END with no payload",
+    "CNT producer gap with fixed waits"
+  ],
+  "limit": "The six phases qualify the Reloaded guest dispatch contract. PCSX2 parity of the IRQ, physical timing and other DMAC causes are open. The C589 864-byte PCSX2 polling comparison continues to pass.",
+  "proof": {
+    "file": ".work/m5-vif-tag/2026-12-10/C616-mfifo-irq/C616-mfifo-irq-proof.zip",
+    "sha256": "ad62ee1d4a4e83fccd37d9e6f071b270539d29082466b5b13eabf66497b634d8",
+    "bytes": 61309,
+    "entries": 72
+  }
+}

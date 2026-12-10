@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "provenance": {
+    "kind": "reloaded-runtime-contract",
+    "scope": "MFIFO empty latch, mask, guest dispatch, acknowledge and rearm",
+    "evidence": "docs/evidence/vif1-mfifo-irq-c616.json"
+  },
+  "elf_sha256": "05aab9bc0b9cb9c8df9fb2c1599621f914e3a619db2b707d09793494d1ca64be",
+  "layout": {
+    "bytes": 160,
+    "mailbox": 1081344,
+    "done": 1380270385,
+    "words": 188,
+    "cases": [
+      {
+        "name": "raised-while-masked",
+        "offset": 64,
+        "fields": [
+          "d_stat",
+          "calls",
+          "cause"
+        ]
+      },
+      {
+        "name": "unmasked-pending",
+        "offset": 80,
+        "fields": [
+          "d_stat",
+          "calls",
+          "cause"
+        ]
+      },
+      {
+        "name": "no-repeat-after-ack",
+        "offset": 96,
+        "fields": [
+          "d_stat",
+          "calls",
+          "cause"
+        ]
+      },
+      {
+        "name": "raised-while-unmasked",
+        "offset": 112,
+        "fields": [
+          "d_stat",
+          "calls",
+          "cause"
+        ]
+      },
+      {
+        "name": "raised-after-remask",
+        "offset": 128,
+        "fields": [
+          "d_stat",
+          "calls",
+          "cause"
+        ]
+      },
+      {
+        "name": "cleared-before-unmask",
+        "offset": 144,
+        "fields": [
+          "d_stat",
+          "calls",
+          "cause"
+        ]
+      }
+    ]
+  },
+  "mailbox_sha256": "b84663adc7a28f50f92d1632ffaeb3136a6c7660a09e338e60a3aef8d260de38",
+  "mailbox_words": [
+    "52454131",
+    "00000001",
+    "00000006",
+    "000000bc",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00000002",
+    "0000000e",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "a5a5a5a5",
+    "00004000",
+    "00000000",
+    "ffffffff",
+    "a5a5a5a5",
+    "40000000",
+    "00000001",
+    "0000000e",
+    "a5a5a5a5",
+    "40000000",
+    "00000001",
+    "0000000e",
+    "a5a5a5a5",
+    "40000000",
+    "00000002",
+    "0000000e",
+    "a5a5a5a5",
+    "00004000",
+    "00000002",
+    "0000000e",
+    "a5a5a5a5",
+    "40000000",
+    "00000002",
+    "0000000e",
+    "a5a5a5a5"
+  ]
+}

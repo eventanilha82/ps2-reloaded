@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "id": "C583",
+  "date": "2026-12-08",
+  "host": "macOS ARM64 with x86_64 translation",
+  "scope": "Independent emulator-core replay of the C574 and C575 owned fixtures in both EE modes.",
+  "reference": {
+    "pcsx2": "2.8.2",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "bios_sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d",
+    "gs": "software",
+    "mtvu": false
+  },
+  "fixtures": {
+    "packed": {
+      "prior": "C574",
+      "elf_sha256": "a9784edf964c09d841aacae994f9772694b5e085828a6f2b1136f6f133f5b3ee",
+      "mailbox_sha256": "cb6abae808c958bd672765500ef31a067cd193ff1be09862123b69279185d9b9",
+      "bytes": 2816,
+      "mailbox": 1081344,
+      "runs": {
+        "recompiler": {
+          "stop": [
+            90,
+            442368000,
+            "frame limit reached"
+          ],
+          "bytes_equal": 2816,
+          "mode_marker": "EE/iR5900 Recompiler Reset",
+          "snapshot_sha256": "699d74f73019a9490f14174216c69b65f50cd61310f5c28d1807fe4acc739fe7",
+          "card_mounted": false,
+          "process_group_absent": true
+        },
+        "interpreter": {
+          "stop": [
+            90,
+            442368001,
+            "frame limit reached"
+          ],
+          "bytes_equal": 2816,
+          "mode_marker": "EE Recompiler is not enabled",
+          "snapshot_sha256": "e118097a2eb675cf1dc9cf0821d00b41d5ce4b4e55b77fbbc8691ee26c4017d7",
+          "card_mounted": false,
+          "process_group_absent": true
+        }
+      }
+    },
+    "tie": {
+      "prior": "C575",
+      "elf_sha256": "e25e5c74f04d1a5dea9065e57e648a4d70210bd4c368eebf33eb170272e4a5b9",
+      "mailbox_sha256": "8b4e333eb912d502a41e8ebffb55713c1b3fe9909b48014ed71b4dc77c034303",
+      "bytes": 3200,
+      "mailbox": 1081344,
+      "runs": {
+        "recompiler": {
+          "stop": [
+            90,
+            442368000,
+            "frame limit reached"
+          ],
+          "bytes_equal": 3200,
+          "mode_marker": "EE/iR5900 Recompiler Reset",
+          "snapshot_sha256": "9cad342224caf179efb7645e4055821f610b534006976c37a1e9bf979ae48928",
+          "card_mounted": false,
+          "process_group_absent": true
+        },
+        "interpreter": {
+          "stop": [
+            90,
+            442368000,
+            "frame limit reached"
+          ],
+          "bytes_equal": 3200,
+          "mode_marker": "EE Recompiler is not enabled",
+          "snapshot_sha256": "96d0c7c5087331ea3868653165ce87c81dd9cd01163df11ab8432797fde3116f",
+          "card_mounted": false,
+          "process_group_absent": true
+        }
+      }
+    }
+  },
+  "archive": {
+    "file": ".work/m5-vif-tag/2026-12-08/C583-pcsx2-tag-capture/C583-pcsx2-vif-tags.zip",
+    "sha256": "1e1dba3e44fd88b3915292e0c83fdd601013731b2e8ad0365bb5210637682c51",
+    "bytes": 46194,
+    "entries": 32,
+    "members_sha256": {
+      "capture.py": "f8f2fafc591e8971f666ee06da7ea3288051d6604dfef4e9f8cdce7627bc4ced",
+      "seal.py": "25a29752ee44e70f9f4b0e9914bb6ee86d3f98a7c2af4cb21d254a610cab0a85",
+      "packed.elf": "a9784edf964c09d841aacae994f9772694b5e085828a6f2b1136f6f133f5b3ee",
+      "packed-recompiler/command.json": "9e9f8e929d72d5d73a37c85559836414674b2804d06e4fcc5dc3bd70d3e63f2c",
+      "packed-recompiler/result.json": "c5269b4cb51c5a10958b14fd1c9eabb23f54bfbc1977e8d5f26f7f65825521c3",
+      "packed-recompiler/reference.sb": "0368230dcb86d991adb0d801acf529ee772878075340c96c02da142cb81131b7",
+      "packed-recompiler/reference-process.json": "3a219ae51f4208c61c0a9cf31cd2e617a2871029c0511508cccf539ffe68340e",
+      "packed-recompiler/reference.stdout": "19a165923c6e2ce9cd34a4cd8039abb68b6421d04b873229d6099ace3f63bef4",
+      "packed-recompiler/reference.stderr": "24f554965ac882c275c65c3be600425e94dcd0a4a24af21537715a18ce2e812f",
+      "packed-recompiler/emu.log": "641cacd9ab00ec743dc894b484ccb194d74ce5662330b41c5e16650c1a67c4b6",
+      "packed-interpreter/command.json": "c7edc74914a51917d9cdd43423dc2fec60c95a23a3eb738741a977fe915b378c",
+      "packed-interpreter/result.json": "b0b3864a67909f8e0c3af5f38797d162fce36577a687b350fb8dfbb4d21e95ba",
+      "packed-interpreter/reference.sb": "c80e79e42da65a05ec92d9807de559ca84f0a74b5061e63c14d3e4a5814e1f9b",
+      "packed-interpreter/reference-process.json": "a8837990703c6bf6a32ecd3feafe4862a19fd271cd2c1364a927413c92babb81",
+      "packed-interpreter/reference.stdout": "7c07641c8688aa4007c80c2715af7c800752cfa45d0d08f5054465a5b40ed5b0",
+      "packed-interpreter/reference.stderr": "aeea50dc66a7f5e7ade7800f6be4ddf51982e9024d50d413cc875bb04a0f2bb0",
+      "packed-interpreter/emu.log": "cca66b270b342e709bf41c414b8f361f4896be71ea152477e3f4bb1c23c9fe61",
+      "tie.elf": "e25e5c74f04d1a5dea9065e57e648a4d70210bd4c368eebf33eb170272e4a5b9",
+      "tie-recompiler/command.json": "f23215dcc48d0e52692d7bf34352ab92cc28868f763c37d210bd961608ffecdb",
+      "tie-recompiler/result.json": "ed910228079702f49dc832d4b7c5dda9e48538872ee3d2ffcf9fcd27b0869452",
+      "tie-recompiler/reference.sb": "a487f05e7cd38f4ef1a3b20fd8c7ad8f19d2e8e1e0886510efd3b976402d7d8e",
+      "tie-recompiler/reference-process.json": "0db97edf732e2292e75d8d5302e5e5cfe6999dbf2ef5b2b9c3051a8b833fac7f",
+      "tie-recompiler/reference.stdout": "b713248e8d50bd8a3a0ba248145d40ea9a0798f66bbd275cce39aa0770484fc1",
+      "tie-recompiler/reference.stderr": "75522bf162786554e3444744c37f815501a410ce12cef06f1fbfcf7b0f2e10cd",
+      "tie-recompiler/emu.log": "b339ca430d3f4739b272f297abfa2c8348a9c83d09bc324fd6cbbd04dfe4ae36",
+      "tie-interpreter/command.json": "1a8c7efbf4fa9454572d7b2c934f445619843a9dec36c2832ee47ae2fa31b1e6",
+      "tie-interpreter/result.json": "227e437f80937d78fe750ca33c2c7d3daba86baf6c9ce3b505b97d9be0fdebe9",
+      "tie-interpreter/reference.sb": "0ce86dd619da819ed06c2a83abc58eec5f1e48c5268fa3fc89c09e32613a959c",
+      "tie-interpreter/reference-process.json": "10382df736454fd1d75999d2c7e783c994e359b3fdfc1d38585388fe5779bc26",
+      "tie-interpreter/reference.stdout": "3fdd9b18185f0d044932d40b4d1dfdf91b9bc312d2116166e1b378347853a425",
+      "tie-interpreter/reference.stderr": "3fcb3906087e46d3f59304b11eff06e0bd73b45089b0e1304664273f33cfbb6d",
+      "tie-interpreter/emu.log": "5a8cc71793559b0bbfc5f5c2ba1158f48820c67055f2a3f3713ae7901bd25487"
+    }
+  },
+  "limits": "Byte equality covers these two programs and their MMIO observations. Paused VU RAM, phase-aligned timing, MFIFO and physical-console coverage remain open."
+}

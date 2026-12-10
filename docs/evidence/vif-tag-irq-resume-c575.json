@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "id": "C575",
+  "date": "2026-12-08",
+  "host": "macOS ARM64",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Observe and resume a packed UNPACK split across CNT and a zero-qword END with an IRQ-marked CNT, on VIF0 and VIF1.",
+  "fixture_sha256": "e25e5c74f04d1a5dea9065e57e648a4d70210bd4c368eebf33eb170272e4a5b9",
+  "runner_sha256": "abe6ef5bf26a994d4faf5636976a83a167990cd3bf43c51614da51bcabcc5763",
+  "cases": 24,
+  "case_pairs": 12,
+  "linked_events": [
+    "CNT IRQ",
+    "STR clear",
+    "IRQ acknowledgment",
+    "STR restart",
+    "END completion"
+  ],
+  "first_observation_fields": [
+    "VPS",
+    "NUM",
+    "MARK"
+  ],
+  "first_observations": {
+    "vif0-v4-16-signed": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif0-v4-16-unsigned": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif0-v4-8-signed": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif0-v4-8-unsigned-skip": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif0-v4-5-four": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        2,
+        4660
+      ]
+    },
+    "vif0-v4-5-three-skip": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif1-v4-16-signed": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif1-v4-16-unsigned": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif1-v4-8-signed": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif1-v4-8-unsigned-skip": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    },
+    "vif1-v4-5-four": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        2,
+        4660
+      ]
+    },
+    "vif1-v4-5-three-skip": {
+      "TIE_off": [
+        0,
+        0,
+        22136
+      ],
+      "TIE_on": [
+        1,
+        1,
+        4660
+      ]
+    }
+  },
+  "completed_partitions_equal": true,
+  "mailbox_sha256": "8b4e333eb912d502a41e8ebffb55713c1b3fe9909b48014ed71b4dc77c034303",
+  "mailbox_bytes_equal": 3200,
+  "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+  "process_groups_reaped": true,
+  "reproduction": {
+    "prior_fixture": {
+      "file": "tests/fixtures/vif-tag-packed-reference.json",
+      "sha256": "52765c1d69e7b80db27e6a1ab9b45c78a4d617778636c91d3ce463d138fd77a7"
+    },
+    "archive": {
+      "file": ".work/m5-vif-tag/2026-12-08/C575-vif-tag-irq-resume/C575-vif-tag-irq-resume.zip",
+      "sha256": "812545906750f87b6a26baedbcd5714bab19ce84bd6fb247511eda017cfca05a",
+      "entries": 9,
+      "bytes": 10114
+    }
+  },
+  "scope_limits": "Own observations use literal expectations and the completed C574 mailbox. Independent PCSX2 and console execution, VU RAM at the pause and save/load during a pause remain open."
+}

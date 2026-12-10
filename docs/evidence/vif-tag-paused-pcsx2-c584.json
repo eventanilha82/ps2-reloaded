@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "id": "C584",
+  "date": "2026-12-08",
+  "parent": "C576",
+  "scope": "Unmasked VIF0 and VIF1 packed-tag IRQ. PCSX2 recompiler and interpreter on the same reference as C583.",
+  "control": "Waiting for 120 instead of 3 VBlanks changes one guest byte and holds both transfers at the 90-frame reference stop.",
+  "runs": {
+    "paused": {
+      "elf_sha256": "a4d6c7e353ea769377e4c26728fcee4966368f4dd540d0832c57adb53de4766d",
+      "runs": {
+        "recompiler": {
+          "stop": [
+            90,
+            442368000,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "02712afc84e99915e8bd4d310768aa44b6e3c3ff23d563c139cb62364f912f88",
+          "mailbox_equal": true,
+          "vu_words_equal": [
+            true,
+            true
+          ],
+          "vu_words": [
+            [
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ],
+            [
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ]
+          ],
+          "snapshot_sha256": "3574775f63d6280229082e7aef0154ef8ba4b704f2268a084f3126312854e729"
+        },
+        "interpreter": {
+          "stop": [
+            90,
+            442368005,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "02712afc84e99915e8bd4d310768aa44b6e3c3ff23d563c139cb62364f912f88",
+          "mailbox_equal": true,
+          "vu_words_equal": [
+            true,
+            true
+          ],
+          "vu_words": [
+            [
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ],
+            [
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ]
+          ],
+          "snapshot_sha256": "4e3e73e76f5b0c0eca1e2ad1fc5da35498569a19a233c047bc96e827afdadcf3"
+        }
+      }
+    },
+    "resumed": {
+      "elf_sha256": "b59403130a99ce5f7461d1bd61da503c37690ab80fa445ef1b6052737008f942",
+      "runs": {
+        "recompiler": {
+          "stop": [
+            90,
+            442368000,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "5bc51691465ad57a489b258384097e5c7b05dbb40b9c10d8f4f85b4c72764f51",
+          "mailbox_equal": false,
+          "vu_words_equal": [
+            true,
+            true
+          ],
+          "vu_words": [
+            [
+              34952,
+              39321,
+              43690,
+              48059,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ],
+            [
+              248,
+              248,
+              248,
+              128,
+              248,
+              0,
+              0,
+              128,
+              0,
+              248,
+              0,
+              0,
+              248,
+              0,
+              0,
+              0,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ]
+          ],
+          "snapshot_sha256": "b33dc9498d94dca8bec1850ca4162b8e77fc11c4a578940c0a72d2503936a3d1"
+        },
+        "interpreter": {
+          "stop": [
+            90,
+            442368002,
+            "frame limit reached"
+          ],
+          "mailbox_sha256": "5bc51691465ad57a489b258384097e5c7b05dbb40b9c10d8f4f85b4c72764f51",
+          "mailbox_equal": false,
+          "vu_words_equal": [
+            true,
+            true
+          ],
+          "vu_words": [
+            [
+              34952,
+              39321,
+              43690,
+              48059,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ],
+            [
+              248,
+              248,
+              248,
+              128,
+              248,
+              0,
+              0,
+              128,
+              0,
+              248,
+              0,
+              0,
+              248,
+              0,
+              0,
+              0,
+              3735929054,
+              3735929054,
+              3735929054,
+              3735929054
+            ]
+          ],
+          "snapshot_sha256": "f5365ee3aeae337916fec30750073d9956a3cd89a2b035afa1c352dc6b1a419c"
+        }
+      }
+    }
+  },
+  "post_str_guest_read": {
+    "same_in_both_pcsx2_modes": true,
+    "different_bytes_vs_aot": 90,
+    "different_words_vs_aot": 28,
+    "pre_ack_words_equal": 14,
+    "differences": {
+      "vif0-v4-16-unsigned-split": [
+        {
+          "field": "mark",
+          "aot": "00005678",
+          "pcsx2": "00001234"
+        },
+        {
+          "field": "num",
+          "aot": "00000000",
+          "pcsx2": "00000001"
+        },
+        {
+          "field": "str",
+          "aot": "00000000",
+          "pcsx2": "00000100"
+        },
+        {
+          "field": "completion_irq",
+          "aot": "00000001",
+          "pcsx2": "00000000"
+        },
+        {
+          "field": "vu_0_x",
+          "aot": "00008888",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_0_y",
+          "aot": "00009999",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_0_z",
+          "aot": "0000aaaa",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_0_w",
+          "aot": "0000bbbb",
+          "pcsx2": "deadc0de"
+        }
+      ],
+      "vif1-v4-5-four-split": [
+        {
+          "field": "mark",
+          "aot": "00005678",
+          "pcsx2": "00001234"
+        },
+        {
+          "field": "num",
+          "aot": "00000000",
+          "pcsx2": "00000002"
+        },
+        {
+          "field": "str",
+          "aot": "00000000",
+          "pcsx2": "00000100"
+        },
+        {
+          "field": "completion_irq",
+          "aot": "00000002",
+          "pcsx2": "00000000"
+        },
+        {
+          "field": "vu_0_x",
+          "aot": "000000f8",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_0_y",
+          "aot": "000000f8",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_0_z",
+          "aot": "000000f8",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_0_w",
+          "aot": "00000080",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_1_x",
+          "aot": "000000f8",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_1_y",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_1_z",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_1_w",
+          "aot": "00000080",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_2_x",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_2_y",
+          "aot": "000000f8",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_2_z",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_2_w",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_3_x",
+          "aot": "000000f8",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_3_y",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_3_z",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        },
+        {
+          "field": "vu_3_w",
+          "aot": "00000000",
+          "pcsx2": "deadc0de"
+        }
+      ]
+    }
+  },
+  "observation": "Each reference snapshot preserves the 20 VU RAM canaries in each paused channel and matches the 20 completed words after resumption. The immediate guest reads after writing STR show PCSX2 still active, with VU RAM canaries, while the AOT observations reflect completion.",
+  "limits": "The captures do not align clocks between runtimes or select physical-console timing. PCSX2 completes the same writes by frame 90.",
+  "archive": {
+    "file": ".work/m5-vif-tag/2026-12-08/C584-pcsx2-vif-paused/C584-vif-ram-and-irq-timing.zip",
+    "sha256": "9eff68c48cde7e413937ca3b12edf6478ed628bf9e48a205cf6a13f5a896e32a",
+    "bytes": 40762,
+    "entries": 33
+  }
+}

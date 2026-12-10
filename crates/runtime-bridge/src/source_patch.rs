@@ -525,6 +525,7 @@ pub(crate) fn stage_runtime(upstream: &Path, destination: &Path, compute: bool) 
     let mut followups = vec![
         include_str!("../../../patches/ps2-web-recomp-vif-tag.toml"),
         include_str!("../../../patches/ps2-web-recomp-dmac-chcr.toml"),
+        include_str!("../../../patches/ps2-web-recomp-dmac-mfifo.toml"),
     ];
     if compute {
         followups.push(include_str!(
@@ -980,6 +981,7 @@ mod tests {
             "vif.cpp",
             "vif.hpp",
             "dmac.cpp",
+            "dmac.hpp",
             "ipu/ipu.cpp",
             "vu_micro.cpp",
             "hw.cpp",
@@ -1007,6 +1009,7 @@ mod tests {
         .unwrap();
         stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
         let card = fs::read_to_string(destination.join("iop/sio2.cpp")).unwrap();
+        let original_dmac = fs::read_to_string(source.join("dmac.hpp")).unwrap();
         let original_vif = fs::read_to_string(source.join("vif.cpp")).unwrap();
         let original_ipu = fs::read_to_string(source.join("ipu/ipu.cpp")).unwrap();
         std::os::unix::fs::symlink(source.join("vif.cpp"), destination.join("vif.cpp")).unwrap();
@@ -1036,8 +1039,14 @@ mod tests {
             include_str!("../../../native/state_format.hpp")
         );
         let system = fs::read_to_string(destination.join("system.cpp")).unwrap();
+        let dmac = fs::read_to_string(destination.join("dmac.hpp")).unwrap();
         let vif = fs::read_to_string(destination.join("vif.cpp")).unwrap();
         let ipu = fs::read_to_string(destination.join("ipu/ipu.cpp")).unwrap();
+        assert!(dmac.contains("bool vif1_mfifo_payload_waiting();"));
+        assert_eq!(
+            fs::read_to_string(source.join("dmac.hpp")).unwrap(),
+            original_dmac
+        );
         assert_ne!(ipu, original_ipu);
         assert_eq!(
             fs::read_to_string(source.join("ipu/ipu.cpp")).unwrap(),
@@ -1082,6 +1091,10 @@ mod tests {
         );
         stage_iop(&source.join("iop"), &destination.join("iop")).unwrap();
         stage_runtime(&source, &destination, false).unwrap();
+        assert_eq!(
+            fs::read_to_string(destination.join("dmac.hpp")).unwrap(),
+            dmac
+        );
         assert_eq!(
             fs::read_to_string(destination.join("vif.cpp")).unwrap(),
             vif

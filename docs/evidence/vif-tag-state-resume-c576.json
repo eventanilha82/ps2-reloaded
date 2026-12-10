@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "C576",
+  "date": "2026-12-08",
+  "host": "macOS ARM64",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Owned AOT fixture. Continuous execution and fresh-process restoration across simultaneous CNT-tag IRQs on VIF0 and VIF1, using the ordinary v44 snapshot family with graphics disabled.",
+  "inputs": {
+    "runner_sha256": "16ac93cfb9a66cabbffc319020b31db8fc0e96bd6413ff53b525f1a3ac848c02",
+    "elf_sha256": "b59403130a99ce5f7461d1bd61da503c37690ab80fa445ef1b6052737008f942",
+    "iso_sha256": "d9a92118f422660a1ca3746fe6232399919d9220246bb94e77f5e7a738e64d3c"
+  },
+  "snapshot_format": 44,
+  "seed": {
+    "frame": 1,
+    "sha256": "934a2d7243cf823884317aa790ce55c2a52d4b39cd6d57d0fe735a27c09c095e",
+    "pending_cnt_irq_mask": 3,
+    "end_tag_qwc": 0,
+    "IRQ_ack_after_vblank_starts": 3,
+    "channels": [
+      {
+        "vif": 0,
+        "pending_words": [
+          "0x6d014000",
+          "0x99998888"
+        ],
+        "vps": 1,
+        "num": 1,
+        "mark": 4660,
+        "end_tadr": 1064992,
+        "chcr": "0x900000c5",
+        "qwc": 0,
+        "preserved_vu_words": 20,
+        "initial_vu_word": "0xdeadc0de"
+      },
+      {
+        "vif": 1,
+        "pending_words": [
+          "0x6f040000",
+          "0x801fffff"
+        ],
+        "vps": 1,
+        "num": 2,
+        "mark": 4660,
+        "end_tadr": 1065056,
+        "chcr": "0x900000c5",
+        "qwc": 0,
+        "preserved_vu_words": 20,
+        "initial_vu_word": "0xdeadc0de"
+      }
+    ]
+  },
+  "final": {
+    "frame": 4,
+    "sha256": "556519712506b2ba56650ea7852c4687de33d38ffa530de4e1eb36fdc865cd23",
+    "full_snapshot_bytes_equal": 42025387,
+    "guest_mailbox_bytes_equal": 320,
+    "mailbox_sha256": "79933447baa4e5b18bb76ba8663c247515832eab46105adc865ccf5eefac4396",
+    "continuous_and_restored_stop": "[ee] stopped after 5 frames, 29491201 cycles: frame limit reached",
+    "fresh_process_loaded_frame": 1,
+    "supervised_groups_closed": 5
+  },
+  "control": {
+    "state_offset": 33573808,
+    "mailbox_offset": 84,
+    "single_byte": "88 -> 89",
+    "observed_VIF0_X": [
+      "00008888",
+      "00008889"
+    ],
+    "other_mailbox_bytes_preserved": 319,
+    "stop_cycles_unchanged": true
+  },
+  "reproduction": {
+    "script": {
+      "file": ".work/m5-vif-tag/2026-12-08/C576-vif-tag-state-resume/experiment.py",
+      "sha256": "3aed5bd556f0976c54f9e2960c127819c52677856959bc54983052ba46dda08c"
+    },
+    "command": "python3 .work/m5-vif-tag/2026-12-08/C576-vif-tag-state-resume/experiment.py --work .work/m5-vif-tag/2026-12-08/C576-vif-tag-state-resume/replay-new",
+    "expected_mailbox": {
+      "file": ".work/m5-vif-tag/2026-12-08/C576-vif-tag-state-resume/replay-02/expectations.json",
+      "sha256": "87c8a85a6ccdcfe64572000d705462a51e075881f94129057049e17fe44c0e00"
+    },
+    "result": {
+      "file": ".work/m5-vif-tag/2026-12-08/C576-vif-tag-state-resume/replay-02/result.json",
+      "sha256": "93dd5179668333f2ca6608e529814edefef4f31526b6f1cb52ea5c0fbe20cd45"
+    },
+    "representative_states": {
+      "file": ".work/m5-vif-tag/2026-12-08/C576-vif-tag-state-resume/replay-02/representative-own-states.zip",
+      "sha256": "b60ee187ac0c145dccb93c5e5884df3c295afb4e965a5243ae91a55d836ae8c7",
+      "bytes": 84721
+    }
+  },
+  "pending": [
+    "Independent PCSX2 or console observation of VU RAM during the pause.",
+    "Other DMA chain types, fill cycles and game-level timing."
+  ]
+}
