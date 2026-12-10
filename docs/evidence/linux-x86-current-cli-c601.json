@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "C601",
+  "date": "2026-12-09",
+  "scope": "C595 Linux x86_64 package, fresh consumer extraction in offline Debian amd64 userland via Rosetta, Vulkan/Lavapipe, Xvfb and dummy audio.",
+  "archive_sha256": "16743aa878e9f5a23afc0215351110c959cf386352afe4ad167939bda87cae67",
+  "launcher_sha256": "eb255e5551dda122356e4eec050d63cab2404159749bb6350a8884d85c76253a",
+  "verified_payload_files": 1041,
+  "offline_bootstrap_from_package_with_pinned_git_and_EE_sources_seeded_in_guest": true,
+  "first_offline_bootstrap_stopped_for_unseeded_EE_sources": true,
+  "compiler_tools": {
+    "actual_public_command": true,
+    "before_build_state": "pending",
+    "after_build_state": "adapted-verified",
+    "cache_files_preserved": 3,
+    "bootstrap_compilers_preserved": 0,
+    "requested_state_never_created": true,
+    "CLI_SHA256": "eb255e5551dda122356e4eec050d63cab2404159749bb6350a8884d85c76253a",
+    "inspection_does_not_certify_build_readiness": true
+  },
+  "backend": "vulkan",
+  "spu2": "web-recomp",
+  "cli_frame_scale_checks": [
+    {
+      "name": "default-scale",
+      "frames": 1,
+      "cycles": 5898242,
+      "scale": 1
+    },
+    {
+      "name": "explicit-1x",
+      "frames": 5,
+      "cycles": 25614905,
+      "scale": 1
+    },
+    {
+      "name": "explicit-3x",
+      "frames": 8,
+      "cycles": 40402403,
+      "scale": 3
+    },
+    {
+      "name": "explicit-8x",
+      "frames": 8,
+      "cycles": 40402403,
+      "scale": 8
+    }
+  ],
+  "cli_timeout": {
+    "requested_seconds": 3,
+    "wall_seconds": 3.8463836690000335,
+    "observed_alive": true,
+    "native_PID_and_PGID_absent_after_CLI_return": true
+  },
+  "cli_discovery_round_limit": {
+    "ceiling_1_actual_rounds": 1,
+    "ceiling_3_actual_rounds": 2,
+    "limited_observed_frames": 0,
+    "limited_observed_halt": "missing code at 0x00110000 (ra 0x00100014)",
+    "complete_observed_frames": 2,
+    "complete_observed_halt": "frame limit reached",
+    "limited_final_VU_interpreted_calls": 1,
+    "complete_final_VU_interpreted_calls": 0,
+    "final_FIFO": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "final_VU": 37,
+    "final_boot": {
+      "argc": 1,
+      "argv0": "cdrom0:\\SMOK_000.00;1",
+      "done": 1112493908
+    },
+    "limited_final_cycles": 40402403,
+    "both_cached_artifacts_preserved": true,
+    "whole_state_or_timing_equivalence_qualified": false
+  },
+  "cli_rejected_bounds": [
+    "zero-discovery-frames",
+    "zero-rounds",
+    "too-many-rounds",
+    "headless-without-frames",
+    "zero-frames",
+    "zero-timeout"
+  ],
+  "cli_option_report_sha256": "7b098ac355d9badd3e45a42f38bcaf7fff7cbda0467783d56730f5b7f1dafdea",
+  "virtual_X11_open_and_terminal_save_modes": [
+    "normal",
+    "warm"
+  ],
+  "identical_whole_state_inline_and_resumed": true,
+  "identical_whole_state_after_terminal_save": true,
+  "original_GS_component_passed": true,
+  "original_GS_component_cases": 172,
+  "original_GS_component_failures": 0,
+  "owned_ISO_preserved": true,
+  "cached_files_preserved": 5,
+  "guest_processes_drained": 64,
+  "host_vm_group_drained": true,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C601-linux-current-cli/C601-linux-current-cli-proof.zip",
+    "sha256": "5ccb91ef3b98aba697b6f24c51e40b51388f6b61b844f61d40954fd4e885d588",
+    "bytes": 123419,
+    "entries": 30
+  },
+  "limits": "Synthetic ISO on software graphics and dummy audio. The Debian guest already contains the system toolchain. Physical devices, retail games and install on a separate user host remain separate tests."
+}

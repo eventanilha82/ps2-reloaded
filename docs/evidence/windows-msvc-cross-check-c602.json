@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "C602",
+  "date": "2026-12-09",
+  "scope": "Windows x86_64 Rust target type checking of the working tree on macOS ARM64 using the pinned official Rust 1.100.0 compiler and standard libraries.",
+  "source_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "source_worktree_patch": ".work/m5-m7-closeout/2026-12-09/main-lote-m5-m7-c600.patch",
+  "source_worktree_patch_sha256": "129fc43c4bfd532dc65815357fd55a51938e76659bff7cf7abf442e73012a250",
+  "target": "x86_64-pc-windows-msvc",
+  "host": "aarch64-apple-darwin",
+  "rust_release_manifest_sha256": "3051e859570f64a8c5acb9d09e87425db52c7d97287c67e8f6d57d7d34ef9258",
+  "toolchain_inputs": {
+    "rustc-apple.tar.xz": {
+      "url": "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-aarch64-apple-darwin.tar.xz",
+      "sha256": "3fcd7f1709f62dda58bf4db2dcfd630a451e750aadaaa551a21cc4a627a37b4c",
+      "bytes": 51389176
+    },
+    "rust-std-apple.tar.xz": {
+      "url": "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-aarch64-apple-darwin.tar.xz",
+      "sha256": "9345645b6f56eea28bf8cc2c0f628a61d507a688f91c1bec5ae6bfad216a16c7",
+      "bytes": 30458808
+    },
+    "rust-std-msvc.tar.xz": {
+      "url": "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "24ad2f28791e08a573b9c7df5efa3ace884eecd1fa7e7f5b62c65f4b49bb4532",
+      "bytes": 23418404
+    }
+  },
+  "command": [
+    "scripts/cargo.sh",
+    "check",
+    "--locked",
+    "--workspace",
+    "--all-targets",
+    "--target",
+    "x86_64-pc-windows-msvc"
+  ],
+  "environment": {
+    "CARGO_NET_OFFLINE": "true",
+    "RUSTC": ".work/m7-closeout/2026-12-09/C601-linux-current-cli/windows-typecheck/sysroot/bin/rustc",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS": "-Ctarget-feature=+crt-static"
+  },
+  "exit": 0,
+  "all_rust_targets_checked": true,
+  "warnings": 2,
+  "official_log_sha256": "e9f109106d4b0e0a26454dce227ef73a45c2a54309dc879575f5ec2413bb6ad0",
+  "homebrew_compiler_control": "The official standard library was rejected by the Homebrew rustc metadata check. Pairing it with the official rustc completed the check.",
+  "limits": "This check type-checks Windows-gated Rust and the CI examples. Native MSVC linking, package creation, D3D12/WARP, Windows Job execution and physical host tests retain their own gates.",
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C602-windows-rust-target/C602-windows-rust-target-proof.zip",
+    "sha256": "2680695a6ece6ca9d580a8f24011209324ccf35d3f300d78ac399446515425e1",
+    "bytes": 40835,
+    "entries": 6
+  }
+}

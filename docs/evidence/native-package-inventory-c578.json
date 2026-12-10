@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "C578",
+  "date": "2026-12-08",
+  "host": "macOS ARM64",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Read-only audit of the three retained archives through fresh extraction and the current package verifier on the development Mac.",
+  "packages": {
+    "macos-arm64": {
+      "source": "489003414b22931d9cc6a71790d4647117bd7fe3",
+      "archive_SHA256": "1b32893257345fbbc55034b9afecb1e242fb85971c02776ddee250293ce604df",
+      "launcher_SHA256": "3afe41e040ba189ab22809dde348d0bb9aa8af82fbd3cae95fe80ed2887d3101",
+      "inventory_files": 5006,
+      "dependency_notice_directories": 54,
+      "gs_inputs": true
+    },
+    "linux-x86_64": {
+      "source": "f96a4101142860b57e30265ae1587799c2da9e79",
+      "archive_SHA256": "331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e",
+      "launcher_SHA256": "408edab457b81f98326bddba2a7de2f44bf20858e0f2d725c26bea8625cd597c",
+      "inventory_files": 960,
+      "dependency_notice_directories": 50,
+      "gs_inputs": true
+    },
+    "windows-x86_64": {
+      "source": "f96a4101142860b57e30265ae1587799c2da9e79",
+      "archive_SHA256": "f7ed8d6dbf55c1c4663d8911772c7c7929f78c300effc26f3120ab058f41f0a3",
+      "launcher_SHA256": "85838c3af66055fbd4072ec007e77d697116f84cf7ca6ecf86243cc8ef02c14d",
+      "inventory_files": 967,
+      "dependency_notice_directories": 50,
+      "gs_inputs": true
+    }
+  },
+  "controls": {
+    "strict_inventory_passed": true,
+    "strict_inventory_rejected_added_test_marker": true,
+    "installed_verifier_accepted_test_marker": true,
+    "installed_verifier_rejected_truncated_third_party_notice": true,
+    "installed_verifier_passed_after_notice_restored": true,
+    "test_marker_preserved": true
+  },
+  "macos": {
+    "signature": "ad-hoc-local",
+    "strict_signature_verified": true,
+    "accessible_developer_id_application_identities": 0,
+    "notarized": false
+  },
+  "reproduction": {
+    "command": "python3 .work/m5-m7-closeout/2026-12-08/C578-package-inventory/audit.py",
+    "script": {
+      "file": ".work/m5-m7-closeout/2026-12-08/C578-package-inventory/audit.py",
+      "sha256": "83a6c190149040172947098f54a6d29d9deb0e523c1c071d8bb6da31e388a16d"
+    },
+    "result": {
+      "file": ".work/m5-m7-closeout/2026-12-08/C578-package-inventory/result.json",
+      "sha256": "211f09a9a793ca3eed3b647c9d4590ea64f9c79ed038bff27920c30435032ed5"
+    }
+  },
+  "pending": [
+    "Clean end-user installation and update recovery with native execution.",
+    "Current Linux and Windows build and execution on qualified hosts.",
+    "Developer ID and Apple notarization when the delivery channel requires them."
+  ]
+}

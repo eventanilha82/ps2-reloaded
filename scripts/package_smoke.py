@@ -350,9 +350,14 @@ def exercise(args, work, consumer, platform, native, upgrade):
             env['VK_ICD_FILENAMES'] = icd
         study = project / '.work/consumer-native-proof'
         incremental_work = study / 'incremental'
-        run('consumer-native-incremental', consumer_command(project, executable, consumer_archive, incremental_work),
+        # A retained predecessor's script may accept only explicit mixer names.
+        # Test omission when qualifying a newly produced Linux package.
+        incremental_spu2 = None if platform == 'linux-x86_64' and not upgrade else 'pcsx2'
+        run('consumer-native-incremental',
+            consumer_command(project, executable, consumer_archive, incremental_work, spu2_option=incremental_spu2),
             project, seconds=1200)
-        incremental = verify_consumer_result(project, executable, consumer_archive, incremental_work, expected_backend)
+        incremental = verify_consumer_result(project, executable, consumer_archive, incremental_work, expected_backend,
+                                             spu2_option=incremental_spu2)
         native_proof = {'report': native_proof, 'report_SHA256': digest(report_path),
                         'retained_report': (Path('native-reports') / report_path.relative_to(study)).as_posix(),
                         'retained_options_report': (Path('native-reports') /

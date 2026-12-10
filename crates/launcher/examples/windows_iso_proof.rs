@@ -192,7 +192,7 @@ fn build_command(
     archive: &Path,
     dependencies: &Path,
     iso: &Path,
-    audio: spu2::Backend,
+    audio: Option<spu2::Backend>,
 ) -> Command {
     let mut command = cli_command(ctx, cli);
     command
@@ -201,9 +201,11 @@ fn build_command(
         .arg(archive)
         .arg("--iso")
         .arg(iso)
-        .args(["--frames", "2", "--rounds", "3", "--spu2", audio.name()])
-        .arg("--dependency-archives")
-        .arg(dependencies);
+        .args(["--frames", "2", "--rounds", "3"]);
+    if let Some(audio) = audio {
+        command.args(["--spu2", audio.name()]);
+    }
+    command.arg("--dependency-archives").arg(dependencies);
     command
 }
 #[allow(clippy::too_many_arguments)]
@@ -213,13 +215,13 @@ fn public_build(
     archive: &Path,
     dependencies: &Path,
     iso: &Path,
-    audio: spu2::Backend,
+    audio_option: Option<spu2::Backend>,
     directory: &Path,
     label: &str,
     cancel: &AtomicBool,
 ) -> Result<(gs_runner::Build, Receipt)> {
     let output = call_cli(
-        build_command(ctx, cli, archive, dependencies, iso, audio),
+        build_command(ctx, cli, archive, dependencies, iso, audio_option),
         &directory.join(format!("cli-build-{label}.log")),
         true,
         1200,
@@ -240,6 +242,7 @@ fn public_build(
         serde_json::to_value(&selected)? == serde_json::to_value(&verified)?,
         "CLI output differs from the registered artifact"
     );
+    let audio = audio_option.unwrap_or(spu2::Backend::WebRecomp);
     ensure!(
         selected.backend == runtime_bridge::gs_backend::Backend::Direct3d12
             && selected.spu2 == Some(audio),
@@ -715,7 +718,14 @@ fn interrupted_build(
     parent_cancel: &AtomicBool,
 ) -> Result<PathBuf> {
     let log = directory.join("cli-interrupted-build.log");
-    let mut command = build_command(ctx, cli, archive, dependencies, &receipt.source, audio);
+    let mut command = build_command(
+        ctx,
+        cli,
+        archive,
+        dependencies,
+        &receipt.source,
+        Some(audio),
+    );
     stage_interrupt::interrupt_after_prepare(
         &native_stage_root(ctx),
         &mut command,
@@ -847,13 +857,19 @@ fn main() -> Result<()> {
         before_stages == after_stages,
         "Missing dependency option reached native staging"
     );
+    // Exercise the product default in the main Web Recomp run. The no-VU
+    // control passes the mixer explicitly and still checks the same backend.
+    let own_audio_option = match audio {
+        spu2::Backend::WebRecomp => None,
+        spu2::Backend::Pcsx2 => Some(audio),
+    };
     let (built, receipt) = public_build(
         &ctx,
         cli,
         archive,
         dependencies,
         Path::new(&args[3]),
-        audio,
+        own_audio_option,
         &directory,
         "own",
         &cancel,
@@ -1003,7 +1019,7 @@ fn main() -> Result<()> {
         archive,
         dependencies,
         Path::new(&args[4]),
-        audio,
+        Some(audio),
         &directory,
         "no-VU",
         &cancel,
@@ -1027,6 +1043,7 @@ fn main() -> Result<()> {
         "states":states,"whole_state_SHA256":digest,"memory_card_checks":card_checks,"RAM":ram,"control_RAM":control_ram,"native_Win32_modes":["normal","warm"],
         "snapshot_format":audio.snapshot_format(runtime_bridge::gs_backend::Backend::Direct3d12)?,
         "public_direct_ISO_flow_qualified":true,"public_CLI":cli,"frozen_cache":frozen,
+        "own_build_spu2_option":own_audio_option.map(spu2::Backend::name),"control_build_spu2_option":audio.name(),
         "integrity_controls":integrity_controls,"interrupted_native_preparation_observed":true,
         "interrupted_stage":interrupted_stage,"missing_dependency_stages_before":before_stages,
         "missing_dependency_stages_after":after_stages,

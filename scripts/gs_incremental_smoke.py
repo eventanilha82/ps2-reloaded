@@ -86,9 +86,12 @@ def main():
     parser.add_argument('--source-archive', type=Path, required=True)
     parser.add_argument('--dependency-archives', type=Path, help='Packaged Windows GS/SDL archives')
     parser.add_argument('--supervisor', type=Path, help='Native Windows build-Job adapter')
-    parser.add_argument('--spu2', choices=['pcsx2', 'web-recomp'], default='pcsx2')
+    parser.add_argument('--spu2', choices=['pcsx2', 'web-recomp', 'default'], default='pcsx2',
+                        help="'default' omits the option from the launcher's build-gs invocation")
     parser.add_argument('--work', type=Path, required=True, help='Fresh owned output directory')
     args = parser.parse_args()
+    spu2_option = None if args.spu2 == 'default' else args.spu2
+    expected_spu2 = spu2_option or 'web-recomp'
     windows = sys.platform == 'win32'
     targets = {'darwin': 'metal', 'linux': 'vulkan', 'win32': 'direct3d12'}
     if sys.platform not in targets:
@@ -171,7 +174,7 @@ def main():
         origin_path = artifact / 'origin.json'
         if (stage.parent != stage_root.resolve() or stage in selected_stages or
                 selected != json.loads(receipt.read_text(encoding='utf-8')) or
-                selected['backend'] != backend or selected['spu2'] != args.spu2 or
+                selected['backend'] != backend or selected['spu2'] != expected_spu2 or
                 sha(origin_path) != selected['origin_sha256'] or sha(build['runner']) != build['executable_sha256']):
             raise RuntimeError('Public CLI did not register the expected native artifact')
         selected_stages.add(stage)
@@ -212,7 +215,7 @@ def main():
         mounted = re.findall(r'^\[mc\] card in slot 1: (.+)$', text, re.M)
         interpreted = [int(count) for count in re.findall(r'^\[aot\] vu1_interpreted_calls=(\d+)$', text, re.M)]
         required = (f'internal scale: requested=1 effective=1 backend=GS/{backend}',
-                    f'[spu2] backend={args.spu2}', '[host-lifecycle] GS and surface destroyed on owner',
+                    f'[spu2] backend={expected_spu2}', '[host-lifecycle] GS and surface destroyed on owner',
                     f'EXPLICIT_STOP: AOT GS/{backend} returned result=0')
         if (len(stopped) != 1 or stopped[0][0] != '8' or stopped[0][2] != 'frame limit reached' or
                 int(stopped[0][1]) <= 0 or interpreted != [fallback] or dump.stat().st_size != RAM_BYTES or
@@ -246,8 +249,9 @@ def main():
     game = json_result(inspected)['game_id']
     receipt = state / 'games' / game / 'build-gs.json'
     dependency_flags = ['--dependency-archives', str(args.dependency_archives.resolve())] if windows else []
+    spu2_flags = ['--spu2', spu2_option] if spu2_option is not None else []
     output, _ = call('initial-one-round-build', [*command, 'build-gs', 'auto', str(archive),
-        '--iso', str(iso), '--frames', '2', '--rounds', '1', '--spu2', args.spu2, *dependency_flags])
+        '--iso', str(iso), '--frames', '2', '--rounds', '1', *spu2_flags, *dependency_flags])
     first = json_result(output)
     saves = Path(first['build']['save_dir']).resolve()
     if saves != state / 'saves' / game / first['build']['elf_sha256']:
@@ -373,7 +377,8 @@ def main():
     if archive_stamp != (sha(archive), archive.stat().st_mtime_ns):
         raise RuntimeError('Packaged GS source archive changed')
     result = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
-              'backend': refreshed['backend'], 'SPU2': args.spu2, 'CLI_SHA256': sha(cli),
+              'backend': refreshed['backend'], 'SPU2': expected_spu2, 'initial_build_spu2_option': spu2_option,
+              'CLI_SHA256': sha(cli),
               'script_SHA256': sha(Path(__file__)), 'source_archive_SHA256': archive_stamp[0],
               'own_ISO_SHA256': OWN_ISO, 'game_id': game, 'state': str(state),
               'scope': 'Owned public direct-ISO build, VU recording, incremental update/cancellation/retry and runtime refresh; no retail game, physical AV or FPS acceptance.',

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "C568",
+  "date": "2026-12-08",
+  "scope": "The verified macOS Metal ZIP launcher with the project's pinned sources and a new synthetic ISO profile on the prepared Mac.",
+  "package_source_commit": "489003414b22931d9cc6a71790d4647117bd7fe3",
+  "launcher_sha256": "3afe41e040ba189ab22809dde348d0bb9aa8af82fbd3cae95fe80ed2887d3101",
+  "fixture_iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+  "option_omitted": "--spu2",
+  "registered_and_observed_spu2": "web-recomp",
+  "backend": "metal",
+  "scale": 2,
+  "stop": [8, 40402403, "frame limit reached"],
+  "negative_control": "An invalid mixer is refused with exit 2 before creating a state directory.",
+  "runtime_log_sha256": "af00daea50edd36a5814e13822a5226a0b0c2aefad1525ef9cad5b9c611017e5",
+  "reproduction": {
+    "file": ".work/m7-closeout/2026-12-08/C568-mac-default-mixer/C568-mac-default-mixer.zip",
+    "sha256": "1aea2b9eb90721c6180eb9db36475b0b9f489c04c3c7fafba8ae59614f10bc1b",
+    "bytes": 7778,
+    "entries": 16
+  }
+}

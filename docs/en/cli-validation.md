@@ -15,7 +15,7 @@ Each result retains its revision and platform; global M7 coverage remains open.
 | `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Owned discovery/AOT/registration on all three hosts. `auto` needs no title registration. Mac and Linux compare one round with convergence in two under a ceiling of three. Invalid bounds are refused before creating state. | Broaden commercial game coverage in direct mode. |
 | `build-gs GAME ARCHIVE` | Mac AOT import with header binding, preserved ordinary build and separate artifact. | Import is not implemented on other hosts. |
 | `build-gs --dependency-archives DIR` | The Windows ZIP CLI prepares GS/SDL from pinned sources. Missing inputs are refused before staging. The other hosts refuse the option. | Clean-host installation and game coverage. |
-| `build-gs --spu2 MIXER` | Both mixers in the owned Windows flow and Mac components; the new Mac proof uses `pcsx2`. The declared default is `web-recomp`. | Complete defaults/combinations in native direct flows and game audio acceptance. |
+| `build-gs --spu2 MIXER` | Both mixers in the owned Windows flow and Mac components. Omitting `--spu2` selects `web-recomp` on the C590 Metal ZIP with both GoWs and on the `f96a410` and C595 Linux TAR.GZ archives with an owned ISO on Lavapipe. An invalid mixer is refused before state creation. [C568](../evidence/macos-metal-default-spu2.json) · [C592](../evidence/macos-metal-c592-retail.json) · [C594](../evidence/linux-x86-default-spu2-c594.json) · [C598](../evidence/linux-x86-current-upgrade-c598.json) | Run the omission control on the Windows ZIP and qualify in-game audio. |
 | `run GAME --native-gs --headless --frames N --timeout S --scale N` | All three packages check frame limits of 1/5/8 and the default 1× scale. Mac/Linux exercise 1×/3×/8× and a 3 s deadline with POSIX groups. Windows exercises 1×/2×/3× and a 5 s deadline with a Job under both mixers. The tests confirm precedence under a conflicting environment and refusals before launch. | Physical window/audio/FPS and retail game scales/scenes. |
 | `run GAME` | Ordinary path retained; manifest scale, integrity and launch staging have separate proofs. | Final acceptance after native GS adoption and per-platform coverage. |
 | `verify GAME [--native-gs]` | Artifact hashes, architecture and GPU resources/libraries; corruption controls on all three hosts. | Keep verification aligned with future build origins. |
@@ -57,6 +57,17 @@ mixer. The Windows ZIP at `8fa50bb` passes the same update on
 D3D12/WARP with `pcsx2`. [Windows proof](../evidence/windows-x86-package-8fa50bb.json).
 [C423](../evidence/native-package-incremental.json) · [C436](../evidence/linux-x86-package-3983c6a.json).
 
+When qualifying a newly produced Linux package, the incremental test
+omits `--spu2` from the CLI invocation. The migration test passes `pcsx2`
+explicitly to the predecessor script. The `f96a410` script accepts `pcsx2`
+and rejects the new test driver's `default` value. The receipt regression
+passes on the Mac. With the extracted `f96a410` CLI, the current driver
+verifies that `web-recomp` is selected and retained through `compile-vu`
+and `refresh-runtime`. [C579](../evidence/package-incremental-legacy-spu2-c579.json) · [C594](../evidence/linux-x86-default-spu2-c594.json).
+C598 repeats the lifecycle with the C595 TAR.GZ after migrating the same
+installation path. All three profiles record `web-recomp` and the replays
+preserve RAM, cycles and card. [C598](../evidence/linux-x86-current-upgrade-c598.json).
+
 ## Reproduction
 
 After preparing the owned program with
@@ -90,6 +101,17 @@ at `3983c6a` passed with the owned ISO.
 [Integration and scope](../evidence/linux-package-cli-options-gate.json) ·
 [CI result](../evidence/linux-x86-package-3983c6a.json).
 
+C601 repeats the gate with the CLI extracted from the C595 TAR.GZ on
+offline Debian amd64 via Rosetta. The four controls stop at 1/5/8/8 frames
+and confirm 1×/1×/3×/8× scales. The three-second timeout observes the
+running child and confirms that the process and group exit. Five cache
+files retain their SHA-256 and mtime. [C601](../evidence/linux-x86-current-cli-c601.json).
+
+C606 uses `build-gs auto --iso` for both GoWs through the C595 CLI. Omitting
+`--spu2` selects `web-recomp` in each game's receipt and runner. `verify`
+passes on both profiles, and the four cached boots stop at the actual
+600-frame limit. [C606](../evidence/linux-x86-current-retail-c606.json).
+
 The Windows consumer proof uses the same native CI driver with the extracted
 CLI. For both mixers it requires identical inspection through the environment
 and explicit `--project`, actual stops at 1/5/8 frames, and default 1× and
@@ -104,6 +126,12 @@ files retain their SHA-256 and mtime with both mixers.
 [CI driver](../../crates/launcher/examples/windows_iso_proof.rs) ·
 [Windows package](../evidence/windows-x86-package-c4ed8b1.json) ·
 [Windows 3× proof](../evidence/windows-x86-cli-scale-36ea06f.json).
+
+C602 runs `cargo check --workspace --all-targets` for
+`x86_64-pc-windows-msvc` with the official Rust 1.100.0 toolchain on Mac ARM64.
+The CLI and consumer example pass the Windows target check. The current Windows
+ZIP still needs the native D3D12 test that omits `--spu2`.
+[C602](../evidence/windows-msvc-cross-check-c602.json).
 
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·

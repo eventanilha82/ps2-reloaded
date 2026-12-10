@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "C598",
+  "date": "2026-12-09",
+  "scope": "Offline same-path update from f96a410 to the C595 working-tree TAR.GZ, on prepared Debian amd64 via Rosetta, Vulkan/Lavapipe and owned ISO.",
+  "archive_sha256": "16743aa878e9f5a23afc0215351110c959cf386352afe4ad167939bda87cae67",
+  "previous_archive_sha256": "331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e",
+  "launcher_sha256": "eb255e5551dda122356e4eec050d63cab2404159749bb6350a8884d85c76253a",
+  "verified_files_before_after": [
+    960,
+    1041
+  ],
+  "previous_cache_reopened_frames": 8,
+  "previous_cache_files_preserved_sha256_and_mtime": 7,
+  "spu2_option_omitted": true,
+  "mixer_observed": "web-recomp",
+  "owned_ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+  "cycles_per_run": 40402403,
+  "vu1_interpreted_calls": [
+    1,
+    0,
+    0
+  ],
+  "cancel_retry_refresh_passed": true,
+  "current_save_marker_and_card_preserved": true,
+  "closed_command_groups": 16,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C598-linux-current-upgrade/C598-linux-upgrade-proof.zip",
+    "sha256": "f8e5d85a6f2256dc0daceef25d40e14963bd91129b678c8f9951b95538c5a9a2",
+    "bytes": 46790,
+    "entries": 29
+  },
+  "limits": "Physical GPU and audio, clean user hosts and retail execution retain separate tests."
+}

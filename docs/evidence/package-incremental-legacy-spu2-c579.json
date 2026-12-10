@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "C579",
+  "date": "2026-12-08",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Compatibility of the incremental proof driver with older delivery archives and reports.",
+  "predecessor": {
+    "platform": "linux-x86_64",
+    "source": "f96a4101142860b57e30265ae1587799c2da9e79",
+    "archive_sha256": "331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e",
+    "script": "scripts/gs_incremental_smoke.py",
+    "default_value_probe": {"exit": 2, "reason": "invalid choice"},
+    "explicit_pcsx2_probe": {"exit": 1, "reason": "FileNotFoundError at intentionally absent source archive after parsing"},
+    "runtime_state_created": false
+  },
+  "fix": {
+    "migration_mixer": "pcsx2",
+    "new_linux_package_tests_omission": true,
+    "legacy_receipt_accepted_for_explicit_pcsx2": true,
+    "legacy_receipt_rejected_as_omission_proof": true
+  },
+  "regression": {
+    "command": "python3 -m unittest discover -s tests -p test_package.py -k test_explicit_mixer_accepts_legacy_incremental_report -v",
+    "before": "KeyError: 'initial_build_spu2_option'",
+    "after": "1 passed"
+  },
+  "pending": "Fresh Linux and Windows packaged execution for the omission and upgrade gates."
+}

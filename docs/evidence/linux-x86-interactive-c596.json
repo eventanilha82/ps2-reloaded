@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "C596",
+  "date": "2026-12-09",
+  "scope": "Operator validation in an offline local Linux console using the exact C595 TAR.GZ, Debian amd64 via Rosetta and temporary storage.",
+  "archive_sha256": "16743aa878e9f5a23afc0215351110c959cf386352afe4ad167939bda87cae67",
+  "verified_payload_files": 1041,
+  "operator_confirmed": true,
+  "cli_opened": true,
+  "repair_with_synthetic_save_preserved": true,
+  "vm_stop": "Host SIGTERM after operator confirmation, process group reaped.",
+  "vfkit_exit": 1,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C596-linux-interactive/C596-interactive-acceptance.zip",
+    "sha256": "6206fa1e0c9a64a0549e31877d7d057b20a529902a134d67f0025f128d6f092f",
+    "bytes": 59596,
+    "entries": 13
+  },
+  "limits": "Covers interactive CLI opening and package repair in the VM. Physical GPU, audio and installation on user hosts have their own acceptance."
+}

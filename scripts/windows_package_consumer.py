@@ -136,10 +136,15 @@ if errorlevel 1 exit /b 1
         native = json.loads(native_file.read_text(encoding='utf-8'))
         if Path(native['public_CLI']).resolve() != executable.resolve():
             raise RuntimeError('Windows driver substituted a source-checkout launcher')
+        own_spu2_option = None if mode == 'web-recomp' else mode
+        if (native['own_build_spu2_option'] != own_spu2_option or
+                native['control_build_spu2_option'] != mode):
+            raise RuntimeError('Windows consumer did not exercise the requested SPU2 option and control')
         for path in native['frozen_cache']:
             if not Path(path).resolve().is_relative_to(project):
                 raise RuntimeError('Windows proof borrowed an AOT/artifact outside its extracted package')
-        native_reports.append({'mode': mode, 'native_report_SHA256': digest(native_file),
+        native_reports.append({'mode': mode, 'own_build_spu2_option': own_spu2_option,
+                               'control_build_spu2_option': mode, 'native_report_SHA256': digest(native_file),
                                'verified_report_SHA256': digest(report_file)})
         reports.append(report)
         receipt = state / 'games' / native['receipt']['game_id'] / 'build-gs.json'

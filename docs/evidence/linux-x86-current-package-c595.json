@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "C595",
+  "date": "2026-12-09",
+  "scope": "Working-tree Linux x86_64 build and first launch, fresh extraction and same-path repair in an offline Debian amd64 userland via Rosetta in VFKit.",
+  "candidate": {
+    "directory": ".work/m7-package/1796866471766390402/ps2-reloaded-linux-x86_64",
+    "archive": ".work/m7-closeout/2026-12-09/C595-linux-current-package/guest-output/reloaded-linux.tar.gz",
+    "sha256": "16743aa878e9f5a23afc0215351110c959cf386352afe4ad167939bda87cae67",
+    "bytes": 31476977,
+    "source_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+    "source_worktree_dirty": true,
+    "platform": "linux-x86_64",
+    "target": "x86_64-unknown-linux-gnu",
+    "signing": "unsigned",
+    "files": 1041,
+    "notarized": false,
+    "native_gs_inputs": true,
+    "dependency_closure_qualified": false,
+    "game_compatibility_qualified": false,
+    "launcher_sha256": "eb255e5551dda122356e4eec050d63cab2404159749bb6350a8884d85c76253a"
+  },
+  "rust_version": "1.100.0",
+  "source_files": 940,
+  "source_manifest_sha256": "d4d0c90937dbbb133eedb159e755e8d0820711a2289bb8d7c834f9b50ba797dd",
+  "package_integrity_verified_files": 1041,
+  "first_launch_version_and_help": true,
+  "missing_runtime_diagnostic_preserved_state": true,
+  "partial_install_refused_reapplied_and_reopened": true,
+  "persistent_marker_sha256_preserved": true,
+  "offline": true,
+  "process_group_absent": true,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C595-linux-current-package/C595-linux-package-proof.zip",
+    "sha256": "bc2e3ce8b02133b61ddd8fec2f28784b4fa584181958b2c3439b0781aa3045db",
+    "bytes": 68328,
+    "entries": 29
+  },
+  "limits": "The working-tree package has its own build and install proof. Native graphics, audio and retail execution retain their separate gates."
+}

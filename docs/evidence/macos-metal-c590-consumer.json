@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "C590",
+  "date": "2026-12-09",
+  "scope": "Prepared ARM64 Mac, fresh isolated extraction of a working-tree ZIP, synthetic ISO through public CLI.",
+  "candidate": {
+    "archive": "dist/ps2-reloaded-macos-arm64-1796864509927573000.zip",
+    "bytes": 49457505,
+    "sha256": "fe5d119caebe9d3f7d613e8f0729a6d190c0e8dfa82ca2c99d3f7fe94fccbf6a",
+    "source_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+    "source_worktree_dirty": true,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 5064
+  },
+  "launcher_sha256": "04a44342a7f5d07249d1daafed85b8bba1f20f427df797f72d94957c012518f3",
+  "rust_notice_packages": 54,
+  "closed_command_groups": 28,
+  "whole_restored_state_equal": true,
+  "cli_option_effects_passed": true,
+  "incremental": {
+    "initial_build_spu2_option": "pcsx2",
+    "actual_mid_build_cancellation": {
+      "pid": 16275,
+      "pgid": 16275,
+      "CLI_pid": 16134,
+      "observed_alive": true,
+      "stage": "/private/var/folders/g3/qht8yvd95fx3czsb9w_nyb400000gn/T/ps2-reloaded consumer d'A\u00e7\u00e3o _ubn3m7a/ps2-reloaded-macos-arm64/.work/consumer-native-proof/incremental/state/builds/native-ps2-smok-000-00-ce15b59d55cc0a50-f027d07811bcae63-1796864807772241000",
+      "phase": "original port.sh final native build",
+      "SIGINT_sent_to_owned_CLI": true,
+      "cleanup": {
+        "needed": false,
+        "initial": {
+          "PID": false,
+          "PGID": false
+        },
+        "signals": [],
+        "final": {
+          "PID": false,
+          "PGID": false
+        },
+        "complete": true
+      }
+    },
+    "whole_owned_RAM_and_cycles_equal": true,
+    "mounted_card_SHA256_mtime_preserved": true
+  },
+  "repair": {
+    "actual_partial_install_rejected": true,
+    "cached_boot_frames": 8,
+    "same_archive_reapplied": true,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C590-macos-current-package/C590-macos-package-proof.zip",
+    "sha256": "0d3ffefe8cf0840f43d293e182f9ee5cdf42819054480a510d529379de79ed29",
+    "bytes": 112302,
+    "entries": 160
+  },
+  "limits": "Different Mac, signing trust, physical AV and full-game acceptance retain their own checks."
+}

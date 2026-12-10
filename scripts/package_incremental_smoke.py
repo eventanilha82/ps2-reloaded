@@ -7,12 +7,12 @@ import sys
 from package_common import digest
 
 
-def consumer_command(project, cli, archive, work):
+def consumer_command(project, cli, archive, work, *, spu2_option='pcsx2'):
     return [sys.executable, str(project / 'scripts/gs_incremental_smoke.py'), '--project', str(project),
-            '--cli', str(cli), '--source-archive', str(archive), '--spu2', 'pcsx2', '--work', str(work)]
+            '--cli', str(cli), '--source-archive', str(archive), '--spu2', spu2_option or 'default', '--work', str(work)]
 
 
-def verify_consumer_result(project, cli, archive, work, backend):
+def verify_consumer_result(project, cli, archive, work, backend, *, spu2_option='pcsx2'):
     report = work / 'result.json'
     result = json.loads(report.read_text(encoding='utf-8'))
     processes = json.loads((work / 'processes.json').read_text(encoding='utf-8'))
@@ -26,7 +26,10 @@ def verify_consumer_result(project, cli, archive, work, backend):
                         row.get('forced_kill') is False for row in processes)
         cancelled = (cancellation.get('SIGINT_sent_to_owned_CLI') is True and
                      cancellation['cleanup']['complete'] is True and cancellation['cleanup']['needed'] is False)
-    if (result.get('passed') is not True or result['backend'] != backend or result['SPU2'] != 'pcsx2' or
+    # Older package scripts were invoked with an explicit PCSX2 option.
+    initial_option = result.get('initial_build_spu2_option', 'pcsx2')
+    if (result.get('passed') is not True or result['backend'] != backend or
+            result['SPU2'] != (spu2_option or 'web-recomp') or initial_option != spu2_option or
             result['host_os'] != sys.platform or result['host_arch'] != platform.machine() or
             result['CLI_SHA256'] != digest(cli) or result['source_archive_SHA256'] != digest(archive) or
             result['script_SHA256'] != digest(project / 'scripts/gs_incremental_smoke.py') or

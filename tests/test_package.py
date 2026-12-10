@@ -4,6 +4,7 @@ import importlib.util
 from io import StringIO
 import json
 import os
+import platform
 import subprocess
 from pathlib import Path
 import sys
@@ -14,6 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import package_smoke
+from package_incremental_smoke import verify_consumer_result
 
 SPEC = importlib.util.spec_from_file_location('package_macos', ROOT / 'scripts/package_macos.py')
 package = importlib.util.module_from_spec(SPEC)
@@ -21,6 +23,42 @@ SPEC.loader.exec_module(package)
 
 
 class PackageTests(unittest.TestCase):
+    def test_explicit_mixer_accepts_legacy_incremental_report(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            script = root / 'scripts/gs_incremental_smoke.py'
+            script.parent.mkdir()
+            script.write_text('owned probe')
+            digest = package.digest(script)
+            process = {'expected_exit': 0, 'exit': 0}
+            if sys.platform == 'win32':
+                process.update(root_reaped=True, tree_closed=True, cancelled_after_prepare=True)
+                cancellation = process
+            else:
+                process.update(reaped=True, group_absent=True, forced_kill=False)
+                cancellation = {'SIGINT_sent_to_owned_CLI': True,
+                                'cleanup': {'complete': True, 'needed': False}}
+            result_path = root / 'result.json'
+            (root / 'processes.json').write_text(json.dumps([process]))
+            result = {'format': 1, 'passed': True, 'backend': 'vulkan', 'SPU2': 'pcsx2',
+                      'host_os': sys.platform, 'host_arch': platform.machine(),
+                      'CLI_SHA256': digest, 'source_archive_SHA256': digest, 'script_SHA256': digest,
+                      'state': str(root / 'state'),
+                      'observations': [{'VU_interpreted_calls': count} for count in (1, 0, 0)],
+                      'native_selections': [{'format': version} for version in (2, 3, 3)],
+                      'mounted_card_SHA256_mtime_preserved': True, 'whole_owned_RAM_and_cycles_equal': True,
+                      'processes_reaped': 1, 'actual_mid_build_cancellation': cancellation}
+            proof_args = (root, script, script, root, 'vulkan')
+            result_path.write_text(json.dumps(result))
+            self.assertEqual(verify_consumer_result(*proof_args)['report'], result)
+            result['SPU2'] = 'web-recomp'
+            result_path.write_text(json.dumps(result))
+            with self.assertRaisesRegex(RuntimeError, 'Incremental result'):
+                verify_consumer_result(*proof_args, spu2_option=None)
+            result['initial_build_spu2_option'] = None
+            result_path.write_text(json.dumps(result))
+            self.assertEqual(verify_consumer_result(*proof_args, spu2_option=None)['report'], result)
+
     def test_package_smoke_discards_consumer_and_retains_logs(self):
         with tempfile.TemporaryDirectory() as temporary:
             for keep, fail in ((False, False), (False, True), (True, False)):

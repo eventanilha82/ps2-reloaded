@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "C594",
+  "date": "2026-12-09",
+  "scope": "Same f96a410 extracted Linux TAR.GZ with the current driver. Debian 12 amd64 userland via Rosetta in VFKit, Vulkan/Lavapipe, owned ISO and dummy audio, offline after guest preparation.",
+  "source_commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+  "archive_sha256": "331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e",
+  "launcher_sha256": "408edab457b81f98326bddba2a7de2f44bf20858e0f2d725c26bea8625cd597c",
+  "driver_sha256": "8913a18280ae5627b24a524a7cee23cf1546510dbff71c6932256d8bf36eb145",
+  "iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+  "spu2_option_omitted": true,
+  "mixer": "web-recomp",
+  "whole_ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+  "ram_bytes": 37748736,
+  "frames_per_run": 8,
+  "cycles_per_run": 40402403,
+  "vu1_interpreted_calls": [
+    1,
+    0,
+    0
+  ],
+  "cancelled_update_and_retry_passed": true,
+  "persistent_card_and_marker_preserved": true,
+  "refused_controls": [
+    "empty-VU-refused",
+    "invalid-PC-refused",
+    "ordinary-update-remains-explicit",
+    "windows-only-archives-refused",
+    "changed-generated-refused",
+    "conflicting-recording-refused",
+    "changed-AOT-refused"
+  ],
+  "closed_command_groups": 16,
+  "serial_sha256": "281530f278a9ae51d9a4872a4ecc95a6f1c858ba2f176ef832135a1c340c44db",
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C594-linux-default-spu2/C594-linux-default-spu2-proof.zip",
+    "sha256": "4e3351176f57f199be27c8b1c646875e569661a9fe72e5765230f310f33bc9b8",
+    "bytes": 86272,
+    "entries": 21
+  },
+  "limits": "Physical audio, GPU, retail games and the current Linux executable have separate acceptance."
+}

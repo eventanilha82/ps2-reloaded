@@ -73,6 +73,12 @@ exclusão de dados privados são conferidos antes do build. Relatórios
 versionados usam caminhos relativos; logs e artefatos reais ficam privados.
 [Escopo e regressão](evidence/package-source-validation.json).
 
+O C578 verifica os bytes e os avisos de licença dos três candidatos após
+extração em diretórios temporários no Mac. O verificador de instalação
+aceita o marcador persistente, recusa um aviso truncado e volta a aprovar
+a instalação depois de restaurá-lo. A validação em máquinas de usuário
+continua pendente. [Inventários dos candidatos](evidence/native-package-inventory-c578.json).
+
 `python3 scripts/package_framework.py` constrói o candidato do host atual;
 não faz cross-compilation. Cargo recebe o target explícito e o empacotador
 seleciona o executável desse mesmo diretório. O núcleo `package_common.py`
@@ -694,6 +700,63 @@ A atualização no mesmo caminho com AOT dos dois GoWs e dados persistentes
 tem qualificação própria. Instalação em outra máquina, atualização ampliada,
 jogos nos demais hosts e dispositivos físicos permanecem abertos.
 [Atualização anterior](evidence/macos-c60-update.json).
+
+Uma extração isolada do ZIP Metal local até C589 confere 5.064 arquivos,
+prepara as dependências públicas fixadas e executa uma ISO própria pela
+CLI. A atualização incremental preserva a RAM e os ciclos
+qualificados pelo ensaio, e a reaplicação do ZIP recupera o launcher
+truncado, preservando sete arquivos de cache e persistência em hash e
+mtime. [C590](evidence/macos-metal-c590-consumer.json).
+
+O TAR.GZ Linux `f96a410` abre num ambiente Debian 12 amd64 novo e offline
+via Rosetta. A conferência de 960 arquivos passa na extração, detecta um
+arquivo truncado e volta a passar após reaplicar o mesmo pacote. Dois
+marcadores próprios de cache e save preservam seus hashes.
+[C591](evidence/linux-x86-clean-first-launch-c591.json).
+
+O ZIP Metal C590 também compila os dois GoWs a partir das ISOs em leitura,
+com rede e checkout bloqueados. As fontes VIF1/MFIFO compiladas correspondem
+aos hashes de C589. Omitir `--spu2` registra e executa `web-recomp` nos dois
+jogos. Os caches completam 1.500 quadros em 1× e 2× sem janela, com zero
+erros do GS, zero chamadas interpretadas de VU1 e cartões preservados.
+Áudio físico, transições de janela e progressão têm aceite próprio.
+[C592](evidence/macos-metal-c592-retail.json).
+
+Em Debian amd64 via Rosetta e com a VM offline, a CLI extraída de
+`f96a410` seleciona `web-recomp` sem `--spu2`. Com uma ISO própria em
+Lavapipe, a atualização incremental passa após cancelamento, e os três
+replays de oito quadros mantêm a RAM, os ciclos e o cartão de teste.
+[C594](evidence/linux-x86-default-spu2-c594.json).
+
+O TAR.GZ Linux da árvore atual é gerado com Rust 1.100.0 em Debian amd64
+via Rosetta, com rede desativada durante build e verificação. A extração
+confere os 1.041 arquivos, abre versão/ajuda e diagnostica o runtime ausente
+sem criar estado. A reaplicação recupera o README truncado, reabre a CLI e
+preserva o marcador de save. [C595](evidence/linux-x86-current-package-c595.json).
+O usuário confirma a abertura e o reparo no console de uma VM offline
+com esse mesmo TAR.GZ. [C596](evidence/linux-x86-interactive-c596.json).
+
+A migração de `f96a410` para C595 no mesmo caminho conserva hash e mtime
+de sete arquivos de cache e persistência. O cache anterior reabre por oito
+quadros em Vulkan/Lavapipe. A CLI C595 registra `web-recomp` quando
+`--spu2` é omitido e passa cancelamento, atualização da VU e refresh com
+uma ISO própria. [C598](evidence/linux-x86-current-upgrade-c598.json).
+
+O C601 extrai o mesmo TAR.GZ C595 em outro caminho e usa cópias verificadas
+dos repositórios e das três fontes numéricas EE para preparar a instalação
+offline. A CLI compila uma ISO própria com recompiladores novos, confirma
+opções e abre janela X11 no Vulkan/Lavapipe com áudio dummy. Os snapshots
+finais coincidem entre execução contínua e retomada em processo novo. A
+VM e os 64 processos com recibos encerram. O inventário mantém 1.041 arquivos
+verificados. [C601](evidence/linux-x86-current-cli-c601.json).
+
+No C606, outra extração do TAR.GZ C595 compila GoW I e II a partir das ISOs
+em leitura, em Debian amd64 via Rosetta. A CLI registra `web-recomp` sem
+`--spu2` e verifica os dois perfis. Os caches completam 600 quadros em
+1× e 2× com Vulkan/Lavapipe e áudio dummy. Os quatro runs preservam os
+cartões e registram zero erros do GS. Os 305 arquivos do manifesto de
+produção fora de `docs/` e `tests/` conferem com a árvore local.
+[C606](evidence/linux-x86-current-retail-c606.json).
 
 ## Bibliotecas do GS/Metal
 

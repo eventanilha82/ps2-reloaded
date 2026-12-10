@@ -72,6 +72,12 @@ data are checked before building. Versioned reports use relative paths;
 actual logs and artifacts remain private.
 [Scope and regression](../evidence/package-source-validation.json).
 
+C578 verifies files and license notices in the three candidates after
+extraction to temporary directories on the Mac. The installed verifier
+accepts a persistent marker, rejects an incomplete notice and passes
+the installation again after the notice is restored. End-user host
+qualification remains pending. [Candidate inventories](../evidence/native-package-inventory-c578.json).
+
 `python3 scripts/package_framework.py` builds a candidate for the current host;
 it does not cross-compile. Cargo receives an explicit target and the packager
 selects the executable from that same directory. `package_common.py` shares
@@ -692,6 +698,62 @@ Same-path updates with AOT from both GoW games and persistent data have
 their own qualification. Installation on another machine, broader updates,
 games on other hosts and physical devices remain open.
 [Earlier update](../evidence/macos-c60-update.json).
+
+A fresh isolated extraction of the local Metal ZIP through C589 verifies
+5,064 files, prepares the pinned public dependencies and runs an owned
+ISO through the CLI. The incremental update preserves the RAM and cycles
+covered by the test. Reapplying the ZIP repairs a truncated launcher and
+preserves hashes and mtimes for seven cached and persistent files.
+[C590](../evidence/macos-metal-c590-consumer.json).
+
+The `f96a410` Linux TAR.GZ opens in a fresh offline Debian 12 amd64
+userland via Rosetta. The 960-file check passes on extraction, detects a
+truncated file and passes again after reapplying the same archive. The
+two owned cache and save markers preserve their hashes.
+[C591](../evidence/linux-x86-clean-first-launch-c591.json).
+
+The C590 Metal ZIP also builds both GoW games from read-only ISOs with the
+checkout and network blocked. The staged VIF1/MFIFO sources match the C589
+hashes. Omitting `--spu2` records and runs `web-recomp` for both games. The
+caches complete 1,500 headless frames at 1× and 2× with zero GS errors, zero
+interpreted VU1 calls and preserved cards. Physical audio, window transitions
+and campaign progress have separate acceptance criteria.
+[C592](../evidence/macos-metal-c592-retail.json).
+
+In offline Debian amd64 via Rosetta, the extracted `f96a410` CLI selects
+`web-recomp` without `--spu2`. With an owned ISO on Lavapipe, the incremental
+update passes after cancellation and all three eight-frame runs preserve
+RAM, cycles and the test card. [C594](../evidence/linux-x86-default-spu2-c594.json).
+
+The current-tree Linux TAR.GZ is built with Rust 1.100.0 in Debian amd64 via
+Rosetta, offline throughout build and verification. The extraction verifies
+all 1,041 files, opens version/help and diagnoses the missing runtime without
+creating state. Reapplying the archive repairs the truncated README, reopens
+the CLI and preserves the save marker. [C595](../evidence/linux-x86-current-package-c595.json).
+The user confirms opening and repair from the console of an offline VM with
+the same TAR.GZ. [C596](../evidence/linux-x86-interactive-c596.json).
+
+Same-path migration from `f96a410` to C595 preserves hash and mtime for
+seven cached and persistent files. The previous cache reopens for eight
+frames on Vulkan/Lavapipe. The C595 CLI registers `web-recomp` when
+`--spu2` is omitted and passes cancellation, VU update and refresh with an
+owned ISO. [C598](../evidence/linux-x86-current-upgrade-c598.json).
+
+C601 extracts the same C595 TAR.GZ at a new path and prepares the
+installation offline with verified copies of the repositories and the three
+EE numerical sources. The CLI compiles an owned ISO with freshly built
+recompilers, verifies options and opens an X11 window on Vulkan/Lavapipe
+with dummy audio. Final snapshots match between continuous execution and
+resumption in a new process. The VM and all 64 processes with receipts
+exit. The inventory still verifies 1,041 files. [C601](../evidence/linux-x86-current-cli-c601.json).
+
+C606 builds GoW I and II from read-only retail ISOs in another extraction
+of the C595 TAR.GZ, on Debian amd64 via Rosetta. The CLI registers
+`web-recomp` with `--spu2` omitted and verifies both profiles. The caches
+complete 600 frames at 1× and 2× with Vulkan/Lavapipe and dummy audio. All
+four runs preserve the cards and record zero GS errors. The 305 producer
+manifest paths outside `docs/` and `tests/` match the local source tree.
+[C606](../evidence/linux-x86-current-retail-c606.json).
 
 ## GS/Metal libraries
 

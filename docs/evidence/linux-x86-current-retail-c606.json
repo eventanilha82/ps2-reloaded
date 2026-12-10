@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "C606",
+  "date": "2026-12-10",
+  "scope": "Fresh direct ISO builds and cached headless boots on the sealed C595 Linux x86_64 package in an offline prepared Debian amd64 guest via Rosetta.",
+  "candidate_sha256": "16743aa878e9f5a23afc0215351110c959cf386352afe4ad167939bda87cae67",
+  "launcher_sha256": "eb255e5551dda122356e4eec050d63cab2404159749bb6350a8884d85c76253a",
+  "verified_payload_files": 1041,
+  "source_comparison": {
+    "producer_source_files": 940,
+    "matching_paths_outside_docs_and_tests": 305,
+    "producer_source_manifest_sha256": "d4d0c90937dbbb133eedb159e755e8d0820711a2289bb8d7c834f9b50ba797dd",
+    "matched_all_paths_checked": true
+  },
+  "backend": "vulkan",
+  "device": "Lavapipe",
+  "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+  "spu2_option_omitted": true,
+  "mixer_observed": "web-recomp",
+  "staged_mfifo_sources_sha256": {
+    "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+    "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+    "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+    "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872"
+  },
+  "closed_command_groups": 8,
+  "games": {
+    "gow1": {
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_sha256": "30fb03ae264030fe611e924022bf37621cfc9f88dd57c3bb713c38605eb06f3b",
+      "origin_sha256": "5945e8c32aa677ccac49c5103fdd938936856b6e7ccc93ebf4b658c730956ed9",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "cached_files_preserved": 5,
+      "same_cycles_across_scales": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 600,
+          "cycles": 2955006365,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 63331839,
+          "gs_primitives": 4703202,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "622dc46a0d8bc2c72596de4d67a2cd054cfa664572340a63fa08c9bc7ccdaeba"
+        },
+        {
+          "scale": 2,
+          "frames": 600,
+          "cycles": 2955006365,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 63331839,
+          "gs_primitives": 4845924,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "3ce0d3af563567044f5cbf8d2fc15d965c033d5b836d534eb2678e162c926fae"
+        }
+      ]
+    },
+    "gow2": {
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_sha256": "b9aa0c699630af544726fca9205a36b3dde9df4140d8bf7c5ab2929a8c1f5088",
+      "origin_sha256": "6980a3522924dd222ddbb1782bbd03af8e4564344926f1c526d4229f002b6b7f",
+      "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "cached_files_preserved": 5,
+      "same_cycles_across_scales": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 600,
+          "cycles": 2955006362,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 81177650,
+          "gs_primitives": 1370966,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "ec15033be87400ea87c06eaf6aadcef9089300cb80bb0a0b316c415d59073207"
+        },
+        {
+          "scale": 2,
+          "frames": 600,
+          "cycles": 2955006362,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 81177650,
+          "gs_primitives": 1378322,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "8d1736bd53ad26518b6d217b65088320743c90a8efc9b69ec86e3acd80d19b55"
+        }
+      ]
+    }
+  },
+  "original_iso_and_cards_preserved": true,
+  "base_disk_preserved": true,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-10/C606-linux-retail/C606-linux-retail-proof.zip",
+    "sha256": "8a79e9585c7f7a6de7516ad2008f8530543214a091aaecf27f2a4fc647c38588",
+    "bytes": 49726,
+    "entries": 55
+  },
+  "limits": "Vulkan uses Lavapipe and audio uses SDL dummy. This covers bounded boots and cache reuse, without acceptance of campaigns, physical devices, native user hosts or frame pacing."
+}

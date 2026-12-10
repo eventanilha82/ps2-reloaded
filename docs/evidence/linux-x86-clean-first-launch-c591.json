@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "C591",
+  "date": "2026-12-09",
+  "scope": "First opening and same-archive repair in a fresh offline Debian 12 amd64 userland via Rosetta in VFKit on Apple M4.",
+  "source_commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+  "package_sha256": "331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e",
+  "vfkit": "vfkit version: v0.6.1",
+  "checks": {
+    "NO_NETWORK_DEVICE": "1",
+    "KERNEL": "6.12.115-0-virt aarch64",
+    "DEBIAN": "12.15 amd64",
+    "CLEAN_DEVELOPMENT_PATH": "1",
+    "VERIFIED_FILES": "960",
+    "CLI_VERSION": "ps2-reloaded 0.1.0",
+    "UNPREPARED_DIAGNOSTIC": "1",
+    "TAMPER_REFUSED": "1",
+    "REPAIR_AND_REOPEN": "1",
+    "EXIT": "0"
+  },
+  "serial_sha256": "7fb64f5c15b223652cc2baf2031acc2acaa03c90dd07c42cd0600e8e324d6565",
+  "process_group_absent": true,
+  "boot_media": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/alpine-virt-3.22.8-aarch64.iso",
+    "checksum_url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/alpine-virt-3.22.8-aarch64.iso.sha256",
+    "sha256": "dd3cec79d32a726d40bace8fc97c2d04f58d7da9dd9084e62a817ed6228181b7",
+    "bytes": 80646144
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C591-linux-vm/C591-clean-guest-open.zip",
+    "sha256": "c2d91d0eeeb1f8514d6e334e4284cf2f57e4534c6ffaf3a2b37274f164c6eb68",
+    "bytes": 73883,
+    "entries": 33
+  },
+  "limits": "The package is the retained f96a410 Linux candidate. Development tools, runtime compilation, Vulkan, physical devices and full update acceptance retain separate checks."
+}

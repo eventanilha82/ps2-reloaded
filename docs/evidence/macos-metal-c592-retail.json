@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "C592",
+  "date": "2026-12-09",
+  "scope": "Fresh direct builds and cached headless runs of both supplied GoW editions through the C590 consumer ZIP on the prepared ARM64 Mac.",
+  "candidate": {
+    "archive": "dist/ps2-reloaded-macos-arm64-1796864509927573000.zip",
+    "bytes": 49457505,
+    "sha256": "fe5d119caebe9d3f7d613e8f0729a6d190c0e8dfa82ca2c99d3f7fe94fccbf6a",
+    "source_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+    "source_worktree_dirty": true,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 5064
+  },
+  "launcher_sha256": "04a44342a7f5d07249d1daafed85b8bba1f20f427df797f72d94957c012518f3",
+  "backend": "metal",
+  "spu2_option_omitted": true,
+  "mixer_observed": "web-recomp",
+  "staged_mfifo_sources_sha256": {
+    "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+    "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+    "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+    "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872"
+  },
+  "games": {
+    "gow1": {
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_sha256": "85e943db55d013d7a4ed34ab837a197dae5952189e47c4b99317c3bd655787b9",
+      "origin_sha256": "1b657c09ea87240b02eb4bb7cc50fbf044a77f0f9b008e359d24346da85dc914",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "same_cycles_across_scales": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "cycles": 7383114367,
+          "stop": "frame limit reached",
+          "gs_qwords": 191590993,
+          "gs_primitives": 14265909,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "476387bb429c6faf6cd509f9e1883978f8a5c90f632d0397122ea8b77b3c21a0"
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "cycles": 7383114367,
+          "stop": "frame limit reached",
+          "gs_qwords": 191590993,
+          "gs_primitives": 14707134,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "b1c129e63479c60d9c02ea12a64b67cb71e87f88c376766236c666a111a4a582"
+        }
+      ],
+      "generated_units": 125
+    },
+    "gow2": {
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_sha256": "4290e52fa6bcfca3504f40460dfa57f3ba81fbe2c7af40281444380cacec5d9c",
+      "origin_sha256": "5839d78d86133d31c195308d63bf428b09b656c7e0aedde51ea8a852722f6c98",
+      "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "same_cycles_across_scales": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 1500,
+          "cycles": 7383114363,
+          "stop": "frame limit reached",
+          "gs_qwords": 290150480,
+          "gs_primitives": 4852223,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "8ec2c6c33ae7d9ae77cd4a66290d5072cb520b355f901a42e8e58a729e980a02"
+        },
+        {
+          "scale": 2,
+          "frames": 1500,
+          "cycles": 7383114363,
+          "stop": "frame limit reached",
+          "gs_qwords": 290150480,
+          "gs_primitives": 4867770,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "cb6108658859ba91725a98ac4202000dd8b5b5b31974eabe7ce5f844de3fb8ba"
+        }
+      ],
+      "generated_units": 128
+    }
+  },
+  "closed_command_groups": 11,
+  "source_cards_and_replay_copies_preserved": true,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-09/C592-macos-retail/C592-macos-retail-proof.zip",
+    "sha256": "5c72b60f80d060f79fedf59ac46de78ff5dfe2cbe90083ff41dcd45a805e092f",
+    "bytes": 369379,
+    "entries": 60
+  },
+  "limits": "Headless startup coverage. Physical audio and window transitions, campaign progress, and installation on a different Mac have separate acceptance."
+}
