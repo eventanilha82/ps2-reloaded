@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "id": "C580",
+  "date": "2026-12-08",
+  "host": "macOS ARM64",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Original pinned PCSX2 DSP functions called directly, compared with the candidate connected to the existing IOP scheduler and DMA hardware registers. Own PCM streams and RAM write controls.",
+  "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "native_build_revision": "e41431ea9e5864c59523278c920fa3a3e6a2d82ac381703c5d586f43094f770d",
+  "reference_probe_sha256": "02cc31dbd05b5fdbaf5e257632d776010c371fbd2334e4f93268e0b664e236dd",
+  "candidate_probe_sha256": "2b2bacc76cf5335d700f5dc19c72bed36c1cf8459d9ddb4af5058f509130c805",
+  "comparison": {
+    "cases": {
+      "core0-control": {
+        "samples": 2304,
+        "completion_frame": 1540,
+        "MADR_after_completion": 532480,
+        "TADR": 532480,
+        "pcm_sha256": "045c149be5f6fa223668cf63ee1757f852f4e2706f472c4894e55b4ccc1bdcec",
+        "trace_sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4",
+        "PCM_original_equal": true,
+        "MADR_TADR_active_original_equal": true,
+        "different_trace_rows": 0
+      },
+      "core0-change": {
+        "samples": 2304,
+        "completion_frame": 1540,
+        "MADR_after_completion": 532480,
+        "TADR": 532480,
+        "pcm_sha256": "ecd9deaf7a68beee5da05b038d6f95519ce1bd2a22903ab2a63c3dfb3c376bab",
+        "trace_sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4",
+        "PCM_original_equal": true,
+        "MADR_TADR_active_original_equal": true,
+        "different_trace_rows": 0,
+        "changed_frame_indices": [
+          1559,
+          1560,
+          1561,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          2071,
+          2072,
+          2073,
+          2074,
+          2075,
+          2076,
+          2077,
+          2078
+        ],
+        "whole_IOP_state_equal_after_load": true,
+        "full_IOP_state_sha256": "5d4670a129dab48594b92dbb69be19507e098ed51c78f990f658ab680762fe78",
+        "checkpoint_sha256": "6993f132aa436229bc1447f3ed5a4afd19eda5f6787887edf13476a1a0d8b2ab",
+        "resumed_PCM_equal_including_pending_frame": true,
+        "resumed_trace_equal": true
+      },
+      "core1-control": {
+        "samples": 2304,
+        "completion_frame": 1540,
+        "MADR_after_completion": 532480,
+        "TADR": 532480,
+        "pcm_sha256": "d65547ce301d728883483b2ccd75ef38c419a8ff3e95e8b5e5e976d36864dae1",
+        "trace_sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4",
+        "PCM_original_equal": true,
+        "MADR_TADR_active_original_equal": true,
+        "different_trace_rows": 0
+      },
+      "core1-change": {
+        "samples": 2304,
+        "completion_frame": 1540,
+        "MADR_after_completion": 532480,
+        "TADR": 532480,
+        "pcm_sha256": "8c91315313e37578f9de3ba1e58df399b846dbda4e96a58c76a724b42df77b0e",
+        "trace_sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4",
+        "PCM_original_equal": true,
+        "MADR_TADR_active_original_equal": true,
+        "different_trace_rows": 0,
+        "changed_frame_indices": [
+          1559,
+          1560,
+          1561,
+          1562,
+          1563,
+          1564,
+          1565,
+          1566,
+          2071,
+          2072,
+          2073,
+          2074,
+          2075,
+          2076,
+          2077,
+          2078
+        ],
+        "whole_IOP_state_equal_after_load": true,
+        "full_IOP_state_sha256": "94c6d8ade4a747c6c226d0ad9d973017aea7bc1697ab30f67c88b81fb3cdbed0",
+        "checkpoint_sha256": "0bd150ea0c469b0d616a373230e197f3732dfd523ec3fcef645b5f4152322970",
+        "resumed_PCM_equal_including_pending_frame": true,
+        "resumed_trace_equal": true
+      }
+    },
+    "PCM_bytes_equal": 36864,
+    "DMA_trace_bytes_equal": 147456,
+    "completion_sample": 1540,
+    "IOP_cycles": 1769472,
+    "candidate_guest_CPU_started": false,
+    "checkpoint_sample": 97,
+    "first_resumed_output_sample_index": 96,
+    "full_IOP_state_final_bytes": {
+      "core0-change-final.state": 4278582,
+      "core1-change-final.state": 4278582
+    },
+    "supervised_groups_closed": 13
+  },
+  "native_gate": {
+    "counts": {
+      "own_routing_cases": 24,
+      "DMA_state_checks": 136,
+      "fresh_processes": 3,
+      "AutoDMA_cases": 4,
+      "IOP_IRQ_cases": 792,
+      "IOP_IRQ_completion_cases": 5148,
+      "EOF_cases": 64
+    },
+    "all_expected_streams_equal": true,
+    "report": {
+      "file": ".work/spu2-native/1796758549101217000/result.json",
+      "sha256": "e5c9535831cee2927a57b1c2294040efc9b2ce95ca5b79cc8ad9e3fa4285af3b"
+    }
+  },
+  "reproduction": {
+    "script": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C580-spu2-autodma/run.py",
+      "sha256": "e614eeb9cd57b1ee9da9f562d91373ac615fd931d08f01501980ec4bdbf63c46"
+    },
+    "original_probe": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C580-spu2-autodma/Reference.cpp",
+      "sha256": "597a71998c3a7e2fef26c32015e08df8d79ea303029cdfe7b87a34021d7060fd"
+    },
+    "frozen_fixture": {
+      "file": "tests/fixtures/spu2-autodma-reference.json",
+      "sha256": "0d3ac7bf4e10471cc693e0f8dab2545df5cb8498a33b613c56880751e5c68b0c"
+    },
+    "original_capture": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C580-spu2-autodma/qualified/oracle.json",
+      "sha256": "951a01d7b907a7c13b238b70e956b3797d84497df7b74c341771ee0c3dbede2f"
+    },
+    "result": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C580-spu2-autodma/qualified/result.json",
+      "sha256": "d1303e175aadbc8c22adb6b619f8b3f82347a912216689fbd1d7c00737151f76"
+    },
+    "representative_archive": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C580-spu2-autodma/qualified/representative-own-streams.zip",
+      "sha256": "0aca3824e05cf04e43f18c74a2f2c90acf7a7531e62ec1b0937e4f4e08ec5783"
+    }
+  },
+  "pending": [
+    "AutoDMA in retail gameplay and real host output.",
+    "IOP mirrored addressing and other transfer modes."
+  ]
+}

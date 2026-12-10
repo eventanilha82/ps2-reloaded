@@ -6,6 +6,7 @@
 #include "iop/iop.hpp"
 #include "iop/kernel.hpp"
 #include "ps2/state.hpp"
+#include "AutoDmaInputs.hpp"
 #include "Core1Inputs.hpp"
 #include <algorithm>
 #include <cstdio>
@@ -133,8 +134,69 @@ void check_reverb_restore(const std::filesystem::path& output, bool core1) {
                 unsigned(core1), input->name, checkpoint_frames, first_output_frame,
                 first_output_frame + pcm_continuous.size() / 2);
 }
+
+int check_autodma(int argc, char** argv) {
+    if (argc != 4 && argc != 5) return 2;
+    const std::string_view unit(argv[2]), mode(argv[3]);
+    const bool resumed = argc == 5;
+    const bool change = mode == "change";
+    if ((unit != "0" && unit != "1") || (!change && mode != "control") || (resumed && !change)) return 2;
+    const unsigned core = unit == "1";
+    const std::filesystem::path output(argv[1]);
+    auto* data = io::ram_ptr(fixture::start);
+    std::array<std::uint16_t, fixture::halfwords> samples;
+    constexpr unsigned buffered_start = fixture::cut / 32 * 32;
+    if (resumed) {
+        io::reset();
+        std::ifstream checkpoint(argv[4], std::ios::binary);
+        require(bool(checkpoint), "AutoDMA checkpoint is absent");
+        const std::vector<std::uint8_t> bytes((std::istreambuf_iterator<char>(checkpoint)), {});
+        require(bytes.size() < 16 * 1024 * 1024, "AutoDMA checkpoint exceeds its bound");
+        restore(bytes);
+        require(io::cycles() == fixture::cut * fixture::ticks_per_sample, "wrong AutoDMA restore clock");
+        require(hw::read(base(core) + 8, 4) & 0x01000000u, "AutoDMA inactive at restore");
+    } else {
+        setup(core, 0x4000, false);
+        fixture::configure(core, [](unsigned reg, unsigned value) { hw::write(0x1F900000u + reg, value, 2); });
+        fixture::seed(samples.data());
+        std::memcpy(data, samples.data(), sizeof(samples));
+        hw::write(base(core), fixture::start, 4);
+        hw::write(base(core) + 4, (1u << 16) | (fixture::halfwords / 2), 4);
+        hw::write(base(core) + 8, 0x01000201u, 4);
+    }
+    std::vector<std::int16_t> pcm;
+    spu::set_sink([&](const auto* samples, std::size_t frames) { pcm.insert(pcm.end(), samples, samples + frames * 2); });
+    std::vector<fixture::Observation> trace;
+    for (unsigned frame = resumed ? fixture::cut : 0; frame < fixture::frames; ++frame) {
+        if (change && frame == fixture::patch_frame) {
+            std::memcpy(samples.data(), data, sizeof(samples));
+            fixture::change(samples.data());
+            std::memcpy(data, samples.data(), sizeof(samples));
+        }
+        step(fixture::ticks_per_sample);
+        const bool active = hw::read(base(core) + 8, 4) & 0x01000000u;
+        trace.push_back({frame + 1, hw::read(base(core), 4), hw::read(base(core) + 12, 4), active});
+        if (change && !resumed && frame + 1 == fixture::cut) {
+            require(active, "AutoDMA completed before the checkpoint");
+            require(pcm.size() / 2 == buffered_start, "wrong PCM extent at the AutoDMA checkpoint");
+            store(output / "checkpoint.state", state());
+        }
+    }
+    spu::finish();
+    spu::set_sink({});
+    require(pcm.size() == (fixture::frames - (resumed ? buffered_start : 0)) * 2, "wrong AutoDMA PCM extent");
+    require(io::cycles() == fixture::frames * fixture::ticks_per_sample, "wrong AutoDMA clock endpoint");
+    require(!trace.back().back() && (hw::read(0x1f801070, 4) & 8), "AutoDMA completion IRQ absent");
+    store(output / "mix.pcm", pcm);
+    store(output / "trace.u32", trace);
+    if (change) store(output / "final.state", state());
+    std::printf("EXPLICIT_STOP: own live IOP AutoDMA complete core=%u samples=%zu cycles=%llu restored=%d\n",
+                core, pcm.size() / 2, static_cast<unsigned long long>(io::cycles()), resumed);
+    return 0;
+}
 }
 int main(int argc, char** argv) {
+    if (argc >= 2 && std::string_view(argv[1]) == "--autodma") return check_autodma(argc - 1, argv + 1);
     if (argc != 2 && argc != 4) return 2;
     const std::filesystem::path output(argv[1]);
     if (argc == 4) {

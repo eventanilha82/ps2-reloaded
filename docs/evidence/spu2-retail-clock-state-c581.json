@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "id": "C581",
+  "date": "2026-12-08",
+  "host": "macOS ARM64",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Read-only analysis of four existing v47 states. Candidate DSP bytes round-trip in isolation. EE-to-IOP timing is measured from the unmodified snapshot fields on two retained continuous replay intervals.",
+  "evidence": {
+    "reader_sha256": "11cbf6017acef28df23faf5e5acf0aec60caa301698f1e84c6eaefade56f2b53",
+    "source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "groups_closed": 5,
+    "snapshots": {
+      "gow1-start": {
+        "frame": 37224,
+        "archive": {
+          "file": ".work/m5-hydra-phase/2026-12-07/C550-rope-crossing/C550-athens-rope-combat.zip",
+          "files": 138,
+          "bytes": 70804844,
+          "sha256": "29711c63958f2830a7e8e7da1a00443ee00d46b81d1dfa4ffe386549d808ccbf"
+        },
+        "member": "runs/native/preempt-likely/end.state",
+        "snapshot_sha256": "5d5f66710ed879ad050343a8369bfab88fd15789bd56c28cde6566a78686e928",
+        "isolated_DSP_bytes": 2179963,
+        "DSP_sha256": "95264394d89231e906396fe88683b060a9155a09b9a487fb9b371828619bf337",
+        "EE_base_clock": 183146532125,
+        "IOP_synced_EE_clock": 183146532125,
+        "SPU2_component_IOP_clock": 22893315840,
+        "EE_cycles_since_last_DSP_sample": 5405,
+        "pending_PCM_frames": 13,
+        "round_trip_identical": true,
+        "mixed_samples": 29809005,
+        "last_sample_IOP_clock": 22893315840,
+        "cores": [
+          {
+            "index": 0,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3840,
+            "reverb_enabled": false
+          },
+          {
+            "index": 1,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3855,
+            "reverb_enabled": true
+          }
+        ]
+      },
+      "gow1-end": {
+        "frame": 37728,
+        "archive": {
+          "file": ".work/m5-hydra-phase/2026-12-07/C552-grip-input/C552-athens-grip-input.zip",
+          "sha256": "7b03bab4cfc9e57cdb1f0b6175e0f5623546da87d4b94c32111829e95fa37a65",
+          "files": 129,
+          "bytes": 52817208
+        },
+        "member": "runs/native/rope-early-rear/end.state",
+        "snapshot_sha256": "9b56b6dd35c18ea4fd5f64506f2384e590ea4c1e8b1dc919ba5e0ccdedf734c2",
+        "isolated_DSP_bytes": 2179825,
+        "DSP_sha256": "da8d59daf77220139a79804a222715e024c0e95144abe545162e3a8c1c46584d",
+        "EE_base_clock": 185626272607,
+        "IOP_synced_EE_clock": 185626272607,
+        "SPU2_component_IOP_clock": 23203283712,
+        "EE_cycles_since_last_DSP_sample": 2911,
+        "pending_PCM_frames": 1,
+        "round_trip_identical": true,
+        "mixed_samples": 30212609,
+        "last_sample_IOP_clock": 23203283712,
+        "cores": [
+          {
+            "index": 0,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3840,
+            "reverb_enabled": false
+          },
+          {
+            "index": 1,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3855,
+            "reverb_enabled": true
+          }
+        ]
+      },
+      "gow2-start": {
+        "frame": 17934,
+        "archive": {
+          "file": ".work/m5-campaign/2026-12-08/C567-pegasus-right-approach/C567-right-approach.zip",
+          "sha256": "531ab3a1e1cea0cbe7f5b019c37f47d30526ff71193b09c71732127840573a09",
+          "bytes": 32292432,
+          "entries": 19
+        },
+        "member": "runs/right/end.state",
+        "snapshot_sha256": "9478144707cefd18b5b49ca177b6c6956e38c3ced04b8ce63fcdba4faac5e346",
+        "isolated_DSP_bytes": 2179687,
+        "DSP_sha256": "653046eec7244483cb1f63bfd84d74f25f7182e24e7e23e106b605259555ee03",
+        "EE_base_clock": 88237417327,
+        "IOP_synced_EE_clock": 88237417327,
+        "SPU2_component_IOP_clock": 11029676544,
+        "EE_cycles_since_last_DSP_sample": 4975,
+        "pending_PCM_frames": 22,
+        "round_trip_identical": true,
+        "mixed_samples": 14361558,
+        "last_sample_IOP_clock": 11029676544,
+        "cores": [
+          {
+            "index": 0,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3840,
+            "reverb_enabled": false
+          },
+          {
+            "index": 1,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3855,
+            "reverb_enabled": true
+          }
+        ]
+      },
+      "gow2-end": {
+        "frame": 18143,
+        "archive": {
+          "file": ".work/m5-campaign/2026-12-08/C569-pegasus-floor-approach/C569-floor-approach.zip",
+          "sha256": "7ffa66526f02b55d3a9726cef643b54c6703d79e956e42448ec4b62bc15a4b27",
+          "bytes": 32827035,
+          "entries": 19
+        },
+        "member": "runs/floor/end.state",
+        "snapshot_sha256": "9bcd4362d14a124fcd938c4b2977eb5569bc072f950ae4e08bdd09f51fec547e",
+        "isolated_DSP_bytes": 2179618,
+        "DSP_sha256": "645b5fab06aac7154b9764fb18d1341b911749ce8e3c26cd2620229a35c296b2",
+        "EE_base_clock": 89265722401,
+        "IOP_synced_EE_clock": 89265722401,
+        "SPU2_component_IOP_clock": 11158215168,
+        "EE_cycles_since_last_DSP_sample": 1057,
+        "pending_PCM_frames": 30,
+        "round_trip_identical": true,
+        "mixed_samples": 14528926,
+        "last_sample_IOP_clock": 11158215168,
+        "cores": [
+          {
+            "index": 0,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3840,
+            "reverb_enabled": false
+          },
+          {
+            "index": 1,
+            "auto_dma_control": 0,
+            "auto_dma_in_progress": false,
+            "pending_input_halfwords": 0,
+            "input_progress_halfwords": 0,
+            "input_data_transferred": 0,
+            "mmix": 3855,
+            "reverb_enabled": true
+          }
+        ]
+      }
+    },
+    "intervals": {
+      "gow1": {
+        "frames": 504,
+        "mixed_samples": 403604,
+        "DSP_IOP_cycles": 309967872,
+        "EE_cycles": 2479740482,
+        "EE_minus_DSP_cycles": -2494
+      },
+      "gow2": {
+        "frames": 209,
+        "mixed_samples": 167368,
+        "DSP_IOP_cycles": 128538624,
+        "EE_cycles": 1028305074,
+        "EE_minus_DSP_cycles": -3918
+      }
+    }
+  },
+  "clock_ratio": {
+    "EE_per_IOP_cycle": 8,
+    "IOP_cycles_per_stereo_sample": 768
+  },
+  "all_four_checkpoints_within_one_sample_of_synced_EE_clock": true,
+  "reproduction": {
+    "script": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C581-spu2-retail-state/run.py",
+      "sha256": "f2aa34d74add7a90db7d6cdb8bf38012e5c239c559c9d0cf4b88912e8dabe87f"
+    },
+    "reader": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C581-spu2-retail-state/inspect.cpp",
+      "sha256": "d41acfce77e4272c5897e0705085140cb42f0eede8b4bb913e1f97f68095ade1"
+    },
+    "result": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C581-spu2-retail-state/verified/result.json",
+      "sha256": "bf0073dff3ce95db7dc24eed16b7a3c8f1f64e3c0591fffe1aaed2cb220de45e"
+    }
+  },
+  "pending": [
+    "Physical audio and displayed video synchronization. The four checkpoints have inactive AutoDMA.",
+    "Further points in both campaigns and independent full-core timing comparison."
+  ]
+}

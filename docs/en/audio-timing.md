@@ -92,6 +92,35 @@ in fresh processes. In the core 1 case, saving after 95 frames retains
 original recording's `[64, 1120)` range. [Routing](../evidence/spu2-core1-routing.json) ·
 [Resumption and control](../evidence/spu2-core1-restore.json).
 
+C573 runs the same 24 inputs and checks the MMIO transcripts from both
+mixers. `web-recomp` matches 36 of the 160 pinned reference outputs and
+transcripts. `pcsx2` matches all 160, including all 24 final PCM streams.
+With core 1 reverb disabled and external input on the wet route alone,
+`web-recomp` produces the same waveform as when reverb is enabled. `pcsx2`
+reproduces the reference silence. [C573](../evidence/spu2-mixer-comparison-c573.json).
+
+Both runs record RAM, output buses and ENVX at the expected cycle of the last
+stereo frame. `web-recomp` delivers its final 32 frames when the IOP advances one
+cycle. `pcsx2` delivers them by the observation cycle. Complete PCM is
+compared byte for byte in capture order. In-game listening, A/V sync and
+performance remain pending. [C573](../evidence/spu2-mixer-comparison-c573.json).
+
+C580 adds AutoDMA to the native SPU2 check. Four streams of 2,304 stereo
+samples match the original DSP, including every read of `MADR`, `TADR`
+and the active bit. On both cores, the control changes eight words still
+in IOP RAM and produces the same PCM change in the original and the
+candidate. A fresh process loads the sample 97 snapshot and preserves the
+whole IOP state, DMA reads and PCM starting at the pending sample.
+[C580](../evidence/spu2-autodma-c580.json).
+
+C581 reads four retained checkpoints from Athens and the Titan's hand.
+Reserializing each DSP section preserves every byte. Over the 504-frame
+GoW I interval and the 209-frame GoW II interval, the sample counts advance
+by 403,604 and 167,368 respectively, at 768 IOP cycles per sample. At all
+four points, the last DSP tick is within one sample of the EE clock synced
+to the IOP. These measurements cover the emulated clocks. Listening and
+sync at the Mac output remain pending. [C581](../evidence/spu2-retail-clock-state-c581.json).
+
 The default path retains the previous SPU2, which still fails the diagnostic above.
 The candidate refuses DMA crossing the contiguous IOP backing end; mirrored
 mapping, other MMIO/DMA forms and DSP domains need broader coverage. Adoption

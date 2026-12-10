@@ -91,6 +91,47 @@ def check_state_replays(binary, work, env, core1_reference):
     return int(stop[0]), fresh
 
 
+def check_autodma(binary, work, env, reference):
+    samples = reference["samples"]
+    cycles = samples * reference["IOP_cycles_per_sample"]
+    checkpoint_sample = reference["checkpoint_sample"]
+    buffered_start = reference["buffered_output_start_sample"]
+    reports = {}
+    for core in (0, 1):
+        for mode in ("control", "change"):
+            name = f"core{core}-{mode}"
+            expected = reference["cases"][name]
+            output = work / ("autodma-" + name)
+            output.mkdir()
+            args = [str(binary), "--autodma", str(output), str(core), mode]
+            marker = (f"EXPLICIT_STOP: own live IOP AutoDMA complete core={core} "
+                      f"samples={samples} cycles={cycles} restored=0")
+            if marker not in bounded(args, work, env, output.name, 30).splitlines():
+                raise RuntimeError("AutoDMA missing its finite stop: " + name)
+            item = {"pcm": observe(output / "mix.pcm", expected["pcm"]),
+                    "trace": observe(output / "trace.u32", expected["trace"])}
+            if mode == "change":
+                seed = output / "checkpoint.state"
+                seed_digest = sha(seed)
+                restored = work / (output.name + "-restored")
+                restored.mkdir()
+                resume_args = [str(binary), "--autodma", str(restored), str(core), mode, str(seed)]
+                marker = (f"EXPLICIT_STOP: own live IOP AutoDMA complete core={core} "
+                          f"samples={samples - buffered_start} cycles={cycles} restored=1")
+                if marker not in bounded(resume_args, work, env, restored.name, 30).splitlines():
+                    raise RuntimeError("AutoDMA restore missing its finite stop: " + name)
+                item["restored"] = {
+                    "seed_preserved": sha(seed) == seed_digest,
+                    "state_equal": (restored / "final.state").read_bytes() == (output / "final.state").read_bytes(),
+                    "pcm_equal": (restored / "mix.pcm").read_bytes() == (output / "mix.pcm").read_bytes()[buffered_start * 4:],
+                    "trace_equal": (restored / "trace.u32").read_bytes() == (output / "trace.u32").read_bytes()[checkpoint_sample * 16:],
+                }
+            reports[name] = item
+    passed = all(row["pcm"]["equal"] and row["trace"]["equal"] and all(row.get("restored", {}).values())
+                 for row in reports.values())
+    return reports, passed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path, required=True,
@@ -133,6 +174,11 @@ def main():
             sha(ROOT / "tests/spu2_routing_inputs.hpp") != reference["base_input_header_sha256"] or
             headers != reference["core1_input_headers_sha256"]):
         raise RuntimeError("SPU2 reference/input identity changed; independent recapture required")
+    autodma_path = ROOT / "tests/fixtures/spu2-autodma-reference.json"
+    autodma = json.loads(autodma_path.read_text())
+    if (autodma.get("format") != 1 or autodma["pcsx2_commit"] != source_pin["pcsx2_commit"] or
+            autodma["input_header_sha256"] != sha(ROOT / "native/spu2/tests/AutoDmaInputs.hpp")):
+        raise RuntimeError("AutoDMA reference/input identity changed; independent recapture required")
     irq_reference_path = ROOT / "tests/fixtures/iop-dma-irq-reference.json"
     irq_reference = json.loads(irq_reference_path.read_text())
     if (irq_reference["pcsx2_commit"] != source_pin["pcsx2_commit"] or
@@ -144,7 +190,7 @@ def main():
                 raise RuntimeError("Original IOP reference source changed: " + name)
     verify_irq_reference_source()
     binding = {str(origin_path): sha(origin_path), str(reference_path): sha(reference_path),
-               str(irq_reference_path): sha(irq_reference_path)}
+               str(irq_reference_path): sha(irq_reference_path), str(autodma_path): sha(autodma_path)}
     work = ROOT / ".work/spu2-native" / str(time.time_ns())
     for directory in (work, work / "home", work / "tmp", work / "cache", work / "irq", work / "eof"):
         directory.mkdir(parents=True)
@@ -182,6 +228,8 @@ def main():
     state_checks, fresh = check_state_replays(state, work, env, reference["core1_restore"])
     accepted &= all(row["complete_IOP_state_equal"] and row.get("PCM_equal", True) and
                     row.get("reference_PCM_equal", True) for row in fresh.values())
+    autodma_reports, autodma_passed = check_autodma(state, work, env, autodma)
+    accepted &= autodma_passed
     output = bounded([str(irq), str(work / "irq")], work, env, "irq", 30)
     marker = ("EXPLICIT_STOP: own live IOP IRQ-register capture complete "
               f"cases={irq_reference['cases']} completions={irq_reference['completion_cases']}")
@@ -218,6 +266,7 @@ def main():
               "original_DSP_files_verified": source_pin["files"],
               "routing": results, "DMA_state_checks": state_checks,
               "fresh_processes": fresh, "test_binary_sha256": {"routing": sha(routing), "state": sha(state), "irq": sha(irq), "eof": sha(eof)},
+              "AutoDMA": autodma_reports, "AutoDMA_reference_sha256": sha(autodma_path),
               "EOF_cases": eof_cases, "EOF_reference": "extended/reverb-wet-only-final.pcm",
               "IOP_IRQ_cases": irq_reference["cases"],
               "IOP_IRQ_completion_cases": irq_reference["completion_cases"],
@@ -231,6 +280,7 @@ def main():
     print(json.dumps({"result": str((work / "result.json").relative_to(ROOT)),
                       "strict_equal": accepted, "own_routing_cases": sum(len(rows) for rows in results.values()),
                       "DMA_state_checks": state_checks, "fresh_processes": len(fresh),
+                      "AutoDMA_cases": len(autodma_reports),
                       "IOP_IRQ_cases": irq_reference["cases"],
                       "IOP_IRQ_completion_cases": irq_reference["completion_cases"],
                       "EOF_cases": len(eof_cases)}, indent=2))

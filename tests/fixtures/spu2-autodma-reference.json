@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "scope": "Direct original DSP clock with Cores::DoDMAwrite and the original AutoDMA refill, read and mix functions. The host observes in an isolated component.",
+  "input_header_sha256": "749ef65a7f242ed2c71ed23da3270236e99f4b73c371523a3ee4092b2bb88311",
+  "sample_rate": 48000,
+  "samples": 2304,
+  "IOP_cycles_per_sample": 768,
+  "checkpoint_sample": 97,
+  "buffered_output_start_sample": 96,
+  "completion_sample": 1540,
+  "test_DMA_address": 524288,
+  "DMA_bytes": 8192,
+  "cases": {
+    "core0-control": {
+      "pcm": {
+        "bytes": 9216,
+        "sha256": "045c149be5f6fa223668cf63ee1757f852f4e2706f472c4894e55b4ccc1bdcec"
+      },
+      "trace": {
+        "bytes": 36864,
+        "sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4"
+      }
+    },
+    "core0-change": {
+      "pcm": {
+        "bytes": 9216,
+        "sha256": "ecd9deaf7a68beee5da05b038d6f95519ce1bd2a22903ab2a63c3dfb3c376bab"
+      },
+      "trace": {
+        "bytes": 36864,
+        "sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4"
+      }
+    },
+    "core1-control": {
+      "pcm": {
+        "bytes": 9216,
+        "sha256": "d65547ce301d728883483b2ccd75ef38c419a8ff3e95e8b5e5e976d36864dae1"
+      },
+      "trace": {
+        "bytes": 36864,
+        "sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4"
+      }
+    },
+    "core1-change": {
+      "pcm": {
+        "bytes": 9216,
+        "sha256": "8c91315313e37578f9de3ba1e58df399b846dbda4e96a58c76a724b42df77b0e"
+      },
+      "trace": {
+        "bytes": 36864,
+        "sha256": "5edfded1e4a04e40b85bce416a3bf96a86b9893afd9bbafae927b237ffb618c4"
+      }
+    }
+  }
+}

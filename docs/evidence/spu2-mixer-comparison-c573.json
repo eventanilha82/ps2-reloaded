@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "C573",
+  "date": "2026-12-08",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "host": "macOS ARM64",
+  "scope": "Byte equality to the pinned PCSX2 capture for 24 owned inputs in the two current SPU2 runtimes.",
+  "reference": {
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "file": "tests/fixtures/spu2-dsp-reference.json",
+    "sha256": "1921346b2f5d53aea777b880c6f38fdddd5bc3385355ccdba8cbd150f8f7561e"
+  },
+  "observer": {
+    "base": {
+      "file": "native/spu2/tests/routing.cpp",
+      "sha256": "d05e69994572ac6a1c294c03ebce789dc6e61ce4c65d6983ce4234234dc701ef"
+    },
+    "boundary_observer_sha256": "b8d963c2076af17fe97c5a18d613345677760b3853cb7da4338569d9fefec5b2",
+    "normal_build_links_web_recomp": true,
+    "gs_build_links_original_spu2": true
+  },
+  "runners_sha256": {
+    "web-recomp": "ec8791ad2cd96de4ee565c7aa737465abdf4c28c7ddfc95f0ebf0d066acc0b0f",
+    "pcsx2": "37491fddb107958f11a04a3828de26de3affd48577e8a06e74eb8bba9e6606c5"
+  },
+  "same_input_transcript_per_case": true,
+  "all_groups_reaped": true,
+  "comparisons": {
+    "web-recomp": {
+      "base": {
+        "cases": 8,
+        "outputs_and_transcripts": 48,
+        "outputs_and_transcripts_equal": 10,
+        "final_PCM_equal": 1
+      },
+      "extended": {
+        "cases": 12,
+        "outputs_and_transcripts": 84,
+        "outputs_and_transcripts_equal": 18,
+        "final_PCM_equal": 0
+      },
+      "core1": {
+        "cases": 4,
+        "outputs_and_transcripts": 28,
+        "outputs_and_transcripts_equal": 8,
+        "final_PCM_equal": 0
+      }
+    },
+    "pcsx2": {
+      "base": {
+        "cases": 8,
+        "outputs_and_transcripts": 48,
+        "outputs_and_transcripts_equal": 48,
+        "final_PCM_equal": 8
+      },
+      "extended": {
+        "cases": 12,
+        "outputs_and_transcripts": 84,
+        "outputs_and_transcripts_equal": 84,
+        "final_PCM_equal": 12
+      },
+      "core1": {
+        "cases": 4,
+        "outputs_and_transcripts": 28,
+        "outputs_and_transcripts_equal": 28,
+        "final_PCM_equal": 4
+      }
+    }
+  },
+  "core1_final_PCM": {
+    "core1-ext-wet": {
+      "web-recomp": {
+        "sha256": "628f47a6d385afa72fd81b73f176d78c236d4938adc9bb7121e5778db8270fd0",
+        "absolute_peak": 4093,
+        "nonzero_values": 8192
+      },
+      "pcsx2": {
+        "sha256": "6f34675a74b0b93b62e9866d60044cea7655b68294ad625ba0e61593b68b3710",
+        "absolute_peak": 1275,
+        "nonzero_values": 8075
+      }
+    },
+    "core1-ext-wet-fx-off": {
+      "web-recomp": {
+        "sha256": "628f47a6d385afa72fd81b73f176d78c236d4938adc9bb7121e5778db8270fd0",
+        "absolute_peak": 4093,
+        "nonzero_values": 8192
+      },
+      "pcsx2": {
+        "sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+        "absolute_peak": 0,
+        "nonzero_values": 0
+      }
+    },
+    "core1-both-dry-wet": {
+      "web-recomp": {
+        "sha256": "4dc20e38eaa2b303aec0043660872c7aaafbf22cc38e45d750c1c99dd48f2056",
+        "absolute_peak": 10234,
+        "nonzero_values": 8192
+      },
+      "pcsx2": {
+        "sha256": "dbb101d60c91ec674699983eea135fcf41811345e52ebf95c799ef6377a6f9ee",
+        "absolute_peak": 9681,
+        "nonzero_values": 8192
+      }
+    },
+    "core1-local-dry-wet": {
+      "web-recomp": {
+        "sha256": "4dc20e38eaa2b303aec0043660872c7aaafbf22cc38e45d750c1c99dd48f2056",
+        "absolute_peak": 10234,
+        "nonzero_values": 8192
+      },
+      "pcsx2": {
+        "sha256": "7442a4ae7eb4eb16a9f0d38fbeba44c759e2f48ebff1508e06af9b4c26a65525",
+        "absolute_peak": 6117,
+        "nonzero_values": 8192
+      }
+    }
+  },
+  "scheduler_boundary": {
+    "samples_in_last_batch": 32,
+    "cases_per_mixer": 24,
+    "iop_cycles_per_sample": 768,
+    "follow_up_iop_cycles": 1,
+    "web_recomp_last_batch_at": "follow-up",
+    "pcsx2_last_batch_at": "original boundary",
+    "pre_follow_up_observations": [
+      "SPU2 RAM",
+      "dry bus",
+      "wet bus",
+      "core 0 output",
+      "ENVX"
+    ],
+    "complete_PCM_after_follow_up_unchanged_in_pcsx2": true
+  },
+  "reproduction": {
+    "build_and_run": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C573-mixer-comparison/compare.py",
+      "sha256": "9e0f0c744c49153f6d67e33f6541aa185c3d9ce16162bdea42cc26cfcb218ae7"
+    },
+    "archive": {
+      "file": ".work/m6-spu2-core1/2026-12-08/C573-mixer-comparison/C573-mixer-comparison.zip",
+      "sha256": "fa5191fbd50432463e998f71caee71830403452134067456882a31eafc097a34",
+      "entries": 40,
+      "bytes": 34267
+    }
+  },
+  "limits": "No guest CPU, game, window, device playback or A/V sync in the test. The dry/wet, RAM and ENVX results include the observed scheduler timing. Final PCM is compared in original sample order with no shift, gain or tolerance."
+}

@@ -95,6 +95,36 @@ em processos novos. No caso do núcleo 1, o save após 95 quadros conserva
 intervalo `[64, 1120)` da captura original. [Roteamento](evidence/spu2-core1-routing.json) ·
 [Retomada e controle](evidence/spu2-core1-restore.json).
 
+O C573 executa as mesmas 24 entradas e confere as transcrições MMIO dos
+dois mixers. O `web-recomp` coincide com 36 de 160 registros da referência
+fixada. O `pcsx2` coincide com os 160, incluindo os 24 fluxos de PCM final.
+Com reverb do núcleo 1 desligado e só entrada externa na rota molhada, o
+`web-recomp` mantém a mesma forma de onda do caso com reverb ligado. O
+`pcsx2` reproduz o silêncio da referência. [C573](evidence/spu2-mixer-comparison-c573.json).
+
+No ciclo esperado do último quadro estéreo, as duas execuções observam RAM,
+barramentos e ENVX. O `web-recomp` entrega os 32 quadros finais no avanço
+de um ciclo do IOP. O `pcsx2` já as havia entregue no ciclo de observação.
+Cada PCM completo é comparado byte a byte na ordem de captura. A escuta,
+o sincronismo e o desempenho nos jogos seguem pendentes. [C573](evidence/spu2-mixer-comparison-c573.json).
+
+O C580 acrescenta AutoDMA ao teste nativo do SPU2. Quatro fluxos de 2.304
+amostras estéreo conferem com o DSP original, incluindo cada leitura de
+`MADR`, `TADR` e do bit de atividade. Nos dois núcleos, o controle altera
+oito palavras ainda na RAM IOP e produz a mesma alteração no PCM original
+e na candidata. A retomada carrega o snapshot da amostra 97 em processo
+novo e conserva o estado completo do IOP, a leitura do DMA e o PCM a
+partir da amostra pendente. [C580](evidence/spu2-autodma-c580.json).
+
+O C581 lê quatro checkpoints já preservados de Atenas e da mão do Titã.
+A seção DSP de cada checkpoint é idêntica depois de serializar novamente.
+Nos intervalos de 504 quadros de GoW I e 209 de GoW II, a contagem avança
+403.604 e 167.368 amostras, respectivamente, a 768 ciclos IOP por amostra.
+Nos quatro pontos, a diferença entre o último tick do DSP e o clock EE
+sincronizado ao IOP fica abaixo de uma amostra. A prova mede os clocks
+emulados. A escuta e o sincronismo na saída do Mac seguem pendentes.
+[C581](evidence/spu2-retail-clock-state-c581.json).
+
 O fluxo padrão continua com o SPU2 anterior e o diagnóstico acima continua
 reprovado. A candidata recusa DMA que cruza o fim do backing contíguo IOP;
 espelhamento, demais formas MMIO/DMA e domínios DSP precisam de cobertura.
