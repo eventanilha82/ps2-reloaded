@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "C615",
+  "date": "2026-12-10",
+  "scope": "The Temple of Lahkesis guard encounter.",
+  "starting_checkpoint_archive": {
+    "file": ".work/m5-campaign/2026-12-10/C614-lahkesis-walkway/C614-lahkesis-walkway-proof.zip",
+    "sha256": "a04a20ef94b74c9531c66997f1552ffadeba715c6dc21c8de8818cd006a79d4a",
+    "bytes": 188200050,
+    "entries": 291
+  },
+  "runner_sha256": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873",
+  "starting_cards": {
+    "metal": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a",
+    "pcsx2": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "original_cards_preserved": true,
+  "closed_replay_groups": 10,
+  "route_hypothesis_source": "https://www.supercheats.com/playstation2/walkthroughs/godofwarii-walkthrough07.txt",
+  "observations": {
+    "metal": "After successive airborne and ground attacks the guards leave the last sampled views, and Kratos reaches the wall directly below the ladder. The final replay jumps against the wall and remains below the upper walkway.",
+    "pcsx2": "The same second attack sequence reaches the defeat screen. Confirming restart from the same state with Cross alone returns to the altar and shows the R1 prompt. A separate guard/roll checkpoint remains in live combat."
+  },
+  "captures": {
+    "metal": {
+      "air-and-finish": [
+        8253,
+        9432
+      ],
+      "guard-and-roll": [
+        8646,
+        9563
+      ],
+      "air-followthrough": [
+        9675,
+        10578,
+        11094
+      ],
+      "ladder-probe": [
+        11270,
+        11564
+      ],
+      "reach-ladder": [
+        11640,
+        11880
+      ]
+    },
+    "pcsx2": {
+      "air-and-finish": [
+        8908,
+        10087
+      ],
+      "guard-and-roll": [
+        9432,
+        10218
+      ],
+      "air-followthrough": [
+        10320,
+        11094,
+        11739
+      ],
+      "ladder-probe": [
+        11907,
+        12201
+      ],
+      "restart-from-defeat": [
+        11800,
+        11900,
+        12250
+      ]
+    }
+  },
+  "stops": {
+    "metal/air-and-finish": [
+      9655,
+      47503743847,
+      "frame limit reached"
+    ],
+    "metal/guard-and-roll": [
+      9655,
+      47503743846,
+      "frame limit reached"
+    ],
+    "metal/air-followthrough": [
+      11134,
+      54780601322,
+      "frame limit reached"
+    ],
+    "metal/ladder-probe": [
+      11568,
+      56915933403,
+      "frame limit reached"
+    ],
+    "metal/reach-ladder": [
+      11897,
+      58534652887,
+      "frame limit reached"
+    ],
+    "pcsx2/air-and-finish": [
+      10314,
+      50745768471,
+      "frame limit reached"
+    ],
+    "pcsx2/guard-and-roll": [
+      10314,
+      50745768471,
+      "frame limit reached"
+    ],
+    "pcsx2/air-followthrough": [
+      11794,
+      58027546071,
+      "frame limit reached"
+    ],
+    "pcsx2/ladder-probe": [
+      12229,
+      60167798271,
+      "frame limit reached"
+    ],
+    "pcsx2/restart-from-defeat": [
+      12294,
+      60487606071,
+      "frame limit reached"
+    ]
+  },
+  "checkpoints": {
+    "metal/reach-ladder": {
+      "frame": 11896,
+      "sha256": "c79de945eee074df2bd7b1830c56df3d6ed2faf8ced546c6496194e62c583e1a",
+      "member": "runs/metal/reach-ladder/end.state"
+    },
+    "pcsx2/guard-and-roll": {
+      "frame": 10314,
+      "sha256": "3b11aa3228e0c514786acaa228e765e1c9ff7a6d1742aa349bef664044703a65",
+      "member": "runs/pcsx2/guard-and-roll/reference-end.p2s"
+    },
+    "pcsx2/restart-from-defeat": {
+      "frame": 12294,
+      "sha256": "d415abb00cdaf1c5415944b54a76469d167863910030a1c9e81de465e9b465c8",
+      "member": "runs/pcsx2/restart-from-defeat/reference-end.p2s"
+    }
+  },
+  "limits": "Two runtime-specific states with distinct combat outcomes. The ladder climb, upper courtyard, timing parity and campaign remain open.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-10/C615-guardians/C615-guardians-proof.zip",
+    "sha256": "6e138782c995cf55dfa3681eca528e565ab9cb53edb0819e510f178fe4b8d6e2",
+    "bytes": 81643982,
+    "entries": 107
+  }
+}

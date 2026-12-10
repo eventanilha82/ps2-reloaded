@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "id": "C604",
+  "date": "2026-12-09",
+  "scope": "Current GS/Metal 2\u00d7 GoW II contact routes with PCSX2 SPU2 and dummy output, compiled by the C590 package CLI in a private copy of the C600 profile.",
+  "runner_sha256": {
+    "before": "e1989a5654575c5a8b75aa5c9c4d689aca4dee50e5f378e0f35484fe33578847",
+    "after": "7e9bdd584c58b656aa79d03c0275537d543e48fac85cf013f2e54b27f763c5c8"
+  },
+  "new_vu1_programs": {
+    "vu1/351033EDCEDAE854_0698.bin": "6eca1bd1d0d192c552d92d9cb82d0b4dd749f840573f66289a2e32ff0b0d783a"
+  },
+  "recording_examples": [
+    "reignite-ground",
+    "reignite-air"
+  ],
+  "separate_validation_examples": [
+    "left-swing-toggle",
+    "left-swing-active",
+    "left-air-active",
+    "ground-control"
+  ],
+  "six_replays": {
+    "reignite-ground": {
+      "stop": [
+        16460,
+        80985160445,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 232,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 12,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "60041d261f75d70aa4cec868896a31949e343bc9eae66aa008ddc7434541361a"
+    },
+    "reignite-air": {
+      "stop": [
+        16460,
+        80985160447,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 270,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 12,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "460615c2e86af49732663108a6f1b3ec2d6546db2e3eeb039a11757fea3c2bac"
+    },
+    "left-swing-toggle": {
+      "stop": [
+        16309,
+        80242222327,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 43,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 11,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "1c7a48acae8d091ce70a2aeb0ccb359eca945ca0f9beab77eb4936f0f7d53fe7"
+    },
+    "left-swing-active": {
+      "stop": [
+        16309,
+        80242222322,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 43,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 11,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "e89a32ddbbd150005ec01c14804aeb96fc1e575d8804db85b6fd131fc357c6a6"
+    },
+    "left-air-active": {
+      "stop": [
+        16309,
+        80242222321,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 81,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 11,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "b06af6c98e78181c29146d17cc282f130f17610e7ec40d9e301db924581eba1a"
+    },
+    "ground-control": {
+      "stop": [
+        16460,
+        80985160445,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 254,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 12,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "4e403e4dfe7b21c8253bc22f227d4a503558a0aee5190c4c89fbcfba68af4276"
+    }
+  },
+  "total_interpreted_VU1_calls": [
+    923,
+    0
+  ],
+  "matching_captures": 69,
+  "generated_units": [
+    160,
+    160
+  ],
+  "original_profile_and_cards_preserved": true,
+  "limits": "These are short headless replays. They qualify VU1 AOT and exact replay equivalence for the listed inputs. Sustained performance, real audio, and campaign qualification remain open.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-09/C604-pegasus-contact-vu/C604-pegasus-contact-vu-proof.zip",
+    "sha256": "a01e0d59e84b180ec974d9f72358241e8a27ce4ea97f9805a00273b3e1b003f5",
+    "bytes": 133229,
+    "entries": 68
+  }
+}

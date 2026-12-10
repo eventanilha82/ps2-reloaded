@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "C565",
+  "date": "2026-12-08",
+  "scope": "Resume the C563 Hand Cavern checkpoint with the verified GoW II runner from the current Metal ZIP, with a VU1 recording control.",
+  "package_source_commit": "489003414b22931d9cc6a71790d4647117bd7fe3",
+  "runner_sha256": "02eb3878a99bf038b8bbf6b6b427b63df5da0b884e76d3ca4ea77f90bb6f80d0",
+  "loaded_frame": 15027,
+  "stop": [16837, 82840045687, "frame limit reached"],
+  "matching_c563_captures": 10,
+  "same_with_recording": ["stop", "whole_state", "PCM", "ten_captures", "card", "VU1_interpreted_calls"],
+  "recordings": 14,
+  "interpreted_vu1_calls": 535760,
+  "scope_limits": "Headless 2× and dummy audio. This run establishes the recording control for the next AOT comparison.",
+  "reproduction": {
+    "file": ".work/m6-native-window/2026-12-08/C565-hand-cavern-current-package/C565-hand-cavern-vu-recordings.zip",
+    "sha256": "377e64b29996a0b664df5d6ea3e6a8d444c3dad0c2ee7d9d5a65f91e58b598ca",
+    "bytes": 5984371,
+    "entries": 33
+  }
+}

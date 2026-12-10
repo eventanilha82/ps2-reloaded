@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "id": "C611",
+  "date": "2026-12-10",
+  "scope": "GoW II from the C609 rider checkpoints through the next two Griffins and the second Raven, with independent play routes on Metal and PCSX2.",
+  "parent_proof_sha256": "941f08b030317896598629fd7a0881b5b7dfc6960cf49655c0a5662f316ee772",
+  "runner_sha256": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873",
+  "initial_frames": {
+    "metal": 28950,
+    "pcsx2": 32915
+  },
+  "route_hypothesis_source": "https://www.supercheats.com/playstation2/walkthroughs/godofwarii-walkthrough07.txt",
+  "observations": {
+    "first_griffin": {
+      "lateral_combo": {
+        "metal": {
+          "hits": 14,
+          "frame": 29160
+        },
+        "pcsx2": {
+          "hits": 13,
+          "frame": 33270
+        }
+      },
+      "circle_icon": {
+        "metal": 30848,
+        "pcsx2": 34720
+      },
+      "metal_circle_press_at_30911_boards": {
+        "frame": 30976,
+        "without_press": "Pegasus remains in flight"
+      },
+      "metal_alternate_prompt": {
+        "button": "circle",
+        "frame": 31040,
+        "bonus_25_frame": 31104,
+        "wrong_button": "triangle"
+      },
+      "primary_confirm": {
+        "metal": {
+          "button": "triangle",
+          "prompt_frame": 31050,
+          "bonus_25_frame": 31110,
+          "returned_to_pegasus_frame": 31380
+        },
+        "pcsx2": {
+          "button": "cross",
+          "prompt_frame": 34860,
+          "bonus_25_frame": 34920,
+          "returned_to_pegasus_frame": 35190
+        }
+      },
+      "reference_single_process_bonus_25_frame": 34920
+    },
+    "second_griffin": {
+      "metal": {
+        "circle_icon_frame": 32352,
+        "orbs_before_defeat": 1174,
+        "orbs_after_defeat": 1189,
+        "orbs_after_defeat_frame": 32736,
+        "second_raven_contact_frame": 32928
+      },
+      "pcsx2": {
+        "prompt": "triangle",
+        "prompt_frame": 36270,
+        "bonus_25_frame": 36330,
+        "returned_to_pegasus_frame": 36600
+      }
+    },
+    "second_raven": {
+      "metal": {
+        "triangle_prompt_frame": 32992,
+        "circle_prompt_frame": 33120,
+        "bonus_25_frame": 33390,
+        "no_circle_branch_returns_without_visible_award_at_frame": 33390
+      },
+      "pcsx2": {
+        "neutral_collision_frame": 36780,
+        "early_dash_circle_prompt_frame": 36825,
+        "later_dash_triangle_prompt_frame": 36850,
+        "circle_prompt_frame": 37020,
+        "bonus_25_frame": 37260,
+        "no_circle_branch_returns_without_visible_award_at_frame": 37260
+      }
+    }
+  },
+  "pairs": {
+    "metal": {
+      "lateral": {
+        "control": "strikes",
+        "active": "lateral",
+        "start_state_sha256": "6203654ddfefe32c2d66f3a488c3c18ba45a44caa60914265690621803de9809",
+        "stops": [
+          [
+            29310,
+            144208702442,
+            "frame limit reached"
+          ],
+          [
+            29310,
+            144208702445,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "28954:r1:5",
+          "29006:r1:5",
+          "29058:r1:5",
+          "29110:r1:5",
+          "29162:r1:5",
+          "29214:r1:5",
+          "29266:r1:5"
+        ],
+        "removed_presses": [],
+        "matching_frames": [],
+        "different_frames": [
+          28980,
+          29010,
+          29040,
+          29070,
+          29100,
+          29130,
+          29160,
+          29190,
+          29220,
+          29250,
+          29280,
+          29310
+        ]
+      },
+      "grab": {
+        "control": "pre-prompt-no-circle",
+        "active": "pre-prompt-circle",
+        "start_state_sha256": "f43429de837581f6f5c6e5eddd687504276b2d52420696c95071c00a0e019e69",
+        "stops": [
+          [
+            31152,
+            153271563485,
+            "frame limit reached"
+          ],
+          [
+            31152,
+            153271563485,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "30911:circle:4"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          30816,
+          30848,
+          30880,
+          30912
+        ],
+        "different_frames": [
+          30944,
+          30976,
+          31008,
+          31040,
+          31072,
+          31104,
+          31136
+        ]
+      },
+      "confirm": {
+        "control": "grab-no-confirm",
+        "active": "grab-confirm",
+        "start_state_sha256": "8d9d9e7b6bb1d974d644b6b4eac191411d031affb68aa0b95778abb67dbe1dbe",
+        "stops": [
+          [
+            31272,
+            153861977884,
+            "frame limit reached"
+          ],
+          [
+            31272,
+            153861977884,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "31060:triangle:6"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          30930,
+          30960,
+          30990,
+          31020,
+          31050
+        ],
+        "different_frames": [
+          31080,
+          31110,
+          31140,
+          31170,
+          31200,
+          31230,
+          31260
+        ]
+      },
+      "alternate_prompt": {
+        "control": "alternate-triangle",
+        "active": "alternate-circle",
+        "start_state_sha256": "f43429de837581f6f5c6e5eddd687504276b2d52420696c95071c00a0e019e69",
+        "stops": [
+          [
+            31248,
+            153743895002,
+            "frame limit reached"
+          ],
+          [
+            31248,
+            153743895007,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "31052:circle:5"
+        ],
+        "removed_presses": [
+          "31052:triangle:5"
+        ],
+        "matching_frames": [
+          30816,
+          30848,
+          30880,
+          30912,
+          30944,
+          30976,
+          31008,
+          31040
+        ],
+        "different_frames": [
+          31072,
+          31104,
+          31136,
+          31168,
+          31200,
+          31232
+        ]
+      },
+      "raven_finish": {
+        "control": "raven-confirm",
+        "active": "raven-finish",
+        "start_state_sha256": "46188a3ef08f282ed15faa165a98d84fad1f7e6a927e806a32fd384eb3a0ec1e",
+        "stops": [
+          [
+            33513,
+            164887966802,
+            "frame limit reached"
+          ],
+          [
+            33513,
+            164887966804,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "33104:circle:3",
+          "33110:circle:3",
+          "33116:circle:3",
+          "33122:circle:3",
+          "33128:circle:3",
+          "33134:circle:3",
+          "33140:circle:3",
+          "33146:circle:3",
+          "33152:circle:3",
+          "33158:circle:3",
+          "33164:circle:3",
+          "33170:circle:3",
+          "33176:circle:3",
+          "33182:circle:3",
+          "33188:circle:3",
+          "33194:circle:3",
+          "33200:circle:3",
+          "33206:circle:3",
+          "33212:circle:3",
+          "33218:circle:3",
+          "33224:circle:3",
+          "33230:circle:3",
+          "33236:circle:3",
+          "33242:circle:3",
+          "33248:circle:3",
+          "33254:circle:3",
+          "33260:circle:3",
+          "33266:circle:3",
+          "33272:circle:3",
+          "33278:circle:3"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          33000,
+          33030,
+          33060,
+          33090
+        ],
+        "different_frames": [
+          33120,
+          33150,
+          33180,
+          33210,
+          33240,
+          33270,
+          33300,
+          33330,
+          33360,
+          33390,
+          33420,
+          33450,
+          33480,
+          33510
+        ]
+      }
+    },
+    "pcsx2": {
+      "lateral": {
+        "control": "strikes",
+        "active": "lateral",
+        "start_state_sha256": "e77896ba7926ed334f412a9924b5f90002b36683056f15e0f99ed291c42920a6",
+        "stops": [
+          [
+            33275,
+            163716644445,
+            "frame limit reached"
+          ],
+          [
+            33275,
+            163716644445,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "108:r1:5",
+          "160:r1:5",
+          "212:r1:5",
+          "264:r1:5",
+          "316:r1:5",
+          "4:r1:5",
+          "56:r1:5"
+        ],
+        "removed_presses": [],
+        "matching_frames": [],
+        "different_frames": [
+          32940,
+          32970,
+          33000,
+          33030,
+          33060,
+          33090,
+          33120,
+          33150,
+          33180,
+          33210,
+          33240,
+          33270
+        ]
+      },
+      "grab": {
+        "control": "prompt-approach",
+        "active": "prompt-grab",
+        "start_state_sha256": "66a3deba4ac83977152841935ac36908c1ccfad137d4a088f6a9151983f6d703",
+        "stops": [
+          [
+            34960,
+            172007046645,
+            "frame limit reached"
+          ],
+          [
+            34960,
+            172007046645,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "102:circle:4",
+          "110:circle:4",
+          "118:circle:4",
+          "22:circle:4",
+          "30:circle:4",
+          "38:circle:4",
+          "46:circle:4",
+          "54:circle:4",
+          "62:circle:4",
+          "70:circle:4",
+          "78:circle:4",
+          "86:circle:4",
+          "94:circle:4"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          34740
+        ],
+        "different_frames": [
+          34760,
+          34780,
+          34800,
+          34820,
+          34840,
+          34860,
+          34880,
+          34900,
+          34920,
+          34940
+        ]
+      },
+      "confirm": {
+        "control": "prompt-grab",
+        "active": "grab-confirm",
+        "start_state_sha256": "66a3deba4ac83977152841935ac36908c1ccfad137d4a088f6a9151983f6d703",
+        "stops": [
+          [
+            34960,
+            172007046645,
+            "frame limit reached"
+          ],
+          [
+            35080,
+            172597461045,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "152:cross:6"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          34740,
+          34800,
+          34860
+        ],
+        "different_frames": [
+          34920
+        ]
+      },
+      "second_late_press": {
+        "control": "second-griffin",
+        "active": "second-confirm",
+        "start_state_sha256": "9b4b04403830561ea97a2d487f8eef091d7214374792e5e7350312ca7c9fc11a",
+        "stops": [
+          [
+            36784,
+            180981345525,
+            "frame limit reached"
+          ],
+          [
+            36784,
+            180981345525,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "847:triangle:6"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          35504,
+          35616,
+          35728,
+          35840,
+          35952,
+          36064,
+          36176,
+          36288,
+          36400,
+          36512,
+          36624,
+          36736
+        ],
+        "different_frames": []
+      },
+      "second_timed_press": {
+        "control": "second-retry-neutral",
+        "active": "second-retry-triangle",
+        "start_state_sha256": "20925bc3d441ac3a6d96ef2a6acf7bef7a5d668357d822e5300661bab323db12",
+        "stops": [
+          [
+            36597,
+            180061283085,
+            "frame limit reached"
+          ],
+          [
+            36597,
+            180061283085,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "10:triangle:4",
+          "18:triangle:4",
+          "26:triangle:4",
+          "2:triangle:4",
+          "34:triangle:4",
+          "42:triangle:4",
+          "50:triangle:4",
+          "58:triangle:4"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          36240
+        ],
+        "different_frames": [
+          36270,
+          36300,
+          36330,
+          36360,
+          36390,
+          36420,
+          36450,
+          36480,
+          36510,
+          36540,
+          36570
+        ]
+      },
+      "raven_finish": {
+        "control": "raven-confirm",
+        "active": "raven-finish",
+        "start_state_sha256": "f2985d12913229fd3b26de6733419382b1991f274e71311e9f9ce6736ba58098",
+        "stops": [
+          [
+            37317,
+            183603769485,
+            "frame limit reached"
+          ],
+          [
+            37317,
+            183603769485,
+            "frame limit reached"
+          ]
+        ],
+        "added_presses": [
+          "365:circle:3",
+          "371:circle:3",
+          "377:circle:3",
+          "383:circle:3",
+          "389:circle:3",
+          "395:circle:3",
+          "401:circle:3",
+          "407:circle:3",
+          "413:circle:3",
+          "419:circle:3",
+          "425:circle:3",
+          "431:circle:3",
+          "437:circle:3",
+          "443:circle:3",
+          "449:circle:3",
+          "455:circle:3",
+          "461:circle:3",
+          "467:circle:3",
+          "473:circle:3",
+          "479:circle:3",
+          "485:circle:3",
+          "491:circle:3",
+          "497:circle:3",
+          "503:circle:3",
+          "509:circle:3",
+          "515:circle:3",
+          "521:circle:3"
+        ],
+        "removed_presses": [],
+        "matching_frames": [
+          36600,
+          36660,
+          36720,
+          36780,
+          36840,
+          36900,
+          36960
+        ],
+        "different_frames": [
+          37020,
+          37080,
+          37140,
+          37200,
+          37260
+        ]
+      }
+    }
+  },
+  "continuous": {
+    "metal": {
+      "stop": [
+        31631,
+        155628300963,
+        "frame limit reached"
+      ],
+      "captures": {
+        "lateral": {
+          "common": [
+            29040,
+            29160,
+            29280
+          ],
+          "matching": [
+            29040,
+            29160,
+            29280
+          ]
+        },
+        "ram-next": {
+          "common": [
+            29400,
+            29520,
+            29640,
+            29760,
+            29880,
+            30000
+          ],
+          "matching": [
+            29400,
+            29520,
+            29640,
+            29760,
+            29880,
+            30000
+          ]
+        },
+        "prompt-cut": {
+          "common": [
+            30240,
+            30480,
+            30720
+          ],
+          "matching": [
+            30240,
+            30480,
+            30720
+          ]
+        },
+        "grab-confirm": {
+          "common": [
+            30960,
+            31080,
+            31200
+          ],
+          "matching": [
+            30960,
+            31080,
+            31200
+          ]
+        },
+        "after-griffin": {
+          "common": [
+            31320,
+            31440,
+            31560
+          ],
+          "matching": [
+            31320,
+            31440,
+            31560
+          ]
+        }
+      },
+      "same_card": true,
+      "shared_captures": 18,
+      "matching_captures": 18,
+      "same_final_state": true,
+      "same_pcm_suffix": true,
+      "pcm_suffix_bytes": 1153212
+    },
+    "pcsx2": {
+      "stop": [
+        35440,
+        174368704245,
+        "frame limit reached"
+      ],
+      "captures": {
+        "lateral": {
+          "common": [
+            33000,
+            33120,
+            33240
+          ],
+          "matching": [
+            33000,
+            33120,
+            33240
+          ]
+        },
+        "ram-next": {
+          "common": [
+            33360,
+            33480,
+            33600,
+            33720,
+            33840,
+            33960
+          ],
+          "matching": []
+        },
+        "prompt-cut": {
+          "common": [
+            34440
+          ],
+          "matching": []
+        },
+        "grab-confirm": {
+          "common": [
+            34800,
+            34920,
+            35040
+          ],
+          "matching": []
+        },
+        "after-griffin": {
+          "common": [
+            35160,
+            35280,
+            35400
+          ],
+          "matching": []
+        }
+      },
+      "same_card": true,
+      "shared_captures": 16,
+      "matching_captures": 3,
+      "same_final_state": false,
+      "different_members": [
+        "GS.bin",
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin",
+        "Screenshot.png",
+        "eeHwRegs.bin",
+        "eeMemory.bin",
+        "iopHwRegs.bin",
+        "iopMemory.bin",
+        "vu1Memory.bin",
+        "vu1MicroMem.bin"
+      ],
+      "matching_members": 6
+    }
+  },
+  "checkpoints": {
+    "metal/after-griffin": {
+      "frame": 31630,
+      "member": "runs/metal/after-griffin/end.state",
+      "sha256": "5cbd22b7198657c745ea0c9b16e9c3963f096e0830c98f05ab2eb640c6785ea8"
+    },
+    "metal/pre-prompt": {
+      "frame": 30800,
+      "member": "runs/metal/pre-prompt/end.state",
+      "sha256": "f43429de837581f6f5c6e5eddd687504276b2d52420696c95071c00a0e019e69"
+    },
+    "metal/raven-finish": {
+      "frame": 33512,
+      "member": "runs/metal/raven-finish/end.state",
+      "sha256": "9b295e76bc2d5e82325b48cf824ea76ff98012c8f3539a9bf485d16cba9536b5"
+    },
+    "pcsx2/after-griffin": {
+      "frame": 35440,
+      "member": "runs/pcsx2/after-griffin/reference-end.p2s",
+      "sha256": "9b4b04403830561ea97a2d487f8eef091d7214374792e5e7350312ca7c9fc11a"
+    },
+    "pcsx2/prompt-cut": {
+      "frame": 34720,
+      "member": "runs/pcsx2/prompt-cut/reference-end.p2s",
+      "sha256": "66a3deba4ac83977152841935ac36908c1ccfad137d4a088f6a9151983f6d703"
+    },
+    "pcsx2/raven-finish": {
+      "frame": 37317,
+      "member": "runs/pcsx2/raven-finish/reference-end.p2s",
+      "sha256": "bf0ed1bbd528a60be37eb845ae73377168d3ddc430fff2ecccb49f0e5e1c1d5c"
+    },
+    "pcsx2/second-retry-triangle": {
+      "frame": 36597,
+      "member": "runs/pcsx2/second-retry-triangle/reference-end.p2s",
+      "sha256": "f2985d12913229fd3b26de6733419382b1991f274e71311e9f9ce6736ba58098"
+    }
+  },
+  "run_counts": {
+    "metal": 29,
+    "pcsx2": 23
+  },
+  "closed_groups": 52,
+  "interpreted_metal_vu1_calls": 0,
+  "original_and_run_cards_preserved": true,
+  "limits": "Headless game replays from separate runtime snapshots use scripted pad input and private copies of the same card. Each runtime's scenes, stop reasons and card effects were checked. Cross-runtime timing, physical input, final flight, next in-game save and campaigns retain their separate gates.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-10/C611-pegasus-griffins/C611-pegasus-griffins-proof.zip",
+    "sha256": "1897e39cb9722a62e35e2efe9efbf4a0211c0431ef71b5d7dd94c639934484d0",
+    "bytes": 236644922,
+    "entries": 452
+  }
+}

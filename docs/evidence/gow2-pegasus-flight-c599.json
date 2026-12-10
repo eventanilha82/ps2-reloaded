@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "id": "C599",
+  "date": "2026-12-09",
+  "parent": "C586",
+  "scope": "Retail GoW II reference PCSX2 2.8.2, reaching the upper ledge, mounting Pegasus and observing player steering in the second flight.",
+  "seed": {
+    "frame": 22195,
+    "sha256": "f354d7378ccb12e67c41683b65d4fd8513fc4a01c880f6182777360b162f0156"
+  },
+  "case_count": 16,
+  "upper_ledge_with_added_cross": [
+    "pull-101",
+    "pull-120"
+  ],
+  "mount_comparison": {
+    "equal": [
+      22620
+    ],
+    "different": [
+      22650,
+      22680,
+      22710,
+      22740,
+      22770,
+      22800,
+      22830,
+      22860,
+      22890
+    ],
+    "only_added_input": "R1",
+    "control_shows_R1_prompt": true,
+    "candidate_mounted_and_took_off": true
+  },
+  "continuous_control": {
+    "stop": [
+      22895,
+      112645798191,
+      "frame limit reached"
+    ],
+    "same_movie_rows_as_segmented": true,
+    "mounted_and_took_off": true,
+    "capture_hashes": {
+      "equal": [],
+      "different": [
+        22620,
+        22680,
+        22740,
+        22800,
+        22860
+      ]
+    },
+    "compared_state_members": 16,
+    "state_members_with_different_sha256": [
+      "GS.bin",
+      "PCSX2 Internal Structures.dat",
+      "SPU2.bin",
+      "Screenshot.png",
+      "eeHwRegs.bin",
+      "eeMemory.bin",
+      "iopMemory.bin",
+      "vu1Memory.bin"
+    ]
+  },
+  "flight_steering": {
+    "equal": [
+      22920,
+      22960,
+      23000,
+      23040
+    ],
+    "different": [
+      23080,
+      23120,
+      23160,
+      23200,
+      23240,
+      23280,
+      23320,
+      23360
+    ],
+    "axis_only": "lx",
+    "first_input_frame": 23075,
+    "left_stop": [
+      23375,
+      115007455791,
+      "frame limit reached"
+    ],
+    "right_stop": [
+      23375,
+      115007455791,
+      "frame limit reached"
+    ]
+  },
+  "route_hint": {
+    "source": "SuperCheats GoW II, Lair of the Titan",
+    "url": "https://www.supercheats.com/guides/god-of-war-2/lair-of-the-titan.shtml",
+    "input": "R1 at mounting distance"
+  },
+  "checkpoints": {
+    "near-r1": {
+      "member": "runs/near-r1/reference-end.p2s",
+      "sha256": "c9f2e1d889e0d5a76e79b49c048120db39e1f5a3ae18c4d0adc41b3741d7b138",
+      "stop": [
+        22895,
+        112645798191,
+        "frame limit reached"
+      ]
+    },
+    "continuous-r1": {
+      "member": "runs/continuous-r1/reference-end.p2s",
+      "sha256": "15a75715281d31c2f45b5a538c30a6d3eb0e254d1bba6670a51c0d7688851af9",
+      "stop": [
+        22895,
+        112645798191,
+        "frame limit reached"
+      ]
+    },
+    "flight-right": {
+      "member": "runs/flight-right/reference-end.p2s",
+      "sha256": "f0985c95017ad4280c790b05c8d0c4687759e35eef3dce0a511debb19686e5cb",
+      "stop": [
+        23375,
+        115007455791,
+        "frame limit reached"
+      ]
+    }
+  },
+  "isolated_and_original_cards_preserved": true,
+  "process_groups_reaped": 16,
+  "archive": {
+    "file": ".work/m5-campaign/2026-12-09/C599-pegasus-lip/C599-pegasus-reference-flight.zip",
+    "sha256": "34c9d20d96896e0069ad9f0968cd859ebe3204b7df77890a66916e7aa0751b99",
+    "bytes": 62793099,
+    "entries": 129
+  },
+  "remaining_campaign_scope": "The flight encounter and the same transition in Reloaded still require their respective replays."
+}

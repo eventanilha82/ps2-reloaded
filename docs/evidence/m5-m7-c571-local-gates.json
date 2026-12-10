@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "C571",
+  "date": "2026-12-08",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "host": "macOS ARM64",
+  "scope": "Local release CLI suite, differential VIF/VU1 fixtures, and the original SPU2 component in a fresh native GS build with an owned AOT receipt.",
+  "checks": {
+    "rust": 71,
+    "python": 138,
+    "release_cli": 10,
+    "release_cli_sha256": "5c462a14fd0742a51bd182bdf23c4eff467f2f7c63e49b9aafef609f6dfae2d5"
+  },
+  "differential": {
+    "vif-tag": {
+      "cases": 12,
+      "fixture_sha256": "0deb367295c0aa4ce3506fcd33f82c248f23c07ea4c5f081584cb19223063443",
+      "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+      "mailbox_bytes": 704,
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+      "source_iso_unchanged": true
+    },
+    "vu-p-timing": {
+      "cases": 7,
+      "fixture_sha256": "913b74c3483c0d66cde5da920ea7d0de18b4da2081a8592c50b7295bffdb9af1",
+      "mailbox_sha256": "4075f5bd55998e2adee9e1a235a172157694b6983ff467e8f4f3e399a657c234",
+      "mailbox_bytes": 2080,
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+      "source_iso_unchanged": true,
+      "execution_controls": [
+        "aot",
+        "fast",
+        "exact",
+        "no-registration",
+        "no-registration-exact",
+        "sample",
+        "missing-target"
+      ]
+    }
+  },
+  "spu2": {
+    "original_pcsx2_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "fixture_iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "native_origin_sha256": "93a11243af3d1dcd77b8ae23d1b743494e13390f1bd06d4d3607a77dcea03c6b",
+    "native_runner_sha256": "7dab48bc4b9aab6e9290b8b3e075c4b5b8cf64a60550d45c84d7c232949fd056",
+    "native_report_sha256": "07368507c007a6e66dcb3bbc709e351c3d480c603c5381f002699820cf35adb5",
+    "test_binaries": {
+      "routing": "71e9b367a9cde89a3a9585c6dc6e166416cab3a95aea04d4d4733c3ea1b3248a",
+      "state": "bcfcd302309dea1cbd1bfff1f4531c35aeff81a2109cf4299b3713947e887d08",
+      "irq": "87b44443a2f1f993aca4c8009150729ca7a1fbd48a55e68456316899dbb87acf",
+      "eof": "5cfa84cbc6b1851fead0017bd11518e9786e076fd6d5bc05f9854e4eac8c2d38"
+    },
+    "routing_cases": 24,
+    "routing_streams": 160,
+    "dma_state_checks": 136,
+    "fresh_processes": [
+      "core1-reverb-fresh",
+      "dma-fresh",
+      "reverb-fresh"
+    ],
+    "eof_cases": 64,
+    "iop_irq_cases": 792,
+    "iop_irq_completion_cases": 5148,
+    "core1_reference_pcm": {
+      "frame_range": [
+        64,
+        1120
+      ],
+      "sha256": "158184a30928e7b7ef1362ba9eabdfceff6d6b7d7b56168a8f59b4ea92886f9d"
+    },
+    "guest_game_aot_linked_in_dsp_checks": false,
+    "physical_audio_or_window_opened_in_dsp_checks": false
+  },
+  "reproduction": {
+    "commands": [
+      "REA_NO_FETCH=1 CARGO_NET_OFFLINE=true scripts/check.sh",
+      "REA_NO_FETCH=1 CARGO_NET_OFFLINE=true scripts/cargo.sh build --release --locked -p ps2-reloaded",
+      "PS2_RELOADED_TEST_CLI=target/release/ps2-reloaded python3 -m unittest discover -s tests -p test_cli.py -v",
+      "python3 scripts/ee_reference_smoke.py --cli target/release/ps2-reloaded --suite vif-tag",
+      "python3 scripts/ee_reference_smoke.py --cli target/release/ps2-reloaded --suite vu-p-timing",
+      "python3 scripts/spu2_native_smoke.py --build-dir BUILD_GS_RUNNER_DIRECTORY/build"
+    ],
+    "archive": {
+      "file": ".work/m5-m7-closeout/2026-12-08/C571-local-gates.zip",
+      "sha256": "084649b3b2369dfffca4e7edfd474ef3ebcf2d669cec854feea1f54559bebb3f",
+      "entries": 101,
+      "bytes": 68640
+    }
+  },
+  "limits": "The component runs without linking guest AOT code or opening an audio device. The trial does not qualify retail A/V, campaign progress, Windows or Linux execution, installation, or release trust."
+}

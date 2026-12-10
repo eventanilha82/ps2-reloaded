@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "id": "C586",
+  "date": "2026-12-08",
+  "parent": "C556",
+  "scope": "GoW II approach to the ledge below the released Pegasus in the reference PCSX2 runner.",
+  "seed": {
+    "frame": 22195,
+    "sha256": "f354d7378ccb12e67c41683b65d4fd8513fc4a01c880f6182777360b162f0156"
+  },
+  "runs": {
+    "c586-stance-control": {
+      "anchor": "base",
+      "start": 22195,
+      "stop": [
+        22331,
+        109870850511,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "a75661fcb8fb9c8ce62fc1bb707950f40d1f9c8964674ba2c77080d6d84e28ff",
+      "captures": {
+        "God of War II_frame22200.png": "90eed61222e0c2077d3e79caddbac86697ff0a1eb0e0ef54a28c44bcdf86b407",
+        "God of War II_frame22220.png": "9473794e8803029acd170b2cbfd72acc476b33af40f33858c95a315771334d84",
+        "God of War II_frame22240.png": "dae3f8ffe496d235e6f61d3c7260c87c2f5cd005bef5c762a74fc6bbb33fee08",
+        "God of War II_frame22260.png": "aab33c5690d3529fa39b084a92208d32806c4307be3b7ee7b910a6cd963d15ad",
+        "God of War II_frame22280.png": "17d9a04796e345dc237b48cca6eb483977ded6dbf34d17fb0e16e028dfa0f707",
+        "God of War II_frame22300.png": "449365db54b6f0c4e046b897eb4b60b20eb2de7e2ae6e44fb1f682f29ba2b020",
+        "God of War II_frame22320.png": "50635f45a7467bc1655052c745dad4170905c556eab8f23e2b74d7e0915c2ecb"
+      },
+      "movie_sha256": "b4137f90492fae14bb36cd4f9201f4b3ef8afff269e05bf92947a86bcb23d9ef",
+      "card_unchanged": true
+    },
+    "c586-stance-jump": {
+      "anchor": "base",
+      "start": 22195,
+      "stop": [
+        22331,
+        109870850511,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "ca5c4ee1c10ad86d8c4c3dabaf34b0d4fb90543b5f69c3bb7d034dec9649dff7",
+      "captures": {
+        "God of War II_frame22200.png": "90eed61222e0c2077d3e79caddbac86697ff0a1eb0e0ef54a28c44bcdf86b407",
+        "God of War II_frame22220.png": "9473794e8803029acd170b2cbfd72acc476b33af40f33858c95a315771334d84",
+        "God of War II_frame22240.png": "dae3f8ffe496d235e6f61d3c7260c87c2f5cd005bef5c762a74fc6bbb33fee08",
+        "God of War II_frame22260.png": "526c66be09c2ec11ca916f48a7d04ab8e8ee6a9b8787faf5b337ac1d233b2a46",
+        "God of War II_frame22280.png": "03b4cf21bf2b6dd486aea632cbcaba4a1ad09eae2454db347b8402f77cadc8e6",
+        "God of War II_frame22300.png": "868bb522c5d51c902cfe9a8746bac86a09afe41812a60611a5145e46d551b33d",
+        "God of War II_frame22320.png": "90ae387bb8044d66904ca23fc5053a1c881c48a837cc122e061bb0f4080578d0"
+      },
+      "movie_sha256": "522b82a407783958439b5e1b018f4957136ae73287303fcce385e57b67674c87",
+      "card_unchanged": true
+    },
+    "c586-stance-late-jump": {
+      "anchor": "base",
+      "start": 22195,
+      "stop": [
+        22331,
+        109870850511,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "8ca587377928aa6d46b55588445365ef90452022f1df91fc529cf5edd6209ef4",
+      "captures": {
+        "God of War II_frame22200.png": "90eed61222e0c2077d3e79caddbac86697ff0a1eb0e0ef54a28c44bcdf86b407",
+        "God of War II_frame22220.png": "9473794e8803029acd170b2cbfd72acc476b33af40f33858c95a315771334d84",
+        "God of War II_frame22240.png": "dae3f8ffe496d235e6f61d3c7260c87c2f5cd005bef5c762a74fc6bbb33fee08",
+        "God of War II_frame22260.png": "90ea3885419d2a9bf11e435ba358d8746518a2b0a12e9eaae03310c239c8e7e0",
+        "God of War II_frame22280.png": "c3b3fdeb44436d25c2fe6445ce64aa701ecf3af630650b4089017f22665dcb86",
+        "God of War II_frame22300.png": "28e2fcc88105bb22eba14c40fad15c936303a5504dbc444d285633cad892cb0c",
+        "God of War II_frame22320.png": "e2b11d23a43053e334aeeb6657fde48236a5b551559cc01416f880d6c8c68976"
+      },
+      "movie_sha256": "81d2ffa8f11f5a06dd989e45e58e174bc2906d84bdb327b8f476a9213f274792",
+      "card_unchanged": true
+    },
+    "c586-climb-up": {
+      "anchor": "c586-stance-jump",
+      "start": 22331,
+      "stop": [
+        22491,
+        110658069711,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "e00aa22777fecac8256d7fe4c158889d996dd6dcd3aa7b1d6f25f71de4de482c",
+      "captures": {
+        "God of War II_frame22340.png": "20ec49a19468df4f18460a8177a4b2135e7f4a7444a64229afb680b35fadebbe",
+        "God of War II_frame22360.png": "8abbce05d4deb6093fa64cd5b393de4e7171de43126a407d04ecd41c86e721e6",
+        "God of War II_frame22380.png": "e272c652f53f0f0e2c289fa887baf423cee8446557fc1b4138fc89985759b37d",
+        "God of War II_frame22400.png": "fb6e3bd1795829689903381266c67a36a4e7b1a6797aec6773280cfd2f9f5736",
+        "God of War II_frame22420.png": "3e6b09e9ccd54a0a22e78f9f6b257a090bb63499344f106dec77cf05bfaa467e",
+        "God of War II_frame22440.png": "d69d2f80279aba27d8ef29981848ca75abd18d29675fd06f6d25535aa2c863cb",
+        "God of War II_frame22460.png": "5aac15c87e231bb297df74f23ced191db832e6edcb20abcb599b4dd1d05850a0",
+        "God of War II_frame22480.png": "e6e93d2ff55d5509ec16fff0dc258da451bef8d3f5bca6b71285389fb553d02b"
+      },
+      "movie_sha256": "351b00021930a4546eb8082de39e8d68aec6c482fa8ba1a158b1bbfc370319d7",
+      "card_unchanged": true
+    },
+    "c586-climb-cross": {
+      "anchor": "c586-stance-jump",
+      "start": 22331,
+      "stop": [
+        22491,
+        110658069711,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "f36ae72b6e9414fe1de75df0a18b014c5ef5e65c2061f934c39089de8a5591a8",
+      "captures": {
+        "God of War II_frame22340.png": "20ec49a19468df4f18460a8177a4b2135e7f4a7444a64229afb680b35fadebbe",
+        "God of War II_frame22360.png": "c89232354e2ccbbdaec93930ec6d13a68ff4def469e5eca24cfc557656fb16f4",
+        "God of War II_frame22380.png": "9e2544ef31318506ab1db0520c03542dba0b40e31711ded0e4e1cbd3ece33838",
+        "God of War II_frame22400.png": "3a70b663e76807c9299285e932c99adf53b54999ae3dbf9aafb8a490ebafada8",
+        "God of War II_frame22420.png": "a0a5ca873a3588a900f0af88a2c4170c9c82dbcb0f2be10d315610a3cd21c5a2",
+        "God of War II_frame22440.png": "9948f1d3878e95dc0692217192b1caf31073f9367870a83ddff3b89203094149",
+        "God of War II_frame22460.png": "4a75566c92043176b0a6cef71737459b23e08d06584f06fd821fd900ec660aac",
+        "God of War II_frame22480.png": "2fa0f23e046ce84ff3e2a5c2a0be8649cb950af0fe8249e30cc2ae65241b4432"
+      },
+      "movie_sha256": "40fb48ff77206b515ab6fbc970e01ec674d5fd60b1e2105c182e89ca5bf61c95",
+      "card_unchanged": true
+    }
+  },
+  "observations": "Adding the two Cross presses raises Kratos above the steps in both variants. The control stays on the steps. Continuing from the earlier jump with Up then Left returns to the steps, with or without another Cross press. Mounted flight remains open.",
+  "archive": {
+    "file": ".work/m5-campaign/2026-12-08/C586-pegasus-reference/C586-pegasus-ledge.zip",
+    "sha256": "77ff74ca52b345845318b5cfcf695831b42d2413dbc0afaf30b2a5fecdd986f2",
+    "bytes": 28113939,
+    "entries": 39
+  }
+}

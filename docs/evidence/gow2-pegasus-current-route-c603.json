@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "id": "C603",
+  "date": "2026-12-09",
+  "scope": "Retail GoW II Hand Cavern on current GS/Metal 2\u00d7 with PCSX2 SPU2 and dummy audio, using isolated memory-card copies.",
+  "runner_sha256": "e1989a5654575c5a8b75aa5c9c4d689aca4dee50e5f378e0f35484fe33578847",
+  "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "start_checkpoint": {
+    "frame": 15941,
+    "sha256": "42137afec82eed68bf3bb886993df516daaf2967479814a1991c328fe1b02a12",
+    "archive": "e051fe80ac3d2ac032cc0c2b6cd9d78d282aa0b82807913a223d1419caafcfea",
+    "member": "runs/native/c556-native-thumb-right-air/end.state"
+  },
+  "case_count": 21,
+  "controls": {
+    "cancel_rage": {
+      "start": 15941,
+      "added": [
+        "15943:l3:8",
+        "15943:r3:8"
+      ],
+      "without_chord_rage_visible_at": 16152,
+      "with_chord_first_sample_without_flames": 15960
+    },
+    "reignite_near_finger": {
+      "start": 16308,
+      "added": [
+        "16313:l3:8",
+        "16313:r3:8"
+      ],
+      "ground_last_lowered_sample": 16404,
+      "ground_first_raised_sample": 16416,
+      "air_last_lowered_sample": 16416,
+      "air_first_fully_raised_sample": 16440,
+      "control_still_lowered_at": 16452
+    },
+    "early_pinky_charge": {
+      "start": 16614,
+      "added": [
+        "16839:l3:8",
+        "16839:r3:8"
+      ],
+      "equal_captures_before_chord": 9,
+      "first_diverging_capture": 16848,
+      "last_sample_with_finger_down": 16920
+    }
+  },
+  "observations": {
+    "descent": "The Rage flames disappear in the descent arm with L3+R3. With the same axes and no chord, the indicator and character still show active Rage at the last capture.",
+    "contact": "After the grounded swings refill the gauge near the lowered finger, the paired reactivation raises it while the control without L3+R3 leaves it down. The branch with reactivation and a jump also raises it, later in the sampled sequence.",
+    "next_finger": "In the continuation via next-long and neighbor-front, the neighboring visible finger is down at frame 16592 and visibly raised at 16656.",
+    "pinky": "The shorter approach gets below the left finger while the right side of the hand is still raised. A finger on the right is visibly lowering at 16832. The early charge pair has equal captures up to 16824 and diverges at 16848 after the extra chord. The later samples show the left finger down and the Rage indicator without sustained flames."
+  },
+  "case_stops": {
+    "descend-toggle": {
+      "anchor": "thumb",
+      "start": 15941,
+      "stop": [
+        16156,
+        79489443967,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "4476653f23ecf8c495b81757fdf592d0a8a372d4e89942d45f7179f08466fe59",
+      "vu1_interpreted": 0
+    },
+    "descend-neutral": {
+      "anchor": "thumb",
+      "start": 15941,
+      "stop": [
+        16156,
+        79489443966,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "8ad433d105b9580fc2e1bcafe94aa78dff7619724c232715e50a69229b0a3b53",
+      "vu1_interpreted": 0
+    },
+    "left-swing-toggle": {
+      "anchor": "descend-toggle",
+      "start": 16155,
+      "stop": [
+        16309,
+        80242222327,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "1c7a48acae8d091ce70a2aeb0ccb359eca945ca0f9beab77eb4936f0f7d53fe7",
+      "vu1_interpreted": 43
+    },
+    "left-swing-active": {
+      "anchor": "descend-neutral",
+      "start": 16155,
+      "stop": [
+        16309,
+        80242222322,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "e89a32ddbbd150005ec01c14804aeb96fc1e575d8804db85b6fd131fc357c6a6",
+      "vu1_interpreted": 43
+    },
+    "left-air-active": {
+      "anchor": "descend-neutral",
+      "start": 16155,
+      "stop": [
+        16309,
+        80242222321,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "b06af6c98e78181c29146d17cc282f130f17610e7ec40d9e301db924581eba1a",
+      "vu1_interpreted": 81
+    },
+    "reignite-ground": {
+      "anchor": "left-swing-toggle",
+      "start": 16308,
+      "stop": [
+        16460,
+        80985160445,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "60041d261f75d70aa4cec868896a31949e343bc9eae66aa008ddc7434541361a",
+      "vu1_interpreted": 232
+    },
+    "reignite-air": {
+      "anchor": "left-swing-toggle",
+      "start": 16308,
+      "stop": [
+        16460,
+        80985160447,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "460615c2e86af49732663108a6f1b3ec2d6546db2e3eeb039a11757fea3c2bac",
+      "vu1_interpreted": 270
+    },
+    "ground-control": {
+      "anchor": "left-swing-toggle",
+      "start": 16308,
+      "stop": [
+        16460,
+        80985160445,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "4e403e4dfe7b21c8253bc22f227d4a503558a0aee5190c4c89fbcfba68af4276",
+      "vu1_interpreted": 254
+    },
+    "next-short": {
+      "anchor": "reignite-ground",
+      "start": 16459,
+      "stop": [
+        16603,
+        81688737606,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "c1e0106bb3ef9c353117c19fc0e390673da677cb5023a68dc8841207bc023fbb",
+      "vu1_interpreted": 0
+    },
+    "next-long": {
+      "anchor": "reignite-ground",
+      "start": 16459,
+      "stop": [
+        16615,
+        81747779046,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "b13c1ae74b123692f2260521fe029b18fa1de37e8de04544cc498be444c69d21",
+      "vu1_interpreted": 0
+    },
+    "neighbor-front": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16818,
+        82746563404,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "615d75a96e7a3fe41c226da196b7ad84f1cc597e8f70eaab362ecd618503e327",
+      "vu1_interpreted": 0
+    },
+    "neighbor-close": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16818,
+        82746563402,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "6cd166a4c787c28963ffae52e247370ded8d31a7e0dd61c3c1aa9569f2e4adb2",
+      "vu1_interpreted": 0
+    },
+    "pinky-lane-front": {
+      "anchor": "neighbor-front",
+      "start": 16817,
+      "stop": [
+        17009,
+        83686306322,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "03aca67cd4c3ea53a8dedafd9748cae420f4c8e1981ba54b92eb7a72d1b4097b",
+      "vu1_interpreted": 0
+    },
+    "pinky-lane-back": {
+      "anchor": "neighbor-front",
+      "start": 16817,
+      "stop": [
+        17009,
+        83686306323,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "9e6fa58bb3dcb483c6c7f5b0550e2b6037536ec9ee35b218acdb6e1b2cf3b6f9",
+      "vu1_interpreted": 0
+    },
+    "pinky-direct-passive": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16780,
+        82559598844,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "7c31f84bde62f7194c6441a2d240e5bc68412b348679166e4bd82c9b03a79eea",
+      "vu1_interpreted": 0
+    },
+    "pinky-direct-burning": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16780,
+        82559598843,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "ffa2527134e04c34bd906e5e01ffd140ef99624812ca91ebb10ee7a52b22f5aa",
+      "vu1_interpreted": 0
+    },
+    "pinky-recharge-late": {
+      "anchor": "pinky-lane-front",
+      "start": 17008,
+      "stop": [
+        17178,
+        84517806605,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "9f9198ddfe2829ea01b6b9c8b5cec9436c4a04b39581aef3368a899bbc6480c5",
+      "vu1_interpreted": 0
+    },
+    "pinky-fast-air": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16844,
+        82874486522,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "4864542902e4c9727ffe8b020666c4dbac789cb883a20d3d7799a0fa78701b78",
+      "vu1_interpreted": 0
+    },
+    "pinky-fast-ground": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16844,
+        82874486525,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "6bd903d1e715c1a8997e5b9149048b267562e9d03513482ccc8b7d96394a5c3e",
+      "vu1_interpreted": 0
+    },
+    "pinky-charge-early-rage": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16932,
+        83307457081,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "20b0cba3bc5813388f50536dc8dbcc72f0cae5a5f438f2a552f845f6312b5b15",
+      "vu1_interpreted": 0
+    },
+    "pinky-charge-early-control": {
+      "anchor": "next-long",
+      "start": 16614,
+      "stop": [
+        16932,
+        83307457086,
+        "frame limit reached"
+      ],
+      "end_state_sha256": "112fdb4dc1627548fd72ad62733c850161bf853b13569b6135136bb7820849ed",
+      "vu1_interpreted": 0
+    }
+  },
+  "checkpoints": {
+    "descend-toggle": {
+      "member": "runs/descend-toggle/end.state",
+      "frame": 16155,
+      "sha256": "4476653f23ecf8c495b81757fdf592d0a8a372d4e89942d45f7179f08466fe59"
+    },
+    "descend-neutral": {
+      "member": "runs/descend-neutral/end.state",
+      "frame": 16155,
+      "sha256": "8ad433d105b9580fc2e1bcafe94aa78dff7619724c232715e50a69229b0a3b53"
+    },
+    "left-swing-toggle": {
+      "member": "runs/left-swing-toggle/end.state",
+      "frame": 16308,
+      "sha256": "1c7a48acae8d091ce70a2aeb0ccb359eca945ca0f9beab77eb4936f0f7d53fe7"
+    },
+    "reignite-ground": {
+      "member": "runs/reignite-ground/end.state",
+      "frame": 16459,
+      "sha256": "60041d261f75d70aa4cec868896a31949e343bc9eae66aa008ddc7434541361a"
+    },
+    "next-long": {
+      "member": "runs/next-long/end.state",
+      "frame": 16614,
+      "sha256": "b13c1ae74b123692f2260521fe029b18fa1de37e8de04544cc498be444c69d21"
+    },
+    "pinky-fast-air": {
+      "member": "runs/pinky-fast-air/end.state",
+      "frame": 16843,
+      "sha256": "4864542902e4c9727ffe8b020666c4dbac789cb883a20d3d7799a0fa78701b78"
+    },
+    "pinky-charge-early-rage": {
+      "member": "runs/pinky-charge-early-rage/end.state",
+      "frame": 16931,
+      "sha256": "20b0cba3bc5813388f50536dc8dbcc72f0cae5a5f438f2a552f845f6312b5b15"
+    }
+  },
+  "original_and_copied_cards_preserved": true,
+  "process_groups_drained": 21,
+  "scope_limits": "Controls compare the current native candidate from the same native checkpoints. Frame-exact timer parity with PCSX2, simultaneous retraction of all five fingers, release, and the subsequent flight on Reloaded remain open.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-09/C603-pegasus-current-route/C603-pegasus-current-route-proof.zip",
+    "sha256": "bafe4b0f30b7c3c26edb40df1f356c8468e9e5f8ee27a4c520243e02a89c9929",
+    "bytes": 220603465,
+    "entries": 163
+  }
+}

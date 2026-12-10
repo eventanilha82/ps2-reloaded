@@ -259,10 +259,86 @@ Em retomadas próprias, PCSX2 e Reloaded cruzam o vão e chegam ao chão sob a
 mão do Titã. O Reloaded repete a chegada em processo único, partindo do
 checkpoint do teto.
 [PCSX2](evidence/gow2-hand-cavern-crossing.json) · [Reloaded](evidence/gow2-hand-cavern-native.json).
-O PCSX2 liberta Pégaso, devolve o controle e chega aos degraus da saliência.
-O Reloaded ergue os dedos em etapas próprias. A montagem no PCSX2 e a
-soltura no Reloaded seguem abertas.
+No C556, o PCSX2 liberta Pégaso, devolve o controle e chega aos degraus da
+saliência. O Reloaded ergue os dedos em etapas próprias.
 [Soltura no PCSX2](evidence/gow2-pegasus-release.json).
+No runner Metal 2× de `c4ed8b1`, adicionar X ao ataque pelo chão produz
+o salto e revela o indicador circular. O ensaio da retomada com L3+R3
+mostra o dedo baixado até a última amostra de ambos os braços.
+[Salto](evidence/gow2-pegasus-floor-hit.json) · [L3+R3](evidence/gow2-pegasus-rage-chord.json).
+O PCSX2 repete o salto acima dos degraus e volta ao ponto baixo na
+continuação com e sem X.
+[Degraus e borda](evidence/gow2-pegasus-ledge-c586.json).
+O C599 chega à plataforma, monta Pégaso com R1 e inicia o segundo voo
+no PCSX2. A decolagem acontece tanto em processo único quanto em etapas.
+Os estados finais desses replays diferem. A retomada confirma movimento
+em direções opostas com o analógico. [C599](evidence/gow2-pegasus-flight-c599.json).
+No Reloaded, a CLI do ZIP C590 atualiza uma cópia do perfil C566. Com
+as fontes MFIFO de C589, a retomada sem janela na mão do Titã preserva
+os ciclos, o estado final, o PCM e as dez capturas de C566.
+[C600](evidence/gow2-hand-cavern-metal-refresh-c600.json).
+Em 21 replays com esse runner, o C603 demonstra que L3+R3 desativa a Fúria
+na descida do polegar. A partir do mesmo checkpoint no chão, o acorde
+reativa a Fúria e retrai o dedo durante o ataque. O controle conserva o
+dedo baixado. A continuação registra outro dedo retraído e chega sob o
+dedo da esquerda pela rota curta. A entrada mais cedo ainda deixa esse
+dedo baixado enquanto outro desce à direita. O C604 compila um programa VU1
+e reproduz os seis ataques do controle com estado, PCM, ciclos e imagens
+iguais. [Progressão](evidence/gow2-pegasus-current-route-c603.json) ·
+[VU1](evidence/gow2-pegasus-contact-vu-c604.json).
+
+No C605, o Reloaded em GS/Metal 2× liberta Pégaso, volta a aceitar comandos
+e sobe à plataforma. Na mesma aproximação, R1 aciona a montagem e a
+decolagem. Os dois extremos do analógico horizontal fazem Pégaso virar em
+direções opostas. A rota pelo chão e o voo à direita se repetem em
+um único processo do quadro 16.614 ao limite de 20.082, com o mesmo estado
+final, ciclos, cartão, seis capturas em comum e PCM do trecho final.
+[Segundo voo no Reloaded](evidence/gow2-pegasus-native-flight-c605.json).
+
+No C607, os dois runtimes saem da caverna, respondem à investida com X e
+atravessam a cena dos cavaleiros. O tutorial de Typhon's Bane aparece nos
+dois. Com L2 pressionado, um pulso de Quadrado reduz a barra de magia nos
+dois runtimes. A derrota dos inimigos, o timing entre runtimes e a campanha
+completa continuam em validação. [Primeiro disparo](evidence/gow2-pegasus-air-combat-c607.json).
+
+No C609, os dois runtimes acertam a investida, respondem aos avisos de X
+no Reloaded e Triângulo no PCSX2, e finalizam o corvo com Círculo. O jogo
+exibe o bônus de 25 orbes e devolve o controle de Pégaso. Os tiros
+atingem as harpias e a oscilação horizontal do analógico derruba o
+primeiro cavaleiro que sobe em Pégaso. O replay preserva os checkpoints
+de entrada na luta com os grifos. [C609](evidence/gow2-pegasus-first-wave-c609.json).
+
+No C611, Círculo permite montar no primeiro grifo ferido nos dois runtimes.
+Em duas rotas Metal, o jogo pede Triângulo ou Círculo. No PCSX2, a rota do
+primeiro grifo pede X. O comando exibido rende 25 orbes e Kratos volta a
+Pégaso. O Reloaded vence o segundo grifo por golpes e o PCSX2 por
+Triângulo. Ambos derrotam o segundo corvo após Triângulo e pulsos de
+Círculo. Os checkpoints preservados abrem a onda seguinte.
+[C611](evidence/gow2-pegasus-griffins-c611.json).
+
+O C612 parte desses checkpoints e chega ao altar após o Dark Rider.
+Os dois runtimes atravessam a perseguição, respondem aos avisos de cada
+execução e recebem o bônus de 25 orbes ao final do combate. X prende
+Kratos à parede. Os controles com R1 e sem botão passam pelo aviso e
+caem. A escalada termina na varanda de The Temple of Lahkesis. Cada
+runtime grava The Cliffs of Lahkesis no slot 10 de sua cópia do cartão.
+Os dois leem as duas gravações pelo menu e voltam ao altar em processos
+novos. Os cartões de origem e os cartões de entrada das recargas
+preservam seus hashes.
+[C612](evidence/gow2-island-flight-c612.json).
+
+O C614 parte dos dois carregamentos pelo menu de The Cliffs of Lahkesis.
+Com o analógico para a esquerda, Kratos passa do teto à face quebrada da
+varanda nos dois runtimes. À direita, ele continua pendurado sob o teto.
+Na borda, um pulso de X leva os dois à varanda dos guardiões. O controle
+com o mesmo analógico e sem o botão termina na borda. As duas lutas
+continuam nos checkpoints finais e os cartões mantêm seus hashes.
+[C614](evidence/gow2-lahkesis-walkway-c614.json).
+
+No C615, o Reloaded cruza a varanda até a base da escada depois do combate.
+No PCSX2, a sequência termina em derrota. X reinicia no altar, com o
+cartão intacto. O checkpoint ainda em combate na referência foi preservado.
+[C615](evidence/gow2-lahkesis-guardians-c615.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
@@ -315,6 +391,11 @@ para GoW I e II a partir das ISOs comerciais em leitura. Em Vulkan/Lavapipe,
 cada jogo completa 1.500 quadros em 1× e em 2×, com os mesmos ciclos entre
 escalas e cache intacto. Gameplay, janela, áudio físico e desempenho
 mantêm aceite próprio. [GoWs na VM Linux](evidence/linux-x86-retail-local-vm.json).
+
+O TAR.GZ C595 também compila os dois jogos por `build-gs --iso` em uma
+extração nova. Na VM com Vulkan/Lavapipe e áudio dummy, o cache de cada
+jogo para no limite de 600 quadros em 1× e 2×. Os ciclos por jogo, os
+cartões e os arquivos do cache são preservados. [C606](evidence/linux-x86-current-retail-c606.json).
 
 GoW II/SCUS_974.81 também passou pelo fluxo direto no Mac: descoberta de
 12.000 frames até o combate inicial de Rhodes, AOT/registro/verificação,

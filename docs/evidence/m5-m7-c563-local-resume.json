@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "C563",
+  "date": "2026-12-08",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "scope": "Neutral Pegasus replays in both runtimes, review of the archived control captures, synthetic macOS host checks and package identity recheck.",
+  "pegasus": {
+    "route_anchors": {"reloaded": 15941, "pcsx2": 18885},
+    "sample_pairs": [
+      {"reloaded": 16675, "pcsx2": 19624, "pcsx2_offset_frames": 5, "index_pose": ["retracted", "retracted"]},
+      {"reloaded": 16820, "pcsx2": 19756, "pcsx2_offset_frames": -8, "index_pose": ["down", "retracted"]}
+    ],
+    "red_orb_counts": {"reloaded": 1026, "pcsx2": 968},
+    "reloaded_control_samples": {"frame": 16820, "index_down_in": ["extra-cross", "hold-rage", "stay-close"]},
+    "neutral_replay_seeds": {"reloaded": 15027, "pcsx2": 19581},
+    "neutral_replay_span": 1810,
+    "neutral_replay_sample_offsets": [21, 219, 417, 615, 813, 1011, 1209, 1407, 1605, 1803],
+    "archived_capture_result": "The late pose difference is visible in the preserved captures. The compared input routes have distinct gameplay states and sampled frames.",
+    "initial_launch_stop": {
+      "process": "sandbox-exec",
+      "exit_code": 71,
+      "message": "sandbox_apply: Operation not permitted",
+      "process_group_reaped": true,
+      "emulators_started": 0,
+      "retry": "Automatic review initially rejected the request. The authorized relaunch with the project's runner isolation completed both replays."
+    },
+    "neutral_replay": {
+      "reloaded_stop": [16837, 82840045687, "frame limit reached"],
+      "pcsx2_stop": [21391, 105245937711, "frame limit reached"],
+      "captures_per_runtime": 10,
+      "card_and_seeds_preserved": true,
+      "both_process_groups_reaped": true,
+      "rightmost_visible_finger": {"retracted_in_both": 1605, "descending_in_both": 1803},
+      "neighbor_to_its_left_descent_interval": {"reloaded": [21, 219], "pcsx2": [1605, 1803]},
+      "rage_aura_last_seen_and_first_absent": {"reloaded": [615, 813], "pcsx2": [219, 417]},
+      "reloaded_vu1_interpreted_calls": 536495,
+      "limits": "The snapshots came from separate routes and differ in Rage and character position. Relative capture intervals bound the visible motion. Exact timer parity and release in Reloaded are open."
+    }
+  },
+  "macos_host_checks": {
+    "audio_output": "Passed prefill, steady PCM, recovery, full-ring wrap, 200000 concurrent frames and 128 final-push/EOF races.",
+    "render_handoff": "Passed busy UI, 200000 publications and whole/coalesced size pairs.",
+    "window_input": "The retained C501 binary passed 20 synthetic keyboard/gamepad to SIO2 cases after strict signature verification.",
+    "scope": "Software paths. Listening with the physical controller and live output remains pending."
+  },
+  "packages": {
+    "macos_arm64": "The 4890034 Metal ZIP and launcher hashes match C562. The tracked runtime and build sources match the ZIP revision.",
+    "linux_and_windows": "The f96a410 package and launcher hashes match C562. Rebuilds of the current revision and execution with physical GPU and audio devices remain pending."
+  },
+  "checks": {"command": "scripts/check.sh", "rust_passed": 71, "python_passed": 138},
+  "reproduction": {
+    "directory": ".work/m5-campaign/2026-12-08/C563-pegasus-index-idle",
+    "archive_audit_sha256": "5d1b89774262887d092c230a1634f9cb71e33ff415c893183bc355266d720f8e",
+    "replay_script_sha256": "bc8111db9b4c314a3b6d927e35327028e8fc329fb81db192538900766e2b288d",
+    "package_recheck_sha256": "41a0fc9ec90abf5bda8f75c30c2ffb59e6c62cc02b2841279d88dc58d8534357",
+    "neutral_archive": {
+      "file": ".work/m5-campaign/2026-12-08/C563-pegasus-index-idle/C563-neutral-pair.zip",
+      "sha256": "62722601d28dc953488db85000312478e1fb5f2954728b44cf1ba616202251d2",
+      "bytes": 13502096,
+      "entries": 30
+    }
+  }
+}

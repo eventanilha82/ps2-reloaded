@@ -261,10 +261,87 @@ From their own checkpoints, PCSX2 and Reloaded cross the gap and land under
 the Titan's hand. Reloaded repeats the arrival in one process from the
 ceiling checkpoint.
 [PCSX2](../evidence/gow2-hand-cavern-crossing.json) · [Reloaded](../evidence/gow2-hand-cavern-native.json).
-PCSX2 frees Pegasus, returns control and reaches the steps below the ledge.
-Reloaded raises the fingers in separate legs. Mounting in PCSX2 and release
-in Reloaded remain open.
+C556 shows PCSX2 freeing Pegasus, returning control and reaching the steps
+below the ledge. Reloaded raises the fingers in separate legs.
 [Release in PCSX2](../evidence/gow2-pegasus-release.json).
+In the `c4ed8b1` Metal 2× runner, adding Cross to the attacks from the
+floor produces a jump and reveals the circular indicator. Adding L3+R3
+on resumption leaves the finger down through the last sample in both arms.
+[Jump](../evidence/gow2-pegasus-floor-hit.json) · [L3+R3](../evidence/gow2-pegasus-rage-chord.json).
+PCSX2 repeats the jump above the steps and returns to the lower stance
+in the continuation with and without Cross.
+[Steps and ledge](../evidence/gow2-pegasus-ledge-c586.json).
+C599 reaches the platform, mounts Pegasus with R1 and starts the second
+flight in PCSX2. Takeoff occurs both in one process and in segmented
+replays. The final states differ. Resuming the flight confirms steering
+in opposite directions. [C599](../evidence/gow2-pegasus-flight-c599.json).
+In Reloaded, the C590 ZIP CLI refreshes a copy of the C566 profile. With
+the C589 MFIFO sources, the headless replay at the Titan's hand preserves
+the cycles, final state, PCM and ten captures from C566.
+[C600](../evidence/gow2-hand-cavern-metal-refresh-c600.json).
+In 21 replays with this runner, C603 shows that L3+R3 turns Rage off
+during the descent from the thumb. From the same floor checkpoint, the
+chord restarts Rage and retracts the finger during the attack. The control
+leaves it down. The continuation records another finger raised and reaches
+the left finger by the short route. Early arrival leaves that finger down
+as another lowers on the right. C604 compiles one VU1 program and repeats
+the six attack replays with identical state, PCM, cycles and images.
+[Progression](../evidence/gow2-pegasus-current-route-c603.json) ·
+[VU1](../evidence/gow2-pegasus-contact-vu-c604.json).
+
+In C605, Reloaded on GS/Metal 2× frees Pegasus, accepts player input again
+and climbs to the platform. On the same approach, R1 triggers mounting
+and takeoff. The two horizontal stick extremes steer Pegasus in opposite
+directions. The floor route and right-steered flight repeat in a single
+process from frame 16,614 to the limit at 20,082 with identical final state,
+cycles, card, six shared captures and final-segment PCM.
+[Second flight in Reloaded](../evidence/gow2-pegasus-native-flight-c605.json).
+
+C607 reaches the cave exit and crosses the rider cinematic in both
+runtimes, with Cross activating the forward dash. Both show the Typhon's
+Bane tutorial. Holding L2 and adding a single Square press reduces the
+magic gauge in both runtimes. Enemy defeat, cross-runtime timing and full
+campaign validation remain open. [First shot](../evidence/gow2-pegasus-air-combat-c607.json).
+
+In C609, both runtimes land the dash, answer the Cross prompt in Reloaded
+and the Triangle prompt in PCSX2, and finish the Raven with Circle. The
+game displays the 25-orb award and returns control of Pegasus. Shots hit
+the Harpies, and alternating the horizontal stick dislodges the first
+rider to board Pegasus. The replay preserves checkpoints at the start
+of the Griffin encounter. [C609](../evidence/gow2-pegasus-first-wave-c609.json).
+
+In C611, Circle lets Kratos board the first wounded Griffin in both
+runtimes. Two Metal routes show Triangle or Circle. The first Griffin
+shows Cross in the PCSX2 route. The displayed input earns 25 orbs and
+Kratos returns to Pegasus. Reloaded defeats the second Griffin with
+strikes, and PCSX2 uses Triangle. Both defeat the second Raven after
+Triangle and repeated Circle presses. The retained checkpoints start the
+next wave.
+[C611](../evidence/gow2-pegasus-griffins-c611.json).
+
+C612 reaches the altar after the Dark Rider from those checkpoints.
+Both runtimes clear the chase, follow their individual prompts, and earn
+the 25-orb bonus at the end of the fight. Cross catches the wall. The R1
+and neutral controls pass the prompt and fall. The climb ends on the
+balcony of The Temple of Lahkesis. Each runtime writes The Cliffs of
+Lahkesis to slot 10 of its own card copy. Both load both saves through the
+menu and return to the altar in fresh processes. The original cards and
+the input cards for each load retain their hashes.
+[C612](../evidence/gow2-island-flight-c612.json).
+
+C614 starts from the two title-menu loads of The Cliffs of Lahkesis.
+Left-stick movement to the left takes Kratos from the ceiling onto the
+broken face of the balcony in both runtimes. Rightward movement leaves
+him hanging from the ceiling. At the lip, one Cross press brings him
+onto the guardian balcony in both runs. The control with the same stick
+input and no button ends at the lip. Both fights continue in the final
+checkpoints and the cards retain their hashes.
+[C614](../evidence/gow2-lahkesis-walkway-c614.json).
+
+In C615, Reloaded crosses the balcony to the foot of the ladder after
+combat. On PCSX2, the sequence ends in defeat. Cross restarts at the altar
+with the card intact. The PCSX2 checkpoint still in combat was preserved.
+[C615](../evidence/gow2-lahkesis-guardians-c615.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
@@ -317,6 +394,11 @@ each game reaches 1,500 frames at 1× and 2×, with matching cycles across
 scales and intact caches. Gameplay, window behavior, physical audio and
 performance retain separate acceptance.
 [GoWs in the Linux VM](../evidence/linux-x86-retail-local-vm.json).
+
+The C595 TAR.GZ also builds both games through `build-gs --iso` in a fresh
+extraction. In the VM with Vulkan/Lavapipe and dummy audio, each game's
+cache stops at the 600-frame limit at 1× and 2×. Cycle counts match per
+game, and cards and cache files are preserved. [C606](../evidence/linux-x86-current-retail-c606.json).
 
 GoW II/SCUS_974.81 also passed the direct flow on Mac: 12,000-frame discovery
 to the initial Rhodes combat, AOT/registration/verification, incremental VU

@@ -114,6 +114,56 @@ numérico do próprio jogo também já diverge antes do combate. Essas
 observações não estabelecem a causa dos cinco/quatro golpes ou dos
 1.849/1.848 orbs posteriores à passagem pela grade.
 
+No C609, retomar o snapshot do quadro 28.351 sem eventos de eixo conserva
+a posição à esquerda. Prescrever a mesma inclinação reproduz estado,
+12 capturas, ciclos e PCM. Centralizar o eixo altera as 12 capturas. O
+VBlank do quadro já salvo consumiu sua entrada antes do snapshot. Um
+comando L2 agendado nesse quadro em processo novo começa a valer no
+VBlank seguinte. A composição do replay mantém o fim de cada pressão,
+alinha os inícios efetivos de L2 e prolonga a inclinação conservada no
+snapshot. Os 4.856 quadros em processo único reproduzem o snapshot final,
+os ciclos, 17 capturas e o PCM da última etapa da rota retomada.
+Na referência, o filme único e a rota retomada param no quadro 32.915,
+com o mesmo ciclo e cartão. Oito membros do arquivo de estado diferem,
+entre eles RAM EE, GS e SPU2. A primeira captura comum após o corvo já
+difere. A causa dessas divergências segue em aberto.
+[C609](evidence/gow2-pegasus-first-wave-c609.json).
+
+No C611, o controle que volta ao quadro 30.800 em Metal aproxima Pégaso
+do primeiro grifo ferido. Acrescentar um pulso de Círculo no quadro 30.911
+aciona a montagem. O controle mantém o voo e o ícone sobre o grifo.
+Nesse percurso, o jogo pede Círculo na confirmação. Responder com
+Círculo rende 25 orbes, e Triângulo deixa a confirmação expirar. Outra
+rota Metal pede Triângulo e concede o bônus ao receber esse botão.
+O replay único de 2.681 quadros até voltar a Pégaso preserva o
+estado, os ciclos, o cartão, 18 capturas e 1.153.212 bytes finais de PCM.
+No PCSX2, a composição preserva os registros de controle das cinco
+etapas. A execução única de 2.525 quadros também exibe os 25 orbes,
+iguala os ciclos e o cartão, e coincide em três das 16 capturas.
+Dez membros do snapshot divergem, incluindo RAM EE, GS e SPU2.
+[C611](evidence/gow2-pegasus-griffins-c611.json).
+
+O C612 verifica a gravação no altar de Lahkesis por dois caminhos
+independentes. Cada runtime confirma a troca do slot 10 na sua cópia e
+mostra Save Complete. O controle chega a Yes e aguarda, preservando o
+hash do cartão. Nas recargas, o cartão gravado pelo Metal abre com o
+slot 10 selecionado. O cartão gravado pelo PCSX2 abre no slot 9 e recebe
+um pulso para a direita. Os quatro boots partem do quadro zero, exibem
+The Cliffs of Lahkesis no slot 10 e voltam ao altar pelo menu. Os hashes
+dos quatro cartões montados permanecem iguais antes e depois.
+[C612](evidence/gow2-island-flight-c612.json).
+
+O C614 reutiliza os snapshots das recargas pelo menu e os cartões próprios
+de cada runtime. O controle lateral troca só o valor de X do analógico.
+À esquerda, Kratos passa do teto à face quebrada. À direita, ele continua
+sob o teto nas capturas de controle. O par seguinte usa o mesmo snapshot
+na borda e muda só o pulso de X no quadro relativo 14, por seis quadros.
+As imagens finais mostram Kratos pendurado no controle e enfrentando os
+guardiões quando o jogo recebe X. Os 32 grupos encerram no limite de
+quadros, os cartões preservam o hash e seis checkpoints ficam disponíveis.
+O timing entre os runtimes e a conclusão da luta continuam abertos.
+[C614](evidence/gow2-lahkesis-walkway-c614.json).
+
 Em GoW II, o valor inicial do gerador é `1` no ELF e ambos os runtimes
 alcançam a mesma palavra na parada de 120 quadros sem comandos de menu.
 Na parada de 320, o Reloaded está no menu e o PCSX2 ainda exibe a abertura.
@@ -475,9 +525,10 @@ das observações de terceiros. A candidata atual confere o mailbox inteiro
 com o status C123. A evidência C113 vinculada preserva as medições do
 contrato numérico anterior.
 
-O mesmo gate compila os codecs reais de CPU/kernel com ASan/UBSan: 356
-controles semânticos, gravação/leitura atual e legada em processos novos e
-dois controles que apagam apenas um histórico válido. Ambos falham pelo
+O mesmo gate compila os codecs reais de CPU/kernel com ASan/UBSan e roda
+856 controles semânticos com cobertura dos formatos v24 a v53. Ele também
+grava e lê registros atuais e legados em processos novos e executa dois
+controles que apagam apenas um histórico válido. Ambos falham pelo
 resultado numérico esperado. São registros de componentes. Separadamente,
 o programa próprio `ee_accumulator_snapshot.py` confere estado de máquina
 inteiro contínuo/retomado em sete processos, incluindo um controle literal
@@ -1249,6 +1300,82 @@ nos 704 bytes capturados nos modos EE recompilador e interpretador do
 PCSX2. Os controles ASan/UBSan exercitam a entrega de duas palavras ao papel
 VU e a retomada com o payload parcial serializado. MFIFO, stalls, timing
 físico e regressão de campanha têm critérios próprios. [Prova](evidence/vif-dma-tag.json).
+
+O C574 amplia o teste para V4-16, V4-8 e V4-5 sem máscara no VIF0 e no VIF1.
+Cada par entrega as mesmas oito palavras na mesma ordem. Uma variante
+concentra o `UNPACK` no payload do END. A outra divide os dados entre o
+payload do CNT e as palavras TTE de um END sem qwords. Os 2.816 bytes das
+24 observações, incluindo registradores e sentinelas nos saltos de STCYCL,
+conferem. Um controle muda um bit TTE e altera só a coordenada Z esperada.
+
+    python3 scripts/ee_reference_smoke.py --suite vif-tag-packed
+
+O primeiro vetor de cada formato usa valores publicados de console. Os
+demais valores são expectativas literais fixadas antes do teste. O controle
+de recaptura no C574 parou em `shm_open` antes de executar a fixture.
+[C574](evidence/vif-tag-packed-c574.json).
+
+O C575 põe a interrupção na tag CNT dos mesmos formatos. Com `CHCR.TIE`
+ligado, a primeira parada deixa o VIF aguardando um ou dois vetores e
+`TADR` aponta para a tag END. O teste reconhece a IRQ e reinicia pelo
+`STR`. Com `TIE` desligado o comando completa na primeira partida. Os
+doze pares coincidem nas leituras finais em VIF0 e VIF1. [C575](evidence/vif-tag-irq-resume-c575.json).
+
+No C576, VIF0 recebe V4-16 sem sinal e VIF1 recebe V4-5 com quatro vetores.
+O programa espera três inícios de VBlank antes de reconhecer as IRQs. O
+snapshot do quadro 1 contém as duas filas parciais, as IRQs e os ponteiros
+para as tags END. As 20 palavras sondadas da RAM de cada VU ainda têm o
+valor inicial. Depois de carregar o snapshot em processo novo, o estado
+inteiro do quadro 4, as leituras do programa e os ciclos no fim do quadro 5
+coincidem com a execução contínua. Um byte alterado na fila salva muda
+somente o X previsto de VIF0. [C576](evidence/vif-tag-state-resume-c576.json).
+
+O C577 executa as funções originais de preparação e buffering do PCSX2
+fixado com os mesmos dados em VIF0 e VIF1. Nos 12 pares, o primeiro
+fragmento conserva o `NUM` observado no C575 sem chamar o decoder. A
+entrega após o segundo fragmento contém as mesmas duas palavras do caso
+contíguo. [C577](evidence/vif-tag-pcsx2-component-c577.json).
+
+O C583 executa C574 e C575 no PCSX2 completo com os dois modos de EE.
+Os 2.816 bytes do primeiro mailbox e os 3.200 do segundo coincidem.
+[C583](evidence/vif-tag-full-pcsx2-c583.json).
+
+O C584 amplia a espera do C576 de 3 para 120 VBlanks para capturar a
+RAM VU com as duas transferências pausadas. Os dois modos do PCSX2
+preservam todas as 20 palavras sondadas por VU. No programa de 3 VBlanks,
+as 14 palavras observadas antes do reconhecimento da IRQ coincidem.
+Nas leituras logo após `STR`, os dois modos do PCSX2 ainda mostram o
+canal ativo e os valores iniciais na RAM VU, enquanto o AOT já mostra
+a conclusão. São 28 palavras e 90 bytes diferentes. As 20 palavras
+finais de cada VU coincidem no snapshot do PCSX2. O preenchimento e a
+latência física mantêm validação própria. [C584](evidence/vif-tag-paused-pcsx2-c584.json).
+
+O C585 consulta `CHCR.STR` até o canal parar e então lê os mesmos
+campos. O AOT e o recompilador do PCSX2 observam `STR=0` na primeira
+consulta de VIF0 e VIF1. O interpretador observa `STR=1` uma vez por
+canal. Os 312 bytes fora das duas contagens coincidem nos três
+runners. As novas instruções mudam o instante da leitura.
+[C585](evidence/vif-tag-str-poll-c585.json).
+
+O C587 reproduz uma leitura adiantada no anel MFIFO do VIF1. O AOT
+consome a sentinela antes de `fromSPR` terminar a gravação. O C588 limita
+a entrega pelos qwords produzidos, sinaliza a fila vazia e conserva o
+cursor durante a espera. O C589 compara dez fases de CNT, END e fila
+vazia com os dois modos do PCSX2. O snapshot do quadro 1 contém um
+qword pendente. A retomada em processo novo reproduz o estado integral
+do quadro 4, o mailbox e a parada no quadro 5.
+[C587–C589](evidence/vif1-mfifo-producer.json).
+
+Quando o MFIFO fica vazio, o bit MEIS de `D_STAT` conserva o evento até
+o reconhecimento. O C616 inclui MEIS e a máscara MEIM no despacho DMAC
+do EE. A fixture sintética registra dois despachos de causa 14, incluindo
+a entrega de um evento que já estava pendente ao habilitar a máscara.
+Confere também o reconhecimento por escrita e o rearmamento. Os dois modos
+do PCSX2 não chamam o handler nessa fixture. A entrega no BIOS de
+referência e o timing físico permanecem em investigação. A matriz de
+864 bytes por polling segue passando. [C616](evidence/vif1-mfifo-irq-c616.json).
+
+    python3 scripts/ee_reference_smoke.py --suite vif-mfifo-irq
 
 ## Interrupções VIF e MARK
 

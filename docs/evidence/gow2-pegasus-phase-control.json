@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "C564",
+  "date": "2026-12-08",
+  "scope": "Same-runner input comparison in GoW II at Metal 2× and a neutral continuation from the new checkpoint.",
+  "runner_sha256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "start_frame": 15941,
+  "input_window": [16493, 16637],
+  "input_change": "The eight C556 native commands replace the matching C558 left-input window, with their original offsets. Inputs outside the window are identical.",
+  "baseline_stop": [17637, 86776141683, "frame limit reached"],
+  "candidate_stop": [17637, 86776141684, "frame limit reached"],
+  "same_capture_frames_before_change": [15950, 16095, 16240, 16385],
+  "candidate_whole_state_equal": false,
+  "candidate_pcm_equal": false,
+  "observed_finger_pose": {"16675": "retracted in both", "16820": "down in both"},
+  "neutral_follow_up": {
+    "start": 17636,
+    "stop": [17776, 87460038362, "frame limit reached"],
+    "frames_showing_kratos_under_the_hand": [17640, 17710],
+    "retained_frame": 17775
+  },
+  "card_and_original_inputs_preserved": true,
+  "process_groups_reaped": true,
+  "interpreted_vu1_calls": 504303,
+  "reproduction": {
+    "file": ".work/m5-campaign/2026-12-08/C564-pegasus-phase-transfer/C564-pegasus-phase-control.zip",
+    "sha256": "6a489673c5ceb9003679aca20b0919909f5c402b1c28592326a4a5914a17fa54",
+    "bytes": 31623049,
+    "entries": 23
+  }
+}

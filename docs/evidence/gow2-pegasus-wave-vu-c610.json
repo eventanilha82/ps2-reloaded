@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "C610",
+  "date": "2026-12-10",
+  "scope": "Headless GS/Metal 2\u00d7 replays of GoW II with PCSX2 SPU2 and dummy output. Uses C590 compile-vu on an isolated copy of C608.",
+  "parent_proof_sha256": "941f08b030317896598629fd7a0881b5b7dfc6960cf49655c0a5662f316ee772",
+  "runner_sha256": {
+    "before": "c00aef7d5f8b250e62590507a0d5dca7ea1e1b6b57175c2ecffbdf797276c013",
+    "after": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873"
+  },
+  "new_vu1_programs": {
+    "vu1/0BA0968A74F41C63_1ED0.bin": "80133456a107ded501c50c9cc47a2982aed38ba32a93a39ca7efe42f052e9bae",
+    "vu1/0D4F8CAA92C362D9_1EE0.bin": "80133456a107ded501c50c9cc47a2982aed38ba32a93a39ca7efe42f052e9bae",
+    "vu1/6C03B54A5534B7F0_1F78.bin": "80133456a107ded501c50c9cc47a2982aed38ba32a93a39ca7efe42f052e9bae",
+    "vu1/A64E0A27D003B3DC_1F08.bin": "80133456a107ded501c50c9cc47a2982aed38ba32a93a39ca7efe42f052e9bae",
+    "vu1/F499DDFCA3E192B2_0580.bin": "80133456a107ded501c50c9cc47a2982aed38ba32a93a39ca7efe42f052e9bae"
+  },
+  "source_replays": [
+    "continuous-aligned"
+  ],
+  "additional_replays": [
+    "raven-finish",
+    "harpy-bane",
+    "harpy-finish",
+    "rider-shake"
+  ],
+  "comparisons": {
+    "continuous-aligned": {
+      "stop": [
+        28951,
+        142442379364,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 2942,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 33,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "6203654ddfefe32c2d66f3a488c3c18ba45a44caa60914265690621803de9809"
+    },
+    "raven-finish": {
+      "stop": [
+        24755,
+        121797555842,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 93,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 12,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "ae1054a4229dd3b6e9d3e44851922e0f8e061c68c42bdc3a98c3d6c9dc236679"
+    },
+    "harpy-bane": {
+      "stop": [
+        27153,
+        133596003605,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 1858,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 12,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "d3fcd416f8bafc553cd445d1d5abb946cbade17a6897e2b6adf5f45f8c831072"
+    },
+    "harpy-finish": {
+      "stop": [
+        28352,
+        139495227484,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 578,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 12,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "3bb77e6ebeba7eb5cc828885242089ac0199995bb587a6dcb6515e8072922253"
+    },
+    "rider-shake": {
+      "stop": [
+        28352,
+        139495227483,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 578,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 12,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "ce0671631fb7a09bd7fb9c39569d9b825cf9878af505969d5170e576ef1a2096"
+    }
+  },
+  "total_interpreted_calls_before_and_after": [
+    6049,
+    0
+  ],
+  "matching_captures": 81,
+  "closed_command_groups": 9,
+  "original_profile_and_cards_preserved": true,
+  "limits": "Finite replays through the first mounted rider. Sustained performance, device audio and later combat retain separate validation.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-10/C610-pegasus-wave-vu/C610-pegasus-wave-vu-proof.zip",
+    "sha256": "fdfafeefecc9ef7e8ef8b551ab19627bcd14b3bd954f5b6087807a49b0c66907",
+    "bytes": 179433,
+    "entries": 59
+  }
+}

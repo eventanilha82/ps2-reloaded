@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "id": "C613",
+  "date": "2026-12-10",
+  "scope": "Four headless GoW II Metal 2x replays through the Dark Rider approach, duel and chase on a private C610 profile.",
+  "runner_sha256": {
+    "before": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873",
+    "after": "f9bd8edb8d31c50fe40c1fd74e39d7b3799b13e0f3b885bb36b3501deeae18b2"
+  },
+  "new_vu1_programs": {
+    "vu1/0643A5AE7F76236E_38B8.bin": "dac6476c16b3514cb58db0f0d648a196f04e70ff8852361cb844b20bf68389de",
+    "vu1/1653B6A11330DD1B_3940.bin": "dac6476c16b3514cb58db0f0d648a196f04e70ff8852361cb844b20bf68389de",
+    "vu1/19B2EA05C63CB7C5_2ED0.bin": "20ab10aa87122748c8ad601475e7fe0d6480336bb8daae63ecdba29336ef2274",
+    "vu1/20B0F6576660B483_35F0.bin": "ecf11c3a098fb3f57a1379891867d0417b925bbe973f9828348a7a3c6345f44f",
+    "vu1/2D7D8FCA9CAC3A4D_3220.bin": "d892a37da81847a6f76376f057343d9f7ba94a1bd8cee36f3f7ea41c7294bfc9",
+    "vu1/3120BD65835E3A50_3218.bin": "aba988ca94cb697869c69de2f8f06a80bdf9474444f894682ec82b1604e11116",
+    "vu1/35352C1737AE7E4D_3600.bin": "ecf11c3a098fb3f57a1379891867d0417b925bbe973f9828348a7a3c6345f44f",
+    "vu1/36B9B48778DFC0C6_2B90.bin": "9600e80085311d4e459b781bb3d3bb0c9076089904d51a84633018239d26a756",
+    "vu1/425D19F1B470BBA2_3230.bin": "d892a37da81847a6f76376f057343d9f7ba94a1bd8cee36f3f7ea41c7294bfc9",
+    "vu1/4D0150C219C42DB5_3C10.bin": "fffacaa64125eb791ec1f9ca0f3c8a3a4179cad2d5a9a06c9584f957f254e64b",
+    "vu1/4E46F1FC45456CF1_2F60.bin": "20ab10aa87122748c8ad601475e7fe0d6480336bb8daae63ecdba29336ef2274",
+    "vu1/5C07875BC7BC1617_32A0.bin": "d892a37da81847a6f76376f057343d9f7ba94a1bd8cee36f3f7ea41c7294bfc9",
+    "vu1/63BA54F88B8C8041_2B80.bin": "9600e80085311d4e459b781bb3d3bb0c9076089904d51a84633018239d26a756",
+    "vu1/65C57A5B5DF9E357_2B78.bin": "a742c749fd326b6d081f72ea0e7154377c25272f4760f70f24f1f28a5ac8639e",
+    "vu1/817201FAB2E6F8AE_38D0.bin": "dac6476c16b3514cb58db0f0d648a196f04e70ff8852361cb844b20bf68389de",
+    "vu1/82EF8E67C432292A_3C20.bin": "fffacaa64125eb791ec1f9ca0f3c8a3a4179cad2d5a9a06c9584f957f254e64b",
+    "vu1/970BB3155B1F0823_2C00.bin": "9600e80085311d4e459b781bb3d3bb0c9076089904d51a84633018239d26a756",
+    "vu1/976B322D8FBEFC1D_3570.bin": "ecf11c3a098fb3f57a1379891867d0417b925bbe973f9828348a7a3c6345f44f",
+    "vu1/9CA96E7ACB776897_2F50.bin": "20ab10aa87122748c8ad601475e7fe0d6480336bb8daae63ecdba29336ef2274",
+    "vu1/9F64D525A2EFD919_2C10.bin": "9600e80085311d4e459b781bb3d3bb0c9076089904d51a84633018239d26a756",
+    "vu1/A9D2B70D5D086AD2_2EE0.bin": "20ab10aa87122748c8ad601475e7fe0d6480336bb8daae63ecdba29336ef2274",
+    "vu1/AF3219F20AACE62B_16D8.bin": "06b69f734e1c1596e841c83029e25bf791353a069d469308f5077b31dd15b0fa",
+    "vu1/B15A65C10AA6F811_3CA0.bin": "fffacaa64125eb791ec1f9ca0f3c8a3a4179cad2d5a9a06c9584f957f254e64b",
+    "vu1/C20C5B078502EBB5_1748.bin": "06b69f734e1c1596e841c83029e25bf791353a069d469308f5077b31dd15b0fa",
+    "vu1/C26359D373274649_3568.bin": "0816d0df20e31f93aecde54a156bded9b2756e4ce5cc1d925b0165595aaf0dc0",
+    "vu1/D5DB9BB93D647765_32B0.bin": "d892a37da81847a6f76376f057343d9f7ba94a1bd8cee36f3f7ea41c7294bfc9",
+    "vu1/D9675567C2A4A872_3580.bin": "ecf11c3a098fb3f57a1379891867d0417b925bbe973f9828348a7a3c6345f44f",
+    "vu1/DE49FC77BBC873C4_2EC8.bin": "6c06e8ff21d781c856805ee9fb5c872d2e845943ce734ee4fbef53cbf9c1c870",
+    "vu1/DF0103DDF2BF9425_3950.bin": "dac6476c16b3514cb58db0f0d648a196f04e70ff8852361cb844b20bf68389de",
+    "vu1/E7FA2C2F65AFD1C7_16E8.bin": "06b69f734e1c1596e841c83029e25bf791353a069d469308f5077b31dd15b0fa",
+    "vu1/F5D6AA1D716BE649_38C0.bin": "dac6476c16b3514cb58db0f0d648a196f04e70ff8852361cb844b20bf68389de",
+    "vu1/F6C5E93D70FF0C66_3C08.bin": "fffacaa64125eb791ec1f9ca0f3c8a3a4179cad2d5a9a06c9584f957f254e64b",
+    "vu1/FE62561FC5A861B3_3C90.bin": "fffacaa64125eb791ec1f9ca0f3c8a3a4179cad2d5a9a06c9584f957f254e64b",
+    "vu1/A2967E6B07AC2FE4_05C0.bin": "c4bdfc7d8e549d9aa7b2a3e28a3ebca6071a740d036b5687bc66e23fa4bd8db6"
+  },
+  "program_keys_with_different_full_images": 30,
+  "variant_rule": "The pinned VU traversal and key routine agree on every reachable instruction word and key. Captures from the first test with each key represent it in the isolated build.",
+  "first_variant_example": {
+    "file": "0643A5AE7F76236E_38B8.bin",
+    "reachable_instructions": 19,
+    "representative_sha256": "dac6476c16b3514cb58db0f0d648a196f04e70ff8852361cb844b20bf68389de",
+    "other_sha256": [
+      "b8214d51da8eead00eec3c631700325e6487cf3e3ec728cab210239507f8fc40",
+      "82a02b8dd38d067617cd6127d767f600962795108af73bf7cf989a34868acc3e"
+    ]
+  },
+  "comparisons": {
+    "dark-pursuit": {
+      "stop": [
+        39364,
+        193675588924,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 80730,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 28,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "1d6d84fb9fb8a31aa9920c3a1b2a2d03d17a4e6ab2f21ae29026e15b06189615"
+    },
+    "dark-duel": {
+      "stop": [
+        40707,
+        200283310082,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 16294,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 28,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "5196acf29d6d727b15865b4667053a37226f3d3a12a9215bc9e67d5fc3291db8"
+    },
+    "tunnel-watch": {
+      "stop": [
+        41186,
+        202640047566,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 8583,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 20,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "6917f22329f85d375204b3c512213bdbce4de0d4cf2f782702c2654d667f5064"
+    },
+    "dark-grab-watch": {
+      "stop": [
+        41545,
+        204406370646,
+        "frame limit reached"
+      ],
+      "baseline_VU1_interpreted": 31789,
+      "current_VU1_interpreted": 0,
+      "matching_captures": 15,
+      "identical": {
+        "stop": true,
+        "saved_SHA256": true,
+        "audio_SHA256": true,
+        "captures": true,
+        "card_SHA256": true
+      },
+      "state_sha256": "55e83e07c3c280a7fadca287299c369f2e20b4d1e9f45a6ab4bd4cc57d42e7dc"
+    }
+  },
+  "total_interpreted_calls_before_and_after": [
+    137396,
+    0
+  ],
+  "matching_captures": 91,
+  "closed_command_groups": 11,
+  "original_profile_and_cards_preserved": true,
+  "limits": "The replays end before the final prompts. Sustained performance, physical audio, and later Island of Creation scenes remain separate.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-10/C613-dark-rider-vu/C613-dark-rider-vu-proof.zip",
+    "sha256": "d06cde7e5c136bb997a7cd878bc93fda71b17b919eaffad4a8367592b1a88bb7",
+    "bytes": 363730,
+    "entries": 98
+  }
+}

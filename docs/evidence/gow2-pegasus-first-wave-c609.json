@@ -1,0 +1,970 @@
+{
+  "schema": 1,
+  "id": "C609",
+  "date": "2026-12-10",
+  "scope": "GoW II from the first aerial attack to the first defeat of a Raven and a mounted rider in independent Reloaded and PCSX2 replays.",
+  "parent_proof_sha256": "8940fbb6e95ad72949dfcdd3e8be8b7468260fd1bd2ddea6db5e2723dc146e15",
+  "runner_sha256": "c00aef7d5f8b250e62590507a0d5dca7ea1e1b6b57175c2ecffbdf797276c013",
+  "roots": {
+    "metal": 24095,
+    "pcsx2": 27395
+  },
+  "pairs": {
+    "metal": {
+      "jump_to_raven": {
+        "common_start_state_sha256": "c6d00766e3c8929289c1977e38491dfd9755d937364577798c81958a6e4be45b",
+        "end_frame": 24575,
+        "cycles_control_and_active": [
+          120911934241,
+          120911934241
+        ],
+        "matching_captures": [
+          24120,
+          24160,
+          24200,
+          24240,
+          24280,
+          24320
+        ],
+        "different_captures": [
+          24360,
+          24400,
+          24440,
+          24480,
+          24520,
+          24560
+        ],
+        "press_events_control_and_active": [
+          1,
+          2
+        ],
+        "axis_events_control_and_active": [
+          0,
+          0
+        ]
+      },
+      "raven_finish": {
+        "common_start_state_sha256": "c6d00766e3c8929289c1977e38491dfd9755d937364577798c81958a6e4be45b",
+        "end_frame": 24755,
+        "cycles_control_and_active": [
+          121797555843,
+          121797555842
+        ],
+        "matching_captures": [
+          24145,
+          24200,
+          24255,
+          24310,
+          24365,
+          24420
+        ],
+        "different_captures": [
+          24475,
+          24530,
+          24585,
+          24640,
+          24695,
+          24750
+        ],
+        "press_events_control_and_active": [
+          2,
+          19
+        ],
+        "axis_events_control_and_active": [
+          0,
+          0
+        ]
+      },
+      "harpy_shots": {
+        "common_start_state_sha256": "7ba61eba627fcd888cf61d6f55a53ad6638c5201339548d98c23b1f7b1d225c6",
+        "end_frame": 27153,
+        "cycles_control_and_active": [
+          133596003605,
+          133596003605
+        ],
+        "matching_captures": [],
+        "different_captures": [
+          26000,
+          26100,
+          26200,
+          26300,
+          26400,
+          26500,
+          26600,
+          26700,
+          26800,
+          26900,
+          27000,
+          27100
+        ],
+        "press_events_control_and_active": [
+          1,
+          56
+        ],
+        "axis_events_control_and_active": [
+          0,
+          0
+        ]
+      },
+      "rider_escape": {
+        "common_start_state_sha256": "d3fcd416f8bafc553cd445d1d5abb946cbade17a6897e2b6adf5f45f8c831072",
+        "end_frame": 28352,
+        "cycles_control_and_active": [
+          139495227484,
+          139495227483
+        ],
+        "matching_captures": [
+          27200,
+          27300,
+          27400,
+          27500,
+          27600,
+          27700,
+          27800,
+          27900,
+          28000,
+          28100
+        ],
+        "different_captures": [
+          28200,
+          28300
+        ],
+        "press_events_control_and_active": [
+          68,
+          68
+        ],
+        "axis_events_control_and_active": [
+          0,
+          27
+        ]
+      },
+      "griffin_approach": {
+        "common_start_state_sha256": "6203654ddfefe32c2d66f3a488c3c18ba45a44caa60914265690621803de9809",
+        "end_frame": 29550,
+        "cycles_control_and_active": [
+          145389531246,
+          145389531246
+        ],
+        "matching_captures": [
+          29000
+        ],
+        "different_captures": [
+          29050,
+          29100,
+          29150,
+          29200,
+          29250,
+          29300,
+          29350,
+          29400,
+          29450,
+          29500,
+          29550
+        ],
+        "press_events_control_and_active": [
+          35,
+          42
+        ],
+        "axis_events_control_and_active": [
+          1,
+          1
+        ]
+      }
+    },
+    "pcsx2": {
+      "jump_to_raven": {
+        "common_start_state_sha256": "c88b49bdb31d520e28de28327c02911a75f059f5374f1e8e2f7a8320b7204c31",
+        "end_frame": 27875,
+        "cycles_control_and_active": [
+          137147996445,
+          137147996445
+        ],
+        "matching_captures": [
+          27400,
+          27440,
+          27480,
+          27520,
+          27560,
+          27600,
+          27640
+        ],
+        "different_captures": [
+          27680,
+          27720,
+          27760,
+          27800,
+          27840
+        ],
+        "press_events_control_and_active": [
+          1,
+          2
+        ],
+        "axis_events_control_and_active": [
+          0,
+          0
+        ]
+      },
+      "raven_finish": {
+        "common_start_state_sha256": "c88b49bdb31d520e28de28327c02911a75f059f5374f1e8e2f7a8320b7204c31",
+        "end_frame": 28055,
+        "cycles_control_and_active": [
+          138033618045,
+          138033618045
+        ],
+        "matching_captures": [
+          27445,
+          27500,
+          27555,
+          27610,
+          27665,
+          27720
+        ],
+        "different_captures": [
+          27775,
+          27830,
+          27885,
+          27940,
+          27995,
+          28050
+        ],
+        "press_events_control_and_active": [
+          2,
+          19
+        ],
+        "axis_events_control_and_active": [
+          0,
+          0
+        ]
+      },
+      "harpy_shots": {
+        "common_start_state_sha256": "bd1d6863b1b2b37f5fc333c65de860953f329e2e2310d537f62139aef81ab1ba",
+        "end_frame": 30455,
+        "cycles_control_and_active": [
+          149841906045,
+          149841906045
+        ],
+        "matching_captures": [],
+        "different_captures": [
+          29300,
+          29400,
+          29500,
+          29600,
+          29700,
+          29800,
+          29900,
+          30000,
+          30100,
+          30200,
+          30300,
+          30400
+        ],
+        "press_events_control_and_active": [
+          1,
+          56
+        ],
+        "axis_events_control_and_active": [
+          0,
+          0
+        ]
+      },
+      "rider_escape": {
+        "common_start_state_sha256": "2b9fb44e076c5786c842a9c99c081a9b99fd9984d9f331b75da1139feb12f6c7",
+        "end_frame": 32315,
+        "cycles_control_and_active": [
+          158993329245,
+          158993329245
+        ],
+        "matching_captures": [
+          31680,
+          31735,
+          31790,
+          31845
+        ],
+        "different_captures": [
+          31900,
+          31955,
+          32010,
+          32065,
+          32120,
+          32175,
+          32230,
+          32285
+        ],
+        "press_events_control_and_active": [
+          0,
+          0
+        ],
+        "axis_events_control_and_active": [
+          0,
+          33
+        ]
+      },
+      "griffin_approach": {
+        "common_start_state_sha256": "e77896ba7926ed334f412a9924b5f90002b36683056f15e0f99ed291c42920a6",
+        "end_frame": 33515,
+        "cycles_control_and_active": [
+          164897473245,
+          164897473245
+        ],
+        "matching_captures": [
+          32950,
+          33000
+        ],
+        "different_captures": [
+          33050,
+          33100,
+          33150,
+          33200,
+          33250,
+          33300,
+          33350,
+          33400,
+          33450,
+          33500
+        ],
+        "press_events_control_and_active": [
+          35,
+          42
+        ],
+        "axis_events_control_and_active": [
+          1,
+          1
+        ]
+      },
+      "matching_prompt": {
+        "common_start_state_sha256": "c88b49bdb31d520e28de28327c02911a75f059f5374f1e8e2f7a8320b7204c31",
+        "end_frame": 27875,
+        "cycles_control_and_active": [
+          137147996445,
+          137147996445
+        ],
+        "matching_captures": [
+          27400,
+          27440,
+          27480,
+          27520,
+          27560,
+          27600,
+          27640
+        ],
+        "different_captures": [
+          27680,
+          27720,
+          27760,
+          27800,
+          27840
+        ],
+        "press_events_control_and_active": [
+          2,
+          2
+        ],
+        "axis_events_control_and_active": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "observed": {
+    "neutral_fall_and_death_menu": {
+      "metal": 24800,
+      "pcsx2": 28100
+    },
+    "boarding_prompt": {
+      "metal": {
+        "button": "cross",
+        "frame": 24320
+      },
+      "pcsx2": {
+        "button": "triangle",
+        "frame": 27640
+      }
+    },
+    "raven_reward_25": {
+      "metal": 24750,
+      "pcsx2": 28050
+    },
+    "first_rider_reward_5": {
+      "metal": 28450,
+      "pcsx2": 32175
+    },
+    "harpy_hits_witness": {
+      "metal": 26700,
+      "pcsx2": 30100
+    }
+  },
+  "resume_input": {
+    "left_preserved_at_frame": 28351,
+    "same_as_explicit_left": true,
+    "matching_captures_after_forced_center": 0,
+    "captures_in_control": 12,
+    "l2_at_loaded_frame_and_next_frame_same_in_resumed_process": true
+  },
+  "single_process": {
+    "unadjusted_boundary": {
+      "loaded_frame": 24095,
+      "stop": [
+        28951,
+        142442379361,
+        "frame limit reached"
+      ],
+      "segmented_stop": [
+        28951,
+        142442379364,
+        "frame limit reached"
+      ],
+      "same_final_state": false,
+      "same_card": true,
+      "matching_captures": {
+        "raven-finish": {
+          "common": 1,
+          "matching": [
+            24750
+          ]
+        },
+        "after-raven": {
+          "common": 4,
+          "matching": [
+            24900,
+            25200,
+            25500,
+            25800
+          ]
+        },
+        "harpy-bane": {
+          "common": 4,
+          "matching": []
+        },
+        "rider-shake": {
+          "common": 4,
+          "matching": []
+        },
+        "after-rider": {
+          "common": 4,
+          "matching": []
+        }
+      },
+      "same_pcm_suffix": false,
+      "pcm_suffix_bytes": 1921972
+    },
+    "aligned_boundary": {
+      "loaded_frame": 24095,
+      "stop": [
+        28951,
+        142442379364,
+        "frame limit reached"
+      ],
+      "segmented_stop": [
+        28951,
+        142442379364,
+        "frame limit reached"
+      ],
+      "same_final_state": true,
+      "same_card": true,
+      "matching_captures": {
+        "raven-finish": {
+          "common": 1,
+          "matching": [
+            24750
+          ]
+        },
+        "after-raven": {
+          "common": 4,
+          "matching": [
+            24900,
+            25200,
+            25500,
+            25800
+          ]
+        },
+        "harpy-bane": {
+          "common": 4,
+          "matching": [
+            26100,
+            26400,
+            26700,
+            27000
+          ]
+        },
+        "rider-shake": {
+          "common": 4,
+          "matching": [
+            27300,
+            27600,
+            27900,
+            28200
+          ]
+        },
+        "after-rider": {
+          "common": 4,
+          "matching": [
+            28500,
+            28650,
+            28800,
+            28950
+          ]
+        }
+      },
+      "same_pcm_suffix": true,
+      "pcm_suffix_bytes": 1921972
+    },
+    "first_consumed_vblanks": [
+      {
+        "resumed_frame": 25953,
+        "input": "l2:1040",
+        "first_vblank": 25954
+      },
+      {
+        "resumed_frame": 27152,
+        "input": "l2:1100",
+        "first_vblank": 27153
+      }
+    ],
+    "pcsx2": {
+      "start_frame": 27395,
+      "stop": [
+        32915,
+        161945401245,
+        "frame limit reached"
+      ],
+      "segmented_stop": [
+        32915,
+        161945401245,
+        "frame limit reached"
+      ],
+      "same_card": true,
+      "same_state_file": false,
+      "same_member_contents": false,
+      "matching_member_count": 8,
+      "different_members": [
+        "GS.bin",
+        "PCSX2 Internal Structures.dat",
+        "SPU2.bin",
+        "Screenshot.png",
+        "eeHwRegs.bin",
+        "eeMemory.bin",
+        "iopMemory.bin",
+        "vu1Memory.bin"
+      ],
+      "unshared_members": [],
+      "matching_captures": {
+        "raven-finish": {
+          "common": 1,
+          "matching": [
+            28050
+          ]
+        },
+        "after-raven": {
+          "common": 4,
+          "matching": []
+        },
+        "harpy-bane": {
+          "common": 4,
+          "matching": []
+        },
+        "harpy-finish": {
+          "common": 4,
+          "matching": []
+        },
+        "rider-shake": {
+          "common": 0,
+          "matching": []
+        },
+        "after-rider": {
+          "common": 4,
+          "matching": []
+        }
+      }
+    }
+  },
+  "checkpoints": {
+    "metal/after-rider": {
+      "frame": 28950,
+      "member": "runs/metal/after-rider/end.state",
+      "sha256": "6203654ddfefe32c2d66f3a488c3c18ba45a44caa60914265690621803de9809"
+    },
+    "metal/griffin-grab": {
+      "frame": 29549,
+      "member": "runs/metal/griffin-grab/end.state",
+      "sha256": "ceda35bea80503ae7768229d52936929f6d9e06e31652c72074b0b7f1248f690"
+    },
+    "pcsx2/after-rider": {
+      "frame": 32915,
+      "member": "runs/pcsx2/after-rider/reference-end.p2s",
+      "sha256": "e77896ba7926ed334f412a9924b5f90002b36683056f15e0f99ed291c42920a6"
+    },
+    "pcsx2/griffin-grab": {
+      "frame": 33515,
+      "member": "runs/pcsx2/griffin-grab/reference-end.p2s",
+      "sha256": "cc9aee342a2a664bc2c8513c4ff236c5c60d94948af0c93981b90fa877001f02"
+    }
+  },
+  "cases": {
+    "metal": {
+      "after-raven": {
+        "stop": [
+          25954,
+          127696779724,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 416
+      },
+      "after-rider": {
+        "stop": [
+          28951,
+          142442379364,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "continuous-aligned": {
+        "stop": [
+          28951,
+          142442379364,
+          "frame limit reached"
+        ],
+        "captures": 33,
+        "interpreted_VU1_calls": 2942
+      },
+      "continuous-rider": {
+        "stop": [
+          28951,
+          142442379361,
+          "frame limit reached"
+        ],
+        "captures": 33,
+        "interpreted_VU1_calls": 2703
+      },
+      "griffin-approach": {
+        "stop": [
+          30688,
+          150988627803,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "griffin-grab": {
+        "stop": [
+          29550,
+          145389531246,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 80
+      },
+      "griffin-heavy": {
+        "stop": [
+          30269,
+          148927097522,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "griffin-strike": {
+        "stop": [
+          29550,
+          145389531246,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "harpy-aim": {
+        "stop": [
+          27153,
+          133596003605,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "harpy-bane": {
+        "stop": [
+          27153,
+          133596003605,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 1858
+      },
+      "harpy-finish": {
+        "stop": [
+          28352,
+          139495227484,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 578
+      },
+      "harpy-phase": {
+        "stop": [
+          27153,
+          133596003605,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 1858
+      },
+      "hold-left": {
+        "stop": [
+          25295,
+          124454420644,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "hold-right": {
+        "stop": [
+          25295,
+          124454420646,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "idle": {
+        "stop": [
+          25295,
+          124454420642,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "pad-center": {
+        "stop": [
+          28951,
+          142442379367,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "pad-keep": {
+        "stop": [
+          28951,
+          142442379364,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "ram-confirm": {
+        "stop": [
+          24575,
+          120911934241,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "ram-early": {
+        "stop": [
+          24575,
+          120911934241,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "ram-late": {
+        "stop": [
+          24575,
+          120911934242,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "ram-middle": {
+        "stop": [
+          24575,
+          120911934243,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "raven-finish": {
+        "stop": [
+          24755,
+          121797555842,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 93
+      },
+      "raven-no-circle": {
+        "stop": [
+          24755,
+          121797555843,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "rider-idle": {
+        "stop": [
+          28951,
+          142442379361,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 0
+      },
+      "rider-shake": {
+        "stop": [
+          28352,
+          139495227483,
+          "frame limit reached"
+        ],
+        "captures": 12,
+        "interpreted_VU1_calls": 578
+      }
+    },
+    "pcsx2": {
+      "after-raven": {
+        "stop": [
+          29255,
+          143937762045,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "after-rider": {
+        "stop": [
+          32915,
+          161945401245,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "continuous-rider": {
+        "stop": [
+          32915,
+          161945401245,
+          "frame limit reached"
+        ],
+        "captures": 37
+      },
+      "griffin-grab": {
+        "stop": [
+          33515,
+          164897473245,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "griffin-strike": {
+        "stop": [
+          33515,
+          164897473245,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "harpy-aim": {
+        "stop": [
+          30455,
+          149841906045,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "harpy-bane": {
+        "stop": [
+          30455,
+          149841906045,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "harpy-finish": {
+        "stop": [
+          31655,
+          155746050045,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "idle": {
+        "stop": [
+          28595,
+          140690482845,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "ram-confirm": {
+        "stop": [
+          27875,
+          137147996445,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "ram-early": {
+        "stop": [
+          27875,
+          137147996445,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "raven-finish": {
+        "stop": [
+          28055,
+          138033618045,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "raven-no-circle": {
+        "stop": [
+          28055,
+          138033618045,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "raven-wrong-button": {
+        "stop": [
+          27875,
+          137147996445,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "rider-shake": {
+        "stop": [
+          32315,
+          158993329245,
+          "frame limit reached"
+        ],
+        "captures": 12
+      },
+      "rider-watch": {
+        "stop": [
+          32315,
+          158993329245,
+          "frame limit reached"
+        ],
+        "captures": 12
+      }
+    }
+  },
+  "process_groups_closed": 41,
+  "original_and_copied_cards_preserved": true,
+  "limits": "These runs reach the Griffins after the first Raven and first rider. Defeating the remaining Griffins, the encounter exit, a new memory-card save and full campaign and timing qualification remain open.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-10/C609-pegasus-first-wave/C609-pegasus-first-wave-proof.zip",
+    "bytes": 165385812,
+    "sha256": "941f08b030317896598629fd7a0881b5b7dfc6960cf49655c0a5662f316ee772",
+    "entries": 365
+  }
+}

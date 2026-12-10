@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "id": "C614",
+  "date": "2026-12-10",
+  "scope": "GoW II route from the two C612 Lahkesis title-menu loads, through the ladder and the outer balcony lip into the Temple Guardian encounter. Metal 2x with C610 runner and original SPU2, and original PCSX2 2.8.2 software GS.",
+  "input_source": {
+    "file": ".work/m5-campaign/2026-12-10/C612-island-flight/C612-island-flight-proof.zip",
+    "sha256": "ec9fe0805e309f4920aba66816af25e85155f5b6f8e966aceb6768218aec96f2",
+    "bytes": 380401795,
+    "entries": 748
+  },
+  "runner_sha256": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873",
+  "starting_cards": {
+    "metal": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a",
+    "pcsx2": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "original_cards_preserved": true,
+  "closed_groups": 32,
+  "route_hypothesis_source": "https://www.supercheats.com/playstation2/walkthroughs/godofwarii-walkthrough07.txt",
+  "observations": {
+    "ladder": {
+      "metal": {
+        "neutral_at_altar": 3344,
+        "climbing": 3360
+      },
+      "pcsx2": {
+        "neutral_at_altar": 3960,
+        "climbing": 4008
+      }
+    },
+    "lateral_direction": {
+      "metal": {
+        "left_on_rough_outer_wall": 4840,
+        "right_hanging_from_ceiling": 4840
+      },
+      "pcsx2": {
+        "left_on_rough_outer_wall": 5480,
+        "right_hanging_from_ceiling": 5480
+      }
+    },
+    "cross_at_lip": {
+      "relative_input": "14:cross:6",
+      "metal": {
+        "without_cross_hanging": 5328,
+        "with_cross_guardian_approach": 5328
+      },
+      "pcsx2": {
+        "without_cross_hanging": 5976,
+        "with_cross_guardian_approach": 5976
+      }
+    },
+    "guardians": {
+      "metal": {
+        "rage_active": 5355,
+        "enemies_remain": 8127
+      },
+      "pcsx2": {
+        "rage_active": 6069,
+        "enemies_remain": 8772
+      }
+    }
+  },
+  "comparisons": {
+    "metal": {
+      "lateral_direction_toward_the_broken_outer_face": {
+        "control": "trim-right",
+        "active": "trim-left",
+        "stops": [
+          [
+            4999,
+            24595665121,
+            "frame limit reached"
+          ],
+          [
+            4999,
+            24595665122,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [],
+        "different_frames": [
+          4600,
+          4640,
+          4680,
+          4720,
+          4760,
+          4800,
+          4840,
+          4880,
+          4920,
+          4960
+        ]
+      },
+      "cross_at_the_outer_lip": {
+        "control": "lip-no-jump",
+        "active": "jump-onto-walkway",
+        "stops": [
+          [
+            5332,
+            26234065086,
+            "frame limit reached"
+          ],
+          [
+            5332,
+            26234065083,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [],
+        "different_frames": [
+          5136,
+          5160,
+          5184,
+          5208,
+          5232,
+          5256,
+          5280,
+          5304,
+          5328
+        ]
+      }
+    },
+    "pcsx2": {
+      "lateral_direction_toward_the_broken_outer_face": {
+        "control": "trim-right",
+        "active": "trim-left",
+        "stops": [
+          [
+            5654,
+            27818009271,
+            "frame limit reached"
+          ],
+          [
+            5654,
+            27818009271,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [],
+        "different_frames": [
+          5240,
+          5280,
+          5320,
+          5360,
+          5400,
+          5440,
+          5480,
+          5520,
+          5560,
+          5600,
+          5640
+        ]
+      },
+      "cross_at_the_outer_lip": {
+        "control": "lip-no-jump",
+        "active": "jump-onto-walkway",
+        "stops": [
+          [
+            5988,
+            29461329351,
+            "frame limit reached"
+          ],
+          [
+            5988,
+            29461329351,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [
+          5784
+        ],
+        "different_frames": [
+          5808,
+          5832,
+          5856,
+          5880,
+          5904,
+          5928,
+          5952,
+          5976
+        ]
+      }
+    }
+  },
+  "progression_stops": {
+    "metal": {
+      "ladder-approach": [
+        3363,
+        16546348804,
+        "frame limit reached"
+      ],
+      "ladder-to-ceiling": [
+        3772,
+        18558677882,
+        "frame limit reached"
+      ],
+      "vault-hold": [
+        4071,
+        20029793761,
+        "frame limit reached"
+      ],
+      "vault-toward-edge": [
+        4570,
+        22484933644,
+        "frame limit reached"
+      ],
+      "upper-walkway": [
+        5117,
+        25176239286,
+        "frame limit reached"
+      ],
+      "jump-onto-walkway": [
+        5332,
+        26234065083,
+        "frame limit reached"
+      ],
+      "guardians-first-fight": [
+        6707,
+        32999230082,
+        "frame limit reached"
+      ],
+      "guardians-followthrough": [
+        8216,
+        40423691165,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "ladder-approach": [
+        4014,
+        19749012471,
+        "frame limit reached"
+      ],
+      "ladder-to-ceiling": [
+        4424,
+        21766261671,
+        "frame limit reached"
+      ],
+      "vault-hold": [
+        4724,
+        23242297671,
+        "frame limit reached"
+      ],
+      "vault-toward-edge": [
+        5224,
+        25702357671,
+        "frame limit reached"
+      ],
+      "upper-walkway": [
+        5772,
+        28398583431,
+        "frame limit reached"
+      ],
+      "jump-onto-walkway": [
+        5988,
+        29461329351,
+        "frame limit reached"
+      ],
+      "guardians-first-fight": [
+        7364,
+        36231414471,
+        "frame limit reached"
+      ],
+      "guardians-followthrough": [
+        8874,
+        43660795671,
+        "frame limit reached"
+      ]
+    }
+  },
+  "checkpoints": {
+    "metal/upper-walkway": {
+      "frame": 5116,
+      "sha256": "c773cfa71da8bca3d3c45730ff1dd516c18974528b24b3f8639c1c4916ed7821",
+      "stop": [
+        5117,
+        25176239286,
+        "frame limit reached"
+      ],
+      "member": "runs/metal/upper-walkway/end.state"
+    },
+    "metal/jump-onto-walkway": {
+      "frame": 5331,
+      "sha256": "fdfe0d61bf15c325745e2632fcf9b293c47c7157d95a7efa9126e9537c127f09",
+      "stop": [
+        5332,
+        26234065083,
+        "frame limit reached"
+      ],
+      "member": "runs/metal/jump-onto-walkway/end.state"
+    },
+    "metal/guardians-followthrough": {
+      "frame": 8215,
+      "sha256": "0c45f331cea339b7b22d70aef8eb53d0c47393f53840bbe164112a81770b9c69",
+      "stop": [
+        8216,
+        40423691165,
+        "frame limit reached"
+      ],
+      "member": "runs/metal/guardians-followthrough/end.state"
+    },
+    "pcsx2/upper-walkway": {
+      "frame": 5772,
+      "sha256": "699ee3811d149cb7cf9e79e91487db6b611520b4b3f7865a063466e989aeefd4",
+      "stop": [
+        5772,
+        28398583431,
+        "frame limit reached"
+      ],
+      "member": "runs/pcsx2/upper-walkway/reference-end.p2s"
+    },
+    "pcsx2/jump-onto-walkway": {
+      "frame": 5988,
+      "sha256": "4995a04a9c80d5f9f47192b33e0bee038db64d05d66ff9f9192e4fcf01236cc5",
+      "stop": [
+        5988,
+        29461329351,
+        "frame limit reached"
+      ],
+      "member": "runs/pcsx2/jump-onto-walkway/reference-end.p2s"
+    },
+    "pcsx2/guardians-followthrough": {
+      "frame": 8874,
+      "sha256": "f0a495352c1f72a1f4aaefe9fce636debea585c2f89a5a38e120b90a1cf6814d",
+      "stop": [
+        8874,
+        43660795671,
+        "frame limit reached"
+      ],
+      "member": "runs/pcsx2/guardians-followthrough/reference-end.p2s"
+    }
+  },
+  "limits": "Shows traversal and the live Temple Guardian encounter on two independent runners. The guardians still appear in both runs at the limit. This control does not qualify the full fight, Hound courtyard, later saves, timing equality between engines, sustained performance or campaign completion.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-10/C614-lahkesis-walkway/C614-lahkesis-walkway-proof.zip",
+    "sha256": "a04a20ef94b74c9531c66997f1552ffadeba715c6dc21c8de8818cd006a79d4a",
+    "bytes": 188200050,
+    "entries": 291
+  }
+}

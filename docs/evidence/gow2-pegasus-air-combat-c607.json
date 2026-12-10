@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "id": "C607",
+  "date": "2026-12-10",
+  "scope": "GoW II second Pegasus flight from independently acquired Reloaded and PCSX2 checkpoints through its cave exit, rider cinematic and first Typhon\u2019s Bane action.",
+  "input_parents": {
+    "metal": "5724e1ad9faf6b125d0c4cfe478b7d230b674a809a57fb64d67bc37788827d61",
+    "pcsx2": "34c9d20d96896e0069ad9f0968cd859ebe3204b7df77890a66916e7aa0751b99"
+  },
+  "runner_sha256": "7e9bdd584c58b656aa79d03c0275537d543e48fac85cf013f2e54b27f763c5c8",
+  "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "forward_dash": {
+    "metal": {
+      "seed_frame": 20680,
+      "single_button_added": "cross",
+      "press_frame": 20720,
+      "press_frames": 8,
+      "first_differing_capture": 20730,
+      "matching_captures": [
+        20700
+      ],
+      "different_captures": 11,
+      "final_cycles_control_and_pressed": [
+        103519310041,
+        103519310153
+      ]
+    },
+    "pcsx2": {
+      "seed_frame": 23975,
+      "single_button_added": "cross",
+      "press_frame": 24015,
+      "press_frames": 8,
+      "first_differing_capture": 24030,
+      "matching_captures": [
+        24000
+      ],
+      "different_captures": 11,
+      "final_cycles_control_and_pressed": [
+        119730770991,
+        119730771654
+      ]
+    }
+  },
+  "typhons_bane": {
+    "metal": {
+      "seed_frame": 23736,
+      "single_button_added": "square",
+      "press_frame": 23781,
+      "press_frames": 8,
+      "first_differing_capture": 23790,
+      "matching_captures": [
+        23760
+      ],
+      "different_captures": 11,
+      "final_cycles_control_and_pressed": [
+        118555196766,
+        118555196764
+      ],
+      "magic_bar_capture_frames": [
+        23760,
+        23820,
+        23850,
+        23880
+      ],
+      "blue_pixels_in_magic_bar_roi": {
+        "bane-control": [
+          1085,
+          1085,
+          1085,
+          1085
+        ],
+        "bane-square": [
+          1085,
+          1020,
+          1041,
+          1085
+        ]
+      }
+    },
+    "pcsx2": {
+      "seed_frame": 27035,
+      "single_button_added": "square",
+      "press_frame": 27080,
+      "press_frames": 8,
+      "first_differing_capture": 27090,
+      "matching_captures": [
+        27060
+      ],
+      "different_captures": 11,
+      "final_cycles_control_and_pressed": [
+        134786338845,
+        134786338845
+      ],
+      "magic_bar_capture_frames": [
+        27060,
+        27120,
+        27150,
+        27180
+      ],
+      "blue_pixels_in_magic_bar_roi": {
+        "bane-control": [
+          294,
+          294,
+          294,
+          294
+        ],
+        "bane-square": [
+          294,
+          276,
+          281,
+          294
+        ]
+      }
+    }
+  },
+  "tutorial_capture_frames": {
+    "forward_dash": {
+      "metal": 20580,
+      "pcsx2": 23880
+    },
+    "typhons_bane": {
+      "metal": 23400,
+      "pcsx2": 26700
+    }
+  },
+  "continuous_metal": {
+    "start": 20081,
+    "stop": [
+      24096,
+      118555196764,
+      "frame limit reached"
+    ],
+    "segmented_stop": [
+      24096,
+      118555196764,
+      "frame limit reached"
+    ],
+    "same_final_state": false,
+    "same_card": true,
+    "matching_captures": [
+      23850,
+      24000
+    ],
+    "common_capture_count": 2,
+    "same_pcm_suffix": true,
+    "pcm_suffix_bytes": 1153268
+  },
+  "interpreted_VU1_calls_in_segmented_metal_shot": [
+    454,
+    454
+  ],
+  "closed_command_groups": 17,
+  "source_and_copied_cards_preserved": true,
+  "checkpoints": {
+    "metal/riders-idle": {
+      "frame": 23736,
+      "member": "runs/metal/riders-idle/end.state",
+      "sha256": "954c2c889347146b74644ff7bc6ad1aae77906567409329d84d7127b48af71d0"
+    },
+    "metal/bane-square": {
+      "frame": 24095,
+      "member": "runs/metal/bane-square/end.state",
+      "sha256": "c6d00766e3c8929289c1977e38491dfd9755d937364577798c81958a6e4be45b"
+    },
+    "pcsx2/riders-idle": {
+      "frame": 27035,
+      "member": "runs/pcsx2/riders-idle/reference-end.p2s",
+      "sha256": "5a5e1d9107adaa403088d74390d48aa96485baa3c039ee693757406117ee57b8"
+    },
+    "pcsx2/bane-square": {
+      "frame": 27395,
+      "member": "runs/pcsx2/bane-square/reference-end.p2s",
+      "sha256": "c88b49bdb31d520e28de28327c02911a75f059f5374f1e8e2f7a8320b7204c31"
+    }
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-10/C607-pegasus-air-combat/C607-pegasus-air-combat-proof.zip",
+    "bytes": 121923112,
+    "sha256": "8940fbb6e95ad72949dfcdd3e8be8b7468260fd1bd2ddea6db5e2723dc146e15",
+    "entries": 167
+  },
+  "limits": "Comparisons isolate ordinary pad input separately within each renderer. The measured magic-bar pixels indicate the effect of the shot. Enemy defeat, campaign progression after this encounter and exact cross-runtime timing remain open.",
+  "gs_counter_comparison": {
+    "at_frame_24095": {
+      "primitive_counts_continuous_and_segmented": [
+        466265266,
+        466265232
+      ],
+      "delta": 34,
+      "difference_ranges": [
+        {
+          "field": "GS primitive counter",
+          "offset": 33620968,
+          "bytes_different": 1
+        },
+        {
+          "field": "GS envelope checksum",
+          "offset": 42004799,
+          "bytes_different": 8
+        }
+      ],
+      "all_other_bytes_equal": true
+    },
+    "after_360_frame_resume": {
+      "primitive_counts_continuous_and_segmented": [
+        477862728,
+        477862694
+      ],
+      "delta": 34,
+      "difference_ranges": [
+        {
+          "field": "GS primitive counter",
+          "offset": 33620968,
+          "bytes_different": 1
+        },
+        {
+          "field": "GS envelope checksum",
+          "offset": 41918941,
+          "bytes_different": 8
+        }
+      ],
+      "all_other_bytes_equal": true,
+      "stop": [
+        24455,
+        120321519844,
+        "frame limit reached"
+      ],
+      "loaded_frame": 24095,
+      "same_captures": [
+        "frame_24120.ppm",
+        "frame_24180.ppm",
+        "frame_24240.ppm",
+        "frame_24300.ppm",
+        "frame_24360.ppm",
+        "frame_24420.ppm"
+      ],
+      "same_pcm": true,
+      "same_card": true,
+      "closed_command_groups": 2
+    },
+    "proof": {
+      "file": ".work/m5-campaign/2026-12-10/C607-pegasus-air-combat/C607-gs-counter-proof.zip",
+      "bytes": 22934725,
+      "sha256": "27bc7403030dad26cb6d673894e69edb596e4a8d961eedba404540fae8b9122f",
+      "entries": 12
+    }
+  }
+}

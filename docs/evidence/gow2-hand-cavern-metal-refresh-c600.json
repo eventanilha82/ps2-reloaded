@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "C600",
+  "date": "2026-12-09",
+  "parent": "C566",
+  "scope": "Headless GoW II Hand Cavern replay at Metal 2x with the PCSX2 SPU2 mixer. The C590 CLI refreshes an isolated copy of the C566 AOT profile with the C589 MFIFO sources.",
+  "archive_sha256": "fe5d119caebe9d3f7d613e8f0729a6d190c0e8dfa82ca2c99d3f7fe94fccbf6a",
+  "launcher_sha256": "04a44342a7f5d07249d1daafed85b8bba1f20f427df797f72d94957c012518f3",
+  "old_runner_sha256": "446add53b4b6848e82190e17c73a125a9eb23919129baafac3e347f4d9375c44",
+  "refreshed_runner_sha256": "e1989a5654575c5a8b75aa5c9c4d689aca4dee50e5f378e0f35484fe33578847",
+  "runtime_sources_sha256": {
+    "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+    "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+    "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+    "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872"
+  },
+  "aot_libraries": {
+    "old_sha256": "27cd5f11023d22fcdf7dc4541f075f7fc894f5323596b822139dd1d16ac980b0",
+    "new_sha256": "8decee97e7635fb917e84acc448ecd0a5fd3f82f366d9a4da132fab87addfeb6",
+    "identical_payloads": 161,
+    "member_header_timestamps_changed": 161
+  },
+  "same_generated_discovery_and_headers": true,
+  "start_frame": 15027,
+  "stop": [
+    16837,
+    82840045687,
+    "frame limit reached"
+  ],
+  "interpreted_vu1_calls": 0,
+  "identical_capture_count": 10,
+  "same_compared_with_C566": {
+    "seed_SHA256": true,
+    "stop": true,
+    "saved_SHA256": true,
+    "audio_SHA256": true,
+    "captures": true,
+    "card_SHA256": true,
+    "interpreted_VU1_calls": true
+  },
+  "original_AOT_and_cards_preserved": true,
+  "checkpoint": {
+    "member": "replay/end.state",
+    "frame": 16836,
+    "sha256": "597529bd3883b6957259b3cfe17d9c646f3fe54c87997a510686c951b5c34495"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-09/C600-current-metal-hand/C600-current-metal-replay-proof.zip",
+    "sha256": "57384289314f3e51130ac209656b6badd294cd6ea9613fa0b10ab00a26c0822a",
+    "bytes": 26893338,
+    "entries": 34
+  },
+  "remaining_scope": "Pegasus release and flight in Reloaded, broader campaign parity and interactive audio retain their own acceptance."
+}

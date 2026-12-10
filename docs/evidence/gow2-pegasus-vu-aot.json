@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "C566",
+  "date": "2026-12-08",
+  "scope": "Controlled VU1 expansion in GoW II at the C563 Hand Cavern checkpoint on macOS ARM64, GS/Metal 2× and PCSX2 SPU2 with dummy host audio.",
+  "discovery_stop": [12000, 59044374363, "frame limit reached"],
+  "recordings": {"before": 532, "from_Rhodes": 18, "from_C565": 14, "after": 564},
+  "runner_sha256": {
+    "baseline": "b2e714715a4c4f9c655ba6ec9a561fb06ee0917cd1df36cf26e92c931a7bb317",
+    "expanded": "446add53b4b6848e82190e17c73a125a9eb23919129baafac3e347f4d9375c44"
+  },
+  "whole_state_control": {
+    "start": 15027,
+    "stop": [16837, 82840045687, "frame limit reached"],
+    "interpreted_vu1_calls": [536495, 0],
+    "matched": ["stop", "whole_state", "PCM", "ten_captures", "card", "initial_snapshot"],
+    "registered_artifacts_verified": true
+  },
+  "performance": {
+    "frames_per_run": 600,
+    "order": ["baseline", "expanded", "expanded", "baseline"],
+    "stop": [15627, 76886700481, "frame limit reached"],
+    "interpreted_vu1_calls": [178200, 0, 0, 178200],
+    "wall_seconds": [16.13, 6.32, 6.31, 16.03],
+    "mean_cpu_seconds_user_plus_system": {"baseline": 16.18, "expanded": 6.43},
+    "method": "Headless single-thread ABBA series at Metal 2× with dummy audio. No captures, PCM dumps or snapshots written."
+  },
+  "limits": "The measured CPU improvement applies to this replay and operating mode. Windowed performance, physical audio and campaign acceptance remain separate checks.",
+  "reproduction": {
+    "file": ".work/m6-native-window/2026-12-08/C566-hand-cavern-vu-aot/C566-hand-cavern-aot-proof.zip",
+    "sha256": "39617cedc66eb3f9fda23e38b7fecce65ed29e4e486d1a4f0c5fa16606d7226b",
+    "bytes": 4548319,
+    "entries": 43
+  }
+}

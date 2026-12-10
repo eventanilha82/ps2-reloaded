@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "id": "C582",
+  "date": "2026-12-08",
+  "parent": "C570",
+  "scope": "Controlled extension of the C570 Cross arm using the same archival c4ed8b1 runner.",
+  "runner_sha256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "start": 18352,
+  "axes": [
+    "18356:lx:255:11",
+    "18356:ly:0:16"
+  ],
+  "attacks": [
+    "18376:cross:8",
+    "18398:cross:8",
+    "18412:square:8",
+    "18445:triangle:8",
+    "18480:square:8"
+  ],
+  "added_press": [
+    "18366:l3:8",
+    "18366:r3:8"
+  ],
+  "results": {
+    "control": {
+      "seed_version": 47,
+      "seed_SHA256": "f47a59efd3edbf408d6db7b3f6985f833ffda2dc0f3940be38970cfb67593a4e",
+      "loaded_frame": 18352,
+      "stop": [
+        18524,
+        91140288123,
+        "frame limit reached"
+      ],
+      "saved_frame": 18523,
+      "saved_version": 47,
+      "saved_SHA256": "833ab2fd3380535963c2a365c15cc3a554777e47c1bfb0ffc9fc5f749367a6ed",
+      "card_SHA256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "card_unchanged": true,
+      "immutable_inputs_verified": true,
+      "interpreted_VU1_calls": 50950,
+      "captures": {
+        "frame_18360.ppm": "0d8145368e06a327673d20ae65e58657055d04e0d95e9a11e246c502c8dbc814",
+        "frame_18384.ppm": "22925360db57ab92d7099403f67cb0346d9651718a5412039ee9d2bec21e5bcf",
+        "frame_18408.ppm": "5a4ea87c9fac597d513532affd7ea1ff358acc3eae419a5e2bcadb461e0996ab",
+        "frame_18432.ppm": "a144a297e53ca4ad21c2fa5a96f9fad1da563b2fb3fd2329e9a556594625ab2c",
+        "frame_18456.ppm": "f3c81f1aac9d44c2c4be582d870880af76cf2ea3938b4c11362076b54b5120c1",
+        "frame_18480.ppm": "6344c2f8114b96f3a99cce847630f90e45e379807ee385793dbff46763cf3aa0",
+        "frame_18504.ppm": "55dfea2c35390043b64092f6e9704170aeecd8fa1e4877a97665c0e5dc71b316"
+      },
+      "audio_SHA256": "c0923574e68eab7324cacbc2d417d852ad4c2fada766add1fc4b7bb7418d9e7a",
+      "audio_bytes": 551016,
+      "process": {
+        "exit": 0,
+        "reaped": true,
+        "group_absent": true,
+        "forced_kill": false
+      }
+    },
+    "rage_chord": {
+      "seed_version": 47,
+      "seed_SHA256": "f47a59efd3edbf408d6db7b3f6985f833ffda2dc0f3940be38970cfb67593a4e",
+      "loaded_frame": 18352,
+      "stop": [
+        18524,
+        91140288121,
+        "frame limit reached"
+      ],
+      "saved_frame": 18523,
+      "saved_version": 47,
+      "saved_SHA256": "90fbfe51ac858d59fdefe0e621f705e49486e6c6192a6e8c5b3440efb27a49aa",
+      "card_SHA256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "card_unchanged": true,
+      "immutable_inputs_verified": true,
+      "interpreted_VU1_calls": 50950,
+      "captures": {
+        "frame_18360.ppm": "0d8145368e06a327673d20ae65e58657055d04e0d95e9a11e246c502c8dbc814",
+        "frame_18384.ppm": "cfb886f1ebf091a62dd4a40595f99b7547f5b67cfd539a718bd5293faa3c6107",
+        "frame_18408.ppm": "6b1cb99e04fcc124fc77f498dc70204cd6fd2e56de0d36a996d1a0b4b10cf12f",
+        "frame_18432.ppm": "ebc5a8ed251ebd6b3dbfa6fea98e13037fc4d1462d8e42926e6826e482f99aae",
+        "frame_18456.ppm": "d410b92a56753c0f3e80ac7b877fa37f03a38534345d9d3e1f4495cd79e40839",
+        "frame_18480.ppm": "e15dbc21e0e74fa086d85b558d751c64895260e765323f124e973e4e0e78e7a6",
+        "frame_18504.ppm": "8fd80bc54a901d0d5d7a0e561bf8fd326f63f049a2dda62126700141cb1fb56f"
+      },
+      "audio_SHA256": "77b5212fbb48af713c0feb82919c53d4728c97702965654740e24e093ab1ff1a",
+      "audio_bytes": 551016,
+      "process": {
+        "exit": 0,
+        "reaped": true,
+        "group_absent": true,
+        "forced_kill": false
+      }
+    }
+  },
+  "matching_captures_before_chord": [
+    "frame_18360.ppm"
+  ],
+  "observation": "The orange sector of the circular HUD indicator grows in both arms after attacks. Neither arm shows the targeted finger retracting in the sampled interval.",
+  "limits": "The assay changes the two button presses. It does not qualify sustained Rage activation, finger retraction, release or current-build behavior.",
+  "archive": {
+    "file": ".work/m5-campaign/2026-12-08/C582-pegasus-rage-pair/C582-rage-pair.zip",
+    "sha256": "e0653a28a3610fe00742812d5207c6803a7946cca7759d84c575031c00cc99be",
+    "bytes": 59643871,
+    "entries": 23
+  }
+}

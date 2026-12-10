@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "id": "C570",
+  "date": "2026-12-08",
+  "scope": "Paired retail GoW II runs in archival c4ed8b1 Metal 2x, headless, with copied cards.",
+  "runner_sha256": "7737f04ad444c0567f55b24bc0fd85c3e05bce06364ea4fa2c7611624047d57f",
+  "checkpoint": {
+    "member": "runs/floor/end.state",
+    "frame": 18143,
+    "sha256": "9bcd4362d14a124fcd938c4b2977eb5569bc072f950ae4e08bdd09f51fec547e"
+  },
+  "added_press": "18201:cross:8",
+  "matching_captures_before_press": [
+    "frame_18144.ppm",
+    "frame_18176.ppm"
+  ],
+  "different_captures_after_press": [
+    "frame_18208.ppm",
+    "frame_18240.ppm",
+    "frame_18272.ppm",
+    "frame_18304.ppm",
+    "frame_18336.ppm"
+  ],
+  "results": {
+    "ground": {
+      "seed_version": 47,
+      "seed_SHA256": "9bcd4362d14a124fcd938c4b2977eb5569bc072f950ae4e08bdd09f51fec547e",
+      "loaded_frame": 18143,
+      "stop": [
+        18353,
+        90298947602,
+        "frame limit reached"
+      ],
+      "saved_frame": 18352,
+      "saved_version": 47,
+      "saved_SHA256": "d21ccd26eb711aff37ded3ea5792ba201b25d7b01d3a98a1918747393e7fb6c8",
+      "card_SHA256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "card_unchanged": true,
+      "immutable_inputs_verified": true,
+      "interpreted_VU1_calls": 62160,
+      "captures": {
+        "frame_18144.ppm": "40e2673309a0a49332f6b639f6e315b8b96d1f136e72020abe6246d0232d9012",
+        "frame_18176.ppm": "c29ec65b367bf27b14f125a2e6a7767669977224c49335cc9b6d8690661bbed2",
+        "frame_18208.ppm": "e29974261f45597e4d5377d77ec32ac9d5dd05a53b50183b649d2009f1432102",
+        "frame_18240.ppm": "603b8e6495aeeeb363737642cb5674431e2f1e5e48c8ebb9d9549c4bb615f051",
+        "frame_18272.ppm": "71238db697dad3e703516bae42545a3cf2bb2dd22091d2f8b48f06475f5bf64f",
+        "frame_18304.ppm": "51744cc89152c285e0744b33abb6f2f6ed62ac9f897917529795867503e62618",
+        "frame_18336.ppm": "215c9835efea8871faf2e29d654569cb9ad8fdc56b2f9c92599c8106afe11616"
+      },
+      "audio_SHA256": "91a88a95c16f41d24ee9ba38c2a81b5f666f91163e09b0adf04b1ef7b8dbf5cc",
+      "audio_bytes": 672836,
+      "process": {
+        "exit": 0,
+        "reaped": true,
+        "group_absent": true,
+        "forced_kill": false
+      }
+    },
+    "cross": {
+      "seed_version": 47,
+      "seed_SHA256": "9bcd4362d14a124fcd938c4b2977eb5569bc072f950ae4e08bdd09f51fec547e",
+      "loaded_frame": 18143,
+      "stop": [
+        18353,
+        90298947604,
+        "frame limit reached"
+      ],
+      "saved_frame": 18352,
+      "saved_version": 47,
+      "saved_SHA256": "f47a59efd3edbf408d6db7b3f6985f833ffda2dc0f3940be38970cfb67593a4e",
+      "card_SHA256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "card_unchanged": true,
+      "immutable_inputs_verified": true,
+      "interpreted_VU1_calls": 62160,
+      "captures": {
+        "frame_18144.ppm": "40e2673309a0a49332f6b639f6e315b8b96d1f136e72020abe6246d0232d9012",
+        "frame_18176.ppm": "c29ec65b367bf27b14f125a2e6a7767669977224c49335cc9b6d8690661bbed2",
+        "frame_18208.ppm": "15b0f6329015b149800bc34532cde793992ec13d55482f5f520fa5e0cb1ed75b",
+        "frame_18240.ppm": "ddc8bdb488d93a3f09b283b262c5a035bd0e2c0c4f65a28b587957a6870594ef",
+        "frame_18272.ppm": "8334a0e96597ff5f223909eee1d8a2ca0459ca9c037a91a0af22494660b222bd",
+        "frame_18304.ppm": "ad3051c0647433c08e73e415ca51ac39a8c06a58ab9d9dc7202277f8ed146838",
+        "frame_18336.ppm": "4517f61eaf0a17ac57928a6c50e5f1942c6c3ad7eee8e16acafc21a2e9c963d1"
+      },
+      "audio_SHA256": "2407fe34ef4ddea21ee394c0438f32834f316da392514038eb21eda4dec0e501",
+      "audio_bytes": 672836,
+      "process": {
+        "exit": 0,
+        "reaped": true,
+        "group_absent": true,
+        "forced_kill": false
+      }
+    }
+  },
+  "original_card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+  "observation": "The extra press produces a jump and a circular HUD indicator at later samples. The lowered finger remains in view in both arms.",
+  "limits": "Contact, finger retraction, Pegasus release and acceptance on the current product remain open.",
+  "archive": {
+    "file": ".work/m5-campaign/2026-12-08/C570-pegasus-floor-hit/C570-floor-hit.zip",
+    "sha256": "3f3635ca824e39af39a2af19ebd844773a5b3f7c9994b58d0180d53ebdae2b75",
+    "bytes": 58810614,
+    "entries": 22,
+    "members_sha256": {
+      "replay.py": "1407f574771ffbd625dc1f6db9495741cb6fcd6113d45884334cbd0e52944f02",
+      "seal.py": "46822545063207b391bdc95bee4f2c51340a277bd3ee60847cfbbecb0219e35c",
+      "comparison.json": "5cc8356d73fa86d295f9a579ce151353e4b4ecb311f9e868453a7f097bafc53e",
+      "attack-comparison.png": "f6e6c7d726270cfc5734c33429531a4ede0790a049561609a4dacf4338f4a389",
+      "raw/ground/command.json": "d4d2a440033add203836bd528c03d07b7c9b7e9aa810fff519ca2bcac9e8dad1",
+      "raw/ground/runtime.sb": "2c15e6c8567930ce464b5c104961d45a5d701131ce9de710735750e00ea65a84",
+      "raw/ground/runner.stderr": "ac49901fe5167c1f00a90f78fddd3dece11141232851865becd37c4d9197f151",
+      "raw/ground/runner-process.json": "6f5ee8a499db288bc099d46f687e8ffb06e5c4ddae1cadaaa0b24e81d18100e5",
+      "raw/ground/result.json": "34e9098212e758e3e34783e9bb736ca9a4bc03d8899fa48665cfb069388d4f88",
+      "raw/ground/end.state": "d21ccd26eb711aff37ded3ea5792ba201b25d7b01d3a98a1918747393e7fb6c8",
+      "raw/ground/audio.wav": "91a88a95c16f41d24ee9ba38c2a81b5f666f91163e09b0adf04b1ef7b8dbf5cc",
+      "raw/ground/frames/frame_18272.ppm": "71238db697dad3e703516bae42545a3cf2bb2dd22091d2f8b48f06475f5bf64f",
+      "raw/ground/frames/frame_18336.ppm": "215c9835efea8871faf2e29d654569cb9ad8fdc56b2f9c92599c8106afe11616",
+      "raw/cross/command.json": "56935f5050afd9733ef887d64040ec9553fe9776c4c64eddb04f2b60e235678c",
+      "raw/cross/runtime.sb": "a379732942741fc9e2a0c034e56f071777f16305924436f772d13afba9735b23",
+      "raw/cross/runner.stderr": "5df9a53650921a05cdaad6e4c21508c52d25e7b520ee7d827e1922a86d0b081d",
+      "raw/cross/runner-process.json": "c64af7e9650acbef49cc74c91aedbb647d1cf4207dbbff6e5ba539c66801240b",
+      "raw/cross/result.json": "f63908d21ccf3663c776a68671e1d8ef4aa3f3a20579c6fce53dc1476e03b44c",
+      "raw/cross/end.state": "f47a59efd3edbf408d6db7b3f6985f833ffda2dc0f3940be38970cfb67593a4e",
+      "raw/cross/audio.wav": "2407fe34ef4ddea21ee394c0438f32834f316da392514038eb21eda4dec0e501",
+      "raw/cross/frames/frame_18272.ppm": "8334a0e96597ff5f223909eee1d8a2ca0459ca9c037a91a0af22494660b222bd",
+      "raw/cross/frames/frame_18336.ppm": "4517f61eaf0a17ac57928a6c50e5f1942c6c3ad7eee8e16acafc21a2e9c963d1"
+    }
+  }
+}

@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "id": "C612",
+  "date": "2026-12-10",
+  "scope": "GoW II SCUS-97481 from the second Raven to the first altar of The Temple of Lahkesis in Reloaded/Metal 2x and PCSX2 software GS. Both runtimes write and cold-load the two card copies after defeating the Dark Rider.",
+  "parent_proof_sha256": "1897e39cb9722a62e35e2efe9efbf4a0211c0431ef71b5d7dd94c639934484d0",
+  "runner_sha256": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873",
+  "starting_card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+  "original_cards_preserved": true,
+  "route_hypothesis_source": "https://www.supercheats.com/playstation2/walkthroughs/godofwarii-walkthrough07.txt",
+  "observations": {
+    "provenance": "The branches start from each runtime's C611 Raven checkpoint and use ordinary pad input.",
+    "last_griffin": {
+      "metal": {
+        "triangle_prompt_frame": 37536,
+        "bonus_25_frame": 37590
+      },
+      "pcsx2": {
+        "circle_icon_frame": 41104,
+        "orb_counter_after_defeat": 1235,
+        "defeat_frame": 41328
+      }
+    },
+    "dark_rider": {
+      "metal": {
+        "prompt_order": [
+          "circle",
+          "cross",
+          "cross",
+          "circle"
+        ],
+        "prompt_frames": [
+          41860,
+          42120,
+          42300,
+          42480
+        ],
+        "finisher_bonus_25_frame": 42936
+      },
+      "pcsx2": {
+        "prompt_order": [
+          "circle",
+          "circle",
+          "triangle",
+          "cross"
+        ],
+        "prompt_frames": [
+          45560,
+          45810,
+          46000,
+          46200
+        ],
+        "finisher_bonus_25_frame": 46665
+      }
+    },
+    "temple": {
+      "metal": {
+        "grapple_prompt_frame": 44145,
+        "verified_cross_frame": 44155,
+        "wall_frame": 44334,
+        "location_text_frame": 44580,
+        "balcony_frame": 48720,
+        "altar_r1_frame": 49020
+      },
+      "pcsx2": {
+        "grapple_prompt_frame": 47835,
+        "verified_cross_frame": 47850,
+        "wall_frame": 48015,
+        "location_text_frame": 48210,
+        "balcony_frame": 52260,
+        "altar_r1_frame": 53000
+      }
+    },
+    "save": {
+      "logical_slot": 10,
+      "capacity": 10,
+      "memory_card_port": 1,
+      "previous_title": "The Hand Cavern",
+      "written_title": "The Cliffs of Lahkesis",
+      "metal": {
+        "completed_frame": 50120,
+        "returned_to_altar_frame": 50480
+      },
+      "pcsx2": {
+        "completed_frame": 53960,
+        "returned_to_altar_frame": 54320
+      },
+      "in_game_times": {
+        "metal": "1:59:11",
+        "pcsx2": "1:59:52"
+      },
+      "cold_selection": {
+        "metal_authored_card": "The title menu begins at slot 10. Right wraps to slot 1. The verified runs confirm the initial slot.",
+        "pcsx2_authored_card": "The title menu begins at slot 9. Right selects slot 10 in both runtimes.",
+        "loaded_at_altar": {
+          "metal": 3000,
+          "pcsx2": 3640
+        }
+      }
+    }
+  },
+  "pairs": {
+    "metal": {
+      "last_griffin": {
+        "control": "last-griffin-idle",
+        "active": "last-griffin-clear",
+        "stops": [
+          [
+            38021,
+            187067867762,
+            "frame limit reached"
+          ],
+          [
+            38021,
+            187067867765,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [],
+        "different_frames": [
+          37560,
+          37590,
+          37620,
+          37650,
+          37680,
+          37710,
+          37740,
+          37770,
+          37800,
+          37830,
+          37860,
+          37890,
+          37920,
+          37950,
+          37980,
+          38010
+        ]
+      },
+      "first_rider_prompt": {
+        "control": "first-qte-watch",
+        "active": "rider-circle",
+        "stops": [
+          [
+            42083,
+            207053395202,
+            "frame limit reached"
+          ],
+          [
+            42203,
+            207643809603,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [],
+        "different_frames": [
+          41880,
+          41940,
+          42000,
+          42060
+        ]
+      },
+      "grapple_wrong_button": {
+        "control": "approach-control",
+        "active": "approach-r1",
+        "stops": [
+          [
+            44348,
+            218197467006,
+            "frame limit reached"
+          ],
+          [
+            44348,
+            218197467003,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [
+          43821,
+          43956,
+          43983,
+          44010
+        ],
+        "different_frames": [
+          43848,
+          43875,
+          43902,
+          43929,
+          44037,
+          44064,
+          44091,
+          44118,
+          44145,
+          44172,
+          44199,
+          44226,
+          44253,
+          44280,
+          44307,
+          44334
+        ]
+      },
+      "grapple_displayed_button": {
+        "control": "approach-control",
+        "active": "cliff-attach",
+        "stops": [
+          [
+            44348,
+            218197467006,
+            "frame limit reached"
+          ],
+          [
+            44348,
+            218197467007,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [
+          43821,
+          43848,
+          43875,
+          43902,
+          43929,
+          43956,
+          43983,
+          44010,
+          44037,
+          44064,
+          44091,
+          44118,
+          44145
+        ],
+        "different_frames": [
+          44172,
+          44199,
+          44226,
+          44253,
+          44280,
+          44307,
+          44334
+        ]
+      }
+    },
+    "pcsx2": {
+      "first_rider_prompt": {
+        "control": "first-qte-watch",
+        "active": "rider-circle",
+        "stops": [
+          [
+            45777,
+            225227984685,
+            "frame limit reached"
+          ],
+          [
+            45897,
+            225818399085,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [
+          45540
+        ],
+        "different_frames": [
+          45600,
+          45660,
+          45720
+        ]
+      },
+      "grapple_wrong_button": {
+        "control": "approach-control",
+        "active": "approach-r1",
+        "stops": [
+          [
+            48045,
+            236386816845,
+            "frame limit reached"
+          ],
+          [
+            48045,
+            236386816845,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [
+          47520,
+          47655,
+          47700
+        ],
+        "different_frames": [
+          47565,
+          47610,
+          47745,
+          47790,
+          47835,
+          47880,
+          47925,
+          47970,
+          48015
+        ]
+      },
+      "grapple_displayed_button": {
+        "control": "approach-control",
+        "active": "cliff-attach",
+        "stops": [
+          [
+            48045,
+            236386816845,
+            "frame limit reached"
+          ],
+          [
+            48045,
+            236386816845,
+            "frame limit reached"
+          ]
+        ],
+        "matching_frames": [
+          47520,
+          47565,
+          47610,
+          47655,
+          47700,
+          47745,
+          47790,
+          47835
+        ],
+        "different_frames": [
+          47880,
+          47925,
+          47970,
+          48015
+        ]
+      }
+    }
+  },
+  "checkpoints": {
+    "metal/cliff-attach": {
+      "frame": 44347,
+      "member": "runs/metal/cliff-attach/end.state",
+      "sha256": "28d7640f24d61ca244c6b64fc157ab17bcfb70dbda0f71ec30fcdf2792ff464d"
+    },
+    "metal/dark-duel": {
+      "frame": 40706,
+      "member": "runs/metal/dark-duel/end.state",
+      "sha256": "5196acf29d6d727b15865b4667053a37226f3d3a12a9215bc9e67d5fc3291db8"
+    },
+    "metal/dark-pursuit": {
+      "frame": 39363,
+      "member": "runs/metal/dark-pursuit/end.state",
+      "sha256": "1d6d84fb9fb8a31aa9920c3a1b2a2d03d17a4e6ab2f21ae29026e15b06189615"
+    },
+    "metal/last-griffin-clear": {
+      "frame": 38020,
+      "member": "runs/metal/last-griffin-clear/end.state",
+      "sha256": "c4267750f366771405d8529c0dd046ea39b177c318f7c623bb52a71c4076b9ff"
+    },
+    "metal/rider-disarm": {
+      "frame": 42850,
+      "member": "runs/metal/rider-disarm/end.state",
+      "sha256": "3a32024c50ef023668ccf66aeba7e79019e9a987bb4a92f1819dbc3b374dd676"
+    },
+    "metal/right-balcony": {
+      "frame": 49199,
+      "member": "runs/metal/right-balcony/end.state",
+      "sha256": "fa5a9a859c2e058c740c7403490ad4cf328120a1072666b60c0f0e0d93b50d8f"
+    },
+    "metal/tunnel-watch": {
+      "frame": 41185,
+      "member": "runs/metal/tunnel-watch/end.state",
+      "sha256": "6917f22329f85d375204b3c512213bdbce4de0d4cf2f782702c2654d667f5064"
+    },
+    "pcsx2/cliff-attach": {
+      "frame": 48045,
+      "member": "runs/pcsx2/cliff-attach/reference-end.p2s",
+      "sha256": "45f1c5bf72fe040ddc914e60f9c6d4514ff8b4e4dfb48d5c3a96a4c443ab6b28"
+    },
+    "pcsx2/rider-disarm": {
+      "frame": 46545,
+      "member": "runs/pcsx2/rider-disarm/reference-end.p2s",
+      "sha256": "9ca1a2e3b07c9cc281b47236f0243d547885624c21cf4387283db38a9690f75f"
+    },
+    "pcsx2/right-balcony": {
+      "frame": 53025,
+      "member": "runs/pcsx2/right-balcony/reference-end.p2s",
+      "sha256": "000168fd1c00d85363ff571f38b27d542f15e5117fe92e1ecd5640e18fa53073"
+    }
+  },
+  "card_runs": {
+    "metal/altar-list": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-altar-list/card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        49678,
+        244421706601,
+        "frame limit reached"
+      ]
+    },
+    "metal/altar-open": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-altar-open/card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        49439,
+        243245797923,
+        "frame limit reached"
+      ]
+    },
+    "metal/altar-right": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-altar-right/card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        49917,
+        245597615286,
+        "frame limit reached"
+      ]
+    },
+    "metal/load-metal": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-save-slot-ten/card.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-load-metal/card.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": true,
+      "actual_stop": [
+        3100,
+        15252357243,
+        "frame limit reached"
+      ]
+    },
+    "metal/load-metal-direct": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-save-slot-ten/card.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-load-metal-direct/card.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": true,
+      "snapshot": {
+        "member": "cards/metal/load-metal-direct/end.state",
+        "sha256": "081974d8c5ddbe28150e0fccb952f904c0876221346b95167581d0d8229cd293",
+        "frame": 3099
+      },
+      "actual_stop": [
+        3100,
+        15252357246,
+        "frame limit reached"
+      ]
+    },
+    "metal/load-pcsx2": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-save-slot-ten/profile/PCSX2/memcards/private.ps2",
+        "sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-load-pcsx2/card.ps2",
+        "sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": true,
+      "actual_stop": [
+        3100,
+        15252357247,
+        "frame limit reached"
+      ]
+    },
+    "metal/overwrite-choice": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-overwrite-choice/card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        49917,
+        245597615284,
+        "frame limit reached"
+      ]
+    },
+    "metal/save-control": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-save-control/card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        50516,
+        248544767173,
+        "frame limit reached"
+      ]
+    },
+    "metal/save-slot-ten": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-save-slot-ten/card.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "changed_bytes": 11256,
+      "write_allowed": true,
+      "from_title_menu": false,
+      "member": "cards/metal/save-slot-ten/card.ps2",
+      "actual_stop": [
+        50516,
+        248544767164,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/altar-list": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-altar-list/profile/PCSX2/memcards/private.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        53505,
+        263250672052,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/altar-open": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-altar-open/profile/PCSX2/memcards/private.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        53265,
+        262069843245,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/load-metal": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-save-slot-ten/card.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-load-metal/profile/PCSX2/memcards/private.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": true,
+      "actual_stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/load-metal-direct": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/cards/metal/c612-save-slot-ten/card.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-load-metal-direct/profile/PCSX2/memcards/private.ps2",
+        "sha256": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": true,
+      "actual_stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/load-pcsx2": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-save-slot-ten/profile/PCSX2/memcards/private.ps2",
+        "sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-load-pcsx2/profile/PCSX2/memcards/private.ps2",
+        "sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": true,
+      "snapshot": {
+        "member": "cards/pcsx2/load-pcsx2/reference-end.p2s",
+        "sha256": "5291b30f86830049faf99f96a6b48d5ac883efb7ef59bdad5a9f02c67e774077",
+        "frame": 3750
+      },
+      "actual_stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/overwrite-choice": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-overwrite-choice/profile/PCSX2/memcards/private.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        53745,
+        264431500845,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/save-control": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-save-control/profile/PCSX2/memcards/private.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "changed_bytes": 0,
+      "write_allowed": false,
+      "from_title_menu": false,
+      "actual_stop": [
+        54345,
+        267383572845,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/save-slot-ten": {
+      "before": {
+        "file": ".work/c612-scratch-island-flight/ref-card.ps2",
+        "sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f"
+      },
+      "after": {
+        "file": ".work/c612-scratch-island-flight/cards/pcsx2/c612-save-slot-ten/profile/PCSX2/memcards/private.ps2",
+        "sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+      },
+      "changed_bytes": 11283,
+      "write_allowed": true,
+      "from_title_menu": false,
+      "member": "cards/pcsx2/save-slot-ten/card.ps2",
+      "actual_stop": [
+        54345,
+        267383572845,
+        "frame limit reached"
+      ]
+    }
+  },
+  "run_counts": {
+    "metal": 33,
+    "pcsx2": 30
+  },
+  "closed_groups": 80,
+  "limits": "The verified game route uses headless scripted segments and two independent runtime states. Whole-campaign and cross-runtime timing qualification remain open.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-10/C612-island-flight/C612-island-flight-proof.zip",
+    "sha256": "ec9fe0805e309f4920aba66816af25e85155f5b6f8e966aceb6768218aec96f2",
+    "bytes": 380401795,
+    "entries": 748
+  }
+}

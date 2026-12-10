@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | The `4890034` Metal ZIP builds and runs both GoWs on Mac. The `f96a410` packages reopen both games in the Linux VM via Lavapipe and on Windows via D3D12/WARP. User-machine installation and physical hardware remain open |
+| M7 — Distribution | Candidates verified. Partial acceptance | The C590 Metal ZIP and the C595 Linux TAR.GZ with Lavapipe build and run both GoWs. The user confirmed C595 launch and repair in the VM. `f96a410` reopens both games on Windows via D3D12/WARP. Release revision and user-machine qualification remain open |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -681,9 +681,41 @@ open while independent work may continue.
   cards match. The two v47 builds replay the C374 schedule and register
   zero hits and a meter of 100 at the Hydra. The historical v37 run
   records two and 91. The cause remains open. [C382](../evidence/vif-dma-tag-retail.json).
+  C571 rebuilds the VIF and VU1 timing fixtures through the release CLI. Both
+  stop at the two-frame limit and all words match the pinned references.
+  [C571](../evidence/m5-m7-c571-local-gates.json).
 - [ ] Extend unmasked VIF, partial execution beyond the V4_32 subset,
   formats and cycles. Check the remaining DMA chains, IRQ, MFIFO, stalls
   and concurrency, as well as CRT phases, hsync/blanking and timers.
+  C574 verifies twelve AOT pairs for V4-16, V4-8 and V4-5 `UNPACK` across
+  DMA tags. C575 observes the CNT-tag IRQ stop and resumption via END on
+  both VIFs. C576 loads a snapshot with END pending on both channels in
+  a fresh process. Cycle counts and the entire final state match.
+  [C574](../evidence/vif-tag-packed-c574.json) ·
+  [C575](../evidence/vif-tag-irq-resume-c575.json) · [C576](../evidence/vif-tag-state-resume-c576.json).
+  C577 runs the original PCSX2 buffering code in isolation. All twelve
+  pairs confirm `NUM` and delivery of both fragments together to the decoder.
+  [C577](../evidence/vif-tag-pcsx2-component-c577.json).
+  In C583, both PCSX2 EE modes match all C574 and C575 mailbox bytes.
+  In C584, both confirm the 20 words sampled per VU during the pause
+  and after completion. The first reads after `STR` show completion
+  on AOT and an active DMA channel on PCSX2. Console completion timing
+  remains open.
+  [C583](../evidence/vif-tag-full-pcsx2-c583.json) · [C584](../evidence/vif-tag-paused-pcsx2-c584.json).
+  C585 waits for `STR=0` before reading the result. The read counts are
+  1/1 on AOT and the PCSX2 recompiler and 2/2 on the interpreter. The
+  other 312 bytes match.
+  [C585](../evidence/vif-tag-str-poll-c585.json).
+  C587–C589 make VIF1 wait for unwritten MFIFO ring data. The first
+  test goes from 59 differing bytes to zero. The CNT, END and empty
+  ring matrix matches 864 bytes in both PCSX2 modes and on AOT.
+  Fresh-process restoration with one qword pending preserves the final
+  state, mailbox and cycle count. Other chains, concurrency, physical
+  timing and retail regressions retain their own checks.
+  [C587–C589](../evidence/vif1-mfifo-producer.json).
+  C616 covers six EE dispatcher cases, with two cause 14 deliveries,
+  masking, acknowledgment and rearming. PCSX2 interrupt delivery and
+  hardware timing remain open. [C616](../evidence/vif1-mfifo-irq-c616.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled
@@ -988,8 +1020,105 @@ open while independent work may continue.
   PCSX2, the thumb lifts in the Cross arm of the matched pair. The first
   two fingers return between frames 16884 and 16964 with neutral input.
   PCSX2 frees Pegasus, resumes player control and reaches the steps below
-  the ledge. Mounting and flight in PCSX2 and release in Reloaded remain open.
+  the ledge.
   [C556](../evidence/gow2-pegasus-release.json).
+  In C563, both neutral replays complete 1,810 frames. The rightmost finger
+  is retracted at +1,605 and descending at +1,803 in both. Its neighbor to
+  the left lowers earlier in Reloaded. The initial states differ in position
+  and Rage phase, and exact timer parity remains open.
+  [C563](../evidence/m5-m7-c563-local-resume.json).
+  In the `c4ed8b1` Metal 2× runner, C570 resumes from frame 18,143 and
+  adds Cross to the same attack sequence. Both earlier captures match
+  and all five later ones differ. C582 resumes from frame 18,352 and
+  tests L3+R3 with matching movement. The indicator fills further after
+  attacks in both arms. The finger remains down in the sampled frames.
+  [C570](../evidence/gow2-pegasus-floor-hit.json) · [C582](../evidence/gow2-pegasus-rage-chord.json).
+  C586 resumes the frame 22,195 checkpoint in PCSX2. The variants with
+  Cross rise above the steps. Continuing returns to the steps with and
+  without another Cross press.
+  [C586](../evidence/gow2-pegasus-ledge-c586.json).
+  In C599, an earlier Cross takes Kratos onto the ledge in two variants.
+  With the same approach, R1 triggers mounting and takeoff. Reapplying
+  the same 700 input rows in a single process reaches takeoff at the
+  same frame and cycle count. The five shared captures and eight snapshot
+  sections differ in hash. The flight resume distinguishes the two
+  horizontal stick extremes. [C599](../evidence/gow2-pegasus-flight-c599.json).
+  In C600, `refresh-runtime` through the C590 ZIP CLI uses an isolated
+  copy of the C566 AOT profile. All 161 AOT library members preserve their
+  contents. With the C589 MFIFO sources, the replay from frame 15,027 to
+  16,837 preserves cycles, final state, PCM, ten captures and card. VU1
+  interpreter calls stay at zero. [C600](../evidence/gow2-hand-cavern-metal-refresh-c600.json).
+  C603 confirms that L3+R3 stops Rage during the descent and that the
+  same chord near the finger retracts the target in a controlled attack.
+  The short route reaches the left finger before another finger lowers.
+  The left finger stays down in the final C603 pairs.
+  All 21 replays preserve the cards. [C603](../evidence/gow2-pegasus-current-route-c603.json).
+  C605 charges more Rage with aerial attacks and retracts the left finger.
+  Charging sooner gives Kratos time to return to the right and raise the
+  last finger. On Metal 2×, the hand withdraws at frame 17,748 and Pegasus
+  is free at 17,832. After the cutscene, the jumps take Kratos to the
+  platform. R1 triggers mounting and takeoff. The control retains the R1
+  prompt. Opposite horizontal stick inputs steer Pegasus in opposite
+  directions, with four matching earlier captures and the first difference
+  at 19,800. One process from frame 16,614 to the limit at 20,082 repeats
+  the route through the right-steered flight with identical final state,
+  cycles, card, six common captures and the final PCM segment. All 43
+  replays preserve the cards. The aerial encounter and campaigns remain
+  open. [C605](../evidence/gow2-pegasus-native-flight-c605.json).
+  C607 verifies the forward dash with Cross, the rider cinematic and the
+  reduction in the magic gauge after L2 and Square in Reloaded and PCSX2.
+  On Metal, a single process from frame 20,081 to 24,096 matches cycles,
+  card, two captures and the final 1,153,268 PCM bytes of the segmented
+  route. The snapshots differ in one byte of the GS primitive counter and
+  eight checksum bytes. Resuming both for 360 frames retains the counter
+  gap of 34 with matching captures, PCM and cycles. Enemy defeat and
+  cross-runtime timing remain open.
+  [C607](../evidence/gow2-pegasus-air-combat-c607.json).
+  In C609, both runtimes defeat the first Raven and the rider who jumps
+  onto Pegasus. Neutral input ends in a fall, and the wrong button in
+  PCSX2 interrupts boarding the Raven. Shots hit the Harpies, while the
+  aiming controls stay in the wave. At Metal 2×, the aligned 4,856-frame
+  replay matches final state, card, cycles, 17 shared captures and final
+  PCM against the resumed route. The remaining Griffins and the save at
+  the next altar are still under validation.
+  The single PCSX2 movie also reaches the rider's removal. Its stop
+  frame, cycle and card match the resumed route. Eight state sections and
+  the captures after the Raven differ.
+  [C609](../evidence/gow2-pegasus-first-wave-c609.json).
+  In C611, lateral dashes bring Pegasus close to the Griffins, and
+  the first Circle prompt opens the boarding sequence in both runtimes.
+  The finisher awards 25 orbs. Metal accepts Triangle in the main route
+  and Circle in an alternate route, following each replay's prompt.
+  PCSX2 accepts Cross for the first Griffin and Triangle for the second.
+  Reloaded defeats the second Griffin with strikes. Both verified routes
+  through the second Raven use Triangle and repeated Circle presses,
+  earning 25 orbs and returning to flight.
+  The main Metal route through the first Griffin runs for 2,681 frames
+  in one process. Its final state, cycles, card, 18 shared captures and
+  final 1,153,212 PCM bytes match the segmented route. The single
+  2,525-frame PCSX2 movie also earns 25 orbs and returns to Pegasus.
+  Cycles, card and three of 16 shared captures match. Ten snapshot
+  members differ. Cross-runtime timing remains under validation.
+  [C611](../evidence/gow2-pegasus-griffins-c611.json).
+  C612 completes the flight in both runtimes. The four Dark Rider
+  responses follow each replay's prompts. Cross catches the wall during
+  the fall, and the climb reaches the balcony. Each runtime writes
+  The Cliffs of Lahkesis to slot 10, previously The Hand Cavern, in a
+  private card copy. Confirmation changes 11,256 bytes on Metal and
+  11,283 on PCSX2. Selecting Yes and waiting preserves every byte in
+  both control copies. Both runtimes load both cards through the menu in
+  fresh processes and return to the altar. All four load inputs preserve
+  their hashes. [C612](../evidence/gow2-island-flight-c612.json).
+  C614 starts from each runtime's own altar load and takes both up the
+  ladder and across the ceiling to the broken lip. In each pair, Cross
+  takes Kratos onto the guardian balcony and the control stays hanging.
+  The six checkpoints cover the lip, the start of the fight, and combat
+  still in progress. The cards retain their hashes.
+  [C614](../evidence/gow2-lahkesis-walkway-c614.json).
+  C615 reaches the foot of the ladder in Reloaded. On PCSX2, the same
+  combat sequence ends in defeat, and restarting returns to the altar. The
+  climb and further campaign progression remain open.
+  [C615](../evidence/gow2-lahkesis-guardians-c615.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
@@ -1186,6 +1315,28 @@ and full campaigns explicit.
   state, PCM, cycles, card, and 89 captures. [C210](../evidence/gow2-typhon-vu-aot.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+  At the Titan's hand, C604 adds one program through `compile-vu` in the
+  C590 CLI. The six replays go from 923 interpreted calls to zero and
+  preserve whole states, 69 captures, cycles, PCM and cards.
+  [C604](../evidence/gow2-pegasus-contact-vu-c604.json).
+  At the start of the aerial encounter, C608 adds one program to the C604
+  profile and eliminates 984 interpreted calls in three 360-frame replays.
+  The pairs preserve whole states, 30 captures, cycles, PCM and cards.
+  [C608](../evidence/gow2-pegasus-combat-vu-c608.json).
+  On the route from the Raven to the rider, C610 recompiles five VU1
+  programs. The 4,856-frame run and four control replays go from 6,049
+  interpreted calls to zero. Whole state, PCM, cycles, 81 captures and
+  cards match before and after within each replay.
+  [C610](../evidence/gow2-pegasus-wave-vu-c610.json).
+  C611 uses the same runner and records zero interpreted VU1 calls in
+  all 29 headless Metal replays, including the routes past the Griffins
+  and the second Raven. [C611](../evidence/gow2-pegasus-griffins-c611.json).
+  C613 uses `compile-vu` on a copy of C610. During the Dark Rider
+  approach, duel and chase, 34 additional recordings eliminate
+  137,396 interpreted calls across four replays. State, PCM, cycles,
+  91 captures and cards match within each pair. The pinned traversal
+  confirms matching reachable addresses and bytes for 30 keys with
+  different full VU1 memory images. [C613](../evidence/gow2-dark-rider-vu-c613.json).
   The C210 runner also loads slot 7 in headless Metal 2×. Over the same
   2,700 frames, interpreted calls fall from 1,608,578 to zero and outputs
   match. [C217](../evidence/gow2-typhon-slot7-vu-aot.json).
@@ -1359,9 +1510,19 @@ and full campaigns explicit.
 - [ ] Fix and validate SPU2 dry/wet routing, inter-core mixing and reverb,
   reusing original DSP. The ARM64 check covers four core 1 cases varying
   external input, local voice and reverb. Resumption preserves state and the
-  IOP clock and checks PCM against the PCSX2 capture. Broader game coverage,
-  interpolation and envelopes, listening, AV sync and clocks still need
-  validation. [Component proof](../evidence/spu2-core1-restore.json).
+  IOP clock and checks PCM against the PCSX2 capture. The current ARM64 build
+  repeats the component checks and verifies core 1 PCM in a fresh process.
+  [C571](../evidence/m5-m7-c571-local-gates.json).
+  C573 compares the same 24 inputs with the default mixer and the candidate.
+  `web-recomp` matches 1 of 24 final PCM streams. `pcsx2` matches all 24 and
+  reproduces silence in the core 1 control with reverb disabled. The test
+  also observes the cycle when the last batch is delivered.
+  [C573](../evidence/spu2-mixer-comparison-c573.json).
+  C580 checks four AutoDMA streams and two fresh-process restores in the
+  native SPU2 suite. C581 verifies four GoW states and emulated clock phase
+  over two intervals. Broader game coverage, interpolation and envelopes,
+  listening and A/V sync at the physical output still need validation.
+  [C580](../evidence/spu2-autodma-c580.json) · [C581](../evidence/spu2-retail-clock-state-c581.json).
 - [x] Fix 3× triangle point sampling in PS2 Web Recomp. UV/STQ identity and
   perspective STQ with and without AA1 pass at 2–8× on the M4. The original
   identity control and the perspective test also pass at 1×.
@@ -1689,6 +1850,18 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
+  C578 verifies the inventories and licenses of all three fresh
+  extractions on the Mac. The verifier rejects a truncated notice and
+  accepts the restored copy with its persistent marker. [C578](../evidence/native-package-inventory-c578.json).
+  C590 builds the Metal ZIP from the local tree through C589 and passes
+  a fresh isolated extraction, owned ISO, incremental update and repair
+  in place. C591 checks first launch and repair of `f96a410` on Debian
+  amd64 without development tools, in an offline VM with Rosetta. C595
+  builds the working-tree Linux TAR.GZ with Rust 1.100.0 and verifies
+  1,041 files, CLI launch and repair of the new extraction with a preserved
+  save marker. In C596, the user repeats the launch and repair of the current
+  package through the VM console. Installation on user hosts remains open.
+  [Mac](../evidence/macos-metal-c590-consumer.json) · [Linux `f96a410`](../evidence/linux-x86-clean-first-launch-c591.json) · [Current Linux](../evidence/linux-x86-current-package-c595.json) · [Attended validation](../evidence/linux-x86-interactive-c596.json).
 - [x] Build and verify native packages in CI with pinned dependencies.
   macOS ARM64 CI verifies the extracted baseline ZIP. Linux x86_64/Vulkan
   (Lavapipe) and Windows x86_64/D3D12 (WARP) build and run an owned ISO
@@ -1707,21 +1880,46 @@ stretched output does not satisfy the requirement.
   headless from cache at 1×/2×. After updating VU1, the Hydra and Rhodes resumes
   record zero interpreted calls and preserve state, PCM, captures, card and
   cycles within each replay. [ARM64 proof](../evidence/macos-metal-4890034-candidate.json).
+  The local C590 Metal ZIP builds both GoWs with the C589 VIF1/MFIFO sources
+  and reopens them headless at 1×/2×. All four runs complete 1,500 frames
+  with zero GS errors and zero interpreted VU1 calls. The original cards and
+  the replay copies preserve their hashes. [C592](../evidence/macos-metal-c592-retail.json).
+- [ ] Qualify the release revision in native CI on all three targets. The
+  local batch needs independent review and approval to push to the private
+  remote. The CI receipts must bind the packages to the approved revision.
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
   [Mac/both-mixer proof](../evidence/native-incremental.json).
-  Linux passes with the PCSX2 mixer. Games and other combinations retain
-  separate acceptance.
+  Linux also passes with `pcsx2` selected explicitly. Games and other
+  combinations retain separate acceptance.
   The Linux package requires the full option gate. The Windows package driver
   requires project precedence, stops at 1/5/8 frames, refusals of invalid
   bounds and a deadline with observed D3D12 startup and a drained Job.
+  The Windows driver omits `--spu2` in the main `web-recomp` trial and keeps
+  the explicit control. Both verify the receipt and runtime mixer. For a
+  newly produced Linux package, the incremental test uses the CLI default
+  and checks `web-recomp` in the receipt and runner after updating VU and the
+  runtime. The migration invokes the predecessor script with explicit
+  `pcsx2` and accepts receipts that predate the option field. C594 verifies
+  omission and incremental updates on the `f96a410` Linux TAR.GZ with
+  Lavapipe. C598 repeats the test on the C595 TAR.GZ after migrating the
+  `f96a410` installation in place. The previous cache reopens and seven files
+  preserve hash and mtime. The Windows driver retains its own proof.
+  [C579](../evidence/package-incremental-legacy-spu2-c579.json) · [C594](../evidence/linux-x86-default-spu2-c594.json) · [C598](../evidence/linux-x86-current-upgrade-c598.json).
+  C601 passes the CLI option gate in a fresh extraction of the C595 TAR.GZ,
+  including discovery limits, scales up to 8× and the timeout with the
+  process observed. The virtual X11 window also passes with dummy audio.
+  [C601](../evidence/linux-x86-current-cli-c601.json).
   Both packages also require an incremental update through the extracted
   CLI, including cancellation and card/cache preservation.
   The Linux TAR.GZ and Windows ZIP passed in CI with an owned ISO. The
   Windows ZIP passed the option proof for both mixers and incremental update
   with `pcsx2`. At `36ea06f`, the extracted Windows CLI runs at an effective
   scale of 3× with both mixers.
+  C602 checks the C600 CLI and examples for the Windows x86_64 Rust
+  target. MSVC linking and consumption of the delivery revision's ZIP remain in the
+  native gate. [C602](../evidence/windows-msvc-cross-check-c602.json).
   [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
   [Windows matrix](cli-validation.md#reproduction) ·
   [Windows 3× proof](../evidence/windows-x86-cli-scale-36ea06f.json) ·
@@ -1732,6 +1930,8 @@ stretched output does not satisfy the requirement.
   the distribution channel. The local ZIP passed strict verification with
   an ad hoc signature. A channel requiring notarization is pending a
   Developer ID identity and package validation after Apple accepts it.
+  C578 found zero Developer ID identities in the accessible keychain.
+  [C578](../evidence/native-package-inventory-c578.json).
 - [x] Launch the extracted `ea78738` CLI on clean, offline Windows Server
   2022 x64. `--version` and `--help` pass without the MSVC redistributable installed.
   [First launch](../evidence/windows-clean-launch-2022.json) ·
@@ -1758,6 +1958,11 @@ stretched output does not satisfy the requirement.
   X11 window, with 900 frames per game at 1×. ALSA delivers PCM to a virtual
   consumer paced at 48 kHz and the queue records underruns in both games.
   [C538](../evidence/linux-x86-package-f96a410-retail-window.json).
+- [x] Build GoW I and II from a fresh extraction of the C595 TAR.GZ in
+  the offline Linux VM. `verify` passes and each cache completes 600 frames
+  at 1× and 2× in Vulkan/Lavapipe, with matching cycles across scales, zero
+  GS errors, zero interpreted VU1 calls and preserved cards.
+  [C606](../evidence/linux-x86-current-retail-c606.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

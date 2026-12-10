@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "id": "C605",
+  "date": "2026-12-10",
+  "scope": "Retail God of War II on GS/Metal 2\u00d7 with the C604 AOT runner and PCSX2 SPU2. Replays started at the retained Hand Cavern checkpoints and used dummy audio and copied cards.",
+  "runner_sha256": "7e9bdd584c58b656aa79d03c0275537d543e48fac85cf013f2e54b27f763c5c8",
+  "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+  "input_checkpoint": {
+    "parent": "C603",
+    "label": "next-long",
+    "frame": 16614,
+    "sha256": "b13c1ae74b123692f2260521fe029b18fa1de37e8de04544cc498be444c69d21",
+    "parent_proof_sha256": "bafe4b0f30b7c3c26edb40df1f356c8468e9e5f8ee27a4c520243e02a89c9929"
+  },
+  "reference": [
+    "gow2-pegasus-release.json",
+    "gow2-pegasus-flight-c599.json"
+  ],
+  "observations": {
+    "charge": "The aerial branch fills more of the Rage indicator than the matched grounded branch at the leftmost finger.",
+    "pinky": "The longer route shows the leftmost finger raised at frame 17508. The route that starts its aerial charge sooner shows it raised at frame 17256.",
+    "release": "The final grounded and aerial attacks raise the rightmost visible finger. The hand withdraws and Pegasus stands free on the upper platform at frame 17832 in both arms.",
+    "control_return": "After the scene, the gameplay display returns. Scripted jumps change Kratos's position and the neutral control remains on the floor.",
+    "mount": "The matched approach with R1 mounts Pegasus and takes off. The control stops nearby with the R1 prompt visible.",
+    "flight": "From the same airborne state, the two horizontal stick extremes move Pegasus in opposite directions. The first four captures coincide and the first observed difference is at frame 19800."
+  },
+  "gauge_warm_pixels": {
+    "charge-vertical": {
+      "16944": 284,
+      "17040": 1090,
+      "17136": 1275,
+      "17232": 1565
+    },
+    "charge-ground": {
+      "16944": 284,
+      "17040": 284,
+      "17136": 284,
+      "17232": 568
+    }
+  },
+  "release_peek_frames": {
+    "hand_withdrawn": 17748,
+    "pegasus_free": 17832,
+    "returned_gameplay": 18116
+  },
+  "mount": {
+    "shared_before_effect": [
+      19320,
+      19340
+    ],
+    "first_differing_capture": 19360,
+    "different_captures": 13,
+    "first_press": 19339,
+    "r1_prompt_in_control": 19380,
+    "airborne": 19600
+  },
+  "flight": {
+    "shared_before_effect": [
+      19640,
+      19680,
+      19720,
+      19760
+    ],
+    "first_differing_capture": 19800,
+    "different_captures": 8,
+    "same_stop": true,
+    "first_axis_input": 19782,
+    "stop": [
+      20082,
+      98805835085,
+      "frame limit reached"
+    ]
+  },
+  "continuous_replays": {
+    "release": {
+      "range": [
+        16614,
+        17849
+      ],
+      "matching_fields": {
+        "stop": true,
+        "saved_SHA256": true,
+        "card_SHA256": true,
+        "interpreted_VU1_calls": true
+      },
+      "matching_frames": [
+        17640,
+        17676,
+        17712,
+        17748,
+        17784,
+        17820
+      ],
+      "identical_pcm_suffix_bytes": 775240,
+      "pcm_suffix_sha256": "05bc3c30a99de133860b410a33f65d9cae16b3f2e6055d1e234fdb2fe74b8636"
+    },
+    "through_steered_flight": {
+      "range": [
+        16614,
+        20082
+      ],
+      "matching_fields": {
+        "stop": true,
+        "saved_SHA256": true,
+        "card_SHA256": true,
+        "interpreted_VU1_calls": true
+      },
+      "matching_frames": [
+        19680,
+        19760,
+        19840,
+        19920,
+        20000,
+        20080
+      ],
+      "identical_pcm_suffix_bytes": 1537592,
+      "pcm_suffix_sha256": "fcac20320b3f620accc6e450f79ad0aec941d45b6b4209e5a25216c25d226885"
+    }
+  },
+  "cases": 43,
+  "process_groups_drained": 43,
+  "original_and_copied_cards_preserved": true,
+  "interpreted_VU1_calls_per_replay": 0,
+  "checkpoints": {
+    "combined-sustain-pinky": {
+      "frame": 17260,
+      "member": "runs/combined-sustain-pinky/end.state",
+      "sha256": "98ef16ccf60ba41ae59224b59395f1ec280a6a8625b7619345f934a0f6e97649"
+    },
+    "combined-front-lane": {
+      "frame": 17607,
+      "member": "runs/combined-front-lane/end.state",
+      "sha256": "0c76dc2a7d7fb19010eacf26559d3894039f9c7ac51908819114888d50695582"
+    },
+    "combined-reignite-index-aerial": {
+      "frame": 17848,
+      "member": "runs/combined-reignite-index-aerial/end.state",
+      "sha256": "4315dc1b380ff885cc8988e73770760f8f916c2f3b2047191c75a7f72e2f450f"
+    },
+    "after-release-neutral": {
+      "frame": 18267,
+      "member": "runs/after-release-neutral/end.state",
+      "sha256": "cb881553a4f7ff04eb8c84e87a0f6a9980ac5c670e463024480c32f86a2f9924"
+    },
+    "ledge-pull-101": {
+      "frame": 19064,
+      "member": "runs/ledge-pull-101/end.state",
+      "sha256": "9d8d04ef152bc499db03f9faabaeffaa02330a2b3f2d1855f2818e7e650c3620"
+    },
+    "pegasus-mount-r1": {
+      "frame": 19602,
+      "member": "runs/pegasus-mount-r1/end.state",
+      "sha256": "0eb02ca423661e8ef0485e0a57a55eaed815305bd5510d5d007dff3be6c0a534"
+    },
+    "flight-right": {
+      "frame": 20081,
+      "member": "runs/flight-right/end.state",
+      "sha256": "13057bc57d91c429917c5128ebc2df151aa48ed105ea8f9ab39384b77d8dc582"
+    }
+  },
+  "remaining_scope": "The subsequent aerial encounters and the full campaigns remain open.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-09/C605-pegasus-pinky-charge/C605-pegasus-native-flight-proof.zip",
+    "sha256": "5724e1ad9faf6b125d0c4cfe478b7d230b674a809a57fb64d67bc37788827d61",
+    "bytes": 220698505,
+    "entries": 302
+  }
+}

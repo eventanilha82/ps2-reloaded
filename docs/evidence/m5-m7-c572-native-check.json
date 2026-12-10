@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "id": "C572",
+  "date": "2026-12-08",
+  "base_commit": "d6382fb5fa71d5fb8bb9adb1198a1ebad37c4937",
+  "host": "macOS ARM64",
+  "command": "REA_NO_FETCH=1 CARGO_NET_OFFLINE=true SDL_AUDIODRIVER=dummy PS2_GS=off scripts/check.sh --native",
+  "suite_exit": 0,
+  "rust_tests": 71,
+  "python_tests": 138,
+  "synthetic_native_smoke_complete": true,
+  "accumulator_guard": {
+    "base_expected_checks": 356,
+    "observed_checks_before_fix": 856,
+    "expected_checks_after_fix": 856,
+    "observed_failures": 0,
+    "snapshot_formats_checked": [
+      24,
+      53
+    ],
+    "fresh_process_records": [
+      "current",
+      "legacy"
+    ],
+    "dropped_history_controls_failed_as_expected": [
+      "CPU",
+      "thread"
+    ]
+  },
+  "differential_suites": {
+    "ee": {
+      "cases": 52,
+      "mailbox_bytes": 896,
+      "mailbox_sha256": "1c381111c265b3651583da634f1ae1c1eaa7d1e0f0c717704d4e3692d551dfd5",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "cpcond": {
+      "cases": 14,
+      "mailbox_bytes": 352,
+      "mailbox_sha256": "ca1eb50caf8ddd659cf2aa33b5c394d39e45d8c66e752bb49dbf26094b5603ef",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "fpu-control": {
+      "cases": 77,
+      "mailbox_bytes": 1296,
+      "mailbox_sha256": "964af12f461f653ee6054b39543c01f39c0041103be9e536ac736135b9fd5ae8",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "fpu-flags": {
+      "cases": 7,
+      "mailbox_bytes": 176,
+      "mailbox_sha256": "9afcfd7082d651cdff161e3b9594fa7c5c5b73bf7b57d8cd715dad6d168bb669",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "fpu-status": {
+      "cases": 19,
+      "mailbox_bytes": 736,
+      "mailbox_sha256": "fc26a55cafff6fc1faf69b237b12b6c39a15bfcd4e77842fcae0c3ab165c304b",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "fpu-div": {
+      "cases": 76,
+      "mailbox_bytes": 1280,
+      "mailbox_sha256": "4e4c25fe50ce463e992b0ce4b1770baa92a5e9368fd8f5ce36e6ca987d8eb543",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "fpu-sqrt": {
+      "cases": 46,
+      "mailbox_bytes": 800,
+      "mailbox_sha256": "847a183d68c8b337e4def046f8057e10a8df4ba377930eb3d97a626ba186528c",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "fpu-rsqrt-flags": {
+      "cases": 47,
+      "mailbox_bytes": 816,
+      "mailbox_sha256": "dec75922f9e09160a22c50d50de29316ef095495f0ae6844ca716b2f93bfb161",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "fpu-rsqrt": {
+      "cases": 125,
+      "mailbox_bytes": 2064,
+      "mailbox_sha256": "5597fcf9318ae762b6e525a9182e045eb689f94b35b0da2e22045a0b113e12db",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "fpu-divunit": {
+      "cases": 359,
+      "mailbox_bytes": 5808,
+      "mailbox_sha256": "24107c271f998801252d7190bd2b662605b3a35623c3026fe754ab4c28819821",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "fpu-minmax": {
+      "cases": 432,
+      "mailbox_bytes": 13952,
+      "mailbox_sha256": "bcf63f0425038031b631257576a51a852eaf6de43ae08ce28e1ca994e0cf500c",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "fpu-mul": {
+      "cases": 148,
+      "mailbox_bytes": 4864,
+      "mailbox_sha256": "f3818e2bfb9426daf8200ceb1450ef994cf57948f31128c462ab7d8814c32ab1",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "fpu-accumulator": {
+      "cases": 430,
+      "mailbox_bytes": 13888,
+      "mailbox_sha256": "01f2d8cc805c9e1d5a4317d095ad0ba3edc7628172a45def5f8bb6d6083f8df0",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "vif": {
+      "cases": 570,
+      "mailbox_bytes": 164224,
+      "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif-partial": {
+      "cases": 80,
+      "mailbox_bytes": 23104,
+      "mailbox_sha256": "dbf93e9dca0edd3ee217a4700393ad37c2938ce5e39d198a38430ee475fd20a9",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif-stream": {
+      "cases": 160,
+      "mailbox_bytes": 46144,
+      "mailbox_sha256": "d0364820c82685f030fea06e118a24e88f8b598c6abd8a8563ef85841090b2e4",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif-irq": {
+      "cases": 6,
+      "mailbox_bytes": 1792,
+      "mailbox_sha256": "52deca1db6de6c0b2474da8f2f1a6a69e582aefacb3be7a3ef109e23e42b5b4a",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vif-tag": {
+      "cases": 12,
+      "mailbox_bytes": 704,
+      "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "dma-chcr": {
+      "cases": 14,
+      "mailbox_bytes": 512,
+      "mailbox_sha256": "455430457e7c09a2d0bf3a33b01669e7b12885a9baaf80eef571bc17fae81ab4",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "ipu-dma": {
+      "cases": 3,
+      "mailbox_bytes": 208,
+      "mailbox_sha256": "749f12ba823cca31dc4bd4786624276b4d4553d4968cb2f996b2c4ffab02e5bc",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "ipu-command-data": {
+      "cases": 30,
+      "mailbox_bytes": 1024,
+      "mailbox_sha256": "9d9845b5ed185bf40f53f9621ab83e3bb9116b3865114e9b79bfd96dfe5a1596",
+      "stop": "[ee] stopped after 2 frames, 11796481 cycles: frame limit reached"
+    },
+    "vu-clip": {
+      "cases": 32,
+      "mailbox_bytes": 9280,
+      "mailbox_sha256": "0f909ad472186777f7d3d08cbe15a78bbeacb4a1511500f95e2bd3ae0230844b",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vu-fdiv": {
+      "cases": 56,
+      "mailbox_bytes": 16192,
+      "mailbox_sha256": "6a92dd03c7187002d04bddf8c296c7f41f1614c21a16c6174569fb0ab2876efb",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vu-efu": {
+      "cases": 208,
+      "mailbox_bytes": 59968,
+      "mailbox_sha256": "1dea6169b7ee0bd57ce3c0cf29612eafb0cc5907b9d35d27913743bf39355542",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    },
+    "vu-p-timing": {
+      "cases": 7,
+      "mailbox_bytes": 2080,
+      "mailbox_sha256": "4075f5bd55998e2adee9e1a235a172157694b6983ff467e8f4f3e399a657c234",
+      "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+    }
+  },
+  "video_timing": {
+    "mode_cases": 6,
+    "native_runs": 30,
+    "state_restorations": 2,
+    "whole_own_snapshots_equal": true,
+    "failures": 0
+  },
+  "video_phase": {
+    "modes": 5,
+    "restored_pending_phase": true
+  },
+  "source_checks": [
+    {
+      "file": "scripts/check.sh",
+      "sha256": "7698cdf481737300bb8c41434c2b9aaef37351af10ad59adaea9a0d4bfde77c6"
+    },
+    {
+      "file": "scripts/ee_reference_smoke.py",
+      "sha256": "e757fa8d45a222e1832d24125d53ca53869dc7473e15843ba8b567d2f645e305"
+    },
+    {
+      "file": "tests/ee_accumulator.cpp",
+      "sha256": "469b9504e02cc7d08a920b14eb2bbe51d1a34f873e1f3522acf41ed357604a8f"
+    }
+  ],
+  "reproduction": {
+    "local_archive": {
+      "file": ".work/m5-m7-closeout/2026-12-08/C572-native-check.zip",
+      "sha256": "cd0d0b09e4ebf83c4d27f95218472007ddcb2b7b8a38cfd0989cbf4195fd7393",
+      "entries": 32,
+      "bytes": 63884
+    }
+  },
+  "limits": "Native CPU, renderer without required GPU, and owned stimuli only. Retail campaigns, physical devices, Windows and Linux remain separate."
+}
