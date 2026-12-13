@@ -216,10 +216,14 @@ aguarda se mais de dois pedidos ainda estão sem processamento pelo GS.
 A publicação também pode aguardar espaço na fila. Em Lahkesis, os
 callbacks continuaram chegando no ritmo esperado durante duas faltas na
 abertura. Nos dois casos, o produtor deixou de entregar PCM durante uma
-chamada prolongada a `post_present`. A sonda atual mede a chamada inteira.
-Medir a publicação e a espera pelo consumidor em separado permite
-localizar a operação que atrasou o produtor.
+chamada prolongada a `post_present`.
 [Trace da abertura](evidence/gow2-lahkesis-startup-audio-c646.json).
+
+Em uma abertura sem falta de amostras, o C660 mede 69,84 ms entre publicar
+e iniciar o consumidor que libera a fila. A sonda do C661 repete a espera
+e a localiza em oito transferências GIF, com 1,09 ms de CPU somados na
+thread do GS. Localizar a espera interna e reproduzir a falta de áudio
+com essa sonda continuam em aberto. [C660/C661](evidence/gow2-lahkesis-render-queue-c660-c661.json).
 
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete

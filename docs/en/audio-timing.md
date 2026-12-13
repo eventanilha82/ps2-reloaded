@@ -210,10 +210,14 @@ for the GS, through the VU when it is active. The EE thread waits when
 the GS has yet to process more than two requests. Posting can also
 wait for space in the queue. At Lahkesis, callbacks arrived at the
 expected cadence during two startup underruns. In both cases, the producer
-stopped delivering PCM during a prolonged call to `post_present`. The
-current probe times the whole call. Measuring the post and the consumer
-wait separately can locate the operation that delayed the producer.
+stopped delivering PCM during a prolonged call to `post_present`.
 [Startup trace](../evidence/gow2-lahkesis-startup-audio-c646.json).
+
+In a startup with zero underruns, C660 measures 69.84 ms between posting
+and entry to the consumer that releases the queue. The C661 probe repeats
+the wait across eight GIF jobs using 1.09 ms of render-thread CPU.
+Identifying the internal wait and reproducing the audio underrun with this
+probe remain open. [C660/C661](../evidence/gow2-lahkesis-render-queue-c660-c661.json).
 
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring

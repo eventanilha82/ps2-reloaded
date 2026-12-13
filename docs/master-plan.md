@@ -1611,8 +1611,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O C648 mede um intervalo de 66,67 ms entre quadros exibidos
   em ambos os episódios. Cada chamada de `post_present` contém
   uma aquisição bem-sucedida e zero expirações do handoff registradas.
-  As fases da fila ainda exigem medição em execução.
   [C648](evidence/gow2-lahkesis-drawable-gap-c648.json).
+  O C660 mede 4.510 callbacks sem faltas em seis aberturas e duas
+  rodadas com transições. Em uma abertura a 13 ms, a espera de 69,93 ms
+  em `post_present` concentra 69,84 ms entre o envio e o início do
+  consumidor. O C661 repete o episódio na mesma sequência de pedidos.
+  Oito transferências GIF cobrem 68,57 dos 68,66 ms dessa espera e somam
+  1,09 ms de CPU na thread. A operação que bloqueia o GIF, a reprodução
+  da falta de áudio e o aceite sustentado no pacote seguem abertos.
+  [C660/C661](evidence/gow2-lahkesis-render-queue-c660-c661.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
