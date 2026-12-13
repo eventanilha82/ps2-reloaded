@@ -336,6 +336,23 @@ before the mode change. Each fullscreen presentation sample lasts about
 Attended listening and sustained acceptance remain open.
 [C636](../evidence/gow1-hydra-metal-scale-c636.json).
 
+C637 replays the same scene at Metal 2× on the C635 runner. At native
+fullscreen 4480×2520, it alternates command-buffer and scheduled-handler
+submission in A, B, B, A order. Each fullscreen sample lasts about 20 s.
+
+| Output and submission route | Presentations/s | Presentation p99 | `nextDrawable` p50 |
+|---|---:|---:|---:|
+| 1920×1440 window, command buffer | 59.75 | 16.67 ms | 6.99 ms |
+| Fullscreen, command buffer | 57.45–57.88 | 33.33 ms | 13.96–14.20 ms |
+| Fullscreen, scheduled handler | 57.64–58.02 | 33.33 ms | 14.41–14.49 ms |
+
+The two fullscreen submission routes produce overlapping ranges. The
+layer keeps display synchronization and a limit of three drawables.
+All focused attempts return a drawable, and CoreAudio records zero
+underruns across all five runs. The `nextDrawable` timer runs on the
+acquisition thread. The cause of the long presentation intervals remains open.
+[C637](../evidence/gow1-hydra-fullscreen-drawable-c637.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

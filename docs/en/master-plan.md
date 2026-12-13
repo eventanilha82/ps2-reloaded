@@ -1484,6 +1484,11 @@ and full campaigns explicit.
   4480×2520, it measures 56.62 at 2× and 55.72 at 4×, with a 33.33 ms p99
   in both runs. CoreAudio reports zero underruns across all seven runs.
   [C636](../evidence/gow1-hydra-metal-scale-c636.json).
+  C637 replays the same segment at 2× and isolates the fullscreen
+  submission route. Both routes keep a 33.33 ms presentation p99.
+  `nextDrawable` acquisition p50 rises from 6.99 ms windowed to
+  13.96–14.49 ms in fullscreen. The cause of the long presentation intervals
+  remains open. [C637](../evidence/gow1-hydra-fullscreen-drawable-c637.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

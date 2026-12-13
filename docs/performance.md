@@ -343,6 +343,25 @@ cheia duram cerca de 20 s cada. A cadência em tela cheia segue em investigaçã
 A escuta acompanhada e o aceite sustentado permanecem abertos.
 [C636](evidence/gow1-hydra-metal-scale-c636.json).
 
+O C637 repete a cena em Metal 2× no runner C635. Em tela cheia nativa
+de 4480×2520, alterna o envio pelo command buffer e pelo handler de
+agendamento na ordem A, B, B, A. Cada amostra em tela cheia dura cerca
+de 20 s.
+
+| Saída e envio | Apresentações/s | p99 de apresentação | p50 de `nextDrawable` |
+|---|---:|---:|---:|
+| Janela 1920×1440, command buffer | 59,75 | 16,67 ms | 6,99 ms |
+| Tela cheia, command buffer | 57,45–57,88 | 33,33 ms | 13,96–14,20 ms |
+| Tela cheia, handler de agendamento | 57,64–58,02 | 33,33 ms | 14,41–14,49 ms |
+
+Os dois modos de envio em tela cheia apresentam faixas sobrepostas.
+A camada mantém a sincronização com a tela e o limite de três drawables.
+Todas as chamadas em foco retornam um drawable e o CoreAudio registra
+zero faltas nas cinco rodadas. A duração de `nextDrawable` é medida
+na thread de aquisição. A causa dos intervalos longos entre apresentações
+segue em aberto.
+[C637](evidence/gow1-hydra-fullscreen-drawable-c637.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

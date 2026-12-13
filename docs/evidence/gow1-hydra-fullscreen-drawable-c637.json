@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "id": "C637",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "GoW I The Hydra Attacks at Metal 2× on Apple M4. In-process acquisition and display trace on the unchanged C635 runner.",
+  "runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+  "internal_scale": 2,
+  "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+  "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+  "output_device": {
+    "status": 0,
+    "available": 1,
+    "transport": 1651274862
+  },
+  "frames_per_run": 1440,
+  "instrumentation": {
+    "source_sha256": "d7128a979377074ba878f7e8276863aa92c12be61a08ceb78d6f1bc6a6e3fccc",
+    "signed_dylib_sha256": "d97223b95ecef3351cdfe96365c37183721e50e9593d65da0ecd0480c9722338",
+    "selection": "Settled foreground intervals with stable target drawable geometry",
+    "acquisition_timer": "Worker clock immediately before and after CAMetalLayer.nextDrawable",
+    "presentation_timer": "MTLDrawable.presentedTime for presented callbacks",
+    "commands": [
+      [
+        "/usr/bin/clang",
+        "-arch",
+        "arm64",
+        "-fblocks",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-dynamiclib",
+        "-framework",
+        "Metal",
+        "-framework",
+        "QuartzCore",
+        "-framework",
+        "Foundation",
+        "trace.m",
+        "-o",
+        "trace.dylib"
+      ],
+      [
+        "/usr/bin/codesign",
+        "--force",
+        "--sign",
+        "-",
+        "--timestamp=none",
+        "trace.dylib"
+      ],
+      [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "trace.dylib"
+      ]
+    ]
+  },
+  "submission_control": {
+    "MTL_USE_PRESENT_DRAWABLE=1": "presentDrawable on Metal command buffer",
+    "MTL_USE_PRESENT_DRAWABLE=0": "drawable present from command buffer scheduled handler"
+  },
+  "sequence": [
+    "window-command",
+    "fullscreen-command-a",
+    "fullscreen-scheduled-a",
+    "fullscreen-scheduled-b",
+    "fullscreen-command-b"
+  ],
+  "samples": {
+    "window-command": {
+      "scale": 2,
+      "mode": "window",
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112647,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "present": {
+        "intervals": 1412,
+        "measured_seconds": 23.633,
+        "presentations_per_second": 59.746,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666875,
+        "p99_ms": 16.667,
+        "max_ms": 66.666667,
+        "over_25_ms": 4
+      },
+      "raster_px": [
+        1024,
+        896
+      ],
+      "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+      "host_medians_in_focus_including_before_resize": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 77.0,
+        "GPU_command_ms_per_host_frame": 4.81,
+        "EE_wait_pct": 77.0,
+        "VU_wait_pct": 69.0,
+        "GS_wait_pct": 87.0,
+        "resident_MB": 372.0,
+        "audio_queue_ms": 85.0
+      },
+      "host_samples": 23,
+      "observed_drawables": {
+        "1920x1440": 1426
+      },
+      "focus_confirmed": true,
+      "trace_accounting": {
+        "capacity": 4096,
+        "acquisition_count": 1434,
+        "published_acquisitions": 1434,
+        "callbacks": 1434,
+        "callbacks_with_zero_presented_time": 8,
+        "positive_callbacks": 1426,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.593708
+      },
+      "submission_mode": "command-buffer",
+      "drawable_attempts": {
+        "attempts_in_focus": 1413,
+        "nil_in_focus": 0,
+        "attempts_over_8_ms": 630,
+        "attempts_over_16_67_ms": 40,
+        "nextDrawable_p50_ms": 6.990042,
+        "nextDrawable_p95_ms": 16.511042,
+        "nextDrawable_p99_ms": 16.92675,
+        "nextDrawable_max_ms": 23.829167,
+        "layer_configs": [
+          {
+            "maximum_drawables": 3,
+            "display_sync": true,
+            "presents_with_transaction": false,
+            "attempts": 1413
+          }
+        ],
+        "all_attempts": 1434,
+        "all_returns_with_drawable": 1434,
+        "all_nil_returns": 0
+      }
+    },
+    "fullscreen-command-a": {
+      "scale": 2,
+      "mode": "full",
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112647,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "present": {
+        "intervals": 1173,
+        "measured_seconds": 20.267,
+        "presentations_per_second": 57.878,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666958,
+        "p99_ms": 33.333458,
+        "max_ms": 33.333625,
+        "over_25_ms": 43
+      },
+      "raster_px": [
+        1024,
+        896
+      ],
+      "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+      "host_medians_in_focus_including_before_resize": {
+        "GS_cadence_fps": 59.8,
+        "CPU_pct_one_core": 65.0,
+        "GPU_command_ms_per_host_frame": 4.56,
+        "EE_wait_pct": 81.0,
+        "VU_wait_pct": 74.0,
+        "GS_wait_pct": 82.0,
+        "resident_MB": 371.0,
+        "audio_queue_ms": 87.0
+      },
+      "host_samples": 23,
+      "observed_drawables": {
+        "1920x1440": 126,
+        "4480x2520": 1226
+      },
+      "focus_confirmed": true,
+      "trace_accounting": {
+        "capacity": 4096,
+        "acquisition_count": 1360,
+        "published_acquisitions": 1360,
+        "callbacks": 1360,
+        "callbacks_with_zero_presented_time": 8,
+        "positive_callbacks": 1352,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.526
+      },
+      "submission_mode": "command-buffer",
+      "drawable_attempts": {
+        "attempts_in_focus": 1174,
+        "nil_in_focus": 0,
+        "attempts_over_8_ms": 895,
+        "attempts_over_16_67_ms": 116,
+        "nextDrawable_p50_ms": 14.203833,
+        "nextDrawable_p95_ms": 16.785792,
+        "nextDrawable_p99_ms": 28.377917,
+        "nextDrawable_max_ms": 31.960542,
+        "layer_configs": [
+          {
+            "maximum_drawables": 3,
+            "display_sync": true,
+            "presents_with_transaction": false,
+            "attempts": 1174
+          }
+        ],
+        "all_attempts": 1360,
+        "all_returns_with_drawable": 1360,
+        "all_nil_returns": 0
+      }
+    },
+    "fullscreen-scheduled-a": {
+      "scale": 2,
+      "mode": "full",
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112647,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "present": {
+        "intervals": 1170,
+        "measured_seconds": 20.3,
+        "presentations_per_second": 57.635,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.667042,
+        "p99_ms": 33.333583,
+        "max_ms": 33.336958,
+        "over_25_ms": 48
+      },
+      "raster_px": [
+        1024,
+        896
+      ],
+      "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+      "host_medians_in_focus_including_before_resize": {
+        "GS_cadence_fps": 59.8,
+        "CPU_pct_one_core": 76.0,
+        "GPU_command_ms_per_host_frame": 4.61,
+        "EE_wait_pct": 79.0,
+        "VU_wait_pct": 68.0,
+        "GS_wait_pct": 78.0,
+        "resident_MB": 372.0,
+        "audio_queue_ms": 75.0
+      },
+      "host_samples": 23,
+      "observed_drawables": {
+        "1920x1440": 126,
+        "4480x2520": 1220
+      },
+      "focus_confirmed": true,
+      "trace_accounting": {
+        "capacity": 4096,
+        "acquisition_count": 1359,
+        "published_acquisitions": 1359,
+        "callbacks": 1359,
+        "callbacks_with_zero_presented_time": 13,
+        "positive_callbacks": 1346,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.53775
+      },
+      "submission_mode": "scheduled-handler",
+      "drawable_attempts": {
+        "attempts_in_focus": 1170,
+        "nil_in_focus": 0,
+        "attempts_over_8_ms": 914,
+        "attempts_over_16_67_ms": 89,
+        "nextDrawable_p50_ms": 14.493458,
+        "nextDrawable_p95_ms": 16.732375,
+        "nextDrawable_p99_ms": 27.991917,
+        "nextDrawable_max_ms": 28.93,
+        "layer_configs": [
+          {
+            "maximum_drawables": 3,
+            "display_sync": true,
+            "presents_with_transaction": false,
+            "attempts": 1170
+          }
+        ],
+        "all_attempts": 1359,
+        "all_returns_with_drawable": 1359,
+        "all_nil_returns": 0
+      }
+    },
+    "fullscreen-scheduled-b": {
+      "scale": 2,
+      "mode": "full",
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112647,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "present": {
+        "intervals": 1174,
+        "measured_seconds": 20.233,
+        "presentations_per_second": 58.023,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.667,
+        "p99_ms": 33.3335,
+        "max_ms": 33.333625,
+        "over_25_ms": 40
+      },
+      "raster_px": [
+        1024,
+        896
+      ],
+      "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+      "host_medians_in_focus_including_before_resize": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 67.0,
+        "GPU_command_ms_per_host_frame": 4.55,
+        "EE_wait_pct": 80.0,
+        "VU_wait_pct": 73.0,
+        "GS_wait_pct": 79.0,
+        "resident_MB": 369.0,
+        "audio_queue_ms": 72.0
+      },
+      "host_samples": 23,
+      "observed_drawables": {
+        "1920x1440": 129,
+        "4480x2520": 1228
+      },
+      "focus_confirmed": true,
+      "trace_accounting": {
+        "capacity": 4096,
+        "acquisition_count": 1366,
+        "published_acquisitions": 1366,
+        "callbacks": 1366,
+        "callbacks_with_zero_presented_time": 9,
+        "positive_callbacks": 1357,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.619708
+      },
+      "submission_mode": "scheduled-handler",
+      "drawable_attempts": {
+        "attempts_in_focus": 1174,
+        "nil_in_focus": 0,
+        "attempts_over_8_ms": 928,
+        "attempts_over_16_67_ms": 109,
+        "nextDrawable_p50_ms": 14.405458,
+        "nextDrawable_p95_ms": 16.745917,
+        "nextDrawable_p99_ms": 27.95675,
+        "nextDrawable_max_ms": 29.428667,
+        "layer_configs": [
+          {
+            "maximum_drawables": 3,
+            "display_sync": true,
+            "presents_with_transaction": false,
+            "attempts": 1174
+          }
+        ],
+        "all_attempts": 1366,
+        "all_returns_with_drawable": 1366,
+        "all_nil_returns": 0
+      }
+    },
+    "fullscreen-command-b": {
+      "scale": 2,
+      "mode": "full",
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112647,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "present": {
+        "intervals": 1150,
+        "measured_seconds": 20.017,
+        "presentations_per_second": 57.452,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.667083,
+        "p99_ms": 33.333583,
+        "max_ms": 33.33375,
+        "over_25_ms": 51
+      },
+      "raster_px": [
+        1024,
+        896
+      ],
+      "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+      "host_medians_in_focus_including_before_resize": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 76.0,
+        "GPU_command_ms_per_host_frame": 5.21,
+        "EE_wait_pct": 79.0,
+        "VU_wait_pct": 69.0,
+        "GS_wait_pct": 79.0,
+        "resident_MB": 372.0,
+        "audio_queue_ms": 87.0
+      },
+      "host_samples": 23,
+      "observed_drawables": {
+        "1920x1440": 124,
+        "4480x2520": 1201
+      },
+      "focus_confirmed": true,
+      "trace_accounting": {
+        "capacity": 4096,
+        "acquisition_count": 1331,
+        "published_acquisitions": 1331,
+        "callbacks": 1331,
+        "callbacks_with_zero_presented_time": 6,
+        "positive_callbacks": 1325,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 1.093167
+      },
+      "submission_mode": "command-buffer",
+      "drawable_attempts": {
+        "attempts_in_focus": 1149,
+        "nil_in_focus": 0,
+        "attempts_over_8_ms": 870,
+        "attempts_over_16_67_ms": 108,
+        "nextDrawable_p50_ms": 13.962792,
+        "nextDrawable_p95_ms": 16.758,
+        "nextDrawable_p99_ms": 28.027,
+        "nextDrawable_max_ms": 29.529917,
+        "layer_configs": [
+          {
+            "maximum_drawables": 3,
+            "display_sync": true,
+            "presents_with_transaction": false,
+            "attempts": 1149
+          }
+        ],
+        "all_attempts": 1331,
+        "all_returns_with_drawable": 1331,
+        "all_nil_returns": 0
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C637-hydra-drawable/C637-fullscreen-drawable-proof.zip",
+    "bytes": 231582,
+    "sha256": "f58a4bc7f4e8664037b17f42a297bbc59cf488c43137c2aaee1ae4e8ddb1e148",
+    "entries": 44
+  },
+  "limits": "This benchmark isolates presentation submission mode in one retail scene. It times nextDrawable on the worker separately from the GS wait budget. The cause of long presentation intervals, sustained play and attended listening remain open."
+}

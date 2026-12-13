@@ -1496,6 +1496,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   4480×2520, mede 56,62 em 2× e 55,72 em 4×, com p99 de 33,33 ms nas
   duas rodadas. O CoreAudio registra zero faltas nas sete rodadas.
   [C636](evidence/gow1-hydra-metal-scale-c636.json).
+  O C637 repete o mesmo trecho em 2× e isola o modo de envio em tela cheia.
+  O p99 fica em 33,33 ms com os dois modos. O p50 de aquisição de
+  `nextDrawable` sobe de 6,99 ms em janela para 13,96–14,49 ms em tela
+  cheia. A causa dos intervalos longos entre apresentações segue em aberto.
+  [C637](evidence/gow1-hydra-fullscreen-drawable-c637.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
