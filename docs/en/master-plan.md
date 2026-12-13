@@ -1489,6 +1489,11 @@ and full campaigns explicit.
   `nextDrawable` acquisition p50 rises from 6.99 ms windowed to
   13.96–14.49 ms in fullscreen. The cause of the long presentation intervals
   remains open. [C637](../evidence/gow1-hydra-fullscreen-drawable-c637.json).
+  C638 records 242 attempts without a drawable reaching the 8 ms GS wait
+  limit in the stable, focused fullscreen intervals. In 213 cases, the worker returns
+  within 4 ms of the logged timeout. The earlier `BeginPresent` request
+  keeps a 33.33 ms p99 in this test.
+  [C638](../evidence/gow1-hydra-fullscreen-prefetch-c638.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

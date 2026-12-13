@@ -353,6 +353,19 @@ underruns across all five runs. The `nextDrawable` timer runs on the
 acquisition thread. The cause of the long presentation intervals remains open.
 [C637](../evidence/gow1-hydra-fullscreen-drawable-c637.json).
 
+C638 measures the GS wait on a diagnostic relink. In the stable, focused
+intervals of four fullscreen Metal 2× samples, the GS ends 242 attempts without a
+drawable after reaching the 8 ms limit. In 213 of those attempts, the
+worker's in-flight `nextDrawable` call returns within 4 ms of the logged
+timeout.
+
+The two samples with the original `EndPresent` request record 60 and
+64 timeouts. The two with an additional `BeginPresent` request record
+61 and 57. Presentation p99 is 33.33 ms in all four samples. Including
+the windowed control, all five runs match on cycles and GIF qword count,
+with zero interpreted VU1 calls and zero CoreAudio underruns.
+[C638](../evidence/gow1-hydra-fullscreen-prefetch-c638.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

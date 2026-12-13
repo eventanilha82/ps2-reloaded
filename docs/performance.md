@@ -362,6 +362,19 @@ na thread de aquisição. A causa dos intervalos longos entre apresentações
 segue em aberto.
 [C637](evidence/gow1-hydra-fullscreen-drawable-c637.json).
 
+O C638 mede a espera do GS em um runner relincado para diagnóstico.
+Nos trechos estáveis em foco das quatro amostras em tela cheia e Metal 2×, o GS encerra 242
+tentativas sem drawable ao esgotar o limite de 8 ms. Em 213 delas, a
+chamada a `nextDrawable` já em curso no worker termina até 4 ms após o
+registro da expiração.
+
+Com o pedido original em `EndPresent`, as duas amostras registram
+60 e 64 expirações. Com o pedido adicional em `BeginPresent`, registram
+61 e 57. O p99 de apresentação é 33,33 ms nas quatro amostras. Junto
+com o controle em janela, as cinco rodadas mantêm os mesmos ciclos, a
+mesma contagem de qwords GIF, zero chamadas VU1 interpretadas e zero
+faltas no CoreAudio. [C638](evidence/gow1-hydra-fullscreen-prefetch-c638.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

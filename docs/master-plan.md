@@ -1501,6 +1501,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   `nextDrawable` sobe de 6,99 ms em janela para 13,96–14,49 ms em tela
   cheia. A causa dos intervalos longos entre apresentações segue em aberto.
   [C637](evidence/gow1-hydra-fullscreen-drawable-c637.json).
+  O C638 registra 242 tentativas sem drawable que esgotam o limite de
+  8 ms do GS nos trechos estáveis em foco em tela cheia. Em 213 casos, o
+  worker retorna até 4 ms depois do registro da expiração. O pedido
+  antecipado em `BeginPresent` mantém p99 de 33,33 ms no ensaio.
+  [C638](evidence/gow1-hydra-fullscreen-prefetch-c638.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
