@@ -1138,6 +1138,11 @@ open while independent work may continue.
   before the button match.
   In separate replays, C610 and PCSX2 continue from the courtyard to the hall
   with hanging bodies. The cards retain their hashes. [C628](../evidence/gow2-lahkesis-release-card-c628.json).
+  C629 confirms combat on the same balcony on `bae1ffe` with a no-attack
+  control using the same stick inputs. The attempt reaches the side of the
+  ladder and the last captured frame, 10,382, shows Kratos on the lower
+  balcony. The courtyard remains open on the release runner.
+  [C629](../evidence/gow2-lahkesis-release-guards-c629.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
@@ -1334,6 +1339,11 @@ and full campaigns explicit.
   state, PCM, cycles, card, and 89 captures. [C210](../evidence/gow2-typhon-vu-aot.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+  At Lahkesis, `bae1ffe` runs 1,440 headless Metal 2× combat frames with
+  2,185,480 interpreted VU1 calls. A repeat records 285 keys and preserves
+  final state, seven captures, cycles and the card. Recompilation and
+  windowed measurements remain open.
+  [C629](../evidence/gow2-lahkesis-release-guards-c629.json).
   At the Titan's hand, C604 adds one program through `compile-vu` in the
   C590 CLI. The six replays go from 923 interpreted calls to zero and
   preserve whole states, 69 captures, cycles, PCM and cards.

@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "C629",
+  "date": "2026-12-13",
+  "scope": "Retail GoW II guardian combat and ladder approaches from the C628 release checkpoint.",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "backend": "GS/Metal",
+  "internal_scale": 2,
+  "mixer": "web-recomp",
+  "window": false,
+  "audio_output": "dummy",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "initial_state_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "all_cards_preserved": true,
+  "closed_replay_groups": 7,
+  "matched_control": {
+    "with_attacks": "air-and-finish",
+    "without_attacks": "no-attacks",
+    "same_initial_state_axis_and_duration": true,
+    "observations": "The attack run shows a ten-hit combo at frame 5697 and no visible guard at frame 6752. Guards remain visible in the control at both frames and reappear after resuming the attack branch."
+  },
+  "ladder": {
+    "observations": "The extension reaches the lower walkway near the wall and Kratos is beside the ladder in frame 9487. He remains on the lower walkway at the last observed frame. The hound courtyard is still open on the release runner."
+  },
+  "VU1_recording": {
+    "source_replay": "air-and-finish",
+    "recording_replay": "record-fight",
+    "interpreted_calls_in_each": 2185480,
+    "recorded_keys": 285,
+    "distinct_full_program_images": 85,
+    "matching_captures": 7,
+    "matching_final_state_sha256": "53527733398aa99eb7271b61e598bd67acbc9b24b5910e3fdb3ce56484fba08f",
+    "same_stop_cycles_and_card": true,
+    "archive_prefix": "vu1/",
+    "next_step": "compile-vu"
+  },
+  "runs": {
+    "air-and-finish": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 2185480,
+      "GS_host_errors": 0,
+      "frame_captures": 7,
+      "loaded_frame": 5331,
+      "loaded_state_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+      "logs": "release/air-and-finish/"
+    },
+    "air-followthrough": {
+      "stop": [
+        8250,
+        40590975244,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 2285672,
+      "GS_host_errors": 0,
+      "frame_captures": 6,
+      "loaded_frame": 6770,
+      "loaded_state_sha256": "53527733398aa99eb7271b61e598bd67acbc9b24b5910e3fdb3ce56484fba08f",
+      "logs": "release/air-followthrough/"
+    },
+    "catch-and-ascend": {
+      "stop": [
+        10439,
+        51361117924,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 1815361,
+      "GS_host_errors": 0,
+      "frame_captures": 8,
+      "loaded_frame": 9012,
+      "loaded_state_sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e",
+      "logs": "release/catch-and-ascend/"
+    },
+    "ladder-probe": {
+      "stop": [
+        8684,
+        42726307325,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 577512,
+      "GS_host_errors": 0,
+      "frame_captures": 5,
+      "loaded_frame": 8249,
+      "loaded_state_sha256": "b750fcb0cb62f005ad608b802df7e4c4c694670bed90e824a2a9030d87890a1c",
+      "logs": "release/ladder-probe/"
+    },
+    "no-attacks": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 2172377,
+      "GS_host_errors": 0,
+      "frame_captures": 7,
+      "loaded_frame": 5331,
+      "loaded_state_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+      "logs": "release/no-attacks/"
+    },
+    "reach-ladder": {
+      "stop": [
+        9013,
+        44345026804,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 425332,
+      "GS_host_errors": 0,
+      "frame_captures": 5,
+      "loaded_frame": 8683,
+      "loaded_state_sha256": "e3a14bc7851b7e8c991425d96b26097735c329b852a3a2d869f1a329626e0fc8",
+      "logs": "release/reach-ladder/"
+    },
+    "record-fight": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls": 2185480,
+      "GS_host_errors": 0,
+      "frame_captures": 7,
+      "loaded_frame": 5331,
+      "loaded_state_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+      "logs": "release/record-fight/"
+    }
+  },
+  "representative_captures": {
+    "air-and-finish/5697": {
+      "member": "release/air-and-finish/frames/frame_05697.ppm",
+      "sha256": "b0522102d0afaa176f95e37689cdc411c6415492ea2256b1fd75fe07ece10d0d"
+    },
+    "air-and-finish/6752": {
+      "member": "release/air-and-finish/frames/frame_06752.ppm",
+      "sha256": "a78a467c19e967bad30015d524e6ea7246f8cdc35ebb954e450dd01bb4a05bb8"
+    },
+    "air-followthrough/6913": {
+      "member": "release/air-followthrough/frames/frame_06913.ppm",
+      "sha256": "b5193866fb73e27ed12f1bf50923633775f15f4b8b5041e8c535a0e8a83e081d"
+    },
+    "catch-and-ascend/9487": {
+      "member": "release/catch-and-ascend/frames/frame_09487.ppm",
+      "sha256": "fe1a704324e1bbb24517bb7eb66fec72523e11fb51720f6919135aea749a1c55"
+    },
+    "catch-and-ascend/10382": {
+      "member": "release/catch-and-ascend/frames/frame_10382.ppm",
+      "sha256": "6b88d787b48b4947261e67ed52185ad745c043afcdf3733aa25a9e7e0a3b293e"
+    },
+    "no-attacks/5697": {
+      "member": "release/no-attacks/frames/frame_05697.ppm",
+      "sha256": "f98342bd3f65d8bf125ad82bc8417d0dd72b1a7681df7ccdd81afb5e78d2f3ac"
+    },
+    "no-attacks/6752": {
+      "member": "release/no-attacks/frames/frame_06752.ppm",
+      "sha256": "d9f4da898c7978fb4ff8f65c883144e2e2c8923129cf9a1c873dd9c646f69e7e"
+    },
+    "reach-ladder/8979": {
+      "member": "release/reach-ladder/frames/frame_08979.ppm",
+      "sha256": "aa91fa96ef1f9e23662edc844aded414433e88949ffcb445d26653f79000247d"
+    }
+  },
+  "checkpoints": {
+    "air-and-finish": {
+      "member": "release/air-and-finish/end.state",
+      "sha256": "53527733398aa99eb7271b61e598bd67acbc9b24b5910e3fdb3ce56484fba08f",
+      "frame": 6770,
+      "version": 46
+    },
+    "reach-ladder": {
+      "member": "release/reach-ladder/end.state",
+      "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e",
+      "frame": 9012,
+      "version": 46
+    }
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C629-lahkesis-release-guards/C629-lahkesis-release-guards-proof.zip",
+    "sha256": "2c5e6b9c089b28eb0ad98e3a91004908ed90301f94e8a572ce27afec9623669b",
+    "bytes": 60729707,
+    "entries": 340
+  },
+  "limits": "This receipt establishes bounded campaign behavior and VU1 fallback/recording. New AOT verification, interactive performance, physical audio and the rest of the campaign remain open."
+}

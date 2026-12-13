@@ -1145,6 +1145,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   final fica suspenso na borda. As cinco capturas anteriores ao botão coincidem. Em replays
   separados, o C610 e o PCSX2 prosseguem do pátio ao salão dos corpos
   suspensos. Os cartões mantêm seus hashes. [C628](evidence/gow2-lahkesis-release-card-c628.json).
+  O C629 confirma o combate na mesma varanda em `bae1ffe` com uma rodada
+  sem ataques e o mesmo analógico como controle. A tentativa chega junto à
+  escada e o último quadro capturado, 10.382, mostra Kratos na varanda
+  inferior. O pátio no runner de entrega segue aberto.
+  [C629](evidence/gow2-lahkesis-release-guards-c629.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
@@ -1344,6 +1349,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   o estado inteiro, PCM, ciclos, cartão e 89 capturas. [C210](evidence/gow2-typhon-vu-aot.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
+  Em Lahkesis, `bae1ffe` executa 1.440 quadros de combate em Metal 2× sem
+  janela, com 2.185.480 chamadas VU1 interpretadas. A repetição grava 285
+  chaves e preserva estado final, sete capturas, ciclos e cartão. A
+  recompilação e a medição em janela seguem abertas.
+  [C629](evidence/gow2-lahkesis-release-guards-c629.json).
   Na mão do Titã, o C604 acrescenta um programa via `compile-vu` da CLI
   C590. Os seis replays passam de 923 chamadas interpretadas a zero e
   preservam estados integrais, 69 capturas, ciclos, PCM e cartões.

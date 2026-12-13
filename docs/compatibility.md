@@ -356,6 +356,14 @@ Os replays separados no C610 e no PCSX2 alcançam o salão dos corpos
 suspensos. A passagem pelo elevador e a chegada ao pátio no runner de
 entrega seguem abertas. [C628](evidence/gow2-lahkesis-release-card-c628.json).
 
+O C629 retoma a luta em `bae1ffe` do mesmo estado v46 em duas rodadas com
+o mesmo analógico. A sequência de ataques chega a um combo de dez golpes.
+No quadro 6.752, os guardiões ainda aparecem no controle sem ataques. Na
+rodada com ataques, eles voltam a aparecer no quadro 6.913 da retomada.
+A tentativa chega junto à escada. No último quadro capturado, o 10.382,
+Kratos está na varanda inferior. O pátio segue aberto no runner de entrega.
+[C629](evidence/gow2-lahkesis-release-guards-c629.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

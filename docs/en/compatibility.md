@@ -360,6 +360,14 @@ Separate replays on C610 and PCSX2 reach the hall with hanging bodies.
 The lift passage and reaching the courtyard on the release runner remain
 open. [C628](../evidence/gow2-lahkesis-release-card-c628.json).
 
+C629 resumes the fight on `bae1ffe` from the same v46 state in two runs
+with the same stick inputs. The attack sequence reaches a ten-hit combo.
+At frame 6,752 the guards are still visible in the no-attack control. They
+appear again in frame 6,913 of the attack run's continuation. The attempt
+reaches the side of the ladder. The last captured frame, 10,382, shows
+Kratos on the lower balcony. The courtyard remains open on the release runner.
+[C629](../evidence/gow2-lahkesis-release-guards-c629.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need
