@@ -349,8 +349,16 @@ with up input and stays on the ladder in the neutral control. On PCSX2,
 both attempts start at the same lip with identical Cross and forward input.
 At frame 11,837, the one with 22 frames of leftward movement is in the
 courtyard and the one with 12 is on the lower balcony. The cards retain
-their hashes. Revalidation on `bae1ffe`
-and the remainder of the campaign are open. [C627](../evidence/gow2-lahkesis-ladder-c627.json).
+their hashes. [C627](../evidence/gow2-lahkesis-ladder-c627.json).
+
+In C628, the `bae1ffe` release runner (Metal 2×, `web-recomp`) loads save
+10 written by PCSX2 from the menu for memory card slot 1. The control
+without confirmation leaves save 10 selected. The v46 resume reaches the
+guardian balcony, and the stick-matched control without Cross stays
+hanging from the lip.
+Separate replays on C610 and PCSX2 reach the hall with hanging bodies.
+The lift passage and reaching the courtyard on the release runner remain
+open. [C628](../evidence/gow2-lahkesis-release-card-c628.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

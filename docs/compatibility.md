@@ -345,8 +345,16 @@ na referência PCSX2, a partir dos checkpoints de cada runtime. No Metal,
 o analógico para cima faz Kratos subir e o controle neutro o mantém na escada.
 No PCSX2, as duas tentativas partem da borda com X e avanço iguais. No
 quadro 11.837, a de 22 quadros para a esquerda está no pátio e a de 12
-está na varanda inferior. Os cartões mantêm seus hashes. A revalidação em `bae1ffe`
-e o restante da campanha seguem em aberto. [C627](evidence/gow2-lahkesis-ladder-c627.json).
+está na varanda inferior. Os cartões mantêm seus hashes. [C627](evidence/gow2-lahkesis-ladder-c627.json).
+
+No C628, o runner de entrega `bae1ffe` (Metal 2×, `web-recomp`) carrega
+pelo menu o save 10 escrito pelo PCSX2 no cartão da porta 1. A rodada sem
+confirmar mantém o save 10 selecionado no menu de arquivos. A retomada v46
+chega à varanda dos guardiões. Com o mesmo analógico, Kratos fica suspenso
+na borda quando se omite X.
+Os replays separados no C610 e no PCSX2 alcançam o salão dos corpos
+suspensos. A passagem pelo elevador e a chegada ao pátio no runner de
+entrega seguem abertas. [C628](evidence/gow2-lahkesis-release-card-c628.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

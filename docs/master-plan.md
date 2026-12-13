@@ -1136,8 +1136,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   segmentada chegam ao pátio com a mesma agenda absoluta de comandos.
   Divergem o estado final, cinco capturas em comum e o PCM final.
   Os dois ensaios param no quadro 13.323, com diferença de seis ciclos EE.
-  A revalidação em `bae1ffe` e o restante da campanha seguem em aberto.
+  A chegada ao pátio em `bae1ffe`, a paridade das retomadas e o restante da
+  campanha seguem em aberto.
   [C627](evidence/gow2-lahkesis-ladder-c627.json).
+  No C628, o runner `bae1ffe` em Metal 2× com `web-recomp` carrega pelo
+  menu o save 10 gravado pelo PCSX2 no cartão da porta 1. A retomada v46
+  chega à varanda dos guardiões. Com o mesmo analógico, o controle sem o X
+  final fica suspenso na borda. As cinco capturas anteriores ao botão coincidem. Em replays
+  separados, o C610 e o PCSX2 prosseguem do pátio ao salão dos corpos
+  suspensos. Os cartões mantêm seus hashes. [C628](evidence/gow2-lahkesis-release-card-c628.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

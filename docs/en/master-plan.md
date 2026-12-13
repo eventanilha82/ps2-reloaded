@@ -1128,8 +1128,16 @@ open while independent work may continue.
   runs reach the courtyard with the same absolute input schedule. Their
   final state, five common captures and final PCM differ. Both runs stop
   at frame 13,323, with a six-cycle EE difference.
-  Revalidation on `bae1ffe` and the remainder of the campaign are open.
+  Reaching the courtyard on `bae1ffe`, resume parity and the remainder of
+  the campaign are open.
   [C627](../evidence/gow2-lahkesis-ladder-c627.json).
+  In C628, the `bae1ffe` runner uses Metal 2× and `web-recomp` to load save
+  10, written by PCSX2, from the menu for memory card slot 1. The v46 resume
+  reaches the guardian balcony. With identical stick input, the control
+  without the final Cross stays hanging from the lip. The five captures
+  before the button match.
+  In separate replays, C610 and PCSX2 continue from the courtyard to the hall
+  with hanging bodies. The cards retain their hashes. [C628](../evidence/gow2-lahkesis-release-card-c628.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "id": "C628",
+  "date": "2026-12-13",
+  "scope": "GoW II release menu load and ledge traversal, plus independent campaign continuation.",
+  "release": {
+    "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+    "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+    "mixer": "web-recomp",
+    "snapshot_version": 46,
+    "internal_scale": 2,
+    "build_profile": ".work/m6-native-window/2026-12-10/C621-retail-release/state/games/gow2/build-gs.json"
+  },
+  "other_runtimes": {
+    "metal_c610_runner_sha256": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873",
+    "metal_mixer": "pcsx2",
+    "pcsx2_reference": "PCSX2 2.8.2 x86_64, software GS at 1x, original EE recompiler"
+  },
+  "card_source": {
+    "file": ".work/m5-campaign/2026-12-10/C612-island-flight/C612-island-flight-proof.zip",
+    "sha256": "ec9fe0805e309f4920aba66816af25e85155f5b6f8e966aceb6768218aec96f2",
+    "bytes": 380401795,
+    "entries": 748
+  },
+  "checkpoint_source": {
+    "file": ".work/m5-campaign/2026-12-13/C627-lahkesis-traversal/C627-lahkesis-traversal-proof.zip",
+    "sha256": "08faebba5b99c4eb3c44c85528ed4321ccc8bf8f01ddc6d0a5704ec622b693c6",
+    "bytes": 104727899,
+    "entries": 113
+  },
+  "preserved_cards_sha256": {
+    "metal": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a",
+    "pcsx2": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+    "release": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "menu_control": {
+    "active": "release/load-cross-card",
+    "control": "release/load-neutral",
+    "added_button": "1302:cross:6",
+    "same_captures_before": [
+      "frame_00500.ppm",
+      "frame_01000.ppm"
+    ],
+    "different_capture_after": "frame_03000.ppm",
+    "active_area_at_3000": "The Cliffs of Lahkesis save altar",
+    "neutral_area_at_3000": "save 10 selected in the load-file menu for memory card slot 1"
+  },
+  "ledge_control": {
+    "active": "release/cross-card-to-walkway",
+    "control": "release/cross-card-lip-idle",
+    "added_button": "5130:cross:6",
+    "same_captures_before": [
+      "frame_03101.ppm",
+      "frame_03544.ppm",
+      "frame_03987.ppm",
+      "frame_04430.ppm",
+      "frame_04873.ppm"
+    ],
+    "different_capture_after": "frame_05316.ppm",
+    "active_area_at_5316": "guardian balcony",
+    "neutral_area_at_5316": "hanging at the lip"
+  },
+  "further_campaign": {
+    "metal": "C610 continues into the hall with the hanging bodies.",
+    "pcsx2": "The reference continues into the hall with the hanging bodies.",
+    "next_gate": "Carry the body to the lift and open the lower passages."
+  },
+  "validated_replay_groups": 14,
+  "stops": {
+    "metal/cross-to-back-wall": [
+      14999,
+      73796865127,
+      "frame limit reached"
+    ],
+    "metal/cut-hanging-target": [
+      14610,
+      71882938441,
+      "frame limit reached"
+    ],
+    "metal/circle-and-right": [
+      13757,
+      67686076085,
+      "frame limit reached"
+    ],
+    "metal/courtyard-idle": [
+      13757,
+      67686076081,
+      "frame limit reached"
+    ],
+    "metal/approach-body-hall": [
+      14121,
+      69476999764,
+      "frame limit reached"
+    ],
+    "pcsx2/c628-inspect-body": [
+      13588,
+      66854241351,
+      "frame limit reached"
+    ],
+    "pcsx2/c628-cut-hanging-target": [
+      13198,
+      64935394551,
+      "frame limit reached"
+    ],
+    "pcsx2/c628-circle-and-right": [
+      12343,
+      60728691951,
+      "frame limit reached"
+    ],
+    "pcsx2/c628-courtyard-idle": [
+      12343,
+      60728691951,
+      "frame limit reached"
+    ],
+    "pcsx2/c628-approach-body-hall": [
+      12708,
+      62524535751,
+      "frame limit reached"
+    ],
+    "release/load-cross-card": [
+      3100,
+      15252357241,
+      "frame limit reached"
+    ],
+    "release/load-neutral": [
+      3100,
+      15252357241,
+      "frame limit reached"
+    ],
+    "release/cross-card-lip-idle": [
+      5332,
+      26234065082,
+      "frame limit reached"
+    ],
+    "release/cross-card-to-walkway": [
+      5332,
+      26234065087,
+      "frame limit reached"
+    ]
+  },
+  "captures": {
+    "release/load-cross-card/1000": {
+      "member": "release/load-cross-card/frames/frame_01000.ppm",
+      "sha256": "e82f7448e7f319a725b141d1929b409c1a457d64c061385a7efffd6920235f5b"
+    },
+    "release/load-cross-card/1500": {
+      "member": "release/load-cross-card/frames/frame_01500.ppm",
+      "sha256": "c9905b820f0b11375f910f11cf240ddb71add0480fbe90c76ff9276d445c4ec9"
+    },
+    "release/load-cross-card/3000": {
+      "member": "release/load-cross-card/frames/frame_03000.ppm",
+      "sha256": "f77067183d6393a2420cd376e648d4bfb5ceb05b1013289c90e20f21bcf576ae"
+    },
+    "release/load-neutral/3000": {
+      "member": "release/load-neutral/frames/frame_03000.ppm",
+      "sha256": "a2a5e4173f40237a5e0c1f2ed49ff43aafc1ed268db02382436ff6d85af87c33"
+    },
+    "release/cross-card-to-walkway/4430": {
+      "member": "release/cross-card-to-walkway/frames/frame_04430.ppm",
+      "sha256": "cde3bbf5196ff7963f884180e5e7d73c472c989aefe26108ad61e297c55d58d2"
+    },
+    "release/cross-card-to-walkway/4873": {
+      "member": "release/cross-card-to-walkway/frames/frame_04873.ppm",
+      "sha256": "98ffab8ce598c3327e17a9233c7cdd720add380eafb70eafaa59150b835ac6d6"
+    },
+    "release/cross-card-to-walkway/5316": {
+      "member": "release/cross-card-to-walkway/frames/frame_05316.ppm",
+      "sha256": "ea00a600c31a3e4b54105f270ca8375acde4dc7a40815498ef66dbb52912c9e6"
+    },
+    "release/cross-card-lip-idle/5316": {
+      "member": "release/cross-card-lip-idle/frames/frame_05316.ppm",
+      "sha256": "10f703cf77358bb556a80811f3602816918b31d0eaf81b2a9aca7ee657ed9e6d"
+    },
+    "metal/circle-and-right/13653": {
+      "member": "metal/circle-and-right/frames/frame_13653.ppm",
+      "sha256": "3003261eb52c6c40bc2ecc61374292ddc8f598e98ccaa077d11c398d7a2c7fee"
+    },
+    "metal/courtyard-idle/13653": {
+      "member": "metal/courtyard-idle/frames/frame_13653.ppm",
+      "sha256": "613855a7025463e43e7a528571af0d4d709008dd08881d517bcf6275603ec310"
+    },
+    "metal/approach-body-hall/14112": {
+      "member": "metal/approach-body-hall/frames/frame_14112.ppm",
+      "sha256": "8842441eac206df505a73da13b9a2fe30cf0a63d0f3f774fb1ccffe61a0304b0"
+    },
+    "metal/cross-to-back-wall/14973": {
+      "member": "metal/cross-to-back-wall/frames/frame_14973.ppm",
+      "sha256": "324412fa392ddabd3d98ade5068d43a9861f7ce95eb1a5fa10cacf49d1550681"
+    },
+    "pcsx2/c628-circle-and-right/12321": {
+      "member": "pcsx2/c628-circle-and-right/frames/God of War II_frame12321.png",
+      "sha256": "c4231a8592e7451189cf611bdd5b8246982a4e53ec69aa438358f5def94a3c0f"
+    },
+    "pcsx2/c628-courtyard-idle/12321": {
+      "member": "pcsx2/c628-courtyard-idle/frames/God of War II_frame12321.png",
+      "sha256": "f682097df02b1098b07a5ede189b13b8deb431ca2fde56143adaec3cb4e00f81"
+    },
+    "pcsx2/c628-approach-body-hall/12684": {
+      "member": "pcsx2/c628-approach-body-hall/frames/God of War II_frame12684.png",
+      "sha256": "5ad7aa9e5b0bd48be672dd5487a44e997222bacad5734b9eac778c5c1a12a913"
+    },
+    "pcsx2/c628-inspect-body/13578": {
+      "member": "pcsx2/c628-inspect-body/frames/God of War II_frame13578.png",
+      "sha256": "0290685c8bb99ca63acae29f7f22a7ac4200f380a21bc0c253c075b60c534dea"
+    }
+  },
+  "checkpoints": {
+    "release/cross-card-to-walkway": {
+      "member": "release/cross-card-to-walkway/end.state",
+      "sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+      "stop": [
+        5332,
+        26234065087,
+        "frame limit reached"
+      ]
+    },
+    "metal/cross-to-back-wall": {
+      "member": "metal/cross-to-back-wall/end.state",
+      "sha256": "5afd0d2352057bf0b6b321802bf43b8cec55cc98e5d7a4a016f693b2076499da",
+      "stop": [
+        14999,
+        73796865127,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2/c628-inspect-body": {
+      "member": "pcsx2/c628-inspect-body/profile/reference-end.p2s",
+      "sha256": "b6f9af2dc31b93ea54366cccadb152bb39bdca05c05b2ae4751029df61aaa9d5",
+      "stop": [
+        13588,
+        66854241351,
+        "frame limit reached"
+      ]
+    }
+  },
+  "scope_limit": "The release runner reaches the guardian balcony. The hound courtyard and hall use the separate C627 checkpoints on C610 and PCSX2.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C628-lahkesis-lift/C628-lahkesis-campaign-proof.zip",
+    "sha256": "ce429d4ed1564e3db8c08f7f75ed396db629fd2dbdcc7d4098cb8336554f2d05",
+    "bytes": 83717694,
+    "entries": 105
+  }
+}
