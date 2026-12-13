@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C655",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "initial_matching_frames": [
+    11776,
+    12144,
+    12512
+  ],
+  "checkpoint_chain": {
+    "hounds-grabs-extended": {
+      "frame": 13679,
+      "sha256": "1204950f6892ae5dab87fd6c27dea4aaab30c9328f41d09d22506d2882bfdc0a",
+      "version": 46
+    },
+    "hounds-grabs-continued": {
+      "frame": 15848,
+      "sha256": "602299ea8518db19ca5e1a2911f7145f7f8eb7b28d9b1e1e9d60e3ec715c7129",
+      "version": 46
+    },
+    "hounds-third-round": {
+      "frame": 18197,
+      "sha256": "e67f35f2ad9debec83f43c5a841caab6dfbab84b4f19a58b0d332cee52c62a78",
+      "version": 46
+    }
+  },
+  "durable_checkpoint": {
+    "source_evidence": "docs/evidence/gow2-lahkesis-body-tutorial-c652.json",
+    "source_frame": 11953,
+    "source_sha256": "a60638938cf0292bee658450025bd5783edf5281efe15e04d7c79965428f4df4",
+    "target_frame": 18197,
+    "target_sha256": "e67f35f2ad9debec83f43c5a841caab6dfbab84b4f19a58b0d332cee52c62a78",
+    "version": 46,
+    "target_bytes": 46395694,
+    "delta_bytes": 6514422,
+    "delta_file": ".work/m5-campaign/2026-12-13/C655-hounds-v46.zst",
+    "delta_sha256": "e5c3c5918392504fcd973b536b385eeca77435b27bd966a8334a2741bd4b8dd3",
+    "decode": [
+      "zstd",
+      "-d",
+      "--patch-from=body-tutorial.state",
+      "C655-hounds-v46.zst",
+      "-o",
+      "hounds-18197.state"
+    ]
+  },
+  "restored_checkpoint_comparison": {
+    "base_delta_sha256": "e5c3c5918392504fcd973b536b385eeca77435b27bd966a8334a2741bd4b8dd3",
+    "base_frame": 18197,
+    "base_target_sha256": "e67f35f2ad9debec83f43c5a841caab6dfbab84b4f19a58b0d332cee52c62a78",
+    "matched_reference_frames": [
+      18312,
+      18480,
+      18648,
+      18816,
+      18984
+    ],
+    "added_input_origin_frame": 19047,
+    "changed_frame": 19152,
+    "candidate_frame": 19250,
+    "candidate_bytes": 47029051,
+    "candidate_sha256": "222251e7ebe099df948e170909c76178cfb6600c7b7e0069cf1e473899e5b85d",
+    "candidate_delta_bytes": 6780238,
+    "candidate_delta_sha256": "418d4aa40d9ea1eff220cf09e3fc4109f83846892af8b324143c5dfd69c252b0",
+    "state_version": 46,
+    "candidate_delta_file": ".work/m5-campaign/2026-12-13/C655-corpse-approach-v46.zst",
+    "decode_candidate": [
+      "zstd",
+      "-d",
+      "--patch-from=hounds-18197.state",
+      "C655-corpse-approach-v46.zst",
+      "-o",
+      "corpse-19250.state"
+    ]
+  },
+  "r1_comparison": {
+    "r1_frame": 19376,
+    "matching_frames_before": [
+      19274,
+      19320,
+      19366
+    ],
+    "post_comparison_frame": 19504
+  },
+  "representative_captures": {
+    "active_hounds": "hounds-grabs-continued/frame_15566.jpg",
+    "end_of_combat_sample": "hounds-third-round/frame_17894.jpg",
+    "platform_after_combat": "lift-after-hounds-lever/frame_18644.jpg",
+    "near_the_body": "approach-corpse-after-hounds/frame_19152.jpg",
+    "body_on_floor_control": "candidate-move-control/frame_19504.jpg",
+    "body_on_floor_r1": "candidate-move-r1/frame_19504.jpg"
+  },
+  "stops": {
+    "clear-hounds-with-grabs": [
+      12696,
+      62465828764,
+      "frame limit reached"
+    ],
+    "hounds-grabs-extended": [
+      13680,
+      67307226847,
+      "frame limit reached"
+    ],
+    "hounds-grabs-continued": [
+      15849,
+      77978967121,
+      "frame limit reached"
+    ],
+    "hounds-third-round": [
+      18198,
+      89536329003,
+      "frame limit reached"
+    ],
+    "lift-after-hounds-lever": [
+      18670,
+      91858625642,
+      "frame limit reached"
+    ],
+    "lift-center-near-handle": [
+      18664,
+      91829104925,
+      "frame limit reached"
+    ],
+    "lift-lever-frontal-align": [
+      18698,
+      91996389003,
+      "frame limit reached"
+    ],
+    "scan-cleared-hall-for-body": [
+      18835,
+      92670445446,
+      "frame limit reached"
+    ],
+    "cross-empty-hall-toward-red": [
+      18909,
+      93034534321,
+      "frame limit reached"
+    ],
+    "center-path-after-combat": [
+      18938,
+      93177217803,
+      "frame limit reached"
+    ],
+    "turn-up-toward-red-chests": [
+      18945,
+      93211658645,
+      "frame limit reached"
+    ],
+    "short-sidestep-to-lever": [
+      18665,
+      91834025047,
+      "frame limit reached"
+    ],
+    "approach-corpse-after-hounds": [
+      19251,
+      94717215367,
+      "frame limit reached"
+    ],
+    "verify-restored-corpse-position": [
+      19251,
+      94717215364,
+      "frame limit reached"
+    ],
+    "observe-corpse-candidate": [
+      19435,
+      95622517447,
+      "frame limit reached"
+    ],
+    "candidate-move-control": [
+      19526,
+      96070248362,
+      "frame limit reached"
+    ],
+    "candidate-move-r1": [
+      19526,
+      96070248365,
+      "frame limit reached"
+    ]
+  },
+  "observations": {
+    "pt": "Agarrões registram eliminações até o fim da luta amostrada. O quadro 17.894, a rota até os baús e a plataforma aparecem sem cães visíveis nas capturas. O estado compacto no quadro 18.197 reabre em novo processo e cinco capturas coincidem antes do ajuste de movimento. Com e sem R1, o corpo aparece no piso após Kratos se afastar. A coleta neste estado e a descida seguem em aberto.",
+    "en": "Grabs record kills in the sampled fight. Frame 17894, the route toward the chests, and the platform captures show no visible hounds. The compact state at frame 18197 loads in a fresh process, with five matching captures before the movement adjustment. The body is visible on the floor after Kratos moves away, with and without R1. Pickup from this state and the descent remain open."
+  },
+  "scope": "Reloaded GS/Metal 2x, dummy audio, no window, card unchanged in all trials. No PCSX2 parity claim.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C655-lahkesis-hounds-proof.zip",
+    "bytes": 2237070,
+    "sha256": "4c854bdeb24125f83823457b4f554ff83317cf42f9020ed0410ea4f5bf381e03",
+    "entries": 102
+  }
+}

@@ -1177,6 +1177,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   As capturas após os comandos mostram o elevador no nível superior, com
   cães ativos. A posição final do corpo e a descida seguem em aberto.
   [C654](evidence/gow2-lahkesis-lift-platform-c654.json).
+  No C655, três replays de agarrões avançam o combate e deixam checkpoints
+  v46 encadeados nos quadros 13.679, 15.848 e 18.197. As capturas posteriores
+  do pátio, dos baús e da plataforma já não mostram cães. O delta de
+  18.197 reabre em processo novo com cinco quadros iguais antes do ajuste de
+  movimento. O quadro 19.250 também é preservado. Após Kratos se afastar,
+  o corpo aparece no piso nas duas variantes de R1. Coleta e descida
+  seguem abertas.
+  [C655](evidence/gow2-lahkesis-hounds-checkpoint-c655.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

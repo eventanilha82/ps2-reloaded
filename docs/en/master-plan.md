@@ -1170,6 +1170,14 @@ open while independent work may continue.
   The later captures show the lift upstairs with active hounds.
   The body's final position and the descent remain open.
   [C654](../evidence/gow2-lahkesis-lift-platform-c654.json).
+  In C655, three grab replays advance the fight and leave linked v46
+  checkpoints at frames 13,679, 15,848, and 18,197. Later captures of the
+  courtyard, chests, and platform show no hounds. The frame 18,197 delta
+  loads in a fresh process with five matching frames before the movement
+  adjustment. Frame 19,250 is also preserved. After Kratos moves away,
+  the body is visible on the floor in both R1 variants. Pickup and descent
+  remain open.
+  [C655](../evidence/gow2-lahkesis-hounds-checkpoint-c655.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
