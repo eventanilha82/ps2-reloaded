@@ -396,10 +396,31 @@ stable, focused playback.
 
 The two 13 ms fullscreen runs still have 11 and 6 intervals above
 25 ms. All five runs match in cycles and GIF qword counts, with zero
-interpreted VU1 calls and zero CoreAudio underruns. The 13 ms wait
-remains a candidate. GoW II, fullscreen exit, focus changes and
-minimize/restore checks on the candidate, and attended listening
-remain open. [C639](../evidence/gow1-hydra-fullscreen-wait-c639.json).
+interpreted VU1 calls and zero CoreAudio underruns.
+[C639](../evidence/gow1-hydra-fullscreen-wait-c639.json).
+
+C641 (Hydra) and C642 (Lahkesis) run each wait once at Metal 2×,
+using the same executable within each title. All four runs confirm
+the expected states of the six focus, fullscreen, and
+minimize/restore actions. CoreAudio consumes all 1,153,152 frames produced
+per run with zero underruns or concealed audio frames.
+Each stable fullscreen segment lasts about 3 s.
+
+| Scene and wait | Windowed presentations/s | Fullscreen presentations/s | Video recovery after focus confirmation |
+|---|---:|---:|---:|
+| Hydra, 8 ms | 60.00 | 58.04 | 3.51 ms |
+| Hydra, 13 ms | 60.00 | 60.00 | 6.59 ms |
+| Lahkesis, 8 ms | 59.16 | 60.00 | 11.40 ms |
+| Lahkesis, 13 ms | 58.59 | 59.37 | 74.80 ms |
+
+The 13 ms Lahkesis run records an unscripted activation about 810 ms
+before the planned focus change. The game is already out of focus
+at the scripted action, which confirms activation of the test app.
+The GoW II performance comparison
+needs a repeat with controlled focus. The production default remains
+8 ms. Attended listening and candidate validation in the release
+package remain open.
+[C641/C642](../evidence/metal-drawable-wait-transitions-c642.json).
 
 ## GPU raster
 

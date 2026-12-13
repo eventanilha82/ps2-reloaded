@@ -1503,9 +1503,15 @@ and full campaigns explicit.
   native fullscreen. The two 13 ms runs measure 59.45–59.70
   presentations/s with a 16.67 ms p99. The two 8 ms runs measure
   57.87–58.66 presentations/s with a 33.33 ms p99. CoreAudio records
-  zero underruns across all five runs. Acceptance of the candidate
-  in GoW II, window transitions, and attended listening remains open.
+  zero underruns across all five runs.
   [C639](../evidence/gow1-hydra-fullscreen-wait-c639.json).
+  C641 and C642 confirm the expected states of six window actions per
+  run in GoW I/II at 8 and 13 ms. All four Metal 2× runs record zero
+  CoreAudio underruns. The scripted action in the 13 ms GoW II run
+  finds the game already out of focus.
+  The production wait remains at 8 ms pending a repeat with
+  controlled focus, attended listening, and package validation.
+  [C641/C642](../evidence/metal-drawable-wait-transitions-c642.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

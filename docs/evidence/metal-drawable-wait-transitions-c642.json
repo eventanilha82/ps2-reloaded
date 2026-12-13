@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "id": "C642",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "One automated 8 ms and one automated 13 ms transition replay per title, each pair using the same signed Metal runner at 2× internal scale and 1,440 guest frames per run.",
+  "action_order": [
+    "focus_loss",
+    "focus_return",
+    "fullscreen_enter",
+    "fullscreen_exit",
+    "minimize",
+    "restore"
+  ],
+  "window_drawable_px": [
+    1920,
+    1440
+  ],
+  "native_fullscreen_drawable_px": [
+    4480,
+    2520
+  ],
+  "measurement": "Window state confirmed through AppKit accessibility probes. Recovery uses the first matching displayed drawable after confirmation. Presentation cadence uses stable intervals in each mode. CoreAudio counters come from the built-in output.",
+  "cases": {
+    "C641": {
+      "title": "GoW I",
+      "checkpoint": "Hydra",
+      "start_frame": 3120,
+      "common": {
+        "base_runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+        "relink_runner_sha256": "213b7e8848b21972500f0dcf4e3191b81905c5576fe15d7d5fdfdf93643d2028",
+        "signed_runner_sha256": "48e0fa3a9e23bdd264cd3e69b6254801d3437013be85600d057e5454c39d91b5",
+        "relinked_object_sha256": "59d63ad1100b5d593bbf26a7a417415afd00fa60dff02f5ff514f52af288a8bb",
+        "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "stop": [
+          4560,
+          22435732441,
+          "frame limit reached"
+        ],
+        "GS": [
+          4560,
+          651447137,
+          73112647,
+          0
+        ],
+        "interpreted_VU1": 0
+      },
+      "trials": {
+        "wait_8_ms": {
+          "windowed": {
+            "intervals": 578,
+            "measured_seconds": 9.633,
+            "presentations_per_second": 60.0,
+            "p50_ms": 16.666708,
+            "p95_ms": 16.666917,
+            "p99_ms": 16.667042,
+            "max_ms": 16.667083,
+            "over_25_ms": 0
+          },
+          "fullscreen": {
+            "intervals": 178,
+            "measured_seconds": 3.067,
+            "presentations_per_second": 58.043,
+            "p50_ms": 16.666708,
+            "p95_ms": 16.667042,
+            "p99_ms": 33.333542,
+            "max_ms": 33.333583,
+            "over_25_ms": 6
+          },
+          "recovered_ms_after_confirmation": {
+            "fullscreen_enter": 6.112,
+            "fullscreen_exit": 13.46,
+            "restore": 7.559,
+            "focus_return": 3.514
+          },
+          "minimized_stable_seconds": 1.742663666665554,
+          "minimized_stable_presentations": 0,
+          "unexpected_activations_before_first_scripted_action": [],
+          "audio": {
+            "written": 1153152,
+            "consumed": 1153152,
+            "callbacks": 1127,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4640,
+            "queued_frames": 0
+          },
+          "proof": {
+            "file": ".work/m6-native-window/2026-12-13/C641-hydra-transitions/wait-8-proof.zip",
+            "bytes": 43558,
+            "sha256": "96c9869859c544884f631252a1c7a89b8bf8870520f4c6e337a0811b61e4c035",
+            "hashed_members": 13
+          },
+          "focus_action_front_before_and_after": {
+            "loss": [
+              1,
+              0
+            ],
+            "return": [
+              0,
+              1
+            ]
+          }
+        },
+        "wait_13_ms": {
+          "windowed": {
+            "intervals": 553,
+            "measured_seconds": 9.217,
+            "presentations_per_second": 60.0,
+            "p50_ms": 16.666708,
+            "p95_ms": 16.666917,
+            "p99_ms": 16.667083,
+            "max_ms": 16.667375,
+            "over_25_ms": 0
+          },
+          "fullscreen": {
+            "intervals": 185,
+            "measured_seconds": 3.083,
+            "presentations_per_second": 60.0,
+            "p50_ms": 16.666667,
+            "p95_ms": 16.666917,
+            "p99_ms": 16.667042,
+            "max_ms": 16.667125,
+            "over_25_ms": 0
+          },
+          "recovered_ms_after_confirmation": {
+            "fullscreen_enter": 14.369,
+            "fullscreen_exit": 1.933,
+            "restore": 5.037,
+            "focus_return": 6.586
+          },
+          "minimized_stable_seconds": 1.7274689999818802,
+          "minimized_stable_presentations": 0,
+          "unexpected_activations_before_first_scripted_action": [],
+          "audio": {
+            "written": 1153152,
+            "consumed": 1153152,
+            "callbacks": 1127,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4640,
+            "queued_frames": 0
+          },
+          "proof": {
+            "file": ".work/m6-native-window/2026-12-13/C641-hydra-transitions/wait-13-proof.zip",
+            "bytes": 43503,
+            "sha256": "cfc92cd5abd2eeecbadd2f0963d44941efd7a5ed16783d49d2f744d86433c5ee",
+            "hashed_members": 13
+          },
+          "focus_action_front_before_and_after": {
+            "loss": [
+              1,
+              0
+            ],
+            "return": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "command": "python3 -B .work/m6-native-window/2026-12-13/C641-hydra-transitions/run.py"
+    },
+    "C642": {
+      "title": "GoW II",
+      "checkpoint": "Lahkesis",
+      "start_frame": 5331,
+      "common": {
+        "base_runner_sha256": "54a065a6c0c772e9aab0ba2545a656394b7f978a9dd3f0f99a4e10981e532f32",
+        "relink_runner_sha256": "3c56f039285e7dd73963b9d556836d3cd06086070d0f180eb4a4c8834c64ed76",
+        "signed_runner_sha256": "e750f682c8609520a48411cbc46bcc11cb550175a4960f88f139b093c889b771",
+        "relinked_object_sha256": "59d63ad1100b5d593bbf26a7a417415afd00fa60dff02f5ff514f52af288a8bb",
+        "checkpoint_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+        "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+        "stop": [
+          6771,
+          33314117764,
+          "frame limit reached"
+        ],
+        "GS": [
+          6771,
+          1449128148,
+          149042482,
+          0
+        ],
+        "interpreted_VU1": 0
+      },
+      "trials": {
+        "wait_8_ms": {
+          "windowed": {
+            "intervals": 566,
+            "measured_seconds": 9.567,
+            "presentations_per_second": 59.164,
+            "p50_ms": 16.666708,
+            "p95_ms": 16.666875,
+            "p99_ms": 16.667458,
+            "max_ms": 66.666792,
+            "over_25_ms": 4
+          },
+          "fullscreen": {
+            "intervals": 185,
+            "measured_seconds": 3.083,
+            "presentations_per_second": 60.0,
+            "p50_ms": 16.666667,
+            "p95_ms": 16.666917,
+            "p99_ms": 16.667042,
+            "max_ms": 16.667167,
+            "over_25_ms": 0
+          },
+          "recovered_ms_after_confirmation": {
+            "fullscreen_enter": 1.718,
+            "fullscreen_exit": 13.134,
+            "restore": 4.094,
+            "focus_return": 11.395
+          },
+          "minimized_stable_seconds": 1.731994458258152,
+          "minimized_stable_presentations": 0,
+          "unexpected_activations_before_first_scripted_action": [],
+          "audio": {
+            "written": 1153152,
+            "consumed": 1153152,
+            "callbacks": 1127,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4672,
+            "queued_frames": 0
+          },
+          "proof": {
+            "file": ".work/m6-native-window/2026-12-13/C642-lahkesis-transitions/wait-8-proof.zip",
+            "bytes": 43780,
+            "sha256": "8b95f5bbc82f8cd2ec7f6fc44b61495d9f9c0b02d7f8f3d6837971409b12081d",
+            "hashed_members": 13
+          },
+          "focus_action_front_before_and_after": {
+            "loss": [
+              1,
+              0
+            ],
+            "return": [
+              0,
+              1
+            ]
+          }
+        },
+        "wait_13_ms": {
+          "windowed": {
+            "intervals": 498,
+            "measured_seconds": 8.5,
+            "presentations_per_second": 58.588,
+            "p50_ms": 16.66675,
+            "p95_ms": 16.666875,
+            "p99_ms": 33.3335,
+            "max_ms": 33.333583,
+            "over_25_ms": 12
+          },
+          "fullscreen": {
+            "intervals": 187,
+            "measured_seconds": 3.15,
+            "presentations_per_second": 59.365,
+            "p50_ms": 16.66675,
+            "p95_ms": 16.666875,
+            "p99_ms": 33.333542,
+            "max_ms": 33.333542,
+            "over_25_ms": 2
+          },
+          "recovered_ms_after_confirmation": {
+            "fullscreen_enter": 35.382,
+            "fullscreen_exit": 1.423,
+            "restore": 5.745,
+            "focus_return": 74.798
+          },
+          "minimized_stable_seconds": 1.7022189999818802,
+          "minimized_stable_presentations": 0,
+          "unexpected_activations_before_first_scripted_action": [
+            {
+              "app": "other",
+              "ms_before_scripted_focus_loss": 809.917
+            }
+          ],
+          "audio": {
+            "written": 1153152,
+            "consumed": 1153152,
+            "callbacks": 1127,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4672,
+            "queued_frames": 0
+          },
+          "proof": {
+            "file": ".work/m6-native-window/2026-12-13/C642-lahkesis-transitions/wait-13-proof.zip",
+            "bytes": 41932,
+            "sha256": "ca04f5107e4ad27fcb2cf1cb79aa40c36e7247592c11fef1a637d8890dbf3861",
+            "hashed_members": 13
+          },
+          "focus_action_front_before_and_after": {
+            "loss": [
+              0,
+              0
+            ],
+            "return": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "command": "python3 -B .work/m6-native-window/2026-12-13/C642-lahkesis-transitions/run.py"
+    }
+  },
+  "decision": "Keep the 8 ms production default. C641 supports further testing of the 13 ms candidate. The additional activation in C642 prevents a matched performance comparison for GoW II.",
+  "open": [
+    "Repeat GoW II with verified focus throughout the scripted intervals",
+    "Attended listening, longer runs, and validation of the candidate in the release package"
+  ]
+}

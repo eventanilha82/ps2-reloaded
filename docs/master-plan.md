@@ -1515,9 +1515,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   tela cheia nativa. As duas rodadas de 13 ms medem 59,45–59,70
   apresentações/s e p99 de 16,67 ms. As duas de 8 ms medem
   57,87–58,66 apresentações/s e p99 de 33,33 ms. O CoreAudio
-  registra zero faltas nas cinco rodadas. O aceite da candidata
-  em GoW II, nas transições de janela e na escuta segue aberto.
+  registra zero faltas nas cinco rodadas.
   [C639](evidence/gow1-hydra-fullscreen-wait-c639.json).
+  C641 e C642 confirmam os estados das seis ações de janela por rodada
+  em GoW I/II com esperas de 8 e 13 ms. As quatro rodadas em Metal 2×
+  registram zero faltas no CoreAudio. Em GoW II a 13 ms, a ação
+  roteirizada encontra o jogo já fora de foco. A espera de produção
+  segue em 8 ms até repetir a comparação com foco controlado e validar a
+  escuta e o pacote da candidata.
+  [C641/C642](evidence/metal-drawable-wait-transitions-c642.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

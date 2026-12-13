@@ -405,10 +405,31 @@ apresentações é medido nos intervalos estáveis em foco.
 
 Nas duas rodadas em tela cheia com 13 ms ainda há 11 e 6 intervalos
 acima de 25 ms. As cinco rodadas têm os mesmos ciclos e qwords GIF,
-zero chamadas VU1 interpretadas e zero faltas no CoreAudio. A espera
-de 13 ms segue em homologação. Faltam GoW II, a validação de saída da
-tela cheia, troca de foco e minimizar/restaurar com a candidata e a escuta
-acompanhada. [C639](evidence/gow1-hydra-fullscreen-wait-c639.json).
+zero chamadas VU1 interpretadas e zero faltas no CoreAudio.
+[C639](evidence/gow1-hydra-fullscreen-wait-c639.json).
+
+O C641 (Hydra) e o C642 (Lahkesis) fazem uma rodada por espera em
+Metal 2×, com o mesmo executável por jogo. As quatro rodadas confirmam
+os estados esperados das seis ações de foco, tela cheia e
+minimizar/restaurar. O CoreAudio consome os 1.153.152 quadros produzidos
+por rodada sem registrar falta ou ocultação de quadros de áudio.
+Cada trecho estável em tela cheia dura cerca de 3 s.
+
+| Cena e espera | Apresentações/s em janela | Apresentações/s em tela cheia | Retorno da imagem após confirmar o foco |
+|---|---:|---:|---:|
+| Hydra, 8 ms | 60,00 | 58,04 | 3,51 ms |
+| Hydra, 13 ms | 60,00 | 60,00 | 6,59 ms |
+| Lahkesis, 8 ms | 59,16 | 60,00 | 11,40 ms |
+| Lahkesis, 13 ms | 58,59 | 59,37 | 74,80 ms |
+
+Lahkesis a 13 ms registra uma ativação fora do roteiro cerca de
+810 ms antes da troca de foco planejada. A ação roteirizada encontra
+o jogo já fora de foco e confirma a ativação do app de teste.
+A comparação de desempenho
+de GoW II precisa de repetição com foco controlado. O padrão de
+produção segue em 8 ms. A escuta acompanhada e a validação da
+candidata no pacote seguem abertas.
+[C641/C642](evidence/metal-drawable-wait-transitions-c642.json).
 
 ## Raster GPU
 
