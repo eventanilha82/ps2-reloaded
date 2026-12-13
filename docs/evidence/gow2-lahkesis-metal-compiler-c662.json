@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "id": "C662",
+  "validation_base": "d74a56f6a3d44b0146619764b86a99bc0a077672",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "replay": {
+    "checkpoint_frame": 5331,
+    "frames": 480,
+    "stop": [
+      5811,
+      28590802565,
+      "frame limit reached"
+    ],
+    "gs": [
+      5811,
+      1196184567,
+      125930428,
+      0
+    ],
+    "interpreted_vu1": 0,
+    "scale": 2,
+    "platform": "macOS ARM64",
+    "backend": "GS/Metal",
+    "audio_driver": "CoreAudio",
+    "mixer": "web-recomp",
+    "checkpoint_inputs": {
+      "walkway.state": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+      "pcsx2.ps2": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+    },
+    "window_actions": 0
+  },
+  "diagnostic": {
+    "base_runner_sha256": "6616b79fa5937e53756454c110d5887c48739131d6e4dc63f50845d3bf81fc77",
+    "relinked_sha256": "e753b91d801d4d32b7e55372d61987ddffa4d4312e1ba068a7bdf8283535534e",
+    "executed_bundle_sha256": "99b4929dcff1874a01055fff11f076be20449107dde06496695d32bf3062f8e3",
+    "display_probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+    "compile_database_sha256": "23069972735f2ef54c3c14e1df2ea51f23089e2db1c202e7bf422482e08d2a11",
+    "instrumented_translation_units": [
+      "window.cpp",
+      "gs.cpp",
+      "GSDeviceMTL.mm",
+      "GSTextureMTL.mm",
+      "MetalDevice.mm"
+    ],
+    "slow_gif_threshold_ms": 2,
+    "slow_metal_call_threshold_ms": 0.5,
+    "metal_call_cpu_scope": "whole instrumented calls, including any portion before enqueue"
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C662-metal-gif-live/C662-metal-gif-live.zip",
+    "sha256": "ff0284f213720a474c65b5ddee7300c4bd3d33d921dc867e670ee46909cd8b7d",
+    "bytes": 372115,
+    "hashed_members": 65,
+    "analysis_command": "python3 -B .work/m6-native-window/2026-12-13/C662-metal-gif-live/analyze.py",
+    "analysis_script_sha256": "b7251e4db15cab1c3ef7ab1052190b515f0b57f51e78ba79b49f9ac17f16c80f"
+  },
+  "prior": "docs/evidence/gow2-lahkesis-render-queue-c660-c661.json",
+  "callback_total": 2256,
+  "underrun_total": 0,
+  "cases": {
+    "metal-a13": {
+      "wait_budget_ms": 13,
+      "continuous_focus_ms_from_first_callback": [
+        -334.805,
+        7796.703
+      ],
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 59.331,
+      "maximum_display_interval_ms": 66.666458,
+      "slow_gif_jobs": 57,
+      "slow_metal_calls": 283,
+      "pending_drawables_at_shutdown": 0,
+      "shader_function_requests": 201,
+      "render_pipeline_requests": 169,
+      "longest_post_in_100_to_2000_ms_after_enqueue_ms": 69.038,
+      "ticket_37_after_enqueue_ms": 69.038,
+      "posts_at_least_8_ms_after_first_callback": 52
+    },
+    "metal-a8": {
+      "wait_budget_ms": 8,
+      "continuous_focus_ms_from_first_callback": [
+        81.854,
+        7791.861
+      ],
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 59.858,
+      "maximum_display_interval_ms": 33.333458,
+      "slow_gif_jobs": 0,
+      "slow_metal_calls": 4,
+      "pending_drawables_at_shutdown": 0,
+      "shader_function_requests": 201,
+      "render_pipeline_requests": 169,
+      "longest_post_in_100_to_2000_ms_after_enqueue_ms": 0.001,
+      "ticket_37_after_enqueue_ms": 0.0,
+      "posts_at_least_8_ms_after_first_callback": 0
+    },
+    "metal-b13": {
+      "wait_budget_ms": 13,
+      "continuous_focus_ms_from_first_callback": [
+        64.262,
+        7788.975
+      ],
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 59.716,
+      "maximum_display_interval_ms": 49.999875,
+      "slow_gif_jobs": 0,
+      "slow_metal_calls": 4,
+      "pending_drawables_at_shutdown": 1,
+      "shader_function_requests": 201,
+      "render_pipeline_requests": 169,
+      "longest_post_in_100_to_2000_ms_after_enqueue_ms": 0.0,
+      "ticket_37_after_enqueue_ms": 0.0,
+      "posts_at_least_8_ms_after_first_callback": 1
+    },
+    "metal-b8": {
+      "wait_budget_ms": 8,
+      "continuous_focus_ms_from_first_callback": [
+        79.561,
+        7795.073
+      ],
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 60.0,
+      "maximum_display_interval_ms": 16.677333,
+      "slow_gif_jobs": 0,
+      "slow_metal_calls": 3,
+      "pending_drawables_at_shutdown": 0,
+      "shader_function_requests": 201,
+      "render_pipeline_requests": 169,
+      "longest_post_in_100_to_2000_ms_after_enqueue_ms": 0.001,
+      "ticket_37_after_enqueue_ms": 0.0,
+      "posts_at_least_8_ms_after_first_callback": 0
+    },
+    "metal-c13": {
+      "wait_budget_ms": 13,
+      "continuous_focus_ms_from_first_callback": [
+        76.814,
+        7783.456
+      ],
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 60.0,
+      "maximum_display_interval_ms": 16.667208,
+      "slow_gif_jobs": 0,
+      "slow_metal_calls": 3,
+      "pending_drawables_at_shutdown": 1,
+      "shader_function_requests": 201,
+      "render_pipeline_requests": 169,
+      "longest_post_in_100_to_2000_ms_after_enqueue_ms": 0.0,
+      "ticket_37_after_enqueue_ms": 0.0,
+      "posts_at_least_8_ms_after_first_callback": 0
+    },
+    "metal-d13": {
+      "wait_budget_ms": 13,
+      "continuous_focus_ms_from_first_callback": [
+        51.171,
+        7788.719
+      ],
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 59.859,
+      "maximum_display_interval_ms": 33.333083,
+      "slow_gif_jobs": 0,
+      "slow_metal_calls": 4,
+      "pending_drawables_at_shutdown": 0,
+      "shader_function_requests": 201,
+      "render_pipeline_requests": 169,
+      "longest_post_in_100_to_2000_ms_after_enqueue_ms": 0.001,
+      "ticket_37_after_enqueue_ms": 0.0,
+      "posts_at_least_8_ms_after_first_callback": 0
+    }
+  },
+  "metal_a13_queue_waits": {
+    "3": {
+      "posted_ticket": 3,
+      "waited_ticket": 1,
+      "enqueue_ms_from_first_callback": -415.884,
+      "post_after_enqueue_ms": 397.903,
+      "enqueue_to_consumer_start_ms": 397.102,
+      "consumer_ms": 0.784,
+      "slow_gif_jobs": 24,
+      "slow_gif_paths": [
+        1,
+        2
+      ],
+      "slow_gif_wall_ms": 394.287456,
+      "shader_pipeline_calls": 61,
+      "shader_pipeline_wall_ms": 391.019754,
+      "shader_pipeline_whole_call_thread_cpu_ms": 5.08175,
+      "metal_calls_by_operation_ms": {
+        "render_pipeline": 215.179378,
+        "shader_function": 175.840376
+      },
+      "drawable_acquire_overlap_ms": 0
+    },
+    "37": {
+      "posted_ticket": 37,
+      "waited_ticket": 35,
+      "enqueue_ms_from_first_callback": 522.788,
+      "post_after_enqueue_ms": 69.038,
+      "enqueue_to_consumer_start_ms": 68.945,
+      "consumer_ms": 0.088,
+      "slow_gif_jobs": 8,
+      "slow_gif_paths": [
+        1
+      ],
+      "slow_gif_wall_ms": 68.864999,
+      "shader_pipeline_calls": 16,
+      "shader_pipeline_wall_ms": 68.604751,
+      "shader_pipeline_whole_call_thread_cpu_ms": 0.770543,
+      "metal_calls_by_operation_ms": {
+        "render_pipeline": 38.300833,
+        "shader_function": 30.303918
+      },
+      "drawable_acquire_overlap_ms": 0
+    },
+    "61": {
+      "posted_ticket": 61,
+      "waited_ticket": 59,
+      "enqueue_ms_from_first_callback": 939.936,
+      "post_after_enqueue_ms": 33.232,
+      "enqueue_to_consumer_start_ms": 33.163,
+      "consumer_ms": 0.063,
+      "slow_gif_jobs": 2,
+      "slow_gif_paths": [
+        1,
+        2
+      ],
+      "slow_gif_wall_ms": 32.641166,
+      "shader_pipeline_calls": 6,
+      "shader_pipeline_wall_ms": 32.475043,
+      "shader_pipeline_whole_call_thread_cpu_ms": 0.445417,
+      "metal_calls_by_operation_ms": {
+        "render_pipeline": 21.140542,
+        "shader_function": 11.334501
+      },
+      "drawable_acquire_overlap_ms": 11.483375
+    }
+  },
+  "limits": [
+    "One startup showed synchronous shader specialization and render pipeline creation dominating the measured queue wait.",
+    "The other five startups used the same shader resources in successive fresh processes. The OS cache state was not isolated or independently recorded.",
+    "Ticket 3 occurs before the first CoreAudio callback. Ticket 37 reproduces the queue wait from C660/C661 with zero audio underruns in C662.",
+    "The instrumented runner exercised startup only. Window transitions, listening and the distribution package remain outside this test."
+  ]
+}

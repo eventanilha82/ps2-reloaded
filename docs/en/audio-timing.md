@@ -216,8 +216,16 @@ stopped delivering PCM during a prolonged call to `post_present`.
 In a startup with zero underruns, C660 measures 69.84 ms between posting
 and entry to the consumer that releases the queue. The C661 probe repeats
 the wait across eight GIF jobs using 1.09 ms of render-thread CPU.
-Identifying the internal wait and reproducing the audio underrun with this
-probe remain open. [C660/C661](../evidence/gow2-lahkesis-render-queue-c660-c661.json).
+[C660/C661](../evidence/gow2-lahkesis-render-queue-c660-c661.json).
+
+C662 measures 68.605 ms in 16 synchronous Metal calls that specialize
+shaders and create pipelines. Those calls run across eight GIF jobs and
+account for almost all of the 68.945 ms before the consumer starts.
+In the following five starts using the same resources, every GIF job
+finishes in under 2 ms. The macOS cache state is outside the measurement.
+All six starts record 2,256 callbacks with zero underruns. Shader warmup
+and listening through package window transitions remain in qualification.
+[C662](../evidence/gow2-lahkesis-metal-compiler-c662.json).
 
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring

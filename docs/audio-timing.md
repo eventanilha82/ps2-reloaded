@@ -222,8 +222,16 @@ chamada prolongada a `post_present`.
 Em uma abertura sem falta de amostras, o C660 mede 69,84 ms entre publicar
 e iniciar o consumidor que libera a fila. A sonda do C661 repete a espera
 e a localiza em oito transferências GIF, com 1,09 ms de CPU somados na
-thread do GS. Localizar a espera interna e reproduzir a falta de áudio
-com essa sonda continuam em aberto. [C660/C661](evidence/gow2-lahkesis-render-queue-c660-c661.json).
+thread do GS. [C660/C661](evidence/gow2-lahkesis-render-queue-c660-c661.json).
+
+O C662 mede 68,605 ms em 16 chamadas síncronas do Metal que especializam
+shaders e criam pipelines. As chamadas ocorrem em oito transferências GIF
+e ocupam quase toda a espera de 68,945 ms até o início do consumidor.
+Nas cinco partidas seguintes, com os mesmos recursos, todas as
+transferências GIF ficam abaixo de 2 ms. O estado do cache do macOS ficou
+fora da medição. As seis partidas somam 2.256 callbacks sem faltas.
+O aquecimento de shaders e a escuta nas transições do pacote seguem em
+validação. [C662](evidence/gow2-lahkesis-metal-compiler-c662.json).
 
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete

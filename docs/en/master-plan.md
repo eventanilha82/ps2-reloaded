@@ -1607,9 +1607,13 @@ and full campaigns explicit.
   of the 69.93 ms spent in `post_present` falls between posting and
   the consumer's entry. C661 repeats the episode at the same pair
   of tickets. Eight GIF jobs cover 68.57 of the 68.66 ms wait and
-  use 1.09 ms of thread CPU. The blocking operation inside GIF,
-  underrun reproduction and sustained release acceptance remain open.
+  use 1.09 ms of thread CPU.
   [C660/C661](../evidence/gow2-lahkesis-render-queue-c660-c661.json).
+  C662 locates 68.60 of the 68.945 ms before the consumer in 16
+  synchronous Metal shader specialization and pipeline creation calls.
+  Six startups record 2,256 callbacks with zero underruns. Shader warmup
+  and audio acceptance across window transitions in the package remain open.
+  [C662](../evidence/gow2-lahkesis-metal-compiler-c662.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

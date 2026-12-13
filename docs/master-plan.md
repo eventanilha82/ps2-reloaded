@@ -1617,9 +1617,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   em `post_present` concentra 69,84 ms entre o envio e o início do
   consumidor. O C661 repete o episódio na mesma sequência de pedidos.
   Oito transferências GIF cobrem 68,57 dos 68,66 ms dessa espera e somam
-  1,09 ms de CPU na thread. A operação que bloqueia o GIF, a reprodução
-  da falta de áudio e o aceite sustentado no pacote seguem abertos.
+  1,09 ms de CPU na thread.
   [C660/C661](evidence/gow2-lahkesis-render-queue-c660-c661.json).
+  O C662 localiza 68,60 dos 68,945 ms antes do consumidor em 16 chamadas
+  síncronas de especialização de shaders e criação de pipelines Metal.
+  Seis aberturas somam 2.256 callbacks sem faltas. A prova de aquecimento
+  dos shaders e o aceite de áudio nas transições do pacote seguem abertos.
+  [C662](evidence/gow2-lahkesis-metal-compiler-c662.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
