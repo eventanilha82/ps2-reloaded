@@ -1351,9 +1351,14 @@ a homologação parcial e a campanha completa como critérios explícitos.
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
   Em Lahkesis, `bae1ffe` executa 1.440 quadros de combate em Metal 2× sem
   janela, com 2.185.480 chamadas VU1 interpretadas. A repetição grava 285
-  chaves e preserva estado final, sete capturas, ciclos e cartão. A
-  recompilação e a medição em janela seguem abertas.
+  chaves e preserva estado final, sete capturas, ciclos e cartão.
   [C629](evidence/gow2-lahkesis-release-guards-c629.json).
+  O C631 recompila as 285 chaves e zera as chamadas interpretadas no
+  combate e no controle sem ataques. O estado de combate e as capturas
+  conferem com C629. O PCM coincide com uma nova execução do runner
+  original. Em quatro replays de 480 quadros sem janela, o tempo médio de
+  CPU cai de 17,33 s para 4,76 s. A medição em janela tem
+  aceite próprio. [C631](evidence/gow2-lahkesis-vu-aot-c631.json).
   Na mão do Titã, o C604 acrescenta um programa via `compile-vu` da CLI
   C590. Os seis replays passam de 923 chamadas interpretadas a zero e
   preservam estados integrais, 69 capturas, ciclos, PCM e cartões.

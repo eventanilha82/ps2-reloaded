@@ -1341,9 +1341,14 @@ and full campaigns explicit.
   AOT acceptance does not close fidelity, campaigns or performance.
   At Lahkesis, `bae1ffe` runs 1,440 headless Metal 2× combat frames with
   2,185,480 interpreted VU1 calls. A repeat records 285 keys and preserves
-  final state, seven captures, cycles and the card. Recompilation and
-  windowed measurements remain open.
+  final state, seven captures, cycles and the card.
   [C629](../evidence/gow2-lahkesis-release-guards-c629.json).
+  C631 recompiles the 285 keys and eliminates interpreted calls in combat
+  and the no-attack control. Combat state and captures match C629. The PCM
+  matches a fresh run of the original runner. Across four headless 480-frame
+  replays, mean CPU time drops from 17.33 s to 4.76 s. Windowed performance
+  retains separate acceptance.
+  [C631](../evidence/gow2-lahkesis-vu-aot-c631.json).
   At the Titan's hand, C604 adds one program through `compile-vu` in the
   C590 CLI. The six replays go from 923 interpreted calls to zero and
   preserve whole states, 69 captures, cycles, PCM and cards.

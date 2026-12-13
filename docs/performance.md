@@ -251,6 +251,21 @@ o altar do slot 8 zera 786 em 420 quadros. As 33 capturas, o estado
 inteiro, o PCM, os ciclos e o cartão coincidem nos pares. A medição cobre
 despacho da VU1 e fidelidade do replay. [C272](evidence/gow2-typhon-post-bane-vu-aot.json).
 
+### VU1 na varanda de Lahkesis
+
+A CLI empacotada de `bae1ffe` incorpora 285 gravações pelo `compile-vu`
+em uma cópia do perfil Metal. As chamadas interpretadas passam de 2.185.480
+a zero em 1.440 quadros de combate. O estado v46 e sete capturas conferem
+com o C629. O PCM estéreo de 48 kHz coincide com uma nova execução do
+runner original. Ciclos e cartão conferem nas duas comparações. O controle
+sem ataques também zera as chamadas e conserva ciclos, contadores do GS,
+cartão e sete capturas.
+
+Em quatro replays de 480 quadros na ordem ABBA, em Metal 2× sem janela e
+sem capturas, o tempo médio de CPU cai de 17,33 s para 4,76 s (72,5%).
+A cadência de apresentação e o áudio físico têm medições próprias.
+[C631](evidence/gow2-lahkesis-vu-aot-c631.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

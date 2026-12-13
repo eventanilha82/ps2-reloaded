@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "id": "C631",
+  "date": "2026-12-13",
+  "scope": "Incremental VU1 coverage for retail GoW II at the Lahkesis guardian fight, with headless Metal 2x.",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "backend": "GS/Metal",
+  "internal_scale": 2,
+  "mixer": "web-recomp",
+  "snapshot_version": 46,
+  "build": {
+    "procedure": "packaged CLI compile-vu gow2 --native-gs on a private clone of the C621 profile",
+    "new_recordings": 285,
+    "discovery_programs_before_and_after": [
+      80,
+      365
+    ],
+    "runner_sha256_before_and_after": [
+      "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+      "54a065a6c0c772e9aab0ba2545a656394b7f978a9dd3f0f99a4e10981e532f32"
+    ],
+    "origin_sha256_before_and_after": [
+      "5b7c7ef90db3d8f1e6d32b21c5544aafc4b1e48ab83d70aef00424166fb3ca3a",
+      "e839dd1f2f205645b8ed03fd5ee3f43a7543e860a2596931d3eeedf12c7aea8e"
+    ],
+    "candidate_profile": ".work/m6-native-window/2026-12-13/C631-lahkesis-aot/state/games/gow2/build-gs.json",
+    "original_profile_and_program_inputs_preserved": true,
+    "packaged_verify_native_gs_passed": true
+  },
+  "fight": {
+    "frames": 1440,
+    "stop": [
+      6771,
+      33314117764,
+      "frame limit reached"
+    ],
+    "GS": [
+      6771,
+      1449128148,
+      149042478,
+      0
+    ],
+    "interpreted_VU1_before_and_after": [
+      2185480,
+      0
+    ],
+    "same_card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+    "state_sha256_matches_C629": "53527733398aa99eb7271b61e598bd67acbc9b24b5910e3fdb3ce56484fba08f",
+    "capture_sha256_matches_C629": {
+      "frame_05486.ppm": "78ffa768585e21d4deaf45440056a205214932db030d1494204982aa4a043e21",
+      "frame_05697.ppm": "b0522102d0afaa176f95e37689cdc411c6415492ea2256b1fd75fe07ece10d0d",
+      "frame_05908.ppm": "95fbcf6a4dcab73c55caaae801bb986910b53fa19812ce0f975e63fe86ce1ca0",
+      "frame_06119.ppm": "9daf88310fc3a5c3956028ee7240b5982f2ceb0107a8fe9cfcf00c41b4faf899",
+      "frame_06330.ppm": "37e5ff5d9725974781c76634f41fdc445ae6ea6a9f21fb929bb8a712c08bc027",
+      "frame_06541.ppm": "0ce762226fe2ffd76628512145b14dd7753bc8dc30130d9858bcf00b7b4fab5a",
+      "frame_06752.ppm": "a78a467c19e967bad30015d524e6ea7246f8cdc35ebb954e450dd01bb4a05bb8"
+    },
+    "identical_wav": {
+      "sha256": "47cb7e9713a9131e2cbd9755849651c6ddea8d217962bd0661f4377b5055940c",
+      "frames": 1153152,
+      "rate_hz": 48000,
+      "bytes": 4612652
+    }
+  },
+  "held_out_no_attacks": {
+    "frames": 1440,
+    "stop": [
+      6771,
+      33314117764,
+      "frame limit reached"
+    ],
+    "interpreted_VU1_before_and_after": [
+      2172377,
+      0
+    ],
+    "same_stop_GS_capture_hashes_and_card": true,
+    "capture_count": 7
+  },
+  "timing": {
+    "mode": "headless, SDL dummy, no framebuffer capture, snapshots or PCM dumping",
+    "frames_per_run": 480,
+    "order": [
+      "baseline",
+      "candidate",
+      "candidate",
+      "baseline"
+    ],
+    "runs": [
+      {
+        "branch": "baseline",
+        "CPU_seconds": 17.328543,
+        "elapsed_seconds": 17.299549415998627,
+        "interpreted_VU1": 754273
+      },
+      {
+        "branch": "candidate",
+        "CPU_seconds": 4.767301000000001,
+        "elapsed_seconds": 4.73278137500165,
+        "interpreted_VU1": 0
+      },
+      {
+        "branch": "candidate",
+        "CPU_seconds": 4.759863999999999,
+        "elapsed_seconds": 4.680866042035632,
+        "interpreted_VU1": 0
+      },
+      {
+        "branch": "baseline",
+        "CPU_seconds": 17.334977000000002,
+        "elapsed_seconds": 17.287779832957312,
+        "interpreted_VU1": 754273
+      }
+    ],
+    "CPU_means_seconds": {
+      "candidate": 4.7635825,
+      "baseline": 17.331760000000003
+    },
+    "CPU_reduction_percent": 72.51529850401806
+  },
+  "processes": {
+    "replay_groups_closed": 7,
+    "successful_cli_groups_closed": 3
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C631-lahkesis-aot/C631-lahkesis-aot-proof.zip",
+    "sha256": "b03d2804f97452ea1782faa49186d2df532c456e6f9673f6f4713cb76e65e15b",
+    "bytes": 144206,
+    "entries": 83
+  },
+  "limits": "Two bounded headless replays. The timing is CPU time of the child processes. Window cadence, physical audio and broader progression retain separate acceptance."
+}

@@ -247,6 +247,20 @@ the slot 8 altar eliminates 786 over 420 frames. The 33 shared captures,
 whole state, PCM, cycles, and card match within the pairs. The measurement
 covers VU1 dispatch and replay fidelity. [C272](../evidence/gow2-typhon-post-bane-vu-aot.json).
 
+### VU1 on the Lahkesis balcony
+
+The packaged `bae1ffe` CLI adds 285 recordings via `compile-vu` on a copy
+of the Metal profile. Interpreted calls fall from 2,185,480 to zero over
+1,440 combat frames. The v46 state and seven captures match C629. The
+48 kHz stereo PCM matches a fresh run of the original runner. Cycles and
+the card match in both comparisons. The no-attack control also reaches zero
+calls and preserves cycles, GS counters, the card and seven captures.
+
+Across four 480-frame replays in ABBA order, with headless Metal 2× and
+capture disabled, mean CPU time drops from 17.33 s to 4.76 s (72.5%).
+Presentation cadence and physical audio have separate measurements.
+[C631](../evidence/gow2-lahkesis-vu-aot-c631.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU
