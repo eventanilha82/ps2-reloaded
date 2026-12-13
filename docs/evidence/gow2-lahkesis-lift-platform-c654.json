@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "C654",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "checkpoint": {
+    "frame": 11953,
+    "sha256": "a60638938cf0292bee658450025bd5783edf5281efe15e04d7c79965428f4df4"
+  },
+  "scene": {
+    "steps": {
+      "run": "carry-across-open-floor",
+      "frame": 12524
+    },
+    "platform": {
+      "run": "turn-onto-lift-platform",
+      "frame": 12788
+    },
+    "r1_pair": {
+      "control": "platform-body-hold-control",
+      "variant": "platform-body-drop-r1",
+      "same_ppm_frames_before_input": [
+        12012,
+        12166,
+        12320,
+        12474,
+        12628,
+        12782
+      ],
+      "added_r1_frame": 12803,
+      "compare_after_frame": 12936
+    },
+    "align_and_press": {
+      "run": "align-r1-at-lift-handle",
+      "captures": [
+        12880,
+        13064
+      ]
+    }
+  },
+  "stops": {
+    "carry-toward-lift": [
+      12739,
+      62677393926,
+      "frame limit reached"
+    ],
+    "carry-across-open-floor": [
+      12563,
+      61811452803,
+      "frame limit reached"
+    ],
+    "carry-up-lift-steps": [
+      12768,
+      62820077406,
+      "frame limit reached"
+    ],
+    "turn-onto-lift-platform": [
+      12794,
+      62948000524,
+      "frame limit reached"
+    ],
+    "platform-body-hold-control": [
+      12943,
+      63681098407,
+      "frame limit reached"
+    ],
+    "platform-body-drop-r1": [
+      12943,
+      63681098401,
+      "frame limit reached"
+    ],
+    "align-r1-at-lift-handle": [
+      13146,
+      64679882765,
+      "frame limit reached"
+    ]
+  },
+  "scope": {
+    "pt": "Kratos chega aos degraus com o corpo e depois alcança a plataforma circular. As capturas após os comandos R1 testados mostram o mecanismo no nível superior com cães ativos. Depósito do corpo e descida seguem pendentes.",
+    "en": "Kratos reaches the steps with the body and later stands on the circular platform. The sampled R1 runs show the mechanism upstairs with active hounds. Corpse placement and descent remain open.",
+    "test_conditions": "Seven Reloaded GS/Metal 2x replays, no window, dummy audio output, memory cards unchanged. No PCSX2 parity claim."
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C654-lahkesis-platform-proof.zip",
+    "bytes": 883688,
+    "sha256": "c0854a42bbf65768f53e9914aab28e66be41a77296213688b2d1dca3852b8e47",
+    "entries": 42
+  }
+}

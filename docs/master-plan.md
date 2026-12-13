@@ -1170,9 +1170,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   do estado v46 do quadro 11.953, o ✕
   fecha a mensagem até o quadro 11.990. O analógico desloca Kratos com o
   corpo no ombro, enquanto o controle de analógico mantém o tutorial
-  aberto. O cartão preserva o SHA-256. A chegada à plataforma e a
-  operação do elevador seguem em aberto.
+  aberto. O cartão preserva o SHA-256.
   [C652](evidence/gow2-lahkesis-body-tutorial-c652.json).
+  No C654, Kratos carrega o corpo até os degraus e depois sobe à
+  plataforma circular. Seis capturas coincidem antes do R1 adicional.
+  As capturas após os comandos mostram o elevador no nível superior, com
+  cães ativos. A posição final do corpo e a descida seguem em aberto.
+  [C654](evidence/gow2-lahkesis-lift-platform-c654.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

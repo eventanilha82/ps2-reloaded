@@ -1163,9 +1163,13 @@ open while independent work may continue.
   v46 state at frame 11,953, Cross
   dismisses the message by frame 11,990. The stick moves Kratos with the
   body on his shoulder, while the stick-only control leaves the tutorial
-  open. The memory card retains its SHA-256. Arrival at the platform and
-  operating the lift remain open.
+  open. The memory card retains its SHA-256.
   [C652](../evidence/gow2-lahkesis-body-tutorial-c652.json).
+  In C654, Kratos carries the body to the steps and then stands on the
+  circular platform. Six captures match before the added R1 input.
+  The later captures show the lift upstairs with active hounds.
+  The body's final position and the descent remain open.
+  [C654](../evidence/gow2-lahkesis-lift-platform-c654.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
