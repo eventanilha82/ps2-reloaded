@@ -1359,6 +1359,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   original. Em quatro replays de 480 quadros sem janela, o tempo médio de
   CPU cai de 17,33 s para 4,76 s. A medição em janela tem
   aceite próprio. [C631](evidence/gow2-lahkesis-vu-aot-c631.json).
+  O C632 compara os runners em janela Metal 2× durante 1.440 quadros de
+  combate. Com saída 1920×1440, a cadência medida sobe de 24,27 para 59,96
+  apresentações/s. O CoreAudio passa de 264 faltas de amostras a zero.
+  A escuta e as transições de janela seguem abertas.
+  [C632](evidence/gow2-lahkesis-metal-window-c632.json).
   Na mão do Titã, o C604 acrescenta um programa via `compile-vu` da CLI
   C590. Os seis replays passam de 923 chamadas interpretadas a zero e
   preservam estados integrais, 69 capturas, ciclos, PCM e cartões.

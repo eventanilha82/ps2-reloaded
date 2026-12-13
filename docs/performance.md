@@ -266,6 +266,14 @@ sem capturas, o tempo médio de CPU cai de 17,33 s para 4,76 s (72,5%).
 A cadência de apresentação e o áudio físico têm medições próprias.
 [C631](evidence/gow2-lahkesis-vu-aot-c631.json).
 
+O C632 repete o combate em janela Metal 2× com saída de 1920×1440 e
+CoreAudio integrado. Os dois runners completam 1.440 quadros no mesmo
+checkpoint e registram os mesmos ciclos e contadores do GS. Os timestamps
+dos drawables mostram 24,27 → 59,96 apresentações/s e p99 de 50,00 → 16,67 ms.
+As faltas de amostras no CoreAudio passam de 264 a zero. A confirmação
+externa de foco, as transições de janela e a escuta acompanhada seguem
+abertas. [C632](evidence/gow2-lahkesis-metal-window-c632.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

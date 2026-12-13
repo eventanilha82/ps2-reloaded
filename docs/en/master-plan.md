@@ -1349,6 +1349,11 @@ and full campaigns explicit.
   replays, mean CPU time drops from 17.33 s to 4.76 s. Windowed performance
   retains separate acceptance.
   [C631](../evidence/gow2-lahkesis-vu-aot-c631.json).
+  C632 compares the runners across 1,440 combat frames in a Metal 2×
+  window. At 1920×1440 output, measured cadence rises from 24.27 to 59.96
+  presentations/s. CoreAudio underruns fall from 264 to zero. Attended
+  listening and window transitions remain open.
+  [C632](../evidence/gow2-lahkesis-metal-window-c632.json).
   At the Titan's hand, C604 adds one program through `compile-vu` in the
   C590 CLI. The six replays go from 923 interpreted calls to zero and
   preserve whole states, 69 captures, cycles, PCM and cards.

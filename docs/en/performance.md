@@ -261,6 +261,14 @@ capture disabled, mean CPU time drops from 17.33 s to 4.76 s (72.5%).
 Presentation cadence and physical audio have separate measurements.
 [C631](../evidence/gow2-lahkesis-vu-aot-c631.json).
 
+C632 repeats the fight windowed at Metal 2× with 1920×1440 output and
+built-in CoreAudio. Both runners complete 1,440 frames from the same state
+and report the same cycles and GS counters. Drawable timestamps show
+24.27 → 59.96 presentations/s, with p99 falling from 50.00 to 16.67 ms.
+CoreAudio underruns fall from 264 to zero. External focus confirmation,
+window transitions and attended listening remain open.
+[C632](../evidence/gow2-lahkesis-metal-window-c632.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

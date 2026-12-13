@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "C632",
+  "date": "2026-12-13",
+  "scope": "Bounded Metal 2x windowed presentation and integrated CoreAudio comparison at Lahkesis.",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "source_build": "C631",
+  "game": "gow2",
+  "internal_scale": 2,
+  "mixer": "web-recomp",
+  "checkpoint_frame": 5331,
+  "frames_per_run": 1440,
+  "measurement": {
+    "presentation_signal": "Positive unique CAMetalDrawable presentedTime callbacks",
+    "trim_ms_start_end": [
+      650,
+      120
+    ],
+    "audio_device": "Built-in CoreAudio output",
+    "run_order": [
+      "candidate",
+      "baseline"
+    ],
+    "external_focus_verified": false
+  },
+  "runs": {
+    "baseline": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "GS": [
+        6771,
+        1449128148,
+        149042482,
+        0
+      ],
+      "interpreted_VU1": 2185480,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 2775,
+        "underruns": 264,
+        "concealed_frames": 1688224,
+        "refill_callbacks": 1600,
+        "write_stalls": 0,
+        "peak_frames": 3840,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 1415,
+        "measured_seconds": 58.3,
+        "presentations_per_second": 24.271,
+        "p50_ms": 50.000125,
+        "p95_ms": 50.000375,
+        "p99_ms": 50.000458,
+        "max_ms": 66.667167,
+        "over_25_ms": 1367
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "sizes": {
+        "1920x1440": 1438
+      },
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1441,
+        "published_acquisitions": 1441,
+        "callbacks": 1441,
+        "callbacks_with_zero_presented_time": 3,
+        "positive_callbacks": 1438,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.316167
+      },
+      "external_focus_verified": false,
+      "recovered_ms_to_drawable_after_confirmation": {},
+      "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114"
+    },
+    "candidate": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "GS": [
+        6771,
+        1449128148,
+        149042482,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 1388,
+        "measured_seconds": 23.15,
+        "presentations_per_second": 59.956,
+        "p50_ms": 16.666792,
+        "p95_ms": 16.666875,
+        "p99_ms": 16.666958,
+        "max_ms": 33.3335,
+        "over_25_ms": 1
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "sizes": {
+        "1920x1440": 1432
+      },
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1439,
+        "published_acquisitions": 1439,
+        "callbacks": 1439,
+        "callbacks_with_zero_presented_time": 7,
+        "positive_callbacks": 1432,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.353333
+      },
+      "external_focus_verified": false,
+      "recovered_ms_to_drawable_after_confirmation": {},
+      "runner_sha256": "54a065a6c0c772e9aab0ba2545a656394b7f978a9dd3f0f99a4e10981e532f32"
+    }
+  },
+  "controls": {
+    "same_frame_limit_cycles_and_gs_counters": true,
+    "window_minus_headless_GS": {
+      "frames": 0,
+      "gif_qwords": 0,
+      "primitives": 4,
+      "host_errors": 0
+    },
+    "foreground_probe_pilot_excluded": true,
+    "foreground_probe_pilot": {
+      "loaded_frame": 5331,
+      "stop": [5776, 28418598367, "window closed"],
+      "external_focus_verified": false,
+      "exclusion": "The harness stopped the calibration when the external window observer could not confirm focus. The two complete runs used presentation-only measurement."
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C632-lahkesis-visible/C632-lahkesis-window-proof.zip",
+    "sha256": "9ea5790161f5e84f91ef4e37baed6015f6eee8421132063ab1cd8bd4e78340d4",
+    "bytes": 81563,
+    "entries": 26
+  },
+  "limits": "One 2x scene on the Apple display. External focus and window transition acceptance and repeated physical listening remain open."
+}
