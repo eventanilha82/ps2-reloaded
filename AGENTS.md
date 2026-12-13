@@ -54,5 +54,5 @@ GoW I/II são os primeiros jogos de referência. Priorize GS/Metal no macOS ARM6
 - Git: trabalhe somente em `main`, com commits focados no formato
   Conventional Commits e revisão independente dos lotes. Não reescreva
   histórico publicado. Atualize as páginas PT/EN relacionadas e execute
-  `scripts/check.sh` antes de enviar. O remoto deve permanecer privado.
+  `scripts/check.sh` antes de enviar. O repositório no GitHub é público.
 

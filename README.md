@@ -100,16 +100,17 @@ wgpu e as duas fontes fixadas do modelo EE dentro do workspace.
 Use o Cargo wrapper para manter o cache local.
 
 ```sh
+git clone https://github.com/eventanilha82/ps2-reloaded.git
+cd ps2-reloaded
 ./scripts/bootstrap.sh
 ./script/build_and_run.sh
 ```
 
-O segundo comando compila a CLI em release e executa `doctor`. O diagnóstico
+`build_and_run.sh` compila a CLI em release e executa `doctor`. O diagnóstico
 mostra o estado das ferramentas por alvo e distingue cache atual de preparo
 pendente; [estados e alcance](docs/development.md#diagnóstico-das-ferramentas).
 Use `./script/build_and_run.sh --debug <comando>` para uma sessão LLDB.
 Revisões e artefatos ficam fixados em [pins.toml](third_party/pins.toml) e [Cargo.lock](Cargo.lock).
-O repositório é privado; clone e acesso exigem uma conta autorizada.
 
 ## Compilar e executar
 

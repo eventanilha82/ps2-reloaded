@@ -97,16 +97,17 @@ and the two pinned EE model sources within the workspace. Use the Cargo
 wrapper to keep its cache local.
 
 ```sh
+git clone https://github.com/eventanilha82/ps2-reloaded.git
+cd ps2-reloaded
 ./scripts/bootstrap.sh
 ./script/build_and_run.sh
 ```
 
-The second command builds the release CLI and runs `doctor`. Diagnostics show
+`build_and_run.sh` builds the release CLI and runs `doctor`. Diagnostics show
 per-target tool availability and distinguish a current cache from pending
 preparation; [states and scope](docs/en/development.md#tool-diagnostics).
 Use `./script/build_and_run.sh --debug <command>` for an LLDB session.
 Revisions/artifacts are pinned in [pins.toml](third_party/pins.toml) and [Cargo.lock](Cargo.lock).
-The repository is private; cloning/access requires an authorized account.
 
 ## Build and run
 
