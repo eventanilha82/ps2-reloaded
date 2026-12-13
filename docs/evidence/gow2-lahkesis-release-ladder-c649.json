@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "id": "C649",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "backend": "GS/Metal",
+  "internal_scale": 2,
+  "mixer": "web-recomp",
+  "window": false,
+  "audio_output": "dummy",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "all_cards_preserved": true,
+  "initial_checkpoint": {
+    "source": "gow2-lahkesis-release-guards-c629.json",
+    "key": "reach-ladder",
+    "frame": 9012,
+    "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+  },
+  "matched_control": {
+    "without_pull_up": "retreat-center-long",
+    "with_pull_up": "retreat-pull-up",
+    "added_cross_offsets": [
+      "169:cross:8",
+      "193:cross:8",
+      "217:cross:8"
+    ],
+    "first_added_cross_frame": 9181,
+    "matching_captured_frames_before_first_added_cross": [
+      9024,
+      9071,
+      9118,
+      9165
+    ],
+    "control_observation": "Kratos hangs below the ladder, then returns to the lower balcony.",
+    "pull_up_observation": "Kratos pulls onto the platform and is on the ladder at frame 9306."
+  },
+  "courtyard_observation": {
+    "run": "ladder-to-courtyard",
+    "courtyard_capture_frame": 9752,
+    "dogs_capture_frame": 9936,
+    "representative_capture": {
+      "proof": "courtyard",
+      "member": "courtyard-9936.ppm",
+      "sha256": "5af4540750f5f3fc7e216e82cb21106d357010f0677002a971eef3c06c5684e3"
+    }
+  },
+  "courtyard_checkpoint": {
+    "frame": 10221,
+    "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62",
+    "version": 46,
+    "proof": "courtyard",
+    "member": "end.state"
+  },
+  "fresh_process_resume": {
+    "run": "resume-courtyard",
+    "observed": "The dogs and combat are visible in the courtyard.",
+    "stop": [
+      10656,
+      52428783963,
+      "frame limit reached"
+    ]
+  },
+  "reference": "gow2-lahkesis-ladder-c627.json",
+  "scope": "The release runner reaches the same courtyard documented for PCSX2 in C627. The checkpoint resumes in a fresh process. The hall beyond the courtyard, continuous versus resumed parity and the rest of the campaign remain open.",
+  "proofs": {
+    "controls": {
+      "file": ".work/m5-campaign/2026-12-13/C649-lahkesis-alignment/controls-proof.zip",
+      "bytes": 533014,
+      "sha256": "f4758b57bcaf7cbdbb2364b24f58423157f069824fa2212d7d4cff17c2ddeee5",
+      "entries": 33
+    },
+    "engagement": {
+      "file": ".work/m5-campaign/2026-12-13/C649-lahkesis-alignment/ladder-engagement-proof.zip",
+      "bytes": 169060,
+      "sha256": "47d6bd46f9a5ba6b1e25acbe8f6c8dd73e6db91321e027ad7c30be55b8cc88b7",
+      "entries": 12
+    },
+    "courtyard": {
+      "file": ".work/m5-campaign/2026-12-13/C649-lahkesis-alignment/courtyard-proof.zip",
+      "bytes": 18846575,
+      "sha256": "453bff2ac41383ac51a42ac6b81ad3dcbaaacac035b49586f6d45081648dd7ef",
+      "entries": 9
+    },
+    "resume": {
+      "file": ".work/m5-campaign/2026-12-13/C649-lahkesis-alignment/resume-proof.zip",
+      "bytes": 61011,
+      "sha256": "0b82cef58345479e0f556917be6a32bc421273c5aa382d23b9837e1b645827d7",
+      "entries": 7
+    }
+  },
+  "runs": {
+    "direct": {
+      "experiment": {
+        "label": "direct",
+        "span": 196,
+        "every": 36,
+        "axis": [
+          "57:ly:0:132"
+        ],
+        "press": [
+          "64:cross:7",
+          "88:cross:7"
+        ]
+      },
+      "stop": [
+        9208,
+        45304450207,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09036.ppm": "03332df077fba98e9b5d7382190864acddeced7f11030e42898fe87643974094",
+        "frame_09072.ppm": "35651ac7778926aab0af7a7450fa94ce4e01883ffc38e37c1c2ba551726a0c70",
+        "frame_09108.ppm": "6848421ab5c1bd977c4763d5a7b00600d3c70705dd10ae4bd32da05928de97ea",
+        "frame_09144.ppm": "ee0e085094d6a12050edc474221aec75893f567909e060565400eed19fd5c07a",
+        "frame_09180.ppm": "afae10cb7f41d596f37fb5c76538e029d3c7f5ccc74cff5740a589aeb844b3fd"
+      }
+    },
+    "left-20": {
+      "experiment": {
+        "label": "left-20",
+        "span": 196,
+        "every": 36,
+        "axis": [
+          "2:lx:0:20",
+          "57:ly:0:132"
+        ],
+        "press": [
+          "64:cross:7",
+          "88:cross:7"
+        ]
+      },
+      "stop": [
+        9208,
+        45304450203,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09036.ppm": "bd32bddb4d2d8781251d04c8698f8c511866fcb1578a4cd645ce2a5d7f17739a",
+        "frame_09072.ppm": "f0e8811371507b406402d3cfb7dd27f2919402d45cfff5ed5e77662f2cc96937",
+        "frame_09108.ppm": "bde8b831aa6dacdb3e671b7c4a624e79cccd0f7e25c10a00dfc8e1f9c9a83528",
+        "frame_09144.ppm": "6ed49232e605a886dc30eac270b701f5297a825a83e1fc71b74b039bb99820b6",
+        "frame_09180.ppm": "9c4b1c1fb85b36106240d7e9a5f8df0be9cd8e19d5f706914e44f89ee98b6312"
+      }
+    },
+    "left-44": {
+      "experiment": {
+        "label": "left-44",
+        "span": 196,
+        "every": 36,
+        "axis": [
+          "2:lx:0:44",
+          "57:ly:0:132"
+        ],
+        "press": [
+          "64:cross:7",
+          "88:cross:7"
+        ]
+      },
+      "stop": [
+        9208,
+        45304450203,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09036.ppm": "bd32bddb4d2d8781251d04c8698f8c511866fcb1578a4cd645ce2a5d7f17739a",
+        "frame_09072.ppm": "fc92b4bc6495d3a4ac5e7b24ea38c0b5ddf988eecb6fe0a733680c75fe6f2afb",
+        "frame_09108.ppm": "3b49a3d9ce3ce1c716b821f533cb0cbf3a646e2bd7e38835ab123782c18876e5",
+        "frame_09144.ppm": "d3c722acd3f8caa83ae0056dd5dbfafccf1e9a493644865e1588263c7ee60734",
+        "frame_09180.ppm": "1715ffde8780ab3da3227135fb38ab14996bf30a11a7a4d8fad5119b9358622a"
+      }
+    },
+    "air-left-early": {
+      "experiment": {
+        "label": "air-left-early",
+        "span": 243,
+        "every": 43,
+        "axis": [
+          "0:lx:0:64",
+          "67:ly:0:159"
+        ],
+        "press": [
+          "1:cross:7",
+          "25:cross:7",
+          "70:cross:8",
+          "94:cross:8"
+        ]
+      },
+      "stop": [
+        9255,
+        45535695843,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09030.ppm": "daa099f7d900d1252e5b6cff56bdc4f7ce9a5f7b1d3871aa3e1a0079672c4354",
+        "frame_09073.ppm": "0526d3fc386b88e253e3a9c580361fd9e387c07599024cd52d99bd0416c79e67",
+        "frame_09116.ppm": "b493dd13a64111ab382b8dabb5780a0839d0c09d3aa0fe7f77e993f7cf9c4052",
+        "frame_09159.ppm": "4c61e116897a193d320c86ebd523201a3e09d4cd17ffc242cf33cdb1afade1d7",
+        "frame_09202.ppm": "983111ae30c34523b9b8f569ae64c70935c9f5459ed0ec12ba5da7c56c01be9c",
+        "frame_09245.ppm": "0d41b8eb3d228518daeb6a4a5dec68ce5c96c1d82f72e7c0575c5e5ceda0835c"
+      }
+    },
+    "retreat-left": {
+      "experiment": {
+        "label": "retreat-left",
+        "span": 260,
+        "every": 47,
+        "axis": [
+          "0:ly:255:33",
+          "37:lx:0:47",
+          "89:ly:0:150"
+        ],
+        "press": [
+          "0:l1:16",
+          "93:cross:8",
+          "117:cross:8"
+        ]
+      },
+      "stop": [
+        9272,
+        45619337884,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09024.ppm": "da68725f3bb8dd6034bcad88e8248a46e3b07a32a9ecec84f92c788b3a77654d",
+        "frame_09071.ppm": "80302213d51fa9a6c41384d83975a0dd1ef51b5b7f4e81f67ae908d21d97d113",
+        "frame_09118.ppm": "217b3be7b6e948dbb69e9d31df438397650ec9a84900e1b37101adb5407e16d2",
+        "frame_09165.ppm": "89165a4f04dd77a41acf46aefb8efbfa4ada0f960c84fb728ebff15de9bffed7",
+        "frame_09212.ppm": "8c9cb1a52b94c793ef2aa454efc4c09a7ba8bddbd50e81bdd9523882b0c87ef3",
+        "frame_09259.ppm": "1533e8b1f759a1e20eabbf37966a24012598f5d7f3e217da96bf7aadc8b37ee9"
+      }
+    },
+    "retreat-air-left": {
+      "experiment": {
+        "span": 303,
+        "every": 47,
+        "axis": [
+          "0:ly:255:33",
+          "37:lx:0:47",
+          "89:ly:0:150",
+          "120:lx:0:49"
+        ],
+        "press": [
+          "0:l1:16",
+          "93:cross:8",
+          "117:cross:8"
+        ],
+        "label": "retreat-air-left"
+      },
+      "stop": [
+        9315,
+        45830903045,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09024.ppm": "da68725f3bb8dd6034bcad88e8248a46e3b07a32a9ecec84f92c788b3a77654d",
+        "frame_09071.ppm": "80302213d51fa9a6c41384d83975a0dd1ef51b5b7f4e81f67ae908d21d97d113",
+        "frame_09118.ppm": "217b3be7b6e948dbb69e9d31df438397650ec9a84900e1b37101adb5407e16d2",
+        "frame_09165.ppm": "f2d35da9205d47d107c67b38424604a878ddc94bb2418ab381c20912c4a15a5f",
+        "frame_09212.ppm": "1925579dccfbe288b7c8992f4d0c230647c0208627bf38eb61640f0ece207b0e",
+        "frame_09259.ppm": "ae45f3e2792557d2ab2bb4c3a9084efe84b7a66b41f696310dafcd62deb6da57",
+        "frame_09306.ppm": "2abbadecbb9f5bda0a24816d9fb2bb57f4f59d833005639be912e6d7310e24a2"
+      }
+    },
+    "retreat-air-late": {
+      "experiment": {
+        "span": 303,
+        "every": 47,
+        "axis": [
+          "0:ly:255:33",
+          "37:lx:0:47",
+          "89:ly:0:150",
+          "150:lx:0:42"
+        ],
+        "press": [
+          "0:l1:16",
+          "93:cross:8",
+          "117:cross:8"
+        ],
+        "label": "retreat-air-late"
+      },
+      "stop": [
+        9315,
+        45830903043,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09024.ppm": "da68725f3bb8dd6034bcad88e8248a46e3b07a32a9ecec84f92c788b3a77654d",
+        "frame_09071.ppm": "80302213d51fa9a6c41384d83975a0dd1ef51b5b7f4e81f67ae908d21d97d113",
+        "frame_09118.ppm": "217b3be7b6e948dbb69e9d31df438397650ec9a84900e1b37101adb5407e16d2",
+        "frame_09165.ppm": "dadc52805eb7b33c027ada89b9ade6193ff02362f77e24761bd0adf016a746f0",
+        "frame_09212.ppm": "f68e86a8da0f491166ab9109515efb8ad5722113f0a750d00af1b10cdcb97c5a",
+        "frame_09259.ppm": "1c0344f68e9cd4976f4b147ea4843101e85b78d9d7d3c7d80d0e4c2ab40b9b00",
+        "frame_09306.ppm": "a61c74c52ac2024e6b145890464cbf05c88ecb38666111b211214902266c190b"
+      }
+    },
+    "retreat-center-long": {
+      "experiment": {
+        "label": "retreat-center-long",
+        "span": 327,
+        "every": 47,
+        "axis": [
+          "0:ly:255:33",
+          "37:lx:0:131",
+          "89:ly:0:212"
+        ],
+        "press": [
+          "0:l1:16",
+          "93:cross:8",
+          "117:cross:8"
+        ]
+      },
+      "stop": [
+        9339,
+        45948985926,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09024.ppm": "da68725f3bb8dd6034bcad88e8248a46e3b07a32a9ecec84f92c788b3a77654d",
+        "frame_09071.ppm": "80302213d51fa9a6c41384d83975a0dd1ef51b5b7f4e81f67ae908d21d97d113",
+        "frame_09118.ppm": "e1a2eb367fb4974c7db7c77840014f64d51982d6587a77260b32511488f07ae4",
+        "frame_09165.ppm": "0b712b60eaca90d8d87ff9af06920e0a954b38a92c8354f0776a5f08f567df68",
+        "frame_09212.ppm": "642f6df30447b8db088c0e5951dc648a8df1488c74da4034001f21369f8d832b",
+        "frame_09259.ppm": "1628e69033dd2cd0b41a689dc1bae4e471c3a8c3de0efdd91e6dbc1055286c44",
+        "frame_09306.ppm": "4aae6ab5bc1b15dcdaa064132ea91cb39f1b7299d148abf31cbcc2b4f6e432f7"
+      }
+    },
+    "retreat-pull-up": {
+      "experiment": {
+        "label": "retreat-pull-up",
+        "span": 327,
+        "every": 47,
+        "axis": [
+          "0:ly:255:33",
+          "37:lx:0:131",
+          "89:ly:0:212"
+        ],
+        "press": [
+          "0:l1:16",
+          "93:cross:8",
+          "117:cross:8",
+          "169:cross:8",
+          "193:cross:8",
+          "217:cross:8"
+        ]
+      },
+      "stop": [
+        9339,
+        45948985921,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_09024.ppm": "da68725f3bb8dd6034bcad88e8248a46e3b07a32a9ecec84f92c788b3a77654d",
+        "frame_09071.ppm": "80302213d51fa9a6c41384d83975a0dd1ef51b5b7f4e81f67ae908d21d97d113",
+        "frame_09118.ppm": "e1a2eb367fb4974c7db7c77840014f64d51982d6587a77260b32511488f07ae4",
+        "frame_09165.ppm": "0b712b60eaca90d8d87ff9af06920e0a954b38a92c8354f0776a5f08f567df68",
+        "frame_09212.ppm": "e0ab0297d723cc7c1951b1b9d86472d0f100716e6705d2105014bbb60fddaab4",
+        "frame_09259.ppm": "05847bd6143173dbfd4935043b7821a18aedf45a019b048b1eaa2d4339f92b47",
+        "frame_09306.ppm": "c91f708aa58a059de2a35e2385ee0f2781ab13df66d706a9abb2d8303c8b3d07"
+      }
+    },
+    "ladder-to-courtyard": {
+      "experiment": {
+        "label": "ladder-to-courtyard",
+        "span": 1210,
+        "every": 184,
+        "axis": [
+          "0:ly:255:33",
+          "37:lx:0:131",
+          "89:ly:0:1112"
+        ],
+        "press": [
+          "0:l1:16",
+          "93:cross:8",
+          "117:cross:8",
+          "169:cross:8",
+          "193:cross:8",
+          "217:cross:8"
+        ],
+        "save": true
+      },
+      "stop": [
+        10222,
+        50293451883,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 9012,
+        "sha256": "32264b3412fc9006aa77591c5d8244d5704c872f8767ffda0caa91c54968a47e"
+      },
+      "checkpoint_out": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62",
+        "version": 46
+      },
+      "captures": {
+        "frame_09016.ppm": "c916ddc1f90249be22e26318fb40d308cfc83cc7844babaf5f97ab8300bfcb13",
+        "frame_09200.ppm": "e35625c9874d959117722373b205cdd8f38a278d7a55fd196603f08341cc4081",
+        "frame_09384.ppm": "e04fe39d50ee802384d6e8ab5ef080cbeb4f98b4ae7b5394889a748c550088fb",
+        "frame_09568.ppm": "cf8a88eadebdd4dac71cb5d70384ae8c4e14da704c7dc51dae95732a6543b8d6",
+        "frame_09752.ppm": "e5d9fc9ce25d8adf1d971f06825ad661a076c1c2a5d04b67888ce37685db6382",
+        "frame_09936.ppm": "5af4540750f5f3fc7e216e82cb21106d357010f0677002a971eef3c06c5684e3",
+        "frame_10120.ppm": "e0a62f67a85df0afbb334b4e992608eaf2c463fc871d55d92733163adca44ed8"
+      }
+    },
+    "resume-courtyard": {
+      "experiment": {
+        "label": "resume-courtyard",
+        "seed": "ladder-to-courtyard",
+        "span": 435,
+        "every": 87,
+        "press": [
+          "5:circle:7",
+          "31:circle:7",
+          "57:circle:7",
+          "83:circle:7",
+          "109:circle:7",
+          "135:circle:7",
+          "161:circle:7",
+          "187:circle:7",
+          "332:square:8",
+          "350:triangle:8",
+          "383:square:8",
+          "401:triangle:8"
+        ],
+        "axis": [
+          "213:lx:255:103"
+        ]
+      },
+      "stop": [
+        10656,
+        52428783963,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10266.ppm": "310e421f567d3549fd45508bde9fb259afbaf55ccb254ab8f70973d7ac975a49",
+        "frame_10353.ppm": "2be157dc904bff0a5d648e043c246e5a4f2ce4b1f27cd9f49026afe02e1d2d61",
+        "frame_10440.ppm": "44f047fa9787f11f7960871af3e8291f0c8ff81faef377d5c58386fe0aa34ace",
+        "frame_10527.ppm": "5954b73f6b569f22dd931e7562fa064859a95a9bec94394c9b69d1a071d8d90a",
+        "frame_10614.ppm": "8b4a0d7764af775c7c3c1fac2ef1ac2d0eb72f8c2110204434c9bc9d885dd2d2"
+      }
+    }
+  }
+}

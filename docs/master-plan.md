@@ -1136,8 +1136,7 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   segmentada chegam ao pátio com a mesma agenda absoluta de comandos.
   Divergem o estado final, cinco capturas em comum e o PCM final.
   Os dois ensaios param no quadro 13.323, com diferença de seis ciclos EE.
-  A chegada ao pátio em `bae1ffe`, a paridade das retomadas e o restante da
-  campanha seguem em aberto.
+  A paridade das retomadas e o restante da campanha seguem em aberto.
   [C627](evidence/gow2-lahkesis-ladder-c627.json).
   No C628, o runner `bae1ffe` em Metal 2× com `web-recomp` carrega pelo
   menu o save 10 gravado pelo PCSX2 no cartão da porta 1. A retomada v46
@@ -1148,8 +1147,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O C629 confirma o combate na mesma varanda em `bae1ffe` com uma rodada
   sem ataques e o mesmo analógico como controle. A tentativa chega junto à
   escada e o último quadro capturado, 10.382, mostra Kratos na varanda
-  inferior. O pátio no runner de entrega segue aberto.
+  inferior.
   [C629](evidence/gow2-lahkesis-release-guards-c629.json).
+  O C649 parte do mesmo checkpoint de `bae1ffe` em Metal 2× com
+  `web-recomp`. As quatro capturas anteriores ao primeiro ✕ adicional
+  coincidem nos dois ensaios. No controle, Kratos volta à varanda inferior.
+  Com o botão, ele sobe à plataforma e alcança a escada. O replay estendido
+  chega ao pátio dos cães e grava o estado v46 no quadro 10.221. Outro processo
+  retoma o estado até o quadro 10.656, com o cartão intacto.
+  O salão seguinte no runner de entrega segue em aberto.
+  [C649](evidence/gow2-lahkesis-release-ladder-c649.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

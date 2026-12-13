@@ -1128,8 +1128,7 @@ open while independent work may continue.
   runs reach the courtyard with the same absolute input schedule. Their
   final state, five common captures and final PCM differ. Both runs stop
   at frame 13,323, with a six-cycle EE difference.
-  Reaching the courtyard on `bae1ffe`, resume parity and the remainder of
-  the campaign are open.
+  Resume parity and the remainder of the campaign are open.
   [C627](../evidence/gow2-lahkesis-ladder-c627.json).
   In C628, the `bae1ffe` runner uses Metal 2× and `web-recomp` to load save
   10, written by PCSX2, from the menu for memory card slot 1. The v46 resume
@@ -1141,8 +1140,16 @@ open while independent work may continue.
   C629 confirms combat on the same balcony on `bae1ffe` with a no-attack
   control using the same stick inputs. The attempt reaches the side of the
   ladder and the last captured frame, 10,382, shows Kratos on the lower
-  balcony. The courtyard remains open on the release runner.
+  balcony.
   [C629](../evidence/gow2-lahkesis-release-guards-c629.json).
+  C649 uses the same `bae1ffe` checkpoint in Metal 2× with `web-recomp`.
+  The four captures before the first added Cross input match. Kratos
+  returns to the lower balcony in the control. The added input pulls him
+  onto the platform and up to the ladder. The longer replay reaches the
+  hound courtyard and saves a v46 state at frame 10,221. A fresh process
+  resumes it through frame 10,656 with the card intact. The next hall on
+  the release runner remains open.
+  [C649](../evidence/gow2-lahkesis-release-ladder-c649.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
