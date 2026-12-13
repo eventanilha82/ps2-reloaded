@@ -425,11 +425,24 @@ Cada trecho estável em tela cheia dura cerca de 3 s.
 Lahkesis a 13 ms registra uma ativação fora do roteiro cerca de
 810 ms antes da troca de foco planejada. A ação roteirizada encontra
 o jogo já fora de foco e confirma a ativação do app de teste.
-A comparação de desempenho
-de GoW II precisa de repetição com foco controlado. O padrão de
-produção segue em 8 ms. A escuta acompanhada e a validação da
-candidata no pacote seguem abertas.
 [C641/C642](evidence/metal-drawable-wait-transitions-c642.json).
+
+O C643 repete Lahkesis na ordem 13 e 8 ms com o mesmo executável.
+As duas rodadas confirmam cada mudança de estado e mantêm o foco
+nos três intervalos em que o jogo deve estar à frente.
+
+| Espera | Apresentações/s em janela | Apresentações/s em tela cheia | Expirações no trecho estável em tela cheia | Faltas no CoreAudio na sessão |
+|---|---:|---:|---:|---:|
+| 13 ms | 59,37 | 60,00 | 0 | 1 |
+| 8 ms | 60,00 | 53,04 | 21 | 0 |
+
+Os trechos estáveis em tela cheia duram cerca de 3 s cada. A
+rodada de 13 ms registra 1.120 quadros de áudio ocultados. Os
+contadores de áudio abrangem a sessão inteira. O próximo ensaio
+precisa correlacionar o instante da falta na fila com as esperas do
+GS e as ações de janela. A produção usa 8 ms enquanto a candidata
+aguarda essa verificação, escuta acompanhada e validação no pacote.
+[C643](evidence/gow2-lahkesis-controlled-focus-c643.json).
 
 ## Raster GPU
 

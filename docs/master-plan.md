@@ -1520,10 +1520,14 @@ a homologação parcial e a campanha completa como critérios explícitos.
   C641 e C642 confirmam os estados das seis ações de janela por rodada
   em GoW I/II com esperas de 8 e 13 ms. As quatro rodadas em Metal 2×
   registram zero faltas no CoreAudio. Em GoW II a 13 ms, a ação
-  roteirizada encontra o jogo já fora de foco. A espera de produção
-  segue em 8 ms até repetir a comparação com foco controlado e validar a
-  escuta e o pacote da candidata.
+  roteirizada encontra o jogo já fora de foco.
   [C641/C642](evidence/metal-drawable-wait-transitions-c642.json).
+  O C643 repete GoW II com a ordem invertida e o foco confirmado.
+  No trecho estável em tela cheia, 13 ms mede 60 apresentações/s
+  e zero expirações, e 8 ms mede 53,04 apresentações/s e 21 expirações.
+  A sessão de 13 ms registra uma falta no CoreAudio. A adoção da
+  candidata exige localizar a falta na linha do tempo, validar a
+  escuta e conferir o pacote. [C643](evidence/gow2-lahkesis-controlled-focus-c643.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

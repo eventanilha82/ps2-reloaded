@@ -1509,9 +1509,14 @@ and full campaigns explicit.
   run in GoW I/II at 8 and 13 ms. All four Metal 2× runs record zero
   CoreAudio underruns. The scripted action in the 13 ms GoW II run
   finds the game already out of focus.
-  The production wait remains at 8 ms pending a repeat with
-  controlled focus, attended listening, and package validation.
   [C641/C642](../evidence/metal-drawable-wait-transitions-c642.json).
+  C643 repeats GoW II in reverse order with confirmed focus.
+  In the stable fullscreen segment, 13 ms measures 60 presentations/s
+  and zero timeouts, and 8 ms measures 53.04 presentations/s and 21
+  timeouts. The 13 ms session records one CoreAudio underrun. Changing
+  the 8 ms default requires timing evidence for the underrun, attended
+  listening, and package acceptance.
+  [C643](../evidence/gow2-lahkesis-controlled-focus-c643.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

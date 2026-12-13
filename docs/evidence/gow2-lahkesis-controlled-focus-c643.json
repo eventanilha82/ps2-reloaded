@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "id": "C643",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "GoW II at Lahkesis with Metal 2× and built-in CoreAudio. Two 1,440-frame replays use the same signed runner in reverse order from C642. Audio counters cover the whole session.",
+  "wait_sequence_ms": [
+    13,
+    8
+  ],
+  "window_drawable_px": [
+    1920,
+    1440
+  ],
+  "native_fullscreen_drawable_px": [
+    4480,
+    2520
+  ],
+  "focus_requirement": "Confirm the six before/after window transitions and reject unscripted app activations in the three intervals that require game focus. The policy accepts the two C641 trials and C642 at 8 ms and rejects C642 at 13 ms.",
+  "common": {
+    "checkpoint_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+    "signed_runner_sha256": "890397c53ccca162fd4baaa715c7237a7aed0479499624f5cb3599764d468b4d",
+    "GS_object_sha256": "59d63ad1100b5d593bbf26a7a417415afd00fa60dff02f5ff514f52af288a8bb",
+    "stop": [
+      6771,
+      33314117764,
+      "frame limit reached"
+    ],
+    "GS": [
+      6771,
+      1449128148,
+      149042482,
+      0
+    ],
+    "interpreted_VU1": 0
+  },
+  "cases": {
+    "wait_13_ms": {
+      "video_window": {
+        "intervals": 567,
+        "measured_seconds": 9.55,
+        "presentations_per_second": 59.372,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.66725,
+        "max_ms": 66.666583,
+        "over_25_ms": 3
+      },
+      "video_fullscreen": {
+        "intervals": 185,
+        "measured_seconds": 3.083,
+        "presentations_per_second": 60.0,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667125,
+        "max_ms": 16.667167,
+        "over_25_ms": 0
+      },
+      "recovered_ms_after_confirmation": {
+        "fullscreen_enter": 14.149,
+        "fullscreen_exit": 24.486,
+        "restore": 10.798,
+        "focus_return": 5.099
+      },
+      "minimized_stable_seconds": 1.7356741666197777,
+      "minimized_stable_presentations": 0,
+      "focus": {
+        "qualified": true,
+        "observed_action_edges": {
+          "focus_loss": [
+            1,
+            0
+          ],
+          "focus_return": [
+            0,
+            1
+          ],
+          "fullscreen_enter": [
+            false,
+            true
+          ],
+          "fullscreen_exit": [
+            true,
+            false
+          ],
+          "minimize": [
+            false,
+            true
+          ],
+          "restore": [
+            true,
+            false
+          ]
+        },
+        "mismatched_action_edges": [],
+        "unexpected_activations": [],
+        "required_focused_intervals_ms": {
+          "before_scheduled_focus_loss": [
+            329999435.14733344,
+            330002542.9937501
+          ],
+          "after_scheduled_focus_return": [
+            330005474.4573334,
+            330015552.2432084
+          ],
+          "after_restore": [
+            330019068.7598334,
+            330023526.22679174
+          ]
+        }
+      },
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1128,
+        "underruns": 1,
+        "concealed_frames": 1120,
+        "refill_callbacks": 1,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "proof": {
+        "file": ".work/m6-native-window/2026-12-13/C643-lahkesis-controlled-focus/wait-13-proof.zip",
+        "bytes": 43497,
+        "sha256": "ab9da035bdcf2640111a8becbbc29fd6db9de1dc91ffebe7c0d0494260591ce5",
+        "hashed_members": 13
+      },
+      "fullscreen_acquisition": {
+        "stable_host_time_ms": [
+          330008795.40712506,
+          330011892.24566674
+        ],
+        "take_misses": 0,
+        "take_timeouts": 0
+      }
+    },
+    "wait_8_ms": {
+      "video_window": {
+        "intervals": 552,
+        "measured_seconds": 9.2,
+        "presentations_per_second": 60.0,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667,
+        "max_ms": 16.667708,
+        "over_25_ms": 0
+      },
+      "video_fullscreen": {
+        "intervals": 160,
+        "measured_seconds": 3.017,
+        "presentations_per_second": 53.039,
+        "p50_ms": 16.666688,
+        "p95_ms": 33.3335,
+        "p99_ms": 33.333583,
+        "max_ms": 33.333667,
+        "over_25_ms": 21
+      },
+      "recovered_ms_after_confirmation": {
+        "fullscreen_enter": 11.497,
+        "fullscreen_exit": 13.531,
+        "restore": 1.186,
+        "focus_return": 11.401
+      },
+      "minimized_stable_seconds": 1.7303316249847411,
+      "minimized_stable_presentations": 0,
+      "focus": {
+        "qualified": true,
+        "observed_action_edges": {
+          "focus_loss": [
+            1,
+            0
+          ],
+          "focus_return": [
+            0,
+            1
+          ],
+          "fullscreen_enter": [
+            false,
+            true
+          ],
+          "fullscreen_exit": [
+            true,
+            false
+          ],
+          "minimize": [
+            false,
+            true
+          ],
+          "restore": [
+            true,
+            false
+          ]
+        },
+        "mismatched_action_edges": [],
+        "unexpected_activations": [],
+        "required_focused_intervals_ms": {
+          "before_scheduled_focus_loss": [
+            330024710.886125,
+            330027817.4222084
+          ],
+          "after_scheduled_focus_return": [
+            330030751.4970834,
+            330040809.6982501
+          ],
+          "after_restore": [
+            330044361.72687507,
+            330048459.58550006
+          ]
+        }
+      },
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "proof": {
+        "file": ".work/m6-native-window/2026-12-13/C643-lahkesis-controlled-focus/wait-8-proof.zip",
+        "bytes": 43234,
+        "sha256": "7df44b8a6d0852180f7999ad7f6ce8ea5f07c78345b2e6c35672dfec211c577e",
+        "hashed_members": 13
+      },
+      "fullscreen_acquisition": {
+        "stable_host_time_ms": [
+          330034098.07116675,
+          330037157.3228334
+        ],
+        "take_misses": 21,
+        "take_timeouts": 21
+      }
+    }
+  },
+  "reproduce": "python3 -B .work/m6-native-window/2026-12-13/C643-lahkesis-controlled-focus/run.py",
+  "disposition": "Keep the shipping wait at 8 ms. At 13 ms the fullscreen sample reaches 60 presentations/s and CoreAudio reports one underrun with 1120 concealed audio frames. The aggregate audio counters cannot locate the underrun relative to the window actions.",
+  "open": [
+    "Time-correlate queue deficits, callbacks and GS waits with window actions in a longer paired test",
+    "Attended listening and release-package acceptance"
+  ]
+}

@@ -416,11 +416,23 @@ Each stable fullscreen segment lasts about 3 s.
 The 13 ms Lahkesis run records an unscripted activation about 810 ms
 before the planned focus change. The game is already out of focus
 at the scripted action, which confirms activation of the test app.
-The GoW II performance comparison
-needs a repeat with controlled focus. The production default remains
-8 ms. Attended listening and candidate validation in the release
-package remain open.
 [C641/C642](../evidence/metal-drawable-wait-transitions-c642.json).
+
+C643 repeats Lahkesis at 13 ms and then at 8 ms with the same
+executable. Both runs confirm each change of window state and
+keep the game focused during the three required intervals.
+
+| Wait | Windowed presentations/s | Fullscreen presentations/s | Stable fullscreen timeouts | CoreAudio underruns for the session |
+|---|---:|---:|---:|---:|
+| 13 ms | 59.37 | 60.00 | 0 | 1 |
+| 8 ms | 60.00 | 53.04 | 21 | 0 |
+
+Each stable fullscreen segment lasts about 3 s. The 13 ms run
+records 1,120 concealed audio frames. The audio counters cover the
+whole session. The next test needs to correlate the queue shortfall
+with GS waits and window actions. Production uses 8 ms while the
+candidate awaits that check, attended listening, and package validation.
+[C643](../evidence/gow2-lahkesis-controlled-focus-c643.json).
 
 ## GPU raster
 
