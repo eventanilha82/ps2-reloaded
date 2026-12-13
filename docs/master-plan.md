@@ -1209,10 +1209,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O controle com o mesmo movimento fica no piso superior. O R1 aciona a
   descida do elevador vazio. No piso inferior, o peso de Kratos abre a
   primeira grade. Ao sair da placa, a grade fecha, como no controle do
-  Reloaded em C657. A coleta na referência e a travessia das duas grades
-  com o corpo seguem abertas. Os quadros 24.260 e 24.362 preservam os
-  pontos de retomada perto dos baús e no piso inferior.
+  Reloaded em C657. Os quadros 24.260 e 24.362 preservam os pontos
+  de retomada perto dos baús e no piso inferior.
   [C658](evidence/gow2-lahkesis-reference-c658.json).
+  No C659, o PCSX2 recolhe o corpo com R1 e o leva ao piso inferior.
+  O corpo na placa mantém a primeira grade aberta depois que Kratos se
+  afasta. O R1 e o analógico para baixo acionam a manivela. A segunda grade
+  fecha quando Kratos espera. O roteiro de movimento de C657 atravessa
+  as duas grades, e o quadro 29.390 reabre no pátio. A campanha segue em
+  validação a partir desse ponto. [C659](evidence/gow2-lahkesis-reference-gates-c659.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

@@ -1202,10 +1202,15 @@ open while independent work may continue.
   the same movement stays upstairs. R1 sends the empty lift down.
   Kratos's weight opens the first gate on the lower floor. It closes
   when he steps off the plate, as in the Reloaded control in C657.
-  Pickup on the reference and traversal of both gates with the body
-  remain open. Frames 24,260 and 24,362 preserve the chests and the
-  lower-floor checkpoints.
+  Frames 24,260 and 24,362 preserve the chests and the lower-floor
+  checkpoints.
   [C658](../evidence/gow2-lahkesis-reference-c658.json).
+  In C659, PCSX2 picks up the body with R1 and takes it to the lower
+  floor. The body on the plate keeps the outer gate open after Kratos
+  leaves it. Holding R1 and pulling down operates the crank. The inner
+  gate closes while Kratos waits. The C657 movement sequence crosses
+  both gates, and frame 29,390 reopens in the courtyard. Campaign
+  validation continues from there. [C659](../evidence/gow2-lahkesis-reference-gates-c659.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

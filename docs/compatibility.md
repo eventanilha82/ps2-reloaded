@@ -373,8 +373,11 @@ comparativo das grades entre os runtimes mantém aceite próprio.
 
 No C658, o PCSX2 chega ao piso inferior no elevador vazio. Kratos abre a
 primeira grade ao pisar na placa. A grade fecha ao sair, como no controle
-de C657 no Reloaded. A coleta do corpo e a travessia equivalente das duas
-grades na referência seguem abertas. [C658](evidence/gow2-lahkesis-reference-c658.json).
+de C657 no Reloaded. [C658](evidence/gow2-lahkesis-reference-c658.json).
+
+No C659, o PCSX2 repete a coleta, a descida com o corpo e a operação das
+duas grades observadas no Reloaded. A travessia usa o mesmo roteiro de
+analógico de C657. O estado 29.390 reabre no pátio. [C659](evidence/gow2-lahkesis-reference-gates-c659.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

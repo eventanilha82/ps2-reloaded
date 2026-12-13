@@ -377,8 +377,11 @@ The gates still require a comparison across both runtimes.
 
 In C658, PCSX2 reaches the lower floor on the empty lift. Kratos opens the
 first gate by standing on the plate. It closes when he steps off, as in
-the Reloaded control in C657. Pickup and the equivalent traversal of both
-gates on the reference remain open. [C658](../evidence/gow2-lahkesis-reference-c658.json).
+the Reloaded control in C657. [C658](../evidence/gow2-lahkesis-reference-c658.json).
+
+In C659, PCSX2 repeats the pickup, lift transport, and operation of both
+gates observed in Reloaded. Traversal uses the same C657 analog sequence.
+The frame 29,390 checkpoint reopens in the courtyard. [C659](../evidence/gow2-lahkesis-reference-gates-c659.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
