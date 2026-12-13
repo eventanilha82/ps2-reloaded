@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "id": "C657",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reload_base": "f6a003af65b72a7997035ec8f1e7e80ec939b2d1",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "runtime": {
+    "platform": "macOS ARM64",
+    "ee": "PS2 Web Recomp AOT",
+    "renderer": "original GS/Metal",
+    "scale": 2,
+    "presentation": "headless",
+    "audio_device": "SDL dummy"
+  },
+  "checkpoint_chain": [
+    {
+      "frame": 21571,
+      "sha256": "312c2e11ec954ffc348b971b04cc90bc19e348ea6aa4dc0bba5d209d497f09a8",
+      "version": 46
+    },
+    {
+      "frame": 21768,
+      "sha256": "978faf76d2f7446477e7ed6d20e179056ee79c79340d30d5a134f3fc092cb9b7",
+      "version": 46
+    },
+    {
+      "frame": 22295,
+      "sha256": "7500609c01e1830d95e278163b27b7ab2632de14f15ac9acfece646ad4cbabdd",
+      "version": 46
+    },
+    {
+      "frame": 23216,
+      "sha256": "a2020dfe0d07526addb8c7d4ff7679ec7b0c8e6a36581ad63f1ad0dad2c3b9f3",
+      "version": 46
+    },
+    {
+      "frame": 23275,
+      "sha256": "237dc1e5fda053175c53595a464dfad8f863b7cac51c00696463e9e0dacf9eed",
+      "version": 46
+    },
+    {
+      "frame": 23673,
+      "sha256": "0644ea160c352b3fa967dfd700d5b8cd37440ff122df0d5b8bde577c46a10a65",
+      "version": 46
+    }
+  ],
+  "durable_deltas": {
+    "lower-pickup": {
+      "source_frame": 21571,
+      "source_sha256": "312c2e11ec954ffc348b971b04cc90bc19e348ea6aa4dc0bba5d209d497f09a8",
+      "target_frame": 21768,
+      "target_sha256": "978faf76d2f7446477e7ed6d20e179056ee79c79340d30d5a134f3fc092cb9b7",
+      "version": 46,
+      "target_bytes": 46199808,
+      "delta_bytes": 5718785,
+      "delta_file": ".work/m5-campaign/2026-12-13/C657-lower-pickup-v46.zst",
+      "delta_sha256": "6f07d837ebe462b79b5daaec901f4deaca8de028ed55e08e267636dc123d5348",
+      "replay": "lower-pickup-saved",
+      "base_replay": "lower"
+    },
+    "plate-open": {
+      "source_frame": 21768,
+      "source_sha256": "978faf76d2f7446477e7ed6d20e179056ee79c79340d30d5a134f3fc092cb9b7",
+      "target_frame": 22295,
+      "target_sha256": "7500609c01e1830d95e278163b27b7ab2632de14f15ac9acfece646ad4cbabdd",
+      "version": 46,
+      "target_bytes": 46341875,
+      "delta_bytes": 5871564,
+      "delta_file": ".work/m5-campaign/2026-12-13/C657-plate-open-v46.zst",
+      "delta_sha256": "43a643025f8f40bd8a93db8e57218bfaf82a57c236fead0dbebff06f17496050",
+      "replay": "plate-open-saved",
+      "base_replay": "lower-pickup-saved"
+    },
+    "crank-released": {
+      "source_frame": 22295,
+      "source_sha256": "7500609c01e1830d95e278163b27b7ab2632de14f15ac9acfece646ad4cbabdd",
+      "target_frame": 23216,
+      "target_sha256": "a2020dfe0d07526addb8c7d4ff7679ec7b0c8e6a36581ad63f1ad0dad2c3b9f3",
+      "version": 46,
+      "target_bytes": 45861281,
+      "delta_bytes": 5302106,
+      "delta_file": ".work/m5-campaign/2026-12-13/C657-crank-released-v46.zst",
+      "delta_sha256": "d86820079df62b9dd5a68ab58c6f8339e92d3c46c50ba75393702a031fb4c092",
+      "replay": "crank-release-saved",
+      "base_replay": "plate-open-saved"
+    },
+    "crank-max-release": {
+      "source_frame": 22295,
+      "source_sha256": "7500609c01e1830d95e278163b27b7ab2632de14f15ac9acfece646ad4cbabdd",
+      "target_frame": 23275,
+      "target_sha256": "237dc1e5fda053175c53595a464dfad8f863b7cac51c00696463e9e0dacf9eed",
+      "version": 46,
+      "target_bytes": 45879398,
+      "delta_bytes": 5332635,
+      "delta_file": ".work/m5-campaign/2026-12-13/C657-crank-max-release-v46.zst",
+      "delta_sha256": "29d887aa30841f5e6d86f7e7d73d4dda345a33b58f12381f84e554334e29ba4d",
+      "replay": "crank-max-release-saved",
+      "base_replay": "plate-open-saved"
+    },
+    "gate-crossed": {
+      "source_frame": 23275,
+      "source_sha256": "237dc1e5fda053175c53595a464dfad8f863b7cac51c00696463e9e0dacf9eed",
+      "target_frame": 23673,
+      "target_sha256": "0644ea160c352b3fa967dfd700d5b8cd37440ff122df0d5b8bde577c46a10a65",
+      "version": 46,
+      "target_bytes": 45366520,
+      "delta_bytes": 4874860,
+      "delta_file": ".work/m5-campaign/2026-12-13/C657-gate-crossed-v46.zst",
+      "delta_sha256": "11eba2ad31908399cd0483958ff5bf206bb9d4358984fbc76adb6d5f68c2df05",
+      "replay": "gate-crossed-saved",
+      "base_replay": "crank-max-release-saved"
+    }
+  },
+  "matched_inputs": {
+    "lower_body_pickup": {
+      "negative": "lower-pickup-control",
+      "positive": "lower-pickup-saved",
+      "repeat": "lower-pickup-diagonal",
+      "added_input_frame": 21624,
+      "equal_prefix_frames": [
+        21600
+      ],
+      "repeat_equal_frames": [
+        21600,
+        21630,
+        21660,
+        21690,
+        21720,
+        21750
+      ]
+    },
+    "pressure_plate_deposit": {
+      "negative": "plate-carry-control",
+      "positive": "plate-open-saved",
+      "repeat": "plate-drop-from-center",
+      "added_input_frame": 22059,
+      "equal_prefix_frames": [
+        21840,
+        21924,
+        22008
+      ],
+      "repeat_equal_frames": [
+        21840,
+        21924,
+        22008,
+        22092,
+        22176,
+        22260
+      ]
+    }
+  },
+  "crank_tutorial": {
+    "case": "crank-tutorial-and-cross",
+    "opened_with_r1_frame": 22440,
+    "tutorial_visible_frame": 22724,
+    "cross_frame": 22747,
+    "dismissed_frame": 22816
+  },
+  "timed_gate": {
+    "control": "crank-without-pull",
+    "positive": "timed-gate-crank-and-release",
+    "input": "550:ly:255:334",
+    "pull_frame": 22845,
+    "released_at_frame": 23201,
+    "equal_prefix_frames": [
+      22352,
+      22528,
+      22704
+    ],
+    "open_frame": 23232,
+    "partly_reclosed_frame": 23408,
+    "idle_from_checkpoint": "gate-wait-for-reclosure",
+    "closed_frame": 23736,
+    "late_run_case": "gate-run-right-and-up",
+    "late_run_frame": 23580
+  },
+  "crossing": {
+    "control": "gate-max-run-aligned",
+    "positive": "gate-max-center-corridor",
+    "saved_repeat": "gate-crossed-saved",
+    "reopened": "gate-courtyard-reopened",
+    "added_axis": "184:lx:255:24",
+    "added_at_frame": 23459,
+    "equal_prefix_frames": [
+      23310,
+      23373,
+      23436
+    ],
+    "courtyard_frame": 23625,
+    "saved_frame": 23673,
+    "reopened_courtyard_frame": 23760,
+    "saved_repeat_equal_frames": [
+      23310,
+      23373,
+      23436,
+      23499,
+      23562,
+      23625
+    ]
+  },
+  "representative_captures": {
+    "body_stays_on_lift": "replays/lower-pickup-control/frame_21750.jpg",
+    "body_carried_on_lower_floor": "replays/lower-pickup-saved/frame_21750.jpg",
+    "plate_unweighted_after_leaving": "replays/plate-carry-control/frame_22260.jpg",
+    "body_deposited_on_plate": "replays/plate-open-saved/frame_22176.jpg",
+    "outer_gate_stays_open": "replays/plate-open-saved/frame_22260.jpg",
+    "body_near_plate_fails_to_hold_it": "replays/plate-drop-from-edge/frame_22176.jpg",
+    "crank_tutorial": "replays/crank-tutorial-and-cross/frame_22724.jpg",
+    "inner_gate_closed_without_pull": "replays/crank-without-pull/frame_23232.jpg",
+    "inner_gate_open_after_pull": "replays/timed-gate-crank-and-release/frame_23232.jpg",
+    "inner_gate_partly_reclosed": "replays/timed-gate-crank-and-release/frame_23408.jpg",
+    "inner_gate_closed_after_wait": "replays/gate-wait-for-reclosure/frame_23736.jpg",
+    "late_arrival_blocked": "replays/gate-run-right-and-up/frame_23580.jpg",
+    "fully_drawn_crank": "replays/crank-max-release-saved/frame_23254.jpg",
+    "reaches_inner_leaf": "replays/gate-max-run-aligned/frame_23625.jpg",
+    "reaches_courtyard_after_second_gate": "replays/gate-max-center-corridor/frame_23625.jpg",
+    "reproduced_courtyard": "replays/gate-crossed-saved/frame_23625.jpg",
+    "reopened_courtyard": "replays/gate-courtyard-reopened/frame_23760.jpg",
+    "plate_weighted_by_kratos_in_control": "replays/plate-carry-control/frame_22176.jpg"
+  },
+  "stops": {
+    "lower-pickup-control": {
+      "frame": 21769,
+      "ee_cycles": 107106077523,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "lower-pickup-saved": {
+      "frame": 21769,
+      "ee_cycles": 107106077525,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "lower-pickup-diagonal": {
+      "frame": 21769,
+      "ee_cycles": 107106077525,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "plate-carry-control": {
+      "frame": 22296,
+      "ee_cycles": 109698980765,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "plate-open-saved": {
+      "frame": 22296,
+      "ee_cycles": 109698980761,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "plate-drop-from-center": {
+      "frame": 22296,
+      "ee_cycles": 109698980761,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "plate-drop-from-edge": {
+      "frame": 22296,
+      "ee_cycles": 109698980764,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "crank-prompt-side-step": {
+      "frame": 22537,
+      "ee_cycles": 110884729685,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "crank-tutorial-and-cross": {
+      "frame": 22865,
+      "ee_cycles": 112498529041,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "crank-without-pull": {
+      "frame": 23455,
+      "ee_cycles": 115401399841,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "timed-gate-crank-and-release": {
+      "frame": 23455,
+      "ee_cycles": 115401399843,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "crank-release-saved": {
+      "frame": 23217,
+      "ee_cycles": 114230411284,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "gate-wait-for-reclosure": {
+      "frame": 23752,
+      "ee_cycles": 116862675484,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "gate-run-right-and-up": {
+      "frame": 23586,
+      "ee_cycles": 116045935562,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "gate-run-with-forward-rolls": {
+      "frame": 23586,
+      "ee_cycles": 116045935565,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "crank-max-release-saved": {
+      "frame": 23276,
+      "ee_cycles": 114520698363,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "gate-max-run-aligned": {
+      "frame": 23674,
+      "ee_cycles": 116478906123,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "gate-max-center-corridor": {
+      "frame": 23674,
+      "ee_cycles": 116478906122,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "gate-crossed-saved": {
+      "frame": 23674,
+      "ee_cycles": 116478906122,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "gate-courtyard-reopened": {
+      "frame": 23769,
+      "ee_cycles": 116946317525,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    }
+  },
+  "reference": {
+    "pcsx2_version": "2.8.2 x86_64",
+    "renderer": "software GS 1x",
+    "cpu": "EE recompiler",
+    "stops": {
+      "c657-ref-courtyard-grab": [
+        14212,
+        69924396231,
+        "frame limit reached"
+      ],
+      "c657-ref-power-round": [
+        14986,
+        73732569111,
+        "frame limit reached"
+      ],
+      "c657-ref-last-hounds": [
+        15851,
+        77988472911,
+        "frame limit reached"
+      ]
+    },
+    "source_frame": 13588,
+    "source_checkpoint_sha256": "b6f9af2dc31b93ea54366cccadb152bb39bdca05c05b2ae4751029df61aaa9d5",
+    "checkpoint": {
+      "frame": 15851,
+      "member": "checkpoint/reference-end-15851.p2s",
+      "bytes": 18349498,
+      "sha256": "f199fce62c9ecda913eba74a8cec2890e9a30a3756e278679810f214dcdc4d14"
+    },
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+    "observations": {
+      "court_with_active_hounds": "c657-ref-courtyard-grab/frame_14144.jpg",
+      "grab_kill_and_reward": "c657-ref-power-round/frame_14848.jpg",
+      "later_wave_active": "c657-ref-last-hounds/frame_15762.jpg"
+    },
+    "scope": "PCSX2 reference courtyard combat continued. The comparison at the lower-floor gates remains open.",
+    "proof": {
+      "file": ".work/m5-campaign/2026-12-13/C657-pcsx2-lahkesis-proof.zip",
+      "sha256": "e41d035393f45ab842ff2611603fd50fb3addc5209833b50c06e445839134645",
+      "bytes": 18755540,
+      "entries": 30
+    }
+  },
+  "scope": {
+    "verified": "Reloaded headless gameplay through the lower-floor body pickup, pressure plate, timed gate closure and traversal to the exterior courtyard. The reference PCSX2 gameplay is limited to the hound fight in the hall above.",
+    "pending": [
+      "PCSX2 comparison through both gates",
+      "Following bridge and campaign progression",
+      "Interactive audio, window transitions and final performance"
+    ]
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C657-lahkesis-lower-proof-v2.zip",
+    "bytes": 2892392,
+    "sha256": "79bb151642a8f5c97cd1c1fce08a693a2d5c6551207f1b3a73f346d0d3fe5d8f",
+    "entries": 135
+  }
+}

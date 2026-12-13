@@ -368,6 +368,13 @@ reaches the side of the ladder. The last captured frame, 10,382, shows
 Kratos on the lower balcony. The courtyard remains open on the release runner.
 [C629](../evidence/gow2-lahkesis-release-guards-c629.json).
 
+In C657, `bae1ffe` at Metal 2× resumes on the lower floor in Lahkesis.
+The body on the plate keeps the first gate open. The crank opens the
+second gate, which closes after release. A stick correction in the corridor takes Kratos through to the courtyard. Frame 23,673 reloads in the courtyard.
+The PCSX2 reference shows another wave of hounds in the hall above.
+The gates still require a comparison across both runtimes.
+[C657](../evidence/gow2-lahkesis-crank-c657.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

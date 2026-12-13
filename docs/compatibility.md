@@ -364,6 +364,13 @@ A tentativa chega junto à escada. No último quadro capturado, o 10.382,
 Kratos está na varanda inferior. O pátio segue aberto no runner de entrega.
 [C629](evidence/gow2-lahkesis-release-guards-c629.json).
 
+No C657, `bae1ffe` em Metal 2× retoma do piso inferior de Lahkesis.
+O corpo sobre a placa mantém a primeira grade aberta. A segunda abre
+com a manivela e fecha após a liberação. A correção do analógico no corredor leva Kratos ao pátio. O checkpoint 23.673 reabre no pátio.
+O PCSX2 mostra outra leva de cães no salão acima. O
+comparativo das grades entre os runtimes mantém aceite próprio.
+[C657](evidence/gow2-lahkesis-crank-c657.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

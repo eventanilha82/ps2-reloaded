@@ -1193,6 +1193,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   capturas da descida. A sequência do piso inferior e a comparação com o
   PCSX2 seguem abertas.
   [C656](evidence/gow2-lahkesis-lift-descent-c656.json).
+  No C657, Kratos recolhe o corpo no piso inferior e o deposita sobre a
+  placa. A primeira grade continua aberta depois que ele se afasta. O
+  controle que mantém o corpo no ombro deixa a grade fechar. A manivela
+  abre a segunda grade com R1 e analógico para baixo. O controle com R1
+  mantém a grade fechada. A espera no checkpoint da liberação confirma
+  o fechamento automático. A correção do analógico no corredor leva Kratos ao pátio. O
+  checkpoint 23.673 reabre no pátio.
+  O PCSX2 mostra outra leva de cães no quadro 15.762 e salva o checkpoint
+  no quadro 15.851. O comparativo das
+  grades entre os dois runtimes segue aberto.
+  [C657](evidence/gow2-lahkesis-crank-c657.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

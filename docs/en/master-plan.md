@@ -1186,6 +1186,17 @@ open while independent work may continue.
   reproduces all six descent captures. The lower-floor sequence and the
   PCSX2 comparison remain open.
   [C656](../evidence/gow2-lahkesis-lift-descent-c656.json).
+  In C657, Kratos picks up the body on the lower floor and places it on
+  the pressure plate. The first gate stays open after he steps away.
+  In the control, the gate closes while Kratos still carries the body.
+  Holding R1 and pulling the stick down moves the crank and opens the
+  second gate. The R1-only control leaves it closed. Waiting at the
+  release checkpoint confirms automatic closure. A stick correction in the corridor takes Kratos through to the courtyard.
+  Frame 23,673 reloads in the courtyard.
+  PCSX2 shows another wave of hounds at frame 15,762 and saves a
+  checkpoint at frame 15,851. The comparison
+  of both gates across the runtimes remains open.
+  [C657](../evidence/gow2-lahkesis-crank-c657.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
