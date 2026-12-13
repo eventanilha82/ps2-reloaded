@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "id": "C652",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "backend": "GS/Metal",
+  "internal_scale": 2,
+  "mixer": "web-recomp",
+  "window": false,
+  "audio_output": "dummy",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "all_cards_preserved": true,
+  "initial_checkpoint": {
+    "evidence": "gow2-lahkesis-release-hall-c650.json",
+    "key": "hall_checkpoint",
+    "frame": 10964,
+    "sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7"
+  },
+  "prompt_interaction": {
+    "control": "body-prompt-control",
+    "variant": "body-prompt-pickup",
+    "added_r1_frame": 11683,
+    "matching_frames_before_r1": [
+      11544,
+      11581,
+      11618,
+      11655
+    ],
+    "control_body_on_floor_frame": 11729,
+    "pickup_in_progress_frame": 11729,
+    "pickup_tutorial_run": "carry-left-from-body",
+    "pickup_tutorial_capture_frame": 11844
+  },
+  "tutorial_checkpoint": {
+    "frame": 11953,
+    "sha256": "a60638938cf0292bee658450025bd5783edf5281efe15e04d7c79965428f4df4",
+    "version": 46,
+    "encoding": "Zstandard delta against the restored C650 checkpoint",
+    "delta": {
+      "file": ".work/m5-campaign/2026-12-13/C652-lahkesis-body-tutorial/C652-body-tutorial-v46.zst",
+      "bytes": 6663658,
+      "sha256": "4d12b74b27eb35895e95543b26ae70feb6a7f24404be902d0e2346d7a5a1b0f5"
+    },
+    "metadata": {
+      "source_evidence": "gow2-lahkesis-release-hall-c650.json",
+      "source_frame": 10964,
+      "source_sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7",
+      "target_frame": 11953,
+      "target_sha256": "a60638938cf0292bee658450025bd5783edf5281efe15e04d7c79965428f4df4",
+      "version": 46,
+      "target_bytes": 46841769,
+      "delta": "C652-body-tutorial-v46.zst",
+      "delta_bytes": 6663658,
+      "delta_sha256": "4d12b74b27eb35895e95543b26ae70feb6a7f24404be902d0e2346d7a5a1b0f5",
+      "reconstruction_command": [
+        "zstd",
+        "-d",
+        "--patch-from=hall.state",
+        "C652-body-tutorial-v46.zst",
+        "-o",
+        "body-tutorial.state"
+      ]
+    }
+  },
+  "tutorial_control": {
+    "control": "tutorial-stick-control",
+    "cross": "tutorial-cross",
+    "added_cross_frame": 11957,
+    "matching_frame_with_dialog": 11968,
+    "control_dialog_still_visible_frame": 11990,
+    "dialog_dismissed_frame": 11990,
+    "carrying_capture_frames": [
+      12012,
+      12056
+    ],
+    "representative_capture": "tutorial-cross/frame_12056.jpg"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C652-lahkesis-body-tutorial/C652-body-and-tutorial-proof.zip",
+    "bytes": 1036035,
+    "sha256": "737336159ac8af71c8d4867ea29c2b19298b9255c79be8b71c9e504ad819baab",
+    "entries": 38
+  },
+  "runs": {
+    "approach-anchor": {
+      "experiment": {
+        "label": "approach-anchor",
+        "span": 557,
+        "every": 96,
+        "axis": [
+          "0:ly:0:75",
+          "87:ly:255:18",
+          "205:lx:0:29",
+          "234:ly:0:34",
+          "442:ry:255:15",
+          "468:ly:255:45",
+          "472:lx:0:38"
+        ],
+        "press": [
+          "20:square:7",
+          "37:square:7",
+          "55:triangle:8",
+          "90:square:7",
+          "107:square:7",
+          "125:triangle:8",
+          "160:square:7",
+          "177:square:7",
+          "195:triangle:8",
+          "247:cross:8",
+          "259:square:7",
+          "270:cross:8",
+          "283:square:7",
+          "310:triangle:8",
+          "335:r1:14",
+          "369:cross:7",
+          "382:square:8",
+          "405:triangle:8",
+          "531:r1:26"
+        ],
+        "save": true
+      },
+      "checkpoint_in": {
+        "frame": 10964,
+        "sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7"
+      },
+      "checkpoint_out": {
+        "frame": 11520,
+        "sha256": "cf8d2b5457eeed46deb9358996d6b686cfdf3f53fa15d861dd58d86e425ab1ba",
+        "version": 46
+      },
+      "stop": [
+        11521,
+        56684687763,
+        "frame limit reached"
+      ],
+      "captures": {
+        "frame_11040.ppm": "1e6bca370d557d1e5a3df8c375ec7fd082cabac6766d5bd12e9e342aeff3f741",
+        "frame_11136.ppm": "69d0d52263479a5e570048bee0717b834383c9dae87674aa57c601a191e2dccc",
+        "frame_11232.ppm": "952ad036566820810b3eb034a54aa183ac87391e4dfb3c24adb59a014f67a864",
+        "frame_11328.ppm": "e52b6e2a16baa75c6a9ab35cde5ed5733171ddf440beec05d86b8c57f87a0472",
+        "frame_11424.ppm": "6537fc103065c3babbab94f9237dc52622313bda328882ec41f833ec0c4a6c76",
+        "frame_11520.ppm": "0c8bb130a116cbf96cdf554b1e9d669173909cea2ddba50a7d421ac8ef805293"
+      }
+    },
+    "body-prompt-control": {
+      "experiment": {
+        "seed": "approach-anchor",
+        "span": 244,
+        "every": 37,
+        "axis": [
+          "0:lx:0:76",
+          "0:ly:0:25",
+          "76:ly:0:12",
+          "196:lx:0:37"
+        ],
+        "label": "body-prompt-control",
+        "press": [
+          "0:l3:7",
+          "0:r3:7",
+          "93:square:7",
+          "110:square:7",
+          "127:triangle:8"
+        ]
+      },
+      "checkpoint_in": {
+        "frame": 11520,
+        "sha256": "cf8d2b5457eeed46deb9358996d6b686cfdf3f53fa15d861dd58d86e425ab1ba"
+      },
+      "checkpoint_out": null,
+      "stop": [
+        11764,
+        57880276922,
+        "frame limit reached"
+      ],
+      "captures": {
+        "frame_11544.ppm": "0c0ae943a6a22f24032b49da4ac087d7873e3df26afe4eda407412502f6bbf2e",
+        "frame_11581.ppm": "600f7cca4e49c5afff07f2d07499af45957b55eb479c3ba6e84287f3710f85f2",
+        "frame_11618.ppm": "f34c1361be1088bcdccbe0db417c1f3017ea789e14c321d9cda769468a854027",
+        "frame_11655.ppm": "87eee955b84362e2de0d13384c57dcca20345be7e7771055b0b282d79ee55717",
+        "frame_11692.ppm": "0bb5513d3274b241751f20b853040e4ef08e27f9790c932912ac52f2ed880189",
+        "frame_11729.ppm": "c8c74889f8491990fb9b7dbfc53aa0648ca1b6dda00d644e3db217db845f3bc8"
+      }
+    },
+    "body-prompt-pickup": {
+      "experiment": {
+        "seed": "approach-anchor",
+        "span": 244,
+        "every": 37,
+        "axis": [
+          "0:lx:0:76",
+          "0:ly:0:25",
+          "76:ly:0:12",
+          "196:lx:0:37"
+        ],
+        "label": "body-prompt-pickup",
+        "press": [
+          "0:l3:7",
+          "0:r3:7",
+          "93:square:7",
+          "110:square:7",
+          "127:triangle:8",
+          "163:r1:28"
+        ]
+      },
+      "checkpoint_in": {
+        "frame": 11520,
+        "sha256": "cf8d2b5457eeed46deb9358996d6b686cfdf3f53fa15d861dd58d86e425ab1ba"
+      },
+      "checkpoint_out": null,
+      "stop": [
+        11764,
+        57880276923,
+        "frame limit reached"
+      ],
+      "captures": {
+        "frame_11544.ppm": "0c0ae943a6a22f24032b49da4ac087d7873e3df26afe4eda407412502f6bbf2e",
+        "frame_11581.ppm": "600f7cca4e49c5afff07f2d07499af45957b55eb479c3ba6e84287f3710f85f2",
+        "frame_11618.ppm": "f34c1361be1088bcdccbe0db417c1f3017ea789e14c321d9cda769468a854027",
+        "frame_11655.ppm": "87eee955b84362e2de0d13384c57dcca20345be7e7771055b0b282d79ee55717",
+        "frame_11692.ppm": "72f8fc4ee0cad8bcc39b624e6bc1e4f1454cded45405be45b890026a29de43bd",
+        "frame_11729.ppm": "779b4351d7d6126b062e01049c58366777f8983d7fed3099ddc663148df89490"
+      }
+    },
+    "carry-left-from-body": {
+      "experiment": {
+        "label": "carry-left-from-body",
+        "seed": "approach-anchor",
+        "span": 434,
+        "every": 63,
+        "axis": [
+          "0:lx:0:76",
+          "0:ly:0:25",
+          "76:ly:0:12",
+          "196:lx:0:185"
+        ],
+        "press": [
+          "0:l3:7",
+          "0:r3:7",
+          "93:square:7",
+          "110:square:7",
+          "127:triangle:8",
+          "163:r1:28"
+        ],
+        "save": true
+      },
+      "checkpoint_in": {
+        "frame": 11520,
+        "sha256": "cf8d2b5457eeed46deb9358996d6b686cfdf3f53fa15d861dd58d86e425ab1ba"
+      },
+      "checkpoint_out": {
+        "frame": 11953,
+        "sha256": "a60638938cf0292bee658450025bd5783edf5281efe15e04d7c79965428f4df4",
+        "version": 46
+      },
+      "stop": [
+        11954,
+        58815099721,
+        "frame limit reached"
+      ],
+      "captures": {
+        "frame_11529.ppm": "597d5f618d9ffbed91529e0edede8450d0bcd4b278509410df2e57fda2acbc98",
+        "frame_11592.ppm": "ae25e088ae48bee5a4949f096e287c16d4dc55bdc5187e43d6a7cd474548368d",
+        "frame_11655.ppm": "87eee955b84362e2de0d13384c57dcca20345be7e7771055b0b282d79ee55717",
+        "frame_11718.ppm": "e53a6aadbe660e4a50237f7b94b7558d87781127d64813e96434ce452968c0c7",
+        "frame_11781.ppm": "68ddff4da66b675522f7376d9a794058dd76e1226c33b480bd9fc676f3a3dfe2",
+        "frame_11844.ppm": "228605fee60872010beebce696e9bca02b56a2478cdcf71dbae8fb42eb73367a",
+        "frame_11907.ppm": "10c47baa0f47b1499dda8848317b7b87ab6e9bae401a4fb08d7e7a4cbe3f6694"
+      }
+    },
+    "tutorial-stick-control": {
+      "experiment": {
+        "seed": "carry-left-from-body",
+        "span": 143,
+        "every": 22,
+        "axis": [
+          "32:lx:0:100"
+        ],
+        "label": "tutorial-stick-control",
+        "press": []
+      },
+      "checkpoint_in": {
+        "frame": 11953,
+        "sha256": "a60638938cf0292bee658450025bd5783edf5281efe15e04d7c79965428f4df4"
+      },
+      "checkpoint_out": null,
+      "stop": [
+        12096,
+        59513756765,
+        "frame limit reached"
+      ],
+      "captures": {
+        "frame_11968.ppm": "4cdc8381809222cdf205115769cb0201e484153f54984ede66cf603ac820bce9",
+        "frame_11990.ppm": "c7afd5e46fb8ade7d5632a680ad7bfcc84dd3caba8798c912c92e26ef0560da7",
+        "frame_12012.ppm": "e297269f40b19807cc5fae6c3150143dee11ad3c32e46b92b4be952c12a2a76a",
+        "frame_12034.ppm": "5b73420e66cf11822c9a3dd2fd83b42f92ad65683f2fdc344e41cb9b4744a4d3",
+        "frame_12056.ppm": "f3fadc9c6bbf97971f148d3436153f9bf88b9ce2d20601706c14bb885d3ae416",
+        "frame_12078.ppm": "c2071e4c3754019c725c333d96a4ff9b0e6b499ec3ca391c99a450cb1ad775dd"
+      }
+    },
+    "tutorial-cross": {
+      "experiment": {
+        "seed": "carry-left-from-body",
+        "span": 143,
+        "every": 22,
+        "axis": [
+          "32:lx:0:100"
+        ],
+        "label": "tutorial-cross",
+        "press": [
+          "4:cross:8"
+        ]
+      },
+      "checkpoint_in": {
+        "frame": 11953,
+        "sha256": "a60638938cf0292bee658450025bd5783edf5281efe15e04d7c79965428f4df4"
+      },
+      "checkpoint_out": null,
+      "stop": [
+        12096,
+        59513756761,
+        "frame limit reached"
+      ],
+      "captures": {
+        "frame_11968.ppm": "4cdc8381809222cdf205115769cb0201e484153f54984ede66cf603ac820bce9",
+        "frame_11990.ppm": "7859c5155cf82083cf2cbf67588668de7118f2c548f7a3834d972ce0bf12c6cd",
+        "frame_12012.ppm": "609d6418c77f7809c4279c9d2c9e9b7dd6ca7b11db614619ee4c177f97dddf3d",
+        "frame_12034.ppm": "8c9bfe9b321fa39138aeda1680888b44abf29546c0a9526c4aff6718e602ae5b",
+        "frame_12056.ppm": "071a8b284b2489eb9157cf017c7a7ec8f9464ad97ef92c5f2315bc596cff3080",
+        "frame_12078.ppm": "2ad4c94ab5d18094e349f6405cff2baf0a19420ada71bd6329259f83a2c8c63a"
+      }
+    }
+  },
+  "scope": "The release runner picks up the body. Cross dismisses the tutorial and Kratos moves with the body on his shoulder. Arrival at the platform, operating the lift, continuous-versus-resumed parity, and the remaining campaign remain open."
+}
