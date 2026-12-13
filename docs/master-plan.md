@@ -1185,6 +1185,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   o corpo aparece no piso nas duas variantes de R1. Coleta e descida
   seguem abertas.
   [C655](evidence/gow2-lahkesis-hounds-checkpoint-c655.json).
+  No C656, o R1 recolhe o corpo após o combate. O replay fecha o tutorial
+  com o ✕, leva o corpo aos degraus e o deposita na plataforma. Com a mesma
+  entrada de movimento, o R1 aciona o elevador e leva Kratos e o corpo ao
+  piso inferior. O controle fica no piso superior. A cadeia de deltas v46
+  chega ao quadro 21.571. A retomada do delta de 20.817 repete as seis
+  capturas da descida. A sequência do piso inferior e a comparação com o
+  PCSX2 seguem abertas.
+  [C656](evidence/gow2-lahkesis-lift-descent-c656.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "id": "C656",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "runtime": {
+    "platform": "macOS ARM64",
+    "ee": "PS2 Web Recomp AOT",
+    "renderer": "original GS/Metal",
+    "scale": 2,
+    "presentation": "headless",
+    "audio_device": "SDL dummy"
+  },
+  "checkpoint_chain": [
+    {
+      "frame": 19250,
+      "sha256": "222251e7ebe099df948e170909c76178cfb6600c7b7e0069cf1e473899e5b85d",
+      "version": 46
+    },
+    {
+      "frame": 19479,
+      "sha256": "657e0b59b92655bd1e06a0277636269ec8e94581b096f8bbb12ceef674e99f7e",
+      "version": 46
+    },
+    {
+      "frame": 20463,
+      "sha256": "e5703d0b0eb7b5de773a30a418d599e6c9a770cd007df64f26611fe7a73e2520",
+      "version": 46
+    },
+    {
+      "frame": 20817,
+      "sha256": "701b725e847d4570ad3b003d34f3942711bcff4ba2196e95568f5e7c2e1f0ed1",
+      "version": 46
+    },
+    {
+      "frame": 21571,
+      "sha256": "312c2e11ec954ffc348b971b04cc90bc19e348ea6aa4dc0bba5d209d497f09a8",
+      "version": 46
+    }
+  ],
+  "durable_deltas": {
+    "pickup": {
+      "source_frame": 19250,
+      "source_sha256": "222251e7ebe099df948e170909c76178cfb6600c7b7e0069cf1e473899e5b85d",
+      "target_frame": 19479,
+      "target_sha256": "657e0b59b92655bd1e06a0277636269ec8e94581b096f8bbb12ceef674e99f7e",
+      "version": 46,
+      "target_bytes": 46796847,
+      "delta_bytes": 6398254,
+      "delta_file": ".work/m5-campaign/2026-12-13/C656-pickup-v46.zst",
+      "delta_sha256": "97b79e0c80790fb904dff605bb096d51699c00de80c8f5597b944411c024270d",
+      "decode": [
+        "zstd",
+        "-d",
+        "--patch-from=corpse-19250.state",
+        "C656-pickup-v46.zst",
+        "-o",
+        "pickup-19479.state"
+      ]
+    },
+    "carry": {
+      "source_frame": 19479,
+      "source_sha256": "657e0b59b92655bd1e06a0277636269ec8e94581b096f8bbb12ceef674e99f7e",
+      "target_frame": 20463,
+      "target_sha256": "e5703d0b0eb7b5de773a30a418d599e6c9a770cd007df64f26611fe7a73e2520",
+      "version": 46,
+      "target_bytes": 46229444,
+      "delta_bytes": 5752901,
+      "delta_file": ".work/m5-campaign/2026-12-13/C656-carry-v46.zst",
+      "delta_sha256": "834c493528900e9b6af8928a046ce9775b86c74010ff2e02f32d23d8e55bfc23",
+      "decode": [
+        "zstd",
+        "-d",
+        "--patch-from=pickup-19479.state",
+        "C656-carry-v46.zst",
+        "-o",
+        "lift-steps-20463.state"
+      ]
+    },
+    "deposit": {
+      "source_frame": 20463,
+      "source_sha256": "e5703d0b0eb7b5de773a30a418d599e6c9a770cd007df64f26611fe7a73e2520",
+      "target_frame": 20817,
+      "target_sha256": "701b725e847d4570ad3b003d34f3942711bcff4ba2196e95568f5e7c2e1f0ed1",
+      "version": 46,
+      "target_bytes": 46074745,
+      "delta_bytes": 5569245,
+      "delta_file": ".work/m5-campaign/2026-12-13/C656-deposit-v46.zst",
+      "delta_sha256": "d7ed9c8b0a315bf368ef46dd216e84f951a092bd546259430d7f04fb771bfe55",
+      "decode": [
+        "zstd",
+        "-d",
+        "--patch-from=lift-steps-20463.state",
+        "C656-deposit-v46.zst",
+        "-o",
+        "lift-upper-20817.state"
+      ]
+    },
+    "lower": {
+      "source_frame": 20817,
+      "source_sha256": "701b725e847d4570ad3b003d34f3942711bcff4ba2196e95568f5e7c2e1f0ed1",
+      "target_frame": 21571,
+      "target_sha256": "312c2e11ec954ffc348b971b04cc90bc19e348ea6aa4dc0bba5d209d497f09a8",
+      "version": 46,
+      "target_bytes": 46205588,
+      "delta_bytes": 5773527,
+      "delta_file": ".work/m5-campaign/2026-12-13/C656-lower-v46.zst",
+      "delta_sha256": "352d3856e5cfc6859256e5354fc2972cacfd08134ab662c29b62ad866a0abee6",
+      "decode": [
+        "zstd",
+        "-d",
+        "--patch-from=lift-upper-20817.state",
+        "C656-lower-v46.zst",
+        "-o",
+        "lift-lower-21571.state"
+      ],
+      "replay": "restore-and-save-lower-lift",
+      "identical_reference_frames": [
+        "frame_20880.ppm",
+        "frame_21000.ppm",
+        "frame_21120.ppm",
+        "frame_21240.ppm",
+        "frame_21360.ppm",
+        "frame_21480.ppm"
+      ]
+    }
+  },
+  "comparisons": {
+    "pickup": {
+      "control": "pickup-up-control",
+      "variant": "pickup-after-combat-save",
+      "r1_frame": 19280,
+      "equal_prefix_frames": [
+        19266
+      ],
+      "repeat_with_saving_equal_frames": [
+        19266,
+        19304,
+        19342,
+        19380,
+        19418,
+        19456
+      ]
+    },
+    "tutorial": {
+      "early_variant": "carry-up-to-lift-after-combat",
+      "later_variant": "delayed-cross-carry-to-lift",
+      "same_tutorial_frame": 19599,
+      "later_cross_frame": 19627,
+      "early_overlay_visible_frame": 20294,
+      "dismissed_frame": 19738
+    },
+    "deposit": {
+      "control": "carry-up-platform-stairs",
+      "variant": "set-body-on-lift-platform",
+      "r1_frame": 20688,
+      "equal_prefix_frames": [
+        20502,
+        20553,
+        20604,
+        20655
+      ]
+    },
+    "descent": {
+      "control": "lift-descent-without-r1",
+      "variant": "lift-descent-with-body",
+      "r1_frame": 20868,
+      "captured_after_r1_frames": [
+        20880,
+        21000,
+        21120,
+        21240,
+        21360,
+        21480
+      ],
+      "checkpoint_reload_variant": "restore-and-save-lower-lift",
+      "restored_replay_same_frames": [
+        20880,
+        21000,
+        21120,
+        21240,
+        21360,
+        21480
+      ]
+    }
+  },
+  "representative_captures": {
+    "same_approach": "replays/pickup-after-combat-save/frame_19266.jpg",
+    "still_on_floor": "replays/pickup-up-control/frame_19456.jpg",
+    "pickup_and_tutorial": "replays/pickup-after-combat-save/frame_19456.jpg",
+    "early_cross_tutorial_still_open": "replays/carry-up-to-lift-after-combat/frame_20294.jpg",
+    "later_cross_tutorial_dismissed": "replays/delayed-cross-carry-to-lift/frame_19738.jpg",
+    "body_carried_at_lift_steps": "replays/carry-past-green-toward-lift/frame_20449.jpg",
+    "body_carried_on_upper_platform": "replays/carry-up-platform-stairs/frame_20757.jpg",
+    "body_placed_on_upper_platform": "replays/set-body-on-lift-platform/frame_20808.jpg",
+    "control_waits_upstairs": "replays/lift-descent-without-r1/frame_21480.jpg",
+    "body_rides_down_on_lift": "replays/lift-descent-with-body/frame_21240.jpg",
+    "body_visible_on_lower_platform": "replays/lift-descent-with-body/frame_21480.jpg",
+    "restored_replay_lower_floor": "replays/restore-and-save-lower-lift/frame_21480.jpg"
+  },
+  "stops": {
+    "pickup-up-control": {
+      "frame": 19480,
+      "ee_cycles": 95843922843,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "pickup-after-combat-save": {
+      "frame": 19480,
+      "ee_cycles": 95843922842,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "up-nudge-at-body": {
+      "frame": 19480,
+      "ee_cycles": 95843922842,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "carry-up-to-lift-after-combat": {
+      "frame": 20320,
+      "ee_cycles": 99976823647,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "delayed-cross-carry-to-lift": {
+      "frame": 20442,
+      "ee_cycles": 100577078287,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "carry-past-green-toward-lift": {
+      "frame": 20464,
+      "ee_cycles": 100685320924,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "carry-up-platform-stairs": {
+      "frame": 20773,
+      "ee_cycles": 102205638005,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "set-body-on-lift-platform": {
+      "frame": 20818,
+      "ee_cycles": 102427043401,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "lift-descent-without-r1": {
+      "frame": 21572,
+      "ee_cycles": 106136813887,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "lift-descent-with-body": {
+      "frame": 21572,
+      "ee_cycles": 106136813886,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    },
+    "restore-and-save-lower-lift": {
+      "frame": 21572,
+      "ee_cycles": 106136813886,
+      "reason": "frame limit reached",
+      "host_errors": 0
+    }
+  },
+  "scope": {
+    "verified": "Reloaded gameplay from the post-combat body approach through pickup, tutorial dismissal, carrying, deposit and lift descent. The saved arrival is reconstructed byte-for-byte from the upper-floor delta base.",
+    "pending": [
+      "Body placement and access puzzle on the lower floor in Reloaded",
+      "PCSX2 comparison through the same sequence",
+      "Remaining campaign and compatibility gates",
+      "Interactive audio, window and performance measurements"
+    ]
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C656-lahkesis-lift-proof.zip",
+    "bytes": 2125484,
+    "sha256": "11dd0731453fbdadbd1f6d581e6a1cec1c881f0e250e22ea31fec3693f6143ab",
+    "entries": 79
+  }
+}

@@ -1178,6 +1178,14 @@ open while independent work may continue.
   the body is visible on the floor in both R1 variants. Pickup and descent
   remain open.
   [C655](../evidence/gow2-lahkesis-hounds-checkpoint-c655.json).
+  In C656, R1 picks up the body after the fight. The replay dismisses the
+  tutorial with Cross, carries the body up the steps, and places it on the
+  platform. With the same movement input, R1 activates the lift and takes
+  Kratos and the body to the lower floor. The control stays upstairs.
+  Linked v46 deltas reach frame 21,571. Restoring the frame 20,817 delta
+  reproduces all six descent captures. The lower-floor sequence and the
+  PCSX2 comparison remain open.
+  [C656](../evidence/gow2-lahkesis-lift-descent-c656.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
