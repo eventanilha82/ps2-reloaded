@@ -1528,6 +1528,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   A sessão de 13 ms registra uma falta no CoreAudio. A adoção da
   candidata exige localizar a falta na linha do tempo, validar a
   escuta e conferir o pacote. [C643](evidence/gow2-lahkesis-controlled-focus-c643.json).
+  O C644 confirma a captura dos 1.127 callbacks de cada rodada
+  completa. Ambas registram zero faltas. Uma perda de foco fora do
+  roteiro na de 8 ms invalida o pareamento. A falta do C643 segue
+  aberta para reprodução em uma sessão instrumentada mais longa.
+  [C644](evidence/gow2-lahkesis-audio-timeline-c644.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

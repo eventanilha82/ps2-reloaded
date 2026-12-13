@@ -429,10 +429,18 @@ keep the game focused during the three required intervals.
 
 Each stable fullscreen segment lasts about 3 s. The 13 ms run
 records 1,120 concealed audio frames. The audio counters cover the
-whole session. The next test needs to correlate the queue shortfall
-with GS waits and window actions. Production uses 8 ms while the
-candidate awaits that check, attended listening, and package validation.
+whole session. The timing of the queue shortfall remains unknown.
 [C643](../evidence/gow2-lahkesis-controlled-focus-c643.json).
+
+C644 records each CoreAudio callback timestamp, the queue level,
+and the latest producer write timestamp in RAM. The trace is written
+after the device closes. Each complete run records 1,127 callbacks and
+zero underruns. The 8 ms run had an unscripted focus loss about
+449 ms after fullscreen exit confirmation, which invalidates the
+matched comparison with 13 ms. The C643 underrun remains unreproduced.
+Production uses 8 ms while the candidate awaits a longer instrumented
+replay, attended listening, and package validation.
+[C644](../evidence/gow2-lahkesis-audio-timeline-c644.json).
 
 ## GPU raster
 

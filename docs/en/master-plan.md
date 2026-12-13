@@ -1517,6 +1517,11 @@ and full campaigns explicit.
   the 8 ms default requires timing evidence for the underrun, attended
   listening, and package acceptance.
   [C643](../evidence/gow2-lahkesis-controlled-focus-c643.json).
+  C644 captures all 1,127 callbacks in each complete run. Both
+  record zero underruns. An unscripted focus loss at 8 ms invalidates
+  the matched comparison. Reproducing the C643 underrun in a longer
+  timestamped run remains open.
+  [C644](../evidence/gow2-lahkesis-audio-timeline-c644.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

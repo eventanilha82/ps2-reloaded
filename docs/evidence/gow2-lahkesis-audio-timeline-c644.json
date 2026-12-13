@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "id": "C644",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "GoW II at Lahkesis on the same 1,440-frame checkpoint and Metal 2× setting as C643, with the fixed-capacity C520 audio callback and producer trace added to the diagnostics host.",
+  "wait_sequence_ms": [
+    13,
+    8
+  ],
+  "coreaudio": {
+    "device": "macOS built-in output",
+    "sample_rate_hz": 48000,
+    "frames_per_callback": 1024,
+    "channels": 2
+  },
+  "common": {
+    "signed_runner_sha256": "f3adced9363fca3783a277f2a9181164e3a03316c85fa1d628f0a9df56db6965",
+    "diagnostic_host_object_sha256": "b560dcff417e39a1cb5cbd332345c031a2a8511e14fd43482f8aaf20557f28c4",
+    "GS_object_sha256": "59d63ad1100b5d593bbf26a7a417415afd00fa60dff02f5ff514f52af288a8bb",
+    "audio_probe_sha256": "5496601155751d7013643adb7fea78537e5e372b6323ac8264a4fa8f287e1c2f"
+  },
+  "interrupted_first_attempt": {
+    "wait_budget_ms": 13,
+    "stop": [
+      6690,
+      32915588042,
+      "window closed"
+    ],
+    "reason": "The system-volume space guard interrupted the replay before the planned 6,771-frame stop.",
+    "proof": {
+      "file": ".work/m6-native-window/2026-12-13/C644-lahkesis-audio-timeline/attempt-1-wait-13-incomplete.zip",
+      "bytes": 59618,
+      "sha256": "819091903a31884a954d86d7ef1d675743bc23082eb37024902d63e1194e4743",
+      "hashed_members": 12
+    },
+    "elapsed_ms_from_first_window_probe_to_last_audio_callback": 22956.625,
+    "launcher_error": {
+      "exception": "AssertionError",
+      "harness": ".work/m6-native-window/2026-12-13/C633-lahkesis-transitions/run.py",
+      "harness_sha256": "7d06e572d715921a9d9e5c7220f3ed7c06d410ec5551433a358ee12e19a8cee1",
+      "line": 251,
+      "assertion": "assert time.monotonic()-started<55 and free_bytes()>MIN_AVAILABLE",
+      "minimum_free_mib": 144,
+      "maximum_elapsed_s": 55
+    }
+  },
+  "cases": {
+    "wait_13_ms": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "GS": [
+        6771,
+        1449128148,
+        149042482,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "focus": {
+        "qualified": true,
+        "observed_action_edges": {
+          "focus_loss": [
+            1,
+            0
+          ],
+          "focus_return": [
+            0,
+            1
+          ],
+          "fullscreen_enter": [
+            false,
+            true
+          ],
+          "fullscreen_exit": [
+            true,
+            false
+          ],
+          "minimize": [
+            false,
+            true
+          ],
+          "restore": [
+            true,
+            false
+          ]
+        },
+        "mismatched_action_edges": [],
+        "unexpected_activations": [],
+        "required_focused_intervals_ms": {
+          "before_scheduled_focus_loss": [
+            330346855.75900006,
+            330349955.0966251
+          ],
+          "after_scheduled_focus_return": [
+            330352890.73425007,
+            330362968.8681251
+          ],
+          "after_restore": [
+            330366519.17358345,
+            330370592.5664584
+          ]
+        }
+      },
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "callback_timeline": {
+        "callback_count": 1127,
+        "max_callback_gap_ms": 21.44,
+        "minimum_queue_before_callback": 128,
+        "post_present_waits_at_least_8_ms": 1,
+        "shortages": []
+      },
+      "proof": {
+        "file": ".work/m6-native-window/2026-12-13/C644-lahkesis-audio-timeline/wait-13-proof.zip",
+        "bytes": 61344,
+        "sha256": "e4b4904ba86d05b86af12fa9ffff4f9f18ac94e9a46853991450febf1c1c8c5f",
+        "hashed_members": 13
+      }
+    },
+    "wait_8_ms": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "GS": [
+        6771,
+        1449128148,
+        149042482,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "focus": {
+        "qualified": false,
+        "observed_action_edges": {
+          "focus_loss": [
+            1,
+            0
+          ],
+          "focus_return": [
+            0,
+            1
+          ],
+          "fullscreen_enter": [
+            false,
+            true
+          ],
+          "fullscreen_exit": [
+            true,
+            false
+          ],
+          "minimize": [
+            false,
+            true
+          ],
+          "restore": [
+            true,
+            false
+          ]
+        },
+        "mismatched_action_edges": [],
+        "unexpected_activations": [
+          {
+            "interval": "after_scheduled_focus_return",
+            "time_ms": 330385711.48687506,
+            "app": "other"
+          }
+        ],
+        "required_focused_intervals_ms": {
+          "before_scheduled_focus_loss": [
+            330371856.9575417,
+            330374961.43945843
+          ],
+          "after_scheduled_focus_return": [
+            330377918.99120843,
+            330387968.73054177
+          ],
+          "after_restore": [
+            330391533.14466673,
+            330395592.64662504
+          ]
+        },
+        "unscheduled_activation_ms_after_fullscreen_exit_confirmed": 448.649
+      },
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "callback_timeline": {
+        "callback_count": 1127,
+        "max_callback_gap_ms": 21.697,
+        "minimum_queue_before_callback": 128,
+        "post_present_waits_at_least_8_ms": 0,
+        "shortages": []
+      },
+      "proof": {
+        "file": ".work/m6-native-window/2026-12-13/C644-lahkesis-audio-timeline/wait-8-proof.zip",
+        "bytes": 61444,
+        "sha256": "7dd159fd4b104393025257032386b5f88e6415835030807b55f8024f69c8f04b",
+        "hashed_members": 13
+      }
+    }
+  },
+  "disposition": "Both completed runs recorded every callback and no underrun. The 8 ms run had an unscripted activation after fullscreen exit and is unqualified as a matched focus control. C643 remains the observed shortage. Longer instrumented replays and attended verification remain open.",
+  "reproduce": "python3 -B .work/m6-native-window/2026-12-13/C644-lahkesis-audio-timeline/run.py"
+}

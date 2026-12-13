@@ -438,11 +438,20 @@ nos três intervalos em que o jogo deve estar à frente.
 
 Os trechos estáveis em tela cheia duram cerca de 3 s cada. A
 rodada de 13 ms registra 1.120 quadros de áudio ocultados. Os
-contadores de áudio abrangem a sessão inteira. O próximo ensaio
-precisa correlacionar o instante da falta na fila com as esperas do
-GS e as ações de janela. A produção usa 8 ms enquanto a candidata
-aguarda essa verificação, escuta acompanhada e validação no pacote.
+contadores de áudio abrangem a sessão inteira. O instante da falta
+na fila segue desconhecido.
 [C643](evidence/gow2-lahkesis-controlled-focus-c643.json).
+
+O C644 registra, em RAM, o instante de cada callback CoreAudio,
+o nível da fila e o horário da última escrita do produtor. Os logs são
+gravados após fechar o dispositivo. Cada rodada completa registra
+1.127 callbacks e zero faltas. A rodada de 8 ms teve uma perda
+de foco fora do roteiro cerca de 449 ms após a confirmação da
+saída da tela cheia, o que invalida o pareamento com a de 13 ms.
+A falta do C643 não se repetiu nessas rodadas. A produção usa 8 ms
+enquanto a candidata aguarda uma reprodução instrumentada mais longa,
+escuta acompanhada e validação no pacote.
+[C644](evidence/gow2-lahkesis-audio-timeline-c644.json).
 
 ## Raster GPU
 
