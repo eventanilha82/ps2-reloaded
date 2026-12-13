@@ -442,6 +442,24 @@ Production uses 8 ms while the candidate awaits a longer instrumented
 replay, attended listening, and package validation.
 [C644](../evidence/gow2-lahkesis-audio-timeline-c644.json).
 
+C646 starts four windowed processes at Lahkesis in Metal 2× with
+waits of 13, 8, 8 and 13 ms. All four stop at frame 5,811 with equal
+cycle counts. The first 13 ms run records one underrun. Both 8 ms
+runs and the second 13 ms run record zero. Another app became active
+about 5.4 s after window focus was confirmed in the last run.
+All four retain observed focus from 0.1 to 2 s after the first callback.
+
+The first 13 ms run records the underrun about 597 ms after its first
+callback, during a 73.79 ms call to `post_present`. The callback interval
+is 21.34 ms. The queue holds 928 of the 1,024 requested audio frames,
+and the producer last wrote 69.93 ms earlier. C645 records the same 96
+missing frames at about 597 ms, during a 75.63 ms call to `post_present`.
+C645 was windowed and the underrun precedes the first scripted focus
+change. These traces locate the two events in time. The operation
+behind the prolonged `post_present` call and the time of the aggregate
+C643 underrun remain open.
+[C645/C646](../evidence/gow2-lahkesis-startup-audio-c646.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

@@ -1533,6 +1533,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   roteiro na de 8 ms invalida o pareamento. A falta do C643 segue
   aberta para reprodução em uma sessão instrumentada mais longa.
   [C644](evidence/gow2-lahkesis-audio-timeline-c644.json).
+  O C645 para antes de confirmar as transições e registra uma falta
+  em janela cerca de 597 ms após o primeiro callback. O C646 reproduz
+  o episódio em uma das duas partidas a 13 ms. As duas de 8 ms
+  registram zero faltas. Os dois episódios instrumentados coincidem
+  com chamadas de 74–76 ms a `post_present`. Falta localizar a operação
+  que prolonga a chamada e validar as transições e a escuta no pacote.
+  [C645/C646](evidence/gow2-lahkesis-startup-audio-c646.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

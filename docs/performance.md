@@ -453,6 +453,25 @@ enquanto a candidata aguarda uma reprodução instrumentada mais longa,
 escuta acompanhada e validação no pacote.
 [C644](evidence/gow2-lahkesis-audio-timeline-c644.json).
 
+Em Lahkesis, o C646 abre quatro processos em janela, em Metal 2×,
+na ordem 13, 8, 8 e 13 ms. Todos param no quadro 5.811 com os mesmos
+ciclos. A primeira rodada de 13 ms registra uma falta. As duas de
+8 ms e a segunda de 13 ms registram zero. Na última rodada houve
+uma ativação externa cerca de 5,4 s após confirmar a janela em foco. O
+trecho inicial de 0,1 a 2 s tem foco observado nas quatro rodadas.
+
+A falta da primeira rodada de 13 ms ocorre cerca de 597 ms após o
+primeiro callback, durante uma chamada de 73,79 ms a `post_present`.
+O callback mantém intervalo de 21,34 ms. A fila tem 928 dos 1.024
+quadros de áudio solicitados, e a última escrita do produtor ocorreu
+69,93 ms antes. O C645 registra os mesmos 96 quadros faltantes por
+volta de 597 ms, durante uma chamada de 75,63 ms a `post_present`.
+O C645 estava em janela e a falta precede a primeira troca de foco
+roteirizada. As medições localizam esses dois episódios no tempo. A
+operação responsável pela espera dentro de `post_present` e o instante
+da falta agregada no C643 seguem em aberto.
+[C645/C646](evidence/gow2-lahkesis-startup-audio-c646.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

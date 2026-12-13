@@ -205,6 +205,16 @@ counter. Notifications, timeouts and rechecks share one protocol. Separating
 UI reduces resize/minimization interference with PCM production. Focus,
 host load and GPU work still affect execution and must be identified in measurements.
 
+In the windowed runner, `post_present` posts a request to the EE outbox
+for the GS, through the VU when it is active. The EE thread waits when
+the GS has yet to process more than two requests. Posting can also
+wait for space in the queue. At Lahkesis, callbacks arrived at the
+expected cadence during two startup underruns. In both cases, the producer
+stopped delivering PCM during a prolonged call to `post_present`. The
+current probe times the whole call. Measuring the post and the consumer
+wait separately can locate the operation that delayed the producer.
+[Startup trace](../evidence/gow2-lahkesis-startup-audio-c646.json).
+
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring
 a new presentation image. This avoids `nextDrawable` waits in that state;

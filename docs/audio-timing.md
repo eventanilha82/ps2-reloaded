@@ -210,6 +210,17 @@ notificação, timeout e rechecagem compartilham o protocolo. Essa separação
 reduz a interferência de resize/minimização na produção PCM. Foco, carga do
 host e trabalho GPU ainda afetam uma execução; medições devem identificá-los.
 
+No runner em janela, `post_present` publica um pedido na fila de saída
+do EE para o GS, passando pela VU quando ela está ativa. A thread do EE
+aguarda se mais de dois pedidos ainda estão sem processamento pelo GS.
+A publicação também pode aguardar espaço na fila. Em Lahkesis, os
+callbacks continuaram chegando no ritmo esperado durante duas faltas na
+abertura. Nos dois casos, o produtor deixou de entregar PCM durante uma
+chamada prolongada a `post_present`. A sonda atual mede a chamada inteira.
+Medir a publicação e a espera pelo consumidor em separado permite
+localizar a operação que atrasou o produtor.
+[Trace da abertura](evidence/gow2-lahkesis-startup-audio-c646.json).
+
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete
 seu trabalho sem adquirir uma nova imagem de apresentação. Isso evita

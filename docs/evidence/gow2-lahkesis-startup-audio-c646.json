@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "id": "C646",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "GoW II at Lahkesis, Metal 2×, fresh processes, built-in CoreAudio, and no scripted window actions during the startup control.",
+  "startup_focus_interval_ms_after_first_callback": [
+    100,
+    2000
+  ],
+  "input_identity": {
+    "run_sha256": "637cc1c9b0a673444b91b6fc7263aa3f34643e1f563d14fcfa2776a1a5df21ef",
+    "gs_object_sha256": "59d63ad1100b5d593bbf26a7a417415afd00fa60dff02f5ff514f52af288a8bb",
+    "host_object_sha256": "b560dcff417e39a1cb5cbd332345c031a2a8511e14fd43482f8aaf20557f28c4",
+    "replay_config_sha256": "20a16e6c113f1be35da336c1a17b53f741d67f8a57055aadad0551b989fe2726"
+  },
+  "sequence": [
+    "first-13",
+    "first-8",
+    "second-8",
+    "second-13"
+  ],
+  "startup_runs": {
+    "first-13": {
+      "wait_ms": 13,
+      "stop": [
+        5811,
+        28590802565,
+        "frame limit reached"
+      ],
+      "audio": {
+        "written": 384384,
+        "consumed": 384384,
+        "callbacks": 377,
+        "underruns": 1,
+        "concealed_frames": 1120,
+        "refill_callbacks": 1,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "shortages": [
+        {
+          "callback_index_zero_based": 28,
+          "ms_from_first_callback": 597.325,
+          "ms_from_first_window_confirmation": 901.83,
+          "callback_gap_ms": 21.336,
+          "queue_frames_at_callback": 928,
+          "missing_audio_frames": 96,
+          "time_since_producer_push_ms": 69.925,
+          "overlapping_post_present_wait_ms": 73.786,
+          "refill_callbacks_after_shortage": 1
+        }
+      ],
+      "startup_focus_qualified": true,
+      "scripted_window_actions_confirmed": 0,
+      "non_game_activations_in_presentation_sample_ms_from_window_confirmation": [],
+      "archive": {
+        "path": ".work/m6-native-window/2026-12-13/C646-lahkesis-startup-audio/first-13-proof.zip",
+        "sha256": "0c57f4f7f14bcf8c280c987fe1f54402eb9c0d932cda2f20c042822ead42dd24",
+        "bytes": 39849,
+        "hashed_members": 13
+      }
+    },
+    "first-8": {
+      "wait_ms": 8,
+      "stop": [
+        5811,
+        28590802565,
+        "frame limit reached"
+      ],
+      "audio": {
+        "written": 384384,
+        "consumed": 384384,
+        "callbacks": 376,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "shortages": [],
+      "startup_focus_qualified": true,
+      "scripted_window_actions_confirmed": 0,
+      "non_game_activations_in_presentation_sample_ms_from_window_confirmation": [],
+      "archive": {
+        "path": ".work/m6-native-window/2026-12-13/C646-lahkesis-startup-audio/first-8-proof.zip",
+        "sha256": "a941b80de04b69ebf74e2a9f00b15036577e24640e38636cdea6a8001acdd419",
+        "bytes": 38555,
+        "hashed_members": 13
+      }
+    },
+    "second-8": {
+      "wait_ms": 8,
+      "stop": [
+        5811,
+        28590802565,
+        "frame limit reached"
+      ],
+      "audio": {
+        "written": 384384,
+        "consumed": 384384,
+        "callbacks": 376,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "shortages": [],
+      "startup_focus_qualified": true,
+      "scripted_window_actions_confirmed": 0,
+      "non_game_activations_in_presentation_sample_ms_from_window_confirmation": [],
+      "archive": {
+        "path": ".work/m6-native-window/2026-12-13/C646-lahkesis-startup-audio/second-8-proof.zip",
+        "sha256": "89094328728431b563106d060f039ce90cbd45f8da0547bc688f4d9a2bf03700",
+        "bytes": 38658,
+        "hashed_members": 13
+      }
+    },
+    "second-13": {
+      "wait_ms": 13,
+      "stop": [
+        5811,
+        28590802565,
+        "frame limit reached"
+      ],
+      "audio": {
+        "written": 384384,
+        "consumed": 384384,
+        "callbacks": 376,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      },
+      "shortages": [],
+      "startup_focus_qualified": true,
+      "scripted_window_actions_confirmed": 0,
+      "non_game_activations_in_presentation_sample_ms_from_window_confirmation": [
+        5376.227
+      ],
+      "archive": {
+        "path": ".work/m6-native-window/2026-12-13/C646-lahkesis-startup-audio/second-13-incomplete.zip",
+        "sha256": "978a6a69c0693cc42c9898c6743249a96f51f8209549fd3dfecd78c19a10ea56",
+        "bytes": 37897,
+        "hashed_members": 12
+      },
+      "qualification_limit": "An external activation reduced the continuous-focus presentation sample below six seconds. The first two seconds of audio retained observed game focus."
+    }
+  },
+  "preceding_c645": {
+    "wait_ms": 13,
+    "stop": [
+      5827,
+      28669524485,
+      "window closed"
+    ],
+    "audio": {
+      "written": 397184,
+      "consumed": 397184,
+      "callbacks": 391,
+      "underruns": 1,
+      "concealed_frames": 2144,
+      "refill_callbacks": 2,
+      "write_stalls": 0,
+      "peak_frames": 4672,
+      "queued_frames": 0
+    },
+    "shortages": [
+      {
+        "callback_index_zero_based": 28,
+        "ms_from_first_callback": 597.297,
+        "ms_from_first_window_confirmation": 969.087,
+        "callback_gap_ms": 21.337,
+        "queue_frames_at_callback": 928,
+        "missing_audio_frames": 96,
+        "time_since_producer_push_ms": 61.808,
+        "overlapping_post_present_wait_ms": 75.634,
+        "refill_callbacks_after_shortage": 2
+      }
+    ],
+    "startup_focus_qualified": true,
+    "scripted_window_actions_confirmed": 0,
+    "non_game_activations_in_presentation_sample_ms_from_window_confirmation": [
+      3593.562
+    ],
+    "archive": {
+      "path": ".work/m6-native-window/2026-12-13/C645-lahkesis-sustained-transitions/wait-13-incomplete.zip",
+      "sha256": "22a66cb188407d045baf821c88007c87ad4624930b0abf45b1e83cf9fc9d5359",
+      "bytes": 39313,
+      "hashed_members": 12
+    },
+    "launcher_observation": {
+      "error": "RuntimeError",
+      "message": "The window observer did not confirm the other test application in front",
+      "source": ".work/m6-native-window/2026-12-13/C633-lahkesis-transitions/run.py",
+      "line": 114,
+      "source_sha256": "7d06e572d715921a9d9e5c7220f3ed7c06d410ec5551433a358ee12e19a8cee1"
+    },
+    "qualification_limit": "The sustained run stopped after the startup shortage and before the first confirmed scripted window action."
+  },
+  "commands": [
+    "python3 -B .work/m6-native-window/2026-12-13/C646-lahkesis-startup-audio/run.py",
+    "python3 -B .work/m6-native-window/2026-12-13/C645-lahkesis-sustained-transitions/run.py"
+  ],
+  "open": [
+    "Identify the operation behind the prolonged post_present call",
+    "Reproduce with a fully observed window-transition pair and attended listening",
+    "Verify any candidate in the release package"
+  ]
+}

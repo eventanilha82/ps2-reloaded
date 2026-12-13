@@ -1522,6 +1522,14 @@ and full campaigns explicit.
   the matched comparison. Reproducing the C643 underrun in a longer
   timestamped run remains open.
   [C644](../evidence/gow2-lahkesis-audio-timeline-c644.json).
+  C645 stops before confirming the scripted transitions and records
+  a windowed underrun about 597 ms after the first callback. C646
+  reproduces the event in one of two startups at 13 ms. Both 8 ms
+  starts record zero underruns. The two timestamped events overlap
+  74–76 ms calls to `post_present`. Identifying the operation that
+  prolongs the call, qualifying transitions and listening on the
+  release package remain open.
+  [C645/C646](../evidence/gow2-lahkesis-startup-audio-c646.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).
