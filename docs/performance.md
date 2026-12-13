@@ -274,6 +274,18 @@ As faltas de amostras no CoreAudio passam de 264 a zero. A confirmação
 externa de foco, as transições de janela e a escuta acompanhada seguem
 abertas. [C632](evidence/gow2-lahkesis-metal-window-c632.json).
 
+O C633 usa o runner C631 em um bundle de teste com assinatura local e
+seções Mach-O preservadas. Na janela em Metal 2×, a imagem volta até 13 ms
+após o sistema confirmar o retorno do foco, a entrada ou saída da tela
+cheia ou a restauração da janela.
+Durante 1,73 s de minimização estável, o Metal registra zero apresentações.
+O CoreAudio registra zero faltas de amostras nas três rodadas.
+
+Na janela UHD de 3840×2160, o jogo apresenta 59,95 quadros/s durante 20,93 s,
+com p99 de 16,67 ms. A tela cheia nativa de 4480×2520 apresenta 53,86
+quadros/s numa amostra de 2,93 s. As duas saídas usam escala interna 2×.
+A escuta acompanhada segue aberta. [C633](evidence/gow2-lahkesis-metal-transitions-c633.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

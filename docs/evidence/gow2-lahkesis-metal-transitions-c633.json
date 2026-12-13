@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "id": "C633",
+  "date": "2026-12-13",
+  "scope": "Focus, native fullscreen, minimization and UHD windowed presentation in GoW II at Lahkesis.",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "game": "gow2",
+  "mixer": "web-recomp",
+  "internal_scale": 2,
+  "frames_per_run": 1440,
+  "loaded_frame": 5331,
+  "candidate_runner_sha256": "54a065a6c0c772e9aab0ba2545a656394b7f978a9dd3f0f99a4e10981e532f32",
+  "diagnostic_bundle_runner_sha256": "a4dc75c912ff18ee943317a7999f04665c3cea8ac3158d60f91d72eb8401b151",
+  "expanded_playback_inputs_identical_across_runs": true,
+  "measurement": {
+    "presentation": "Positive, distinct drawable presentedTime observations",
+    "audio": "Built-in CoreAudio output",
+    "output_device": {
+      "status": 0,
+      "available": 1,
+      "transport": 1651274862
+    },
+    "transitions": "AppKit states and actual foreground switches, observed externally",
+    "recovery_ms_reference": "Elapsed from external confirmation to first drawable at the expected size",
+    "request_to_confirmed_ms_reference": "Elapsed from the external window sample immediately before the action to its confirmed state"
+  },
+  "transition_observations": [
+    {
+      "name": "focus_loss",
+      "request_to_confirmed_ms": 840.266
+    },
+    {
+      "name": "focus_return",
+      "request_to_confirmed_ms": 163.811
+    },
+    {
+      "name": "fullscreen_enter",
+      "request_to_confirmed_ms": 925.946
+    },
+    {
+      "name": "fullscreen_exit",
+      "request_to_confirmed_ms": 857.404
+    },
+    {
+      "name": "minimize",
+      "request_to_confirmed_ms": 695.172
+    },
+    {
+      "name": "restore",
+      "request_to_confirmed_ms": 746.762
+    }
+  ],
+  "runs": {
+    "transitions": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "GS": [
+        6771,
+        1449128148,
+        149042482,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 565,
+        "measured_seconds": 9.6,
+        "presentations_per_second": 58.854,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666958,
+        "p99_ms": 33.333417,
+        "max_ms": 66.666875,
+        "over_25_ms": 7
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "sizes": {
+        "1920x1440": 911,
+        "4480x2520": 198
+      },
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1124,
+        "published_acquisitions": 1124,
+        "callbacks": 1124,
+        "callbacks_with_zero_presented_time": 15,
+        "positive_callbacks": 1109,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 1.3665
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {
+        "fullscreen_enter": 1.279,
+        "fullscreen_exit": 3.432,
+        "restore": 12.986,
+        "focus_return": 11.14
+      },
+      "fullscreen_present": {
+        "intervals": 158,
+        "measured_seconds": 2.933,
+        "presentations_per_second": 53.863,
+        "p50_ms": 16.66675,
+        "p95_ms": 33.333625,
+        "p99_ms": 33.333792,
+        "max_ms": 33.333792,
+        "over_25_ms": 18
+      },
+      "fullscreen_drawable_px": [
+        4480,
+        2520
+      ],
+      "minimized_stable_window_seconds": 1.7299027500152588,
+      "minimized_stable_presentations": 0
+    },
+    "control": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "GS": [
+        6771,
+        1449128148,
+        149042482,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 1392,
+        "measured_seconds": 23.233,
+        "presentations_per_second": 59.914,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667167,
+        "max_ms": 33.333458,
+        "over_25_ms": 2
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "sizes": {
+        "1920x1440": 1431
+      },
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1438,
+        "published_acquisitions": 1438,
+        "callbacks": 1438,
+        "callbacks_with_zero_presented_time": 7,
+        "positive_callbacks": 1431,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.608833
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {}
+    },
+    "uhd": {
+      "stop": [
+        6771,
+        33314117764,
+        "frame limit reached"
+      ],
+      "GS": [
+        6771,
+        1449128148,
+        149042482,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 1255,
+        "measured_seconds": 20.933,
+        "presentations_per_second": 59.952,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667083,
+        "max_ms": 33.333333,
+        "over_25_ms": 1
+      },
+      "drawable_px": [
+        3840,
+        2160
+      ],
+      "sizes": {
+        "1920x1440": 134,
+        "3840x2160": 1292
+      },
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1437,
+        "published_acquisitions": 1437,
+        "callbacks": 1437,
+        "callbacks_with_zero_presented_time": 11,
+        "positive_callbacks": 1426,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.59275
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {
+        "UHD_window": 19.005
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C633-lahkesis-transitions/C633-lahkesis-transitions-proof.zip",
+    "bytes": 99334,
+    "sha256": "f550c9b07147bdde97b78b54ab622dc68c31f60daeeb0e9af466d8c3f4fe0812",
+    "entries": 30
+  },
+  "limits": "One bounded GoW II scene in Metal 2x. UHD describes output dimensions. Attended listening and additional scenes and internal scales retain their own acceptance."
+}

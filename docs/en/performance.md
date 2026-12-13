@@ -269,6 +269,18 @@ CoreAudio underruns fall from 264 to zero. External focus confirmation,
 window transitions and attended listening remain open.
 [C632](../evidence/gow2-lahkesis-metal-window-c632.json).
 
+C633 uses the C631 runner in a locally signed test bundle and preserves
+its Mach-O sections. With the Metal 2× window, presentation resumes within
+13 ms of the system confirming return to focus, entry to or exit from
+fullscreen, or window restoration. Metal presents no frames during 1.73 s
+of stable minimization.
+CoreAudio records zero underruns in all three runs.
+
+The 3840×2160 UHD window presents 59.95 frames/s over 20.93 s with a 16.67 ms
+p99. Native fullscreen at 4480×2520 presents 53.86 frames/s in a 2.93 s
+sample. Both outputs use 2× internal scale. Attended listening remains open.
+[C633](../evidence/gow2-lahkesis-metal-transitions-c633.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

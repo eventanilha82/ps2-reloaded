@@ -1463,6 +1463,11 @@ and full campaigns explicit.
   In C537, both games resume presenting frames after each return and record
   zero CoreAudio underruns. Listening remains open.
   [C537](../evidence/metal-package-presentation.json).
+  At Lahkesis, C633 confirms focus, fullscreen and minimization transitions
+  with the C631 runner at 2× internal scale. CoreAudio reports zero underruns.
+  A separate UHD window run presents 59.95 frames/s over 20.93 s.
+  Attended listening remains open.
+  [C633](../evidence/gow2-lahkesis-metal-transitions-c633.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

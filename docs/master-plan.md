@@ -1475,6 +1475,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   No C537, os dois jogos voltam a apresentar quadros após cada retorno e
   registram zero faltas no CoreAudio. A escuta permanece pendente.
   [C537](evidence/metal-package-presentation.json).
+  Em Lahkesis, o C633 confirma as transições de foco, tela cheia e
+  minimização do C631 com escala interna 2×. O CoreAudio registra zero
+  faltas. Uma rodada separada em janela UHD apresenta 59,95 quadros/s por
+  20,93 s. A escuta acompanhada segue aberta.
+  [C633](evidence/gow2-lahkesis-metal-transitions-c633.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
