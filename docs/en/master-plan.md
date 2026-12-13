@@ -1530,6 +1530,11 @@ and full campaigns explicit.
   prolongs the call, qualifying transitions and listening on the
   release package remain open.
   [C645/C646](../evidence/gow2-lahkesis-startup-audio-c646.json).
+  C648 measures a 66.67 ms gap between displayed frames in both
+  episodes. Each `post_present` call has one successful acquisition
+  and zero recorded handoff timeouts. Queue phases still need
+  measurement during execution.
+  [C648](../evidence/gow2-lahkesis-drawable-gap-c648.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

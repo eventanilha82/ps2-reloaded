@@ -1540,6 +1540,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   com chamadas de 74–76 ms a `post_present`. Falta localizar a operação
   que prolonga a chamada e validar as transições e a escuta no pacote.
   [C645/C646](evidence/gow2-lahkesis-startup-audio-c646.json).
+  O C648 mede um intervalo de 66,67 ms entre quadros exibidos
+  em ambos os episódios. Cada chamada de `post_present` contém
+  uma aquisição bem-sucedida e zero expirações do handoff registradas.
+  As fases da fila ainda exigem medição em execução.
+  [C648](evidence/gow2-lahkesis-drawable-gap-c648.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

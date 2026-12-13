@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "C648",
+  "source_evidence": "docs/evidence/gow2-lahkesis-startup-audio-c646.json",
+  "source_evidence_sha256": "af2ede1751972fa93a8724083ebd59aac969ab861d6627ba32ee586a75609c11",
+  "scope_ms_from_first_audio_callback": [
+    100,
+    2000
+  ],
+  "cases": {
+    "first-13": {
+      "startup_max_acquisition_gap_ms": 69.282,
+      "startup_max_presentation_gap_ms": 66.667,
+      "audio_shortage_events": [
+        {
+          "acquired_from_callback_ms": [
+            -65.395,
+            3.886
+          ],
+          "displayed_from_callback_ms": [
+            -33.187,
+            33.48
+          ],
+          "acquisition_gap_ms": 69.282,
+          "presentation_gap_ms": 66.667,
+          "successful_drawable_acquisitions_during_overlapping_post_present": 1,
+          "timed_out_drawable_hand_offs_during_overlapping_post_present": 0
+        }
+      ]
+    },
+    "first-8": {
+      "startup_max_acquisition_gap_ms": 27.662,
+      "startup_max_presentation_gap_ms": 33.333,
+      "audio_shortage_events": []
+    },
+    "second-8": {
+      "startup_max_acquisition_gap_ms": 25.298,
+      "startup_max_presentation_gap_ms": 33.334,
+      "audio_shortage_events": []
+    },
+    "second-13": {
+      "startup_max_acquisition_gap_ms": 27.037,
+      "startup_max_presentation_gap_ms": 50.0,
+      "audio_shortage_events": []
+    },
+    "interrupted-c645": {
+      "startup_max_acquisition_gap_ms": 70.209,
+      "startup_max_presentation_gap_ms": 66.667,
+      "audio_shortage_events": [
+        {
+          "acquired_from_callback_ms": [
+            -56.358,
+            13.851
+          ],
+          "displayed_from_callback_ms": [
+            -24.094,
+            42.573
+          ],
+          "acquisition_gap_ms": 70.209,
+          "presentation_gap_ms": 66.667,
+          "successful_drawable_acquisitions_during_overlapping_post_present": 1,
+          "timed_out_drawable_hand_offs_during_overlapping_post_present": 0
+        }
+      ]
+    }
+  },
+  "probe_boundary": "Acquisition timestamps are logged on successful nextDrawable return and presentation timestamps come from presentedTime. The start of nextDrawable and the queue phases are not in these traces.",
+  "reproduce": "python3 -B .work/m6-native-window/2026-12-13/C647-lahkesis-present-phases/reanalyse-c648.py"
+}

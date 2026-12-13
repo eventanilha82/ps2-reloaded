@@ -472,6 +472,16 @@ operação responsável pela espera dentro de `post_present` e o instante
 da falta agregada no C643 seguem em aberto.
 [C645/C646](evidence/gow2-lahkesis-startup-audio-c646.json).
 
+O C648 cruza os callbacks com os eventos Metal já capturados.
+As faltas do C645 e do C646 coincidem com intervalos de 70,21 e
+69,28 ms entre aquisições bem-sucedidas de drawables. Entre os
+quadros exibidos, o intervalo é de 66,67 ms nos dois casos.
+Durante cada chamada de `post_present`, o trace registra uma
+aquisição bem-sucedida e zero expirações do handoff. A sonda
+marca o retorno bem-sucedido de `nextDrawable`. Para medir a
+duração da aquisição, falta registrar seu início.
+[C648](evidence/gow2-lahkesis-drawable-gap-c648.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

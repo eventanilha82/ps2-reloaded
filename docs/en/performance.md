@@ -460,6 +460,16 @@ behind the prolonged `post_present` call and the time of the aggregate
 C643 underrun remain open.
 [C645/C646](../evidence/gow2-lahkesis-startup-audio-c646.json).
 
+C648 aligns the audio callbacks with the retained Metal events.
+The C645 and C646 underruns coincide with gaps of 70.21 and
+69.28 ms between successful drawable acquisitions, respectively.
+The gap between displayed frames is 66.67 ms in both cases.
+During each `post_present` call, the trace records one successful
+acquisition and zero handoff timeouts. The probe timestamps the
+successful return of `nextDrawable`. Measuring acquisition duration
+also requires its start time.
+[C648](../evidence/gow2-lahkesis-drawable-gap-c648.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU
