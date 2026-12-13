@@ -1847,6 +1847,10 @@ stretched output does not satisfy the requirement.
   [Metal](../evidence/macos-metal-package-upgrade-c4ed8b1.json) ·
   [Linux](../evidence/linux-x86-package-upgrade-c4ed8b1.json) ·
   [Windows](../evidence/windows-x86-package-upgrade-c4ed8b1.json).
+  C626 qualifies the upgrade from `f96a410` to `bae1ffe` in Linux and
+  Windows CI with a synthetic ISO. The caches reopen with matching cycles
+  and preserve seven Linux and 13 Windows files by hash and mtime, including
+  the cards. Both Windows mixers pass. [C626](../evidence/m7-bae1ffe-hosted-upgrades.json).
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "C626",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "predecessor_source_commit": "f96a4101142860b57e30265ae1587799c2da9e79",
+  "procedure": "Dispatch ci.yml with upgrade_platform and the two verified archive run/artifact/SHA-256 references.",
+  "scope": "Migration of cached synthetic ISO profiles on native x86_64 CI runners with software GPUs. User-machine installation and physical GPU/audio have separate acceptance.",
+  "platforms": {
+    "linux-x86_64": {
+      "backend": "Vulkan/Lavapipe",
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49139725706",
+      "run": 49139725706,
+      "job": 151161615279,
+      "verified_delivery_pairs": "47681602273/16002158086/331182aefde4b8c84a2567330f16a674bf6a9aceaf35471a547fd20d6065822e 49136135317/16687266146/4334afaba2be56850a327dc9becd8e676957130d685a63b0e87506fcfa23303e",
+      "cached_frames_before_and_after": 8,
+      "cached_cycles_by_mixer": {
+        "pcsx2": 40402403
+      },
+      "files_preserved_by_sha256_and_mtime": 7,
+      "mixed_manifest_rejected": true,
+      "process_groups_closed": 36,
+      "verified_warp_runs": 0,
+      "report": {
+        "file": ".work/m7-closeout/2026-12-13/hosted-upgrade-linux-x86_64-result.json",
+        "sha256": "5086da65796841f6626ac97885710ef52c5ea296f61758ce0ce1062a2c54f690"
+      },
+      "log": {
+        "file": ".work/m7-closeout/2026-12-13/hosted-upgrade-linux-x86_64-job.log.gz",
+        "raw_sha256": "e96d2a8f2dd20b1b8d9010e7269f75ed0ce3c6d62fef6034f79d1fec2e420922",
+        "gzip_sha256": "e38154590b24b71a280d94c7d69d79054fc7cfd83a4d886f00cad09c68950842"
+      }
+    },
+    "windows-x86_64": {
+      "backend": "D3D12/WARP",
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49140660147",
+      "run": 49140660147,
+      "job": 151164585194,
+      "verified_delivery_pairs": "47681602245/16003221218/f7ed8d6dbf55c1c4663d8911772c7c7929f78c300effc26f3120ab058f41f0a3 49136135269/16686349682/2a60af4b082db006e1c66c820a8b43c32ed2ad29fa35c09cd23a6b04bcb1c9b5",
+      "cached_frames_before_and_after": 8,
+      "cached_cycles_by_mixer": {
+        "web-recomp": 40402403,
+        "pcsx2": 40402403
+      },
+      "files_preserved_by_sha256_and_mtime": 13,
+      "mixed_manifest_rejected": true,
+      "process_groups_closed": 44,
+      "verified_warp_runs": 4,
+      "report": {
+        "file": ".work/m7-closeout/2026-12-13/hosted-upgrade-windows-x86_64-result.json",
+        "sha256": "70fd616b9d6d875fdf62c5504871d225343537b94f8ab4e304de67b469cd83f2"
+      },
+      "log": {
+        "file": ".work/m7-closeout/2026-12-13/hosted-upgrade-windows-x86_64-job.log.gz",
+        "raw_sha256": "2b6982326a887d4d6db96fab08a14d89f73d5b0361e355b335f6f8c86f6b443e",
+        "gzip_sha256": "acadeae5414436e948d9be2c68b6766654cf4922611faffe098311c5d324c81e"
+      }
+    }
+  }
+}

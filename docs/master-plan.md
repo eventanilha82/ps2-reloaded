@@ -1869,6 +1869,10 @@ esticar a saída não atende ao critério.
   [Metal](evidence/macos-metal-package-upgrade-c4ed8b1.json) ·
   [Linux](evidence/linux-x86-package-upgrade-c4ed8b1.json) ·
   [Windows](evidence/windows-x86-package-upgrade-c4ed8b1.json).
+  O C626 qualifica a atualização de `f96a410` para `bae1ffe` na CI Linux e
+  Windows com ISO sintética. Os caches reabrem com os mesmos ciclos e
+  preservam por hash e mtime sete itens no Linux e 13 no Windows, incluindo
+  os cartões. Os dois mixers passam no Windows. [C626](evidence/m7-bae1ffe-hosted-upgrades.json).
 - [ ] Qualificar a instalação limpa e a recuperação de atualização em
   máquinas de usuário. Os ensaios atuais cobrem o reparo manual e a
   migração do cache. [Atualização dos GoWs](evidence/macos-2a10dd4-upgrade.json).
