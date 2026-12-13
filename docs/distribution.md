@@ -12,13 +12,14 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato verificado |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [ZIP `4890034` com provas de GoW I e II](evidence/macos-metal-4890034-candidate.json) |
-| Windows | x86_64 | Direct3D 12 | [ZIP `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602245/artifacts/16003221218) |
-| Linux | x86_64 | Vulkan | [TAR.GZ `f96a410`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/47681602273/artifacts/16002158086) |
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal C617](evidence/m7-bae1ffe-qualification.json) · [ZIP da CLI base na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135272) |
+| Windows | x86_64 | Direct3D 12 | [ZIP da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135269) |
+| Linux | x86_64 | Vulkan | [TAR.GZ da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135317) · [TAR.GZ C618 em VM](evidence/m7-bae1ffe-qualification.json) |
 
-A CI também entrega o ZIP base macOS de `f96a410`. Sua CLI ARM64 assinada ad
-hoc passou no Mac local. Para compilar a partir da ISO com Metal, use o
-ZIP Metal da tabela. [Artefatos, hashes e testes de `f96a410`](evidence/native-packages-f96a410.json).
+Os três pacotes da CI foram gerados da revisão `bae1ffe`. A CI verifica a
+CLI ARM64 extraída e executa uma ISO sintética em Vulkan/Lavapipe no Linux
+e D3D12/WARP no Windows. O ZIP Metal C617 usa assinatura ad hoc.
+[Recibos e escopo dos candidatos](evidence/m7-bae1ffe-hosted.json).
 
 Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
 identifica formato/edição, informa a cobertura conhecida e constrói EE/VU AOT

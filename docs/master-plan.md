@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Candidatos verificados. Aceite parcial | GoW I/II compilam e abrem pelo ZIP Metal C590 e pelo TAR.GZ C595 no Linux via Lavapipe. O usuário confirmou abertura e reparo de C595 na VM. `f96a410` reabre ambos os jogos no Windows via D3D12/WARP. A revisão de entrega e a homologação em máquinas de usuário seguem abertas |
+| M7 — Distribuição | CI nativa aprovada em três alvos | `bae1ffe` gerou pacotes macOS ARM64, Linux x86_64 e Windows x86_64. Instalação limpa em máquinas de usuário, GPU/áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [Evidência](evidence/m7-bae1ffe-hosted.json) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -1908,9 +1908,11 @@ esticar a saída não atende ao critério.
   quadros com zero erros do GS e zero chamadas interpretadas de VU1. Os
   cartões originais e as cópias usadas no ensaio preservam seus hashes.
   [C592](evidence/macos-metal-c592-retail.json).
-- [ ] Qualificar a revisão de entrega na CI nativa dos três alvos. O lote
-  local precisa de revisão independente e autorização de envio ao remoto
-  privado. Os recibos da CI devem vincular os pacotes à revisão aprovada.
+- [x] Qualificar `bae1ffe` na CI nativa dos três alvos. A segunda tentativa
+  passou os cinco jobs obrigatórios após o repositório passar a público.
+  Os recibos vinculam à revisão o ZIP base ARM64, o TAR.GZ Vulkan/Lavapipe
+  e o ZIP D3D12/WARP. Os três inventários foram conferidos após download.
+  [CI C625](evidence/m7-bae1ffe-hosted.json) · [Provas locais C624](evidence/m7-bae1ffe-qualification.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
@@ -1941,8 +1943,8 @@ esticar a saída não atende ao critério.
   opções do ZIP Windows passaram nos dois mixers e o incremental em `pcsx2`.
   Em `36ea06f`, a CLI Windows extraída retorna 3× efetivo nos dois mixers.
   O C602 verifica a CLI e os exemplos do lote C600 para o alvo Rust
-  Windows x86_64. Linkedição MSVC e consumo do ZIP da revisão de entrega seguem no gate
-  nativo. [C602](evidence/windows-msvc-cross-check-c602.json).
+  Windows x86_64. O C625 confirma a linkedição MSVC e a execução do ZIP de
+  `bae1ffe` em D3D12/WARP. [C602](evidence/windows-msvc-cross-check-c602.json) · [C625](evidence/m7-bae1ffe-hosted.json).
   [Integração Linux](evidence/linux-package-cli-options-gate.json) ·
   [Matriz Windows](cli-validation.md#reprodução) ·
   [Prova Windows em 3×](evidence/windows-x86-cli-scale-36ea06f.json) ·
@@ -1986,6 +1988,10 @@ esticar a saída não atende ao critério.
   2× em Vulkan/Lavapipe, com ciclos iguais entre escalas, zero erros do GS,
   zero chamadas interpretadas de VU1 e cartões preservados.
   [C606](evidence/linux-x86-current-retail-c606.json).
+  No TAR.GZ local C618 de `bae1ffe`, o C623 repete a compilação offline e
+  quatro boots sem janela de 600 quadros cada. Os ciclos e contadores do GS
+  e da VU1 coincidem com C606. Os cinco itens protegidos por jogo, incluindo
+  o cartão, conservam hash e mtime. [C624](evidence/m7-bae1ffe-qualification.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

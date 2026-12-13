@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "id": "C624",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "source_worktree_dirty": false,
+  "branch": "main",
+  "previous_remote_sha": "db53e97f87eda8fc1e166df2e45396681c5a2456",
+  "visibility_transition": {
+    "when_pushed": "private",
+    "when_retried": "public",
+    "evidence": {
+      "file": ".work/m7-closeout/2026-12-13/github-visibility-public.json",
+      "sha256": "dd7a1712d864dcce42d112116e8bce1550e4c58d49e373ac0103586b26817e09",
+      "bytes": 254
+    }
+  },
+  "reviewed_diff_sha256": "eba6e78e31dc415ec3e1c0f23189fe2ece44b12ee9686c6495df2ae667744bec",
+  "local_suite": {
+    "command": "scripts/check.sh",
+    "rust": 71,
+    "python": 140,
+    "passed": true
+  },
+  "macos": {
+    "platform": "macos-aarch64",
+    "backend": "metal",
+    "artifact": {
+      "file": "dist/ci/macos-aarch64/bae1ffe918c06f6538a2e6f2935b3ed568a447db-1796880776136908000/ps2-reloaded-macos-arm64-1796880402978285000.zip",
+      "sha256": "270b8c80e8b5fcd67012c6ae90af24bb201bfaaa194673cc811e939820c44d28",
+      "bytes": 49534215
+    },
+    "signing": "ad-hoc-local",
+    "files_verified": 5092,
+    "extracted_owned_iso_boot_and_resume": true,
+    "incremental": true,
+    "repair_preserved_items": 7,
+    "process_groups_reaped": 28,
+    "receipt": {
+      "file": ".work/m7-closeout/2026-12-10/C617-macos-final/result.json",
+      "sha256": "8b1e4218ed7c1c04581aa0e500bd1c56024bbb40adaa3d57012315421c243d21",
+      "bytes": 29254
+    },
+    "retail_boot_using_checkout_inputs": {
+      "file": ".work/m6-native-window/2026-12-10/C621-retail-release/result.json",
+      "sha256": "ab7e1d6b3049ee438ea60f0615b06865f1b8c88ab24aa1516c953289b72bb8df",
+      "bytes": 1376
+    },
+    "retail_runs": {
+      "gow2": {
+        "actual_stop": [
+          1500,
+          7383114363,
+          "frame limit reached"
+        ],
+        "scale": 2,
+        "host_errors": 0,
+        "card_unchanged": true,
+        "hw_cpp_sha256": "cdc9ea253a27bcaffc0e2c6b84b298a6041e26666c123a90d2dab40398e23367",
+        "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+        "runtime_log": ".work/m6-native-window/2026-12-10/C621-retail-release/state/logs/gow2-1796881118687296000.log",
+        "profile": ".work/m6-native-window/2026-12-10/C621-retail-release/state/games/gow2/build-gs.json"
+      },
+      "gow1": {
+        "actual_stop": [
+          1500,
+          7383114367,
+          "frame limit reached"
+        ],
+        "scale": 2,
+        "host_errors": 0,
+        "card_unchanged": true,
+        "hw_cpp_sha256": "cdc9ea253a27bcaffc0e2c6b84b298a6041e26666c123a90d2dab40398e23367",
+        "runner_sha256": "e2857c25bdb73c49076c00f42cf9d7aa92cafdbfe4871fc49e7c5cf3e14203dc",
+        "runtime_log": ".work/m6-native-window/2026-12-10/C621-retail-release/state/logs/gow1-1796881245772102000.log",
+        "profile": ".work/m6-native-window/2026-12-10/C621-retail-release/state/games/gow1/build-gs.json"
+      }
+    }
+  },
+  "linux": {
+    "platform": "linux-x86_64",
+    "backend": "vulkan",
+    "device": "Lavapipe",
+    "environment": "Prepared offline Debian amd64 guest via Rosetta",
+    "artifact": {
+      "file": ".work/m7-closeout/2026-12-10/C618-linux-final/guest-output/reloaded-linux.tar.gz",
+      "sha256": "60e5f17d106c0dc13e4083627e5498416127877ce0a19f8fba256a543ebd51ea",
+      "bytes": 31533743
+    },
+    "files_verified": 1066,
+    "repair_passed": true,
+    "owned_iso_x11_modes": [
+      "normal",
+      "warm"
+    ],
+    "owned_iso_resume_states_equal": true,
+    "process_groups_reaped_owned_iso": 62,
+    "retail_runs": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "ffb6a43cb82fd61e8c79a8481c7600fb4bcd10287c6bd0eb9d3536612e2f301b",
+        "origin_sha256": "1bc71bc4f0b0797736203634d6beb49e4b5617447581ebb6f57cb3598b33340e",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "f957b44181d394e6e8de6553a12e2314ac50f98db94f893787b5e0b190d61e89"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "a1d2e54590de5b56ed7ebdf259606bd47a6f16097b2c5f919ec6dfcdba963464"
+          }
+        ]
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "db798e976f1b624de6ed0948402f14b88fd8449e215d17950274aef0fd31acb8",
+        "origin_sha256": "054b030ae957873030dab2e80f664a7faf9ce921a92d0ce06c5f0471d32bd831",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "699862cd0ee70effaf910a01720f3f1035d855c639e8d0b6cd9b5d652262f808"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "7105a5b3a207979457049e5ec1f90ff689ff6acb78bb63b3674a9d824dc35ffa"
+          }
+        ]
+      }
+    },
+    "comparison_to_c606": {
+      "gow1": [
+        {
+          "scale": 1,
+          "counter_changes": {}
+        },
+        {
+          "scale": 2,
+          "counter_changes": {}
+        }
+      ],
+      "gow2": [
+        {
+          "scale": 1,
+          "counter_changes": {}
+        },
+        {
+          "scale": 2,
+          "counter_changes": {}
+        }
+      ]
+    },
+    "producer_receipt": {
+      "file": ".work/m7-closeout/2026-12-10/C618-linux-final/result.json",
+      "sha256": "05c96ab6422ca07a34f5008cb4348ea195b0f390b1e1d652ca9a264cf0120c38",
+      "bytes": 1126
+    },
+    "consumer_receipt": {
+      "file": ".work/m7-closeout/2026-12-10/C620-linux-consumer/result.json",
+      "sha256": "46599bec358c7716e2d6df4e04fd4195605c781e1d4bf05d11e41439a712932e",
+      "bytes": 19336
+    },
+    "retail_receipt": {
+      "file": ".work/m7-closeout/2026-12-13/C623-linux-retail/result.json",
+      "sha256": "85a5895570ec0d9280388e89e2dd1c8ffd86a4d9ae60e856880349da31d41376",
+      "bytes": 4456
+    }
+  },
+  "hosted_ci_initial_attempt": {
+    "revision": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+    "jobs_started": 0,
+    "windows_zip_produced": false,
+    "reason": "GitHub Actions blocked job startup and reported a payment or spending-limit issue.",
+    "runs": [
+      {
+        "workflowName": "windows-native",
+        "databaseId": 49136135269,
+        "conclusion": "failure",
+        "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135269"
+      },
+      {
+        "workflowName": "macos-native",
+        "databaseId": 49136135272,
+        "conclusion": "failure",
+        "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135272"
+      },
+      {
+        "workflowName": "ci",
+        "databaseId": 49136135317,
+        "conclusion": "failure",
+        "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135317"
+      }
+    ]
+  },
+  "reproduction": {
+    "macos": "python3 scripts/package_smoke.py --retain --work <new-log-directory> --gs-input-package <verified-C590-input-package>",
+    "linux": "Use the VFKit/Debian guest methods under C618-linux-final, C620-linux-consumer and C623-linux-retail in the evidence archive."
+  },
+  "limits": [
+    "The latest macOS and Linux packages passed local tests on this Mac. Linux used software Vulkan and a virtual X11 server.",
+    "The retail tests cover ISO build, cache verification and bounded headless execution.",
+    "This record covers the local candidates and the initial hosted attempt. Clean user machines, physical x86_64 GPU and audio and Apple notarization when required remain open."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-13/C624-bae1ffe-qualification.zip",
+    "sha256": "4db932bdc2cf271ec605e3c65c8725a13b50e98e1fd1bb3becb547d83794df33",
+    "bytes": 190000,
+    "entries": 85
+  }
+}

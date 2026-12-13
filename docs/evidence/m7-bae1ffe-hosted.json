@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "id": "C625",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "attempt": 2,
+  "repository_visibility": "public",
+  "packages": {
+    "macos-aarch64": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135272",
+      "run": 49136135272,
+      "artifact_id": 16685897635,
+      "artifact_expires_at": "2026-12-20T17:01:08Z",
+      "artifact_container_digest": "sha256:657f8e73d0da5c6021ca971173d0f5cf166311c7dd3bdd4e5e606c3a98b05907",
+      "archive": {
+        "file": "ps2-reloaded-macos-arm64-1797181255701370000.zip",
+        "bytes": 10043202,
+        "SHA256": "b4e859c228b5d5910a95e40caa8df77238e9585d525e625e2801736636a98d32",
+        "directory": "dist/ci/macos-aarch64/bae1ffe918c06f6538a2e6f2935b3ed568a447db-github-49136135272-2"
+      },
+      "successful_jobs": [
+        "Native macOS ARM64 framework package"
+      ],
+      "verified_payload": {
+        "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+        "archive_sha256": "b4e859c228b5d5910a95e40caa8df77238e9585d525e625e2801736636a98d32",
+        "host_machine": "arm64",
+        "host_macos": "27.2.1",
+        "files_verified": 1084,
+        "version": "ps2-reloaded 0.1.0",
+        "help_sha256": "825ad13ba8459365c072b5b147d8e1ef1f55307c8db79655dc050b6de4c559bf",
+        "signature_strict": true,
+        "signing": "ad-hoc-local",
+        "notarized": false,
+        "native_gs_inputs_bundled": false,
+        "temporary_extraction_closed": true
+      }
+    },
+    "linux-x86_64": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135317",
+      "run": 49136135317,
+      "artifact_id": 16687266146,
+      "artifact_expires_at": "2026-12-20T17:19:10Z",
+      "artifact_container_digest": "sha256:b4ab645e741ec20089b001836fae36bc4322f1e176f67dc3e87527adc583cefc",
+      "archive": {
+        "file": "ps2-reloaded-linux-x86_64-1797181252735254519.tar.gz",
+        "bytes": 31538911,
+        "SHA256": "4334afaba2be56850a327dc9becd8e676957130d685a63b0e87506fcfa23303e",
+        "directory": "dist/ci/linux-x86_64/bae1ffe918c06f6538a2e6f2935b3ed568a447db-github-49136135317-2"
+      },
+      "successful_jobs": [
+        "check",
+        "Extracted Linux x86_64 framework package (Mesa software)",
+        "Native Vulkan and AOT host (Linux x86_64, Mesa software)"
+      ],
+      "verified_payload": {
+        "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+        "platform": "linux-x86_64",
+        "archive_sha256": "4334afaba2be56850a327dc9becd8e676957130d685a63b0e87506fcfa23303e",
+        "launcher_sha256": "ff8267d062b2d615d7d1cdac9148a1199c9acedd417b220be51c94ca967f515b",
+        "files_verified": 1066,
+        "backend": "vulkan",
+        "native_execution_location": "GitHub Actions native OS runner; software GPU",
+        "native_owned_iso": true,
+        "native_incremental": true,
+        "native_recovery_preserved_items": 7,
+        "temporary_extraction_closed": true
+      }
+    },
+    "windows-x86_64": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135269",
+      "run": 49136135269,
+      "artifact_id": 16686349682,
+      "artifact_expires_at": "2026-12-20T17:26:56Z",
+      "artifact_container_digest": "sha256:1026fd97e83d722f445ecea6f0457e4cf46d6ce2acfa842af8fd29adf8831794",
+      "archive": {
+        "file": "ps2-reloaded-windows-x86_64-1797182039905645900.zip",
+        "bytes": 57558189,
+        "SHA256": "2a60af4b082db006e1c66c820a8b43c32ed2ad29fa35c09cd23a6b04bcb1c9b5",
+        "directory": "dist/ci/windows-x86_64/bae1ffe918c06f6538a2e6f2935b3ed568a447db-github-49136135269-2"
+      },
+      "successful_jobs": [
+        "Windows x86_64 CLI, recompilers, SDL and software D3D12"
+      ],
+      "verified_payload": {
+        "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+        "platform": "windows-x86_64",
+        "archive_sha256": "2a60af4b082db006e1c66c820a8b43c32ed2ad29fa35c09cd23a6b04bcb1c9b5",
+        "launcher_sha256": "ac8b5d72e2c3aa4537c030ee70a00c525a19c87ae72e343af3dff1116dcc82a9",
+        "files_verified": 1073,
+        "backend": "direct3d12",
+        "native_execution_location": "GitHub Actions native OS runner; software GPU",
+        "native_owned_iso": true,
+        "native_incremental": true,
+        "native_recovery_preserved_items": 13,
+        "temporary_extraction_closed": true
+      }
+    }
+  },
+  "limits": [
+    "The macOS hosted candidate is the base CLI. Local Metal qualification is in C624.",
+    "Hosted Linux and Windows native execution uses software GPUs and synthetic ISOs.",
+    "Clean user-machine installation, physical x86_64 GPU/audio and macOS notarization have separate acceptance."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-13/C625-bae1ffe-hosted.zip",
+    "sha256": "43e2fc39fab955d8a5f5f2547d64e9a508b4532d250b1e845c2f254a067a4c4c",
+    "bytes": 25691
+  }
+}

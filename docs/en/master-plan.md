@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Candidates verified. Partial acceptance | The C590 Metal ZIP and the C595 Linux TAR.GZ with Lavapipe build and run both GoWs. The user confirmed C595 launch and repair in the VM. `f96a410` reopens both games on Windows via D3D12/WARP. Release revision and user-machine qualification remain open |
+| M7 — Distribution | Native CI passed on three targets | `bae1ffe` produced macOS ARM64, Linux x86_64 and Windows x86_64 packages. Clean user-machine installation, physical x86_64 GPU/audio and Apple trust where applicable remain in qualification. [Evidence](../evidence/m7-bae1ffe-hosted.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -1884,9 +1884,11 @@ stretched output does not satisfy the requirement.
   and reopens them headless at 1×/2×. All four runs complete 1,500 frames
   with zero GS errors and zero interpreted VU1 calls. The original cards and
   the replay copies preserve their hashes. [C592](../evidence/macos-metal-c592-retail.json).
-- [ ] Qualify the release revision in native CI on all three targets. The
-  local batch needs independent review and approval to push to the private
-  remote. The CI receipts must bind the packages to the approved revision.
+- [x] Qualify `bae1ffe` in native CI on all three targets. The second attempt
+  passed all five required jobs after the repository became public. The
+  receipts bind the base ARM64 ZIP, Vulkan/Lavapipe TAR.GZ and D3D12/WARP ZIP
+  to the revision. All three inventories were checked after download.
+  [CI C625](../evidence/m7-bae1ffe-hosted.json) · [Local evidence C624](../evidence/m7-bae1ffe-qualification.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
@@ -1918,8 +1920,8 @@ stretched output does not satisfy the requirement.
   with `pcsx2`. At `36ea06f`, the extracted Windows CLI runs at an effective
   scale of 3× with both mixers.
   C602 checks the C600 CLI and examples for the Windows x86_64 Rust
-  target. MSVC linking and consumption of the delivery revision's ZIP remain in the
-  native gate. [C602](../evidence/windows-msvc-cross-check-c602.json).
+  target. C625 confirms MSVC linking and execution of the `bae1ffe` ZIP
+  on D3D12/WARP. [C602](../evidence/windows-msvc-cross-check-c602.json) · [C625](../evidence/m7-bae1ffe-hosted.json).
   [Linux integration](../evidence/linux-package-cli-options-gate.json) ·
   [Windows matrix](cli-validation.md#reproduction) ·
   [Windows 3× proof](../evidence/windows-x86-cli-scale-36ea06f.json) ·
@@ -1963,6 +1965,10 @@ stretched output does not satisfy the requirement.
   at 1× and 2× in Vulkan/Lavapipe, with matching cycles across scales, zero
   GS errors, zero interpreted VU1 calls and preserved cards.
   [C606](../evidence/linux-x86-current-retail-c606.json).
+  On the local C618 TAR.GZ from `bae1ffe`, C623 repeats the offline builds
+  and four 600-frame headless boots. Cycles and GS/VU1 counters match C606.
+  All five protected files per game, including the card, retain their hash and mtime.
+  [C624](../evidence/m7-bae1ffe-qualification.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and
