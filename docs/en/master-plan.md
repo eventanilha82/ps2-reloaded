@@ -1994,16 +1994,18 @@ stretched output does not satisfy the requirement.
   The Linux package requires the full option gate. The Windows package driver
   requires project precedence, stops at 1/5/8 frames, refusals of invalid
   bounds and a deadline with observed D3D12 startup and a drained Job.
-  The Windows driver omits `--spu2` in the main `web-recomp` trial and keeps
-  the explicit control. Both verify the receipt and runtime mixer. For a
-  newly produced Linux package, the incremental test uses the CLI default
+  In C625, the CLI extracted from the `bae1ffe` Windows ZIP runs the owned
+  ISO on D3D12/WARP with dummy audio. Omitting `--spu2` selects
+  `web-recomp` in the receipt and runner, and the controls exercise
+  both explicit selectors. [C625](../evidence/m7-bae1ffe-hosted.json).
+  For a newly produced Linux package, the incremental test uses the CLI default
   and checks `web-recomp` in the receipt and runner after updating VU and the
   runtime. The migration invokes the predecessor script with explicit
   `pcsx2` and accepts receipts that predate the option field. C594 verifies
   omission and incremental updates on the `f96a410` Linux TAR.GZ with
   Lavapipe. C598 repeats the test on the C595 TAR.GZ after migrating the
   `f96a410` installation in place. The previous cache reopens and seven files
-  preserve hash and mtime. The Windows driver retains its own proof.
+  preserve hash and mtime.
   [C579](../evidence/package-incremental-legacy-spu2-c579.json) · [C594](../evidence/linux-x86-default-spu2-c594.json) · [C598](../evidence/linux-x86-current-upgrade-c598.json).
   C601 passes the CLI option gate in a fresh extraction of the C595 TAR.GZ,
   including discovery limits, scales up to 8× and the timeout with the

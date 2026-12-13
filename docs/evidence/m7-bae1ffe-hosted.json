@@ -93,7 +93,29 @@
         "native_owned_iso": true,
         "native_incremental": true,
         "native_recovery_preserved_items": 13,
-        "temporary_extraction_closed": true
+        "temporary_extraction_closed": true,
+        "spu2_cli": {
+          "source_receipt_member": "hosted-attempt2-windows-x86_64-candidate.json",
+          "source_receipt_sha256": "f22321afc62ef071e6b7b66046bd9d027a49f3e41da8774ac138e558e127e813",
+          "delivered_receipt_sha256": "b666cec593eb7ddbb279e81e9e4af7d683d26927881dbbb05e596a9a9c1ac0a3",
+          "gpu": "D3D12/WARP",
+          "boot_input": "Synthetic ISO",
+          "audio_output": "SDL dummy",
+          "verified_cases_by_runtime_mixer": {
+            "web-recomp": {
+              "own_build_spu2_option": null,
+              "control_build_spu2_option": "web-recomp",
+              "native_report_SHA256": "90f1019b268c64c9193ed41f853a765e8ce493e08676fcc8130f966da8d529f0",
+              "verified_report_SHA256": "409f2e4f29f1413cf59e2681f8cd7d1b4c3e22847265e2ed0350ade929c6d064"
+            },
+            "pcsx2": {
+              "own_build_spu2_option": "pcsx2",
+              "control_build_spu2_option": "pcsx2",
+              "native_report_SHA256": "f62f4be87b0a14049a7213ee5a91a312d46f9342629c81de7a24535cd292b678",
+              "verified_report_SHA256": "3acdf81d10ef0ef08a8b1d34fef83f5dfb319e1e6fcef98ebe4864dad3c457c5"
+            }
+          }
+        }
       }
     }
   },

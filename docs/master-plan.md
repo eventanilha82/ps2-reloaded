@@ -2016,16 +2016,18 @@ esticar a saída não atende ao critério.
   O pacote Linux exige o gate completo. O driver do pacote Windows exige
   precedência, paradas em 1/5/8 quadros, recusa de limites inválidos e
   timeout com inicialização D3D12 observada e Job drenado.
-  O driver Windows omite `--spu2` no ensaio principal de `web-recomp` e
-  conserva o controle explícito. Ambos verificam o recibo e o mixer do
-  runner. Na produção de um novo pacote Linux, o teste incremental usa o
+  No C625, a CLI extraída do ZIP Windows `bae1ffe` executa a ISO própria
+  em D3D12/WARP com áudio dummy. Omitir `--spu2` seleciona `web-recomp`
+  no recibo e no runner, e os controles exercitam os dois seletores
+  explícitos. [C625](evidence/m7-bae1ffe-hosted.json).
+  Na produção de um novo pacote Linux, o teste incremental usa o
   padrão da CLI e verifica `web-recomp` no recibo e no runner após atualizar
   a VU e o runtime. A migração invoca o script do pacote anterior com `pcsx2`
   explícito e aceita recibos anteriores ao campo de opção. O C594 confirma
   a omissão e a atualização incremental no TAR.GZ Linux `f96a410` com
   Lavapipe. O C598 repete esse teste no TAR.GZ C595 após atualizar a
   instalação `f96a410` no mesmo caminho. O cache anterior reabre e sete
-  arquivos preservam hash e mtime. O driver Windows mantém prova própria.
+  arquivos preservam hash e mtime.
   [C579](evidence/package-incremental-legacy-spu2-c579.json) · [C594](evidence/linux-x86-default-spu2-c594.json) · [C598](evidence/linux-x86-current-upgrade-c598.json).
   O C601 passa o gate de opções da CLI do TAR.GZ C595 em extração nova,
   incluindo limites de descoberta, escalas até 8× e prazo com o processo
