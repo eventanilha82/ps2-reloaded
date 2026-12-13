@@ -281,6 +281,19 @@ p99. Native fullscreen at 4480×2520 presents 53.86 frames/s in a 2.93 s
 sample. Both outputs use 2× internal scale. Attended listening remains open.
 [C633](../evidence/gow2-lahkesis-metal-transitions-c633.json).
 
+### Windowed GoW I at the Hydra
+
+C634 creates a v46 checkpoint at The Hydra Attacks through the original
+game menu. Measurements resume from that checkpoint at Metal 2× with the
+runner built by the `bae1ffe` CLI in C621 and launched in a locally
+test-signed app. The focused control measures 51.66 presentations/s
+and 67 CoreAudio underruns. The run with six macOS-confirmed transitions
+measures 45.06 presentations/s and 114 underruns. Both runs complete the
+same 1,440 frames with matching cycles and GS counters. A headless repeat
+reproduces all 312,604 interpreted VU1 calls and records 112 missing keys.
+Recompilation and the audio retest remain open.
+[C634](../evidence/gow1-hydra-metal-transitions-c634.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

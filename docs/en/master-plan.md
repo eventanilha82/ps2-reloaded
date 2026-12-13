@@ -1468,6 +1468,11 @@ and full campaigns explicit.
   A separate UHD window run presents 59.95 frames/s over 20.93 s.
   Attended listening remains open.
   [C633](../evidence/gow2-lahkesis-metal-transitions-c633.json).
+  At the GoW I Hydra, C634 confirms all six transitions on `bae1ffe`.
+  CoreAudio records 67 underruns with continuous focus and 114 in the
+  transition run. Each run makes 312,604 interpreted VU1 calls. The headless
+  replay records the 112 missing keys for recompilation and a retest.
+  [C634](../evidence/gow1-hydra-metal-transitions-c634.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

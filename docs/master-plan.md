@@ -1480,6 +1480,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   faltas. Uma rodada separada em janela UHD apresenta 59,95 quadros/s por
   20,93 s. A escuta acompanhada segue aberta.
   [C633](evidence/gow2-lahkesis-metal-transitions-c633.json).
+  Na Hydra em GoW I, o C634 confirma as seis transições do runner
+  `bae1ffe`. O CoreAudio registra 67 faltas em foco contínuo e 114 na
+  rodada com transições. Cada rodada executa 312.604 chamadas VU1
+  interpretadas. O replay sem janela grava as 112 chaves ausentes para
+  recompilação e reteste. [C634](evidence/gow1-hydra-metal-transitions-c634.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

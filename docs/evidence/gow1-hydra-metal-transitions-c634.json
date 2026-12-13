@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "id": "C634",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "External window-state and CoreAudio benchmark resumed from a v46 checkpoint created through the original The Hydra Attacks menu. The bae1ffe CLI built the GoW I runner in C621. C634 ran it in a locally test-signed app.",
+  "runner_sha256": "e2857c25bdb73c49076c00f42cf9d7aa92cafdbfe4871fc49e7c5cf3e14203dc",
+  "diagnostic_bundle_runner_sha256": "898b86a66cafc9b44956aeb6a0ac4c9d5a4b6b7771b923de8b140c9b429ef190",
+  "game": "gow1",
+  "mixer": "web-recomp",
+  "internal_scale": 2,
+  "frames_per_run": 1440,
+  "checkpoint": {
+    "frame": 3120,
+    "version": 46,
+    "sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+    "file": ".work/c634-scratch-hydra/hydra.state",
+    "boot_frame_sha256": "1acf3f8e4423b6848a2c615f9d16e8aae5ff3ab35ced74ef56d532d861ba5927",
+    "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+  },
+  "measurement": {
+    "output_device": {
+      "status": 0,
+      "available": 1,
+      "transport": 1651274862
+    },
+    "control": "The same saved state and neutral inputs without transitions",
+    "source": "positive drawable presentedTime callbacks; macOS focus and window states"
+  },
+  "runs": {
+    "transitions": {
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112647,
+        0
+      ],
+      "interpreted_VU1": 312604,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1512,
+        "underruns": 114,
+        "concealed_frames": 394112,
+        "refill_callbacks": 363,
+        "write_stalls": 0,
+        "peak_frames": 4608,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 799,
+        "measured_seconds": 17.733,
+        "presentations_per_second": 45.056,
+        "p50_ms": 16.666833,
+        "p95_ms": 33.333625,
+        "p99_ms": 33.333708,
+        "max_ms": 50.000292,
+        "over_25_ms": 264
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "sizes": {
+        "1920x1440": 1072,
+        "4480x2520": 157
+      },
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1242,
+        "published_acquisitions": 1242,
+        "callbacks": 1242,
+        "callbacks_with_zero_presented_time": 13,
+        "positive_callbacks": 1229,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 2.393958
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {
+        "fullscreen_enter": 1.345,
+        "fullscreen_exit": 12.256,
+        "restore": 5.132,
+        "focus_return": 0.468
+      },
+      "fullscreen_present": {
+        "intervals": 131,
+        "measured_seconds": 3.117,
+        "presentations_per_second": 42.032,
+        "p50_ms": 16.666833,
+        "p95_ms": 33.333625,
+        "p99_ms": 33.333667,
+        "max_ms": 33.333667,
+        "over_25_ms": 56
+      },
+      "fullscreen_drawable_px": [
+        4480,
+        2520
+      ],
+      "minimized_stable_window_seconds": 1.710013416647911,
+      "minimized_stable_presentations": 0
+    },
+    "control": {
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112647,
+        0
+      ],
+      "interpreted_VU1": 312604,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1310,
+        "underruns": 67,
+        "concealed_frames": 187264,
+        "refill_callbacks": 174,
+        "write_stalls": 0,
+        "peak_frames": 4032,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 1406,
+        "measured_seconds": 27.217,
+        "presentations_per_second": 51.659,
+        "p50_ms": 16.666792,
+        "p95_ms": 33.333542,
+        "p99_ms": 33.333625,
+        "max_ms": 33.333667,
+        "over_25_ms": 227
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "sizes": {
+        "1920x1440": 1437
+      },
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1441,
+        "published_acquisitions": 1441,
+        "callbacks": 1441,
+        "callbacks_with_zero_presented_time": 4,
+        "positive_callbacks": 1437,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.347417
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {}
+    }
+  },
+  "VU1_recording": {
+    "new_keys": 112,
+    "interpreted_calls": 312604,
+    "PCM": {
+      "frames": 1153152,
+      "rate_hz": 48000,
+      "sha256": "d54dfa221e213a94ca34b43f991afdfa19f4c601f0194d6896aa6d529c475a87"
+    },
+    "capture": {
+      "file": "frame_04480.ppm",
+      "sha256": "eabd822e78191f1c18b2f94a8bed2bb42490c29c9032cc55bf9bfe193c0aa344"
+    },
+    "archive_prefix": "recording/vu1/",
+    "archive_result_member": "recording/result.json"
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C634-hydra-transitions/C634-hydra-window-proof.zip",
+    "bytes": 765703,
+    "sha256": "80a576e06ab25efea19bdfd4822c5cda2f6226d5ae78739900256e9b0629c2a7",
+    "entries": 149
+  },
+  "limits": "One paired GoW I scene with measured underruns in both runs. The capture prepares an incremental AOT comparison. Physical listening and broader scale and campaign acceptance remain open."
+}

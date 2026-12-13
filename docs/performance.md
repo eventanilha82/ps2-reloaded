@@ -286,6 +286,19 @@ com p99 de 16,67 ms. A tela cheia nativa de 4480×2520 apresenta 53,86
 quadros/s numa amostra de 2,93 s. As duas saídas usam escala interna 2×.
 A escuta acompanhada segue aberta. [C633](evidence/gow2-lahkesis-metal-transitions-c633.json).
 
+### GoW I em janela na Hydra
+
+O C634 cria um checkpoint v46 em The Hydra Attacks pelo menu original. As
+medições retomam desse estado em Metal 2× com o runner gerado pela CLI de
+`bae1ffe` no C621 e executado em um app com assinatura local de teste.
+O controle em foco contínuo mede 51,66 apresentações/s e
+67 faltas de amostras no CoreAudio. Na rodada com seis transições
+confirmadas pelo macOS, são 45,06 apresentações/s e 114 faltas. As duas
+rodadas completam os mesmos 1.440 quadros, com ciclos e contadores do GS
+iguais. Uma repetição sem janela reproduz as 312.604 chamadas VU1
+interpretadas e grava 112 chaves ausentes. A recompilação e o reteste do
+áudio permanecem abertos. [C634](evidence/gow1-hydra-metal-transitions-c634.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da
