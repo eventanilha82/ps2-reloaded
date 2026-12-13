@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "id": "C639",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "Private same-binary wait-budget comparison in the GoW I Hydra replay on Apple M4 at Metal 2×. Four native fullscreen runs are followed by one windowed candidate run. Timing covers stable focused playback.",
+  "runner": {
+    "base_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+    "diagnostic_relink_sha256": "0b1155c88a6d2a69dac4f782f65985c5abb4d30e3be13002fcbbfc76bfb2cf04",
+    "signed_diagnostic_sha256": "68cb2634cce12500bc4777b921c953eabbad929d5659cc71ffee176489e379d1",
+    "relinked_object_sha256": "59d63ad1100b5d593bbf26a7a417415afd00fa60dff02f5ff514f52af288a8bb",
+    "diagnostic_scope": "One GS/Metal translation unit. The diagnostic wait selector uses the original request point at both budgets."
+  },
+  "start_frame": 3120,
+  "frames_per_run": 1440,
+  "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+  "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+  "sequence": [
+    "full-8-a",
+    "full-13-a",
+    "full-13-b",
+    "full-8-b",
+    "window-13"
+  ],
+  "common": {
+    "internal_scale": 2,
+    "raster_px": [
+      1024,
+      896
+    ],
+    "submission_mode": "command-buffer",
+    "display_sync": true,
+    "maximum_drawables": 3,
+    "stop": [
+      4560,
+      22435732441,
+      "frame limit reached"
+    ],
+    "GS": [
+      4560,
+      651447137,
+      73112647,
+      0
+    ],
+    "interpreted_VU1": 0
+  },
+  "samples": {
+    "full-8-a": {
+      "wait_budget_ms": 8,
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "stable_focus_confirmed": true,
+      "present": {
+        "intervals": 1168,
+        "measured_seconds": 20.183,
+        "presentations_per_second": 57.869,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666875,
+        "p99_ms": 33.3335,
+        "max_ms": 33.333583,
+        "over_25_ms": 43
+      },
+      "waits": {
+        "all_take_misses": 48,
+        "focused_take_misses": 43,
+        "focused_take_timeouts": 43,
+        "focused_other_take_misses": 0
+      },
+      "nextDrawable_p95_ms": 16.702208,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "full-13-a": {
+      "wait_budget_ms": 13,
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "stable_focus_confirmed": true,
+      "present": {
+        "intervals": 1196,
+        "measured_seconds": 20.117,
+        "presentations_per_second": 59.453,
+        "p50_ms": 16.666729,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.66725,
+        "max_ms": 33.333625,
+        "over_25_ms": 11
+      },
+      "waits": {
+        "all_take_misses": 11,
+        "focused_take_misses": 10,
+        "focused_take_timeouts": 10,
+        "focused_other_take_misses": 0
+      },
+      "nextDrawable_p95_ms": 16.679083,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "full-13-b": {
+      "wait_budget_ms": 13,
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "stable_focus_confirmed": true,
+      "present": {
+        "intervals": 1201,
+        "measured_seconds": 20.117,
+        "presentations_per_second": 59.702,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667125,
+        "max_ms": 33.333708,
+        "over_25_ms": 6
+      },
+      "waits": {
+        "all_take_misses": 6,
+        "focused_take_misses": 6,
+        "focused_take_timeouts": 6,
+        "focused_other_take_misses": 0
+      },
+      "nextDrawable_p95_ms": 16.765708,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "full-8-b": {
+      "wait_budget_ms": 8,
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "stable_focus_confirmed": true,
+      "present": {
+        "intervals": 1184,
+        "measured_seconds": 20.183,
+        "presentations_per_second": 58.662,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 33.3335,
+        "max_ms": 33.333792,
+        "over_25_ms": 27
+      },
+      "waits": {
+        "all_take_misses": 27,
+        "focused_take_misses": 27,
+        "focused_take_timeouts": 27,
+        "focused_other_take_misses": 0
+      },
+      "nextDrawable_p95_ms": 16.702625,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    },
+    "window-13": {
+      "wait_budget_ms": 13,
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "stable_focus_confirmed": true,
+      "present": {
+        "intervals": 1382,
+        "measured_seconds": 23.067,
+        "presentations_per_second": 59.913,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667083,
+        "max_ms": 33.333542,
+        "over_25_ms": 2
+      },
+      "waits": {
+        "all_take_misses": 1,
+        "focused_take_misses": 1,
+        "focused_take_timeouts": 1,
+        "focused_other_take_misses": 0
+      },
+      "nextDrawable_p95_ms": 16.618375,
+      "audio": {
+        "written": 1153152,
+        "consumed": 1153152,
+        "callbacks": 1127,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4640,
+        "queued_frames": 0
+      }
+    }
+  },
+  "local_proof": {
+    "file": ".work/m6-native-window/2026-12-13/C639-hydra-wait/C639-hydra-wait-proof.zip",
+    "bytes": 238623,
+    "sha256": "2f9cdfb1eaa37aeb8b8295f6d24404fff88dc947016a7cbb465656e013038fe3",
+    "entries": 51
+  },
+  "reproduction": {
+    "base_replay_evidence": "docs/evidence/gow1-hydra-vu-aot-c635.json",
+    "command": "python3 -B .work/m6-native-window/2026-12-13/C639-hydra-wait/run.py",
+    "inputs": "C635 runner and link inputs, C634 Hydra checkpoint, C139 card copied per run, and C637 presentation trace. The proof contains the private commands, SHA-256 manifest, result logs and raw traces."
+  },
+  "open": [
+    "GoW II with the 13 ms candidate",
+    "Fullscreen exit, focus changes and minimize/restore with the candidate",
+    "Attended listening and candidate acceptance for release"
+  ]
+}

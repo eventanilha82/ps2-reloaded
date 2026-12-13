@@ -1497,9 +1497,15 @@ and full campaigns explicit.
   C640 checks detach, suspension and resize with 8 ms and 13 ms waits
   in the ARM64 fixture. With the worker scheduled for 12 ms, the first
   `take()` receives 4/12 drawables at 8 ms and 12/12 at 13 ms. The
-  elapsed wait can exceed its nominal duration. Game replay and
-  physical audio with the 13 ms wait remain open.
+  elapsed wait can exceed its nominal duration.
   [C640](../evidence/metal-drawable-wait-fixture-c640.json).
+  C639 checks the 13 ms wait in the Hydra replay at Metal 2× and
+  native fullscreen. The two 13 ms runs measure 59.45–59.70
+  presentations/s with a 16.67 ms p99. The two 8 ms runs measure
+  57.87–58.66 presentations/s with a 33.33 ms p99. CoreAudio records
+  zero underruns across all five runs. Acceptance of the candidate
+  in GoW II, window transitions, and attended listening remains open.
+  [C639](../evidence/gow1-hydra-fullscreen-wait-c639.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

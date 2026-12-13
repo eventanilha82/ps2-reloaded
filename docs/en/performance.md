@@ -380,8 +380,26 @@ starts no new request in six checks per variant.
 The second `take()` receives the remaining valid drawables. Wall-clock
 measurements record deliveries after the nominal wait with both
 settings. The longest measured first `take()` at 13 ms lasts 16.27 ms.
-Game replay, transitions and physical audio remain open.
 [C640](../evidence/metal-drawable-wait-fixture-c640.json).
+
+C639 uses 8, 13, 13, and 8 ms waits in that order in fullscreen on
+the same diagnostic runner, replaying 1,440 Hydra frames at Metal 2×.
+All runs use command-buffer submission, display synchronization, and
+a limit of three drawables. Presentation intervals are measured during
+stable, focused playback.
+
+| Output and wait | Presentations/s | Presentation p99 | Focused timeouts |
+|---|---:|---:|---:|
+| 4480×2520 fullscreen, 8 ms | 57.87–58.66 | 33.33 ms | 43 and 27 |
+| 4480×2520 fullscreen, 13 ms | 59.45–59.70 | 16.67 ms | 10 and 6 |
+| 1920×1440 window, 13 ms | 59.91 | 16.67 ms | 1 |
+
+The two 13 ms fullscreen runs still have 11 and 6 intervals above
+25 ms. All five runs match in cycles and GIF qword counts, with zero
+interpreted VU1 calls and zero CoreAudio underruns. The 13 ms wait
+remains a candidate. GoW II, fullscreen exit, focus changes and
+minimize/restore checks on the candidate, and attended listening
+remain open. [C639](../evidence/gow1-hydra-fullscreen-wait-c639.json).
 
 ## GPU raster
 

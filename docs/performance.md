@@ -389,8 +389,26 @@ impede novos pedidos nos seis controles por variante.
 Os demais drawables válidos são entregues no segundo `take()`.
 O relógio real registra entregas além do limite nominal com os dois
 ajustes. O maior tempo medido no primeiro `take()` da variante de
-13 ms é 16,27 ms. A repetição com os jogos, as transições e o áudio físico
-segue aberta. [C640](evidence/metal-drawable-wait-fixture-c640.json).
+13 ms é 16,27 ms. [C640](evidence/metal-drawable-wait-fixture-c640.json).
+
+O C639 alterna as esperas de 8, 13, 13 e 8 ms em tela cheia no
+mesmo runner de diagnóstico, com Metal 2× e replay de 1.440 quadros
+na Hydra. O envio por command buffer, a sincronização com a tela e
+o limite de três drawables são comuns às rodadas. O tempo entre
+apresentações é medido nos intervalos estáveis em foco.
+
+| Saída e espera | Apresentações/s | p99 de apresentação | Expirações em foco |
+|---|---:|---:|---:|
+| Tela cheia 4480×2520, 8 ms | 57,87–58,66 | 33,33 ms | 43 e 27 |
+| Tela cheia 4480×2520, 13 ms | 59,45–59,70 | 16,67 ms | 10 e 6 |
+| Janela 1920×1440, 13 ms | 59,91 | 16,67 ms | 1 |
+
+Nas duas rodadas em tela cheia com 13 ms ainda há 11 e 6 intervalos
+acima de 25 ms. As cinco rodadas têm os mesmos ciclos e qwords GIF,
+zero chamadas VU1 interpretadas e zero faltas no CoreAudio. A espera
+de 13 ms segue em homologação. Faltam GoW II, a validação de saída da
+tela cheia, troca de foco e minimizar/restaurar com a candidata e a escuta
+acompanhada. [C639](evidence/gow1-hydra-fullscreen-wait-c639.json).
 
 ## Raster GPU
 

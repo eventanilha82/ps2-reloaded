@@ -1509,9 +1509,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O C640 confere detach, suspensão e resize com esperas de 8 e 13 ms
   no fixture ARM64. Com o worker programado para 12 ms, o primeiro
   `take()` recebe 4/12 drawables em 8 ms e 12/12 em 13 ms. O tempo
-  efetivo pode passar do valor nominal. Replay e áudio físico com
-  a espera de 13 ms seguem abertos.
+  efetivo pode passar do valor nominal.
   [C640](evidence/metal-drawable-wait-fixture-c640.json).
+  O C639 testa a espera de 13 ms no replay da Hydra, em Metal 2× e
+  tela cheia nativa. As duas rodadas de 13 ms medem 59,45–59,70
+  apresentações/s e p99 de 16,67 ms. As duas de 8 ms medem
+  57,87–58,66 apresentações/s e p99 de 33,33 ms. O CoreAudio
+  registra zero faltas nas cinco rodadas. O aceite da candidata
+  em GoW II, nas transições de janela e na escuta segue aberto.
+  [C639](evidence/gow1-hydra-fullscreen-wait-c639.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
