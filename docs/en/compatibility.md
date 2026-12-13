@@ -375,6 +375,11 @@ The PCSX2 reference shows another wave of hounds in the hall above.
 The gates still require a comparison across both runtimes.
 [C657](../evidence/gow2-lahkesis-crank-c657.json).
 
+In C658, PCSX2 reaches the lower floor on the empty lift. Kratos opens the
+first gate by standing on the plate. It closes when he steps off, as in
+the Reloaded control in C657. Pickup and the equivalent traversal of both
+gates on the reference remain open. [C658](../evidence/gow2-lahkesis-reference-c658.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

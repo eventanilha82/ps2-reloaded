@@ -1204,6 +1204,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   no quadro 15.851. O comparativo das
   grades entre os dois runtimes segue aberto.
   [C657](evidence/gow2-lahkesis-crank-c657.json).
+  No C658, o PCSX2 retoma do quadro 15.851 e chega aos baús e ao
+  elevador. Nas capturas posteriores do salão, já não aparecem cães.
+  O controle com o mesmo movimento fica no piso superior. O R1 aciona a
+  descida do elevador vazio. No piso inferior, o peso de Kratos abre a
+  primeira grade. Ao sair da placa, a grade fecha, como no controle do
+  Reloaded em C657. A coleta na referência e a travessia das duas grades
+  com o corpo seguem abertas. Os quadros 24.260 e 24.362 preservam os
+  pontos de retomada perto dos baús e no piso inferior.
+  [C658](evidence/gow2-lahkesis-reference-c658.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

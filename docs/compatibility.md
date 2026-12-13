@@ -371,6 +371,11 @@ O PCSX2 mostra outra leva de cães no salão acima. O
 comparativo das grades entre os runtimes mantém aceite próprio.
 [C657](evidence/gow2-lahkesis-crank-c657.json).
 
+No C658, o PCSX2 chega ao piso inferior no elevador vazio. Kratos abre a
+primeira grade ao pisar na placa. A grade fecha ao sair, como no controle
+de C657 no Reloaded. A coleta do corpo e a travessia equivalente das duas
+grades na referência seguem abertas. [C658](evidence/gow2-lahkesis-reference-c658.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

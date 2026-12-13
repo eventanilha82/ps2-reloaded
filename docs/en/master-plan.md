@@ -1197,6 +1197,15 @@ open while independent work may continue.
   checkpoint at frame 15,851. The comparison
   of both gates across the runtimes remains open.
   [C657](../evidence/gow2-lahkesis-crank-c657.json).
+  In C658, PCSX2 resumes at frame 15,851 and reaches the chests and the
+  lift. Later samples along the hall show no hounds. The control with
+  the same movement stays upstairs. R1 sends the empty lift down.
+  Kratos's weight opens the first gate on the lower floor. It closes
+  when he steps off the plate, as in the Reloaded control in C657.
+  Pickup on the reference and traversal of both gates with the body
+  remain open. Frames 24,260 and 24,362 preserve the chests and the
+  lower-floor checkpoints.
+  [C658](../evidence/gow2-lahkesis-reference-c658.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

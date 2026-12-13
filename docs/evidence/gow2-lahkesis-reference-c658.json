@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "id": "C658",
+  "reference": {
+    "version": "2.8.2 x86_64",
+    "renderer": "software GS 1x",
+    "cpu": "EE recompiler",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "source": {
+    "checkpoint": {
+      "frame": 15851,
+      "member": "checkpoint/reference-end-15851.p2s",
+      "bytes": 18349498,
+      "sha256": "f199fce62c9ecda913eba74a8cec2890e9a30a3756e278679810f214dcdc4d14"
+    },
+    "proof": {
+      "file": ".work/m5-campaign/2026-12-13/C657-pcsx2-lahkesis-proof.zip",
+      "sha256": "e41d035393f45ab842ff2611603fd50fb3addc5209833b50c06e445839134645",
+      "bytes": 18755540,
+      "entries": 30
+    }
+  },
+  "reloaded_oracle": {
+    "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+    "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+    "evidence": "docs/evidence/gow2-lahkesis-crank-c657.json",
+    "proof": {
+      "file": ".work/m5-campaign/2026-12-13/C657-lahkesis-lower-proof-v2.zip",
+      "bytes": 2892392,
+      "sha256": "79bb151642a8f5c97cd1c1fce08a693a2d5c6551207f1b3a73f346d0d3fe5d8f",
+      "entries": 135
+    }
+  },
+  "stops": {
+    "c658-reopen-wave": {
+      "stop": [
+        16009,
+        78765851871,
+        "frame limit reached"
+      ],
+      "start": 15851,
+      "seed": "wave",
+      "output_sha256": "d34465561101156045445f735aba20a2322150d8272150a6b2a2dc7380917207"
+    },
+    "c658-stationary-grabs": {
+      "stop": [
+        17941,
+        88271523711,
+        "frame limit reached"
+      ],
+      "start": 15851,
+      "seed": "wave",
+      "output_sha256": "2a735ae9ef7e86793c489709fcd39883dbe63c215aad7e3090beffea6ce50a84"
+    },
+    "c658-step-left-and-grab": {
+      "stop": [
+        19491,
+        95897709711,
+        "frame limit reached"
+      ],
+      "start": 17941,
+      "seed": "c658-stationary-grabs",
+      "output_sha256": "f1182c61c204d294bc6ca3638dab117d636773ab40b75e42b7af23c05db23cad"
+    },
+    "c658-continue-grabs": {
+      "stop": [
+        21741,
+        106967979711,
+        "frame limit reached"
+      ],
+      "start": 19491,
+      "seed": "c658-step-left-and-grab",
+      "output_sha256": "d49a116cb2146b1794b3832321a03e45ce10af11e6b80ba231a17d5f5f76c46e"
+    },
+    "c658-face-last-hounds": {
+      "stop": [
+        23201,
+        114151354911,
+        "frame limit reached"
+      ],
+      "start": 21741,
+      "seed": "c658-continue-grabs",
+      "output_sha256": "871d9642771f99d951086c8d41e94300bef461f338836034fa1627ffd18c9000"
+    },
+    "c658-route-red-chests": {
+      "stop": [
+        23937,
+        117772563231,
+        "frame limit reached"
+      ],
+      "start": 23201,
+      "seed": "c658-face-last-hounds",
+      "output_sha256": "c312bdaacc566cf54b87f1e9babedb87c646cddc329472a2543bea737cb13bc4"
+    },
+    "c658-body-approach-left": {
+      "stop": [
+        24260,
+        119361761991,
+        "frame limit reached"
+      ],
+      "start": 23937,
+      "seed": "c658-route-red-chests",
+      "output_sha256": "cc29f4814a0997acafcbe214517ea786a2b0921662e5296df257c74049736bad"
+    },
+    "c658-reloaded-body-control": {
+      "stop": [
+        24293,
+        119524125951,
+        "frame limit reached"
+      ],
+      "start": 23937,
+      "seed": "c658-route-red-chests",
+      "output_sha256": "0cbbca3891307483116917af518749864e02e9daf2011993b6925e166dafe985"
+    },
+    "c658-reloaded-body-r1": {
+      "stop": [
+        24293,
+        119524125951,
+        "frame limit reached"
+      ],
+      "start": 23937,
+      "seed": "c658-route-red-chests",
+      "output_sha256": "084d3c746590caea6ab5cd8feafb0a08d3e5fc9ac244c9fb1584c732b1d6b8a5"
+    },
+    "c658-route-lift-left-up": {
+      "stop": [
+        23602,
+        116124323031,
+        "frame limit reached"
+      ],
+      "start": 23201,
+      "seed": "c658-face-last-hounds",
+      "output_sha256": "3c68ad19bde517711ae6267343fc2bb6a75c972e02f1531ebef392543ffa8bae"
+    },
+    "c658-lift-empty-control": {
+      "stop": [
+        24362,
+        119863614231,
+        "frame limit reached"
+      ],
+      "start": 23602,
+      "seed": "c658-route-lift-left-up",
+      "output_sha256": "87fce29882dbdfc7c492a0bb889858a11a76451ebefb44e00f837f1551cea3a6"
+    },
+    "c658-lift-empty-r1": {
+      "stop": [
+        24362,
+        119863614231,
+        "frame limit reached"
+      ],
+      "start": 23602,
+      "seed": "c658-route-lift-left-up",
+      "output_sha256": "0565d8534a4339ca6d813b9ca8240c80e837d67dd84495c1007ddd63e85557d8"
+    },
+    "c658-empty-plate-deeper": {
+      "stop": [
+        24685,
+        121452812991,
+        "frame limit reached"
+      ],
+      "start": 24362,
+      "seed": "c658-lift-empty-r1",
+      "output_sha256": "ef24e628874310a8d6772f44fade00584b1dd966902290cb55bc39f9f711f83f"
+    },
+    "c658-stand-on-plate": {
+      "stop": [
+        25057,
+        123283097631,
+        "frame limit reached"
+      ],
+      "start": 24685,
+      "seed": "c658-empty-plate-deeper",
+      "output_sha256": "124c421250677efe88345ff94ec8fa0e43528fdf86e3def290f98a614b7877cf"
+    },
+    "c658-step-off-plate": {
+      "stop": [
+        25057,
+        123283097631,
+        "frame limit reached"
+      ],
+      "start": 24685,
+      "seed": "c658-empty-plate-deeper",
+      "output_sha256": "ab87918133f9012ddfd580bd80342634cd9df9a6312cf677aff08c309ae63b8d"
+    },
+    "c658-cut-body-combo": {
+      "stop": [
+        24530,
+        120690194391,
+        "frame limit reached"
+      ],
+      "start": 24260,
+      "seed": "c658-body-approach-left",
+      "output_sha256": "d7e85eee3c8ede8787f01fce5b0aef336424d7a99d151278141fe87fdc61c027"
+    },
+    "c658-open-left-red-chest": {
+      "stop": [
+        24778,
+        121910384151,
+        "frame limit reached"
+      ],
+      "start": 24530,
+      "seed": "c658-cut-body-combo",
+      "output_sha256": "44b8d1a83ebe53d9a7c66ac87057d8cbf88d4f7282f79af31c891e94835db98f"
+    },
+    "c658-crank-approach-up": {
+      "stop": [
+        25375,
+        124847695791,
+        "frame limit reached"
+      ],
+      "start": 25057,
+      "seed": "c658-step-off-plate",
+      "output_sha256": "234a50a22d94c621b6282b454f6848a6f276fa4684a36d9d41d6426cceb9e652"
+    },
+    "c658-crank-step-left": {
+      "stop": [
+        25777,
+        126825584031,
+        "frame limit reached"
+      ],
+      "start": 25375,
+      "seed": "c658-crank-approach-up",
+      "output_sha256": "8816b486be88f1d508c0e4c30bac99dcc03cb3436fe198191b8dce28a0c38272"
+    }
+  },
+  "control_pairs": {
+    "upper_body_r1_probe": {
+      "control": "c658-reloaded-body-control",
+      "variant": "c658-reloaded-body-r1",
+      "added_input_type": "press",
+      "added_input": "163:r1:28",
+      "added_input_frame": 24100,
+      "matched_PNG_before_input": [
+        23976,
+        24030,
+        24084
+      ]
+    },
+    "empty_lift": {
+      "control": "c658-lift-empty-control",
+      "variant": "c658-lift-empty-r1",
+      "added_input_type": "press",
+      "added_input": "55:r1:24",
+      "added_input_frame": 23657,
+      "matched_PNG_before_input": [
+        23617
+      ]
+    },
+    "actor_weight_on_plate": {
+      "control": "c658-stand-on-plate",
+      "variant": "c658-step-off-plate",
+      "added_input_type": "axis",
+      "added_input": "169:lx:255:80",
+      "added_input_frame": 24854,
+      "matched_PNG_before_input": [
+        24696,
+        24752,
+        24808
+      ]
+    }
+  },
+  "checkpoints": {
+    "c658-body-approach-left": {
+      "frame": 24260,
+      "sha256": "cc29f4814a0997acafcbe214517ea786a2b0921662e5296df257c74049736bad",
+      "bytes": 18390013,
+      "member": "checkpoint/reference-24260.p2s"
+    },
+    "c658-lift-empty-r1": {
+      "frame": 24362,
+      "sha256": "0565d8534a4339ca6d813b9ca8240c80e837d67dd84495c1007ddd63e85557d8",
+      "bytes": 17991110,
+      "member": "checkpoint/reference-24362.p2s"
+    }
+  },
+  "observations": {
+    "reference_actively_reloads_hound_wave": "reference/c658-reopen-wave/frame_15872.jpg",
+    "hounds_stay_out_of_grab_range": "reference/c658-stationary-grabs/frame_17105.jpg",
+    "combat_progress_after_approach": "reference/c658-continue-grabs/frame_20770.jpg",
+    "upper_lift_route_without_visible_enemies": "reference/c658-face-last-hounds/frame_23052.jpg",
+    "red_chests_route_without_visible_enemies": "reference/c658-route-red-chests/frame_23868.jpg",
+    "body_still_suspended_at_checkpoint": "reference/c658-body-approach-left/frame_24225.jpg",
+    "attempted_pickup_in_reference": "reference/c658-reloaded-body-r1/frame_24246.jpg",
+    "lift_waits_upstairs_in_control": "reference/c658-lift-empty-control/frame_24295.jpg",
+    "lift_descends_after_r1": "reference/c658-lift-empty-r1/frame_23956.jpg",
+    "reference_lower_floor_arrival": "reference/c658-lift-empty-r1/frame_24295.jpg",
+    "outer_gate_open_by_actor_weight": "reference/c658-stand-on-plate/frame_25032.jpg",
+    "outer_gate_reclosed_after_departure": "reference/c658-step-off-plate/frame_25032.jpg",
+    "left_chest_hold_prompt": "reference/c658-open-left-red-chest/frame_24612.jpg",
+    "reference_crank_test_with_outer_gate_closed": "reference/c658-crank-step-left/frame_25742.jpg"
+  },
+  "scope": {
+    "verified": "The C657 PCSX2 checkpoint resumes during the hound fight. A later route reaches the red chests and lift with no hounds visible in the sampled images. R1 descends the empty lift. Kratos's weight alone opens the outer gate and removing it allows the gate to close. Reloaded evidence in C657 shows the same outer-gate response when Kratos stands on the plate and then steps off carrying the body. The comparison is a gameplay observation from different checkpoints.",
+    "pending": [
+      "Reference pickup and transport of the body into the lower room",
+      "Activation and traversal of the timed gate in the reference under comparable conditions",
+      "Remaining campaign, interactive performance and distribution acceptance"
+    ]
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C658-pcsx2-lahkesis-proof.zip",
+    "sha256": "20404a51d4138e02f9660c371b43ac4147ecbe4fe474e565854f924a3ec544da",
+    "bytes": 39006272,
+    "entries": 176
+  }
+}
