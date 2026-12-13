@@ -1155,8 +1155,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Com o botão, ele sobe à plataforma e alcança a escada. O replay estendido
   chega ao pátio dos cães e grava o estado v46 no quadro 10.221. Outro processo
   retoma o estado até o quadro 10.656, com o cartão intacto.
-  O salão seguinte no runner de entrega segue em aberto.
   [C649](evidence/gow2-lahkesis-release-ladder-c649.json).
+  O C650 retoma do pátio no mesmo runner e chega à galeria dos corpos
+  suspensos. Duas execuções do trajeto coincidem nos ciclos EE e nas seis
+  capturas. O delta Zstandard de 6,4 MB reconstrói o estado v46 do quadro
+  10.964 com o mesmo SHA-256. Uma rodada carrega o arquivo reconstruído e
+  reproduz as duas primeiras capturas da retomada. A retomada segue até o
+  quadro 11.331 com o cartão intacto. O transporte do corpo e o elevador
+  seguem em aberto.
+  [C650](evidence/gow2-lahkesis-release-hall-c650.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

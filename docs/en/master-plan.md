@@ -1147,9 +1147,16 @@ open while independent work may continue.
   returns to the lower balcony in the control. The added input pulls him
   onto the platform and up to the ladder. The longer replay reaches the
   hound courtyard and saves a v46 state at frame 10,221. A fresh process
-  resumes it through frame 10,656 with the card intact. The next hall on
-  the release runner remains open.
+  resumes it through frame 10,656 with the card intact.
   [C649](../evidence/gow2-lahkesis-release-ladder-c649.json).
+  C650 resumes from the courtyard on the same runner and reaches the
+  gallery with hanging bodies. Two replays of the route match in EE cycles
+  and all six captures. A 6.4 MB Zstandard delta reconstructs the v46 state
+  at frame 10,964 with the same SHA-256. A separate replay loads the
+  reconstructed file and matches the first two captures of the resume,
+  which continues through frame 11,331 with the card intact. Carrying the
+  body and operating the lift remain open.
+  [C650](../evidence/gow2-lahkesis-release-hall-c650.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

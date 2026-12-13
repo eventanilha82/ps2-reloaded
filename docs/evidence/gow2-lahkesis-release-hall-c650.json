@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "id": "C650",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "backend": "GS/Metal",
+  "internal_scale": 2,
+  "mixer": "web-recomp",
+  "window": false,
+  "audio_output": "dummy",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "all_cards_preserved": true,
+  "initial_checkpoint": {
+    "evidence": "gow2-lahkesis-release-ladder-c649.json",
+    "member": "end.state",
+    "proof": "courtyard",
+    "frame": 10221,
+    "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+  },
+  "scene_observation": {
+    "frame": 10920,
+    "run": "save-hall",
+    "description": "Kratos is in the gallery with hanging bodies.",
+    "montage": {
+      "proof": "checkpoint",
+      "member": "arrival.jpg"
+    }
+  },
+  "hall_checkpoint": {
+    "frame": 10964,
+    "sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7",
+    "version": 46,
+    "proof": "checkpoint",
+    "encoding_metadata": "checkpoint.json",
+    "restore_command": [
+      "zstd",
+      "-d",
+      "--patch-from=courtyard.state",
+      "hall-from-courtyard.zst",
+      "-o",
+      "hall.state"
+    ],
+    "delta": {
+      "member": "hall-from-courtyard.zst",
+      "bytes": 6422029,
+      "sha256": "d5544f3139b31940ac97d1c4423d8a6f992e4575cc679b168e71c628607f2251"
+    },
+    "restored_bytes": 46728680,
+    "approach_and_save_captures_equal": 6
+  },
+  "fresh_process_resume": {
+    "run": "resume-hall",
+    "stop": [
+      11331,
+      55749864961,
+      "frame limit reached"
+    ],
+    "dedicated_reconstruction_replay": {
+      "run": "resume-restored-file",
+      "proof": "dedicated_restore",
+      "restoration_receipt": "delta-reconstruction.json",
+      "loaded_file": "restored-hall.state",
+      "matching_frames_with_resume": [
+        10974,
+        11036
+      ],
+      "stop": [
+        11089,
+        54559195924,
+        "frame limit reached"
+      ]
+    }
+  },
+  "interaction_probe": {
+    "control": "resume-hall",
+    "variant": "interact-at-prompt",
+    "added_r1_frame": 11037,
+    "matching_captured_frames_before_added_r1": [
+      10974,
+      11036
+    ],
+    "visible_r1_prompt_frame": 11036,
+    "observation": "An R1 prompt is visible before the added press. Carrying the body and operating the lift remain unverified."
+  },
+  "reference": "gow2-lahkesis-release-card-c628.json",
+  "scope": "The release runner reaches the gallery recorded for C610 and PCSX2 in C628. The v46 checkpoint reconstructed from the C649 courtyard state resumes in a fresh process. Body transport, the lift, continuous versus resumed parity and the remaining campaign are open.",
+  "proofs": {
+    "approach": {
+      "file": ".work/m5-campaign/2026-12-13/C650-lahkesis-hall/approach-proof.zip",
+      "bytes": 348573,
+      "sha256": "5180e3c64dbdb2ecb27841b612e6ad37de135400c78402bd1dd220bb90b31407",
+      "entries": 25
+    },
+    "checkpoint": {
+      "file": ".work/m5-campaign/2026-12-13/C650-lahkesis-hall/hall-checkpoint-proof.zip",
+      "bytes": 6497124,
+      "sha256": "80662e4390d36743eeb5ef762ddab33781548ba81b0a9afec154973143c79703",
+      "entries": 9
+    },
+    "resume": {
+      "file": ".work/m5-campaign/2026-12-13/C650-lahkesis-hall/resume-proof.zip",
+      "bytes": 81551,
+      "sha256": "b6664be840fedb96cf696495562b80f9933cf8553878d78b7b714ea122431ce6",
+      "entries": 7
+    },
+    "interaction": {
+      "file": ".work/m5-campaign/2026-12-13/C650-lahkesis-hall/interaction-proof.zip",
+      "bytes": 81906,
+      "sha256": "30bef4e9895ac95a1d83990da7d25e92f703faf425810182ed862c3aef268752",
+      "entries": 7
+    },
+    "dedicated_restore": {
+      "file": ".work/m5-campaign/2026-12-13/C650-lahkesis-hall/dedicated-restoration-proof.zip",
+      "bytes": 34179,
+      "sha256": "4f63b14ddd224f7b4c857fdceca2c32fb305f422cfe6114b2381816e80965bc9",
+      "entries": 8
+    }
+  },
+  "runs": {
+    "right-and-jump": {
+      "experiment": {
+        "span": 288,
+        "every": 55,
+        "axis": [
+          "18:lx:255:235"
+        ],
+        "press": [
+          "42:cross:7",
+          "66:cross:7"
+        ],
+        "label": "right-and-jump"
+      },
+      "stop": [
+        10509,
+        51705526322,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10230.ppm": "f954cd23abf46a34644154b55c35432be77ca4b6a5e681756193027c66c3497d",
+        "frame_10285.ppm": "68db4d6cc6eb340d93dabf1972c9479652d24df846c185b573d39b3b50b41e25",
+        "frame_10340.ppm": "2ff3b3d3650479fb166ab2d9d3e21e82f293d7d99606e5458b6ccbd790d280f1",
+        "frame_10395.ppm": "ab934094d42da0d920eec8cb6c21a8fd8863fff14b4f0ddbe2430b7d054aaccf",
+        "frame_10450.ppm": "5dda6116d31f4591419ce198411b5d903122b58a39fd6d1ff43b34c7be9bb24d",
+        "frame_10505.ppm": "4ab30a0e4772ffbffc2b4700e62af8d5e53aa9cb0d129171f1a0a52b988065e5"
+      }
+    },
+    "evade-right": {
+      "experiment": {
+        "span": 288,
+        "every": 55,
+        "axis": [
+          "0:rx:255:16",
+          "18:lx:255:235",
+          "103:rx:255:14"
+        ],
+        "press": [
+          "42:cross:7",
+          "66:cross:7"
+        ],
+        "label": "evade-right"
+      },
+      "stop": [
+        10509,
+        51705526321,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10230.ppm": "ebfc64bb49131627ba1c76e3d9105141862410825ece28cf1af03bbc6dd8fd2a",
+        "frame_10285.ppm": "c7b5fdb024b163269a5065b7b8478bad369b061b4425853ac12772c2b046a027",
+        "frame_10340.ppm": "0f931fb044d6fa65bed7b416096af8787c745b840aa83a766bf4430a4ae5e7de",
+        "frame_10395.ppm": "4143d594fb15e366a97b775b4e9a1af401722e0c93fa9d8518bf5eae652e2708",
+        "frame_10450.ppm": "1feac8fa63dd6c0d252c40953ee78958c494e237df6addb5ab5a02eb2e49e35f",
+        "frame_10505.ppm": "4e58283094478b034f82a56165d1230bbe7ec732bf716a405b896de76b9fbe48"
+      }
+    },
+    "parallel-to-wall": {
+      "experiment": {
+        "span": 340,
+        "every": 60,
+        "axis": [
+          "96:lx:255:212"
+        ],
+        "press": [
+          "42:cross:7",
+          "66:cross:7",
+          "122:cross:7",
+          "145:cross:7"
+        ],
+        "label": "parallel-to-wall"
+      },
+      "stop": [
+        10561,
+        51961372567,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10260.ppm": "b979070b638b86365379176d3458c4f7f599f140e01e491ef224bc16dbbe757a",
+        "frame_10320.ppm": "a0587733ee1dbcf35fe303d9af527f799d839a3ead6b57fc4b385b0cc6e10fe3",
+        "frame_10380.ppm": "3a89105a17e46ea1f101d9e66d2e6a6c2ced4988a2b3f335552ad88a47db67db",
+        "frame_10440.ppm": "30823712975dbd2709c0eb2b5446b66e80e72ffe5297441422516d9075b5a6ac",
+        "frame_10500.ppm": "eef51de9f07d03e2f26f822b5b30371c1583b57b069288a029a79e0079d1e998",
+        "frame_10560.ppm": "1e9a116c92d18520283247408c7dfaec735dc9d39c9e62cae9b9eaf7d4150e84"
+      }
+    },
+    "around-column": {
+      "experiment": {
+        "span": 340,
+        "every": 60,
+        "axis": [
+          "0:ly:255:92",
+          "96:lx:255:212"
+        ],
+        "press": [
+          "42:cross:7",
+          "66:cross:7",
+          "122:cross:7",
+          "145:cross:7"
+        ],
+        "label": "around-column"
+      },
+      "stop": [
+        10561,
+        51961372567,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10260.ppm": "43d94c54b9621ce707147fd16c82577046f1dc883e2408c8afb567024988cd89",
+        "frame_10320.ppm": "b4245eea94188dec15ba3950eb371a49817b9ab94c72efbbe451f0afe3008840",
+        "frame_10380.ppm": "0702b92cf57b22803941c90d341194b8ff7f3d52a2789430a787083df8974d2c",
+        "frame_10440.ppm": "c0ee8c9af87e869320fc95c0ff5d1548a5a34118b1a383ce5d52e59f1db670d6",
+        "frame_10500.ppm": "5e5cf7d80de75ff8b6c51795e9a692f142a8f9a3cbe2bc036e5e5003643b80db",
+        "frame_10560.ppm": "cd6e2d869d7597d949de7f8d45b776c2ea40011675c17088cc7e4c8b3023fa2a"
+      }
+    },
+    "approach-hall": {
+      "experiment": {
+        "label": "approach-hall",
+        "span": 744,
+        "every": 120,
+        "axis": [
+          "0:ly:255:92",
+          "96:lx:255:212",
+          "340:lx:255:70",
+          "415:ly:0:312"
+        ],
+        "press": [
+          "42:cross:7",
+          "66:cross:7",
+          "122:cross:7",
+          "145:cross:7",
+          "359:circle:7",
+          "402:circle:7",
+          "466:circle:7",
+          "531:circle:7",
+          "597:circle:7",
+          "651:cross:8",
+          "667:square:8",
+          "692:triangle:8"
+        ]
+      },
+      "stop": [
+        10965,
+        53949101042,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10320.ppm": "b4245eea94188dec15ba3950eb371a49817b9ab94c72efbbe451f0afe3008840",
+        "frame_10440.ppm": "c0ee8c9af87e869320fc95c0ff5d1548a5a34118b1a383ce5d52e59f1db670d6",
+        "frame_10560.ppm": "cd6e2d869d7597d949de7f8d45b776c2ea40011675c17088cc7e4c8b3023fa2a",
+        "frame_10680.ppm": "7786f23bf678a59b599efee645f278dba1be624873424fd52e9f398703a07763",
+        "frame_10800.ppm": "614522ff6136ec2f78d784dfc3da5d3d4860af252a03b318e154e0cd7538a99b",
+        "frame_10920.ppm": "68f2c216dbd25edb5caba5549864de574835f4f875e9010236dbc9ee225b69a7"
+      }
+    },
+    "save-hall": {
+      "experiment": {
+        "label": "save-hall",
+        "span": 744,
+        "every": 120,
+        "axis": [
+          "0:ly:255:92",
+          "96:lx:255:212",
+          "340:lx:255:70",
+          "415:ly:0:312"
+        ],
+        "press": [
+          "42:cross:7",
+          "66:cross:7",
+          "122:cross:7",
+          "145:cross:7",
+          "359:circle:7",
+          "402:circle:7",
+          "466:circle:7",
+          "531:circle:7",
+          "597:circle:7",
+          "651:cross:8",
+          "667:square:8",
+          "692:triangle:8"
+        ],
+        "save": true
+      },
+      "stop": [
+        10965,
+        53949101042,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10221,
+        "sha256": "58ec511dbb9c7a939c345a6c8fe257bf08589e54cf410a538f77f7e8472ddb62"
+      },
+      "checkpoint_out": {
+        "frame": 10964,
+        "sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7",
+        "version": 46
+      },
+      "captures": {
+        "frame_10320.ppm": "b4245eea94188dec15ba3950eb371a49817b9ab94c72efbbe451f0afe3008840",
+        "frame_10440.ppm": "c0ee8c9af87e869320fc95c0ff5d1548a5a34118b1a383ce5d52e59f1db670d6",
+        "frame_10560.ppm": "cd6e2d869d7597d949de7f8d45b776c2ea40011675c17088cc7e4c8b3023fa2a",
+        "frame_10680.ppm": "7786f23bf678a59b599efee645f278dba1be624873424fd52e9f398703a07763",
+        "frame_10800.ppm": "614522ff6136ec2f78d784dfc3da5d3d4860af252a03b318e154e0cd7538a99b",
+        "frame_10920.ppm": "68f2c216dbd25edb5caba5549864de574835f4f875e9010236dbc9ee225b69a7"
+      }
+    },
+    "resume-hall": {
+      "experiment": {
+        "label": "resume-hall",
+        "seed": "save-hall",
+        "span": 367,
+        "every": 62,
+        "axis": [
+          "0:ly:0:115",
+          "165:lx:0:24"
+        ],
+        "press": [
+          "52:circle:7",
+          "96:cross:7",
+          "107:square:8",
+          "120:cross:7",
+          "140:triangle:8",
+          "174:r1:12",
+          "232:r1:12",
+          "301:r1:16"
+        ]
+      },
+      "stop": [
+        11331,
+        55749864961,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10964,
+        "sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10974.ppm": "803a6a3e7af8b917069a4696161f704ce67339556b10bb7a4e1a95208bcdd4a7",
+        "frame_11036.ppm": "722cf6e693e45b4c16b7d3977ef7f6aee3ee8bb9b15f2d52931c4ac2c7f8c6af",
+        "frame_11098.ppm": "5306df2992fd35325f0c9d4d25a6b6fa1c52c33cfd00d4fddb7e7813cfbc6fcf",
+        "frame_11160.ppm": "e6578ba52f1e7453f42c3a58655b338332951e9bcc7d77e84d5191f8c1c93d2f",
+        "frame_11222.ppm": "414a0fbd026c507a45ff38ab24686f2d3c43d6890dc53867c76d9e65e1bea44c",
+        "frame_11284.ppm": "f0bbc592b3f30c404db86ede8e0e9ae6d3ccfde9237de92d63bd3a6552b913c8"
+      }
+    },
+    "interact-at-prompt": {
+      "experiment": {
+        "label": "interact-at-prompt",
+        "seed": "save-hall",
+        "span": 367,
+        "every": 62,
+        "axis": [
+          "0:ly:0:115",
+          "165:lx:0:24"
+        ],
+        "press": [
+          "52:circle:7",
+          "73:r1:48",
+          "96:cross:7",
+          "107:square:8",
+          "120:cross:7",
+          "140:triangle:8",
+          "174:r1:12",
+          "232:r1:12",
+          "301:r1:16"
+        ]
+      },
+      "stop": [
+        11331,
+        55749864965,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10964,
+        "sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10974.ppm": "803a6a3e7af8b917069a4696161f704ce67339556b10bb7a4e1a95208bcdd4a7",
+        "frame_11036.ppm": "722cf6e693e45b4c16b7d3977ef7f6aee3ee8bb9b15f2d52931c4ac2c7f8c6af",
+        "frame_11098.ppm": "b4a0f53db318f69ff3e5ebe0aa63ac45485620b03812d35fbec69f45faa1b78d",
+        "frame_11160.ppm": "20218fcb5891c46dce5e84fe4d96dbefc57b56ffaf0a532be96d49822f33e30f",
+        "frame_11222.ppm": "fa3104f4f4390f222cf5774264b28bd73b52ddc4838fb4735e342296ff5e5426",
+        "frame_11284.ppm": "10ccadf8852ed9325976519f3d30a76cbc54a0c0d1f41842583b0284ddecbff3"
+      }
+    },
+    "resume-restored-file": {
+      "experiment": {
+        "label": "resume-restored-file",
+        "span": 125,
+        "every": 62,
+        "axis": [
+          "0:ly:0:115"
+        ],
+        "press": [
+          "52:circle:7",
+          "96:cross:7",
+          "107:square:8",
+          "120:cross:7"
+        ]
+      },
+      "stop": [
+        11089,
+        54559195924,
+        "frame limit reached"
+      ],
+      "checkpoint_in": {
+        "frame": 10964,
+        "sha256": "c9c69cb51b6650e7b30f617993c1a5cd1e957d0a8cbc2ce16a2da5e3181c6bc7"
+      },
+      "checkpoint_out": null,
+      "captures": {
+        "frame_10974.ppm": "803a6a3e7af8b917069a4696161f704ce67339556b10bb7a4e1a95208bcdd4a7",
+        "frame_11036.ppm": "722cf6e693e45b4c16b7d3977ef7f6aee3ee8bb9b15f2d52931c4ac2c7f8c6af"
+      }
+    }
+  }
+}
