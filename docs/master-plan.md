@@ -1485,6 +1485,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   rodada com transições. Cada rodada executa 312.604 chamadas VU1
   interpretadas. O replay sem janela grava as 112 chaves ausentes para
   recompilação e reteste. [C634](evidence/gow1-hydra-metal-transitions-c634.json).
+  O C635 recompila essas chaves e repete o mesmo checkpoint em Metal 2×.
+  O controle em foco contínuo apresenta 59,74 quadros/s, e o CoreAudio
+  registra zero faltas nesse controle e na rodada com as seis transições.
+  A tela cheia em 4480×2520 mede 55,69 quadros/s numa amostra de 3,02 s.
+  Aceite sustentado e escuta acompanhada seguem abertos.
+  [C635](evidence/gow1-hydra-vu-aot-c635.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

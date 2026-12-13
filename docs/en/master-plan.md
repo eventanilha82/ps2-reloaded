@@ -1473,6 +1473,12 @@ and full campaigns explicit.
   transition run. Each run makes 312,604 interpreted VU1 calls. The headless
   replay records the 112 missing keys for recompilation and a retest.
   [C634](../evidence/gow1-hydra-metal-transitions-c634.json).
+  C635 recompiles those keys and replays the same checkpoint at Metal 2×.
+  The continuous-focus control presents 59.74 frames/s, and CoreAudio
+  reports zero underruns in both that control and the six-transition run.
+  Fullscreen at 4480×2520 measures 55.69 frames/s in a 3.02 s sample.
+  Sustained acceptance and attended listening remain open.
+  [C635](../evidence/gow1-hydra-vu-aot-c635.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

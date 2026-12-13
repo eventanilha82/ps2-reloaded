@@ -291,8 +291,25 @@ and 67 CoreAudio underruns. The run with six macOS-confirmed transitions
 measures 45.06 presentations/s and 114 underruns. Both runs complete the
 same 1,440 frames with matching cycles and GS counters. A headless repeat
 reproduces all 312,604 interpreted VU1 calls and records 112 missing keys.
-Recompilation and the audio retest remain open.
 [C634](../evidence/gow1-hydra-metal-transitions-c634.json).
+
+C635 recompiles the 112 keys and repeats the scene at Metal 2×. Over 1,440
+headless frames, interpreted calls fall to zero and CPU time falls from
+28.69 s to 15.33 s in one run per profile. Both runners match on the stop
+frame, cycles, GS counters, capture at frame 4,480, produced PCM, and
+memory card.
+
+| Windowed measurement | C634 | C635 |
+|---|---:|---:|
+| Presentations/s with continuous focus | 51.66 | 59.74 |
+| CoreAudio underruns with continuous focus | 67 | 0 |
+| CoreAudio underruns in the six-transition run | 114 | 0 |
+| Presentations/s at 4480×2520 in fullscreen | 42.03 | 55.69 |
+
+The C635 fullscreen sample lasts 3.02 s at 2× internal scale. At each of
+the four returns, the first frame appears within 13.35 ms of macOS
+confirmation. Attended listening remains open.
+[C635](../evidence/gow1-hydra-vu-aot-c635.json).
 
 ## GPU raster
 

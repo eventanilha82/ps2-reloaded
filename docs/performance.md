@@ -296,8 +296,26 @@ O controle em foco contínuo mede 51,66 apresentações/s e
 confirmadas pelo macOS, são 45,06 apresentações/s e 114 faltas. As duas
 rodadas completam os mesmos 1.440 quadros, com ciclos e contadores do GS
 iguais. Uma repetição sem janela reproduz as 312.604 chamadas VU1
-interpretadas e grava 112 chaves ausentes. A recompilação e o reteste do
-áudio permanecem abertos. [C634](evidence/gow1-hydra-metal-transitions-c634.json).
+interpretadas e grava 112 chaves ausentes.
+[C634](evidence/gow1-hydra-metal-transitions-c634.json).
+
+O C635 recompila as 112 chaves e repete a cena em Metal 2×. Em 1.440
+quadros sem janela, as chamadas interpretadas caem a zero e o tempo
+de CPU cai de 28,69 s para 15,33 s em uma rodada por perfil. Os dois
+runners conferem no quadro de parada, nos ciclos, nos contadores do GS,
+na captura do quadro 4.480, no PCM produzido e no cartão.
+
+| Medida em janela | C634 | C635 |
+|---|---:|---:|
+| Apresentações/s em foco contínuo | 51,66 | 59,74 |
+| Faltas no CoreAudio em foco contínuo | 67 | 0 |
+| Faltas no CoreAudio na rodada com seis transições | 114 | 0 |
+| Apresentações/s em 4480×2520 durante a tela cheia | 42,03 | 55,69 |
+
+A amostra C635 em tela cheia dura 3,02 s com 2× interno. O primeiro
+quadro reaparece até 13,35 ms após a confirmação do macOS nas quatro
+retomadas. A escuta acompanhada continua pendente.
+[C635](evidence/gow1-hydra-vu-aot-c635.json).
 
 ## Raster GPU
 

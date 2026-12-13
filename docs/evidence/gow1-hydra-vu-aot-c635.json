@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "id": "C635",
+  "date": "2026-12-13",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "scope": "GoW I at The Hydra Attacks, same C634 checkpoint and inputs at Metal 2×.",
+  "scene_frames": 1440,
+  "internal_scale": 2,
+  "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+  "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+  "build": {
+    "operation": "compile-vu --native-gs",
+    "release_runner_sha256": "e2857c25bdb73c49076c00f42cf9d7aa92cafdbfe4871fc49e7c5cf3e14203dc",
+    "candidate_runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+    "candidate_origin_sha256": "13eac2f7a662058cf7b125d2dff78241930d9ce95290445ca4343eee7dbe26e6",
+    "recording": {
+      "file": ".work/m6-native-window/2026-12-13/C634-hydra-transitions/C634-hydra-window-proof.zip",
+      "bytes": 765703,
+      "sha256": "80a576e06ab25efea19bdfd4822c5cda2f6226d5ae78739900256e9b0629c2a7",
+      "entries": 149
+    },
+    "initial_keys": 234,
+    "added_keys": 112,
+    "result_keys": 346,
+    "unchanged_original_profile_and_sources": true
+  },
+  "headless": {
+    "baseline": {
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112639,
+        0
+      ],
+      "interpreted_VU1": 312604,
+      "Metal_command_ms": 6795.456332,
+      "CPU_seconds": 28.687095,
+      "elapsed_seconds": 28.465348707977682,
+      "runner_sha256": "e2857c25bdb73c49076c00f42cf9d7aa92cafdbfe4871fc49e7c5cf3e14203dc",
+      "seed_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "PCM": {
+        "frames": 1153152,
+        "rate_hz": 48000,
+        "sha256": "d54dfa221e213a94ca34b43f991afdfa19f4c601f0194d6896aa6d529c475a87"
+      },
+      "capture": {
+        "file": "frame_04480.ppm",
+        "sha256": "eabd822e78191f1c18b2f94a8bed2bb42490c29c9032cc55bf9bfe193c0aa344"
+      }
+    },
+    "expanded": {
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "GS": [
+        4560,
+        651447137,
+        73112639,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "Metal_command_ms": 7006.499664,
+      "CPU_seconds": 15.334145,
+      "elapsed_seconds": 16.789253292023204,
+      "runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+      "seed_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "PCM": {
+        "frames": 1153152,
+        "rate_hz": 48000,
+        "sha256": "d54dfa221e213a94ca34b43f991afdfa19f4c601f0194d6896aa6d529c475a87"
+      },
+      "capture": {
+        "file": "frame_04480.ppm",
+        "sha256": "eabd822e78191f1c18b2f94a8bed2bb42490c29c9032cc55bf9bfe193c0aa344"
+      }
+    },
+    "same_stop_gs_pcm_capture_and_card": true,
+    "original_interpreted_calls_match": true,
+    "expanded_interpreted_calls_zero": true
+  },
+  "window": {
+    "baseline": "C634",
+    "output_device": {
+      "status": 0,
+      "available": 1,
+      "transport": 1651274862
+    },
+    "c635_samples": {
+      "control": {
+        "stop": [
+          4560,
+          22435732441,
+          "frame limit reached"
+        ],
+        "GS": [
+          4560,
+          651447137,
+          73112647,
+          0
+        ],
+        "interpreted_VU1": 0,
+        "audio": {
+          "written": 1153152,
+          "consumed": 1153152,
+          "callbacks": 1127,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        },
+        "present": {
+          "intervals": 1403,
+          "measured_seconds": 23.483,
+          "presentations_per_second": 59.744,
+          "p50_ms": 16.66675,
+          "p95_ms": 16.666958,
+          "p99_ms": 16.667083,
+          "max_ms": 33.333542,
+          "over_25_ms": 6
+        },
+        "drawable_px": [
+          1920,
+          1440
+        ],
+        "sizes": {
+          "1920x1440": 1425
+        },
+        "present_trace": {
+          "capacity": 16384,
+          "acquisition_count": 1431,
+          "published_acquisitions": 1431,
+          "callbacks": 1431,
+          "callbacks_with_zero_presented_time": 6,
+          "positive_callbacks": 1425,
+          "presented_layers": 1,
+          "max_callback_delay_ms": 1.723375
+        },
+        "external_focus_verified": true,
+        "recovered_ms_to_drawable_after_confirmation": {}
+      },
+      "transitions": {
+        "stop": [
+          4560,
+          22435732441,
+          "frame limit reached"
+        ],
+        "GS": [
+          4560,
+          651447137,
+          73112647,
+          0
+        ],
+        "interpreted_VU1": 0,
+        "audio": {
+          "written": 1153152,
+          "consumed": 1153152,
+          "callbacks": 1127,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4640,
+          "queued_frames": 0
+        },
+        "present": {
+          "intervals": 557,
+          "measured_seconds": 9.283,
+          "presentations_per_second": 60.0,
+          "p50_ms": 16.66675,
+          "p95_ms": 16.667,
+          "p99_ms": 16.667042,
+          "max_ms": 16.667208,
+          "over_25_ms": 0
+        },
+        "drawable_px": [
+          1920,
+          1440
+        ],
+        "sizes": {
+          "1920x1440": 927,
+          "4480x2520": 203
+        },
+        "present_trace": {
+          "capacity": 16384,
+          "acquisition_count": 1142,
+          "published_acquisitions": 1142,
+          "callbacks": 1142,
+          "callbacks_with_zero_presented_time": 12,
+          "positive_callbacks": 1130,
+          "presented_layers": 1,
+          "max_callback_delay_ms": 0.705833
+        },
+        "external_focus_verified": true,
+        "recovered_ms_to_drawable_after_confirmation": {
+          "fullscreen_enter": 8.139,
+          "fullscreen_exit": 13.348,
+          "restore": 10.998,
+          "focus_return": 12.386
+        },
+        "fullscreen_present": {
+          "intervals": 168,
+          "measured_seconds": 3.017,
+          "presentations_per_second": 55.69,
+          "p50_ms": 16.66675,
+          "p95_ms": 33.333542,
+          "p99_ms": 33.333792,
+          "max_ms": 33.333792,
+          "over_25_ms": 13
+        },
+        "fullscreen_drawable_px": [
+          4480,
+          2520
+        ],
+        "minimized_stable_window_seconds": 1.7190260833501816,
+        "minimized_stable_presentations": 0,
+        "confirmed_transitions": [
+          "focus_loss",
+          "focus_return",
+          "fullscreen_enter",
+          "fullscreen_exit",
+          "minimize",
+          "restore"
+        ]
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C635-hydra-aot/C635-hydra-aot-proof.zip",
+    "bytes": 133307,
+    "sha256": "b9eed7ef39f0025cf0dfdf6dbfc5cab2b743ef2bf0c758ef6c4f55f8a8e60d14",
+    "entries": 47
+  },
+  "limits": "One checkpoint and input script. CPU timing uses one sample per profile, and the window measurements use one focused and one transition pass. Attended listening and campaign, longer-run, and other-scale acceptance remain separate."
+}
