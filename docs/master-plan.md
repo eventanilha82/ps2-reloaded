@@ -1506,6 +1506,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   worker retorna até 4 ms depois do registro da expiração. O pedido
   antecipado em `BeginPresent` mantém p99 de 33,33 ms no ensaio.
   [C638](evidence/gow1-hydra-fullscreen-prefetch-c638.json).
+  O C640 confere detach, suspensão e resize com esperas de 8 e 13 ms
+  no fixture ARM64. Com o worker programado para 12 ms, o primeiro
+  `take()` recebe 4/12 drawables em 8 ms e 12/12 em 13 ms. O tempo
+  efetivo pode passar do valor nominal. Replay e áudio físico com
+  a espera de 13 ms seguem abertos.
+  [C640](evidence/metal-drawable-wait-fixture-c640.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

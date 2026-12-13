@@ -375,6 +375,23 @@ com o controle em janela, as cinco rodadas mantêm os mesmos ciclos, a
 mesma contagem de qwords GIF, zero chamadas VU1 interpretadas e zero
 faltas no CoreAudio. [C638](evidence/gow1-hydra-fullscreen-prefetch-c638.json).
 
+O C640 compara 8 e 13 ms no fixture sintético ARM64 da passagem de drawables.
+As duas variantes passam os controles de bloqueio do worker, detach,
+época após suspensão e invalidação no resize. A suspensão também
+impede novos pedidos nos seis controles por variante.
+
+| Atraso programado do worker | Primeiro `take()` com 8 ms | Primeiro `take()` com 13 ms |
+|---|---:|---:|
+| 9,25 ms | 10/12 | 12/12 |
+| 12,00 ms | 4/12 | 12/12 |
+| 16,25 ms | 0/12 | 10/12 |
+
+Os demais drawables válidos são entregues no segundo `take()`.
+O relógio real registra entregas além do limite nominal com os dois
+ajustes. O maior tempo medido no primeiro `take()` da variante de
+13 ms é 16,27 ms. A repetição com os jogos, as transições e o áudio físico
+segue aberta. [C640](evidence/metal-drawable-wait-fixture-c640.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

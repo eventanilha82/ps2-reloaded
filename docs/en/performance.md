@@ -366,6 +366,23 @@ the windowed control, all five runs match on cycles and GIF qword count,
 with zero interpreted VU1 calls and zero CoreAudio underruns.
 [C638](../evidence/gow1-hydra-fullscreen-prefetch-c638.json).
 
+C640 compares 8 ms and 13 ms in the synthetic ARM64 drawable handoff fixture.
+Both variants pass the held-worker and detach checks, suspend/resume
+epoch checks, and resize invalidation checks. A suspended surface also
+starts no new request in six checks per variant.
+
+| Scheduled worker delay | First `take()` at 8 ms | First `take()` at 13 ms |
+|---|---:|---:|
+| 9.25 ms | 10/12 | 12/12 |
+| 12.00 ms | 4/12 | 12/12 |
+| 16.25 ms | 0/12 | 10/12 |
+
+The second `take()` receives the remaining valid drawables. Wall-clock
+measurements record deliveries after the nominal wait with both
+settings. The longest measured first `take()` at 13 ms lasts 16.27 ms.
+Game replay, transitions and physical audio remain open.
+[C640](../evidence/metal-drawable-wait-fixture-c640.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

@@ -1494,6 +1494,12 @@ and full campaigns explicit.
   within 4 ms of the logged timeout. The earlier `BeginPresent` request
   keeps a 33.33 ms p99 in this test.
   [C638](../evidence/gow1-hydra-fullscreen-prefetch-c638.json).
+  C640 checks detach, suspension and resize with 8 ms and 13 ms waits
+  in the ARM64 fixture. With the worker scheduled for 12 ms, the first
+  `take()` receives 4/12 drawables at 8 ms and 12/12 at 13 ms. The
+  elapsed wait can exceed its nominal duration. Game replay and
+  physical audio with the 13 ms wait remain open.
+  [C640](../evidence/metal-drawable-wait-fixture-c640.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

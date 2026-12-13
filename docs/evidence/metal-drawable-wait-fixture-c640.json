@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "id": "C640",
+  "date": "2026-12-13",
+  "source_commit": "0ae8dd6acdec826b420e0283fdc42d74eccff989",
+  "scope": "macOS ARM64 Objective-C++ handoff fixture using the existing test double for CAMetalLayer, built in a volatile 64 MiB volume",
+  "controls_per_budget": 6,
+  "timed_scope": "First take() only, measured from immediately before the latch is opened until take() returns",
+  "qualified_attempts_per_delay": 12,
+  "scheduled_worker_delay_us": [
+    9250,
+    12000,
+    16250
+  ],
+  "worker_offset_qualification_ms": [
+    -0.1,
+    0.55
+  ],
+  "source_sha256": {
+    "native/gs_wgpu/tests/runtime_surface.mm": "88b436f61663a5ed119b059f6d1dc6366e28c49fb74ebbfb075488234ab662f6",
+    "native/gs_wgpu/MetalDrawableHandoff.h": "756f5aaa7254969030cd3097ddfee076b04b70d4cd3b8807f1dd4e540bf88ca1",
+    "native/presentation_state.hpp": "7545366e3dc6abd50de3fbcd56e7f86822e4b816a117943efb9ef3975ce066e1",
+    "native/gs_wgpu/runtime/Services.cpp": "79a0530eb8ea9290381b04997bbd553b7d8db4e280dce25520fe50f41ae99e43",
+    ".work/gs-wgpu/source/05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307/overrides/ab6886c14b489d38af22050a5b492b82f38774e13b1098dbfb1c10dd77e4527a/pcsx2-fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/common/MRCHelpers.h": "f1584b3642fb873ce1afa0de2598a3fc480a70dea1558a51c594f96507676805"
+  },
+  "variants": {
+    "8": {
+      "controls": {
+        "wait_ms": 8,
+        "held_worker_and_detach": 6,
+        "suspend_resume_epoch": 6,
+        "resize_invalidation": 6,
+        "no_worker_while_suspended": 6,
+        "qualified_delays": 36
+      },
+      "arrival_samples": {
+        "9250": {
+          "qualified_attempts": 12,
+          "first_take": 10,
+          "second_take": 2,
+          "worker_ms": [
+            9.256209,
+            9.275625
+          ]
+        },
+        "12000": {
+          "qualified_attempts": 12,
+          "first_take": 4,
+          "second_take": 8,
+          "worker_ms": [
+            12.003458,
+            12.009209
+          ]
+        },
+        "16250": {
+          "qualified_attempts": 12,
+          "first_take": 0,
+          "second_take": 12,
+          "worker_ms": [
+            16.256292,
+            16.260208
+          ]
+        }
+      },
+      "attempts": 36,
+      "first_take_after_nominal_budget": 14,
+      "first_take_max_ms": 12.009042,
+      "fixture_binary_sha256": "ddeb5e8542fbdd94dd66aa7c859f8175028119d9d90b372b07312f29a8df628e",
+      "fixture_header_sha256": "756f5aaa7254969030cd3097ddfee076b04b70d4cd3b8807f1dd4e540bf88ca1"
+    },
+    "13": {
+      "controls": {
+        "wait_ms": 13,
+        "held_worker_and_detach": 6,
+        "suspend_resume_epoch": 6,
+        "resize_invalidation": 6,
+        "no_worker_while_suspended": 6,
+        "qualified_delays": 36
+      },
+      "arrival_samples": {
+        "9250": {
+          "qualified_attempts": 12,
+          "first_take": 12,
+          "second_take": 0,
+          "worker_ms": [
+            9.256,
+            9.270708
+          ]
+        },
+        "12000": {
+          "qualified_attempts": 12,
+          "first_take": 12,
+          "second_take": 0,
+          "worker_ms": [
+            12.005875,
+            12.008417
+          ]
+        },
+        "16250": {
+          "qualified_attempts": 12,
+          "first_take": 10,
+          "second_take": 2,
+          "worker_ms": [
+            16.255541,
+            16.259791
+          ]
+        }
+      },
+      "attempts": 36,
+      "first_take_after_nominal_budget": 10,
+      "first_take_max_ms": 16.265166,
+      "fixture_binary_sha256": "40e18918fa1ea23612535e73db41dd6fefac8f1a30753a5f4c38b3189b17ff8c",
+      "fixture_header_sha256": "07037362d496ee4476f85a6e01458dfaca870430c3eb2db64783b83e9f86eff7"
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C640-drawable-wait-fixture/C640-drawable-wait-fixture-proof.zip",
+    "bytes": 14592,
+    "sha256": "87264d7227ae176a5b695e2b3097b04e1be72c9e11c841d91858dbc1f6738684",
+    "entries": 9,
+    "reproduction": "driver.py and checks.inc, emitted fixture.mm, both staged headers, compiler argv and both raw result streams"
+  },
+  "limits": "Synthetic drawable delivery measures the wait and handoff behavior. Actual game presentation, transitions with the candidate, audio and sustained play remain open."
+}
