@@ -340,6 +340,14 @@ No PCSX2, a sequência termina em derrota. X reinicia no altar, com o
 cartão intacto. O checkpoint ainda em combate na referência foi preservado.
 [C615](evidence/gow2-lahkesis-guardians-c615.json).
 
+O C627 alcança o pátio dos cães no runner C610 (Metal 2×, mixer PCSX2) e
+na referência PCSX2, a partir dos checkpoints de cada runtime. No Metal,
+o analógico para cima faz Kratos subir e o controle neutro o mantém na escada.
+No PCSX2, as duas tentativas partem da borda com X e avanço iguais. No
+quadro 11.837, a de 22 quadros para a esquerda está no pátio e a de 12
+está na varanda inferior. Os cartões mantêm seus hashes. A revalidação em `bae1ffe`
+e o restante da campanha seguem em aberto. [C627](evidence/gow2-lahkesis-ladder-c627.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

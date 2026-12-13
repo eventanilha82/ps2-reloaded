@@ -1125,9 +1125,19 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ainda em andamento. Os cartões mantêm seus hashes.
   [C614](evidence/gow2-lahkesis-walkway-c614.json).
   O C615 chega à base da escada no Reloaded. No PCSX2, a mesma sequência
-  de combate acaba em derrota, e o reinício volta ao altar. A subida e a
-  continuação da campanha seguem abertas.
+  de combate acaba em derrota, e o reinício volta ao altar.
   [C615](evidence/gow2-lahkesis-guardians-c615.json).
+  O C627 chega ao pátio dos cães no runner C610 (Metal 2×, mixer PCSX2) e
+  na referência PCSX2. No Metal, o controle neutro permanece na escada.
+  No PCSX2, as duas tentativas partem da mesma borda com X e avanço iguais.
+  No quadro 11.837, a tentativa com 22 quadros para a esquerda está no
+  pátio e o controle de 12 está na varanda inferior.
+  Os cartões preservam seus hashes. No Metal, a execução contínua e a
+  segmentada chegam ao pátio com a mesma agenda absoluta de comandos.
+  Divergem o estado final, cinco capturas em comum e o PCM final.
+  Os dois ensaios param no quadro 13.323, com diferença de seis ciclos EE.
+  A revalidação em `bae1ffe` e o restante da campanha seguem em aberto.
+  [C627](evidence/gow2-lahkesis-ladder-c627.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

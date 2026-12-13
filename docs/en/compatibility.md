@@ -343,6 +343,15 @@ combat. On PCSX2, the sequence ends in defeat. Cross restarts at the altar
 with the card intact. The PCSX2 checkpoint still in combat was preserved.
 [C615](../evidence/gow2-lahkesis-guardians-c615.json).
 
+C627 reaches the hound courtyard on the C610 runner (Metal 2×, PCSX2 mixer)
+and the PCSX2 reference from each runtime's own checkpoint. Metal climbs
+with up input and stays on the ladder in the neutral control. On PCSX2,
+both attempts start at the same lip with identical Cross and forward input.
+At frame 11,837, the one with 22 frames of leftward movement is in the
+courtyard and the one with 12 is on the lower balcony. The cards retain
+their hashes. Revalidation on `bae1ffe`
+and the remainder of the campaign are open. [C627](../evidence/gow2-lahkesis-ladder-c627.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

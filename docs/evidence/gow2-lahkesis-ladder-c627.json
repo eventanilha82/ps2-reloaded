@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "id": "C627",
+  "date": "2026-12-13",
+  "scope": "Temple of Lahkesis balcony and ladder in GoW II.",
+  "route_reference": "https://www.gamerstemple.com/vg/games22/002450/002450g113.asp",
+  "inputs": {
+    "metal_runner": "C610 Metal 2x, SPU2 from PCSX2",
+    "metal_runner_sha256": "9d809e2419bdb1b8d685f614282059d23990ec5eeb295eff7ed646fb0716d873",
+    "reference": "PCSX2 2.8.2 x86_64, software GS and original EE recompiler",
+    "reference_runner": {
+      "file": ".work/relocation-2026-11-18/runtime/checkpoints.app/Contents/MacOS/pcsx2-reference",
+      "sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+    },
+    "metal_checkpoint_source": {
+      "file": ".work/m5-campaign/2026-12-10/C619-ladder-control/C619-ladder-controls.zip",
+      "sha256": "773e78bec024aad46ab38d641c72e7e316c5144f91a0c9d1e54c18148bc02ac1",
+      "entries": 37,
+      "bytes": 37066410
+    },
+    "reference_checkpoint_source": {
+      "file": ".work/m5-campaign/2026-12-10/C615-guardians/C615-guardians-proof.zip",
+      "sha256": "6e138782c995cf55dfa3681eca528e565ab9cb53edb0819e510f178fe4b8d6e2",
+      "bytes": 81643982,
+      "entries": 107
+    },
+    "preserved_cards_sha256": {
+      "metal": "cb6761247a4e852b4e12f46f1281442b41a5f8b6caf55288ad16225c8de84c0a",
+      "pcsx2": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+    }
+  },
+  "validated_replay_groups": 18,
+  "stops": {
+    "metal/courtyard-continuous": [
+      13323,
+      65550744001,
+      "frame limit reached"
+    ],
+    "metal/ladder-to-courtyard": [
+      13323,
+      65550744007,
+      "frame limit reached"
+    ],
+    "metal/ladder-up": [
+      12754,
+      62751195724,
+      "frame limit reached"
+    ],
+    "metal/ladder-idle": [
+      12754,
+      62751195725,
+      "frame limit reached"
+    ],
+    "metal/center-apex": [
+      12435,
+      61181677447,
+      "frame limit reached"
+    ],
+    "metal/base-diagonal": [
+      12121,
+      59636759762,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-guard-apex": [
+      11069,
+      54460459071,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-right-to-center": [
+      6713,
+      33028416351,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-latched-cross": [
+      11908,
+      58588439751,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-entry-apex": [
+      6378,
+      31380176151,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-latched-left12": [
+      11908,
+      58588439751,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-latched-left22": [
+      11908,
+      58588439751,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-latch-observed": [
+      10903,
+      53643719151,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-latch-up": [
+      11473,
+      56448187551,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-latch-idle": [
+      11188,
+      55045953351,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-latched-left12-matched": [
+      11908,
+      58588439751,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-entry-right": [
+      6338,
+      31183371351,
+      "frame limit reached"
+    ],
+    "pcsx2/c627-guards-right": [
+      10739,
+      52836819471,
+      "frame limit reached"
+    ]
+  },
+  "observations": {
+    "metal": "The center alignment catches the ladder. Up climbs, while the neutral control stays on the lower rungs. Both continuation methods reach the hound courtyard.",
+    "pcsx2": "The neutral replay stays suspended. Cross initiates the pull-up and moving left before the climb leads to the hound courtyard."
+  },
+  "pcsx2_lateral_control": {
+    "start_frame": 11188,
+    "seed_sha256": "e74539685cfb06bb16ff45b752ebb43e00b6595f9959bb024f8a25b87f4c7bd8",
+    "button": "4:cross:9",
+    "forward_axis": "60:ly:0:625",
+    "left_12_frames": {
+      "case": "c627-latched-left12-matched",
+      "observed_area": "lower-balcony",
+      "observed_frame": 11837
+    },
+    "left_22_frames": {
+      "case": "c627-latched-left22",
+      "observed_area": "hound-courtyard",
+      "observed_frame": 11837
+    }
+  },
+  "metal_continuation_comparison": {
+    "single_process_cycles": 65550744001,
+    "segmented_cycles": 65550744007,
+    "same_absolute_pad_schedule": true,
+    "same_final_state": false,
+    "common_frames": [
+      "frame_12827.ppm",
+      "frame_12928.ppm",
+      "frame_13029.ppm",
+      "frame_13130.ppm",
+      "frame_13231.ppm"
+    ],
+    "identical_frames": [],
+    "pcm_tail": {
+      "samples_per_channel": 456458,
+      "rate_hz": 48000,
+      "channels": 2,
+      "segmented_sha256": "8ae165fb744fa5ca1a3a3ea12bb617cab350d4114034d7d4cd47ab6a2644c2da",
+      "single_process_sha256": "fb82ec2b7ef052fce9d5b27fd3357855006ca5fcb91bb62acceb7c5bb6bd6a4b"
+    },
+    "interpreted_vu1_calls": {
+      "single_process": 11791,
+      "segmented_total": 9837
+    }
+  },
+  "captures": {
+    "metal/center-apex/12348": {
+      "member": "metal/center-apex/frames/frame_12348.ppm",
+      "sha256": "d78201c290bc307131798f2d88db777758f3efa07cc86e372048e46c6af42997"
+    },
+    "metal/center-apex/12432": {
+      "member": "metal/center-apex/frames/frame_12432.ppm",
+      "sha256": "003762ac4adbbd5e6733c6f090781ba37b6be4736abfd50ba64a390b8fe50ee8"
+    },
+    "metal/ladder-up/12719": {
+      "member": "metal/ladder-up/frames/frame_12719.ppm",
+      "sha256": "16bef8b9d4c45fbc77905094e42df6e7912a4b1b46fb46189103aae82dda15c9"
+    },
+    "metal/ladder-idle/12719": {
+      "member": "metal/ladder-idle/frames/frame_12719.ppm",
+      "sha256": "e02ec7f834cb6ea8ed96f1dd7d663f93b67efb1104c0bf401192002bf4888587"
+    },
+    "metal/ladder-to-courtyard/12827": {
+      "member": "metal/ladder-to-courtyard/frames/frame_12827.ppm",
+      "sha256": "e7c90afaa4b74dee72621e475e1f949a9fbc57a8d348eca6b49bc7b8e635a05c"
+    },
+    "metal/ladder-to-courtyard/13029": {
+      "member": "metal/ladder-to-courtyard/frames/frame_13029.ppm",
+      "sha256": "edcee14bdd93733fc4297d1ee0784dc07caa705d4b4854a3d3f855ce78d59d3b"
+    },
+    "metal/ladder-to-courtyard/13231": {
+      "member": "metal/ladder-to-courtyard/frames/frame_13231.ppm",
+      "sha256": "d55542b53d90f577909430921c2895b0b1e91b911540ed9304ec01b14d31448e"
+    },
+    "metal/courtyard-continuous/12928": {
+      "member": "metal/courtyard-continuous/frames/frame_12928.ppm",
+      "sha256": "2461204b9fe3300d1f8538059c73d06e7c13786a16953dc06d4cd91f7627263a"
+    },
+    "metal/courtyard-continuous/13231": {
+      "member": "metal/courtyard-continuous/frames/frame_13231.ppm",
+      "sha256": "dbbc59ba76df4022f22a9f795434ecde31334f746b9652689565e10f4a173e6c"
+    },
+    "pcsx2/c627-latch-idle/11084": {
+      "member": "pcsx2/c627-latch-idle/frames/God of War II_frame11084.png",
+      "sha256": "232e90904e898aeb83639e5845e71e49613a221a3326817aabbd10d9761e3304"
+    },
+    "pcsx2/c627-latch-idle/11152": {
+      "member": "pcsx2/c627-latch-idle/frames/God of War II_frame11152.png",
+      "sha256": "9071a77bac5adaed54deb8ed82116a621717bc3f187c83d3502fc7bc2a11d00b"
+    },
+    "pcsx2/c627-latched-cross/11214": {
+      "member": "pcsx2/c627-latched-cross/frames/God of War II_frame11214.png",
+      "sha256": "156a32e68a582ea489d02ed1d1c39ae75f2627d27a6797b17100ab8af9c2ea47"
+    },
+    "pcsx2/c627-latched-cross/11303": {
+      "member": "pcsx2/c627-latched-cross/frames/God of War II_frame11303.png",
+      "sha256": "e3df6b9eed8db0e3fd2c9e838cce8d8b7070b762f5692f86e57655bbbd7ab257"
+    },
+    "pcsx2/c627-latch-up/10908": {
+      "member": "pcsx2/c627-latch-up/frames/God of War II_frame10908.png",
+      "sha256": "d6823a2780a2d1d53aa372c6a126d4b5de1ed7e94cfee28a3408c712c9a32929"
+    },
+    "pcsx2/c627-latch-up/11413": {
+      "member": "pcsx2/c627-latch-up/frames/God of War II_frame11413.png",
+      "sha256": "1c5e62fdd6154325c7ac1c6e7cd50cc8ec8675a38b3c6631a801a68067130b8b"
+    },
+    "pcsx2/c627-latched-left22/11303": {
+      "member": "pcsx2/c627-latched-left22/frames/God of War II_frame11303.png",
+      "sha256": "7163ea5faf5fc9dec560e88e631cab9b11c8b3cccddd8febd1e3f4a881c63759"
+    },
+    "pcsx2/c627-latched-left22/11837": {
+      "member": "pcsx2/c627-latched-left22/frames/God of War II_frame11837.png",
+      "sha256": "4c9f87876926768efa3108b39d7f9d74fc97da901cea4d21160fbbbc426067fb"
+    },
+    "pcsx2/c627-latched-left12-matched/11303": {
+      "member": "pcsx2/c627-latched-left12-matched/frames/God of War II_frame11303.png",
+      "sha256": "366b299b40ccfe650f5f7751c39c98811a8ee495cc866c1791bc07e75e668fa1"
+    },
+    "pcsx2/c627-latched-left12-matched/11837": {
+      "member": "pcsx2/c627-latched-left12-matched/frames/God of War II_frame11837.png",
+      "sha256": "4376891d2ea1b2590dcf02b15bf5b349c53da54a945e3f9c54db7e9d98a7ffa0"
+    }
+  },
+  "checkpoints": {
+    "metal/ladder-to-courtyard": {
+      "member": "metal/ladder-to-courtyard/end.state",
+      "sha256": "0d243c089f3c5e294a2841aa9ca949a62893ae1fcb3120edfcba9e5710ce57fc",
+      "frame": 13322
+    },
+    "metal/courtyard-continuous": {
+      "member": "metal/courtyard-continuous/end.state",
+      "sha256": "8a5886969840b3c5f3e97eedc49923258d933722a4270f065c8c8e718baa007c",
+      "frame": 13322
+    },
+    "pcsx2/c627-latch-idle": {
+      "member": "pcsx2/c627-latch-idle/profile/reference-end.p2s",
+      "sha256": "e74539685cfb06bb16ff45b752ebb43e00b6595f9959bb024f8a25b87f4c7bd8",
+      "frame": 11188
+    },
+    "pcsx2/c627-latched-left22": {
+      "member": "pcsx2/c627-latched-left22/profile/reference-end.p2s",
+      "sha256": "3de20f39764c8e82d004a57b6f1949592db069da433cd8bd0a21e89a344c3f8a",
+      "frame": 11908
+    }
+  },
+  "remaining_scope": "Retail campaign continuation, cross-runtime timing and replay on the bae1ffe release runner remain open.",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C627-lahkesis-traversal/C627-lahkesis-traversal-proof.zip",
+    "sha256": "08faebba5b99c4eb3c44c85528ed4321ccc8bf8f01ddc6d0a5704ec622b693c6",
+    "bytes": 104727899,
+    "entries": 113
+  },
+  "pcsx2_stop_lines": {
+    "file": ".work/m5-campaign/2026-12-13/C627-lahkesis-traversal/pcsx2-stop-lines.txt",
+    "sha256": "5bfcc19c701fbb71163a8ddbcfa54d94fa31f04148246d64ece241c389b62559",
+    "lines": 12
+  }
+}

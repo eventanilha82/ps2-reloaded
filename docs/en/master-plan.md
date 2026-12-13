@@ -1116,9 +1116,20 @@ open while independent work may continue.
   still in progress. The cards retain their hashes.
   [C614](../evidence/gow2-lahkesis-walkway-c614.json).
   C615 reaches the foot of the ladder in Reloaded. On PCSX2, the same
-  combat sequence ends in defeat, and restarting returns to the altar. The
-  climb and further campaign progression remain open.
+  combat sequence ends in defeat, and restarting returns to the altar.
   [C615](../evidence/gow2-lahkesis-guardians-c615.json).
+  C627 reaches the hound courtyard on the C610 runner (Metal 2×, PCSX2
+  mixer) and the PCSX2 reference. On Metal, the neutral control remains on
+  the ladder. On PCSX2, both attempts start at the same lip with identical
+  Cross and forward input. At frame 11,837, the attempt with 22 frames of
+  leftward movement is in the courtyard and the 12-frame control is on
+  the lower balcony.
+  The cards retain their hashes. The single-process and segmented Metal
+  runs reach the courtyard with the same absolute input schedule. Their
+  final state, five common captures and final PCM differ. Both runs stop
+  at frame 13,323, with a six-cycle EE difference.
+  Revalidation on `bae1ffe` and the remainder of the campaign are open.
+  [C627](../evidence/gow2-lahkesis-ladder-c627.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
