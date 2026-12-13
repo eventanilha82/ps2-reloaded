@@ -1906,6 +1906,10 @@ esticar a saída não atende ao critério.
   o reparo do pacote atual pelo console da VM. A instalação em máquinas
   de usuário permanece aberta.
   [Mac](evidence/macos-metal-c590-consumer.json) · [Linux `f96a410`](evidence/linux-x86-clean-first-launch-c591.json) · [Linux atual](evidence/linux-x86-current-package-c595.json) · [Validação acompanhada](evidence/linux-x86-interactive-c596.json).
+  O TAR.GZ da CI de `bae1ffe` passa abertura limpa e reparo do executável em
+  Debian amd64 via Rosetta, com 1.066 arquivos conferidos na extração e após
+  o reparo. Os dois marcadores sintéticos de save e cache permanecem intactos.
+  [C630](evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
 - [x] Compilar e verificar pacotes nativos na CI com dependências fixadas.
   A CI macOS ARM64 verifica o ZIP básico extraído. Linux x86_64/Vulkan
   (Lavapipe) e Windows x86_64/D3D12 (WARP) compilam e executam uma ISO

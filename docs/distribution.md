@@ -737,6 +737,15 @@ preserva o marcador de save. [C595](evidence/linux-x86-current-package-c595.json
 O usuário confirma a abertura e o reparo no console de uma VM offline
 com esse mesmo TAR.GZ. [C596](evidence/linux-x86-interactive-c596.json).
 
+O TAR.GZ Linux da CI de `bae1ffe` abre em uma instalação limpa em memória,
+com Debian 12.15 amd64 via Rosetta, sem rede nem ferramentas de build.
+O C630 confere os hashes de 1.066 arquivos, versão, ajuda e o diagnóstico
+do runtime ausente. Truncar o executável para 128 bytes impede a abertura
+e causa uma divergência na verificação. Reaplicar o mesmo TAR.GZ recupera
+o executável e a abertura, com hash, tamanho e mtime em segundos dos
+marcadores sintéticos de save e cache preservados. A instalação em máquinas
+de usuário mantém aceite próprio. [C630](evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
+
 A migração de `f96a410` para C595 no mesmo caminho conserva hash e mtime
 de sete arquivos de cache e persistência. O cache anterior reabre por oito
 quadros em Vulkan/Lavapipe. A CLI C595 registra `web-recomp` quando

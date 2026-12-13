@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "C630",
+  "date": "2026-12-13",
+  "scope": "Clean offline CLI launch and in-place repair of the exact Linux x86_64 CI archive.",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "ci_source": {
+    "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135317",
+    "artifact_id": 16687266146,
+    "archive": "ps2-reloaded-linux-x86_64-1797181252735254519.tar.gz",
+    "archive_bytes": 31538911,
+    "archive_sha256": "4334afaba2be56850a327dc9becd8e676957130d685a63b0e87506fcfa23303e"
+  },
+  "environment": {
+    "userland": "Debian 12.15 amd64 via Rosetta",
+    "kernel": "Linux 6.12.115-0-virt aarch64",
+    "network_device": false,
+    "persistent_guest_disk": false,
+    "installation_root": "fresh tmpfs inside the guest",
+    "development_tools_absent": ["clang", "gcc", "cmake", "ninja", "git", "python3", "cargo"]
+  },
+  "first_extraction": {
+    "verified_payload_files": 1066,
+    "verification": "sha256sum -c for the file paths declared in package.json",
+    "launcher_sha256": "ff8267d062b2d615d7d1cdac9148a1199c9acedd417b220be51c94ca967f515b",
+    "version": "ps2-reloaded 0.1.0",
+    "help_contains_build_gs": true,
+    "doctor_reports_unprepared_runtime": true,
+    "doctor_created_state": false
+  },
+  "repair": {
+    "test": "Truncate bin/ps2-reloaded to 128 bytes in the isolated extraction and reapply the same archive at the same path.",
+    "damaged_cli_launch_refused": true,
+    "damaged_payload_hash_rejected": true,
+    "restored_verified_payload_files": 1066,
+    "restored_launcher_sha256": "ff8267d062b2d615d7d1cdac9148a1199c9acedd417b220be51c94ca967f515b",
+    "shell_wrapper_and_binary_reopen": true,
+    "synthetic_save_and_cache_markers_with_same_sha256_size_mtime": 2,
+    "marker_mtime_resolution_seconds": 1
+  },
+  "execution": {
+    "guest_exit": 0,
+    "vfkit_exit": 0,
+    "vfkit_reaped": true,
+    "group_absent": true,
+    "forced_kill": false,
+    "inputs_preserved": true,
+    "serial_sha256": "d10e19b78b8d8fe7c54214660dd10d488776af283ef762fd96509c76661f44c6"
+  },
+  "reproduction": {
+    "command": "python3 -B .work/m7-closeout/2026-12-13/C630-hosted-linux-clean/run.py",
+    "guest_recipe_member": "guest.sh",
+    "invocation_member": "command.json",
+    "inventory_manifest_member": "inputs/payload.sha256",
+    "serial_member": "serial.log",
+    "inputs": "The CI TAR.GZ, the retained C591 Debian rootfs, and the pinned C618 boot inputs. The recipe assembles the initramfs and mounts package inputs read-only."
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-13/C630-hosted-linux-clean/C630-hosted-linux-clean-proof.zip",
+    "sha256": "627580de9285f4c9cfde36815062d98ea6a05773d8d620885b0d550a96097799",
+    "bytes": 60706,
+    "entries": 11
+  },
+  "limits": "This VM qualifies clean CLI entry points and manual repair. Native x86_64 user-host installation, gameplay, Vulkan hardware and physical audio retain separate acceptance."
+}

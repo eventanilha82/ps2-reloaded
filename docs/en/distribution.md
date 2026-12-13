@@ -734,6 +734,16 @@ the CLI and preserves the save marker. [C595](../evidence/linux-x86-current-pack
 The user confirms opening and repair from the console of an offline VM with
 the same TAR.GZ. [C596](../evidence/linux-x86-interactive-c596.json).
 
+The `bae1ffe` Linux CI TAR.GZ opens from a clean in-memory installation on
+Debian 12.15 amd64 via Rosetta, with neither networking nor build tools.
+C630 checks 1,066 file hashes, version, help and the missing-runtime
+diagnostic. Truncating the binary to 128 bytes prevents launch and produces
+a hash mismatch. Reapplying the same TAR.GZ in place restores the launcher
+hash and launch while preserving the hash, size and mtime in seconds of the
+synthetic save and cache markers. Installation on user machines retains its
+own acceptance.
+[C630](../evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
+
 Same-path migration from `f96a410` to C595 preserves hash and mtime for
 seven cached and persistent files. The previous cache reopens for eight
 frames on Vulkan/Lavapipe. The C595 CLI registers `web-recomp` when

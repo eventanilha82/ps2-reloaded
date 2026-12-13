@@ -1885,6 +1885,10 @@ stretched output does not satisfy the requirement.
   save marker. In C596, the user repeats the launch and repair of the current
   package through the VM console. Installation on user hosts remains open.
   [Mac](../evidence/macos-metal-c590-consumer.json) · [Linux `f96a410`](../evidence/linux-x86-clean-first-launch-c591.json) · [Current Linux](../evidence/linux-x86-current-package-c595.json) · [Attended validation](../evidence/linux-x86-interactive-c596.json).
+  The `bae1ffe` CI TAR.GZ passes a clean launch and launcher repair on
+  Debian amd64 via Rosetta, with all 1,066 files verified on extraction and
+  after repair. Both synthetic save and cache markers remain intact.
+  [C630](../evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
 - [x] Build and verify native packages in CI with pinned dependencies.
   macOS ARM64 CI verifies the extracted baseline ZIP. Linux x86_64/Vulkan
   (Lavapipe) and Windows x86_64/D3D12 (WARP) build and run an owned ISO
