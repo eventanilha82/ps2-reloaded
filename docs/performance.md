@@ -317,6 +317,32 @@ quadro reaparece até 13,35 ms após a confirmação do macOS nas quatro
 retomadas. A escuta acompanhada continua pendente.
 [C635](evidence/gow1-hydra-vu-aot-c635.json).
 
+### Escala interna e saída na Hydra
+
+O C636 usa o runner C635 e repete 1.440 quadros em sete configurações.
+Os checkpoints de 1×, 3× e 4× vêm do mesmo save e roteiro de menu do
+checkpoint de 2×. As rodadas chegam ao mesmo quadro e ciclo de parada,
+com a mesma contagem de qwords GIF, zero chamadas VU1 interpretadas e
+zero faltas no CoreAudio. Em 1×, o frontend conta menos primitivas, como
+no [C519](evidence/metal-hydra-scale-checkpoints.json).
+
+| Escala interna | Saída medida | Apresentações/s | p99 |
+|---|---|---:|---:|
+| 1× | Janela 1920×1440 | 59,81 | 16,67 ms |
+| 2× | Janela 1920×1440 | 59,91 | 16,67 ms |
+| 3× | Janela 1920×1440 | 59,61 | 16,67 ms |
+| 4× | Janela 1920×1440 | 59,70 | 16,67 ms |
+| 4× | Janela UHD 3840×2160 | 59,68 | 16,67 ms |
+| 2× | Tela cheia nativa 4480×2520 | 56,62 | 33,33 ms |
+| 4× | Tela cheia nativa 4480×2520 | 55,72 | 33,33 ms |
+
+A janela UHD tem 18,83 s medidos em foco. Nas rodadas em tela cheia, a
+mediana dos registros do GS com o jogo em foco é de 59,9 FPS, incluindo
+o trecho anterior à troca de modo. As amostras de apresentação em tela
+cheia duram cerca de 20 s cada. A cadência em tela cheia segue em investigação.
+A escuta acompanhada e o aceite sustentado permanecem abertos.
+[C636](evidence/gow1-hydra-metal-scale-c636.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

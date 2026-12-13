@@ -311,6 +311,31 @@ the four returns, the first frame appears within 13.35 ms of macOS
 confirmation. Attended listening remains open.
 [C635](../evidence/gow1-hydra-vu-aot-c635.json).
 
+### Hydra internal scale and output
+
+C636 replays 1,440 frames in seven configurations using the C635 runner.
+The 1×, 3×, and 4× checkpoints use the same save and menu script as 2×.
+The runs match on the stop frame, cycles, and GIF qword count, with zero
+interpreted VU1 calls and zero CoreAudio underruns. At 1× the frontend
+counts fewer primitives, as in [C519](../evidence/metal-hydra-scale-checkpoints.json).
+
+| Internal scale | Measured output | Presentations/s | p99 |
+|---|---|---:|---:|
+| 1× | 1920×1440 window | 59.81 | 16.67 ms |
+| 2× | 1920×1440 window | 59.91 | 16.67 ms |
+| 3× | 1920×1440 window | 59.61 | 16.67 ms |
+| 4× | 1920×1440 window | 59.70 | 16.67 ms |
+| 4× | 3840×2160 UHD window | 59.68 | 16.67 ms |
+| 2× | 4480×2520 native fullscreen | 56.62 | 33.33 ms |
+| 4× | 4480×2520 native fullscreen | 55.72 | 33.33 ms |
+
+The UHD window has 18.83 s measured in focus. For each fullscreen run,
+the median of the focused GS samples is 59.9 FPS, including samples
+before the mode change. Each fullscreen presentation sample lasts about
+20 s. Fullscreen presentation cadence remains under investigation.
+Attended listening and sustained acceptance remain open.
+[C636](../evidence/gow1-hydra-metal-scale-c636.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

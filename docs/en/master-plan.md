@@ -1479,6 +1479,11 @@ and full campaigns explicit.
   Fullscreen at 4480×2520 measures 55.69 frames/s in a 3.02 s sample.
   Sustained acceptance and attended listening remain open.
   [C635](../evidence/gow1-hydra-vu-aot-c635.json).
+  C636 covers the same segment at 1×–4× in a window. At 4× with UHD output,
+  it measures 59.68 presentations/s and a 16.67 ms p99. At native fullscreen
+  4480×2520, it measures 56.62 at 2× and 55.72 at 4×, with a 33.33 ms p99
+  in both runs. CoreAudio reports zero underruns across all seven runs.
+  [C636](../evidence/gow1-hydra-metal-scale-c636.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

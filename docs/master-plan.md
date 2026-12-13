@@ -1491,6 +1491,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   A tela cheia em 4480×2520 mede 55,69 quadros/s numa amostra de 3,02 s.
   Aceite sustentado e escuta acompanhada seguem abertos.
   [C635](evidence/gow1-hydra-vu-aot-c635.json).
+  O C636 cobre o mesmo trecho em 1× a 4× em janela. Em 4× e saída UHD,
+  mede 59,68 apresentações/s e p99 de 16,67 ms. Em tela cheia nativa de
+  4480×2520, mede 56,62 em 2× e 55,72 em 4×, com p99 de 33,33 ms nas
+  duas rodadas. O CoreAudio registra zero faltas nas sete rodadas.
+  [C636](evidence/gow1-hydra-metal-scale-c636.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
