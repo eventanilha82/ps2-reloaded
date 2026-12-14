@@ -1218,6 +1218,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   fecha quando Kratos espera. O roteiro de movimento de C657 atravessa
   as duas grades, e o quadro 29.390 reabre no pátio. A campanha segue em
   validação a partir desse ponto. [C659](evidence/gow2-lahkesis-reference-gates-c659.json).
+  No C669, R1 baixa a ponte levadiça nos dois runtimes. O avanço pela ponte
+  aciona a cinemática, que chega ao fim após retomadas. Durante a cena,
+  as seis capturas coincidem dentro de cada runtime com ou sem analógico.
+  Em processos novos após a cena, Kratos recua com o analógico e permanece
+  na ponta com a entrada neutra. O cartão preserva o hash nas 38 execuções.
+  [C669](evidence/gow2-lahkesis-bridge-c669.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

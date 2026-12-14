@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "id": "C669",
+  "date": "2026-12-13",
+  "validation_base": "f0e873c5fbf9b53611a087191d0c107edf5e7b76",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 23673,
+      "sha256": "0644ea160c352b3fa967dfd700d5b8cd37440ff122df0d5b8bde577c46a10a65",
+      "proof": "C657"
+    },
+    "pcsx2": {
+      "frame": 29390,
+      "sha256": "4548a0e16f82f5191b2ee9f69aa73861d604724ad7c9eeabcf5a4cabcf6362cf",
+      "proof": "C659"
+    }
+  },
+  "route": {
+    "court-left": {
+      "label": "court-left",
+      "seed": "base",
+      "span": 288,
+      "every": 48,
+      "axis": [
+        "100:lx:0:91",
+        "191:ly:0:73"
+      ],
+      "press": [],
+      "save": true
+    },
+    "court-advance": {
+      "label": "court-advance",
+      "seed": "court-left",
+      "span": 216,
+      "every": 36,
+      "axis": [
+        "4:ly:0:186"
+      ],
+      "press": [],
+      "save": true
+    },
+    "gate-approach": {
+      "label": "gate-approach",
+      "seed": "court-advance",
+      "span": 264,
+      "every": 44,
+      "axis": [
+        "4:lx:255:87",
+        "91:ly:0:147"
+      ],
+      "press": [],
+      "save": true
+    },
+    "bridge-r1": {
+      "label": "bridge-r1",
+      "seed": "gate-approach",
+      "span": 420,
+      "every": 70,
+      "axis": [],
+      "press": [
+        "95:r1:215"
+      ],
+      "save": true
+    },
+    "bridge-cross": {
+      "label": "bridge-cross",
+      "seed": "bridge-r1",
+      "span": 432,
+      "every": 72,
+      "axis": [
+        "100:ly:0:255"
+      ],
+      "press": [],
+      "save": true
+    },
+    "bridge-scene": {
+      "label": "bridge-scene",
+      "seed": "bridge-cross",
+      "span": 1152,
+      "every": 192,
+      "axis": [],
+      "press": [],
+      "save": true
+    },
+    "bridge-reopen": {
+      "label": "bridge-reopen",
+      "seed": "bridge-scene",
+      "span": 1440,
+      "every": 240,
+      "axis": [],
+      "press": [],
+      "save": true
+    },
+    "bridge-scene-end": {
+      "label": "bridge-scene-end",
+      "seed": "bridge-reopen",
+      "span": 1500,
+      "every": 250,
+      "axis": [],
+      "press": [],
+      "save": true
+    },
+    "bridge-scene-tail": {
+      "label": "bridge-scene-tail",
+      "seed": "bridge-scene-end",
+      "span": 1500,
+      "every": 250,
+      "axis": [],
+      "press": [],
+      "save": true
+    },
+    "bridge-scene-last": {
+      "label": "bridge-scene-last",
+      "seed": "bridge-scene-tail",
+      "span": 1500,
+      "every": 250,
+      "axis": [],
+      "press": [],
+      "save": true
+    },
+    "after-scene-move": {
+      "label": "after-scene-move",
+      "seed": "bridge-scene-last",
+      "span": 480,
+      "every": 80,
+      "axis": [
+        "165:ly:0:160"
+      ],
+      "press": [],
+      "save": true
+    },
+    "zeus-sequence": {
+      "label": "zeus-sequence",
+      "seed": "after-scene-move",
+      "span": 1560,
+      "every": 260,
+      "axis": [],
+      "press": [],
+      "save": true
+    },
+    "bridge-camera": {
+      "label": "bridge-camera",
+      "seed": "zeus-sequence",
+      "span": 720,
+      "every": 120,
+      "axis": [],
+      "press": [],
+      "save": true
+    }
+  },
+  "observed_frames": {
+    "bridge_closed_with_neutral_input": {
+      "reloaded": "reloaded/bridge-neutral/frames/frame_24850.jpg",
+      "pcsx2": "pcsx2/bridge-neutral/frames/God of War II_frame30520.jpg"
+    },
+    "r1_lowers_the_bridge": {
+      "reloaded": "reloaded/bridge-r1/frames/frame_24850.jpg",
+      "pcsx2": "pcsx2/bridge-r1/frames/God of War II_frame30520.jpg"
+    },
+    "neutral_input_stays_at_the_entrance": {
+      "reloaded": "reloaded/bridge-stay/frames/frame_25272.jpg",
+      "pcsx2": "pcsx2/bridge-stay/frames/God of War II_frame30960.jpg"
+    },
+    "walking_onto_the_bridge_triggers_the_camera_pan": {
+      "reloaded": "reloaded/bridge-cross/frames/frame_25272.jpg",
+      "pcsx2": "pcsx2/bridge-cross/frames/God of War II_frame30960.jpg"
+    },
+    "cinematic_continues_after_snapshot_load": {
+      "reloaded": "reloaded/bridge-scene-tail/frames/frame_30750.jpg",
+      "pcsx2": "pcsx2/bridge-scene-tail/frames/God of War II_frame36500.jpg"
+    },
+    "cinematic_returns_to_the_bridge": {
+      "reloaded": "reloaded/zeus-sequence/frames/frame_34320.jpg",
+      "pcsx2": "pcsx2/zeus-sequence/frames/God of War II_frame40040.jpg"
+    },
+    "neutral_input_stays_at_the_tip_after_reopening": {
+      "reloaded": "reloaded/tip-neutral/frames/frame_35460.jpg",
+      "pcsx2": "pcsx2/tip-neutral/frames/God of War II_frame41220.jpg"
+    },
+    "stick_input_moves_kratos_back_after_reopening": {
+      "reloaded": "reloaded/tip-back/frames/frame_35460.jpg",
+      "pcsx2": "pcsx2/tip-back/frames/God of War II_frame41220.jpg"
+    }
+  },
+  "controls": [
+    {
+      "runtime": "reloaded",
+      "control": "court-neutral",
+      "variant": "court-left",
+      "first_planned_input": 23773,
+      "equal_raw_frames_before_input": [
+        23712,
+        23760
+      ],
+      "equal_raw_frames": [
+        23712,
+        23760
+      ],
+      "raw_frames_that_differ": 4
+    },
+    {
+      "runtime": "reloaded",
+      "control": "bridge-neutral",
+      "variant": "bridge-r1",
+      "first_planned_input": 24533,
+      "equal_raw_frames_before_input": [
+        24500
+      ],
+      "equal_raw_frames": [
+        24500
+      ],
+      "raw_frames_that_differ": 5
+    },
+    {
+      "runtime": "reloaded",
+      "control": "bridge-stay",
+      "variant": "bridge-cross",
+      "first_planned_input": 24957,
+      "equal_raw_frames_before_input": [
+        24912
+      ],
+      "equal_raw_frames": [
+        24912
+      ],
+      "raw_frames_that_differ": 5
+    },
+    {
+      "runtime": "reloaded",
+      "control": "after-scene-neutral",
+      "variant": "after-scene-move",
+      "first_planned_input": 32540,
+      "equal_raw_frames_before_input": [
+        32400,
+        32480
+      ],
+      "equal_raw_frames": [
+        32400,
+        32480,
+        32560,
+        32640,
+        32720,
+        32800
+      ],
+      "raw_frames_that_differ": 0
+    },
+    {
+      "runtime": "reloaded",
+      "control": "tip-neutral",
+      "variant": "tip-back",
+      "first_planned_input": 35257,
+      "equal_raw_frames_before_input": [
+        35160,
+        35220
+      ],
+      "equal_raw_frames": [
+        35160,
+        35220
+      ],
+      "raw_frames_that_differ": 4
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "court-neutral",
+      "variant": "court-left",
+      "first_planned_input": 29490,
+      "equal_raw_frames_before_input": [
+        29424,
+        29472
+      ],
+      "equal_raw_frames": [
+        29424,
+        29472
+      ],
+      "raw_frames_that_differ": 4
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "bridge-neutral",
+      "variant": "bridge-r1",
+      "first_planned_input": 30253,
+      "equal_raw_frames_before_input": [
+        30170,
+        30240
+      ],
+      "equal_raw_frames": [
+        30170,
+        30240
+      ],
+      "raw_frames_that_differ": 4
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "bridge-stay",
+      "variant": "bridge-cross",
+      "first_planned_input": 30678,
+      "equal_raw_frames_before_input": [
+        30600,
+        30672
+      ],
+      "equal_raw_frames": [
+        30600,
+        30672
+      ],
+      "raw_frames_that_differ": 4
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "after-scene-neutral",
+      "variant": "after-scene-move",
+      "first_planned_input": 38267,
+      "equal_raw_frames_before_input": [
+        38160,
+        38240
+      ],
+      "equal_raw_frames": [
+        38160,
+        38240,
+        38320,
+        38400,
+        38480,
+        38560
+      ],
+      "raw_frames_that_differ": 0
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "tip-neutral",
+      "variant": "tip-back",
+      "first_planned_input": 40987,
+      "equal_raw_frames_before_input": [
+        40920,
+        40980
+      ],
+      "equal_raw_frames": [
+        40920,
+        40980
+      ],
+      "raw_frames_that_differ": 4
+    }
+  ],
+  "runtime_results": {
+    "reloaded": {
+      "stops": {
+        "court-left": [
+          23961,
+          117890980566,
+          "frame limit reached"
+        ],
+        "court-advance": [
+          24176,
+          118948806367,
+          "frame limit reached"
+        ],
+        "gate-approach": [
+          24439,
+          120242797923,
+          "frame limit reached"
+        ],
+        "bridge-r1": [
+          24858,
+          122304328202,
+          "frame limit reached"
+        ],
+        "bridge-cross": [
+          25289,
+          124424899923,
+          "frame limit reached"
+        ],
+        "bridge-scene": [
+          26440,
+          130087958060,
+          "frame limit reached"
+        ],
+        "bridge-reopen": [
+          27879,
+          137168010954,
+          "frame limit reached"
+        ],
+        "bridge-scene-end": [
+          29378,
+          144543270607,
+          "frame limit reached"
+        ],
+        "bridge-scene-tail": [
+          30877,
+          151918530493,
+          "frame limit reached"
+        ],
+        "bridge-scene-last": [
+          32376,
+          159293790410,
+          "frame limit reached"
+        ],
+        "after-scene-move": [
+          32855,
+          161650527857,
+          "frame limit reached"
+        ],
+        "zeus-sequence": [
+          34414,
+          169320994926,
+          "frame limit reached"
+        ],
+        "bridge-camera": [
+          35133,
+          172858561207,
+          "frame limit reached"
+        ],
+        "tip-neutral": [
+          35492,
+          174624884284,
+          "frame limit reached"
+        ],
+        "tip-back": [
+          35492,
+          174624884283,
+          "frame limit reached"
+        ]
+      },
+      "executions": 19,
+      "card_preserved": true,
+      "same_input_schedules": true
+    },
+    "pcsx2": {
+      "stops": {
+        "court-left": [
+          29678,
+          146018972151,
+          "frame limit reached"
+        ],
+        "court-advance": [
+          29894,
+          147081718071,
+          "frame limit reached"
+        ],
+        "gate-approach": [
+          30158,
+          148380629751,
+          "frame limit reached"
+        ],
+        "bridge-r1": [
+          30578,
+          150447080151,
+          "frame limit reached"
+        ],
+        "bridge-cross": [
+          31010,
+          152572571991,
+          "frame limit reached"
+        ],
+        "bridge-scene": [
+          32162,
+          158240550898,
+          "frame limit reached"
+        ],
+        "bridge-reopen": [
+          33602,
+          165325523685,
+          "frame limit reached"
+        ],
+        "bridge-scene-end": [
+          35102,
+          172705703692,
+          "frame limit reached"
+        ],
+        "bridge-scene-tail": [
+          36602,
+          180085883694,
+          "frame limit reached"
+        ],
+        "bridge-scene-last": [
+          38102,
+          187466063686,
+          "frame limit reached"
+        ],
+        "after-scene-move": [
+          38582,
+          189827721287,
+          "frame limit reached"
+        ],
+        "zeus-sequence": [
+          40142,
+          197503108485,
+          "frame limit reached"
+        ],
+        "bridge-camera": [
+          40862,
+          201045594885,
+          "frame limit reached"
+        ],
+        "tip-neutral": [
+          41222,
+          202816838085,
+          "frame limit reached"
+        ],
+        "tip-back": [
+          41222,
+          202816838085,
+          "frame limit reached"
+        ]
+      },
+      "executions": 19,
+      "card_preserved": true,
+      "same_input_schedules": true
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "member": "checkpoints/reloaded-bridge-camera.zst",
+      "source": {
+        "frame": 23673,
+        "sha256": "0644ea160c352b3fa967dfd700d5b8cd37440ff122df0d5b8bde577c46a10a65",
+        "proof": "C657",
+        "chain_manifest": "native-chain.json",
+        "receipt": "docs/evidence/gow2-lahkesis-crank-c657.json"
+      },
+      "target": {
+        "frame": 35132,
+        "sha256": "0fdaaa57927212d9bf0c7f5a2fdfd759b32292e4bd85363fe38b07ecf341d343",
+        "version": 46
+      },
+      "restored_bytes": 45594754,
+      "delta_sha256": "92fca41a3e2f9e456bc17cd3a060f7ac9b73108e9f9830ef0841938cc129114d",
+      "delta_bytes": 11069916
+    },
+    "pcsx2": {
+      "member": "checkpoints/pcsx2-bridge-camera.p2s",
+      "sha256": "8f3ae9e637b62f4b695390d7302d170046800556bc42e43ba5110f8a38471a7b",
+      "frame": 40862
+    }
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C669-lahkesis-bridge/C669-lahkesis-bridge-proof.zip",
+    "sha256": "c4b188ac28768c4b226450d59291ae704eba139a188ce606243c7c3707d8a5c1",
+    "entries": 463,
+    "bytes": 40739963,
+    "supporting_files": {
+      "analyze.py": "af3e9cca4743d52e73a366760e65909699ab6121535c00d44b2883d389246b4e",
+      "observations.json": "6e033d48f1f91bab82c50354ca8a5c84437ff67e72b807e059bf1c9aaf3fb470",
+      "checkpoint-verification.json": "01b925c6b6ab9b88cf6bf971d42cd9db7ecb3a407c486df4158c3c5c9874a0ac",
+      "recover.py": "8f99798f8c9ac88af498cc3116bdf715b6c21091ad9d57b46a02fbea31477ed9"
+    }
+  },
+  "scope": "Headless behavioral comparison from independently saved checkpoints. Reloaded uses Metal 2× with SDL dummy audio. PCSX2 uses its EE recompiler and software GS at 1×. The remaining campaign, absolute cross-runtime timing and physical audio stay open.",
+  "reproduction": {
+    "replay": "Use session.py and plans.json from the sealed ZIP with the verified C657 native checkpoint chain, the C659 PCSX2 checkpoint and the C612 card. Run the route from its named seeds, with the controls at the same checkpoints.",
+    "scratch": "Keep the final checkpoint and the intermediate seeds through their last dependent replay. Release only their generated RAM copies after use.",
+    "verify": "python3 -B .work/m5-campaign/2026-12-13/C669-lahkesis-bridge/analyze.py"
+  }
+}

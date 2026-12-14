@@ -383,6 +383,12 @@ In C659, PCSX2 repeats the pickup, lift transport, and operation of both
 gates observed in Reloaded. Traversal uses the same C657 analog sequence.
 The frame 29,390 checkpoint reopens in the courtyard. [C659](../evidence/gow2-lahkesis-reference-gates-c659.json).
 
+From the courtyard, the same input sequence takes both runtimes to the
+drawbridge. R1 lowers the bridge, and walking onto it triggers the cutscene.
+After the scene, Reloaded frame 35,132 and PCSX2 frame 40,862 reopen at the
+tip of the bridge. Kratos moves back with stick input and stays at the tip
+with neutral input. [C669](../evidence/gow2-lahkesis-bridge-c669.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

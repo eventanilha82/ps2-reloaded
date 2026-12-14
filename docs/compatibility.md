@@ -379,6 +379,12 @@ No C659, o PCSX2 repete a coleta, a descida com o corpo e a operação das
 duas grades observadas no Reloaded. A travessia usa o mesmo roteiro de
 analógico de C657. O estado 29.390 reabre no pátio. [C659](evidence/gow2-lahkesis-reference-gates-c659.json).
 
+Do pátio, a mesma sequência de comandos leva os dois runtimes à ponte
+levadiça. R1 baixa a ponte e avançar pelo tablado aciona a cinemática.
+Após a cena, os checkpoints 35.132 no Reloaded e 40.862 no PCSX2 reabrem
+na ponta da ponte. Kratos recua com o analógico e permanece na ponta com
+a entrada neutra. [C669](evidence/gow2-lahkesis-bridge-c669.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

@@ -1211,6 +1211,12 @@ open while independent work may continue.
   gate closes while Kratos waits. The C657 movement sequence crosses
   both gates, and frame 29,390 reopens in the courtyard. Campaign
   validation continues from there. [C659](../evidence/gow2-lahkesis-reference-gates-c659.json).
+  In C669, R1 lowers the drawbridge in both runtimes. Walking onto it
+  triggers the cutscene, which reaches its end across resumes. All six
+  cutscene captures match within each runtime with and without stick input.
+  In new processes after the scene, Kratos moves back with stick input and
+  stays at the tip with neutral input. The card hash holds across 38 runs.
+  [C669](../evidence/gow2-lahkesis-bridge-c669.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
