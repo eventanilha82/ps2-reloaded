@@ -2357,6 +2357,12 @@ esticar a saída não atende ao critério.
   pareado local confirma parada no quadro zero quando o processo não tem
   acesso ao dispositivo Metal. [CI C671](evidence/m7-hosted-main-7d01324.json) ·
   [APFS C672](evidence/macos-metal-7d01324-apfs.json).
+- [x] Verificar a CLI base ARM64 de `9fcb76b` na CI e o ZIP Metal local
+  no Mac preparado. Em nova extração APFS, o C695 confere os 5.156
+  arquivos, testa a recuperação com ISO sintética e abre GoW II em
+  GS/Metal a 2×. A migração recusa uma instalação mista e preserva dois
+  marcadores sintéticos. O macOS confirma que a segunda janela chegou
+  ao primeiro plano. [C695](evidence/macos-metal-9fcb76b-c695.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

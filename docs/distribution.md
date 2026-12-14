@@ -12,23 +12,19 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato verificado |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local](evidence/macos-metal-7d01324-apfs.json) · [ZIP da CLI base na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794587) |
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local `9fcb76b`](evidence/macos-metal-9fcb76b-c695.json) · [ZIP da CLI base na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [ZIP da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794766) |
 | Linux | x86_64 | Vulkan | [TAR.GZ da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657) · [Abertura e reparo em Debian limpo](evidence/linux-x86-ci-7d01324-clean-consumer-c677.json) |
 
-Os três pacotes da CI foram gerados da revisão `7d01324`. A CI verifica a
-CLI ARM64 extraída e executa uma ISO sintética em Vulkan/Lavapipe no Linux
-e D3D12/WARP no Windows. Os três inventários foram conferidos após download.
-[Recibos da CI](evidence/m7-hosted-main-7d01324.json).
+Os três pacotes da CI de `7d01324` têm inventário conferido após download.
+A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP
+no Windows. [Recibos da CI](evidence/m7-hosted-main-7d01324.json).
 
-O ZIP Metal local de `7d01324` passa em uma nova extração APFS no Mac
+O ZIP Metal local de `9fcb76b` passa em uma nova extração APFS no Mac
 preparado. A ISO sintética cobre build, retomada, atualização incremental
-com cancelamento e reparo. O processo de teste precisa ter acesso ao Metal.
-No ambiente restrito, o mesmo boot parou na criação do dispositivo.
-O C668 de `5ea5445` mantém as evidências de migração e dos dois GoWs a
-1× e 2×. Ambos os ZIPs têm assinatura ad hoc. Instalação em máquina limpa
-e confiança Apple seguem abertas. [APFS e acesso ao Metal](evidence/macos-metal-7d01324-apfs.json) ·
-[GoW I e II no C668](evidence/macos-metal-delivery-c668.json).
+com cancelamento e reparo. GoW II abre em GS/Metal a 2× e tem apresentação
+via WebGPU. O ZIP tem assinatura ad hoc. Instalação em Mac limpo e
+confiança Apple seguem abertas. [Provas do ZIP Metal](evidence/macos-metal-9fcb76b-c695.json).
 
 Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
 identifica formato/edição, informa a cobertura conhecida e constrói EE/VU AOT

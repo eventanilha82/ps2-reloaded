@@ -50,13 +50,14 @@ engines and mechanisms with a third retail ISO.
   [UHD](../evidence/metal-package-presentation.json) ·
   [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
-- **M7 in progress.** CI passed for published revision `7d01324` on all three
-  targets. The Metal ZIP from the same revision passed with a synthetic ISO
-  on APFS on a prepared Mac. Final-revision CI, remaining
-  CLI coverage, installation on clean machines, physical GPU and audio on
-  Linux and Windows, and Apple trust where required by the channel remain open.
-  [CI](../evidence/m7-hosted-main-7d01324.json) ·
-  [Metal ZIP](../evidence/macos-metal-7d01324-apfs.json) ·
+- **M7 in progress.** CI passed for the ARM64 CLI at published revision
+  `9fcb76b`. The local Metal ZIP from the same revision passed APFS
+  extraction, incremental update, repair, and GoW II launch at 2× on a
+  prepared Mac. The checklist still covers CI for this revision on Linux
+  and Windows, remaining CLI options, installation on clean machines,
+  physical GPU and audio on Linux and Windows, and Apple trust where
+  the distribution channel requires it.
+  [ARM64 CI and Metal ZIP](../evidence/macos-metal-9fcb76b-c695.json) ·
   [M7 criteria](master-plan.md#m7--distribution).
 
 | Area | Status |

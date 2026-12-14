@@ -2328,6 +2328,12 @@ stretched output does not satisfy the requirement.
   local test confirms a stop at frame zero when the process lacks access to
   the Metal device. [CI C671](../evidence/m7-hosted-main-7d01324.json) ·
   [APFS C672](../evidence/macos-metal-7d01324-apfs.json).
+- [x] Verify the `9fcb76b` ARM64 base CLI in CI and the local Metal ZIP
+  on a prepared Mac. In a fresh APFS extraction, C695 verifies all 5,156
+  packaged files, exercises recovery with a synthetic ISO, and opens
+  GoW II with GS/Metal at 2×. Migration rejects a mixed installation and
+  preserves two synthetic markers. macOS confirms the second window
+  reached the foreground. [C695](../evidence/macos-metal-9fcb76b-c695.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+  "hosted_base_cli": {
+    "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700",
+    "run": 49416265700,
+    "attempt": 1,
+    "artifact_id": 16820631774,
+    "artifact_expires_at": "2026-12-21T23:14:51Z",
+    "artifact_container_digest": "sha256:0258e43753b76bed8a145d3c00358f0dc12b5d56e36d3d3aa07c1a16d58c629b",
+    "job": "Native macOS ARM64 framework package",
+    "job_conclusion": "success",
+    "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+    "archive": {
+      "directory": "dist/ci/macos-aarch64/9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a-github-49416265700-1",
+      "file": "ps2-reloaded-macos-arm64-1797290083281161000.zip",
+      "bytes": 10314567,
+      "SHA256": "305ce78058b8756da2174cdad02520f9696d8b0fcedecc96b4e1fb7c160e73dc"
+    },
+    "receipt_sha256": "127d8a04a749a02be0ade22b729233f1eac7bd8ba9fb0826f1b8abafbf63bfd6",
+    "verified_payload": {
+      "host_machine": "arm64",
+      "host_macos": "27.2.1",
+      "files_verified": 1148,
+      "version": "ps2-reloaded 0.1.0",
+      "help_sha256": "825ad13ba8459365c072b5b147d8e1ef1f55307c8db79655dc050b6de4c559bf",
+      "signature_strict": true,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "native_gs_inputs_bundled": false,
+      "extraction_outside_checkout": true,
+      "temporary_extraction_closed": true
+    }
+  },
+  "local_metal": {
+    "candidate": {
+      "directory": "dist/ci/macos-aarch64/9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a-1797289365032348000",
+      "archive": "ps2-reloaded-macos-arm64-1797289052477742000.zip",
+      "archive_SHA256": "4ed35254383451ee0f67bc6ab2e4fbcbfc87720bc655625eb83567ff5b485976",
+      "receipt": "candidate-receipt.json",
+      "receipt_SHA256": "65ac823bb63ae81fba0b2c3eabac727bed8d0270a0e3ec81f0831b4122e814a1"
+    },
+    "archive_bytes": 49805481,
+    "launcher_sha256": "ead80e0c741313f43da6aec98087b0cc74734f2c8a11b342900a5cef485c5b66",
+    "files": 5156,
+    "owned_command_trees": 28,
+    "signature": "ad-hoc-local",
+    "notarized": false,
+    "host": "prepared macOS ARM64",
+    "isolated_unicode_APFS_extraction": true,
+    "synthetic_build_boot_and_incremental": true,
+    "same_revision_repair_items_preserved": 7,
+    "cross_revision": {
+      "from": "7d013244d6b70ad042826fcda8259a75e2d33903",
+      "mixed_package_rejected": true,
+      "synthetic_markers_preserved": 2
+    }
+  },
+  "retail_gow2": {
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "runner_sha256": "f4367f95ebd05e4cb755a09d966f86ca064b59644f94f28d45dc4ab336da0f7c",
+    "network_and_source_checkout_denied": true,
+    "original_iso_read_only": true,
+    "window_runs": [
+      {
+        "native_backend": "metal",
+        "presentation": "WebGPU",
+        "internal_scale": 2,
+        "frame_count": 8847,
+        "guest_cycles": 43531236007,
+        "runner_stop_reason": "window closed",
+        "CLI_timeout_s": 150,
+        "CLI_exit": 1,
+        "log_sha256": "e1315df2577feb39fed6403e0c2c7b9fbd65dc2d7d628f5a0ca2cbbd566d74cd",
+        "audio_output": {
+          "written": 7081056,
+          "consumed": 7081056,
+          "callbacks": 6916,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "foreground_observation": null,
+        "operator": "window_not_seen"
+      },
+      {
+        "native_backend": "metal",
+        "presentation": "WebGPU",
+        "internal_scale": 2,
+        "frame_count": 12542,
+        "guest_cycles": 61711445830,
+        "runner_stop_reason": "window closed",
+        "CLI_timeout_s": 210,
+        "CLI_exit": 1,
+        "log_sha256": "6d62c22168f3d66f8572ea09b071d733b644bcbc22a77350b0e1eaa64ba42d6b",
+        "audio_output": {
+          "written": 10040064,
+          "consumed": 10040064,
+          "callbacks": 9805,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "foreground_observation": {
+          "active": true,
+          "windows": [
+            {
+              "height": 752,
+              "width": 960
+            }
+          ]
+        },
+        "operator": "unreported"
+      }
+    ]
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-14/C695-user-validation/C695-macos-proof.zip",
+    "sha256": "3dea460dc9f7335329065b58e5c1ea5d52c0cf8654cdbdf2f58c9cfb5d36cb09"
+  }
+}

@@ -51,13 +51,13 @@ motores e mecanismos com uma terceira ISO comercial.
   [UHD](evidence/metal-package-presentation.json) ·
   [Transições](evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
-- **M7 em andamento.** A CI da revisão publicada `7d01324` passou nos três
-  alvos. O ZIP Metal da mesma revisão passou com ISO sintética em APFS no
-  Mac preparado. Faltam a CI da revisão final,
-  a cobertura restante da CLI, instalações em máquinas limpas, GPU e áudio
-  físicos em Linux e Windows e a confiança Apple quando o canal exigir.
-  [CI](evidence/m7-hosted-main-7d01324.json) ·
-  [ZIP Metal](evidence/macos-metal-7d01324-apfs.json) ·
+- **M7 em andamento.** A CLI ARM64 da revisão publicada `9fcb76b` passou
+  na CI. O ZIP Metal local da mesma revisão passou em extração APFS,
+  atualização incremental, reparo e abertura de GoW II em 2× no Mac preparado.
+  A CI desta revisão em Linux e Windows, a cobertura restante da CLI, a
+  instalação em máquinas limpas, GPU e áudio físicos em Linux e Windows
+  e a confiança Apple conforme o canal seguem no checklist.
+  [CI ARM64 e ZIP Metal](evidence/macos-metal-9fcb76b-c695.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).
 
 | Área | Estado |
