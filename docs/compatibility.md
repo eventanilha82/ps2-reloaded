@@ -427,6 +427,12 @@ As rodadas sem os acionamentos terminam em morte. O reinício volta à
 ponte anterior à arena e as retomadas preservam o cartão.
 [C678](evidence/gow2-lahkesis-hound-control-c678.json).
 
+No C682, Reloaded e PCSX2 contornam os baús com o pedestal e sobem no bloco
+junto à borda de Cérbero. O controle com os mesmos comandos de analógico
+mantém Kratos no chão ao omitir os dois saltos. Os checkpoints reabrem com
+o cartão intacto. A passagem ao altar e o save pelo menu seguem em validação.
+[C682](evidence/gow2-lahkesis-pedestal-route-c682.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

@@ -1257,6 +1257,12 @@ open while independent work may continue.
   The runs without those inputs end at the death screen. Checkpoints
   53,947 and 56,639 reopen in the courtyard with controller response and
   the card intact. [C678](../evidence/gow2-lahkesis-hound-control-c678.json).
+  In C682, both runtimes clear the courtyard, move the pedestal around the
+  chests and stand on it by the Cerberus ledge. The paired control that omits
+  two Cross presses keeps Kratos on the ground in each runtime. The mounted
+  checkpoints reopen in fresh processes with the card intact. Crossing the
+  ledge to the altar and saving through the menu remain open.
+  [C682](../evidence/gow2-lahkesis-pedestal-route-c682.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

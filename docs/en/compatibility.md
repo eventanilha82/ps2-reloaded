@@ -432,6 +432,12 @@ those inputs. The runs without the presses end in death. Retrying returns
 to the bridge before the arena and both resumes preserve the card.
 [C678](../evidence/gow2-lahkesis-hound-control-c678.json).
 
+In C682, Reloaded and PCSX2 move the pedestal around the chests and stand
+on it by the Cerberus ledge. The control with the same analog inputs keeps
+Kratos on the ground when the two jumps are omitted. The checkpoints reopen
+with the card intact. Reaching the altar and saving through the menu remain open.
+[C682](../evidence/gow2-lahkesis-pedestal-route-c682.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

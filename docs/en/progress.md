@@ -13,11 +13,12 @@ engines and mechanisms with a third retail ISO.
 ## M5 to M7 checklist
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
-  PCSX2 defeated Cerberus and released the pedestal in the Garden of Lahkesis.
-  Full campaigns, extended sessions, and the remaining
-  state and timing differences are still open.
+  PCSX2 cleared the Lahkesis courtyard and stood on the pedestal by the
+  Cerberus ledge. Saving and reloading through the menu at this point, full
+  campaigns, extended sessions, and remaining state and timing differences
+  are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
-  [Lahkesis](../evidence/gow2-garden-pedestal-c675.json) ·
+  [Lahkesis](../evidence/gow2-lahkesis-pedestal-route-c682.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.

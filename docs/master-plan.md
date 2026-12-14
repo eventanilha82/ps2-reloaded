@@ -1264,6 +1264,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   As rodadas sem esses comandos terminam no menu de morte. Os checkpoints
   53.947 e 56.639 reabrem no pátio com resposta ao controle e cartão intacto.
   [C678](evidence/gow2-lahkesis-hound-control-c678.json).
+  No C682, os dois runtimes limpam o pátio, deslocam o pedestal ao redor dos
+  baús e sobem nele junto à borda de Cérbero. O par que omite dois acionamentos
+  de Cruz mantém Kratos no chão em cada runtime. Os checkpoints sobre o bloco
+  reabrem em processos novos com o cartão intacto. A passagem pela borda até
+  o altar e o save pelo menu seguem em validação.
+  [C682](evidence/gow2-lahkesis-pedestal-route-c682.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
