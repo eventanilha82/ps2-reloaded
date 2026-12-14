@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "id": "C691",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-siren-takedown-c690.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 93456,
+      "sha256": "ca91e78802e797ef4d664bbf7f87216d0db8ea830a414fe7daf48547491e5d0d",
+      "version": 46,
+      "bytes": 44951701
+    },
+    "pcsx2": {
+      "frame": 96862,
+      "sha256": "db02376dea4b94820908db665e0d49d169c643f8f98d2076fadb2d2a84273a0e",
+      "bytes": 18337153,
+      "ee_ram_sha256": "0b3f70b19edaadff3f567bee3c7892d4617783770dc903d430d2867ab8f69c4b"
+    }
+  },
+  "same_relative_inputs": [
+    "plume-on-next-siren"
+  ],
+  "interventions": [
+    {
+      "mode": "reloaded",
+      "control": "native-pass-chest-without-r1",
+      "variant": "native-early-chest-line",
+      "field": "press",
+      "added": [
+        "289:r1:5",
+        "302:r1:172",
+        "489:r1:29"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 94802,
+      "equal_capture_frames": [
+        94590,
+        94680,
+        94770
+      ],
+      "different_capture_frames": [
+        94860,
+        94950
+      ]
+    }
+  ],
+  "prefixes": [
+    {
+      "mode": "pcsx2",
+      "full": "plume-second-reference",
+      "prefix": "reference-before-pair-closes",
+      "frames": 806
+    }
+  ],
+  "same_inputs_after_separate_alignment": [
+    "reopen-chain-fight"
+  ],
+  "observed_frames": {
+    "native_second_prompt": "reloaded/plume-on-next-siren/frames/frame_94154.jpg",
+    "native_second_orb_drop": "reloaded/plume-on-next-siren/frames/frame_94512.jpg",
+    "native_orb_reward_after_second": "reloaded/wait-for-third-native/frames/frame_94932.jpg",
+    "reference_attack_reaches_second": "pcsx2/plume-on-next-siren/frames/God of War II_frame97734.jpg",
+    "reference_second_reward": "pcsx2/plume-second-reference/frames/God of War II_frame98700.jpg",
+    "reference_following_pair": "pcsx2/plume-second-reference/frames/God of War II_frame98888.jpg",
+    "native_initial_chest_prompt": "reloaded/native-early-chest-line/frames/frame_94860.jpg",
+    "native_chest_releases_green_orbs": "reloaded/native-early-chest-line/frames/frame_94950.jpg",
+    "native_control_chest_stays_shut": "reloaded/native-pass-chest-without-r1/frames/frame_94950.jpg",
+    "native_replenished_health": "reloaded/native-leave-chest-with-bow/frames/frame_95427.jpg",
+    "native_closeup_during_finisher": "reloaded/native-close-to-wounded-siren/frames/frame_97713.jpg",
+    "native_wall_cracks": "reloaded/native-close-to-wounded-siren/frames/frame_97902.jpg",
+    "native_two_sirens_after_crack": "reloaded/native-watch-after-wall-cracks/frames/frame_98592.jpg",
+    "native_vortex_launch": "reloaded/native-vortex-before-pair/frames/frame_98280.jpg",
+    "reference_vortex_visible": "pcsx2/reference-vortex-early/frames/God of War II_frame98754.jpg",
+    "native_resumed_after_crack": "reloaded/reopen-chain-fight/frames/frame_98280.jpg",
+    "reference_resumed_after_second": "pcsx2/reopen-chain-fight/frames/God of War II_frame98832.jpg"
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 11,
+      "card_preserved": true,
+      "stops": {
+        "plume-on-next-siren": [
+          94514,
+          465020206923,
+          "frame limit reached"
+        ],
+        "wait-for-third-native": [
+          94980,
+          467312982843,
+          "frame limit reached"
+        ],
+        "native-early-chest-line": [
+          95039,
+          467603269926,
+          "frame limit reached"
+        ],
+        "native-pass-chest-without-r1": [
+          95039,
+          467603269923,
+          "frame limit reached"
+        ],
+        "native-leave-chest-with-bow": [
+          95439,
+          469571317925,
+          "frame limit reached"
+        ],
+        "native-soften-for-circle": [
+          95790,
+          471298280046,
+          "frame limit reached"
+        ],
+        "native-grab-between-attacks": [
+          97066,
+          477576353162,
+          "frame limit reached"
+        ],
+        "native-close-to-wounded-siren": [
+          98171,
+          483013085763,
+          "frame limit reached"
+        ],
+        "native-watch-after-wall-cracks": [
+          98635,
+          485296021441,
+          "frame limit reached"
+        ],
+        "native-vortex-before-pair": [
+          98793,
+          486073400404,
+          "frame limit reached"
+        ],
+        "reopen-chain-fight": [
+          98294,
+          483618260523,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 5,
+      "card_preserved": true,
+      "stops": {
+        "plume-on-next-siren": [
+          97920,
+          481777801845,
+          "frame limit reached"
+        ],
+        "plume-second-reference": [
+          99024,
+          487209614325,
+          "frame limit reached"
+        ],
+        "reference-before-pair-closes": [
+          98726,
+          485743418565,
+          "frame limit reached"
+        ],
+        "reference-vortex-early": [
+          99609,
+          490087884525,
+          "frame limit reached"
+        ],
+        "reopen-chain-fight": [
+          98850,
+          486353513445,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "ca91e78802e797ef4d664bbf7f87216d0db8ea830a414fe7daf48547491e5d0d",
+      "target": {
+        "frame": 98293,
+        "sha256": "1288b1e1d8dee249acb399e651f413fb1d70d52c54d7cae8feb50a61b39a9c3d",
+        "version": 46
+      },
+      "bytes": 45473170,
+      "delta_sha256": "4234ad0ae66a4bcd08d02f226efee2c5a995987eb7e9027d895f6dfb301327ab"
+    },
+    "pcsx2": {
+      "frame": 98850,
+      "sha256": "d0e80dc57ba93eac6701610b1457836d4789577bcf33851b710021cc32b7b58f",
+      "bytes": 18461408,
+      "ee_ram_sha256": "963020cdf5b7302d0e3c04d48a7d537f7228f21c697bc667039ac5b8db2c21b0"
+    },
+    "case": "reopen-chain-fight",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C691-lahkesis-chain-chamber/C691-lahkesis-chain-chamber-proof.zip",
+    "sha256": "34de482d9c733e12832843f1192215243674bb980ccf96d049587b99b6dec248",
+    "bytes": 28165305,
+    "entries": 188,
+    "supporting_files": {
+      "analyze.py": "d4c84ff33739b0dc1000368bc2cc9af54a5df192375ceacfec074468f5a4c735",
+      "observations.json": "b7be16faa2e106d74efc7203fe2d7f8564675b070a632c9b458c6c8b63b30a36"
+    }
+  },
+  "scope": [
+    "The two replays resume after the first Siren from C690. The matched initial attack plan shows the second Siren falling and releasing orbs in Reloaded. The reference reaches that outcome in a continuation and displays the Brutal Kill reward.",
+    "The Reloaded trials start from the same post-defeat state and use the same movement to the green chest. Only the R1 inputs differ. The chest remains sealed in the control. The active trial releases green orbs and the next process shows restored health.",
+    "A later Reloaded replay shows the finisher sequence, a closeup of the wall cracking, and a return to combat with two Sirens.",
+    "Both post-defeat checkpoints reopen in new processes for 124 frames with matching relative guard inputs and the test card intact. Reloaded resumes after the wall crack, and the PCSX2 checkpoint resumes after the second defeat.",
+    "The comparisons match visible events at separate local frames. Leaving the chamber, absolute combat timing, physical audio and the full campaign remain open."
+  ],
+  "reproduction": {
+    "anchors": "Restore the C689 retry entrance, apply the sealed C690 native delta, and extract the C690 P2S to resume after the first Siren.",
+    "route": "Use archived replay.py as session.py in a new sibling experiment. Replay the plans with their seed dependencies and seal the final pair.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C691-lahkesis-chain-chamber/analyze.py"
+  }
+}

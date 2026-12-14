@@ -22,8 +22,9 @@ engines and mechanisms with a third retail ISO.
   fight the sentries, and ride down the lift. In the chain chamber,
   both reproduce the first Siren's scream and stun and return to the
   entrance from the death menu. On retry, both menus unlock Athena's
-  Blades level 2. Both runtimes defeat the first Siren and resume the
-  next fight in the same chamber.
+  Blades level 2. Both runtimes defeat the first Siren, reopen during
+  the fight, and defeat another Siren. In Reloaded, Kratos replenishes
+  his health at the chest and a finisher cracks the wall.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -34,6 +35,7 @@ engines and mechanisms with a third retail ISO.
   [Terrace and lift](../evidence/gow2-lahkesis-terrace-c688.json) ·
   [Siren scream](../evidence/gow2-lahkesis-sirens-c689.json) ·
   [Athena's Blades and combat](../evidence/gow2-lahkesis-siren-takedown-c690.json) ·
+  [Chest and cracked wall](../evidence/gow2-lahkesis-chain-chamber-c691.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -319,6 +321,7 @@ engines and mechanisms with a third retail ISO.
 | GoW II — terrace, lift and first Siren | Holding R1 opens the chest and restores health. After the fight and positioning at the lever, R1 starts the descent. The controls leave the chest closed and the lift upstairs. Both enter the chain chamber and trigger the first Siren scene. [C688](../evidence/gow2-lahkesis-terrace-c688.json) |
 | GoW II — first Siren scream and retry | Both replays show the blur and the stick prompt. Varying the left stick changes movement after the scream in both. After death, Cross returns to the chamber entrance and the idle control stays in the menu. Winning the encounter remains open. [C689](../evidence/gow2-lahkesis-sirens-c689.json) |
 | GoW II — defeating the first Siren | Holding Cross in the menu spends 2,750 orbs and unlocks level 2 in both runtimes. The idle controls retain level 1. Both runtimes defeat the first Siren, collect the orbs and reopen during the next fight. [C690](../evidence/gow2-lahkesis-siren-takedown-c690.json) |
+| GoW II — chest and wall in the chain chamber | Both runtimes defeat another Siren. In Reloaded, reaching the chest early and holding R1 replenishes health. The run without R1 leaves the chest shut. A finisher triggers the wall-cracking scene, and two Sirens appear in the next fight. [C691](../evidence/gow2-lahkesis-chain-chamber-c691.json) |
 | GoW II — moving the pedestal | PCSX2 reproduces the movement and leaves the block in its recess when the second R1 input is omitted. Reloaded also pushes from the right. Both checkpoints reopen by the block, respond to the controller and preserve the card hash. [C676](../evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — hounds and garden retry | Both runtimes defeat hounds with Circle inputs. The control without the ten presses ends in death, and confirming retry from the courtyard returns to the bridge. Both courtyard resumes preserve the card. [C678](../evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |

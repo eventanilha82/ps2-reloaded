@@ -496,6 +496,15 @@ both trials from the finisher prompt end with the Siren's defeat. One adds
 a Circle press. Clearing the whole chamber remains open.
 [C690](../evidence/gow2-lahkesis-siren-takedown-c690.json).
 
+In C691, both runtimes reopen the fight and defeat another Siren in
+separate sequences. In Reloaded, the same route reaches the chest in
+both runs. Holding R1 opens it, releases green orbs, and replenishes
+health. The run without R1 leaves the chest shut. A later finisher
+shows the wall cracking. The fight continues with two Sirens. In
+fresh processes, Reloaded resumes after the crack and PCSX2 resumes
+after the second defeat. Leaving the chamber remains open.
+[C691](../evidence/gow2-lahkesis-chain-chamber-c691.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

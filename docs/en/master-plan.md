@@ -1360,6 +1360,16 @@ open while independent work may continue.
   checkpoints reopen in fresh processes with the test card hash intact.
   Clearing the whole chamber remains open.
   [C690](../evidence/gow2-lahkesis-siren-takedown-c690.json).
+  In C691, both runtimes reopen the fight and defeat another Siren.
+  Reloaded ends the initial sequence with the defeat and orb drops.
+  The defeat and reward appear in the follow-up sequence in PCSX2. After the
+  defeat, Reloaded reaches the chest during the gap in the fight.
+  The two runs vary only R1 and isolate the chest opening from the
+  approach. The green orbs restore health. The next fight shows a
+  finisher, the wall-cracking scene, and a return to the arena with two
+  Sirens. Fresh processes resume both checkpoints with the test card
+  intact. Leaving the chamber still requires validation.
+  [C691](../evidence/gow2-lahkesis-chain-chamber-c691.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

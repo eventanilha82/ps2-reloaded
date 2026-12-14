@@ -1374,6 +1374,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   reabrem em processos novos com o mesmo hash do cartão de teste.
   A saída da sala inteira continua em homologação.
   [C690](evidence/gow2-lahkesis-siren-takedown-c690.json).
+  No C691, os dois reabrem o combate e derrotam outra Sirene.
+  O Reloaded termina a sequência inicial com a queda e os orbes.
+  No PCSX2, a queda e a recompensa aparecem na sequência seguinte.
+  Depois da queda, o Reloaded aproveita o intervalo para chegar ao
+  baú. As rodadas variam só o R1 e separam abrir o baú de chegar a ele.
+  Os orbes verdes restauram a vida. O combate seguinte mostra uma
+  finalização seguida da cena da parede rachando e a volta à arena
+  com duas Sirenes. As retomadas dos dois pontos preservam o cartão
+  de teste. A saída final da sala mantém aceite próprio.
+  [C691](evidence/gow2-lahkesis-chain-chamber-c691.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

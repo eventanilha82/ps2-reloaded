@@ -494,6 +494,15 @@ a queda da Sirene. Um deles acrescenta um pulso de Círculo. A vitória
 na sala inteira continua em homologação.
 [C690](evidence/gow2-lahkesis-siren-takedown-c690.json).
 
+No C691, os dois reabrem o combate e derrotam mais uma Sirene em
+sequências próprias. No Reloaded, o mesmo trajeto chega ao baú nas
+duas rodadas. Segurar R1 abre o baú, libera orbes verdes e recupera a
+vida. A rodada sem R1 mantém o baú fechado. Uma finalização posterior
+mostra a parede rachando. O combate continua com duas Sirenes. Em
+processos novos, o Reloaded retoma após a rachadura e o PCSX2 retoma
+após a segunda queda. A saída da sala segue em homologação.
+[C691](evidence/gow2-lahkesis-chain-chamber-c691.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP
