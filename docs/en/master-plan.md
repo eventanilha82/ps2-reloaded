@@ -1385,9 +1385,19 @@ open while independent work may continue.
   frame. In PCSX2, the outdoor altar completes a save on an isolated
   copy. In a fresh process, slot 10, *Pathway to the Steeds*, returns
   to the same altar. Slot 9 loads the cavern. The run without write
-  confirmation preserves its source card. Crossing the exit and saving
-  at this altar in Reloaded remain open.
+  confirmation preserves its source card. Reloaded ends this trial in
+  the arena.
   [C693](../evidence/gow2-lahkesis-pathway-save-c693.json).
+  In C694, one Circle press at the Siren prompt breaks the panel in
+  Reloaded. The control repeats the approach and stays in the arena.
+  Kratos crosses the passage, reaches the altar, and writes slot 10
+  to an isolated copy. Both runtimes load both *Pathway to the Steeds*
+  saves from the title menu and return to the outdoor altar. In PCSX2, changing
+  direction after the camera turns takes Kratos along the chain to
+  *The Steeds of Time* platform. The continuous 4,390-frame run reaches the
+  same platform and final cycle count as the segmented run. The shared raw
+  capture has different hashes. The chain crossing in Reloaded remains
+  open. [C694](../evidence/gow2-lahkesis-chain-crossing-c694.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

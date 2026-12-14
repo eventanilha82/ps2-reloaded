@@ -522,8 +522,23 @@ outra rodada ainda mostra o atordoamento. No PCSX2, o altar externo altera
 cópia intacta. Em processos novos, selecionar o slot 10 carrega
 *Pathway to the Steeds* e recoloca Kratos no altar. Manter o slot 9
 selecionado carrega *The Hand Cavern*. Os dois carregamentos preservam
-o cartão gravado. A travessia no Reloaded segue em homologação.
+o cartão gravado. O Reloaded termina esse ensaio na arena.
 [C693](evidence/gow2-lahkesis-pathway-save-c693.json).
+
+No C694, o Reloaded concentra as flechas em uma Sirene até aparecer
+o aviso de Círculo. Antes da finalização, as rodadas têm o mesmo
+checkpoint, a mesma aproximação e a mesma captura no quadro 100408.
+O pulso de Círculo aciona a cena que rompe o painel. O controle mantém
+o combate na arena. Kratos cruza o corredor e chega ao altar externo.
+Confirmar a sobrescrita altera 11.386 bytes na cópia do cartão. Pelo
+menu inicial, processos novos carregam o slot 10 próprio e o gravado
+pelo outro runtime no mesmo altar. No PCSX2, orientar o analógico após
+a mudança de câmera permite atravessar a corrente até a plataforma de
+*The Steeds of Time*. Manter a direção anterior leva Kratos de
+volta aos primeiros elos. Em uma rodada contínua de 4.390 quadros, o
+PCSX2 repete o destino e o total de ciclos da travessia segmentada. Os
+hashes da captura bruta no quadro 107250 diferem.
+[C694](evidence/gow2-lahkesis-chain-crossing-c694.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

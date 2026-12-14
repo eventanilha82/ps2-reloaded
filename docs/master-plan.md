@@ -1400,8 +1400,19 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   o salvamento em uma cópia isolada. Em um processo novo, o slot 10
   *Pathway to the Steeds* volta ao mesmo altar. O slot 9 abre a caverna
   e o controle sem confirmação de gravação preserva o cartão de origem.
-  A travessia e esse save no Reloaded permanecem abertos.
+  O Reloaded termina esse ensaio na arena.
   [C693](evidence/gow2-lahkesis-pathway-save-c693.json).
+  No C694, um pulso de Círculo diante da Sirene faz o painel cair no
+  Reloaded, enquanto o controle repete a aproximação e fica na arena.
+  Kratos cruza a passagem, chega ao altar e grava o slot 10 em uma
+  cópia isolada. O menu inicial dos dois runtimes carrega *Pathway to
+  the Steeds* a partir das duas gravações e volta ao altar externo.
+  No PCSX2, a correção de direção
+  após a mudança da câmera leva Kratos pela corrente até a plataforma
+  de *The Steeds of Time*. A execução contínua de 4.390 quadros
+  confirma a chegada e os ciclos finais da segmentada. Os hashes da
+  captura bruta em comum diferem. O trecho da corrente no Reloaded segue em
+  homologação. [C694](evidence/gow2-lahkesis-chain-crossing-c694.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

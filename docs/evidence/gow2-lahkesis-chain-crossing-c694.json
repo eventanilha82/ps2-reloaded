@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "id": "C694",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-pathway-save-c693.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 100524,
+      "sha256": "52f7cd733cc53a3ffdb81c4793cbb9a8ee506d0d2832d46e6317330e96e1a897",
+      "version": 46,
+      "bytes": 45164708
+    },
+    "pcsx2": {
+      "frame": 102862,
+      "sha256": "068ac2b11886b0ccadf570a2c1e1078af799874375c8af037c83a0ed374367fb",
+      "bytes": 18688049,
+      "ee_ram_sha256": "581c12629ec14b0d0c51a5159dba8fdf76959e0ee28f19039c3f66f6ab16b047"
+    }
+  },
+  "alternate_native_input_checkpoint": {
+    "frame": 99829,
+    "sha256": "da9d2318daff561353f9dd302aadfb8af5f9cbdbd50203ce4bc77e155b17ecc0",
+    "version": 46,
+    "bytes": 45102944
+  },
+  "axis_replacements": [
+    {
+      "control": "ref-chain-continue-unchanged",
+      "variant": "ref-chain-turn-with-camera",
+      "from": [
+        "2:ly:0:809"
+      ],
+      "to": [
+        "2:lx:3:809",
+        "2:ly:252:809"
+      ],
+      "different_capture_frames": [
+        103833,
+        103972,
+        104111,
+        104250,
+        104389,
+        104528
+      ]
+    }
+  ],
+  "same_relative_inputs": [],
+  "interventions": [
+    {
+      "mode": "reloaded",
+      "control": "native-omit-final-circle",
+      "variant": "native-confirm-final-circle",
+      "field": "press",
+      "added": [
+        "9:circle:7"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 100409,
+      "equal_capture_frames": [
+        100408
+      ],
+      "different_capture_frames": [
+        100464,
+        100520,
+        100576,
+        100632,
+        100688
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "ref-chain-hold-position",
+      "variant": "ref-chain-walk-to-anchor",
+      "field": "axis",
+      "added": [
+        "140:lx:3:730",
+        "140:ly:252:730"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 104770,
+      "equal_capture_frames": [
+        104643
+      ],
+      "different_capture_frames": [
+        104794,
+        104945,
+        105096,
+        105247,
+        105398
+      ]
+    }
+  ],
+  "prefixes": [
+    {
+      "mode": "reloaded",
+      "full": "advance-after-wall-arrows",
+      "prefix": "native-before-final-circle",
+      "frames": 145
+    },
+    {
+      "mode": "pcsx2",
+      "full": "ref-run-over-steeds-chain",
+      "prefix": "ref-chain-camera-flip",
+      "frames": 658
+    }
+  ],
+  "same_inputs_after_separate_alignment": [
+    "reopen-steeds-route"
+  ],
+  "observed_frames": {
+    "native_siren_prompt": "reloaded/advance-after-wall-arrows/frames/frame_100368.jpg",
+    "native_pre_circle_control": "reloaded/native-omit-final-circle/frames/frame_100408.jpg",
+    "native_pre_circle_active": "reloaded/native-confirm-final-circle/frames/frame_100408.jpg",
+    "native_active_grab": "reloaded/native-confirm-final-circle/frames/frame_100520.jpg",
+    "native_no_grab_in_control": "reloaded/native-omit-final-circle/frames/frame_100520.jpg",
+    "native_panel_open": "reloaded/native-wait-for-panel-to-fall/frames/frame_100844.jpg",
+    "native_steps_through_panel": "reloaded/native-cross-open-panel/frames/frame_101850.jpg",
+    "native_stands_outside": "reloaded/native-exit-corridor/frames/frame_102144.jpg",
+    "native_at_pathway_altar": "reloaded/native-approach-pathway-altar/frames/frame_102312.jpg",
+    "native_select_slot_ten": "reloaded/native-open-pathway-save-list/frames/frame_102660.jpg",
+    "reference_steps_onto_chain": "pcsx2/ref-approach-steeds-chain/frames/God of War II_frame103104.jpg",
+    "reference_camera_reverses": "pcsx2/ref-chain-camera-flip/frames/God of War II_frame103785.jpg",
+    "reference_unchanged_direction_returns": "pcsx2/ref-chain-continue-unchanged/frames/God of War II_frame104528.jpg",
+    "reference_new_direction_progresses": "pcsx2/ref-chain-turn-with-camera/frames/God of War II_frame104528.jpg",
+    "reference_idle_stays_on_chain": "pcsx2/ref-chain-hold-position/frames/God of War II_frame105398.jpg",
+    "reference_moves_under_the_steed": "pcsx2/ref-chain-walk-to-anchor/frames/God of War II_frame105398.jpg",
+    "reference_steeds_location": "pcsx2/ref-approach-steeds-ledge/frames/God of War II_frame106008.jpg",
+    "reference_segmented_reaches_steeds_walkway": "pcsx2/ref-follow-last-chain-links/frames/God of War II_frame107250.jpg",
+    "reference_final_reopen_on_walkway": "pcsx2/reopen-steeds-route/frames/God of War II_frame107318.jpg",
+    "native_final_reopen_at_altar": "reloaded/reopen-steeds-route/frames/frame_102396.jpg"
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 15,
+      "card_preserved": true,
+      "stops": {
+        "stocked-recover-with-magic": [
+          99990,
+          491962784044,
+          "frame limit reached"
+        ],
+        "bow-from-southeast-arc": [
+          100257,
+          493276456083,
+          "frame limit reached"
+        ],
+        "advance-after-wall-arrows": [
+          100450,
+          494226039244,
+          "frame limit reached"
+        ],
+        "native-before-final-circle": [
+          100401,
+          493984953367,
+          "frame limit reached"
+        ],
+        "native-omit-final-circle": [
+          100732,
+          495613513085,
+          "frame limit reached"
+        ],
+        "native-confirm-final-circle": [
+          100732,
+          495613513083,
+          "frame limit reached"
+        ],
+        "native-wait-for-panel-to-fall": [
+          100926,
+          496568016364,
+          "frame limit reached"
+        ],
+        "native-walk-to-open-passage": [
+          101148,
+          497660283005,
+          "frame limit reached"
+        ],
+        "native-round-the-open-chest": [
+          101393,
+          498865712402,
+          "frame limit reached"
+        ],
+        "native-go-around-chest": [
+          101678,
+          500267946602,
+          "frame limit reached"
+        ],
+        "native-cross-open-panel": [
+          101922,
+          501468455887,
+          "frame limit reached"
+        ],
+        "native-exit-corridor": [
+          102165,
+          502664045044,
+          "frame limit reached"
+        ],
+        "native-approach-pathway-altar": [
+          102324,
+          503446344127,
+          "frame limit reached"
+        ],
+        "native-open-pathway-save-list": [
+          102663,
+          505114264835,
+          "frame limit reached"
+        ],
+        "reopen-steeds-route": [
+          102397,
+          503805512885,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 12,
+      "card_preserved": true,
+      "stops": {
+        "ref-approach-steeds-chain": [
+          103142,
+          507470668485,
+          "frame limit reached"
+        ],
+        "ref-run-over-steeds-chain": [
+          104262,
+          512981202885,
+          "frame limit reached"
+        ],
+        "ref-chain-camera-flip": [
+          103800,
+          510708107445,
+          "frame limit reached"
+        ],
+        "ref-chain-continue-unchanged": [
+          104630,
+          514791807045,
+          "frame limit reached"
+        ],
+        "ref-chain-turn-with-camera": [
+          104630,
+          514791807045,
+          "frame limit reached"
+        ],
+        "ref-chain-hold-position": [
+          105530,
+          519219915045,
+          "frame limit reached"
+        ],
+        "ref-chain-walk-to-anchor": [
+          105530,
+          519219915045,
+          "frame limit reached"
+        ],
+        "ref-reach-steeds-wall": [
+          105857,
+          520828794285,
+          "frame limit reached"
+        ],
+        "ref-approach-steeds-ledge": [
+          106352,
+          523264253685,
+          "frame limit reached"
+        ],
+        "ref-climb-toward-steed": [
+          106792,
+          525429106485,
+          "frame limit reached"
+        ],
+        "ref-follow-last-chain-links": [
+          107252,
+          527692361685,
+          "frame limit reached"
+        ],
+        "reopen-steeds-route": [
+          107326,
+          528056450565,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "52f7cd733cc53a3ffdb81c4793cbb9a8ee506d0d2832d46e6317330e96e1a897",
+      "target": {
+        "frame": 102396,
+        "sha256": "5c020e45e6665441b011323ef0a61e2c67cf8c91c76d5dbae344b83bb967de94",
+        "version": 46
+      },
+      "bytes": 45399264,
+      "delta_sha256": "473179d0c452000482e7e5cff0d72aced161cbaad84cea835c65b0e96655014c"
+    },
+    "pcsx2": {
+      "frame": 107326,
+      "sha256": "b4a1339f76cfcd8a22538600daa672f91a9579f7cd6b9e7ec3b2e3f47ecd44b9",
+      "bytes": 19393152,
+      "ee_ram_sha256": "344eeea26bd0af458c1119e50ab2b08fa76e06ae02731d6c058337899bc95257"
+    },
+    "case": "reopen-steeds-route",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C694-lahkesis-door/C694-lahkesis-door-proof.zip",
+    "sha256": "247787cc382effa152cc09bc311174f2b2d3c3bfe6ade015bc675bd838150db9",
+    "bytes": 33192104,
+    "entries": 321,
+    "supporting_files": {
+      "analyze.py": "5372c4a8d39008fd853d8968f425bf7229f5e210b54701c7d96110bdc1eebf1b",
+      "observations.json": "8f405488ba91a6d2f70226a45759d98f8fc072c96c43d1e5b364e48dcc642c4d",
+      "verify-cards.py": "88413e1baa0607843188c1c1120196fcd05ddf9e459203078e17be270ae1cafb"
+    }
+  },
+  "card_runs": {
+    "c694-save-control": {
+      "seed": "native-open-pathway-save-list",
+      "start_frame": 102662,
+      "stop": [
+        103312,
+        508307422686,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "changed_bytes": 0,
+      "card_member": null,
+      "card_from": null,
+      "from_title_menu": false,
+      "reference_card_c693": false
+    },
+    "c694-write-slot-ten": {
+      "seed": "native-open-pathway-save-list",
+      "start_frame": 102662,
+      "stop": [
+        103312,
+        508307422683,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "437f161c08eb6d9a49ceab39a2154e8cc68bed062325fc72d52168b94ee07d5a",
+      "changed_bytes": 11386,
+      "card_member": "reloaded/c694-write-slot-ten/written-card.ps2",
+      "card_from": null,
+      "from_title_menu": false,
+      "reference_card_c693": false
+    },
+    "c694-read-own": {
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3100,
+        15252357243,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "437f161c08eb6d9a49ceab39a2154e8cc68bed062325fc72d52168b94ee07d5a",
+      "card_after_sha256": "437f161c08eb6d9a49ceab39a2154e8cc68bed062325fc72d52168b94ee07d5a",
+      "changed_bytes": 0,
+      "card_member": null,
+      "card_from": "reloaded/c694-write-slot-ten",
+      "from_title_menu": true,
+      "reference_card_c693": false
+    },
+    "c694-read-reference": {
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3100,
+        15252357245,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "5b9ecd6b9dee1691da4350f1ada367efad53eee5b0aeb7ee8089cd10c86b3685",
+      "card_after_sha256": "5b9ecd6b9dee1691da4350f1ada367efad53eee5b0aeb7ee8089cd10c86b3685",
+      "changed_bytes": 0,
+      "card_member": null,
+      "card_from": null,
+      "from_title_menu": true,
+      "reference_card_c693": true
+    },
+    "c694-direct-chain-replay": {
+      "start_frame": 102862,
+      "stop": [
+        107252,
+        527692361685,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "changed_bytes": 0,
+      "from_title_menu": false,
+      "seed": "base",
+      "card_from": null,
+      "continuous_frames": 4390,
+      "segmented_stages": [
+        "ref-approach-steeds-chain",
+        "ref-chain-camera-flip",
+        "ref-chain-turn-with-camera",
+        "ref-chain-walk-to-anchor",
+        "ref-reach-steeds-wall",
+        "ref-approach-steeds-ledge",
+        "ref-climb-toward-steed",
+        "ref-follow-last-chain-links"
+      ],
+      "end_cycles_match": true,
+      "common_frame": 107250,
+      "common_capture_matches": false
+    },
+    "c694-read-native": {
+      "start_frame": 0,
+      "stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "437f161c08eb6d9a49ceab39a2154e8cc68bed062325fc72d52168b94ee07d5a",
+      "card_after_sha256": "437f161c08eb6d9a49ceab39a2154e8cc68bed062325fc72d52168b94ee07d5a",
+      "changed_bytes": 0,
+      "from_title_menu": true,
+      "seed": null,
+      "card_from": "reloaded/c694-write-slot-ten"
+    }
+  },
+  "card_frames": {
+    "native_overwrite_control": "reloaded/c694-save-control/frames/frame_103286.jpg",
+    "native_overwrite_complete": "reloaded/c694-write-slot-ten/frames/frame_103286.jpg",
+    "native_menu_selects_own_slot_ten": "reloaded/c694-read-own/frames/frame_01250.jpg",
+    "native_reopens_own_slot_ten": "reloaded/c694-read-own/frames/frame_03000.jpg",
+    "native_menu_selects_reference_slot_ten": "reloaded/c694-read-reference/frames/frame_01250.jpg",
+    "native_reopens_reference_card": "reloaded/c694-read-reference/frames/frame_03000.jpg",
+    "reference_continuous_reaches_steeds_walkway": "pcsx2/c694-direct-chain-replay/frames/God of War II_frame107250.jpg",
+    "reference_menu_selects_native_slot_ten": "pcsx2/c694-read-native/frames/God of War II_frame02400.jpg",
+    "reference_reopens_native_card": "pcsx2/c694-read-native/frames/God of War II_frame03600.jpg"
+  },
+  "card_proof": {
+    "file": ".work/m5-campaign/2026-12-14/C694-lahkesis-door/C694-lahkesis-cards-proof.zip",
+    "sha256": "ebd282a2169f56fe4fe25a4a999b3de165fc6b96bd4b1b0fed0ae0969cd9f0d6",
+    "bytes": 757378,
+    "entries": 51
+  },
+  "scope": [
+    "The Reloaded route uses the earlier native C693 input checkpoint to retain the available magic. Normal stick input clears the stun, two rolls move around the room, and focused arrows expose the Circle prompt.",
+    "The finisher trials start from the same checkpoint and move in the same direction. The frame at 100408 is byte-identical before the sole added Circle press. The finisher breaks the stone panel. The control still shows the Siren in the arena.",
+    "Reloaded crosses the open panel and corridor, reaches the outdoor altar, and opens the original save list. Confirming the overwrite changes 11,386 bytes in a private test card copy. The control and the read-only input card retain their hashes.",
+    "Reloaded loads its own written slot 10 and the C693 PCSX2 card from the title menu in fresh processes and returns to the outdoor altar. A fresh PCSX2 process also loads the native-written slot 10 at the same altar. The three card reads preserve their inputs.",
+    "After the camera turns, keeping the same stick direction leads back to the first chain links in PCSX2. Reorienting the stick continues toward the Steeds. The movement control that waits on the chain retains its position.",
+    "In PCSX2 both the segmented and the continuous 4,390-frame route reach the Steeds of Time walkway with identical stop cycles. Their common raw capture hashes differ. The input cards remain unchanged.",
+    "The final distinct checkpoints reopen for 74 frames with the same relative L1 input. Reloaded is at the outdoor altar and PCSX2 is at the Steeds walkway. The chain crossing in Reloaded remains open."
+  ],
+  "reproduction": {
+    "anchors": "Restore C693 inputs and outputs, preserving the earlier native checkpoint before applying the last native delta.",
+    "route": "Use archived replay.py as session.py in a new sibling experiment. Replay the plans with their seed dependencies and seal the final pair.",
+    "persistence": "Replay the card-evidence plans from the second archive using its cards.py and isolated card copies. The imported card comes from the verified C693 archive.",
+    "continuous_reference": "Replay the concatenated input from c694-direct-chain-replay. Verify the same final frame and cycle count and compare the shared capture.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C694-lahkesis-door/analyze.py"
+  }
+}

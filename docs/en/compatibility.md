@@ -523,8 +523,22 @@ In PCSX2, the outdoor altar changes 11,381 bytes in a card copy. The run
 without confirmation leaves its copy intact. In fresh processes,
 selecting slot 10 loads *Pathway to the Steeds* and returns Kratos to the
 altar. Leaving slot 9 selected loads *The Hand Cavern*. Both loads
-preserve the written card. Crossing the exit in Reloaded still requires
-validation. [C693](../evidence/gow2-lahkesis-pathway-save-c693.json).
+preserve the written card. Reloaded ends this trial in the arena.
+[C693](../evidence/gow2-lahkesis-pathway-save-c693.json).
+
+In C694, Reloaded focuses the arrows on one Siren until the Circle
+prompt appears. Before the finisher, the trials share the checkpoint,
+approach, and capture at frame 100408. The Circle press triggers the
+scene that breaks the panel. The control stays in combat in the arena.
+Kratos crosses the corridor and reaches the outdoor altar. Confirming
+the overwrite changes 11,386 bytes in the card copy. Fresh processes on
+both runtimes load slot 10 at the same altar from their own and the
+other runtime's card. In PCSX2, changing the stick direction after the
+camera turn lets Kratos cross the chain to *The Steeds of Time*. Keeping the
+previous direction takes him back to the first links. A continuous
+4,390-frame PCSX2 run reaches the same platform and final cycle count
+as the segmented run. The raw capture hashes at frame 107250 differ.
+[C694](../evidence/gow2-lahkesis-chain-crossing-c694.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

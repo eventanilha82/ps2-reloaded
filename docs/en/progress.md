@@ -24,11 +24,10 @@ engines and mechanisms with a third retail ISO.
   entrance from the death menu. On retry, both menus unlock Athena's
   Blades level 2. Both runtimes defeat the first Siren, reopen during
   the fight, and defeat another Siren. In Reloaded, Kratos replenishes
-  his health at the chest. A Circle finisher cracks the wall in both runtimes.
-  PCSX2 opens the exit after another finisher, writes slot 10 at the
-  outdoor altar, and returns there through the title menu in a fresh
-  process. Moving the left stick side to side shortens Reloaded's stun
-  in the arena.
+  his health at the chest. A Circle finisher opens the exit in both runtimes.
+  Both cross the corridor, write the *Pathway to the Steeds* save slot 10
+  to card copies, and load each runtime's save through the title menu.
+  PCSX2 follows the chain to the *Steeds of Time* platform.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -42,6 +41,7 @@ engines and mechanisms with a third retail ISO.
   [Chest and cracked wall](../evidence/gow2-lahkesis-chain-chamber-c691.json) ·
   [Siren finishers and wall damage](../evidence/gow2-lahkesis-siren-finalizers-c692.json) ·
   [Stun recovery and outdoor altar save](../evidence/gow2-lahkesis-pathway-save-c693.json) ·
+  [Chamber exit, altar, and chain crossing](../evidence/gow2-lahkesis-chain-crossing-c694.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -328,8 +328,9 @@ engines and mechanisms with a third retail ISO.
 | GoW II — first Siren scream and retry | Both replays show the blur and the stick prompt. Varying the left stick changes movement after the scream in both. After death, Cross returns to the chamber entrance and the idle control stays in the menu. Winning the encounter remains open. [C689](../evidence/gow2-lahkesis-sirens-c689.json) |
 | GoW II — defeating the first Siren | Holding Cross in the menu spends 2,750 orbs and unlocks level 2 in both runtimes. The idle controls retain level 1. Both runtimes defeat the first Siren, collect the orbs and reopen during the next fight. [C690](../evidence/gow2-lahkesis-siren-takedown-c690.json) |
 | GoW II — chest and wall in the chain chamber | Both runtimes defeat another Siren. In Reloaded, reaching the chest early and holding R1 replenishes health. The run without R1 leaves the chest shut. A finisher triggers the wall-cracking scene, and two Sirens appear in the next fight. [C691](../evidence/gow2-lahkesis-chain-chamber-c691.json) |
-| GoW II — chain chamber finishers and exit | Circle triggers the finisher and the wall-cracking scene in both runtimes. The controls stay in the arena. A later finisher opens the passage in PCSX2, which crosses the corridor and opens the save menu with R1. Crossing the exit in Reloaded still requires validation. [C692](../evidence/gow2-lahkesis-siren-finalizers-c692.json) |
+| GoW II — chain chamber finishers and exit | Circle triggers the finisher and the wall-cracking scene in both runtimes. The controls stay in the arena. A later finisher opens the passage in PCSX2, which crosses the corridor and opens the save menu with R1. Reloaded ends this trial in the arena. [C692](../evidence/gow2-lahkesis-siren-finalizers-c692.json) |
 | GoW II — stun and outdoor altar save | In Reloaded, the run that moves the left stick side to side recovers sooner than the guard-only run. In PCSX2, confirming the overwrite changes 11,381 bytes in the card copy alone. Loading slot 10 from the title menu returns to the *Pathway to the Steeds* outdoor altar. Slot 9 returns to the cavern. [C693](../evidence/gow2-lahkesis-pathway-save-c693.json) |
+| GoW II — chamber exit, altar, and chain crossing | In Reloaded, a single Circle press opens the passage and the control stays in the arena. Kratos crosses the corridor and writes slot 10 to a card copy. Both runtimes load the other's save at the altar. In PCSX2, the continuous 4,390-frame run and the segmented run reach the *Steeds of Time* platform at the same cycle count. Their shared final capture has different hashes. [C694](../evidence/gow2-lahkesis-chain-crossing-c694.json) |
 | GoW II — moving the pedestal | PCSX2 reproduces the movement and leaves the block in its recess when the second R1 input is omitted. Reloaded also pushes from the right. Both checkpoints reopen by the block, respond to the controller and preserve the card hash. [C676](../evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — hounds and garden retry | Both runtimes defeat hounds with Circle inputs. The control without the ten presses ends in death, and confirming retry from the courtyard returns to the bridge. Both courtyard resumes preserve the card. [C678](../evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |
