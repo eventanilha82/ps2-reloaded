@@ -59,16 +59,16 @@ for initial functional integration. Full acceptance remains per game.
 Bluetooth DualShock 4 was validated in GoW II on Mac. Campaigns, timing and
 extended audio/rendering coverage remain open. [Compatibility matrix](docs/en/compatibility.md).
 
-Validated platform: Apple Silicon/macOS ARM64, default internal 1× rendering.
-Scales 2×/3× have synthetic coverage; 4K and Linux/Windows game acceptance remain goals.
-[Master plan](docs/en/master-plan.md).
-[CLI candidates for all three targets](docs/en/distribution.md): generation,
-extraction, inventory and CLI use checked on each host. On Linux, an owned ISO
-is also compiled and executed from the extracted package, with dependencies
-and cache prepared in place. On Mac, a GS/Metal package also completes the
-GoW I direct ISO/incremental/cache flow on a prepared host, preserving its
-persistent card. [Mac consumer scope](docs/evidence/macos-native-consumer.json).
-Clean installation, physical AV/FPS and distribution trust retain their gates.
+On Apple Silicon, the C668 Metal ZIP runs both GoW titles headless at 1× and
+2× internal resolution on a prepared Mac. Separate sessions measure 3840×2160
+UHD output in both titles. [Metal package](docs/evidence/macos-metal-delivery-c668.json) ·
+[Output measurements](docs/evidence/metal-package-presentation.json).
+
+The Linux and Windows packages pass extraction and execution of a synthetic
+ISO in CI through Vulkan/Lavapipe and D3D12/WARP. Clean installation,
+physical GPU and audio, and distribution trust remain in qualification.
+[Distribution](docs/en/distribution.md) ·
+[M5–M7 checklist](docs/en/progress.md#m5-to-m7-checklist).
 [CPU, GPU and system requirements](docs/en/distribution.md#cpu-gpu-and-system-requirements).
 
 Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.

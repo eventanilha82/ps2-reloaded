@@ -12,14 +12,18 @@ game executables, cards or developer caches.
 
 | Package | Initial architecture | Native GS backend | Verified candidate |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [C617 Metal ZIP](../evidence/m7-bae1ffe-qualification.json) · [CI base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135272) |
+| macOS | ARM64 / Apple Silicon | Metal | [C668 Metal ZIP](../evidence/macos-metal-delivery-c668.json) · [CI base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135272) |
 | Windows | x86_64 | Direct3D 12 | [CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135269) |
 | Linux | x86_64 | Vulkan | [CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135317) · [C618 TAR.GZ in a VM](../evidence/m7-bae1ffe-qualification.json) |
 
 All three CI packages were built from `bae1ffe`. CI verifies the extracted
 ARM64 CLI and runs a synthetic ISO on Vulkan/Lavapipe in Linux and D3D12/WARP
-in Windows. The C617 Metal ZIP uses an ad hoc signature.
-[Candidate receipts and scope](../evidence/m7-bae1ffe-hosted.json).
+in Windows. [CI receipts and scope](../evidence/m7-bae1ffe-hosted.json).
+
+The C668 Metal ZIP from `5ea5445` was extracted and verified on a prepared
+Mac. It passed inventory, migration, repair and headless runs at 1× and 2× in
+both GoW titles, with an ad hoc signature. Clean-machine installation and
+Apple trust follow M7 completion criteria. [C668 scope](../evidence/macos-metal-delivery-c668.json).
 
 Each package delivers the framework. The user points it at their ISO;
 preparation identifies format/edition, reports known coverage and builds

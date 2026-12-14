@@ -4,6 +4,16 @@
 
 ## Unreleased
 
+- **GS/Metal warmup:** the launcher reuses locally observed pipelines by
+  game, scale and build identity. The 2× replays of GoW I and II preserve
+  state, PCM and sampled images.
+  [Profile verification](docs/evidence/gs-metal-launcher-profile-c665-c666.json).
+
+- **macOS installation validation:** the smoke test verifies the extracted
+  installation using the Unicode path returned by the volume. C668 passes
+  inventory, repair and headless runs at 1× and 2× in both GoW titles.
+  [Metal ZIP verification](docs/evidence/macos-metal-delivery-c668.json).
+
 - **First Windows launch:** the packaged CLI now requests static linkage of
   the MSVC C runtime. The packager checks PE imports.
   [Clean-VM diagnosis](docs/evidence/windows-clean-launch-2022.json).

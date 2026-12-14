@@ -62,16 +62,16 @@ M4 está concluído como integração funcional inicial. A homologação complet
 Mac. Campanha, timing e cobertura longa de áudio/renderização continuam
 abertos. [Matriz de compatibilidade](docs/compatibility.md).
 
-Plataforma validada: Apple Silicon/macOS ARM64, renderização interna padrão
-1×. Escalas 2×/3× têm cobertura sintética; 4K e homologação dos jogos em
-Linux/Windows são metas. [Plano mestre](docs/master-plan.md).
-[Candidatos CLI para os três alvos](docs/distribution.md): geração, extração,
-inventário e uso da CLI conferidos em cada host. No Linux, uma ISO própria
-também é compilada e executada pelo pacote extraído, com dependências e cache
-preparados ali. No Mac, um pacote GS/Metal também completa o fluxo ISO direto,
-incremental e cache de GoW I em host preparado, preservando o card persistente.
-[Escopo do consumidor Mac](docs/evidence/macos-native-consumer.json).
-Instalação limpa, AV/FPS físicos e confiança de distribuição mantêm seus gates.
+No Apple Silicon, o ZIP Metal C668 executa os dois GoWs sem janela a 1× e 2×
+internos em um Mac preparado. Sessões separadas medem saída UHD de 3840×2160 nos
+dois títulos. [Pacote Metal](docs/evidence/macos-metal-delivery-c668.json) ·
+[Medições de saída](docs/evidence/metal-package-presentation.json).
+
+Os pacotes Linux e Windows passam pela extração e execução de uma ISO
+sintética na CI com Vulkan/Lavapipe e D3D12/WARP. A qualificação de
+instalação limpa, GPU e áudio físicos e confiança de distribuição segue
+aberta. [Distribuição](docs/distribution.md) ·
+[Checklist M5–M7](docs/progress.md#checklist-de-m5-a-m7).
 [Requisitos de CPU, GPU e sistema](docs/distribution.md#requisitos-de-cpu-gpu-e-sistema).
 
 Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.

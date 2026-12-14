@@ -4,6 +4,16 @@
 
 ## Unreleased
 
+- **Aquecimento GS/Metal:** o launcher reaproveita pipelines observados
+  localmente, por jogo, escala e identidade do build. Os replays a 2× de
+  GoW I e II preservam estado, PCM e imagens amostradas.
+  [Verificação do perfil](docs/evidence/gs-metal-launcher-profile-c665-c666.json).
+
+- **Validação de instalação no macOS:** o smoke usa o caminho Unicode
+  retornado pelo volume para conferir a instalação extraída. O C668 passa
+  inventário, reparo e execução sem janela em 1× e 2× dos dois GoWs.
+  [Verificação do ZIP Metal](docs/evidence/macos-metal-delivery-c668.json).
+
 - **Primeira abertura no Windows:** a CLI do ZIP passa a pedir o vínculo
   estático do runtime C do MSVC. O empacotador confere os imports PE.
   [Diagnóstico em VM limpa](docs/evidence/windows-clean-launch-2022.json).

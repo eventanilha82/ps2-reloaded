@@ -10,6 +10,29 @@ GoW I/II are the regression baseline for M5–M7.
 The [M8 test set](compatibility.md#generalization-test-set) diversifies
 engines and mechanisms with a third retail ISO.
 
+## M5 to M7 checklist
+
+- **M5 in progress.** The DualShock 4 passed in GoW II. The Lahkesis bridge
+  was compared in Reloaded and PCSX2. Full campaigns, extended sessions,
+  and the remaining state and timing differences are still open.
+  [Controller](../evidence/macos-dualshock4-physical.json) ·
+  [Lahkesis](../evidence/gow2-lahkesis-bridge-c669.json) ·
+  [M5 criteria](master-plan.md#m5--differential-validation).
+- **M6 in progress.** Measurements cover 1× through 4× and UHD output.
+  Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
+  Listening in the current app, sustained performance, and full acceptance
+  of fidelity, DSP and the default graphics path remain open.
+  [UHD](../evidence/metal-package-presentation.json) ·
+  [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
+  [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
+- **M7 in progress.** CI passed for `bae1ffe` on three targets and the
+  `5ea5445` Metal ZIP passed on a prepared Mac. Final-revision CI, remaining
+  CLI coverage, installation on clean machines, physical GPU and audio on
+  Linux and Windows, and Apple trust where required by the channel remain open.
+  [CI](../evidence/m7-bae1ffe-hosted.json) ·
+  [Metal ZIP](../evidence/macos-metal-delivery-c668.json) ·
+  [M7 criteria](master-plan.md#m7--distribution).
+
 | Area | Status |
 |---|---|
 | Opening scenes and controls | The owner accepted the playable opening of GoW I on the ship and GoW II in Rhodes. The DualShock 4 passed in-game use. [Sessions](../evidence/metal-window-drawable-audio.json) |

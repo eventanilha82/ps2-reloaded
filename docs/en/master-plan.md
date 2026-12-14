@@ -9,9 +9,9 @@
 | M2 — Rust launcher | Complete for CLI scope | Inspect/build/run/verify, manifests, supervision, integrity, incremental VU and refresh |
 | M3 — GoW II | Functional integration delivered; partial acceptance | Gameplay/three save points; complete progression open |
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
-| M5 — Differential validation | Original scope demonstrated. Extended acceptance partial | PCSX2 comparisons, regressions and investigation of differences. Game states, behavior and timing to expand |
+| M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Native CI passed on three targets | `bae1ffe` produced macOS ARM64, Linux x86_64 and Windows x86_64 packages. Clean user-machine installation, physical x86_64 GPU/audio and Apple trust where applicable remain in qualification. [Evidence](../evidence/m7-bae1ffe-hosted.json) |
+| M7 — Distribution | Partial | CI passed for `bae1ffe` on all three targets. The `5ea5445` Metal ZIP passed locally. The final revision, clean installation, physical x86_64 GPU/audio and Apple trust where applicable remain in qualification. [CI](../evidence/m7-bae1ffe-hosted.json) · [C668](../evidence/macos-metal-delivery-c668.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 

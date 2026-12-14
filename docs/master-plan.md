@@ -9,9 +9,9 @@
 | M2 — Launcher Rust | Concluído no escopo CLI | Inspect/build/run/verify, manifests, supervisão, integridade, VU incremental e refresh |
 | M3 — GoW II | Integração funcional entregue; homologação parcial | Gameplay e três save points; progressão completa ainda aberta |
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
-| M5 — Validação diferencial | Escopo original demonstrado. Homologação ampliada parcial | Comparações com PCSX2, regressões e investigação de divergências. Estados de jogo, comportamento e timing a ampliar |
+| M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | CI nativa aprovada em três alvos | `bae1ffe` gerou pacotes macOS ARM64, Linux x86_64 e Windows x86_64. Instalação limpa em máquinas de usuário, GPU/áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [Evidência](evidence/m7-bae1ffe-hosted.json) |
+| M7 — Distribuição | Parcial | A CI de `bae1ffe` passou nos três alvos. O ZIP Metal de `5ea5445` passou localmente. Revisão final, instalação limpa, GPU/áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI](evidence/m7-bae1ffe-hosted.json) · [C668](evidence/macos-metal-delivery-c668.json) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 

@@ -10,6 +10,29 @@ GoW I/II são a base de regressão para M5–M7.
 A [bancada M8](compatibility.md#bancada-de-generalização) diversifica
 motores e mecanismos com uma terceira ISO comercial.
 
+## Checklist de M5 a M7
+
+- **M5 em andamento.** O DualShock 4 foi validado em GoW II. A ponte de
+  Lahkesis foi comparada no Reloaded e no PCSX2. Faltam as campanhas completas,
+  sessões prolongadas e diferenças de estado e timing do checklist.
+  [Controle](evidence/macos-dualshock4-physical.json) ·
+  [Lahkesis](evidence/gow2-lahkesis-bridge-c669.json) ·
+  [Critérios M5](master-plan.md#m5--validação-diferencial).
+- **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
+  duas rodadas com transições de janela e zero faltas do CoreAudio. Faltam
+  escuta no aplicativo atual, desempenho sustentado e o aceite completo de
+  fidelidade, DSP e caminho gráfico padrão.
+  [UHD](evidence/metal-package-presentation.json) ·
+  [Transições](evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
+  [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
+- **M7 em andamento.** A CI de `bae1ffe` passou nos três alvos e o ZIP
+  Metal de `5ea5445` passou no Mac preparado. Faltam a CI da revisão final,
+  a cobertura restante da CLI, instalações em máquinas limpas, GPU e áudio
+  físicos em Linux e Windows e a confiança Apple quando o canal exigir.
+  [CI](evidence/m7-bae1ffe-hosted.json) ·
+  [ZIP Metal](evidence/macos-metal-delivery-c668.json) ·
+  [Critérios M7](master-plan.md#m7--distribuição).
+
 | Área | Estado |
 |---|---|
 | Jogabilidade e controle nas aberturas | O usuário aprovou a abertura jogável de GoW I no navio e de GoW II em Rhodes. O DualShock 4 foi aceito durante o jogo. [Sessões](evidence/metal-window-drawable-audio.json) |
