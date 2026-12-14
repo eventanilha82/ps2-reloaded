@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build/extract a native framework candidate and exercise only its own CLI payload."""
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, chdir
 import json
 import os
 import shlex
@@ -104,7 +104,12 @@ def main():
             print(f'Retaining consumer installation at {consumer}', file=sys.stderr)
         else:
             consumer = Path(scratch.enter_context(tempfile.TemporaryDirectory(prefix=prefix, dir=temporary))).resolve()
-        if consumer.is_relative_to(ROOT):
+        if platform == 'macos-aarch64':
+            # Use the spelling returned by the volume for the Unicode path.
+            # pathlib can retain the caller's spelling while the Rust CLI uses realpath.
+            with chdir(consumer):
+                consumer = Path.cwd()
+        if any(ancestor.samefile(ROOT) for ancestor in (consumer, *consumer.parents)):
             raise RuntimeError('Consumer must be outside the source checkout')
         try:
             built, result = exercise(args, work, consumer, platform, native, upgrade)
