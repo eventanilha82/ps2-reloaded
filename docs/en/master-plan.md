@@ -1453,6 +1453,11 @@ and full campaigns explicit.
   state, PCM, cycles, card, and 89 captures. [C210](../evidence/gow2-typhon-vu-aot.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+  C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
+  the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
+  Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,
+  whole state, PCM and the card match. Windowed measurement of the expanded
+  profile remains open. [C681](../evidence/gow1-hydra-long-route-aot-c681.json).
   At Lahkesis, `bae1ffe` runs 1,440 headless Metal 2× combat frames with
   2,185,480 interpreted VU1 calls. A repeat records 285 keys and preserves
   final state, seven captures, cycles and the card.
@@ -2181,6 +2186,9 @@ stretched output does not satisfy the requirement.
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
   [Mac/both-mixer proof](../evidence/native-incremental.json).
+  C681 verifies the GoW I VU continuation with the `7d01324` Metal ZIP CLI
+  on a prepared Mac. `verify --native-gs` accepts the original and expanded
+  profiles. [C681](../evidence/gow1-hydra-long-route-aot-c681.json).
   Linux also passes with `pcsx2` selected explicitly. Games and other
   combinations retain separate acceptance.
   The Linux package requires the full option gate. The Windows package driver

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "id": "C681",
+  "game": "God of War I SCUS_973.99",
+  "scene": "The Hydra Attacks, 5,460 frames covering the deck, cinematic and combat",
+  "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+  "package_sha256": "df0b04e163ca03f781254baea99d2bc38896c7792e0fd44a5d65f2128e436cc3",
+  "package_launcher_sha256": "ead80e0c741313f43da6aec98087b0cc74734f2c8a11b342900a5cef485c5b66",
+  "benchmark_receipt": "docs/evidence/gow1-hydra-sustained-metal-c679.json",
+  "benchmark_proof_sha256": "77dfd993b7f485ccc85fccc9fe816eef668f4f6593d80cdc59dd1cb812d36f3a",
+  "operation": "compile-vu gow1 --native-gs",
+  "new_vu1_programs": 18,
+  "parent_origin_sha256": "13eac2f7a662058cf7b125d2dff78241930d9ce95290445ca4343eee7dbe26e6",
+  "candidate_origin_sha256": "edb0d4ae78cc5644f9c2ba7df3b8bc40a643190f6a47c17cd77422a19ac14d48",
+  "state_version": 46,
+  "baseline": {
+    "stop": [
+      8580,
+      42214614842,
+      "frame limit reached"
+    ],
+    "interpreted_VU1": 51204,
+    "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "frames": {
+      "frame_03680.ppm": "398697450ea28281b02bf9d8055e14ea51c250c1e86d8e3ef85ff0c99fcb68ae",
+      "frame_04600.ppm": "2d6d56b62be57d28a3adcb6809dd594a03bba6a412b5f2435b5eac7448f1efd9",
+      "frame_05520.ppm": "a5cf015a80bb0469ca60468da48a5386c16e070a62ebf7111888a8a3fe52d245",
+      "frame_06440.ppm": "fc3355ce8583c2c7248e862c5353c2748f51f7a55aa3dd5ee82c1062f670aade",
+      "frame_07360.ppm": "7ce6274f6f6a5ad482281dc0e4eafae3c0365c57224426943eddffdd97247047",
+      "frame_08280.ppm": "829322b313ae08e7cb1e137a5e13e6ce86087c48923e9a9bcafd1a1f04ddace7"
+    },
+    "state_sha256": "64a05e1293ea88e4a6915f7cd27627fbec6c341a8d803b97c0777997015db4a0",
+    "pcm_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6",
+    "runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+    "pcm_bytes": 17489580,
+    "pcm_frames": 4372384
+  },
+  "expanded": {
+    "stop": [
+      8580,
+      42214614842,
+      "frame limit reached"
+    ],
+    "interpreted_VU1": 0,
+    "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "frames": {
+      "frame_03680.ppm": "398697450ea28281b02bf9d8055e14ea51c250c1e86d8e3ef85ff0c99fcb68ae",
+      "frame_04600.ppm": "2d6d56b62be57d28a3adcb6809dd594a03bba6a412b5f2435b5eac7448f1efd9",
+      "frame_05520.ppm": "a5cf015a80bb0469ca60468da48a5386c16e070a62ebf7111888a8a3fe52d245",
+      "frame_06440.ppm": "fc3355ce8583c2c7248e862c5353c2748f51f7a55aa3dd5ee82c1062f670aade",
+      "frame_07360.ppm": "7ce6274f6f6a5ad482281dc0e4eafae3c0365c57224426943eddffdd97247047",
+      "frame_08280.ppm": "829322b313ae08e7cb1e137a5e13e6ce86087c48923e9a9bcafd1a1f04ddace7"
+    },
+    "state_sha256": "64a05e1293ea88e4a6915f7cd27627fbec6c341a8d803b97c0777997015db4a0",
+    "pcm_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6",
+    "runner_sha256": "fd75a7629f71732b2364766a4637878cae34f3c3b11ead5468adc214409dac8f",
+    "pcm_bytes": 17489580,
+    "pcm_frames": 4372384
+  },
+  "equal": {
+    "stop": true,
+    "frames": true,
+    "state_sha256": true,
+    "pcm_sha256": true,
+    "card_sha256": true
+  },
+  "differences": {},
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-14/C681-hydra-expanded-aot/C681-hydra-expanded-aot-proof.zip",
+    "sha256": "b35753ce38d77d3dc464f68fa37a49ef2da06a1bfdb8da484904ddc844bbb686",
+    "bytes": 27177,
+    "entries": 31,
+    "analyzer_sha256": "2b24f08f557aac146ae8ed11282ed0b4fa94fccf2f2560f8c0e0167bd861e0fa"
+  },
+  "reproduction": {
+    "prepare": "Copy the archived run.py into a new sibling directory of C681.",
+    "run": "python3 -B run.py from the new directory",
+    "verify": "python3 -B .work/m6-native-window/2026-12-14/C681-hydra-expanded-aot/analyze.py"
+  },
+  "scope": "Headless GS/Metal 2× with dummy audio and exact commercial inputs kept locally. The result measures this replay, the packaged native CLI continuation, and the resulting CPU execution and artifact state. Sustained display and listening acceptance retain their own gates."
+}

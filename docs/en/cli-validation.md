@@ -68,6 +68,12 @@ C598 repeats the lifecycle with the C595 TAR.GZ after migrating the same
 installation path. All three profiles record `web-recomp` and the replays
 preserve RAM, cycles and card. [C598](../evidence/linux-x86-current-upgrade-c598.json).
 
+C681 uses the extracted `7d01324` Metal ZIP CLI on a prepared Mac.
+`compile-vu --native-gs --source-archive` adds 18 programs to the GoW I
+profile. `verify --native-gs` accepts both origins. The Metal 2× replay
+matches cycles, state, PCM, six images and the card.
+[C681](../evidence/gow1-hydra-long-route-aot-c681.json).
+
 ## Reproduction
 
 After preparing the owned program with

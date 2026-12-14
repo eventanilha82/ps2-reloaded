@@ -1463,6 +1463,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   o estado inteiro, PCM, ciclos, cartão e 89 capturas. [C210](evidence/gow2-typhon-vu-aot.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
+  O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
+  pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
+  Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.
+  Ciclos, seis capturas, estado integral, PCM e cartão permanecem iguais.
+  A medição em janela com o perfil ampliado segue aberta.
+  [C681](evidence/gow1-hydra-long-route-aot-c681.json).
   Em Lahkesis, `bae1ffe` executa 1.440 quadros de combate em Metal 2× sem
   janela, com 2.185.480 chamadas VU1 interpretadas. A repetição grava 285
   chaves e preserva estado final, sete capturas, ciclos e cartão.
@@ -2201,6 +2207,9 @@ esticar a saída não atende ao critério.
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
   [prova Mac/ambos os mixers](evidence/native-incremental.json).
+  O C681 confirma a continuação VU de GoW I com a CLI do ZIP Metal
+  `7d01324` em um Mac preparado. `verify --native-gs` aceita o perfil
+  anterior e o ampliado. [C681](evidence/gow1-hydra-long-route-aot-c681.json).
   Linux também passa com `pcsx2` explícito. Jogos e demais combinações
   mantêm aceite próprio.
   O pacote Linux exige o gate completo. O driver do pacote Windows exige
