@@ -1469,6 +1469,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Ciclos, seis capturas, estado integral, PCM e cartão permanecem iguais.
   A medição em janela com o perfil ampliado segue aberta.
   [C681](evidence/gow1-hydra-long-route-aot-c681.json).
+  No C683, o mesmo percurso em escala interna 4× parte do checkpoint próprio
+  de 2048×1792. As chamadas VU1 interpretadas caem de 51.204 para zero. Ciclos,
+  contadores do GS, estado, PCM, cartão e seis capturas coincidem. A apresentação
+  UHD sustentada e a escuta ainda exigem a rodada em janela.
+  [C683](evidence/gow1-hydra-4x-aot-c683.json).
   Em Lahkesis, `bae1ffe` executa 1.440 quadros de combate em Metal 2× sem
   janela, com 2.185.480 chamadas VU1 interpretadas. A repetição grava 285
   chaves e preserva estado final, sete capturas, ciclos e cartão.

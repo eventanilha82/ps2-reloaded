@@ -1458,6 +1458,11 @@ and full campaigns explicit.
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,
   whole state, PCM and the card match. Windowed measurement of the expanded
   profile remains open. [C681](../evidence/gow1-hydra-long-route-aot-c681.json).
+  C683 repeats the route at internal 4× from the corresponding 2048×1792
+  checkpoint. Interpreted VU1 calls fall from 51,204 to zero. Cycles, GS
+  counters, whole state, PCM, card and six captures match. Sustained UHD
+  presentation and listening still require the windowed run.
+  [C683](../evidence/gow1-hydra-4x-aot-c683.json).
   At Lahkesis, `bae1ffe` runs 1,440 headless Metal 2× combat frames with
   2,185,480 interpreted VU1 calls. A repeat records 285 keys and preserves
   final state, seven captures, cycles and the card.

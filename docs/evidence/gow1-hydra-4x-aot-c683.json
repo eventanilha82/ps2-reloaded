@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "C683",
+  "date": "2026-12-14",
+  "source": "docs/evidence/gow1-hydra-long-route-aot-c681.json",
+  "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+  "game": "God of War I SCUS_973.99",
+  "backend": "GS/Metal",
+  "internal_scale": 4,
+  "raster_at_checkpoint_px": [
+    2048,
+    1792
+  ],
+  "start_frame": 3120,
+  "checkpoint_sha256": "2bee72180db15627088b2edfc0b7f351ab6b409b2de4842e4a591d5d28d9fd41",
+  "replayed_frames": 5460,
+  "runs": {
+    "baseline": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "interpreted_VU1": 51204,
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "frames": {
+        "frame_03680.ppm": "e9682f37bb9d21882481a2a7b06932547a46aab0cde801100332cebcb69bcc7b",
+        "frame_04600.ppm": "fb01a9d309cac26ca341bd9d290ae7bb3840c123d2e43eee793dec0fd1f88e42",
+        "frame_05520.ppm": "100e45318f8e114b80997c4dbd3a614d8c51ebe037110e47d6fee0d174fa3418",
+        "frame_06440.ppm": "e63cf256abbfb7cbb33ddfa6b36502637690d816f40fbf5020ed7c21b1af9edb",
+        "frame_07360.ppm": "739a2954d4ddc3a8b0a9fb3b29caacdf1c112f211739b5f809cdb0edbbf89aa4",
+        "frame_08280.ppm": "46d607c3d6b082f63d1540eddfa714574d2a207ed282a04eb7599f91f86cb6e4"
+      },
+      "state_sha256": "a0f29368707cff60c1cc53304b8e60aa453044b98cb3d6e96b9f3df68b85a29c",
+      "pcm_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6",
+      "runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+      "pcm_bytes": 17489580,
+      "pcm_frames": 4372384,
+      "gs_at_stop": [
+        {
+          "qwords": 1053562346,
+          "primitives": 107900227,
+          "host_errors": 0
+        },
+        {
+          "qwords": 1053562346,
+          "primitives": 107900229,
+          "host_errors": 0
+        }
+      ]
+    },
+    "expanded": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "interpreted_VU1": 0,
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "frames": {
+        "frame_03680.ppm": "e9682f37bb9d21882481a2a7b06932547a46aab0cde801100332cebcb69bcc7b",
+        "frame_04600.ppm": "fb01a9d309cac26ca341bd9d290ae7bb3840c123d2e43eee793dec0fd1f88e42",
+        "frame_05520.ppm": "100e45318f8e114b80997c4dbd3a614d8c51ebe037110e47d6fee0d174fa3418",
+        "frame_06440.ppm": "e63cf256abbfb7cbb33ddfa6b36502637690d816f40fbf5020ed7c21b1af9edb",
+        "frame_07360.ppm": "739a2954d4ddc3a8b0a9fb3b29caacdf1c112f211739b5f809cdb0edbbf89aa4",
+        "frame_08280.ppm": "46d607c3d6b082f63d1540eddfa714574d2a207ed282a04eb7599f91f86cb6e4"
+      },
+      "state_sha256": "a0f29368707cff60c1cc53304b8e60aa453044b98cb3d6e96b9f3df68b85a29c",
+      "pcm_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6",
+      "runner_sha256": "fd75a7629f71732b2364766a4637878cae34f3c3b11ead5468adc214409dac8f",
+      "pcm_bytes": 17489580,
+      "pcm_frames": 4372384,
+      "gs_at_stop": [
+        {
+          "qwords": 1053562346,
+          "primitives": 107900227,
+          "host_errors": 0
+        },
+        {
+          "qwords": 1053562346,
+          "primitives": 107900229,
+          "host_errors": 0
+        }
+      ]
+    }
+  },
+  "equal": {
+    "stop": true,
+    "card_sha256": true,
+    "frames": true,
+    "state_sha256": true,
+    "pcm_sha256": true,
+    "pcm_frames": true,
+    "gs_at_stop": true
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-14/C683-hydra-aot-4x/C683-hydra-4x-headless-proof.zip",
+    "sha256": "025939fba3cc02bcd36802143a5ce4bc4aa67c3543449197b5a03edf195bc400",
+    "bytes": 15679,
+    "replay_sha256": "1e74949de8ebbcadff252bab73b27850b0de7e0c12004aac386868e769d0f3e5",
+    "analysis_sha256": "1eef84d5d2d4759cef51f3caa1ba680b08d33e40cfc08532de97c52df8a92fc3"
+  },
+  "reproduction": {
+    "run": "python3 -B .work/m6-native-window/2026-12-14/C683-hydra-aot-4x/run.py --headless",
+    "verify": "python3 -B .work/m6-native-window/2026-12-14/C683-hydra-aot-4x/analyze.py",
+    "inputs": "Read-only C636 scale-4 checkpoint, C679 pad replay and C681 runner pair. Use an unused sibling folder for a fresh run. A transient RAM volume holds private outputs."
+  },
+  "scope": "Same per-scale checkpoint, command stream and memory card on both runs. Internal Metal rendering at 4\u00d7 with no AppKit window and SDL dummy audio. UHD presentation, window transitions and listening remain separate checks."
+}
