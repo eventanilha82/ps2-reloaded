@@ -13,11 +13,11 @@ engines and mechanisms with a third retail ISO.
 ## M5 to M7 checklist
 
 - **M5 in progress.** The DualShock 4 passed in GoW II. The Lahkesis tests
-  reached the start of the Cerberus fight in Reloaded and PCSX2. Full
-  campaigns, extended sessions, and the remaining state and timing
-  differences are still open.
+  verify restart from the bridge and return to the Cerberus fight in
+  Reloaded and PCSX2. Full campaigns, extended sessions, and the remaining
+  state and timing differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
-  [Lahkesis](../evidence/gow2-lahkesis-cerberus-c670.json) ·
+  [Lahkesis](../evidence/gow2-cerberus-retry-c673.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -289,6 +289,7 @@ engines and mechanisms with a third retail ISO.
 | GoW II — gate traversal in PCSX2 | PCSX2 picks up the body and takes it down on the lift. The body on the plate keeps the outer gate open. The crank opens the inner gate and waiting lets it close. The C657 analog sequence crosses both gates. Frame 29,390 reopens in the courtyard. [C659](../evidence/gow2-lahkesis-reference-gates-c659.json) |
 | GoW II — Lahkesis drawbridge | R1 lowers the bridge in both runtimes. Walking onto it triggers the cutscene, and the resumed runs return to the bridge. Frames 35,132 and 40,862 reopen at the tip with stick control restored. The card hash is preserved. [C669](../evidence/gow2-lahkesis-bridge-c669.json) |
 | GoW II — arrival at Cerberus | R1 opens the side chest in both runtimes. Two jumps cross the crumbling walkway. The stick-only run ends in a fall. Checkpoints 37,414 and 43,150 reopen in the courtyard, where attack inputs produce combos. The card hash is preserved. [C670](../evidence/gow2-lahkesis-cerberus-c670.json) |
+| GoW II — restarting at Cerberus | Circle throws the smaller hounds. Both runtimes return to the bridge from the death menu and repeat the crossing. R1 opens the green chest and both checkpoints reopen during combat. Defeating the boss and reaching the next altar remain open. [C673](../evidence/gow2-cerberus-retry-c673.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |
 | IPU — FIFO and FDEC wait | Separating the queue from the internal buffer and preserving the skip while waiting removes 13 divergences across 17 public-build cases. All 608 bytes match PCSX2. The IPU section resumes the wait from current and previous formats. Game regression retains its own gate. [C377](../evidence/ipu-fifo-window.json) |
 | IPU — Command register reads | The integrated `IPU_CMD` read matches 1,024 bytes across 30 cases, restores the held value from a snapshot, and preserves picture, PCM and final state in Hydra and Prometheus. The 39-case probe retains three differences in `IPU_TOP` and DMA refill. [C387](../evidence/ipu-command-data-integrated.json) |

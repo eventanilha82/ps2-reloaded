@@ -397,6 +397,15 @@ Checkpoints 37,414 and 43,150 reopen at the start of combat. The same attack
 sequence produces combos in both runtimes. The fight remains open.
 [C670](../evidence/gow2-lahkesis-cerberus-c670.json).
 
+In C673, Circle grabs and throws the smaller hounds in both runtimes.
+After death, X selects restart and returns Kratos to the bridge. The C670
+inputs cross the passage again and reopen the fight. The same approach and
+R1 input open the green chest in both runtimes. Checkpoints 44,217 and
+48,628 preserve combat after replenishing health and reopen in fresh
+processes. The card hash stays the same. Defeating Cerberus and saving at
+the next altar remain open.
+[C673](../evidence/gow2-cerberus-retry-c673.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

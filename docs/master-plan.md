@@ -1230,6 +1230,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   sequência de ataque. As 24 execuções registradas preservam o cartão.
   Os checkpoints 37.414 e 43.150 ficam no início da luta.
   [C670](evidence/gow2-lahkesis-cerberus-c670.json).
+  No C673, Círculo produz agarrões e arremessos nos dois runtimes. Depois
+  da morte, X retoma na ponte e a mesma sequência de seis trechos cruza
+  novamente a passagem e chega à arena. No Reloaded, cinco capturas brutas
+  do agarrão de Cérbero coincidem antes de alternar o analógico esquerdo.
+  A captura seguinte muda. A mesma aproximação e o R1 abrem o baú verde
+  nos dois runtimes. Os checkpoints 44.217 e 48.628 retomam o combate com
+  o cartão intacto. A derrota de Cérbero e o altar seguinte mantêm aceite
+  próprio.
+  [C673](evidence/gow2-cerberus-retry-c673.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

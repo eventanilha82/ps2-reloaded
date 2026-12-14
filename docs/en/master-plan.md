@@ -1223,6 +1223,15 @@ open while independent work may continue.
   respond to the same attack sequence. All 24 recorded runs preserve the
   card. Checkpoints 37,414 and 43,150 remain at the start of the fight.
   [C670](../evidence/gow2-lahkesis-cerberus-c670.json).
+  In C673, Circle grabs and throws hounds in both runtimes. After death,
+  X restarts from the bridge and the same six replay segments cross the
+  passage again and reach the arena. In Reloaded, five raw captures of
+  Cerberus's grab match before alternating the left stick. The next capture
+  changes. The same approach and R1 input open the green chest in both
+  runtimes. Checkpoints 44,217 and 48,628 resume combat with the card
+  intact. Defeating Cerberus and reaching the next altar retain their own
+  acceptance criteria.
+  [C673](../evidence/gow2-cerberus-retry-c673.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

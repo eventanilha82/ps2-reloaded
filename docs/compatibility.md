@@ -393,6 +393,14 @@ saltos, o jogo chega ao pátio de Cérbero. Os checkpoints 37.414 e 43.150
 reabrem no início do combate. A mesma sequência de ataque produz combos
 nos dois runtimes. A luta segue aberta. [C670](evidence/gow2-lahkesis-cerberus-c670.json).
 
+No C673, Círculo agarra e arremessa os cães menores nos dois runtimes.
+Após a morte, X seleciona o reinício e Kratos volta à ponte. Os mesmos
+comandos da rota C670 cruzam de novo a passagem e reabrem a luta. A mesma
+aproximação e o R1 abrem o baú verde nos dois runtimes. Os checkpoints
+44.217 e 48.628 preservam o combate após recuperar vida e reabrem em
+processos novos. O cartão conserva o hash. A derrota de Cérbero e o save
+no altar seguinte continuam em homologação. [C673](evidence/gow2-cerberus-retry-c673.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP
