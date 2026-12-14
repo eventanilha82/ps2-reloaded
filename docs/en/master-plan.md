@@ -1234,10 +1234,16 @@ open while independent work may continue.
   the three Circle takedowns. In each runtime, the pair that varies
   only the left stick matches before the input and shows an earlier
   escape from the grab. The post-victory states reopen in fresh
-  processes with the card intact. Both runtimes reach the third
-  statue's recess. Saving at the next altar and loading from the menu
-  retain their own acceptance criteria.
+  processes with the card intact. Both runtimes reach the wall of statues.
   [C674](../evidence/gow2-cerberus-takedown-c674.json).
+  In C675, the recess next to the decorative statue releases the
+  pedestal in Reloaded and PCSX2 after the victory. The Reloaded pair
+  that varies one Triangle strike verifies that the decorative statue
+  breaks. The pair that varies the second R1 input verifies pedestal
+  movement. Checkpoints 52,803 and 55,450 reopen by the pedestal with
+  the card intact. The altar save and menu load retain their own
+  acceptance criteria.
+  [C675](../evidence/gow2-garden-pedestal-c675.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

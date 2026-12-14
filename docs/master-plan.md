@@ -1241,10 +1241,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   três finalizações de Círculo. Em cada runtime, o par que varia apenas
   o analógico esquerdo tem capturas iguais antes do comando e mostra
   a saída mais cedo do agarrão. Os estados após a vitória reabrem em
-  processos novos com o cartão intacto. Os dois runtimes chegam ao
-  nicho da terceira estátua. O save no altar seguinte e o carregamento
-  pelo menu conservam aceite próprio.
+  processos novos com o cartão intacto. Os dois runtimes chegam à parede
+  das estátuas.
   [C674](evidence/gow2-cerberus-takedown-c674.json).
+  No C675, o nicho vizinho ao da estátua decorativa libera o pedestal
+  no Reloaded e no PCSX2 após a vitória. No Reloaded, o teste que varia
+  só um golpe de Triângulo verifica a quebra da estátua decorativa.
+  O par que varia só o segundo R1 verifica o deslocamento do pedestal.
+  Os checkpoints 52.803 e 55.450 reabrem junto ao pedestal com o cartão
+  intacto. O save no altar e o carregamento pelo menu conservam aceite próprio.
+  [C675](evidence/gow2-garden-pedestal-c675.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

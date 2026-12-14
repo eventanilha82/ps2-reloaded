@@ -409,9 +409,17 @@ In C674, both runtimes open the blue chest and complete all three Cerberus
 takedowns. In each runtime, alternating the left stick during the grab
 frees Kratos earlier than the control with the same button inputs.
 Both post-victory checkpoints reopen in fresh processes, with smaller
-hounds still active and the card intact. Both reach the third statue's
-recess. Saving at the next altar remains open.
+hounds still active and the card intact. Both reach the wall of statues.
 [C674](../evidence/gow2-cerberus-takedown-c674.json).
+
+In C675, Reloaded breaks the decorative statue at the end of the wall
+with Triangle. The control that omits that strike leaves it standing.
+After the victory, both runtimes break the statue in the recess that
+releases the pedestal. In Reloaded, R1 and the stick move the pedestal
+out of the recess. The control that omits that R1 input leaves it by
+the wall. Both checkpoints reopen by the pedestal with the card intact.
+Saving at the next altar remains open.
+[C675](../evidence/gow2-garden-pedestal-c675.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

@@ -13,11 +13,11 @@ engines and mechanisms with a third retail ISO.
 ## M5 to M7 checklist
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
-  PCSX2 defeated Cerberus in Lahkesis and reopened after the fight.
+  PCSX2 defeated Cerberus and released the pedestal in the Garden of Lahkesis.
   Full campaigns, extended sessions, and the remaining
   state and timing differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
-  [Lahkesis](../evidence/gow2-cerberus-takedown-c674.json) ·
+  [Lahkesis](../evidence/gow2-garden-pedestal-c675.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -291,6 +291,7 @@ engines and mechanisms with a third retail ISO.
 | GoW II — arrival at Cerberus | R1 opens the side chest in both runtimes. Two jumps cross the crumbling walkway. The stick-only run ends in a fall. Checkpoints 37,414 and 43,150 reopen in the courtyard, where attack inputs produce combos. The card hash is preserved. [C670](../evidence/gow2-lahkesis-cerberus-c670.json) |
 | GoW II — restarting at Cerberus | Circle throws the smaller hounds. Both runtimes return to the bridge from the death menu and repeat the crossing. R1 opens the green chest and both checkpoints reopen during combat. [C673](../evidence/gow2-cerberus-retry-c673.json) |
 | GoW II — defeating Cerberus | Both runtimes open the blue chest and complete all three takedowns. Changing only the left stick yields an earlier escape from the grab in each runtime. The post-victory checkpoints reopen with the card intact. The next altar remains open. [C674](../evidence/gow2-cerberus-takedown-c674.json) |
+| GoW II — Lahkesis pedestal | Both runtimes release the pedestal after defeating Cerberus. In Reloaded, the same stick sequence moves the block with the second R1 input and leaves it in the recess in the control. The altar save remains open. [C675](../evidence/gow2-garden-pedestal-c675.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |
 | IPU — FIFO and FDEC wait | Separating the queue from the internal buffer and preserving the skip while waiting removes 13 divergences across 17 public-build cases. All 608 bytes match PCSX2. The IPU section resumes the wait from current and previous formats. Game regression retains its own gate. [C377](../evidence/ipu-fifo-window.json) |
 | IPU — Command register reads | The integrated `IPU_CMD` read matches 1,024 bytes across 30 cases, restores the held value from a snapshot, and preserves picture, PCM and final state in Hydra and Prometheus. The 39-case probe retains three differences in `IPU_TOP` and DMA refill. [C387](../evidence/ipu-command-data-integrated.json) |

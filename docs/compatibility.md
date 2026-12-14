@@ -404,9 +404,17 @@ No C674, os dois runtimes abrem o baú azul e completam as três finalizações
 de Cérbero. Em cada runtime, alternar o analógico esquerdo durante o
 agarrão libera Kratos antes do controle com os mesmos botões. Os dois
 checkpoints após a vitória reabrem em processos novos, com os cães menores
-ainda ativos e o cartão intacto. Ambos chegam ao nicho da terceira
-estátua. O save no altar seguinte segue em homologação.
+ainda ativos e o cartão intacto. Ambos chegam à parede das estátuas.
 [C674](evidence/gow2-cerberus-takedown-c674.json).
+
+No C675, o Reloaded quebra a estátua decorativa no fim da parede com
+Triângulo. O controle que omite esse golpe mantém a estátua em pé. Depois
+da vitória, os dois runtimes derrubam a estátua do nicho que libera o
+pedestal. No Reloaded, R1 e o analógico deslocam o pedestal para fora do
+nicho. O controle que omite esse R1 conserva o pedestal junto à parede.
+Os dois checkpoints reabrem junto ao pedestal com o cartão intacto.
+O save no altar seguinte segue em homologação.
+[C675](evidence/gow2-garden-pedestal-c675.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

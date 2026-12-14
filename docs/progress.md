@@ -13,11 +13,11 @@ motores e mecanismos com uma terceira ISO comercial.
 ## Checklist de M5 a M7
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. O Reloaded e o
-  PCSX2 derrotaram Cérbero em Lahkesis e retomaram após a vitória.
+  PCSX2 derrotaram Cérbero e liberaram o pedestal no jardim de Lahkesis.
   Faltam as campanhas completas, sessões prolongadas e diferenças de estado
   e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
-  [Lahkesis](evidence/gow2-cerberus-takedown-c674.json) ·
+  [Lahkesis](evidence/gow2-garden-pedestal-c675.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. Faltam
@@ -291,6 +291,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW II — chegada a Cérbero | O baú lateral abre com R1 nos dois runtimes. Dois saltos cruzam a passagem que desmorona. A rodada com apenas o analógico termina em queda. Os checkpoints 37.414 e 43.150 reabrem no pátio, onde os comandos de ataque produzem combos. O cartão preserva o hash. [C670](evidence/gow2-lahkesis-cerberus-c670.json) |
 | GoW II — reinício em Cérbero | Círculo arremessa os cães menores. Os dois runtimes voltam à ponte pelo menu de morte e repetem a travessia. R1 abre o baú verde e os dois checkpoints reabrem durante o combate. [C673](evidence/gow2-cerberus-retry-c673.json) |
 | GoW II — derrota de Cérbero | Os dois runtimes abrem o baú azul e completam as três finalizações. Os controles que variam só o analógico esquerdo mostram uma saída mais cedo do agarrão nos dois. Os checkpoints após a vitória reabrem com o cartão intacto. O altar seguinte segue em homologação. [C674](evidence/gow2-cerberus-takedown-c674.json) |
+| GoW II — pedestal de Lahkesis | Os dois runtimes liberam o pedestal após derrotar Cérbero. No Reloaded, a mesma sequência do analógico desloca o bloco com o segundo R1 e o mantém no nicho no controle. O save pelo altar segue em homologação. [C675](evidence/gow2-garden-pedestal-c675.json) |
 | IPU — FDEC e DMA de entrada | A contagem zero em modo normal inicia uma volta do contador de 16 bits. Normal zero, normal um e tag `END` vazia coincidem com o PCSX2 nos 208 bytes da fixture. [DMA](evidence/ipu-dma-normal-zero.json) |
 | IPU — FIFO e espera do FDEC | Separar a fila do buffer interno e preservar o avanço durante a espera elimina 13 divergências em 17 casos do build público. Os 608 bytes coincidem com o PCSX2. A seção IPU retoma a espera nos formatos atual e anterior. A regressão em jogos mantém aceite próprio. [C377](evidence/ipu-fifo-window.json) |
 | IPU — Leituras do registrador de comando | A leitura integrada de `IPU_CMD` confere os 1.024 bytes de 30 casos, restaura o valor retido no snapshot e preserva imagem, PCM e estado final na Hydra e em Prometeu. A sondagem de 39 casos mantém três desvios em `IPU_TOP` e recarga DMA. [C387](evidence/ipu-command-data-integrated.json) |
