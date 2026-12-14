@@ -44,6 +44,8 @@ pub struct Build {
     pub resources: PathBuf,
 }
 
+const METAL_PROFILE_PATCH: &str = "patches/pcsx2-metal-pipeline-profile.toml";
+
 pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String>) -> Result<()> {
     for (name, expected) in inputs {
         let path = if name == "native/macos_autorelease.hpp"
@@ -55,6 +57,7 @@ pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String
             || name == "patches/pcsx2-gs-upload-history.toml"
             || name == "patches/pcsx2-gs-metal-init.toml"
             || name == "patches/pcsx2-gs-vulkan-feedback.toml"
+            || name == METAL_PROFILE_PATCH
         {
             ctx.project.join(name)
         } else {
@@ -317,15 +320,16 @@ pub(crate) fn component(
         "patches/pcsx2-gs-upload-history.toml".into(),
         sha256(&ctx.project.join("patches/pcsx2-gs-upload-history.toml"))?,
     );
-    let metal_init_source_hash = sha256(
-        &prepared
-            .active_source
-            .join(crate::source_patch::GS_METAL_INIT_PATH),
-    )?;
     inputs.insert(
         "patches/pcsx2-gs-metal-init.toml".into(),
         sha256(&ctx.project.join("patches/pcsx2-gs-metal-init.toml"))?,
     );
+    if cfg!(target_os = "macos") {
+        inputs.insert(
+            METAL_PROFILE_PATCH.to_owned(),
+            sha256(&ctx.project.join(METAL_PROFILE_PATCH))?,
+        );
+    }
     let vulkan_feedback_source_hash = sha256(
         &prepared
             .active_source
@@ -649,25 +653,26 @@ pub(crate) fn component(
     };
     let origin = directory.join("origin.json");
     gs_source::regular_or_absent(&origin)?;
-    fsx::write_atomic(
-        &origin,
-        serde_json::to_vec_pretty(&serde_json::json!({
-            "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":8,
-        "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
-        "resource_directory":resources,"metal_resource_files":metal_files,"vulkan_resource_files":vulkan_files,"auxiliary_library_sha256":auxiliary_libraries,"shader_compiler_source":shader_compiler,
-            "developer_packages":packages,"linked_library_sha256":libraries,"macos_build_prefix":macos_build_prefix,"macos_link_libraries":macos_link_libraries,
-            "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
-            "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
-            "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":metal_init_source_hash,"GS_vulkan_feedback_source_sha256":vulkan_feedback_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
-            "GS_library_sha256":sha256(&build.join(static_library("ps2_reloaded_gs_core")))?,
-            "checks_sha256":sha256(&checks)?,
-            "aot_checks_sha256":sha256(&aot_checks)?,
-            "native_state_checks_sha256":state_checks_sha256,"host_memory_checks_sha256":memory_checks_sha256,
-            "windows_dependency_build":windows,"windows_Release_MD_units":windows_crt_units,"direct3d12_resource_files":d3d12_files,
-            "targets_export_sha256":sha256(&targets)?,"archive_sha256":archives,
-            "aot_library_sha256":sha256(&build.join("adapter").join(static_library("ps2_reloaded_gs_aot")))?
-        }))?,
-    )?;
+    let mut origin_data = serde_json::json!({
+        "format":1,"state":"component_build_complete; not_executed","source_files_changed":0,"active_source_overrides":prepared.active_source_overrides,
+    "host_os":std::env::consts::OS,"host_arch":std::env::consts::ARCH,"backend":backend,"inputs":inputs,"input_revision":input_revision,
+    "resource_directory":resources,"metal_resource_files":metal_files,"vulkan_resource_files":vulkan_files,"auxiliary_library_sha256":auxiliary_libraries,"shader_compiler_source":shader_compiler,
+        "developer_packages":packages,"linked_library_sha256":libraries,"macos_build_prefix":macos_build_prefix,"macos_link_libraries":macos_link_libraries,
+        "GS_helpers_sha256":helper_hash,"wgpu_files":expected,
+        "GS_frontend_source":prepared.frontend,"GS_frontend_sha256":frontend_hash,
+        "GS_cache_header_sha256":cache_header_hash,"GS_primitive_header_sha256":primitive_header_hash,"GS_frame_history_header_sha256":frame_history_header_hash,"GS_readback_source_sha256":readback_source_hash,"GS_upload_history_source_sha256":upload_history_source_hash,"GS_metal_init_source_sha256":prepared.metal_init_source_sha256,"GS_vulkan_feedback_source_sha256":vulkan_feedback_source_hash,"active_tree_sha256":prepared.active_tree_sha256,
+        "GS_library_sha256":sha256(&build.join(static_library("ps2_reloaded_gs_core")))?,
+        "checks_sha256":sha256(&checks)?,
+        "aot_checks_sha256":sha256(&aot_checks)?,
+        "native_state_checks_sha256":state_checks_sha256,"host_memory_checks_sha256":memory_checks_sha256,
+        "windows_dependency_build":windows,"windows_Release_MD_units":windows_crt_units,"direct3d12_resource_files":d3d12_files,
+        "targets_export_sha256":sha256(&targets)?,"archive_sha256":archives,
+        "aot_library_sha256":sha256(&build.join("adapter").join(static_library("ps2_reloaded_gs_aot")))?
+    });
+    if let Some(profile) = &prepared.metal_pipeline_profile {
+        origin_data["GS_metal_pipeline_profile"] = serde_json::to_value(profile)?;
+    }
+    fsx::write_atomic(&origin, serde_json::to_vec_pretty(&origin_data)?)?;
     Ok(Build {
         backend,
         source: prepared.source,

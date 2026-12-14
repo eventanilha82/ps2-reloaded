@@ -48,6 +48,21 @@ def bounded(command, directory, env, name, timeout, **kwargs):
         raise
 
 
+def native_run_log(command, state, game_id, directory, env, name):
+    logs = state / 'logs'
+    before = set(logs.glob(f'{game_id}-*.log'))
+    try:
+        bounded(command, directory, env, name, 45)
+    except BaseException:
+        for log in sorted(set(logs.glob(f'{game_id}-*.log')) - before):
+            log_tail(log, name + ' native host log')
+        raise
+    created = set(logs.glob(f'{game_id}-*.log')) - before
+    if len(created) != 1:
+        raise RuntimeError(f'{name} did not create exactly one log for {game_id}')
+    return created.pop()
+
+
 def sha(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as source:
@@ -291,10 +306,10 @@ def main():
     ram = invocation / 'own.ram'
     for scale in (1, 2):
         run_env = dict(env, PS2_DUMP=str(ram)) if scale == 1 else env
-        bounded([*cli, 'run', game_id, '--native-gs', '--headless', '--frames', '8', '--timeout', '30', '--scale', str(scale)],
-                invocation, run_env, f'run-{scale}x', 45)
-        latest = max((state / 'logs').glob('*.log'), key=lambda p: p.stat().st_mtime_ns)
-        log = latest.read_text()
+        run_log = native_run_log(
+            [*cli, 'run', game_id, '--native-gs', '--headless', '--frames', '8', '--timeout', '30', '--scale', str(scale)],
+            state, game_id, invocation, run_env, f'run-{scale}x')
+        log = run_log.read_text()
         stop = re.findall(r'^\[ee\] stopped after (\d+) frames, (\d+) cycles: (.+)$', log, re.M)
         required = (f'[gpu] internal scale: requested={scale} effective={scale} backend=GS/{selected["backend"]}',
                     f'[spu2] backend={args.spu2}', '[aot] vu1_interpreted_calls=0',
@@ -305,7 +320,7 @@ def main():
             raise RuntimeError('Final native run lacks its actual frame-limit stop, backend, AOT or owner teardown')
         assert_cached_inputs()
         final_runs.append({'scale': scale, 'frames': 8, 'cycles': int(stop[0][1]),
-                           'stop': stop[0][2], 'log_SHA256': sha(latest), 'cached_inputs_preserved': 5})
+                           'stop': stop[0][2], 'log_SHA256': sha(run_log), 'cached_inputs_preserved': 5})
     boot = read_ram(ram, 'SMOK_000.00')
     with ram.open('rb') as data:
         data.seek(PIXEL_MAILBOX)
@@ -454,16 +469,10 @@ def main():
                 present_env = dict(window_env)
                 if mode == 'warm':
                     present_env['PS2_GS_WARM_PIPELINES'] = '1'
-                try:
-                    bounded([*cli, 'run', game_id, '--native-gs', '--frames', '8', '--timeout', '30'],
-                            invocation, present_env, 'virtual-X11-' + mode, 45)
-                except BaseException:
-                    logs = list((state / 'logs').glob('*.log'))
-                    if logs:
-                        log_tail(max(logs, key=lambda p: p.stat().st_mtime_ns), 'X11 native host log')
-                    raise
-                latest = max((state / 'logs').glob('*.log'), key=lambda p: p.stat().st_mtime_ns)
-                window_log = latest.read_text()
+                run_log = native_run_log(
+                    [*cli, 'run', game_id, '--native-gs', '--frames', '8', '--timeout', '30'],
+                    state, game_id, invocation, present_env, 'virtual-X11-' + mode)
+                window_log = run_log.read_text()
                 # The pinned SDL host retains this generic WebGPU label even
                 # when attach_window is supplied by the native GS bridge.
                 for expected in ('[window] presenting through WebGPU',
@@ -471,7 +480,7 @@ def main():
                                  'backend=GS/vulkan', '[host-lifecycle] GS and surface destroyed on owner',
                                  'EXPLICIT_STOP: AOT GS/vulkan returned result=0'):
                     if expected not in window_log:
-                        log_tail(latest, 'X11 native host log')
+                        log_tail(run_log, 'X11 native host log')
                         raise RuntimeError('Missing actual X11/native GS proof: ' + expected)
 
                 target = invocation / ('X11-terminal-' + mode + '.state')

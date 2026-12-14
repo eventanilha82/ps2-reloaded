@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "id": "C665/C666",
+  "scope": "Mac ARM64 native GS/Metal opt-in path",
+  "normal_launcher": {
+    "base": "6a865c6fddd8d8cd92cd9c913bcf7dc40ebd0573",
+    "launcher_sha256": "153e0a2262a05d26b58341958e52d95671eb2b06ed28ef0b5bdaf1901e5cb66e",
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "source_hashes_during_run": {
+      "crates/runtime-bridge/src/gs_component.rs": "65c34bbdcb8cd469882141f0eba667c2b4e5a461529ec300eca8dd19b5cb7946",
+      "crates/runtime-bridge/src/gs_metal_pipelines.rs": "7feced39668e43ee91414e4e7d8a85b09576973371645f96af4d68f2e3b8a0b6",
+      "crates/runtime-bridge/src/gs_source.rs": "d45f5e38831beef7feb811d79ede290aa695a237baf3834a9143dd2980e559bb",
+      "crates/runtime-bridge/src/lib.rs": "cf102c85b5f60926edcc76af746b9188b86d7cc040d37af9de59df1758ba64e8",
+      "crates/runtime-bridge/src/source_patch.rs": "ea22b813563dcf41e9ffe36552a2f9317cae162612583dc4edeaeaae3c25efb0",
+      "patches/pcsx2-metal-pipeline-profile.toml": "3d2e90454e360f947c98def3763c4f99ba0d389a14800e9cfdef6b9874492e8c",
+      "scripts/gs_iso_smoke.py": "3d3e14212a456a3b4c1a20a86865c6a7e319d34739f9ad732903de530be23959"
+    },
+    "test_only_change_verification": {
+      "pretest_source_sha256": "d45f5e38831beef7feb811d79ede290aa695a237baf3834a9143dd2980e559bb",
+      "pretest_runtime_sha256": "88d5e68c7ed4316bca66b0d23f94b32d13b6f46b817bb14d8ec162dff5772d87",
+      "smoke_launcher_sha256": "153e0a2262a05d26b58341958e52d95671eb2b06ed28ef0b5bdaf1901e5cb66e",
+      "final_source_sha256": "8713504e98e8295e89673a09ffe41ec6f9a9b03fd9d8b8073b401543a24d3f79",
+      "final_runtime_sha256": "88d5e68c7ed4316bca66b0d23f94b32d13b6f46b817bb14d8ec162dff5772d87",
+      "rebuilt_launcher_sha256": "24ddd56cd013ea0f22ef0aa46776214c5f74a139bcbbdfc2d03696b58d5efd6f",
+      "launcher_byte_identical": false
+    },
+    "synthetic_iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "synthetic_runner_origin_sha256": "71ade94a840570a6a612f1ce8c20efadc215967103640616d9510e7de1d0fcdf",
+    "native_iso": {
+      "passed": true,
+      "headless_1x_2x": [
+        {
+          "scale": 1,
+          "frames": 8,
+          "cycles": 40402403,
+          "stop": "frame limit reached",
+          "log_SHA256": "c8f1f6adecd525cb6e825fb6bb5b358179281825f168eb2f7bd57fdf3087b48d",
+          "cached_inputs_preserved": 5
+        },
+        {
+          "scale": 2,
+          "frames": 8,
+          "cycles": 40402403,
+          "stop": "frame limit reached",
+          "log_SHA256": "095939ddb65b57f127afa3a7aab5e7efa7f71faf350e53e7ab284fc98d12f0b8",
+          "cached_inputs_preserved": 5
+        }
+      ],
+      "framebuffer_pixels": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "whole_resumed_states_equal": true,
+      "native_input_alignment_cases": 96,
+      "native_destination_alpha_cases": 24,
+      "metal_unavailable_checked": true
+    },
+    "windowed_2x": [
+      {
+        "case": "first-window",
+        "inspected": 0,
+        "ready": 0,
+        "rejected": 0,
+        "learned": 1,
+        "profile_sha256": "4028583129f20fc3fce766724a45b5ed007de6550e7f428ad70bc07330991de3",
+        "profile_keys": 1,
+        "stop": "[ee] stopped after 60 frames, 296719037 cycles: frame limit reached"
+      },
+      {
+        "case": "reopened-window",
+        "inspected": 1,
+        "ready": 1,
+        "rejected": 0,
+        "learned": 0,
+        "profile_sha256": "4028583129f20fc3fce766724a45b5ed007de6550e7f428ad70bc07330991de3",
+        "profile_keys": 1,
+        "stop": "[ee] stopped after 60 frames, 296719037 cycles: frame limit reached"
+      },
+      {
+        "case": "bad-checksum",
+        "inspected": 0,
+        "ready": 0,
+        "rejected": 0,
+        "learned": 1,
+        "profile_sha256": "4028583129f20fc3fce766724a45b5ed007de6550e7f428ad70bc07330991de3",
+        "profile_keys": 1,
+        "stop": "[ee] stopped after 60 frames, 296719035 cycles: frame limit reached"
+      },
+      {
+        "case": "invalid-selector",
+        "inspected": 1,
+        "ready": 0,
+        "rejected": 1,
+        "learned": 1,
+        "profile_sha256": "4028583129f20fc3fce766724a45b5ed007de6550e7f428ad70bc07330991de3",
+        "profile_keys": 1,
+        "stop": "[ee] stopped after 60 frames, 296719037 cycles: frame limit reached"
+      },
+      {
+        "case": "reopened-after-invalid-selector",
+        "inspected": 1,
+        "ready": 1,
+        "rejected": 0,
+        "learned": 0,
+        "profile_sha256": "4028583129f20fc3fce766724a45b5ed007de6550e7f428ad70bc07330991de3",
+        "profile_keys": 1,
+        "stop": "[ee] stopped after 60 frames, 296719037 cycles: frame limit reached"
+      }
+    ],
+    "active_metal_sources": {
+      "device_sha256": "1998a5672a6042a654ba5276e843df36166f7f74f69ce519708fd9bf4ba399a5",
+      "header_sha256": "07dae43b974db7c062a1df200d9eead28c26119241e6b2d3451c500276e7367a",
+      "patch_sha256": "3d2e90454e360f947c98def3763c4f99ba0d389a14800e9cfdef6b9874492e8c"
+    },
+    "metal_init_device_sha256": "f801550f89b8192f5c48ac4caa976ba2d42033c99ce7196204abe7894a7708d6",
+    "active_gs_tree_sha256": "029711a229d3dd323e31e2fd01e7ed936948eee4ce69cbdc7e05a19c09023a16",
+    "gs_input_revision": "61fa25eb4781337029878faaa6b17a0603950c8fd77be86c7084d07e28e6c26c"
+  },
+  "retail_headless_2x": {
+    "gow1": {
+      "checkpoint_frame": 3120,
+      "stop": [
+        4560,
+        22435732441,
+        "frame limit reached"
+      ],
+      "gs": [
+        4560,
+        651447137,
+        73112639,
+        0
+      ],
+      "native_vu1_interpreted_calls": 0,
+      "same_checkpoint_output_sha256": "f4abe3c431138137af33da4e4c40305879fab59fd568a15ed3e9854c3462b567",
+      "same_sampled_image_sha256": {
+        "frame_04480.ppm": "eabd822e78191f1c18b2f94a8bed2bb42490c29c9032cc55bf9bfe193c0aa344"
+      },
+      "same_PCM": {
+        "sha256": "d54dfa221e213a94ca34b43f991afdfa19f4c601f0194d6896aa6d529c475a87",
+        "frames": 1153152,
+        "rate_hz": 48000,
+        "bytes": 4612652
+      },
+      "same_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "created_during_playback_on_demand": 37,
+      "prebuilt_at_startup": 37,
+      "created_during_warm_playback": 0,
+      "installed_runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+      "relinked_runner_sha256": "c87bbe89ff5bc549c88797ed82029c979febe71cb6c3e05992270d55fdc2f123"
+    },
+    "gow2": {
+      "checkpoint_frame": 5331,
+      "stop": [
+        5811,
+        28590802565,
+        "frame limit reached"
+      ],
+      "gs": [
+        5811,
+        1196184567,
+        125930424,
+        0
+      ],
+      "native_vu1_interpreted_calls": 0,
+      "same_checkpoint_output_sha256": "d4913c84439107a7a30a8d6e579519d2fe3706165583f5adc41a41ca3310381a",
+      "same_sampled_image_sha256": {
+        "frame_05500.ppm": "23e9984aa24e5e073dfb032e259c619fd39682d4586da80f3c5e8c406c85a5c4"
+      },
+      "same_PCM": {
+        "sha256": "fd315bbf53824dbee1abe5d43acb16f2d4484f3ce39ba03c01894c30b1f1d9d8",
+        "frames": 384384,
+        "rate_hz": 48000,
+        "bytes": 1537580
+      },
+      "same_card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "created_during_playback_on_demand": 67,
+      "prebuilt_at_startup": 67,
+      "created_during_warm_playback": 0,
+      "installed_runner_sha256": "54a065a6c0c772e9aab0ba2545a656394b7f978a9dd3f0f99a4e10981e532f32",
+      "relinked_runner_sha256": "2afd93c6176bf99412b771abd0604dec1f826f9348453902cfc5442cb176a669"
+    }
+  },
+  "proofs": {
+    "C665": {
+      "file": ".work/m6-native-window/2026-12-13/C665-metal-launcher-profile/C665-native-launcher-4.zip",
+      "sha256": "ee575baa66d76a4a2cd0a3a25c57422269aca3da2a8daea66c7af61ad641a2ff",
+      "bytes": 31096,
+      "hashed_members": 22
+    },
+    "C666": {
+      "file": ".work/m6-native-window/2026-12-13/C666-metal-warmup-retail/C666-retail-metal-profiles.zip",
+      "sha256": "59b5986c86d60153ffbdc69bf6c8e385f43f17e6837ed9e311c1d9786c726ad7",
+      "bytes": 40741,
+      "hashed_members": 37
+    }
+  },
+  "reproduce_analysis": "python3 -B .work/m6-native-window/2026-12-13/C665-metal-launcher-profile/analyze.py",
+  "limits": [
+    "The windowed profile checks use an owned synthetic fixture and the SDL dummy audio driver.",
+    "C666 exercises finite retail replays with original game inputs and a diagnostic relink of their verified AOT builds.",
+    "The synthetic build and the retail relinks use separate component builds with identical native source and resource identities.",
+    "Audible window transitions, sustained frame pacing and distribution-package acceptance remain open.",
+    "The startup threshold limits initiation of subsequent synchronous compiles. An individual compile can run beyond it."
+  ]
+}

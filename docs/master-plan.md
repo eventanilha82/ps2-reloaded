@@ -1626,9 +1626,14 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O C664 antecipa 67 pipelines do GS em um replay de 480 quadros a 2×.
   Os dois controles criam essas variantes durante o desenho. Com aquecimento,
   o cache em memória atende todos os seletores instrumentados. O estado no
-  quadro 5810 é idêntico nas três rodadas. A descoberta do perfil para outros
-  trechos, a integração no pacote e a escuta nas transições seguem abertas.
+  quadro 5810 é idêntico nas três rodadas.
   [C664](evidence/gow2-lahkesis-metal-warmup-c664.json).
+  O C665 valida descoberta, reabertura e recuperação do perfil pela CLI
+  nativa no Mac. O C666 confirma o efeito nos replays sem janela dos dois
+  GoWs em 2×. Hydra e Lahkesis antecipam 37 e 67 pipelines com estado,
+  PCM e imagem amostrada idênticos ao runner anterior. A integração no
+  pacote e a escuta nas transições seguem abertas.
+  [C665/C666](evidence/gs-metal-launcher-profile-c665-c666.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

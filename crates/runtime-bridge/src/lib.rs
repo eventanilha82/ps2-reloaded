@@ -6,6 +6,8 @@ mod gs_d3d12;
 mod gs_direct;
 mod gs_incremental;
 mod gs_metal;
+#[cfg(target_os = "macos")]
+mod gs_metal_pipelines;
 mod gs_resources;
 pub mod gs_runner;
 pub mod gs_runtime;
@@ -1232,6 +1234,18 @@ pub fn run_game(
             Err(error) => eprintln!("Application icon unavailable: {error}"),
         }
     }
+    #[cfg(target_os = "macos")]
+    let pipeline_profile = {
+        command.env_remove(gs_metal_pipelines::ENV);
+        selected
+            .as_ref()
+            .filter(|native| !headless && native.backend == gs_backend::Backend::Metal)
+            .map(|native| {
+                let profile = gs_metal_pipelines::Profile::open(&ctx.state, native, scale);
+                command.env(gs_metal_pipelines::ENV, profile.hints());
+                profile
+            })
+    };
     if let Some(n) = frames {
         command.arg("--frames").arg(n.to_string());
     }
@@ -1249,6 +1263,12 @@ pub fn run_game(
     } else {
         check_run_log(&text).with_context(|| format!("See {}", log.display()))?;
         check_scale_log(&text, scale).with_context(|| format!("See {}", log.display()))?;
+    }
+    #[cfg(target_os = "macos")]
+    if let Some(profile) = pipeline_profile
+        && let Err(error) = profile.learn(&text)
+    {
+        eprintln!("Could not save Metal pipeline profile: {error}");
     }
     Log::new(ctx.state.join("launcher.log")).info(&format!(
         "process exited for {id}; log {} (no gameplay certification)",

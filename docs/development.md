@@ -161,6 +161,7 @@ repete esse teste com o binário release já compilado.
 | `.work/gs/` | Objetos e bibliotecas do GS no Windows, com slots curtos vinculados ao SHA-256 completo |
 | `.work/gs-wgpu/runners/` | Staging e executáveis GS/AOT experimentais por jogo/revisão; não substituem os receipts normais |
 | `<state-dir>/native-gs/artifacts/` | Cópias verificadas do GS nativo por hash de origem; não dependem dos objetos AOT de build |
+| `<state-dir>/metal-pipelines/` | Perfis descartáveis de seletores observados no GS/Metal, por jogo, escala e origem do runner |
 | `.work/ps2recomp/games/` | Receipts ativos que identificam o build e seu hash |
 | `.work/ps2recomp/saves/` | Saves persistentes; rebuild e limpeza não removem ou reescrevem cards |
 | Demais áreas de `.work/` | Logs, comparações, snapshots e evidências privadas |

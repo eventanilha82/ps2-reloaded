@@ -45,6 +45,17 @@ pub struct Prepared {
     pub include_root: PathBuf,
     pub active_source: PathBuf,
     pub active_tree_sha256: String,
+    pub active_source_overrides: usize,
+    pub(crate) metal_init_source_sha256: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) metal_pipeline_profile: Option<MetalPipelineHashes>,
+}
+
+#[derive(Debug, Serialize)]
+pub(crate) struct MetalPipelineHashes {
+    patch_sha256: String,
+    device_sha256: String,
+    header_sha256: String,
 }
 
 fn active_source_path(source: &Path) -> Result<PathBuf> {
@@ -53,7 +64,7 @@ fn active_source_path(source: &Path) -> Result<PathBuf> {
 
 fn active_source_path_for(source: &Path, target_os: &str) -> Result<PathBuf> {
     let parent = source.parent().context("GS source has no cache parent")?;
-    let revision = digest(format!(
+    let mut replacements = format!(
         "{}{}{}{}{}{}{}{}",
         source_patch::GS_FRONTEND_PATCH,
         source_patch::GS_CACHE_PATCH,
@@ -63,7 +74,11 @@ fn active_source_path_for(source: &Path, target_os: &str) -> Result<PathBuf> {
         source_patch::GS_METAL_INIT_PATCH,
         source_patch::GS_FRAME_HISTORY_PATCH,
         source_patch::GS_VULKAN_FEEDBACK_PATCH
-    ));
+    );
+    if target_os == "macos" {
+        replacements.push_str(source_patch::GS_METAL_PROFILE_PATCH);
+    }
+    let revision = digest(replacements);
     if target_os == "windows" {
         // Installed Windows build tools can reject long dependency-header paths.
         // Bind both full identities in one full SHA, without an archive-root or
@@ -91,7 +106,8 @@ fn active_source_path_for(source: &Path, target_os: &str) -> Result<PathBuf> {
 }
 
 fn derived_files(source: &Path) -> Result<BTreeMap<String, String>> {
-    Ok(BTreeMap::from([
+    let (metal_device, metal_header) = source_patch::gs_metal_sources(source)?;
+    let mut changes = BTreeMap::from([
         (
             source_patch::GS_FRONTEND_PATH.into(),
             source_patch::gs_frontend(source)?,
@@ -116,15 +132,16 @@ fn derived_files(source: &Path) -> Result<BTreeMap<String, String>> {
             source_patch::GS_UPLOAD_HISTORY_PATH.into(),
             source_patch::gs_upload_history_source(source)?,
         ),
-        (
-            source_patch::GS_METAL_INIT_PATH.into(),
-            source_patch::gs_metal_init_source(source)?,
-        ),
+        (source_patch::GS_METAL_INIT_PATH.into(), metal_device),
         (
             source_patch::GS_VULKAN_FEEDBACK_PATH.into(),
             source_patch::gs_vulkan_feedback_source(source)?,
         ),
-    ]))
+    ]);
+    if let Some(header) = metal_header {
+        changes.insert(source_patch::GS_METAL_PROFILE_HEADER.into(), header);
+    }
+    Ok(changes)
 }
 
 fn derived_tree(
@@ -161,7 +178,7 @@ fn verify_frontend(source: &Path, cancel: &AtomicBool) -> Result<()> {
     Ok(())
 }
 
-fn prepare_active(source: &Path, cancel: &AtomicBool) -> Result<(PathBuf, Tree)> {
+fn prepare_active(source: &Path, cancel: &AtomicBool) -> Result<(PathBuf, Tree, usize)> {
     let active = active_source_path(source)?;
     let changes = derived_files(source)?;
     let expected = derived_tree(source, &changes, cancel)?;
@@ -203,7 +220,7 @@ fn prepare_active(source: &Path, cancel: &AtomicBool) -> Result<(PathBuf, Tree)>
         fingerprint(&active, expected.files, expected.bytes, cancel)? == expected,
         "GS active tree changed; inspect it before reuse"
     );
-    Ok((active, expected))
+    Ok((active, expected, changes.len()))
 }
 
 fn digest(bytes: impl AsRef<[u8]>) -> String {
@@ -593,9 +610,18 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
     let frame_history_header = source_patch::gs_frame_history_header(&source)?;
     let readback_source = source_patch::gs_readback_source(&source)?;
     let upload_history_source = source_patch::gs_upload_history_source(&source)?;
-    let metal_init_source = source_patch::gs_metal_init_source(&source)?;
+    let metal_init_source_sha256 = digest(source_patch::gs_metal_init_source(&source)?);
     let vulkan_feedback_source = source_patch::gs_vulkan_feedback_source(&source)?;
-    let (active_source, active_tree) = prepare_active(&source, cancel)?;
+    let (active_source, active_tree, active_source_overrides) = prepare_active(&source, cancel)?;
+    let metal_pipeline_profile = if cfg!(target_os = "macos") {
+        Some(MetalPipelineHashes {
+            patch_sha256: digest(source_patch::GS_METAL_PROFILE_PATCH),
+            device_sha256: sha256(&active_source.join(source_patch::GS_METAL_INIT_PATH))?,
+            header_sha256: sha256(&active_source.join(source_patch::GS_METAL_PROFILE_HEADER))?,
+        })
+    } else {
+        None
+    };
     let frontend_path = active_source.join(source_patch::GS_FRONTEND_PATH);
     let include_root = active_source.join("pcsx2");
     let helper_path = base.join("gs_helpers.cpp");
@@ -609,14 +635,15 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
             "format":1,"pcsx2_commit":recipe.pcsx2_commit,"archive_sha256":recipe.archive_sha256,
             "files_verified":recipe.files,"bytes_verified":recipe.bytes,"tree_sha256":recipe.tree_sha256,
             "helpers_sha256":recipe.helpers_output_sha256,"recipe_sha256":digest(RECIPE),"source_files_changed":0,
-            "active_source_overrides":8,"frontend_source":source_patch::GS_FRONTEND_PATH,
+            "active_source_overrides":active_source_overrides,"frontend_source":source_patch::GS_FRONTEND_PATH,
             "frontend_patch_sha256":digest(source_patch::GS_FRONTEND_PATCH),"frontend_sha256":digest(&frontend),
             "cache_header_patch_sha256":digest(source_patch::GS_CACHE_PATCH),"cache_header_sha256":digest(&cache_header),
             "primitive_header_patch_sha256":digest(source_patch::GS_PRIMITIVE_PATCH),"primitive_header_sha256":digest(&primitive_header),
             "frame_history_patch_sha256":digest(source_patch::GS_FRAME_HISTORY_PATCH),"frame_history_header_sha256":digest(&frame_history_header),
             "readback_patch_sha256":digest(source_patch::GS_READBACK_PATCH),"readback_source_sha256":digest(&readback_source),
             "upload_history_patch_sha256":digest(source_patch::GS_UPLOAD_HISTORY_PATCH),"upload_history_source_sha256":digest(&upload_history_source),
-            "metal_init_patch_sha256":digest(source_patch::GS_METAL_INIT_PATCH),"metal_init_source_sha256":digest(&metal_init_source),
+            "metal_init_patch_sha256":digest(source_patch::GS_METAL_INIT_PATCH),"metal_init_source_sha256":metal_init_source_sha256,
+            "metal_pipeline_profile":metal_pipeline_profile,
             "vulkan_feedback_patch_sha256":digest(source_patch::GS_VULKAN_FEEDBACK_PATCH),"vulkan_feedback_source_sha256":digest(&vulkan_feedback_source),
             "active_tree_sha256":active_tree.sha256,"active_tree_files":active_tree.files,"active_tree_bytes":active_tree.bytes
         }))?,
@@ -628,6 +655,9 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
         include_root,
         active_source,
         active_tree_sha256: active_tree.sha256,
+        active_source_overrides,
+        metal_init_source_sha256,
+        metal_pipeline_profile,
     })
 }
 
@@ -657,12 +687,22 @@ mod tests {
         };
         let a = source(&archive_a);
         let mac = active_source_path_for(&a, "macos")?;
-        assert_eq!(mac, active_source_path_for(&a, "linux")?);
+        let linux = active_source_path_for(&a, "linux")?;
+        // The Metal profile has its own source identity on macOS.
+        assert_ne!(mac, linux);
         assert!(mac.starts_with(a.parent().unwrap().join("overrides")));
         assert_eq!(mac.file_name(), a.file_name());
         let win = active_source_path_for(&a, "windows")?;
         assert!(win.starts_with(base.join("active")));
         assert_eq!(win.file_name().unwrap().to_str().unwrap().len(), 64);
+        let shared_revision = linux.parent().unwrap().file_name().unwrap();
+        assert_eq!(
+            win,
+            base.join("active").join(digest(format!(
+                "{archive_a}\n{}",
+                shared_revision.to_string_lossy()
+            )))
+        );
         assert_ne!(win, active_source_path_for(&source(&archive_b), "windows")?);
         let header = "pcsx2/GS/Renderers/HW/GSTextureCache.h";
         assert!(win.join(header).as_os_str().len() + 100 < mac.join(header).as_os_str().len());

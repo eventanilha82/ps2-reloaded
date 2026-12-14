@@ -1,0 +1,288 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Replay locally observed hardware pipeline selectors before live drawing.
+
+[[files]]
+path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
+before_sha256 = "f801550f89b8192f5c48ac4caa976ba2d42033c99ce7196204abe7894a7708d6"
+after_sha256 = "1998a5672a6042a654ba5276e843df36166f7f74f69ce519708fd9bf4ba399a5"
+
+[[files.edits]]
+before = '''
+#include "MetalDrawableHandoff.h"
+'''
+after = '''
+#include "MetalDrawableHandoff.h"
+#include <charconv>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <iterator>
+#include <string_view>
+
+namespace
+{
+constexpr std::size_t MAX_PIPELINE_HINTS = 256;
+constexpr std::size_t PIPELINE_HINT_LENGTH = 45;
+
+template <typename T>
+bool ReadHintHex(std::string_view text, T& value)
+{
+	const auto* end = text.data() + text.size();
+	const auto result = std::from_chars(text.data(), end, value, 16);
+	return result.ec == std::errc{} && result.ptr == end;
+}
+
+bool DecodePipelineHint(std::string_view line, PipelineSelectorMTL& selector)
+{
+	if (line.size() != PIPELINE_HINT_LENGTH || line[2] != ' ' || line[19] != ' ' || line[36] != ' ')
+		return false;
+	u64 ps_lo, ps_hi;
+	if (!ReadHintHex(line.substr(0, 2), selector.vs.key) ||
+		!ReadHintHex(line.substr(3, 16), ps_lo) ||
+		!ReadHintHex(line.substr(20, 16), ps_hi) ||
+		!ReadHintHex(line.substr(37, 8), selector.extras.fullkey))
+		return false;
+	selector.ps.key_lo = ps_lo;
+	selector.ps.key_hi = ps_hi;
+	const auto& extras = selector.extras;
+	return (extras.fullkey >> 30) == 0 && extras.rt <= GSTexture::Format::PrimID &&
+		extras.rt != GSTexture::Format::DepthStencil && extras.rt != GSTexture::Format::UNorm8 &&
+		extras.blend_op <= GSDevice::OP_REV_SUBTRACT;
+}
+
+bool HintBlendEffective(const PipelineSelectorExtrasMTL& extras)
+{
+	GSHWDrawConfig::ColorMaskSelector mask(0);
+	mask.wr = (extras.writemask & MTLColorWriteMaskRed) != 0;
+	mask.wg = (extras.writemask & MTLColorWriteMaskGreen) != 0;
+	mask.wb = (extras.writemask & MTLColorWriteMaskBlue) != 0;
+	mask.wa = (extras.writemask & MTLColorWriteMaskAlpha) != 0;
+	const GSHWDrawConfig::BlendState blend(extras.blend_enable, extras.src_factor, extras.dst_factor,
+		extras.blend_op, extras.src_factor_alpha, extras.dst_factor_alpha, false, 0);
+	return blend.IsEffective(mask);
+}
+}
+'''
+
+[[files.edits]]
+before = '''
+MRCOwned<id<MTLFunction>> GSDeviceMTL::LoadShader(NSString* name)
+{
+	NSError* err = nil;
+	MRCOwned<id<MTLFunction>> fn = MRCTransfer([m_dev.shaders newFunctionWithName:name constantValues:m_fn_constants error:&err]);
+	if (err) [[unlikely]]
+'''
+after = '''
+MRCOwned<id<MTLFunction>> GSDeviceMTL::LoadShader(NSString* name, bool prewarm)
+{
+	NSError* err = nil;
+	MRCOwned<id<MTLFunction>> fn = MRCTransfer([m_dev.shaders newFunctionWithName:name constantValues:m_fn_constants error:&err]);
+	if (prewarm && err)
+		return {};
+	if (err) [[unlikely]]
+'''
+
+[[files.edits]]
+before = '''
+MRCOwned<id<MTLRenderPipelineState>> GSDeviceMTL::MakePipeline(MTLRenderPipelineDescriptor* desc, id<MTLFunction> vertex, id<MTLFunction> fragment, NSString* name)
+{
+	const GSShaderCompileIndicator::CompileTimer compile_timer;
+	[desc setLabel:name];
+	[desc setVertexFunction:vertex];
+	[desc setFragmentFunction:fragment];
+	NSError* err;
+	MRCOwned<id<MTLRenderPipelineState>> res = MRCTransfer([m_dev.dev newRenderPipelineStateWithDescriptor:desc error:&err]);
+	if (err) [[unlikely]]
+'''
+after = '''
+MRCOwned<id<MTLRenderPipelineState>> GSDeviceMTL::MakePipeline(MTLRenderPipelineDescriptor* desc, id<MTLFunction> vertex, id<MTLFunction> fragment, NSString* name, bool prewarm)
+{
+	const GSShaderCompileIndicator::CompileTimer compile_timer;
+	[desc setLabel:name];
+	[desc setVertexFunction:vertex];
+	[desc setFragmentFunction:fragment];
+	NSError* err = nil;
+	MRCOwned<id<MTLRenderPipelineState>> res = MRCTransfer([m_dev.dev newRenderPipelineStateWithDescriptor:desc error:&err]);
+	if (prewarm && err)
+		return {};
+	if (err) [[unlikely]]
+'''
+
+[[files.edits]]
+before = '''
+	[initCommands commit];
+	return true;
+}}
+
+void GSDeviceMTL::Destroy()
+{ @autoreleasepool {
+	FlushEncoders();
+'''
+after = '''
+	WarmPipelineProfile();
+	[initCommands commit];
+	return true;
+}}
+
+void GSDeviceMTL::Destroy()
+{ @autoreleasepool {
+	FlushEncoders();
+	for (const auto& key : m_pipeline_profile)
+	{
+		std::fprintf(stderr, "[GS/Metal-pipeline] %02x %016llx %016llx %08x\n",
+			unsigned(key.vs.key), static_cast<unsigned long long>(key.ps.key_lo),
+			static_cast<unsigned long long>(key.ps.key_hi), unsigned(key.extras.fullkey));
+	}
+	m_pipeline_profile.clear();
+	m_record_pipeline_profile = false;
+'''
+
+[[files.edits]]
+before = '''
+	auto idx = m_hw_pipeline.find(fullsel);
+	if (idx != m_hw_pipeline.end())
+	{
+		[m_current_render.encoder setRenderPipelineState:idx->second];
+		return;
+	}
+
+	bool primid_tracking_init = pssel.date == 1 || pssel.date == 2;
+'''
+after = '''
+	const auto idx = m_hw_pipeline.find(fullsel);
+	id<MTLRenderPipelineState> pipeline = idx != m_hw_pipeline.end() ? idx->second.Get() :
+		CreateHWPipeline(fullsel, blend.IsEffective(cms), false);
+	[m_current_render.encoder setRenderPipelineState:pipeline];
+}
+
+id<MTLRenderPipelineState> GSDeviceMTL::CreateHWPipeline(const PipelineSelectorMTL& fullsel, bool blend_effective, bool prewarm)
+{
+	const auto& vssel = fullsel.vs;
+	const auto& pssel = fullsel.ps;
+	const auto& extras = fullsel.extras;
+	bool primid_tracking_init = pssel.date == 1 || pssel.date == 2;
+'''
+
+[[files.edits]]
+before = '''
+	vssel_mtl.expand = vssel.expand;
+	id<MTLFunction> vs = m_hw_vs[vssel_mtl.key];
+'''
+after = '''
+	vssel_mtl.expand = vssel.expand;
+	if (prewarm && (vssel_mtl.key >= std::size(m_hw_vs) || !m_hw_vs[vssel_mtl.key]))
+		return nil;
+	id<MTLFunction> vs = m_hw_vs[vssel_mtl.key];
+'''
+
+[[files.edits]]
+before = '''
+		auto newps = LoadShader(eft ? @"ps_main_rov_eft" : @"ps_main");
+		ps = newps;
+'''
+after = '''
+		auto newps = LoadShader(eft ? @"ps_main_rov_eft" : @"ps_main", prewarm);
+		if (prewarm && !newps)
+			return nil;
+		ps = newps;
+'''
+
+[[files.edits]]
+before = '''
+	else if (blend.IsEffective(cms))
+'''
+after = '''
+	else if (blend_effective)
+'''
+
+[[files.edits]]
+before = '''
+	auto pipeline = MakePipeline(pdesc, vs, ps, pname);
+
+	[m_current_render.encoder setRenderPipelineState:pipeline];
+	m_hw_pipeline.insert(std::make_pair(fullsel, std::move(pipeline)));
+}
+'''
+after = '''
+	auto pipeline = MakePipeline(pdesc, vs, ps, pname, prewarm);
+	if (prewarm && !pipeline)
+		return nil;
+	const auto entry = m_hw_pipeline.emplace(fullsel, std::move(pipeline)).first;
+	if (!prewarm && m_record_pipeline_profile && m_pipeline_profile.size() < MAX_PIPELINE_HINTS)
+		m_pipeline_profile.push_back(fullsel);
+	return entry->second;
+}
+
+void GSDeviceMTL::WarmPipelineProfile()
+{
+	const char* hints = std::getenv("PS2_GS_METAL_PIPELINES");
+	if (!hints)
+		return;
+	m_record_pipeline_profile = true;
+	const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(250);
+	std::string_view input(hints);
+	unsigned inspected = 0;
+	unsigned ready = 0;
+	while (!input.empty() && inspected < MAX_PIPELINE_HINTS && std::chrono::steady_clock::now() < deadline)
+	{
+		const auto newline = input.find('\n');
+		if (newline == std::string_view::npos)
+			break;
+		const std::string_view hint = input.substr(0, newline);
+		PipelineSelectorMTL selector;
+		inspected++;
+		if (DecodePipelineHint(hint, selector) &&
+			(m_hw_pipeline.contains(selector) || CreateHWPipeline(selector, HintBlendEffective(selector.extras), true)))
+			ready++;
+		else if (hint.size() == PIPELINE_HINT_LENGTH)
+			std::fprintf(stderr, "[GS/Metal-pipeline-rejected] %.*s\n", int(hint.size()), hint.data());
+		input.remove_prefix(newline + 1);
+	}
+	std::fprintf(stderr, "[GS/Metal-warmup] inspected=%u ready=%u\n", inspected, ready);
+}
+'''
+
+[[files]]
+path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.h"
+before_sha256 = "65c4d118e2fabdef6377b35c6401ce5db76c559cfc6ea6754758405a420e0fdc"
+after_sha256 = "07dae43b974db7c062a1df200d9eead28c26119241e6b2d3451c500276e7367a"
+
+[[files.edits]]
+before = '''
+#include <utility>
+'''
+after = '''
+#include <utility>
+#include <vector>
+'''
+
+[[files.edits]]
+before = '''
+	std::unordered_map<PipelineSelectorMTL, MRCOwned<id<MTLRenderPipelineState>>> m_hw_pipeline;
+'''
+after = '''
+	std::unordered_map<PipelineSelectorMTL, MRCOwned<id<MTLRenderPipelineState>>> m_hw_pipeline;
+	std::vector<PipelineSelectorMTL> m_pipeline_profile;
+	bool m_record_pipeline_profile = false;
+'''
+
+[[files.edits]]
+before = '''
+	MRCOwned<id<MTLFunction>> LoadShader(NSString* name);
+	MRCOwned<id<MTLRenderPipelineState>> MakePipeline(MTLRenderPipelineDescriptor* desc, id<MTLFunction> vertex, id<MTLFunction> fragment, NSString* name);
+'''
+after = '''
+	MRCOwned<id<MTLFunction>> LoadShader(NSString* name, bool prewarm = false);
+	MRCOwned<id<MTLRenderPipelineState>> MakePipeline(MTLRenderPipelineDescriptor* desc, id<MTLFunction> vertex, id<MTLFunction> fragment, NSString* name, bool prewarm = false);
+'''
+
+[[files.edits]]
+before = '''
+	// MARK: Main Render Encoder operations
+'''
+after = '''
+	void WarmPipelineProfile();
+	id<MTLRenderPipelineState> CreateHWPipeline(const PipelineSelectorMTL& selector, bool blend_effective, bool prewarm);
+
+	// MARK: Main Render Encoder operations
+'''

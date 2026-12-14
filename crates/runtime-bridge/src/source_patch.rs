@@ -54,6 +54,9 @@ pub(crate) const GS_UPLOAD_HISTORY_PATH: &str = "pcsx2/GS/GSState.cpp";
 pub(crate) const GS_METAL_INIT_PATCH: &str =
     include_str!("../../../patches/pcsx2-gs-metal-init.toml");
 pub(crate) const GS_METAL_INIT_PATH: &str = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm";
+pub(crate) const GS_METAL_PROFILE_PATCH: &str =
+    include_str!("../../../patches/pcsx2-metal-pipeline-profile.toml");
+pub(crate) const GS_METAL_PROFILE_HEADER: &str = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.h";
 
 pub(crate) const GS_VULKAN_FEEDBACK_PATCH: &str =
     include_str!("../../../patches/pcsx2-gs-vulkan-feedback.toml");
@@ -82,6 +85,32 @@ pub(crate) fn gs_metal_init_source(source: &Path) -> Result<String> {
         "Unknown GS Metal-init source"
     );
     apply(&fs::read_to_string(source.join(&patch.path))?, patch)
+}
+
+pub(crate) fn gs_metal_sources(source: &Path) -> Result<(String, Option<String>)> {
+    let device = gs_metal_init_source(source)?;
+    if !cfg!(target_os = "macos") {
+        return Ok((device, None));
+    }
+
+    let patches: Patches = toml::from_str(GS_METAL_PROFILE_PATCH)?;
+    let [implementation, header] = patches.files.as_slice() else {
+        anyhow::bail!("Unknown GS Metal pipeline profile adaptation");
+    };
+    ensure!(
+        implementation.path == GS_METAL_INIT_PATH
+            && header.path == GS_METAL_PROFILE_HEADER
+            && implementation.output.is_none()
+            && header.output.is_none(),
+        "Unknown GS Metal pipeline profile sources"
+    );
+    Ok((
+        apply(&device, implementation)?,
+        Some(apply(
+            &fs::read_to_string(source.join(&header.path))?,
+            header,
+        )?),
+    ))
 }
 
 pub(crate) fn gs_upload_history_source(source: &Path) -> Result<String> {

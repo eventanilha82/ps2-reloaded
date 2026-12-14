@@ -241,6 +241,20 @@ replay e o estado do cache do macOS ficou fora da medição. A integração
 no pacote e o aceite das transições seguem abertos.
 [C664](evidence/gow2-lahkesis-metal-warmup-c664.json).
 
+Em janela com `--native-gs` no macOS, o launcher salva até 256 seletores
+observados pelo GS/Metal. O perfil é separado por jogo e escala e só é
+carregado para a mesma origem verificada do runner. O GS tenta antecipar os
+seletores no início e retira as entradas rejeitadas do perfil. Após 250 ms,
+o aquecimento deixa de iniciar outras compilações. A chamada síncrona em
+curso pode ultrapassar esse limiar. Variantes ausentes são criadas pelo
+caminho original quando o desenho as solicita.
+
+Na ISO sintética, a CLI reabre o perfil, recupera um checksum inválido e
+descarta um seletor rejeitado. Nos replays sem janela a 2×, Hydra e
+Lahkesis antecipam 37 e 67 pipelines e chegam ao mesmo estado, PCM e
+imagem amostrada do runner anterior. A escuta nas transições do pacote
+segue em validação. [C665/C666](evidence/gs-metal-launcher-profile-c665-c666.json).
+
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete
 seu trabalho sem adquirir uma nova imagem de apresentação. Isso evita

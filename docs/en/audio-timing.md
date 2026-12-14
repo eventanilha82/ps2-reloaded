@@ -235,6 +235,21 @@ comes from the same replay and the macOS cache state is outside the
 measurement. Package integration and window-transition acceptance remain open.
 [C664](../evidence/gow2-lahkesis-metal-warmup-c664.json).
 
+In a macOS window with `--native-gs`, the launcher saves up to 256
+selectors observed by GS/Metal. Each game and scale has its own profile,
+which loads only for the same verified runner origin. GS tries the
+selectors at startup and drops rejected entries from the profile. After
+250 ms, warmup stops starting new compilations. An in-flight synchronous
+call can run past that threshold. Missing variants use the original
+creation path when a draw requests them.
+
+On the synthetic ISO, the CLI reopens the profile, recovers from a bad
+checksum and drops a rejected selector. In headless 2× replays, Hydra and
+Lahkesis prebuild 37 and 67 pipelines and match the earlier runner's
+state, PCM and sampled image. Listening through package window
+transitions remains in qualification.
+[C665/C666](../evidence/gs-metal-launcher-profile-c665-c666.json).
+
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring
 a new presentation image. This avoids `nextDrawable` waits in that state;

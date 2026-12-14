@@ -1616,9 +1616,14 @@ and full campaigns explicit.
   C664 prebuilds 67 GS pipelines in a 480-frame replay at 2×. The two
   controls create those variants during drawing. With warmup, the
   in-memory cache supplies every instrumented selector. The state at
-  frame 5810 is identical across the three runs. Profile discovery for other scenes, package
-  integration and listening through window transitions remain open.
+  frame 5810 is identical across the three runs.
   [C664](../evidence/gow2-lahkesis-metal-warmup-c664.json).
+  C665 verifies profile discovery, reuse and recovery through the native
+  CLI on Mac. C666 confirms the effect in headless 2× replays of both
+  GoWs. Hydra and Lahkesis prebuild 37 and 67 pipelines, matching the
+  earlier runner's state, PCM and sampled image. Package integration and
+  listening through window transitions remain open.
+  [C665/C666](../evidence/gs-metal-launcher-profile-c665-c666.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).
