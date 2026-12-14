@@ -385,6 +385,14 @@ Após a cena, os checkpoints 35.132 no Reloaded e 40.862 no PCSX2 reabrem
 na ponta da ponte. Kratos recua com o analógico e permanece na ponta com
 a entrada neutra. [C669](evidence/gow2-lahkesis-bridge-c669.json).
 
+No C670, os dois runtimes voltam à bifurcação. No balcão lateral, R1 abre
+o baú do Olho de Górgona e X fecha a mensagem. O controle mantém o baú
+fechado. Na passagem que desmorona, dois saltos cruzam o vão. O controle
+que conserva só o analógico termina em queda. Após um segundo tramo de
+saltos, o jogo chega ao pátio de Cérbero. Os checkpoints 37.414 e 43.150
+reabrem no início do combate. A mesma sequência de ataque produz combos
+nos dois runtimes. A luta segue aberta. [C670](evidence/gow2-lahkesis-cerberus-c670.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

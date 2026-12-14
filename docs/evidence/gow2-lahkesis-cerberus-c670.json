@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "id": "C670",
+  "date": "2026-12-13",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-bridge-c669.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 35132,
+      "sha256": "0fdaaa57927212d9bf0c7f5a2fdfd759b32292e4bd85363fe38b07ecf341d343"
+    },
+    "pcsx2": {
+      "frame": 40862,
+      "sha256": "8f3ae9e637b62f4b695390d7302d170046800556bc42e43ba5110f8a38471a7b"
+    }
+  },
+  "route": {
+    "return-junction": {
+      "label": "return-junction",
+      "seed": "base",
+      "span": 270,
+      "every": 45,
+      "axis": [
+        "53:lx:255:164"
+      ],
+      "press": [],
+      "save": true
+    },
+    "balcony-anchor": {
+      "label": "balcony-anchor",
+      "seed": "return-junction",
+      "span": 640,
+      "every": 110,
+      "axis": [
+        "60:lx:255:150"
+      ],
+      "press": [
+        "220:r1:152",
+        "526:cross:12"
+      ],
+      "save": true
+    },
+    "junction-diagonal": {
+      "label": "junction-diagonal",
+      "seed": "return-junction",
+      "span": 396,
+      "every": 66,
+      "axis": [
+        "52:lx:22:80",
+        "52:ly:10:80",
+        "136:lx:0:180"
+      ],
+      "press": [],
+      "save": true
+    },
+    "ledge-jump-late": {
+      "label": "ledge-jump-late",
+      "seed": "junction-diagonal",
+      "span": 392,
+      "every": 70,
+      "axis": [
+        "42:ly:0:260"
+      ],
+      "press": [
+        "153:cross:10",
+        "181:cross:11"
+      ],
+      "save": true
+    },
+    "after-jump-left": {
+      "label": "after-jump-left",
+      "seed": "ledge-jump-late",
+      "span": 450,
+      "every": 80,
+      "axis": [
+        "35:lx:0:270"
+      ],
+      "press": [],
+      "save": true
+    },
+    "vault-right-short": {
+      "seed": "after-jump-left",
+      "span": 480,
+      "every": 80,
+      "save": true,
+      "label": "vault-right-short",
+      "axis": [
+        "18:lx:255:20",
+        "45:ly:0:245"
+      ],
+      "press": [
+        "50:cross:12",
+        "78:cross:12"
+      ]
+    },
+    "cerberus-open": {
+      "label": "cerberus-open",
+      "seed": "vault-right-short",
+      "span": 300,
+      "every": 55,
+      "axis": [],
+      "press": [],
+      "save": true
+    },
+    "arena-strike": {
+      "seed": "cerberus-open",
+      "span": 240,
+      "every": 40,
+      "axis": [],
+      "save": false,
+      "label": "arena-strike",
+      "press": [
+        "54:square:7",
+        "71:square:8",
+        "88:triangle:8",
+        "142:square:7",
+        "163:square:7",
+        "185:triangle:8"
+      ]
+    }
+  },
+  "controls": [
+    {
+      "runtime": "reloaded",
+      "control": "balcony-chest-control",
+      "variant": "balcony-chest",
+      "first_planned_button": 35621,
+      "equal_raw_frames_before_input": [
+        35440,
+        35520,
+        35600
+      ],
+      "different_frames_after_input": [
+        35680,
+        35760,
+        35840
+      ]
+    },
+    {
+      "runtime": "reloaded",
+      "control": "ledge-no-jump",
+      "variant": "ledge-jump-late",
+      "first_planned_button": 35949,
+      "equal_raw_frames_before_input": [
+        35840,
+        35910
+      ],
+      "different_frames_after_input": [
+        35980,
+        36050,
+        36120
+      ]
+    },
+    {
+      "runtime": "reloaded",
+      "control": "arena-control",
+      "variant": "arena-strike",
+      "first_planned_button": 37468,
+      "equal_raw_frames_before_input": [
+        37440
+      ],
+      "different_frames_after_input": [
+        37480,
+        37520,
+        37560,
+        37600,
+        37640
+      ]
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "balcony-chest-control",
+      "variant": "balcony-chest",
+      "first_planned_button": 41352,
+      "equal_raw_frames_before_input": [
+        41200,
+        41280
+      ],
+      "different_frames_after_input": [
+        41360,
+        41440,
+        41520,
+        41600
+      ]
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "ledge-no-jump",
+      "variant": "ledge-jump-late",
+      "first_planned_button": 41681,
+      "equal_raw_frames_before_input": [
+        41580,
+        41650
+      ],
+      "different_frames_after_input": [
+        41720,
+        41790,
+        41860
+      ]
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "arena-control",
+      "variant": "arena-strike",
+      "first_planned_button": 43204,
+      "equal_raw_frames_before_input": [
+        43160,
+        43200
+      ],
+      "different_frames_after_input": [
+        43240,
+        43280,
+        43320,
+        43360
+      ]
+    }
+  ],
+  "observed_frames": {
+    "chest_closed_without_r1": {
+      "reloaded": "reloaded/balcony-chest-control/frames/frame_35840.jpg",
+      "pcsx2": "pcsx2/balcony-chest-control/frames/God of War II_frame41600.jpg"
+    },
+    "gorgon_eye_after_holding_r1": {
+      "reloaded": "reloaded/balcony-chest/frames/frame_35840.jpg",
+      "pcsx2": "pcsx2/balcony-chest/frames/God of War II_frame41600.jpg"
+    },
+    "open_chest_after_cross_closes_the_message": {
+      "reloaded": "reloaded/balcony-anchor/frames/frame_35970.jpg",
+      "pcsx2": "pcsx2/balcony-anchor/frames/God of War II_frame41690.jpg"
+    },
+    "fall_without_jumping": {
+      "reloaded": "reloaded/ledge-no-jump/frames/frame_36050.jpg",
+      "pcsx2": "pcsx2/ledge-no-jump/frames/God of War II_frame41790.jpg"
+    },
+    "resumed_on_the_far_ledge": {
+      "reloaded": "reloaded/after-jump-left/frames/frame_36560.jpg",
+      "pcsx2": "pcsx2/after-jump-left/frames/God of War II_frame42320.jpg"
+    },
+    "cerberus_intro_after_entering_the_courtyard": {
+      "reloaded": "reloaded/vault-right-short/frames/frame_36880.jpg",
+      "pcsx2": "pcsx2/vault-right-short/frames/God of War II_frame42640.jpg"
+    },
+    "arena_hounds_after_reopening": {
+      "reloaded": "reloaded/cerberus-open/frames/frame_37400.jpg",
+      "pcsx2": "pcsx2/cerberus-open/frames/God of War II_frame43120.jpg"
+    },
+    "combo_in_the_reopened_arena": {
+      "reloaded": "reloaded/arena-strike/frames/frame_37600.jpg",
+      "pcsx2": "pcsx2/arena-strike/frames/God of War II_frame43320.jpg"
+    }
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 12,
+      "stops": {
+        "after-jump-left": [
+          36637,
+          180258421681,
+          "frame limit reached"
+        ],
+        "arena-control": [
+          37654,
+          185262183725,
+          "frame limit reached"
+        ],
+        "arena-strike": [
+          37654,
+          185262183722,
+          "frame limit reached"
+        ],
+        "balcony-anchor": [
+          36041,
+          177326030163,
+          "frame limit reached"
+        ],
+        "balcony-chest": [
+          35881,
+          176538810967,
+          "frame limit reached"
+        ],
+        "balcony-chest-control": [
+          35881,
+          176538810964,
+          "frame limit reached"
+        ],
+        "cerberus-open": [
+          37415,
+          184086275044,
+          "frame limit reached"
+        ],
+        "junction-diagonal": [
+          35797,
+          176125520884,
+          "frame limit reached"
+        ],
+        "ledge-jump-late": [
+          36188,
+          178049287806,
+          "frame limit reached"
+        ],
+        "ledge-no-jump": [
+          36188,
+          178049287802,
+          "frame limit reached"
+        ],
+        "return-junction": [
+          35402,
+          174182073481,
+          "frame limit reached"
+        ],
+        "vault-right-short": [
+          37116,
+          182615159161,
+          "frame limit reached"
+        ]
+      },
+      "card_preserved": true,
+      "same_input_schedules": true
+    },
+    "pcsx2": {
+      "executions": 12,
+      "stops": {
+        "after-jump-left": [
+          42370,
+          208465135845,
+          "frame limit reached"
+        ],
+        "arena-control": [
+          43390,
+          213483658245,
+          "frame limit reached"
+        ],
+        "arena-strike": [
+          43390,
+          213483658245,
+          "frame limit reached"
+        ],
+        "balcony-anchor": [
+          41772,
+          205522904085,
+          "frame limit reached"
+        ],
+        "balcony-chest": [
+          41612,
+          204735684885,
+          "frame limit reached"
+        ],
+        "balcony-chest-control": [
+          41612,
+          204735684885,
+          "frame limit reached"
+        ],
+        "cerberus-open": [
+          43150,
+          212302829445,
+          "frame limit reached"
+        ],
+        "junction-diagonal": [
+          41528,
+          204322394805,
+          "frame limit reached"
+        ],
+        "ledge-jump-late": [
+          41920,
+          206251081845,
+          "frame limit reached"
+        ],
+        "ledge-no-jump": [
+          41920,
+          206251081845,
+          "frame limit reached"
+        ],
+        "return-junction": [
+          41132,
+          202374027285,
+          "frame limit reached"
+        ],
+        "vault-right-short": [
+          42850,
+          210826793445,
+          "frame limit reached"
+        ]
+      },
+      "card_preserved": true,
+      "same_input_schedules": true
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "0fdaaa57927212d9bf0c7f5a2fdfd759b32292e4bd85363fe38b07ecf341d343",
+      "target": {
+        "frame": 37414,
+        "sha256": "6b0ea192d17e157fb45f4a59a96c747ef4b54346cad221a2b7ff8d334fe5f78b",
+        "version": 46
+      },
+      "bytes": 46295592,
+      "delta_sha256": "ab2d27fb1b220535ae3dc26eb5a7436f7fa3bc69e63bc727bdc10f773c6f8bf1"
+    },
+    "pcsx2": {
+      "frame": 43150,
+      "sha256": "500148ccab12cd006d4252835accd1d6501b9556cd0cdbbca461949a1fa1be8e",
+      "bytes": 18171320,
+      "ee_ram_sha256": "ebae78540a4205ea9b1fe7b2f431c444a8ba3af629505c9500939911552e495d"
+    },
+    "case": "cerberus-open",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-13/C670-lahkesis-passage/C670-lahkesis-passage-proof.zip",
+    "sha256": "a038efb0dbe273a55d38d51d3f01a9ff42819287c1340bda7879031b5a6f493f",
+    "bytes": 33190698,
+    "entries": 287,
+    "supporting_files": {
+      "analyze.py": "44895013ce0fab2a83bf3a61c98d7110bb0b18f5ffc7c00f7a5c8a1d01b5495e",
+      "observations.json": "7d856e775d8d1dce21678cc8663537c5d1ae8649c3bc8db20050aae864404119"
+    }
+  },
+  "scope": "Headless tests of the balcony collectible, crumbling passage, arena entry and initial combat. Reloaded uses GS/Metal at internal 2× with SDL dummy audio. PCSX2 uses its EE recompiler and software GS at 1×. The encounter continues in the preserved checkpoint. Long campaign, retail audio and absolute cross-runtime timing retain separate gates.",
+  "reproduction": {
+    "replay": "Use replay.py and the sealed plans with the C669 checkpoints and C612 card. Relative inputs are identical for each paired run.",
+    "verify": "python3 -B .work/m5-campaign/2026-12-13/C670-lahkesis-passage/analyze.py"
+  }
+}

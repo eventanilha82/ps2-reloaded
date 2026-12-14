@@ -389,6 +389,14 @@ After the scene, Reloaded frame 35,132 and PCSX2 frame 40,862 reopen at the
 tip of the bridge. Kratos moves back with stick input and stays at the tip
 with neutral input. [C669](../evidence/gow2-lahkesis-bridge-c669.json).
 
+In C670, both runtimes return to the junction. On the side balcony, R1 opens
+the Gorgon Eye chest and X closes the message. The control leaves the chest
+closed. Two jumps cross the gap in the crumbling walkway. The stick-only
+control ends in a fall. Another set of jumps reaches the Cerberus courtyard.
+Checkpoints 37,414 and 43,150 reopen at the start of combat. The same attack
+sequence produces combos in both runtimes. The fight remains open.
+[C670](../evidence/gow2-lahkesis-cerberus-c670.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

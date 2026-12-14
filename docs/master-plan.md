@@ -1224,6 +1224,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Em processos novos após a cena, Kratos recua com o analógico e permanece
   na ponta com a entrada neutra. O cartão preserva o hash nas 38 execuções.
   [C669](evidence/gow2-lahkesis-bridge-c669.json).
+  O C670 verifica o baú lateral, cruza a passagem que desmorona com dois
+  saltos e chega ao pátio de Cérbero. O controle com o mesmo analógico
+  termina em queda. Os dois processos retomam na arena e respondem à mesma
+  sequência de ataque. As 24 execuções registradas preservam o cartão.
+  Os checkpoints 37.414 e 43.150 ficam no início da luta.
+  [C670](evidence/gow2-lahkesis-cerberus-c670.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

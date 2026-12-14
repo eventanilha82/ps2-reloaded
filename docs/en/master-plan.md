@@ -1217,6 +1217,12 @@ open while independent work may continue.
   In new processes after the scene, Kratos moves back with stick input and
   stays at the tip with neutral input. The card hash holds across 38 runs.
   [C669](../evidence/gow2-lahkesis-bridge-c669.json).
+  C670 verifies the side chest, crosses the crumbling walkway with two
+  jumps and reaches the Cerberus courtyard. The control with the same
+  stick motion ends in a fall. Both processes reopen in the arena and
+  respond to the same attack sequence. All 24 recorded runs preserve the
+  card. Checkpoints 37,414 and 43,150 remain at the start of the fight.
+  [C670](../evidence/gow2-lahkesis-cerberus-c670.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
