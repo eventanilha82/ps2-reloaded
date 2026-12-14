@@ -71,6 +71,9 @@ class PackageTests(unittest.TestCase):
                         'run-1/cli-options/native-timeout-cleanup.json': '{"group_absent":true}',
                         'Estado de teste/native-result.json': '{"SPU2":"pcsx2"}',
                     }
+                    diagnostic = 'run-1/state/builds/native-probe/games/smoke/explore.log'
+                    detail = b'native discovery failure\n'
+                    exploration_log = b'a' * package_smoke.NATIVE_FAILURE_LOG_BYTES + detail
 
                     def exercise(args, work, consumer, platform, native, upgrade):
                         self.assertFalse(native)
@@ -83,6 +86,9 @@ class PackageTests(unittest.TestCase):
                             report = study / path
                             report.parent.mkdir(parents=True, exist_ok=True)
                             report.write_text(data, encoding='utf-8')
+                        exploration = study / diagnostic
+                        exploration.parent.mkdir(parents=True)
+                        exploration.write_bytes(exploration_log)
                         if fail:
                             raise RuntimeError('simulated proof failure')
                         return {}, {'consumer_directory': str(consumer) if args.keep_consumer else None}
@@ -103,6 +109,10 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual((work / 'proof.log').read_text(), 'retained')
                     self.assertEqual({p.relative_to(work / 'native-reports').as_posix(): p.read_text()
                                       for p in (work / 'native-reports').rglob('*.json')}, receipts)
+                    retained = work / 'native-reports' / diagnostic
+                    self.assertEqual(retained.exists(), fail)
+                    if fail:
+                        self.assertEqual(retained.read_bytes(), exploration_log[-package_smoke.NATIVE_FAILURE_LOG_BYTES:])
                     if not fail:
                         result = json.loads((work / 'result.json').read_text())
                         self.assertEqual(result['consumer_directory'], str(scratch[0]) if keep else None)

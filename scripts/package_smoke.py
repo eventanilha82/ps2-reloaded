@@ -23,19 +23,30 @@ from package_framework import native_platform
 from package_incremental_smoke import consumer_command, verify_consumer_result
 from package_recovery_smoke import check as check_recovery, check_upgrade, extract_candidate, read_archive_catalog
 
+NATIVE_FAILURE_LOG_BYTES = 64 * 1024
 
-def retain_native_reports(consumer, work):
+
+def retain_native_reports(consumer, work, *, failed=False):
+    reports = ('run-*/result.json', 'run-*/**/*-process.json',
+               'run-*/cli-options/result.json', 'run-*/cli-options/*-cleanup.json',
+               'Estado */result.json', 'Estado */native-result.json',
+               'incremental/result.json', 'incremental/processes.json', 'incremental/interrupted-update.json')
+    diagnostics = ('run-*/native-ISO-build.stderr', 'run-*/state/builds/native-*/build.log',
+                   'run-*/state/builds/native-*/games/*/explore.log') if failed else ()
     for study in consumer.glob('*/.work/consumer-native-proof'):
         if study.resolve() != study:
             continue
-        for pattern in ('run-*/result.json', 'run-*/**/*-process.json',
-                        'run-*/cli-options/result.json', 'run-*/cli-options/*-cleanup.json',
-                        'Estado */result.json', 'Estado */native-result.json',
-                        'incremental/result.json', 'incremental/processes.json', 'incremental/interrupted-update.json'):
+        for pattern in (*reports, *diagnostics):
             for source in study.glob(pattern):
-                if source.is_file() and source.resolve() == source:
-                    dest = work / 'native-reports' / source.relative_to(study)
-                    dest.parent.mkdir(parents=True, exist_ok=True)
+                if not source.is_file() or source.resolve() != source:
+                    continue
+                dest = work / 'native-reports' / source.relative_to(study)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if pattern in diagnostics:
+                    with source.open('rb') as log:
+                        log.seek(max(0, source.stat().st_size - NATIVE_FAILURE_LOG_BYTES))
+                        dest.write_bytes(log.read(NATIVE_FAILURE_LOG_BYTES))
+                else:
                     shutil.copyfile(source, dest)
 
 
@@ -113,7 +124,13 @@ def main():
             raise RuntimeError('Consumer must be outside the source checkout')
         try:
             built, result = exercise(args, work, consumer, platform, native, upgrade)
-        finally:
+        except BaseException as failure:
+            try:
+                retain_native_reports(consumer, work, failed=True)
+            except Exception as error:
+                failure.add_note(f'Unable to retain native test reports: {error}')
+            raise
+        else:
             retain_native_reports(consumer, work)
     if args.retain:
         from package_candidate import retain
