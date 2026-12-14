@@ -516,6 +516,16 @@ confirmation with the card intact. Crossing the exit in Reloaded still
 requires validation.
 [C692](../evidence/gow2-lahkesis-siren-finalizers-c692.json).
 
+In C693, two Reloaded runs start from the same checkpoint with L1 held.
+Frame 99835 is identical. Adding alternating left-stick movements
+restores control by frame 99958, when the other run is still stunned.
+In PCSX2, the outdoor altar changes 11,381 bytes in a card copy. The run
+without confirmation leaves its copy intact. In fresh processes,
+selecting slot 10 loads *Pathway to the Steeds* and returns Kratos to the
+altar. Leaving slot 9 selected loads *The Hand Cavern*. Both loads
+preserve the written card. Crossing the exit in Reloaded still requires
+validation. [C693](../evidence/gow2-lahkesis-pathway-save-c693.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

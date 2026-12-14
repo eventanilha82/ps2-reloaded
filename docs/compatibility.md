@@ -514,6 +514,17 @@ O ensaio para antes de confirmar o salvamento, com o cartão intacto.
 A travessia da saída no Reloaded segue em homologação.
 [C692](evidence/gow2-lahkesis-siren-finalizers-c692.json).
 
+No C693, dois ensaios do Reloaded partem do mesmo checkpoint com L1
+pressionado. O quadro 99835 é idêntico. Acrescentar movimentos alternados
+no analógico esquerdo recupera o controle até o quadro 99958, quando a
+outra rodada ainda mostra o atordoamento. No PCSX2, o altar externo altera
+11.381 bytes em uma cópia do cartão. A rodada sem confirmação deixa a
+cópia intacta. Em processos novos, selecionar o slot 10 carrega
+*Pathway to the Steeds* e recoloca Kratos no altar. Manter o slot 9
+selecionado carrega *The Hand Cavern*. Os dois carregamentos preservam
+o cartão gravado. A travessia no Reloaded segue em homologação.
+[C693](evidence/gow2-lahkesis-pathway-save-c693.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

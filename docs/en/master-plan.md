@@ -1380,6 +1380,14 @@ open while independent work may continue.
   reopen the checkpoints with the card intact. Opening and crossing the
   exit in Reloaded still require validation.
   [C692](../evidence/gow2-lahkesis-siren-finalizers-c692.json).
+  In C693, Reloaded recovers from the scream after alternating left-stick
+  movements. The run that only holds L1 is still stunned at the same
+  frame. In PCSX2, the outdoor altar completes a save on an isolated
+  copy. In a fresh process, slot 10, *Pathway to the Steeds*, returns
+  to the same altar. Slot 9 loads the cavern. The run without write
+  confirmation preserves its source card. Crossing the exit and saving
+  at this altar in Reloaded remain open.
+  [C693](../evidence/gow2-lahkesis-pathway-save-c693.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

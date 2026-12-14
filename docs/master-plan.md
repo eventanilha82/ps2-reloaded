@@ -1394,6 +1394,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os checkpoints reabrem em processos novos com o cartão intacto. A
   abertura e a travessia da saída no Reloaded mantêm aceite próprio.
   [C692](evidence/gow2-lahkesis-siren-finalizers-c692.json).
+  No C693, o Reloaded recupera o controle após o grito com movimentos
+  alternados do analógico esquerdo. A rodada que só mantém L1 ainda
+  mostra atordoamento no mesmo quadro. No PCSX2, o altar externo conclui
+  o salvamento em uma cópia isolada. Em um processo novo, o slot 10
+  *Pathway to the Steeds* volta ao mesmo altar. O slot 9 abre a caverna
+  e o controle sem confirmação de gravação preserva o cartão de origem.
+  A travessia e esse save no Reloaded permanecem abertos.
+  [C693](evidence/gow2-lahkesis-pathway-save-c693.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
