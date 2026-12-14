@@ -448,9 +448,17 @@ In C685, both runtimes resume at the altar, climb down the outer wall and
 reach the ceiling sentries by the lower walkway ladder. Omitting the lateral
 wall move returns Kratos to the upper balcony. With earlier grabs, both
 pass the first sentries. Attacks break the cracked arch, and the checkpoints
-reopen on the other side with the card intact. The next group of sentries
-and timing remain under comparison.
+reopen on the other side with the card intact.
 [C685](../evidence/gow2-lahkesis-wall-ceiling-c685.json).
+
+In C686, both runtimes resume before the arch and clear the second sentry
+group. With the same button presses, leaving the stick in neutral or moving
+forward ends in a fall. Turning keeps Kratos on the ceiling. The follow-up
+attacks defeat the last sentry in both runtimes. Both traverse the rest
+of the ceiling, climb the side wall, and reach the top of the bridge
+with one Cross press. The checkpoints reopen there in fresh processes.
+The card hash matches across all runs.
+[C686](../evidence/gow2-lahkesis-second-sentries-c686.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

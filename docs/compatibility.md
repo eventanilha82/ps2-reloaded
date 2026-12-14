@@ -444,8 +444,16 @@ No C685, os dois runtimes retomam no altar, descem a parede externa e chegam
 lateral na parede, Kratos retorna à varanda superior. Com agarrões
 antecipados, os dois passam pelas primeiras sentinelas. Os ataques quebram
 o arco rachado, e os checkpoints reabrem do outro lado com o cartão intacto.
-A nova leva de sentinelas e o timing seguem em comparação.
 [C685](evidence/gow2-lahkesis-wall-ceiling-c685.json).
+
+No C686, os dois runtimes retomam antes do arco e passam pela segunda leva.
+Com os mesmos botões, manter o analógico neutro ou avançar termina em
+queda. Virar mantém Kratos no teto. A sequência seguinte derrota a última
+sentinela nos dois runtimes. Os dois atravessam o restante do teto, sobem
+pela parede lateral e chegam à parte superior da ponte com um
+toque de Cruz. Os checkpoints reabrem ali em processos novos. O cartão
+preserva o hash em todos os ensaios.
+[C686](evidence/gow2-lahkesis-second-sentries-c686.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

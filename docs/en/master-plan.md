@@ -1290,6 +1290,22 @@ open while independent work may continue.
   Retrying through the game menu returns to the bridge before the Cerberus
   arena, the same location recorded in C678.
   [C685](../evidence/gow2-lahkesis-wall-ceiling-c685.json).
+  In C686, reconstruction up to the arch repeats the stop cycles and all
+  177 raw captures from the 30 C685 replays. The 15 Reloaded states retain
+  their hashes. The PCSX2 state files have new hashes. Two reference runs
+  with the same inputs and checkpoint retain the cycles, six captures and
+  14 of the 16 P2S members, including EE RAM. Eight bytes in the internal
+  structures, 36 in SPU2 and the ZIP entry dates differ.
+  Grabs during the second wave keep combat going. With the same button
+  presses, leaving the stick in neutral or moving forward ends in a fall.
+  Turning keeps Kratos on the ceiling. The follow-up attacks defeat the
+  last sentry in both runtimes. The same movement takes both to the ledge
+  via the side wall. One Cross press while climbing lets Kratos reach the
+  top of the broken bridge. The checkpoints reopen on the bridge for 97
+  frames in fresh processes. The first captures after reloading show the
+  hound in different positions, at frame +19 in Reloaded and +2 in PCSX2.
+  The next encounter's timing remains open.
+  [C686](../evidence/gow2-lahkesis-second-sentries-c686.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

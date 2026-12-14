@@ -1298,6 +1298,23 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O reinício pelo menu devolve Kratos à ponte anterior à arena de Cérbero,
   a mesma localização registrada no C678.
   [C685](evidence/gow2-lahkesis-wall-ceiling-c685.json).
+  No C686, a reconstrução até o arco repete os ciclos de parada e as
+  177 capturas brutas dos 30 replays do C685. Os 15 estados do Reloaded
+  conservam os hashes. Os arquivos de estado do PCSX2 têm novos hashes.
+  Dois ensaios da referência com a mesma entrada e o mesmo checkpoint
+  conservam ciclos, seis capturas e 14 das 16 seções do P2S, incluindo a
+  RAM do EE. Diferem oito bytes na estrutura interna, 36 no SPU2 e os
+  horários das entradas do ZIP.
+  Os agarrões durante a segunda leva permitem continuar o combate. Com
+  os mesmos botões, manter o analógico neutro ou avançar termina em queda.
+  Virar mantém Kratos no teto. A sequência seguinte derrota a última
+  sentinela nos dois runtimes. Os mesmos comandos de movimento levam os dois
+  à borda pela parede lateral. Um toque de Cruz durante a subida leva
+  Kratos à parte superior da ponte quebrada. Os checkpoints reabrem na
+  ponte por 97 quadros em processos novos. As primeiras capturas após a
+  retomada mostram o cão em posições distintas, no quadro +19 do Reloaded
+  e +2 do PCSX2. O timing da próxima luta continua em aberto.
+  [C686](evidence/gow2-lahkesis-second-sentries-c686.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

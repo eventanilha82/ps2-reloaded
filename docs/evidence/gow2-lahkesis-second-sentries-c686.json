@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "id": "C686",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-wall-ceiling-c685.json",
+  "previous_case": "reach-ceiling-arch",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 70694,
+      "sha256": "c4f3ceacf9666fc50d8d2d763041531998042f6f5c2cdb1b9a109bfe815bb306",
+      "version": 46,
+      "bytes": 45034048
+    },
+    "pcsx2": {
+      "frame": 73922,
+      "sha256": "ec5d9eef6c5c5186fd058ea5ba55baf75128bcc7126e4061d759e9ba70d3130b",
+      "bytes": 18056180,
+      "ee_ram_sha256": "c1b7aebd39edf62bf8cbc4d39fbd510c4f1572f96df109b0970a507e20cb2936"
+    }
+  },
+  "bootstrap_proof": {
+    "file": ".work/m5-campaign/2026-12-14/C686-lahkesis-second-sentries/C686-pre-arch-bootstrap.zip",
+    "sha256": "a2f7a67ae77bd887a430e51dbf918cafcb1fe9505d4b8a149732e9f13b984e57",
+    "bytes": 23049100,
+    "entries": 185
+  },
+  "reference_control_proof": {
+    "file": ".work/m5-campaign/2026-12-14/C686-lahkesis-second-sentries/C686-reference-controls.zip",
+    "sha256": "7173583631202f21d11fa9cfbacd2cd1b058ae3eceb701fb37ee3d2dacdb4933",
+    "bytes": 110731,
+    "entries": 4,
+    "comparison": {
+      "prior_case": "clear-cracked-arch",
+      "replay_case": "arch-no-early-grab",
+      "reference_repeat_case": "arch-repeat-pcsx2",
+      "same_raw_captures": {
+        "reloaded": 6,
+        "pcsx2": 6
+      },
+      "stops": {
+        "reloaded": {
+          "previous": [
+            71139,
+            350012401926,
+            "frame limit reached"
+          ],
+          "repeated": [
+            71139,
+            350012401926,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "previous": [
+            74367,
+            365894215485,
+            "frame limit reached"
+          ],
+          "repeated": [
+            74367,
+            365894215485,
+            "frame limit reached"
+          ]
+        }
+      },
+      "previous_checkpoint_sha256": "16ea091c89051c5d3d869eb32a8bda5b3f16d71ea0544a34aefb0e1f696dab37",
+      "repeated_checkpoint_sha256": "1268cdfa9057e7cedd1e301f85b028cd5de491437ab3c1ccd6c982bde245dca2",
+      "reference_repeat_sha256": "6c9d722b1f9a5e2e4799b8c95c51349357e7a1dd1750d8558ca0aa7334b660b8",
+      "reference_c685_to_c686": {
+        "members": 16,
+        "identical_payloads": 14,
+        "different_bytes_by_member": {
+          "PCSX2 Internal Structures.dat": 3,
+          "SPU2.bin": 36
+        },
+        "entries_with_new_dates": 16
+      },
+      "reference_c686_repeat": {
+        "members": 16,
+        "identical_payloads": 14,
+        "different_bytes_by_member": {
+          "PCSX2 Internal Structures.dat": 8,
+          "SPU2.bin": 36
+        },
+        "entries_with_new_dates": 16
+      }
+    }
+  },
+  "bootstrap_comparison": {
+    "reloaded": {
+      "replays": 15,
+      "identical_checkpoints": 15,
+      "identical_stop_cycles": 15,
+      "identical_raw_frames": 87,
+      "raw_frames": 87
+    },
+    "pcsx2": {
+      "replays": 15,
+      "identical_checkpoints": 0,
+      "identical_stop_cycles": 15,
+      "identical_raw_frames": 90,
+      "raw_frames": 90
+    }
+  },
+  "same_relative_inputs": [
+    "arch-no-early-grab",
+    "arch-early-grab",
+    "arch-grab-on-wave",
+    "take-second-sentries",
+    "push-through-second-wave",
+    "hold-second-wave",
+    "turn-for-last-sentry",
+    "finish-rear-sentry",
+    "advance-under-bridge",
+    "reach-end-of-ceiling",
+    "scan-west-rim",
+    "climb-bridge-wall",
+    "pull-onto-bridge",
+    "reload-broken-bridge"
+  ],
+  "controls": [
+    {
+      "mode": "reloaded",
+      "control": "arch-no-early-grab",
+      "variant": "arch-early-grab",
+      "field": "press",
+      "omitted": [
+        "108:circle:7",
+        "145:circle:7",
+        "178:circle:7",
+        "214:circle:7",
+        "250:circle:7",
+        "285:circle:7",
+        "320:circle:7",
+        "355:circle:7",
+        "390:circle:7",
+        "425:circle:7"
+      ],
+      "observation": "The arch breaks. The selected late picture remains by the arch without the sentries in view.",
+      "first_input_change_frame": 70802,
+      "equal_capture_frames": [
+        70725,
+        70800
+      ],
+      "different_capture_frames": [
+        70875,
+        70950,
+        71025,
+        71100
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "arch-no-early-grab",
+      "variant": "arch-grab-on-wave",
+      "field": "press",
+      "omitted": [
+        "262:circle:7",
+        "290:circle:7",
+        "318:circle:7",
+        "346:circle:7",
+        "374:circle:7",
+        "402:circle:7",
+        "430:circle:7"
+      ],
+      "observation": "The arch breaks. The selected late picture shows the approaching sentries ahead of Kratos.",
+      "first_input_change_frame": 70956,
+      "equal_capture_frames": [
+        70725,
+        70800,
+        70875,
+        70950
+      ],
+      "different_capture_frames": [
+        71025,
+        71100
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "arch-no-early-grab",
+      "variant": "arch-early-grab",
+      "field": "press",
+      "omitted": [
+        "108:circle:7",
+        "145:circle:7",
+        "178:circle:7",
+        "214:circle:7",
+        "250:circle:7",
+        "285:circle:7",
+        "320:circle:7",
+        "355:circle:7",
+        "390:circle:7",
+        "425:circle:7"
+      ],
+      "observation": "The arch breaks. The selected late picture remains by the arch without the sentries in view.",
+      "first_input_change_frame": 74030,
+      "equal_capture_frames": [
+        73950,
+        74025
+      ],
+      "different_capture_frames": [
+        74100,
+        74175,
+        74250,
+        74325
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "arch-no-early-grab",
+      "variant": "arch-grab-on-wave",
+      "field": "press",
+      "omitted": [
+        "262:circle:7",
+        "290:circle:7",
+        "318:circle:7",
+        "346:circle:7",
+        "374:circle:7",
+        "402:circle:7",
+        "430:circle:7"
+      ],
+      "observation": "The arch breaks. The selected late picture shows the approaching sentries ahead of Kratos.",
+      "first_input_change_frame": 74184,
+      "equal_capture_frames": [
+        73950,
+        74025,
+        74100,
+        74175
+      ],
+      "different_capture_frames": [
+        74250,
+        74325
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "hold-second-wave",
+      "variant": "push-through-second-wave",
+      "field": "axis",
+      "omitted": [
+        "420:ly:0:95",
+        "540:ly:0:100"
+      ],
+      "observation": "Both this forward movement and the no-movement control show the fall or death menu.",
+      "first_input_change_frame": 72042,
+      "equal_capture_frames": [
+        71721,
+        71838,
+        71955,
+        72306
+      ],
+      "different_capture_frames": [
+        72072,
+        72189
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "hold-second-wave",
+      "variant": "turn-for-last-sentry",
+      "field": "axis",
+      "omitted": [
+        "388:ly:255:22"
+      ],
+      "observation": "The turn faces the remaining sentry and stays in ceiling combat past the frame where the no-movement control reaches the death transition.",
+      "first_input_change_frame": 72010,
+      "equal_capture_frames": [
+        71721,
+        71838,
+        71955
+      ],
+      "different_capture_frames": [
+        72072,
+        72189,
+        72306
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "hold-second-wave",
+      "variant": "push-through-second-wave",
+      "field": "axis",
+      "omitted": [
+        "420:ly:0:95",
+        "540:ly:0:100"
+      ],
+      "observation": "Both this forward movement and the no-movement control show the fall or death menu.",
+      "first_input_change_frame": 75272,
+      "equal_capture_frames": [
+        74880,
+        74997,
+        75114,
+        75231
+      ],
+      "different_capture_frames": [
+        75348,
+        75465
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "hold-second-wave",
+      "variant": "turn-for-last-sentry",
+      "field": "axis",
+      "omitted": [
+        "388:ly:255:22"
+      ],
+      "observation": "The turn faces the remaining sentry and stays in ceiling combat past the frame where the no-movement control reaches the death transition.",
+      "first_input_change_frame": 75240,
+      "equal_capture_frames": [
+        74880,
+        74997,
+        75114,
+        75231
+      ],
+      "different_capture_frames": [
+        75348,
+        75465
+      ]
+    }
+  ],
+  "observed_frames": {
+    "reloaded/arch-no-early-grab": "reloaded/arch-no-early-grab/frames/frame_71100.jpg",
+    "reloaded/arch-early-grab": "reloaded/arch-early-grab/frames/frame_71100.jpg",
+    "reloaded/arch-grab-on-wave": "reloaded/arch-grab-on-wave/frames/frame_71100.jpg",
+    "reloaded/arch_debris": "reloaded/arch-no-early-grab/frames/frame_70800.jpg",
+    "pcsx2/arch-no-early-grab": "pcsx2/arch-no-early-grab/frames/God of War II_frame74325.jpg",
+    "pcsx2/arch-early-grab": "pcsx2/arch-early-grab/frames/God of War II_frame74325.jpg",
+    "pcsx2/arch-grab-on-wave": "pcsx2/arch-grab-on-wave/frames/God of War II_frame74325.jpg",
+    "pcsx2/arch_debris": "pcsx2/arch-no-early-grab/frames/God of War II_frame74025.jpg",
+    "reloaded/wave_hits": "reloaded/take-second-sentries/frames/frame_71604.jpg",
+    "pcsx2/wave_hits": "pcsx2/take-second-sentries/frames/God of War II_frame74844.jpg",
+    "reloaded/forward_death": "reloaded/push-through-second-wave/frames/frame_72306.jpg",
+    "pcsx2/forward_death": "pcsx2/push-through-second-wave/frames/God of War II_frame75465.jpg",
+    "reloaded/neutral_death": "reloaded/hold-second-wave/frames/frame_72306.jpg",
+    "pcsx2/neutral_death": "pcsx2/hold-second-wave/frames/God of War II_frame75465.jpg",
+    "reloaded/turned_attack": "reloaded/turn-for-last-sentry/frames/frame_72306.jpg",
+    "pcsx2/turned_attack": "pcsx2/turn-for-last-sentry/frames/God of War II_frame75465.jpg",
+    "reloaded/rear_sentry_reward": "reloaded/finish-rear-sentry/frames/frame_72504.jpg",
+    "pcsx2/rear_sentry_reward": "pcsx2/finish-rear-sentry/frames/God of War II_frame75744.jpg",
+    "reloaded/ceiling_after_last_sentry": "reloaded/finish-rear-sentry/frames/frame_72720.jpg",
+    "pcsx2/ceiling_after_last_sentry": "pcsx2/finish-rear-sentry/frames/God of War II_frame75960.jpg",
+    "reloaded/travel_after_wave": "reloaded/advance-under-bridge/frames/frame_73450.jpg",
+    "pcsx2/travel_after_wave": "pcsx2/advance-under-bridge/frames/God of War II_frame76700.jpg",
+    "reloaded/far_ceiling_edge": "reloaded/reach-end-of-ceiling/frames/frame_74368.jpg",
+    "pcsx2/far_ceiling_edge": "pcsx2/reach-end-of-ceiling/frames/God of War II_frame77688.jpg",
+    "reloaded/bridge_wall_transition": "reloaded/scan-west-rim/frames/frame_74976.jpg",
+    "pcsx2/bridge_wall_transition": "pcsx2/scan-west-rim/frames/God of War II_frame78232.jpg",
+    "reloaded/bridge_ledge_grab": "reloaded/climb-bridge-wall/frames/frame_75221.jpg",
+    "reloaded/broken_bridge_deck": "reloaded/pull-onto-bridge/frames/frame_75375.jpg",
+    "reloaded/broken_bridge_reload": "reloaded/reload-broken-bridge/frames/frame_75400.jpg",
+    "pcsx2/bridge_ledge_grab": "pcsx2/climb-bridge-wall/frames/God of War II_frame78477.jpg",
+    "pcsx2/broken_bridge_deck": "pcsx2/pull-onto-bridge/frames/God of War II_frame78600.jpg",
+    "pcsx2/broken_bridge_reload": "pcsx2/reload-broken-bridge/frames/God of War II_frame78620.jpg"
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 14,
+      "card_preserved": true,
+      "stops": {
+        "arch-no-early-grab": [
+          71139,
+          350012401926,
+          "frame limit reached"
+        ],
+        "arch-early-grab": [
+          71139,
+          350012401925,
+          "frame limit reached"
+        ],
+        "arch-grab-on-wave": [
+          71139,
+          350012401924,
+          "frame limit reached"
+        ],
+        "take-second-sentries": [
+          71623,
+          352393740007,
+          "frame limit reached"
+        ],
+        "push-through-second-wave": [
+          72318,
+          355813223404,
+          "frame limit reached"
+        ],
+        "hold-second-wave": [
+          72318,
+          355813223403,
+          "frame limit reached"
+        ],
+        "turn-for-last-sentry": [
+          72318,
+          355813223402,
+          "frame limit reached"
+        ],
+        "finish-rear-sentry": [
+          72747,
+          357923954883,
+          "frame limit reached"
+        ],
+        "advance-under-bridge": [
+          73521,
+          361732127761,
+          "frame limit reached"
+        ],
+        "reach-end-of-ceiling": [
+          74511,
+          366603046564,
+          "frame limit reached"
+        ],
+        "scan-west-rim": [
+          75030,
+          369156588847,
+          "frame limit reached"
+        ],
+        "climb-bridge-wall": [
+          75247,
+          370224254886,
+          "frame limit reached"
+        ],
+        "pull-onto-bridge": [
+          75382,
+          370888471081,
+          "frame limit reached"
+        ],
+        "reload-broken-bridge": [
+          75478,
+          371360802604,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 15,
+      "card_preserved": true,
+      "stops": {
+        "arch-no-early-grab": [
+          74367,
+          365894215485,
+          "frame limit reached"
+        ],
+        "arch-early-grab": [
+          74367,
+          365894215485,
+          "frame limit reached"
+        ],
+        "arch-grab-on-wave": [
+          74367,
+          365894215485,
+          "frame limit reached"
+        ],
+        "take-second-sentries": [
+          74852,
+          368280473685,
+          "frame limit reached"
+        ],
+        "push-through-second-wave": [
+          75548,
+          371704877205,
+          "frame limit reached"
+        ],
+        "hold-second-wave": [
+          75548,
+          371704877205,
+          "frame limit reached"
+        ],
+        "turn-for-last-sentry": [
+          75548,
+          371704877205,
+          "frame limit reached"
+        ],
+        "arch-repeat-pcsx2": [
+          74367,
+          365894215485,
+          "frame limit reached"
+        ],
+        "finish-rear-sentry": [
+          75978,
+          373820528805,
+          "frame limit reached"
+        ],
+        "advance-under-bridge": [
+          76753,
+          377633621805,
+          "frame limit reached"
+        ],
+        "reach-end-of-ceiling": [
+          77744,
+          382509460725,
+          "frame limit reached"
+        ],
+        "scan-west-rim": [
+          78264,
+          385067923125,
+          "frame limit reached"
+        ],
+        "climb-bridge-wall": [
+          78482,
+          386140509285,
+          "frame limit reached"
+        ],
+        "pull-onto-bridge": [
+          78618,
+          386809645605,
+          "frame limit reached"
+        ],
+        "reload-broken-bridge": [
+          78715,
+          387286897245,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "c4f3ceacf9666fc50d8d2d763041531998042f6f5c2cdb1b9a109bfe815bb306",
+      "target": {
+        "frame": 75381,
+        "sha256": "81724afaab32c958b517b9f831f207a25d2c30efd1cf6aade7242795f6ba8419",
+        "version": 46
+      },
+      "bytes": 46224704,
+      "delta_sha256": "e83a65fb31a3de4d84de2d38a7ea9c24bb159d15c378bb4cc9fe157d7b3ae31f"
+    },
+    "pcsx2": {
+      "frame": 78618,
+      "sha256": "6d248e33967dd07a22cfa00eb2cb5795275c74919f79f70d923b68c0f58f2a1d",
+      "bytes": 18535526,
+      "ee_ram_sha256": "e9d1c0b06b14bc2274a03e8c5a17d1cdedbd6dafb2961232e982dbe3ad86e982"
+    },
+    "case": "pull-onto-bridge",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C686-lahkesis-second-sentries/C686-lahkesis-second-sentries-proof.zip",
+    "sha256": "6e7085f4fd7f86422be00eb317b1de974f7cc97b7a24d52a52fcfdae219aca1e",
+    "bytes": 33687358,
+    "entries": 351,
+    "supporting_files": {
+      "analyze.py": "6fa4fc46005e3db2326011b45403c8b8b4e4d8cf70e1a81640cf17311c344d5d",
+      "observations.json": "fe5469dcf4f79ef38c78e5b7a0cd7ecde12d47efa28d85815e1e66136c7da173"
+    }
+  },
+  "scope": [
+    "Headless retail GoW II from the same pre-arch scene as C685. Reloaded uses GS/Metal at internal 2x with Web Recomp SPU2. The PCSX2 reference uses the software GS at 1x.",
+    "Rebuilding the pre-arch checkpoints uses 15 replays per runtime from the C684 altar states. Every raw capture and EE stop cycle matches the earlier run within its runtime. The Reloaded snapshots match their earlier hashes. PCSX2 ZIP snapshots have new hashes.",
+    "The prior arch control repeats the six raw captures and stop cycles on both engines. A second repeat in PCSX2 from the same anchor also matches all six captures and the stop. Fourteen of 16 P2S payloads match, including EE RAM. The two same-anchor saves differ by eight bytes in the internal structures and 36 in SPU2, besides ZIP entry dates.",
+    "From the recovered checkpoints the two intervention pairs preserve the old movement and Square inputs. They add Circle presses either shortly after the arch breaks or at the start of the approaching sentry wave. The raw captures match the respective control before the change within each runtime.",
+    "After the arch, the repeated grab sequence reaches visible hits and sentry eliminations. In the continuation from the same combat checkpoints, the forward and neutral direction variants reach the death UI in both runtimes. Turning back briefly with the same buttons leaves both attached to the ceiling and still attacking at the last sample.",
+    "The next shared button sequence produces a visible orb reward and ends the second ceiling encounter. Both runtimes then respond to the analog stick and traverse the underside in a fresh process without a sentry in the sampled frames.",
+    "Directional input takes both past the second group, to the far ceiling edge and onto the climbable wall at the left of the bridge.",
+    "The same climb holds Kratos at the lip in both runtimes. An analog up input and one Cross press pull him onto the top of the broken bridge. The paired snapshots reopen on the deck in fresh processes for 97 frames each.",
+    "At the first sample after each deck reload, the hound is visible closer to Kratos in Reloaded and farther to the right in PCSX2. The different sampled positions leave the next encounter and timing comparison open.",
+    "All sessions use the pinned test-card copy and stop at the frame limit. The run-level matrix and proofs are scoped to the inspected path, with full campaign, timing equivalence and release milestones separately open."
+  ],
+  "reproduction": {
+    "bootstrap": "Use archived replay.py as session.py in a new sibling folder. It replays the C685 ancestors of reach-ceiling-arch. While the RAM volume is mounted, seal-bootstrap.py packages the anchor and receipts.",
+    "request_directory": "The launch script is retained in the bootstrap proof. The replay recipe accepts the empty request directory already created by an ancestor. The recorded launch removed that empty directory before the final startup step.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C686-lahkesis-second-sentries/analyze.py"
+  }
+}
