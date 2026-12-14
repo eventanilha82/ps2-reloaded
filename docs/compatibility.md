@@ -455,6 +455,16 @@ toque de Cruz. Os checkpoints reabrem ali em processos novos. O cartão
 preserva o hash em todos os ensaios.
 [C686](evidence/gow2-lahkesis-second-sentries-c686.json).
 
+No C687, os dois runtimes passam pelos cães da ponte com as mesmas
+esquivas. Após alcançar a borda com sequências distintas, os dois usam
+os mesmos saltos para chegar à passarela dos arqueiros. Um comando
+de direção ajusta a aterrissagem no Reloaded. Os checkpoints de
+aterrissagem de cada runtime reabrem na passarela. Os dois bloqueiam com
+L1, avançam pelo combate e sobem pelos escombros ao terraço superior.
+Os checkpoints reabrem no terraço em processos novos. O cartão conserva
+o hash.
+[C687](evidence/gow2-lahkesis-broken-bridge-c687.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

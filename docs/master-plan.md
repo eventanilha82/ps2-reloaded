@@ -1315,6 +1315,28 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   retomada mostram o cão em posições distintas, no quadro +19 do Reloaded
   e +2 do PCSX2. O timing da próxima luta continua em aberto.
   [C686](evidence/gow2-lahkesis-second-sentries-c686.json).
+  No C687, a retomada neutra repete os ciclos de parada do C686 em cada
+  runtime e alinha as capturas nos quadros relativos +6, +45 e +84. Já no
+  primeiro par, o cão aparece em posições distintas. Na rodada com
+  esquivas, os mesmos comandos levam os dois à extremidade da ponte.
+  As sequências para alcançar a borda diferem. A mesma entrada de
+  analógico e Cruz faz os dois cruzarem até a passarela dos arqueiros.
+  Ao reabrir em processo novo, o Reloaded alcança o piso da passarela e
+  morre sob os disparos. O PCSX2 bloqueia disparos e continua recebendo
+  comandos até o limite do trecho.
+  Acrescentar um comando para cima durante o salto leva o Reloaded à
+  extremidade da passarela. A variante com o mesmo comando cai no PCSX2.
+  As capturas de controle coincidem antes desse comando em cada runtime.
+  Com as duas aterrissagens que chegam à extremidade, o teste de defesa
+  reabre em processos novos. L1 mantém Kratos em pé nas últimas amostras
+  dos dois ensaios de 111 quadros. As sequências seguintes repetem
+  esquivas, agarrões e ataques até a recompensa pela primeira finalização
+  na passarela nos dois runtimes. As mesmas entradas de combate levam
+  Kratos até os escombros, e os mesmos saltos sobem ao terraço superior.
+  Sem os quatro pulsos de Cruz, a mesma caminhada termina abaixo do
+  terraço. Os checkpoints da subida reabrem no terraço por 103 quadros
+  em processos novos. O cartão em cópia mantém o hash.
+  [C687](evidence/gow2-lahkesis-broken-bridge-c687.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

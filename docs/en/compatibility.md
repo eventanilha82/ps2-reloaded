@@ -460,6 +460,15 @@ with one Cross press. The checkpoints reopen there in fresh processes.
 The card hash matches across all runs.
 [C686](../evidence/gow2-lahkesis-second-sentries-c686.json).
 
+In C687, both runtimes use the same rolls to pass the bridge hounds.
+After separate approaches to the ledge, both use the same jumps to reach
+the archers' walkway. One stick input adjusts the Reloaded landing.
+Each runtime's landing checkpoint reopens on the walkway. Both block
+with L1, advance through the fight, and climb through the rubble to the
+upper terrace. The checkpoints reopen on the terrace in fresh processes.
+The test card retains its hash.
+[C687](../evidence/gow2-lahkesis-broken-bridge-c687.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

@@ -1306,6 +1306,26 @@ open while independent work may continue.
   hound in different positions, at frame +19 in Reloaded and +2 in PCSX2.
   The next encounter's timing remains open.
   [C686](../evidence/gow2-lahkesis-second-sentries-c686.json).
+  In C687, neutral reload repeats the C686 stop cycles within each runtime
+  and aligns captures at relative frames +6, +45, and +84. The first pair
+  already shows the hound in different positions. The same rolls take
+  both runtimes to the end of the bridge. Different approaches reach the
+  ledge, then the same stick and Cross inputs take both across to the
+  archers' walkway. On reload in a fresh process, Reloaded reaches the
+  walkway floor and dies under fire. PCSX2 blocks shots and continues to
+  respond to inputs until the end of the replay.
+  Adding one upward stick input during the jump puts Reloaded at the end
+  of the walkway. The PCSX2 trial with that input falls. The control
+  captures match before the input within each runtime. Both successful
+  landings reopen in fresh processes for the guard test. L1 keeps Kratos
+  standing in the last samples of both 111-frame runs. The following rolls,
+  grabs and attacks produce a reward for the first archer takedown in both
+  runtimes. The same combat inputs bring Kratos to the rubble, and the
+  same jumps climb to the upper terrace. Removing the four Cross presses
+  leaves Kratos below the terrace with the same movement. The climb
+  checkpoints reopen on the terrace for 103 frames in fresh processes.
+  The copied test card retains its hash.
+  [C687](../evidence/gow2-lahkesis-broken-bridge-c687.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

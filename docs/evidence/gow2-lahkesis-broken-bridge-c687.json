@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "id": "C687",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-second-sentries-c686.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 75381,
+      "sha256": "81724afaab32c958b517b9f831f207a25d2c30efd1cf6aade7242795f6ba8419",
+      "version": 46,
+      "bytes": 46224704
+    },
+    "pcsx2": {
+      "frame": 78618,
+      "sha256": "6d248e33967dd07a22cfa00eb2cb5795275c74919f79f70d923b68c0f58f2a1d",
+      "bytes": 18535526,
+      "ee_ram_sha256": "e9d1c0b06b14bc2274a03e8c5a17d1cdedbd6dafb2961232e982dbe3ad86e982"
+    }
+  },
+  "same_relative_inputs": [
+    "bridge-aligned-neutral",
+    "bridge-right-with-grabs",
+    "bridge-right-with-rage",
+    "bridge-roll-east",
+    "bridge-roll-north",
+    "confirm-archer-walk",
+    "roll-and-grab-archers",
+    "archer-guarded-combos",
+    "advance-along-archers",
+    "climb-centered-gap",
+    "walk-into-terrace-gap",
+    "reopen-upper-terrace"
+  ],
+  "aligned_neutral_capture_hashes": {
+    "reloaded": {
+      "6": "680521667a2146e90515add16a19bee5ff642cfb67a41b35f279803fbc046970",
+      "45": "ad77b885e87ef082b0cb039ced94600989298e266d00d9ae318629746f2db0e5",
+      "84": "73008c5dd08b678493651c4256ee3d9c6813b81f80f0696f5c65165d5353529e"
+    },
+    "pcsx2": {
+      "6": "cac36eaed09b23a7f24caefb64cc3d4652c7b7f79c3380d1c718b1a2dfaca46d",
+      "45": "f776bcccd8e469b905fff7c35426878ab306aa4435a5e7dcd5ee8dbfdca48c9b",
+      "84": "dd9399bb4f41e6e0fc084ae0955cb6505fc673bfddc01db29e70e60b541902dd"
+    }
+  },
+  "same_inputs_after_separate_alignment": [
+    "gap-paced-double-jump",
+    "gap-backwall-landing",
+    "guard-rear-landing"
+  ],
+  "interventions": [
+    {
+      "mode": "reloaded",
+      "control": "bridge-right-with-grabs",
+      "variant": "bridge-right-with-rage",
+      "field": "press",
+      "added": [
+        "3:l3:9",
+        "3:r3:9"
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "bridge-right-with-grabs",
+      "variant": "bridge-right-with-rage",
+      "field": "press",
+      "added": [
+        "3:l3:9",
+        "3:r3:9"
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "gap-paced-double-jump",
+      "variant": "gap-backwall-landing",
+      "field": "axis",
+      "added": [
+        "35:ly:43:95"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 76085,
+      "equal_capture_frames": [
+        76059,
+        76086
+      ],
+      "different_capture_frames": [
+        76113,
+        76140,
+        76167,
+        76194
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "gap-paced-double-jump",
+      "variant": "gap-backwall-landing",
+      "field": "axis",
+      "added": [
+        "35:ly:43:95"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 79323,
+      "equal_capture_frames": [
+        79299
+      ],
+      "different_capture_frames": [
+        79326,
+        79353,
+        79380,
+        79407,
+        79434
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "walk-into-terrace-gap",
+      "variant": "climb-centered-gap",
+      "field": "press",
+      "added": [
+        "42:cross:8",
+        "65:cross:8",
+        "94:cross:8",
+        "118:cross:8"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 77329,
+      "equal_capture_frames": [
+        77319
+      ],
+      "different_capture_frames": [
+        77352,
+        77385,
+        77418,
+        77451
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "walk-into-terrace-gap",
+      "variant": "climb-centered-gap",
+      "field": "press",
+      "added": [
+        "42:cross:8",
+        "65:cross:8",
+        "94:cross:8",
+        "118:cross:8"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 80572,
+      "equal_capture_frames": [
+        80553
+      ],
+      "different_capture_frames": [
+        80586,
+        80619,
+        80652,
+        80685
+      ]
+    }
+  ],
+  "observed_frames": {
+    "reloaded/hound_at_plus_6": "reloaded/bridge-aligned-neutral/frames/frame_75387.jpg",
+    "reloaded/hound_at_plus_45": "reloaded/bridge-aligned-neutral/frames/frame_75426.jpg",
+    "reloaded/hound_at_plus_84": "reloaded/bridge-aligned-neutral/frames/frame_75465.jpg",
+    "reloaded/grabs_death": "reloaded/bridge-right-with-grabs/frames/frame_75740.jpg",
+    "reloaded/rage_visible": "reloaded/bridge-right-with-rage/frames/frame_75460.jpg",
+    "reloaded/rage_death": "reloaded/bridge-right-with-rage/frames/frame_75740.jpg",
+    "reloaded/far_end_after_roll": "reloaded/bridge-roll-east/frames/frame_75720.jpg",
+    "reloaded/launch_ledge": "reloaded/gap-align-native/frames/frame_76048.jpg",
+    "reloaded/crossed_gap": "reloaded/gap-paced-double-jump/frames/frame_76194.jpg",
+    "reloaded/opposite_walkway_reopen": "reloaded/confirm-archer-walk/frames/frame_76230.jpg",
+    "reloaded/archer_death": "reloaded/confirm-archer-walk/frames/frame_76318.jpg",
+    "pcsx2/hound_at_plus_6": "pcsx2/bridge-aligned-neutral/frames/God of War II_frame78624.jpg",
+    "pcsx2/hound_at_plus_45": "pcsx2/bridge-aligned-neutral/frames/God of War II_frame78663.jpg",
+    "pcsx2/hound_at_plus_84": "pcsx2/bridge-aligned-neutral/frames/God of War II_frame78702.jpg",
+    "pcsx2/grabs_encounter": "pcsx2/bridge-right-with-grabs/frames/God of War II_frame78960.jpg",
+    "pcsx2/rage_visible": "pcsx2/bridge-right-with-rage/frames/God of War II_frame78680.jpg",
+    "pcsx2/far_end_after_roll": "pcsx2/bridge-roll-east/frames/God of War II_frame78900.jpg",
+    "pcsx2/launch_ledge": "pcsx2/bridge-reach-door/frames/God of War II_frame79245.jpg",
+    "pcsx2/late_jump_fall": "pcsx2/gap-late-second-jump/frames/God of War II_frame79396.jpg",
+    "pcsx2/crossed_gap": "pcsx2/gap-paced-double-jump/frames/God of War II_frame79434.jpg",
+    "pcsx2/opposite_walkway_reopen": "pcsx2/confirm-archer-walk/frames/God of War II_frame79464.jpg",
+    "pcsx2/shot_blocked": "pcsx2/confirm-archer-walk/frames/God of War II_frame79486.jpg",
+    "pcsx2/reply_attack": "pcsx2/confirm-archer-walk/frames/God of War II_frame79552.jpg",
+    "reloaded/backwall_variant": "reloaded/gap-backwall-landing/frames/frame_76194.jpg",
+    "pcsx2/backwall_variant_fall": "pcsx2/gap-backwall-landing/frames/God of War II_frame79434.jpg",
+    "reloaded/guard_on_far_walkway": "reloaded/guard-rear-landing/frames/frame_76318.jpg",
+    "pcsx2/guard_on_far_walkway": "pcsx2/guard-rear-landing/frames/God of War II_frame79552.jpg",
+    "reloaded/first_archer_engagement": "reloaded/roll-and-grab-archers/frames/frame_76494.jpg",
+    "pcsx2/first_archer_engagement": "pcsx2/roll-and-grab-archers/frames/God of War II_frame79728.jpg",
+    "reloaded/first_archer_reward": "reloaded/archer-guarded-combos/frames/frame_76772.jpg",
+    "pcsx2/first_archer_reward": "pcsx2/archer-guarded-combos/frames/God of War II_frame80036.jpg",
+    "reloaded/beyond_first_archer": "reloaded/advance-along-archers/frames/frame_77248.jpg",
+    "pcsx2/beyond_first_archer": "pcsx2/advance-along-archers/frames/God of War II_frame80512.jpg",
+    "reloaded/terrace_climbed": "reloaded/climb-centered-gap/frames/frame_77451.jpg",
+    "pcsx2/terrace_climbed": "pcsx2/climb-centered-gap/frames/God of War II_frame80685.jpg",
+    "reloaded/walk_control_below_terrace": "reloaded/walk-into-terrace-gap/frames/frame_77451.jpg",
+    "pcsx2/walk_control_below_terrace": "pcsx2/walk-into-terrace-gap/frames/God of War II_frame80685.jpg",
+    "reloaded/terrace_reopen": "reloaded/reopen-upper-terrace/frames/frame_77550.jpg",
+    "pcsx2/terrace_reopen": "pcsx2/reopen-upper-terrace/frames/God of War II_frame80806.jpg"
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 16,
+      "card_preserved": true,
+      "stops": {
+        "bridge-aligned-neutral": [
+          75478,
+          371360802604,
+          "frame limit reached"
+        ],
+        "bridge-right-with-grabs": [
+          75781,
+          372851598966,
+          "frame limit reached"
+        ],
+        "bridge-right-with-rage": [
+          75781,
+          372851598961,
+          "frame limit reached"
+        ],
+        "bridge-roll-east": [
+          75721,
+          372556391767,
+          "frame limit reached"
+        ],
+        "bridge-roll-north": [
+          75896,
+          373417412766,
+          "frame limit reached"
+        ],
+        "gap-align-native": [
+          76051,
+          374180031362,
+          "frame limit reached"
+        ],
+        "gap-paced-double-jump": [
+          76209,
+          374957410321,
+          "frame limit reached"
+        ],
+        "gap-backwall-landing": [
+          76209,
+          374957410321,
+          "frame limit reached"
+        ],
+        "confirm-archer-walk": [
+          76324,
+          375523224123,
+          "frame limit reached"
+        ],
+        "guard-rear-landing": [
+          76319,
+          375498623525,
+          "frame limit reached"
+        ],
+        "roll-and-grab-archers": [
+          76506,
+          376418685964,
+          "frame limit reached"
+        ],
+        "archer-guarded-combos": [
+          76897,
+          378342452885,
+          "frame limit reached"
+        ],
+        "advance-along-archers": [
+          77288,
+          380266219806,
+          "frame limit reached"
+        ],
+        "climb-centered-gap": [
+          77469,
+          381156761524,
+          "frame limit reached"
+        ],
+        "walk-into-terrace-gap": [
+          77469,
+          381156761524,
+          "frame limit reached"
+        ],
+        "reopen-upper-terrace": [
+          77571,
+          381658613766,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 17,
+      "card_preserved": true,
+      "stops": {
+        "bridge-aligned-neutral": [
+          78715,
+          387286897245,
+          "frame limit reached"
+        ],
+        "bridge-right-with-grabs": [
+          79018,
+          388777693605,
+          "frame limit reached"
+        ],
+        "bridge-right-with-rage": [
+          79018,
+          388777693605,
+          "frame limit reached"
+        ],
+        "bridge-roll-east": [
+          78958,
+          388482486405,
+          "frame limit reached"
+        ],
+        "bridge-roll-north": [
+          79134,
+          389348427525,
+          "frame limit reached"
+        ],
+        "bridge-reach-door": [
+          79288,
+          390106126005,
+          "frame limit reached"
+        ],
+        "gap-late-second-jump": [
+          79421,
+          390760501965,
+          "frame limit reached"
+        ],
+        "gap-paced-double-jump": [
+          79447,
+          390888425085,
+          "frame limit reached"
+        ],
+        "gap-backwall-landing": [
+          79447,
+          390888425085,
+          "frame limit reached"
+        ],
+        "confirm-archer-walk": [
+          79563,
+          391459159005,
+          "frame limit reached"
+        ],
+        "guard-rear-landing": [
+          79558,
+          391434558405,
+          "frame limit reached"
+        ],
+        "roll-and-grab-archers": [
+          79746,
+          392359540965,
+          "frame limit reached"
+        ],
+        "archer-guarded-combos": [
+          80138,
+          394288228005,
+          "frame limit reached"
+        ],
+        "advance-along-archers": [
+          80530,
+          396216915045,
+          "frame limit reached"
+        ],
+        "climb-centered-gap": [
+          80712,
+          397112376885,
+          "frame limit reached"
+        ],
+        "walk-into-terrace-gap": [
+          80712,
+          397112376885,
+          "frame limit reached"
+        ],
+        "reopen-upper-terrace": [
+          80815,
+          397619149245,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "81724afaab32c958b517b9f831f207a25d2c30efd1cf6aade7242795f6ba8419",
+      "target": {
+        "frame": 77468,
+        "sha256": "f2eafe5ea385c33d8a0465d0a28d6a87bd941d98e9ccb3dfd20b8a1949989fc8",
+        "version": 46
+      },
+      "bytes": 47042774,
+      "delta_sha256": "43d92fdc453b66c72c64803dd236a4418bceb6ada90f567096b11c572d45fa98"
+    },
+    "pcsx2": {
+      "frame": 80712,
+      "sha256": "95cfd8daffa6fd9be4929b3b67e4c7bffe0663f4ee09960bcac3e516267a17da",
+      "bytes": 18860928,
+      "ee_ram_sha256": "a57140d8e321750dba7e0d566331cec1bf8fb385ceda1a7c0f0bac3fffc79094"
+    },
+    "case": "climb-centered-gap",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C687-lahkesis-broken-bridge/C687-lahkesis-broken-bridge-proof.zip",
+    "sha256": "34909e455b51036a1957ecb8e82b65f15ec720ac153540057889c963431f7c6a",
+    "bytes": 41020720,
+    "entries": 380,
+    "supporting_files": {
+      "analyze.py": "a06ddaac2ad129d9e04bcd18b498a8df7c82a6ebceb74990cfa8e6f9dc547ac4",
+      "observations.json": "5ae2738e619e801bcf81575d990fe066e1928e0934082574e595b77789ec2ee1"
+    }
+  },
+  "scope": [
+    "Retail GoW II in bounded headless runs. Reloaded uses internal 2x GS/Metal and Web Recomp SPU2. PCSX2 uses software GS at 1x. Audio goes to a dummy device.",
+    "Both C686 checkpoints restore by hash. The two native deltas chain from the pinned C684 altar state. PCSX2 uses the saved C686 bridge P2S directly.",
+    "Neutral reload matches the C686 final frame and stop cycle within each runtime. The hound is in different positions after six frames from the respective checkpoint. Captures also align at relative frames 45 and 84.",
+    "Moving right with repeated grabs ends in the death menu in the selected Reloaded samples. The selected PCSX2 samples show the encounter still in progress. Adding only L3 and R3 activates Rage on both and still ends in death in the selected Reloaded sample.",
+    "The same movement and roll inputs pass the dogs and reach the end of the bridge. The leftward approach on Reloaded and the additional forward rolls in PCSX2 establish separate launch states at the railing gap.",
+    "The PCSX2 trial using two separated Cross presses falls short across the gap. The recorded six-pulse Cross sequence with left input reaches the archers' side in both runtimes from their separately aligned states.",
+    "The following fresh process sees Kratos on the archers' walkway in both runtimes. With the same defense and attacks, Reloaded dies under fire in the sampled continuation. PCSX2 blocks incoming shots and responds to the follow-up attacks in the recorded interval.",
+    "In the jump control, adding one upward stick input from the same launch state changes the later captures in each runtime, with equal raw captures before the change. Reloaded lands at the end of the archers' walkway. The PCSX2 variant falls.",
+    "The favorable native landing and the reference landing from the earlier jump both reopen on the walkway and guard with L1 in fresh processes. Both remain standing under fire through the last samples of the 111-frame runs.",
+    "The fresh continuation from the two guard checkpoints uses the same rolls, grabs and attacks to engage the archers.",
+    "The same sequence of attacks and guards produces a visible finisher reward in both runtimes. A follow-up with more movement reaches the far end of the lower walkway with Kratos standing in the last inspected samples.",
+    "The matched terrace inputs jump through the rubble between two columns. With the same analog and guard inputs and the four Cross presses removed, both controls remain below the terrace. Raw captures match within each runtime before the first jump.",
+    "Both successful terrace checkpoints reopen in fresh guarded runs for 103 frames. The last inspected samples place Kratos on the upper terrace.",
+    "The selected runs preserve the pinned test card and reach the configured frame limit. The next encounter above the walkway, the cause of the first hound's phase difference, and M5 acceptance remain open."
+  ],
+  "reproduction": {
+    "anchors": "Reconstruct C684 and apply the two pinned C686 native deltas. Extract the C686 final P2S. No ancestor gameplay runs are needed.",
+    "route": "Use archived replay.py as session.py in a new sibling experiment. Replay the selected plans with their seed dependencies and seal the final pair.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C687-lahkesis-broken-bridge/analyze.py"
+  }
+}
