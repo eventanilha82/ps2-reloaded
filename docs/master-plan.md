@@ -1337,6 +1337,20 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   terraço. Os checkpoints da subida reabrem no terraço por 103 quadros
   em processos novos. O cartão em cópia mantém o hash.
   [C687](evidence/gow2-lahkesis-broken-bridge-c687.json).
+  No C688, os checkpoints do terraço reabrem pelo delta nativo e pelo
+  arquivo P2S. Os dois runtimes chegam ao baú de recuperação. A rodada
+  que só caminha mantém o baú fechado. Segurar R1 libera orbes verdes
+  nos dois, e a barra de vida reaparece cheia no corredor das sentinelas.
+  A primeira tentativa de alcançar diretamente a alavanca termina ao
+  lado dos inimigos na parede. O combate com Fúria leva Kratos para
+  junto do mecanismo nos dois runtimes. Após os agarrões e ataques, o
+  PCSX2 aciona a alavanca com um pulso de R1. O Reloaded aciona após
+  reposicionar Kratos e aplicar quatro pulsos. Em cada runtime, a rodada
+  de controle percorre os mesmos movimentos e fica no piso superior sem R1.
+  As duas retomadas da descida chegam à sala da corrente. As mesmas
+  entradas seguintes acionam a cena da primeira Sirene, que continua
+  em processos novos por 221 quadros. O cartão em cópia mantém o hash.
+  [C688](evidence/gow2-lahkesis-terrace-c688.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

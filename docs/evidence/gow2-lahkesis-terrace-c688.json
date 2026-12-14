@@ -1,0 +1,459 @@
+{
+  "schema": 1,
+  "id": "C688",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-broken-bridge-c687.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 77468,
+      "sha256": "f2eafe5ea385c33d8a0465d0a28d6a87bd941d98e9ccb3dfd20b8a1949989fc8",
+      "version": 46,
+      "bytes": 47042774
+    },
+    "pcsx2": {
+      "frame": 80712,
+      "sha256": "95cfd8daffa6fd9be4929b3b67e4c7bffe0663f4ee09960bcac3e516267a17da",
+      "bytes": 18860928,
+      "ee_ram_sha256": "a57140d8e321750dba7e0d566331cec1bf8fb385ceda1a7c0f0bac3fffc79094"
+    }
+  },
+  "same_relative_inputs": [
+    "survey-terrace-east",
+    "survey-terrace-west",
+    "approach-replenisher",
+    "keep-replenisher-shut",
+    "open-replenisher",
+    "enter-terrace-hall",
+    "rush-hall-lift",
+    "fight-at-hall-wall",
+    "lever-from-combat",
+    "cancel-rage-pull-lever",
+    "grab-lift-sentries",
+    "finish-lift-sentries",
+    "regroup-on-lift",
+    "enter-chain-chamber",
+    "walk-to-chain-arena",
+    "reopen-first-siren"
+  ],
+  "interventions": [
+    {
+      "mode": "reloaded",
+      "control": "keep-replenisher-shut",
+      "variant": "open-replenisher",
+      "field": "press",
+      "added": [
+        "60:r1:190"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 77849,
+      "equal_capture_frames": [
+        77808
+      ],
+      "different_capture_frames": [
+        77856,
+        77904,
+        77952,
+        78000,
+        78048
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "keep-replenisher-shut",
+      "variant": "open-replenisher",
+      "field": "press",
+      "added": [
+        "60:r1:190"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 81095,
+      "equal_capture_frames": [
+        81072
+      ],
+      "different_capture_frames": [
+        81120,
+        81168,
+        81216,
+        81264,
+        81312
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "stay-on-native-lift",
+      "variant": "step-and-pull-native",
+      "field": "press",
+      "added": [
+        "18:r1:9",
+        "44:r1:9",
+        "73:r1:9",
+        "107:r1:16"
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "hold-cleared-lift",
+      "variant": "pull-cleared-lift",
+      "field": "press",
+      "added": [
+        "106:r1:16"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 85521,
+      "equal_capture_frames": [
+        85440
+      ],
+      "different_capture_frames": [
+        85529,
+        85618,
+        85707,
+        85796,
+        85885
+      ]
+    }
+  ],
+  "same_inputs_after_separate_alignment": [],
+  "observed_frames": {
+    "reloaded/chest_found": "reloaded/survey-terrace-west/frames/frame_77656.jpg",
+    "reloaded/chest_control": "reloaded/keep-replenisher-shut/frames/frame_78048.jpg",
+    "reloaded/chest_hold": "reloaded/open-replenisher/frames/frame_77952.jpg",
+    "reloaded/green_orbs": "reloaded/open-replenisher/frames/frame_78048.jpg",
+    "reloaded/health_restored": "reloaded/enter-terrace-hall/frames/frame_78375.jpg",
+    "reloaded/first_lift_approach": "reloaded/rush-hall-lift/frames/frame_78720.jpg",
+    "pcsx2/chest_found": "pcsx2/survey-terrace-west/frames/God of War II_frame80886.jpg",
+    "pcsx2/chest_control": "pcsx2/keep-replenisher-shut/frames/God of War II_frame81312.jpg",
+    "pcsx2/chest_hold": "pcsx2/open-replenisher/frames/God of War II_frame81216.jpg",
+    "pcsx2/green_orbs": "pcsx2/open-replenisher/frames/God of War II_frame81312.jpg",
+    "pcsx2/health_restored": "pcsx2/enter-terrace-hall/frames/God of War II_frame81620.jpg",
+    "pcsx2/first_lift_approach": "pcsx2/rush-hall-lift/frames/God of War II_frame81984.jpg",
+    "reloaded/lever_nearby_during_rage": "reloaded/fight-at-hall-wall/frames/frame_79440.jpg",
+    "reloaded/r1_pulses_during_combat": "reloaded/lever-from-combat/frames/frame_79674.jpg",
+    "reloaded/lever_raised_during_combat": "reloaded/cancel-rage-pull-lever/frames/frame_79937.jpg",
+    "reloaded/sentry_grab": "reloaded/grab-lift-sentries/frames/frame_80244.jpg",
+    "reloaded/sentry_reward": "reloaded/finish-lift-sentries/frames/frame_80990.jpg",
+    "pcsx2/lever_nearby_during_rage": "pcsx2/fight-at-hall-wall/frames/God of War II_frame82680.jpg",
+    "pcsx2/r1_pulses_during_combat": "pcsx2/lever-from-combat/frames/God of War II_frame82908.jpg",
+    "pcsx2/lever_raised_during_combat": "pcsx2/cancel-rage-pull-lever/frames/God of War II_frame83162.jpg",
+    "pcsx2/sentry_grab_reward": "pcsx2/grab-lift-sentries/frames/God of War II_frame83700.jpg",
+    "pcsx2/sentry_reward": "pcsx2/finish-lift-sentries/frames/God of War II_frame84084.jpg",
+    "reloaded/near_after_fight": "reloaded/align-hall-lever/frames/frame_81990.jpg",
+    "reloaded/first_r1_attempt_after_combat": "reloaded/pull-cleared-lift/frames/frame_82859.jpg",
+    "reloaded/upper_floor_control": "reloaded/stay-on-native-lift/frames/frame_82971.jpg",
+    "reloaded/shaft_descending": "reloaded/step-and-pull-native/frames/frame_82971.jpg",
+    "reloaded/bottom_floor": "reloaded/finish-lift-descent/frames/frame_83328.jpg",
+    "pcsx2/near_after_fight": "pcsx2/reach-hall-switch/frames/God of War II_frame85400.jpg",
+    "pcsx2/upper_floor_control": "pcsx2/hold-cleared-lift/frames/God of War II_frame85885.jpg",
+    "pcsx2/shaft_descending": "pcsx2/pull-cleared-lift/frames/God of War II_frame85885.jpg",
+    "pcsx2/bottom_floor": "pcsx2/finish-lift-descent/frames/God of War II_frame86200.jpg",
+    "reloaded/first_siren_scene": "reloaded/walk-to-chain-arena/frames/frame_83895.jpg",
+    "reloaded/first_siren_scene_reopen": "reloaded/reopen-first-siren/frames/frame_84084.jpg",
+    "pcsx2/first_siren_scene": "pcsx2/walk-to-chain-arena/frames/God of War II_frame86751.jpg",
+    "pcsx2/first_siren_scene_reopen": "pcsx2/reopen-first-siren/frames/God of War II_frame86940.jpg"
+  },
+  "recovery": {
+    "native_checkpoints_matching": 16,
+    "reference_frame_and_cycle_stops_matching": 14
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 26,
+      "card_preserved": true,
+      "stops": {
+        "survey-terrace-east": [
+          77700,
+          382293309247,
+          "frame limit reached"
+        ],
+        "survey-terrace-west": [
+          77667,
+          382130945287,
+          "frame limit reached"
+        ],
+        "approach-replenisher": [
+          77790,
+          382736120044,
+          "frame limit reached"
+        ],
+        "keep-replenisher-shut": [
+          78069,
+          384108833522,
+          "frame limit reached"
+        ],
+        "open-replenisher": [
+          78069,
+          384108833525,
+          "frame limit reached"
+        ],
+        "enter-terrace-hall": [
+          78396,
+          385717712761,
+          "frame limit reached"
+        ],
+        "rush-hall-lift": [
+          78760,
+          387508636443,
+          "frame limit reached"
+        ],
+        "fight-at-hall-wall": [
+          79459,
+          390947800322,
+          "frame limit reached"
+        ],
+        "lever-from-combat": [
+          79693,
+          392099108406,
+          "frame limit reached"
+        ],
+        "cancel-rage-pull-lever": [
+          79940,
+          393314378047,
+          "frame limit reached"
+        ],
+        "grab-lift-sentries": [
+          80549,
+          396310731127,
+          "frame limit reached"
+        ],
+        "finish-lift-sentries": [
+          81077,
+          398908554485,
+          "frame limit reached"
+        ],
+        "regroup-on-lift": [
+          81849,
+          402706887123,
+          "frame limit reached"
+        ],
+        "align-hall-lever": [
+          82017,
+          403533467282,
+          "frame limit reached"
+        ],
+        "reach-hall-switch": [
+          82159,
+          404232124327,
+          "frame limit reached"
+        ],
+        "front-of-hall-lever": [
+          82276,
+          404807778362,
+          "frame limit reached"
+        ],
+        "stand-by-hall-lever": [
+          82384,
+          405339151327,
+          "frame limit reached"
+        ],
+        "pull-cleared-lift": [
+          82887,
+          407813971687,
+          "frame limit reached"
+        ],
+        "near-hall-switch-native": [
+          82487,
+          405845923687,
+          "frame limit reached"
+        ],
+        "face-switch-from-front": [
+          82625,
+          406524900247,
+          "frame limit reached"
+        ],
+        "step-and-pull-native": [
+          82993,
+          408335504403,
+          "frame limit reached"
+        ],
+        "stay-on-native-lift": [
+          82993,
+          408335504403,
+          "frame limit reached"
+        ],
+        "finish-lift-descent": [
+          83360,
+          410141188447,
+          "frame limit reached"
+        ],
+        "enter-chain-chamber": [
+          83611,
+          411376138562,
+          "frame limit reached"
+        ],
+        "walk-to-chain-arena": [
+          83905,
+          412822653846,
+          "frame limit reached"
+        ],
+        "reopen-first-siren": [
+          84125,
+          413905080243,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 21,
+      "card_preserved": true,
+      "stops": {
+        "survey-terrace-east": [
+          80944,
+          398253844725,
+          "frame limit reached"
+        ],
+        "survey-terrace-west": [
+          80911,
+          398091480765,
+          "frame limit reached"
+        ],
+        "approach-replenisher": [
+          81035,
+          398701575645,
+          "frame limit reached"
+        ],
+        "keep-replenisher-shut": [
+          81315,
+          400079209245,
+          "frame limit reached"
+        ],
+        "open-replenisher": [
+          81315,
+          400079209245,
+          "frame limit reached"
+        ],
+        "enter-terrace-hall": [
+          81643,
+          401693008605,
+          "frame limit reached"
+        ],
+        "rush-hall-lift": [
+          82008,
+          403488852405,
+          "frame limit reached"
+        ],
+        "fight-at-hall-wall": [
+          82708,
+          406932936405,
+          "frame limit reached"
+        ],
+        "lever-from-combat": [
+          82943,
+          408089164605,
+          "frame limit reached"
+        ],
+        "cancel-rage-pull-lever": [
+          83191,
+          409309354365,
+          "frame limit reached"
+        ],
+        "grab-lift-sentries": [
+          83801,
+          412310627565,
+          "frame limit reached"
+        ],
+        "finish-lift-sentries": [
+          84330,
+          414913371045,
+          "frame limit reached"
+        ],
+        "regroup-on-lift": [
+          85103,
+          418716623805,
+          "frame limit reached"
+        ],
+        "align-hall-lever": [
+          85272,
+          419548124085,
+          "frame limit reached"
+        ],
+        "reach-hall-switch": [
+          85415,
+          420251701245,
+          "frame limit reached"
+        ],
+        "pull-cleared-lift": [
+          85919,
+          422731441725,
+          "frame limit reached"
+        ],
+        "hold-cleared-lift": [
+          85919,
+          422731441725,
+          "frame limit reached"
+        ],
+        "finish-lift-descent": [
+          86205,
+          424138596045,
+          "frame limit reached"
+        ],
+        "enter-chain-chamber": [
+          86457,
+          425378466285,
+          "frame limit reached"
+        ],
+        "walk-to-chain-arena": [
+          86752,
+          426829901685,
+          "frame limit reached"
+        ],
+        "reopen-first-siren": [
+          86973,
+          427917248205,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "f2eafe5ea385c33d8a0465d0a28d6a87bd941d98e9ccb3dfd20b8a1949989fc8",
+      "target": {
+        "frame": 83904,
+        "sha256": "2e0ce096e7d9503d2a26caeb64ee9863da9395a380f4b5f56ac529d6c56a2560",
+        "version": 46
+      },
+      "bytes": 44617729,
+      "delta_sha256": "6eae2465f3de422225f02d32dc4a1bf82fb38c641562062a86e4f1b6168227aa"
+    },
+    "pcsx2": {
+      "frame": 86752,
+      "sha256": "be6878fd01016da9c2d23c805f14d47a0a1ad0a090933d8893625dcbfe04828c",
+      "bytes": 18381602,
+      "ee_ram_sha256": "fa8962caff3ac59c4f3d348003c4414325dc2c629988fdb80297a85adc1844cd"
+    },
+    "case": "walk-to-chain-arena",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C688-lahkesis-terrace/C688-lahkesis-terrace-proof.zip",
+    "sha256": "c14f7318c00d7f47efdea5b4710d243ebb4b6b1c340360b9f4ed5ae43f7b9efa",
+    "bytes": 36799007,
+    "entries": 552,
+    "supporting_files": {
+      "analyze.py": "3c5fce2c136f6675ce011c67ea83c8116f15d8e10cbd8453ff3a276069503ae4",
+      "observations.json": "dea8f7885c6a9ce1bc266d0e22cbb35634a0674ebbd518bbc8983db5cbf322e4",
+      "recovery-origin.json": "4a1a24261abf929c2725a4fa5d4a0d8824ad1f22a91208f11badaad6a10d3408"
+    }
+  },
+  "scope": [
+    "Retail GoW II from the paired C687 terrace checkpoints, with GS/Metal 2x and Web Recomp SPU2 in Reloaded and the PCSX2 software GS at 1x. The runs are headless with dummy audio.",
+    "The same walk along the terrace finds the replenisher. Adding only the held R1 input opens it and releases visible green orbs in both runtimes. The controls keep the chest shut. The health bar is green after both runners reach the corridor.",
+    "The initial rush approaches the lift area and gets caught by enemies along the wall. Those samples alone do not establish an interaction requirement for the lift.",
+    "The matched Rage and attack sequence takes both to the mechanism. R1 attempts while fighting show the lift still raised, with visible sentries. Canceling Rage, advancing and holding R1 also leaves the lift raised in the sampled scene.",
+    "The follow-up grabs and attacks produce visible takedowns or rewards from the sentries in both runtimes.",
+    "Both reach the mechanism after the following combat. With separate positioning, PCSX2 moves the lever with one R1 press. Reloaded stays at the top during its first one-press attempt and descends after repositioning and four R1 inputs. In each runtime the control on that successful alignment retains its movement plan and omits R1. Both control samples remain on the upper floor.",
+    "Fresh runs continue the two descents with entirely neutral input. Both reach the lower floor in front of the room with the large chain.",
+    "A request-name assertion ejected the original RAM session. The requests were persisted and replayed with a reader that rejects malformed names without closing the session. The 16 previously recorded Reloaded checkpoint hashes and the 14 recorded PCSX2 frame and cycle stops match the replay.",
+    "The following matched ordinary movement triggers the first Siren introduction in both runtimes. The scene resumes in fresh processes and remains in progress through the last sampled frames of the 221-frame runs.",
+    "The selected cases reach the frame limit and preserve the pinned test-card hash. The Siren fight, later progression and full campaign acceptance remain open."
+  ],
+  "reproduction": {
+    "anchors": "Restore the C686 landing with the C687 recipe, apply the sealed C687 native delta, and extract the C687 terrace P2S.",
+    "route": "Use archived replay.py as session.py in a new sibling experiment. Replay the plans with their seed dependencies and seal the final pair.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C688-lahkesis-terrace/analyze.py"
+  }
+}

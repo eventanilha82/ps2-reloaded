@@ -465,6 +465,14 @@ Os checkpoints reabrem no terraço em processos novos. O cartão conserva
 o hash.
 [C687](evidence/gow2-lahkesis-broken-bridge-c687.json).
 
+No C688, os dois runtimes alcançam o baú de recuperação no terraço.
+Segurar R1 libera orbes verdes. O controle com a mesma caminhada
+mantém o baú fechado. Os dois chegam com vida recuperada ao corredor
+das sentinelas junto ao elevador. As retomadas da descida chegam à sala
+da corrente. Os mesmos movimentos acionam a cena da primeira Sirene nos
+dois runtimes, com o cartão intacto.
+[C688](evidence/gow2-lahkesis-terrace-c688.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

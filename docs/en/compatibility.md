@@ -469,6 +469,14 @@ upper terrace. The checkpoints reopen on the terrace in fresh processes.
 The test card retains its hash.
 [C687](../evidence/gow2-lahkesis-broken-bridge-c687.json).
 
+In C688, both runtimes reach the replenisher chest on the terrace.
+Holding R1 releases green orbs. The control with the same movement
+leaves the chest shut. Both enter the sentry corridor by the lift
+with restored health. Fresh runs continue the descent to the chain
+chamber. The same movement triggers the first Siren scene in both
+runtimes with the test card intact.
+[C688](../evidence/gow2-lahkesis-terrace-c688.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

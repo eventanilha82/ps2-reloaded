@@ -1326,6 +1326,19 @@ open while independent work may continue.
   checkpoints reopen on the terrace for 103 frames in fresh processes.
   The copied test card retains its hash.
   [C687](../evidence/gow2-lahkesis-broken-bridge-c687.json).
+  In C688, the terrace checkpoints reopen from the native delta and P2S
+  file. Both runtimes reach the replenisher chest. Walking alone leaves
+  the chest shut. Holding R1 releases green orbs in both, and health
+  shows as full on entering the sentry corridor. The first rush toward
+  the lever ends beside enemies near the wall. Fighting with Rage takes
+  Kratos near the mechanism in both runtimes. After the grabs and attacks,
+  one R1 press operates the lever in PCSX2. Reloaded operates it after
+  repositioning Kratos and pressing R1 four times. Each control keeps
+  the same movement without R1 and stays upstairs. Both fresh descents
+  reach the chain chamber. The following matched inputs trigger the
+  first Siren scene, which continues in fresh processes for 221 frames.
+  The test card retains its hash.
+  [C688](../evidence/gow2-lahkesis-terrace-c688.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
