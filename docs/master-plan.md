@@ -2095,6 +2095,12 @@ esticar a saída não atende ao critério.
   Debian amd64 via Rosetta, com 1.066 arquivos conferidos na extração e após
   o reparo. Os dois marcadores sintéticos de save e cache permanecem intactos.
   [C630](evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
+  O ZIP Metal `5ea5445` passa em uma extração HFS+ com caminho acentuado,
+  com boot e retomada da ISO própria, atualização incremental e reparo de
+  cópia parcial. Os boots sem janela dos dois GoWs em 1× e 2× repetem os
+  ciclos e os contadores GS/VU1 do C592. A migração de `bae1ffe` em APFS
+  recusa o manifesto misto, reabre o cache com os mesmos ciclos e preserva
+  sete itens por hash e mtime, incluindo o cartão. [C668](evidence/macos-metal-delivery-c668.json).
 - [x] Compilar e verificar pacotes nativos na CI com dependências fixadas.
   A CI macOS ARM64 verifica o ZIP básico extraído. Linux x86_64/Vulkan
   (Lavapipe) e Windows x86_64/D3D12 (WARP) compilam e executam uma ISO

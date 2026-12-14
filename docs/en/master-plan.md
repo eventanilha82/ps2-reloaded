@@ -2076,6 +2076,12 @@ stretched output does not satisfy the requirement.
   Debian amd64 via Rosetta, with all 1,066 files verified on extraction and
   after repair. Both synthetic save and cache markers remain intact.
   [C630](../evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
+  The `5ea5445` Metal ZIP passes extraction into an accented HFS+ path,
+  synthetic ISO boot and resume, incremental update and partial copy repair.
+  Both GoWs repeat the C592 cycle counts and GS/VU1 counters in headless 1×
+  and 2× boots. The `bae1ffe` upgrade on APFS rejects a mixed manifest,
+  reopens the cache with matching cycles and preserves the hash and mtime of
+  seven items, including the card. [C668](../evidence/macos-metal-delivery-c668.json).
 - [x] Build and verify native packages in CI with pinned dependencies.
   macOS ARM64 CI verifies the extracted baseline ZIP. Linux x86_64/Vulkan
   (Lavapipe) and Windows x86_64/D3D12 (WARP) build and run an owned ISO

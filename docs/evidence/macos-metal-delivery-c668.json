@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "C668",
+  "date": "2026-12-13",
+  "source_commit": "5ea5445d4242725cae5e73e084297996469a3116",
+  "source_worktree_dirty": false,
+  "host": "Apple M4 macOS ARM64",
+  "backend": "metal",
+  "artifact": {
+    "file": "dist/ci/macos-aarch64/5ea5445d4242725cae5e73e084297996469a3116-1797209733479485000/ps2-reloaded-macos-arm64-1797209453715454000.zip",
+    "sha256": "863631a2ad9b0dcfeaec863cd2da3145a3a7df5fe229b5c9b5cf955bec9e4408",
+    "bytes": 49695521,
+    "files_verified": 5130,
+    "launcher_sha256": "ead80e0c741313f43da6aec98087b0cc74734f2c8a11b342900a5cef485c5b66",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "available_developer_id_application_identities": 0
+  },
+  "unicode_path": {
+    "same_file": true,
+    "pathlib_differs_from_rust": true,
+    "directory_entry_matches_rust": true,
+    "filesystem_cwd_matches_rust": true,
+    "requested_NFC": true,
+    "reported_NFD": true
+  },
+  "synthetic_fixture": {
+    "frames_per_run": 8,
+    "scales": [
+      1,
+      2
+    ],
+    "whole_resume_equal": true,
+    "CLI_options_passed": true,
+    "incremental_passed": true,
+    "partial_install_refused_and_repaired": true,
+    "repaired_items_preserved": 7
+  },
+  "upgrade": {
+    "from_source": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+    "from_archive_sha256": "270b8c80e8b5fcd67012c6ae90af24bb201bfaaa194673cc811e939820c44d28",
+    "mixed_manifest_refused": true,
+    "boot_frames": 8,
+    "boot_cycles": [
+      40402403
+    ],
+    "protected_items_SHA256_and_mtime": 7
+  },
+  "retail_headless": {
+    "gow1": {
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "runner_sha256": "22017dd241bac469e09ab204fa69a9a72a780e82b112124dd1436d2fec06e750",
+      "origin_sha256": "5d00205c9d0e409b83a4234e2c66aa1eb9684bd86bdddabdf3dddb6747dea970",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "runs": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "gs": [
+            1500,
+            191590993,
+            14265909,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "dcf9826716b3625d75cfe9c030cf504be089fff73fe09e0d7eeed7b9571eedb5"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "gs": [
+            1500,
+            191590993,
+            14707134,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "ec67f590df0143111294bb7c902b30f802061fc381b91206d15c4ef9f84e3b76"
+        }
+      ]
+    },
+    "gow2": {
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "runner_sha256": "5741c4dab1a5793e546576849d1c36feee38bbb279187ab15c8475b59de997fb",
+      "origin_sha256": "665eafe1d437cfd9c9f4a55107f0d3d0d7c4e9e385451d7ca4d3f6468a45e42d",
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "runs": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "gs": [
+            1500,
+            290150480,
+            4852223,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "e862e77e9ee06dab56f18a982f471a1693f6a73572ea013e11288c8a2f7d9789"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "gs": [
+            1500,
+            290150480,
+            4867770,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_sha256": "f90dd892109a2e7c3c3393be2d80979561e5426d46d4fd8236b1c69b0b957e78"
+        }
+      ]
+    }
+  },
+  "retail_baseline": {
+    "file": "docs/evidence/macos-metal-c592-retail.json",
+    "sha256": "03143e7ed07e088867bc596f58ef5ae3a9a393de6be283aae18e02168ac8a756",
+    "edition_ELF_card_stop_and_GS_VU1_counters_match": true
+  },
+  "closed_command_groups": {
+    "current": 28,
+    "upgrade": 36,
+    "retail": 11
+  },
+  "local_suite": {
+    "command": "scripts/check.sh",
+    "rust": 74,
+    "python": 140,
+    "passed": true
+  },
+  "reproduction": {
+    "producer": "python3 -B scripts/package_smoke.py --retain --keep-consumer --work <fresh> --gs-input-package <verified-metal-package>",
+    "upgrade": "python3 -B scripts/package_smoke.py --work <fresh> --upgrade <predecessor> <current>",
+    "retail": "Run the bundled retail.py with the verified consumer still mounted and the two original ISOs read-only",
+    "receipt": "python3 -B .work/m7-closeout/2026-12-13/C668-macos-delivery/seal.py"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-13/C668-macos-delivery/C668-macos-delivery-proof.zip",
+    "sha256": "857e369e49c186310c91ab63031775e5b15e58fc6f84aa9133244a183cfb7dd7",
+    "bytes": 230710
+  },
+  "limits": "Prepared Mac, fresh extracted consumer, headless game boots and synthetic recovery. Gameplay, audio audition, physical x86 validation, notarization and hosted CI for this revision remain open."
+}
