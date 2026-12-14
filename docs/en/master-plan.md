@@ -1676,6 +1676,15 @@ and full campaigns explicit.
   created during drawing. Supervised listening, sustained profiling and
   final package acceptance remain open.
   [C667](../evidence/gow2-lahkesis-metal-coreaudio-c667.json).
+  C679 measures 5,460 GoW I frames from the altar to Hydra combat.
+  In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
+  presentations/s over about 86 seconds in focus. The 2× and 4× window
+  samples are shorter after focus loss. The 4× trace at 3840×2160 records
+  94 presentations. Focus is lost during warm-up. All five runs
+  reach the frame limit and record 21,355 CoreAudio callbacks with zero
+  underruns. The 2× scene still reports 51,204 interpreted VU1 calls.
+  Sustained 4K and listening acceptance remain open.
+  [C679](../evidence/gow1-hydra-sustained-metal-c679.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

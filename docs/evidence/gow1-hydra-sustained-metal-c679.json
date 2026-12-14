@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "id": "C679",
+  "date": "2026-12-14",
+  "build_revision": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "m4_arm64": true,
+  "game": "God of War I SCUS_973.99",
+  "scene": "The Hydra Attacks: altar, chests, deck, cinematic and combat",
+  "backend": "GS/Metal",
+  "mixer": "web-recomp",
+  "runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+  "present_probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+  "audio_device": {
+    "status": 0,
+    "available": 1,
+    "transport": 1651274862
+  },
+  "previous_receipt": "docs/evidence/gow1-hydra-metal-scale-c636.json",
+  "previous_proof_sha256": "60c24ef924d5b36e7e080ac819ac9c2b4dc6acd81097a0eafdf8d437ba2269b1",
+  "guest_frames": 5460,
+  "headless_preview": {
+    "stop": [
+      8580,
+      42214614842,
+      "frame limit reached"
+    ],
+    "interpreted_VU1": 51204,
+    "captures": {
+      "frame_03680.ppm": "398697450ea28281b02bf9d8055e14ea51c250c1e86d8e3ef85ff0c99fcb68ae",
+      "frame_04600.ppm": "2d6d56b62be57d28a3adcb6809dd594a03bba6a412b5f2435b5eac7448f1efd9",
+      "frame_05520.ppm": "a5cf015a80bb0469ca60468da48a5386c16e070a62ebf7111888a8a3fe52d245",
+      "frame_06440.ppm": "fc3355ce8583c2c7248e862c5353c2748f51f7a55aa3dd5ee82c1062f670aade",
+      "frame_07360.ppm": "7ce6274f6f6a5ad482281dc0e4eafae3c0365c57224426943eddffdd97247047",
+      "frame_08280.ppm": "829322b313ae08e7cb1e137a5e13e6ce86087c48923e9a9bcafd1a1f04ddace7"
+    }
+  },
+  "warmup_excluded_ms": 5000,
+  "cases": {
+    "4x-window": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 4,
+      "mode": "window",
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "interpreted_VU1": 51204,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "raster_px": [
+        2048,
+        1792
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 3346,
+        "published_acquisitions": 3346,
+        "callbacks": 3346,
+        "callbacks_with_zero_presented_time": 10,
+        "positive_callbacks": 3336,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 5.770958
+      },
+      "present": {
+        "intervals": 1783,
+        "measured_seconds": 29.817,
+        "presentations_per_second": 59.798,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666875,
+        "p99_ms": 16.667,
+        "max_ms": 33.333625,
+        "over_25_ms": 6
+      },
+      "at_least_60_seconds_focused": false,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 74.0,
+        "GPU_command_ms_per_host_frame": 8.62,
+        "EE_wait_pct": 72.0,
+        "VU_wait_pct": 68.0,
+        "GS_wait_pct": 84.0,
+        "resident_MB": 205.0,
+        "audio_queue_ms": 86.0
+      },
+      "focused_host_samples": 31,
+      "checkpoint_sha256": "2bee72180db15627088b2edfc0b7f351ab6b409b2de4842e4a591d5d28d9fd41"
+    },
+    "2x-window": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 2,
+      "mode": "window",
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "interpreted_VU1": 51204,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "raster_px": [
+        1024,
+        896
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 1101,
+        "published_acquisitions": 1101,
+        "callbacks": 1101,
+        "callbacks_with_zero_presented_time": 6,
+        "positive_callbacks": 1095,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.588333
+      },
+      "present": {
+        "intervals": 794,
+        "measured_seconds": 13.25,
+        "presentations_per_second": 59.924,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667042,
+        "max_ms": 33.3335,
+        "over_25_ms": 1
+      },
+      "at_least_60_seconds_focused": false,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 86.5,
+        "GPU_command_ms_per_host_frame": 5.390000000000001,
+        "EE_wait_pct": 77.0,
+        "VU_wait_pct": 59.0,
+        "GS_wait_pct": 86.5,
+        "resident_MB": 260.0,
+        "audio_queue_ms": 88.0
+      },
+      "focused_host_samples": 18,
+      "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578"
+    },
+    "1x-window": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 1,
+      "mode": "window",
+      "GS": [
+        8580,
+        1053562346,
+        93155690,
+        0
+      ],
+      "interpreted_VU1": 51204,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "raster_px": [
+        512,
+        448
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 5458,
+        "published_acquisitions": 5458,
+        "callbacks": 5458,
+        "callbacks_with_zero_presented_time": 8,
+        "positive_callbacks": 5450,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.477833
+      },
+      "present": {
+        "intervals": 5150,
+        "measured_seconds": 85.917,
+        "presentations_per_second": 59.942,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666958,
+        "p99_ms": 16.667042,
+        "max_ms": 33.333542,
+        "over_25_ms": 5
+      },
+      "at_least_60_seconds_focused": true,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 41.0,
+        "GPU_command_ms_per_host_frame": 1.01,
+        "EE_wait_pct": 69.0,
+        "VU_wait_pct": 99.0,
+        "GS_wait_pct": 93.5,
+        "resident_MB": 366.0,
+        "audio_queue_ms": 85.5
+      },
+      "focused_host_samples": 90,
+      "checkpoint_sha256": "c1b5da07477f7b69097709afdf5b836e0063d2ea66d4b9a5d4a337755cb4c545"
+    },
+    "3x-window": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 3,
+      "mode": "window",
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "interpreted_VU1": 51204,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "raster_px": [
+        1536,
+        1344
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 5437,
+        "published_acquisitions": 5437,
+        "callbacks": 5437,
+        "callbacks_with_zero_presented_time": 6,
+        "positive_callbacks": 5431,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.648125
+      },
+      "present": {
+        "intervals": 5133,
+        "measured_seconds": 85.95,
+        "presentations_per_second": 59.721,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667125,
+        "max_ms": 83.333708,
+        "over_25_ms": 19
+      },
+      "at_least_60_seconds_focused": true,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 41.0,
+        "GPU_command_ms_per_host_frame": 1.545,
+        "EE_wait_pct": 69.0,
+        "VU_wait_pct": 99.0,
+        "GS_wait_pct": 92.5,
+        "resident_MB": 401.0,
+        "audio_queue_ms": 85.0
+      },
+      "focused_host_samples": 90,
+      "checkpoint_sha256": "67b4f555403916ca95e84a027094012847977526322fceea1a800a4d8b20d315"
+    }
+  },
+  "failure": null,
+  "incomplete_cases": {
+    "4x-uhd": {
+      "failure": "AssertionError()",
+      "exit": 0,
+      "reaped": true,
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "presentations_by_output": {
+        "1920x1440": 128,
+        "3840x2160": 94
+      },
+      "present_trace_ended_ms_after_confirmed_focus": 3985.524,
+      "lost_focus_during_warmup": true,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      }
+    }
+  },
+  "earlier_2x_window": {
+    "proof": ".work/m6-native-window/2026-12-14/C679-hydra-sustained/C679-resize-identifier-control.zip",
+    "sha256": "f94acbed06bb4f40fc21c6a1170e1e0913e9634b114e4da030039eec4be56f60",
+    "present": {
+      "intervals": 2900,
+      "measured_seconds": 48.5,
+      "presentations_per_second": 59.794,
+      "p50_ms": 16.66675,
+      "p95_ms": 16.666917,
+      "p99_ms": 16.667125,
+      "max_ms": 50.000375,
+      "over_25_ms": 8
+    },
+    "audio_underruns": 0,
+    "following_uhd_case": "The original helper rejected the different test bundle identifier."
+  },
+  "scope": "Controlled replay with actual CAMetalDrawable display times and built-in CoreAudio counters. The input reaches combat in the headless image control. This is a scene and build-specific measurement without a listener acceptance or a full campaign in the windows.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-14/C679-hydra-sustained/C679-hydra-sustained-proof.zip",
+    "sha256": "77dfd993b7f485ccc85fccc9fe816eef668f4f6593d80cdc59dd1cb812d36f3a",
+    "bytes": 828444,
+    "entries": 50,
+    "verification_file_sha256": "e9f2a0ae0e91da9cda5fac55e84d13d65444c6a1be864d15730010722758368c",
+    "trace_parser_sha256": "d37b0c1a1cd4382d6cf36043af673266b50a55548a894a0af095d41c715eb933"
+  },
+  "reproduction": {
+    "prepare": "Use a new sibling directory and copy run.py from the archive.",
+    "run": "python3 -B run.py, then inspect the preview and send measure to the process.",
+    "verify": "python3 -B .work/m6-native-window/2026-12-14/C679-hydra-sustained/analyze.py"
+  }
+}

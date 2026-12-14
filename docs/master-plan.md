@@ -1686,6 +1686,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   criadas durante o desenho. A escuta acompanhada, o desempenho sustentado
   e o aceite do pacote final continuam em validação.
   [C667](evidence/gow2-lahkesis-metal-coreaudio-c667.json).
+  O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
+  Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
+  por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais
+  curtas após perda de foco. O traço 4× com saída 3840×2160 registra 94
+  apresentações. A perda de foco ocorre durante o aquecimento.
+  As cinco execuções chegam ao limite de quadros e somam 21.355 callbacks
+  CoreAudio sem faltas. O trecho em 2× ainda registra 51.204 chamadas VU1
+  interpretadas. O aceite 4K sustentado e a escuta seguem em homologação.
+  [C679](evidence/gow1-hydra-sustained-metal-c679.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
