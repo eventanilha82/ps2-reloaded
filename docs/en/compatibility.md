@@ -394,7 +394,7 @@ the Gorgon Eye chest and X closes the message. The control leaves the chest
 closed. Two jumps cross the gap in the crumbling walkway. The stick-only
 control ends in a fall. Another set of jumps reaches the Cerberus courtyard.
 Checkpoints 37,414 and 43,150 reopen at the start of combat. The same attack
-sequence produces combos in both runtimes. The fight remains open.
+sequence produces combos in both runtimes.
 [C670](../evidence/gow2-lahkesis-cerberus-c670.json).
 
 In C673, Circle grabs and throws the smaller hounds in both runtimes.
@@ -402,9 +402,16 @@ After death, X selects restart and returns Kratos to the bridge. The C670
 inputs cross the passage again and reopen the fight. The same approach and
 R1 input open the green chest in both runtimes. Checkpoints 44,217 and
 48,628 preserve combat after replenishing health and reopen in fresh
-processes. The card hash stays the same. Defeating Cerberus and saving at
-the next altar remain open.
+processes. The card hash stays the same.
 [C673](../evidence/gow2-cerberus-retry-c673.json).
+
+In C674, both runtimes open the blue chest and complete all three Cerberus
+takedowns. In each runtime, alternating the left stick during the grab
+frees Kratos earlier than the control with the same button inputs.
+Both post-victory checkpoints reopen in fresh processes, with smaller
+hounds still active and the card intact. Both reach the third statue's
+recess. Saving at the next altar remains open.
+[C674](../evidence/gow2-cerberus-takedown-c674.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

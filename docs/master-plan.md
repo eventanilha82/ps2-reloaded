@@ -1236,9 +1236,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   do agarrão de Cérbero coincidem antes de alternar o analógico esquerdo.
   A captura seguinte muda. A mesma aproximação e o R1 abrem o baú verde
   nos dois runtimes. Os checkpoints 44.217 e 48.628 retomam o combate com
-  o cartão intacto. A derrota de Cérbero e o altar seguinte mantêm aceite
-  próprio.
-  [C673](evidence/gow2-cerberus-retry-c673.json).
+  o cartão intacto. [C673](evidence/gow2-cerberus-retry-c673.json).
+  No C674, os dois runtimes abrem o baú azul e derrotam Cérbero com as
+  três finalizações de Círculo. Em cada runtime, o par que varia apenas
+  o analógico esquerdo tem capturas iguais antes do comando e mostra
+  a saída mais cedo do agarrão. Os estados após a vitória reabrem em
+  processos novos com o cartão intacto. Os dois runtimes chegam ao
+  nicho da terceira estátua. O save no altar seguinte e o carregamento
+  pelo menu conservam aceite próprio.
+  [C674](evidence/gow2-cerberus-takedown-c674.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

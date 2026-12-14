@@ -1229,9 +1229,15 @@ open while independent work may continue.
   Cerberus's grab match before alternating the left stick. The next capture
   changes. The same approach and R1 input open the green chest in both
   runtimes. Checkpoints 44,217 and 48,628 resume combat with the card
-  intact. Defeating Cerberus and reaching the next altar retain their own
-  acceptance criteria.
-  [C673](../evidence/gow2-cerberus-retry-c673.json).
+  intact. [C673](../evidence/gow2-cerberus-retry-c673.json).
+  In C674, both runtimes open the blue chest and defeat Cerberus with
+  the three Circle takedowns. In each runtime, the pair that varies
+  only the left stick matches before the input and shows an earlier
+  escape from the grab. The post-victory states reopen in fresh
+  processes with the card intact. Both runtimes reach the third
+  statue's recess. Saving at the next altar and loading from the menu
+  retain their own acceptance criteria.
+  [C674](../evidence/gow2-cerberus-takedown-c674.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

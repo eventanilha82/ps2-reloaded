@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 13/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 14/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -12,13 +12,12 @@ motores e mecanismos com uma terceira ISO comercial.
 
 ## Checklist de M5 a M7
 
-- **M5 em andamento.** O DualShock 4 foi validado em GoW II. Os testes de
-  Lahkesis verificaram o reinício pela ponte e o retorno à luta de Cérbero
-  no Reloaded e no PCSX2.
+- **M5 em andamento.** O DualShock 4 foi validado em GoW II. O Reloaded e o
+  PCSX2 derrotaram Cérbero em Lahkesis e retomaram após a vitória.
   Faltam as campanhas completas, sessões prolongadas e diferenças de estado
   e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
-  [Lahkesis](evidence/gow2-cerberus-retry-c673.json) ·
+  [Lahkesis](evidence/gow2-cerberus-takedown-c674.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. Faltam
@@ -290,7 +289,8 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW II — travessia das grades no PCSX2 | O PCSX2 recolhe o corpo e desce com ele. O corpo na placa mantém a primeira grade aberta. A segunda abre com a manivela e fecha ao esperar. A sequência de analógico de C657 atravessa as duas grades. O quadro 29.390 reabre no pátio. [C659](evidence/gow2-lahkesis-reference-gates-c659.json) |
 | GoW II — ponte levadiça de Lahkesis | R1 baixa a ponte nos dois runtimes. O avanço aciona a cinemática e as retomadas chegam de volta à ponte. Os checkpoints 35.132 e 40.862 reabrem na ponta e o analógico volta a mover Kratos. O cartão preserva o hash. [C669](evidence/gow2-lahkesis-bridge-c669.json) |
 | GoW II — chegada a Cérbero | O baú lateral abre com R1 nos dois runtimes. Dois saltos cruzam a passagem que desmorona. A rodada com apenas o analógico termina em queda. Os checkpoints 37.414 e 43.150 reabrem no pátio, onde os comandos de ataque produzem combos. O cartão preserva o hash. [C670](evidence/gow2-lahkesis-cerberus-c670.json) |
-| GoW II — reinício em Cérbero | Círculo arremessa os cães menores. Os dois runtimes voltam à ponte pelo menu de morte e repetem a travessia. R1 abre o baú verde e os dois checkpoints reabrem durante o combate. A derrota do chefe e o altar seguinte seguem abertos. [C673](evidence/gow2-cerberus-retry-c673.json) |
+| GoW II — reinício em Cérbero | Círculo arremessa os cães menores. Os dois runtimes voltam à ponte pelo menu de morte e repetem a travessia. R1 abre o baú verde e os dois checkpoints reabrem durante o combate. [C673](evidence/gow2-cerberus-retry-c673.json) |
+| GoW II — derrota de Cérbero | Os dois runtimes abrem o baú azul e completam as três finalizações. Os controles que variam só o analógico esquerdo mostram uma saída mais cedo do agarrão nos dois. Os checkpoints após a vitória reabrem com o cartão intacto. O altar seguinte segue em homologação. [C674](evidence/gow2-cerberus-takedown-c674.json) |
 | IPU — FDEC e DMA de entrada | A contagem zero em modo normal inicia uma volta do contador de 16 bits. Normal zero, normal um e tag `END` vazia coincidem com o PCSX2 nos 208 bytes da fixture. [DMA](evidence/ipu-dma-normal-zero.json) |
 | IPU — FIFO e espera do FDEC | Separar a fila do buffer interno e preservar o avanço durante a espera elimina 13 divergências em 17 casos do build público. Os 608 bytes coincidem com o PCSX2. A seção IPU retoma a espera nos formatos atual e anterior. A regressão em jogos mantém aceite próprio. [C377](evidence/ipu-fifo-window.json) |
 | IPU — Leituras do registrador de comando | A leitura integrada de `IPU_CMD` confere os 1.024 bytes de 30 casos, restaura o valor retido no snapshot e preserva imagem, PCM e estado final na Hydra e em Prometeu. A sondagem de 39 casos mantém três desvios em `IPU_TOP` e recarga DMA. [C387](evidence/ipu-command-data-integrated.json) |
