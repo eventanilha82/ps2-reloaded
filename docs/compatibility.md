@@ -430,8 +430,14 @@ ponte anterior à arena e as retomadas preservam o cartão.
 No C682, Reloaded e PCSX2 contornam os baús com o pedestal e sobem no bloco
 junto à borda de Cérbero. O controle com os mesmos comandos de analógico
 mantém Kratos no chão ao omitir os dois saltos. Os checkpoints reabrem com
-o cartão intacto. A passagem ao altar e o save pelo menu seguem em validação.
+o cartão intacto.
 [C682](evidence/gow2-lahkesis-pedestal-route-c682.json).
+
+No C684, os dois runtimes passam pela borda e gravam no altar do Jardim de
+Lahkesis em cópias separadas do cartão. Reloaded e PCSX2 carregam cada
+gravação do slot 10 pelo menu original em processos novos. Os controles
+sem a confirmação final preservam o cartão byte a byte.
+[C684](evidence/gow2-lahkesis-altar-save-c684.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

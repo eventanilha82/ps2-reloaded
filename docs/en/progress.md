@@ -13,12 +13,12 @@ engines and mechanisms with a third retail ISO.
 ## M5 to M7 checklist
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
-  PCSX2 cleared the Lahkesis courtyard and stood on the pedestal by the
-  Cerberus ledge. Saving and reloading through the menu at this point, full
-  campaigns, extended sessions, and remaining state and timing differences
-  are still open.
+  PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
+  both test cards from the title menu in fresh processes. Full campaigns,
+  extended sessions, and remaining state and timing differences are still
+  open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
-  [Lahkesis](../evidence/gow2-lahkesis-pedestal-route-c682.json) ·
+  [Lahkesis save](../evidence/gow2-lahkesis-altar-save-c684.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -296,7 +296,8 @@ engines and mechanisms with a third retail ISO.
 | GoW II — arrival at Cerberus | R1 opens the side chest in both runtimes. Two jumps cross the crumbling walkway. The stick-only run ends in a fall. Checkpoints 37,414 and 43,150 reopen in the courtyard, where attack inputs produce combos. The card hash is preserved. [C670](../evidence/gow2-lahkesis-cerberus-c670.json) |
 | GoW II — restarting at Cerberus | Circle throws the smaller hounds. Both runtimes return to the bridge from the death menu and repeat the crossing. R1 opens the green chest and both checkpoints reopen during combat. [C673](../evidence/gow2-cerberus-retry-c673.json) |
 | GoW II — defeating Cerberus | Both runtimes open the blue chest and complete all three takedowns. Changing only the left stick yields an earlier escape from the grab in each runtime. The post-victory checkpoints reopen with the card intact. The next altar remains open. [C674](../evidence/gow2-cerberus-takedown-c674.json) |
-| GoW II — Lahkesis pedestal | Both runtimes release the pedestal after defeating Cerberus. In Reloaded, the same stick sequence moves the block with the second R1 input and leaves it in the recess in the control. The altar save remains open. [C675](../evidence/gow2-garden-pedestal-c675.json) |
+| GoW II — Lahkesis pedestal | Both runtimes release the pedestal after defeating Cerberus. In Reloaded, the same stick sequence moves the block with the second R1 input and leaves it in the recess in the control. [C675](../evidence/gow2-garden-pedestal-c675.json) |
+| GoW II — Garden of Lahkesis altar | One Cross press lets Kratos climb from the ledge in both runtimes. Both save to slot 10 on card copies and load each write from the title menu. Runs that stop at confirmation preserve the card byte for byte. [C684](../evidence/gow2-lahkesis-altar-save-c684.json) |
 | GoW II — moving the pedestal | PCSX2 reproduces the movement and leaves the block in its recess when the second R1 input is omitted. Reloaded also pushes from the right. Both checkpoints reopen by the block, respond to the controller and preserve the card hash. [C676](../evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — hounds and garden retry | Both runtimes defeat hounds with Circle inputs. The control without the ten presses ends in death, and confirming retry from the courtyard returns to the bridge. Both courtyard resumes preserve the card. [C678](../evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |

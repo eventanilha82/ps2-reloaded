@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "id": "C684",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-pedestal-route-c682.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 62784,
+      "sha256": "f3a4ed5e7ab52d7dc0a851ee1c11c0bc45a936f29993192949d89b390ca0b596"
+    },
+    "pcsx2": {
+      "frame": 65985,
+      "sha256": "eda9bed81fb7182db7ecee46858a45b8551be7c7c4916314669f3ecc10e5f202"
+    }
+  },
+  "controls": [
+    {
+      "runtime": "reloaded",
+      "control": "neutral-at-ledge",
+      "variant": "pull-up-at-ledge",
+      "removed_events": [
+        "55:cross:8"
+      ],
+      "first_input_change_frame": 63823,
+      "equal_raw_frames": [
+        63771,
+        63800
+      ],
+      "different_raw_frames": [
+        63829,
+        63858,
+        63887,
+        63916
+      ]
+    },
+    {
+      "runtime": "pcsx2",
+      "control": "neutral-at-ledge",
+      "variant": "pull-up-at-ledge",
+      "removed_events": [
+        "55:cross:8"
+      ],
+      "first_input_change_frame": 67031,
+      "equal_raw_frames": [
+        66990,
+        67019
+      ],
+      "different_raw_frames": [
+        67048,
+        67077,
+        67106,
+        67135
+      ]
+    }
+  ],
+  "observed_frames": {
+    "reloaded_hang": "reloaded/step-and-jump-to-ledge/frames/frame_63756.jpg",
+    "reloaded_neutral_on_ledge": "reloaded/neutral-at-ledge/frames/frame_63916.jpg",
+    "reloaded_on_top_of_ledge": "reloaded/pull-up-at-ledge/frames/frame_63916.jpg",
+    "reloaded_altar_prompt": "reloaded/approach-altar/frames/frame_64540.jpg",
+    "reloaded_original_save_list": "reloaded/open-original-save-list/frames/frame_64827.jpg",
+    "pcsx2_hang": "pcsx2/step-and-jump-to-ledge/frames/God of War II_frame66953.jpg",
+    "pcsx2_neutral_on_ledge": "pcsx2/neutral-at-ledge/frames/God of War II_frame67135.jpg",
+    "pcsx2_on_top_of_ledge": "pcsx2/pull-up-at-ledge/frames/God of War II_frame67135.jpg",
+    "pcsx2_altar_prompt": "pcsx2/approach-altar/frames/God of War II_frame67760.jpg",
+    "pcsx2_original_save_list": "pcsx2/open-original-save-list/frames/God of War II_frame68061.jpg"
+  },
+  "same_relative_inputs": [
+    "step-off-pedestal",
+    "approach-front-face",
+    "reach-east-face",
+    "grip-from-east",
+    "align-block-in-stone-slot",
+    "mount-aligned-block",
+    "jump-toward-original-ledge",
+    "step-and-jump-to-ledge",
+    "neutral-at-ledge",
+    "pull-up-at-ledge",
+    "approach-balcony-chest",
+    "find-save-light",
+    "walk-along-upper-balcony",
+    "approach-altar",
+    "open-original-save-list"
+  ],
+  "runtime_results": {
+    "reloaded": {
+      "executions": 15,
+      "card_preserved": true,
+      "stops": {
+        "step-off-pedestal": [
+          62893,
+          309441092402,
+          "frame limit reached"
+        ],
+        "approach-front-face": [
+          62984,
+          309888823326,
+          "frame limit reached"
+        ],
+        "reach-east-face": [
+          63087,
+          310395595682,
+          "frame limit reached"
+        ],
+        "grip-from-east": [
+          63218,
+          311040131406,
+          "frame limit reached"
+        ],
+        "align-block-in-stone-slot": [
+          63488,
+          312368563807,
+          "frame limit reached"
+        ],
+        "mount-aligned-block": [
+          63636,
+          313096741567,
+          "frame limit reached"
+        ],
+        "jump-toward-original-ledge": [
+          63798,
+          313893801001,
+          "frame limit reached"
+        ],
+        "step-and-jump-to-ledge": [
+          63769,
+          313751117525,
+          "frame limit reached"
+        ],
+        "neutral-at-ledge": [
+          63940,
+          314592458045,
+          "frame limit reached"
+        ],
+        "pull-up-at-ledge": [
+          63940,
+          314592458044,
+          "frame limit reached"
+        ],
+        "approach-balcony-chest": [
+          64071,
+          315236993765,
+          "frame limit reached"
+        ],
+        "find-save-light": [
+          64211,
+          315925810562,
+          "frame limit reached"
+        ],
+        "walk-along-upper-balcony": [
+          64397,
+          316840952885,
+          "frame limit reached"
+        ],
+        "approach-altar": [
+          64565,
+          317667533041,
+          "frame limit reached"
+        ],
+        "open-original-save-list": [
+          64856,
+          319099287962,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 15,
+      "card_preserved": true,
+      "stops": {
+        "step-off-pedestal": [
+          66094,
+          325190062725,
+          "frame limit reached"
+        ],
+        "approach-front-face": [
+          66186,
+          325642713765,
+          "frame limit reached"
+        ],
+        "reach-east-face": [
+          66290,
+          326154406245,
+          "frame limit reached"
+        ],
+        "grip-from-east": [
+          66422,
+          326803862085,
+          "frame limit reached"
+        ],
+        "align-block-in-stone-slot": [
+          66693,
+          328137214605,
+          "frame limit reached"
+        ],
+        "mount-aligned-block": [
+          66842,
+          328870312485,
+          "frame limit reached"
+        ],
+        "jump-toward-original-ledge": [
+          67005,
+          329672292045,
+          "frame limit reached"
+        ],
+        "step-and-jump-to-ledge": [
+          66976,
+          329529608565,
+          "frame limit reached"
+        ],
+        "neutral-at-ledge": [
+          67148,
+          330375869205,
+          "frame limit reached"
+        ],
+        "pull-up-at-ledge": [
+          67148,
+          330375869205,
+          "frame limit reached"
+        ],
+        "approach-balcony-chest": [
+          67280,
+          331025325045,
+          "frame limit reached"
+        ],
+        "find-save-light": [
+          67421,
+          331719061965,
+          "frame limit reached"
+        ],
+        "walk-along-upper-balcony": [
+          67608,
+          332639124405,
+          "frame limit reached"
+        ],
+        "approach-altar": [
+          67777,
+          333470624685,
+          "frame limit reached"
+        ],
+        "open-original-save-list": [
+          68069,
+          334907299732,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "f3a4ed5e7ab52d7dc0a851ee1c11c0bc45a936f29993192949d89b390ca0b596",
+      "target": {
+        "frame": 64564,
+        "sha256": "1d5c11b7f8466512f5c7f68ee9e09aa27bc8487d103c16071ca135799f8ced4b",
+        "version": 46
+      },
+      "bytes": 45875894,
+      "delta_sha256": "62f3461166f0ac576b977a7b838bcc6e1bf338f242c4a6da328d540bb996e05b"
+    },
+    "pcsx2": {
+      "frame": 67777,
+      "sha256": "f43ffdc3690fc8c050b3fbac1f1cf32479098b585f651cf4591a014a174195be",
+      "bytes": 18043154,
+      "ee_ram_sha256": "b5f3a8f838db09ad1df84098ee5bfd91b1f1a539f87cc5d246043dbec7841e85"
+    },
+    "case": "approach-altar",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "card_runs": {
+    "reloaded/c684-save-control": {
+      "mode": "reloaded",
+      "label": "c684-save-control",
+      "seed": "open-original-save-list",
+      "start_frame": 64855,
+      "stop": [
+        65505,
+        322292445843,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "changed_bytes": 0,
+      "card_from": null,
+      "written_card_member": null,
+      "from_title_menu": false
+    },
+    "reloaded/c684-write-slot-ten": {
+      "mode": "reloaded",
+      "label": "c684-write-slot-ten",
+      "seed": "open-original-save-list",
+      "start_frame": 64855,
+      "stop": [
+        65505,
+        322292445843,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "375a2acd86c526225c3052130e216dff454fe2ad454a7548b78b00f19a37b491",
+      "changed_bytes": 11077,
+      "card_from": null,
+      "written_card_member": "reloaded/c684-write-slot-ten/written-card.ps2",
+      "from_title_menu": false
+    },
+    "reloaded/c684-read-own": {
+      "mode": "reloaded",
+      "label": "c684-read-own",
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3100,
+        15252357241,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "375a2acd86c526225c3052130e216dff454fe2ad454a7548b78b00f19a37b491",
+      "card_after_sha256": "375a2acd86c526225c3052130e216dff454fe2ad454a7548b78b00f19a37b491",
+      "changed_bytes": 0,
+      "card_from": "reloaded/c684-write-slot-ten",
+      "written_card_member": null,
+      "from_title_menu": true,
+      "observed_menu": {
+        "slot": 10,
+        "location": "The Garden of Lahkesis",
+        "outcome": "garden altar"
+      }
+    },
+    "reloaded/c684-read-reference": {
+      "mode": "reloaded",
+      "label": "c684-read-reference",
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3100,
+        15252357245,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+      "card_after_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+      "changed_bytes": 0,
+      "card_from": "pcsx2/c684-write-slot-ten",
+      "written_card_member": null,
+      "from_title_menu": true,
+      "observed_menu": {
+        "slot": 10,
+        "location": "The Garden of Lahkesis",
+        "outcome": "garden altar"
+      }
+    },
+    "reloaded/c684-read-original-control": {
+      "mode": "reloaded",
+      "label": "c684-read-original-control",
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3100,
+        15252357246,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "changed_bytes": 0,
+      "card_from": null,
+      "written_card_member": null,
+      "from_title_menu": true,
+      "observed_menu": {
+        "slot": 10,
+        "location": "The Cliffs of Lahkesis",
+        "outcome": "cliffs altar"
+      }
+    },
+    "pcsx2/c684-save-control": {
+      "mode": "pcsx2",
+      "label": "c684-save-control",
+      "seed": "open-original-save-list",
+      "start_frame": 68069,
+      "stop": [
+        68719,
+        338105377725,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "changed_bytes": 0,
+      "card_from": null,
+      "written_card_member": null,
+      "from_title_menu": false
+    },
+    "pcsx2/c684-write-slot-ten": {
+      "mode": "pcsx2",
+      "label": "c684-write-slot-ten",
+      "seed": "open-original-save-list",
+      "start_frame": 68069,
+      "stop": [
+        68719,
+        338105377725,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+      "changed_bytes": 11074,
+      "card_from": null,
+      "written_card_member": "pcsx2/c684-write-slot-ten/written-card.ps2",
+      "from_title_menu": false
+    },
+    "pcsx2/c684-read-own": {
+      "mode": "pcsx2",
+      "label": "c684-read-own",
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+      "card_after_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+      "changed_bytes": 0,
+      "card_from": "pcsx2/c684-write-slot-ten",
+      "written_card_member": null,
+      "from_title_menu": true,
+      "observed_menu": {
+        "slot": 9,
+        "location": "The Hand Cavern",
+        "outcome": "cavern"
+      }
+    },
+    "pcsx2/c684-read-slot-ten": {
+      "mode": "pcsx2",
+      "label": "c684-read-slot-ten",
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+      "card_after_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+      "changed_bytes": 0,
+      "card_from": "pcsx2/c684-write-slot-ten",
+      "written_card_member": null,
+      "from_title_menu": true,
+      "observed_menu": {
+        "slot": 10,
+        "location": "The Garden of Lahkesis",
+        "outcome": "garden altar"
+      }
+    },
+    "pcsx2/c684-read-reloaded": {
+      "mode": "pcsx2",
+      "label": "c684-read-reloaded",
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "375a2acd86c526225c3052130e216dff454fe2ad454a7548b78b00f19a37b491",
+      "card_after_sha256": "375a2acd86c526225c3052130e216dff454fe2ad454a7548b78b00f19a37b491",
+      "changed_bytes": 0,
+      "card_from": "reloaded/c684-write-slot-ten",
+      "written_card_member": null,
+      "from_title_menu": true,
+      "observed_menu": {
+        "slot": 10,
+        "location": "The Garden of Lahkesis",
+        "outcome": "garden altar"
+      }
+    },
+    "pcsx2/c684-read-original-control": {
+      "mode": "pcsx2",
+      "label": "c684-read-original-control",
+      "seed": null,
+      "start_frame": 0,
+      "stop": [
+        3750,
+        18450100791,
+        "frame limit reached"
+      ],
+      "card_before_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "card_after_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "changed_bytes": 0,
+      "card_from": null,
+      "written_card_member": null,
+      "from_title_menu": true,
+      "observed_menu": {
+        "slot": 10,
+        "location": "The Cliffs of Lahkesis",
+        "outcome": "cliffs altar"
+      }
+    }
+  },
+  "card_frames": {
+    "reloaded/c684-read-own/menu": "reloaded/c684-read-own/frames/frame_01250.jpg",
+    "reloaded/c684-read-own/scene": "reloaded/c684-read-own/frames/frame_03000.jpg",
+    "reloaded/c684-read-reference/menu": "reloaded/c684-read-reference/frames/frame_01250.jpg",
+    "reloaded/c684-read-reference/scene": "reloaded/c684-read-reference/frames/frame_03000.jpg",
+    "reloaded/c684-read-original-control/menu": "reloaded/c684-read-original-control/frames/frame_01250.jpg",
+    "reloaded/c684-read-original-control/scene": "reloaded/c684-read-original-control/frames/frame_03000.jpg",
+    "pcsx2/c684-read-own/menu": "pcsx2/c684-read-own/frames/God of War II_frame02100.jpg",
+    "pcsx2/c684-read-own/scene": "pcsx2/c684-read-own/frames/God of War II_frame03600.jpg",
+    "pcsx2/c684-read-slot-ten/menu": "pcsx2/c684-read-slot-ten/frames/God of War II_frame02400.jpg",
+    "pcsx2/c684-read-slot-ten/scene": "pcsx2/c684-read-slot-ten/frames/God of War II_frame03600.jpg",
+    "pcsx2/c684-read-reloaded/menu": "pcsx2/c684-read-reloaded/frames/God of War II_frame02400.jpg",
+    "pcsx2/c684-read-reloaded/scene": "pcsx2/c684-read-reloaded/frames/God of War II_frame03600.jpg",
+    "pcsx2/c684-read-original-control/menu": "pcsx2/c684-read-original-control/frames/God of War II_frame02400.jpg",
+    "pcsx2/c684-read-original-control/scene": "pcsx2/c684-read-original-control/frames/God of War II_frame03600.jpg",
+    "reloaded/c684-save-control": "reloaded/c684-save-control/frames/frame_65446.jpg",
+    "reloaded/c684-write-slot-ten": "reloaded/c684-write-slot-ten/frames/frame_65446.jpg",
+    "pcsx2/c684-save-control": "pcsx2/c684-save-control/frames/God of War II_frame68714.jpg",
+    "pcsx2/c684-write-slot-ten": "pcsx2/c684-write-slot-ten/frames/God of War II_frame68714.jpg"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C684-lahkesis-altar/C684-lahkesis-altar-proof.zip",
+    "sha256": "53d0fbd9e08ef5f24d561989dac847dad13b79c977858eeaee69b9a23d8fd806",
+    "bytes": 34573343,
+    "entries": 356,
+    "supporting_files": {
+      "analyze.py": "cb261f3c7c2955ea9b225111d6faf12ff5ec67fb708a5e0d3c8f6bae92ab3b46",
+      "observations.json": "52aeb4a9c837b45bed7a6f7f5b32bd17cba3886eb26bdd437881c3862f0bf718"
+    }
+  },
+  "card_proof": {
+    "file": ".work/m5-campaign/2026-12-14/C684-lahkesis-altar/C684-lahkesis-cards-proof.zip",
+    "sha256": "8106cdf86867480bc0ce9de15a9e53b5b90062a59fc2ba962bbe8c46599a0b2b",
+    "bytes": 1452915,
+    "entries": 95
+  },
+  "scope": [
+    "Headless replay from the C682 pedestal checkpoints through the Cerberus ledge to the Garden of Lahkesis altar. The neutral and Cross conditions are paired within each runtime.",
+    "Save overwrite of the tenth in-game entry on two private card copies. The final Cross is the only input omitted from the confirmation controls, which preserve the card byte for byte.",
+    "Four fresh title-menu starts load slot 10 at the Garden altar. Each runtime reads its own write and the other runtime's write. Both unmodified test-card controls load the earlier Cliffs altar from slot 10.",
+    "The first reference read of its own write leaves slot 9 highlighted and loads the Hand Cavern. The corrected reference run selects slot 10 explicitly.",
+    "The results cover this scene, input pair and card format on the identified retail image and runners. Full campaigns, differential timing, physical audio and windowed performance remain separate."
+  ],
+  "reproduction": {
+    "gameplay": "Use archived replay.py as session.py in a new sibling folder. Replay plans.json in the order in observations.json and keep the two open-original-save-list snapshots.",
+    "cards": "With the replay RAM volume still mounted, submit the plan from each card-evidence.json to cards.py through an owned JSON file in ram/requests. Run the controls and writes before the cold loads. C194 launchers use read-only game inputs and private card copies.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C684-lahkesis-altar/analyze.py"
+  }
+}

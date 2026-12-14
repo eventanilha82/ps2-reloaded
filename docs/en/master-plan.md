@@ -1260,9 +1260,17 @@ open while independent work may continue.
   In C682, both runtimes clear the courtyard, move the pedestal around the
   chests and stand on it by the Cerberus ledge. The paired control that omits
   two Cross presses keeps Kratos on the ground in each runtime. The mounted
-  checkpoints reopen in fresh processes with the card intact. Crossing the
-  ledge to the altar and saving through the menu remain open.
+  checkpoints reopen in fresh processes with the card intact.
   [C682](../evidence/gow2-lahkesis-pedestal-route-c682.json).
+  In C684, both runtimes reach the Garden of Lahkesis altar. Kratos stays
+  hanging in the neutral replay and climbs with one Cross press. Checkpoints
+  64,564 and 67,777 reach the altar. The original menu confirms the slot 10
+  write on both card copies. Omitting the last Cross leaves confirmation
+  open and preserves the card hash. Four boots through the title menu load
+  each runtime’s own save and the other runtime’s save back at the altar.
+  On the first attempt with the card written by PCSX2, the menu highlights
+  slot 9. The corrected replay explicitly selects slot 10.
+  [C684](../evidence/gow2-lahkesis-altar-save-c684.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

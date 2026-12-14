@@ -1267,9 +1267,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C682, os dois runtimes limpam o pátio, deslocam o pedestal ao redor dos
   baús e sobem nele junto à borda de Cérbero. O par que omite dois acionamentos
   de Cruz mantém Kratos no chão em cada runtime. Os checkpoints sobre o bloco
-  reabrem em processos novos com o cartão intacto. A passagem pela borda até
-  o altar e o save pelo menu seguem em validação.
+  reabrem em processos novos com o cartão intacto.
   [C682](evidence/gow2-lahkesis-pedestal-route-c682.json).
+  No C684, os dois runtimes alcançam o altar do Jardim de Lahkesis. Kratos
+  permanece pendurado no replay neutro e sobe com um toque de Cruz. Os
+  checkpoints 64.564 e 67.777 chegam ao altar. O menu original confirma
+  a gravação do slot 10 nas duas cópias do cartão. Sem o último Cruz, a
+  confirmação permanece aberta e o cartão mantém o hash. Quatro boots
+  pelo menu inicial carregam as gravações próprias e cruzadas de volta ao
+  altar. Na primeira tentativa com o cartão gravado pelo PCSX2, o menu
+  destaca o slot 9. O replay corrigido seleciona o slot 10 explicitamente.
+  [C684](evidence/gow2-lahkesis-altar-save-c684.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

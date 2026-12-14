@@ -435,8 +435,14 @@ to the bridge before the arena and both resumes preserve the card.
 In C682, Reloaded and PCSX2 move the pedestal around the chests and stand
 on it by the Cerberus ledge. The control with the same analog inputs keeps
 Kratos on the ground when the two jumps are omitted. The checkpoints reopen
-with the card intact. Reaching the altar and saving through the menu remain open.
+with the card intact.
 [C682](../evidence/gow2-lahkesis-pedestal-route-c682.json).
+
+In C684, both runtimes climb past the ledge and save at the Garden of
+Lahkesis altar on separate card copies. Reloaded and PCSX2 load each slot 10
+write through the original menu in fresh processes. Controls that omit the
+final confirmation preserve the card byte for byte.
+[C684](../evidence/gow2-lahkesis-altar-save-c684.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
