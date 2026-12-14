@@ -486,6 +486,16 @@ runtime, Cross returns to the chain chamber entrance. The control
 runs stay in the menu. Stun duration and winning the encounter remain open.
 [C689](../evidence/gow2-lahkesis-sirens-c689.json).
 
+In C690, both runtimes resume at the entrance and open the menu with
+Start. Holding Cross spends the displayed 2,750 orbs and unlocks level 2
+for Athena's Blades. The idle controls keep the orb balance and level 1.
+Both reenter the chamber, and the move unlocked by L1 + Circle lands hits
+on the first Siren. Each runtime defeats her after a separate combat
+sequence, collects the orbs and reopens during the next fight. In PCSX2,
+both trials from the finisher prompt end with the Siren's defeat. One adds
+a Circle press. Clearing the whole chamber remains open.
+[C690](../evidence/gow2-lahkesis-siren-takedown-c690.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

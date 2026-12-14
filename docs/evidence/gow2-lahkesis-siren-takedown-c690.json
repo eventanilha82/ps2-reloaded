@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "id": "C690",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-sirens-c689.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 87800,
+      "sha256": "6968307a2bb550bc11f08e3ceb65e58a1ddd20c2307a71c344d00277c6ebba98",
+      "version": 46,
+      "bytes": 44851012
+    },
+    "pcsx2": {
+      "frame": 92688,
+      "sha256": "1e3ae65148676aa73141e60a82075f5fb64d570d04822e003f3f0839549f0f61",
+      "bytes": 18246979,
+      "ee_ram_sha256": "0c9521b3582a89228ee7b536c35d8031842e46b883686938f1ef919a9edbc8c7"
+    }
+  },
+  "same_relative_inputs": [
+    "pause-before-siren",
+    "keep-athena-level-one",
+    "upgrade-athena-level-two",
+    "return-with-athena-two",
+    "trigger-upgraded-fight",
+    "rampage-first-siren",
+    "keep-siren-under-pressure",
+    "launch-from-upgraded-retry"
+  ],
+  "interventions": [
+    {
+      "mode": "reloaded",
+      "control": "keep-athena-level-one",
+      "variant": "upgrade-athena-level-two",
+      "field": "press",
+      "added": [
+        "105:cross:294"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 88078,
+      "equal_capture_frames": [
+        88006,
+        88085
+      ],
+      "different_capture_frames": [
+        88164,
+        88243,
+        88322,
+        88401
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "keep-athena-level-one",
+      "variant": "upgrade-athena-level-two",
+      "field": "press",
+      "added": [
+        "105:cross:294"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 92967,
+      "equal_capture_frames": [
+        92904
+      ],
+      "different_capture_frames": [
+        92983,
+        93062,
+        93141,
+        93220,
+        93299
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "ref-omit-finisher-circle",
+      "variant": "ref-press-finisher-circle",
+      "field": "press",
+      "added": [
+        "14:circle:8"
+      ],
+      "compare_samples": false
+    }
+  ],
+  "reference_finisher_prefix": {
+    "mode": "pcsx2",
+    "full": "launch-from-upgraded-retry",
+    "prefix": "ref-before-final-circle",
+    "frames": 920
+  },
+  "same_inputs_after_separate_alignment": [
+    "reopen-after-first-siren"
+  ],
+  "observed_frames": {
+    "level_one_before_purchase_reloaded": "reloaded/pause-before-siren/frames/frame_87948.jpg",
+    "level_one_before_purchase_pcsx2": "pcsx2/pause-before-siren/frames/God of War II_frame92844.jpg",
+    "idle_keeps_level_one_reloaded": "reloaded/keep-athena-level-one/frames/frame_88401.jpg",
+    "idle_keeps_level_one_pcsx2": "pcsx2/keep-athena-level-one/frames/God of War II_frame93299.jpg",
+    "upgrade_unlocked_reloaded": "reloaded/upgrade-athena-level-two/frames/frame_88401.jpg",
+    "upgrade_unlocked_pcsx2": "pcsx2/upgrade-athena-level-two/frames/God of War II_frame93299.jpg",
+    "level_two_and_orb_balance_reloaded": "reloaded/return-with-athena-two/frames/frame_88494.jpg",
+    "level_two_and_orb_balance_pcsx2": "pcsx2/return-with-athena-two/frames/God of War II_frame93396.jpg",
+    "opponent_approaches_reloaded": "reloaded/trigger-upgraded-fight/frames/frame_90060.jpg",
+    "opponent_approaches_pcsx2": "pcsx2/trigger-upgraded-fight/frames/God of War II_frame94958.jpg",
+    "rampage_contact_reloaded": "reloaded/rampage-first-siren/frames/frame_90616.jpg",
+    "rampage_contact_pcsx2": "pcsx2/rampage-first-siren/frames/God of War II_frame95504.jpg",
+    "visible_hit_counter_reloaded": "reloaded/keep-siren-under-pressure/frames/frame_91234.jpg",
+    "visible_hit_counter_pcsx2": "pcsx2/keep-siren-under-pressure/frames/God of War II_frame95667.jpg",
+    "native_finisher_prompt": "reloaded/native-first-finisher-attempt/frames/frame_92232.jpg",
+    "native_first_siren_falls_and_drops_orbs": "reloaded/native-first-finisher-attempt/frames/frame_92448.jpg",
+    "native_next_siren_visible": "reloaded/native-first-finisher-attempt/frames/frame_92664.jpg",
+    "reference_finisher_prompt": "pcsx2/launch-from-upgraded-retry/frames/God of War II_frame95782.jpg",
+    "reference_drop_without_extra_circle": "pcsx2/ref-omit-finisher-circle/frames/God of War II_frame96050.jpg",
+    "reference_drop_with_extra_circle": "pcsx2/ref-press-finisher-circle/frames/God of War II_frame96050.jpg",
+    "reference_next_siren_visible": "pcsx2/ref-next-sirens-appear/frames/God of War II_frame96416.jpg",
+    "fresh_combat_reloaded": "reloaded/reopen-after-first-siren/frames/frame_93450.jpg",
+    "fresh_combat_pcsx2": "pcsx2/reopen-after-first-siren/frames/God of War II_frame96845.jpg"
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 11,
+      "card_preserved": true,
+      "stops": {
+        "pause-before-siren": [
+          87974,
+          432842622127,
+          "frame limit reached"
+        ],
+        "keep-athena-level-one": [
+          88431,
+          435091116967,
+          "frame limit reached"
+        ],
+        "upgrade-athena-level-two": [
+          88431,
+          435091116964,
+          "frame limit reached"
+        ],
+        "return-with-athena-two": [
+          89194,
+          438845168521,
+          "frame limit reached"
+        ],
+        "trigger-upgraded-fight": [
+          90121,
+          443406119767,
+          "frame limit reached"
+        ],
+        "rampage-first-siren": [
+          90674,
+          446126946127,
+          "frame limit reached"
+        ],
+        "keep-siren-under-pressure": [
+          91523,
+          450304128005,
+          "frame limit reached"
+        ],
+        "launch-from-upgraded-retry": [
+          91102,
+          448232757482,
+          "frame limit reached"
+        ],
+        "native-close-and-use-plume": [
+          91984,
+          452572303325,
+          "frame limit reached"
+        ],
+        "native-first-finisher-attempt": [
+          93257,
+          458835616085,
+          "frame limit reached"
+        ],
+        "reopen-after-first-siren": [
+          93457,
+          459819640083,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 13,
+      "card_preserved": true,
+      "stops": {
+        "pause-before-siren": [
+          92862,
+          456891834885,
+          "frame limit reached"
+        ],
+        "keep-athena-level-one": [
+          93320,
+          459145249845,
+          "frame limit reached"
+        ],
+        "upgrade-athena-level-two": [
+          93320,
+          459145249845,
+          "frame limit reached"
+        ],
+        "return-with-athena-two": [
+          94084,
+          462904221525,
+          "frame limit reached"
+        ],
+        "trigger-upgraded-fight": [
+          95012,
+          467470092885,
+          "frame limit reached"
+        ],
+        "rampage-first-siren": [
+          95566,
+          470195839365,
+          "frame limit reached"
+        ],
+        "keep-siren-under-pressure": [
+          96416,
+          474377941365,
+          "frame limit reached"
+        ],
+        "launch-from-upgraded-retry": [
+          95994,
+          472301650725,
+          "frame limit reached"
+        ],
+        "ref-before-final-circle": [
+          95932,
+          471996603285,
+          "frame limit reached"
+        ],
+        "ref-omit-finisher-circle": [
+          96125,
+          472946186445,
+          "frame limit reached"
+        ],
+        "ref-press-finisher-circle": [
+          96125,
+          472946186445,
+          "frame limit reached"
+        ],
+        "ref-next-sirens-appear": [
+          96661,
+          475583370765,
+          "frame limit reached"
+        ],
+        "reopen-after-first-siren": [
+          96862,
+          476572314885,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "6968307a2bb550bc11f08e3ceb65e58a1ddd20c2307a71c344d00277c6ebba98",
+      "target": {
+        "frame": 93456,
+        "sha256": "ca91e78802e797ef4d664bbf7f87216d0db8ea830a414fe7daf48547491e5d0d",
+        "version": 46
+      },
+      "bytes": 44951701,
+      "delta_sha256": "783535d96778fe8d30cea4f57b4f8562d014653f1789d1af5fbad87b62ccd8f5"
+    },
+    "pcsx2": {
+      "frame": 96862,
+      "sha256": "db02376dea4b94820908db665e0d49d169c643f8f98d2076fadb2d2a84273a0e",
+      "bytes": 18337153,
+      "ee_ram_sha256": "0b3f70b19edaadff3f567bee3c7892d4617783770dc903d430d2867ab8f69c4b"
+    },
+    "case": "reopen-after-first-siren",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C690-lahkesis-siren-takedown/C690-lahkesis-siren-takedown-proof.zip",
+    "sha256": "71eb84fbbbaa14bd4faa1493e055fdc297d7333c0c7b6b5b57916c6de8938a49",
+    "bytes": 30428084,
+    "entries": 294,
+    "supporting_files": {
+      "analyze.py": "1252545433c64896f36e015dfdea2413f491138d9c6df27b624588279aaa4bda",
+      "observations.json": "389e5516e136e555bba5e1aee02a86e459d2be48ae433b054929c472d657b2f4"
+    }
+  },
+  "scope": [
+    "Both retail replays open the game's Athena's Blades menu with Start after restoring the C689 post-death entrance.",
+    "Each within-runtime upgrade control starts from the same level-one menu checkpoint and waits through the same duration. Only the upgrade version holds Cross. The upgrade spends 2,750 orbs and displays the level-two Rampage of the Furies unlock. The balances go from 2,861 to 111 in Reloaded and 2,826 to 76 in PCSX2.",
+    "The same walk and L1 + Circle inputs reach the chamber and strike the first Siren in both runtimes. The replays use their original separate game anchors and are compared by visible event. The sampled damage reactions and hit counts leave timing and enemy health equivalence unresolved.",
+    "Reloaded uses separate positioning and light/heavy attack sequences to reach the first Siren's finisher prompt. Later captures show her falling, the orb drops and a subsequent Siren on screen.",
+    "The reference reaches the finisher prompt. The same prefix is replayed and saved before the last Circle press. The added-Circle trial and its otherwise identical control both show the first Siren falling and dropping orbs. This control establishes the observed outcome with or without the extra input.",
+    "Both post-defeat checkpoints resume with the same relative guard input for 201 frames in fresh processes. Each shows the next fight and preserves the test card hash. Full room clearance, exact combat timing, physical audio and campaign completion remain open."
+  ],
+  "reproduction": {
+    "anchors": "Restore the C688 Siren intro, apply the sealed C689 delta to reach the retry entrance, and extract the C689 P2S.",
+    "route": "Use archived replay.py as session.py in a new sibling experiment. Replay the plans with their seed dependencies and seal the final pair.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C690-lahkesis-siren-takedown/analyze.py"
+  }
+}

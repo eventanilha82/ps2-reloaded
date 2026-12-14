@@ -1363,6 +1363,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   entrada preservam o hash do cartão de teste. A vitória segue em
   homologação.
   [C689](evidence/gow2-lahkesis-sirens-c689.json).
+  No C690, os dois checkpoints da entrada abrem o menu com Start.
+  Segurar Cruz gasta 2.750 orbes e libera o nível 2 das Lâminas de
+  Atena. Os controles preservam o saldo e o nível 1. Os dois retornam
+  ao combate, com contatos de L1 + Círculo e contadores de acertos
+  visíveis. A primeira Sirene cai e libera orbes nos dois runtimes,
+  após sequências próprias de combate. No PCSX2, a queda acontece
+  nas duas rodadas a partir do aviso de finalização, com e sem um
+  pulso adicional de Círculo. Os checkpoints do combate seguinte
+  reabrem em processos novos com o mesmo hash do cartão de teste.
+  A saída da sala inteira continua em homologação.
+  [C690](evidence/gow2-lahkesis-siren-takedown-c690.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

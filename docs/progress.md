@@ -21,7 +21,9 @@ motores e mecanismos com uma terceira ISO comercial.
   os checkpoints reabrem. Depois, os dois recuperam a vida no terraço,
   enfrentam as sentinelas e descem de elevador. Na sala da corrente,
   os dois reproduzem o grito e o atordoamento da primeira Sirene e
-  voltam à entrada pelo menu de morte.
+  voltam à entrada pelo menu de morte. Na retomada, o menu dos dois
+  runtimes libera o nível 2 das Lâminas de Atena. Os dois derrotam
+  a primeira Sirene e retomam o combate na mesma sala.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
@@ -31,6 +33,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Travessia até o terraço](evidence/gow2-lahkesis-broken-bridge-c687.json) ·
   [Terraço e elevador](evidence/gow2-lahkesis-terrace-c688.json) ·
   [Grito da Sirene](evidence/gow2-lahkesis-sirens-c689.json) ·
+  [Lâminas de Atena e combate](evidence/gow2-lahkesis-siren-takedown-c690.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. Faltam
@@ -315,6 +318,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW II — ponte e terraço dos arqueiros | As mesmas esquivas passam pelos cães. Os mesmos saltos cruzam o vão após trajetórias distintas até a borda. Um ajuste de direção melhora a aterrissagem no Reloaded. Os dois bloqueiam os disparos, avançam pela passarela com os mesmos ataques e sobem ao terraço pelos escombros. [C687](evidence/gow2-lahkesis-broken-bridge-c687.json) |
 | GoW II — terraço, elevador e primeira Sirene | Segurar R1 abre o baú e recupera a vida. Depois do combate e do ajuste de posição, R1 aciona a descida. Os controles mantêm o baú fechado e a plataforma no alto. Os dois avançam à sala da corrente e acionam a cena da primeira Sirene. [C688](evidence/gow2-lahkesis-terrace-c688.json) |
 | GoW II — grito da primeira Sirene e reinício | Os dois replays mostram o desfoque e o aviso do analógico. Variar o analógico esquerdo muda o movimento após o grito nos dois. Após morrer, Cruz volta à entrada da sala e o controle em repouso fica no menu. A vitória na sala segue em homologação. [C689](evidence/gow2-lahkesis-sirens-c689.json) |
+| GoW II — vitória contra a primeira Sirene | Segurar Cruz no menu consome 2.750 orbes e libera o nível 2 nos dois runtimes. As rodadas em repouso preservam o nível 1. Os dois derrotam a primeira Sirene, recolhem orbes e reabrem durante o combate seguinte. [C690](evidence/gow2-lahkesis-siren-takedown-c690.json) |
 | GoW II — deslocamento do pedestal | O PCSX2 reproduz o deslocamento e mantém o bloco no nicho quando se omite o segundo R1. O Reloaded também empurra pelo lado direito. Os checkpoints reabrem junto ao bloco, com resposta ao controle e o mesmo hash do cartão. [C676](evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — cães e reinício no jardim | Os dois runtimes derrotam cães com os comandos de Círculo. O controle sem os dez acionamentos termina em morte, e confirmar o reinício no pátio retorna à ponte. As duas retomadas no pátio preservam o cartão. [C678](evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC e DMA de entrada | A contagem zero em modo normal inicia uma volta do contador de 16 bits. Normal zero, normal um e tag `END` vazia coincidem com o PCSX2 nos 208 bytes da fixture. [DMA](evidence/ipu-dma-normal-zero.json) |

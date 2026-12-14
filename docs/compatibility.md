@@ -483,6 +483,17 @@ As rodadas de controle ficam no menu. A duração do atordoamento e a
 vitória no combate seguem em homologação.
 [C689](evidence/gow2-lahkesis-sirens-c689.json).
 
+No C690, os dois retomam na entrada e abrem o menu com Start. Segurar
+Cruz gasta os 2.750 orbes indicados na tela e libera o nível 2 das
+Lâminas de Atena. O saldo e o nível 1 permanecem nas rodadas em repouso.
+Os dois voltam à sala, e o golpe liberado por L1 + Círculo acerta a
+primeira Sirene. Os dois derrotam a primeira inimiga após sequências
+próprias de combate, recolhem orbes e reabrem durante o combate seguinte.
+No PCSX2, os dois ensaios a partir do aviso de finalização terminam com
+a queda da Sirene. Um deles acrescenta um pulso de Círculo. A vitória
+na sala inteira continua em homologação.
+[C690](evidence/gow2-lahkesis-siren-takedown-c690.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

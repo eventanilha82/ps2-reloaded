@@ -1350,6 +1350,16 @@ open while independent work may continue.
   stays in the menu. Both fresh processes at the entrance preserve the
   test card hash. Winning the encounter remains open.
   [C689](../evidence/gow2-lahkesis-sirens-c689.json).
+  In C690, both entrance checkpoints open the menu with Start. Holding
+  Cross spends 2,750 orbs and unlocks level 2 for Athena's Blades. The
+  controls keep the orb balance and level 1. Both return to the fight,
+  with L1 + Circle strikes and visible hit counters. The first Siren
+  falls and releases orbs in both runtimes after separate combat
+  sequences. In PCSX2 she falls in both trials from the finisher prompt,
+  with and without an additional Circle press. The next fight's
+  checkpoints reopen in fresh processes with the test card hash intact.
+  Clearing the whole chamber remains open.
+  [C690](../evidence/gow2-lahkesis-siren-takedown-c690.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports
