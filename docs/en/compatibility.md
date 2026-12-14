@@ -505,6 +505,17 @@ fresh processes, Reloaded resumes after the crack and PCSX2 resumes
 after the second defeat. Leaving the chamber remains open.
 [C691](../evidence/gow2-lahkesis-chain-chamber-c691.json).
 
+In C692, each runtime reaches the finisher prompt through its own
+route. Within each pair of trials, the checkpoint and movements are
+identical. Adding Circle triggers the grab and the wall-cracking scene.
+The runs that omit Circle remain in combat in the arena during the
+sampled window. Another finisher opens the passage in PCSX2. Kratos
+crosses the corridor, reaches the altar, and opens the save confirmation
+with R1. The idle run stays on the platform. The trial stops before
+confirmation with the card intact. Crossing the exit in Reloaded still
+requires validation.
+[C692](../evidence/gow2-lahkesis-siren-finalizers-c692.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

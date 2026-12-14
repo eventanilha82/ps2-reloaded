@@ -1384,6 +1384,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com duas Sirenes. As retomadas dos dois pontos preservam o cartão
   de teste. A saída final da sala mantém aceite próprio.
   [C691](evidence/gow2-lahkesis-chain-chamber-c691.json).
+  No C692, os dois chegam ao aviso de finalização e acionam o agarrão
+  e a cena da parede rachando. Cada runtime repete a rodada a partir
+  do mesmo checkpoint. Os comandos variam só nos pulsos de Círculo.
+  As rodadas sem Círculo conservam o combate na arena durante as janelas
+  observadas. No PCSX2, outra finalização rompe o painel de pedra.
+  Kratos atravessa o corredor e chega ao altar da plataforma externa.
+  R1 abre a confirmação de salvamento e o controle fica na plataforma.
+  Os checkpoints reabrem em processos novos com o cartão intacto. A
+  abertura e a travessia da saída no Reloaded mantêm aceite próprio.
+  [C692](evidence/gow2-lahkesis-siren-finalizers-c692.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

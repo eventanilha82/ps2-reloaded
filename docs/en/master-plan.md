@@ -1370,6 +1370,16 @@ open while independent work may continue.
   Sirens. Fresh processes resume both checkpoints with the test card
   intact. Leaving the chamber still requires validation.
   [C691](../evidence/gow2-lahkesis-chain-chamber-c691.json).
+  In C692, both runtimes reach the finisher prompt and trigger the grab
+  and wall-cracking scene. Within each runtime, the trials start from the
+  same checkpoint and vary only the Circle presses. Runs without Circle
+  remain in combat in the arena during the observed windows. In PCSX2,
+  another finisher breaks away the stone panel. Kratos crosses the
+  corridor and reaches the outdoor save altar. R1 opens the save
+  confirmation and the control stays on the platform. Fresh processes
+  reopen the checkpoints with the card intact. Opening and crossing the
+  exit in Reloaded still require validation.
+  [C692](../evidence/gow2-lahkesis-siren-finalizers-c692.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

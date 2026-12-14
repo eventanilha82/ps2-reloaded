@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "id": "C692",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-chain-chamber-c691.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 98293,
+      "sha256": "1288b1e1d8dee249acb399e651f413fb1d70d52c54d7cae8feb50a61b39a9c3d",
+      "version": 46,
+      "bytes": 45473170
+    },
+    "pcsx2": {
+      "frame": 98850,
+      "sha256": "d0e80dc57ba93eac6701610b1457836d4789577bcf33851b710021cc32b7b58f",
+      "bytes": 18461408,
+      "ee_ram_sha256": "963020cdf5b7302d0e3c04d48a7d537f7228f21c697bc667039ac5b8db2c21b0"
+    }
+  },
+  "same_relative_inputs": [],
+  "interventions": [
+    {
+      "mode": "reloaded",
+      "control": "native-omit-circle-at-prompt",
+      "variant": "native-grab-at-circle-prompt",
+      "field": "press",
+      "added": [
+        "9:circle:7"
+      ],
+      "compare_samples": false
+    },
+    {
+      "mode": "pcsx2",
+      "control": "ref-down-left-without-circle",
+      "variant": "reference-grab-down-left",
+      "field": "press",
+      "added": [
+        "11:circle:7",
+        "23:circle:7",
+        "35:circle:7",
+        "47:circle:7",
+        "59:circle:7",
+        "71:circle:7",
+        "83:circle:7",
+        "95:circle:7"
+      ],
+      "compare_samples": false
+    },
+    {
+      "mode": "pcsx2",
+      "control": "ref-altar-without-r1",
+      "variant": "ref-altar-dialog",
+      "field": "press",
+      "added": [
+        "38:r1:9"
+      ],
+      "compare_samples": true,
+      "first_input_change_frame": 102752,
+      "equal_capture_frames": [
+        102720,
+        102750
+      ],
+      "different_capture_frames": [
+        102780,
+        102810,
+        102840,
+        102870
+      ]
+    }
+  ],
+  "prefixes": [
+    {
+      "mode": "reloaded",
+      "full": "native-attack-on-scream-end",
+      "prefix": "native-before-circle-finisher",
+      "frames": 272
+    },
+    {
+      "mode": "pcsx2",
+      "full": "reference-dodge-to-wounded",
+      "prefix": "ref-before-heavy-finisher",
+      "frames": 107
+    },
+    {
+      "mode": "pcsx2",
+      "full": "ref-bow-on-spawn-after-crack",
+      "prefix": "ref-anchor-at-next-prompt",
+      "frames": 365
+    }
+  ],
+  "same_inputs_after_separate_alignment": [
+    "reopen-finalizer-checkpoints"
+  ],
+  "observed_frames": {
+    "native_prompt_in_combat": "reloaded/native-attack-on-scream-end/frames/frame_99110.jpg",
+    "native_control_stays_in_arena": "reloaded/native-omit-circle-at-prompt/frames/frame_99415.jpg",
+    "native_active_grab": "reloaded/native-grab-at-circle-prompt/frames/frame_99179.jpg",
+    "native_active_wall_scene": "reloaded/native-grab-at-circle-prompt/frames/frame_99415.jpg",
+    "native_wall_after_scene": "reloaded/native-resume-after-new-crack/frames/frame_99500.jpg",
+    "native_returns_to_combat": "reloaded/native-resume-after-new-crack/frames/frame_99750.jpg",
+    "reference_prompt_before_approach": "pcsx2/ref-circle-before-scream/frames/God of War II_frame100380.jpg",
+    "reference_control_prompt_after_approach": "pcsx2/ref-down-left-without-circle/frames/God of War II_frame100418.jpg",
+    "reference_control_stays_in_arena": "pcsx2/ref-down-left-without-circle/frames/God of War II_frame100713.jpg",
+    "reference_active_grab": "pcsx2/reference-grab-down-left/frames/God of War II_frame100595.jpg",
+    "reference_active_wall_scene": "pcsx2/reference-grab-down-left/frames/God of War II_frame100713.jpg",
+    "reference_returns_to_combat": "pcsx2/ref-resume-after-wall-crack/frames/God of War II_frame100875.jpg",
+    "reference_next_prompt_after_bow": "pcsx2/ref-bow-on-spawn-after-crack/frames/God of War II_frame101104.jpg",
+    "reference_next_grab": "pcsx2/ref-roll-up-right-and-grab/frames/God of War II_frame101303.jpg",
+    "reference_wall_fragments": "pcsx2/ref-roll-up-right-and-grab/frames/God of War II_frame101421.jpg",
+    "reference_open_exit": "pcsx2/ref-check-gate-after-finisher/frames/God of War II_frame101592.jpg",
+    "reference_combat_ends": "pcsx2/ref-check-gate-after-finisher/frames/God of War II_frame101664.jpg",
+    "reference_steps_through_open_gate": "pcsx2/ref-cross-open-gate/frames/God of War II_frame102080.jpg",
+    "reference_outdoor_platform": "pcsx2/ref-center-after-gate/frames/God of War II_frame102527.jpg",
+    "reference_altar_present": "pcsx2/ref-approach-platform-altar/frames/God of War II_frame102689.jpg",
+    "reference_altar_idle_control": "pcsx2/ref-altar-without-r1/frames/God of War II_frame102870.jpg",
+    "reference_altar_save_confirmation": "pcsx2/ref-altar-dialog/frames/God of War II_frame102870.jpg",
+    "native_final_reopen_in_arena": "reloaded/reopen-finalizer-checkpoints/frames/frame_99820.jpg",
+    "reference_final_reopen_at_altar": "pcsx2/reopen-finalizer-checkpoints/frames/God of War II_frame102787.jpg"
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 8,
+      "card_preserved": true,
+      "stops": {
+        "soften-with-wind-arrows": [
+          98619,
+          485217299524,
+          "frame limit reached"
+        ],
+        "native-line-up-wounded-siren": [
+          98854,
+          486373527726,
+          "frame limit reached"
+        ],
+        "native-attack-on-scream-end": [
+          99175,
+          487952886245,
+          "frame limit reached"
+        ],
+        "native-before-circle-finisher": [
+          99125,
+          487706880245,
+          "frame limit reached"
+        ],
+        "native-omit-circle-at-prompt": [
+          99472,
+          489414161883,
+          "frame limit reached"
+        ],
+        "native-grab-at-circle-prompt": [
+          99472,
+          489414161885,
+          "frame limit reached"
+        ],
+        "native-resume-after-new-crack": [
+          99757,
+          490816396085,
+          "frame limit reached"
+        ],
+        "reopen-finalizer-checkpoints": [
+          99830,
+          491175564842,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 20,
+      "card_preserved": true,
+      "stops": {
+        "reference-switch-arrow-target": [
+          99261,
+          488375682765,
+          "frame limit reached"
+        ],
+        "reference-aim-and-grab-near": [
+          99938,
+          491706604005,
+          "frame limit reached"
+        ],
+        "reference-dodge-to-wounded": [
+          100305,
+          493512288045,
+          "frame limit reached"
+        ],
+        "ref-before-heavy-finisher": [
+          100045,
+          492233056845,
+          "frame limit reached"
+        ],
+        "ref-circle-before-scream": [
+          100399,
+          493974779325,
+          "frame limit reached"
+        ],
+        "ref-down-left-without-circle": [
+          100742,
+          495662380485,
+          "frame limit reached"
+        ],
+        "reference-grab-down-left": [
+          100742,
+          495662380485,
+          "frame limit reached"
+        ],
+        "ref-resume-after-wall-crack": [
+          100890,
+          496390558245,
+          "frame limit reached"
+        ],
+        "ref-bow-on-spawn-after-crack": [
+          101154,
+          497689469925,
+          "frame limit reached"
+        ],
+        "ref-anchor-at-next-prompt": [
+          101107,
+          497458224285,
+          "frame limit reached"
+        ],
+        "ref-roll-up-right-and-grab": [
+          101454,
+          499165505925,
+          "frame limit reached"
+        ],
+        "ref-check-gate-after-finisher": [
+          101665,
+          500203651245,
+          "frame limit reached"
+        ],
+        "ref-walk-toward-open-gate": [
+          101888,
+          501300838005,
+          "frame limit reached"
+        ],
+        "ref-cross-open-gate": [
+          102120,
+          502442305845,
+          "frame limit reached"
+        ],
+        "ref-reach-chain-platform": [
+          102334,
+          503495211525,
+          "frame limit reached"
+        ],
+        "ref-center-after-gate": [
+          102545,
+          504533356845,
+          "frame limit reached"
+        ],
+        "ref-approach-platform-altar": [
+          102714,
+          505364857125,
+          "frame limit reached"
+        ],
+        "ref-altar-without-r1": [
+          102893,
+          506245558605,
+          "frame limit reached"
+        ],
+        "ref-altar-dialog": [
+          102893,
+          506245558605,
+          "frame limit reached"
+        ],
+        "reopen-finalizer-checkpoints": [
+          102788,
+          505728946005,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "1288b1e1d8dee249acb399e651f413fb1d70d52c54d7cae8feb50a61b39a9c3d",
+      "target": {
+        "frame": 99829,
+        "sha256": "da9d2318daff561353f9dd302aadfb8af5f9cbdbd50203ce4bc77e155b17ecc0",
+        "version": 46
+      },
+      "bytes": 45102944,
+      "delta_sha256": "ea553d9feca55412ac6b64da355eb3fddef1a7d29f14cd84b813a6e425f8db28"
+    },
+    "pcsx2": {
+      "frame": 102788,
+      "sha256": "47354a7ae0fbb487316ba4013262cfbfd3f36ee40bb1ec5e0540cdbd69b10b31",
+      "bytes": 18691816,
+      "ee_ram_sha256": "6f83ac34e46b0bd139b2853ec110de4c2fd996e056162e469fef004b10b87832"
+    },
+    "case": "reopen-finalizer-checkpoints",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C692-lahkesis-siren-finalizers/C692-lahkesis-siren-finalizers-proof.zip",
+    "sha256": "b90a6d6eacef9faeff9be3fbc1ba6506797eaf5471115174bf7db3811c57c6fd",
+    "bytes": 30121332,
+    "entries": 341,
+    "supporting_files": {
+      "analyze.py": "2208966c896304c8976ce08f8ea243d17d0a0ed2cda782fe5d76020dd9b415fb",
+      "observations.json": "6943de65940843265cff333161ed204b18562d61dc8b3441164512e195dd4b05"
+    }
+  },
+  "scope": [
+    "The Reloaded and PCSX2 trials resume the separate C691 chain chamber checkpoints and reach a visible Circle prompt through their own sequences.",
+    "For each runtime, the two controlled runs use the same seed and movement. The only planned input difference is the Circle press lane. The native control remains in the arena with the prompt visible. The PCSX2 control reaches the nearby prompt, then remains in the arena during the sampled window.",
+    "Circle triggers a grab and the wall-cracking scene in both active runs. The native experiment follows the previously observed C691 crack. The reference trial reproduces the scene in its own run, with its earlier wall state kept as the observed anchor.",
+    "An additional PCSX2 sequence weakens and finishes another Siren. The camera shows the stone panel breaking away and a passage whose opening is visible.",
+    "PCSX2 crosses the opening and the interior corridor, enters the outdoor platform, and reaches the save altar. From the same checkpoint, R1 opens the save confirmation and the idle control remains beside the altar. Both stop with the original test-card hash.",
+    "Fresh processes reopen the distinct checkpoints for 74 frames with the same relative L1 input. Reloaded resumes after its further wall crack in the chamber. PCSX2 resumes outside at the altar. Crossing in Reloaded and confirming a save at the next altar remain open."
+  ],
+  "reproduction": {
+    "anchors": "Restore the C690 states, apply the sealed C691 native delta, and extract the C691 P2S to resume the chain chamber.",
+    "route": "Use archived replay.py as session.py in a new sibling experiment. Replay the plans with their seed dependencies and seal the final pair.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C692-lahkesis-siren-finalizers/analyze.py"
+  }
+}

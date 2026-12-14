@@ -503,6 +503,17 @@ processos novos, o Reloaded retoma após a rachadura e o PCSX2 retoma
 após a segunda queda. A saída da sala segue em homologação.
 [C691](evidence/gow2-lahkesis-chain-chamber-c691.json).
 
+No C692, cada runtime chega ao aviso de finalização com seu próprio
+trajeto. Em cada par de ensaios, o checkpoint e os movimentos são os
+mesmos. Acrescentar Círculo aciona o agarrão e a cena da parede
+rachando. As rodadas que omitem Círculo permanecem em combate na arena
+durante o intervalo amostrado. Outra finalização abre a passagem no
+PCSX2. Kratos atravessa o corredor, chega ao altar e abre com R1 a
+confirmação de salvamento. O controle em repouso fica na plataforma.
+O ensaio para antes de confirmar o salvamento, com o cartão intacto.
+A travessia da saída no Reloaded segue em homologação.
+[C692](evidence/gow2-lahkesis-siren-finalizers-c692.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP
