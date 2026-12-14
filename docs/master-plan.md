@@ -2362,7 +2362,17 @@ esticar a saída não atende ao critério.
   arquivos, testa a recuperação com ISO sintética e abre GoW II em
   GS/Metal a 2×. A migração recusa uma instalação mista e preserva dois
   marcadores sintéticos. O macOS confirma que a segunda janela chegou
-  ao primeiro plano. [C695](evidence/macos-metal-9fcb76b-c695.json).
+  ao primeiro plano. O proprietário confirmou a abertura em teste
+  acompanhado. [C695](evidence/macos-metal-9fcb76b-c695.json) ·
+  [Sessão acompanhada](evidence/macos-metal-9fcb76b-attended.json).
+- [x] Verificar os pacotes Linux e Windows de `9fcb76b` na CI e em VMs
+  limpas e offline. A CI executa ISO sintética em Vulkan/Lavapipe e
+  D3D12/WARP. Debian amd64 e Windows Server 2022 x64 conferem 1.130 e
+  1.137 arquivos, respectivamente, antes e depois do reparo do executável
+  truncado. Cada VM preserva dois marcadores sintéticos de save e cache.
+  A saída virtual Windows reproduz um tom de controle de 750 Hz. A
+  atualização dos dois pacotes de `7d01324` para `9fcb76b` passa na CI.
+  [Pacotes e VMs](evidence/m7-x86-clean-vms-9fcb76b.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

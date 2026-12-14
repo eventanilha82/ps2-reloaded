@@ -13,18 +13,24 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato verificado |
 |---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local `9fcb76b`](evidence/macos-metal-9fcb76b-c695.json) · [ZIP da CLI base na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | [ZIP da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794766) |
-| Linux | x86_64 | Vulkan | [TAR.GZ da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657) · [Abertura e reparo em Debian limpo](evidence/linux-x86-ci-7d01324-clean-consumer-c677.json) |
+| Windows | x86_64 | Direct3D 12 | [ZIP da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | [TAR.GZ da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-Os três pacotes da CI de `7d01324` têm inventário conferido após download.
+Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP
-no Windows. [Recibos da CI](evidence/m7-hosted-main-7d01324.json).
+no Windows. A primeira abertura e o reparo passam em VMs limpas e
+offline com Debian amd64 e Windows Server 2022 x64. Cada VM preserva seus
+marcadores sintéticos de save e cache. O dispositivo de áudio virtual
+do Windows reproduz um tom de controle. A atualização dos dois pacotes
+de `7d01324` para `9fcb76b` passou na CI. [Recibos dos pacotes e VMs](evidence/m7-x86-clean-vms-9fcb76b.json).
 
 O ZIP Metal local de `9fcb76b` passa em uma nova extração APFS no Mac
 preparado. A ISO sintética cobre build, retomada, atualização incremental
 com cancelamento e reparo. GoW II abre em GS/Metal a 2× e tem apresentação
-via WebGPU. O ZIP tem assinatura ad hoc. Instalação em Mac limpo e
-confiança Apple seguem abertas. [Provas do ZIP Metal](evidence/macos-metal-9fcb76b-c695.json).
+via WebGPU. O proprietário confirmou a abertura numa sessão acompanhada.
+O ZIP tem assinatura ad hoc. Instalação em Mac limpo e confiança Apple
+seguem abertas. [Provas do ZIP Metal](evidence/macos-metal-9fcb76b-c695.json) ·
+[Sessão acompanhada](evidence/macos-metal-9fcb76b-attended.json).
 
 Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
 identifica formato/edição, informa a cobertura conhecida e constrói EE/VU AOT

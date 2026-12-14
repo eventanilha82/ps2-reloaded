@@ -2333,7 +2333,17 @@ stretched output does not satisfy the requirement.
   packaged files, exercises recovery with a synthetic ISO, and opens
   GoW II with GS/Metal at 2×. Migration rejects a mixed installation and
   preserves two synthetic markers. macOS confirms the second window
-  reached the foreground. [C695](../evidence/macos-metal-9fcb76b-c695.json).
+  reached the foreground. The owner confirmed startup in an attended
+  test. [C695](../evidence/macos-metal-9fcb76b-c695.json) ·
+  [Attended session](../evidence/macos-metal-9fcb76b-attended.json).
+- [x] Verify the `9fcb76b` Linux and Windows packages in CI and in clean
+  offline VMs. CI runs a synthetic ISO through Vulkan/Lavapipe and
+  D3D12/WARP. Debian amd64 and Windows Server 2022 x64 verify 1,130 and
+  1,137 files, respectively, before and after repair of a truncated
+  executable. Each VM preserves two synthetic save and cache markers.
+  The Windows virtual audio output plays a 750 Hz test tone. Both
+  upgrades from `7d01324` to `9fcb76b` passed in CI.
+  [Packages and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

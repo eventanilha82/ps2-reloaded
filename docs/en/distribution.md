@@ -13,18 +13,24 @@ game executables, cards or developer caches.
 | Package | Initial architecture | Native GS backend | Verified candidate |
 |---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [Local `9fcb76b` Metal ZIP](../evidence/macos-metal-9fcb76b-c695.json) · [CI base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | [CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794766) |
-| Linux | x86_64 | Vulkan | [CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657) · [Launch and repair in clean Debian](../evidence/linux-x86-ci-7d01324-clean-consumer-c677.json) |
+| Windows | x86_64 | Direct3D 12 | [`9fcb76b` CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | [`9fcb76b` CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-All three `7d01324` CI packages passed inventory verification after download.
+All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
-[CI receipts](../evidence/m7-hosted-main-7d01324.json).
+First launch and repair passed in clean offline VMs running Debian amd64
+and Windows Server 2022 x64. Each VM preserved its synthetic save and cache
+markers. The Windows virtual audio device played a test tone. Both
+package upgrades from `7d01324` to `9fcb76b` passed in CI.
+[Package and VM receipts](../evidence/m7-x86-clean-vms-9fcb76b.json).
 
 The local Metal ZIP from `9fcb76b` passed in a fresh APFS extraction on a
 prepared Mac. The synthetic ISO covers build, resume, incremental update
 with cancellation, and repair. GoW II opens with GS/Metal at 2× and
-presents through WebGPU. The ZIP is ad hoc signed. Clean Mac installation
-and Apple trust remain open. [Metal ZIP evidence](../evidence/macos-metal-9fcb76b-c695.json).
+presents through WebGPU. The owner confirmed startup in an attended session.
+The ZIP is ad hoc signed. Clean Mac installation and Apple trust remain open.
+[Metal ZIP evidence](../evidence/macos-metal-9fcb76b-c695.json) ·
+[Attended session](../evidence/macos-metal-9fcb76b-attended.json).
 
 Each package delivers the framework. The user points it at their ISO;
 preparation identifies format/edition, reports known coverage and builds

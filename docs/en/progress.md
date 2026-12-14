@@ -45,19 +45,23 @@ engines and mechanisms with a third retail ISO.
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
-  Listening in the current app, sustained performance, and full acceptance
-  of fidelity, DSP and the default graphics path remain open.
+  The owner confirmed GoW II startup at 2× in the current package. Listening
+  during that package's window transitions, sustained performance, and full
+  acceptance of fidelity, DSP and the default graphics path remain open.
   [UHD](../evidence/metal-package-presentation.json) ·
   [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
-- **M7 in progress.** CI passed for the ARM64 CLI at published revision
-  `9fcb76b`. The local Metal ZIP from the same revision passed APFS
-  extraction, incremental update, repair, and GoW II launch at 2× on a
-  prepared Mac. The checklist still covers CI for this revision on Linux
-  and Windows, remaining CLI options, installation on clean machines,
-  physical GPU and audio on Linux and Windows, and Apple trust where
-  the distribution channel requires it.
+- **M7 in progress.** CI passed for published revision `9fcb76b` on all
+  three targets. Linux and Windows pass first launch and repair in clean
+  VMs and upgrades between revisions in CI. The local Metal ZIP passes APFS
+  extraction, incremental update, and repair on a prepared Mac. The
+  checklist still covers remaining CLI options,
+  installation and recovery on user machines, physical GPU and audio on
+  Linux and Windows, and Apple trust where the distribution channel
+  requires it.
+  [x86_64 CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [ARM64 CI and Metal ZIP](../evidence/macos-metal-9fcb76b-c695.json) ·
+  [Attended Mac session](../evidence/macos-metal-9fcb76b-attended.json) ·
   [M7 criteria](master-plan.md#m7--distribution).
 
 | Area | Status |

@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "package_test": "docs/evidence/macos-metal-9fcb76b-c695.json",
+  "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+  "archive_sha256": "4ed35254383451ee0f67bc6ab2e4fbcbfc87720bc655625eb83567ff5b485976",
+  "game": "gow2",
+  "backend": "metal",
+  "internal_scale": 2,
+  "first_reply": "A janela não apareceu",
+  "repeat_reply": "Vi o jogo e ficou tudo bem",
+  "window_activation_observations": [
+    {
+      "session": "retail-front",
+      "method": "CoreGraphics and AppKit",
+      "active": true,
+      "window_size": [
+        960,
+        752
+      ]
+    },
+    {
+      "session": "retail-front-visible",
+      "method": "System Events queried the existing runner by PID",
+      "pid": 46614,
+      "active": true,
+      "visible": true,
+      "console_output": "ps2run, true, true"
+    }
+  ],
+  "full_screen_transition_actions_recorded": false,
+  "controller_actions_recorded": false,
+  "reopened_process": {
+    "runtime_log_sha256": "d403f0cfd5a374c556a34ac92582e883bfb15ead91c041759de88b2ad650f71f",
+    "launcher_exit": 0,
+    "frame_count": 2099,
+    "guest_cycles": 10330266243,
+    "runner_stop": "window closed",
+    "audio_output": {
+      "written": 1677248,
+      "consumed": 1677248,
+      "callbacks": 1639,
+      "underruns": 0,
+      "concealed_frames": 0,
+      "refill_callbacks": 0,
+      "write_stalls": 0,
+      "peak_frames": 4672,
+      "queued_frames": 0
+    }
+  },
+  "local_operator_record": ".work/m7-closeout/2026-12-14/C695-user-validation/macos-operator.json"
+}

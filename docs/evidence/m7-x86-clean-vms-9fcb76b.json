@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+  "ci": {
+    "linux": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382",
+      "run": 49416265382,
+      "attempt": 1,
+      "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+      "artifact_id": 16819914075,
+      "artifact_expires_at": "2026-12-21T23:20:43Z",
+      "artifact_container_digest": "sha256:4d564ea51840ea6ceadd6ed8e35399140be71d386a7a5c6ada4ca7cee9292183",
+      "successful_jobs": [
+        "check",
+        "Native Vulkan and AOT host (Linux x86_64, Mesa software)",
+        "Extracted Linux x86_64 framework package (Mesa software)"
+      ],
+      "archive": {
+        "directory": "dist/ci/linux-x86_64/9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a-github-49416265382-1",
+        "file": "ps2-reloaded-linux-x86_64-1797289800481148324.tar.gz",
+        "bytes": 31739557,
+        "SHA256": "0e34f6dac5eed0d3a2c38dd2d717a166797a2206bb44477fb6046036bc89e0f4"
+      },
+      "receipt_sha256": "92f8903a0d37e4cc9c0c9e0a9e07dbfc6cf22904b81ba27a2f8168c0b6bb4ad2",
+      "verified_payload": {
+        "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+        "platform": "linux-x86_64",
+        "archive_sha256": "0e34f6dac5eed0d3a2c38dd2d717a166797a2206bb44477fb6046036bc89e0f4",
+        "launcher_sha256": "ff6819500ceeb2452098ccbf1869e9a00c6f6a17eb76863013f2d8e4fe130b04",
+        "files_verified": 1130,
+        "backend": "vulkan",
+        "native_execution_location": "GitHub Actions native OS runner; software GPU",
+        "native_owned_iso": true,
+        "native_incremental": true,
+        "native_recovery_preserved_items": 7,
+        "temporary_extraction_closed": true
+      }
+    },
+    "windows": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516",
+      "run": 49416265516,
+      "attempt": 1,
+      "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+      "artifact_id": 16825280294,
+      "artifact_expires_at": "2026-12-21T23:30:24Z",
+      "artifact_container_digest": "sha256:d93edcc84b2838e2cc49cac60b377d3ccb1a047b49d8df5d21a10279d71b5902",
+      "successful_jobs": [
+        "Windows x86_64 CLI, recompilers, SDL and software D3D12"
+      ],
+      "archive": {
+        "directory": "dist/ci/windows-x86_64/9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a-github-49416265516-1",
+        "file": "ps2-reloaded-windows-x86_64-1797290407795185600.zip",
+        "bytes": 57820840,
+        "SHA256": "2f56f9659f457d06167802be1b14336e0c0b5e7c464fae1089f2c9a82464377d"
+      },
+      "receipt_sha256": "c8cd122ed35751844e6d9827fea5a0f434213fa33ec1c0ab747da3e2b5b703e4",
+      "verified_payload": {
+        "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+        "platform": "windows-x86_64",
+        "archive_sha256": "2f56f9659f457d06167802be1b14336e0c0b5e7c464fae1089f2c9a82464377d",
+        "launcher_sha256": "98bd9061482a4fff5eb79d91390cd9abac004b8a2164c4d7434e4e8d2b1eeb91",
+        "files_verified": 1137,
+        "backend": "direct3d12",
+        "native_execution_location": "GitHub Actions native OS runner; software GPU",
+        "native_owned_iso": true,
+        "native_incremental": true,
+        "native_recovery_preserved_items": 13,
+        "temporary_extraction_closed": true
+      }
+    }
+  },
+  "upgrades": {
+    "linux": {
+      "run": 49418645652,
+      "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49418645652",
+      "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+      "platform": "linux-x86_64",
+      "pairs": [
+        "49194794657/16710686342/2f97e8de5d86ee540e77afb9121374219fac5e345fb9be5dec8381e9290a90f5",
+        "49416265382/16819914075/0e34f6dac5eed0d3a2c38dd2d717a166797a2206bb44477fb6046036bc89e0f4"
+      ],
+      "status": "completed",
+      "conclusion": "success",
+      "job": "Linux x86_64 framework package upgrade (Mesa software)",
+      "steps": {
+        "Set up job": "success",
+        "Initialize containers": "success",
+        "Component development dependencies (isolated CI container)": "success",
+        "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Select the two verified deliveries": "success",
+        "Download the predecessor pair": "success",
+        "Download the replacement pair": "success",
+        "Verify both delivery archive hashes": "success",
+        "Reopen the cached runner after upgrading the Linux package": "success",
+        "Preserve native package failure diagnostics": "skipped",
+        "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Stop containers": "success",
+        "Complete job": "success"
+      }
+    },
+    "windows": {
+      "run": 49420264420,
+      "url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49420264420",
+      "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+      "platform": "windows-x86_64",
+      "pairs": [
+        "49194794766/16711412161/c5271dd4949ed6410e8ee72d4f0c621fa7c29d3ea8332067710cc6aabf4360a4",
+        "49416265516/16825280294/2f56f9659f457d06167802be1b14336e0c0b5e7c464fae1089f2c9a82464377d"
+      ],
+      "status": "completed",
+      "conclusion": "success",
+      "job": "Windows x86_64 framework package upgrade (WARP)",
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Select the two verified deliveries": "success",
+        "Download the predecessor pair": "success",
+        "Download the replacement pair": "success",
+        "Verify both delivery archive hashes": "success",
+        "Reopen both cached runners after upgrading the Windows package": "success",
+        "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Complete job": "success"
+      }
+    }
+  },
+  "clean_guests": {
+    "linux": {
+      "virtualization": "VFKit with Rosetta for Linux (Arm64 kernel, Debian amd64 user space)",
+      "network": "disabled",
+      "persistent_guest_disk": false,
+      "result": {
+        "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+        "ci_workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382",
+        "archive_sha256": "0e34f6dac5eed0d3a2c38dd2d717a166797a2206bb44477fb6046036bc89e0f4",
+        "archive_bytes": 31739557,
+        "launcher_sha256": "ff6819500ceeb2452098ccbf1869e9a00c6f6a17eb76863013f2d8e4fe130b04",
+        "checks": {
+          "NO_NETWORK_DEVICE": "1",
+          "KERNEL": "6.12.115-0-virt aarch64",
+          "DEBIAN": "12.15 amd64",
+          "CLEAN_DEVELOPMENT_PATH": "1",
+          "VERIFIED_FILES": "1130",
+          "LAUNCHER_BEFORE": "ff6819500ceeb2452098ccbf1869e9a00c6f6a17eb76863013f2d8e4fe130b04",
+          "CLI_VERSION": "ps2-reloaded 0.1.0",
+          "UNPREPARED_DIAGNOSTIC": "1",
+          "SHORT_PAYLOAD_BYTES": "128",
+          "BROKEN_LAUNCHER_REFUSED": "1",
+          "TAMPER_REFUSED": "1",
+          "MARKERS_SHA_AND_MTIME": "2",
+          "LAUNCHER_AFTER": "ff6819500ceeb2452098ccbf1869e9a00c6f6a17eb76863013f2d8e4fe130b04",
+          "REPAIR_AND_REOPEN": "1",
+          "EXIT": "0"
+        },
+        "serial_sha256": "425d9c1d8c3a1efbbc5dd1dd1d3b82065f4e45adf9ae2811f141122967754deb",
+        "process_group_absent": true
+      }
+    },
+    "windows": {
+      "virtualization": "QEMU 10.0.12 x86_64 TCG",
+      "network": "disabled",
+      "first_boot_from_installation_media": true,
+      "package_media": {
+        "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+        "archive_sha256": "2f56f9659f457d06167802be1b14336e0c0b5e7c464fae1089f2c9a82464377d",
+        "launcher_sha256": "98bd9061482a4fff5eb79d91390cd9abac004b8a2164c4d7434e4e8d2b1eeb91",
+        "files": 1137,
+        "media_read_only": true,
+        "media_sha256": "13966a7ac46ea9ad71033cfc7be9df22ce652be0a28a5477cfec9e100665543b",
+        "media_bytes": 57874432
+      },
+      "virtual_audio_control": {
+        "captured_pcm": true,
+        "frames": 13501,
+        "channels": 2,
+        "sample_rate_hz": 44100,
+        "non_silent_samples": 25826,
+        "peak_abs_signed_16bit": 2999,
+        "tone_750_hz_detected": true,
+        "sha256": "17ce2632e625b9b7fb0d6e87563f7e5ae55cd28a7a8ac950621e98224df73048"
+      },
+      "process": {
+        "exit": 0,
+        "duration_s": 1595,
+        "stop_reason": null,
+        "allocated_disk_bytes": 9496428544,
+        "serial_sha256": "4d40d4816ff1e987fa3d0e5703cdb26d4f6a1f279e2e19443e5e0db0f872d8e8",
+        "installation_media_sha256": "3e4fa6d8507b554856fc9ca6079cc402df11a8b79344871669f0251535255325"
+      },
+      "checks": {
+        "FRESH": {
+          "msvc_redist": false,
+          "build": "20348",
+          "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+          "cpu_architecture": 9,
+          "online_adapters": 0,
+          "path": "Windows-only"
+        },
+        "OPEN": {
+          "inventory_count": 1137,
+          "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+          "archive_sha256": "2f56f9659f457d06167802be1b14336e0c0b5e7c464fae1089f2c9a82464377d",
+          "version": "ps2-reloaded 0.1.0",
+          "launcher_sha256": "98bd9061482a4fff5eb79d91390cd9abac004b8a2164c4d7434e4e8d2b1eeb91"
+        },
+        "REPAIR": {
+          "inventory_count": 1137,
+          "reopened": true,
+          "launcher_sha256": "98bd9061482a4fff5eb79d91390cd9abac004b8a2164c4d7434e4e8d2b1eeb91",
+          "retained_sha_and_mtime": 2,
+          "corrupt_bytes": 128
+        },
+        "DEVICES": {
+          "d3d12_dll_present": true,
+          "audio": [
+            {
+              "Name": "High Definition Audio Device",
+              "Status": "OK"
+            }
+          ],
+          "video": [
+            {
+              "Name": "Microsoft Basic Display Adapter",
+              "Status": "OK"
+            }
+          ]
+        },
+        "AUDIO_PROBE": {
+          "frames": 13230,
+          "frequency_hz": 750,
+          "sample_rate_hz": 44100,
+          "submitted": true
+        },
+        "PASSED": {
+          "channel": "guest-offline",
+          "source_commit": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a"
+        }
+      }
+    }
+  },
+  "macos_attended_smoke": "docs/evidence/macos-metal-9fcb76b-attended.json",
+  "physical_gpu_and_audio_qualified": false,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-14/C695-user-validation/C695-x86-vm-delivery-proof.zip",
+    "sha256": "49557a6ec588201e075a0a4b5a9971d77c03d4e723e2049a76e7db9987ecc488"
+  }
+}

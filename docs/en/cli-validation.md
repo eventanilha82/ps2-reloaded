@@ -6,6 +6,11 @@ The inventory follows [main.rs](../../crates/launcher/src/main.rs).
 Evidence distinguishes syntax, host effects, owned PS2 execution and games.
 Each result retains its revision and platform; global M7 coverage remains open.
 
+At `9fcb76b`, the CLI extracted from the x86_64 packages passes the
+synthetic ISO tests in CI, including incremental update and recovery.
+Package launch and repair pass in clean offline VMs running Debian amd64
+and Windows Server 2022 x64. [x86_64 receipts](../evidence/m7-x86-clean-vms-9fcb76b.json).
+
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux and Windows confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Clean-host installation and game combinations. |

@@ -45,19 +45,24 @@ motores e mecanismos com uma terceira ISO comercial.
   [Travessia da sala, altar e corrente](evidence/gow2-lahkesis-chain-crossing-c694.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
-  duas rodadas com transições de janela e zero faltas do CoreAudio. Faltam
-  escuta no aplicativo atual, desempenho sustentado e o aceite completo de
-  fidelidade, DSP e caminho gráfico padrão.
+  duas rodadas com transições de janela e zero faltas do CoreAudio. O
+  proprietário confirmou a abertura de GoW II em 2× no pacote atual.
+  Faltam escuta nas transições desse pacote, desempenho sustentado e o
+  aceite completo de fidelidade, DSP e caminho gráfico padrão.
   [UHD](evidence/metal-package-presentation.json) ·
   [Transições](evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
-- **M7 em andamento.** A CLI ARM64 da revisão publicada `9fcb76b` passou
-  na CI. O ZIP Metal local da mesma revisão passou em extração APFS,
-  atualização incremental, reparo e abertura de GoW II em 2× no Mac preparado.
-  A CI desta revisão em Linux e Windows, a cobertura restante da CLI, a
-  instalação em máquinas limpas, GPU e áudio físicos em Linux e Windows
-  e a confiança Apple conforme o canal seguem no checklist.
+- **M7 em andamento.** A CI da revisão publicada `9fcb76b` passou nos
+  três alvos. Linux e Windows passam na primeira abertura e no reparo em
+  VMs limpas e na atualização entre revisões na CI. O ZIP Metal local
+  passa na extração APFS, atualização incremental e reparo no Mac
+  preparado. O checklist ainda cobre
+  opções restantes da CLI, instalação e recuperação em máquinas de
+  usuário, GPU e áudio físicos em Linux e Windows e confiança Apple
+  conforme o canal.
+  [CI e VMs x86_64](evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [CI ARM64 e ZIP Metal](evidence/macos-metal-9fcb76b-c695.json) ·
+  [Sessão acompanhada no Mac](evidence/macos-metal-9fcb76b-attended.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).
 
 | Área | Estado |
