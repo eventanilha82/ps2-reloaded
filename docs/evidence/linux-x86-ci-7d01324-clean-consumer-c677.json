@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "C677",
+  "date": "2026-12-14",
+  "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+  "ci_receipt": "docs/evidence/m7-hosted-main-7d01324.json",
+  "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657",
+  "artifact_id": 16710686342,
+  "archive": {
+    "file": "ps2-reloaded-linux-x86_64-1797213338820932856.tar.gz",
+    "bytes": 31658034,
+    "sha256": "2f97e8de5d86ee540e77afb9121374219fac5e345fb9be5dec8381e9290a90f5"
+  },
+  "environment": {
+    "kernel": "6.12.115-0-virt aarch64",
+    "debian": "12.15 amd64",
+    "rosetta": true,
+    "network_device": false,
+    "guest_disk": false,
+    "development_tools": false
+  },
+  "installation": {
+    "files_verified": 1106,
+    "version": "ps2-reloaded 0.1.0",
+    "help_and_missing_runtime_diagnostic": true
+  },
+  "repair": {
+    "short_launcher_bytes": 128,
+    "corruption_rejected": true,
+    "files_reverified": 1106,
+    "restored_launcher_sha256": "ff6819500ceeb2452098ccbf1869e9a00c6f6a17eb76863013f2d8e4fe130b04",
+    "reopened_wrapper_and_binary": true,
+    "synthetic_markers_preserved_sha256_size_mtime": 2,
+    "marker_mtime_resolution_seconds": 1
+  },
+  "execution": {
+    "guest_exit": 0,
+    "vfkit_exit": 0,
+    "process_group_closed": true,
+    "inputs_preserved": true,
+    "temporary_host_staging_closed": true
+  },
+  "reproduction": {
+    "prepare_fresh_run": "Extract run.py and seal.py from the proof into a new sibling directory of the C677 folder.",
+    "run_from_fresh_directory": "python3 -B run.py",
+    "seal_from_fresh_directory": "python3 -B seal.py",
+    "verify_retained_run": "python3 -B .work/m7-closeout/2026-12-14/C677-hosted-linux-clean/seal.py"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-14/C677-hosted-linux-clean/C677-hosted-linux-clean-proof.zip",
+    "bytes": 65215,
+    "sha256": "0b90065ca6d934ad539f5d3e68f066d68914e0a873c1c8ec945512275ac1b281",
+    "entries": 10
+  },
+  "scope": "Clean CLI launch and manual same-archive repair in an offline Debian guest. Gameplay, installation on user machines, physical GPU and physical audio retain separate acceptance."
+}

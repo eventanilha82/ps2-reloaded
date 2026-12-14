@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | CI passed for `7d01324` on all three targets, and the Metal ZIP from the same revision passed a synthetic ISO on the prepared Mac. The final revision, clean installation, physical x86_64 GPU/audio and Apple trust where applicable remain in qualification. [CI](../evidence/m7-hosted-main-7d01324.json) · [Metal](../evidence/macos-metal-7d01324-apfs.json) |
+| M7 — Distribution | Partial | CI passed for `7d01324` on all three targets. The Metal ZIP passed a synthetic ISO on the prepared Mac, and the TAR.GZ passed launch and repair in clean Debian. The final revision, installation on user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI](../evidence/m7-hosted-main-7d01324.json) · [Metal](../evidence/macos-metal-7d01324-apfs.json) · [Linux](../evidence/linux-x86-ci-7d01324-clean-consumer-c677.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2109,6 +2109,12 @@ stretched output does not satisfy the requirement.
   Debian amd64 via Rosetta, with all 1,066 files verified on extraction and
   after repair. Both synthetic save and cache markers remain intact.
   [C630](../evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
+  C677 repeats the launch and repair using the `7d01324` CI TAR.GZ.
+  Debian 12.15 amd64 via Rosetta verifies all 1,106 hashes before and
+  after repair of the truncated binary. The guest uses a fresh in-memory
+  installation without networking, a persistent disk or build tools.
+  The save and cache markers keep their hashes, sizes and modification times.
+  [C677](../evidence/linux-x86-ci-7d01324-clean-consumer-c677.json).
   The `5ea5445` Metal ZIP passes extraction into an accented HFS+ path,
   synthetic ISO boot and resume, incremental update and partial copy repair.
   Both GoWs repeat the C592 cycle counts and GS/VU1 counters in headless 1×

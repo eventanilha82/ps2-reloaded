@@ -14,7 +14,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 |---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local](evidence/macos-metal-7d01324-apfs.json) · [ZIP da CLI base na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794587) |
 | Windows | x86_64 | Direct3D 12 | [ZIP da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794766) |
-| Linux | x86_64 | Vulkan | [TAR.GZ da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657) · [TAR.GZ C618 em VM](evidence/m7-bae1ffe-qualification.json) |
+| Linux | x86_64 | Vulkan | [TAR.GZ da CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657) · [Abertura e reparo em Debian limpo](evidence/linux-x86-ci-7d01324-clean-consumer-c677.json) |
 
 Os três pacotes da CI foram gerados da revisão `7d01324`. A CI verifica a
 CLI ARM64 extraída e executa uma ISO sintética em Vulkan/Lavapipe no Linux
@@ -754,6 +754,13 @@ e causa uma divergência na verificação. Reaplicar o mesmo TAR.GZ recupera
 o executável e a abertura, com hash, tamanho e mtime em segundos dos
 marcadores sintéticos de save e cache preservados. A instalação em máquinas
 de usuário mantém aceite próprio. [C630](evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
+
+Com o TAR.GZ da CI de `7d01324`, o C677 repete a primeira abertura e o
+reparo na VM offline. Os 1.106 arquivos passam na verificação antes e
+depois do reparo. As duas entradas da CLI reabrem e os marcadores sintéticos
+mantêm hash, tamanho e horário de modificação. A instalação e a execução
+com hardware físico mantêm aceite próprio.
+[C677](evidence/linux-x86-ci-7d01324-clean-consumer-c677.json).
 
 A migração de `f96a410` para C595 no mesmo caminho conserva hash e mtime
 de sete arquivos de cache e persistência. O cache anterior reabre por oito

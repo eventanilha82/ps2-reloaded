@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | A CI de `7d01324` passou nos três alvos e o ZIP Metal da mesma revisão passou com ISO sintética no Mac preparado. Revisão final, instalação limpa, GPU/áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI](evidence/m7-hosted-main-7d01324.json) · [Metal](evidence/macos-metal-7d01324-apfs.json) |
+| M7 — Distribuição | Parcial | A CI de `7d01324` passou nos três alvos. O ZIP Metal passou com ISO sintética no Mac preparado, e o TAR.GZ passou abertura e reparo em Debian limpo. Revisão final, instalação em máquinas de usuário, GPU e áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI](evidence/m7-hosted-main-7d01324.json) · [Metal](evidence/macos-metal-7d01324-apfs.json) · [Linux](evidence/linux-x86-ci-7d01324-clean-consumer-c677.json) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -2128,6 +2128,12 @@ esticar a saída não atende ao critério.
   Debian amd64 via Rosetta, com 1.066 arquivos conferidos na extração e após
   o reparo. Os dois marcadores sintéticos de save e cache permanecem intactos.
   [C630](evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json).
+  O C677 repete a abertura e o reparo com o TAR.GZ da CI de `7d01324`.
+  Debian 12.15 amd64 via Rosetta confere os 1.106 hashes antes e depois do
+  reparo do executável truncado. A VM usa instalação nova em RAM, sem
+  rede, disco persistente ou ferramentas de build. Os marcadores de save
+  e cache preservam hash, tamanho e horário de modificação.
+  [C677](evidence/linux-x86-ci-7d01324-clean-consumer-c677.json).
   O ZIP Metal `5ea5445` passa em uma extração HFS+ com caminho acentuado,
   com boot e retomada da ISO própria, atualização incremental e reparo de
   cópia parcial. Os boots sem janela dos dois GoWs em 1× e 2× repetem os
