@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | A CI de `bae1ffe` passou nos três alvos. O ZIP Metal de `5ea5445` passou localmente. Revisão final, instalação limpa, GPU/áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI](evidence/m7-bae1ffe-hosted.json) · [C668](evidence/macos-metal-delivery-c668.json) |
+| M7 — Distribuição | Parcial | A CI de `7d01324` passou nos três alvos e o ZIP Metal da mesma revisão passou com ISO sintética no Mac preparado. Revisão final, instalação limpa, GPU/áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI](evidence/m7-hosted-main-7d01324.json) · [Metal](evidence/macos-metal-7d01324-apfs.json) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -2141,6 +2141,13 @@ esticar a saída não atende ao critério.
   Os recibos vinculam à revisão o ZIP base ARM64, o TAR.GZ Vulkan/Lavapipe
   e o ZIP D3D12/WARP. Os três inventários foram conferidos após download.
   [CI C625](evidence/m7-bae1ffe-hosted.json) · [Provas locais C624](evidence/m7-bae1ffe-qualification.json).
+- [x] Verificar a revisão publicada `7d01324` nos três alvos da CI e o ZIP
+  Metal em extração APFS. Os pacotes x86_64 passam com ISO sintética e GPU
+  por software. O mesmo ZIP Metal passa no Mac preparado com ISO sintética,
+  retomada, atualização incremental, cancelamento e reparo. Um teste
+  pareado local confirma parada no quadro zero quando o processo não tem
+  acesso ao dispositivo Metal. [CI C671](evidence/m7-hosted-main-7d01324.json) ·
+  [APFS C672](evidence/macos-metal-7d01324-apfs.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

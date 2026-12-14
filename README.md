@@ -67,10 +67,11 @@ internos em um Mac preparado. Sessões separadas medem saída UHD de 3840×2160 
 dois títulos. [Pacote Metal](docs/evidence/macos-metal-delivery-c668.json) ·
 [Medições de saída](docs/evidence/metal-package-presentation.json).
 
-Os pacotes Linux e Windows passam pela extração e execução de uma ISO
-sintética na CI com Vulkan/Lavapipe e D3D12/WARP. A qualificação de
-instalação limpa, GPU e áudio físicos e confiança de distribuição segue
-aberta. [Distribuição](docs/distribution.md) ·
+A revisão `7d01324` passa na CI dos três alvos. Os pacotes Linux e Windows
+executam uma ISO sintética com Vulkan/Lavapipe e D3D12/WARP. O ZIP Metal local
+da mesma revisão passa com ISO sintética no Mac preparado. Instalação limpa,
+GPU e áudio físicos nos alvos x86_64 e confiança de distribuição seguem
+em homologação. [Distribuição](docs/distribution.md) ·
 [Checklist M5–M7](docs/progress.md#checklist-de-m5-a-m7).
 [Requisitos de CPU, GPU e sistema](docs/distribution.md#requisitos-de-cpu-gpu-e-sistema).
 

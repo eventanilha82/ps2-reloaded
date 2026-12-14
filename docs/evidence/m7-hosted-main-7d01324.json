@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "C671",
+  "date": "2026-12-13",
+  "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+  "attempt": 1,
+  "packages": {
+    "macos-aarch64": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794587",
+      "run": 49194794587,
+      "attempt": 1,
+      "artifact_id": 16709952560,
+      "artifact_expires_at": "2026-12-21T01:55:44Z",
+      "artifact_container_digest": "sha256:6264eaac275aaa673cd502711e9df061285079d6057318218db2999da022cad0",
+      "job": "Native macOS ARM64 framework package",
+      "job_conclusion": "success",
+      "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+      "archive": {
+        "directory": "dist/ci/macos-aarch64/7d013244d6b70ad042826fcda8259a75e2d33903-github-49194794587-1",
+        "file": "ps2-reloaded-macos-arm64-1797213335250158000.zip",
+        "bytes": 10213126,
+        "SHA256": "33671575af9423de74952ba06eb808a6bd609a98761d8cc64235daac4c116878"
+      },
+      "receipt_sha256": "4941ab3662de634b6c2637255d0a25d3579255ee58eab782873a63f060c97818",
+      "verified_payload": {
+        "host_machine": "arm64",
+        "host_macos": "27.2.1",
+        "files_verified": 1124,
+        "version": "ps2-reloaded 0.1.0",
+        "help_sha256": "825ad13ba8459365c072b5b147d8e1ef1f55307c8db79655dc050b6de4c559bf",
+        "signature_strict": true,
+        "signing": "ad-hoc-local",
+        "notarized": false,
+        "native_gs_inputs_bundled": false,
+        "extraction_outside_checkout": true,
+        "temporary_extraction_closed": true
+      }
+    },
+    "linux-x86_64": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657",
+      "run": 49194794657,
+      "attempt": 1,
+      "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+      "artifact_id": 16710686342,
+      "artifact_expires_at": "2026-12-21T02:06:31Z",
+      "artifact_container_digest": "sha256:05a525a41da91f7126e0ec30b342fc580ed6f68c86c73475d0bda205128b7a44",
+      "successful_jobs": [
+        "check",
+        "Native Vulkan and AOT host (Linux x86_64, Mesa software)",
+        "Extracted Linux x86_64 framework package (Mesa software)"
+      ],
+      "archive": {
+        "directory": "dist/ci/linux-x86_64/7d013244d6b70ad042826fcda8259a75e2d33903-github-49194794657-1",
+        "file": "ps2-reloaded-linux-x86_64-1797213338820932856.tar.gz",
+        "bytes": 31658034,
+        "SHA256": "2f97e8de5d86ee540e77afb9121374219fac5e345fb9be5dec8381e9290a90f5"
+      },
+      "receipt_sha256": "e391cbf348c08505c131b791277d8b4f7e377e456de4067e32b5e329443b9d5b",
+      "verified_payload": {
+        "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+        "platform": "linux-x86_64",
+        "archive_sha256": "2f97e8de5d86ee540e77afb9121374219fac5e345fb9be5dec8381e9290a90f5",
+        "launcher_sha256": "ff6819500ceeb2452098ccbf1869e9a00c6f6a17eb76863013f2d8e4fe130b04",
+        "files_verified": 1106,
+        "backend": "vulkan",
+        "native_execution_location": "GitHub Actions native OS runner; software GPU",
+        "native_owned_iso": true,
+        "native_incremental": true,
+        "native_recovery_preserved_items": 7,
+        "temporary_extraction_closed": true
+      }
+    },
+    "windows-x86_64": {
+      "workflow": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794766",
+      "run": 49194794766,
+      "attempt": 1,
+      "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+      "artifact_id": 16711412161,
+      "artifact_expires_at": "2026-12-21T02:23:34Z",
+      "artifact_container_digest": "sha256:c05aff964891420ee8bf672085f45dbaaae46d86cf6baca4c4e8fd15dbfdcb82",
+      "successful_jobs": [
+        "Windows x86_64 CLI, recompilers, SDL and software D3D12"
+      ],
+      "archive": {
+        "directory": "dist/ci/windows-x86_64/7d013244d6b70ad042826fcda8259a75e2d33903-github-49194794766-1",
+        "file": "ps2-reloaded-windows-x86_64-1797214185886554200.zip",
+        "bytes": 57719257,
+        "SHA256": "c5271dd4949ed6410e8ee72d4f0c621fa7c29d3ea8332067710cc6aabf4360a4"
+      },
+      "receipt_sha256": "452231b1a49fe6013d00fff4daf8ffe7e77057c9f6d55b2f3fbeec5cb23f2b6a",
+      "verified_payload": {
+        "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+        "platform": "windows-x86_64",
+        "archive_sha256": "c5271dd4949ed6410e8ee72d4f0c621fa7c29d3ea8332067710cc6aabf4360a4",
+        "launcher_sha256": "42bce7be06cd048d7f944ba32610bb7a0a8851665fe70878168d2b0e8387ddd5",
+        "files_verified": 1113,
+        "backend": "direct3d12",
+        "native_execution_location": "GitHub Actions native OS runner; software GPU",
+        "native_owned_iso": true,
+        "native_incremental": true,
+        "native_recovery_preserved_items": 13,
+        "temporary_extraction_closed": true
+      }
+    }
+  },
+  "pending": {},
+  "limits": [
+    "macOS hosted ZIP is the base CLI and has only ad hoc signing.",
+    "Hosted x86 GPU execution uses synthetic ISOs and software devices.",
+    "Clean user machines, physical x86_64 GPU/audio and macOS notarization are separate gates."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-13/C671-hosted-main/C671-hosted-main-three-targets.zip",
+    "bytes": 24306,
+    "sha256": "943135369b1cf9e758bd87cefb2e558227ffd42b2c54af306a1f0ddf6d89efe5"
+  }
+}

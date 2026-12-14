@@ -12,18 +12,23 @@ game executables, cards or developer caches.
 
 | Package | Initial architecture | Native GS backend | Verified candidate |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [C668 Metal ZIP](../evidence/macos-metal-delivery-c668.json) · [CI base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135272) |
-| Windows | x86_64 | Direct3D 12 | [CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135269) |
-| Linux | x86_64 | Vulkan | [CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49136135317) · [C618 TAR.GZ in a VM](../evidence/m7-bae1ffe-qualification.json) |
+| macOS | ARM64 / Apple Silicon | Metal | [Local Metal ZIP](../evidence/macos-metal-7d01324-apfs.json) · [CI base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794587) |
+| Windows | x86_64 | Direct3D 12 | [CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794766) |
+| Linux | x86_64 | Vulkan | [CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49194794657) · [C618 TAR.GZ in a VM](../evidence/m7-bae1ffe-qualification.json) |
 
-All three CI packages were built from `bae1ffe`. CI verifies the extracted
+All three CI packages were built from `7d01324`. CI verifies the extracted
 ARM64 CLI and runs a synthetic ISO on Vulkan/Lavapipe in Linux and D3D12/WARP
-in Windows. [CI receipts and scope](../evidence/m7-bae1ffe-hosted.json).
+in Windows. We verified all three inventories after download.
+[CI receipts](../evidence/m7-hosted-main-7d01324.json).
 
-The C668 Metal ZIP from `5ea5445` was extracted and verified on a prepared
-Mac. It passed inventory, migration, repair and headless runs at 1× and 2× in
-both GoW titles, with an ad hoc signature. Clean-machine installation and
-Apple trust follow M7 completion criteria. [C668 scope](../evidence/macos-metal-delivery-c668.json).
+The local Metal ZIP from `7d01324` passed in a fresh APFS extraction on a
+prepared Mac. The synthetic ISO covers build, resume, incremental update
+with cancellation, and repair. The test process needs Metal access. In the
+restricted environment, the same boot stopped during device creation.
+C668 on `5ea5445` retains the evidence for migration and both GoW titles at
+1× and 2×. Both ZIPs are ad hoc signed. Clean-machine installation and Apple
+trust remain open. [APFS and Metal access](../evidence/macos-metal-7d01324-apfs.json) ·
+[GoW I and II in C668](../evidence/macos-metal-delivery-c668.json).
 
 Each package delivers the framework. The user points it at their ISO;
 preparation identifies format/edition, reports known coverage and builds

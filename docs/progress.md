@@ -26,12 +26,13 @@ motores e mecanismos com uma terceira ISO comercial.
   [UHD](evidence/metal-package-presentation.json) ·
   [Transições](evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
-- **M7 em andamento.** A CI de `bae1ffe` passou nos três alvos e o ZIP
-  Metal de `5ea5445` passou no Mac preparado. Faltam a CI da revisão final,
+- **M7 em andamento.** A CI da revisão publicada `7d01324` passou nos três
+  alvos. O ZIP Metal da mesma revisão passou com ISO sintética em APFS no
+  Mac preparado. Faltam a CI da revisão final,
   a cobertura restante da CLI, instalações em máquinas limpas, GPU e áudio
   físicos em Linux e Windows e a confiança Apple quando o canal exigir.
-  [CI](evidence/m7-bae1ffe-hosted.json) ·
-  [ZIP Metal](evidence/macos-metal-delivery-c668.json) ·
+  [CI](evidence/m7-hosted-main-7d01324.json) ·
+  [ZIP Metal](evidence/macos-metal-7d01324-apfs.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).
 
 | Área | Estado |
@@ -106,6 +107,8 @@ motores e mecanismos com uma terceira ISO comercial.
 | CI nativa de `bae1ffe` | Os cinco jobs e os inventários dos três pacotes passaram. Linux e Windows usam ISOs sintéticas e GPU por software. A CLI extraída do ZIP Windows seleciona `web-recomp` ao omitir `--spu2` e passa nos dois controles explícitos. [C625](evidence/m7-bae1ffe-hosted.json) |
 | Atualização Linux e Windows | A CI reabre os caches da ISO sintética de `f96a410` com as CLIs extraídas de `bae1ffe`, com oito quadros e ciclos iguais antes e depois. Sete arquivos no Linux e 13 no Windows preservam hash e mtime, incluindo os cartões. O Windows passa nos dois mixers. [C626](evidence/m7-bae1ffe-hosted-upgrades.json) |
 | ZIP Metal `5ea5445` | A extração confere 5.130 arquivos. GoW I e II completam 1.500 quadros em 1× e 2× sem janela, com os mesmos ciclos e contadores GS/VU1 do C592. Com ISO própria, o reparo e a migração de `bae1ffe` preservam cartão e cache. [C668](evidence/macos-metal-delivery-c668.json) |
+| Pacotes hospedados de `7d01324` | Os três inventários passam após download. A CLI base ARM64 abre fora do checkout. Linux/Vulkan e Windows/D3D12 passam build, execução de ISO própria, atualização incremental e reparo, com GPU por software. [C671](evidence/m7-hosted-main-7d01324.json) |
+| ZIP Metal `7d01324` em APFS | 5.132 arquivos verificados. O build da ISO sintética, a retomada, a atualização incremental e o reparo passam com acesso ao Metal. Sob restrição ao dispositivo, o mesmo boot para no quadro zero. [C672](evidence/macos-metal-7d01324-apfs.json) |
 | Instalação limpa do TAR.GZ Linux da CI | Em Debian amd64 via Rosetta, sem rede nem ferramentas de build, o TAR.GZ de `bae1ffe` passa abertura e verificação de hash de 1.066 arquivos. Uma cópia com o executável truncado é recusada. Reaplicar o pacote recupera a CLI e preserva os marcadores de save e cache. [C630](evidence/linux-x86-ci-bae1ffe-clean-consumer-c630.json) |
 | Primeira abertura no Windows | O ZIP de `ea78738` executa `--version` e `--help` numa VM Windows Server 2022 x64 offline sem o redistribuível MSVC. A tabela de imports do launcher contém apenas DLLs do sistema. [C488](evidence/windows-clean-launch-2022.json) |
 | GoW I e II no Windows | Na VM x64 offline, a CLI extraída de `f96a410` registra e verifica os dois perfis a partir da ISO. Em D3D12/WARP, cada cache reabre em 1× e 2× e para no limite de 300 quadros, com ciclos iguais entre as escalas de cada jogo. [GoW I](evidence/windows-x86-package-f96a410-retail-gow1-vm.json) · [GoW II](evidence/windows-x86-package-f96a410-retail-gow2-vm.json) |

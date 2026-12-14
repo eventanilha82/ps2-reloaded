@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "C672",
+  "date": "2026-12-13",
+  "source_commit": "7d013244d6b70ad042826fcda8259a75e2d33903",
+  "source_worktree_dirty": false,
+  "host": "Apple M4, macOS 27.2.1 (arm64)",
+  "backend": "metal",
+  "artifact": {
+    "file": "dist/ps2-reloaded-macos-arm64-1797213821168029000.zip",
+    "sha256": "df0b04e163ca03f781254baea99d2bc38896c7792e0fd44a5d65f2128e436cc3",
+    "bytes": 49704053,
+    "files_verified": 5132,
+    "launcher_sha256": "ead80e0c741313f43da6aec98087b0cc74734f2c8a11b342900a5cef485c5b66",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "consumer": {
+    "filesystem": "APFS",
+    "outside_checkout": true,
+    "path_has_spaces_and_unicode": true,
+    "public_dependencies_only_bootstrap": true,
+    "Rust_build_used": false,
+    "deterministic_pins_preseeded": "Three small EE FPU source files, each verified against the package pin."
+  },
+  "controlled_boot": {
+    "same_arguments_and_owned_consumer": true,
+    "restricted_environment": {
+      "launcher_exit": 1,
+      "guest_frames": 0,
+      "diagnostic": "No Metal Devices Available"
+    },
+    "local_Metal_access": {
+      "launcher_exit": 0,
+      "guest_frames": 8,
+      "guest_cycles": 40402403,
+      "normal_owner_shutdown": true
+    },
+    "memory_card_sha256_and_mtime_preserved": true
+  },
+  "synthetic_fixture": {
+    "build_from_ISO": true,
+    "SPU2": "pcsx2",
+    "whole_resume_equal": true,
+    "CLI_options_passed": true,
+    "incremental_and_cancellation_passed": true,
+    "partial_install_refused_and_repaired": true,
+    "repaired_items_preserved": 7,
+    "cached_repair_boots_frames": 8,
+    "cached_repair_boots_cycles": 40402403
+  },
+  "reproduction": {
+    "command": "python3 -B scripts/package_smoke.py --retain --work <fresh> --gs-input-package <verified-input-package>",
+    "environment": "Run locally with Metal access for GPU tests on a prepared ARM64 Mac."
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-13/C672-metal-published/C672-metal-published-apfs-verified.zip",
+    "bytes": 36740,
+    "sha256": "254517aafc2f616089a53fd4765744e14a7ceb9fa9b05e05833a153dcf50cf9c",
+    "members_sha256_verified": 36
+  },
+  "limits": [
+    "Prepared Mac and owned synthetic ISO, with dummy audio and no window.",
+    "This exact archive did not repeat retail runs, cross-revision migration, clean-machine installation or Apple notarization."
+  ]
+}

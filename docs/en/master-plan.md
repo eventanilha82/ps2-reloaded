@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | CI passed for `bae1ffe` on all three targets. The `5ea5445` Metal ZIP passed locally. The final revision, clean installation, physical x86_64 GPU/audio and Apple trust where applicable remain in qualification. [CI](../evidence/m7-bae1ffe-hosted.json) · [C668](../evidence/macos-metal-delivery-c668.json) |
+| M7 — Distribution | Partial | CI passed for `7d01324` on all three targets, and the Metal ZIP from the same revision passed a synthetic ISO on the prepared Mac. The final revision, clean installation, physical x86_64 GPU/audio and Apple trust where applicable remain in qualification. [CI](../evidence/m7-hosted-main-7d01324.json) · [Metal](../evidence/macos-metal-7d01324-apfs.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2121,6 +2121,13 @@ stretched output does not satisfy the requirement.
   receipts bind the base ARM64 ZIP, Vulkan/Lavapipe TAR.GZ and D3D12/WARP ZIP
   to the revision. All three inventories were checked after download.
   [CI C625](../evidence/m7-bae1ffe-hosted.json) · [Local evidence C624](../evidence/m7-bae1ffe-qualification.json).
+- [x] Verify published revision `7d01324` on all three CI targets and the
+  Metal ZIP in an APFS extraction. The x86_64 packages pass with a synthetic
+  ISO and software GPUs. The Metal ZIP passes synthetic ISO build, resume,
+  incremental update, cancellation and repair on the prepared Mac. A paired
+  local test confirms a stop at frame zero when the process lacks access to
+  the Metal device. [CI C671](../evidence/m7-hosted-main-7d01324.json) ·
+  [APFS C672](../evidence/macos-metal-7d01324-apfs.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

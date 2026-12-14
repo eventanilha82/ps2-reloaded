@@ -64,9 +64,11 @@ On Apple Silicon, the C668 Metal ZIP runs both GoW titles headless at 1× and
 UHD output in both titles. [Metal package](docs/evidence/macos-metal-delivery-c668.json) ·
 [Output measurements](docs/evidence/metal-package-presentation.json).
 
-The Linux and Windows packages pass extraction and execution of a synthetic
-ISO in CI through Vulkan/Lavapipe and D3D12/WARP. Clean installation,
-physical GPU and audio, and distribution trust remain in qualification.
+Revision `7d01324` passes CI on all three targets. The Linux and Windows
+packages run a synthetic ISO through Vulkan/Lavapipe and D3D12/WARP. The
+local Metal ZIP from the same revision passes with a synthetic ISO on the
+prepared Mac. Clean installation, physical GPU and audio on x86_64 targets,
+and distribution trust remain in qualification.
 [Distribution](docs/en/distribution.md) ·
 [M5–M7 checklist](docs/en/progress.md#m5-to-m7-checklist).
 [CPU, GPU and system requirements](docs/en/distribution.md#cpu-gpu-and-system-requirements).
