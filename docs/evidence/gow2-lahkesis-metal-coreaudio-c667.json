@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "C667",
+  "validation_base": "4ef2daa3d23987b35e63c8d57418a59e9b8878c8",
+  "prior": "docs/evidence/gs-metal-launcher-profile-c665-c666.json",
+  "scene": "GoW II Lahkesis",
+  "platform": "macOS ARM64",
+  "backend": "GS/Metal",
+  "scale": 2,
+  "initial_frame": 5331,
+  "frames": 1440,
+  "display_probe": "C537",
+  "relied_on_retail_proof_sha256": "59b5986c86d60153ffbdc69bf6c8e385f43f17e6837ed9e311c1d9786c726ad7",
+  "relinked_runner_sha256": "db426e874e861643c1f593480a683ed9ae5c6185884703b69ce106f38b24bd5f",
+  "signed_app_runner_sha256": "1f741583188c8caa047148df61e4a6cd3406c521f6a80d6662ce6def5287bbba",
+  "initial_state_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "stop": [
+    6771,
+    33314117764,
+    "frame limit reached"
+  ],
+  "coreaudio_output": "built-in, confirmed before and after each run",
+  "callback_total": 2254,
+  "underrun_total": 0,
+  "runs": {
+    "on-demand": {
+      "prebuilt": 0,
+      "created_during_playback": 77,
+      "window_actions": [
+        "focus_loss",
+        "focus_return",
+        "fullscreen_enter",
+        "fullscreen_exit",
+        "minimize",
+        "restore"
+      ],
+      "callbacks": 1127,
+      "underruns": 0,
+      "focused_present": {
+        "intervals": 559,
+        "measured_seconds": 9.45,
+        "presentations_per_second": 59.154,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.669042,
+        "max_ms": 66.6665,
+        "over_25_ms": 5
+      },
+      "fullscreen_present": {
+        "intervals": 183,
+        "measured_seconds": 3.067,
+        "presentations_per_second": 59.674,
+        "p50_ms": 16.666625,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.666958,
+        "max_ms": 33.3335,
+        "over_25_ms": 1
+      },
+      "fullscreen_drawable_px": [
+        4480,
+        2520
+      ],
+      "recovery_ms_after_confirmation": {
+        "fullscreen_enter": 8.681,
+        "fullscreen_exit": 4.247,
+        "restore": 12.526,
+        "focus_return": 11.901
+      },
+      "minimized_stable_seconds": 1.744310999929905,
+      "minimized_presentations": 0
+    },
+    "warm": {
+      "prebuilt": 67,
+      "created_during_playback": 10,
+      "window_actions": [
+        "focus_loss",
+        "focus_return",
+        "fullscreen_enter",
+        "fullscreen_exit",
+        "minimize",
+        "restore"
+      ],
+      "callbacks": 1127,
+      "underruns": 0,
+      "focused_present": {
+        "intervals": 548,
+        "measured_seconds": 9.15,
+        "presentations_per_second": 59.891,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667167,
+        "max_ms": 33.333583,
+        "over_25_ms": 1
+      },
+      "fullscreen_present": {
+        "intervals": 187,
+        "measured_seconds": 3.117,
+        "presentations_per_second": 60.0,
+        "p50_ms": 16.666667,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667,
+        "max_ms": 16.667042,
+        "over_25_ms": 0
+      },
+      "fullscreen_drawable_px": [
+        4480,
+        2520
+      ],
+      "recovery_ms_after_confirmation": {
+        "fullscreen_enter": 17.442,
+        "fullscreen_exit": 32.584,
+        "restore": 10.953,
+        "focus_return": 2.824
+      },
+      "minimized_stable_seconds": 1.7104031667113304,
+      "minimized_presentations": 0
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C667-metal-coreaudio-transitions/C667-metal-coreaudio-transitions.zip",
+    "sha256": "03afa221684b05c9585b08ff1f4212231cb458d4c18966d779f264a076ae0c84",
+    "bytes": 66659,
+    "hashed_members": 19
+  },
+  "reproduce_analysis": "python3 -B .work/m6-native-window/2026-12-13/C667-metal-coreaudio-transitions/analyze.py",
+  "limits": [
+    "Two finite runs cover AppKit actions in a signed diagnostic bundle and built-in CoreAudio.",
+    "Both runs had zero underruns. The supported inference is the change in pipeline creation, not elimination of an audible transition regression.",
+    "The macOS shader cache was not isolated. FPS and recovery intervals describe only these runs.",
+    "Listening, sustained profiling and distribution-package acceptance remain open."
+  ]
+}

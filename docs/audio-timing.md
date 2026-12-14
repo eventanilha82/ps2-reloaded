@@ -244,16 +244,25 @@ no pacote e o aceite das transições seguem abertos.
 Em janela com `--native-gs` no macOS, o launcher salva até 256 seletores
 observados pelo GS/Metal. O perfil é separado por jogo e escala e só é
 carregado para a mesma origem verificada do runner. O GS tenta antecipar os
-seletores no início e retira as entradas rejeitadas do perfil. Após 250 ms,
-o aquecimento deixa de iniciar outras compilações. A chamada síncrona em
-curso pode ultrapassar esse limiar. Variantes ausentes são criadas pelo
-caminho original quando o desenho as solicita.
+seletores no início. O launcher retira do perfil as entradas que o GS
+rejeita. Após 250 ms, o aquecimento deixa de iniciar outras compilações.
+A chamada síncrona em curso pode ultrapassar esse limiar. O GS cria as
+variantes ausentes pelo caminho original quando o desenho as solicita.
 
 Na ISO sintética, a CLI reabre o perfil, recupera um checksum inválido e
 descarta um seletor rejeitado. Nos replays sem janela a 2×, Hydra e
 Lahkesis antecipam 37 e 67 pipelines e chegam ao mesmo estado, PCM e
 imagem amostrada do runner anterior. A escuta nas transições do pacote
 segue em validação. [C665/C666](evidence/gs-metal-launcher-profile-c665-c666.json).
+
+O C667 repete 1.440 quadros em Lahkesis com a saída integrada do Mac.
+AppKit confirma troca de foco, entrada e saída da tela cheia e
+minimização/restauração em cada rodada. As duas registram 1.127
+callbacks do CoreAudio sem faltas. Com o perfil de 67 variantes, o GS
+cria dez pipelines durante o desenho. Sem perfil, cria 77. O primeiro
+quadro após a confirmação de restauração chega em 10,95 ms na rodada
+com perfil e em 12,53 ms no controle. Os tempos descrevem as duas rodadas.
+[C667](evidence/gow2-lahkesis-metal-coreaudio-c667.json).
 
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete

@@ -1634,6 +1634,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   PCM e imagem amostrada idênticos ao runner anterior. A integração no
   pacote e a escuta nas transições seguem abertas.
   [C665/C666](evidence/gs-metal-launcher-profile-c665-c666.json).
+  No C667, duas rodadas em Lahkesis a 2× confirmam seis transições AppKit
+  por rodada e somam 2.254 callbacks do CoreAudio integrado sem faltas.
+  O perfil antecipa 67 das 77 variantes usadas. As dez adicionais são
+  criadas durante o desenho. A escuta acompanhada, o desempenho sustentado
+  e o aceite do pacote final continuam em validação.
+  [C667](evidence/gow2-lahkesis-metal-coreaudio-c667.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

@@ -1624,6 +1624,12 @@ and full campaigns explicit.
   earlier runner's state, PCM and sampled image. Package integration and
   listening through window transitions remain open.
   [C665/C666](../evidence/gs-metal-launcher-profile-c665-c666.json).
+  In C667, two Lahkesis runs at 2× confirm six AppKit transitions per run
+  and record 2,254 built-in CoreAudio callbacks with zero underruns. The
+  profile prebuilds 67 of the 77 variants used. The remaining ten are
+  created during drawing. Supervised listening, sustained profiling and
+  final package acceptance remain open.
+  [C667](../evidence/gow2-lahkesis-metal-coreaudio-c667.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

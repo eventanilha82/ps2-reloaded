@@ -238,10 +238,10 @@ measurement. Package integration and window-transition acceptance remain open.
 In a macOS window with `--native-gs`, the launcher saves up to 256
 selectors observed by GS/Metal. Each game and scale has its own profile,
 which loads only for the same verified runner origin. GS tries the
-selectors at startup and drops rejected entries from the profile. After
-250 ms, warmup stops starting new compilations. An in-flight synchronous
-call can run past that threshold. Missing variants use the original
-creation path when a draw requests them.
+selectors at startup. The launcher removes entries that GS rejects.
+After 250 ms, warmup stops starting new compilations. An in-flight
+synchronous call can run past that threshold. GS uses the original
+creation path when a draw requests a missing variant.
 
 On the synthetic ISO, the CLI reopens the profile, recovers from a bad
 checksum and drops a rejected selector. In headless 2× replays, Hydra and
@@ -249,6 +249,15 @@ Lahkesis prebuild 37 and 67 pipelines and match the earlier runner's
 state, PCM and sampled image. Listening through package window
 transitions remains in qualification.
 [C665/C666](../evidence/gs-metal-launcher-profile-c665-c666.json).
+
+C667 repeats 1,440 frames at Lahkesis on the Mac's built-in audio output.
+AppKit confirms focus switching, entering and exiting fullscreen, and
+minimizing and restoring in each run. Both record 1,127 CoreAudio
+callbacks with zero underruns. With the 67-variant profile, GS creates
+ten pipelines during drawing. On demand it creates 77. The first
+presented frame after confirmed restoration arrives in 10.95 ms with
+the profile and 12.53 ms in the control. The timings describe these two runs.
+[C667](../evidence/gow2-lahkesis-metal-coreaudio-c667.json).
 
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring
