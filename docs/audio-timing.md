@@ -230,8 +230,16 @@ e ocupam quase toda a espera de 68,945 ms até o início do consumidor.
 Nas cinco partidas seguintes, com os mesmos recursos, todas as
 transferências GIF ficam abaixo de 2 ms. O estado do cache do macOS ficou
 fora da medição. As seis partidas somam 2.256 callbacks sem faltas.
-O aquecimento de shaders e a escuta nas transições do pacote seguem em
-validação. [C662](evidence/gow2-lahkesis-metal-compiler-c662.json).
+[C662](evidence/gow2-lahkesis-metal-compiler-c662.json).
+
+No C664, o mesmo criador de pipelines do GS prepara 67 variantes na
+abertura e termina 150,4 ms antes do primeiro callback. A sequência
+controle → aquecimento → controle cria 67 → 0 → 67 pipelines durante
+o desenho. Os três estados no quadro 5810 têm o mesmo SHA-256 e as
+três rodadas somam 1.128 callbacks sem faltas. O perfil veio do mesmo
+replay e o estado do cache do macOS ficou fora da medição. A integração
+no pacote e o aceite das transições seguem abertos.
+[C664](evidence/gow2-lahkesis-metal-warmup-c664.json).
 
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete

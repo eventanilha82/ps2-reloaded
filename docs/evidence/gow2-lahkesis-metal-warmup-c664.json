@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "id": "C664",
+  "validation_base": "2d79c0ec2668312d89b080c938ce34f262f571e6",
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "prior": "docs/evidence/gow2-lahkesis-metal-compiler-c662.json",
+  "replay": {
+    "checkpoint_frame": 5331,
+    "frames": 480,
+    "stop": [
+      5811,
+      28590802565,
+      "frame limit reached"
+    ],
+    "gs": [
+      5811,
+      1196184567,
+      125930428,
+      0
+    ],
+    "interpreted_vu1": 0,
+    "scale": 2,
+    "platform": "macOS ARM64",
+    "backend": "GS/Metal",
+    "audio_driver": "CoreAudio",
+    "mixer": "web-recomp",
+    "checkpoint_inputs": {
+      "walkway.state": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+      "pcsx2.ps2": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+    },
+    "window_actions": 0,
+    "snapshot_frame": 5810,
+    "snapshot_bytes": 46942338,
+    "snapshot_sha256_equal_across_cases": "93b248fbfd6c9350456a3d9adfbbf0d35f86986872092685027d16b32b5a376d"
+  },
+  "diagnostic": {
+    "exe_sha256": "12530641f79157936545dd4311d8d3b6660513311f3b8d2d3d16cb82a08e9bce",
+    "bundle_exe_sha256": "5b7a13850e035b824b98e9664c219b7d3e4e09fa77c8f21bde8c908927267fd9",
+    "display_probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+    "private_profile_sha256": "3f2578adc6b836e8c62ea295df951477414f2b68163f4e73b25445af26aa8c79",
+    "private_profile_bytes": 3216
+  },
+  "cases": {
+    "on-demand-seed": {
+      "pipelines_prebuilt_at_startup": 0,
+      "pipelines_created_on_first_draw_use": 67,
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 59.859
+    },
+    "prewarmed": {
+      "pipelines_prebuilt_at_startup": 67,
+      "pipelines_created_on_first_draw_use": 0,
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 60.0,
+      "warmup_ms": 3.616,
+      "warmup_end_ms_before_first_audio": 150.407,
+      "warmup_end_ms_before_first_post": 129.829
+    },
+    "on-demand-control": {
+      "pipelines_prebuilt_at_startup": 0,
+      "pipelines_created_on_first_draw_use": 67,
+      "callbacks": 376,
+      "underruns": 0,
+      "presentations_per_second": 60.0
+    }
+  },
+  "callback_total": 1128,
+  "underrun_total": 0,
+  "synthetic_archive_control": {
+    "id": "C663",
+    "device": "Apple M4 applegpu_g16g",
+    "pipeline_hits": [
+      3,
+      47,
+      122,
+      211
+    ],
+    "pipeline_miss_control": 241,
+    "empty_archive_pipelines_accepted": 0,
+    "pipeline_archive_fragment_specializations_accepted": 0,
+    "standalone_fragment_serialization_error": {
+      "domain": "MTLBinaryArchiveDomain",
+      "code": 3
+    },
+    "reference_pixel_checks": 144,
+    "software": "macOS 27.2.1 (26B131)",
+    "scope": "Synthetic fixture. OS caches were not isolated. Timing and API coverage are specific to this device, OS and sample.",
+    "proof": {
+      "file": ".work/m6-native-window/2026-12-13/C663-metal-binary-archive/C663-metal-binary-archive.zip",
+      "sha256": "ff7cd0b1afbb1116d73c821a6a0eeeac29f391217be0759ea367484e8b5599a8",
+      "bytes": 13954,
+      "hashed_members": 7
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-13/C664-metal-selector-warmup-v4/C664-metal-selector-warmup.zip",
+    "sha256": "20563abfc09024c651b0bf97595954a10615b9d25ffd829df9552a47b91f6df7",
+    "bytes": 205268,
+    "hashed_members": 45,
+    "analysis_command": "python3 -B .work/m6-native-window/2026-12-13/C664-metal-selector-warmup-v4/analyze.py",
+    "analysis_script_sha256": "39941c544c889dadba76a5228271885fc93343006baa253de77d63a4bdecc242"
+  },
+  "limits": [
+    "The profile was collected from the same 480-frame diagnostic replay. Production discovery, validation and storage are open.",
+    "The OS shader cache state was not isolated. The timings do not measure a cold OS cache.",
+    "The snapshot bytes were hashed in RAM before reuse. The archive retains the hash and logs, as well as the inputs and build recipe by reference.",
+    "Both controls already had zero underruns. Audio listening, window transitions, fidelity across other scenes and package integration remain open."
+  ]
+}

@@ -223,9 +223,17 @@ shaders and create pipelines. Those calls run across eight GIF jobs and
 account for almost all of the 68.945 ms before the consumer starts.
 In the following five starts using the same resources, every GIF job
 finishes in under 2 ms. The macOS cache state is outside the measurement.
-All six starts record 2,256 callbacks with zero underruns. Shader warmup
-and listening through package window transitions remain in qualification.
+All six starts record 2,256 callbacks with zero underruns.
 [C662](../evidence/gow2-lahkesis-metal-compiler-c662.json).
+
+In C664, the same GS pipeline creation code prepares 67 variants at
+startup and finishes 150.4 ms before the first callback.
+The control → warmup → control sequence creates 67 → 0 → 67 pipelines
+during drawing. The three states at frame 5810 have the same SHA-256, and
+the three runs record 1,128 callbacks with zero underruns. The profile
+comes from the same replay and the macOS cache state is outside the
+measurement. Package integration and window-transition acceptance remain open.
+[C664](../evidence/gow2-lahkesis-metal-warmup-c664.json).
 
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring

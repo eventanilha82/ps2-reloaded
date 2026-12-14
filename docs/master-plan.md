@@ -1621,9 +1621,14 @@ a homologação parcial e a campanha completa como critérios explícitos.
   [C660/C661](evidence/gow2-lahkesis-render-queue-c660-c661.json).
   O C662 localiza 68,60 dos 68,945 ms antes do consumidor em 16 chamadas
   síncronas de especialização de shaders e criação de pipelines Metal.
-  Seis aberturas somam 2.256 callbacks sem faltas. A prova de aquecimento
-  dos shaders e o aceite de áudio nas transições do pacote seguem abertos.
+  Seis aberturas somam 2.256 callbacks sem faltas.
   [C662](evidence/gow2-lahkesis-metal-compiler-c662.json).
+  O C664 antecipa 67 pipelines do GS em um replay de 480 quadros a 2×.
+  Os dois controles criam essas variantes durante o desenho. Com aquecimento,
+  o cache em memória atende todos os seletores instrumentados. O estado no
+  quadro 5810 é idêntico nas três rodadas. A descoberta do perfil para outros
+  trechos, a integração no pacote e a escuta nas transições seguem abertas.
+  [C664](evidence/gow2-lahkesis-metal-warmup-c664.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
