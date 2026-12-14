@@ -1251,6 +1251,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os checkpoints 52.803 e 55.450 reabrem junto ao pedestal com o cartão
   intacto. O save no altar e o carregamento pelo menu conservam aceite próprio.
   [C675](evidence/gow2-garden-pedestal-c675.json).
+  No C676, o PCSX2 também tira o pedestal do nicho. No par que varia
+  o segundo R1, três capturas coincidem antes do comando e as três
+  seguintes divergem. O controle mantém o bloco no nicho. O Reloaded
+  desloca o pedestal pelo lado direito. Os checkpoints 53.239 e 55.928
+  reabrem junto ao bloco e respondem novamente ao controle, com o cartão
+  intacto. A subida até o altar segue em homologação.
+  [C676](evidence/gow2-pedestal-movement-c676.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

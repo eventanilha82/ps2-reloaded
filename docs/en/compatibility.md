@@ -418,8 +418,13 @@ After the victory, both runtimes break the statue in the recess that
 releases the pedestal. In Reloaded, R1 and the stick move the pedestal
 out of the recess. The control that omits that R1 input leaves it by
 the wall. Both checkpoints reopen by the pedestal with the card intact.
-Saving at the next altar remains open.
 [C675](../evidence/gow2-garden-pedestal-c675.json).
+
+In C676, PCSX2 moves the pedestal out of its recess. The control that omits
+the second R1 input leaves it by the wall. Both runtimes resume in fresh
+processes with the block displaced and Kratos responding to the controller.
+The card hash stays the same. Reaching the altar, saving and loading from
+the menu remain open. [C676](../evidence/gow2-pedestal-movement-c676.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

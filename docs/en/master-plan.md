@@ -1244,6 +1244,13 @@ open while independent work may continue.
   the card intact. The altar save and menu load retain their own
   acceptance criteria.
   [C675](../evidence/gow2-garden-pedestal-c675.json).
+  In C676, PCSX2 also moves the pedestal out of its recess. In the pair
+  that varies the second R1 input, three captures match before the input
+  and the next three differ. The control leaves the block in its recess.
+  Reloaded moves the pedestal from the right. Checkpoints 53,239 and
+  55,928 reopen by the block and respond to the controller again, with
+  the card intact. Reaching the altar remains open.
+  [C676](../evidence/gow2-pedestal-movement-c676.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

@@ -413,8 +413,13 @@ da vitória, os dois runtimes derrubam a estátua do nicho que libera o
 pedestal. No Reloaded, R1 e o analógico deslocam o pedestal para fora do
 nicho. O controle que omite esse R1 conserva o pedestal junto à parede.
 Os dois checkpoints reabrem junto ao pedestal com o cartão intacto.
-O save no altar seguinte segue em homologação.
 [C675](evidence/gow2-garden-pedestal-c675.json).
+
+No C676, o PCSX2 tira o pedestal do nicho. O controle que omite o segundo
+R1 o mantém junto à parede. Os dois runtimes retomam em processos novos
+com o bloco deslocado e Kratos respondendo ao controle. O hash do cartão
+permanece igual. Subida ao altar, save e carregamento pelo menu seguem em
+homologação. [C676](evidence/gow2-pedestal-movement-c676.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
