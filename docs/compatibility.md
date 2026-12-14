@@ -473,6 +473,16 @@ da corrente. Os mesmos movimentos acionam a cena da primeira Sirene nos
 dois runtimes, com o cartão intacto.
 [C688](evidence/gow2-lahkesis-terrace-c688.json).
 
+No C689, os mesmos ataques chegam ao grito da primeira Sirene nos dois
+runtimes, com desfoque e aviso do analógico na tela. Em cada runtime,
+os ensaios partem do mesmo checkpoint durante o grito e variam só o
+analógico esquerdo. Os quadros amostrados mostram mudança no movimento
+posterior e volta ao combate também com o analógico em repouso. Após
+a morte em cada runtime, Cruz reinicia na entrada da sala da corrente.
+As rodadas de controle ficam no menu. A duração do atordoamento e a
+vitória no combate seguem em homologação.
+[C689](evidence/gow2-lahkesis-sirens-c689.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

@@ -477,6 +477,15 @@ chamber. The same movement triggers the first Siren scene in both
 runtimes with the test card intact.
 [C688](../evidence/gow2-lahkesis-terrace-c688.json).
 
+In C689, the same attacks reach the first Siren's scream in both runtimes,
+with blur and an on-screen stick prompt. Within each runtime, the trials
+start from the same checkpoint during the scream and vary only the left
+stick. The sampled frames show a change in subsequent movement and a
+return to combat with the stick at rest as well. After death in each
+runtime, Cross returns to the chain chamber entrance. The control
+runs stay in the menu. Stun duration and winning the encounter remain open.
+[C689](../evidence/gow2-lahkesis-sirens-c689.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

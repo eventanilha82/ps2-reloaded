@@ -1339,6 +1339,17 @@ open while independent work may continue.
   first Siren scene, which continues in fresh processes for 221 frames.
   The test card retains its hash.
   [C688](../evidence/gow2-lahkesis-terrace-c688.json).
+  In C689, the same inputs progress from the scene to the first Siren's
+  scream, with blur and a stick prompt in both runtimes. Each pair of
+  trials resumes from the same checkpoint during the scream and differs
+  only in twelve left-stick inputs. Captures within each pair match
+  before the first input and diverge afterward. The control with the
+  stick at rest also returns to combat. Stun duration remains open.
+  Death occurs at different stages of the replays. In each menu,
+  Cross returns to the chain chamber entrance. The run without Cross
+  stays in the menu. Both fresh processes at the entrance preserve the
+  test card hash. Winning the encounter remains open.
+  [C689](../evidence/gow2-lahkesis-sirens-c689.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

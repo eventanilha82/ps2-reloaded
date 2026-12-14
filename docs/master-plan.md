@@ -1351,6 +1351,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   entradas seguintes acionam a cena da primeira Sirene, que continua
   em processos novos por 221 quadros. O cartão em cópia mantém o hash.
   [C688](evidence/gow2-lahkesis-terrace-c688.json).
+  No C689, os mesmos comandos avançam da cena até o grito da primeira
+  Sirene, com desfoque e aviso do analógico nos dois runtimes. Cada par
+  de ensaios retoma do mesmo checkpoint durante o grito e difere apenas
+  em doze entradas do analógico esquerdo. As capturas de cada par
+  coincidem antes da primeira entrada e divergem depois. O controle
+  com o analógico em repouso também volta ao combate. A duração do
+  atordoamento segue em avaliação. A morte ocorre em etapas distintas
+  dos replays. Em cada menu, Cruz reinicia na entrada da sala da
+  corrente. A rodada sem Cruz fica no menu. As duas retomadas na
+  entrada preservam o hash do cartão de teste. A vitória segue em
+  homologação.
+  [C689](evidence/gow2-lahkesis-sirens-c689.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

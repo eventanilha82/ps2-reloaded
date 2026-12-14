@@ -19,7 +19,9 @@ engines and mechanisms with a third retail ISO.
   broken bridge to the archers' walkway. Both runtimes block incoming
   shots, advance through the fight, and climb to the upper terrace,
   where the checkpoints reopen. Both recover their health on the terrace,
-  fight the sentries, ride down the lift, and reach the first Siren.
+  fight the sentries, and ride down the lift. In the chain chamber,
+  both reproduce the first Siren's scream and stun and return to the
+  entrance from the death menu.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -28,6 +30,7 @@ engines and mechanisms with a third retail ISO.
   [Sentries and broken bridge](../evidence/gow2-lahkesis-second-sentries-c686.json) ·
   [Crossing to the terrace](../evidence/gow2-lahkesis-broken-bridge-c687.json) ·
   [Terrace and lift](../evidence/gow2-lahkesis-terrace-c688.json) ·
+  [Siren scream](../evidence/gow2-lahkesis-sirens-c689.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -311,6 +314,7 @@ engines and mechanisms with a third retail ISO.
 | GoW II — sentries and broken bridge | With the same button presses, leaving the stick in neutral or moving forward ends in a fall in both runtimes. Turning keeps Kratos on the ceiling. The follow-up attacks defeat the last sentry in both. Both climb and press Cross to reach the top of the bridge. [C686](../evidence/gow2-lahkesis-second-sentries-c686.json) |
 | GoW II — bridge and archers' terrace | The same rolls get past the hounds. The same jumps cross the gap after separate approaches to the ledge. A direction change improves the Reloaded landing. Both block incoming shots, advance along the walkway with the same attacks, and climb through the rubble to the terrace. [C687](../evidence/gow2-lahkesis-broken-bridge-c687.json) |
 | GoW II — terrace, lift and first Siren | Holding R1 opens the chest and restores health. After the fight and positioning at the lever, R1 starts the descent. The controls leave the chest closed and the lift upstairs. Both enter the chain chamber and trigger the first Siren scene. [C688](../evidence/gow2-lahkesis-terrace-c688.json) |
+| GoW II — first Siren scream and retry | Both replays show the blur and the stick prompt. Varying the left stick changes movement after the scream in both. After death, Cross returns to the chamber entrance and the idle control stays in the menu. Winning the encounter remains open. [C689](../evidence/gow2-lahkesis-sirens-c689.json) |
 | GoW II — moving the pedestal | PCSX2 reproduces the movement and leaves the block in its recess when the second R1 input is omitted. Reloaded also pushes from the right. Both checkpoints reopen by the block, respond to the controller and preserve the card hash. [C676](../evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — hounds and garden retry | Both runtimes defeat hounds with Circle inputs. The control without the ten presses ends in death, and confirming retry from the courtyard returns to the bridge. Both courtyard resumes preserve the card. [C678](../evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |
