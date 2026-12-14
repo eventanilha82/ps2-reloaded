@@ -1271,6 +1271,25 @@ open while independent work may continue.
   On the first attempt with the card written by PCSX2, the menu highlights
   slot 9. The corrected replay explicitly selects slot 10.
   [C684](../evidence/gow2-lahkesis-altar-save-c684.json).
+  In C685, both runtimes leave the altar along the outer balcony, climb
+  down the wall and climb the ladder between the lower walkway chests.
+  The paired runs that omit the lateral wall move return to the upper
+  balcony. Within each runtime, raw captures match before the first input
+  difference. The route preserves the card hash across every resume.
+  After nine Square presses against the ceiling sentries, Reloaded remains
+  on the ceiling through the neutral resume. PCSX2 reaches the death menu.
+  The sequence with earlier grabs keeps Kratos on the ceiling in both
+  runtimes, with captures showing hit counters of four and two. In the
+  continuation, both record kills, reach a ten-hit counter and resume
+  traversal. The cause of the difference in the first sequence remains open.
+  At the cracked arch, the control uses the same movement without the six
+  Square presses and stays on the initial side. Both variants break the arch
+  and cross the opening. Checkpoints 71,138 and 74,367 preserve the new
+  position and the next group of sentries.
+  Both attempts from the resumed checkpoints end in a fall in each runtime.
+  Retrying through the game menu returns to the bridge before the Cerberus
+  arena, the same location recorded in C678.
+  [C685](../evidence/gow2-lahkesis-wall-ceiling-c685.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

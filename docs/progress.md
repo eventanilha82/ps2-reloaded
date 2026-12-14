@@ -14,11 +14,13 @@ motores e mecanismos com uma terceira ISO comercial.
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
-  os dois cartões de teste pelo menu inicial em processos novos.
+  os dois cartões de teste pelo menu inicial em processos novos. Depois,
+  atravessaram a parede externa e o teto e passaram pelo arco rachado.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
   [Save de Lahkesis](evidence/gow2-lahkesis-altar-save-c684.json) ·
+  [Travessia de Lahkesis](evidence/gow2-lahkesis-wall-ceiling-c685.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. Faltam
@@ -298,6 +300,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW II — derrota de Cérbero | Os dois runtimes abrem o baú azul e completam as três finalizações. Os controles que variam só o analógico esquerdo mostram uma saída mais cedo do agarrão nos dois. Os checkpoints após a vitória reabrem com o cartão intacto. O altar seguinte segue em homologação. [C674](evidence/gow2-cerberus-takedown-c674.json) |
 | GoW II — pedestal de Lahkesis | Os dois runtimes liberam o pedestal após derrotar Cérbero. No Reloaded, a mesma sequência do analógico desloca o bloco com o segundo R1 e o mantém no nicho no controle. [C675](evidence/gow2-garden-pedestal-c675.json) |
 | GoW II — altar do Jardim de Lahkesis | A partir da borda, um toque de Cruz permite subir nos dois runtimes. Ambos gravam o slot 10 em cópias do cartão e carregam cada gravação pelo menu inicial. As rodadas que param na confirmação preservam o cartão byte a byte. [C684](evidence/gow2-lahkesis-altar-save-c684.json) |
+| GoW II — parede e teto de Lahkesis | Os dois runtimes descem à passarela e passam pelas primeiras sentinelas com agarrões antecipados. O movimento sozinho deixa o arco rachado intacto. A sequência com Quadrado rompe o arco e abre a passagem nos dois. [C685](evidence/gow2-lahkesis-wall-ceiling-c685.json) |
 | GoW II — deslocamento do pedestal | O PCSX2 reproduz o deslocamento e mantém o bloco no nicho quando se omite o segundo R1. O Reloaded também empurra pelo lado direito. Os checkpoints reabrem junto ao bloco, com resposta ao controle e o mesmo hash do cartão. [C676](evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — cães e reinício no jardim | Os dois runtimes derrotam cães com os comandos de Círculo. O controle sem os dez acionamentos termina em morte, e confirmar o reinício no pátio retorna à ponte. As duas retomadas no pátio preservam o cartão. [C678](evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC e DMA de entrada | A contagem zero em modo normal inicia uma volta do contador de 16 bits. Normal zero, normal um e tag `END` vazia coincidem com o PCSX2 nos 208 bytes da fixture. [DMA](evidence/ipu-dma-normal-zero.json) |

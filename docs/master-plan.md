@@ -1278,6 +1278,26 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   altar. Na primeira tentativa com o cartão gravado pelo PCSX2, o menu
   destaca o slot 9. O replay corrigido seleciona o slot 10 explicitamente.
   [C684](evidence/gow2-lahkesis-altar-save-c684.json).
+  No C685, os dois runtimes saem do altar pela varanda externa, descem a
+  parede e sobem a escada entre os baús da passarela inferior. O par que
+  omite o movimento lateral na parede retorna à varanda superior. Em cada
+  runtime, as capturas brutas coincidem antes da primeira diferença de
+  comando. A rota preserva o hash do cartão em todas as retomadas.
+  Após nove pulsos de Quadrado contra as sentinelas no teto, o Reloaded
+  permanece pendurado durante a retomada neutra. O PCSX2 chega ao menu de
+  morte. Com a sequência que antecipa os agarrões, os dois mantêm Kratos no
+  teto e as capturas mostram contadores de quatro e dois golpes. Na
+  continuação, os dois registram eliminações, alcançam dez golpes no
+  contador e voltam a avançar pelo teto. A causa da diferença na primeira
+  sequência permanece aberta.
+  No arco rachado, o controle usa os mesmos movimentos sem os seis pulsos
+  de Quadrado e fica do lado inicial. Nas variantes, os dois runtimes
+  quebram o arco e passam pela abertura. Os checkpoints 71.138 e 74.367
+  preservam a nova posição e a próxima leva de sentinelas.
+  As duas tentativas de retomada terminam em queda nos dois runtimes.
+  O reinício pelo menu devolve Kratos à ponte anterior à arena de Cérbero,
+  a mesma localização registrada no C678.
+  [C685](evidence/gow2-lahkesis-wall-ceiling-c685.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

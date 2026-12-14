@@ -439,6 +439,14 @@ gravação do slot 10 pelo menu original em processos novos. Os controles
 sem a confirmação final preservam o cartão byte a byte.
 [C684](evidence/gow2-lahkesis-altar-save-c684.json).
 
+No C685, os dois runtimes retomam no altar, descem a parede externa e chegam
+às sentinelas no teto pela escada da passarela inferior. Sem o movimento
+lateral na parede, Kratos retorna à varanda superior. Com agarrões
+antecipados, os dois passam pelas primeiras sentinelas. Os ataques quebram
+o arco rachado, e os checkpoints reabrem do outro lado com o cartão intacto.
+A nova leva de sentinelas e o timing seguem em comparação.
+[C685](evidence/gow2-lahkesis-wall-ceiling-c685.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

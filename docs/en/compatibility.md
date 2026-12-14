@@ -444,6 +444,14 @@ write through the original menu in fresh processes. Controls that omit the
 final confirmation preserve the card byte for byte.
 [C684](../evidence/gow2-lahkesis-altar-save-c684.json).
 
+In C685, both runtimes resume at the altar, climb down the outer wall and
+reach the ceiling sentries by the lower walkway ladder. Omitting the lateral
+wall move returns Kratos to the upper balcony. With earlier grabs, both
+pass the first sentries. Attacks break the cracked arch, and the checkpoints
+reopen on the other side with the card intact. The next group of sentries
+and timing remain under comparison.
+[C685](../evidence/gow2-lahkesis-wall-ceiling-c685.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

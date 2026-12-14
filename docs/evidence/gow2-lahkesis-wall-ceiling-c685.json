@@ -1,0 +1,563 @@
+{
+  "schema": 1,
+  "id": "C685",
+  "date": "2026-12-14",
+  "previous_receipt": "docs/evidence/gow2-lahkesis-altar-save-c684.json",
+  "reloaded_build": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "reloaded_runner_sha256": "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+  "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 64564,
+      "sha256": "1d5c11b7f8466512f5c7f68ee9e09aa27bc8487d103c16071ca135799f8ced4b"
+    },
+    "pcsx2": {
+      "frame": 67777,
+      "sha256": "f43ffdc3690fc8c050b3fbac1f1cf32479098b585f651cf4591a014a174195be"
+    }
+  },
+  "same_relative_inputs": [
+    "find-gap-48",
+    "follow-outer-rim",
+    "stay-above-control",
+    "descend-outer-wall",
+    "slide-to-lower-walk",
+    "follow-lower-walk",
+    "reach-arch-ladder",
+    "mount-upper-ceiling",
+    "encounter-ceiling-sentry",
+    "ceiling-sentry-control",
+    "ceiling-sentry-combat",
+    "combat-after-squares",
+    "sentry-circle-early",
+    "repeat-ceiling-grabs",
+    "cross-vault-fight",
+    "past-ceiling-sentries",
+    "follow-ceiling-left",
+    "find-ceiling-exit-up",
+    "reach-ceiling-arch",
+    "cracked-arch-control",
+    "clear-cracked-arch",
+    "resume-beyond-arch",
+    "counter-at-arch-resume",
+    "retry-after-second-sentries"
+  ],
+  "controls": [
+    {
+      "mode": "reloaded",
+      "control": "stay-above-control",
+      "variant": "descend-outer-wall",
+      "field": "axis",
+      "omitted": [
+        "83:lx:255:78"
+      ],
+      "observation": "The variant descends beyond the rim while the control returns to the upper balcony.",
+      "first_input_change_frame": 65055,
+      "equal_capture_frames": [
+        65046
+      ],
+      "different_capture_frames": [
+        65120,
+        65194,
+        65268,
+        65342
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "stay-above-control",
+      "variant": "descend-outer-wall",
+      "field": "axis",
+      "omitted": [
+        "83:lx:255:78"
+      ],
+      "observation": "The variant descends beyond the rim while the control returns to the upper balcony.",
+      "first_input_change_frame": 68270,
+      "equal_capture_frames": [
+        68228
+      ],
+      "different_capture_frames": [
+        68302,
+        68376,
+        68450,
+        68524,
+        68598
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "ceiling-sentry-control",
+      "variant": "ceiling-sentry-combat",
+      "field": "press",
+      "omitted": [
+        "62:square:6",
+        "89:square:6",
+        "116:square:6",
+        "143:square:6",
+        "170:square:6",
+        "197:square:6",
+        "224:square:6",
+        "251:square:6",
+        "278:square:6"
+      ],
+      "observation": "The variant shows the player swinging the blades. The no-attack control shows the sentry hitting the player.",
+      "first_input_change_frame": 66922,
+      "equal_capture_frames": [
+        66864,
+        66920
+      ],
+      "different_capture_frames": [
+        66976,
+        67032,
+        67088,
+        67144
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "ceiling-sentry-control",
+      "variant": "ceiling-sentry-combat",
+      "field": "press",
+      "omitted": [
+        "62:square:6",
+        "89:square:6",
+        "116:square:6",
+        "143:square:6",
+        "170:square:6",
+        "197:square:6",
+        "224:square:6",
+        "251:square:6",
+        "278:square:6"
+      ],
+      "observation": "The images differ after the Square inputs. Both runs enter the red death transition, and a neutral resume of the variant shows the death menu.",
+      "first_input_change_frame": 70143,
+      "equal_capture_frames": [
+        70112
+      ],
+      "different_capture_frames": [
+        70168,
+        70224,
+        70280,
+        70336,
+        70392
+      ]
+    },
+    {
+      "mode": "reloaded",
+      "control": "cracked-arch-control",
+      "variant": "clear-cracked-arch",
+      "field": "press",
+      "omitted": [
+        "63:square:6",
+        "96:square:6",
+        "130:square:6",
+        "164:square:6",
+        "198:square:6",
+        "232:square:6"
+      ],
+      "observation": "The arch remains intact with movement alone. The Square sequence breaks it and Kratos crosses into the next stretch of the ceiling.",
+      "first_input_change_frame": 70757,
+      "equal_capture_frames": [
+        70725
+      ],
+      "different_capture_frames": [
+        70800,
+        70875,
+        70950,
+        71025,
+        71100
+      ]
+    },
+    {
+      "mode": "pcsx2",
+      "control": "cracked-arch-control",
+      "variant": "clear-cracked-arch",
+      "field": "press",
+      "omitted": [
+        "63:square:6",
+        "96:square:6",
+        "130:square:6",
+        "164:square:6",
+        "198:square:6",
+        "232:square:6"
+      ],
+      "observation": "The arch remains intact with movement alone. The Square sequence breaks it and Kratos crosses into the next stretch of the ceiling.",
+      "first_input_change_frame": 73985,
+      "equal_capture_frames": [
+        73950
+      ],
+      "different_capture_frames": [
+        74025,
+        74100,
+        74175,
+        74250,
+        74325
+      ]
+    }
+  ],
+  "observed_frames": {
+    "reloaded/upper_rim": "reloaded/follow-outer-rim/frames/frame_64838.jpg",
+    "reloaded/right_omitted_at_upper_rim": "reloaded/stay-above-control/frames/frame_65342.jpg",
+    "reloaded/progress_along_wall": "reloaded/descend-outer-wall/frames/frame_65342.jpg",
+    "reloaded/lower_walk_after_slide": "reloaded/slide-to-lower-walk/frames/frame_65721.jpg",
+    "reloaded/lower_walkway_chests": "reloaded/follow-lower-walk/frames/frame_65926.jpg",
+    "reloaded/ladder_climb": "reloaded/reach-arch-ladder/frames/frame_66199.jpg",
+    "reloaded/ceiling_grip": "reloaded/mount-upper-ceiling/frames/frame_66528.jpg",
+    "reloaded/sentry_appears": "reloaded/encounter-ceiling-sentry/frames/frame_66816.jpg",
+    "pcsx2/upper_rim": "pcsx2/follow-outer-rim/frames/God of War II_frame68136.jpg",
+    "pcsx2/right_omitted_at_upper_rim": "pcsx2/stay-above-control/frames/God of War II_frame68598.jpg",
+    "pcsx2/progress_along_wall": "pcsx2/descend-outer-wall/frames/God of War II_frame68598.jpg",
+    "pcsx2/lower_walk_after_slide": "pcsx2/slide-to-lower-walk/frames/God of War II_frame68970.jpg",
+    "pcsx2/lower_walkway_chests": "pcsx2/follow-lower-walk/frames/God of War II_frame69156.jpg",
+    "pcsx2/ladder_climb": "pcsx2/reach-arch-ladder/frames/God of War II_frame69433.jpg",
+    "pcsx2/ceiling_grip": "pcsx2/mount-upper-ceiling/frames/God of War II_frame69776.jpg",
+    "pcsx2/sentry_appears": "pcsx2/encounter-ceiling-sentry/frames/God of War II_frame70080.jpg",
+    "reloaded/square_attacks": "reloaded/ceiling-sentry-combat/frames/frame_67144.jpg",
+    "reloaded/omitted_square_attacks": "reloaded/ceiling-sentry-control/frames/frame_67144.jpg",
+    "reloaded/neutral_after_attacks": "reloaded/combat-after-squares/frames/frame_67412.jpg",
+    "pcsx2/square_attacks_stop": "pcsx2/ceiling-sentry-combat/frames/God of War II_frame70392.jpg",
+    "pcsx2/omitted_square_attacks": "pcsx2/ceiling-sentry-control/frames/God of War II_frame70392.jpg",
+    "pcsx2/neutral_after_attacks": "pcsx2/combat-after-squares/frames/God of War II_frame70604.jpg",
+    "reloaded/early_grab_hit_counter": "reloaded/sentry-circle-early/frames/frame_67201.jpg",
+    "pcsx2/early_grab_hit_counter": "pcsx2/sentry-circle-early/frames/God of War II_frame70387.jpg",
+    "reloaded/sentry_kill_bonus": "reloaded/repeat-ceiling-grabs/frames/frame_67332.jpg",
+    "reloaded/ten_hit_counter": "reloaded/repeat-ceiling-grabs/frames/frame_67704.jpg",
+    "pcsx2/sentry_kill_bonus": "pcsx2/repeat-ceiling-grabs/frames/God of War II_frame70680.jpg",
+    "pcsx2/ten_hit_counter": "pcsx2/repeat-ceiling-grabs/frames/God of War II_frame70959.jpg",
+    "reloaded/later_combo": "reloaded/cross-vault-fight/frames/frame_67980.jpg",
+    "reloaded/after_last_sampled_guard": "reloaded/cross-vault-fight/frames/frame_68508.jpg",
+    "pcsx2/later_combo": "pcsx2/cross-vault-fight/frames/God of War II_frame71412.jpg",
+    "pcsx2/after_last_sampled_guard": "pcsx2/cross-vault-fight/frames/God of War II_frame71676.jpg",
+    "reloaded/past_sentry_area": "reloaded/past-ceiling-sentries/frames/frame_69030.jpg",
+    "pcsx2/past_sentry_area": "pcsx2/past-ceiling-sentries/frames/God of War II_frame72270.jpg",
+    "reloaded/ceiling_after_combat": "reloaded/follow-ceiling-left/frames/frame_69600.jpg",
+    "pcsx2/ceiling_after_combat": "pcsx2/follow-ceiling-left/frames/God of War II_frame72900.jpg",
+    "reloaded/arch_in_distance": "reloaded/find-ceiling-exit-up/frames/frame_70072.jpg",
+    "pcsx2/arch_in_distance": "pcsx2/find-ceiling-exit-up/frames/God of War II_frame73340.jpg",
+    "reloaded/cracked_arch": "reloaded/reach-ceiling-arch/frames/frame_70656.jpg",
+    "pcsx2/cracked_arch": "pcsx2/reach-ceiling-arch/frames/God of War II_frame73920.jpg",
+    "reloaded/arch_stays_intact": "reloaded/cracked-arch-control/frames/frame_71100.jpg",
+    "reloaded/arch_debris": "reloaded/clear-cracked-arch/frames/frame_70800.jpg",
+    "reloaded/beyond_crumbled_arch": "reloaded/clear-cracked-arch/frames/frame_71100.jpg",
+    "pcsx2/arch_stays_intact": "pcsx2/cracked-arch-control/frames/God of War II_frame74325.jpg",
+    "pcsx2/arch_debris": "pcsx2/clear-cracked-arch/frames/God of War II_frame74025.jpg",
+    "pcsx2/beyond_crumbled_arch": "pcsx2/clear-cracked-arch/frames/God of War II_frame74325.jpg",
+    "reloaded/fresh_resume_beyond_arch": "reloaded/resume-beyond-arch/frames/frame_71162.jpg",
+    "reloaded/fresh_resume_death_transition": "reloaded/resume-beyond-arch/frames/frame_71332.jpg",
+    "pcsx2/fresh_resume_beyond_arch": "pcsx2/resume-beyond-arch/frames/God of War II_frame74392.jpg",
+    "pcsx2/fresh_resume_death_transition": "pcsx2/resume-beyond-arch/frames/God of War II_frame74562.jpg",
+    "reloaded/immediate_counter_after_load": "reloaded/counter-at-arch-resume/frames/frame_71160.jpg",
+    "reloaded/immediate_counter_death_transition": "reloaded/counter-at-arch-resume/frames/frame_71360.jpg",
+    "pcsx2/immediate_counter_after_load": "pcsx2/counter-at-arch-resume/frames/God of War II_frame74400.jpg",
+    "pcsx2/immediate_counter_death_menu": "pcsx2/counter-at-arch-resume/frames/God of War II_frame74600.jpg",
+    "reloaded/retry_return_to_prior_bridge": "reloaded/retry-after-second-sentries/frames/frame_71896.jpg",
+    "pcsx2/retry_return_to_prior_bridge": "pcsx2/retry-after-second-sentries/frames/God of War II_frame75064.jpg"
+  },
+  "runtime_results": {
+    "reloaded": {
+      "executions": 24,
+      "card_preserved": true,
+      "stops": {
+        "find-gap-48": [
+          64769,
+          318671237527,
+          "frame limit reached"
+        ],
+        "follow-outer-rim": [
+          64973,
+          319674942002,
+          "frame limit reached"
+        ],
+        "stay-above-control": [
+          65414,
+          321844714927,
+          "frame limit reached"
+        ],
+        "descend-outer-wall": [
+          65414,
+          321844714924,
+          "frame limit reached"
+        ],
+        "slide-to-lower-walk": [
+          65755,
+          323522475842,
+          "frame limit reached"
+        ],
+        "follow-lower-walk": [
+          65958,
+          324521260201,
+          "frame limit reached"
+        ],
+        "reach-arch-ladder": [
+          66247,
+          325943174884,
+          "frame limit reached"
+        ],
+        "mount-upper-ceiling": [
+          66577,
+          327566814483,
+          "frame limit reached"
+        ],
+        "encounter-ceiling-sentry": [
+          66861,
+          328964128561,
+          "frame limit reached"
+        ],
+        "ceiling-sentry-control": [
+          67195,
+          330607448644,
+          "frame limit reached"
+        ],
+        "ceiling-sentry-combat": [
+          67195,
+          330607448641,
+          "frame limit reached"
+        ],
+        "combat-after-squares": [
+          67414,
+          331684954926,
+          "frame limit reached"
+        ],
+        "sentry-circle-early": [
+          67210,
+          330681250447,
+          "frame limit reached"
+        ],
+        "repeat-ceiling-grabs": [
+          67764,
+          333406996922,
+          "frame limit reached"
+        ],
+        "cross-vault-fight": [
+          68551,
+          337279131361,
+          "frame limit reached"
+        ],
+        "past-ceiling-sentries": [
+          69085,
+          339906475442,
+          "frame limit reached"
+        ],
+        "follow-ceiling-left": [
+          69679,
+          342829026726,
+          "frame limit reached"
+        ],
+        "find-ceiling-exit-up": [
+          70128,
+          345038160604,
+          "frame limit reached"
+        ],
+        "reach-ceiling-arch": [
+          70695,
+          347827868645,
+          "frame limit reached"
+        ],
+        "cracked-arch-control": [
+          71139,
+          350012401927,
+          "frame limit reached"
+        ],
+        "clear-cracked-arch": [
+          71139,
+          350012401926,
+          "frame limit reached"
+        ],
+        "resume-beyond-arch": [
+          71338,
+          350991505805,
+          "frame limit reached"
+        ],
+        "counter-at-arch-resume": [
+          71378,
+          351188310605,
+          "frame limit reached"
+        ],
+        "retry-after-second-sentries": [
+          71899,
+          353751693124,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "executions": 24,
+      "card_preserved": true,
+      "stops": {
+        "find-gap-48": [
+          67982,
+          334479249285,
+          "frame limit reached"
+        ],
+        "follow-outer-rim": [
+          68187,
+          335487873885,
+          "frame limit reached"
+        ],
+        "stay-above-control": [
+          68629,
+          337662566925,
+          "frame limit reached"
+        ],
+        "descend-outer-wall": [
+          68629,
+          337662566925,
+          "frame limit reached"
+        ],
+        "slide-to-lower-walk": [
+          68971,
+          339345247965,
+          "frame limit reached"
+        ],
+        "follow-lower-walk": [
+          69175,
+          340348952445,
+          "frame limit reached"
+        ],
+        "reach-arch-ladder": [
+          69465,
+          341775787245,
+          "frame limit reached"
+        ],
+        "mount-upper-ceiling": [
+          69796,
+          343404346965,
+          "frame limit reached"
+        ],
+        "encounter-ceiling-sentry": [
+          70081,
+          344806581165,
+          "frame limit reached"
+        ],
+        "ceiling-sentry-control": [
+          70416,
+          346454821365,
+          "frame limit reached"
+        ],
+        "ceiling-sentry-combat": [
+          70416,
+          346454821365,
+          "frame limit reached"
+        ],
+        "combat-after-squares": [
+          70636,
+          347537247765,
+          "frame limit reached"
+        ],
+        "sentry-circle-early": [
+          70431,
+          346528623165,
+          "frame limit reached"
+        ],
+        "repeat-ceiling-grabs": [
+          70986,
+          349259289765,
+          "frame limit reached"
+        ],
+        "cross-vault-fight": [
+          71774,
+          353136344325,
+          "frame limit reached"
+        ],
+        "past-ceiling-sentries": [
+          72309,
+          355768608525,
+          "frame limit reached"
+        ],
+        "follow-ceiling-left": [
+          72904,
+          358696079925,
+          "frame limit reached"
+        ],
+        "find-ceiling-exit-up": [
+          73354,
+          360910133925,
+          "frame limit reached"
+        ],
+        "reach-ceiling-arch": [
+          73922,
+          363704762085,
+          "frame limit reached"
+        ],
+        "cracked-arch-control": [
+          74367,
+          365894215485,
+          "frame limit reached"
+        ],
+        "clear-cracked-arch": [
+          74367,
+          365894215485,
+          "frame limit reached"
+        ],
+        "resume-beyond-arch": [
+          74567,
+          366878239485,
+          "frame limit reached"
+        ],
+        "counter-at-arch-resume": [
+          74607,
+          367075044285,
+          "frame limit reached"
+        ],
+        "retry-after-second-sentries": [
+          75129,
+          369643346925,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "1d5c11b7f8466512f5c7f68ee9e09aa27bc8487d103c16071ca135799f8ced4b",
+      "target": {
+        "frame": 71138,
+        "sha256": "739a98bf0e2b756ca4e14264101d2586f99843a9dc2f626d6416618520fb6006",
+        "version": 46
+      },
+      "bytes": 44849798,
+      "delta_sha256": "e4cf5b704b929ebc67b50bc4624d225599cc5f15246c74da5373b3be3db3ffb9"
+    },
+    "pcsx2": {
+      "frame": 74367,
+      "sha256": "16ea091c89051c5d3d869eb32a8bda5b3f16d71ea0544a34aefb0e1f696dab37",
+      "bytes": 17923943,
+      "ee_ram_sha256": "679a75bf13e6c7230a0fd2cace48aba4c0e66cf432bfb92a6a907c3e061697e8"
+    },
+    "case": "clear-cracked-arch",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C685-lahkesis-ceiling/C685-lahkesis-ceiling-proof.zip",
+    "sha256": "63f5049b618ebd2f4784ac70f85c2c2f5d3435c09756677bc41e6f73352f0c8a",
+    "bytes": 36456018,
+    "entries": 577,
+    "supporting_files": {
+      "analyze.py": "776d803800066f4a1514719ab0041a16668770832f1ea065c7b4a7f0283ae160",
+      "observations.json": "ccf56ae5549896db1e528c2beeb9ee685f05d931b15ef2e59fe5579cb3668088"
+    }
+  },
+  "scope": [
+    "Headless GoW II replay from the verified C684 Garden of Lahkesis altar checkpoints. Reloaded uses GS/Metal at internal 2x with Web Recomp SPU2. The PCSX2 2.8.2 reference uses the software GS at 1x.",
+    "The same relative pad inputs in both runtimes traverse the outer rim, attach to the wall, move right and descend to the lower walkway, then climb the ladder and reach a sentry on the ceiling.",
+    "The wall control omits only the rightward movement of the left analog stick. Kratos descends to the upper rim in this control. The variant moves past that rim and continues down the wall.",
+    "The nine Square inputs are compared with no attacks within each runtime. Reloaded remains on the ceiling through a neutral resume. The reference reaches the death menu after the same input schedule. Both games resume from their own snapshots, so this difference leaves the cause and combat equivalence open.",
+    "A separate shared sequence with earlier Circle grabs and Square attacks keeps Kratos on the ceiling in the sampled intervals and shows hit counters of four in Reloaded and two in PCSX2. The two captures are runtime-specific observations.",
+    "The continuation with grabs shows the game’s kill bonus and a ten-hit counter in each runtime. The selected images are separate samples and the count is the HUD combo display.",
+    "The shared attack-and-move continuation ends with Kratos hanging from the ceiling and no sentries visible in either final sample. The snapshots originate from distinct save histories, with different red-orb totals when the HUD appears.",
+    "The next two resumes advance along the ceiling with analog inputs alone. The selected captures show the ceiling beyond the prior combat position with no sentry animation in view.",
+    "Both reach the illuminated cracked arch on the ceiling route using analog inputs alone once past the sentries.",
+    "In the arch pair, removing the Square inputs leaves the cracked arch intact and Kratos on the original side. The attack sequence breaks the arch and crosses it in both runtimes, then another group of sentries appears.",
+    "Fresh processes reopen each post-arch checkpoint beyond the destroyed arch. This initial bounded combat attempt ends in the red death transition in both runtimes.",
+    "A second resume starts alternating Circle and Square at the checkpoint boundary. Reloaded reaches the death transition and PCSX2 reaches the death menu during this continuation. The next group of sentries still blocks onward progression.",
+    "Cross on the original Retry menu restores the bridge before the Cerberus arena in both runtimes. The location matches the visible landmarks of the prior retries in docs/evidence/gow2-lahkesis-hound-control-c678.json. The before-combat bridge and the post-arch snapshots are distinct points.",
+    "Gameplay uses the original unmodified test-card seed on separate copies. All stops reach the intended frame limit and preserve the test-card hash.",
+    "The evidence covers this route and input pair. Full campaign, exact cross-runtime timing, physical audio and interactive performance have separate acceptance criteria."
+  ],
+  "reproduction": {
+    "route": "Use archived replay.py as session.py in a sibling experiment folder. Replay the plans in the order in observations.json and seal the selected cases.",
+    "verification": "python3 -B .work/m5-campaign/2026-12-14/C685-lahkesis-ceiling/analyze.py"
+  }
+}
