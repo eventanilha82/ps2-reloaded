@@ -1258,6 +1258,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   reabrem junto ao bloco e respondem novamente ao controle, com o cartão
   intacto. A subida até o altar segue em homologação.
   [C676](evidence/gow2-pedestal-movement-c676.json).
+  No C678, a morte no pátio seguida de reinício volta à ponte anterior à
+  arena nos dois runtimes. A partir do mesmo checkpoint em cada runtime,
+  acrescentar dez comandos de Círculo permite derrotar cães e continuar.
+  As rodadas sem esses comandos terminam no menu de morte. Os checkpoints
+  53.947 e 56.639 reabrem no pátio com resposta ao controle e cartão intacto.
+  [C678](evidence/gow2-lahkesis-hound-control-c678.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

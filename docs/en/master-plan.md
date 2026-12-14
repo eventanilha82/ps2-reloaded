@@ -1251,6 +1251,12 @@ open while independent work may continue.
   55,928 reopen by the block and respond to the controller again, with
   the card intact. Reaching the altar remains open.
   [C676](../evidence/gow2-pedestal-movement-c676.json).
+  In C678, retrying after dying in the courtyard returns both runtimes to
+  the bridge before the arena. From the same checkpoint within each
+  runtime, adding ten Circle inputs lets Kratos defeat hounds and continue.
+  The runs without those inputs end at the death screen. Checkpoints
+  53,947 and 56,639 reopen in the courtyard with controller response and
+  the card intact. [C678](../evidence/gow2-lahkesis-hound-control-c678.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

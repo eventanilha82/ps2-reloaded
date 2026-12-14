@@ -426,6 +426,12 @@ processes with the block displaced and Kratos responding to the controller.
 The card hash stays the same. Reaching the altar, saving and loading from
 the menu remain open. [C676](../evidence/gow2-pedestal-movement-c676.json).
 
+In C678, both runtimes defeat hounds with Circle inputs and continue
+through the courtyard. The controlled pair in each runtime varies only
+those inputs. The runs without the presses end in death. Retrying returns
+to the bridge before the arena and both resumes preserve the card.
+[C678](../evidence/gow2-lahkesis-hound-control-c678.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

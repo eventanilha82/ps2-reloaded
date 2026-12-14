@@ -421,6 +421,12 @@ com o bloco deslocado e Kratos respondendo ao controle. O hash do cartão
 permanece igual. Subida ao altar, save e carregamento pelo menu seguem em
 homologação. [C676](evidence/gow2-pedestal-movement-c676.json).
 
+No C678, os dois runtimes permitem derrotar cães com Círculo e retomar a
+rota pelo pátio. O par controlado de cada runtime varia só esses comandos.
+As rodadas sem os acionamentos terminam em morte. O reinício volta à
+ponte anterior à arena e as retomadas preservam o cartão.
+[C678](evidence/gow2-lahkesis-hound-control-c678.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP
