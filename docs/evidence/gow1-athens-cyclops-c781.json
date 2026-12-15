@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "C781",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Athens Town Square Cyclops fight via GS/Metal 2× headless on macOS ARM64 and the pinned PCSX2 reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-town-square-c778.json",
+    "docs/evidence/gow1-athens-stair-vu-aot-c780.json"
+  ],
+  "native_runner_sha256": "81c452a897eaedf5fd64827368d876c5d7469c3d3d96a0f7f8b98daaef977b7f",
+  "native_origin_sha256": "a46c8fd432552e7001f1dfefbe05b2184e234a1626b6bfc2e5d360247d172a5d",
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes_reaped": {
+    "native": 18,
+    "pcsx2": 19
+  },
+  "matched_relative_commands": [
+    "quiet-motion",
+    "plume-dodge",
+    "plume-power",
+    "poseidon-approach",
+    "medusa-approach",
+    "circle-the-center",
+    "continue-from-plume",
+    "step-without-circle",
+    "step-then-circle",
+    "roll-then-circle",
+    "circle-at-the-feet",
+    "finish-with-blades",
+    "second-early-circle",
+    "second-hop-circle",
+    "second-close-circle"
+  ],
+  "prompt_and_continuation": {
+    "native": {
+      "route": "pressure-from-center",
+      "prompt_frames": [
+        26486,
+        26568
+      ],
+      "reopened_from": [
+        26490,
+        26572
+      ],
+      "smaller_character_grab_frame": 26640,
+      "later_stop": [
+        27909,
+        137315614322,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "route": "circle-the-center",
+      "prompt_frames": [
+        27636,
+        27824
+      ],
+      "reopened_from": [
+        27639,
+        27826
+      ],
+      "later_stop": [
+        29057,
+        142963602885,
+        "frame limit reached"
+      ]
+    }
+  },
+  "button_control_captures": {
+    "native": {
+      "step-then-circle": {
+        "control": "step-without-circle",
+        "button": "37:circle:7",
+        "matching_captures": [
+          "frame_26496.ppm",
+          "frame_26520.ppm"
+        ],
+        "different_captures": [
+          "frame_26544.ppm",
+          "frame_26568.ppm",
+          "frame_26592.ppm",
+          "frame_26616.ppm",
+          "frame_26640.ppm"
+        ]
+      }
+    },
+    "pcsx2": {
+      "first-grab-attempt": {
+        "control": "first-grab-wait",
+        "button": "6:circle:6",
+        "matching_captures": [
+          "God of War_frame27648.png"
+        ],
+        "different_captures": [
+          "God of War_frame27672.png",
+          "God of War_frame27696.png",
+          "God of War_frame27720.png",
+          "God of War_frame27744.png",
+          "God of War_frame27768.png"
+        ]
+      },
+      "step-then-circle": {
+        "control": "step-without-circle",
+        "button": "37:circle:7",
+        "matching_captures": [
+          "God of War_frame27648.png",
+          "God of War_frame27672.png",
+          "God of War_frame27696.png",
+          "God of War_frame27720.png",
+          "God of War_frame27744.png",
+          "God of War_frame27768.png",
+          "God of War_frame27792.png"
+        ],
+        "different_captures": []
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "first-circle-prompt": {
+        "frame": 26490,
+        "member": "native/first-circle-prompt/end.state",
+        "bytes": 45988498,
+        "sha256": "b302726ccb22fbae096438d24faba126704fcca1e326f54e9b1f6eaad912e605"
+      },
+      "second-circle-prompt": {
+        "frame": 26572,
+        "member": "native/second-circle-prompt/end.state",
+        "bytes": 46335872,
+        "sha256": "8f6721dab8fdbaaf3bf410ec5d8140d489268c5072f0d78a67b5bb931968232b"
+      }
+    },
+    "pcsx2": {
+      "first-circle-prompt": {
+        "frame": 27639,
+        "member": "pcsx2/first-circle-prompt/reference-end.p2s",
+        "bytes": 18151572,
+        "sha256": "520943bef687a597085b3e9e1144fef73eb82041bfcca92e9ae0cc6c4b3cc7c0"
+      },
+      "second-circle-prompt": {
+        "frame": 27826,
+        "member": "pcsx2/second-circle-prompt/reference-end.p2s",
+        "bytes": 18244516,
+        "sha256": "87a9d8ba32ab34b8e00aa6877469ae12ad153d596a5ce7a5d3b20e5b537bcac8"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C781-athens-cyclops/C781-athens-cyclops.zip",
+      "sha256": "d0abae19b30fd9b18857bf6c78e53d9ea01c38f673b2458955df974c10506e83",
+      "bytes": 109635878,
+      "members": 181
+    },
+    "steps": [
+      "Keep the C748 private test-card ZIP, the C778 checkpoint ZIP and the retained C780 profile at their recorded paths. The C781 helpers import route.py and seal.py from C778-athens-stairway. Both C778 files are under method/ in the C778 ZIP. Keep their imported route helper directories and C417-next-altar.zip beside save.py at .work/m5-hydra-phase/2026-12-05/C417-next-altar/.",
+      "Use a fresh sibling directory of C778-athens-stairway. Restore method/route.py, method/seal.py, method/selection.json and the plan JSON files from the C781 ZIP into it. Run python3 -B route.py init, then python3 -B route.py <native|pcsx2> <plan.json> in the order recorded in selection.json for each runtime.",
+      "Run python3 -B seal.py. The index ties each run to its originating checkpoint, inputs, stop and captures. It also identifies the four saved continuation checkpoints and the paired Circle tests."
+    ]
+  },
+  "limits": "Each runtime starts from its own gameplay checkpoints. The approach pair tests the Circle press within each runtime. The two starts support a comparison of visible events and input response.",
+  "open_gates": [
+    "Cyclops finishing sequence and victory, the next persistent save, and the remaining campaign and timing checks."
+  ]
+}

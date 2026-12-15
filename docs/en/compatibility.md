@@ -292,8 +292,11 @@ roadblock. With the same movement, only the added strikes break the
 planks. Two Cross presses grab the first rope, and the variant without
 jumps descends to the lower area. From the first rope, the same swing,
 jump, landing and stair inputs take both runtimes to Athens Town Square
-and the first Cyclops. Victory and the next save remain in validation.
+and the first Cyclops.
 [Athens Town Square](../evidence/gow1-athens-town-square-c778.json).
+Both runtimes show the Circle prompt above the Cyclops and resume combat
+in fresh processes. Victory and the next save remain in validation.
+[Cyclops fight](../evidence/gow1-athens-cyclops-c781.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

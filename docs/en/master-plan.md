@@ -760,8 +760,13 @@ open while independent work may continue.
   Athens Town Square entrance, both runtimes use the same inputs relative
   to their own checkpoints. Both reach the first Cyclops.
   A shorter PCSX2 replay of the roadblock opening matches eight of nine
-  captures. The remaining image differs by 26 pixels. Victory and the next save remain open.
+  captures. The remaining image differs by 26 pixels.
   [C778](../evidence/gow1-athens-town-square-c778.json).
+  In C781, both runtimes show the Circle prompt above the first Cyclops and
+  reopen during the fight in fresh processes. With one Circle press after
+  approaching, Reloaded grabs a smaller character. The seven captures in
+  that replay pair match in PCSX2. Victory and the later save remain in
+  validation. [C781](../evidence/gow1-athens-cyclops-c781.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

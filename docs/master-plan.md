@@ -766,8 +766,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Athens Town Square, os dois runtimes usam os mesmos comandos relativos
   aos checkpoints próprios. Ambos alcançam o primeiro Ciclope.
   Um replay encurtado da abertura no PCSX2 conserva oito das nove
-  capturas. A outra difere em 26 pixels. A vitória e o próximo save seguem abertos.
+  capturas. A outra difere em 26 pixels.
   [C778](evidence/gow1-athens-town-square-c778.json).
+  No C781, os dois exibem o aviso de Círculo acima do primeiro Ciclope e
+  reabrem em processos novos durante a luta. Na aproximação com um pulso
+  de Círculo, o Reloaded agarra um personagem menor. As sete capturas
+  desse par de replays coincidem no PCSX2. Vitória e save posterior seguem
+  em validação. [C781](evidence/gow1-athens-cyclops-c781.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
