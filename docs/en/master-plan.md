@@ -770,8 +770,14 @@ open while independent work may continue.
   In C782, the same 3,120-frame sequence from each runtime's own checkpoint
   reaches the wave with two active Cyclopes. The states reopen in that wave
   in fresh processes. Separate tests capture the Medusa's Gaze beam in both
-  runtimes. The square exit and next save remain in validation.
+  runtimes.
   [C782](../evidence/gow1-athens-cyclops-wave-c782.json).
+  In C783, both runtimes clear the wave and the fire barrier at the exit
+  disappears. Both cross the corridor, climb the stairs from the mural room
+  and reach the first exterior balcony. Corridor inputs match relative to
+  the separate checkpoints. The climb uses route-specific inputs. The next
+  save remains in validation.
+  [C783](../evidence/gow1-athens-square-exit-c783.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

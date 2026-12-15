@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "id": "C783",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Athens Town Square exit and first exterior balcony with headless GS/Metal 2× on macOS ARM64 and the pinned PCSX2 reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-cyclops-wave-c782.json",
+    "docs/evidence/gow1-athens-stair-vu-aot-c780.json"
+  ],
+  "native_runner_sha256": "81c452a897eaedf5fd64827368d876c5d7469c3d3d96a0f7f8b98daaef977b7f",
+  "native_origin_sha256": "a46c8fd432552e7001f1dfefbe05b2184e234a1626b6bfc2e5d360247d172a5d",
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "starting_checkpoints": {
+    "native": {
+      "frame": 34612,
+      "sha256": "766137410768d61553e86fa6cc67c50d16d319d10526f85e0040c0e158584675"
+    },
+    "pcsx2": {
+      "frame": 35866,
+      "sha256": "bae56eb19b96ffaa0c06617659db1d29107040806b61c84fb10fa0c6b71013c5"
+    }
+  },
+  "processes_reaped": {
+    "native": 32,
+    "pcsx2": 26
+  },
+  "native_interpreted_vu1_calls": 0,
+  "inputs": {
+    "wave_pressure": {
+      "frames_per_runtime": 4800,
+      "identical_button_events": 398,
+      "axis_events_per_runtime": 32,
+      "identical_axis_events": 30
+    },
+    "matched_relative_commands": [
+      "hall-left-turn",
+      "hall-left-slant",
+      "hall-bend-north",
+      "hall-bend-right",
+      "hall-bend-diagonal",
+      "room-sweep-left",
+      "climb-and-turn"
+    ],
+    "prefix_controls": {
+      "shorter": "after-gate-cut",
+      "full": "wave-pressure",
+      "equal": [
+        "frame_34800.ppm",
+        "frame_35000.ppm",
+        "frame_35200.ppm"
+      ],
+      "different": []
+    }
+  },
+  "outcome": "Both runtimes clear the two-Cyclops wave, show the exit fire barrier disappearing, cross the corridor and climb from the mural room to the first exterior balcony. The demonstrated climb uses route-specific inputs.",
+  "observations": {
+    "native": {
+      "progression": {
+        "wave-pressure": {
+          "anchor": "wave-push",
+          "start_frame": 34612,
+          "frames": 4800,
+          "stop": [
+            39413,
+            193916674806,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 39412,
+          "checkpoint_sha256": "094d0e1828472b5826b5948dd4adbfb3b95bd7969e46a0fc984a5edb4e87fe4b"
+        },
+        "after-gate-cut": {
+          "anchor": "wave-push",
+          "start_frame": 34612,
+          "frames": 600,
+          "stop": [
+            35213,
+            173252170806,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 35212,
+          "checkpoint_sha256": "8c0c32a1c999863b6743a773c721c81721530d836281aacc7bfa3ed14cbced7a"
+        },
+        "door-slant": {
+          "anchor": "curve-toward-gate",
+          "start_frame": 35548,
+          "frames": 360,
+          "stop": [
+            35909,
+            176676574327,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 35908,
+          "checkpoint_sha256": "d09c7a9c6e118c8d4d66c7917840117299a3826ca3e98c5b33ff6015a5d11ee3"
+        },
+        "hall-left-turn": {
+          "anchor": "door-slant",
+          "start_frame": 35908,
+          "frames": 420,
+          "stop": [
+            36329,
+            178743024722,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 36328,
+          "checkpoint_sha256": "e34c910f94c710f5eceff4ce7024b3f4d7704778f19db27a4a9218a5a3b55b57"
+        },
+        "hall-bend-diagonal": {
+          "anchor": "hall-left-turn",
+          "start_frame": 36328,
+          "frames": 392,
+          "stop": [
+            36721,
+            180671711764,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 36720,
+          "checkpoint_sha256": "9f4a4732a35acf05b98bf34d8e1dd4e7cce6ed891f5efe29dcb5013d6d7033f8"
+        },
+        "room-sweep-left": {
+          "anchor": "hall-bend-diagonal",
+          "start_frame": 36720,
+          "frames": 504,
+          "stop": [
+            37225,
+            183151452242,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 37224,
+          "checkpoint_sha256": "4dce3e84ffddbb0ebde7850bb2f57dc4ba3e5788407712bd836dd4de6e1996c5"
+        },
+        "stairs-forward": {
+          "anchor": "climb-and-turn",
+          "start_frame": 37728,
+          "frames": 364,
+          "stop": [
+            38093,
+            187422116407,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 38092,
+          "checkpoint_sha256": "2696cff6175e13e52c3b04e8c5df0ef5744ac3f1706c1b504aaa352d1c852583"
+        },
+        "balcony-right": {
+          "anchor": "stairs-forward",
+          "start_frame": 38092,
+          "frames": 448,
+          "stop": [
+            38541,
+            189626330162,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 38540,
+          "checkpoint_sha256": "26f89b9021c220fc05477b2481fd985f021e6772f6d007e341b90f88db8a8be0"
+        }
+      },
+      "representative_captures": {
+        "wave-pressure": [
+          {
+            "frame": 34800,
+            "member": "native/wave-pressure/frames/frame_34800.ppm",
+            "sha256": "4301c1d8e2972167d706e20b6878b6f704a2a6d9ff4c115023cd6cf0242c8e3c"
+          },
+          {
+            "frame": 35000,
+            "member": "native/wave-pressure/frames/frame_35000.ppm",
+            "sha256": "02aa4d1b3ad64b6b9352ee32ff9b6eeb83feca7f35ab79b334eef58995ed7342"
+          }
+        ],
+        "after-gate-cut": [
+          {
+            "frame": 35200,
+            "member": "native/after-gate-cut/frames/frame_35200.ppm",
+            "sha256": "e9ebaf7a12f4792ce563f22192b9bd018f05e87b8a0ba7cd8866519afda1bea8"
+          }
+        ],
+        "door-slant": [
+          {
+            "frame": 35712,
+            "member": "native/door-slant/frames/frame_35712.ppm",
+            "sha256": "4eff4e4fc592ccaad86763bf22a0add9268a918fd72b0670bc23c43668237539"
+          },
+          {
+            "frame": 35784,
+            "member": "native/door-slant/frames/frame_35784.ppm",
+            "sha256": "d8820547f050a136d142c4cc346c3aefc71685c172a920c3996fe46a2db73c51"
+          }
+        ],
+        "hall-left-turn": [
+          {
+            "frame": 36316,
+            "member": "native/hall-left-turn/frames/frame_36316.ppm",
+            "sha256": "8c6323797825f7b79f6d414d28c87c07c5d52376111445056fbe91c7601fb2a7"
+          }
+        ],
+        "hall-bend-diagonal": [
+          {
+            "frame": 36512,
+            "member": "native/hall-bend-diagonal/frames/frame_36512.ppm",
+            "sha256": "acd7187255a0580380dce6214275485f3d91829bbb8b63c24a91a54b3bffeee1"
+          },
+          {
+            "frame": 36708,
+            "member": "native/hall-bend-diagonal/frames/frame_36708.ppm",
+            "sha256": "dce129f5da64b85f95148650d89716fca1c9fe13d49b2f855702cccd3c1e5e03"
+          }
+        ],
+        "room-sweep-left": [
+          {
+            "frame": 37044,
+            "member": "native/room-sweep-left/frames/frame_37044.ppm",
+            "sha256": "d81918ec1a2dac0c01cd38b2bb1725893bc206d429f60a2a5e677ea5fe5a50db"
+          },
+          {
+            "frame": 37212,
+            "member": "native/room-sweep-left/frames/frame_37212.ppm",
+            "sha256": "687307598b5255fc66598b113a0e791d2f9a837754f2e62302e916833e5b281b"
+          }
+        ],
+        "climb-and-turn": [
+          {
+            "frame": 37716,
+            "member": "native/climb-and-turn/frames/frame_37716.ppm",
+            "sha256": "27ce7246fa057666c22bb44d1af6b7e9cad5673889bc8d2ba81c0bb5ef47e463"
+          }
+        ],
+        "stairs-forward": [
+          {
+            "frame": 37940,
+            "member": "native/stairs-forward/frames/frame_37940.ppm",
+            "sha256": "8ec9cc0d5a769671f5acf6533e45002c4532d6492fe3204dfeb11350a04a1e62"
+          },
+          {
+            "frame": 38080,
+            "member": "native/stairs-forward/frames/frame_38080.ppm",
+            "sha256": "d8bcadcb528fc4d4a9355e47ca9c4f38e98ff6eeb04e0610dc01428db8c83ce2"
+          }
+        ],
+        "balcony-right": [
+          {
+            "frame": 38192,
+            "member": "native/balcony-right/frames/frame_38192.ppm",
+            "sha256": "d2e8792d2ea1322e3d0cdf209dbcc2331a932db68fede88504b93695c3e60b97"
+          },
+          {
+            "frame": 38528,
+            "member": "native/balcony-right/frames/frame_38528.ppm",
+            "sha256": "4143d55d35dc78855e6efbbda11b29dd761a16b114a66da6477842fc7f287343"
+          }
+        ],
+        "balcony-door-forward": [
+          {
+            "frame": 38948,
+            "member": "native/balcony-door-forward/frames/frame_38948.ppm",
+            "sha256": "199522b5f68ca5890b276922a8478ff0d77029ba9707b3ed7685ba7a60e0cccc"
+          }
+        ],
+        "balcony-door-diagonal": [
+          {
+            "frame": 38724,
+            "member": "native/balcony-door-diagonal/frames/frame_38724.ppm",
+            "sha256": "b862fa007d974e148ca4b2d6e34dc29dfd7c6d9db29586e416a83a56018d9e0a"
+          },
+          {
+            "frame": 38948,
+            "member": "native/balcony-door-diagonal/frames/frame_38948.ppm",
+            "sha256": "37eec0622fc0d29a4f4495c076e0c021b2961009b6ff39211aeae3cbb7f62200"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "progression": {
+        "wave-pressure": {
+          "anchor": "wave-push",
+          "start_frame": 35866,
+          "frames": 4800,
+          "stop": [
+            40666,
+            200081275965,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 40666,
+          "checkpoint_sha256": "5de8d13db279774057a0a20f22a84ea504553e822f8cae15715c0973cbf1778b"
+        },
+        "stand-after-pressure": {
+          "anchor": "wave-pressure",
+          "start_frame": 40666,
+          "frames": 364,
+          "stop": [
+            41030,
+            201872199645,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 41030,
+          "checkpoint_sha256": "0d6de3171a2c74c1a01cce4ce4dfc0da0350bc4982eabe5e05c20af8d8ac54f0"
+        },
+        "enter-door-north": {
+          "anchor": "door-west-arc",
+          "start_frame": 41390,
+          "frames": 360,
+          "stop": [
+            41750,
+            205414686045,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 41750,
+          "checkpoint_sha256": "1ff2e6e091963d31dc140c47dcea7d76e84dc6cd89cfe00d850e8884406e3337"
+        },
+        "hall-left-turn": {
+          "anchor": "enter-door-north",
+          "start_frame": 41750,
+          "frames": 420,
+          "stop": [
+            42170,
+            207481136445,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 42170,
+          "checkpoint_sha256": "d31d47d8883e30a1867006b0e667d5b771cecd84732a63df4f4c2ee545769059"
+        },
+        "hall-bend-right": {
+          "anchor": "hall-left-turn",
+          "start_frame": 42170,
+          "frames": 392,
+          "stop": [
+            42562,
+            209409823485,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 42562,
+          "checkpoint_sha256": "786947a01cd6fa22c42a3eb5060810ae0f59e0764b73e521aafce6c78334644f"
+        },
+        "room-sweep-left": {
+          "anchor": "hall-bend-diagonal",
+          "start_frame": 42562,
+          "frames": 504,
+          "stop": [
+            43066,
+            211889563965,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 43066,
+          "checkpoint_sha256": "e200b541850ad76391a1071e7f55186e6aef092759ddd348e6ad2a42faff5c83"
+        },
+        "stair-direct-up": {
+          "anchor": "ref-stairs-steer",
+          "start_frame": 43610,
+          "frames": 420,
+          "stop": [
+            44030,
+            216632559645,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 44030,
+          "checkpoint_sha256": "5acc67d928fa4699f1a564400a36f709b6d9fda2497d3ab32a6204010065c571"
+        }
+      },
+      "representative_captures": {
+        "wave-pressure": [
+          {
+            "frame": 40400,
+            "member": "pcsx2/wave-pressure/frames/God of War_frame40400.png",
+            "sha256": "3f49db6a2b3f50be015c3884e83be7bcebd8251262cf6e167d1079b9a1ff014a"
+          },
+          {
+            "frame": 40600,
+            "member": "pcsx2/wave-pressure/frames/God of War_frame40600.png",
+            "sha256": "2632494df1ab82e736d7c1f1507c55b1463eaf5f9b55265b9de2983f8850986e"
+          }
+        ],
+        "stand-after-pressure": [
+          {
+            "frame": 40712,
+            "member": "pcsx2/stand-after-pressure/frames/God of War_frame40712.png",
+            "sha256": "a6337b99b6798000b6eb1caad6bb512056a65adc5318bf0a4a6ad25c6244d483"
+          },
+          {
+            "frame": 40768,
+            "member": "pcsx2/stand-after-pressure/frames/God of War_frame40768.png",
+            "sha256": "5f405ba957763589a0069cb3d0ec6b30ef408eb0fc0bd695f75007f7df8a6a50"
+          },
+          {
+            "frame": 40824,
+            "member": "pcsx2/stand-after-pressure/frames/God of War_frame40824.png",
+            "sha256": "fdbcdae6117b9b50ff35e35504cfa6d90657a10ea192f65ea8ad5f4e2fef0642"
+          }
+        ],
+        "enter-door-north": [
+          {
+            "frame": 41472,
+            "member": "pcsx2/enter-door-north/frames/God of War_frame41472.png",
+            "sha256": "2b382c3d4b2e89914f11f80c5a0b7e7851a5b41bc941a5aa1c5ffcef1bf710b0"
+          },
+          {
+            "frame": 41544,
+            "member": "pcsx2/enter-door-north/frames/God of War_frame41544.png",
+            "sha256": "84cbc61603f059f57fe125f8cb3eccfe19a5c14c41287a7582365e8b0d0b1f00"
+          },
+          {
+            "frame": 41736,
+            "member": "pcsx2/enter-door-north/frames/God of War_frame41736.png",
+            "sha256": "8f3845fdeb82bbcb4ac2015e65e8b16847fcdcda742c0e929ff185ab3d3ed417"
+          }
+        ],
+        "hall-left-turn": [
+          {
+            "frame": 42112,
+            "member": "pcsx2/hall-left-turn/frames/God of War_frame42112.png",
+            "sha256": "ad388f068049190c3abac1ab2d0c9c5640b17f87cb623341fed2eff805471d98"
+          }
+        ],
+        "hall-bend-right": [
+          {
+            "frame": 42392,
+            "member": "pcsx2/hall-bend-right/frames/God of War_frame42392.png",
+            "sha256": "96ede887f94476f1a5c1057a8315ab838f8125b2005697334f279aed1e9d8388"
+          },
+          {
+            "frame": 42560,
+            "member": "pcsx2/hall-bend-right/frames/God of War_frame42560.png",
+            "sha256": "8838970e1a46d8d521e090e2a9a9dc884798ffebadec42b9a7fa15b63296abb6"
+          }
+        ],
+        "room-sweep-left": [
+          {
+            "frame": 43064,
+            "member": "pcsx2/room-sweep-left/frames/God of War_frame43064.png",
+            "sha256": "c05fed941ee099cea6103a5b17fe901fead87cdd30b1bd7631c7cc732dc297d5"
+          }
+        ],
+        "stairs-center-ramp": [
+          {
+            "frame": 43176,
+            "member": "pcsx2/stairs-center-ramp/frames/God of War_frame43176.png",
+            "sha256": "e566082884b19db48cd2be9e0716b5ef1ed1e5f0d0848f3e8d0b2329b76d1cee"
+          }
+        ],
+        "stair-direct-up": [
+          {
+            "frame": 43680,
+            "member": "pcsx2/stair-direct-up/frames/God of War_frame43680.png",
+            "sha256": "d365c63c85aaa8ce96c0c255fee55f81d005df63132a44d26ea7f79dbec8648c"
+          },
+          {
+            "frame": 43736,
+            "member": "pcsx2/stair-direct-up/frames/God of War_frame43736.png",
+            "sha256": "07e68fe5e9697faade4fe78591a70a379339869a6029216131536a183afdea75"
+          },
+          {
+            "frame": 43848,
+            "member": "pcsx2/stair-direct-up/frames/God of War_frame43848.png",
+            "sha256": "959e8e1b62827e2147e175be82dbdfc6156991517e00bbd26f81727441e0c4f1"
+          },
+          {
+            "frame": 44016,
+            "member": "pcsx2/stair-direct-up/frames/God of War_frame44016.png",
+            "sha256": "d91ba4e8eb6964738e9cf93380f7f8d6910f65f4bea9ae4d5570098189082a87"
+          }
+        ]
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "door-slant": {
+        "frame": 35908,
+        "member": "native/door-slant/end.state",
+        "bytes": 44553455,
+        "sha256": "d09c7a9c6e118c8d4d66c7917840117299a3826ca3e98c5b33ff6015a5d11ee3"
+      },
+      "balcony-right": {
+        "frame": 38540,
+        "member": "native/balcony-right/end.state",
+        "bytes": 44927634,
+        "sha256": "26f89b9021c220fc05477b2481fd985f021e6772f6d007e341b90f88db8a8be0"
+      }
+    },
+    "pcsx2": {
+      "enter-door-north": {
+        "frame": 41750,
+        "member": "pcsx2/enter-door-north/reference-end.p2s",
+        "bytes": 17289992,
+        "sha256": "1ff2e6e091963d31dc140c47dcea7d76e84dc6cd89cfe00d850e8884406e3337"
+      },
+      "stair-direct-up": {
+        "frame": 44030,
+        "member": "pcsx2/stair-direct-up/reference-end.p2s",
+        "bytes": 17465379,
+        "sha256": "5acc67d928fa4699f1a564400a36f709b6d9fda2497d3ab32a6204010065c571"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C783-athens-wave-clear/C783-athens-wave-clear.zip",
+      "sha256": "a42157aab2d57320fee3c2c56fb4bc36c36fe82f4ddea54d276242330c4331ed",
+      "bytes": 104718356,
+      "members": 264
+    },
+    "steps": [
+      "Keep the C782 proof ZIP, C748 private test-card ZIP, C780 retained runner and C417-next-altar.zip at their recorded paths. The C783 scripts import route.py and seal.py from the sibling C782-athens-aimed-grab directory. Keep the C782 helpers from its ZIP under method/ and their transitive helper directories, including save.py beside C417-next-altar.zip.",
+      "Restore route.py, seal.py, selection.json and the plans from method/ into a fresh directory that is a sibling of C782-athens-aimed-grab. Run python3 -B route.py init to create a new source.json and scratch directory from the pinned inputs.",
+      "Run python3 -B route.py <native|pcsx2> <plan.json> in the order recorded for each side in selection.json. Run python3 -B seal.py and verify the case and checkpoint entries against index.json in the proof ZIP."
+    ]
+  },
+  "limits": "Each runtime retains its own starting state and clocks. The observations establish visible progression with independent control routes. They do not establish frame-by-frame fidelity or timing equivalence, or certify the next persistent save.",
+  "open_gates": [
+    "Next persistent save and the remaining campaign and differential checks."
+  ]
+}

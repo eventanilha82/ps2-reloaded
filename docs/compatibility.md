@@ -294,9 +294,12 @@ Os dois exibem o aviso de Círculo sobre o Ciclope e retomam o combate
 em processos novos.
 [Combate com o Ciclope](evidence/gow1-athens-cyclops-c781.json).
 Uma sequência prolongada chega à onda com dois Ciclopes. Os dois runtimes
-reabrem nessa onda em processos novos. A saída da praça e o próximo save
-seguem em validação.
+reabrem nessa onda em processos novos.
 [Onda dupla](evidence/gow1-athens-cyclops-wave-c782.json).
+Ambos vencem a onda, cruzam a saída da praça e retomam no corredor até
+a sala dos murais. Os dois sobem a escada e chegam ao primeiro balcão
+externo. O próximo save segue em validação.
+[Saída da praça](evidence/gow1-athens-square-exit-c783.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

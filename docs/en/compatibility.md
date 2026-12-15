@@ -298,9 +298,12 @@ Both runtimes show the Circle prompt above the Cyclops and resume combat
 in fresh processes.
 [Cyclops fight](../evidence/gow1-athens-cyclops-c781.json).
 A longer sequence reaches the wave with two Cyclopes. Both runtimes reopen
-that wave in fresh processes. The square exit and next save remain in
-validation.
+that wave in fresh processes.
 [Two-Cyclops wave](../evidence/gow1-athens-cyclops-wave-c782.json).
+Both clear the wave, cross the square exit and resume through the corridor
+to the mural room. Both climb its stairs and reach the first exterior
+balcony. The next save remains in validation.
+[Square exit](../evidence/gow1-athens-square-exit-c783.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

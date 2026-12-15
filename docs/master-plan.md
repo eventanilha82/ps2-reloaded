@@ -776,9 +776,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C782, a mesma sequência de 3.120 quadros, a partir de checkpoints
   próprios, leva os dois runtimes à onda com dois Ciclopes ativos. Os
   estados reabrem nessa onda em processos novos. Testes separados
-  registram o feixe do Olhar da Medusa nos dois runtimes. A saída da praça
-  e o próximo save seguem em validação.
+  registram o feixe do Olhar da Medusa nos dois runtimes.
   [C782](evidence/gow1-athens-cyclops-wave-c782.json).
+  No C783, os dois runtimes vencem a onda e o campo de fogo da saída
+  desaparece. Ambos cruzam o corredor, sobem pela sala dos murais e chegam
+  ao primeiro balcão externo. Os comandos no corredor coincidem a partir
+  dos checkpoints próprios. A subida usa entradas específicas de cada rota.
+  O próximo save segue em validação.
+  [C783](evidence/gow1-athens-square-exit-c783.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
