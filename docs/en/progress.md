@@ -35,7 +35,10 @@ engines and mechanisms with a third retail ISO.
   combat after confirming retry at the death menu.
   C706 isolates dodge direction during the ice burst and the spear counter
   gesture in Reloaded. Both runtimes reopen in active combat from the
-  retained checkpoints. The rooftop phase and victory remain open.
+  retained checkpoints. In C712, following each displayed gesture resolves
+  the spear grab. Neutral-stick controls still show the grab or Theseus's
+  strike. Both subsequent resumes preserve active combat and the cards.
+  The rooftop phase and victory remain open.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -56,6 +59,7 @@ engines and mechanisms with a third retail ISO.
   [Rage and spear counter](../evidence/gow2-theseus-duel-c702.json) ·
   [Bow, PCSX2 counter and retry](../evidence/gow2-theseus-ice-c703.json) ·
   [Dodges, counter and resume](../evidence/gow2-theseus-defense-c706.json) ·
+  [Counters and resumes](../evidence/gow2-theseus-counter-flow-c712.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.

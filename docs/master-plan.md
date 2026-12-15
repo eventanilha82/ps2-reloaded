@@ -1450,6 +1450,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Em outro checkpoint do Reloaded, o semicírculo indicado à direita
   aciona o contra-ataque. Os dois runtimes preservam checkpoints em
   combate e cartões intactos. [C706](evidence/gow2-theseus-defense-c706.json).
+  No C712, a seta pede um semicírculo pela esquerda no Reloaded e pela
+  direita no PCSX2. O gesto correto resolve o agarrão nesses estados.
+  Um segundo gesto mantém o Reloaded em combate, e duas esquivas mudam a
+  resposta ao gelo no PCSX2. Os dois retomam na arena sem alterar os
+  cartões. [C712](evidence/gow2-theseus-counter-flow-c712.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

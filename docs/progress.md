@@ -36,6 +36,9 @@ motores e mecanismos com uma terceira ISO comercial.
   ao combate após confirmar o reinício no menu de derrota.
   O C706 isola a direção da esquiva no gelo e o gesto de contra-ataque no
   Reloaded. Os dois runtimes reabrem em combate nos checkpoints mantidos.
+  No C712, repetir o gesto indicado resolve o agarrão da lança em cada
+  runtime. Os controles com analógico neutro ainda mostram o agarrão ou
+  o golpe de Teseu. As retomadas seguintes preservam combate e cartões.
   A fase do telhado e a vitória seguem em aberto.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
@@ -57,6 +60,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Fúria e contra-ataque](evidence/gow2-theseus-duel-c702.json) ·
   [Arco, contra-ataque no PCSX2 e reinício](evidence/gow2-theseus-ice-c703.json) ·
   [Esquivas, contra-ataque e retomada](evidence/gow2-theseus-defense-c706.json) ·
+  [Contra-ataques e retomadas](evidence/gow2-theseus-counter-flow-c712.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O

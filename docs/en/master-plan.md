@@ -1432,6 +1432,11 @@ open while independent work may continue.
   frame. At a separate Reloaded checkpoint, the prompted rightward
   semicircle triggers the counter. Both runtimes retain active combat
   checkpoints and unchanged cards. [C706](../evidence/gow2-theseus-defense-c706.json).
+  In C712, the arrow calls for a leftward semicircle in Reloaded and a
+  rightward semicircle in PCSX2. Each gesture resolves the grab from its
+  respective state. A second gesture keeps Reloaded in combat, and two
+  dodges change the response to ice in PCSX2. Both resume in the arena with
+  their cards unchanged. [C712](../evidence/gow2-theseus-counter-flow-c712.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

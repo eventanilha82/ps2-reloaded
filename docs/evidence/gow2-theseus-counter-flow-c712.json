@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "id": "C712",
+  "date": "2026-12-15",
+  "source_context": "e42032c579ae79871d47b6275c20204a25811563",
+  "scope": "Paired GoW II ground combat controls after reopening C711. Follow each visible spear-grab direction, compare neutral controls and preserve the later active combat states.",
+  "input_checkpoints": {
+    "previous_receipt": ".work/m5-campaign/2026-12-15/C711-theseus-close-combat/result.json",
+    "previous_proof_sha256": "4e015766520256d0360faf428fb65687410b37d9666e1aa61db46562e37a85c9",
+    "reloaded": {
+      "frame": 138284,
+      "sha256": "0a030cb62a84198cbca8f4deee8f60346418bcdb4438485726ebc925873f6e74",
+      "version": 46,
+      "bytes": 46571547
+    },
+    "reloaded_runner": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/retail/state/native-gs/artifacts/8309c221d79421423f0f7295104e848b5ed0131b9c269e947cf0b48ddeaa9e74/ps2run",
+      "sha256": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51"
+    },
+    "pcsx2": {
+      "frame": 137175,
+      "sha256": "280124a256d631589a109b31bda9bd4ecc32be7e1f4e465ba5e6212356417d3c",
+      "bytes": 18674901,
+      "ee_ram_sha256": "e44b60c86fe1612a0c45adda4b02ed5c80ba9722a3fa5ea40c0d2cad6571a10b"
+    },
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "trials": {
+    "reloaded/lead-in-to-spear": {
+      "seed": "base",
+      "span": 250,
+      "stop": [
+        138534,
+        681603889323,
+        "frame limit reached"
+      ],
+      "commands_member": "reloaded/lead-in-to-spear/command.json",
+      "result_member": "reloaded/lead-in-to-spear/result.json"
+    },
+    "reloaded/read-early-spear": {
+      "seed": "lead-in-to-spear",
+      "span": 120,
+      "stop": [
+        138653,
+        682189383606,
+        "frame limit reached"
+      ],
+      "commands_member": "reloaded/read-early-spear/command.json",
+      "result_member": "reloaded/read-early-spear/result.json"
+    },
+    "reloaded/matched-spear-arc": {
+      "seed": "lead-in-to-spear",
+      "span": 120,
+      "stop": [
+        138653,
+        682189383605,
+        "frame limit reached"
+      ],
+      "commands_member": "reloaded/matched-spear-arc/command.json",
+      "result_member": "reloaded/matched-spear-arc/result.json"
+    },
+    "reloaded/attack-after-counter": {
+      "seed": "matched-spear-arc",
+      "span": 480,
+      "stop": [
+        139132,
+        684546121087,
+        "frame limit reached"
+      ],
+      "commands_member": "reloaded/attack-after-counter/command.json",
+      "result_member": "reloaded/attack-after-counter/result.json"
+    },
+    "reloaded/reverse-right-counter": {
+      "seed": "matched-spear-arc",
+      "span": 480,
+      "stop": [
+        139132,
+        684546121082,
+        "frame limit reached"
+      ],
+      "commands_member": "reloaded/reverse-right-counter/command.json",
+      "result_member": "reloaded/reverse-right-counter/result.json"
+    },
+    "reloaded/resume-duel": {
+      "seed": "reverse-right-counter",
+      "span": 60,
+      "stop": [
+        139191,
+        684836408165,
+        "frame limit reached"
+      ],
+      "commands_member": "reloaded/resume-duel/command.json",
+      "result_member": "reloaded/resume-duel/result.json"
+    },
+    "pcsx2/lead-in-to-spear": {
+      "seed": "base",
+      "span": 250,
+      "stop": [
+        137425,
+        676147143099,
+        "frame limit reached"
+      ],
+      "commands_member": "pcsx2/lead-in-to-spear/command.json",
+      "result_member": "pcsx2/lead-in-to-spear/result.json"
+    },
+    "pcsx2/read-early-spear": {
+      "seed": "lead-in-to-spear",
+      "span": 120,
+      "stop": [
+        137545,
+        676737557499,
+        "frame limit reached"
+      ],
+      "commands_member": "pcsx2/read-early-spear/command.json",
+      "result_member": "pcsx2/read-early-spear/result.json"
+    },
+    "pcsx2/matched-spear-arc": {
+      "seed": "lead-in-to-spear",
+      "span": 120,
+      "stop": [
+        137545,
+        676737557499,
+        "frame limit reached"
+      ],
+      "commands_member": "pcsx2/matched-spear-arc/command.json",
+      "result_member": "pcsx2/matched-spear-arc/result.json"
+    },
+    "pcsx2/attack-after-counter": {
+      "seed": "matched-spear-arc",
+      "span": 480,
+      "stop": [
+        138025,
+        679099215099,
+        "frame limit reached"
+      ],
+      "commands_member": "pcsx2/attack-after-counter/command.json",
+      "result_member": "pcsx2/attack-after-counter/result.json"
+    },
+    "pcsx2/second-defense-window": {
+      "seed": "matched-spear-arc",
+      "span": 480,
+      "stop": [
+        138025,
+        679099215099,
+        "frame limit reached"
+      ],
+      "commands_member": "pcsx2/second-defense-window/command.json",
+      "result_member": "pcsx2/second-defense-window/result.json"
+    },
+    "pcsx2/reopen-after-ice": {
+      "seed": "second-defense-window",
+      "span": 240,
+      "stop": [
+        138265,
+        680280043899,
+        "frame limit reached"
+      ],
+      "commands_member": "pcsx2/reopen-after-ice/command.json",
+      "result_member": "pcsx2/reopen-after-ice/result.json"
+    },
+    "pcsx2/resume-duel": {
+      "seed": "reopen-after-ice",
+      "span": 60,
+      "stop": [
+        138325,
+        680575251099,
+        "frame limit reached"
+      ],
+      "commands_member": "pcsx2/resume-duel/command.json",
+      "result_member": "pcsx2/resume-duel/result.json"
+    }
+  },
+  "first_spear_grab": [
+    {
+      "runtime": "reloaded",
+      "side_shown": "left",
+      "common_before": "reloaded/matched-spear-arc/frames/frame_138540.jpg",
+      "common_before_SHA256": "529479c69adb752a5afd2cc7fcaf8b97d172c061c542ff8b3f45e1e3e955cf49",
+      "neutral_after": "reloaded/read-early-spear/frames/frame_138580.jpg",
+      "matched_after": "reloaded/matched-spear-arc/frames/frame_138580.jpg",
+      "matched_after_SHA256": "20b03c84d0ceaee848970a11a6ec05eb0c11a263bb76773cf9abe5af518f94b2"
+    },
+    {
+      "runtime": "pcsx2",
+      "side_shown": "right",
+      "common_before": "pcsx2/matched-spear-arc/frames/God of War II_frame137440.jpg",
+      "common_before_SHA256": "1f2405cb392c6f23920477615e8ac533095273b33c12cf972d06860d0ce4d2fa",
+      "neutral_after": "pcsx2/read-early-spear/frames/God of War II_frame137540.jpg",
+      "matched_after": "pcsx2/matched-spear-arc/frames/God of War II_frame137540.jpg",
+      "matched_after_SHA256": "b6a5ecbcb23cc19377547be5e3716738c54d45dbc184a00c5dd751f928c33599"
+    }
+  ],
+  "observations": {
+    "reloaded_first": "The left arc clears the on-screen prompt by frame 138580 while the neutral control still shows it. The matched run returns to close combat.",
+    "pcsx2_first": "At frame 137540, the right-arc trial has thrown Theseus down while the neutral control shows Kratos hurt and Theseus upright.",
+    "reloaded_followup": {
+      "shared_prompt": "reloaded/reverse-right-counter/frames/frame_138880.jpg",
+      "neutral": "reloaded/attack-after-counter/frames/frame_139120.jpg",
+      "counter": "reloaded/reverse-right-counter/frames/frame_139120.jpg",
+      "observation": "The bottom-to-top right arc changes the response after the second grab. At the last sample Kratos is attacking Theseus by the gate and the HUD shows two hits."
+    },
+    "pcsx2_followup": {
+      "no_extra_evasion": "pcsx2/attack-after-counter/frames/God of War II_frame138000.jpg",
+      "evasion": "pcsx2/second-defense-window/frames/God of War II_frame138000.jpg",
+      "reopened": "pcsx2/reopen-after-ice/frames/God of War II_frame138240.jpg",
+      "observation": "The two right-stick inputs change the response to the ice sequence. The evasive follow-up stays active and the reopened bout shows three hits."
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "0a030cb62a84198cbca8f4deee8f60346418bcdb4438485726ebc925873f6e74",
+      "target": {
+        "frame": 139190,
+        "sha256": "a99522fccf36fde57332b65c501c2b518c77ca9b33957d6022976789359dd626",
+        "version": 46
+      },
+      "bytes": 46524406,
+      "delta_sha256": "e34aabb16c9df582221a56e68275938622c59868526a732c4546657c9a3dc468"
+    },
+    "pcsx2": {
+      "frame": 138325,
+      "sha256": "7cddbb2f0a8dccea08dabd1b4df787555a1a82c671439b29f8fa3ba233770505",
+      "bytes": 18809200,
+      "ee_ram_sha256": "ab15f8b1579ab853c6a10443c30df8f44622356d463c45460bceb76dba1437a6"
+    },
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-15/C712-theseus-arena/C712-theseus-arena-proof.zip",
+    "sha256": "eda21ae55bafeddc168354232cf6b9e99cf37fa7727b6d424284a78e5562c0a2",
+    "bytes": 30325243,
+    "entries": 156
+  },
+  "limits": "The evidence covers the preserved ground-fight states and recorded inputs. The rooftop, victory, full timing equivalence and campaign acceptance remain open."
+}
