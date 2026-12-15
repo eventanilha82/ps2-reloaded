@@ -775,14 +775,19 @@ open while independent work may continue.
   In C783, both runtimes clear the wave and the fire barrier at the exit
   disappears. Both cross the corridor, climb the stairs from the mural room
   and reach the first exterior balcony. Corridor inputs match relative to
-  the separate checkpoints. The climb uses route-specific inputs. The next
-  save remains in validation.
+  the separate checkpoints. The climb uses route-specific inputs.
   [C783](../evidence/gow1-athens-square-exit-c783.json).
   In C787, both reach the lower courtyard after the jump and climb the
   ladder back to the original balcony. The 276-frame replay uses matching
   relative inputs and records the same 1,357,953,120 EE cycles between saved
-  states. Crossing to the opposite balcony remains open.
+  states.
   [C787](../evidence/gow1-athens-balcony-recovery-c787.json).
+  In C789, ten replays with matching relative inputs take both runtimes
+  from the balcony jump to the save menu. Each runtime writes *Athens
+  Town Square* on a card copy. In fresh processes without savestates,
+  each loads the card written by the other from the menu and returns to
+  the same save point.
+  [C789](../evidence/gow1-athens-balcony-save-c789.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

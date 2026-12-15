@@ -782,13 +782,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   desaparece. Ambos cruzam o corredor, sobem pela sala dos murais e chegam
   ao primeiro balcão externo. Os comandos no corredor coincidem a partir
   dos checkpoints próprios. A subida usa entradas específicas de cada rota.
-  O próximo save segue em validação.
   [C783](evidence/gow1-athens-square-exit-c783.json).
   No C787, os dois chegam ao pátio inferior após o salto e voltam ao
   mesmo balcão pela escada. A retomada de 276 quadros usa os mesmos
   comandos relativos e conserva o intervalo EE de 1.357.953.120 ciclos
-  nos dois estados salvos. A travessia até o outro balcão segue aberta.
+  nos dois estados salvos.
   [C787](evidence/gow1-athens-balcony-recovery-c787.json).
+  No C789, dez replays com comandos relativos iguais levam os dois
+  runtimes do salto entre os balcões ao menu de save. Cada runtime grava
+  *Athens Town Square* numa cópia do cartão. Em processos novos sem
+  savestate, cada um carrega pelo menu o cartão gravado pelo outro e
+  volta ao mesmo ponto de save.
+  [C789](evidence/gow1-athens-balcony-save-c789.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

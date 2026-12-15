@@ -298,11 +298,15 @@ reabrem nessa onda em processos novos.
 [Onda dupla](evidence/gow1-athens-cyclops-wave-c782.json).
 Ambos vencem a onda, cruzam a saída da praça e retomam no corredor até
 a sala dos murais. Os dois sobem a escada e chegam ao primeiro balcão
-externo. O próximo save segue em validação.
+externo.
 [Saída da praça](evidence/gow1-athens-square-exit-c783.json).
 Os dois chegam ao pátio inferior nas tentativas de salto e sobem pela
 escada até o balcão de partida. Os checkpoints conservam o cartão e
 reabrem para novas tentativas. [Retorno ao balcão](evidence/gow1-athens-balcony-recovery-c787.json).
+Uma sequência com os mesmos comandos leva os dois runtimes ao balcão
+oposto e, pela escada, ao save *Athens Town Square*. Cada runtime grava
+numa cópia do cartão. A leitura cruzada pelo menu volta ao ponto de save
+em processos novos. [Save da praça de Atenas](evidence/gow1-athens-balcony-save-c789.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

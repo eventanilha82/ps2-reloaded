@@ -302,11 +302,15 @@ that wave in fresh processes.
 [Two-Cyclops wave](../evidence/gow1-athens-cyclops-wave-c782.json).
 Both clear the wave, cross the square exit and resume through the corridor
 to the mural room. Both climb its stairs and reach the first exterior
-balcony. The next save remains in validation.
+balcony.
 [Square exit](../evidence/gow1-athens-square-exit-c783.json).
 Both reach the lower courtyard in the jump attempts and climb the ladder
 back to the starting balcony. The checkpoints preserve the card and
 reopen for further attempts. [Balcony return](../evidence/gow1-athens-balcony-recovery-c787.json).
+Matching inputs take both runtimes across the gap and up the stairs to the
+*Athens Town Square* save. Each runtime writes to a card copy. Cross-loading
+from the menu returns to the save point in fresh processes.
+[Athens Town Square save](../evidence/gow1-athens-balcony-save-c789.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

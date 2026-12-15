@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "id": "C789",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. The Athens Town Square balcony gap, upstairs cinematics, save at the upper balcony and cross-loading the authored cards. Headless Metal 2× on macOS ARM64 and pinned PCSX2.",
+  "parents": [
+    "docs/evidence/gow1-athens-balcony-recovery-c787.json",
+    "docs/evidence/gow1-athens-balcony-vu-aot-c788.json",
+    "docs/evidence/gow1-road-to-athens-save-c748.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "input_card_preserved": true,
+  "matched_commands": [
+    "left-then-late-up",
+    "stairs-right-late-up",
+    "stairs-camera-relative",
+    "stairs-scene-neutral",
+    "up-center",
+    "top-center",
+    "balcony-scene-neutral",
+    "save-left",
+    "save-prompt",
+    "save-slots"
+  ],
+  "matched_route_frames_per_runtime": 4030,
+  "completed_processes": {
+    "native": 12,
+    "pcsx2": 23
+  },
+  "native_interpreted_vu1_calls_in_matched_route": 0,
+  "comparison": {
+    "left-then-late-up": {
+      "native": {
+        "saved_frame": 39972,
+        "stop": [
+          39973,
+          196671942001,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 757698485
+      },
+      "pcsx2": {
+        "saved_frame": 45874,
+        "stop": [
+          45874,
+          225705260925,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 757698480
+      }
+    },
+    "stairs-right-late-up": {
+      "native": {
+        "saved_frame": 40248,
+        "stop": [
+          40249,
+          198029895125,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1357953116
+      },
+      "pcsx2": {
+        "saved_frame": 46150,
+        "stop": [
+          46150,
+          227063214045,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1357953120
+      }
+    },
+    "stairs-camera-relative": {
+      "native": {
+        "saved_frame": 40576,
+        "stop": [
+          40577,
+          199643694838,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1613799419
+      },
+      "pcsx2": {
+        "saved_frame": 46478,
+        "stop": [
+          46478,
+          228677014062,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1613800017
+      }
+    },
+    "stairs-scene-neutral": {
+      "native": {
+        "saved_frame": 41656,
+        "stop": [
+          41657,
+          204957424081,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 5313729544
+      },
+      "pcsx2": {
+        "saved_frame": 47558,
+        "stop": [
+          47558,
+          233990743659,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 5313729597
+      }
+    },
+    "up-center": {
+      "native": {
+        "saved_frame": 42012,
+        "stop": [
+          42013,
+          206708986802,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1751562719
+      },
+      "pcsx2": {
+        "saved_frame": 47914,
+        "stop": [
+          47914,
+          235742306379,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1751562720
+      }
+    },
+    "top-center": {
+      "native": {
+        "saved_frame": 42512,
+        "stop": [
+          42513,
+          209169046807,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 2460060003
+      },
+      "pcsx2": {
+        "saved_frame": 48414,
+        "stop": [
+          48414,
+          238202366379,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 2460060000
+      }
+    },
+    "balcony-scene-neutral": {
+      "native": {
+        "saved_frame": 43172,
+        "stop": [
+          43173,
+          212416326006,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 3247279198
+      },
+      "pcsx2": {
+        "saved_frame": 49074,
+        "stop": [
+          49074,
+          241449645579,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 3247279200
+      }
+    },
+    "save-left": {
+      "native": {
+        "saved_frame": 43348,
+        "stop": [
+          43349,
+          213282267122,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 865941117
+      },
+      "pcsx2": {
+        "saved_frame": 49250,
+        "stop": [
+          49250,
+          242315586699,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 865941120
+      }
+    },
+    "save-prompt": {
+      "native": {
+        "saved_frame": 43560,
+        "stop": [
+          43561,
+          214325332565,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1043065439
+      },
+      "pcsx2": {
+        "saved_frame": 49462,
+        "stop": [
+          49462,
+          243358652139,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1043065440
+      }
+    },
+    "save-slots": {
+      "native": {
+        "saved_frame": 43848,
+        "stop": [
+          43849,
+          215742327121,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1416994563
+      },
+      "pcsx2": {
+        "saved_frame": 49750,
+        "stop": [
+          49750,
+          244775646699,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1416994560
+      }
+    }
+  },
+  "progression": "The matched route lands across the gap, passes the stair and balcony cinematics, reaches the save beam and opens the save slots.",
+  "persistent_slot": {
+    "memory_card": 1,
+    "slot": 1,
+    "title": "Athens Town Square",
+    "writes_target": "Independent copies of the archived test card. The copies already had four entries, so this route replaces the first entry only on each copy."
+  },
+  "before_write_checkpoints": {
+    "native": {
+      "save-slots": {
+        "frame": 43848,
+        "member": "native/save-slots/end.state",
+        "bytes": 42964035,
+        "sha256": "2fcae75e923d225008398f8faf212484bbbc34808ec246442ef92ac6f4653049"
+      }
+    },
+    "pcsx2": {
+      "save-slots": {
+        "frame": 49750,
+        "member": "pcsx2/save-slots/reference-end.p2s",
+        "bytes": 16956500,
+        "sha256": "faea6c6c4ff98b693bce89c0c33fb67fe89a59074202f5c730603509512fc35c"
+      }
+    }
+  },
+  "persistence": {
+    "native": {
+      "written_card": {
+        "member": "native/save-balcony-card/card.ps2",
+        "bytes": 8650752,
+        "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "write": {
+        "before_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+        "after_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "stop": [
+          44529,
+          219088008723,
+          "frame limit reached"
+        ],
+        "state_sha256": "f6c71ccd1ae1ab637f2bda0c3d694a0ad12f0f28a2f4befef48ddba960136552",
+        "captures": [
+          {
+            "frame": 43920,
+            "member": "native/save-balcony-card/frames/frame_43920.ppm",
+            "sha256": "48c208b6e1e86228c5a29c7d5cda120ac8a846f92372e9358f308d8bc5d19582"
+          },
+          {
+            "frame": 44136,
+            "member": "native/save-balcony-card/frames/frame_44136.ppm",
+            "sha256": "8ba12781f8ae125f7f5230dd3433ed3bb77134b4c3293cb8e48ea8c73a57a859"
+          },
+          {
+            "frame": 44496,
+            "member": "native/save-balcony-card/frames/frame_44496.ppm",
+            "sha256": "c735f7329b7b74b57d534e2b6a637adcbd746f62b9774b771cfce8d47dec8755"
+          }
+        ]
+      },
+      "read": {
+        "before_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "after_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "stop": [
+          2701,
+          13289229361,
+          "frame limit reached"
+        ],
+        "state_sha256": "f773822493b17e852d2db37457f1129e81064432a21613d64981d213a50fa73c",
+        "captures": [
+          {
+            "frame": 1500,
+            "member": "native/load-pcsx2/frames/frame_01500.ppm",
+            "sha256": "50f3f847a031ff9bac0eec72b6ba1d49dcbe02fc5a1b60348905e1bdea7785d4"
+          },
+          {
+            "frame": 2700,
+            "member": "native/load-pcsx2/frames/frame_02700.ppm",
+            "sha256": "5da452a75cf0f7f4af3a8f2551203e37d45e180107b26cac5a9829d7168fefd7"
+          }
+        ],
+        "checkpoint": {
+          "member": "native/load-pcsx2/end.state",
+          "bytes": 45240715,
+          "sha256": "f773822493b17e852d2db37457f1129e81064432a21613d64981d213a50fa73c",
+          "frame": 2700,
+          "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+        }
+      }
+    },
+    "pcsx2": {
+      "written_card": {
+        "member": "pcsx2/save-balcony-card/card.ps2",
+        "bytes": 8650752,
+        "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "write": {
+        "before_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+        "after_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "stop": [
+          50430,
+          248121328299,
+          "frame limit reached"
+        ],
+        "state_sha256": "17385be2dc6ec230ed78556b90601107e87dcbda1241e6e985c0b49cb5154bd9",
+        "captures": [
+          {
+            "frame": 49824,
+            "member": "pcsx2/save-balcony-card/frames/God of War_frame49824.png",
+            "sha256": "408f7bf05c2ab6e09dbe6104c6d03ae202d7ca03eed86ac90fccc3be8c83090f"
+          },
+          {
+            "frame": 50040,
+            "member": "pcsx2/save-balcony-card/frames/God of War_frame50040.png",
+            "sha256": "5d80e272b631a09a51c96b06ae3e3d6e21c663022eabbce18e1cb9fdcd348fee"
+          },
+          {
+            "frame": 50400,
+            "member": "pcsx2/save-balcony-card/frames/God of War_frame50400.png",
+            "sha256": "4984be1f00e3f376da2703bd8307dead3f7ba98bb70d572798928b1e54997ffe"
+          }
+        ]
+      },
+      "read": {
+        "before_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "after_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "stop": [
+          2700,
+          13283999391,
+          "frame limit reached"
+        ],
+        "state_sha256": "7fe2dcc1f2c50896ce6e2b2a3c1232e0005ecd68c0c25832b750650c454ecbc6",
+        "captures": [
+          {
+            "frame": 1500,
+            "member": "pcsx2/load-native/frames/God of War_frame01500.png",
+            "sha256": "cbf65e90632ff119606a4bd952684e7d68744c6ea71ddf396a7545c47f39eaab"
+          },
+          {
+            "frame": 2550,
+            "member": "pcsx2/load-native/frames/God of War_frame02550.png",
+            "sha256": "a9360046edfbc0eac36c79b6c498479f40f6116cf8a35fa6d28110b443e06202"
+          }
+        ],
+        "checkpoint": {
+          "member": "pcsx2/load-native/reference-end.p2s",
+          "bytes": 16143156,
+          "sha256": "7fe2dcc1f2c50896ce6e2b2a3c1232e0005ecd68c0c25832b750650c454ecbc6",
+          "frame": 2700,
+          "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+        }
+      }
+    }
+  },
+  "cross_load_outcome": "Each runtime loads the other runtime's authored card in a fresh process from the game's load screen. The menu shows Athens Town Square and the captured gameplay returns to the upper balcony save beam. The authored inputs retain their hashes.",
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C789-athens-balcony-crossing/C789-athens-balcony-crossing.zip",
+      "sha256": "168d3737013a03532c30ec12a5eb2a2e8097033f6f4062f3d42279a0a396ff90",
+      "bytes": 87895878,
+      "members": 207
+    },
+    "setup": "Create a new directory beside C787 in the dated workspace. Restore route.py, seal.py, card.py, selection.json and its listed plans from method/. The initializer creates source.json. The original terminal logs are available under terminal/ for resealing.",
+    "commands": "Run python3 -B route.py init. For each runtime, follow its list of plans in selection.json in order with route.py native or route.py pcsx2. Run card.py with write-balcony.json for both runtimes, then read-native-card.json in PCSX2 and read-pcsx2-card.json in Reloaded. Run seal.py after the processes exit with the listed terminal logs at their original basenames.",
+    "dependencies": "Preserve C787 route.py and seal.py and the helpers they import, C415 save.py and route.py in the 2026-12-04 directory, and the C417 reference harness at its recorded path. Use the C748 test card, the C787 ladder-return states, and the C788 retained runner. The C789 archive keeps the save-slot states, both authored cards, both loaded states and the run receipts."
+  },
+  "limits": [
+    "The saved EE intervals differ in several matched replays. This qualifies the observed progression and card interoperability for this save point.",
+    "Campaign completion, other save points and physical audio and video performance have separate acceptance."
+  ]
+}
