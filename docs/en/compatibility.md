@@ -198,8 +198,14 @@ saves from the menu in fresh processes and returns to the altar.
 From that save, the same inputs trigger the Ares cutscene and reach the
 Minotaur room in both runtimes. Both finish the cutscene, reproduce the
 impact that closes the entrance and reopen inside the room in fresh
-processes. The floor-switch puzzle remains under validation.
+processes.
 [Minotaur room](../evidence/gow1-athens-minotaur-room-c753.json).
+
+The floor switch raises the gate in both runtimes. After the cast, Reloaded
+reaches the chest past the gate and reopens in the passage. With the same
+inputs, PCSX2 remains in the room. The difference repeats without restoring
+between inputs. Both checkpoints remain available for continued testing.
+[Floor switch and gate](../evidence/gow1-athens-pressure-plate-c754.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

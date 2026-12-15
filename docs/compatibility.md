@@ -196,8 +196,14 @@ gravações pelo menu em processos novos e retorna ao altar.
 Na retomada desse save, a mesma sequência de comandos inicia e conclui
 a cena de Ares e leva à sala dos Minotauros nos dois runtimes. Ambos
 reproduzem o impacto que fecha a entrada e reabrem na sala em processos
-novos. O puzzle da placa segue em validação.
+novos.
 [Sala dos Minotauros](evidence/gow1-athens-minotaur-room-c753.json).
+
+A placa abre a grade nos dois runtimes. Após a petrificação, o Reloaded
+chega ao baú depois da grade e reabre no corredor. Com os mesmos comandos,
+o PCSX2 permanece na sala. Essa diferença se repete sem retomadas entre
+os comandos. Os dois checkpoints ficam disponíveis para continuar o teste.
+[Placa e grade](evidence/gow1-athens-pressure-plate-c754.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

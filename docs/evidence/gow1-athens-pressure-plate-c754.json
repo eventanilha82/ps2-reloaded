@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "id": "C754",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS_973.99 on Mortal from the C753 Minotaur room checkpoints. GS/Metal 2x and the installed PCSX2 software reference at 1x.",
+  "parent": "docs/evidence/gow1-athens-minotaur-room-c753.json",
+  "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "observations": [
+    "Standing on the floor switch raises the gate in both runtimes.",
+    "The beam hits a Minotaur at the switch in Reloaded and one on the right side of the room in PCSX2. At the end of the preceding approach, the logged health meter is 100 in Reloaded and 98 in PCSX2.",
+    "With the same controls, Reloaded reaches the health chest past the gate and resumes in the passage in a fresh process. PCSX2 stays inside the room.",
+    "The control removes the L2 and Square events and keeps the other buttons and axes. Both runs remain on the room side of the gate.",
+    "The route repeated in a single process per runtime shows the same progression difference. The save card is unchanged in all recorded processes."
+  ],
+  "paired_replays": {
+    "native": 12,
+    "pcsx2": 12
+  },
+  "exploratory_replays": {
+    "native": 5,
+    "pcsx2": 3
+  },
+  "health_meter": {
+    "neutral": {
+      "native": 100,
+      "pcsx2": 100
+    },
+    "approach": {
+      "native": 100,
+      "pcsx2": 98
+    },
+    "plate-edge": {
+      "native": 100,
+      "pcsx2": 98
+    },
+    "cross-cast": {
+      "native": 100,
+      "pcsx2": 96
+    },
+    "cross-inline": {
+      "native": 100,
+      "pcsx2": 96
+    },
+    "cross-without-gaze": {
+      "native": 97,
+      "pcsx2": 96
+    },
+    "continuous": {
+      "native": 100,
+      "pcsx2": 96
+    },
+    "street-resume": {
+      "native": 100,
+      "pcsx2": 94
+    }
+  },
+  "stops": {
+    "plate-edge": {
+      "native": {
+        "frame": 8716,
+        "stop": [
+          8717,
+          42888671287,
+          "frame limit reached"
+        ],
+        "capture_count": 7
+      },
+      "pcsx2": {
+        "frame": 8716,
+        "stop": [
+          8716,
+          42883441965,
+          "frame limit reached"
+        ],
+        "capture_count": 7
+      }
+    },
+    "cross-inline": {
+      "native": {
+        "frame": 9466,
+        "stop": [
+          9467,
+          46578761286,
+          "frame limit reached"
+        ],
+        "capture_count": 15
+      },
+      "pcsx2": {
+        "frame": 9466,
+        "stop": [
+          9466,
+          46573531965,
+          "frame limit reached"
+        ],
+        "capture_count": 15
+      }
+    },
+    "cross-without-gaze": {
+      "native": {
+        "frame": 9466,
+        "stop": [
+          9467,
+          46578761285,
+          "frame limit reached"
+        ],
+        "capture_count": 15
+      },
+      "pcsx2": {
+        "frame": 9466,
+        "stop": [
+          9466,
+          46573531965,
+          "frame limit reached"
+        ],
+        "capture_count": 15
+      }
+    },
+    "continuous": {
+      "native": {
+        "frame": 9466,
+        "stop": [
+          9467,
+          46578761286,
+          "frame limit reached"
+        ],
+        "capture_count": 13
+      },
+      "pcsx2": {
+        "frame": 9466,
+        "stop": [
+          9466,
+          46573531965,
+          "frame limit reached"
+        ],
+        "capture_count": 13
+      }
+    },
+    "street-resume": {
+      "native": {
+        "frame": 9976,
+        "stop": [
+          9977,
+          49088022486,
+          "frame limit reached"
+        ],
+        "capture_count": 6
+      },
+      "pcsx2": {
+        "frame": 9976,
+        "stop": [
+          9976,
+          49082793165,
+          "frame limit reached"
+        ],
+        "capture_count": 6
+      }
+    }
+  },
+  "repeat_control": {
+    "native_snapshot_matches_c753": true,
+    "pcsx2_stops_and_captures_match_c753": true,
+    "pcsx2_state_members_matching": 13,
+    "different_pcsx2_member_bytes": {
+      "GS.bin": 5046,
+      "PCSX2 Internal Structures.dat": 11,
+      "SPU2.bin": 20
+    }
+  },
+  "retained_checkpoints": {
+    "native": {
+      "member": "native/street-resume/end.state",
+      "sha256": "989e34af45378755c769ad2a21c767c2f6a210cbd50deb92f756684afb05d60c",
+      "bytes": 44390121,
+      "frame": 9976,
+      "label": "street-resume"
+    },
+    "pcsx2": {
+      "member": "pcsx2/neutral/reference-end.p2s",
+      "sha256": "d03f9dd94e2b873ee4530a936d16f26e5c2b883fd878c64a3ca40cadf1c79eb4",
+      "bytes": 15586465,
+      "frame": 8266,
+      "label": "neutral"
+    }
+  },
+  "inspections": {
+    "inspection/neutral-room.jpg": [
+      "neutral",
+      8064
+    ],
+    "inspection/approach-contact.jpg": [
+      "approach",
+      8480
+    ],
+    "inspection/gate-response.jpg": [
+      "plate-edge",
+      8640
+    ],
+    "inspection/gaze-targets.jpg": [
+      "cross-cast",
+      8892
+    ],
+    "inspection/same-buttons-end.jpg": [
+      "cross-inline",
+      9460
+    ],
+    "inspection/same-movement-without-gaze.jpg": [
+      "cross-without-gaze",
+      9460
+    ],
+    "inspection/single-process-route.jpg": [
+      "continuous",
+      9360
+    ],
+    "inspection/fresh-process-end.jpg": [
+      "street-resume",
+      9945
+    ]
+  },
+  "reproduction": {
+    "setup": "Extract method/ into a new sibling directory under .work/m5-hydra-phase/2026-12-15/. Leave the old source.json in the archive. Reuse the local C753 dependency chain and the retained runners.",
+    "paired_plan_order": [
+      "approach.json",
+      "plate-positions.json",
+      "cast-first.json",
+      "paired-crossing.json",
+      "after-crossing.json",
+      "continuous.json"
+    ],
+    "commands": [
+      "python3 -B replay.py init",
+      "python3 -B replay.py native PLAN.json",
+      "python3 -B replay.py pcsx2 PLAN.json",
+      "python3 -B seal.py street-resume neutral inspection.json"
+    ],
+    "additional_plans": {
+      "native": [
+        "rush.json",
+        "exit.json",
+        "crossing.json"
+      ],
+      "pcsx2": [
+        "reference-cast.json"
+      ],
+      "notes": "Run the additional plans after the paired plans. For the native crossing search, replay a copy of crossing.json with the cross-inline row omitted and keep the original crossing.json for sealing. The original neutral-repeat audit is in method/neutral-repeat.json. For a new audit, compare the fresh neutral results with the C753 logs and use the preserved baseline state if byte offsets are needed."
+    },
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C754-athens-pressure-plate/C754-athens-pressure-plate.zip",
+      "bytes": 34182194,
+      "sha256": "c683d10397fd62b0f91cb53347fc0140d9c06be0089d1b7ad62d1d703b2e2aca",
+      "members": 137
+    }
+  },
+  "limits": [
+    "The PCSX2 route through the gate and the cause of the earlier combat divergence remain open.",
+    "The test establishes gate response and route outcomes. Timing, cross-runtime state equivalence and the rest of the campaign require separate evidence."
+  ]
+}

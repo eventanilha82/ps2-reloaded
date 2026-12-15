@@ -699,6 +699,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   o portão atrás de Kratos. Os checkpoints reabrem na sala dos Minotauros
   e avançam 360 quadros sem comandos, com os cartões intactos.
   [C753](evidence/gow1-athens-minotaur-room-c753.json).
+  No C754, pisar na placa abre a grade nos dois runtimes. No Reloaded,
+  o feixe acerta o Minotauro junto à placa. No PCSX2, acerta o da direita.
+  Reloaded atravessa e retoma no corredor. O PCSX2 permanece na sala.
+  A diferença também aparece em processo único por runtime. O controle
+  sem o feitiço fica do lado da sala nos dois.
+  [C754](evidence/gow1-athens-pressure-plate-c754.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

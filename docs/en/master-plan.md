@@ -692,6 +692,12 @@ open while independent work may continue.
   the gate behind Kratos. The checkpoints reopen in the Minotaur room
   and advance 360 frames with neutral input, preserving the cards.
   [C753](../evidence/gow1-athens-minotaur-room-c753.json).
+  In C754, stepping on the floor switch raises the gate in both runtimes.
+  The beam hits the Minotaur at the switch in Reloaded and the one on the
+  right in PCSX2. Reloaded crosses and resumes in the passage. PCSX2
+  remains in the room. The difference also appears in a single process
+  per runtime. Both controls without the spell stay on the room side.
+  [C754](../evidence/gow1-athens-pressure-plate-c754.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
