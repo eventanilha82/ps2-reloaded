@@ -807,6 +807,12 @@ open while independent work may continue.
   outcomes. The retained checkpoints support further validation of the
   hatch.
   [C794](../evidence/gow1-athens-key-balcony-crossing-c794.json).
+  In C796, both return to the save balcony and reach the hatch. The R2
+  control displays the key confirmation, and declining leaves the lock
+  in place. After accepting, approaching the handle and using the same
+  R2 pulses opens the lid. Walking into the opening takes both to the
+  gate in the lower passage. Progress beyond the gate remains open.
+  [C796](../evidence/gow1-athens-key-hatch-c796.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

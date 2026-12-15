@@ -814,6 +814,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   outra aproximação separa os resultados. A abertura da escotilha com a
   chave segue em validação a partir dos checkpoints preservados.
   [C794](evidence/gow1-athens-key-balcony-crossing-c794.json).
+  No C796, ambos voltam ao balcão do save e chegam à escotilha. O
+  controle com R2 exibe a confirmação da chave, e recusar conserva a
+  trava. Depois de aceitar, a aproximação pelo fecho e os mesmos
+  pulsos de R2 abrem a tampa. Caminhar para a abertura leva ambos à
+  grade no corredor inferior. A continuação pela grade segue em
+  validação. [C796](evidence/gow1-athens-key-hatch-c796.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

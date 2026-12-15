@@ -323,6 +323,11 @@ archer balcony. The same two jumps cross the gap. The stick-only
 controls fall into the lower courtyard. The retained checkpoints
 preserve positions on both sides of the gap.
 [Crossing with the key](../evidence/gow1-athens-key-balcony-crossing-c794.json).
+In both runtimes, R2 at the hatch brings up the key confirmation.
+Accepting releases the lock. Approaching the handle and tapping R2
+opens the lid. The same descent inputs reach the lower gate, with
+checkpoints retained.
+[Athens hatch](../evidence/gow1-athens-key-hatch-c796.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

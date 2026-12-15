@@ -319,6 +319,11 @@ arqueiros. A mesma sequência de dois saltos atravessa o vão. Os
 controles só com o analógico caem no pátio inferior. Os checkpoints
 preservam posições nos dois lados do vão.
 [Travessia com a chave](evidence/gow1-athens-key-balcony-crossing-c794.json).
+Nos dois runtimes, R2 junto à escotilha apresenta a confirmação da
+chave. Aceitar libera a trava. A aproximação pelo fecho e os toques de
+R2 abrem a tampa. Os mesmos comandos de descida chegam à grade do
+corredor inferior, com checkpoints preservados.
+[Escotilha de Atenas](evidence/gow1-athens-key-hatch-c796.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
