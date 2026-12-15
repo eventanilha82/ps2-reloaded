@@ -1,0 +1,103 @@
+{
+  "id": "C726",
+  "date": "2026-12-15",
+  "scope": "GoW II SCUS-97481, Theseus minotaur wave, Apple Silicon, GS/Metal 2x, headless with dummy audio. A Windows VM was active on the same host.",
+  "base_evidence": [
+    "docs/evidence/gow2-theseus-matched-retry-c720.json",
+    "docs/evidence/vu1-mac-status-c699.json"
+  ],
+  "build": {
+    "command": "ps2-reloaded compile-vu gow2 <recordings> --native-gs --source-archive <pinned-gs-archive>",
+    "verified_commands": [
+      "verify gow2 --native-gs before compile-vu",
+      "verify gow2 --native-gs after compile-vu"
+    ],
+    "compiled_programs": 26,
+    "retained_discovery_files": 431,
+    "snapshot_format": 46,
+    "runner_sha256_before_and_after": [
+      "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51",
+      "b3eeffff1c579af9d6ee769a4934c7416a3996d647ddbf163a263c60d98b9f82"
+    ],
+    "origin_sha256_before_and_after": [
+      "8309c221d79421423f0f7295104e848b5ed0131b9c269e947cf0b48ddeaa9e74",
+      "3ec824ac90b262addcae1a2d3502ed877deb52ee1e0a73e36df2ea8e205d90c0"
+    ],
+    "cli_sha256": "5d7af3078bc16994153ecf2ece204a76ce1c96709ad33d4e91eeb94fd30c23b7",
+    "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+  },
+  "comparison": {
+    "input_frames": 480,
+    "start_frame": 141178,
+    "start_state_sha256": "a5aff75610bec4a1b5d70c8bb8065448b8fe71707650ec6b20b80750d6385245",
+    "stop": [
+      141658,
+      696974344201,
+      "frame limit reached"
+    ],
+    "run_order": [
+      "parent-a",
+      "expanded-a",
+      "expanded-b",
+      "parent-b"
+    ],
+    "interpreted_vu1_before_and_after": [
+      17445,
+      0
+    ],
+    "cpu_seconds_by_run": {
+      "parent-a": 16.1491,
+      "expanded-a": 14.6044,
+      "expanded-b": 14.6864,
+      "parent-b": 15.7217
+    },
+    "elapsed_seconds_by_run": {
+      "parent-a": 15.955,
+      "expanded-a": 15.9651,
+      "expanded-b": 14.4693,
+      "parent-b": 15.448
+    },
+    "mean_cpu_seconds_before_and_after": [
+      15.9354,
+      14.6454
+    ],
+    "state_bytes": 47421698,
+    "final_state_sha256": "63f40b91ac9c13b5babd3731c01073e916f7b4a0a930bfae183696a42c09deb6",
+    "vu1_registers": {
+      "MAC": 128,
+      "STATUS": 194
+    },
+    "gs_final": [
+      141658,
+      33086660687,
+      4516905419,
+      0
+    ],
+    "identical_capture_sha256": {
+      "frame_141204.ppm": "02a6ee7901280b86f178d6c3fed81d47d9a40a931c3c8e22a05d42480a2693bf",
+      "frame_141288.ppm": "edb2b77f7415a5bdb04763d858ff3052c253110f9a9604f5b37e9411e292e042",
+      "frame_141372.ppm": "ae2b3d5a776cd0f4dfb59c0c71384e00321626cc168376037c6a91af315966b3",
+      "frame_141456.ppm": "0e0da1cf721597dbfdb801227ea1b1edb27005a879d1f93fd1330d1c30183a3f",
+      "frame_141540.ppm": "c95a72389f30133b066b2956d5ad16ef5f679a13d77ed534355484fec18422ed",
+      "frame_141624.ppm": "975d78f8dc9c3bd1a312a9748f04d52acc09ad8b9faa7c1bc557fad7f5a4fcf5"
+    },
+    "identical_pcm": {
+      "bytes": 1537536,
+      "sha256": "ccc2732ea1c733aec6078fea4bc76049ade3431c1f3b5fb7b3db90bad2d82e80"
+    },
+    "unchanged_card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "proofs": {
+    "recording": {
+      "file": ".work/m6-native-window/2026-12-15/C725-theseus-vu/C725-theseus-vu-capture.zip",
+      "sha256": "4a36a92107b3c5c658353b1e952b726db4ebc149527bd551ecf17cc7c2ef503e",
+      "bytes": 156533
+    },
+    "replay": {
+      "file": ".work/m6-native-window/2026-12-15/C726-theseus-vu-aot/C726-theseus-vu-replay.zip",
+      "sha256": "d6b16616065a91fdc2ed016a9b4d34dfbd1237ff267838f9c7ca7a7af4dd2dae",
+      "bytes": 34947
+    }
+  },
+  "limits": "The comparison covers one 480-frame segment and sampled images. Sustained windowed frame pacing, physical audio, other routes and default profile promotion remain open."
+}

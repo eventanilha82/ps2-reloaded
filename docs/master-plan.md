@@ -1717,6 +1717,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   ciclos, seis capturas e PCM iguais ao interpretador. O cartão permanece
   intacto. A cadência e o áudio em janela têm aceite próprio para esse
   perfil. [C699](evidence/vu1-mac-status-c699.json).
+  No C726, `compile-vu` incorpora 26 programas gravados na primeira onda
+  de minotauros de Teseu. Em duas rodadas de 480 quadros por perfil, em
+  Metal 2× sem janela, as chamadas interpretadas caem de 17.445 a zero e
+  o tempo médio de CPU de 15,94 s para 14,65 s. O estado integral, os
+  ciclos, o PCM, as seis capturas, os contadores do GS e o cartão conferem.
+  O aceite em janela continua aberto. [C726](evidence/gow2-theseus-vu-aot-c726.json).
   O C632 compara os runners em janela Metal 2× durante 1.440 quadros de
   combate. Com saída 1920×1440, a cadência medida sobe de 24,27 para 59,96
   apresentações/s. O CoreAudio passa de 264 faltas de amostras a zero.

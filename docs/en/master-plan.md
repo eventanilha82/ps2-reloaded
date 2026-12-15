@@ -1695,6 +1695,12 @@ and full campaigns explicit.
   state, cycles, six captures and PCM. The card stays intact. Windowed
   cadence and audio retain separate acceptance for this profile.
   [C699](../evidence/vu1-mac-status-c699.json).
+  In C726, `compile-vu` incorporates 26 programs recorded in the first
+  Theseus minotaur wave. In two 480-frame headless Metal 2× runs per
+  profile, interpreted calls drop from 17,445 to zero and mean CPU time
+  drops from 15.94 s to 14.65 s. Full state, cycles, PCM, six captures, GS
+  counters and the card match. Windowed acceptance remains open.
+  [C726](../evidence/gow2-theseus-vu-aot-c726.json).
   C632 compares the runners across 1,440 combat frames in a Metal 2×
   window. At 1920×1440 output, measured cadence rises from 24.27 to 59.96
   presentations/s. CoreAudio underruns fall from 264 to zero. Attended
