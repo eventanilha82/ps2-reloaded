@@ -738,6 +738,10 @@ open while independent work may continue.
   in Reloaded. Both runtimes reach the arched door. PCSX2
   enters the building. In Reloaded, the escape variant keeps Kratos alive
   on the steps. [C771](../evidence/gow1-athens-gorgon-recovery-c771.json).
+  In C773, the same backward roll and movement return both to the street.
+  Both reach the armored Minotaurs and resume combat in fresh processes
+  with the same retreat and guard sequence.
+  [C773](../evidence/gow1-athens-armored-minotaurs-c773.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

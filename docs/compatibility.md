@@ -253,6 +253,13 @@ preserva a captura anterior ao gesto e mantém Kratos vivo na escada.
 A travessia no Reloaded e o próximo save seguem abertos.
 [Petrificação e porta arqueada](evidence/gow1-athens-gorgon-recovery-c771.json).
 
+A mesma esquiva para trás seguida de recuo leva os dois runtimes de
+volta à rua. As entradas neutras mantêm o enquadramento na porta. Por caminhos
+ajustados, os dois chegam aos Minotauros de armadura depois da curva.
+Processos novos retomam o combate com a mesma sequência de recuo e defesa.
+A Górgona continua no trecho do Reloaded e o próximo save segue aberto.
+[Minotauros de armadura](evidence/gow1-athens-armored-minotaurs-c773.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

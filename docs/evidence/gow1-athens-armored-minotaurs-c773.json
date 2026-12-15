@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "id": "C773",
+  "date": "2026-12-15",
+  "scope": "Retail GoW I with regular controller input. C769 Reloaded GS/Metal 2x headless and the same PCSX2 reference core and software renderer as C771.",
+  "parent": "docs/evidence/gow1-athens-gorgon-recovery-c771.json",
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "native_runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+  "processes": {
+    "native": 13,
+    "pcsx2": 12,
+    "all_stopped_at_frame_limit": true,
+    "native_interpreted_vu1_calls": 0,
+    "card_copies_unchanged": true
+  },
+  "door_retreat": {
+    "same_control_inputs": true,
+    "native_idle": {
+      "frame": 15542,
+      "member": "native/door-idle/frames/frame_15542.ppm",
+      "sha256": "cfeea33a7787e71d95e207ad5ce709769e6c4a383c42ea718f3f90231f7e23f0"
+    },
+    "pcsx2_idle": {
+      "frame": 20254,
+      "member": "pcsx2/door-idle/frames/God of War_frame20254.png",
+      "sha256": "e90e12092443ea9de61e8ac5a04d29e3c3c8d67bb14fa9f1156a397c4fecce2e"
+    },
+    "native_street": {
+      "frame": 15656,
+      "member": "native/door-retreat/frames/frame_15656.ppm",
+      "sha256": "ee1f385a94e091c6819cd75140f2e63913ca61cdf00b81d2b01154b224386b52"
+    },
+    "pcsx2_street": {
+      "frame": 20368,
+      "member": "pcsx2/door-retreat/frames/God of War_frame20368.png",
+      "sha256": "d94d8dd8caef8cfd41224ebfe4b118c8fe8823c822bb441dae2fffc989c6a8a9"
+    },
+    "observation": "A backward roll followed by backward movement returns both to the street from their distinct doorway positions. Neutral input keeps both views on the doorway."
+  },
+  "armored_minotaur_encounter": {
+    "entry_trajectories_adjusted_per_runtime": true,
+    "same_followup_inputs": true,
+    "followup_frames": 304,
+    "runtimes": {
+      "native": {
+        "entry_capture": {
+          "frame": 17860,
+          "member": "native/next-bend/frames/frame_17860.ppm",
+          "sha256": "e1fe239583b1f98d088e619b57961a2c90e450150a8a7b5eb090b2c88345c046"
+        },
+        "resume_captures": [
+          {
+            "frame": 17898,
+            "member": "native/wave-resume/frames/frame_17898.ppm",
+            "sha256": "d2ea78719f6b19efc59c4e8865b91f7decfd03a079d44e6859136ab78e07e113"
+          },
+          {
+            "frame": 18164,
+            "member": "native/wave-resume/frames/frame_18164.ppm",
+            "sha256": "8662f42174a4e34b6fb725bff93270f0acb628eb173bcb2e017ff282a2745d90"
+          }
+        ],
+        "health_meter_before": 51,
+        "health_meter_after": 49,
+        "saved_frame": 18189,
+        "saved_ee_delta": 1495716477
+      },
+      "pcsx2": {
+        "entry_capture": {
+          "frame": 22078,
+          "member": "pcsx2/align-left-porch/frames/God of War_frame22078.png",
+          "sha256": "692b518b7942c06f9cc29470ed0027d796a18bfcd1498cc6769199b39516b0a0"
+        },
+        "resume_captures": [
+          {
+            "frame": 22116,
+            "member": "pcsx2/wave-resume/frames/God of War_frame22116.png",
+            "sha256": "46a0b9c5768f0a9eb9b6d55fd074687caa974646c0c89a25580d1144b3e106a3"
+          },
+          {
+            "frame": 22382,
+            "member": "pcsx2/wave-resume/frames/God of War_frame22382.png",
+            "sha256": "7ce59a66e5f95652b8430666cfb63519c83a9df35dba3d559cafb042eb5ec8e1"
+          }
+        ],
+        "health_meter_before": 88,
+        "health_meter_after": 84,
+        "saved_frame": 22407,
+        "saved_ee_delta": 1495716480
+      }
+    },
+    "observation": "The adjusted routes reach the armored Minotaur encounter. Both resume in new processes, retreat and guard with the shared input, and remain in combat. The earlier Gorgon is still present in Reloaded."
+  },
+  "checkpoints": {
+    "native": {
+      "next-bend": {
+        "frame": 17885,
+        "member": "native/next-bend/end.state",
+        "bytes": 44562916,
+        "sha256": "6e3d71fd656f24a1a27da6870f3317808035859abafb6c29f53c9df5eb70fc16"
+      },
+      "wave-resume": {
+        "frame": 18189,
+        "member": "native/wave-resume/end.state",
+        "bytes": 44905761,
+        "sha256": "7e6ccd700b7ecc15cf3f29f4f174ed740f047f6b5a35f2529d7d16910fc92d40"
+      }
+    },
+    "pcsx2": {
+      "align-left-porch": {
+        "frame": 22103,
+        "member": "pcsx2/align-left-porch/reference-end.p2s",
+        "bytes": 16932622,
+        "sha256": "344eeefdedf750476158f405a079671132524844bcab42a77db6ff6a0c63c2a3"
+      },
+      "wave-resume": {
+        "frame": 22407,
+        "member": "pcsx2/wave-resume/reference-end.p2s",
+        "bytes": 16531477,
+        "sha256": "b821e158b1cedefb7b635cc4c7aa14fbf3e7f668b4666242cf1c8657acf1347f"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C773-athens-arched-door/C773-athens-arched-door.zip",
+      "sha256": "dc0cea918563f0773972002238403604ee49834684176994786abe94b2f844e6",
+      "bytes": 109206218,
+      "members": 168
+    },
+    "setup": "Extract method/ in a fresh directory next to C771. Leave method/source.json in the archive and let init write a new receipt. Keep the verified C748, C771 and C417 proofs and C769 runner. The host must allow local process lookup and the Reloaded child keeps its own network and write restrictions.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native native-door.json",
+      "python3 -B route.py native native-retreat.json",
+      "python3 -B route.py native native-launch.json",
+      "python3 -B route.py native directions.json",
+      "python3 -B route.py native native-curve.json",
+      "python3 -B route.py native native-next.json",
+      "python3 -B route.py native native-wave.json",
+      "python3 -B route.py pcsx2 pcsx2-door.json",
+      "python3 -B route.py pcsx2 pcsx2-retreat.json",
+      "python3 -B route.py pcsx2 directions.json",
+      "python3 -B route.py pcsx2 pcsx2-curve.json",
+      "python3 -B route.py pcsx2 pcsx2-align.json",
+      "python3 -B route.py pcsx2 pcsx2-wave.json",
+      "python3 -B seal.py"
+    ]
+  },
+  "open_gates": [
+    "Defeat of the first Gorgon in Reloaded and conclusion of the armored Minotaur encounter.",
+    "Next in-game memory-card save and the source of the paired combat/timing difference."
+  ]
+}

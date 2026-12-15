@@ -256,6 +256,13 @@ the capture before the gesture and keeps Kratos alive on the steps.
 Crossing in Reloaded and the next save remain open.
 [Petrification and arched door](../evidence/gow1-athens-gorgon-recovery-c771.json).
 
+The same backward roll and movement return both runtimes to the street.
+Neutral input keeps both views on the doorway. Adjusted routes bring both to
+the armored Minotaurs beyond the bend. Fresh processes resume combat
+with the same retreat and guard sequence. The Gorgon remains present in
+Reloaded and the next in-game save still needs validation.
+[Armored Minotaurs](../evidence/gow1-athens-armored-minotaurs-c773.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.
