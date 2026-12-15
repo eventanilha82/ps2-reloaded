@@ -2778,6 +2778,10 @@ esticar a saída não atende ao critério.
   no Debian amd64 offline via Rosetta. Os quatro boots sem janela repetem
   os ciclos e contadores do C606/C623, com Vulkan/Lavapipe e áudio dummy.
   [C765](evidence/linux-x86-aligned-retail-c765.json).
+  Na VM Windows, a mesma revisão para na configuração fria da zlib.
+  O supervisor registra a saída do CMake com código zero e um auxiliar
+  MSVC ainda ativo. Esse ensaio termina antes do AOT do jogo.
+  [C768](evidence/windows-x86-aligned-retail-c768.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

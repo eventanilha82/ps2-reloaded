@@ -149,34 +149,22 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         static_import(&prefix, &imports)?;
         previous.configured_md_units
     } else {
+        let cmake = gs_windows::CmakeBuild::new(ctx, &directory, &toolchain, &log, cancel)?;
         let mut args = gs_windows::configure_args(&source, &build, &prefix, &toolchain)?;
         args.extend(pin.cmake_args.iter().map(|s| format!("-D{s}")));
         // SDL2's compiler checks can take several minutes on a cold configure.
-        gs_windows::checked_run(ctx, &directory, &toolchain, &args, &log, 360, cancel)?;
+        cmake.run(&args, 360)?;
         let mut units = gs_windows::crt_units(&build)?;
-        gs_windows::checked_run(
-            ctx,
-            &directory,
-            &toolchain,
+        cmake.run(
             &[
                 "--build".into(),
                 gs_windows::cmake_path(&build)?,
                 "--parallel".into(),
                 "4".into(),
             ],
-            &log,
             420,
-            cancel,
         )?;
-        gs_windows::checked_run(
-            ctx,
-            &directory,
-            &toolchain,
-            &["--install".into(), gs_windows::cmake_path(&build)?],
-            &log,
-            90,
-            cancel,
-        )?;
+        cmake.run(&["--install".into(), gs_windows::cmake_path(&build)?], 90)?;
         for name in &pin.notices {
             let notice = prefix.join("share/ps2-reloaded/licenses/SDL2").join(name);
             fs::create_dir_all(notice.parent().unwrap())?;
@@ -188,21 +176,16 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
             "-DPS2_SDL_PRIVATE_PREFIX={}",
             gs_windows::cmake_path(&prefix)?
         ));
-        gs_windows::checked_run(ctx, &directory, &toolchain, &args, &log, 90, cancel)?;
+        cmake.run(&args, 90)?;
         units += gs_windows::crt_units(&probe_dir)?;
-        gs_windows::checked_run(
-            ctx,
-            &directory,
-            &toolchain,
+        cmake.run(
             &[
                 "--build".into(),
                 gs_windows::cmake_path(&probe_dir)?,
                 "--parallel".into(),
                 "2".into(),
             ],
-            &log,
             120,
-            cancel,
         )?;
         units
     };

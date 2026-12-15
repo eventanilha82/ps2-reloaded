@@ -134,6 +134,10 @@ engines and mechanisms with a third retail ISO.
   frames, with the same cycles and counters as C606/C623. The test caches
   and cards retain their hashes and modification times.
   [C765](../evidence/linux-x86-aligned-retail-c765.json).
+  In the offline Windows VM, C768 verifies the ZIP for the same revision
+  and the GoW I ISO. The zlib configure exits with code zero and leaves
+  the MSVC helper running. The launcher stops the build before AOT.
+  [C768](../evidence/windows-x86-aligned-retail-c768.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

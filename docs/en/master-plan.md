@@ -2745,6 +2745,10 @@ stretched output does not satisfy the requirement.
   offline Debian amd64 under Rosetta. All four headless boots match the
   C606/C623 cycles and counters with Vulkan/Lavapipe and dummy audio.
   [C765](../evidence/linux-x86-aligned-retail-c765.json).
+  In the Windows VM, the same revision stops during a cold zlib configure.
+  The supervisor reports CMake exiting with code zero while an MSVC helper
+  remains active. The run stops before game AOT.
+  [C768](../evidence/windows-x86-aligned-retail-c768.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

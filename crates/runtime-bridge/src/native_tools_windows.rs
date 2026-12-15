@@ -107,19 +107,12 @@ pub fn prepare(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Build> {
     }
     gs_windows::verify_toolchain(&toolchain)?;
     if !reused {
-        gs_windows::checked_run(
-            ctx,
-            &base,
-            &toolchain,
+        let cmake = gs_windows::CmakeBuild::new(ctx, &base, &toolchain, &log, cancel)?;
+        cmake.run(
             &gs_windows::configure_args(&source, &directory, &prefix, &toolchain)?,
-            &log,
             90,
-            cancel,
         )?;
-        gs_windows::checked_run(
-            ctx,
-            &base,
-            &toolchain,
+        cmake.run(
             &[
                 "--build".into(),
                 gs_windows::cmake_path(&directory)?,
@@ -129,9 +122,7 @@ pub fn prepare(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Build> {
                 "--parallel".into(),
                 "4".into(),
             ],
-            &log,
             240,
-            cancel,
         )?;
     }
     gs_windows::verify_toolchain(&toolchain)?;

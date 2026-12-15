@@ -20,7 +20,7 @@ antes de ampliar uma alegação de suporte.
 | `crates/runtime-bridge/src/native_tools.rs` | Cache dos recompiladores e regeneração por revisão EE/VU |
 | `crates/runtime-bridge/src/native_tools_status.rs` | Inspeção sem preparo dos mesmos caches; distingue bootstrap, ausência, recibo atual e revisão anterior |
 | `crates/runtime-bridge/src/native_tools_windows.rs` | Build nativo dos mesmos geradores EE/VU no Windows, cache próprio e verificação PE/SDK |
-| `crates/runtime-bridge/src/gs_windows.rs` | Perfil das ferramentas instaladas, opções CMake/CRT e dependências originais do GS no Windows |
+| `crates/runtime-bridge/src/gs_windows.rs` | Perfil das ferramentas instaladas, CMake supervisionado, opções CRT e dependências originais do GS no Windows |
 | `crates/runtime-bridge/src/sdl_windows.rs`, `native/sdl/windows/` | SDL2 original estática no Windows, prefixo privado e contratos de eventos/joystick virtual/áudio dummy |
 | `crates/runtime-bridge/src/windows_host.rs` | Liga o pipeline original ao toolchain/GS/SDL Windows; Git Bash instalado, caminhos e dependências verificados |
 | `crates/runtime-bridge/src/gs_wgpu.rs` | Preparação auditada dos quatro shaders GS e header C++ embutível; [uso](../native/gs_wgpu/README.md) |

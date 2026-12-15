@@ -135,6 +135,10 @@ motores e mecanismos com uma terceira ISO comercial.
   e 2× por 600 quadros, com os mesmos ciclos e contadores do C606/C623.
   Os caches e cartões de teste conservam hashes e horários de modificação.
   [C765](evidence/linux-x86-aligned-retail-c765.json).
+  Na VM Windows offline, o C768 verifica o ZIP da mesma revisão e a ISO
+  de GoW I. A configuração da zlib termina com código zero e deixa o
+  auxiliar do MSVC ativo. O launcher encerra o build antes do AOT.
+  [C768](evidence/windows-x86-aligned-retail-c768.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

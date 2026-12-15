@@ -463,32 +463,59 @@ pub struct Build {
     #[serde(skip)]
     pub(crate) toolchain: Toolchain,
 }
-pub(crate) fn checked_run(
-    ctx: &ContextPaths,
-    directory: &Path,
-    tc: &Toolchain,
-    args: &[String],
-    log: &Path,
-    limit: u64,
-    cancel: &AtomicBool,
-) -> Result<()> {
-    let mut cmd = gs_source::command(
-        ctx,
-        directory,
-        tc.tools["cmake"]
+pub(crate) struct CmakeBuild<'a> {
+    ctx: &'a ContextPaths,
+    directory: &'a Path,
+    program: &'a str,
+    log: &'a Path,
+    cancel: &'a AtomicBool,
+    #[cfg(windows)]
+    telemetry: Option<PathBuf>,
+}
+
+impl<'a> CmakeBuild<'a> {
+    pub(crate) fn new(
+        ctx: &'a ContextPaths,
+        directory: &'a Path,
+        tc: &'a Toolchain,
+        log: &'a Path,
+        cancel: &'a AtomicBool,
+    ) -> Result<Self> {
+        let program = tc.tools["cmake"]
             .path
             .to_str()
-            .context("Invalid CMake tool path")?,
-    )?;
-    cmd.args(args);
-    let status = run_logged(&mut cmd, log, Some(Duration::from_secs(limit)), cancel)
+            .context("Invalid CMake tool path")?;
+        Ok(Self {
+            ctx,
+            directory,
+            program,
+            log,
+            cancel,
+            // CMake may invoke the selected linker during configuration and build.
+            #[cfg(windows)]
+            telemetry: crate::windows_host::optional_linker_telemetry(ctx, directory, tc, cancel),
+        })
+    }
+
+    pub(crate) fn run(&self, args: &[String], limit: u64) -> Result<()> {
+        let mut cmd = gs_source::command(self.ctx, self.directory, self.program)?;
+        cmd.args(args);
+        let status = crate::run_logged_inner(
+            &mut cmd,
+            self.log,
+            Some(Duration::from_secs(limit)),
+            self.cancel,
+            #[cfg(windows)]
+            self.telemetry.as_deref(),
+        )
         .with_context(|| format!("CMake invocation {args:?}"))?;
-    ensure!(
-        status.success(),
-        "CMake invocation {args:?} exited with {status}; log: {}",
-        log.display()
-    );
-    Ok(())
+        ensure!(
+            status.success(),
+            "CMake invocation {args:?} exited with {status}; log: {}",
+            self.log.display()
+        );
+        Ok(())
+    }
 }
 pub(crate) fn configure_args(
     source: &Path,
@@ -669,6 +696,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         verify_imports(&prefix, &imports)?;
         origin.c_runtime_checked_units
     } else {
+        let cmake = CmakeBuild::new(ctx, &directory, &inputs.toolchain, &log, cancel)?;
         let mut total = 0;
         for p in &inputs.recipe.dependency {
             let build = directory.join(format!("b-{}", p.name));
@@ -717,31 +745,18 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
                     ));
                 }
             }
-            checked_run(ctx, &directory, &inputs.toolchain, &args, &log, 120, cancel)?;
+            cmake.run(&args, 120)?;
             total += crt_units(&build)?;
-            checked_run(
-                ctx,
-                &directory,
-                &inputs.toolchain,
+            cmake.run(
                 &[
                     "--build".into(),
                     cmake_path(&build)?,
                     "--parallel".into(),
                     "2".into(),
                 ],
-                &log,
                 600,
-                cancel,
             )?;
-            checked_run(
-                ctx,
-                &directory,
-                &inputs.toolchain,
-                &["--install".into(), cmake_path(&build)?],
-                &log,
-                90,
-                cancel,
-            )?;
+            cmake.run(&["--install".into(), cmake_path(&build)?], 90)?;
             for notice in &p.notices {
                 let relative = Path::new("share/ps2-reloaded/licenses")
                     .join(&p.name)
@@ -761,21 +776,16 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         }
         let mut args = configure_args(&project, &probe_dir, &prefix, &inputs.toolchain)?;
         args.push(format!("-DPS2_GS_PRIVATE_PREFIX={}", cmake_path(&prefix)?));
-        checked_run(ctx, &directory, &inputs.toolchain, &args, &log, 120, cancel)?;
+        cmake.run(&args, 120)?;
         total += crt_units(&probe_dir)?;
-        checked_run(
-            ctx,
-            &directory,
-            &inputs.toolchain,
+        cmake.run(
             &[
                 "--build".into(),
                 cmake_path(&probe_dir)?,
                 "--parallel".into(),
                 "2".into(),
             ],
-            &log,
             120,
-            cancel,
         )?;
         verify_imports(&prefix, &imports)?;
         total

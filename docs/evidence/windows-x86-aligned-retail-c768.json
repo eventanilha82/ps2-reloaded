@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "C768",
+  "date": "2026-12-15",
+  "scope": "Cold dependency preparation from the verified Windows x86_64 package in a prepared offline Windows Server 2022 guest.",
+  "package_source_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+  "package_sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+  "launcher_sha256": "e1915f6fc7ca9346fdd20c2065d7d59c6e585c365bc873b4da1d909984658a25",
+  "package_files_verified": 1183,
+  "input": {
+    "title": "God of War",
+    "iso_bytes": 8522792960,
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "host_media_read_only": true
+  },
+  "command": "bin/ps2-reloaded.exe --project ROOT --state-dir STATE build-gs auto share/gs-source/pcsx2-source.tar.gz --iso ISO --dependency-archives share/gs-source/dependencies --frames 600 --rounds 3",
+  "result": {
+    "phase": "zlib CMake configure",
+    "elapsed_seconds": 241.2,
+    "cmake_exit": 0,
+    "active_descendant_reported": "vctip.exe",
+    "build_exit": 1,
+    "new_scoped_processes_after_exit": 0,
+    "timed_out": false,
+    "guest_shutdown_exit": 0,
+    "game_aot_started": false,
+    "warp_executed": false
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C768-windows-aligned-retail/attempt-02/C768-windows-retail-partial.zip",
+    "sha256": "9b16286914eecd7c3452b0a02189831485d1a5db4cbd3644ba8cf56f4b8dbbbd",
+    "bytes": 38634,
+    "entries": 51
+  }
+}
