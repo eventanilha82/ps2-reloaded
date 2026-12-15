@@ -646,6 +646,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   processos novos. Os controles sem R2 mantêm 58 no Reloaded e 30 no PCSX2.
   A próxima porta, um novo save e a comparação integral de estado continuam
   em homologação. [C724](evidence/gow1-athens-rope-response-c724.json).
+  No C727, a mesma aproximação e R2 exibem nos dois runtimes o aviso da
+  porta reforçada. Os controles com a mesma direção preservam a cena sem
+  o aviso. O diálogo reaparece ao carregar o checkpoint e Cruz o fecha.
+  O retorno pela grade lateral e um novo save seguem em homologação.
+  [C727](evidence/gow1-athens-reinforced-door-c727.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

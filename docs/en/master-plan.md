@@ -641,6 +641,11 @@ open while independent work may continue.
   fresh processes. The controls without R2 stay at 58 in Reloaded and 30 in
   PCSX2. The next door, a new save and full state comparison remain open.
   [C724](../evidence/gow1-athens-rope-response-c724.json).
+  In C727, the same approach and R2 display the reinforced door hint in
+  both runtimes. The movement controls preserve the scene without the
+  hint. The dialog survives a checkpoint reload and Cross dismisses it.
+  The return through the side gate and a new save remain open.
+  [C727](../evidence/gow1-athens-reinforced-door-c727.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

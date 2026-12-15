@@ -1,0 +1,85 @@
+{
+  "id": "C727",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Athens Fortress after the green chest in GS/Metal 2x and PCSX2 software 1x.",
+  "observation": "The same approach and R2 input display the reinforced wooden door hint in both runtimes. Both approach controls without R2 keep the scene active. The hint remains visible in both fresh processes for the neutral control. Cross dismisses the hint in both, with the door still closed.",
+  "limits": "The tested routes around the room end on the same side of the wooden door. The lateral metal gate, the return to the ballista, a new game save and whole-state or timing equivalence remain open.",
+  "unchanged_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "matched_inputs": {
+    "reinforced_door": {
+      "axes": [
+        "1:lx:255:65"
+      ],
+      "r2": "90:r2:78",
+      "frames": 180
+    },
+    "dismiss_on_reopen": {
+      "cross": "8:cross:6",
+      "frames": 120
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "member": "native/state/end.state",
+      "sha256": "f43092c1330d03f5e0bd256d2ce0662e2d35a63071b64647ca85741cfc11e163",
+      "frame": 43084,
+      "bytes": 45111944,
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "reopen_stop": [
+        43205,
+        212573769841,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "member": "pcsx2/state/reference-end.p2s",
+      "sha256": "c621d45c3c69fc1566c9af6b75a6a8d3dbf74caa4d569e7decf1b2b35f10c48c",
+      "frame": 45308,
+      "bytes": 17967922,
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "reopen_stop": [
+        45428,
+        223510886751,
+        "frame limit reached"
+      ]
+    }
+  },
+  "selected_frames": {
+    "native/frames/door-side-right/frame_42840.ppm": "f025fa44fc601942c9e8bb5e2f2b384474b20768aef2434b2f3bab84928632f6",
+    "native/frames/reinforced-control/frame_42840.ppm": "18b4ffbfb2d6485b9c9df093bc559ad31795534448ccbe2e1a66652413324d48",
+    "native/frames/reopen-reinforced/frame_43200.ppm": "2df62f6f6caedd885b536c2e82ac5f76b25fcb83560beece658b37bfdfd27f17",
+    "native/frames/dismiss-reinforced/frame_43200.ppm": "4267246b2e46960f012cad7783c92d3c39ac6359de330b9487a1b13735b816bd",
+    "native/frames/rapid-gate-sweep/frame_43400.ppm": "14d0934b08b9841c6d80ec09a321401f1df52e1d91d77bf01eb0ad5b2695d4fd",
+    "native/frames/around-right-corner/frame_43400.ppm": "14dd01846d6e02d808e717f45bcd6bf0a9ff883eb3c8e22f4f523f2b7f648eaa",
+    "pcsx2/frames/door-side-right/God of War_frame45090.png": "270e0f97b8b3eaf4949937b737a071cff02333dd6ad312a890a2d41680c972ac",
+    "pcsx2/frames/reinforced-control/God of War_frame45090.png": "b2aa2ce9f9d656c9da4e651388e9449085dc7231b0c19997febbf0054b88962d",
+    "pcsx2/frames/reopen-reinforced/God of War_frame45420.png": "7ec0dc99512462d31c72f745e965acfd7c431fbad87094db62b15c3fae374cb9",
+    "pcsx2/frames/dismiss-reinforced/God of War_frame45420.png": "4dc613598c4cabc3381e3138e86c07ae5b5570370499557caf071e89ae71f40a",
+    "pcsx2/frames/rapid-gate-sweep/God of War_frame45600.png": "21d1084c907fef503e0d767cebb47ec330e8c2252d4b9e3d1d637e3bb6593b00",
+    "pcsx2/frames/around-right-corner/God of War_frame45600.png": "036e22195248948d5cd4361ee0abca9078a9db7541e6c435ac0131bcd52c3ed2"
+  },
+  "reproduction": {
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C724": {
+        "file": ".work/m5-hydra-phase/2026-12-15/C724-rope-response/C724-athens-rope-response.zip",
+        "sha256": "7f5e4a28176c9456a987b2170468a42fe105eaf7c6633b470c66fff897ef3949",
+        "bytes": 56282075,
+        "files": 71
+      }
+    },
+    "method_member": "method/replay.py",
+    "index_member": "index.json",
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C727-fortress-return/C727-athens-reinforced-door-proof.zip",
+      "sha256": "65810d0df87c09ece1d47a496c583dd5ca64fc365e1da4de745b1d91ce7e808d",
+      "bytes": 47551420,
+      "files": 67
+    }
+  }
+}
