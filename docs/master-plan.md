@@ -694,6 +694,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   pelo menu em processos novos e voltam ao altar. As leituras e os
   controles de cancelamento preservam os cartões.
   [C748](evidence/gow1-road-to-athens-save-c748.json).
+  O C753 retoma o mesmo save nos dois runtimes. Ambos concluem a cena
+  de Ares, descem pela escada lateral e reproduzem o impacto que fecha
+  o portão atrás de Kratos. Os checkpoints reabrem na sala dos Minotauros
+  e avançam 360 quadros sem comandos, com os cartões intactos.
+  [C753](evidence/gow1-athens-minotaur-room-c753.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

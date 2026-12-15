@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "id": "C753",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS_973.99 on Mortal. Identical input scripts on Reloaded GS/Metal 2x and the installed PCSX2 software reference at 1x.",
+  "parents": [
+    "docs/evidence/gow1-road-to-athens-save-c748.json",
+    "docs/evidence/gow1-athens-vu-aot-c750.json"
+  ],
+  "observations": [
+    "Both runtimes resume their C748 lookout states and finish the Ares cutscene. Both states come from cold loads of the same slot-4 card.",
+    "Walking down through the curtains ends at a closed gate in both runtimes. The left staircase reaches the street.",
+    "The same inputs break the crates, cross the arch and reproduce the projectile closing the entrance. Both runtimes reach the room with two Minotaurs.",
+    "New processes resume inside the room from the checkpoints saved at frame 7906 and advance 360 frames with neutral input. All 22 runs preserve the test card."
+  ],
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "runtime": {
+    "native": {
+      "runner_sha256": "eb7de569a8dbd77f137b3f60e65685683ad77fc921b66c45f5633f24e5ff77ba",
+      "origin_sha256": "0d4d0b7ef52227485f40f9bbfc7da3c9e5e60efcc585352d4b511761537a50cc",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b"
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "route_outcomes": {
+    "lookout-left": {
+      "native": {
+        "sha256": "3757c0dea4cfd09c759b5711ec44b80aaee991cd107decda52745eac8eeff374",
+        "frame": 3192,
+        "stop": [
+          3193,
+          15709928407,
+          "frame limit reached"
+        ],
+        "seed_sha256": "0182c3b898ee46acf7bf77c3ca7d29b88a75fb3451df89c16f4c2f9fde9df32c",
+        "capture_count": 4,
+        "vu_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "sha256": "7a27875dbfa981ac4265b23cd997b17cd00567cf467ccc26e691a67fe732f0a5",
+        "frame": 3192,
+        "stop": [
+          3192,
+          15704699099,
+          "frame limit reached"
+        ],
+        "seed_sha256": "940ca04f9fad563f014756b5b3b4e250d691b8d02b6a48c68b054bf3349ad6fa",
+        "capture_count": 4
+      }
+    },
+    "ares-reveal": {
+      "native": {
+        "sha256": "9a53f73f85f4ea2ba5c0a641aca1fc2fc5e34235635de2e9c656940a89f69768",
+        "frame": 5472,
+        "stop": [
+          5473,
+          26927802005,
+          "frame limit reached"
+        ],
+        "seed_sha256": "3757c0dea4cfd09c759b5711ec44b80aaee991cd107decda52745eac8eeff374",
+        "capture_count": 10,
+        "vu_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "sha256": "1ab2034f13babf6e9283d2098c3c4b519d7d3c1f7e6afcbb8ab8dfe39b7dd15f",
+        "frame": 5472,
+        "stop": [
+          5472,
+          26922572685,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7a27875dbfa981ac4265b23cd997b17cd00567cf467ccc26e691a67fe732f0a5",
+        "capture_count": 9
+      }
+    },
+    "city-path": {
+      "native": {
+        "sha256": "1f61e27b3257d910bed1c997ca5f802802a0e12bc34bd6954bc7e1b518a5b2f6",
+        "frame": 7406,
+        "stop": [
+          7407,
+          36443314086,
+          "frame limit reached"
+        ],
+        "seed_sha256": "f2f0bc1cd56dd9cd45831c7c0ba975313363a25563a82b3ae1367075188b4b55",
+        "capture_count": 6,
+        "vu_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "sha256": "70a3f7abf17fe23e7a0ef818086f4621735bc1179261975820a3d004f5c7c5d7",
+        "frame": 7406,
+        "stop": [
+          7406,
+          36438084765,
+          "frame limit reached"
+        ],
+        "seed_sha256": "1b22c093e41eeb160a7f85a3c6b79cd175f52bd794fa6728804f7dd5bff9a3c2",
+        "capture_count": 6
+      }
+    },
+    "left-city-stairs": {
+      "native": {
+        "sha256": "3d423db424bf6e21e9233bc25bfcd62e731974dd1ca0b4e1a8b425c349ece5c4",
+        "frame": 6486,
+        "stop": [
+          6487,
+          31916803682,
+          "frame limit reached"
+        ],
+        "seed_sha256": "9a53f73f85f4ea2ba5c0a641aca1fc2fc5e34235635de2e9c656940a89f69768",
+        "capture_count": 9,
+        "vu_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "sha256": "366b60b15f5ec59d7356eefbb23b4c3125f2abd4ac932aa7a9f1e3f0c11529c6",
+        "frame": 6486,
+        "stop": [
+          6486,
+          31911574365,
+          "frame limit reached"
+        ],
+        "seed_sha256": "1ab2034f13babf6e9283d2098c3c4b519d7d3c1f7e6afcbb8ab8dfe39b7dd15f",
+        "capture_count": 9
+      }
+    },
+    "street-gate": {
+      "native": {
+        "sha256": "cf07279c28c6225078bcff88d846d0be804db6a81ab3c7b483a5f33140931b92",
+        "frame": 7906,
+        "stop": [
+          7907,
+          38903374083,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7f407faa6612fd963619e395fcecc4db898b7f21d6f076a83ff13f2bc6a1e30b",
+        "capture_count": 8,
+        "vu_interpreted_calls": 289
+      },
+      "pcsx2": {
+        "sha256": "fcc727ac4835c5d2b1ff524f805cbee8cdab01ba9fee400383c1e3095ac0e6ef",
+        "frame": 7906,
+        "stop": [
+          7906,
+          38898144765,
+          "frame limit reached"
+        ],
+        "seed_sha256": "e0a2dd2d064746f5e92088e499ca92dac5a8c8899fd5eb61d407a8216c9d478e",
+        "capture_count": 8
+      }
+    },
+    "arena-resume": {
+      "native": {
+        "sha256": "1173f851f1106a79f0b407c5fbb4c8c17d73b234c6d3611f5949dfc704f5304e",
+        "frame": 8266,
+        "stop": [
+          8267,
+          40674617282,
+          "frame limit reached"
+        ],
+        "seed_sha256": "cf07279c28c6225078bcff88d846d0be804db6a81ab3c7b483a5f33140931b92",
+        "capture_count": 5,
+        "vu_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "sha256": "fac038f3d1ac4702fce37004ae5fa94847f1e6a3dc0c3670b292e0bfb1028e87",
+        "frame": 8266,
+        "stop": [
+          8266,
+          40669387965,
+          "frame limit reached"
+        ],
+        "seed_sha256": "fcc727ac4835c5d2b1ff524f805cbee8cdab01ba9fee400383c1e3095ac0e6ef",
+        "capture_count": 5
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "member": "native/street-gate/end.state",
+      "sha256": "cf07279c28c6225078bcff88d846d0be804db6a81ab3c7b483a5f33140931b92",
+      "bytes": 46286368,
+      "frame": 7906
+    },
+    "pcsx2": {
+      "member": "pcsx2/street-gate/reference-end.p2s",
+      "sha256": "fcc727ac4835c5d2b1ff524f805cbee8cdab01ba9fee400383c1e3095ac0e6ef",
+      "bytes": 16162618,
+      "frame": 7906
+    }
+  },
+  "native_pre_gate": {
+    "member": "native/street-turn/end.state",
+    "sha256": "7f407faa6612fd963619e395fcecc4db898b7f21d6f076a83ff13f2bc6a1e30b",
+    "bytes": 45899654,
+    "frame": 7186
+  },
+  "inspection_members": {
+    "inspection/ares-reveal.jpg": [
+      "ares-reveal",
+      3876
+    ],
+    "inspection/player-controls-return.jpg": [
+      "ares-reveal",
+      5244
+    ],
+    "inspection/closed-far-gate.jpg": [
+      "city-path",
+      7200
+    ],
+    "inspection/side-stairs.jpg": [
+      "left-city-stairs",
+      6000
+    ],
+    "inspection/crates.jpg": [
+      "street-gate",
+      7290
+    ],
+    "inspection/projectile.jpg": [
+      "street-gate",
+      7560
+    ],
+    "inspection/minotaur-room.jpg": [
+      "street-gate",
+      7830
+    ],
+    "inspection/new-process.jpg": [
+      "arena-resume",
+      8064
+    ]
+  },
+  "reproduction": {
+    "setup": "Extract method/ into a new sibling of the original C753 directory under .work/m5-hydra-phase/2026-12-15/. Keep the archived method/source.json as a receipt and omit it from the new directory. Run the commands there with the local C748 inputs and the retained C750 runner.",
+    "plan_order": [
+      "lookout-direction.json",
+      "ares-reveal.json",
+      "curtain-stairs.json",
+      "below-curtains.json",
+      "city-path.json",
+      "left-passage.json",
+      "left-city-stairs.json",
+      "street-turn.json",
+      "street-gate.json",
+      "arena-resume.json"
+    ],
+    "commands": [
+      "python3 -B replay.py init",
+      "python3 -B replay.py native PLAN.json",
+      "python3 -B replay.py pcsx2 PLAN.json",
+      "python3 -B seal.py street-gate inspection.json"
+    ],
+    "method_directory": "method/",
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C753-athens-city-road/C753-athens-city-continuation.zip",
+      "bytes": 56111687,
+      "sha256": "ab5864df382a3c9ca65e09e65bbbdc28d9029b431ad8938a3ccdf12c7080cc3a",
+      "members": 103
+    }
+  },
+  "limits": [
+    "Evidence covers this route, the entrance closing and the room reopening. The floor-switch puzzle and later campaign remain open.",
+    "Frame numbers record each runner's stop convention. Raw cycle counts differ. Detailed timing and cross-runtime state comparison remain open for this route.",
+    "The Metal runner interprets 289 VU1 calls on entry into the room. Physical audio and display performance remain separate M6 checks."
+  ]
+}

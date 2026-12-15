@@ -687,6 +687,11 @@ open while independent work may continue.
   card copy. Both load both saves from the menu in fresh processes and
   return to the altar. All reads and cancel controls preserve the cards.
   [C748](../evidence/gow1-road-to-athens-save-c748.json).
+  C753 resumes the same save in both runtimes. Both finish the Ares
+  cutscene, descend the side stairs and reproduce the impact that closes
+  the gate behind Kratos. The checkpoints reopen in the Minotaur room
+  and advance 360 frames with neutral input, preserving the cards.
+  [C753](../evidence/gow1-athens-minotaur-room-c753.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

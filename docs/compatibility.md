@@ -193,6 +193,12 @@ no altar do mirante de *The Road to Athens*. Cada runtime carrega as duas
 gravações pelo menu em processos novos e retorna ao altar.
 [Save de The Road to Athens](evidence/gow1-road-to-athens-save-c748.json).
 
+Na retomada desse save, a mesma sequência de comandos inicia e conclui
+a cena de Ares e leva à sala dos Minotauros nos dois runtimes. Ambos
+reproduzem o impacto que fecha a entrada e reabrem na sala em processos
+novos. O puzzle da placa segue em validação.
+[Sala dos Minotauros](evidence/gow1-athens-minotaur-room-c753.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.
