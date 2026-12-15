@@ -580,6 +580,12 @@ e derruba Teseu ao seguir a seta. Os dois runtimes registram acertos com
 o arco e voltam à luta pelo menu de derrota. Os cartões permanecem intactos.
 [C703](evidence/gow2-theseus-ice-c703.json).
 
+No C706, os contadores chegam a 11 golpes no Reloaded e 12 no PCSX2 em
+trechos distintos. Os dois voltam à luta após reiniciar pelo menu de
+derrota. A retomada final do PCSX2 usa o checkpoint anterior em combate,
+pois a sequência mais longa chega à derrota. A fase do telhado segue em
+homologação. [C706](evidence/gow2-theseus-defense-c706.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

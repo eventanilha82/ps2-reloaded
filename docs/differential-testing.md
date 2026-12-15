@@ -196,6 +196,14 @@ Depois dele, Kratos está livre e Teseu está caindo. No controle, Teseu
 ainda gira Kratos na lança no mesmo quadro.
 [C703](evidence/gow2-theseus-ice-c703.json).
 
+No C706, os três ensaios de esquiva compartilham checkpoint e botões no
+Reloaded. As três capturas anteriores ao primeiro comando do analógico
+direito coincidem. No quadro 131.208, a sequência que começa pela direita
+segue em combate. As outras duas mostram a derrota. No ensaio da lança,
+os três controles coincidem até a captura 135.674, que mostra a seta.
+No quadro 135.718, o gesto pela direita aciona o contra-ataque. O gesto
+oposto e o analógico neutro quebram o indicador. [C706](evidence/gow2-theseus-defense-c706.json).
+
 Em GoW II, o valor inicial do gerador é `1` no ELF e ambos os runtimes
 alcançam a mesma palavra na parada de 120 quadros sem comandos de menu.
 Na parada de 320, o Reloaded está no menu e o PCSX2 ainda exibe a abertura.

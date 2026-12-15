@@ -1444,6 +1444,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os dois registram acertos com o arco de Tífon. A fase seguinte continua
   em homologação.
   [C703](evidence/gow2-theseus-ice-c703.json).
+  O C706 compara três entradas no mesmo checkpoint do gelo. No Reloaded,
+  Kratos segue em combate no quadro 131.208 quando a esquiva começa pela
+  direita. Os controles neutro e à esquerda mostram a derrota nesse quadro.
+  Em outro checkpoint do Reloaded, o semicírculo indicado à direita
+  aciona o contra-ataque. Os dois runtimes preservam checkpoints em
+  combate e cartões intactos. [C706](evidence/gow2-theseus-defense-c706.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

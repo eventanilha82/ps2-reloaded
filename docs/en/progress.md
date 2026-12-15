@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated December 14, 2026. Technical pages record decisions and mechanisms.
+Updated December 15, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -33,7 +33,9 @@ engines and mechanisms with a third retail ISO.
   intact. Both activate Rage of the Titans and escape the grab by following
   the indicated gesture. Both land hits with Typhon's Bane and return to
   combat after confirming retry at the death menu.
-  Completion of the fight remains open.
+  C706 isolates dodge direction during the ice burst and the spear counter
+  gesture in Reloaded. Both runtimes reopen in active combat from the
+  retained checkpoints. The rooftop phase and victory remain open.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -53,6 +55,7 @@ engines and mechanisms with a third retail ISO.
   [Rope crossing and fight entry](../evidence/gow2-steeds-theseus-c701.json) ·
   [Rage and spear counter](../evidence/gow2-theseus-duel-c702.json) ·
   [Bow, PCSX2 counter and retry](../evidence/gow2-theseus-ice-c703.json) ·
+  [Dodges, counter and resume](../evidence/gow2-theseus-defense-c706.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.

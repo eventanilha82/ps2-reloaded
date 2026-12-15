@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 14/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 15/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -34,7 +34,9 @@ motores e mecanismos com uma terceira ISO comercial.
   Os dois ativam a Fúria dos Titãs e escapam do agarrão seguindo o gesto
   indicado. Os dois acertam disparos com o arco de Tífon e retornam
   ao combate após confirmar o reinício no menu de derrota.
-  A conclusão da luta segue em aberto.
+  O C706 isola a direção da esquiva no gelo e o gesto de contra-ataque no
+  Reloaded. Os dois runtimes reabrem em combate nos checkpoints mantidos.
+  A fase do telhado e a vitória seguem em aberto.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
@@ -54,6 +56,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Travessia da corda e entrada no combate](evidence/gow2-steeds-theseus-c701.json) ·
   [Fúria e contra-ataque](evidence/gow2-theseus-duel-c702.json) ·
   [Arco, contra-ataque no PCSX2 e reinício](evidence/gow2-theseus-ice-c703.json) ·
+  [Esquivas, contra-ataque e retomada](evidence/gow2-theseus-defense-c706.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O

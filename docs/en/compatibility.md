@@ -580,6 +580,12 @@ throws Theseus down when he follows the arrow. Both runtimes register bow
 hits and return to combat from the death menu. The cards stay intact.
 [C703](../evidence/gow2-theseus-ice-c703.json).
 
+In C706, the hit counters reach 11 in Reloaded and 12 in PCSX2 in separate
+sequences. Both return to combat after restarting from the death menu.
+The final PCSX2 resume uses the earlier active checkpoint because the
+longer route ends in defeat. The rooftop phase remains in qualification.
+[C706](../evidence/gow2-theseus-defense-c706.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

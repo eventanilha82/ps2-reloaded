@@ -1426,6 +1426,12 @@ open while independent work may continue.
   death menu and activate Rage with the same relative inputs. Both register
   hits with Typhon's Bane. The next phase remains open.
   [C703](../evidence/gow2-theseus-ice-c703.json).
+  C706 compares three inputs from the same ice-burst checkpoint. In
+  Reloaded, Kratos remains in combat at frame 131,208 when the first dodge
+  goes right. The neutral and left-first controls show defeat at that
+  frame. At a separate Reloaded checkpoint, the prompted rightward
+  semicircle triggers the counter. Both runtimes retain active combat
+  checkpoints and unchanged cards. [C706](../evidence/gow2-theseus-defense-c706.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

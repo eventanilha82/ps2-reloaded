@@ -194,6 +194,14 @@ The four captures before the gesture match. Afterward, Kratos is free and
 Theseus is falling. In the control, Theseus is still spinning Kratos on
 the spear at the same frame. [C703](../evidence/gow2-theseus-ice-c703.json).
 
+In C706, the three dodge runs share the same Reloaded checkpoint and
+button inputs. The three captures before the first right-stick input
+match. The right-first sequence stays in combat at frame 131,208. The
+other two show defeat. In the spear test, all three runs match through
+capture 135,674, which shows the arrow. At frame 135,718, the rightward
+gesture triggers the counter. The opposite gesture and neutral stick
+break the prompt. [C706](../evidence/gow2-theseus-defense-c706.json).
+
 In GoW II, the generator starts at `1` in the ELF. Both runtimes reach the
 same word at the 120-frame stop with no menu commands. At the 320-frame stop,
 Reloaded is at the title menu while PCSX2 still shows the opening screen.
