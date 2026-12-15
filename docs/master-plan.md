@@ -634,6 +634,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O C714 preserva estados após novos acertos na corda. Os dois reabrem
   por 240 quadros, com outro guarda à frente. A plataforma e o save
   seguinte seguem em homologação. [C714](evidence/gow1-athens-rope-frontier-c714.json).
+  No C722, o PCSX2 chega à ponta da corda, desce a escada e reabre
+  no piso junto ao baú verde. O Reloaded reabre na corda com o agarrão
+  já em curso e o mantém durante a rodada com comandos neutros.
+  A travessia no Reloaded e a próxima gravação seguem abertas.
+  [C722](evidence/gow1-athens-ladder-c722.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

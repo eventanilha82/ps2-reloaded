@@ -629,6 +629,11 @@ open while independent work may continue.
   C714 retains states after further rope combat. Both reopen for
   240 frames, and another guard approaches in each. The far platform
   and next save remain open. [C714](../evidence/gow1-athens-rope-frontier-c714.json).
+  In C722, PCSX2 reaches the rope anchor, climbs down the ladder and
+  reopens on the floor next to the green chest. Reloaded reopens on
+  the rope with the grab already in progress. The hold persists under
+  neutral input. The Reloaded crossing and the next save remain open.
+  [C722](../evidence/gow1-athens-ladder-c722.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
