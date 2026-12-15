@@ -280,9 +280,16 @@ primeira corda. A mesma direção sem os saltos leva ao rebaixo. Em novos
 processos, X fecha o tutorial e Círculo inicia o balanço. A adição de
 direção e um segundo X no salto leva à segunda corda. O Reloaded retoma
 nessa corda, alcança a rua do outro lado e reabre após o pouso. O replay
-avança até a rua diante da escadaria. A travessia no PCSX2 e o próximo save
-continuam em validação.
+avança até a rua diante da escadaria.
 [Travessia pelas cordas](evidence/gow1-athens-rope-crossing-c777.json).
+
+No PCSX2, o recuo e o deslocamento lateral chegam à ponta direita da
+barricada. Com os mesmos movimentos, só os golpes adicionais rompem as
+tábuas. Dois pulsos de X agarram a primeira corda, e a variante sem os
+saltos desce ao rebaixo. A partir da primeira corda, os mesmos comandos
+de balanço, salto, pouso e subida levam os dois runtimes à praça de Atenas
+e ao primeiro Ciclope. A vitória e o próximo save seguem em validação.
+[Praça de Atenas](evidence/gow1-athens-town-square-c778.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

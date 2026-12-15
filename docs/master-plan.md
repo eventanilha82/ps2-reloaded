@@ -759,9 +759,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C777, o Reloaded agarra a primeira corda com dois pulsos de X,
   confirma o tutorial, balança com Círculo e chega à segunda corda.
   Novos processos retomam na segunda corda e na rua após a travessia.
-  O jogo chega à rua diante da escadaria. A passagem equivalente no PCSX2
-  e o próximo save seguem abertos.
+  O jogo chega à rua diante da escadaria.
   [C777](evidence/gow1-athens-rope-crossing-c777.json).
+  No C778, o PCSX2 rompe as tábuas pelo flanco direito e agarra a
+  primeira corda com dois pulsos de X. Da primeira corda à entrada em
+  Athens Town Square, os dois runtimes usam os mesmos comandos relativos
+  aos checkpoints próprios. Ambos alcançam o primeiro Ciclope.
+  Um replay encurtado da abertura no PCSX2 conserva oito das nove
+  capturas. A outra difere em 26 pixels. A vitória e o próximo save seguem abertos.
+  [C778](evidence/gow1-athens-town-square-c778.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -1815,6 +1821,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Ciclos, estado salvo, contadores do GS, capturas, PCM e cartões coincidem.
   O replay do combate do C763 também conserva esses resultados.
   [C769](evidence/gow1-athens-street-vu-aot-c769.json).
+  Na escadaria de Athens Town Square, o C778 registra 695 e 212
+  chamadas interpretadas em duas rotas. As gravações preservam estado,
+  ciclos e capturas. O compilador fixado gera o mesmo código para as duas
+  variantes de cada uma das 14 entradas. A integração ao perfil AOT e o
+  replay após a recompilação seguem abertos.
+  [C778](evidence/gow1-athens-town-square-c778.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

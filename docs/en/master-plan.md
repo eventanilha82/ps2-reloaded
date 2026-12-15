@@ -753,9 +753,15 @@ open while independent work may continue.
   In C777, Reloaded grabs the first rope with two Cross presses,
   dismisses the tutorial, swings with Circle and reaches the second rope.
   Fresh processes resume on the second rope and on the street beyond it.
-  The run reaches the road in front of the stairs. The matching PCSX2 crossing
-  and next save remain open.
+  The run reaches the road in front of the stairs.
   [C777](../evidence/gow1-athens-rope-crossing-c777.json).
+  In C778, PCSX2 breaks through the right end of the roadblock and grabs
+  the first rope with two Cross presses. From the first rope to the
+  Athens Town Square entrance, both runtimes use the same inputs relative
+  to their own checkpoints. Both reach the first Cyclops.
+  A shorter PCSX2 replay of the roadblock opening matches eight of nine
+  captures. The remaining image differs by 26 pixels. Victory and the next save remain open.
+  [C778](../evidence/gow1-athens-town-square-c778.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -1793,6 +1799,12 @@ and full campaigns explicit.
   counters, captures, PCM and cards match. The C763 combat replay
   also preserves these results.
   [C769](../evidence/gow1-athens-street-vu-aot-c769.json).
+  On the stairs to Athens Town Square, C778 records 695 and 212
+  interpreted calls in two routes. Recording preserves state, cycles and
+  captures. The pinned compiler generates identical code for both
+  variants of each of the 14 entry points. The AOT profile update and
+  replay after recompilation remain open.
+  [C778](../evidence/gow1-athens-town-square-c778.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

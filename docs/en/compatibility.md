@@ -284,8 +284,16 @@ In fresh processes, Cross dismisses the tutorial and Circle starts the
 swing. Adding direction and a second Cross press during the jump takes
 Kratos to the second rope. Reloaded resumes on that rope, lands on the street
 beyond it and reopens after landing. The replay proceeds to the road in front
-of the stairs. The PCSX2 crossing and next save remain in validation.
+of the stairs.
 [Rope crossing](../evidence/gow1-athens-rope-crossing-c777.json).
+
+In PCSX2, retreating and moving sideways reaches the right end of the
+roadblock. With the same movement, only the added strikes break the
+planks. Two Cross presses grab the first rope, and the variant without
+jumps descends to the lower area. From the first rope, the same swing,
+jump, landing and stair inputs take both runtimes to Athens Town Square
+and the first Cyclops. Victory and the next save remain in validation.
+[Athens Town Square](../evidence/gow1-athens-town-square-c778.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

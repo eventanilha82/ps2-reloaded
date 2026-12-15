@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "id": "C778",
+  "date": "2026-12-15",
+  "scope": "GoW I retail. C769 Reloaded GS/Metal 2\u00d7 headless and the pinned PCSX2 software reference. All replays use ordinary controller input and private copies of the same card.",
+  "parent": "docs/evidence/gow1-athens-rope-crossing-c777.json",
+  "native_runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes": {
+    "native_replays": 10,
+    "pcsx2_replays": 33,
+    "native_recordings": 2,
+    "all_stopped_at_frame_limit": true,
+    "card_copies_unchanged": true
+  },
+  "reference_roadblock": {
+    "right_flank": {
+      "frame": 23688,
+      "member": "pcsx2/fence-step-back/frames/God of War_frame23688.png",
+      "sha256": "b63b045fa31a032b81cec5203c34cd3b81bc38fb8b778678377d4525d1d42ceb"
+    },
+    "same_movement_with_added_strikes": {
+      "first_shared": {
+        "frame": 23712,
+        "member": "pcsx2/right-rail-walk/frames/God of War_frame23712.png",
+        "sha256": "deb3c5ef26d3272b738680d2643012a50c16c6066d3ed025d13beb1de4bd19fc"
+      },
+      "only_added_buttons": [
+        "18:square:7",
+        "37:square:7",
+        "60:triangle:9",
+        "110:square:7",
+        "129:square:7",
+        "152:triangle:9",
+        "203:square:7",
+        "222:square:7",
+        "245:triangle:9",
+        "299:square:7",
+        "318:square:7",
+        "341:triangle:9"
+      ],
+      "control": {
+        "frame": 24064,
+        "member": "pcsx2/right-rail-walk/frames/God of War_frame24064.png",
+        "sha256": "62d3817250b6d23462052dfcdb3a155142d1edfd2c402651ecc923a808b13042"
+      },
+      "trial": {
+        "frame": 24064,
+        "member": "pcsx2/right-rail-strike/frames/God of War_frame24064.png",
+        "sha256": "a08e67d405ea2f4387d2cf7475a4889b5844b070dc5fae535aacfb5b696c6a7e"
+      }
+    },
+    "shortened_route_control": {
+      "matched_byte_for_byte": {
+        "square-first-cyclops": 9,
+        "right-opening-early": 7,
+        "right-opening-late": 9,
+        "right-opening-moving": 8
+      },
+      "differing_pcsx2_capture": {
+        "shorter_sha256": "12356bd3e75ab9fdc2a65ac962105303bd5fdbf7db681f2bc147460c8ad585d3",
+        "longer_sha256": "304e6d4a31f7a2f0fc4a182b6c0312ea64034d2c01b95806a2bbf89ed59a13f2",
+        "width": 597,
+        "height": 448,
+        "different_rgba_pixels": 26
+      },
+      "shorter_image": {
+        "frame": 23904,
+        "member": "pcsx2/right-opening-moving/frames/God of War_frame23904.png",
+        "sha256": "12356bd3e75ab9fdc2a65ac962105303bd5fdbf7db681f2bc147460c8ad585d3"
+      },
+      "longer_image": {
+        "frame": 23904,
+        "member": "pcsx2/right-rail-strike/frames/God of War_frame23904.png",
+        "sha256": "304e6d4a31f7a2f0fc4a182b6c0312ea64034d2c01b95806a2bbf89ed59a13f2"
+      }
+    }
+  },
+  "reference_rope_crossing": {
+    "first_rope": {
+      "first_shared": {
+        "frame": 23912,
+        "member": "pcsx2/ref-air-walk/frames/God of War_frame23912.png",
+        "sha256": "5385a1e4e160cd85783df2dae07cad4857f352693a5e080aec97f0788d58f7be"
+      },
+      "only_added_buttons": [
+        "54:cross:7",
+        "80:cross:7"
+      ],
+      "control": {
+        "frame": 24164,
+        "member": "pcsx2/ref-air-walk/frames/God of War_frame24164.png",
+        "sha256": "bc4e98c09d39c54a9e6f992084b888df0c5d2c83bed48e8626cd8d6b1e1ad063"
+      },
+      "trial": {
+        "frame": 24164,
+        "member": "pcsx2/ref-air-straight/frames/God of War_frame24164.png",
+        "sha256": "d91632920fc4cd7bc77aaec4dade90bd2894917d0c77fd2d5282c605257b36e9"
+      }
+    },
+    "tutorial": {
+      "first_shared": {
+        "frame": 24192,
+        "member": "pcsx2/ref-rope-wait/frames/God of War_frame24192.png",
+        "sha256": "3d0d1d9028d29890b8fc5a46a07ad43bc00dee6754aaeacc2d1a1a380c158270"
+      },
+      "only_added_buttons": [
+        "12:cross:7"
+      ],
+      "control": {
+        "frame": 24480,
+        "member": "pcsx2/ref-rope-wait/frames/God of War_frame24480.png",
+        "sha256": "5be9e257b14f4b8ddf28dd5b1be7a4ab7bc097bae87b17b1c4876714e0cec82e"
+      },
+      "trial": {
+        "frame": 24480,
+        "member": "pcsx2/ref-rope-dismiss/frames/God of War_frame24480.png",
+        "sha256": "594c28af72be3aeacab4a6457716f470d130d7e4ef85b6bf644a481af777d954"
+      }
+    },
+    "swing": {
+      "first_shared": {
+        "frame": 24224,
+        "member": "pcsx2/ref-rope-dismiss/frames/God of War_frame24224.png",
+        "sha256": "c451774662571d435f4ed37b653f81472662edff62e4f1be50156063cc989155"
+      },
+      "only_added_buttons": [
+        "60:circle:232"
+      ],
+      "control": {
+        "frame": 24480,
+        "member": "pcsx2/ref-rope-dismiss/frames/God of War_frame24480.png",
+        "sha256": "594c28af72be3aeacab4a6457716f470d130d7e4ef85b6bf644a481af777d954"
+      },
+      "trial": {
+        "frame": 24480,
+        "member": "pcsx2/ref-rope-swing/frames/God of War_frame24480.png",
+        "sha256": "9ac7b442570e62807f215a244c9b17e2ee1ae3fec9082443bef63347255fbb32"
+      }
+    },
+    "second_rope": {
+      "frame": 24640,
+      "member": "pcsx2/ref-rope-transfer/frames/God of War_frame24640.png",
+      "sha256": "6eea46ce7c060139ba1f5a73772b2dc5ad74975b2861b553da9e6177a7330e2a"
+    },
+    "fresh_process_on_second_rope": {
+      "frame": 24792,
+      "member": "pcsx2/ref-rope2-idle/frames/God of War_frame24792.png",
+      "sha256": "de3557f2aa1a714257465ca72a909b5c852c2e60de0606bcead654c687d2ce24"
+    },
+    "street_landing": {
+      "frame": 24804,
+      "member": "pcsx2/ref-rope2-land/frames/God of War_frame24804.png",
+      "sha256": "4ccd8fa3ba1d8d60fe3622f3cad5f8edd9db653d2527c8dc8ed2f6ba162d82c1"
+    },
+    "fresh_process_on_street": {
+      "frame": 25152,
+      "member": "pcsx2/ref-street-resume/frames/God of War_frame25152.png",
+      "sha256": "3916527cc512f5a2ef2e4f48ee28842fe364ec9f1dfaf1d4978005c4d01e7031"
+    },
+    "identical_relative_commands_with_reloaded": {
+      "ref-rope-transfer": {
+        "native_case": "release-peak",
+        "native_scope": "C777"
+      },
+      "ref-rope2-land": {
+        "native_case": "rope-two-direct",
+        "native_scope": "C777"
+      },
+      "ref-street-to-stairs": {
+        "native_case": "street-forward",
+        "native_scope": "C777"
+      },
+      "ref-stair-title": {
+        "native_case": "stair-up",
+        "native_scope": "C778"
+      },
+      "ref-square-entry": {
+        "native_case": "square-first-cyclops",
+        "native_scope": "C778"
+      },
+      "ref-cyclops-resume": {
+        "native_case": "cyclops-resume",
+        "native_scope": "C778"
+      },
+      "ref-cyclops-opening": {
+        "native_case": "cyclops-opening",
+        "native_scope": "C778"
+      }
+    }
+  },
+  "town_square": {
+    "area_title": [
+      {
+        "frame": 22600,
+        "member": "native/stair-up/frames/frame_22600.ppm",
+        "sha256": "60014f6c217e8fe3d08941a974dabd2d251c998d1181af70a2093a658a031ee0"
+      },
+      {
+        "frame": 25760,
+        "member": "pcsx2/ref-stair-title/frames/God of War_frame25760.png",
+        "sha256": "471db1854a2e27d37043eb4b470b70a05b642812efbe9866b808fb126a978671"
+      }
+    ],
+    "first_cyclops": [
+      {
+        "frame": 23184,
+        "member": "native/square-first-cyclops/frames/frame_23184.ppm",
+        "sha256": "7ee0038204b8a4750ef3370a725db5ad493e9d9f348b671c69ac21c5cc9fcd5f"
+      },
+      {
+        "frame": 26352,
+        "member": "pcsx2/ref-square-entry/frames/God of War_frame26352.png",
+        "sha256": "d17f5515bcb0a9be8932c1af7f06f29f2651ff3bf504ff7b5b30405fb571d1b2"
+      }
+    ],
+    "fresh_processes_reopen_fight": [
+      {
+        "frame": 23232,
+        "member": "native/cyclops-resume/frames/frame_23232.ppm",
+        "sha256": "92cb009563a4302a0defe41130e190a9fed76617468d492cca91f96c42a120ea"
+      },
+      {
+        "frame": 26376,
+        "member": "pcsx2/ref-cyclops-resume/frames/God of War_frame26376.png",
+        "sha256": "95a3876e5180f1476cadf7c6687a0ae2da1b4116de59b692fe68db65d261e412"
+      }
+    ],
+    "combat_active_after_added_attacks": [
+      {
+        "frame": 23548,
+        "member": "native/cyclops-opening/frames/frame_23548.ppm",
+        "sha256": "d2028200e86b3b1d089ea1d6f01e38f5dd57d008810f7aae572425f20f3fc8c5"
+      },
+      {
+        "frame": 26684,
+        "member": "pcsx2/ref-cyclops-opening/frames/God of War_frame26684.png",
+        "sha256": "c340053e04d2f6e098058f8e9bd4df0b1c87161ff510772204bdd4d05a0d6c44"
+      }
+    ],
+    "health_meter": {
+      "reload_before": 30,
+      "reload_after": 30,
+      "pcsx2_before": 80,
+      "pcsx2_after": 72
+    }
+  },
+  "stair_vu1_recordings": {
+    "same_stop_state_and_captures": {
+      "stair-up": {
+        "interpreted_calls": 695,
+        "equal_captures": 12
+      },
+      "stair-diagonal": {
+        "interpreted_calls": 212,
+        "equal_captures": 14
+      }
+    },
+    "different_entry_points": 14,
+    "different_full_recordings": 28,
+    "different_generated_output_within_each_entry": 0,
+    "compiler_sha256": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db",
+    "selection_member": "method/recording-selection.json",
+    "profile_recompiled": false
+  },
+  "checkpoints": {
+    "native": {
+      "square-first-cyclops": {
+        "frame": 23223,
+        "member": "native/square-first-cyclops/end.state",
+        "bytes": 46082327,
+        "sha256": "9c99d9aae68454cdecbaba1e7a322bef2863d1d1918a5e94225279e0e0c726f8"
+      },
+      "cyclops-opening": {
+        "frame": 23559,
+        "member": "native/cyclops-opening/end.state",
+        "bytes": 46711944,
+        "sha256": "47ff49c172747c07852a98c51a3f954a09dd00b2c1f03769f6b78d4785de88f1"
+      }
+    },
+    "pcsx2": {
+      "right-opening-early": {
+        "frame": 23909,
+        "member": "pcsx2/right-opening-early/reference-end.p2s",
+        "bytes": 17738156,
+        "sha256": "25eeddd6c9421aa65375a9769fc1e958f0e679c58329d6b81a50f11f655a7f2b"
+      },
+      "ref-air-straight": {
+        "frame": 24189,
+        "member": "pcsx2/ref-air-straight/reference-end.p2s",
+        "bytes": 17600087,
+        "sha256": "e2eea55981cfb68356bd3f729eb62f8df70dfc40e8ef0917bd8fc1989ff9b027"
+      },
+      "ref-rope-transfer": {
+        "frame": 24669,
+        "member": "pcsx2/ref-rope-transfer/reference-end.p2s",
+        "bytes": 17797230,
+        "sha256": "39b1828996419338478593cfaa7fd59f2f15718be058fd9684cfbadc5d73f20b"
+      },
+      "ref-square-entry": {
+        "frame": 26375,
+        "member": "pcsx2/ref-square-entry/reference-end.p2s",
+        "bytes": 18055785,
+        "sha256": "d69df5d121b889ef55fc70904bc7accba8c034f2264095f23bd3155dad34f19c"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C778-athens-stairway/C778-athens-stairway.zip",
+      "sha256": "f05476f30f84d421f1446f1bc684fe4affe352ac12bcdc9ee8c9bd250b9f9dd2",
+      "bytes": 188030668,
+      "members": 333
+    },
+    "setup": "Extract the scripts, replay plans and selection.json from method/ to a fresh sibling folder of C777. Recreate source.json, recording-stair-up.json, recording-stair-diagonal.json and recording-selection.json with the commands. Keep the C777, C775, C748 and C417 archives, C777 route.py and seal.py, and the modules these scripts load. The two C777 scripts are in method/ in its proof ZIP. Use the C769 runner, its recorded VU compiler and choose-programs.py in the C769 folder. The C769 proof ZIP provides run/choose-programs.py. ImageMagick is used for the one captured pixel comparison. Local process lookup is needed and the Reloaded child retains network and write restrictions.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native native-stairs.json",
+      "python3 -B route.py native native-square.json",
+      "python3 -B route.py native native-square-prefix.json",
+      "python3 -B route.py native native-cyclops.json",
+      "python3 -B route.py pcsx2 pcsx2-flank.json",
+      "python3 -B route.py pcsx2 pcsx2-right-rail.json",
+      "python3 -B route.py pcsx2 pcsx2-right-prefix.json",
+      "python3 -B route.py pcsx2 pcsx2-rope.json",
+      "python3 -B route.py pcsx2 pcsx2-rope-aligned.json",
+      "python3 -B route.py pcsx2 pcsx2-rope-air.json",
+      "python3 -B route.py pcsx2 pcsx2-rope-follow.json",
+      "python3 -B route.py pcsx2 pcsx2-crossing.json",
+      "python3 -B route.py pcsx2 pcsx2-cyclops.json",
+      "python3 -B record-vu.py stairs",
+      "python3 -B record-vu.py stair-diagonal",
+      "python3 -B compare-recordings.py",
+      "python3 -B seal.py"
+    ]
+  },
+  "open_gates": [
+    "Win the Cyclops encounter and reach and verify the next memory-card save in both runtimes.",
+    "Establish timing and state parity under matched game states.",
+    "Integrate the 14 VU1 entry points and replay both stair routes against the retained profile, then measure performance in the normal app."
+  ]
+}
