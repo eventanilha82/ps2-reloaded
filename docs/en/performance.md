@@ -224,6 +224,14 @@ calls to zero with matching 43 captures, state, cycles, PCM and card. The CLI
 reopens the cache headlessly from 1× through 4×. Presented FPS and physical
 audio retain separate acceptance. [C420](../evidence/macos-athens-vu-package.json).
 
+### VU1 in The Road to Athens fight
+
+In C763, `compile-vu` adds the program recorded during the Minotaur fight.
+In headless Metal 2×, interpreted calls fall from 76 to zero between saved
+frames 8,640 and 9,456. The replays preserve cycles, GS counters, final
+state, 48 kHz stereo PCM, the card and 17 captures. Windowed frame
+pacing remains in validation. [C763](../evidence/gow1-athens-fight-vu-aot-c763.json).
+
 ### VU1 at Typhon's entrance and altar
 
 The packaged CLI's `compile-vu` uses 293 recordings from the route in

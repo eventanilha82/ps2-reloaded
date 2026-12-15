@@ -1739,8 +1739,13 @@ and full campaigns explicit.
   AOT acceptance does not close fidelity, campaigns or performance.
   In C762, the fight by the Athens switch logs 76 interpreted VU1 calls
   in Metal 2×. Repeating it records one VU1 program and preserves final
-  state, cycles, 17 captures and the card. Recompilation and performance
-  comparison remain open. [C762](../evidence/gow1-athens-minotaur-lure-c762.json).
+  state, cycles, 17 captures and the card.
+  [C762](../evidence/gow1-athens-minotaur-lure-c762.json).
+  C763 adds that program through `compile-vu --native-gs`. The same
+  headless 2× replay goes from 76 interpreted calls to zero. Whole
+  state, cycles, GS counters, PCM, card and 17 captures match.
+  Windowed frame pacing remains in validation.
+  [C763](../evidence/gow1-athens-fight-vu-aot-c763.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

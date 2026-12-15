@@ -1763,8 +1763,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   No C762, a luta junto à placa de Atenas registra 76 chamadas VU1
   interpretadas em Metal 2×. Uma repetição grava um programa VU1
   e conserva o estado final, os ciclos, 17 capturas e o cartão.
-  A recompilação e a comparação de desempenho seguem abertas.
   [C762](evidence/gow1-athens-minotaur-lure-c762.json).
+  O C763 incorpora esse programa com `compile-vu --native-gs`.
+  As 76 chamadas interpretadas caem a zero no mesmo replay 2× sem
+  janela. Estado completo, ciclos, contadores do GS, PCM, cartão
+  e 17 capturas coincidem. A cadência em janela segue em validação.
+  [C763](evidence/gow1-athens-fight-vu-aot-c763.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

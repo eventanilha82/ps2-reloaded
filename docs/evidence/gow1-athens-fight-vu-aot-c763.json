@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "id": "C763",
+  "date": "2026-12-15",
+  "scope": "GoW I NTSC-U SCUS-97399, incremental VU1 coverage in the Athens Minotaur fight, headless GS/Metal 2\u00d7 with PCSX2 SPU2 and dummy output.",
+  "parents": [
+    "docs/evidence/gow1-athens-minotaur-lure-c762.json",
+    "docs/evidence/gow1-athens-vu-aot-c750.json"
+  ],
+  "source_saved_frame": 8640,
+  "final_saved_frame": 9456,
+  "recording": {
+    "member": "native/record-freeze-and-strike/vu/351033EDCEDAE854_0698.bin",
+    "bytes": 16384,
+    "sha256": "65dddfa68e400c3f3613fb6b25e4ead308090a04c19d31d9b801ed2086e248d1"
+  },
+  "parent": "0d4d0b7ef52227485f40f9bbfc7da3c9e5e60efcc585352d4b511761537a50cc",
+  "child": "05eff9f96f4145b357b846131abf7f51cabd3398b1b23668efc07cbaafb9a6b1",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "changed_generated_files": [
+    "vu1_006.cpp",
+    "vu1_007.cpp",
+    "vu1_008.cpp",
+    "vu1_009.cpp",
+    "vu1_010.cpp",
+    "vu1_011.cpp",
+    "vu1_012.cpp",
+    "vu1_013.cpp",
+    "vu1_014.cpp",
+    "vu1_015.cpp",
+    "vu1_016.cpp",
+    "vu1_017.cpp",
+    "vu1_018.cpp",
+    "vu1_019.cpp",
+    "vu1_020.cpp",
+    "vu1_021.cpp",
+    "vu1_022.cpp",
+    "vu1_023.cpp",
+    "vu1_024.cpp",
+    "vu1_025.cpp",
+    "vu1_026.cpp",
+    "vu1_027.cpp",
+    "vu1_028.cpp",
+    "vu1_029.cpp",
+    "vu1_030.cpp",
+    "vu1_031.cpp",
+    "vu1_032.cpp",
+    "vu1_033.cpp",
+    "vu1_034.cpp",
+    "vu1_table.cpp"
+  ],
+  "cli_sha256": "5d7af3078bc16994153ecf2ece204a76ce1c96709ad33d4e91eeb94fd30c23b7",
+  "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "outcomes": {
+    "before": {
+      "stop": [
+        9457,
+        46529560081,
+        "frame limit reached"
+      ],
+      "runner_sha256": "eb7de569a8dbd77f137b3f60e65685683ad77fc921b66c45f5633f24e5ff77ba",
+      "state_sha256": "b5773236dcfde5a21fe440c6c7975d00cbc58bb017e697657bcd2431789163f7",
+      "seed_sha256": "ab305f265fb50641507f9d1baf83ae3e9963a75e7831f4acee850847e8562a04",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 76,
+      "gs": [
+        "9457",
+        "1775424374",
+        "248651676",
+        "0"
+      ],
+      "images": {
+        "frame_08688.ppm": "201fc7504f02414f3dfd766d567465d8dcfd3f82d23f1b648091d885119d82d9",
+        "frame_08736.ppm": "2f2b64d1c6ee91b401950b60a61ff3f9892ea1e35a4f4a206a951cea7ba9593e",
+        "frame_08784.ppm": "db4b253c27ef1e1f380947dc9436371bb176f7545889dbc96748a3c049f77a7a",
+        "frame_08832.ppm": "da9cbb02356ffe0b1bce88ba791a77292c0626ac08cbdf0cecbec0bde252be8f",
+        "frame_08880.ppm": "50803b4e0df5215004d5838ab3859b48b0fde3f281fa9dae5571d187e0c779a5",
+        "frame_08928.ppm": "833fa3419bde711c18d80b1b0e7de8625173d25b27e328b31283c9263b1a5ff7",
+        "frame_08976.ppm": "4eb2354bcc8fa85a3e184ec759e8138cd27faff720e04c0cbaa0684608f6d97a",
+        "frame_09024.ppm": "998ba1592af2d49946ad74623d7a4a568c5a2b8359a9b09bb288e2ad874b3223",
+        "frame_09072.ppm": "3ac96eb156d5bd03e163a5cdc39b332197dbe2a8f2b01f9b290545c17f66af00",
+        "frame_09120.ppm": "62575946d7c6edab5ebbcd78ca8315e4420015a8c69594c480b0512224199d29",
+        "frame_09168.ppm": "7482fd46504938a39388eaa51766545449134dccd4c040e942bdeb169d810ea5",
+        "frame_09216.ppm": "b7bb3de46d5b557882e4ca559522073aab758ff8686d512b689786b4f394f0de",
+        "frame_09264.ppm": "8be100a147d3203f193360ddd2714dbb9737537737747f9e712c2529fdedacd9",
+        "frame_09312.ppm": "d5cea578b0fb6d2ac2cf1a424d55475f7e8d8262c7e36a4cdf77aa8c47ff3759",
+        "frame_09360.ppm": "cab9af5da52fc5c64e1a2f8036f8f19aa54a945042b8126729e56404f1683ba5",
+        "frame_09408.ppm": "6a243fb64a2cb666d05c7ebe292e46e108b11af40592330ce9656c9af3ee6d9b",
+        "frame_09456.ppm": "ca2eae94b3866ab1e173467b3614e27ebcb8d700a0ef281f400f5fde40728a8f"
+      },
+      "pcm": {
+        "sample_frames": 654258,
+        "peak_s16": 32766,
+        "pcm_sha256": "93cbdd229a6d73a0d0d4d6ec784932ba3d85265922d9b67608df13ae096e8f61"
+      }
+    },
+    "after": {
+      "stop": [
+        9457,
+        46529560081,
+        "frame limit reached"
+      ],
+      "runner_sha256": "27d2b1b5436d74237f814a0629a79ee0909246459d318a1ea55176a44d9c180c",
+      "state_sha256": "b5773236dcfde5a21fe440c6c7975d00cbc58bb017e697657bcd2431789163f7",
+      "seed_sha256": "ab305f265fb50641507f9d1baf83ae3e9963a75e7831f4acee850847e8562a04",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 0,
+      "gs": [
+        "9457",
+        "1775424374",
+        "248651676",
+        "0"
+      ],
+      "images": {
+        "frame_08688.ppm": "201fc7504f02414f3dfd766d567465d8dcfd3f82d23f1b648091d885119d82d9",
+        "frame_08736.ppm": "2f2b64d1c6ee91b401950b60a61ff3f9892ea1e35a4f4a206a951cea7ba9593e",
+        "frame_08784.ppm": "db4b253c27ef1e1f380947dc9436371bb176f7545889dbc96748a3c049f77a7a",
+        "frame_08832.ppm": "da9cbb02356ffe0b1bce88ba791a77292c0626ac08cbdf0cecbec0bde252be8f",
+        "frame_08880.ppm": "50803b4e0df5215004d5838ab3859b48b0fde3f281fa9dae5571d187e0c779a5",
+        "frame_08928.ppm": "833fa3419bde711c18d80b1b0e7de8625173d25b27e328b31283c9263b1a5ff7",
+        "frame_08976.ppm": "4eb2354bcc8fa85a3e184ec759e8138cd27faff720e04c0cbaa0684608f6d97a",
+        "frame_09024.ppm": "998ba1592af2d49946ad74623d7a4a568c5a2b8359a9b09bb288e2ad874b3223",
+        "frame_09072.ppm": "3ac96eb156d5bd03e163a5cdc39b332197dbe2a8f2b01f9b290545c17f66af00",
+        "frame_09120.ppm": "62575946d7c6edab5ebbcd78ca8315e4420015a8c69594c480b0512224199d29",
+        "frame_09168.ppm": "7482fd46504938a39388eaa51766545449134dccd4c040e942bdeb169d810ea5",
+        "frame_09216.ppm": "b7bb3de46d5b557882e4ca559522073aab758ff8686d512b689786b4f394f0de",
+        "frame_09264.ppm": "8be100a147d3203f193360ddd2714dbb9737537737747f9e712c2529fdedacd9",
+        "frame_09312.ppm": "d5cea578b0fb6d2ac2cf1a424d55475f7e8d8262c7e36a4cdf77aa8c47ff3759",
+        "frame_09360.ppm": "cab9af5da52fc5c64e1a2f8036f8f19aa54a945042b8126729e56404f1683ba5",
+        "frame_09408.ppm": "6a243fb64a2cb666d05c7ebe292e46e108b11af40592330ce9656c9af3ee6d9b",
+        "frame_09456.ppm": "ca2eae94b3866ab1e173467b3614e27ebcb8d700a0ef281f400f5fde40728a8f"
+      },
+      "pcm": {
+        "sample_frames": 654258,
+        "peak_s16": 32766,
+        "pcm_sha256": "93cbdd229a6d73a0d0d4d6ec784932ba3d85265922d9b67608df13ae096e8f61"
+      }
+    }
+  },
+  "original_profile_and_inputs_preserved": true,
+  "equal": {
+    "stop": true,
+    "state_sha256": true,
+    "seed_sha256": true,
+    "card_sha256": true,
+    "gs": true,
+    "images": true,
+    "pcm": true
+  },
+  "retained_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C763-athens-fight-vu-aot/retained-runners/05eff9f96f4145b357b846131abf7f51cabd3398b1b23668efc07cbaafb9a6b1",
+    "runner_sha256": "27d2b1b5436d74237f814a0629a79ee0909246459d318a1ea55176a44d9c180c",
+    "origin_sha256": "05eff9f96f4145b357b846131abf7f51cabd3398b1b23668efc07cbaafb9a6b1",
+    "inventory_files": 24
+  },
+  "continuation_inputs": 630,
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C763-athens-fight-vu-aot/C763-athens-fight-vu-aot.zip",
+    "sha256": "de10f7daeb2d18e1dd45faea70f90e9faea6d7d1f9779be96fd54e0086314d84",
+    "bytes": 16602756,
+    "entries": 661
+  },
+  "reproduction": [
+    "Reuse the pinned C750 launcher and Metal source. The C750-cleanup.json receipt identifies the archived predecessor build stage and registered v47 profile. Keep the C762 archive and owned C748 card available.",
+    "Run python3 -B extend.py from a fresh sibling directory while the earlier temporary root is absent.",
+    "The helper clones the predecessor stage to its registered path, runs the normal compile-vu CLI and replays both artifacts with the same C762 input. The private archive includes command and exit receipts. Its continuation inventory is for the next build from C763."
+  ],
+  "open_gates": [
+    "Windowed frame pacing and physical listening during transitions.",
+    "Reference gate crossing, both campaigns and broader VU coverage."
+  ]
+}

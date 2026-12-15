@@ -228,6 +228,15 @@ interpretadas a zero, com as mesmas 43 capturas, estado, ciclos, PCM e
 cartão. A CLI reabre o cache de 1× a 4× sem janela. FPS de apresentação
 e áudio físico mantêm aceite próprio. [C420](evidence/macos-athens-vu-package.json).
 
+### VU1 no combate de The Road to Athens
+
+No C763, `compile-vu` incorpora o programa registrado no combate dos
+Minotauros. Em Metal 2× sem janela, as chamadas interpretadas caem de
+76 a zero entre os quadros salvos 8.640 e 9.456. Os replays preservam
+ciclos, contadores do GS, estado final, PCM estéreo a 48 kHz, cartão
+e 17 capturas. A medição de cadência em janela segue aberta.
+[C763](evidence/gow1-athens-fight-vu-aot-c763.json).
+
 ### VU1 na entrada e no altar de Typhon
 
 O `compile-vu` da CLI empacotada usa 293 gravações do trecho num estado
