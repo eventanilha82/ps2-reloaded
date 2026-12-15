@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "id": "C720",
+  "date": "2026-12-15",
+  "scope": "GoW II SCUS-97481, staged input replays from the C719 Theseus checkpoints in Reloaded GS/Metal 2x and PCSX2 software 1x.",
+  "input_checkpoints": {
+    "previous_receipt": "docs/evidence/gow2-theseus-minotaurs-c719.json",
+    "previous_proof_sha256": "f9b8749cbf30ded6fabed9d932236f3718e9a0260f21257d1efa8f82fc1970ad",
+    "reloaded": {
+      "frame": 141178,
+      "sha256": "a5aff75610bec4a1b5d70c8bb8065448b8fe71707650ec6b20b80750d6385245",
+      "version": 46,
+      "bytes": 47091676
+    },
+    "reloaded_runner": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/retail/state/native-gs/artifacts/8309c221d79421423f0f7295104e848b5ed0131b9c269e947cf0b48ddeaa9e74/ps2run",
+      "sha256": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51"
+    },
+    "pcsx2": {
+      "frame": 142965,
+      "sha256": "951412fcd65dfc3580bfeb46760eba00f2ce29989ab4e34586831eb9243e8ce8",
+      "bytes": 18772412,
+      "ee_ram_sha256": "ed28d8e830c04ce17108d84bc86efdf873c99a7e0d421d3476fcbf0f62b6b6ae"
+    },
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "trials": {
+    "reloaded/wave-rage-launch": {
+      "seed": "base",
+      "span": 480,
+      "stop": [
+        141658,
+        696974344201,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-rage-launch/result.json"
+    },
+    "reloaded/wave-plume": {
+      "seed": "wave-rage-launch",
+      "span": 420,
+      "stop": [
+        142077,
+        699035874484,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-plume/result.json"
+    },
+    "reloaded/wave-clear-corner": {
+      "seed": "wave-rage-launch",
+      "span": 480,
+      "stop": [
+        142137,
+        699331081685,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-clear-corner/result.json"
+    },
+    "reloaded/wave-air-grapple": {
+      "seed": "wave-clear-corner",
+      "span": 540,
+      "stop": [
+        142676,
+        701983026362,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-air-grapple/result.json"
+    },
+    "reloaded/retry-menu-ready": {
+      "seed": "wave-plume",
+      "span": 300,
+      "stop": [
+        142376,
+        700506990366,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/retry-menu-ready/result.json"
+    },
+    "reloaded/matched-retry": {
+      "seed": "retry-menu-ready",
+      "span": 840,
+      "stop": [
+        143215,
+        704634971043,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/matched-retry/result.json"
+    },
+    "reloaded/matched-approach": {
+      "seed": "matched-retry",
+      "span": 1320,
+      "stop": [
+        144534,
+        711124609321,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/matched-approach/result.json"
+    },
+    "reloaded/matched-blue-pressure": {
+      "seed": "matched-approach",
+      "span": 1440,
+      "stop": [
+        145973,
+        718204662003,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/matched-blue-pressure/result.json"
+    },
+    "reloaded/resume-pair": {
+      "seed": "matched-blue-pressure",
+      "span": 120,
+      "stop": [
+        146092,
+        718790156282,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/resume-pair/result.json"
+    },
+    "pcsx2/spaced-bow": {
+      "seed": "base",
+      "span": 720,
+      "stop": [
+        143685,
+        706947094299,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/spaced-bow/result.json"
+    },
+    "pcsx2/keep-bow-distance": {
+      "seed": "spaced-bow",
+      "span": 840,
+      "stop": [
+        144525,
+        711079995099,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/keep-bow-distance/result.json"
+    },
+    "pcsx2/ground-break": {
+      "seed": "keep-bow-distance",
+      "span": 900,
+      "stop": [
+        145425,
+        715508103099,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/ground-break/result.json"
+    },
+    "pcsx2/ground-parry-bursts": {
+      "seed": "ground-break",
+      "span": 1440,
+      "stop": [
+        146865,
+        722593075899,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/ground-parry-bursts/result.json"
+    },
+    "pcsx2/ground-openings": {
+      "seed": "ground-parry-bursts",
+      "span": 1260,
+      "stop": [
+        148125,
+        728792427099,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/ground-openings/result.json"
+    },
+    "pcsx2/retry-menu-ready": {
+      "seed": "ground-openings",
+      "span": 300,
+      "stop": [
+        148425,
+        730268463099,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/retry-menu-ready/result.json"
+    },
+    "pcsx2/matched-retry": {
+      "seed": "retry-menu-ready",
+      "span": 840,
+      "stop": [
+        149265,
+        734401363899,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/matched-retry/result.json"
+    },
+    "pcsx2/matched-approach": {
+      "seed": "matched-retry",
+      "span": 1320,
+      "stop": [
+        150585,
+        740895922299,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/matched-approach/result.json"
+    },
+    "pcsx2/matched-blue-pressure": {
+      "seed": "matched-approach",
+      "span": 1440,
+      "stop": [
+        152025,
+        747980895099,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/matched-blue-pressure/result.json"
+    },
+    "pcsx2/resume-pair": {
+      "seed": "matched-blue-pressure",
+      "span": 120,
+      "stop": [
+        152145,
+        748571309499,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/resume-pair/result.json"
+    }
+  },
+  "observations": {
+    "reloaded": "Two routes start from the same minotaur-wave state. The wider dodge route stays active and the other reaches defeat. After restart, the same controller script used on PCSX2 restores health and lands ground attacks.",
+    "matched_controller_labels": [
+      "matched-retry",
+      "matched-approach",
+      "matched-blue-pressure",
+      "resume-pair"
+    ],
+    "pcsx2": "A separate ground sequence reaches 15 hits. The regular restart restores health. The matched controller replay resumes ground combat and lands attacks after the restart.",
+    "frames": {
+      "reloaded_wave_defeat": {
+        "member": "reloaded/wave-plume/frames/frame_142030.jpg",
+        "sha256": "fbb9b214a8f724958ce4cb1e9493f2dd6cba5f664ef63dfce0ccce58af64d302"
+      },
+      "reloaded_wave_survival": {
+        "member": "reloaded/wave-clear-corner/frames/frame_142080.jpg",
+        "sha256": "0bea177530c4b71ce62132581e10ed13ae7a4e3dab0792a150283c0570cfcbdf"
+      },
+      "reloaded_wave_hits": {
+        "member": "reloaded/wave-air-grapple/frames/frame_142470.jpg",
+        "sha256": "838afaf2c5e93b180a191bdb1f0a057fedac27ed3248334fc03b7548a824d789"
+      },
+      "reloaded_retry_menu": {
+        "member": "reloaded/retry-menu-ready/frames/frame_142320.jpg",
+        "sha256": "aecc1d74ac16aa725b43d4377943e825007fee50720cbf55debea2ed0fc81da4"
+      },
+      "reloaded_health_restored": {
+        "member": "reloaded/matched-retry/frames/frame_142660.jpg",
+        "sha256": "912110417cf8033cb6803b705b8994055ee64efa9fa57302f73fdbbb5535883e"
+      },
+      "reloaded_ground_combo": {
+        "member": "reloaded/matched-approach/frames/frame_144320.jpg",
+        "sha256": "ee38114d13099eaf97fe43a924eb56a368a517e9b4c09989a747a4732c6692ce"
+      },
+      "pcsx2_ground_combo": {
+        "member": "pcsx2/keep-bow-distance/frames/God of War II_frame144340.jpg",
+        "sha256": "4ada1f03ec6b79b348a19c62987fb6daf1f604edf9254a138f3c9eb82b5fab90"
+      },
+      "pcsx2_retry_menu": {
+        "member": "pcsx2/retry-menu-ready/frames/God of War II_frame148380.jpg",
+        "sha256": "3ec921e986a33e20ec8570225d1826530a97c3e603959dbe9ad9a17ae0480310"
+      },
+      "pcsx2_health_restored": {
+        "member": "pcsx2/matched-retry/frames/God of War II_frame148680.jpg",
+        "sha256": "746c65bd222bc5171592a3139c6e1fdbd7933b4a0d9a3e0ab734234ac9fa0254"
+      },
+      "pcsx2_matched_combo": {
+        "member": "pcsx2/matched-approach/frames/God of War II_frame150260.jpg",
+        "sha256": "aa682b3f65860240282719244e97d6a6209a3c5b65286ec18af20a57865193ff"
+      },
+      "reloaded_resume": {
+        "member": "reloaded/resume-pair/frames/frame_146080.jpg",
+        "sha256": "25e250ba8c2ec92ecd6367ec4094388a240973c095b0cd781601ecca84f85f33"
+      },
+      "pcsx2_resume": {
+        "member": "pcsx2/resume-pair/frames/God of War II_frame152120.jpg",
+        "sha256": "6def589f4ce03197999406e007705fd9a93a676317dd35de27d6bfca5558c8f3"
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "a5aff75610bec4a1b5d70c8bb8065448b8fe71707650ec6b20b80750d6385245",
+      "target": {
+        "frame": 146091,
+        "sha256": "14437bae75a9c89dcb292c4303dd8104bfb4b6888d4b0ad2a4aef6396a3a8657",
+        "version": 46
+      },
+      "bytes": 46041173,
+      "delta_sha256": "70d2bea389ab4dc1dec5ff4eda5c7deb5ca5a4c466e9c57e077bcc501fb4f2b1"
+    },
+    "pcsx2": {
+      "frame": 152145,
+      "sha256": "20ee56e7769f8fc508c0cf484e98623a18e4dd8174c0bf57399b947b49f6de48",
+      "bytes": 18825752,
+      "ee_ram_sha256": "1566520bf5015129e53d946eea4acf6316cc2427db3e66c2d248e4ba57364580"
+    },
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-15/C720-theseus-progression/C720-theseus-progression-proof.zip",
+    "sha256": "0d7ba114063dc894c3c370097df498a5b2a1570f78d1dac1c10818aeec45832a",
+    "bytes": 33147855,
+    "entries": 228
+  },
+  "reproduction": {
+    "method": "replay.py",
+    "inputs": "start.json",
+    "plans": "plans.json"
+  },
+  "limits": "The matched inputs start from independently reached defeat menus. The corresponding restored game states and exact timing are separate. Both fresh processes complete 120 frames. Victory and the PCSX2 roof phase remain open."
+}

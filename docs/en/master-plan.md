@@ -1449,6 +1449,11 @@ open while independent work may continue.
   from the defeat menu restores health and resumes the ground duel.
   Both resumes complete 120 frames and preserve the cards.
   [C719](../evidence/gow2-theseus-minotaurs-c719.json).
+  C720 starts from defeat menus reached independently in each runtime.
+  Four replays share the controller inputs and cover 3,720 frames per
+  runtime. Health returns after the restart. The sampled ground fight
+  shows 13 hits in Reloaded and 14 in PCSX2. The final resume preserves
+  both cards. [C720](../evidence/gow2-theseus-matched-retry-c720.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

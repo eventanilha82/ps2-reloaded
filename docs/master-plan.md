@@ -1467,6 +1467,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No PCSX2, o reinício pelo menu de derrota restaura a vida e retoma o
   duelo no piso. As duas retomadas completam 120 quadros e preservam os
   cartões. [C719](evidence/gow2-theseus-minotaurs-c719.json).
+  O C720 parte dos menus de derrota alcançados em cada runtime. Quatro
+  replays repetem os comandos e cobrem 3.720 quadros por lado. A vida
+  volta após o reinício, e as amostras do duelo no piso mostram 13
+  acertos no Reloaded e 14 no PCSX2. A última retomada preserva os
+  cartões. [C720](evidence/gow2-theseus-matched-retry-c720.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

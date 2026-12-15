@@ -586,6 +586,13 @@ derrota. A retomada final do PCSX2 usa o checkpoint anterior em combate,
 pois a sequência mais longa chega à derrota. A fase do telhado segue em
 homologação. [C706](evidence/gow2-theseus-defense-c706.json).
 
+O Reloaded alcança a primeira onda de minotauros. Em outro ensaio, ambos
+os runtimes reiniciam o duelo no piso a partir do menu de derrota com a
+mesma sequência de controle e reabrem em combate. A fase do telhado no
+PCSX2, a vitória e a equivalência de estado e timing seguem abertas.
+[Onda de minotauros](evidence/gow2-theseus-minotaurs-c719.json) ·
+[Reinício comparado](evidence/gow2-theseus-matched-retry-c720.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

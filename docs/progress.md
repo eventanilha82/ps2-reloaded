@@ -43,8 +43,11 @@ motores e mecanismos com uma terceira ISO comercial.
   arco de Tífon e reabre com Teseu disparando de cima. O PCSX2 reabre o
   duelo no piso. No C719, o Reloaded chega à primeira onda de minotauros
   e reabre durante a luta. No PCSX2, o menu de derrota reinicia o duelo
-  no piso com vida restaurada. Os dois cartões conservam o hash. A fase
-  do telhado no PCSX2 e a vitória nos dois runtimes seguem abertas.
+  no piso com vida restaurada. No C720, os dois runtimes restauram a
+  vida ao confirmar o reinício com Cruz e voltam a acertar Teseu no piso
+  com a mesma sequência de comandos. Os dois checkpoints reabrem, com
+  os cartões intactos. A fase do telhado no PCSX2 e a vitória nos dois
+  runtimes seguem abertas.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
@@ -68,6 +71,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Contra-ataques e retomadas](evidence/gow2-theseus-counter-flow-c712.json) ·
   [Transição para o telhado](evidence/gow2-theseus-roof-c718.json) ·
   [Minotauros e reinício do duelo](evidence/gow2-theseus-minotaurs-c719.json) ·
+  [Comparação do reinício com os mesmos comandos](evidence/gow2-theseus-matched-retry-c720.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O

@@ -586,6 +586,13 @@ The final PCSX2 resume uses the earlier active checkpoint because the
 longer route ends in defeat. The rooftop phase remains in qualification.
 [C706](../evidence/gow2-theseus-defense-c706.json).
 
+Reloaded reaches the first minotaur wave. In a separate test, both runtimes
+restart the ground duel from the defeat menu under the same controller
+sequence and reopen in combat. The rooftop phase in PCSX2, victory, and
+state and timing equivalence remain open.
+[Minotaur wave](../evidence/gow2-theseus-minotaurs-c719.json) ·
+[Restart comparison](../evidence/gow2-theseus-matched-retry-c720.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need
