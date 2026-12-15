@@ -141,6 +141,10 @@ motores e mecanismos com uma terceira ISO comercial.
   A repetição com o mesmo ZIP para ao encontrar um link no perfil das
   ferramentas dentro do cache de dependências.
   [C768](evidence/windows-x86-aligned-retail-c768.json).
+  A candidata do C770 compila em MSVC e passa nove testes do supervisor.
+  O build a frio de GoW I instala zlib, PNG, JPEG e FreeType em um novo
+  slot. A configuração de zstd atinge o prazo interno antes do AOT.
+  [C770](evidence/windows-retail-cmake-helper-c770.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

@@ -2788,6 +2788,10 @@ esticar a saída não atende ao critério.
   link no perfil dentro do cache de dependências. Os dois ensaios
   terminam antes do AOT do jogo.
   [C768](evidence/windows-x86-aligned-retail-c768.json).
+  A candidata MSVC do C770 passa nove testes do supervisor e instala
+  zlib, PNG, JPEG e FreeType a frio. O CMake do zstd para no prazo de
+  120 s, antes de recompilar código do jogo.
+  [C770](evidence/windows-retail-cmake-helper-c770.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

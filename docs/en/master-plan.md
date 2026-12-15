@@ -2754,6 +2754,10 @@ stretched output does not satisfy the requirement.
   remains active. The retry stops before CMake when the cache audit finds
   a link in the tool profile. Both runs stop before game AOT.
   [C768](../evidence/windows-x86-aligned-retail-c768.json).
+  The C770 MSVC candidate passes nine supervisor tests and installs
+  zlib, PNG, JPEG and FreeType from a cold build. The zstd configure
+  stops at its 120-second deadline before recompiling game code.
+  [C770](../evidence/windows-retail-cmake-helper-c770.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

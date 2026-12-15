@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "C770",
+  "date": "2026-12-15",
+  "scope": "Rebuild the launcher with MSVC and exercise cold retail dependency preparation in the prepared offline Windows Server 2022 x86_64 QEMU guest.",
+  "candidate": {
+    "source_base": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+    "rust_patch_sha256": "f08fdaefc950ad47e97bef06d8f70e6c1ee34e82e6f1a325a5b27b5a363b4b3f",
+    "native_source_tree": "2626673a05c556990d18558947006b9ff09dad81",
+    "launcher_sha256": "b16f03a97052def716681add643d464c3373374d14b9647fe570ba17b412868e",
+    "windows_job_tests_passed": 9,
+    "windows_job_tests_ignored": 1
+  },
+  "unchanged_package_sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+  "input_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "cold_build": {
+    "new_dependency_slot": "18c0a11a08571333",
+    "libraries_installed_before_stop_bytes": {
+      "zs.lib": 154746,
+      "libpng16_static.lib": 516852,
+      "jpeg-static.lib": 1075936,
+      "freetype.lib": 1327840
+    },
+    "zlib_cmake_build_and_install": true,
+    "retail_build_helper_stop_marker": false,
+    "helper_stop_observed_in_focused_job_test": true,
+    "stop_phase": "CMake configuration of zstd 1.5.7",
+    "last_log_event": "Performing Test CXX_FLAG_WA_NOEXECSTACK",
+    "internal_configure_deadline_seconds": 120,
+    "build_command_wall_seconds": 614.0,
+    "launcher_exit": 1,
+    "launcher_waited": true,
+    "scoped_processes_remaining": 0,
+    "harness_forced_timeout": false,
+    "vm_shutdown_exit": 0,
+    "game_aot_started": false,
+    "warp_executed": false
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C770-windows-cmake-helper/C770-windows-cmake-helper-proof.zip",
+    "sha256": "1234da376c2a449a986dd36a3bbaf9afbbaeb4c32f7aa507b8872c5b59ededb8",
+    "bytes": 228018,
+    "entries": 51
+  },
+  "open_gates": [
+    "Complete zstd configuration and the rest of the dependency build.",
+    "Repeat under the profile isolation correction and verify warm cache reuse.",
+    "Build and run the commercial game on Windows."
+  ]
+}

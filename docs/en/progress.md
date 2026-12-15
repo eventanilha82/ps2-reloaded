@@ -140,6 +140,10 @@ engines and mechanisms with a third retail ISO.
   The retry with the same ZIP finds a link in the tool profile inside
   the dependency cache and stops.
   [C768](../evidence/windows-x86-aligned-retail-c768.json).
+  The C770 candidate builds with MSVC and passes nine supervisor tests.
+  The cold GoW I build installs zlib, PNG, JPEG and FreeType in a new
+  slot. The zstd configure reaches the internal deadline before AOT.
+  [C770](../evidence/windows-retail-cmake-helper-c770.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the
