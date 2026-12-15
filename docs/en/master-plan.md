@@ -667,6 +667,10 @@ open while independent work may continue.
   reopen for 120 frames with 100 health and unchanged memory cards.
   The exterior, bridge and next save remain open.
   [C737](../evidence/gow1-athens-main-hall-c737.json).
+  C741 follows the lower corridor. Walking with three rolls brings both
+  runtimes to the same gate with an R2 prompt and 97/98 health. Both
+  checkpoints reopen for 120 frames with unchanged memory cards. Crossing
+  the gate and reaching the next save remain open. [C741](../evidence/gow1-athens-exit-gate-c741.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
