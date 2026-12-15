@@ -217,6 +217,11 @@ ambos na sala. Uma variação do PCSX2 registra a grade aberta no quadro
 com o cartão intacto. A travessia no PCSX2 segue em validação.
 [Abertura da grade](evidence/gow1-athens-gate-replay-c759.json).
 
+No PCSX2, Kratos despedaça um Minotauro, abre o baú de magia e retorna à
+placa. A retomada junto à placa conserva o cartão. Os ensaios com salto
+ou esquiva e outro feitiço terminam do lado da sala.
+[Combate e baú de magia](evidence/gow1-athens-minotaur-lure-c762.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

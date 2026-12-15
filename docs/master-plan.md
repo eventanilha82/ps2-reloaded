@@ -717,6 +717,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   no quadro 8928 e fechada no 8976. A retomada com salto ou um
   segundo feitiço volta a encontrar a grade fechada.
   [C759](evidence/gow1-athens-gate-replay-c759.json).
+  No C762, o PCSX2 despedaça um Minotauro e abre o baú de magia.
+  Kratos volta à placa com o adversário em aproximação. O pouso
+  observado no controle orienta as duas tentativas de petrificação
+  com salto ou esquiva. Ambas terminam do lado da sala.
+  O checkpoint junto à placa reabre com o cartão preservado.
+  [C762](evidence/gow1-athens-minotaur-lure-c762.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -1754,6 +1760,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   o estado inteiro, PCM, ciclos, cartão e 89 capturas. [C210](evidence/gow2-typhon-vu-aot.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
+  No C762, a luta junto à placa de Atenas registra 76 chamadas VU1
+  interpretadas em Metal 2×. Uma repetição grava um programa VU1
+  e conserva o estado final, os ciclos, 17 capturas e o cartão.
+  A recompilação e a comparação de desempenho seguem abertas.
+  [C762](evidence/gow1-athens-minotaur-lure-c762.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

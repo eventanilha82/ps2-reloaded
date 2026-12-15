@@ -710,6 +710,12 @@ open while independent work may continue.
   frame 8928 and closed at 8976. Both the jump and the second cast
   from that checkpoint reach the closed gate.
   [C759](../evidence/gow1-athens-gate-replay-c759.json).
+  In C762, PCSX2 shatters one Minotaur and opens the magic chest.
+  Kratos returns to the switch with the enemy approaching. The
+  landing in the control run guides the cast timing in the jump and
+  dodge trials. Both end on the room side.
+  The checkpoint by the switch reopens with the card preserved.
+  [C762](../evidence/gow1-athens-minotaur-lure-c762.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -1731,6 +1737,10 @@ and full campaigns explicit.
   state, PCM, cycles, card, and 89 captures. [C210](../evidence/gow2-typhon-vu-aot.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+  In C762, the fight by the Athens switch logs 76 interpreted VU1 calls
+  in Metal 2×. Repeating it records one VU1 program and preserves final
+  state, cycles, 17 captures and the card. Recompilation and performance
+  comparison remain open. [C762](../evidence/gow1-athens-minotaur-lure-c762.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

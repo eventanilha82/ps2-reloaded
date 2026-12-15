@@ -219,6 +219,11 @@ frame 8928 and closed at 8976. The checkpoint before closure reopens
 with the card intact. The PCSX2 crossing remains in validation.
 [Gate opening](../evidence/gow1-athens-gate-replay-c759.json).
 
+In PCSX2, Kratos shatters a Minotaur, opens the magic chest and returns
+to the switch. Resuming by the switch preserves the card. The trials
+with a jump or dodge and a second cast end on the room side.
+[Fight and magic chest](../evidence/gow1-athens-minotaur-lure-c762.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "C762",
+  "date": "2026-12-15",
+  "scope": "GoW I NTSC-U SCUS-97399. Matched Minotaur fight inputs and reference gate setup from the C759 route.",
+  "parents": [
+    "docs/evidence/gow1-athens-gate-replay-c759.json",
+    "docs/evidence/gow1-athens-minotaur-room-c753.json",
+    "docs/evidence/gow1-athens-vu-aot-c750.json"
+  ],
+  "strategy_reference": {
+    "url": "https://www.gamespot.com/articles/god-of-war-walkthrough/1100-6121675/",
+    "section": "The Road to Athens",
+    "use": "The walkthrough identifies luring and petrifying a Minotaur on the switch and the magic chest on the right."
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes": {
+    "native": 3,
+    "pcsx2": 24
+  },
+  "matched_fight": {
+    "source_saved_frame": 8640,
+    "input_plan": "freeze-and-strike",
+    "end_saved_frame": 9456,
+    "native": {
+      "sha256": "b5773236dcfde5a21fe440c6c7975d00cbc58bb017e697657bcd2431789163f7",
+      "frame": 9456,
+      "stop": [
+        9457,
+        46529560081,
+        "frame limit reached"
+      ],
+      "vu_interpreted_calls": 76,
+      "health_meter": 97
+    },
+    "pcsx2": {
+      "sha256": "7e6175991250f7f19782e9f456c51de7c11af683e41e8decc8f1d03b856babbe",
+      "frame": 9456,
+      "stop": [
+        9456,
+        46524330765,
+        "frame limit reached"
+      ],
+      "health_meter": 100
+    },
+    "frame_9072": {
+      "native": {
+        "frame": 9072,
+        "member": "native/freeze-and-strike/frames/frame_09072.ppm",
+        "sha256": "3ac96eb156d5bd03e163a5cdc39b332197dbe2a8f2b01f9b290545c17f66af00"
+      },
+      "pcsx2": {
+        "frame": 9072,
+        "member": "pcsx2/freeze-and-strike/frames/God of War_frame09072.png",
+        "sha256": "4b55dfc951de44535d523d8c4fcd45e8ca606f7cf2090a1dcba8de21f084e6b8"
+      }
+    },
+    "visual_observation": "PCSX2 displays the shattered-enemy feedback and releases orbs. Reloaded is still striking a Minotaur at this sampled frame."
+  },
+  "reference_progress": {
+    "observations": [
+      "The reference opens the magic chest, with blue orbs visible at frame 10104.",
+      "Kratos stands on the switch and the gate is raised at frame 10896.",
+      "The Minotaur approaches the plate after retreat. The landing in the control run provides the timing reference for the jump and dodge casts. Both end on the room side."
+    ],
+    "frames": {
+      "magic_chest": {
+        "frame": 10104,
+        "member": "pcsx2/open-magic-diagonal/frames/God of War_frame10104.png",
+        "sha256": "ab2b8e65be54ccb3a282f3c58b1d708e0e18b9094d295c07b46d0e95f88f1ef4"
+      },
+      "plate_with_player": {
+        "frame": 10896,
+        "member": "pcsx2/retreat-to-plate/frames/God of War_frame10896.png",
+        "sha256": "66f217c739d05612bc8267cf4907b89c8b25d007303e20add690e208ad2de135"
+      },
+      "minotaur_after_jump": {
+        "frame": 11112,
+        "member": "pcsx2/wait-center/frames/God of War_frame11112.png",
+        "sha256": "da75c38c16c1e328cf6a8efe9494592a41949db7c0016e87feba9cd5c4387a24"
+      },
+      "jump_then_cast_stop_side": {
+        "frame": 11802,
+        "member": "pcsx2/jump-then-cast/frames/God of War_frame11802.png",
+        "sha256": "250936f3d8f69a664e3f484b19c892675fb29d715264a7a66ad41214c44e2f4f"
+      },
+      "dodge_then_cast_stop_side": {
+        "frame": 11802,
+        "member": "pcsx2/dodge-then-cast/frames/God of War_frame11802.png",
+        "sha256": "cf442e227903265520ebb0020d615334dd67df53386d64c7b9bbb232301e9fca"
+      }
+    },
+    "checkpoints": {
+      "open-magic-diagonal": {
+        "member": "pcsx2/open-magic-diagonal/reference-end.p2s",
+        "sha256": "86b8f188f4aeafc79dffc7de43af9aa43b0ff6efad991c2520eed3831e2abc64",
+        "bytes": 16284125,
+        "saved_frame": 10128
+      },
+      "retreat-to-plate": {
+        "member": "pcsx2/retreat-to-plate/reference-end.p2s",
+        "sha256": "449a7a1126fd8efa6991fdb3583a324c8c5f90af30f6d0b7aaeb27835c01f386",
+        "bytes": 15869863,
+        "saved_frame": 10920
+      }
+    }
+  },
+  "native_vu_recording": {
+    "interpreted_calls": 76,
+    "before_and_after_recording_stop": [
+      9457,
+      46529560081,
+      "frame limit reached"
+    ],
+    "final_state_sha256": "b5773236dcfde5a21fe440c6c7975d00cbc58bb017e697657bcd2431789163f7",
+    "equal_capture_hashes": 17,
+    "recording": {
+      "member": "native/record-freeze-and-strike/vu/351033EDCEDAE854_0698.bin",
+      "bytes": 16384,
+      "sha256": "65dddfa68e400c3f3613fb6b25e4ead308090a04c19d31d9b801ed2086e248d1"
+    },
+    "replay_anchor": {
+      "member": "native/cast-seed/end.state",
+      "sha256": "ab305f265fb50641507f9d1baf83ae3e9963a75e7831f4acee850847e8562a04",
+      "bytes": 44602124,
+      "saved_frame": 8640
+    }
+  },
+  "reproduction": {
+    "setup": "Extract method/ into a fresh sibling folder, leaving source.json and recording.json in the archive. Keep the pinned C753, C759 and C750 inputs available.",
+    "commands": [
+      "python3 -B route.py init",
+      "Run python3 -B route.py pcsx2 PLAN for the ordered reference plans in selection.json.",
+      "python3 -B route.py native native-matched.json",
+      "python3 -B record-vu.py",
+      "python3 -B seal.py"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C762-athens-minotaur-lure/C762-athens-minotaur-lure.zip",
+      "sha256": "cda196a0c14502e69c9ce51a4058840539286c1a3ba18f51fca41b9ed46ddd6e",
+      "bytes": 58831472,
+      "members": 145
+    }
+  },
+  "open_gates": [
+    "Reference crossing, matched progression and the following save.",
+    "Import the captured VU program into the native AOT build and repeat this combat with state and capture comparisons."
+  ]
+}
