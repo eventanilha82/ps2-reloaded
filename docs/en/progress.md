@@ -156,6 +156,12 @@ engines and mechanisms with a third retail ISO.
   matching cycles, zero GS errors and zero interpreted VU1 calls. The ISO
   and test card are preserved. The VM uses WARP and dummy audio.
   [C779](../evidence/windows-retail-warm-reopen-c779.json).
+  Local revision `67a9c62` passes extraction, synthetic ISO execution,
+  CLI options, repair and migration on ARM64 Mac and offline Debian x86_64.
+  On the Mac, `compile-vu` and `refresh-runtime` preserve RAM, cycles and
+  the card. Cached starts after repair and upgrade repeat 40,402,403
+  cycles. Linux uses Vulkan/Lavapipe in the VM and preserves the base disk.
+  [C785](../evidence/macos-arm64-current-cli-c785.json) · [C786](../evidence/linux-x86-current-cli-c786.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

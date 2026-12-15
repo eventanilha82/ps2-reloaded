@@ -2738,6 +2738,11 @@ stretched output does not satisfy the requirement.
   including discovery limits, scales up to 8× and the timeout with the
   process observed. The virtual X11 window also passes with dummy audio.
   [C601](../evidence/linux-x86-current-cli-c601.json).
+  At `67a9c62`, fresh extractions of the ARM64 ZIP and x86_64 TAR.GZ repeat
+  the option gate with the owned ISO on Metal and Vulkan/Lavapipe. The
+  two discovery cases, scales up to 8× and timeout have receipts from the
+  shipped CLI. The Mac also repeats the incremental native update.
+  [C785](../evidence/macos-arm64-current-cli-c785.json) · [C786](../evidence/linux-x86-current-cli-c786.json).
   Both packages also require an incremental update through the extracted
   CLI, including cancellation and card/cache preservation.
   The Linux TAR.GZ and Windows ZIP passed in CI with an owned ISO. The

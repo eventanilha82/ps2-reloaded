@@ -2772,6 +2772,11 @@ esticar a saída não atende ao critério.
   incluindo limites de descoberta, escalas até 8× e prazo com o processo
   observado. A janela X11 virtual também passa com áudio dummy.
   [C601](evidence/linux-x86-current-cli-c601.json).
+  Em `67a9c62`, extrações novas do ZIP ARM64 e do TAR.GZ x86_64 repetem
+  o gate de opções com a ISO própria em Metal e Vulkan/Lavapipe. Os dois
+  casos de descoberta, as escalas até 8× e o timeout têm recibos da CLI
+  entregue. O Mac também repete a atualização incremental nativa.
+  [C785](evidence/macos-arm64-current-cli-c785.json) · [C786](evidence/linux-x86-current-cli-c786.json).
   Os dois pacotes também exigem atualização incremental com a CLI
   extraída, incluindo cancelamento e preservação de cartão/cache.
   O TAR.GZ Linux e o ZIP Windows passaram na CI com ISO própria. As

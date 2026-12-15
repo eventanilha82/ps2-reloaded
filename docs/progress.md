@@ -157,6 +157,12 @@ motores e mecanismos com uma terceira ISO comercial.
   ciclos, zero erros do GS e zero chamadas interpretadas da VU1. A ISO
   e o cartão de teste são preservados. A VM usa WARP e áudio dummy.
   [C779](evidence/windows-retail-warm-reopen-c779.json).
+  A revisão local `67a9c62` passa em extração, execução da ISO sintética,
+  opções da CLI, reparo e migração no Mac ARM64 e no Debian x86_64 offline.
+  No Mac, `compile-vu` e `refresh-runtime` mantêm RAM, ciclos e cartão.
+  A reabertura do cache após o reparo e a atualização repete 40.402.403
+  ciclos. O Linux usa Vulkan/Lavapipe na VM, com mídia base preservada.
+  [C785](evidence/macos-arm64-current-cli-c785.json) · [C786](evidence/linux-x86-current-cli-c786.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

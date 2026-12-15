@@ -18,6 +18,13 @@ preserves the synthetic save and cache markers. On the Mac, the updated
 installation also reopens the fixture from its GS/Metal cache.
 [Receipts for all three packages](../evidence/native-packages-10aa92c.json).
 
+The `67a9c62` macOS ARM64 and Linux x86_64 packages check the options
+with the extracted CLI and the owned ISO. The four cases stop at 1, 5, 8
+and 8 frames at 1×, 1×, 3× and 8×. Discovery compares one round with two
+under a cap of three. The 3 s timeout ends the observed runner and its
+process group. Both backends run headless with dummy audio.
+[Metal](../evidence/macos-arm64-current-cli-c785.json) · [Vulkan](../evidence/linux-x86-current-cli-c786.json).
+
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux and Windows confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Clean-host installation and game combinations. |

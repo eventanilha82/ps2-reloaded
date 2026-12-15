@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "id": "C786",
+  "date": "2026-12-15",
+  "scope": "Linux x86_64 native-format package from the same clean revision as C785. Prepared Debian amd64 through Rosetta in an offline VFKit guest. Extracted launcher, owned synthetic ISO, Vulkan/Lavapipe and dummy audio.",
+  "source": {
+    "commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "tree": "a7ecb91cc523fdd5cfd920c2000b3582ea8bb232",
+    "tracked_files_verified": 1104,
+    "tracked_manifest_sha256": "7ed7ff7b94c94def14c7bedfc2c0e1ed7b1a8770622478d4a3fa4d9985fdb07d",
+    "clean": true
+  },
+  "package": {
+    "file": "dist/ci/linux-x86_64/67a9c62f9edb6cdcf3a2e06c6533e517832595fe-local-C786/ps2-reloaded-linux-x86_64-1797359108585640910.tar.gz",
+    "sha256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "bytes": 31939185,
+    "inventory_files": 1205,
+    "launcher_sha256": "7b947a4b861f63c4ea73c600316407702bd82e3dbe22ca988c281db9122c6e47",
+    "receipt_sha256": "42f48bbee6a707f204ee831f4e0b567d0ec5885166e7620411f1608d6fdffcd7",
+    "elf64_amd64": true
+  },
+  "consumer": {
+    "external_source_checkout_and_extracted_package": true,
+    "public_dependencies_only_bootstrap_with_offline_pins": true,
+    "synthetic_iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "software_vulkan_icd": "/usr/share/vulkan/icd.d/lvp_icd.x86_64.json",
+    "mixer": "pcsx2",
+    "public_cached_boots": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "51e326971645bee602256003dc8a2bae4714670b7f0ae92c19c84ddcc478415f",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "cd32dfba846ed23e14e7db5886e372d632e74d3b83a4cf3ff7f1ea3b47a2fe07",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "complete_resumed_state_matches": true,
+    "complete_terminal_resumed_state_matches": true
+  },
+  "cli": {
+    "project_env_and_explicit_precedence": true,
+    "scales_frames_and_cycles": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "discovery_actual_rounds": [
+      1,
+      2
+    ],
+    "invalid_bounds_refused_before_launch": [
+      "headless-without-frames",
+      "zero-frames",
+      "zero-timeout"
+    ],
+    "timeout_seconds": 3,
+    "native_process_and_group_closed": true,
+    "cache_files_preserved_by_sha256_and_mtime": 5
+  },
+  "repair": {
+    "truncated_launcher_rejected_bytes": 4096,
+    "reopened": true,
+    "test_save_and_cache_markers_preserved": 2
+  },
+  "upgrade": {
+    "from_source": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+    "from_archive_sha256": "8b3297bd0c45ca9628403143ea921f424f431ffcb4a5c536c0193dd623ebb532",
+    "mixed_manifest_refused_member": "bin/ps2-reloaded",
+    "changed_managed_files": 19,
+    "added_managed_files": 29,
+    "retired_managed_files": 0,
+    "test_save_and_cache_markers_preserved": 2,
+    "first_attempt": {
+      "stop": "The migration harness expected the preceding test's archive SHA-256.",
+      "guest_exit": 1,
+      "vfkit_exit": 0,
+      "serial_log": ".work/m7-closeout/2026-12-15/C786-linux-current-cli/attempt-01-migration-pin/serial.log"
+    }
+  },
+  "shutdown": {
+    "guest_exit": 0,
+    "vfkit_exit": 0,
+    "process_group_closed": true,
+    "base_disk_unchanged": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C786-linux-current-cli/C786-linux-current-cli-proof.zip",
+    "sha256": "a4ab3f691d4afdc327df551266e49a56a9f732fd9c2d4dba034080cdcbffb10e",
+    "bytes": 113925,
+    "members": 41
+  },
+  "reproduction": {
+    "package": "Use the C756 Linux producer inputs with the recorded clean Git revision, the pinned C756 TAR.GZ and the offline Debian image. The C786 proof includes the host run.py, guest-build.sh, pinned-input manifest, upgrades and actual boot command.",
+    "consumer": "The guest recipe verifies the extracted archive, tests repair and migration, prepares the pinned sources without network access, and runs the packaged gs_iso_smoke.py --cli-options against its own synthetic ISO. The proof records logs and the result receipts."
+  },
+  "open_gates": [
+    "Final-revision native CI and consumption on other supported user systems.",
+    "Physical Linux GPU and audio, window transitions and sustained retail-game frame pacing."
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "C785",
+  "date": "2026-12-15",
+  "scope": "ARM64 macOS GS/Metal ZIP from a clean revision and a fresh external extraction on a prepared Apple Silicon Mac. Owned synthetic ISO, real Metal device, headless execution and dummy audio.",
+  "source": {
+    "commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "tree": "a7ecb91cc523fdd5cfd920c2000b3582ea8bb232",
+    "clean": true
+  },
+  "package": {
+    "file": "dist/ci/macos-aarch64/67a9c62f9edb6cdcf3a2e06c6533e517832595fe-1797359351453490000/ps2-reloaded-macos-arm64-1797358779671590000.zip",
+    "sha256": "ef651f3cbc585c20fbbf9c63d2ae6375c3082a50558045e5f8ef970d3b864dc2",
+    "bytes": 50059399,
+    "inventory_files": 5231,
+    "launcher_sha256": "6f2d07190f81ebe866cdb641565b6d8727853a29fcd226bed3a2f618ebd42fc3",
+    "receipt_sha256": "2f6827842852b72cc18addb0d90e3e81784cb29648a982d84279b63641468fd3",
+    "launcher_signature": "ad-hoc-local, strict verification passed",
+    "notarized": false
+  },
+  "consumer": {
+    "external_extraction_and_unicode_path": true,
+    "public_dependencies_only_bootstrap": true,
+    "first_default_sandbox_attempt": {
+      "stop_frame": 0,
+      "cause": "Metal device unavailable",
+      "exit": 1,
+      "process_group_closed": true
+    },
+    "same_archive_and_installation_reused_with_metal": true,
+    "synthetic_iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "mixer": "pcsx2",
+    "public_cached_boots": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "e3a44aaffe1793ecc0450c5114ae36387e3b5a82130768ac5e79def7d477a613",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "6ded4bc62a9c8226e1bebd3feb0c985ad3adc3592ee0303de75ae64a0be8fd42",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "complete_resumed_state_matches": true,
+    "complete_terminal_resumed_state_matches": true
+  },
+  "cli": {
+    "project_env_and_explicit_precedence": true,
+    "scales_frames_and_cycles": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "discovery_actual_rounds": [
+      1,
+      2
+    ],
+    "invalid_bounds_refused_before_launch": [
+      "headless-without-frames",
+      "zero-frames",
+      "zero-timeout"
+    ],
+    "timeout_seconds": 3,
+    "native_process_and_group_closed": true,
+    "cache_files_preserved_by_sha256_and_mtime": 5
+  },
+  "incremental": {
+    "commands": [
+      "compile-vu --native-gs",
+      "refresh-runtime --native-gs"
+    ],
+    "interpreted_vu1_calls": [
+      1,
+      0,
+      0
+    ],
+    "whole_ram_and_cycles_equal": true,
+    "cancelled_inside_observed_native_build_then_retried": true,
+    "test_card_preserved": true
+  },
+  "repair": {
+    "partial_launcher_rejected": true,
+    "same_zip_reapplied": true,
+    "cached_boot_frames": 8,
+    "cycles_before_and_after": 40402403,
+    "files_preserved_by_sha256_and_mtime": 7
+  },
+  "upgrade": {
+    "from_source": "7b1b50fbb94558b6e211e5986729a58fefc9c1e0",
+    "from_archive_sha256": "1db85d27c84cc8cb1193c7185160ce0f96badf2f93a47b6e00aae2dc23c50892",
+    "mixed_manifest_rejected": true,
+    "cached_boot_frames": 8,
+    "cycles_before_and_after": 40402403,
+    "changed_managed_files": 27,
+    "added_managed_files": 63,
+    "files_preserved_by_sha256_and_mtime": 7
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C785-macos-current-cli/C785-macos-current-cli-proof.zip",
+    "sha256": "3276868cd4f14a1ac9462ec2d615bf63d21098e07b7ed97e9e7a250fe2601a4d",
+    "bytes": 147133,
+    "members": 211
+  },
+  "reproduction": {
+    "package": "With a clean checkout of the recorded revision and the preceding Metal ZIP extracted, run python3 -B scripts/package_smoke.py --gs-input-package <extracted-predecessor> --work <new-proof-dir> --retain. Run the consumer in a session with Metal access. The proof carries the exact build, retry and update recipes and the inputs they pin.",
+    "upgrade": "Use scripts/package_recovery_smoke.py with the verified predecessor and candidate pairs. The recorded C785 recipe clones the synthetic C704 predecessor installation identified in the C704 trash receipt and restores the clone at the location stored in its build receipt. Reconstruct that prepared C704 consumer if its preimage is unavailable. The original test card and cache remain untouched."
+  },
+  "open_gates": [
+    "Final-revision native CI and consumption on other supported user systems.",
+    "Retail-game final AV, sustained frame pacing and window transitions.",
+    "Developer ID and notarization when the distribution channel requires them."
+  ]
+}

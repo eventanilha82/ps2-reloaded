@@ -19,6 +19,13 @@ preserva os marcadores sintéticos de save e cache. No Mac, a instalação
 atualizada também reabre a fixture pelo cache GS/Metal.
 [Recibos dos três pacotes](evidence/native-packages-10aa92c.json).
 
+Os pacotes macOS ARM64 e Linux x86_64 de `67a9c62` conferem as opções
+com a CLI extraída e a ISO própria. Os quatro casos param em 1, 5, 8 e 8
+quadros, nas escalas 1×, 1×, 3× e 8×. A descoberta compara uma rodada com
+duas sob o teto de três. O prazo de 3 s encerra o runner observado e seu
+grupo. Os dois backends são testados sem janela, com áudio dummy.
+[Metal](evidence/macos-arm64-current-cli-c785.json) · [Vulkan](evidence/linux-x86-current-cli-c786.json).
+
 | Superfície | Efeito conferido | Cobertura restante |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux e Windows confirmam seleção por ambiente fora da pasta do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Instalação em máquina limpa e combinações com jogos. |

@@ -37,6 +37,12 @@ em `verify --native-gs` e reabre pelo cache em 1× e 2× por 300 quadros
 sem janela, com D3D12/WARP e áudio dummy. A revisão final do ZIP continua
 em validação. [Prova C779](evidence/windows-retail-warm-reopen-c779.json).
 
+O ZIP ARM64 e o TAR.GZ Linux x86_64 de `67a9c62` passam em extração,
+reparo e atualização a partir de versões anteriores. A CLI dos pacotes
+compila e executa a ISO sintética em Metal e Vulkan/Lavapipe. O launcher
+do ZIP ARM64 tem assinatura ad hoc. O TAR.GZ foi testado em Debian amd64
+offline via Rosetta. [Mac C785](evidence/macos-arm64-current-cli-c785.json) · [Linux C786](evidence/linux-x86-current-cli-c786.json).
+
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP
 no Windows. A primeira abertura e o reparo passam em VMs limpas e

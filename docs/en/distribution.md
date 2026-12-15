@@ -38,6 +38,13 @@ In the offline Windows x64 VM, a rebuilt MSVC launcher uses the extracted
 frames with D3D12/WARP and dummy audio. The final ZIP revision remains in
 validation. [C779 evidence](../evidence/windows-retail-warm-reopen-c779.json).
 
+The `67a9c62` ARM64 ZIP and Linux x86_64 TAR.GZ pass extraction, repair
+and update from earlier revisions. The packaged CLI builds and runs the
+synthetic ISO on Metal and Vulkan/Lavapipe. The ARM64 ZIP includes a
+launcher signed ad hoc. The TAR.GZ was tested in offline Debian amd64
+under Rosetta.
+[Mac C785](../evidence/macos-arm64-current-cli-c785.json) · [Linux C786](../evidence/linux-x86-current-cli-c786.json).
+
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
 First launch and repair passed in clean offline VMs running Debian amd64
