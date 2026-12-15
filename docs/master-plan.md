@@ -639,6 +639,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   já em curso e o mantém durante a rodada com comandos neutros.
   A travessia no Reloaded e a próxima gravação seguem abertas.
   [C722](evidence/gow1-athens-ladder-c722.json).
+  No C724, alternar o analógico horizontal solta o agarrão no Reloaded.
+  Kratos avança até a ponta da corda, transfere para a escada com Cruz e
+  chega ao piso. Os dois runtimes abrem o baú verde com a mesma sequência
+  de aproximação e R2, e os dois chegam a 100 de vida na retomada em
+  processos novos. Os controles sem R2 mantêm 58 no Reloaded e 30 no PCSX2.
+  A próxima porta, um novo save e a comparação integral de estado continuam
+  em homologação. [C724](evidence/gow1-athens-rope-response-c724.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

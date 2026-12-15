@@ -634,6 +634,13 @@ open while independent work may continue.
   the rope with the grab already in progress. The hold persists under
   neutral input. The Reloaded crossing and the next save remain open.
   [C722](../evidence/gow1-athens-ladder-c722.json).
+  In C724, alternating the horizontal stick breaks the hold in Reloaded.
+  Kratos reaches the rope anchor, transfers to the ladder with Cross and
+  reaches the floor. Both runtimes open the green chest with the same
+  approach and R2 inputs, and both reach 100 health after reopening in
+  fresh processes. The controls without R2 stay at 58 in Reloaded and 30 in
+  PCSX2. The next door, a new save and full state comparison remain open.
+  [C724](../evidence/gow1-athens-rope-response-c724.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
