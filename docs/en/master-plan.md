@@ -716,6 +716,10 @@ open while independent work may continue.
   dodge trials. Both end on the room side.
   The checkpoint by the switch reopens with the card preserved.
   [C762](../evidence/gow1-athens-minotaur-lure-c762.json).
+  In C764, PCSX2 shatters the second original Minotaur and a replacement
+  appears near the gate. A resumed run completes the Circle finisher
+  and preserves the card. Crossing the gate and reaching the next save
+  remain open. [C764](../evidence/gow1-athens-replacement-c764.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

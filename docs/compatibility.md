@@ -222,6 +222,12 @@ placa. A retomada junto à placa conserva o cartão. Os ensaios com salto
 ou esquiva e outro feitiço terminam do lado da sala.
 [Combate e baú de magia](evidence/gow1-athens-minotaur-lure-c762.json).
 
+No PCSX2, o segundo Minotauro original é despedaçado e um substituto
+aparece perto da grade. A retomada durante a finalização com Círculo
+termina com Kratos de pé e a vida recuperada. A grade está fechada na
+captura final e a travessia segue em validação.
+[Minotauro substituto e finalização](evidence/gow1-athens-replacement-c764.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

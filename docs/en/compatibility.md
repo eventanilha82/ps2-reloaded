@@ -224,6 +224,12 @@ to the switch. Resuming by the switch preserves the card. The trials
 with a jump or dodge and a second cast end on the room side.
 [Fight and magic chest](../evidence/gow1-athens-minotaur-lure-c762.json).
 
+In PCSX2, the second original Minotaur shatters and a replacement appears
+near the gate. Resuming during the Circle finisher ends with Kratos
+standing and his health restored. The gate is closed in the final
+capture and the crossing remains in validation.
+[Replacement Minotaur and finisher](../evidence/gow1-athens-replacement-c764.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

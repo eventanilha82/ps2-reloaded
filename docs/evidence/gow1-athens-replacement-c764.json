@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "C764",
+  "date": "2026-12-15",
+  "scope": "GoW I NTSC-U SCUS-97399. PCSX2 reference progression in the Athens floor-switch room, using normal controller input from C762.",
+  "parents": [
+    "docs/evidence/gow1-athens-minotaur-lure-c762.json",
+    "docs/evidence/gow1-athens-pressure-plate-c754.json"
+  ],
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "reference_inputs": {
+    "plate-ready": {
+      "member": "pcsx2/retreat-to-plate/reference-end.p2s",
+      "sha256": "449a7a1126fd8efa6991fdb3583a324c8c5f90af30f6d0b7aaeb27835c01f386",
+      "bytes": 15869863,
+      "saved_frame": 10920
+    },
+    "after-magic": {
+      "member": "pcsx2/open-magic-diagonal/reference-end.p2s",
+      "sha256": "86b8f188f4aeafc79dffc7de43af9aa43b0ff6efad991c2520eed3831e2abc64",
+      "bytes": 16284125,
+      "saved_frame": 10128
+    }
+  },
+  "processes": {
+    "pcsx2": 21,
+    "frame_limit_stops": 21
+  },
+  "observations": [
+    {
+      "summary": "The second original Minotaur is petrified by the switch at frame 11136 and shatters with the Crushed feedback at frame 11328. A replacement appears near the gate.",
+      "captures": [
+        {
+          "frame": 11136,
+          "member": "pcsx2/freeze-survivor/frames/God of War_frame11136.png",
+          "sha256": "d6fef3c858d69edf70c62ea28a09725ea94a87218adb1f7247f10f0340195c28"
+        },
+        {
+          "frame": 11328,
+          "member": "pcsx2/freeze-survivor/frames/God of War_frame11328.png",
+          "sha256": "7380688d808246ac5c644af44ab591651e51efc444647b904f12b609ed0df5c2"
+        },
+        {
+          "frame": 11736,
+          "member": "pcsx2/draw-replacement/frames/God of War_frame11736.png",
+          "sha256": "956fff9ca7e2ba41887f2da104cc9d6a51bde4ac1803376c0c52068cc91c5a61"
+        }
+      ]
+    },
+    {
+      "summary": "The gate appears raised as the enemy reaches the switch at frame 12240 in the early cast trial. The bars are down in the later samples, and Kratos remains on the room side.",
+      "captures": [
+        {
+          "frame": 12192,
+          "member": "pcsx2/center-replacement/frames/God of War_frame12192.png",
+          "sha256": "8ef31f8bb896b71cb195fa7ef0c0d14b2a16fa801eebc57fdc70c18c92cf37be"
+        },
+        {
+          "frame": 12240,
+          "member": "pcsx2/center-cast-early/frames/God of War_frame12240.png",
+          "sha256": "9800ef56f2b6a5b516dbd46510327a75538609986614bfb2b1a2af2c4afad997"
+        },
+        {
+          "frame": 12336,
+          "member": "pcsx2/center-cast-early/frames/God of War_frame12336.png",
+          "sha256": "c1408cb246a766b9de1da016950f25a366233bd9df3f18d3cde1b6ebd4441df2"
+        },
+        {
+          "frame": 12720,
+          "member": "pcsx2/center-cast-early/frames/God of War_frame12720.png",
+          "sha256": "f68de043e4568bb599749f7afc361aabef4d510af6113cc7635c9b20bf7a2f64"
+        },
+        {
+          "frame": 12720,
+          "member": "pcsx2/center-cast-late/frames/God of War_frame12720.png",
+          "sha256": "a4615008dbc87a32d39ac93e6a9fa874ea29643257e568afe8c9a0cf2fb80176"
+        }
+      ]
+    },
+    {
+      "summary": "The short Circle sequence ends with Kratos thrown. From the active finisher at frame 12240, a longer sequence of two-frame Circle presses completes the finisher. Green orbs appear, the saved health field returns to 100, and Kratos is standing inside the room with the gate closed.",
+      "captures": [
+        {
+          "frame": 12240,
+          "member": "pcsx2/fast-finisher/frames/God of War_frame12240.png",
+          "sha256": "12a742ea99f2ca513b6d3a5fa3b31170e74915eff355a3d626f9a76701b54fa0"
+        },
+        {
+          "frame": 12384,
+          "member": "pcsx2/fast-finisher/frames/God of War_frame12384.png",
+          "sha256": "6acde7af9e0b3a1a4c8ad47cfa0282027ac1d3c194de3d0257487bb35ef01257"
+        },
+        {
+          "frame": 12312,
+          "member": "pcsx2/sustain-finisher/frames/God of War_frame12312.png",
+          "sha256": "eae8b07d5fcc2e009933b8b4432d59c8464715f4ffa04e94d08c95b4c4b3c4ed"
+        },
+        {
+          "frame": 12552,
+          "member": "pcsx2/sustain-finisher/frames/God of War_frame12552.png",
+          "sha256": "0363bcd9fb3e0316f2e6391b9a450641f34cb31d440f1cf83a2a495c5f4b0ade"
+        },
+        {
+          "frame": 12696,
+          "member": "pcsx2/sustain-finisher/frames/God of War_frame12696.png",
+          "sha256": "26776fc92bf595d024e9b32e588988c5fd6b766840e06365599202c2a81cc20c"
+        }
+      ]
+    }
+  ],
+  "retained_checkpoints": {
+    "second-crushed": {
+      "member": "pcsx2/second-crushed/reference-end.p2s",
+      "sha256": "df478f1e472c2056c201551bed653a8ba8dcd827e155c22aa3c55b5b037567f9",
+      "bytes": 15986075,
+      "saved_frame": 11328
+    },
+    "sustain-finisher": {
+      "member": "pcsx2/sustain-finisher/reference-end.p2s",
+      "sha256": "885d3d8017438d50764266898e3f2731b8913f989976c69b53e2d6f3a4cbd948",
+      "bytes": 15781763,
+      "saved_frame": 12720
+    }
+  },
+  "retained_stops": {
+    "second-crushed": [
+      11328,
+      55734795405,
+      "frame limit reached"
+    ],
+    "sustain-finisher": [
+      12720,
+      62583602445,
+      "frame limit reached"
+    ]
+  },
+  "reproduction": {
+    "setup": "Extract method/ into a fresh directory beside the C754 working directory. Keep the archived source.json as evidence and let init generate the local copy. Keep the pinned C754 and C762 inputs available.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py replay upgrade-inspect.json",
+      "python3 -B route.py replay clear-original-minotaurs.json",
+      "python3 -B route.py replay replacement-checkpoints.json",
+      "python3 -B route.py replay lure-replacement.json",
+      "python3 -B route.py replay replacement-cast.json",
+      "python3 -B route.py replay keep-statue.json",
+      "python3 -B route.py replay pull-across-switch.json",
+      "python3 -B route.py replay finisher-window.json",
+      "python3 -B seal.py"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C764-athens-gorgon-flash/C764-athens-replacement.zip",
+      "sha256": "3235a940dec62575a4bbdae32e38e52005940febbca133865c0cf15942e0d898",
+      "bytes": 39634115,
+      "members": 121
+    }
+  },
+  "open_gates": [
+    "Reference crossing, matched progression in both runtimes and the following save."
+  ]
+}

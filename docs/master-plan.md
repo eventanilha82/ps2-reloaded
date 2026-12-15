@@ -723,6 +723,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com salto ou esquiva. Ambas terminam do lado da sala.
   O checkpoint junto à placa reabre com o cartão preservado.
   [C762](evidence/gow1-athens-minotaur-lure-c762.json).
+  No C764, o PCSX2 despedaça o segundo Minotauro original e um
+  substituto aparece perto da grade. Uma retomada completa a finalização
+  com Círculo e preserva o cartão. A travessia da grade e o próximo
+  save seguem abertos. [C764](evidence/gow1-athens-replacement-c764.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
