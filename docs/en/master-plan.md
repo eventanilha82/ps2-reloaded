@@ -1622,6 +1622,13 @@ and full campaigns explicit.
   replays, mean CPU time drops from 17.33 s to 4.76 s. Windowed performance
   retains separate acceptance.
   [C631](../evidence/gow2-lahkesis-vu-aot-c631.json).
+  In C697, `compile-vu` recompiles 349 Steeds traversal programs in the
+  `bae1ffe` profile. The headless Metal 2× replay goes from 1,440,400
+  interpreted calls to zero. Cycles, six captures, PCM and the card
+  match. The checkpoint differs by two bytes in the VU1 MAC and STATUS
+  registers. Forcing the interpreter in the expanded binary reproduces
+  the complete baseline state. Equivalence and windowed performance
+  remain open. [C697](../evidence/gow2-steeds-vu-aot-c697.json).
   C632 compares the runners across 1,440 combat frames in a Metal 2×
   window. At 1920×1440 output, measured cadence rises from 24.27 to 59.96
   presentations/s. CoreAudio underruns fall from 264 to zero. Attended

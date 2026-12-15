@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "id": "C697",
+  "date": "2026-12-14",
+  "scope": "Single fixed GoW II Steeds approach in GS/Metal at internal 2x, headless on Apple M4 with the web-recomp mixer.",
+  "route": {
+    "file": "docs/evidence/gow2-steeds-platform-c696.json",
+    "sha256": "f3df3d9573f8aa3e9088ae4b565a401076a1f9db5f9c14cea6e01b1a35e6c99a"
+  },
+  "source_commit": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "build": {
+    "procedure": "Packaged macOS CLI compile-vu gow2 --native-gs --source-archive on a private copy of the C621 profile.",
+    "recorded_programs_added": 349,
+    "runner_sha256_before_and_after": [
+      "93a9b658b760b7e80fbee4524ed2bf5e085bb6587d91f806c7b5e4c4f8abd114",
+      "e989d1c9e723544903f0a20a549f92c8463eafbb58fd576ac67fb84e13e2f816"
+    ],
+    "origin_sha256_before_and_after": [
+      "5b7c7ef90db3d8f1e6d32b21c5544aafc4b1e48ab83d70aef00424166fb3ca3a",
+      "7bf48d6f0bb224d0f27e63ea89d63f6cfedda23e8221348ab2751679279f2e74"
+    ],
+    "native_verify_passed": true,
+    "original_profile_preserved": true,
+    "private_build_receipt": ".work/m6-native-window/2026-12-14/C697-steeds-vu/build-result.json"
+  },
+  "paired_replay": {
+    "frames": 495,
+    "start": {
+      "frame": 105306,
+      "sha256": "76564d2d5ac690bc6f64797d03e12511fa8812f883d63159f823b1e480b9eca4"
+    },
+    "input": {
+      "axis": [
+        "2:lx:0:440",
+        "2:ly:54:330"
+      ],
+      "press": []
+    },
+    "stop": [
+      105801,
+      520553601366,
+      "frame limit reached"
+    ],
+    "interpreted_calls_before_and_after": [
+      1440400,
+      0
+    ],
+    "cpu_time_seconds_before_and_after": [
+      31.4482,
+      8.2741
+    ],
+    "cpu_time_scope": "Child-process CPU time for one completed replay per runner, including launch and exit.",
+    "raw_capture_sha256_matches": {
+      "frame_105336.ppm": "a1db5057e466acb2a2b5b78a6b4ca27d6f0a06a3cc35b1d5daf6405e44d581b1",
+      "frame_105420.ppm": "0e48658e8786d97d876f13dd5e8ce2967e0941806a4b93703f770667b71a8f04",
+      "frame_105504.ppm": "c38f520e09a57b023d0d48f819979b665afa7e7c6958bae199862cfdd7fcf47b",
+      "frame_105588.ppm": "857b006c3644f44f12dabdd34daa2ab55fe6b961cb7855556f53cb0862cad7f4",
+      "frame_105672.ppm": "3fc9f38917984c339b9445b664f2efff30f767f5bbc7fc3694cd2cf69f75fdd9",
+      "frame_105756.ppm": "0a16f4a8e89c5828e962b17db51bd8eff2b777182217e33ebd6530d9c4d627bf"
+    },
+    "PCM": {
+      "bytes": 1585664,
+      "sha256": "4013bc3a3cba35f976ed6c4b7a7b7417824bfdc135af651c687a9ad3baaeee2c",
+      "rate_hz": 48000,
+      "channels": 2,
+      "encoding": "s16le"
+    },
+    "card_unchanged": true
+  },
+  "checkpoint_difference": {
+    "format": 46,
+    "bytes": 46162960,
+    "sha256_before_and_after": [
+      "08e11ef92aa0854734b06053f7cd000b605946de14d57732620ebc540ab05637",
+      "b8ba25e341a3816dbf36ad65dd1b8e75fb25a14e5482e1e427ac1604c936de01"
+    ],
+    "differing_bytes_total": 2,
+    "vu1_fields_before_and_after": {
+      "MAC": {
+        "offset": 33576732,
+        "words": [
+          0,
+          240
+        ]
+      },
+      "STATUS": {
+        "offset": 33576736,
+        "words": [
+          192,
+          194
+        ]
+      }
+    },
+    "forced_interpreter_on_expanded_runner": {
+      "whole_checkpoint_matches_baseline": true,
+      "interpreted_calls": 1662434
+    },
+    "vu_check_last_sample_report": {
+      "samples": 317300,
+      "reported_mismatches": 0,
+      "whole_checkpoint_matches_expanded": true
+    }
+  },
+  "reproduction": {
+    "start_checkpoint_delta": {
+      "base_sha256": "5c020e45e6665441b011323ef0a61e2c67cf8c91c76d5dbae344b83bb967de94",
+      "target_sha256": "76564d2d5ac690bc6f64797d03e12511fa8812f883d63159f823b1e480b9eca4",
+      "target_bytes": 46048404,
+      "sha256": "c7890d9a8ec908cf005de64f3f7b0c23bec24fec609fb2d2ecb165523916cdb1"
+    },
+    "private_recipe_directory": ".work/m6-native-window/2026-12-14/C697-steeds-vu",
+    "proofs": [
+      {
+        "file": ".work/m6-native-window/2026-12-14/C697-steeds-vu/C697-steeds-vu-recordings.zip",
+        "sha256": "3627e6715a6cfe754d1103c834d455c2ebe4d6186a36d1aab13524b50c7c2619",
+        "bytes": 15232656
+      },
+      {
+        "file": ".work/m6-native-window/2026-12-14/C697-steeds-vu/C697-steeds-vu-comparison.zip",
+        "sha256": "eea0d3e7d982689baff31c073da9a8e45c3d6a25c84cd074d67283264aee3f9c",
+        "bytes": 131201
+      },
+      {
+        "file": ".work/m6-native-window/2026-12-14/C697-steeds-vu/C697-steeds-vu-flags-proof.zip",
+        "sha256": "0560c5efc5924e175a2df1bb180be3396e5d171b938508d66ffec2e70fe4013d",
+        "bytes": 20399
+      }
+    ]
+  },
+  "limits": [
+    "The expanded profile remains diagnostic while the saved VU1 flags differ from the baseline. The sampling report does not resolve checkpoint parity.",
+    "The paired replay measures CPU time and guest PCM. Windowed cadence, live audio, other scenes and hardware acceptance retain separate gates."
+  ]
+}

@@ -1642,6 +1642,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   original. Em quatro replays de 480 quadros sem janela, o tempo médio de
   CPU cai de 17,33 s para 4,76 s. A medição em janela tem
   aceite próprio. [C631](evidence/gow2-lahkesis-vu-aot-c631.json).
+  No C697, `compile-vu` recompila 349 programas da travessia dos
+  corcéis no perfil `bae1ffe`. No replay Metal 2× sem janela, as chamadas
+  interpretadas caem de 1.440.400 a zero. Ciclos, seis capturas, PCM e
+  cartão conferem. O checkpoint difere em dois bytes nos registradores
+  MAC e STATUS da VU1. Forçar o interpretador no binário ampliado
+  reproduz o estado integral de referência. A equivalência e o desempenho
+  em janela seguem abertos. [C697](evidence/gow2-steeds-vu-aot-c697.json).
   O C632 compara os runners em janela Metal 2× durante 1.440 quadros de
   combate. Com saída 1920×1440, a cadência medida sobe de 24,27 para 59,96
   apresentações/s. O CoreAudio passa de 264 faltas de amostras a zero.
