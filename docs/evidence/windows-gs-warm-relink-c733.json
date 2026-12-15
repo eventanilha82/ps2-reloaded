@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "C733",
+  "date": "2026-12-15",
+  "scope": "Offline Windows Server 2022 x86_64 guest with MSVC, Direct3D 12 WARP and the C707 package. Diagnostic launcher and a warm GS build.",
+  "diagnostic": {
+    "source_commit": "45d3fc4175fd59aa8d5e0e22c8cbcab5c66fcf08",
+    "host_patch_base": "abef408a4d291dbac76120ce93b6b7a924315d8d",
+    "diagnostic_tree": "0a54766415b9fcb303316127ae49ea6a89a01316",
+    "patch_sha256": "ba5849fd2c5410c8473f9d0d2d04dd012e25060724dbc583a1ba93148c37be13",
+    "launcher_sha256": "e57a17b402d12595fc053669978f5abd8558c85fa48efcdde429dc0e590b7b1d"
+  },
+  "package_source_commit": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+  "preflight": {
+    "online_adapters": 0,
+    "elevated": true,
+    "output_volumes": 1,
+    "architecture": 9,
+    "os_build": "20348"
+  },
+  "archived_base_unchanged": true,
+  "previous_cold_build": {
+    "ninja_step": 185,
+    "ninja_total": 191,
+    "previous_limit_seconds": 600,
+    "log_sha256": "ef41e9478796fb7d6d7ef61aefcd1c483938d864f06a967caf2c7f46e124ae51",
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C729-windows-native-gs-resume-proof.zip",
+      "sha256": "91b5e8ebbf8bdcdde1ed9227717c6982e3055f36bebb26144e7e818150e22246",
+      "bytes": 42101
+    }
+  },
+  "warm_gs": {
+    "relinked_targets": {
+      "ps2_reloaded_gs_state_checks.exe": "be9f4987ca1b3e1892c571c2e7852fa3b12f24cd5fce60b17be95898f98e6670",
+      "ps2_reloaded_gs_d3d12_checks.exe": "10ab9c0a07131333edea523bc9ab533517a11c40537b911768ef13beaabc719a",
+      "ps2_reloaded_gs_wrapped_memory_checks.exe": "a60fabcc4c2e21321ab1866215b8ddcac198ae0bcadc495fd7988c5a53f676c7"
+    },
+    "build_log_sha256": "5d7b1d0a770278c27dfc60e326076a656b899985be1bf5651ad472eac8a14bf5",
+    "helper_stopped_before_aot": false,
+    "msvc_alias_resolves_to_same_file": true
+  },
+  "job_supervisor": {
+    "passed": 9,
+    "failed": 0,
+    "fixture_ignored_in_parent_suite": 1
+  },
+  "fixture": {
+    "cases": 5,
+    "discovered_VU_programs": 7,
+    "mailbox_bytes": 1504,
+    "mailbox_SHA256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "interpreted_VU1_calls": 0,
+    "mixer": "web-recomp",
+    "backend": "direct3d12",
+    "software_adapter_flags": 2,
+    "cached_run_frames": 8,
+    "guest_cycles": 47185922,
+    "runner_SHA256": "0e303eac5074bce00223d4d3ca09736b52cd23fb45eb03fa22e05fca1c319ea0"
+  },
+  "limits": "The cold build with the revised deadline, a surviving helper launched through the short path, and physical GPU and audio remain to be verified.",
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C733-windows-gs-telemetry-proof.zip",
+    "sha256": "042222704c5e14c25f7299a4c2671770e7bc0d2bfa02431562a08aafe93d24f9",
+    "bytes": 37018
+  },
+  "reproduction": {
+    "stage-gs-telemetry.py": ".work/m7-closeout/2026-12-15/C707-windows-current-package/stage-gs-telemetry.py",
+    "native-gs-telemetry-tail.ps1": ".work/m7-closeout/2026-12-15/C707-windows-current-package/native-gs-telemetry-tail.ps1",
+    "collect-gs-telemetry.py": ".work/m7-closeout/2026-12-15/C707-windows-current-package/collect-gs-telemetry.py"
+  }
+}

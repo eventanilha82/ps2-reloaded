@@ -102,8 +102,10 @@ engines and mechanisms with a third retail ISO.
   native process supervisor suite and identifies SDL2 configuration as the
   stopping point of the full launcher test. C723 extends the deadline
   based on the C721 measurement, completes a cold SDL2 build and passes
-  all nine supervisor tests again. The synthetic ISO flow stops in the
-  GS build. The checklist still covers native CI at the final revision,
+  all nine supervisor tests again. C733 reuses the GS cache, relinks three
+  executables, passes five synthetic ISO cases in D3D12/WARP and reopens
+  from cache for eight frames. The checklist still covers the cold GS
+  build, native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the
   distribution channel requires it.
@@ -116,6 +118,7 @@ engines and mechanisms with a third retail ISO.
   [Windows extraction and cache](../evidence/windows-system-tar-c713.json) ·
   [Process supervision and the Windows SDL2 stop](../evidence/windows-launcher-diagnostics-c717.json) ·
   [Windows SDL2 configuration](../evidence/windows-sdl-configuration-c723.json) ·
+  [Windows GS cache resume](../evidence/windows-gs-warm-relink-c733.json) ·
   [Vulkan TAR.GZ with the VU1 fix](../evidence/linux-x86-vu-package-c705.json) ·
   [Attended Mac session](../evidence/macos-metal-9fcb76b-attended.json) ·
   [M7 criteria](master-plan.md#m7--distribution).
