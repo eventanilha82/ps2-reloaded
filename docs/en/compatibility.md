@@ -314,6 +314,10 @@ from the menu returns to the save point in fresh processes.
 Both resume at the balcony, descend into the square and obtain the key.
 A separate path to the hatch reproduces the locked message before the
 pickup in both runtimes. [Athens key and hatch](../evidence/gow1-athens-square-key-c790.json).
+Returning with the key takes both runtimes to the shielded guards in the
+mural room. The same attacks produce different health and hit counters,
+and the retained states preserve the fight in progress.
+[Mural-room guards](../evidence/gow1-athens-mural-shields-c793.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

@@ -310,6 +310,10 @@ em processos novos. [Save da praça de Atenas](evidence/gow1-athens-balcony-save
 Os dois retomam no balcão, descem à praça e obtêm a chave. Uma rota
 separada até a escotilha confirma o bloqueio antes da coleta nos dois
 runtimes. [Chave e escotilha de Atenas](evidence/gow1-athens-square-key-c790.json).
+O retorno com a chave leva os dois à luta dos guardas de escudo na sala
+dos murais. Os replays com os mesmos ataques têm vidas e contadores de
+golpes diferentes. Os estados preservam o combate em andamento.
+[Guardas na sala dos murais](evidence/gow1-athens-mural-shields-c793.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

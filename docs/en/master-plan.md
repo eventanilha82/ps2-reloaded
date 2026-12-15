@@ -794,6 +794,12 @@ open while independent work may continue.
   separate path across the right balcony, R2 shows the locked hatch
   before the key. Checkpoints preserve the square and hatch branches.
   [C790](../evidence/gow1-athens-square-key-c790.json).
+  In C793, both return through the corridor with the key and enter the
+  shielded-guard fight in the mural room. After 560 frames, the neutral
+  controls end with 94/88 health, and the attack runs end with 98/100 on
+  Reloaded and PCSX2. After another 780 frames of attacks, both checkpoints
+  still show combat. The stairs and the hatch with the key remain open.
+  [C793](../evidence/gow1-athens-mural-shields-c793.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

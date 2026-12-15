@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "id": "C793",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Return to the mural hall after the Athens key and compare control and attack replays in the shielded-guard encounter. Headless Metal 2× on macOS ARM64 and pinned PCSX2.",
+  "parents": [
+    "docs/evidence/gow1-athens-square-key-c790.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "completed_processes": {
+    "native": 8,
+    "pcsx2": 15
+  },
+  "matched_commands": [
+    "square-left-up",
+    "return-hall-turn",
+    "return-bend-diagonal",
+    "mural-forward",
+    "mural-side-right",
+    "shield-neutral",
+    "shield-combos",
+    "shield-combos-more"
+  ],
+  "route_frames_per_runtime": {
+    "after_key_to_encounter": 1694,
+    "matched_attacks": 1340
+  },
+  "native_interpreted_vu1_calls": 0,
+  "controls": {
+    "native": {
+      "anchor_sha256": "efd8aa4e642dd23f87065c18d58a0d13e13a04c266363532b54aed6428e7ed18",
+      "matching_frames": [
+        "frame_05808.ppm"
+      ],
+      "different_frames": [
+        "frame_05856.ppm",
+        "frame_05904.ppm",
+        "frame_05952.ppm",
+        "frame_06000.ppm",
+        "frame_06048.ppm",
+        "frame_06096.ppm",
+        "frame_06144.ppm",
+        "frame_06192.ppm",
+        "frame_06240.ppm",
+        "frame_06288.ppm",
+        "frame_06336.ppm"
+      ],
+      "attack_button_events": 33
+    },
+    "pcsx2": {
+      "anchor_sha256": "8e7d471fc03dc29813f86cb1ac2a54d112f09d305ea4beafd38bd5ea34701ec0",
+      "matching_frames": [
+        "God of War_frame05808.png"
+      ],
+      "different_frames": [
+        "God of War_frame05856.png",
+        "God of War_frame05904.png",
+        "God of War_frame05952.png",
+        "God of War_frame06000.png",
+        "God of War_frame06048.png",
+        "God of War_frame06096.png",
+        "God of War_frame06144.png",
+        "God of War_frame06192.png",
+        "God of War_frame06240.png",
+        "God of War_frame06288.png",
+        "God of War_frame06336.png"
+      ],
+      "attack_button_events": 33
+    }
+  },
+  "observations": {
+    "mural-side-right": {
+      "native": {
+        "frame": 5800,
+        "stop": [
+          5801,
+          28541601361,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1338272642,
+        "hud": {
+          "HealthMeter_Value": 100,
+          "HitCounter_Value": 0
+        }
+      },
+      "pcsx2": {
+        "frame": 5800,
+        "stop": [
+          5800,
+          28536371391,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1338272640,
+        "hud": {
+          "HealthMeter_Value": 100,
+          "HitCounter_Value": 0
+        }
+      }
+    },
+    "shield-neutral": {
+      "native": {
+        "frame": 6360,
+        "stop": [
+          6361,
+          31296868564,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 2755267197,
+        "hud": {
+          "HealthMeter_Value": 94,
+          "HitCounter_Value": 0
+        }
+      },
+      "pcsx2": {
+        "frame": 6360,
+        "stop": [
+          6360,
+          31291638591,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 2755267200,
+        "hud": {
+          "HealthMeter_Value": 88,
+          "HitCounter_Value": 0
+        }
+      }
+    },
+    "shield-combos": {
+      "native": {
+        "frame": 6360,
+        "stop": [
+          6361,
+          31296868563,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 2755267198,
+        "hud": {
+          "HealthMeter_Value": 98,
+          "HitCounter_Value": 15
+        }
+      },
+      "pcsx2": {
+        "frame": 6360,
+        "stop": [
+          6360,
+          31291638591,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 2755267200,
+        "hud": {
+          "HealthMeter_Value": 100,
+          "HitCounter_Value": 0
+        }
+      }
+    },
+    "shield-combos-more": {
+      "native": {
+        "frame": 7140,
+        "stop": [
+          7141,
+          35134562162,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 3837693599,
+        "hud": {
+          "HealthMeter_Value": 93,
+          "HitCounter_Value": 2
+        }
+      },
+      "pcsx2": {
+        "frame": 7140,
+        "stop": [
+          7140,
+          35129332191,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 3837693600,
+        "hud": {
+          "HealthMeter_Value": 98,
+          "HitCounter_Value": 0
+        }
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "mural-side-right": {
+        "frame": 5800,
+        "member": "native/mural-side-right/end.state",
+        "bytes": 45982723,
+        "sha256": "efd8aa4e642dd23f87065c18d58a0d13e13a04c266363532b54aed6428e7ed18",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "shield-combos-more": {
+        "frame": 7140,
+        "member": "native/shield-combos-more/end.state",
+        "bytes": 44975672,
+        "sha256": "200a1e9a68d02a769eeb6bb4e98e88468f45f0ab9528af8e85ab34ba37998b2e",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "mural-side-right": {
+        "frame": 5800,
+        "member": "pcsx2/mural-side-right/reference-end.p2s",
+        "bytes": 17169235,
+        "sha256": "8e7d471fc03dc29813f86cb1ac2a54d112f09d305ea4beafd38bd5ea34701ec0",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "shield-combos-more": {
+        "frame": 7140,
+        "member": "pcsx2/shield-combos-more/reference-end.p2s",
+        "bytes": 16455998,
+        "sha256": "60ce35038b287260d5f08c1f5e3b65342fd6d5db76d5a4986eb905e92e060689",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "outcome": "Both runtimes reach the shielded guards from the key checkpoint. The attack branch contains hits on guards and later samples with guards fighting without shields. The neutral samples keep the shielded guards. Health and hit counters differ at the sampled stops. Both runners stop during the encounter, with a continuation state retained.",
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C793-athens-key-return/C793-athens-key-return.zip",
+      "sha256": "d2be3765d79315f2fe2d77916192fade7b14f47f7e06663a587a175d9b51ee82",
+      "bytes": 88592565,
+      "members": 134
+    },
+    "setup": "Create a fresh sibling of C790. Restore route.py, seal.py, selection.json and the listed plans from method/. Keep the C790 and C789 proof archives, the C790 helpers and their imports, the C417 reference harness and the C788 retained runner. route.py init creates source.json and restores C790 states with their corresponding C789 cards.",
+    "commands": "Use python3 -B route.py init. For each runtime run route.py native or route.py pcsx2 with the plans in selection.json, in order. Keep the listed terminal logs at their basenames and run seal.py after processes exit. The original logs are available under terminal/."
+  },
+  "limits": [
+    "The shielded-guard encounter, return to the hatch and opening the hatch with the key remain incomplete.",
+    "The recorded damage and hit-counter differences are observations. Timing and state equivalence, campaigns and physical performance have separate acceptance."
+  ]
+}

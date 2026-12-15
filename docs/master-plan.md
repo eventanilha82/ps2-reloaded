@@ -800,6 +800,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   direito, R2 mostra a escotilha trancada antes da chave. Os checkpoints
   preservam a volta à praça e o teste da escotilha.
   [C790](evidence/gow1-athens-square-key-c790.json).
+  No C793, os dois voltam pelo corredor com a chave e entram na luta
+  com os guardas de escudo na sala dos murais. Em 560 quadros, os
+  controles neutros terminam com vidas 94/88, e os ensaios com ataques
+  terminam com 98/100 no Reloaded e no PCSX2. Após mais 780 quadros de
+  ataques, os dois checkpoints ainda mostram combate. A escada e a
+  escotilha com a chave ficam para a continuação.
+  [C793](evidence/gow1-athens-mural-shields-c793.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
