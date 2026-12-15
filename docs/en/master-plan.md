@@ -1406,6 +1406,11 @@ open while independent work may continue.
   matches the segmented replay's final cycles, one raw capture and the
   complete checkpoint. This build records 6,436,599 interpreted VU1 calls
   in the continuous run. [C696](../evidence/gow2-steeds-platform-c696.json).
+  In C700, the same relative input takes Reloaded with the C699 revision
+  and PCSX2 to the top of the wall, the green chest and the locked door.
+  Both lower the rope with R1 and resume in fresh processes at the foot
+  of the stairs. The rope crossing and Theseus fight remain open.
+  [C700](../evidence/gow2-steeds-rope-c700.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

@@ -164,6 +164,15 @@ quadros, os cartões preservam o hash e seis checkpoints ficam disponíveis.
 O timing entre os runtimes e a conclusão da luta continuam abertos.
 [C614](evidence/gow2-lahkesis-walkway-c614.json).
 
+No C700, cada runtime reabre o mesmo checkpoint para o controle e para a
+rodada que acrescenta R1. O analógico e a duração do replay coincidem.
+Em cada runtime, o hash da captura anterior ao primeiro pulso coincide
+entre as rodadas. R1 aciona a alavanca e a câmera mostra a corda baixada.
+As 24 etapas pareadas usam comandos relativos iguais e partem de
+checkpoints próprios de cada runtime. A prova compara a progressão do
+jogo. A equivalência de estado e timing conserva critérios próprios.
+[C700](evidence/gow2-steeds-rope-c700.json).
+
 Em GoW II, o valor inicial do gerador é `1` no ELF e ambos os runtimes
 alcançam a mesma palavra na parada de 120 quadros sem comandos de menu.
 Na parada de 320, o Reloaded está no menu e o PCSX2 ainda exibe a abertura.

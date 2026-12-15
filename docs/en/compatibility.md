@@ -555,6 +555,13 @@ VU1 MAC and STATUS registers. With the C699 correction, Metal 2× AOT
 matches the interpreter's complete state with zero interpreted calls.
 [C697](../evidence/gow2-steeds-vu-aot-c697.json) · [C699](../evidence/vu1-mac-status-c699.json).
 
+Reloaded with the C699 runner and PCSX2 climb the Steeds wall, replenish
+health from the green chest, and receive the key prompt at the locked door.
+R1 pulses at the lever lower the rope in both runtimes. The checkpoints
+reopen on the wooden landing at the foot of the stairs with the cards
+intact. Boarding the rope and the Theseus fight remain open.
+[C700](../evidence/gow2-steeds-rope-c700.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

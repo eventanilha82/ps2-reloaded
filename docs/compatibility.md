@@ -555,6 +555,13 @@ MAC e STATUS da VU1. Com a correção C699, o AOT em Metal 2× repete o estado
 integral do interpretador nesse trecho, com zero chamadas interpretadas.
 [C697](evidence/gow2-steeds-vu-aot-c697.json) · [C699](evidence/vu1-mac-status-c699.json).
 
+O Reloaded com o runner C699 e o PCSX2 sobem a parede dos corcéis,
+recuperam a vida no baú verde e exibem o pedido da chave na porta.
+Os pulsos de R1 na alavanca baixam a corda nos dois runtimes.
+Os checkpoints reabrem no patamar de madeira ao pé da escada, com os
+cartões intactos. O embarque na corda e a luta com Teseu seguem abertos.
+[C700](evidence/gow2-steeds-rope-c700.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

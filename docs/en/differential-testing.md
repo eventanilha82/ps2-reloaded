@@ -164,6 +164,14 @@ at the frame limit, the card hashes are preserved, and six checkpoints are
 available. Cross-runtime timing and the end of the fight remain open.
 [C614](../evidence/gow2-lahkesis-walkway-c614.json).
 
+In C700, each runtime restores the same checkpoint for the control and the
+run that adds R1. Stick input and replay duration match. Within each
+runtime, the raw capture hash before the first pulse matches between runs.
+R1 operates the lever and the camera shows the lowered rope. The 24 paired
+stages use the same relative input and start from runtime-specific
+checkpoints. The proof compares gameplay progression. State and timing
+equivalence retain separate criteria. [C700](../evidence/gow2-steeds-rope-c700.json).
+
 In GoW II, the generator starts at `1` in the ELF. Both runtimes reach the
 same word at the 120-frame stop with no menu commands. At the 320-frame stop,
 Reloaded is at the title menu while PCSX2 still shows the opening screen.

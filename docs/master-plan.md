@@ -1422,6 +1422,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   checkpoint inteiro do replay segmentado. O build desse ensaio
   registra 6.436.599 chamadas interpretadas da VU1 na rodada contínua.
   [C696](evidence/gow2-steeds-platform-c696.json).
+  No C700, os mesmos comandos relativos levam o Reloaded com a revisão
+  C699 e o PCSX2 ao topo da parede, ao baú verde e à porta trancada.
+  Os dois baixam a corda com R1 e retomam em processos novos ao pé da
+  escada. A travessia da corda e o combate com Teseu seguem em homologação.
+  [C700](evidence/gow2-steeds-rope-c700.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
