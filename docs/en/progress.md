@@ -144,6 +144,12 @@ engines and mechanisms with a third retail ISO.
   The cold GoW I build installs zlib, PNG, JPEG and FreeType in a new
   slot. The zstd configure reaches the internal deadline before AOT.
   [C770](../evidence/windows-retail-cmake-helper-c770.json).
+  In C772, the candidate isolates the tool profile. Dependencies, SDL,
+  generators and GS complete cold preparation. The first GoW I discovery
+  runs 600 frames on D3D12/WARP and reaches the frame limit with zero host
+  errors. The external 4,250 s deadline ends the build before registration
+  is verified. Cache reuse and execution remain in validation.
+  [C772](../evidence/windows-retail-first-discovery-c772.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

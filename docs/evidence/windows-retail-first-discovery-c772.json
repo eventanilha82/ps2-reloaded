@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "id": "C772",
+  "date": "2026-12-15",
+  "scope": "Cold GoW I retail build in a prepared offline Windows Server 2022 x86_64 QEMU TCG guest, using D3D12/WARP and dummy audio. The launcher is rebuilt with MSVC against the existing extracted release inputs.",
+  "parent": "docs/evidence/windows-retail-cmake-helper-c770.json",
+  "candidate": {
+    "prepared_package_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+    "package_sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+    "profile_fix_commit": "27183fb36511ee210c2a39067783e4fc35b25ff3",
+    "patch_sha256": "1e4d48818d18e117deac27ff39a2577a206a13712d35884c4a077f30e2d1ede3",
+    "tested_source_tree": "30dfbae8c24510d51ddecad49f5839197b395bd6",
+    "launcher_sha256": "ae85ce20fb03d1be6ff4431034afcc1fe576257ecb324c071c4564164afedf29",
+    "windows_job_tests_passed": 9,
+    "windows_job_tests_ignored": 1,
+    "windows_profile_and_output_guard_tests_passed": 2
+  },
+  "cold_dependencies": {
+    "previous_slots": [
+      "18c0a11a08571333",
+      "f42319c848b275ef"
+    ],
+    "dependency_slot": "927474c2f6501f23",
+    "graphics_libraries": [
+      "zlib",
+      "png",
+      "jpeg",
+      "freetype",
+      "zstd",
+      "webp",
+      "directx-headers"
+    ],
+    "zstd_static_bytes": 1325584,
+    "profile_directories_inside_slot": [],
+    "separate_profile_contents": [
+      "cache",
+      "home",
+      "tmp",
+      "vswhere.log"
+    ],
+    "gs_ninja_completed_steps": 191,
+    "receipts": {
+      "dependencies": {
+        "bytes": 36562,
+        "sha256": "72be522b74691347200af6231870ee3ef3c151dd2a340bd09001e2f3c1a17af3"
+      },
+      "generators": {
+        "sha256": "ff043406e7bca8bdcb39fd053c69569e0a98856d36fe03a61a74fe9315733af7",
+        "bytes": 14275,
+        "format": 1
+      },
+      "sdl": {
+        "sha256": "56d9ecc65117401091353924f22dd5a98adaf4707e1d72246cd5ddabeb12117f",
+        "bytes": 17110,
+        "format": 1
+      },
+      "gs": {
+        "sha256": "97b16075eeed960e3f9f7a5321f821b3b95a2db351774abdc7ef21b69f5af814",
+        "bytes": 13305,
+        "format": 1
+      }
+    }
+  },
+  "go_w_i_discovery": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "boot_elf": "SCUS_973.99",
+    "initial_ee_cpp_units": 103,
+    "requested_discovery_rounds": 3,
+    "observed_completed_discovery_rounds": 1,
+    "scale": 1,
+    "frames": 600,
+    "cycles": 2955006363,
+    "stop": "frame limit reached",
+    "software_flags": 2,
+    "adapter_device_luid": "00000000:00003e4b",
+    "gs_frames": 600,
+    "gs_qwords": 64617490,
+    "gs_primitives": 4798549,
+    "gs_errors": 0,
+    "vu1_interpreted_calls": 306504,
+    "runtime_log_sha256": "9c3677f999b2a8393114a0f42f07c6b5a5ad16179532eda2fd448dfd7a1f6a39",
+    "runner_exit_marker": 0,
+    "log_member": "guest/discovery-late.log"
+  },
+  "build_stop": {
+    "external_deadline_seconds": 4250,
+    "launcher_elapsed_seconds": 4273.76,
+    "launcher_exit": 1,
+    "root_waited": true,
+    "remaining_scoped_processes": 0,
+    "external_timeout_kill": true,
+    "game_registration_verified": false,
+    "cached_boots_verified": false,
+    "vm_exit": 0,
+    "read_only_backing_and_iso_identity_preserved": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C772-windows-tool-profile/C772-windows-tool-profile-proof.zip",
+    "sha256": "2a7c4be0ebf2f7ef1a0089d057fc86c4a305ecd9579545e8f35e96db282fb8aa",
+    "bytes": 2443466,
+    "payload_files": 75,
+    "zip_entries": 76
+  },
+  "reproduction": {
+    "inputs": "Use the matching stopped C770 guest preimage with its media directory, control ISO and proof volume, the 10aa92c package, the pinned runtime inputs and the read-only game ISO. Keep lab.py, guest-body.ps1, compile.py, staged.json, shutdown.json and result.json in the sibling C770-windows-cmake-helper directory. The C770 proof ZIP carries the scripts in recipe/ and the two host receipts in host/. The C770 run directory contains its result.json. Keep vm.py, read_proof.py, stage.py and their imports in the sibling C768-windows-aligned-retail directory. The C772 proof carries the source patch, manifest, guest commands, separate process results and raw logs.",
+    "host_recipe_member": "recipe/resume.py",
+    "guest_recipe_member": "media/RETAIL.PY",
+    "build_invocation_member": "guest/build-process.json",
+    "process_events_member": "guest/events.jsonl"
+  },
+  "open_gates": [
+    "Verify reuse of the four prepared caches and game registration on the same Windows candidate.",
+    "Verify the registered executable and run the owned game at 1\u00d7 and 2\u00d7 from its cache.",
+    "Qualify physical GPU and audio, and the final distribution revision and package."
+  ]
+}

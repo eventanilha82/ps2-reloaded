@@ -2822,6 +2822,12 @@ esticar a saída não atende ao critério.
   zlib, PNG, JPEG e FreeType a frio. O CMake do zstd para no prazo de
   120 s, antes de recompilar código do jogo.
   [C770](evidence/windows-retail-cmake-helper-c770.json).
+  O C772 conclui a preparação a frio das dependências, SDL, geradores e
+  GS/Direct3D 12 com o perfil das ferramentas separado. A primeira
+  descoberta de GoW I alcança 600 quadros e zero erros do host em WARP.
+  O prazo externo encerra o build após essa rodada. Registro, execução
+  pelo cache e aceite físico permanecem abertos.
+  [C772](evidence/windows-retail-first-discovery-c772.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

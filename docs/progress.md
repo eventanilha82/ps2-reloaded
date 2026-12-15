@@ -145,6 +145,13 @@ motores e mecanismos com uma terceira ISO comercial.
   O build a frio de GoW I instala zlib, PNG, JPEG e FreeType em um novo
   slot. A configuração de zstd atinge o prazo interno antes do AOT.
   [C770](evidence/windows-retail-cmake-helper-c770.json).
+  No C772, a candidata isola o perfil das ferramentas. As dependências,
+  o SDL, os geradores e o GS concluem a preparação a frio. A primeira
+  descoberta de GoW I executa 600 quadros em D3D12/WARP e termina no
+  limite de quadros com zero erros do host. O prazo externo de 4.250 s
+  encerra o build antes da verificação do registro. O reuso e a execução
+  pelo cache seguem em validação.
+  [C772](evidence/windows-retail-first-discovery-c772.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.
