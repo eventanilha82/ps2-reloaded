@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "id": "C718",
+  "date": "2026-12-15",
+  "scope": "GoW II SCUS-97481, staged input replays from the C712 Theseus checkpoints in Reloaded GS/Metal 2x and PCSX2 software 1x.",
+  "input_checkpoints": {
+    "previous_receipt": "docs/evidence/gow2-theseus-counter-flow-c712.json",
+    "previous_proof_sha256": "eda21ae55bafeddc168354232cf6b9e99cf37fa7727b6d424284a78e5562c0a2",
+    "reloaded": {
+      "frame": 139190,
+      "sha256": "a99522fccf36fde57332b65c501c2b518c77ca9b33957d6022976789359dd626",
+      "version": 46,
+      "bytes": 46524406
+    },
+    "reloaded_runner": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/retail/state/native-gs/artifacts/8309c221d79421423f0f7295104e848b5ed0131b9c269e947cf0b48ddeaa9e74/ps2run",
+      "sha256": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51"
+    },
+    "pcsx2": {
+      "frame": 138325,
+      "sha256": "7cddbb2f0a8dccea08dabd1b4df787555a1a82c671439b29f8fa3ba233770505",
+      "bytes": 18809200,
+      "ee_ram_sha256": "ab15f8b1579ab853c6a10443c30df8f44622356d463c45460bceb76dba1437a6"
+    },
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "trials": {
+    "reloaded/guard-read": {
+      "seed": "base",
+      "span": 120,
+      "stop": [
+        139310,
+        685421902441,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/guard-read/result.json"
+    },
+    "reloaded/guard-counter": {
+      "seed": "base",
+      "span": 320,
+      "stop": [
+        139510,
+        686405926441,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/guard-counter/result.json"
+    },
+    "reloaded/paced-bow": {
+      "seed": "guard-counter",
+      "span": 480,
+      "stop": [
+        139989,
+        688762663927,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/paced-bow/result.json"
+    },
+    "reloaded/next-phase": {
+      "seed": "paced-bow",
+      "span": 480,
+      "stop": [
+        140468,
+        691119401404,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/next-phase/result.json"
+    },
+    "reloaded/resume-phase": {
+      "seed": "next-phase",
+      "span": 120,
+      "stop": [
+        140587,
+        691704895683,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/resume-phase/result.json"
+    },
+    "pcsx2/guard-read": {
+      "seed": "base",
+      "span": 120,
+      "stop": [
+        138445,
+        681165665499,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/guard-read/result.json"
+    },
+    "pcsx2/guard-counter": {
+      "seed": "base",
+      "span": 320,
+      "stop": [
+        138645,
+        682149689499,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/guard-counter/result.json"
+    },
+    "pcsx2/paced-bow": {
+      "seed": "guard-counter",
+      "span": 480,
+      "stop": [
+        139125,
+        684511347099,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/paced-bow/result.json"
+    },
+    "pcsx2/next-phase": {
+      "seed": "paced-bow",
+      "span": 720,
+      "stop": [
+        139845,
+        688053833499,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/next-phase/result.json"
+    },
+    "pcsx2/phase-pressure": {
+      "seed": "next-phase",
+      "span": 240,
+      "stop": [
+        140085,
+        689234662299,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/phase-pressure/result.json"
+    },
+    "pcsx2/ice-recovery-bow": {
+      "seed": "phase-pressure",
+      "span": 480,
+      "stop": [
+        140565,
+        691596319899,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/ice-recovery-bow/result.json"
+    },
+    "pcsx2/resume-phase": {
+      "seed": "ice-recovery-bow",
+      "span": 120,
+      "stop": [
+        140685,
+        692186734299,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/resume-phase/result.json"
+    }
+  },
+  "observations": {
+    "reloaded": "Spaced bow shots advance the fight from the floor to the roof. The next replay fires upward and the reopened checkpoint shows a projectile from the roof.",
+    "pcsx2": "The tested route lands bow hits while Theseus stays on the floor. The final checkpoint reopens the ground fight.",
+    "frames": {
+      "reloaded_ground": {
+        "member": "reloaded/paced-bow/frames/frame_139600.jpg",
+        "sha256": "3b2abc0b4ec0e5a85626037159ed3c519284b504ee8e179d8bef11d920cd906d"
+      },
+      "reloaded_roof": {
+        "member": "reloaded/paced-bow/frames/frame_139920.jpg",
+        "sha256": "9a372f7b5d2148564ad54ff1e55703dd4531459195bbb13a48e68088a9050810"
+      },
+      "reloaded_arrow": {
+        "member": "reloaded/next-phase/frames/frame_140080.jpg",
+        "sha256": "3bd6d322e1a53a5bca78493595fb118a5c11017796b6eb95bb7861b254183879"
+      },
+      "reloaded_resume": {
+        "member": "reloaded/resume-phase/frames/frame_140550.jpg",
+        "sha256": "49762196b83b8f4b10270c22c0bce31ad9bd36bfb36f671989d3e7a61762ebfc"
+      },
+      "pcsx2_ground": {
+        "member": "pcsx2/ice-recovery-bow/frames/God of War II_frame140480.jpg",
+        "sha256": "787b636747f6600b5bed4d4e853f97e0ec7f705eec88fd46492603db1032bed4"
+      },
+      "pcsx2_resume": {
+        "member": "pcsx2/resume-phase/frames/God of War II_frame140610.jpg",
+        "sha256": "a7bfe500f8d2cb913bd33d650f07c99f5a93fe36bba78503ff61757ea0d45cc6"
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "a99522fccf36fde57332b65c501c2b518c77ca9b33957d6022976789359dd626",
+      "target": {
+        "frame": 140586,
+        "sha256": "1104f3bf87ea12c4f462951b74db69af3ef4a70be08fdba0e472a8f48c5f9c29",
+        "version": 46
+      },
+      "bytes": 46545123,
+      "delta_sha256": "5f5d65bee7b35ff54d3a99f9cd334ad7fe9b7865b7aaa75e4caba2700b1d0fa8"
+    },
+    "pcsx2": {
+      "frame": 140685,
+      "sha256": "4f0bda66bb10a94119601c2f3399549dadbebb30916529786a61475bcf3523f7",
+      "bytes": 18739908,
+      "ee_ram_sha256": "a3733c036d479728bf04b6227a84c7f547108b7c690311a511fc6d4a5779b2d6"
+    },
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-15/C718-theseus-pressure/C718-theseus-pressure-proof.zip",
+    "sha256": "e9e598b06406a8388a09b1380743fad16f2976636bf308756d2e7680eb4657c6",
+    "bytes": 30305134,
+    "entries": 149
+  },
+  "reproduction": {
+    "method": "replay.py",
+    "inputs": "start.json",
+    "plans": "plans.json"
+  },
+  "limits": "Each route follows its own combat history. Both resumes check 120 frames and preserve the card. Victory, timing equivalence and the PCSX2 roof phase remain open."
+}

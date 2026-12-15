@@ -1458,6 +1458,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Um segundo gesto mantém o Reloaded em combate, e duas esquivas mudam a
   resposta ao gelo no PCSX2. Os dois retomam na arena sem alterar os
   cartões. [C712](evidence/gow2-theseus-counter-flow-c712.json).
+  O C718 parte desses checkpoints e confirma Teseu sobre o telhado no
+  Reloaded. As duas retomadas independentes completam 120 quadros com
+  cartões intactos. O PCSX2 segue no combate no piso.
+  [C718](evidence/gow2-theseus-roof-c718.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

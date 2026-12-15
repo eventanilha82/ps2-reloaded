@@ -1440,6 +1440,10 @@ open while independent work may continue.
   respective state. A second gesture keeps Reloaded in combat, and two
   dodges change the response to ice in PCSX2. Both resume in the arena with
   their cards unchanged. [C712](../evidence/gow2-theseus-counter-flow-c712.json).
+  C718 resumes those checkpoints and confirms Theseus on the roof in
+  Reloaded. Both independent resumes complete 120 frames with the same
+  card hashes. PCSX2 remains in ground combat.
+  [C718](../evidence/gow2-theseus-roof-c718.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

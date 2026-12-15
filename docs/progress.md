@@ -39,7 +39,10 @@ motores e mecanismos com uma terceira ISO comercial.
   No C712, repetir o gesto indicado resolve o agarrão da lança em cada
   runtime. Os controles com analógico neutro ainda mostram o agarrão ou
   o golpe de Teseu. As retomadas seguintes preservam combate e cartões.
-  A fase do telhado e a vitória seguem em aberto.
+  No C718, o Reloaded chega à fase do telhado com disparos espaçados do
+  arco de Tífon e reabre com Teseu disparando de cima. O PCSX2 reabre o
+  duelo no piso. Os dois cartões conservam o hash. A fase do telhado no
+  PCSX2 e a vitória nos dois runtimes seguem abertas.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
@@ -61,6 +64,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Arco, contra-ataque no PCSX2 e reinício](evidence/gow2-theseus-ice-c703.json) ·
   [Esquivas, contra-ataque e retomada](evidence/gow2-theseus-defense-c706.json) ·
   [Contra-ataques e retomadas](evidence/gow2-theseus-counter-flow-c712.json) ·
+  [Transição para o telhado](evidence/gow2-theseus-roof-c718.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
