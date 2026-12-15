@@ -626,6 +626,9 @@ open while independent work may continue.
   Reloaded’s SIO2 responses and the active PCSX2 movie. Both profiles show
   defeat. Two later checkpoints reload in their respective runtimes to
   compare the next approach. [C552](../evidence/gow1-athens-rope-input.json).
+  C714 retains states after further rope combat. Both reopen for
+  240 frames, and another guard approaches in each. The far platform
+  and next save remain open. [C714](../evidence/gow1-athens-rope-frontier-c714.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

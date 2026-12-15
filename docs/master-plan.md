@@ -631,6 +631,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   derrota. Dois checkpoints mais adiantados reabrem nos respectivos
   runtimes para comparar a próxima aproximação.
   [C552](evidence/gow1-athens-rope-input.json).
+  O C714 preserva estados após novos acertos na corda. Os dois reabrem
+  por 240 quadros, com outro guarda à frente. A plataforma e o save
+  seguinte seguem em homologação. [C714](evidence/gow1-athens-rope-frontier-c714.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
