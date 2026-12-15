@@ -190,6 +190,11 @@ begins in both runs with movement toward the center. The neutral control
 stays on the terrace for 120 frames and both memory cards remain unchanged.
 [Athens terrace](../evidence/gow1-athens-lower-ladder-c747.json).
 
+Both runtimes cross the bridge and write slot 4 on separate copies of the
+card at the lookout altar in *The Road to Athens*. Each runtime loads both
+saves from the menu in fresh processes and returns to the altar.
+[The Road to Athens save](../evidence/gow1-road-to-athens-save-c748.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

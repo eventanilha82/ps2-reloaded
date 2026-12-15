@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "id": "gow1-road-to-athens-save-c748",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS_973.99 on Mortal. Reloaded GS/Metal 2x and the installed PCSX2 software reference at 1x.",
+  "observations": [
+    "Both runtimes finish the terrace cutscene, cross the bridge and display The Road to Athens.",
+    "The route continues up the stairs to the lookout. Each runtime overwrites slot 4 on its own test card copy.",
+    "Both runtimes load each authored card from the main menu in fresh processes and return to the lookout altar.",
+    "The source card, cancel controls and every cold read preserve the corresponding memory card hashes."
+  ],
+  "card_before_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "cards": {
+    "native": {
+      "member": "native/save-lookout/card.ps2",
+      "sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "bytes": 8650752
+    },
+    "pcsx2": {
+      "member": "pcsx2/save-lookout/card.ps2",
+      "sha256": "238fc0abe0c2f5ee3dcf886de8cfdde25b9636c7c4d0334f497eb908f45f4486",
+      "bytes": 8650752
+    }
+  },
+  "route_outcomes": {
+    "native": {
+      "cinematic-release": {
+        "anchor": "terrace-center",
+        "stop": [
+          52690,
+          259241108044,
+          "frame limit reached"
+        ],
+        "state_sha256": "d8548f041daf415027ec093cd342096b0b73dc60767cc65d120e7461811574ec"
+      },
+      "align-for-bridge": {
+        "anchor": "cinematic-release",
+        "stop": [
+          53170,
+          261602765645,
+          "frame limit reached"
+        ],
+        "state_sha256": "289365ca768ed8051d8f7554c3524f7c16f24ae710355aadbfbc66265f2e88b6"
+      },
+      "road-stairs-center": {
+        "anchor": "align-for-bridge",
+        "stop": [
+          53820,
+          264800843641,
+          "frame limit reached"
+        ],
+        "state_sha256": "1092920e2d6c9b0cfdd9d54981a2c187d01152cd4523e8d4e97627b5118b463a"
+      },
+      "lookout-return": {
+        "anchor": "road-stairs-center",
+        "stop": [
+          55170,
+          271443005641,
+          "frame limit reached"
+        ],
+        "state_sha256": "391a48ded5bfd613a01792b743a64aee84c36b43d6ec5f42b38c53fe07ef072d"
+      },
+      "altar-align-forward": {
+        "anchor": "approach-long-r2",
+        "stop": [
+          55908,
+          275074054206,
+          "frame limit reached"
+        ],
+        "state_sha256": "63c9362133b8d4965f90d7bf6642308fdb0a99a6d24d4da071db3cc2705f78e7"
+      },
+      "save-menu": {
+        "anchor": "altar-align-forward",
+        "stop": [
+          56328,
+          277140504607,
+          "frame limit reached"
+        ],
+        "state_sha256": "0e111e647bd84be97e3a2fd4f14ea9d18dc59a0e9132b51b3fd43ab5c6d248d7"
+      },
+      "slot4-confirm": {
+        "anchor": "save-menu",
+        "stop": [
+          56708,
+          279010150202,
+          "frame limit reached"
+        ],
+        "state_sha256": "cd2c314c4968d3c596365e8f6cb419bcc4a03ffad2296f6fbcf123681b276266"
+      },
+      "cancel-lookout": {
+        "anchor": "slot4-confirm",
+        "stop": [
+          56948,
+          280190979003,
+          "frame limit reached"
+        ],
+        "state_sha256": "c2bcd696acd12fa6bc0ebfe8793df633c44ccbf019b25fc68236789b3ecf45e9"
+      }
+    },
+    "pcsx2": {
+      "cinematic-release": {
+        "anchor": "terrace-center",
+        "stop": [
+          54913,
+          270178225605,
+          "frame limit reached"
+        ],
+        "state_sha256": "313f9432725b18c68b1796b8e11854d36dcfd9dee8faf98230287108ebbaf000"
+      },
+      "align-for-bridge": {
+        "anchor": "cinematic-release",
+        "stop": [
+          55393,
+          272539883205,
+          "frame limit reached"
+        ],
+        "state_sha256": "7f47edacb1ee83df9c5caaab6f4f6985fb22a84bf0b63c8e3e8ce254a4f5620f"
+      },
+      "road-stairs-center": {
+        "anchor": "align-for-bridge",
+        "stop": [
+          56043,
+          275737961205,
+          "frame limit reached"
+        ],
+        "state_sha256": "af3a22e935382142df4f2e5e8290e219d78a29b6184e84e2280840eac435c946"
+      },
+      "lookout-return": {
+        "anchor": "road-stairs-center",
+        "stop": [
+          57393,
+          282380123205,
+          "frame limit reached"
+        ],
+        "state_sha256": "ef29e8db86b3fc96eadb011325058fed5519a6df7f2e3b5fd65ddfd8f6476500"
+      },
+      "altar-align-forward": {
+        "anchor": "approach-long-r2",
+        "stop": [
+          58131,
+          286011171765,
+          "frame limit reached"
+        ],
+        "state_sha256": "3fb2c975b30a86465bf4053f9acb1db84b04005a24ea82e870e2a74a91d9211f"
+      },
+      "save-menu": {
+        "anchor": "altar-align-forward",
+        "stop": [
+          58551,
+          288077622165,
+          "frame limit reached"
+        ],
+        "state_sha256": "bddef96d9ff6f27c0405b3b8c0b27bd46c7c9352f3053cd363be87ba7ab9dfea"
+      },
+      "slot4-confirm": {
+        "anchor": "save-menu",
+        "stop": [
+          58931,
+          289947267765,
+          "frame limit reached"
+        ],
+        "state_sha256": "cc3bac2bd60df11fcd96b34f56243fa11ce20a678d20bf879cb203734bb6b934"
+      },
+      "cancel-lookout": {
+        "anchor": "slot4-confirm",
+        "stop": [
+          59171,
+          291128096565,
+          "frame limit reached"
+        ],
+        "state_sha256": "adefa1aaa14bcfb0d922ea5bc2eea04109e356cf0fdcd493095f07b3997ee7d2"
+      }
+    }
+  },
+  "transactions": {
+    "native": {
+      "save-lookout": {
+        "receipt": "native/save-lookout/save.json",
+        "card_before_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "card_after_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+        "stop": [
+          57468,
+          282749441405,
+          "frame limit reached"
+        ],
+        "cold_boot": false
+      },
+      "load-native": {
+        "receipt": "native/load-native/save.json",
+        "card_before_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+        "card_after_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+        "stop": [
+          3001,
+          14765265362,
+          "frame limit reached"
+        ],
+        "cold_boot": true
+      },
+      "load-pcsx2": {
+        "receipt": "native/load-pcsx2/save.json",
+        "card_before_sha256": "238fc0abe0c2f5ee3dcf886de8cfdde25b9636c7c4d0334f497eb908f45f4486",
+        "card_after_sha256": "238fc0abe0c2f5ee3dcf886de8cfdde25b9636c7c4d0334f497eb908f45f4486",
+        "stop": [
+          3001,
+          14765265362,
+          "frame limit reached"
+        ],
+        "cold_boot": true
+      }
+    },
+    "pcsx2": {
+      "save-lookout": {
+        "receipt": "pcsx2/save-lookout/result.json",
+        "card_before_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "card_after_sha256": "238fc0abe0c2f5ee3dcf886de8cfdde25b9636c7c4d0334f497eb908f45f4486",
+        "stop": [
+          59691,
+          293686558965,
+          "frame limit reached"
+        ],
+        "cold_boot": false
+      },
+      "load-native": {
+        "receipt": "pcsx2/load-native/result.json",
+        "card_before_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+        "card_after_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+        "stop": [
+          3000,
+          14760035391,
+          "frame limit reached"
+        ],
+        "cold_boot": true
+      },
+      "load-pcsx2": {
+        "receipt": "pcsx2/load-pcsx2/result.json",
+        "card_before_sha256": "238fc0abe0c2f5ee3dcf886de8cfdde25b9636c7c4d0334f497eb908f45f4486",
+        "card_after_sha256": "238fc0abe0c2f5ee3dcf886de8cfdde25b9636c7c4d0334f497eb908f45f4486",
+        "stop": [
+          3000,
+          14760035391,
+          "frame limit reached"
+        ],
+        "cold_boot": true
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "member": "native/load-native/end.state",
+      "sha256": "0182c3b898ee46acf7bf77c3ca7d29b88a75fb3451df89c16f4c2f9fde9df32c",
+      "bytes": 45683154,
+      "frame": 3000,
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "slot4_confirm": {
+        "member": "native/slot4-confirm/end.state",
+        "sha256": "cd2c314c4968d3c596365e8f6cb419bcc4a03ffad2296f6fbcf123681b276266",
+        "bytes": 42420017,
+        "frame": 56707,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      }
+    },
+    "pcsx2": {
+      "member": "pcsx2/load-native/reference-end.p2s",
+      "sha256": "940ca04f9fad563f014756b5b3b4e250d691b8d02b6a48c68b054bf3349ad6fa",
+      "bytes": 15084995,
+      "frame": 3000,
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "slot4_confirm": {
+        "member": "pcsx2/slot4-confirm/reference-end.p2s",
+        "sha256": "cc3bac2bd60df11fcd96b34f56243fa11ce20a678d20bf879cb203734bb6b934",
+        "bytes": 16999139,
+        "frame": 58931,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      }
+    }
+  },
+  "limits": [
+    "Input is scripted. This evidence covers the lookout save and the tested route. Later progression, physical input and whole-campaign timing retain their own criteria."
+  ],
+  "reproduction": {
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C747": {
+        "file": ".work/m5-hydra-phase/2026-12-15/C747-athens-end-ladder/C747-athens-hall-ladders.zip",
+        "bytes": 122079104,
+        "sha256": "9d703300eb12949a198b7c39a2ddffb3ae58ee088fbd061869b6166263127c59",
+        "members": 79,
+        "runs": {
+          "native": 31,
+          "pcsx2": 16
+        }
+      }
+    },
+    "route_driver": "method/replay.py",
+    "transaction_driver": "method/transact.py",
+    "index_member": "index.json",
+    "plans": {
+      "method/cinematic.json": "457b954650d90410543c489fb4760bb796e0212b0e0caf0e60184b361dac2d21",
+      "method/bridge-reference.json": "e61a3927dd499f0331591b4d871a3747a8ca5080ce712de0f02e63f8773840e5",
+      "method/road-reference.json": "7a987d5f12502cda57d920fe25ac961e4b2a39d18496d553083c35b52a97ecd0",
+      "method/lookout.json": "95f1f834524d01337b3b9e4ca09564b47bc9461c0ebb7d0af6a36bbaefe8e25c",
+      "method/altar-reference.json": "7f6a01b35a800df1000facd119e8bb19dd149cdc96504aab4f951b9e69fa67df",
+      "method/cue-reference.json": "d490902b83a7bf91750bd502998780f50b47527e12a44f3e7c1d128fb1c0d9b7",
+      "method/altar-aligned-reference.json": "bc40f9a5da9c7d0a4506726670be0ebe1a9aa8e9f403236178769e47989345ea",
+      "method/save-menu.json": "0b7e8120514bd2dc343e1fcbc6fdfae3424dec6e8963317e3b8625ad2b8a0170",
+      "method/slot-select.json": "46356e0c27b676aeda0ae26dd3efe5dd8e5cec9bafe5fd3f802f2a29bb6f4540",
+      "method/cancel-lookout.json": "effbae71ec325e981087d1ea0486f3ee5573e782bf12a3fcb4e78993bbad9380",
+      "method/write-lookout.json": "8bc876d265388f8e8a82305b4b70d1ebf4fca626438e19a551f62d35002ed68c",
+      "method/read-native.json": "c00946d8aac266085f3d5ee33df2ca379742c3c508292caf327f92f5a6793706",
+      "method/read-pcsx2.json": "08e603c671f1e85b6f4c4976994ee84e7c4e2c176e2a7a6f253e10137a6e1850"
+    },
+    "steps": [
+      "Use replay.py init to restore the sealed C747 terrace states and an isolated copy of the C542 memory card.",
+      "Run the paired route plans in order with replay.py native or replay.py pcsx2. The reference plans carry the shared inputs selected from the route searches.",
+      "Run transact.py in each runtime with write-lookout.json, then load the two authored cards in fresh processes with read-native.json and read-pcsx2.json."
+    ],
+    "inspection_members": [
+      "inspection/bridge-paired-review.jpg",
+      "inspection/save-slot-paired-review.jpg",
+      "inspection/cold-native-card-review.jpg",
+      "inspection/cold-reference-card-review.jpg"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C748-athens-bridge/C748-road-to-athens-save.zip",
+      "bytes": 70372106,
+      "sha256": "0ee2fd1684c8dc1f5d20904be13b9f4d2b6fc86b7035cc9faa07622d33429bce",
+      "members": 75,
+      "run_counts": {
+        "native": 21,
+        "pcsx2": 11
+      }
+    }
+  }
+}

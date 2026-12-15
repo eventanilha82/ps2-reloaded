@@ -188,6 +188,11 @@ começa nas rodadas com avanço ao centro. O controle neutro permanece no
 terraço por 120 quadros e os cartões ficam intactos.
 [Terraço de Atenas](evidence/gow1-athens-lower-ladder-c747.json).
 
+Os dois runtimes cruzam a ponte e gravam no slot 4 de cópias separadas
+no altar do mirante de *The Road to Athens*. Cada runtime carrega as duas
+gravações pelo menu em processos novos e retorna ao altar.
+[Save de The Road to Athens](evidence/gow1-road-to-athens-save-c748.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

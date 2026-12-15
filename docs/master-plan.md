@@ -686,8 +686,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   externo com os mesmos comandos. Os dois checkpoints reabrem. A cinemática
   começa na rodada com avanço ao centro nos dois runtimes. O controle neutro
   permanece no terraço por 120 quadros. Os cartões ficam intactos.
-  A travessia completa e o próximo save seguem em homologação.
+  Os replays do C747 terminam durante a cinemática.
   [C747](evidence/gow1-athens-lower-ladder-c747.json).
+  O C748 termina a cinemática, atravessa a ponte e chega ao altar do
+  mirante de *The Road to Athens* nos dois runtimes. Cada um grava o
+  slot 4 de uma cópia do cartão. Os dois carregam ambas as gravações
+  pelo menu em processos novos e voltam ao altar. As leituras e os
+  controles de cancelamento preservam os cartões.
+  [C748](evidence/gow1-road-to-athens-save-c748.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -680,8 +680,13 @@ open while independent work may continue.
   and out onto the terrace. Both checkpoints reopen. The cutscene begins
   in both runs with movement toward the center. The neutral control stays
   on the terrace for 120 frames. Both memory cards remain unchanged. The
-  full crossing and next save remain open.
+  C747 replays stop during the cutscene.
   [C747](../evidence/gow1-athens-lower-ladder-c747.json).
+  C748 ends the cutscene, crosses the bridge and reaches the lookout altar
+  in *The Road to Athens* in both runtimes. Each writes slot 4 on a memory
+  card copy. Both load both saves from the menu in fresh processes and
+  return to the altar. All reads and cancel controls preserve the cards.
+  [C748](../evidence/gow1-road-to-athens-save-c748.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
