@@ -649,8 +649,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C727, a mesma aproximação e R2 exibem nos dois runtimes o aviso da
   porta reforçada. Os controles com a mesma direção preservam a cena sem
   o aviso. O diálogo reaparece ao carregar o checkpoint e Cruz o fecha.
-  O retorno pela grade lateral e um novo save seguem em homologação.
   [C727](evidence/gow1-athens-reinforced-door-c727.json).
+  No C728, os dois runtimes erguem a grade lateral com os mesmos toques
+  em R2, atravessam e voltam à primeira balista. Segurar R2 e puxar o
+  analógico para baixo dispara contra a porta reforçada e inicia a cena
+  dos minotauros. Com R2 sozinho, a porta fica intacta. Os checkpoints
+  posteriores à cena reabrem junto à balista com os cartões intactos.
+  A luta, um novo save no jogo e a equivalência de estado e timing seguem
+  em homologação. [C728](evidence/gow1-athens-gate-ballista-c728.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -644,8 +644,14 @@ open while independent work may continue.
   In C727, the same approach and R2 display the reinforced door hint in
   both runtimes. The movement controls preserve the scene without the
   hint. The dialog survives a checkpoint reload and Cross dismisses it.
-  The return through the side gate and a new save remain open.
   [C727](../evidence/gow1-athens-reinforced-door-c727.json).
+  In C728, both runtimes lift the side gate with the same R2 taps, cross
+  it and return to the first ballista. Holding R2 and pulling the stick
+  down fires at the reinforced door and starts the minotaur cutscene.
+  Holding R2 alone leaves the door intact. The post-cutscene checkpoints
+  reopen near the ballista with the memory cards unchanged. The fight, a
+  new in-game save and state and timing equivalence remain open.
+  [C728](../evidence/gow1-athens-gate-ballista-c728.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

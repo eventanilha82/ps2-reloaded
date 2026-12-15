@@ -1,0 +1,102 @@
+{
+  "id": "C728",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399 at Athens Fortress. GS/Metal 2x and PCSX2 software 1x with matched controller inputs from separate retail checkpoints.",
+  "observations": [
+    "After approaching the helmet-emblem gate from the chest side, the same R2 pulses lift it in both runtimes. The direction-only control leaves it closed. Continuing the R2 pulses takes Kratos across in both runtimes. Reopening the saved state preserves the far-side position. Releasing R2 in the matching control leaves Kratos at the near side.",
+    "Both runtimes walk down the corridor and return to the first ballista. On the matching rear approach R2 appears. Holding R2 and pulling the left stick down fires into the reinforced door and shows two minotaurs entering through the opening in both runtimes. Holding R2 alone on the same saved states leaves the door intact.",
+    "In separate processes, the post-cinematic checkpoints reopen behind the ballista with a minotaur partly visible in the foreground. Both replays stop at their exact requested 120-frame boundary. The retail memory-card clone has the same hash throughout."
+  ],
+  "limits": "Matched-input progression in a single Athens segment with distinct runtime snapshots. The minotaur fight, next in-game save, campaign completion, state and timing equivalence, and visual parity across backends remain open.",
+  "unchanged_card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "checkpoints": {
+    "native": {
+      "member": "native/state/end.state",
+      "sha256": "977873badc32d84b40846ef5fd4d4886240dc584c923579ef22b07234b0251d3",
+      "frame": 46056,
+      "bytes": 44239183,
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "reopen_stop": [
+        46177,
+        227196366485,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "member": "pcsx2/state/reference-end.p2s",
+      "sha256": "a3b9c78cb81e13729d4a9672977766f65c1453d81cc15f245bf6b93da91a0fc7",
+      "frame": 48280,
+      "bytes": 18250766,
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "reopen_stop": [
+        48400,
+        238133483391,
+        "frame limit reached"
+      ]
+    }
+  },
+  "selected_frames": {
+    "native/frames/outer-metal-center/frame_43320.ppm": "ac81df2abbfd4e5b6226d06b41887f1d6ba9f0a0830c3e36e2821c86d63e8036",
+    "native/frames/lift-control/frame_43320.ppm": "2dd2de19d501d426d7a57f693cac5de13379583ad224c733fcc1ceee1e5ddba2",
+    "native/frames/hold-raised-gate/frame_43540.ppm": "e0a72ada89e1186260bd562e259d5d722d1686c9000cf70bfc383e9b7777e6a1",
+    "native/frames/neutral-after-lift/frame_43540.ppm": "5cbb1e3aad9ce4890b114eafd02aa3e104e494d4022254322aa73155f42b656e",
+    "native/frames/reopen-past-gate/frame_43680.ppm": "6a97da51509507896cf19e04e441d68df5a023934efb9763e8ebef0eaf92e457",
+    "native/frames/return-down-hall/frame_43974.ppm": "e7f556fb0f75846da0ffcaf2277f514ea9c9345e099a1eb2024f984bfe8580f8",
+    "native/frames/back-in-courtyard/frame_44520.ppm": "722ffe4cbb36e1167706661fcaf29f2705a606b63ca0dafecce86830e02b40c5",
+    "native/frames/align-rear-inward/frame_45120.ppm": "6b16b2a3f9b08c1a5afc3f5acd767402227a1dd251fa8be9bd9029cbfbea941a",
+    "native/frames/fire-reinforced/frame_45471.ppm": "e16197151b5682f68ce49a9ebbeba3a429b9ba1233d960030bf2f3334e919c45",
+    "native/frames/fire-reinforced/frame_45678.ppm": "e2b35e3b0f4412abf8e0b249915d5c487aa808469face6df7886a0aa311aecb3",
+    "native/frames/reinforced-grab-control/frame_45678.ppm": "ea2ad4a5a348b0c92176437f9c106be782c5b7ee9480a1ef8ac73e0a5df3bc1c",
+    "native/frames/settle-after-impact/frame_46020.ppm": "594e0c8b2a3812065dbaab637ec9d04c8cb19d1f580ae6478dd025ccc8e901d6",
+    "native/frames/reopen-after-impact/frame_46170.ppm": "88f2dae054e5728646adee39c37289ee59108127ead44e805034d07cfbbcd332",
+    "pcsx2/frames/outer-metal-center/God of War_frame45560.png": "0f19c5522651999794e6913bbbad7ce7a454626bb965660b45644b6f7aff59a5",
+    "pcsx2/frames/lift-control/God of War_frame45560.png": "cd6b3446134ad003a6feca717e26b3656e3b454ef8bb639bade7b3d54c8b5e59",
+    "pcsx2/frames/hold-raised-gate/God of War_frame45780.png": "a39a4749a1ba1ac3b9ab981d2c3fb85c69b2da2af9e5bd3ad3c2019c71573bfe",
+    "pcsx2/frames/neutral-after-lift/God of War_frame45780.png": "c5dad4032e99355c15ae2565c5fca955adbff173a922a8c0ea97d82e06b7fe31",
+    "pcsx2/frames/reopen-past-gate/God of War_frame45900.png": "0568a5c7c61693aedcdb5f1bb5c1c1c0bf51798c4862e971ba39ac9bf6b5d679",
+    "pcsx2/frames/return-down-hall/God of War_frame46200.png": "8ecfc9c3a4187f2fe24c5e852fe167613722b9ca6bbb0537c28ff82aa32c0c7d",
+    "pcsx2/frames/back-in-courtyard/God of War_frame46740.png": "f5ab4290fd0a15f331878d6ea83974f32350fcb019acddcb3812515ad76b79ec",
+    "pcsx2/frames/align-rear-inward/God of War_frame47340.png": "809df003ee2579a13201cf6f557a6e295b751e90adc2fcca729bb7696e4a2945",
+    "pcsx2/frames/fire-reinforced/God of War_frame47679.png": "d6c3e87450394c1c9c04c3e8609e863b35891120cf3b2965bbc8c8907f51d7c2",
+    "pcsx2/frames/fire-reinforced/God of War_frame47886.png": "4210714aaaef414cb0d230e03a7489d1e8a750757934a76b7e1204d554782401",
+    "pcsx2/frames/reinforced-grab-control/God of War_frame47886.png": "207fb0c4a7f99353167e539357cef61c869c3ae7f1593da67513f7aa9a3dd0ab",
+    "pcsx2/frames/settle-after-impact/God of War_frame48240.png": "c9adbf003ec18fb65728d372721ac3841af7e02f4304830e02ad3e13cc292f29",
+    "pcsx2/frames/reopen-after-impact/God of War_frame48390.png": "76bb038540c109dae955bb114dec22bec8fc35fd714b3532a2c90b0d32298811"
+  },
+  "reproduction": {
+    "parents": {
+      "C543": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C543-fortress-ballista/C543-fortress-ballista.zip",
+        "sha256": "215d17fd1d8851069c9996232e5d339a7fa6290f72d607012238940e98200dd0",
+        "bytes": 188904032,
+        "files": 392
+      },
+      "C724": {
+        "file": ".work/m5-hydra-phase/2026-12-15/C724-rope-response/C724-athens-rope-response.zip",
+        "sha256": "7f5e4a28176c9456a987b2170468a42fe105eaf7c6633b470c66fff897ef3949",
+        "bytes": 56282075,
+        "files": 71
+      },
+      "C727": {
+        "file": ".work/m5-hydra-phase/2026-12-15/C727-fortress-return/C727-athens-reinforced-door-proof.zip",
+        "sha256": "65810d0df87c09ece1d47a496c583dd5ca64fc365e1da4de745b1d91ce7e808d",
+        "bytes": 47551420,
+        "files": 67
+      },
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      }
+    },
+    "method_member": "method/replay.py",
+    "index_member": "index.json",
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C728-athens-gate/C728-athens-gate-ballista.zip",
+      "sha256": "3b997687ccac599c7ac8645d8ed103a863017e7671e9aee58e47ba87537d60e2",
+      "bytes": 55532403,
+      "files": 111
+    }
+  }
+}
