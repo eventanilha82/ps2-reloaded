@@ -333,6 +333,11 @@ closed-gate controls, and reach the next staircase. Each writes
 *Tunnel Passage* on a card copy and loads the other runtime's save
 through the title menu, returning to the same save point.
 [Athens tunnel](../evidence/gow1-athens-tunnel-passage-c797.json).
+Reloaded and PCSX2 climb the stairs to *Rooftops of Athens* and ascend
+the ivy-covered wall. Cross dismisses the tutorial in both runtimes.
+Matching stick input and two Cross presses clear the gap and leave
+Kratos holding the ivy on the opposite wall. The checkpoints preserve
+both sides of the jump. [Athens rooftops](../evidence/gow1-athens-rooftops-c799.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

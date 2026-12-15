@@ -817,8 +817,15 @@ open while independent work may continue.
   the gates shut. Matching inputs pass the second gate and reach the
   staircase. Each runtime writes *Tunnel Passage* on a card copy, loads
   the other runtime's card through the title menu in a fresh process, and
-  returns to the save point. The staircase is the next resume point.
+  returns to the save point. The staircase is retained as a resume point.
   [C797](../evidence/gow1-athens-tunnel-passage-c797.json).
+  In C799, both runtimes enter *Rooftops of Athens*, climb the ivy, and
+  show the double-jump tutorial. One Cross press dismisses the tutorial
+  while Kratos stays on the wall. Matching stick input and two Cross
+  presses then clear the gap to the opposite ivy in both runtimes. The
+  variant with closer presses and a longer stick hold ends in the
+  courtyard. The opposite ivy is the resume point.
+  [C799](../evidence/gow1-athens-rooftops-c799.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -1880,6 +1887,10 @@ and full campaigns explicit.
   captures disabled, median CPU time while opening the second gate drops
   from 4.85 s to 4.31 s. Windowed performance remains open.
   [C797](../evidence/gow1-athens-tunnel-passage-c797.json) · [C800](../evidence/gow1-athens-tunnel-vu-aot-c800.json).
+  On the rooftops, C799 records 10,767 interpreted calls in the jump
+  across the gap using the C788 profile. The checkpoint after dismissing
+  the tutorial supports replay with the expanded profile.
+  [C799](../evidence/gow1-athens-rooftops-c799.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

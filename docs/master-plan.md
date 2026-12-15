@@ -823,8 +823,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   controles sem R2 conservam as grades fechadas. Os mesmos comandos
   atravessam a segunda grade e chegam à escada. Cada runtime grava
   *Tunnel Passage* em uma cópia, carrega o cartão do outro pelo menu em
-  um processo novo e volta ao ponto de save. A escada é o próximo ponto
-  de retomada. [C797](evidence/gow1-athens-tunnel-passage-c797.json).
+  um processo novo e volta ao ponto de save. A escada fica preservada
+  como ponto de retomada. [C797](evidence/gow1-athens-tunnel-passage-c797.json).
+  No C799, ambos entram em *Rooftops of Athens*, escalam a hera e veem
+  o tutorial do salto duplo. Um pulso de Cruz fecha o tutorial e deixa
+  Kratos agarrado. Depois, os mesmos comandos de analógico e dois pulsos
+  de Cruz atravessam o vão até a hera oposta nos dois runtimes. A
+  variante com os pulsos mais próximos e o analógico mantido por mais
+  tempo termina no pátio. A hera após a travessia é o ponto de retomada.
+  [C799](evidence/gow1-athens-rooftops-c799.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -1902,6 +1909,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   a mediana de CPU na abertura da segunda grade cai de 4,85 s para 4,31 s.
   O desempenho em janela segue aberto.
   [C797](evidence/gow1-athens-tunnel-passage-c797.json) · [C800](evidence/gow1-athens-tunnel-vu-aot-c800.json).
+  Nos telhados, o C799 registra 10.767 chamadas interpretadas no salto
+  que cruza o vão, usando o perfil C788. O checkpoint após confirmar o
+  tutorial permite repetir o trecho com o perfil ampliado.
+  [C799](evidence/gow1-athens-rooftops-c799.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

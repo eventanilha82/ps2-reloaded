@@ -329,6 +329,11 @@ controles com as grades fechadas e chegam à escada seguinte. Cada um
 grava *Tunnel Passage* em uma cópia do cartão e carrega pelo menu a
 gravação do outro, voltando ao mesmo ponto de save.
 [Túnel de Atenas](evidence/gow1-athens-tunnel-passage-c797.json).
+Reloaded e PCSX2 sobem a escada até *Rooftops of Athens* e escalam a
+parede de hera. Cruz fecha o tutorial nos dois runtimes. A mesma
+sequência de analógico e dois pulsos de Cruz atravessa o vão e deixa
+Kratos agarrado à hera da parede oposta. Os checkpoints preservam os
+dois lados do salto. [Telhados de Atenas](evidence/gow1-athens-rooftops-c799.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
