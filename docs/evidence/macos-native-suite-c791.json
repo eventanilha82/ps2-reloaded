@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "C791",
+  "date": "2026-12-15",
+  "scope": "Local macOS ARM64 standard and integrated native suite for the Rust launcher, programmatic native smoke, frozen EE/VU/IOP reference results and CRT cadence and phase.",
+  "revision": "b32c4fbaf7864a25ab68c2e6596d461cc4a49b3b",
+  "command": "env REA_NO_FETCH=1 scripts/check.sh --native",
+  "exit_code": 0,
+  "host": {
+    "os": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+  },
+  "standard_tests": {
+    "rust_passed": 74,
+    "python_passed": 140
+  },
+  "vu_codegen": {
+    "native_regressions": 10,
+    "wasm_regressions": 10
+  },
+  "native_smoke": {
+    "entry": "synthetic ISO boot path",
+    "result": "passed",
+    "external_recompiler_regressions": [
+      "tail-call discovery",
+      "ELF BSS",
+      "untranslated fallthrough"
+    ],
+    "platform_scope": "macOS synthetic smoke and window lifecycle fixtures"
+  },
+  "frozen_cpu_observations": {
+    "suites_passed": 29,
+    "cases": 3055,
+    "matching_mailbox_bytes": 377504,
+    "suite_names": [
+      "ee",
+      "cpcond",
+      "fpu-control",
+      "fpu-flags",
+      "fpu-status",
+      "fpu-div",
+      "fpu-sqrt",
+      "fpu-rsqrt-flags",
+      "fpu-rsqrt",
+      "fpu-divunit",
+      "fpu-minmax",
+      "fpu-mul",
+      "fpu-accumulator",
+      "vif",
+      "vif-partial",
+      "vif-stream",
+      "vif-irq",
+      "vif-tag",
+      "vif-tag-packed",
+      "vif-mfifo",
+      "vif-mfifo-irq",
+      "dma-chcr",
+      "ipu-dma",
+      "ipu-command-data",
+      "vu-clip",
+      "vu-fdiv",
+      "vu-efu",
+      "vu-flags",
+      "vu-p-timing"
+    ]
+  },
+  "cpu_gs_reference": {
+    "cases": 28800,
+    "gpu": false,
+    "scale": 1,
+    "bad_pixels": 0
+  },
+  "crt_cadence": {
+    "mode_cases": 6,
+    "native_runs": 30,
+    "state_restorations": 2,
+    "whole_own_snapshots_equal": true,
+    "failures": 0
+  },
+  "vertical_blank_phase": {
+    "modes": 5,
+    "restored_pending_phase": true
+  },
+  "proof": {
+    "file": ".work/m5-m7-closeout/2026-12-15/C791-native-suite/C791-native-suite-proof.zip",
+    "sha256": "bf26f2e9de6d6a513580d07b7e38e5039d03f71a0bf2e6aeefa7c4d48b88eb07",
+    "bytes": 206389,
+    "entries": 104
+  },
+  "limits": [
+    "The integrated run uses synthetic inputs and compares finite reference observations.",
+    "Physical window transitions, audio listening, sustained graphical performance, campaign completion and the final native CI remain separately scoped."
+  ]
+}
