@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "C752-C755-C756-C757",
+  "date": "2026-12-15",
+  "scope": "Same-revision local package builds, extracted CLI, truncation repair and managed update for three targets.",
+  "source_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+  "git_tree": "c759763a38f3d8d7418f6605c5fe067dbfa41a56",
+  "tracked_files_verified": 1075,
+  "macos_linux_tree_manifest_sha256": "302005fb5f4c44c97fdc802dda73eafb3b070c82a1e386a5b0fe7553abdba06b",
+  "macos_arm64": {
+    "host": "Prepared Apple Silicon Mac, clean source checkout and fresh Cargo target",
+    "package": {
+      "file": "dist/ci/macos-aarch64/10aa92c3bf56322ace88c9858235d59a0992d80b-1797339091974705000/ps2-reloaded-macos-arm64-1797339082067992000.zip",
+      "sha256": "2ebaf5411179d36d0cd6ad6158605453d27b12fb850b02a74587d79251cf2818",
+      "bytes": 49957459
+    },
+    "launcher_sha256": "fa5cc90fc147098a1abccc744236246eba06008f4e03e0b5f1013c6d5b1d17a6",
+    "inventory_files": 5202,
+    "pinned_metal_and_tool_inputs_match_predecessor": true,
+    "cli_and_shell_wrapper_opened": true,
+    "launcher_strict_ad_hoc_signature_verified": true,
+    "notarized": false,
+    "repair": {
+      "truncated_launcher_bytes_refused": 4096,
+      "markers_preserved": 2
+    },
+    "update": {
+      "from_source": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+      "mixed_manifest_refused": true,
+      "changed_files": 22,
+      "added_files": 31,
+      "retired_files": 0,
+      "owned_metal_cache_boot_frames_before_and_after": 8,
+      "equal_stop_cycles": 40402403,
+      "files_with_sha256_and_mtime_preserved": 7,
+      "original_fixture_unchanged": true
+    },
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C757-macos-aligned-package/C757-macos-aligned-proof.zip",
+      "sha256": "3f2c0c7c221e5d8a6479749c9c3a6b2273abffadf2c663e518b17e050ac1808a",
+      "bytes": 68996,
+      "entries": 40
+    },
+    "update_proof": {
+      "file": ".work/m7-closeout/2026-12-15/C757-macos-aligned-package/C757-macos-cache-upgrade.zip",
+      "sha256": "8175e2050664ce9baacc40452e83d4197fc5a5567a02f13bfcf52bb363f39c76",
+      "bytes": 26276,
+      "entries": 63
+    }
+  },
+  "linux_x86_64": {
+    "host": "Offline Debian amd64 guest under Rosetta",
+    "package": {
+      "file": "dist/ci/linux-x86_64/10aa92c3bf56322ace88c9858235d59a0992d80b-local-C756/ps2-reloaded-linux-x86_64-1797339273166357527.tar.gz",
+      "sha256": "8b3297bd0c45ca9628403143ea921f424f431ffcb4a5c536c0193dd623ebb532",
+      "bytes": 31864185
+    },
+    "launcher_sha256": "47264f427bc3bca63dcb0c75ab86a50623eb63e71086dc1c593ada6dc2d95586",
+    "inventory_files": 1176,
+    "elf64_amd64": true,
+    "pinned_vulkan_inputs_match_predecessor": true,
+    "repair": {
+      "truncated_launcher_bytes_refused": 4096,
+      "markers_preserved": 2
+    },
+    "update": {
+      "from_source": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+      "mixed_manifest_refused_launcher": "bin/ps2-reloaded",
+      "predecessor_reopened_after_manifest_restore": true,
+      "candidate_reopened": true,
+      "changed_files": 22,
+      "added_files": 31,
+      "retired_files": 0,
+      "markers_preserved": 2
+    },
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C756-linux-aligned-package/C756-linux-aligned-proof.zip",
+      "sha256": "f1cdcb1f021711acbdacdb8c273e1b3e32aa01d42b9dde29feee150c84501430",
+      "bytes": 86059,
+      "entries": 38
+    }
+  },
+  "windows_x86_64": {
+    "host": "Clean offline Windows Server 2022 x64 guest without elevation for consumer checks",
+    "package": {
+      "file": "dist/ci/windows-x86_64/10aa92c3bf56322ace88c9858235d59a0992d80b-local-C752/ps2-reloaded-windows-x86_64-1797337746186178900.zip",
+      "sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+      "bytes": 57984131,
+      "inventory_count": 1183,
+      "launcher_sha256": "e1915f6fc7ca9346fdd20c2065d7d59c6e585c365bc873b4da1d909984658a25",
+      "cli_version": "ps2-reloaded 0.1.0",
+      "target": "x86_64-pc-windows-msvc"
+    },
+    "evidence": "docs/evidence/windows-x86-package-c752-c755.json"
+  },
+  "reproduction": {
+    "macos": "C757 proof includes the isolated checkout preparation, package_macos.py --gs-input-package invocation, ditto/codesign checks and repair. Update proof runs scripts/package_recovery_smoke.py with the owned synthetic GS/Metal cache.",
+    "linux": "C756 proof includes the offline Debian guest command, verified source and dependency seeds, scripts/package_framework.py invocation, startup, repair and update.",
+    "windows": "C752/C755 evidence records the offline MSVC producer and the clean guest consumer commands."
+  },
+  "open_gates": [
+    "Native CI on the final delivery revision and remaining per-option CLI coverage.",
+    "Installed package execution in user environments, including physical x86_64 GPU and audio. Linux and Windows tests here exercise the shipped CLI, inventory, repair and markers.",
+    "Mac consumer coverage beyond the prepared host, and Apple Developer ID and notarization for distribution channels that require them."
+  ]
+}

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | CI passed for `9fcb76b` on all three targets. The three local `cf6e5a4` packages passed extraction, startup and repair. The `10aa92c` Windows ZIP passed extraction, first launch, repair and update in a clean VM. Native CI at the final revision, user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](../evidence/macos-metal-matched-revision-c708.json) · [Vulkan](../evidence/linux-vulkan-matched-revision-c709.json) · [Windows](../evidence/windows-x86-package-c752-c755.json) |
+| M7 — Distribution | Partial | All three local `10aa92c` packages pass extraction, startup, repair and update from `cf6e5a4`. Final-revision native CI, acceptance on user machines with physical x86_64 GPU and audio, and Apple trust where applicable remain open. [`10aa92c` packages](../evidence/native-packages-10aa92c.json) · [`9fcb76b` CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2584,6 +2584,14 @@ stretched output does not satisfy the requirement.
   restores the old manifest after detecting mixed versions, then reopens
   the new package with the save and cache markers intact.
   [C752/C755](../evidence/windows-x86-package-c752-c755.json).
+  C756 and C757 complete the Vulkan and Metal packages at the same
+  `10aa92c` revision. All three pass extraction, startup, repair and
+  update from `cf6e5a4`. In offline Debian amd64 under Rosetta, the
+  package preserves two synthetic save and cache markers. On the
+  prepared Mac, the extracted executable passes ad hoc signature
+  verification. After the update, an owned synthetic game reopens from
+  the GS/Metal cache with seven files preserved.
+  [C756/C757](../evidence/native-packages-10aa92c.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

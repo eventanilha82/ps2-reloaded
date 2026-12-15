@@ -116,6 +116,12 @@ engines and mechanisms with a third retail ISO.
   In a clean offline VM it launches without elevation, passes repair and
   updates `cf6e5a4` while preserving the save and cache markers.
   [ZIP and clean VM](../evidence/windows-x86-package-c752-c755.json).
+  All three local packages now match revision `10aa92c` and pass
+  extraction, startup, repair and migration from the `cf6e5a4`
+  installation. The Linux TAR.GZ was checked in offline Debian amd64
+  under Rosetta. On the prepared Mac, the ZIP reopens the synthetic
+  fixture from the GS/Metal cache after migration.
+  [Receipts for all three targets](../evidence/native-packages-10aa92c.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

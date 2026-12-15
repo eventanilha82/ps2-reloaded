@@ -11,10 +11,12 @@ synthetic ISO tests in CI, including incremental update and recovery.
 Package launch and repair pass in clean offline VMs running Debian amd64
 and Windows Server 2022 x64. [x86_64 receipts](../evidence/m7-x86-clean-vms-9fcb76b.json).
 
-The CLI extracted from the `10aa92c` Windows ZIP responds to `--version`
-and `--help` outside the checkout in a clean VM without elevation. Repair
-restores the same launcher and update preserves synthetic save and cache markers.
-[C752/C755](../evidence/windows-x86-package-c752-c755.json).
+At `10aa92c`, the CLI from all three packages opens outside the checkout.
+In a clean Windows Server guest, `--version` and `--help` work without
+elevation. In Debian under Rosetta, repair restores the CLI and update
+preserves the synthetic save and cache markers. On the Mac, the updated
+installation also reopens the fixture from its GS/Metal cache.
+[Receipts for all three packages](../evidence/native-packages-10aa92c.json).
 
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|

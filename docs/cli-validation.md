@@ -12,10 +12,12 @@ na CI, incluindo atualização incremental e recuperação. A primeira
 abertura e o reparo do pacote passam em VMs limpas e offline com Debian
 amd64 e Windows Server 2022 x64. [Recibos x86_64](evidence/m7-x86-clean-vms-9fcb76b.json).
 
-No ZIP Windows de `10aa92c`, a CLI extraída responde a `--version` e
-`--help` em uma VM limpa, fora do checkout e sem elevação. A reparação
-devolve o mesmo launcher e a atualização preserva os marcadores sintéticos de save e cache.
-[C752/C755](evidence/windows-x86-package-c752-c755.json).
+Em `10aa92c`, a CLI extraída dos três pacotes abre fora do checkout.
+No Windows Server limpo, responde a `--version` e `--help` sem
+elevação. Em Debian sob Rosetta, o reparo restaura a CLI e a atualização
+preserva os marcadores sintéticos de save e cache. No Mac, a instalação
+atualizada também reabre a fixture pelo cache GS/Metal.
+[Recibos dos três pacotes](evidence/native-packages-10aa92c.json).
 
 | Superfície | Efeito conferido | Cobertura restante |
 |---|---|---|

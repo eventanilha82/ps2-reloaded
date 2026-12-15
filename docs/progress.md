@@ -118,6 +118,11 @@ motores e mecanismos com uma terceira ISO comercial.
   Em uma VM limpa e offline, o pacote abre sem elevação, passa no reparo
   e atualiza `cf6e5a4` com os marcadores de save e cache preservados.
   [ZIP e VM limpa](evidence/windows-x86-package-c752-c755.json).
+  Os três pacotes locais agora correspondem à revisão `10aa92c` e
+  passam em extração, abertura, reparo e migração da instalação
+  `cf6e5a4`. O TAR.GZ Linux foi conferido no Debian amd64 offline sob
+  Rosetta. No Mac preparado, o ZIP reabre a fixture sintética pelo
+  cache GS/Metal após a migração. [Recibos dos três alvos](evidence/native-packages-10aa92c.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.
