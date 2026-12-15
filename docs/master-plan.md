@@ -2753,6 +2753,11 @@ esticar a saída não atende ao critério.
   quatro boots sem janela de 600 quadros cada. Os ciclos e contadores do GS
   e da VU1 coincidem com C606. Os cinco itens protegidos por jogo, incluindo
   o cartão, conservam hash e mtime. [C624](evidence/m7-bae1ffe-qualification.json).
+  O C765 repete o fluxo em uma extração nova do TAR.GZ de `10aa92c`.
+  Bootstrap, build direto das duas ISOs e `verify --native-gs` passam
+  no Debian amd64 offline via Rosetta. Os quatro boots sem janela repetem
+  os ciclos e contadores do C606/C623, com Vulkan/Lavapipe e áudio dummy.
+  [C765](evidence/linux-x86-aligned-retail-c765.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

@@ -26,6 +26,11 @@ cartões. O mesmo launcher também reabre os caches de `7b1b50f`.
 [Compilação das ISOs no Mac](evidence/macos-metal-retail-cold-c761.json) ·
 [Retomada dos caches anteriores](evidence/macos-metal-retail-reopen-c760.json).
 
+O TAR.GZ Linux de `10aa92c` prepara as dependências e compila os dois
+GoWs a partir das ISOs em Debian amd64 offline via Rosetta. Cada perfil
+passa em `verify --native-gs` e reabre pelo cache em 1× e 2×, por 600 quadros
+sem janela, com Lavapipe e áudio dummy. [Prova C765](evidence/linux-x86-aligned-retail-c765.json).
+
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP
 no Windows. A primeira abertura e o reparo passam em VMs limpas e

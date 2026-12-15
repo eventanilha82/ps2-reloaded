@@ -131,6 +131,11 @@ No C606, a CLI C595 usa `build-gs auto --iso` nos dois GoWs. Omitir `--spu2`
 seleciona `web-recomp` no recibo e no runner de cada jogo. `verify` passa
 para ambos e os quatro boots pelo cache param no limite real de 600
 quadros. [C606](evidence/linux-x86-current-retail-c606.json).
+O TAR.GZ de `10aa92c` repete o bootstrap e a sequência
+`build-gs auto --iso`, `verify --native-gs` e `run --native-gs` a partir
+de um estado novo. A opção omitida mantém `web-recomp`, e os quatro boots
+preservam os cartões e os arquivos dos dois perfis.
+[C765](evidence/linux-x86-aligned-retail-c765.json).
 
 A prova de consumo Windows usa o mesmo driver nativo da CI com a CLI extraída.
 Para os dois mixers, ela exige inspeções idênticas pelo ambiente e por

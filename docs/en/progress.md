@@ -129,6 +129,11 @@ engines and mechanisms with a third retail ISO.
   through bootstrap and builds both ISOs offline with a new cache for each game.
   The four starts from the new caches match the C704 cycle counts
   and GS counters. [C761](../evidence/macos-metal-retail-cold-c761.json).
+  On offline Debian amd64, the `10aa92c` TAR.GZ also passes bootstrap and
+  builds both ISOs. The profiles reopen headless at 1× and 2× for 600
+  frames, with the same cycles and counters as C606/C623. The test caches
+  and cards retain their hashes and modification times.
+  [C765](../evidence/linux-x86-aligned-retail-c765.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

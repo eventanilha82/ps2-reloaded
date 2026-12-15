@@ -129,6 +129,11 @@ C606 uses `build-gs auto --iso` for both GoWs through the C595 CLI. Omitting
 `--spu2` selects `web-recomp` in each game's receipt and runner. `verify`
 passes on both profiles, and the four cached boots stop at the actual
 600-frame limit. [C606](../evidence/linux-x86-current-retail-c606.json).
+The `10aa92c` TAR.GZ repeats bootstrap and the
+`build-gs auto --iso`, `verify --native-gs` and `run --native-gs` sequence
+from a fresh state directory. Omitting the option still selects
+`web-recomp`, and the four starts preserve the cards and files for both
+profiles. [C765](../evidence/linux-x86-aligned-retail-c765.json).
 
 The Windows consumer proof uses the same native CI driver with the extracted
 CLI. For both mixers it requires identical inspection through the environment

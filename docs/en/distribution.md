@@ -26,6 +26,12 @@ also reopens the `7b1b50f` caches.
 [GoW ISO builds on Mac](../evidence/macos-metal-retail-cold-c761.json) ·
 [Earlier cache reuse](../evidence/macos-metal-retail-reopen-c760.json).
 
+The Linux TAR.GZ from `10aa92c` prepares dependencies and builds both
+GoWs from their ISOs in offline Debian amd64 under Rosetta. Each profile
+passes `verify --native-gs` and reopens from cache at 1× and 2× for 600
+headless frames with Lavapipe and dummy audio.
+[C765 evidence](../evidence/linux-x86-aligned-retail-c765.json).
+
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
 First launch and repair passed in clean offline VMs running Debian amd64

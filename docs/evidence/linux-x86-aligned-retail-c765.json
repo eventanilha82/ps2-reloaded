@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "id": "C765",
+  "date": "2026-12-15",
+  "scope": "Cold GoW I and II direct ISO builds and cached headless boots from the exact extracted C756 Linux x86_64 package.",
+  "source_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/10aa92c3bf56322ace88c9858235d59a0992d80b-local-C756/ps2-reloaded-linux-x86_64-1797339273166357527.tar.gz",
+    "sha256": "8b3297bd0c45ca9628403143ea921f424f431ffcb4a5c536c0193dd623ebb532",
+    "bytes": 31864185
+  },
+  "launcher_sha256": "47264f427bc3bca63dcb0c75ab86a50623eb63e71086dc1c593ada6dc2d95586",
+  "verified_payload_files": 1176,
+  "environment": "Offline prepared Debian amd64 VM under Rosetta. Vulkan Lavapipe and SDL dummy audio.",
+  "backend": "vulkan",
+  "device": "Lavapipe",
+  "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+  "spu2_option_omitted": true,
+  "mixer_observed": "web-recomp",
+  "closed_command_groups": 8,
+  "vm_exit": {
+    "code": 0,
+    "reaped": true,
+    "group_absent": true
+  },
+  "games": {
+    "gow1": {
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_sha256": "f6c07a9f17828b79365cf13b969d1d3a29be81fee9daf2e18a92738f8c4ac11b",
+      "origin_sha256": "d8fd83443cfd86cd4c8a58c006830339f58bddc9ac4d96274ca5d5f815b58d2f",
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "cached_files_preserved": 5,
+      "same_cycles_across_scales": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 600,
+          "cycles": 2955006365,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 63331839,
+          "gs_primitives": 4703202,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "de2310818b1c94b799ce91aedbeb4d57d7c87fb927c1b179ca186d3327f75316"
+        },
+        {
+          "scale": 2,
+          "frames": 600,
+          "cycles": 2955006365,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 63331839,
+          "gs_primitives": 4845924,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "7670dbc728eb7bd5cd0ecce41f4f90976a864309dbfe05e364f76a3220b82107"
+        }
+      ]
+    },
+    "gow2": {
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_sha256": "5ec39957aad0ef84963d0039f8b7e3bd857754f7953cfd0072e7259edcf8c6bc",
+      "origin_sha256": "9374a716879acaedc2d66c3af47faa12725b951086951ea122f78adf8b44c5c8",
+      "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "cached_files_preserved": 5,
+      "same_cycles_across_scales": true,
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 600,
+          "cycles": 2955006362,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 81177650,
+          "gs_primitives": 1370966,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "1be9035c84a7ef819caa9927bccdae638281d3b305f6e9c3eb96c7a96bc0cefb"
+        },
+        {
+          "scale": 2,
+          "frames": 600,
+          "cycles": 2955006362,
+          "stop": "frame limit reached",
+          "gs_frames": 600,
+          "gs_qwords": 81177650,
+          "gs_primitives": 1378322,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "66ec3aab8c7b7ae9094377e39d9fb0eec3ffbfa048559177e09a9eabcc7cdc48"
+        }
+      ]
+    }
+  },
+  "verification": {
+    "gow1": {
+      "direct_iso": true,
+      "profile_initially_absent": true,
+      "result": "gow1: hashes and native architecture verified; revision status: fingerprinted-unverified. Gameplay is not certified."
+    },
+    "gow2": {
+      "direct_iso": true,
+      "profile_initially_absent": true,
+      "result": "gow2: hashes and native architecture verified; revision status: fingerprinted-unverified. Gameplay is not certified."
+    }
+  },
+  "comparison_to_c606_and_c623": {
+    "gow1": [
+      {
+        "scale": 1,
+        "changes": {}
+      },
+      {
+        "scale": 2,
+        "changes": {}
+      }
+    ],
+    "gow2": [
+      {
+        "scale": 1,
+        "changes": {}
+      },
+      {
+        "scale": 2,
+        "changes": {}
+      }
+    ]
+  },
+  "original_isos_and_prepared_disk_preserved": true,
+  "procedure": {
+    "bootstrap": "Use the fixed dependency inputs in the C765 proof with the offline Debian amd64 guest, a fresh extraction and a new state directory.",
+    "build": "build-gs auto ARCHIVE --iso ISO --frames 1800 --rounds 3",
+    "verify": "verify GAME --native-gs",
+    "run": "run GAME --native-gs --headless --frames 600 --timeout 220 --scale N, with N equal to 1 and 2."
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C765-linux-aligned-retail/C765-linux-aligned-retail-proof.zip",
+    "sha256": "3713e463ddc2bf82e1a632169db01ab0bd62c1e110c8d190a7339c4363702539",
+    "entries": 65,
+    "bytes": 63762
+  },
+  "limits": "Cold direct ISO builds and bounded headless cached boots. Campaigns, physical GPU/audio, window transitions and user-host qualification remain separate."
+}

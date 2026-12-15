@@ -2719,6 +2719,11 @@ stretched output does not satisfy the requirement.
   and four 600-frame headless boots. Cycles and GS/VU1 counters match C606.
   All five protected files per game, including the card, retain their hash and mtime.
   [C624](../evidence/m7-bae1ffe-qualification.json).
+  C765 repeats the flow in a fresh extraction of the `10aa92c` TAR.GZ.
+  Bootstrap, direct builds of both ISOs and `verify --native-gs` pass in
+  offline Debian amd64 under Rosetta. All four headless boots match the
+  C606/C623 cycles and counters with Vulkan/Lavapipe and dummy audio.
+  [C765](../evidence/linux-x86-aligned-retail-c765.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and
