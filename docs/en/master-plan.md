@@ -1834,6 +1834,11 @@ and full campaigns explicit.
   Attacks. Whole state, PCM, cycles, ten captures and card match. The same
   candidate removes 14,501 interpreted calls in the slot-4 menu load with
   equal whole state, PCM, cycles, 26 captures and card. [VU](../evidence/gow1-vu-poseidon.json).
+  In Athens, the CLI adds 27 recordings. The two headless Metal 2× replay
+  pairs reduce 64,224 and 25,459 interpreted calls to zero. State, cycles,
+  PCM, card and GS counters match within each pair, as do all 13 captures
+  taken over both pairs.
+  [Athens](../evidence/gow1-athens-vu-aot-c750.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws and VRAM while the main queue waits. The test covers resize and the

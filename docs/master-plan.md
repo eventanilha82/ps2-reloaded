@@ -1860,6 +1860,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   PCM, ciclos, dez capturas e card coincidem. O mesmo candidato zera 14.501
   chamadas na carga do slot 4 pelo menu, com estado inteiro, PCM, ciclos,
   26 capturas e card iguais. [VU](evidence/gow1-vu-poseidon.json).
+  Em Atenas, a CLI acrescenta 27 gravações. Nos dois pares de replay em
+  Metal 2× sem janela, as chamadas interpretadas caem de 64.224 e 25.459
+  a zero. Estado, ciclos, PCM, cartão e contadores do GS coincidem em
+  cada par, assim como as 13 capturas ao todo.
+  [Atenas](evidence/gow1-athens-vu-aot-c750.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre

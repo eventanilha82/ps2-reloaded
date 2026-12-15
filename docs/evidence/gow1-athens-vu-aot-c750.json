@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "id": "C750",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS_973.99, Athens terrace cutscene and bridge approach at GS/Metal 2x. Matched headless v47 profiles with the PCSX2 SPU2 mixer.",
+  "source_evidence": "docs/evidence/gow1-road-to-athens-save-c748.json",
+  "build": {
+    "commands": [
+      "ps2-reloaded build-gs gow1 <pinned-gs-archive> --iso <read-only-iso> --frames 12000 --rounds 1 --spu2 pcsx2",
+      "ps2-reloaded compile-vu gow1 <recordings> --native-gs --source-archive <pinned-gs-archive>",
+      "ps2-reloaded verify gow1 --native-gs"
+    ],
+    "cli_sha256": "5d7af3078bc16994153ecf2ece204a76ce1c96709ad33d4e91eeb94fd30c23b7",
+    "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "snapshot_format": 47,
+    "gs_session_format": 5,
+    "profiles": {
+      "seed": {
+        "runner_sha256": "999be6083134e49599cdc52880703de342431f9f607c80246b497b176e9c627d",
+        "origin_sha256": "e43ae31224a0e7bd538ad166641c4427fda27dcfb05f804e4bb4bd94158d4ca8",
+        "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_revision": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c"
+      },
+      "baseline": {
+        "runner_sha256": "a6aa638e4e52f4547c62d6d31384734214f3a0f27898643fbced48ce8315853b",
+        "origin_sha256": "28d9bf836a22f9678515b0daa5e97897f1f3812cf256fdcf9fdb51d8de8919e0",
+        "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_revision": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "new_discovery_recordings": 20
+      },
+      "candidate": {
+        "runner_sha256": "eb7de569a8dbd77f137b3f60e65685683ad77fc921b66c45f5633f24e5ff77ba",
+        "origin_sha256": "0d4d0b7ef52227485f40f9bbfc7da3c9e5e60efcc585352d4b511761537a50cc",
+        "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_revision": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "new_discovery_recordings": 27
+      }
+    }
+  },
+  "closed_replays": 4,
+  "legs": {
+    "cinematic-release": {
+      "seed_sha256": "44a806b491e7211390980f4b444dd649d5f6a28d6b69abcdb3fec11cf36ed787",
+      "interpreted_calls": {
+        "baseline": 64224,
+        "candidate": 0
+      },
+      "matched": {
+        "stop": [
+          52690,
+          259241108044,
+          "frame limit reached"
+        ],
+        "state_sha256": "f61aa012c5bd8fcb66aed44af9a527552e8222dbacb1e87c89f7ca14549fd471",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "images": {
+          "frame_50960.ppm": "7d2f3ea0ffc07160fa47fb6e945766a2c336a109c907564fe5140c6b740b879d",
+          "frame_51220.ppm": "69c902789522349a36ebf9203524da89aacaabec55153278c83c201f598452a8",
+          "frame_51480.ppm": "d184bb561573f57123edb839ee2ace8908261760e929f63cf2f5b0899c357643",
+          "frame_51740.ppm": "c1bdaa872861eba301fa9adcc7a9450f9496ae809c90aa37f7e1bd9d261a1101",
+          "frame_52000.ppm": "e6feb32d324bca1bdfc7858e506b9d5f497475f4426bd721a0c04c08e8a4eed4",
+          "frame_52260.ppm": "dfd7119e1d3f21cb77bf589b4b021d42a21a5cb85dd436ea36eeffd414b9152d",
+          "frame_52520.ppm": "43be43cba08ac3888b5a947e022c5717c8d13afd18ba0a16ab3cdbe85a73dfd1"
+        },
+        "pcm": {
+          "sample_frames": 1562382,
+          "peak_s16": 32766,
+          "pcm_sha256": "8eb6bf6de5ddab8301e9c771b3bd97762f18031a6ca504d1d30003b4206b0382"
+        },
+        "gs": [
+          "52690",
+          "13841410510",
+          "2062930049",
+          "0"
+        ]
+      },
+      "baseline_matches_archived_replay": {
+        "state_sha256": false,
+        "captures": true,
+        "stop": true
+      }
+    },
+    "align-for-bridge": {
+      "seed_sha256": "f61aa012c5bd8fcb66aed44af9a527552e8222dbacb1e87c89f7ca14549fd471",
+      "interpreted_calls": {
+        "baseline": 25459,
+        "candidate": 0
+      },
+      "matched": {
+        "stop": [
+          53170,
+          261602765645,
+          "frame limit reached"
+        ],
+        "state_sha256": "289365ca768ed8051d8f7554c3524f7c16f24ae710355aadbfbc66265f2e88b6",
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+        "images": {
+          "frame_52720.ppm": "6d1fafd134cd9a4c6d9850513f9c5534c68c4855f663749bac987e5cdc8ca242",
+          "frame_52800.ppm": "87c529a61c6dbb7d2f8cffb9ba78d134b0c90e27a7dc1cfc908c863a4c6b98f8",
+          "frame_52880.ppm": "5ff9e7a6226897820067839ebc20350d898570aa184d5737c00108f25ca6bec7",
+          "frame_52960.ppm": "74cf6bfb54297c4a4fd8ffd8c28652f7e2de6a45c32337c0fa349edb041b0c71",
+          "frame_53040.ppm": "8630f915a937b802f38eca4a11e4d97de2ee032e268143d99da64ec64c4bac92",
+          "frame_53120.ppm": "c405fcd24ee6946e2001d7dee74a17ce9a0aa86e53692b1175389da12f70c5d2"
+        },
+        "pcm": {
+          "sample_frames": 385199,
+          "peak_s16": 32766,
+          "pcm_sha256": "a6e255f1ed52d0ffb8ac4b03114e1754398393f8b13deed4d5343dc4e877ddd1"
+        },
+        "gs": [
+          "53170",
+          "13953810715",
+          "2080847268",
+          "0"
+        ]
+      },
+      "baseline_matches_archived_replay": {
+        "state_sha256": true,
+        "captures": true,
+        "stop": true
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C750-athens-vu-relink/C750-athens-native-v47-replay.zip",
+    "sha256": "f1dac9a0dc9fdbf4e51816972bb9b4926895239e2b85ed3f7c6f24f42e976991",
+    "bytes": 25499
+  },
+  "limits": [
+    "The two current profiles match in both legs. The baseline cutscene snapshot differs from C748. The sampled images and stop match C748 in both legs.",
+    "The runs use a headless output and offline PCM. On-device audio, window transitions, display frame times and the complete campaign stay open."
+  ]
+}
