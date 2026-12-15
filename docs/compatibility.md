@@ -211,6 +211,12 @@ Reloaded mantém 100. Com o movimento atrasado em 16 quadros, ambos
 marcam 100 no quadro salvo 8506. A travessia com esse comando continua
 em validação. [Aproximação](evidence/gow1-athens-approach-c758.json).
 
+Com o atraso aplicado à sequência completa, as capturas finais deixam
+ambos na sala. Uma variação do PCSX2 registra a grade aberta no quadro
+8928 e fechada no 8976. O checkpoint anterior ao fechamento reabre
+com o cartão intacto. A travessia no PCSX2 segue em validação.
+[Abertura da grade](evidence/gow1-athens-gate-replay-c759.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

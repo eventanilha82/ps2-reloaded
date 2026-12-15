@@ -213,6 +213,12 @@ After delaying movement by 16 frames, both show 100 in the frame-8506
 save. Crossing with the delayed input remains in validation.
 [Approach](../evidence/gow1-athens-approach-c758.json).
 
+With the delay applied to the full sequence, final captures put both
+replays on the room side. A PCSX2 variation records the gate open at
+frame 8928 and closed at 8976. The checkpoint before closure reopens
+with the card intact. The PCSX2 crossing remains in validation.
+[Gate opening](../evidence/gow1-athens-gate-replay-c759.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

@@ -711,6 +711,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Atrasar o movimento em 16 quadros deixa a vida em 100 nos dois no
   estado salvo do quadro 8506. A causa e a travessia com esse ajuste seguem
   abertas. [C758](evidence/gow1-athens-approach-c758.json).
+  O C759 mantém o atraso de 16 quadros na sequência completa. Os
+  dois replays terminam com 97 de vida indicada e permanecem na sala
+  pelas capturas finais. Uma variação do PCSX2 mostra a grade aberta
+  no quadro 8928 e fechada no 8976. A retomada com salto ou um
+  segundo feitiço volta a encontrar a grade fechada.
+  [C759](evidence/gow1-athens-gate-replay-c759.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

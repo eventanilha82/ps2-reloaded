@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "C759",
+  "date": "2026-12-15",
+  "scope": "GoW I NTSC-U SCUS-97399, paired Minotaur-room route and PCSX2 gate opening.",
+  "parents": [
+    "docs/evidence/gow1-athens-minotaur-room-c753.json",
+    "docs/evidence/gow1-athens-pressure-plate-c754.json",
+    "docs/evidence/gow1-athens-approach-c758.json"
+  ],
+  "source_frame": 7906,
+  "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes": {
+    "native": 1,
+    "pcsx2": 14
+  },
+  "matched_delayed_route": {
+    "only_change_to_c754_continuous_input": "The first two analog events start at relative frame 380 instead of 364. Buttons, all later axes and the 1,560-frame budget are unchanged.",
+    "final_states": {
+      "native": {
+        "sha256": "eccfffac0deec4844ab85bb5a429dbd8fe03e0f0db410ad12e008683795a4a99",
+        "frame": 9466,
+        "stop": [
+          9467,
+          46578761284,
+          "frame limit reached"
+        ],
+        "health_meter": 97
+      },
+      "pcsx2": {
+        "sha256": "6b60255e540cd72685367550d1c099609f576c38528b605ddbf2c85337320f48",
+        "frame": 9466,
+        "stop": [
+          9466,
+          46573531965,
+          "frame limit reached"
+        ],
+        "health_meter": 97
+      }
+    },
+    "observed_positions_at_frame_9450": {
+      "native": "room side by the pillar",
+      "pcsx2": "room side in front of the closed gate"
+    },
+    "different_targets_at_frame_8910": true
+  },
+  "reference_gate_opening": {
+    "exploration": "From the frame-8640 checkpoint, test three earlier spell timings, three lateral positions and three movement paths near the gate.",
+    "case": "gate-lane-right-wide",
+    "frames": {
+      "8928": {
+        "sha256": "e85bd3e286d9eea11e93dfeac0ea71e72470ab50d8f6b2d58bb36596150581a2",
+        "member": "pcsx2/gate-lane-right-wide/frames/God of War_frame08928.png"
+      },
+      "8976": {
+        "sha256": "fd15c14a2eb6f2908d642a4d6c7c027d3cce25b92c83fb93a9c740874718c2ec",
+        "member": "pcsx2/gate-lane-right-wide/frames/God of War_frame08976.png"
+      },
+      "9456": {
+        "sha256": "3640a3ecb83d2150e239c5367b966d7189312ccaba817c4ed6f3d3cf6463287b",
+        "member": "pcsx2/gate-lane-right-wide/frames/God of War_frame09456.png"
+      }
+    },
+    "visible_at_8928": "Gate is raised and the chest is visible through the arch.",
+    "visible_at_8976": "Gate bars block the arch again.",
+    "visible_at_9456": "Kratos stands in front of the closed gate.",
+    "prefix_captures_with_identical_SHA256": 5,
+    "retained_checkpoints": {
+      "cast-seed": {
+        "member": "pcsx2/cast-seed/reference-end.p2s",
+        "sha256": "5c7f7644763afb7aa0f89c667cb2790e40dca0a67f91f1e7adf69eb194153380",
+        "bytes": 15809270,
+        "saved_frame": 8640
+      },
+      "gate-open": {
+        "member": "pcsx2/gate-open/reference-end.p2s",
+        "sha256": "dd7164832d1a987db68e1f81420732f29344be3451bf6ff1dd94d00d3ab24141",
+        "bytes": 15950392,
+        "saved_frame": 8928
+      }
+    },
+    "reopened_checkpoint": {
+      "saved_frame": 8928,
+      "frame_9264_stops": {
+        "gate-open-jump": {
+          "sha256": "a0a1ec4691db22be98045a80b03f1be4837e6ff790f9b0cd8660f1289e9b76ef",
+          "frame": 9264,
+          "stop": [
+            9264,
+            45579667725,
+            "frame limit reached"
+          ],
+          "health_meter": 100
+        },
+        "gate-open-gaze": {
+          "sha256": "8d5a32610463670e23bd2d221a4f7ac04f60b003d83d0d23c04098308e91b075",
+          "frame": 9264,
+          "stop": [
+            9264,
+            45579667725,
+            "frame limit reached"
+          ],
+          "health_meter": 98
+        }
+      },
+      "visual_sample_at_9216": "Both the jump and second gaze controls remain on the room side of the closed gate."
+    }
+  },
+  "reproduction": {
+    "setup": "Extract method/ into a fresh sibling folder, leaving the archived source.json in the ZIP. Use the local C754 and C758 parents and pinned C753 checkpoint chain.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native",
+      "python3 -B route.py pcsx2",
+      "python3 -B route.py pcsx2 cast-scan.json",
+      "python3 -B route.py pcsx2 position-scan.json",
+      "python3 -B route.py pcsx2 crossing-scan.json",
+      "python3 -B route.py pcsx2 gate-checkpoint.json",
+      "python3 -B seal.py"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C759-athens-delayed-approach/C759-athens-delayed-approach.zip",
+      "sha256": "4dd3cc83fefcb4ed130200198bc8410eeee9d3920670170b9eb1b557527b3ebb",
+      "bytes": 42935841,
+      "members": 100
+    }
+  },
+  "limits": [
+    "The onset, duration and cause of the opening remain unmeasured.",
+    "Timing equivalence and the cause of the earlier difference between runtimes remain open.",
+    "The reference crossing, both campaign acceptances and the following save remain open."
+  ]
+}

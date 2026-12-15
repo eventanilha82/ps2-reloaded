@@ -704,6 +704,12 @@ open while independent work may continue.
   movement by 16 frames leaves both health fields at 100 in the
   frame-8506 save. The cause and crossing with the delayed input
   remain open. [C758](../evidence/gow1-athens-approach-c758.json).
+  C759 keeps the 16-frame delay in the full input sequence. Both
+  replays end with 97 on the health meter and the final captures put
+  both on the room side. A PCSX2 variation shows the gate open at
+  frame 8928 and closed at 8976. Both the jump and the second cast
+  from that checkpoint reach the closed gate.
+  [C759](../evidence/gow1-athens-gate-replay-c759.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
