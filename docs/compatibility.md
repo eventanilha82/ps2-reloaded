@@ -182,6 +182,12 @@ Na extensão de 660 quadros, a última captura mostra um novo agarrão no
 Reloaded e Kratos livre na referência. A plataforma e o próximo save
 seguem pendentes. [Combate na corda](evidence/gow1-athens-rope-combat.json).
 
+Em replays posteriores do corredor principal de Atenas, os dois runtimes
+descem pelo vão da segunda escada e chegam ao terraço externo. A cinemática
+começa nas rodadas com avanço ao centro. O controle neutro permanece no
+terraço por 120 quadros e os cartões ficam intactos.
+[Terraço de Atenas](evidence/gow1-athens-lower-ladder-c747.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

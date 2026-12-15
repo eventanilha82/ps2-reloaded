@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "id": "gow1-athens-lower-ladder-c747",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS_973.99 from the C737 Athens main hallway checkpoints. Reloaded GS/Metal 2x and PCSX2 software 1x.",
+  "runtimes": {
+    "native": {
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1"
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "observations": {
+    "descent": "With matching inputs, Kratos drops through the shaft at the second ladder and reaches the lower corridor in both runtimes.",
+    "terrace": "Moving away from the bent gate takes both runtimes onto the outdoor terrace. The gate interaction control remains at the gate.",
+    "cutscene": "The cutscene begins in both runs with movement toward the circular center. Both neutral controls stay on the terrace for 120 frames."
+  },
+  "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "outcomes": {
+    "native": {
+      "blue-left-jump": {
+        "anchor": "blue-ladder-forward",
+        "start_frame": 48719,
+        "saved_frame": 48939,
+        "stop": [
+          48940,
+          240790658043,
+          "frame limit reached"
+        ],
+        "state_sha256": "ddb3cee907ccf4fea73a1aeaa729d653c17e706b6e557f59074fd145903f4674"
+      },
+      "lower-corridor": {
+        "anchor": "bottom-back",
+        "start_frame": 49199,
+        "saved_frame": 49839,
+        "stop": [
+          49840,
+          245218766041,
+          "frame limit reached"
+        ],
+        "state_sha256": "5a69a5e010e6944c4852e951132e34bafd4106cab1ac30ce63c312ff39c24d9b"
+      },
+      "away-from-broken-gate": {
+        "anchor": "lower-corridor",
+        "start_frame": 49839,
+        "saved_frame": 50239,
+        "stop": [
+          50240,
+          247186814047,
+          "frame limit reached"
+        ],
+        "state_sha256": "8a0be1f86721ecf5adf97794e33f83c3019ed68dfaa27b4fe72c3fee6e87472b"
+      },
+      "near-gate-open-control": {
+        "anchor": "lower-corridor",
+        "start_frame": 49839,
+        "saved_frame": 50119,
+        "stop": [
+          50120,
+          246596399642,
+          "frame limit reached"
+        ],
+        "state_sha256": "e60d0f0bb07d0e9a52959f26d6402a75a7577ecbba44b17e65a43fd131f14ff3"
+      },
+      "terrace-center": {
+        "anchor": "away-from-broken-gate",
+        "start_frame": 50239,
+        "saved_frame": 50739,
+        "stop": [
+          50740,
+          249646874043,
+          "frame limit reached"
+        ],
+        "state_sha256": "44a806b491e7211390980f4b444dd649d5f6a28d6b69abcdb3fec11cf36ed787"
+      },
+      "terrace-neutral": {
+        "anchor": "away-from-broken-gate",
+        "start_frame": 50239,
+        "saved_frame": 50359,
+        "stop": [
+          50360,
+          247777228441,
+          "frame limit reached"
+        ],
+        "state_sha256": "706804b6204a354677dcb0eb952270294216a85fd066d8d7ca53e5a23369a455"
+      }
+    },
+    "pcsx2": {
+      "blue-left-jump": {
+        "anchor": "blue-ladder-forward",
+        "start_frame": 50943,
+        "saved_frame": 51163,
+        "stop": [
+          51163,
+          251727774951,
+          "frame limit reached"
+        ],
+        "state_sha256": "f26702c5a035555095a437186e443b93d35977c538326871d5c79d569ba98bfa"
+      },
+      "lower-corridor": {
+        "anchor": "bottom-back",
+        "start_frame": 51423,
+        "saved_frame": 52063,
+        "stop": [
+          52063,
+          256155882951,
+          "frame limit reached"
+        ],
+        "state_sha256": "33bf6f3bab9f6f81dd88098273607805ccc5b9478106daeaf57cc564bf7a6171"
+      },
+      "away-from-broken-gate": {
+        "anchor": "lower-corridor",
+        "start_frame": 52063,
+        "saved_frame": 52463,
+        "stop": [
+          52463,
+          258123930951,
+          "frame limit reached"
+        ],
+        "state_sha256": "c9da2340b03735748d7cdf6067d0dbac9b1dda4223befc6ce44f49f28bf9301d"
+      },
+      "near-gate-open-control": {
+        "anchor": "lower-corridor",
+        "start_frame": 52063,
+        "saved_frame": 52343,
+        "stop": [
+          52343,
+          257533516551,
+          "frame limit reached"
+        ],
+        "state_sha256": "75c2207c7356d69cc8b1912d826f02d7cabf6fe496197e6f1d581de52a62d445"
+      },
+      "terrace-center": {
+        "anchor": "away-from-broken-gate",
+        "start_frame": 52463,
+        "saved_frame": 52963,
+        "stop": [
+          52963,
+          260583991613,
+          "frame limit reached"
+        ],
+        "state_sha256": "db61961b39459a394cee6a7be43e73d8a0670dbf433ac1a28686e932e07dd8d4"
+      },
+      "terrace-neutral": {
+        "anchor": "away-from-broken-gate",
+        "start_frame": 52463,
+        "saved_frame": 52583,
+        "stop": [
+          52583,
+          258714345351,
+          "frame limit reached"
+        ],
+        "state_sha256": "b6643f965cc86222c9dea8d3891c469db1aada4fd35841cbb7b7f011661ca6dc"
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "away-from-broken-gate": {
+        "member": "native/away-from-broken-gate/end.state",
+        "sha256": "8a0be1f86721ecf5adf97794e33f83c3019ed68dfaa27b4fe72c3fee6e87472b",
+        "frame": 50239,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "early-hall": {
+        "member": "native/early-hall/end.state",
+        "sha256": "bf21ea20b69436059a2fd6d4e575fc8a1043d1803f9323ab9509eb25eed3b594",
+        "frame": 48048,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "terrace-center": {
+        "member": "native/terrace-center/end.state",
+        "sha256": "44a806b491e7211390980f4b444dd649d5f6a28d6b69abcdb3fec11cf36ed787",
+        "frame": 50739,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      }
+    },
+    "pcsx2": {
+      "away-from-broken-gate": {
+        "member": "pcsx2/away-from-broken-gate/reference-end.p2s",
+        "sha256": "c9da2340b03735748d7cdf6067d0dbac9b1dda4223befc6ce44f49f28bf9301d",
+        "frame": 52463,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "early-hall": {
+        "member": "pcsx2/early-hall/reference-end.p2s",
+        "sha256": "4f9c8808c2a0cff3dc4723ff001518d52a6a152b6d4916e51b61140171bba9dc",
+        "frame": 50272,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      },
+      "terrace-center": {
+        "member": "pcsx2/terrace-center/reference-end.p2s",
+        "sha256": "db61961b39459a394cee6a7be43e73d8a0670dbf433ac1a28686e932e07dd8d4",
+        "frame": 52963,
+        "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673"
+      }
+    }
+  },
+  "limits": [
+    "The latest paired checkpoints stop during the cutscene. The full crossing and next in-game save remain open.",
+    "The comparisons observe route progression. Timing, internal state equivalence and sustained campaign acceptance remain open."
+  ],
+  "reproduction": {
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C737": {
+        "file": ".work/m5-hydra-phase/2026-12-15/C737-athens-main-hall/C737-athens-main-hall.zip",
+        "sha256": "e2d2e6ed43b0937854f5840a1d2c7d354ca28ba4524ee0ff1c5ee19e59dfc41d",
+        "bytes": 120770939,
+        "files": 99
+      }
+    },
+    "method_member": "method/replay.py",
+    "index_member": "index.json",
+    "plans_in_order": {
+      "method/approach-reference.json": "b37c4c7cd7cecbb906a627d103aca4a039d846ac1a48a18843032286e02cd3db",
+      "method/fork-reference.json": "162c95c3739a2fa80a91215ca50f3f34634d2aee513d5873890f7063e6c4fefc",
+      "method/blue-mount-reference.json": "b6c0233ee6445d96b1fd631eafbf53747291032b23e42ec55bcffa5df7f43f33",
+      "method/bottom-reference.json": "52b5ffd8c8fa172e33c6aa38fc084d7bf9eec1ca286f102379dcfbbb0ac98d53",
+      "method/lower-corridor.json": "1a6d1015e3f824a7d068adb7a8d0e846bb9be4dcd92ac447e8c25a96fda2a92d",
+      "method/opposite-exit.json": "e0bf15a6ded6a8fd2b5ca95f29822f53dc35b59e4f4beb400fdfc6dba0fb7eb9",
+      "method/terrace.json": "bb141169d5e97ea160d9f38f58b8350b4d4ca99306bf78e344f75e30469026b7"
+    },
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C747-athens-end-ladder/C747-athens-hall-ladders.zip",
+      "bytes": 122079104,
+      "sha256": "9d703300eb12949a198b7c39a2ddffb3ae58ee088fbd061869b6166263127c59",
+      "members": 79,
+      "runs": {
+        "native": 31,
+        "pcsx2": 16
+      }
+    },
+    "checkpoint_setup": [
+      "Use replay.py init to create isolated card copies, then replay.py hall to restore the verified C737 early hallway states.",
+      "The sealed early-hall pair can be extracted by member and registered in a fresh scratch with the frame and SHA-256 in index.json.",
+      "Run each listed plan in order with replay.py native or replay.py pcsx2. The plans named reference are also the shared input subsets for a paired reproduction."
+    ],
+    "inspection_members": [
+      "inspection/paired-review.jpg",
+      "inspection/lower-paired-review.jpg",
+      "inspection/exit-review.jpg",
+      "inspection/terrace-paired-review.jpg"
+    ]
+  }
+}

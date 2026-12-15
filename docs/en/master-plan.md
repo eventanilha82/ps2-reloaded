@@ -675,6 +675,13 @@ open while independent work may continue.
   174 frames after resuming takes Reloaded and PCSX2 through the gate.
   Both reopen outside for 120 frames with unchanged memory cards. The bridge
   and next save remain open. [C744](../evidence/gow1-athens-courtyard-crossing-c744.json).
+  C747 resumes in the main hallway from C737. Matching inputs take Reloaded
+  and PCSX2 down the shaft at the second ladder, along the lower corridor
+  and out onto the terrace. Both checkpoints reopen. The cutscene begins
+  in both runs with movement toward the center. The neutral control stays
+  on the terrace for 120 frames. Both memory cards remain unchanged. The
+  full crossing and next save remain open.
+  [C747](../evidence/gow1-athens-lower-ladder-c747.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

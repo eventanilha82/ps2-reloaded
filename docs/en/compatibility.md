@@ -184,6 +184,12 @@ Circle throws an enemy and leaves Kratos hanging in both profiles. In the
 and Kratos hanging freely in PCSX2. The far-side platform and next save
 remain open. [Rope combat](../evidence/gow1-athens-rope-combat.json).
 
+In later replays from the main Athens hallway, both runtimes drop through
+the shaft at the second ladder and reach the outdoor terrace. The cutscene
+begins in both runs with movement toward the center. The neutral control
+stays on the terrace for 120 frames and both memory cards remain unchanged.
+[Athens terrace](../evidence/gow1-athens-lower-ladder-c747.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

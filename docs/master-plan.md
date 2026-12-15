@@ -681,6 +681,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   reabrem do lado externo por 120 quadros com os cartões preservados.
   A ponte e o próximo save seguem em homologação.
   [C744](evidence/gow1-athens-courtyard-crossing-c744.json).
+  O C747 retoma o corredor principal do C737. Reloaded e PCSX2 descem pelo
+  vão da segunda escada, seguem pelo corredor inferior e alcançam o terraço
+  externo com os mesmos comandos. Os dois checkpoints reabrem. A cinemática
+  começa na rodada com avanço ao centro nos dois runtimes. O controle neutro
+  permanece no terraço por 120 quadros. Os cartões ficam intactos.
+  A travessia completa e o próximo save seguem em homologação.
+  [C747](evidence/gow1-athens-lower-ladder-c747.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
