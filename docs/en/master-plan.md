@@ -727,6 +727,13 @@ open while independent work may continue.
   onto the street. Timing comparison at this passage and the next save
   remain open.
   [C766](../evidence/gow1-athens-reference-crossing-c766.json).
+  In C767, the same input takes both runtimes from the archway to the
+  colonnade. The neutral controls stay at the archway. By the archers,
+  health ends at 100 in Reloaded and 93 in PCSX2. Adding L1 keeps
+  Reloaded at 100 and brings PCSX2 to 98. On the route through the
+  middle of the street, both reach the first Gorgon with 94 health.
+  Paired captures show different Gorgon actions during the approach
+  and fight. [C767](../evidence/gow1-athens-paired-street-c767.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

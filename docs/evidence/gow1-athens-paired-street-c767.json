@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "id": "C767",
+  "date": "2026-12-15",
+  "scope": "GoW I NTSC-U SCUS-97399. Paired controller replays from the same Athens archway scene in headless Reloaded GS/Metal 2× and the installed PCSX2 reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-pressure-plate-c754.json",
+    "docs/evidence/gow1-athens-reference-crossing-c766.json"
+  ],
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "archway_inputs": {
+    "native": {
+      "member": "native/street-resume/end.state",
+      "sha256": "989e34af45378755c769ad2a21c767c2f6a210cbd50deb92f756684afb05d60c",
+      "bytes": 44390121,
+      "frame": 9976
+    },
+    "pcsx2": {
+      "member": "pcsx2/street-gap-middle/reference-end.p2s",
+      "sha256": "cc5e2197b3cfb45e079b1a60a4f41c32f60e1a7c465db75431577d7abaf2ee3d",
+      "bytes": 15805806,
+      "saved_frame": 14688,
+      "frame": 14688
+    }
+  },
+  "processes": {
+    "native": 14,
+    "pcsx2": 11
+  },
+  "archway": {
+    "summary": "Both advancing trials leave the arch and reach the colonnade. Both neutral trials stay at the arch.",
+    "exit": {
+      "native": {
+        "frame": 10456,
+        "stop": [
+          10457,
+          51449680086,
+          "frame limit reached"
+        ],
+        "sha256": "8976b50c9a0b1c905d50db2b85a25c8a914a4774c9749235b285dd8358918632",
+        "seed_sha256": "989e34af45378755c769ad2a21c767c2f6a210cbd50deb92f756684afb05d60c",
+        "health_meter": 100
+      },
+      "pcsx2": {
+        "frame": 15168,
+        "stop": [
+          15168,
+          74628056205,
+          "frame limit reached"
+        ],
+        "sha256": "2e992f366ad19fed0da282f6cde6ea3d192e277fb7db50d53d339502d3f75122",
+        "seed_sha256": "cc5e2197b3cfb45e079b1a60a4f41c32f60e1a7c465db75431577d7abaf2ee3d",
+        "health_meter": 100
+      }
+    },
+    "neutral": {
+      "native": {
+        "frame": 10456,
+        "stop": [
+          10457,
+          51449680084,
+          "frame limit reached"
+        ],
+        "sha256": "a180f1bf3d7e71db8f32ca80b1d27d41edf06c9d5d5493a8e10d8980cbcb4273",
+        "seed_sha256": "989e34af45378755c769ad2a21c767c2f6a210cbd50deb92f756684afb05d60c",
+        "health_meter": 100
+      },
+      "pcsx2": {
+        "frame": 15168,
+        "stop": [
+          15168,
+          74628056205,
+          "frame limit reached"
+        ],
+        "sha256": "52d781513d3bd05b9e46cd94c0dfcbc92ec617dbba6fe786739efddd464a6926",
+        "seed_sha256": "cc5e2197b3cfb45e079b1a60a4f41c32f60e1a7c465db75431577d7abaf2ee3d",
+        "health_meter": 100
+      }
+    },
+    "raw_ee_cycles": {
+      "native": {
+        "start": 49083102364,
+        "saved_end": 51444759964,
+        "elapsed": 2361657600
+      },
+      "pcsx2": {
+        "start": 72266398605,
+        "saved_end": 74628056205,
+        "elapsed": 2361657600
+      }
+    },
+    "captures": {
+      "native": [
+        {
+          "frame": 9984,
+          "member": "native/exit-arch/frames/frame_09984.ppm",
+          "sha256": "3dc7ff7f1f404c80f894216305c6f5af5cae9727b446ec16abceef7d0d020246"
+        },
+        {
+          "frame": 10176,
+          "member": "native/exit-arch/frames/frame_10176.ppm",
+          "sha256": "d5492c542efddb1f30e92d4a13963421262bd6669566ce20043c4abc5a8a0174"
+        },
+        {
+          "frame": 10416,
+          "member": "native/exit-arch/frames/frame_10416.ppm",
+          "sha256": "ac77c2824563ede4c01a3a124efa2fb6300bd121346b9115de913f8c0f928fd3"
+        },
+        {
+          "frame": 10416,
+          "member": "native/arch-idle/frames/frame_10416.ppm",
+          "sha256": "ea6c84cfc2654b9ae12bb468d186558b56bce69e9c97e9c1b5db84cc7f3bd346"
+        }
+      ],
+      "pcsx2": [
+        {
+          "frame": 14736,
+          "member": "pcsx2/exit-arch/frames/God of War_frame14736.png",
+          "sha256": "30cbd401e6d8042c1af9cba951449ca8d077d6ee1f7a28d2e5538e22ddd0f882"
+        },
+        {
+          "frame": 14928,
+          "member": "pcsx2/exit-arch/frames/God of War_frame14928.png",
+          "sha256": "7aa2f512dc72d1a765cf8c2fae28abd7492cd5cd09d585e7187f6b377455e26c"
+        },
+        {
+          "frame": 15120,
+          "member": "pcsx2/exit-arch/frames/God of War_frame15120.png",
+          "sha256": "5488fd77192f8987fdbf46434f1efae7ee417924c53927c4e15727296fd3ed16"
+        },
+        {
+          "frame": 15120,
+          "member": "pcsx2/arch-idle/frames/God of War_frame15120.png",
+          "sha256": "cbfdf64b9d9c34030f8cf6cb173c03bce8094a157b2478be90ea49283ce21eab"
+        }
+      ]
+    }
+  },
+  "archers": {
+    "summary": "Both trials reach the archers. Adding late L1 changes the final PCSX2 health field from 93 to 98. The Reloaded field is 100 in both trials.",
+    "without_guard": {
+      "native": {
+        "frame": 11541,
+        "stop": [
+          11542,
+          56788010286,
+          "frame limit reached"
+        ],
+        "sha256": "58e39b0afb15d4eabcea10c943951990e1d7a63c2ebd87fb36fe281e39d35cd6",
+        "seed_sha256": "1bd3f16bffe24d3876208025d9f3e235273a29ce6709dc925220d53baa95b49a",
+        "health_meter": 100
+      },
+      "pcsx2": {
+        "frame": 16253,
+        "stop": [
+          16253,
+          79966386405,
+          "frame limit reached"
+        ],
+        "sha256": "ae9627e84f91deb462e021294534820eeced8a4478b5ef11f0c27859804fc486",
+        "seed_sha256": "782b8aa4a1b4e5cef4348cdd5c7a64dc50b0931279bb50424c0f6af195cd4865",
+        "health_meter": 93
+      }
+    },
+    "with_guard": {
+      "native": {
+        "frame": 11541,
+        "stop": [
+          11542,
+          56788010284,
+          "frame limit reached"
+        ],
+        "sha256": "de4715aa680a600fe7938bfc787d23fc3aef24d9b20debb24e2f0afc96e70747",
+        "seed_sha256": "1bd3f16bffe24d3876208025d9f3e235273a29ce6709dc925220d53baa95b49a",
+        "health_meter": 100
+      },
+      "pcsx2": {
+        "frame": 16253,
+        "stop": [
+          16253,
+          79966386405,
+          "frame limit reached"
+        ],
+        "sha256": "3f85cd6997482cec5a4adc6dff60f30157c5d32725b086d160b2cbb2c4c80140",
+        "seed_sha256": "782b8aa4a1b4e5cef4348cdd5c7a64dc50b0931279bb50424c0f6af195cd4865",
+        "health_meter": 98
+      }
+    },
+    "partial_approach": {
+      "native": {
+        "frame": 11461,
+        "stop": [
+          11462,
+          56394400687,
+          "frame limit reached"
+        ],
+        "sha256": "935e879ccd8647fa018cf8acb43652e289ab43f302f5710fc86c5ac490941a5f",
+        "seed_sha256": "1bd3f16bffe24d3876208025d9f3e235273a29ce6709dc925220d53baa95b49a",
+        "health_meter": 100
+      },
+      "pcsx2": {
+        "frame": 16173,
+        "stop": [
+          16173,
+          79572776805,
+          "frame limit reached"
+        ],
+        "sha256": "cb7a70ac6b723e96fbcdcf41d92e456e760a793bde5e32b71cad4171c1b0a0a9",
+        "seed_sha256": "782b8aa4a1b4e5cef4348cdd5c7a64dc50b0931279bb50424c0f6af195cd4865",
+        "health_meter": 95
+      }
+    },
+    "raw_ee_cycles": {
+      "without_guard": {
+        "native": {
+          "start": 53732615762,
+          "saved_end": 56783090161,
+          "elapsed": 3050474399
+        },
+        "pcsx2": {
+          "start": 76915912005,
+          "saved_end": 79966386405,
+          "elapsed": 3050474400
+        }
+      },
+      "with_guard": {
+        "native": {
+          "start": 53732615762,
+          "saved_end": 56783090166,
+          "elapsed": 3050474404
+        },
+        "pcsx2": {
+          "start": 76915912005,
+          "saved_end": 79966386405,
+          "elapsed": 3050474400
+        }
+      }
+    },
+    "capture_pairs": {
+      "without_guard": [
+        {
+          "frame": 11501,
+          "member": "native/climb-street/frames/frame_11501.ppm",
+          "sha256": "052703bba518708a9658b0a487e8d0127e8687a19b3fec461f29ba7e753154ef"
+        },
+        {
+          "frame": 16213,
+          "member": "pcsx2/climb-street/frames/God of War_frame16213.png",
+          "sha256": "d889417c135eaa8b41fbfa00c7217815adcda9a58649f5b9727f8c8f65cadbe3"
+        }
+      ],
+      "with_guard": [
+        {
+          "frame": 11501,
+          "member": "native/climb-guard/frames/frame_11501.ppm",
+          "sha256": "8e8708deb6f841d1c6b5b31252ca06e1f33b507a386541b68ba41f9aa6ad7b1c"
+        },
+        {
+          "frame": 16213,
+          "member": "pcsx2/climb-guard/frames/God of War_frame16213.png",
+          "sha256": "2807e2a841d92c73012277c8b344f63226eb4457ffe8f99d162aa7e69fbd7d6b"
+        }
+      ]
+    }
+  },
+  "gorgon": {
+    "summary": "Both reach the first Gorgon by the middle of the street. At a matched sample during the approach, the beam is visible in Reloaded and absent in the PCSX2 capture. The later combat samples show a petrification escape prompt in Reloaded and a different attack in PCSX2.",
+    "middle_of_street": {
+      "native": {
+        "frame": 11795,
+        "stop": [
+          11796,
+          58037720764,
+          "frame limit reached"
+        ],
+        "sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+        "seed_sha256": "1bd3f16bffe24d3876208025d9f3e235273a29ce6709dc925220d53baa95b49a",
+        "health_meter": 98
+      },
+      "pcsx2": {
+        "frame": 16507,
+        "stop": [
+          16507,
+          81216096885,
+          "frame limit reached"
+        ],
+        "sha256": "ea1cec501266f70caf55576a48a43ccf5b0505dc80f9af476d6ccd944a494ea4",
+        "seed_sha256": "782b8aa4a1b4e5cef4348cdd5c7a64dc50b0931279bb50424c0f6af195cd4865",
+        "health_meter": 98
+      }
+    },
+    "approach": {
+      "native": {
+        "frame": 12479,
+        "stop": [
+          12480,
+          61403082844,
+          "frame limit reached"
+        ],
+        "sha256": "1e8e4e8b4048c15ce42da09924988e747a5a46a1157e5d97ae6090f0b6d288dd",
+        "seed_sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+        "health_meter": 94
+      },
+      "pcsx2": {
+        "frame": 17191,
+        "stop": [
+          17191,
+          84581458965,
+          "frame limit reached"
+        ],
+        "sha256": "cba6b828f9fbe81f97f664b7f9dc002a5f55adeb4355d42783273361dd203de9",
+        "seed_sha256": "ea1cec501266f70caf55576a48a43ccf5b0505dc80f9af476d6ccd944a494ea4",
+        "health_meter": 94
+      }
+    },
+    "combat": {
+      "native": {
+        "frame": 13223,
+        "stop": [
+          13224,
+          65063652122,
+          "frame limit reached"
+        ],
+        "sha256": "f64dbfc1c98be4ad99cc36ad14e0699de0a0e94bb2a5f9606bdc1de3c6d46e4d",
+        "seed_sha256": "1e8e4e8b4048c15ce42da09924988e747a5a46a1157e5d97ae6090f0b6d288dd",
+        "health_meter": 90
+      },
+      "pcsx2": {
+        "frame": 17935,
+        "stop": [
+          17935,
+          88242028245,
+          "frame limit reached"
+        ],
+        "sha256": "dc00021a5524ca7ed944a3ae9bc3057dfc9a115977aa3fbbc07a51146bbe8480",
+        "seed_sha256": "cba6b828f9fbe81f97f664b7f9dc002a5f55adeb4355d42783273361dd203de9",
+        "health_meter": 94
+      }
+    },
+    "raw_ee_cycles": {
+      "approach": {
+        "native": {
+          "start": 58032800647,
+          "saved_end": 61398162723,
+          "elapsed": 3365362076
+        },
+        "pcsx2": {
+          "start": 81216096885,
+          "saved_end": 84581458965,
+          "elapsed": 3365362080
+        }
+      },
+      "combat": {
+        "native": {
+          "start": 61398162723,
+          "saved_end": 65058732006,
+          "elapsed": 3660569283
+        },
+        "pcsx2": {
+          "start": 84581458965,
+          "saved_end": 88242028245,
+          "elapsed": 3660569280
+        }
+      }
+    },
+    "capture_pairs": {
+      "approach": [
+        {
+          "frame": 12122,
+          "member": "native/follow-bend/frames/frame_12122.ppm",
+          "sha256": "d6d99492f54fd665d889a7e999a177dbc8a55fd1d43f30a10379d72e6dc49f88"
+        },
+        {
+          "frame": 16834,
+          "member": "pcsx2/follow-bend/frames/God of War_frame16834.png",
+          "sha256": "1f3d9268dd98f66dc8d41b2981bf9a0b92f4901240619764529cc3612b9fbfe0"
+        }
+      ],
+      "combat": [
+        {
+          "frame": 13186,
+          "member": "native/gorgon-combat/frames/frame_13186.ppm",
+          "sha256": "914c7dd2875c90b86706f80ee6c4f87ee58779f2682f85d584aa8d7d6e91bf22"
+        },
+        {
+          "frame": 17898,
+          "member": "pcsx2/gorgon-combat/frames/God of War_frame17898.png",
+          "sha256": "a3a54e09b29e6c1eeab2d523f3c22ea8aab3327ff2f245312087c815a03c4991"
+        }
+      ]
+    }
+  },
+  "native_recordings": {
+    "exit-arch": {
+      "run": "record-street-exit",
+      "interpreted_calls": 408,
+      "state_sha256": "8976b50c9a0b1c905d50db2b85a25c8a914a4774c9749235b285dd8358918632",
+      "stop": [
+        10457,
+        51449680086,
+        "frame limit reached"
+      ],
+      "equal_capture_hashes": 10,
+      "recorded_files": 14,
+      "manifest_member": "method/recording.json"
+    },
+    "avoid-porch": {
+      "run": "record-porch",
+      "interpreted_calls": 1324,
+      "state_sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+      "stop": [
+        11796,
+        58037720764,
+        "frame limit reached"
+      ],
+      "equal_capture_hashes": 23,
+      "recorded_files": 14,
+      "manifest_member": "method/recording-porch.json"
+    },
+    "follow-bend": {
+      "run": "record-bend",
+      "interpreted_calls": 5131,
+      "state_sha256": "1e8e4e8b4048c15ce42da09924988e747a5a46a1157e5d97ae6090f0b6d288dd",
+      "stop": [
+        12480,
+        61403082844,
+        "frame limit reached"
+      ],
+      "equal_capture_hashes": 18,
+      "recorded_files": 28,
+      "manifest_member": "method/recording-bend.json"
+    }
+  },
+  "recording_inventory": {
+    "files_across_runs": 56,
+    "different_filenames": 28,
+    "filenames_with_multiple_full_image_hashes": 14
+  },
+  "retained_checkpoints": {
+    "native": {
+      "street-corner": {
+        "member": "native/street-corner/end.state",
+        "sha256": "1bd3f16bffe24d3876208025d9f3e235273a29ce6709dc925220d53baa95b49a",
+        "bytes": 44499004,
+        "saved_frame": 10921
+      },
+      "avoid-porch": {
+        "member": "native/avoid-porch/end.state",
+        "sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+        "bytes": 43797762,
+        "saved_frame": 11795
+      },
+      "follow-bend": {
+        "member": "native/follow-bend/end.state",
+        "sha256": "1e8e4e8b4048c15ce42da09924988e747a5a46a1157e5d97ae6090f0b6d288dd",
+        "bytes": 44264941,
+        "saved_frame": 12479
+      },
+      "gorgon-combat": {
+        "member": "native/gorgon-combat/end.state",
+        "sha256": "f64dbfc1c98be4ad99cc36ad14e0699de0a0e94bb2a5f9606bdc1de3c6d46e4d",
+        "bytes": 44368720,
+        "saved_frame": 13223
+      }
+    },
+    "pcsx2": {
+      "follow-bend": {
+        "member": "pcsx2/follow-bend/reference-end.p2s",
+        "sha256": "cba6b828f9fbe81f97f664b7f9dc002a5f55adeb4355d42783273361dd203de9",
+        "bytes": 16385822,
+        "saved_frame": 17191
+      },
+      "gorgon-combat": {
+        "member": "pcsx2/gorgon-combat/reference-end.p2s",
+        "sha256": "dc00021a5524ca7ed944a3ae9bc3057dfc9a115977aa3fbbc07a51146bbe8480",
+        "bytes": 16446964,
+        "saved_frame": 17935
+      }
+    }
+  },
+  "reproduction": {
+    "setup": "Extract the method/ files into a fresh directory beside C754, leaving method/source.json in the ZIP. The init command creates a local copy of the input receipt. Reuse the pinned C754/C766 inputs and the installed PCSX2.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py pcsx2 archway.json",
+      "python3 -B route.py native archway.json",
+      "python3 -B route.py pcsx2 colonnade.json",
+      "python3 -B route.py native colonnade.json",
+      "python3 -B route.py pcsx2 past-debris.json",
+      "python3 -B route.py native past-debris.json",
+      "python3 -B route.py pcsx2 street-archers.json",
+      "python3 -B route.py native street-archers.json",
+      "python3 -B route.py pcsx2 guard-and-bend.json",
+      "python3 -B route.py native guard-and-bend.json",
+      "python3 -B route.py pcsx2 gorgon.json",
+      "python3 -B route.py native gorgon.json",
+      "python3 -B record-vu.py exit",
+      "python3 -B record-vu.py porch",
+      "python3 -B record-vu.py bend",
+      "python3 -B seal.py"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C767-athens-paired-street/C767-athens-paired-street.zip",
+      "sha256": "9e674ec5e0aefe8aebd78144ff2ef94583e278f796dadb41d4ee94a5ef88f4c4",
+      "bytes": 131550072,
+      "members": 206
+    }
+  },
+  "open_gates": [
+    "Character and enemy state differ at independently reached checkpoints. The source of the attack and health differences remains open.",
+    "Continued progression after the first Gorgon and the next memory-card save.",
+    "Import and regression-test the recorded VU1 programs."
+  ]
+}

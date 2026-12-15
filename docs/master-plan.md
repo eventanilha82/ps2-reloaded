@@ -733,6 +733,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ao mesmo arco gravado pelo Reloaded no C754 e segue até a rua. A
   comparação de timing nessa passagem e o próximo save seguem abertos.
   [C766](evidence/gow1-athens-reference-crossing-c766.json).
+  No C767, os mesmos comandos levam os dois runtimes do arco à
+  colunata. O controle neutro fica no arco. Perto dos arqueiros, a vida
+  termina em 100 no Reloaded e 93 no PCSX2. Acrescentar L1 conserva 100
+  no Reloaded e eleva o resultado do PCSX2 a 98. Na rota pelo meio da
+  rua, os dois chegam à primeira Górgona com 94. As capturas pareadas
+  mostram ações diferentes da Górgona durante a aproximação e o combate.
+  [C767](evidence/gow1-athens-paired-street-c767.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

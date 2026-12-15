@@ -239,6 +239,14 @@ PCSX2 reaches the C754 archway and exits to the street. State and
 timing equivalence remain in validation.
 [PCSX2 crossing](../evidence/gow1-athens-reference-crossing-c766.json).
 
+Both runtimes resume at the archway and reach the colonnade with the
+same input. The neutral controls stay at the archway. Both reach the
+archers beyond the debris. The health meter ends at 100 in Reloaded
+and 93 in PCSX2, which records 98 with L1. Both reach the first Gorgon
+through the street with 94 health. Attack timing and the next save
+remain in validation.
+[Athens street in both runtimes](../evidence/gow1-athens-paired-street-c767.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

@@ -236,6 +236,14 @@ O PCSX2 alcança o arco do C754 e sai à rua. A equivalência de estado
 e timing continua em validação.
 [Travessia no PCSX2](evidence/gow1-athens-reference-crossing-c766.json).
 
+Os dois runtimes retomam no arco e chegam à colunata com os mesmos
+comandos. O controle neutro fica no arco. Depois dos escombros, ambos
+alcançam os arqueiros. A vida indicada termina em 100 no Reloaded e 93
+no PCSX2, que registra 98 com L1. Os dois chegam à primeira Górgona
+pela rua, com 94 de vida. A sequência dos ataques e o próximo save
+seguem em validação.
+[Rua de Atenas nos dois runtimes](evidence/gow1-athens-paired-street-c767.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.
