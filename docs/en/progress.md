@@ -83,8 +83,9 @@ engines and mechanisms with a third retail ISO.
   repair with the same launcher and Vulkan inputs. The Windows ZIP from
   the same revision was built with MSVC offline and passed extraction,
   startup and repair in a clean VM without build tools or the MSVC
-  redistributable. The checklist still
-  covers native CI at the final
+  redistributable. On Windows x86_64, C713 verifies test ZIP extraction
+  and cache reuse with MSVC, with GNU tar first on `PATH`. The checklist
+  still covers native CI at the final
   revision, remaining CLI options, installation and recovery on user
   machines, physical GPU and audio on Linux and Windows, and Apple trust
   where the distribution channel requires it.
@@ -94,6 +95,7 @@ engines and mechanisms with a third retail ISO.
   [Metal ZIP with the VU1 fix](../evidence/macos-metal-vu-package-c704.json) ·
   [`cf6e5a4` Vulkan TAR.GZ](../evidence/linux-vulkan-matched-revision-c709.json) ·
   [`cf6e5a4` Windows ZIP](../evidence/windows-d3d12-matched-revision-c707.json) ·
+  [Windows extraction and cache](../evidence/windows-system-tar-c713.json) ·
   [Vulkan TAR.GZ with the VU1 fix](../evidence/linux-x86-vu-package-c705.json) ·
   [Attended Mac session](../evidence/macos-metal-9fcb76b-attended.json) ·
   [M7 criteria](master-plan.md#m7--distribution).

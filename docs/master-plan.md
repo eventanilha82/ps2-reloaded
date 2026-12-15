@@ -2457,6 +2457,10 @@ esticar a saída não atende ao critério.
   os 1.152 arquivos, abre a CLI e preserva dois marcadores sintéticos ao
   reparar o executável truncado. A saída de áudio virtual reproduz um
   tom de controle de 750 Hz. [C707](evidence/windows-d3d12-matched-revision-c707.json).
+  O C713 confirma em MSVC a seleção do tar do Windows, a extração de
+  um ZIP sintético e o reuso do diretório de fontes. O teste integra
+  a sonda da CI Windows desde `cb10d9e`.
+  [C713](evidence/windows-system-tar-c713.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

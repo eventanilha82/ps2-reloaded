@@ -2425,6 +2425,10 @@ stretched output does not satisfy the requirement.
   1,152 files, starts the CLI and preserves two synthetic markers while
   repairing the truncated executable. The virtual audio output plays a
   750 Hz test tone. [C707](../evidence/windows-d3d12-matched-revision-c707.json).
+  C713 verifies Windows system tar selection, extraction of a synthetic
+  ZIP and warm source reuse under MSVC. The Windows CI probe includes
+  the test from `cb10d9e`.
+  [C713](../evidence/windows-system-tar-c713.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

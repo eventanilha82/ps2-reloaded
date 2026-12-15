@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "C713",
+  "date": "2026-12-15",
+  "scope": "Native MSVC test of the Windows GS ZIP extraction and warm source cache in an offline VM.",
+  "source_commit": "43253183677f169bda00a2f5308073873576d0d8",
+  "source_tree": "782b249e424866485d43d7b6498425e23ba3eaff",
+  "host": {
+    "os": "Windows Server 2022 x86_64",
+    "emulator": "QEMU TCG",
+    "online_adapters": 0,
+    "archived_base_unchanged": true,
+    "rust": "1.100.0 x86_64-pc-windows-msvc"
+  },
+  "command": [
+    "cargo", "test", "--release", "--locked", "--target", "x86_64-pc-windows-msvc",
+    "-p", "runtime-bridge", "--lib",
+    "gs_windows::compact_cache_tests::pinned_dependency_is_extracted_and_reused_in_a_short_source_directory",
+    "--", "--exact", "--nocapture"
+  ],
+  "conditions": {
+    "CARGO_NET_OFFLINE": "true",
+    "RUSTFLAGS_for_target": "-Ctarget-feature=+crt-static",
+    "first_tar_on_PATH": "Git for Windows GNU tar",
+    "project_tar_override_control": "Copy of where.exe named tar.exe",
+    "input": "Synthetic FreeType header archived as a ZIP by the test"
+  },
+  "result": {
+    "passed": 1,
+    "failed": 0,
+    "legacy_source_preserved": true,
+    "warm_header_mtime_preserved": true,
+    "guest_shutdown": true
+  },
+  "ci_hook_commit": "cb10d9e",
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C713-windows-system-tar-unit-proof.zip",
+    "bytes": 1388380,
+    "SHA256": "355c6f78ed4f205b9e78e45c77baf03c0a1d5b9eb3c8049e556dfea5e1ddee72",
+    "result_entry": "C713UNIT.JSON",
+    "stdout_entry_in_C713LOG_ZIP": "tar-unit.stdout"
+  },
+  "limits": "This test covers archive selection, extraction and warm source reuse. The full GS build, native VU update fixture and CI at the final release revision have separate acceptance criteria."
+}
