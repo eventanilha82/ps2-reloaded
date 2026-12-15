@@ -304,6 +304,9 @@ Both clear the wave, cross the square exit and resume through the corridor
 to the mural room. Both climb its stairs and reach the first exterior
 balcony. The next save remains in validation.
 [Square exit](../evidence/gow1-athens-square-exit-c783.json).
+Both reach the lower courtyard in the jump attempts and climb the ladder
+back to the starting balcony. The checkpoints preserve the card and
+reopen for further attempts. [Balcony return](../evidence/gow1-athens-balcony-recovery-c787.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

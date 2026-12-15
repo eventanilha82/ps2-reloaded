@@ -778,6 +778,11 @@ open while independent work may continue.
   the separate checkpoints. The climb uses route-specific inputs. The next
   save remains in validation.
   [C783](../evidence/gow1-athens-square-exit-c783.json).
+  In C787, both reach the lower courtyard after the jump and climb the
+  ladder back to the original balcony. The 276-frame replay uses matching
+  relative inputs and records the same 1,357,953,120 EE cycles between saved
+  states. Crossing to the opposite balcony remains open.
+  [C787](../evidence/gow1-athens-balcony-recovery-c787.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

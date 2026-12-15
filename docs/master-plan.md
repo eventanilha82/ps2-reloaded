@@ -784,6 +784,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   dos checkpoints próprios. A subida usa entradas específicas de cada rota.
   O próximo save segue em validação.
   [C783](evidence/gow1-athens-square-exit-c783.json).
+  No C787, os dois chegam ao pátio inferior após o salto e voltam ao
+  mesmo balcão pela escada. A retomada de 276 quadros usa os mesmos
+  comandos relativos e conserva o intervalo EE de 1.357.953.120 ciclos
+  nos dois estados salvos. A travessia até o outro balcão segue aberta.
+  [C787](evidence/gow1-athens-balcony-recovery-c787.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
