@@ -2551,13 +2551,17 @@ stretched output does not satisfy the requirement.
   All nine supervisor tests pass. [C733](../evidence/windows-gs-warm-relink-c733.json).
   C739 verifies termination of an owned test helper launched through an
   8.3 path on Windows. The root exits with code zero and the Job Object
-  drains. A cold GS build with the 1,200 s deadline remains open.
+  drains.
   [C739](../evidence/windows-msvc-short-helper-c739.json).
   In C740, CMake finishes configuration and the supervisor detects a
   surviving `vctip.exe` after the root exits. In C743, the revised launcher
   builds and finds a link in the cache's tool profile before starting CMake.
-  Cache recovery and the complete cold build remain open.
   [C740/C743](../evidence/windows-gs-cold-diagnostics-c740-c743.json).
+  In C746, the launcher isolates the legacy profile outside the GS cache.
+  Ninja completes all 191 cold build steps. The focused profile test
+  passes on Windows and the owned ISO passes five D3D12/WARP cases, then
+  reopens from cache for eight frames.
+  [C746](../evidence/windows-gs-cold-profile-c746.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

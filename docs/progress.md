@@ -110,9 +110,11 @@ motores e mecanismos com uma terceira ISO comercial.
   auxiliar de teste iniciado pelo caminho curto 8.3. O C740 localiza um
   auxiliar ativo depois da configuração do CMake. O C743 compila o launcher
   revisado e para diante de um link no perfil de ferramentas anterior.
-  [Diagnóstico do build frio](evidence/windows-gs-cold-diagnostics-c740-c743.json).
-  O checklist ainda
-  cobre a compilação fria do GS, a CI da revisão final, as opções
+  O C746 preserva esse perfil fora do cache do GS, conclui as 191 etapas
+  do Ninja e passa cinco casos em D3D12/WARP com a ISO sintética. O teste
+  específico do perfil passa em Windows e o jogo de teste reabre pelo cache.
+  [Build frio](evidence/windows-gs-cold-profile-c746.json).
+  O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.
   [CI e VMs x86_64](evidence/m7-x86-clean-vms-9fcb76b.json) ·

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "windows-gs-cold-profile-c746",
+  "date": "2026-12-15",
+  "scope": "Cold GS component build with MSVC on the offline Windows Server 2022 x86_64 validation guest, followed by a synthetic ISO run through D3D12/WARP.",
+  "source": {
+    "guest_checkout": "45d3fc4175fd59aa8d5e0e22c8cbcab5c66fcf08",
+    "host_main_at_staging": "562d9489bf0e9094508b7d2f4e17f8df7cf352a9",
+    "baseline_package": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+    "guest_index_before_patch": "f6fb8a2bcd42ad086a8f1f195eb6468ff6ed0f81",
+    "guest_index_after_patch": "20fb8b73943b512b28cdec6a6f99d53e3360215a",
+    "gs_component_blob": "f80e32e3a3ada0e7826a3c9de12055c8f56746be",
+    "guest_delta_sha256": "2dcd6aa57cc3aec1939772f430c9d957b71dfa0f1d812e85c848e8357aa0df6f",
+    "launcher_sha256": "9dc9c84eafdb9158106ce8aadaff3acd46deca0291b3aefd949b200730b00b6d"
+  },
+  "profile": {
+    "legacy_entry": {
+      "relative_path": "home\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.IE5",
+      "reparse_point": true
+    },
+    "old_build_preserved": true,
+    "started_with_empty_gs_build": true,
+    "relocated": {
+      "legacy_home_in_slot": false,
+      "preserved_profiles": [
+        "100c-18f1697dfe7a0a2c.previous"
+      ]
+    },
+    "focused_native_test": "windows_component_tools_keep_process_state_outside_the_build_cache",
+    "focused_native_tests_passed": 1
+  },
+  "build": {
+    "last_ninja_step": [
+      "191",
+      "191",
+      "Linking CXX executable adapter\\ps2_reloaded_gs_state_checks.exe\r"
+    ],
+    "ninja_last_step_elapsed_ms": 642095,
+    "cold_fixture_elapsed_ms": 1581016,
+    "gs_log_sha256": "c575c75f7c83e392fc521a0eb061a6ce2bcc032890f928cb627ebf5c552555ee",
+    "recorded_processes_reaped": 14,
+    "failure": null
+  },
+  "fixture": {
+    "passed": true,
+    "source_commit": "45d3fc4175fd59aa8d5e0e22c8cbcab5c66fcf08",
+    "package_source_commit": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+    "launcher_SHA256": "9dc9c84eafdb9158106ce8aadaff3acd46deca0291b3aefd949b200730b00b6d",
+    "fixture_ELF_SHA256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "cases": 5,
+    "discovered_VU_programs": 7,
+    "mailbox_bytes": 1504,
+    "mailbox_SHA256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "interpreted_VU1_calls": 0,
+    "mixer": "web-recomp",
+    "backend": "direct3d12",
+    "software_adapter_flags": 2,
+    "adapter_device_LUID": "00000000:00003f18",
+    "cached_run_frames": 8,
+    "guest_cycles": 47185922,
+    "runner_SHA256": "a95e0838c5734bc2aa5eb63616dd98a5e2f9d5cf03dbfe491486c3f6c5eb6ec8",
+    "log_SHA256": "28f0731ae7b7a29070dd6a140a6aac4e1c84caf4ada5f1df5a35958fcd56026c"
+  },
+  "vm": {
+    "network_adapters_online": 0,
+    "os_build": "20348",
+    "exit": 0,
+    "reason": "guest shut down",
+    "archived_disk_unchanged": true
+  },
+  "reproduction": {
+    "prior_receipt": "docs/evidence/windows-gs-cold-diagnostics-c740-c743.json",
+    "prior_proof_sha256": "c70b243b6f38cccbce87ed37a94ad6e95c45d56e222fa7b5308a010f935f62b5",
+    "input_media_sha256": "39f2f4c2e7319edc18f0c3488f5fc8229f834283758b291e40a4bdf761062754",
+    "archived_driver": "stage-gs-cold-profile.py",
+    "archived_collector": "collect-gs-cold-profile.py",
+    "guest_script": "windows/CONTINUE.PS1",
+    "guest_fixture": "windows/VU.PY",
+    "archive": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C746-windows-gs-cold-profile-proof.zip",
+      "sha256": "7897051c03a6f86c2376d015e2c1bab1308b87da2c9a5de4122cd4775df94dcc",
+      "bytes": 38036,
+      "members": 14,
+      "guest_log_members": 39
+    }
+  },
+  "limits": [
+    "The test covers the GS cold build, the native profile regression and the synthetic ISO on WARP.",
+    "The final release build and CI, clean-user-machine installation, commercial-game acceptance and physical GPU/audio remain separate."
+  ]
+}

@@ -1,7 +1,7 @@
 //! Opt-in build of the pinned GS source and component checks, without a game.
 use crate::{
     ContextPaths, gs_backend::Backend, gs_d3d12, gs_metal, gs_source, gs_vulkan, gs_wgpu,
-    gs_windows, native_arch, run_logged, sha256,
+    gs_windows, native_arch, run_logged_inner, sha256,
 };
 use anyhow::{Context, Result, ensure};
 use rea_launcher::{fsx, identify, instance};
@@ -45,6 +45,59 @@ pub struct Build {
 }
 
 const METAL_PROFILE_PATCH: &str = "patches/pcsx2-metal-pipeline-profile.toml";
+
+#[cfg(windows)]
+struct WindowsToolDirectory(PathBuf);
+
+#[cfg(windows)]
+impl WindowsToolDirectory {
+    fn prepare(slot: &Path) -> Result<Self> {
+        use std::io::ErrorKind;
+        use std::time::{SystemTime, UNIX_EPOCH};
+
+        let parent = slot.parent().context("Missing Windows GS cache parent")?;
+        let root = parent.with_file_name("gs-tools");
+        match fs::create_dir(&root) {
+            Ok(()) => {}
+            Err(error) if error.kind() == ErrorKind::AlreadyExists => {
+                gs_source::private_directory(&root)?;
+            }
+            Err(error) => return Err(error.into()),
+        }
+        let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+        let base = root.join(format!("{:x}-{stamp:x}", std::process::id()));
+        fs::create_dir(&base)?;
+        let tools = Self(base);
+
+        // The Windows tool profile may contain system-managed junctions.
+        // Move legacy scratch directories as a unit outside the build cache.
+        let retired = tools.0.with_extension("previous");
+        for name in ["home", "tmp", "cache"] {
+            let legacy = slot.join(name);
+            match fs::symlink_metadata(&legacy) {
+                Ok(meta) => ensure!(
+                    meta.is_dir() && !meta.is_symlink(),
+                    "Legacy GS tool directory must be a private directory: {}",
+                    legacy.display()
+                ),
+                Err(error) if error.kind() == ErrorKind::NotFound => continue,
+                Err(error) => return Err(error.into()),
+            }
+            gs_source::private_directory(&retired)?;
+            fs::rename(&legacy, retired.join(name)).with_context(|| {
+                format!("Cannot move legacy GS tool directory {}", legacy.display())
+            })?;
+        }
+        Ok(tools)
+    }
+}
+
+#[cfg(windows)]
+impl Drop for WindowsToolDirectory {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
 
 pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String>) -> Result<()> {
     for (name, expected) in inputs {
@@ -390,14 +443,22 @@ pub(crate) fn component(
         parent.join(&revision)
     };
     gs_source::private_directory(&directory)?;
-    gs_source::private_tree(&directory)?;
     let lock = directory.join("build.lock");
-    gs_source::regular_or_absent(&lock)?;
+    gs_source::private_mutable_file(&lock)?;
     let guard = instance::single_at(&lock)?;
     ensure!(guard.is_held(), "Another GS component build is active");
     if windows.is_some() {
         gs_windows::claim_cache_slot(&directory, &revision)?;
     }
+    #[cfg(windows)]
+    let tools = windows
+        .map(|_| WindowsToolDirectory::prepare(&directory))
+        .transpose()?;
+    #[cfg(windows)]
+    let process_directory = tools.as_ref().map_or(directory.as_path(), |tools| &tools.0);
+    #[cfg(not(windows))]
+    let process_directory = directory.as_path();
+    gs_source::private_tree(&directory)?;
     let log = directory.join("build.log");
     gs_source::private_mutable_file(&log)?;
     let build = directory.join("build");
@@ -407,7 +468,7 @@ pub(crate) fn component(
     } else {
         "cmake"
     };
-    let mut configure = gs_source::command(ctx, &directory, cmake_program)?;
+    let mut configure = gs_source::command(ctx, process_directory, cmake_program)?;
     if let Some(dependencies) = windows {
         configure.args(gs_windows::component_args(
             dependencies,
@@ -503,13 +564,31 @@ pub(crate) fn component(
         ));
     }
     verify_inputs(ctx, &inputs)?;
+    // CMake configuration can also invoke the selected linker through try_compile.
+    #[cfg(windows)]
+    let telemetry = windows.and_then(|dependencies| {
+        crate::windows_host::optional_linker_telemetry(
+            ctx,
+            process_directory,
+            &dependencies.toolchain,
+            cancel,
+        )
+    });
     ensure!(
-        run_logged(&mut configure, &log, Some(Duration::from_secs(90)), cancel)?.success(),
+        run_logged_inner(
+            &mut configure,
+            &log,
+            Some(Duration::from_secs(90)),
+            cancel,
+            #[cfg(windows)]
+            telemetry.as_deref(),
+        )?
+        .success(),
         "GS configuration failed; see {}",
         log.display()
     );
     verify_inputs(ctx, &inputs)?;
-    let mut compile = gs_source::command(ctx, &directory, cmake_program)?;
+    let mut compile = gs_source::command(ctx, process_directory, cmake_program)?;
     compile
         .arg("--build")
         .arg(gs_windows::cmake_path(&build)?)
@@ -520,20 +599,14 @@ pub(crate) fn component(
     } else {
         600
     }));
-    #[cfg(windows)]
-    let status = {
-        let telemetry = windows.and_then(|dependencies| {
-            crate::windows_host::optional_linker_telemetry(
-                ctx,
-                &directory,
-                &dependencies.toolchain,
-                cancel,
-            )
-        });
-        crate::run_logged_inner(&mut compile, &log, deadline, cancel, telemetry.as_deref())?
-    };
-    #[cfg(not(windows))]
-    let status = run_logged(&mut compile, &log, deadline, cancel)?;
+    let status = run_logged_inner(
+        &mut compile,
+        &log,
+        deadline,
+        cancel,
+        #[cfg(windows)]
+        telemetry.as_deref(),
+    )?;
     ensure!(status.success(), "GS build failed; see {}", log.display());
     if macos_build_prefix.is_some() {
         ensure!(
@@ -704,6 +777,50 @@ pub(crate) fn component(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_component_tools_keep_process_state_outside_the_build_cache() -> Result<()> {
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos();
+        let project =
+            std::env::temp_dir().join(format!("ps2-gs-tools-{}-{stamp:x}", std::process::id()));
+        let slot = project.join(".work/gs/component");
+        fs::create_dir_all(slot.join("home"))?;
+        let seed = project.join("original");
+        fs::write(&seed, b"owned fixture")?;
+        fs::hard_link(&seed, slot.join("home/old-profile"))?;
+        assert!(gs_source::private_tree(&slot).is_err());
+
+        let tools = WindowsToolDirectory::prepare(&slot)?;
+        assert!(!tools.0.starts_with(&slot));
+        assert!(!slot.join("home").exists());
+        gs_source::private_tree(&slot)?;
+        let legacy = tools.0.with_extension("previous").join("home/old-profile");
+        assert_eq!(fs::read(&legacy)?, b"owned fixture");
+        let ctx = ContextPaths {
+            state: project.join("state"),
+            project: project.clone(),
+        };
+        let command = gs_source::command(&ctx, &tools.0, "cmake.exe")?;
+        assert_eq!(
+            command
+                .get_envs()
+                .find(|(key, _)| *key == "USERPROFILE")
+                .and_then(|(_, value)| value)
+                .map(Path::new),
+            Some(tools.0.join("home").as_path())
+        );
+        let current = tools.0.clone();
+        drop(tools);
+        assert!(!current.exists());
+        assert_eq!(fs::read(&seed)?, b"owned fixture");
+        assert_eq!(fs::read(&legacy)?, b"owned fixture");
+        fs::remove_dir_all(project)?;
+        Ok(())
+    }
+
     #[test]
     fn changing_sources_and_hardlinked_build_outputs_are_refused() -> Result<()> {
         let base = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.work/gs-component-tests");

@@ -2586,13 +2586,17 @@ esticar a saída não atende ao critério.
   Os nove testes do supervisor passam. [C733](evidence/windows-gs-warm-relink-c733.json).
   O C739 verifica no Windows o encerramento do auxiliar de teste iniciado
   por caminho 8.3. A raiz sai com código zero e o Job Object esvazia.
-  O build frio do GS com prazo de 1.200 s segue em homologação.
   [C739](evidence/windows-msvc-short-helper-c739.json).
   No C740, o CMake termina a configuração e o supervisor detecta
   `vctip.exe` ativo após a saída da raiz. No C743, o launcher revisado
   compila e encontra um link no perfil de ferramentas do cache antes do
-  CMake. A recuperação do cache e o build completo estão em homologação.
+  CMake.
   [C740/C743](evidence/windows-gs-cold-diagnostics-c740-c743.json).
+  No C746, o launcher isola o perfil antigo fora do cache do GS. O Ninja
+  termina as 191 etapas da compilação fria. O teste específico do perfil
+  passa no Windows e a ISO própria passa cinco casos em D3D12/WARP, com
+  reabertura pelo cache por oito quadros.
+  [C746](evidence/windows-gs-cold-profile-c746.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
