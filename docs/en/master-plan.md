@@ -2598,6 +2598,11 @@ stretched output does not satisfy the requirement.
   verification. After the update, an owned synthetic game reopens from
   the GS/Metal cache with seven files preserved.
   [C756/C757](../evidence/native-packages-10aa92c.json).
+  C760 uses the same `10aa92c` Metal ZIP with the GoW I and II caches
+  built by the `7b1b50f` package. Four headless boots at 1× and 2×
+  complete 1,500 frames each and match the C704 cycle counts and
+  GS counters, preserving cards and AOT files.
+  [C760](../evidence/macos-metal-retail-reopen-c760.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

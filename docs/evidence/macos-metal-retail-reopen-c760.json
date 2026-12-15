@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "id": "C760",
+  "date": "2026-12-15",
+  "scope": "Exact macOS ARM64 Metal ZIP launcher and existing retail AOT cache reuse on the prepared Mac.",
+  "parents": [
+    "docs/evidence/native-packages-10aa92c.json",
+    "docs/evidence/macos-metal-vu-package-c704.json"
+  ],
+  "source_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+  "archive": {
+    "file": "dist/ci/macos-aarch64/10aa92c3bf56322ace88c9858235d59a0992d80b-1797339091974705000/ps2-reloaded-macos-arm64-1797339082067992000.zip",
+    "sha256": "2ebaf5411179d36d0cd6ad6158605453d27b12fb850b02a74587d79251cf2818",
+    "bytes": 49957459
+  },
+  "launcher_sha256": "fa5cc90fc147098a1abccc744236246eba06008f4e03e0b5f1013c6d5b1d17a6",
+  "games": {
+    "gow1": {
+      "preserved_files": {
+        "native-gs/artifacts/97e422661767f356b0234dc80d6559cc954d3474b58a19d63d88843deb5598fb/ps2run": {
+          "sha256": "56e4d124e8c309bfcb6a93a32891b12d50469f91e1c90a59eb0e38f08153fee8",
+          "mtime_ns": 1797300199876729431
+        },
+        "native-gs/artifacts/97e422661767f356b0234dc80d6559cc954d3474b58a19d63d88843deb5598fb/disc/SCUS_973.99": {
+          "sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+          "mtime_ns": 1797300087134827624
+        },
+        "native-gs/artifacts/97e422661767f356b0234dc80d6559cc954d3474b58a19d63d88843deb5598fb/origin.json": {
+          "sha256": "97e422661767f356b0234dc80d6559cc954d3474b58a19d63d88843deb5598fb",
+          "mtime_ns": 1797300199982335145
+        },
+        "games/gow1/build-gs.json": {
+          "sha256": "2abbb4e942c1e5730b39bca5f4d598cdde7a5a6b80a46243b3d509c05806cf30",
+          "mtime_ns": 1797300204243142527
+        },
+        "saves/gow1/ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c/card.ps2": {
+          "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+          "mtime_ns": 1797300204277462215
+        }
+      },
+      "cache_origin_sha256": "97e422661767f356b0234dc80d6559cc954d3474b58a19d63d88843deb5598fb",
+      "boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14265909,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "8f4831d513e419aed1ac60d45a954a364791833d516a6a55693bf123ef1950e3"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14707134,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "041879d1c2e5be105efc85dc4d4e6ba3106e4d32e1f47aab4ab27d1b74dc3436"
+        }
+      ]
+    },
+    "gow2": {
+      "preserved_files": {
+        "native-gs/artifacts/88d0792b3d1a9b778565c96da12e2c9696af16f05b4b7842ce8b68e7001b0c34/ps2run": {
+          "sha256": "27d17dc3df6183b5c1ab7a1577cebcda3cacdeefcc82107ef97ff0686fcac5dc",
+          "mtime_ns": 1797300369480160118
+        },
+        "native-gs/artifacts/88d0792b3d1a9b778565c96da12e2c9696af16f05b4b7842ce8b68e7001b0c34/disc/SCUS_974.81": {
+          "sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+          "mtime_ns": 1797300253007672879
+        },
+        "native-gs/artifacts/88d0792b3d1a9b778565c96da12e2c9696af16f05b4b7842ce8b68e7001b0c34/origin.json": {
+          "sha256": "88d0792b3d1a9b778565c96da12e2c9696af16f05b4b7842ce8b68e7001b0c34",
+          "mtime_ns": 1797300369613207855
+        },
+        "games/gow2/build-gs.json": {
+          "sha256": "a01677e896f7e718a35c5de2a0d54ee986d64ae117e6bc0ce4c5441f62cd336b",
+          "mtime_ns": 1797300373782311587
+        },
+        "saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2": {
+          "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+          "mtime_ns": 1797300373824816234
+        }
+      },
+      "cache_origin_sha256": "88d0792b3d1a9b778565c96da12e2c9696af16f05b4b7842ce8b68e7001b0c34",
+      "boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4852223,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "e84cc2973feb5bfcf38275bc4bdd4372684e807bfaeccfa66d1c9b990ba3d01f"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4867770,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "0a6c173e834bd8d8abca02e841dac335416c609895aa3fa934d426fd6d5d800f"
+        }
+      ]
+    }
+  },
+  "offline_and_checkout_access_denied": true,
+  "original_inputs_unchanged": true,
+  "compile_steps": 0,
+  "headless_dummy_audio": true,
+  "cache_package_source": "7b1b50fbb94558b6e211e5986729a58fefc9c1e0",
+  "reproduction": [
+    "Keep the verified C704 retail profiles, artifacts and owned test cards available at the archived source path in stage.json. Start with the registered temporary root absent and the verified C757 ZIP available.",
+    "Run python3 -B reopen.py from a fresh sibling evidence directory. It creates the temporary root, extracts and verifies the ZIP and restores only the selected caches and test cards by copy-on-write.",
+    "The private proof contains the policy, launcher arguments, hashes, process exit receipts and four native logs."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C760-macos-retail-reopen/C760-macos-retail-reopen.zip",
+    "sha256": "289cc4ab451e20f7cec1a48a9a9bde8faa0a691053b0ad620f2783c6a4e1d94e",
+    "bytes": 21951,
+    "entries": 29
+  },
+  "limits": [
+    "Existing retail AOT artifacts from C704 are reused. The test exercises the new launcher and exact archive against that cache.",
+    "The four sessions are headless boot samples with dummy audio. Cold compilation from this ZIP, graphical gameplay, window transitions, physical audio and independent user-machine acceptance retain their own checks."
+  ]
+}

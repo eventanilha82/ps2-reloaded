@@ -122,6 +122,9 @@ engines and mechanisms with a third retail ISO.
   under Rosetta. On the prepared Mac, the ZIP reopens the synthetic
   fixture from the GS/Metal cache after migration.
   [Receipts for all three targets](../evidence/native-packages-10aa92c.json).
+  The same Metal ZIP reopens both GoWs at 1× and 2× from the C704
+  caches without recompilation, matching the previous cycle counts
+  and GS counters. [C760](../evidence/macos-metal-retail-reopen-c760.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

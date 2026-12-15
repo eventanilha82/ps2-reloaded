@@ -123,6 +123,9 @@ motores e mecanismos com uma terceira ISO comercial.
   `cf6e5a4`. O TAR.GZ Linux foi conferido no Debian amd64 offline sob
   Rosetta. No Mac preparado, o ZIP reabre a fixture sintética pelo
   cache GS/Metal após a migração. [Recibos dos três alvos](evidence/native-packages-10aa92c.json).
+  O mesmo ZIP Metal reabre os dois GoWs em 1× e 2× com os caches
+  do C704, sem recompilar, com ciclos e contadores do GS iguais aos
+  anteriores. [C760](evidence/macos-metal-retail-reopen-c760.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

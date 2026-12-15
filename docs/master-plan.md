@@ -2633,6 +2633,11 @@ esticar a saída não atende ao critério.
   Após a atualização, um jogo sintético reabre pelo cache GS/Metal,
   com sete arquivos preservados.
   [C756/C757](evidence/native-packages-10aa92c.json).
+  O C760 usa o mesmo ZIP Metal de `10aa92c` com os caches de GoW I e II
+  gerados pelo pacote `7b1b50f`. Quatro boots sem janela em 1× e 2×
+  completam 1.500 quadros cada e repetem ciclos e contadores do GS
+  do C704, com cartões e arquivos AOT preservados.
+  [C760](evidence/macos-metal-retail-reopen-c760.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

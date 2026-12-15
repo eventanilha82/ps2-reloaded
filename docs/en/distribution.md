@@ -10,11 +10,18 @@ game executables, cards or developer caches.
 
 ## Planned release flow
 
-| Package | Initial architecture | Native GS backend | Verified candidate |
-|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [Local `cf6e5a4` Metal ZIP](../evidence/macos-metal-matched-revision-c708.json) · [CI `9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | [Local `cf6e5a4` Windows ZIP](../evidence/windows-d3d12-matched-revision-c707.json) · [`9fcb76b` CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | [Local `cf6e5a4` Vulkan TAR.GZ](../evidence/linux-vulkan-matched-revision-c709.json) · [`9fcb76b` CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
+|---|---|---|---|---|
+| macOS | ARM64 / Apple Silicon | Metal | `10aa92c` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| Windows | x86_64 | Direct3D 12 | `10aa92c` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | `10aa92c` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+
+All three local candidates pass extraction, CLI startup, repair and update
+from `cf6e5a4`. On the prepared Mac, the ZIP reopens GoW I and II
+at 1× and 2× from the `7b1b50f` AOT cache. The four headless boots complete 1,500
+frames with zero GS errors and preserve each game's card and AOT files.
+[Receipts for all three packages](../evidence/native-packages-10aa92c.json) ·
+[GoW cache reuse on Mac](../evidence/macos-metal-retail-reopen-c760.json).
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
