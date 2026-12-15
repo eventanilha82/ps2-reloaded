@@ -1,0 +1,701 @@
+{
+  "schema": 1,
+  "id": "C701",
+  "date": "2026-12-14",
+  "scope": "GoW II SCUS-97481 from the C696 platform across the timed Steeds rope to the first melee phase of Theseus, with headless replays in Reloaded GS/Metal 2x and PCSX2 2.8.2 software 1x.",
+  "source": {
+    "file": "docs/evidence/gow2-steeds-rope-c700.json",
+    "sha256": "c2f0cd97404d981d9911da8f9b7da848e5a292103b7a9765e06cf55dce15dbd3"
+  },
+  "runners": {
+    "reloaded": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51",
+    "pcsx2": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "delta_anchor": {
+      "reloaded": {
+        "frame": 113772,
+        "sha256": "2f2f367738b424e2da84fb47a120e90d8c67feaec18768e8cec022e73ee673c1",
+        "version": 46,
+        "bytes": 47246648
+      },
+      "pcsx2": {
+        "frame": 114422,
+        "sha256": "156d6b3185d90ac3deb5644af1acae7493e2ecf062144953a74fb1fddfe97937",
+        "bytes": 19418137,
+        "ee_ram_sha256": "48ce1176430533606b5c00c492cc5bde658a68980d82e0e3dcb6c256b790bc19"
+      }
+    },
+    "platform": {
+      "reloaded": {
+        "frame": 106793,
+        "sha256": "d093f5c3e1f45455e240496cda08cef08dc45ee639aaa039be36578a1742b6f9",
+        "version": 46,
+        "bytes": 47163247
+      },
+      "pcsx2": {
+        "frame": 107422,
+        "sha256": "3ead734bba222a80daabddd6dadde83efee968d295233353df13f73d49702ac2",
+        "bytes": 19371661,
+        "ee_ram_sha256": "89be4f2ebb55ef3586ff46f9b21e64fe33bef41eb96d98e06a25edade9574d62"
+      }
+    }
+  },
+  "paired_trials": {
+    "direct-upper-walkway": {
+      "reloaded": {
+        "start": 106793,
+        "stop": [
+          107960,
+          531176140443,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 107959,
+          "sha256": "2a782c6643b01dbaacf7bb0cb51fdc12fd1c15a3de4e8d7a7231247a50ce88b2",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 24788
+      },
+      "pcsx2": {
+        "start": 107422,
+        "stop": [
+          108592,
+          534285322485,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 108592,
+          "sha256": "5886f315531ae2acfeb4c4f0716e2b41b0bda6896cbb2f63d264961f76f7efbe"
+        }
+      }
+    },
+    "direct-outer-walkway": {
+      "reloaded": {
+        "start": 107959,
+        "stop": [
+          109132,
+          536942521082,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 109131,
+          "sha256": "3f9a50234e94235c20f992bb942b9f26aad524df5c08d3bbad0ee525cb027c37",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 872
+      },
+      "pcsx2": {
+        "start": 108592,
+        "stop": [
+          109768,
+          540071383605,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 109768,
+          "sha256": "9dc011c7c8cab1eb9892462428dca591c83bc1ea5ca864ed0cd1be9f760d4255"
+        }
+      }
+    },
+    "direct-lever": {
+      "reloaded": {
+        "start": 109131,
+        "stop": [
+          109634,
+          539412421326,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 109633,
+          "sha256": "4302c909f561ad4c398fe7952d93560829984a288033fb03f757750ce427d4ce",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "start": 109768,
+        "stop": [
+          110272,
+          542551124085,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 110272,
+          "sha256": "bbbd9287556c136599ba4b75e9f1e4b009c8a9288921f5aeb3f8a3141019b5f9"
+        }
+      }
+    },
+    "fast-return-front": {
+      "reloaded": {
+        "start": 109633,
+        "stop": [
+          110663,
+          544475224807,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 110662,
+          "sha256": "9b34daf5bd49e0f6009d57f05f0786f025ef90120204d87656536ec04b85568f",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 10398
+      },
+      "pcsx2": {
+        "start": 110272,
+        "stop": [
+          111302,
+          547618847685,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 111302,
+          "sha256": "95ce0f4d3440b7b6f77c35e4f4c91c25f34a88c46859fa764107d17c2623a4df"
+        }
+      }
+    },
+    "fast-cut-to-stairs": {
+      "reloaded": {
+        "start": 110662,
+        "stop": [
+          110924,
+          545759376123,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 110923,
+          "sha256": "86ac6444b13cd858904dfea359cab61bc9338ec35644f202906acd0f02f57a5d",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 8116
+      },
+      "pcsx2": {
+        "start": 111302,
+        "stop": [
+          111564,
+          548907919125,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 111564,
+          "sha256": "09a1aba0406b7fd786f81753efd5b0c56f37d3476fca1284698fc7725ac65b06"
+        }
+      }
+    },
+    "board-shift-right": {
+      "reloaded": {
+        "start": 110923,
+        "stop": [
+          111211,
+          547171450561,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 111210,
+          "sha256": "67f0fd988e96f81cd70b1ed71ee8d55b812cbec7eac31069a11df101cc57998f",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 13924
+      },
+      "pcsx2": {
+        "start": 111564,
+        "stop": [
+          111852,
+          550324913685,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 111852,
+          "sha256": "28aea63e90b279fcdd9b867d232960e6c195f084aaa7d63cb91fced98be3a697"
+        }
+      }
+    },
+    "board-before-rope-retracts": {
+      "reloaded": {
+        "start": 110923,
+        "stop": [
+          111211,
+          547171450561,
+          "frame limit reached"
+        ],
+        "checkpoint": null,
+        "VU1_interpreted_calls": 13924
+      },
+      "pcsx2": {
+        "start": 111564,
+        "stop": [
+          111852,
+          550324913685,
+          "frame limit reached"
+        ],
+        "checkpoint": null
+      }
+    },
+    "board-after-rope-retracts": {
+      "reloaded": {
+        "start": 110923,
+        "stop": [
+          111579,
+          548982054727,
+          "frame limit reached"
+        ],
+        "checkpoint": null,
+        "VU1_interpreted_calls": 26624
+      },
+      "pcsx2": {
+        "start": 111564,
+        "stop": [
+          112220,
+          552135517845,
+          "frame limit reached"
+        ],
+        "checkpoint": null
+      }
+    },
+    "theseus-approach": {
+      "reloaded": {
+        "start": 111210,
+        "stop": [
+          112035,
+          551225629659,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 112034,
+          "sha256": "6f0bae0808b67eaa0e1c6ee70551a66c0355b28017b5e68f56780fa4b5c4d837",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 980
+      },
+      "pcsx2": {
+        "start": 111852,
+        "stop": [
+          112677,
+          554384013339,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 112677,
+          "sha256": "c42f303db194a39f799d5da66bb573264c03911e0e5434c5701804a846be6423"
+        }
+      }
+    },
+    "theseus-battle-start": {
+      "reloaded": {
+        "start": 112034,
+        "stop": [
+          113294,
+          557420060574,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 113293,
+          "sha256": "7616e36d43c08ed73e030ff0cd0dfc0df6b73e7f973509da4c5015a8664870b3",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "start": 112677,
+        "stop": [
+          113937,
+          560583364544,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 113937,
+          "sha256": "717a955cafb9f0476966ba2a62e036f5fb52391096e3c57385f94e8c6c574458"
+        }
+      }
+    },
+    "theseus-arena-guard": {
+      "reloaded": {
+        "start": 113293,
+        "stop": [
+          114493,
+          563319284476,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 114492,
+          "sha256": "7cb457fe18611017b073fc4d80ce56148d2123a096a22f13b5b17fe34b57ef2d",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "start": 113937,
+        "stop": [
+          115137,
+          566487508539,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 115137,
+          "sha256": "435d54c5a08fbafe5e03fd70b46745e1b46cc662d3a6d10bd70e73384ee652be"
+        }
+      }
+    },
+    "theseus-arena-ready": {
+      "reloaded": {
+        "start": 114492,
+        "stop": [
+          116052,
+          570989752079,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 116051,
+          "sha256": "03ad4b13df5a3ffb204286fc6516ab768ff309c7ee3a1ab03b1bc79afd0c6c11",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 0
+      },
+      "pcsx2": {
+        "start": 115137,
+        "stop": [
+          116697,
+          574162895755,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 116697,
+          "sha256": "04b64ceb1c08287ba1fb48e65cf14f85e15c80671655c890712e877512a1aec1"
+        }
+      }
+    },
+    "theseus-first-attacks": {
+      "reloaded": {
+        "start": 116051,
+        "stop": [
+          116561,
+          573494092563,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 116560,
+          "sha256": "9c6db0746163a531b52c690bd6571f97e19866c125b7f6c29c2651d4371e10a6",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 168
+      },
+      "pcsx2": {
+        "start": 116697,
+        "stop": [
+          117207,
+          576672156939,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 117207,
+          "sha256": "ecf4423a9b96e3efe8c67cf9c6ba5a6b2bd79b3f6e781161c647cfe119855621"
+        }
+      }
+    },
+    "theseus-fight-guard": {
+      "reloaded": {
+        "start": 116560,
+        "stop": [
+          117210,
+          576687250447,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 117209,
+          "sha256": "bb81afa1202e15a228934c6f0934990c1d43ff28c9c147a4ebb01c9dd70ddf5e",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 7714
+      },
+      "pcsx2": {
+        "start": 117207,
+        "stop": [
+          117857,
+          579870234939,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 117857,
+          "sha256": "998f890b296e79dfd5d03cf9f6a59571fe72c50b4fe076ba9645fa4c82e80a7e"
+        }
+      }
+    },
+    "theseus-tested-counters": {
+      "reloaded": {
+        "start": 117209,
+        "stop": [
+          118479,
+          582930882724,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 118478,
+          "sha256": "dda23fdf5f22fff7b4c8b0a05fdc430fd4d3c4b7f903ce53f9e46f257113d77c",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 18952
+      },
+      "pcsx2": {
+        "start": 117857,
+        "stop": [
+          119127,
+          586118787339,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 119127,
+          "sha256": "36b1d758f288c04ea1131cf55e9693e375261ef89f0058ad3f9ba72cc4e26bd3"
+        }
+      }
+    },
+    "theseus-active-reopen": {
+      "reloaded": {
+        "start": 118478,
+        "stop": [
+          118652,
+          583782063484,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 118651,
+          "sha256": "1d5a1d95c7960872453b6740285f3a75288de1532636e200dc666e8a10bf40e3",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 2326
+      },
+      "pcsx2": {
+        "start": 119127,
+        "stop": [
+          119301,
+          586974888219,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 119301,
+          "sha256": "c1a5a3359f8915bfa8e36cae452972f482acabc22805b8b83f3da1f1fda7f07f"
+        }
+      }
+    }
+  },
+  "continuous_sections": {
+    "direct-upper-walkway": {
+      "reloaded": {
+        "stop_matches_C700": true,
+        "complete_checkpoint_matches_C700": true,
+        "C700_checkpoint": {
+          "frame": 107959,
+          "sha256": "2a782c6643b01dbaacf7bb0cb51fdc12fd1c15a3de4e8d7a7231247a50ce88b2",
+          "version": 46
+        }
+      },
+      "pcsx2": {
+        "stop_matches_C700": true,
+        "complete_checkpoint_matches_C700": false,
+        "C700_checkpoint": {
+          "frame": 108592,
+          "sha256": "3028c4b6e2a7b47dc86d922d00659ad63e574a83c82b3cade23142ca58a85625"
+        }
+      }
+    },
+    "direct-outer-walkway": {
+      "reloaded": {
+        "stop_matches_C700": true,
+        "complete_checkpoint_matches_C700": true,
+        "C700_checkpoint": {
+          "frame": 109131,
+          "sha256": "3f9a50234e94235c20f992bb942b9f26aad524df5c08d3bbad0ee525cb027c37",
+          "version": 46
+        }
+      },
+      "pcsx2": {
+        "stop_matches_C700": true,
+        "complete_checkpoint_matches_C700": false,
+        "C700_checkpoint": {
+          "frame": 109768,
+          "sha256": "38ef6eb9ec356a8ea84acb950f7ab94c6eaa781f9fa4419ef500652df7050d45"
+        }
+      }
+    },
+    "direct-lever": {
+      "reloaded": {
+        "stop_matches_C700": true,
+        "complete_checkpoint_matches_C700": true,
+        "C700_checkpoint": {
+          "frame": 109633,
+          "sha256": "4302c909f561ad4c398fe7952d93560829984a288033fb03f757750ce427d4ce",
+          "version": 46
+        }
+      },
+      "pcsx2": {
+        "stop_matches_C700": true,
+        "complete_checkpoint_matches_C700": false,
+        "C700_checkpoint": {
+          "frame": 110272,
+          "sha256": "66976eec38ad0aebab3aa9f3e30fc9ff8a5f43fc5507d225c8a5921cefd3d4f3"
+        }
+      }
+    }
+  },
+  "timed_rope_control": {
+    "reloaded": {
+      "same_seed": true,
+      "extra_wait_frames": 368,
+      "capture_stride": 110,
+      "early_jump_pulses": [
+        "22:cross:6",
+        "42:cross:6"
+      ],
+      "delayed_jump_pulses": [
+        "390:cross:6",
+        "410:cross:6"
+      ]
+    },
+    "pcsx2": {
+      "same_seed": true,
+      "extra_wait_frames": 368,
+      "capture_stride": 110,
+      "early_jump_pulses": [
+        "22:cross:6",
+        "42:cross:6"
+      ],
+      "delayed_jump_pulses": [
+        "390:cross:6",
+        "410:cross:6"
+      ]
+    }
+  },
+  "observations": {
+    "lowered rope above the lower stairs": {
+      "reloaded": {
+        "member": "reloaded/fast-cut-to-stairs/frames/frame_110924.jpg",
+        "sha256": "57dca3b95ead24cfcbebb93bdcfc528214cb2a28012afe6ff2ceea7996a282f3"
+      },
+      "pcsx2": {
+        "member": "pcsx2/fast-cut-to-stairs/frames/God of War II_frame111540.jpg",
+        "sha256": "bd295848d0b4a42bae0c0db46969da830d6c7077785026ce02ad270832ac34dd"
+      }
+    },
+    "same early jump is caught by the rope": {
+      "reloaded": {
+        "member": "reloaded/board-shift-right/frames/frame_111024.jpg",
+        "sha256": "033f7d10fe8a5c0b2c0e421cba7145ff903bf72e9a8332a025e60129a49d5edc"
+      },
+      "pcsx2": {
+        "member": "pcsx2/board-shift-right/frames/God of War II_frame111696.jpg",
+        "sha256": "7d1f180235b74ce0c82ecd4bf1ae037bc70bbd04c365a8c7ddefc5ee3c61099a"
+      }
+    },
+    "after the slide Kratos stands on the opposite platform": {
+      "reloaded": {
+        "member": "reloaded/board-shift-right/frames/frame_111168.jpg",
+        "sha256": "097331b53bdb6471c880f0b2a6e6bc56a50e27fdfb33fc294968eead04813c16"
+      },
+      "pcsx2": {
+        "member": "pcsx2/board-shift-right/frames/God of War II_frame111840.jpg",
+        "sha256": "9a11fc1ea8998d84fb2245f4de6a62994e71168d8047f35582f75eaabd6cd198"
+      }
+    },
+    "after the extra wait the rope has moved away and Kratos stays on the first landing": {
+      "reloaded": {
+        "member": "reloaded/board-after-rope-retracts/frames/frame_111540.jpg",
+        "sha256": "e9819435c77ec137ed721d5dd1fbdb94a89b5c44f910cc3ae65b714886f062b7"
+      },
+      "pcsx2": {
+        "member": "pcsx2/board-after-rope-retracts/frames/God of War II_frame112200.jpg",
+        "sha256": "64db079836aa7e6e983cd8dd6f02e772f239910eaf69a92747d31c9c4b3ebd22"
+      }
+    },
+    "approach starts the Theseus introduction": {
+      "reloaded": {
+        "member": "reloaded/theseus-approach/frames/frame_111642.jpg",
+        "sha256": "db6e00d7d495488275fac07895c8c524a104a30820787a99d1c900fb11339879"
+      },
+      "pcsx2": {
+        "member": "pcsx2/theseus-approach/frames/God of War II_frame112194.jpg",
+        "sha256": "5df227aab33ae3bd2e06fddfca2cae25061576ae69d28a637a524fb21d0b8d43"
+      }
+    },
+    "playable melee with Kratos guarding spear attacks": {
+      "reloaded": {
+        "member": "reloaded/theseus-fight-guard/frames/frame_116820.jpg",
+        "sha256": "a0aee2c7b022c03c819a40ae30d0b715f205e2a37c6ab12e3b151304c2d22ec5"
+      },
+      "pcsx2": {
+        "member": "pcsx2/theseus-fight-guard/frames/God of War II_frame117480.jpg",
+        "sha256": "e8a7ad4233d007484587e3e59eb4ded89604dd50c9c8e48642643d31c8e6278c"
+      }
+    },
+    "the blade sequence registers two hits in melee": {
+      "reloaded": {
+        "member": "reloaded/theseus-tested-counters/frames/frame_117448.jpg",
+        "sha256": "0b177abf13c3015476645f4c3a1404c512275c901b7c74f8156daa283527572b"
+      },
+      "pcsx2": {
+        "member": "pcsx2/theseus-tested-counters/frames/God of War II_frame118084.jpg",
+        "sha256": "44c10f18972f5177093ce948d5d382d2ab31fc2102397f34c85ce21508e75861"
+      }
+    },
+    "fresh processes resume in active melee": {
+      "reloaded": {
+        "member": "reloaded/theseus-active-reopen/frames/frame_118639.jpg",
+        "sha256": "fcc3db9c9344780160208c1c4c91d2c99a0c83d744de85377114a2cdd4f97519"
+      },
+      "pcsx2": {
+        "member": "pcsx2/theseus-active-reopen/frames/God of War II_frame119277.jpg",
+        "sha256": "0f045c3581f87742603e1a157809238d86493bc0481c9ee90fe8fde0df2f7890"
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "2f2f367738b424e2da84fb47a120e90d8c67feaec18768e8cec022e73ee673c1",
+      "target": {
+        "frame": 118651,
+        "sha256": "1d5a1d95c7960872453b6740285f3a75288de1532636e200dc666e8a10bf40e3",
+        "version": 46
+      },
+      "bytes": 46603402,
+      "delta_sha256": "d21fc24370f86aa940bd4070b2774a4d2be63a668f514f2567e4961a8899f6ce"
+    },
+    "pcsx2": {
+      "frame": 119301,
+      "sha256": "c1a5a3359f8915bfa8e36cae452972f482acabc22805b8b83f3da1f1fda7f07f",
+      "bytes": 19285663,
+      "ee_ram_sha256": "6b30587afa6f9b1e15dbafc37b8a0fd63b49c395870f557787d05a168a941004"
+    },
+    "case": "theseus-active-reopen",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C701-steeds-crossing/C701-steeds-crossing-proof.zip",
+    "sha256": "43610cb542198d7dc37070b4fd34318388ba3df0ff82bf379e49f4a84f45a2fc",
+    "bytes": 38937749,
+    "entries": 382,
+    "analyzer": {
+      "file": ".work/m5-campaign/2026-12-14/C701-steeds-crossing/analyze.py",
+      "sha256": "ccd1cacf173c38d491b01baad49e9426fdbc564bb4db6199edccad50b1f39ee1"
+    },
+    "observations": {
+      "file": ".work/m5-campaign/2026-12-14/C701-steeds-crossing/observations.json",
+      "sha256": "12927f509adab33f9ed4b84578523f639799b2f917d10734d24bab12f187acaf"
+    }
+  },
+  "reproduction": {
+    "entry": {
+      "file": ".work/m5-campaign/2026-12-14/C701-steeds-crossing/session.py",
+      "sha256": "dcbb81fdcd96682e8c5ec62892e5b5b938170fc99dc3f81568f93f4f082ac766"
+    },
+    "compose": {
+      "file": ".work/m5-campaign/2026-12-14/C701-steeds-crossing/compose.py",
+      "sha256": "e55048e06c5ed2d603dc4cea754f22c53f5b97d1c665fae6ad02ac190c925e85"
+    },
+    "procedure": "Run session.py from the project root and send the numbered requests. After sealing, run analyze.py from the project root."
+  },
+  "limits": [
+    "The points are compared as gameplay events with runtime-specific frame counters and saves. Cycles and complete state between runtimes are separate checks.",
+    "The three merged Reloaded parts recover the full C700 checkpoints. PCSX2 matches the final cycle counts of its C700 sections and its checkpoint hashes differ.",
+    "This headless replay leaves real-time audio, sustained frame pacing and the full Theseus battle and campaigns open."
+  ]
+}

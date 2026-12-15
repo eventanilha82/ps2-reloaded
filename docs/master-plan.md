@@ -1425,8 +1425,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C700, os mesmos comandos relativos levam o Reloaded com a revisão
   C699 e o PCSX2 ao topo da parede, ao baú verde e à porta trancada.
   Os dois baixam a corda com R1 e retomam em processos novos ao pé da
-  escada. A travessia da corda e o combate com Teseu seguem em homologação.
+  escada.
   [C700](evidence/gow2-steeds-rope-c700.json).
+  No C701, os dois atravessam com o mesmo salto e entram no combate com
+  Teseu. O controle espera 368 quadros a mais antes de aplicar os mesmos
+  comandos, depois que a corda volta para cima. Os três trechos contínuos
+  da subida até a alavanca repetem os checkpoints do C700 no Reloaded.
+  O PCSX2 repete as paradas e os ciclos, com hashes de checkpoint distintos.
+  A vitória e as campanhas completas seguem em homologação.
+  [C701](evidence/gow2-steeds-theseus-c701.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

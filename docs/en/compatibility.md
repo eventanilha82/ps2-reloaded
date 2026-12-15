@@ -559,8 +559,15 @@ Reloaded with the C699 runner and PCSX2 climb the Steeds wall, replenish
 health from the green chest, and receive the key prompt at the locked door.
 R1 pulses at the lever lower the rope in both runtimes. The checkpoints
 reopen on the wooden landing at the foot of the stairs with the cards
-intact. Boarding the rope and the Theseus fight remain open.
+intact.
 [C700](../evidence/gow2-steeds-rope-c700.json).
+
+In C701, a short move to the right and a jump while the rope is down take
+Kratos to the opposite steed. With the same input 368 frames later, he
+ends on the original landing in both runtimes. Both play the Theseus scene,
+register two hits with the blades and resume during the fight. Defeating
+the boss remains open.
+[C701](../evidence/gow2-steeds-theseus-c701.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

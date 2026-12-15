@@ -559,8 +559,15 @@ O Reloaded com o runner C699 e o PCSX2 sobem a parede dos corcéis,
 recuperam a vida no baú verde e exibem o pedido da chave na porta.
 Os pulsos de R1 na alavanca baixam a corda nos dois runtimes.
 Os checkpoints reabrem no patamar de madeira ao pé da escada, com os
-cartões intactos. O embarque na corda e a luta com Teseu seguem abertos.
+cartões intactos.
 [C700](evidence/gow2-steeds-rope-c700.json).
+
+No C701, um ajuste curto à direita e o salto quando a corda ainda está
+baixada levam Kratos ao outro corcel. Com a mesma sequência aplicada
+368 quadros depois, ele termina no patamar original nos dois runtimes.
+Os dois exibem a cena de Teseu, registram dois acertos com as lâminas
+e retomam com a luta em andamento. A vitória sobre o chefe segue em
+homologação. [C701](evidence/gow2-steeds-theseus-c701.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

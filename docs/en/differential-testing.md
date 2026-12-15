@@ -172,6 +172,14 @@ stages use the same relative input and start from runtime-specific
 checkpoints. The proof compares gameplay progression. State and timing
 equivalence retain separate criteria. [C700](../evidence/gow2-steeds-rope-c700.json).
 
+In C701, both runs in each runtime start from the same landing checkpoint
+and capture every 110 frames. The control adds 368 neutral frames before
+applying the same movement and Cross pulses. In the run without the
+delay, Kratos grabs the rope and reaches the opposite platform. In the
+control, the rope retracts and the jump ends on the original landing.
+Both runtimes continue to the start of the Theseus fight.
+[C701](../evidence/gow2-steeds-theseus-c701.json).
+
 In GoW II, the generator starts at `1` in the ELF. Both runtimes reach the
 same word at the 120-frame stop with no menu commands. At the 320-frame stop,
 Reloaded is at the title menu while PCSX2 still shows the opening screen.

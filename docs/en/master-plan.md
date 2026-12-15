@@ -1409,8 +1409,14 @@ open while independent work may continue.
   In C700, the same relative input takes Reloaded with the C699 revision
   and PCSX2 to the top of the wall, the green chest and the locked door.
   Both lower the rope with R1 and resume in fresh processes at the foot
-  of the stairs. The rope crossing and Theseus fight remain open.
+  of the stairs.
   [C700](../evidence/gow2-steeds-rope-c700.json).
+  In C701, both cross with the same jump and enter the Theseus fight. The
+  control waits 368 extra frames and applies the same input after the rope
+  retracts. The three continuous sections from the wall to the lever
+  match the C700 checkpoints in Reloaded. PCSX2 matches the stops and cycle
+  counts, with different checkpoint hashes. The victory and full
+  campaigns remain open. [C701](../evidence/gow2-steeds-theseus-c701.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

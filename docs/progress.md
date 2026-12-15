@@ -29,8 +29,9 @@ motores e mecanismos com uma terceira ISO comercial.
   gravam o slot 10 de *Pathway to the Steeds* em cópias dos cartões e
   carregam pelo menu a gravação de cada runtime. Os dois atravessam a
   corrente, escalam até o terraço de *The Steeds of Time* e liberam a
-  corda com R1. Os checkpoints reabrem ao pé da escada com os cartões
-  intactos. A travessia pela corda até Teseu segue em aberto.
+  corda com R1. Os dois atravessam pela corda dentro da janela da alavanca
+  e retomam a luta com Teseu em processos novos, com os cartões intactos.
+  A conclusão da luta segue em aberto.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
@@ -47,6 +48,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Travessia da sala e saves cruzados](evidence/gow2-lahkesis-chain-crossing-c694.json) ·
   [Travessia e retomada nos dois runtimes](evidence/gow2-steeds-platform-c696.json) ·
   [Alavanca e patamar da corda](evidence/gow2-steeds-rope-c700.json) ·
+  [Travessia da corda e entrada no combate](evidence/gow2-steeds-theseus-c701.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
@@ -345,6 +347,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW II — travessia da sala, altar e corrente | No Reloaded, um pulso de Círculo abre a passagem e o controle fica na arena. Kratos cruza o corredor e grava o slot 10 na cópia do cartão. Os dois runtimes carregam a gravação do outro no altar. No PCSX2, a travessia contínua de 4.390 quadros e a segmentada alcançam a plataforma de *The Steeds of Time* com o mesmo total de ciclos. Os hashes da captura final em comum diferem. [C694](evidence/gow2-lahkesis-chain-crossing-c694.json) |
 | GoW II — travessia até The Steeds of Time no Reloaded | Após a virada da câmera, manter a direção faz Kratos voltar. Corrigi-la leva à plataforma. O replay contínuo de 4.303 quadros repete os ciclos finais, a captura comum e o checkpoint da travessia segmentada. Os dois runtimes retomam na plataforma com os cartões intactos. [C696](evidence/gow2-steeds-platform-c696.json) |
 | GoW II — alavanca dos corcéis e retorno à escada | No Reloaded e no PCSX2, Kratos abre o baú de vida e verifica a porta trancada. R1 aciona a alavanca e a câmera mostra a corda baixada. O controle mantém Kratos junto à alavanca. Os dois reabrem ao pé da escada. [C700](evidence/gow2-steeds-rope-c700.json) |
+| GoW II — travessia para Teseu | A espera adicional de 368 quadros deixa Kratos no patamar após o salto. Com o comando no tempo da alavanca, ele cruza nos dois runtimes. Os dois usam a guarda, registram dois acertos com as lâminas e retomam durante o combate. [C701](evidence/gow2-steeds-theseus-c701.json) |
 | GoW II — deslocamento do pedestal | O PCSX2 reproduz o deslocamento e mantém o bloco no nicho quando se omite o segundo R1. O Reloaded também empurra pelo lado direito. Os checkpoints reabrem junto ao bloco, com resposta ao controle e o mesmo hash do cartão. [C676](evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — cães e reinício no jardim | Os dois runtimes derrotam cães com os comandos de Círculo. O controle sem os dez acionamentos termina em morte, e confirmar o reinício no pátio retorna à ponte. As duas retomadas no pátio preservam o cartão. [C678](evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC e DMA de entrada | A contagem zero em modo normal inicia uma volta do contador de 16 bits. Normal zero, normal um e tag `END` vazia coincidem com o PCSX2 nos 208 bytes da fixture. [DMA](evidence/ipu-dma-normal-zero.json) |

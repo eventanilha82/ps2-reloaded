@@ -28,8 +28,9 @@ engines and mechanisms with a third retail ISO.
   Both cross the corridor, write the *Pathway to the Steeds* save slot 10
   to card copies, and load each runtime's save through the title menu.
   Both runtimes cross the chain, climb to *The Steeds of Time* terrace,
-  and lower the rope with R1. Their checkpoints reopen at the foot of the
-  stairs with the cards intact. The rope crossing to Theseus remains open.
+  and lower the rope with R1. Both use the rope within the lever's time
+  window and resume the Theseus fight in fresh processes with their cards
+  intact. Finishing the fight remains open.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -46,6 +47,7 @@ engines and mechanisms with a third retail ISO.
   [Chamber exit and cross-runtime saves](../evidence/gow2-lahkesis-chain-crossing-c694.json) ·
   [Crossing and resume in both runtimes](../evidence/gow2-steeds-platform-c696.json) ·
   [Rope lever and landing](../evidence/gow2-steeds-rope-c700.json) ·
+  [Rope crossing and fight entry](../evidence/gow2-steeds-theseus-c701.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -344,6 +346,7 @@ engines and mechanisms with a third retail ISO.
 | GoW II — chamber exit, altar, and chain crossing | In Reloaded, a single Circle press opens the passage and the control stays in the arena. Kratos crosses the corridor and writes slot 10 to a card copy. Both runtimes load the other's save at the altar. In PCSX2, the continuous 4,390-frame run and the segmented run reach the *Steeds of Time* platform at the same cycle count. Their shared final capture has different hashes. [C694](../evidence/gow2-lahkesis-chain-crossing-c694.json) |
 | GoW II — crossing to The Steeds of Time in Reloaded | After the camera turns, keeping the previous direction takes Kratos back. Changing it takes him to the platform. The continuous 4,303-frame replay matches the segmented run's final cycles, shared capture and checkpoint. Both runtimes resume on the platform and preserve their cards. [C696](../evidence/gow2-steeds-platform-c696.json) |
 | GoW II — Steeds lever and return to the stairs | In Reloaded and PCSX2, Kratos opens the health chest and checks the locked door. R1 operates the lever and the camera shows the lowered rope. The control stays by the lever. Both runtimes resume at the foot of the stairs. [C700](../evidence/gow2-steeds-rope-c700.json) |
+| GoW II — rope crossing to Theseus | With 368 extra frames of waiting, Kratos lands back on the platform after the jump. Within the lever's time window, he crosses in both runtimes. Both guard, register two hits with the blades and resume during the fight. [C701](../evidence/gow2-steeds-theseus-c701.json) |
 | GoW II — moving the pedestal | PCSX2 reproduces the movement and leaves the block in its recess when the second R1 input is omitted. Reloaded also pushes from the right. Both checkpoints reopen by the block, respond to the controller and preserve the card hash. [C676](../evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — hounds and garden retry | Both runtimes defeat hounds with Circle inputs. The control without the ten presses ends in death, and confirming retry from the courtyard returns to the bridge. Both courtyard resumes preserve the card. [C678](../evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |

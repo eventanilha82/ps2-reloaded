@@ -173,6 +173,14 @@ checkpoints próprios de cada runtime. A prova compara a progressão do
 jogo. A equivalência de estado e timing conserva critérios próprios.
 [C700](evidence/gow2-steeds-rope-c700.json).
 
+No C701, as duas rodadas de cada runtime partem do mesmo checkpoint no
+patamar e capturam a cada 110 quadros. O controle acrescenta 368 quadros
+neutros antes de repetir o deslocamento e os pulsos de X. No ensaio sem
+a espera, Kratos agarra a corda e chega à outra plataforma. No controle,
+a corda sobe e o salto termina no primeiro patamar. A progressão segue
+até a abertura do combate com Teseu nos dois runtimes.
+[C701](evidence/gow2-steeds-theseus-c701.json).
+
 Em GoW II, o valor inicial do gerador é `1` no ELF e ambos os runtimes
 alcançam a mesma palavra na parada de 120 quadros sem comandos de menu.
 Na parada de 320, o Reloaded está no menu e o PCSX2 ainda exibe a abertura.
