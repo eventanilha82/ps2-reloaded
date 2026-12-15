@@ -311,6 +311,9 @@ Matching inputs take both runtimes across the gap and up the stairs to the
 *Athens Town Square* save. Each runtime writes to a card copy. Cross-loading
 from the menu returns to the save point in fresh processes.
 [Athens Town Square save](../evidence/gow1-athens-balcony-save-c789.json).
+Both resume at the balcony, descend into the square and obtain the key.
+A separate path to the hatch reproduces the locked message before the
+pickup in both runtimes. [Athens key and hatch](../evidence/gow1-athens-square-key-c790.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

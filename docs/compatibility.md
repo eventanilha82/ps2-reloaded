@@ -307,6 +307,9 @@ Uma sequência com os mesmos comandos leva os dois runtimes ao balcão
 oposto e, pela escada, ao save *Athens Town Square*. Cada runtime grava
 numa cópia do cartão. A leitura cruzada pelo menu volta ao ponto de save
 em processos novos. [Save da praça de Atenas](evidence/gow1-athens-balcony-save-c789.json).
+Os dois retomam no balcão, descem à praça e obtêm a chave. Uma rota
+separada até a escotilha confirma o bloqueio antes da coleta nos dois
+runtimes. [Chave e escotilha de Atenas](evidence/gow1-athens-square-key-c790.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

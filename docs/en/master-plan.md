@@ -788,6 +788,12 @@ open while independent work may continue.
   each loads the card written by the other from the menu and returns to
   the same save point.
   [C789](../evidence/gow1-athens-balcony-save-c789.json).
+  In C790, both descend to the square, accept the key and return to
+  gameplay with matching inputs. The neutral control stays in the scene,
+  and declining dismisses the question and returns to the square. On a
+  separate path across the right balcony, R2 shows the locked hatch
+  before the key. Checkpoints preserve the square and hatch branches.
+  [C790](../evidence/gow1-athens-square-key-c790.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

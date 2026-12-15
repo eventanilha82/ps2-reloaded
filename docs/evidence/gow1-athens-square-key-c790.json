@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "id": "C790",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399, Athens Town Square. Obtain the key after the balcony save and check the locked hatch before obtaining it. Headless Metal 2× on macOS ARM64 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-balcony-save-c789.json",
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "completed_processes": {
+    "native": 12,
+    "pcsx2": 26
+  },
+  "matching_relative_input_plans": [
+    "upper-right",
+    "upper-front-jump",
+    "body-left-mid",
+    "key-neutral",
+    "key-r2",
+    "key-accept",
+    "key-decline",
+    "key-resume",
+    "upper-right-front",
+    "hatch-approach",
+    "hatch-without-key",
+    "hatch-left"
+  ],
+  "route_frames_from_c789_per_runtime": {
+    "key_resume": 1406,
+    "locked_hatch": 1006
+  },
+  "interpreted_vu1_calls_native": 0,
+  "outcomes": {
+    "neutral_and_r2": "On each runtime the neutral attempt stays in the square. Adding a single R2 press from the same checkpoint opens the take-key question. One sampled frame before R2 is equal and five after differ in each comparison.",
+    "accept_and_decline": "Accepting shows the key acquisition message on both runtimes. Declining returns to the square. Closing the acquisition message also returns to the square, with the key acquired.",
+    "hatch_before_key": "A separate path from the starting save crosses the right balcony and reaches the hatch before the key interaction. R2 shows the locked hatch message on both runtimes."
+  },
+  "r2_controls": {
+    "native": {
+      "shared_seed_sha256": "d59e4d4c44ce45172ba421391715a437c0272e3483f798bb9f1c433b2a7a31e0",
+      "changed": [
+        "frame_03528.ppm",
+        "frame_03564.ppm",
+        "frame_03600.ppm",
+        "frame_03636.ppm",
+        "frame_03672.ppm"
+      ],
+      "unchanged": [
+        "frame_03492.ppm"
+      ],
+      "added_press": "24:r2:12"
+    },
+    "pcsx2": {
+      "shared_seed_sha256": "8c1098bfb5649cf00e87e634a7acd9225c02b01908c49f09c873333cae399618",
+      "changed": [
+        "God of War_frame03528.png",
+        "God of War_frame03564.png",
+        "God of War_frame03600.png",
+        "God of War_frame03636.png",
+        "God of War_frame03672.png"
+      ],
+      "unchanged": [
+        "God of War_frame03492.png"
+      ],
+      "added_press": "24:r2:12"
+    }
+  },
+  "stops_and_saved_ee_intervals": {
+    "key-r2": {
+      "native": {
+        "frame": 3700,
+        "stop": [
+          3701,
+          18209349364,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1082426400
+      },
+      "pcsx2": {
+        "frame": 3700,
+        "stop": [
+          3700,
+          18204119391,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1082426400
+      }
+    },
+    "key-accept": {
+      "native": {
+        "frame": 3918,
+        "stop": [
+          3919,
+          19281935524,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1072586164
+      },
+      "pcsx2": {
+        "frame": 3918,
+        "stop": [
+          3918,
+          19276705551,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1072586160
+      }
+    },
+    "key-decline": {
+      "native": {
+        "frame": 3918,
+        "stop": [
+          3919,
+          19281935525,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1072586158
+      },
+      "pcsx2": {
+        "frame": 3918,
+        "stop": [
+          3918,
+          19276705551,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1072586160
+      }
+    },
+    "key-resume": {
+      "native": {
+        "frame": 4106,
+        "stop": [
+          4107,
+          20206918086,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 924982556
+      },
+      "pcsx2": {
+        "frame": 4106,
+        "stop": [
+          4106,
+          20201688111,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 924982560
+      }
+    },
+    "hatch-left": {
+      "native": {
+        "frame": 3706,
+        "stop": [
+          3707,
+          18238870085,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1013544718
+      },
+      "pcsx2": {
+        "frame": 3706,
+        "stop": [
+          3706,
+          18233640111,
+          "frame limit reached"
+        ],
+        "saved_ee_delta": 1013544720
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "key-resume": {
+        "frame": 4106,
+        "member": "native/key-resume/end.state",
+        "bytes": 46408046,
+        "sha256": "b9ae68a2185f40afed80b98c3ce19906038769a66b9fc22886e90aa33646be60",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "hatch-left": {
+        "frame": 3706,
+        "member": "native/hatch-left/end.state",
+        "bytes": 45351110,
+        "sha256": "f832b3a30be0cab43134ba7e9f138f3e0ce2c7ed9e5ca74aee742b3fc349e80d",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "key-resume": {
+        "frame": 4106,
+        "member": "pcsx2/key-resume/reference-end.p2s",
+        "bytes": 16962069,
+        "sha256": "12691713123c79cd880bbba46178e6abfcab107576a4e4a3420494fca03b6ad3",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "hatch-left": {
+        "frame": 3706,
+        "member": "pcsx2/hatch-left/reference-end.p2s",
+        "bytes": 16339129,
+        "sha256": "06b1343d8e1dcc182214006799a3defb6eef3377b4b8b26d5df8b83be18c3739",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C790-athens-body-key/C790-athens-body-key.zip",
+      "sha256": "8d8e1b4c0add45240cf73e8f71f7ae4c307aa506649596854a19d4e8d578830c",
+      "bytes": 90751838,
+      "members": 197
+    },
+    "setup": "Create a fresh sibling of C789. Extract route.py, seal.py, selection.json and its listed plans from method/. Keep the C789 archive and parent scripts with their C787 and earlier helper imports, the C417 reference harness and the C788 retained runner at their recorded paths. route.py init creates source.json and restores the two C789 states with their matching card copies.",
+    "commands": "With python3 -B, run route.py init followed by route.py native or route.py pcsx2 and each plan listed for that runtime in selection.json in order. Preserve the named terminal logs at their basenames for seal.py after all processes exit. The original terminal logs are archived under terminal/."
+  },
+  "limits": [
+    "The tests establish the key interaction and the locked hatch path before taking the key. Returning with the key and opening the hatch remain separate validation.",
+    "Some EE intervals differ even with matching relative inputs. No whole-campaign, physical performance or timing equivalence is asserted."
+  ]
+}

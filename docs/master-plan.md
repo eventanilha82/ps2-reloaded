@@ -794,6 +794,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   savestate, cada um carrega pelo menu o cartão gravado pelo outro e
   volta ao mesmo ponto de save.
   [C789](evidence/gow1-athens-balcony-save-c789.json).
+  No C790, os dois descem à praça, aceitam a chave e voltam ao gameplay
+  com os mesmos comandos. O controle neutro mantém a cena, e recusar
+  fecha a pergunta e volta à praça. Em uma rota separada pelo balcão
+  direito, R2 mostra a escotilha trancada antes da chave. Os checkpoints
+  preservam a volta à praça e o teste da escotilha.
+  [C790](evidence/gow1-athens-square-key-c790.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
