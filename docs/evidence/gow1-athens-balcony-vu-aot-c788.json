@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "id": "C788",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Incremental VU1 compilation followed by two exact headless Metal 2× balcony replays on macOS ARM64.",
+  "parents": [
+    "docs/evidence/gow1-athens-stair-vu-aot-c780.json",
+    "docs/evidence/gow1-athens-balcony-recovery-c787.json"
+  ],
+  "parent_origin_sha256": "a46c8fd432552e7001f1dfefbe05b2184e234a1626b6bfc2e5d360247d172a5d",
+  "child_origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+  "parent_runner_sha256": "81c452a897eaedf5fd64827368d876c5d7469c3d3d96a0f7f8b98daaef977b7f",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "cli_sha256": "5d7af3078bc16994153ecf2ece204a76ce1c96709ad33d4e91eeb94fd30c23b7",
+  "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "compiler_sha256": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db",
+  "recorded_entry_sha256": {
+    "4176D02B93877C36_2250.bin": "33aee304de31a7b12ae3cb9a4f6ff483f2231da1e9073b5b7aec893aa19e82ac",
+    "E344F110E1EBEEDC_1FE8.bin": "33aee304de31a7b12ae3cb9a4f6ff483f2231da1e9073b5b7aec893aa19e82ac"
+  },
+  "matching_captures_in_recording_control": 12,
+  "changed_vu1_cpp_files": [
+    "vu1_003.cpp",
+    "vu1_004.cpp",
+    "vu1_005.cpp",
+    "vu1_006.cpp",
+    "vu1_007.cpp",
+    "vu1_008.cpp",
+    "vu1_009.cpp",
+    "vu1_010.cpp",
+    "vu1_011.cpp",
+    "vu1_012.cpp",
+    "vu1_013.cpp",
+    "vu1_014.cpp",
+    "vu1_015.cpp",
+    "vu1_016.cpp",
+    "vu1_017.cpp",
+    "vu1_018.cpp",
+    "vu1_019.cpp",
+    "vu1_020.cpp",
+    "vu1_021.cpp",
+    "vu1_022.cpp",
+    "vu1_023.cpp",
+    "vu1_024.cpp",
+    "vu1_025.cpp",
+    "vu1_026.cpp",
+    "vu1_027.cpp",
+    "vu1_028.cpp",
+    "vu1_029.cpp",
+    "vu1_030.cpp",
+    "vu1_031.cpp",
+    "vu1_032.cpp",
+    "vu1_033.cpp",
+    "vu1_034.cpp",
+    "vu1_035.cpp",
+    "vu1_036.cpp",
+    "vu1_037.cpp",
+    "vu1_table.cpp"
+  ],
+  "observations": {
+    "return-jump-forward": {
+      "stop": [
+        40105,
+        197321397846,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls_before": 1,
+      "VU1_interpreted_calls_after": 0,
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      },
+      "snapshot_sha256": "a4f1955344f727681b4add59abfe258b205c9dad9ac2d715fbcf3cedebee3092",
+      "capture_count": 12,
+      "PCM": {
+        "sample_frames": 229840,
+        "peak_s16": 19937,
+        "pcm_sha256": "dee6b8942f1c2fd019c43e7531dec0e2da4897932650f7fbe1cf05d93d2ac272"
+      },
+      "sample_GS_counters": [
+        "40105",
+        "8988671727",
+        "1287252956",
+        "0"
+      ]
+    },
+    "return-jump-diagonal": {
+      "stop": [
+        40105,
+        197321397846,
+        "frame limit reached"
+      ],
+      "VU1_interpreted_calls_before": 0,
+      "VU1_interpreted_calls_after": 0,
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      },
+      "snapshot_sha256": "7343d12781b4ca06b9bed40fb699fc34a5bd5cdd683a6899f8eacd8aded6588d",
+      "capture_count": 12,
+      "PCM": {
+        "sample_frames": 229840,
+        "peak_s16": 19965,
+        "pcm_sha256": "205d657a98a1e1aa2667f96aba4bee5f7cb0d6f0d7a788935de3e28e05dead62"
+      },
+      "sample_GS_counters": [
+        "40105",
+        "8990033897",
+        "1287428347",
+        "0"
+      ]
+    }
+  },
+  "processes_reaped": 7,
+  "original_inputs_preserved": true,
+  "retained_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+    "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+    "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+    "inventory_files": 24
+  },
+  "continuation_inputs": 677,
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/C788-athens-balcony-vu-aot.zip",
+    "sha256": "5456086903a121ddc18d7ff733b5b46e3adac30b5ca22d7e45e00fa35b54c5f6",
+    "bytes": 17001255,
+    "entries": 721
+  },
+  "recording_proof": {
+    "member": "run/C788-vu-recording-proof.zip",
+    "sha256": "18be92f6ccb794d7d94c8b221d135613b23243e22b35046f55f43f25889b1fd7"
+  },
+  "reproduction": {
+    "inputs": "Keep the C780 proof and retained runner, the C780 extend.py and C769 seal.py from run/ in their respective proofs, and their earlier helper files at the recorded paths. Keep the C787 proof with the balcony checkpoint and the C748 test-card ZIP. The archived C788 recording has two entry addresses with identical recorded bytes.",
+    "commands": "Restore extend.py, seal.py, result.json and the nested recording ZIP from run/ in the C788 AOT proof into a fresh directory beside C780-athens-stair-vu-aot. Extract the .bin files from the nested ZIP directly into selection/, removing the vu/ prefix. Run python3 -B extend.py with the pinned C780 scratch location vacant. It verifies the baseline, invokes compile-vu, verifies the child and compares both replay pairs. Run python3 -B seal.py to retain the child runner and its continuation files."
+  },
+  "open_gates": [
+    "Sustained performance, window transitions, physical audio and continued campaign progression."
+  ]
+}

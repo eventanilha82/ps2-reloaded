@@ -1852,6 +1852,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Ciclope. Falta medir o perfil em janela.
   [C778](evidence/gow1-athens-town-square-c778.json) ·
   [C780](evidence/gow1-athens-stair-vu-aot-c780.json).
+  No balcão de Atenas, o C788 incorpora duas entradas VU1 gravadas com
+  o mesmo conteúdo. O salto frontal passa de uma chamada interpretada
+  para zero, e o salto diagonal permanece em zero. Os dois pares em
+  Metal 2× preservam o snapshot integral, os ciclos, o GS, as capturas,
+  o PCM e o cartão de teste. [C788](evidence/gow1-athens-balcony-vu-aot-c788.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

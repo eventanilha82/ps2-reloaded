@@ -1830,6 +1830,11 @@ and full campaigns explicit.
   Windowed measurement of this profile remains open.
   [C778](../evidence/gow1-athens-town-square-c778.json) ·
   [C780](../evidence/gow1-athens-stair-vu-aot-c780.json).
+  At the Athens balcony, C788 adds two recorded VU1 entries with the same
+  contents. The forward jump goes from one interpreted call to zero, and
+  the diagonal jump stays at zero. Both Metal 2× pairs preserve the whole
+  snapshot, cycles, GS counters, captures, PCM and test card.
+  [C788](../evidence/gow1-athens-balcony-vu-aot-c788.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,
