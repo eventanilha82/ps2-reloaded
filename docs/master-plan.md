@@ -657,6 +657,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   posteriores à cena reabrem junto à balista com os cartões intactos.
   A luta, um novo save no jogo e a equivalência de estado e timing seguem
   em homologação. [C728](evidence/gow1-athens-gate-ballista-c728.json).
+  No C732, um segundo disparo produz orbes vermelhos junto aos minotauros
+  nos dois runtimes. O terceiro termina com vida 100 no Reloaded e 95 no
+  PCSX2. A mesma corrida com duas esquivas chega ao patamar da escada
+  com vida 100 nos dois. Sem as esquivas, os dois ficam no corredor.
+  Saltar com Cruz alcança a base da escada nos dois runtimes. As retomadas
+  preservam vida 100 e os cartões. O mesmo avanço a partir da base chega
+  aos soldados no corredor inferior. A saída e o próximo save seguem
+  em homologação. [C732](evidence/gow1-athens-minotaur-passage-c732.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

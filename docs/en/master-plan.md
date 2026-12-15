@@ -652,6 +652,14 @@ open while independent work may continue.
   reopen near the ballista with the memory cards unchanged. The fight, a
   new in-game save and state and timing equivalence remain open.
   [C728](../evidence/gow1-athens-gate-ballista-c728.json).
+  In C732, the second shot produces red orbs near the minotaurs in both
+  runtimes. The third ends at 100 health in Reloaded and 95 in PCSX2.
+  The same run with two evades reaches the ladder landing at 100 health
+  in both. Without the evades, both remain in the corridor.
+  Jumping with Cross reaches the base of the ladder in both runtimes.
+  Fresh resumes preserve 100 health and both memory cards. The same route
+  from the base reaches the soldiers in the lower corridor. The exterior
+  and next save remain open. [C732](../evidence/gow1-athens-minotaur-passage-c732.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
