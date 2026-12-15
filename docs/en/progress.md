@@ -81,8 +81,12 @@ engines and mechanisms with a third retail ISO.
   acceptance remain open.
   The updated Metal runner in C808 programs `SMODE1` during `SetGsCrt`.
   The game's call removes the band in the headless capture of the GoW I
-  Athens cinematic. On-screen presentation and GoW II validation remain open.
+  Athens cinematic. In C809, the GoW II boot at 2× preserves all four
+  captures, PCM, and EE RAM across 1,200 frames. The prior GoW II state
+  resumes on both runners and produces the same final state. On-screen
+  presentation remains open.
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
+  [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·
   [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·

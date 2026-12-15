@@ -82,9 +82,12 @@ motores e mecanismos com uma terceira ISO comercial.
   de fidelidade e DSP.
   O runner Metal atualizado no C808 programa `SMODE1` na chamada
   `SetGsCrt`. Em GoW I, a chamada real remove a faixa na captura sem
-  janela da cinemática de Atenas. Falta conferir a apresentação em janela
-  e repetir a validação em GoW II.
+  janela da cinemática de Atenas. No C809, a abertura de GoW II em 2×
+  preserva as quatro capturas, o PCM e a RAM do EE durante 1.200 quadros.
+  O estado anterior de GoW II reabre nos dois runners e produz o mesmo
+  estado final. A apresentação em janela segue aberta.
   [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
+  [Abertura de GoW II](evidence/gow2-native-crt-c809.json) ·
   [UHD](evidence/metal-package-presentation.json) ·
   [Transições](evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·

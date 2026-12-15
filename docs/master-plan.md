@@ -2275,8 +2275,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   seguintes pelo caminho normal do GS. O runner Metal confere 24 seletores
   e cinco controles próprios. O replay comercial sai de um checkpoint
   intacto, passa pela chamada do jogo e reproduz a captura de 1280×896.
-  O estado gerado reabre com o registro correto. A validação em janela e
-  em GoW II segue aberta. [C808](evidence/gs-native-crt-smode1-c808.json).
+  O estado gerado reabre com o registro correto.
+  [C808](evidence/gs-native-crt-smode1-c808.json).
+  O C809 verifica o mesmo registro na abertura de GoW II em Metal 2×, sem
+  janela. O `refresh-runtime` reutiliza 157 arquivos AOT e 457 de
+  descoberta. Ao completar 1.200 quadros, os ciclos, a RAM do EE, o PCM
+  e as quatro capturas coincidem. Ambos os runners retomam o estado
+  anterior e produzem o mesmo estado 120 quadros depois, sem nova chamada
+  CRT. Falta validar a apresentação em janela e outras cenas de GoW II.
+  [C809](evidence/gow2-native-crt-c809.json).
 - [x] Isolar a perda de histórico de cor em 2×: contrafactual privado recupera
   o primeiro frame dos dois jogos e 96 históricos próprios em 1×/2×/4×;
   controle de subpixels mantém binário/estado/metadados e volta a falhar.

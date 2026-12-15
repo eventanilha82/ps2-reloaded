@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "id": "C809",
+  "date": "2026-12-15",
+  "scope": "Refresh the existing GoW II SCUS-97481 AOT profile with the C808 CRT fix. Compare headless Metal 2× NTSC boots and resume the same pre-fix snapshot on each runner.",
+  "parents": [
+    "docs/evidence/gs-native-crt-smode1-c808.json",
+    "docs/evidence/gow2-theseus-vu-aot-c726.json",
+    "docs/evidence/gow2-lahkesis-altar-save-c684.json"
+  ],
+  "refresh": {
+    "checkout": "669552c",
+    "entrypoint": "verify gow2 --native-gs; refresh-runtime gow2 --native-gs --source-archive SOURCE_ARCHIVE; verify gow2 --native-gs",
+    "backend": "metal",
+    "spu2": "web-recomp",
+    "snapshot_format": 46,
+    "gs_session_format": 5,
+    "launcher_sha256": "23043bcd8cc3b6efc1fa2bcec04dd145356546289edc1e5f5a439fad54d7d2e2",
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "old_runner_sha256": "b3eeffff1c579af9d6ee769a4934c7416a3996d647ddbf163a263c60d98b9f82",
+    "old_origin_sha256": "3ec824ac90b262addcae1a2d3502ed877deb52ee1e0a73e36df2ea8e205d90c0",
+    "new_runner_sha256": "9c63f31ca68ba45f7f8b23811db374999b38e1a0f944cdc22c27ddbb288c3bd9",
+    "new_origin_sha256": "98957bd43ef0b5c71fe8beb8564aa533cd2f69d5d0b29032af640b6bfbe78034",
+    "unchanged_generated_files": 157,
+    "unchanged_discovery_files": 457,
+    "preserved_input_files": {
+      "original": 654,
+      "clones": 653
+    },
+    "iso_preserved": true
+  },
+  "boot": {
+    "stop": [
+      1200,
+      5904129245,
+      "frame limit reached"
+    ],
+    "gs_counters": {
+      "frames": 1200,
+      "qwords": 220258531,
+      "primitives": 3700788,
+      "host_errors": 0
+    },
+    "vu1_interpreted_calls": 0,
+    "crt_call": {
+      "interlace": 1,
+      "mode": "0x02",
+      "field": 0
+    },
+    "smode1_before": "0x0000000000000000",
+    "smode1_after": "0x0000000740814504",
+    "ee_ram_sha256": "c6c7a4b69ddf24428e32d83fddd718d20da45514aa9c5639a33338f1b56e2779",
+    "pcm": {
+      "bytes": 3829248,
+      "sha256": "c962faef48bc906e0ae3b923a7044ac58953a190cd1fd2a8f4601d6b1719f403"
+    },
+    "equal_ppm_sha256": {
+      "frame_00300.ppm": "ec3e8dcae6bd2c051be928c7f9971028a45ba158f165e4b6011b35362a5d0ae5",
+      "frame_00600.ppm": "7110a2ed8d26513b6ef72fc4ceea2f6dc0285d1016223ce1800a51cf41cdf172",
+      "frame_00900.ppm": "a9d21b73a1cdd3c5bb1e3ad9f96b5eb7323c582634615682fd33afba597a6288",
+      "frame_01200.ppm": "96febf05f63348fb0585f74c5c827ad2b20bd13ba4059075790165e60c3dc874"
+    },
+    "capture_dimensions": [
+      1024,
+      896
+    ],
+    "card_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+    "report": "method/cold-result.json"
+  },
+  "legacy_resume": {
+    "seed_frame": 1199,
+    "seed_sha256": "b90a32c13a1f903462fac9da3841d4ea4eecc5ac2c95e5e8c450230463f9295f",
+    "stop": [
+      1320,
+      6494543642,
+      "frame limit reached"
+    ],
+    "final_snapshot_sha256": "23b9491bebe05bc0933db4c806630a9345aab458cf165d830588c77d6de8ce08",
+    "new_crt_calls": 0,
+    "preserved_smode1": "0x0000000000000000",
+    "equal_ppm_sha256": {
+      "frame_01200.ppm": "96febf05f63348fb0585f74c5c827ad2b20bd13ba4059075790165e60c3dc874",
+      "frame_01260.ppm": "890f30aa8a62f6800de55dac391d2f34251b4f205cbc7fc27b1d9cca2879dea5",
+      "frame_01320.ppm": "7b1618729730117ee5b580c4046a2fbe4b5a72afe1ac43628d90ff4ea3d4948b"
+    },
+    "pcm": {
+      "bytes": 387584,
+      "sha256": "63f7e7d78cd5e5856dcd868cda65b9ba0aef4ef16d281a7aa1c0f9fc00a879f8"
+    },
+    "card_sha256": "dce8e3f65f7dcd10fa7a3652782aa1eb7dd286ec42d6099652214aeedc712ff9",
+    "report": "method/legacy-result.json"
+  },
+  "reproduction": {
+    "proof": {
+      "archive": {
+        "file": ".work/m6-native-window/2026-12-15/C809-gow2-native-crt/C809-gow2-native-crt.zip",
+        "bytes": 19448148,
+        "sha256": "d83a38929da201ae67c537ddfd9ec97a00c41e249fef76c643e5f7f5c4bcccd5",
+        "members": 61
+      },
+      "retained_runner": {
+        "directory": ".work/m6-native-window/2026-12-15/C809-gow2-native-crt/retained-runners/98957bd43ef0b5c71fe8beb8564aa533cd2f69d5d0b29032af640b6bfbe78034",
+        "runner_sha256": "9c63f31ca68ba45f7f8b23811db374999b38e1a0f944cdc22c27ddbb288c3bd9",
+        "origin_sha256": "98957bd43ef0b5c71fe8beb8564aa533cd2f69d5d0b29032af640b6bfbe78034",
+        "inventory_files": 24
+      },
+      "retained_seed": {
+        "member": "seed/boot-1199.state",
+        "sha256": "b90a32c13a1f903462fac9da3841d4ea4eecc5ac2c95e5e8c450230463f9295f",
+        "frame": 1199,
+        "bytes": 45064320,
+        "smode1": 0,
+        "ee_ram_sha256": "c6c7a4b69ddf24428e32d83fddd718d20da45514aa9c5639a33338f1b56e2779"
+      },
+      "retained_capture": {
+        "member": "capture/frame_00900.ppm",
+        "ppm_sha256": "a9d21b73a1cdd3c5bb1e3ad9f96b5eb7323c582634615682fd33afba597a6288",
+        "dimensions": [
+          1024,
+          896
+        ],
+        "sampled_bottom_rows": 64,
+        "rows_with_at_most_3_nonzero_components": 0,
+        "last_row_nonzero_components": 2831,
+        "last_row_sha256": "1edcf829ed48d1118684770e88712f5d5ce6195b37984af969396c95c2119250",
+        "rgb_sha256": "b4dba44473b4d81ff24d3f94c38aaae99406bb529fb6995c6f6183702ffde57a"
+      }
+    },
+    "setup": "Extract the four method files below by basename into a fresh sibling of this case, inside the same workspace. Keep the C726 private AOT profile, C684 card archive, C808 commercial helper, C769 restore helper, C631 supervisor and C806 CRT reader. Use the same C808 release launcher, the pinned GS source archive and the original GoW II ISO read-only. Run the headless tests where macOS permits sandbox-exec to apply the contained policy.",
+    "recipe_members": [
+      "method/refresh.py",
+      "method/cold.py",
+      "method/legacy.py",
+      "method/seal.py"
+    ],
+    "cleanup_member": "method/trash.py",
+    "required_paths": {
+      "baseline_profile": ".work/m6-native-window/2026-12-15/C726-theseus-vu-aot/state/games/gow2/build-gs.json",
+      "gs_source_archive": ".work/m7-closeout/requalify-20261130.mcW8nS/pcsx2-source.tar.gz",
+      "launcher": "target/release/ps2-reloaded",
+      "commercial_helper": ".work/m6-native-window/2026-12-15/C808-native-crt/commercial.py",
+      "restore_helper": ".work/m6-native-window/2026-12-15/C769-athens-street-vu-aot/extend.py",
+      "supervisor": ".work/m6-native-window/2026-12-13/C631-lahkesis-aot/build.py",
+      "crt_reader": ".work/m5-hydra-phase/2026-12-15/C806-athens-rooftop-interior/crt_probe.py",
+      "card_seed_record": "docs/evidence/gow2-lahkesis-altar-save-c684.json"
+    },
+    "commands": [
+      "python3 -B refresh.py",
+      "python3 -B cold.py",
+      "python3 -B legacy.py",
+      "python3 -B seal.py"
+    ]
+  },
+  "preflights": [
+    {
+      "member": "method/cold-counter-preflight.log",
+      "result": "The old boot reached the expected stop. The first reader expected one GS sample and received two. The corrected reader reused the completed run and verified the final sample and both error counters."
+    },
+    {
+      "member": "boot/legacy-sandbox-preflight/gameplay.stderr",
+      "result": "The outer sandbox prevented sandbox-exec from applying the test policy, with exit 71 before the runner started. Both retained resume runs used the contained policy and reached the frame cap."
+    }
+  ],
+  "limits": [
+    "The PCM comparison uses the native dump with dummy SDL audio. The desktop was locked at the capability check. On-screen presentation, physical audio and the broader GoW II route require separate validation.",
+    "The legacy test covers the build's format-46 snapshot for this GoW II path and no new SetGsCrt call between load and stop."
+  ]
+}

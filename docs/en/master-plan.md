@@ -2251,8 +2251,13 @@ and full campaigns explicit.
   writes. The Metal runner checks 24 selectors and five owned controls.
   The retail replay resumes from an intact checkpoint, executes the
   game's call and reproduces the 1280×896 capture. The resulting state
-  reopens with the correct register. On-screen and GoW II validation
-  remain open. [C808](../evidence/gs-native-crt-smode1-c808.json).
+  reopens with the correct register. [C808](../evidence/gs-native-crt-smode1-c808.json).
+  C809 verifies the same register during a headless GoW II boot on Metal
+  at 2×. `refresh-runtime` reuses 157 AOT files and 457 discovery files.
+  At 1,200 frames, the cycles, EE RAM, PCM, and four captures match. Both
+  runners resume the prior state and produce the same state 120 frames
+  later, with no new CRT call. On-screen presentation and other GoW II
+  scenes still require validation. [C809](../evidence/gow2-native-crt-c809.json).
 - [x] Isolate color-history loss at 2×: a private counterfactual restores both
   games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
   retains binary/state/metadata and breaks equality again.
