@@ -162,6 +162,11 @@ engines and mechanisms with a third retail ISO.
   the card. Cached starts after repair and upgrade repeat 40,402,403
   cycles. Linux uses Vulkan/Lavapipe in the VM and preserves the base disk.
   [C785](../evidence/macos-arm64-current-cli-c785.json) · [C786](../evidence/linux-x86-current-cli-c786.json).
+  The Windows ZIP at the same revision passes the MSVC build and the
+  1,212-file inventory. A clean VM opens the CLI, repairs a truncated
+  executable, returns to `10aa92c` after rejecting a mixed installation,
+  and completes the upgrade with both persistent markers intact.
+  [C784](../evidence/windows-x86-current-package-c784.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

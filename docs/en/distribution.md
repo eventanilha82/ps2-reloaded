@@ -12,11 +12,11 @@ game executables, cards or developer caches.
 
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | `10aa92c` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | `10aa92c` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | `10aa92c` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| macOS | ARM64 / Apple Silicon | Metal | `67a9c62` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| Windows | x86_64 | Direct3D 12 | `67a9c62` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | `67a9c62` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-All three local candidates pass extraction, CLI startup, repair and update
+All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap
 and builds GoW I and II from the ISOs with a new cache for each game.
 The four headless starts from cache at 1× and 2× complete 1,500
@@ -35,8 +35,8 @@ headless frames with Lavapipe and dummy audio.
 In the offline Windows x64 VM, a rebuilt MSVC launcher uses the extracted
 `10aa92c` ZIP inputs. The build registers GoW I from the ISO, passes
 `verify --native-gs`, and reopens from cache at 1× and 2× for 300 headless
-frames with D3D12/WARP and dummy audio. The final ZIP revision remains in
-validation. [C779 evidence](../evidence/windows-retail-warm-reopen-c779.json).
+frames with D3D12/WARP and dummy audio.
+[C779 evidence](../evidence/windows-retail-warm-reopen-c779.json).
 
 The `67a9c62` ARM64 ZIP and Linux x86_64 TAR.GZ pass extraction, repair
 and update from earlier revisions. The packaged CLI builds and runs the
@@ -44,6 +44,14 @@ synthetic ISO on Metal and Vulkan/Lavapipe. The ARM64 ZIP includes a
 launcher signed ad hoc. The TAR.GZ was tested in offline Debian amd64
 under Rosetta.
 [Mac C785](../evidence/macos-arm64-current-cli-c785.json) · [Linux C786](../evidence/linux-x86-current-cli-c786.json).
+
+The Windows x86_64 ZIP from `67a9c62` builds with MSVC and has 1,212
+verified files. Its CLI passes first launch, repair of a truncated
+executable and upgrade from `10aa92c` in a clean offline Windows Server
+2022 VM. The test rejects a mixed installation, restores the predecessor,
+and preserves the save and cache markers. Running an ISO with this ZIP's
+CLI, final CI and physical acceptance have their own verification.
+[Windows C784](../evidence/windows-x86-current-package-c784.json).
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.

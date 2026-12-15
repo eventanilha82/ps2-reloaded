@@ -2832,9 +2832,13 @@ stretched output does not satisfy the requirement.
   build registers GoW I in a fresh profile, `verify --native-gs` verifies
   hashes and architecture, and the 1× and 2× cached starts each complete
   300 frames with zero GS errors and zero interpreted VU1 calls. The VM
-  shuts down normally. The test uses D3D12/WARP and dummy audio. The
-  final-revision ZIP and physical acceptance remain open.
+  shuts down normally. The test uses D3D12/WARP and dummy audio.
   [C779](../evidence/windows-retail-warm-reopen-c779.json).
+  The `67a9c62` MSVC ZIP aligns all three candidates to the same revision.
+  C784 confirms extraction, launch, repair and upgrade from `10aa92c` in a
+  clean offline Windows x64 VM and preserves the test save and cache.
+  Testing an ISO with this ZIP's CLI and physical acceptance remain open.
+  [C784](../evidence/windows-x86-current-package-c784.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

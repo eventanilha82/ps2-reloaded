@@ -163,6 +163,11 @@ motores e mecanismos com uma terceira ISO comercial.
   A reabertura do cache após o reparo e a atualização repete 40.402.403
   ciclos. O Linux usa Vulkan/Lavapipe na VM, com mídia base preservada.
   [C785](evidence/macos-arm64-current-cli-c785.json) · [C786](evidence/linux-x86-current-cli-c786.json).
+  O ZIP Windows da mesma revisão passa no build MSVC e no inventário de
+  1.212 arquivos. Uma VM limpa abre a CLI, recupera um executável truncado,
+  testa o retorno a `10aa92c` após recusar uma instalação mista e conclui a
+  atualização com os dois marcadores persistentes preservados.
+  [C784](evidence/windows-x86-current-package-c784.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

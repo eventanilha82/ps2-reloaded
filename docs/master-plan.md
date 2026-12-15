@@ -2866,9 +2866,13 @@ esticar a saída não atende ao critério.
   Em perfil novo, o build registra GoW I, `verify --native-gs` confere
   hashes e arquitetura, e as aberturas pelo cache em 1× e 2× completam
   300 quadros cada, sem erros do GS nem chamadas interpretadas da VU1.
-  A VM encerra normalmente. O ensaio usa D3D12/WARP e áudio dummy. O
-  ZIP da revisão final e o aceite físico seguem abertos.
+  A VM encerra normalmente. O ensaio usa D3D12/WARP e áudio dummy.
   [C779](evidence/windows-retail-warm-reopen-c779.json).
+  O ZIP MSVC de `67a9c62` alinha a revisão dos três candidatos. O C784
+  confirma extração, abertura, reparo e atualização de `10aa92c` em uma
+  VM Windows x64 limpa e offline, com save e cache de teste preservados.
+  O ensaio com ISO pela CLI deste ZIP e o aceite físico seguem abertos.
+  [C784](evidence/windows-x86-current-package-c784.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

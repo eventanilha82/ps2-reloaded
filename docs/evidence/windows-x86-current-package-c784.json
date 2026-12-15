@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "C784",
+  "date": "2026-12-15",
+  "scope": "Windows x86_64 MSVC build, inventory, CLI startup, repair and predecessor upgrade of the local ZIP in separate offline Windows Server 2022 guests.",
+  "source": {
+    "commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "tree": "a7ecb91cc523fdd5cfd920c2000b3582ea8bb232",
+    "tracked_files_matching": 1104,
+    "dirty": false,
+    "aligned_macos": "docs/evidence/macos-arm64-current-cli-c785.json",
+    "aligned_linux": "docs/evidence/linux-x86-current-cli-c786.json"
+  },
+  "package": {
+    "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/candidate/ps2-reloaded-windows-x86_64-1797360631834347900.zip",
+    "bytes": 58102620,
+    "sha256": "b506448d6bc5dfd719bb47c9c9c9cfda2e6afaa4a1a20a046169b9487dddfab2",
+    "inventory_files": 1212,
+    "rust_target": "x86_64-pc-windows-msvc",
+    "launcher_format": "PE32+ AMD64",
+    "launcher_sha256": "b0f2041bbb60c481c22678e51074669c61154fb0097f10b41ef25291caff85b1",
+    "receipt_sha256": "ba4164167a8e68ac72b82766748695aeaa6c7fc3bf34ebc77a3ea0e290b59baf"
+  },
+  "builder": {
+    "platform": "Windows Server 2022 x64 via QEMU TCG",
+    "online_adapters": 0,
+    "toolchain": "MSVC",
+    "cli_version_and_help_passed": true,
+    "truncated_executable_bytes": 4096,
+    "damaged_installation_rejected": true,
+    "same_zip_repaired_installation": true,
+    "persistent_markers_preserved": 2,
+    "processes_reaped": 22,
+    "qemu_shutdown_exit": 0,
+    "preparation_and_base_unchanged": true
+  },
+  "clean_consumer": {
+    "platform": "Windows Server 2022 Standard Evaluation x64 build 20348 via QEMU TCG",
+    "installation": "new directory, standard user, Windows-only PATH",
+    "online_adapters": 0,
+    "build_tools": false,
+    "msvc_redistributable_installed": false,
+    "cli_version": "ps2-reloaded 0.1.0",
+    "cli_help_passed": true,
+    "truncated_executable_bytes": 128,
+    "same_zip_repaired_installation": true,
+    "repair_markers_preserved_sha256_size_mtime": 2,
+    "upgrade": {
+      "from_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+      "from_archive_sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+      "changed_files": 19,
+      "added_files": 29,
+      "retired_files": 0,
+      "mixed_launcher_rejected": true,
+      "predecessor_reopened_after_rollback": true,
+      "candidate_reopened": true,
+      "markers_preserved_sha256_size_mtime": 2
+    },
+    "reported_video": "Microsoft Basic Display Adapter",
+    "reported_audio_endpoints": 0,
+    "qemu_shutdown_exit": 0,
+    "base_unchanged": true
+  },
+  "initial_attempts": {
+    "builder_preflight": "An older component pin was compared with the prepared C779 component. The attempt stopped before source checkout. The corrected run verified the C779 preparation before and after the build.",
+    "native_fixture": "The optional fixture ran after the package and repair passed. The test harness prepended the Git usr/bin directory to the MSVC PATH. CMake selected Git's GNU link.exe as CMAKE_LINKER. The zlib configure stopped before D3D12 or guest execution."
+  },
+  "proofs": {
+    "builder_preflight": {
+      "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/C784-builder-attempt-01-proof.zip",
+      "sha256": "eecf70dfe991a93deb741279e584a1aceae82edd1000c1413e490218fddc1a69",
+      "bytes": 82412,
+      "archive_entries": 19
+    },
+    "builder": {
+      "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/C784-windows-builder-proof.zip",
+      "sha256": "b4645a84ede7243cff2360998f22f711588931924acbde174a16a9209425f84f",
+      "bytes": 92978,
+      "archive_entries": 23
+    },
+    "clean_consumer": {
+      "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/C784-windows-clean-consumer-proof.zip",
+      "sha256": "2e2c394c0c271ae72cf5d0e2084b8588ceda9e27974c0f1a5cc13cc06436c94c",
+      "bytes": 13434,
+      "archive_entries": 13
+    }
+  },
+  "reproduction": {
+    "recipe": ".work/m7-closeout/2026-12-15/C784-windows-current-package/README.md",
+    "producer": "Use the pinned Windows x64 toolchain and the verified C779 preparation. Stage the exact source revision and tree in a fresh writable overlay, build the ZIP and collect its inventory and repair receipts. The recorded producer recovered from the preflight mismatch before building.",
+    "consumer": "Boot a new writable overlay on the clean C695 base using the current and predecessor ZIPs as read-only staging media. Record CLI startup, selective repair, rollback and upgrade, then collect the proof after QEMU exits."
+  },
+  "remaining": [
+    "ISO compilation and execution with this exact Windows ZIP CLI.",
+    "Physical GPU and audio, user-machine installation and native CI for the final delivery revision."
+  ]
+}
