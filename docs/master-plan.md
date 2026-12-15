@@ -1917,6 +1917,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   que cruza o vão, usando o perfil C788. O checkpoint após confirmar o
   tutorial permite repetir o trecho com o perfil ampliado.
   [C799](evidence/gow1-athens-rooftops-c799.json).
+  No C803, o runner preservado do C800 repete o segundo salto e a subida
+  seguinte do C802. As 31.746 chamadas interpretadas dos dois trechos
+  caem a zero. Estado, ciclos, contadores do GS, capturas, PCM e cartão
+  coincidem em Metal 2× sem janela. [C803](evidence/gow1-athens-rooftop-profile-c803.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

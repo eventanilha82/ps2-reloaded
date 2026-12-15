@@ -1895,6 +1895,10 @@ and full campaigns explicit.
   across the gap using the C788 profile. The checkpoint after dismissing
   the tutorial supports replay with the expanded profile.
   [C799](../evidence/gow1-athens-rooftops-c799.json).
+  In C803, the retained C800 runner replays the second wall jump and
+  subsequent climb from C802. Interpreted calls across the two segments
+  fall from 31,746 to zero. State, cycles, GS counters, captures, PCM,
+  and card match in headless Metal 2×. [C803](../evidence/gow1-athens-rooftop-profile-c803.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

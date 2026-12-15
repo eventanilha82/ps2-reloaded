@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "C803",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Reuse the exact C800 runner on the two C802 rooftop-wall replays, with Metal 2× headless and isolated cards.",
+  "parents": [
+    "docs/evidence/gow1-athens-second-wall-jump-c802.json",
+    "docs/evidence/gow1-athens-tunnel-vu-aot-c800.json"
+  ],
+  "source_replay_proof": {
+    "file": ".work/m5-hydra-phase/2026-12-15/C802-athens-opposite-wall/C802-athens-second-wall-jump.zip",
+    "sha256": "9d17080262513fdc58c7c5596226735bedb6cad36c31688cb6c729f8625d4b1a",
+    "bytes": 96396506,
+    "members": 111
+  },
+  "runners": {
+    "before": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "after": {
+      "directory": ".work/m6-native-window/2026-12-15/C800-athens-tunnel-vu/retained-runners/ad238951a6e4b0267adc29a919876696c3f001617c7826c385c850cfbb583b5a",
+      "runner_sha256": "be0446c182ddc5366e9fe694d97906031df01c39e6ee0978dd05c85ad8d95359",
+      "origin_sha256": "ad238951a6e4b0267adc29a919876696c3f001617c7826c385c850cfbb583b5a",
+      "inventory_files": 24
+    }
+  },
+  "original_inputs_preserved": true,
+  "input_card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+  "completed_processes": 4,
+  "interpreted_calls_removed": 31746,
+  "cases": {
+    "return-right-double": {
+      "interpreted_before": 12247,
+      "interpreted_after": 0,
+      "stop": [
+        19065,
+        93802073041,
+        "frame limit reached"
+      ],
+      "seed_sha256": "a332fbc2c6dac2d55ebb3acb3dbd68963ec284c7e1ab4241bea45c8b2ee9695a",
+      "snapshot_sha256": "a10fe00583fa1d7db15c4ba8db9eb502ad93ffcd36145a35d36044c337119e04",
+      "captures": 5,
+      "GS": [
+        "19065",
+        "4019001616",
+        "585785172",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 265088,
+        "peak_s16": 32766,
+        "pcm_sha256": "947a4261c465a59444bebf37935b7a82cc28d2153d0d8497b2874a5554325106"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "high-right-rise": {
+      "interpreted_before": 19499,
+      "interpreted_after": 0,
+      "stop": [
+        19591,
+        96390056161,
+        "frame limit reached"
+      ],
+      "seed_sha256": "a10fe00583fa1d7db15c4ba8db9eb502ad93ffcd36145a35d36044c337119e04",
+      "snapshot_sha256": "5395cf4260d8a2d3836eca3a3eb0d994d5e565d4239f039980883967d4f6eb91",
+      "captures": 4,
+      "GS": [
+        "19591",
+        "4147769521",
+        "607455685",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 422053,
+        "peak_s16": 32766,
+        "pcm_sha256": "9876cf9a27e838e74d70f6f23464caa9e5f77a85713daf02ed752eaf46bc7c31"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C803-athens-rooftop-profile/C803-athens-rooftop-profile.zip",
+    "sha256": "539385382c46df3adc164c7a7d13d4b1ce31d0dfa38302b7be525e979f3681af",
+    "bytes": 14509,
+    "members": 17
+  },
+  "method": [
+    "Keep the C802 replay and C789 card proofs and the C788 and C800 retained runners. Preserve C800 record.py, C780 extend.py, the C750 replay helper and their supporting imports at their recorded paths.",
+    "Restore replay.py and seal.py to a fresh sibling location from the proof ZIP. Run python3 -B replay.py with the locally owned ISO. The helper creates replay.sb when absent. Each comparison uses the same checked checkpoint for both profiles. The route uses the first pair endpoint as the second pair input.",
+    "Run python3 -B seal.py to retain the result and the four runtime/process receipts. The comparison reuses both binaries without a build step."
+  ],
+  "limits": [
+    "The result covers the two recorded rooftop segments. Physical audio, windowed cadence and later campaign scenes have separate acceptance criteria."
+  ]
+}
