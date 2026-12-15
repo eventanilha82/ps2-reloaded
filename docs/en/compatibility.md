@@ -328,6 +328,11 @@ Accepting releases the lock. Approaching the handle and tapping R2
 opens the lid. The same descent inputs reach the lower gate, with
 checkpoints retained.
 [Athens hatch](../evidence/gow1-athens-key-hatch-c796.json).
+In the tunnel, both runtimes raise the gates with R2, reproduce the
+closed-gate controls, and reach the next staircase. Each writes
+*Tunnel Passage* on a card copy and loads the other runtime's save
+through the title menu, returning to the same save point.
+[Athens tunnel](../evidence/gow1-athens-tunnel-passage-c797.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

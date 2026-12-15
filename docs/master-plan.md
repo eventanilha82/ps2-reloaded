@@ -818,8 +818,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   controle com R2 exibe a confirmação da chave, e recusar conserva a
   trava. Depois de aceitar, a aproximação pelo fecho e os mesmos
   pulsos de R2 abrem a tampa. Caminhar para a abertura leva ambos à
-  grade no corredor inferior. A continuação pela grade segue em
-  validação. [C796](evidence/gow1-athens-key-hatch-c796.json).
+  grade no corredor inferior. [C796](evidence/gow1-athens-key-hatch-c796.json).
+  No C797, os pulsos de R2 abrem as duas grades nos dois runtimes. Os
+  controles sem R2 conservam as grades fechadas. Os mesmos comandos
+  atravessam a segunda grade e chegam à escada. Cada runtime grava
+  *Tunnel Passage* em uma cópia, carrega o cartão do outro pelo menu em
+  um processo novo e volta ao ponto de save. A escada é o próximo ponto
+  de retomada. [C797](evidence/gow1-athens-tunnel-passage-c797.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -1888,6 +1893,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   para zero, e o salto diagonal permanece em zero. Os dois pares em
   Metal 2× preservam o snapshot integral, os ciclos, o GS, as capturas,
   o PCM e o cartão de teste. [C788](evidence/gow1-athens-balcony-vu-aot-c788.json).
+  No túnel de Atenas, o C797 registra 1.998 chamadas interpretadas na
+  aproximação reta e 7.178 na travessia da segunda grade, em Metal 2×
+  sem janela. O checkpoint anterior à aproximação fica disponível para
+  repetir a gravação e medir o custo. [C797](evidence/gow1-athens-tunnel-passage-c797.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

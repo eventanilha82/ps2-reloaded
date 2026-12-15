@@ -811,8 +811,14 @@ open while independent work may continue.
   control displays the key confirmation, and declining leaves the lock
   in place. After accepting, approaching the handle and using the same
   R2 pulses opens the lid. Walking into the opening takes both to the
-  gate in the lower passage. Progress beyond the gate remains open.
+  gate in the lower passage.
   [C796](../evidence/gow1-athens-key-hatch-c796.json).
+  In C797, R2 raises both gates in each runtime. No-R2 controls keep
+  the gates shut. Matching inputs pass the second gate and reach the
+  staircase. Each runtime writes *Tunnel Passage* on a card copy, loads
+  the other runtime's card through the title menu in a fresh process, and
+  returns to the save point. The staircase is the next resume point.
+  [C797](../evidence/gow1-athens-tunnel-passage-c797.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -1865,6 +1871,10 @@ and full campaigns explicit.
   the diagonal jump stays at zero. Both Metal 2× pairs preserve the whole
   snapshot, cycles, GS counters, captures, PCM and test card.
   [C788](../evidence/gow1-athens-balcony-vu-aot-c788.json).
+  In the Athens tunnel, C797 records 1,998 interpreted calls on the
+  straight approach and 7,178 while passing the second gate in headless
+  Metal 2×. The checkpoint before the approach supports recording and
+  cost measurement. [C797](../evidence/gow1-athens-tunnel-passage-c797.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

@@ -324,6 +324,11 @@ chave. Aceitar libera a trava. A aproximação pelo fecho e os toques de
 R2 abrem a tampa. Os mesmos comandos de descida chegam à grade do
 corredor inferior, com checkpoints preservados.
 [Escotilha de Atenas](evidence/gow1-athens-key-hatch-c796.json).
+No túnel, os dois runtimes abrem as grades com R2, reproduzem os
+controles com as grades fechadas e chegam à escada seguinte. Cada um
+grava *Tunnel Passage* em uma cópia do cartão e carrega pelo menu a
+gravação do outro, voltando ao mesmo ponto de save.
+[Túnel de Atenas](evidence/gow1-athens-tunnel-passage-c797.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

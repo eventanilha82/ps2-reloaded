@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "id": "C797",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Resume the lower Athens passage, test both gates, and cross-load Tunnel Passage save cards. Headless Metal 2× and the pinned PCSX2 test runner.",
+  "parents": [
+    "docs/evidence/gow1-athens-key-hatch-c796.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json",
+    "docs/evidence/gow1-athens-balcony-vu-aot-c788.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "seeds": {
+    "native": {
+      "open-step": {
+        "frame": 12144,
+        "member": "native/open-step/end.state",
+        "bytes": 43940145,
+        "sha256": "84e2566fe176b5087ae2949b0d66a109403b3ffd8a8fb15223dfcb0e1ab61571",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "open-step": {
+        "frame": 12456,
+        "member": "pcsx2/open-step/reference-end.p2s",
+        "bytes": 16709713,
+        "sha256": "1a6eb70ebb4a12410a49ca4e48ae3dc470ec94b6c05a2b5aae1533965e857144",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "completed_processes": {
+    "gameplay": {
+      "native": 21,
+      "pcsx2": 21
+    },
+    "card_write_and_read": {
+      "native": 2,
+      "pcsx2": 2
+    }
+  },
+  "matching_relative_plans": 21,
+  "controls": {
+    "first_gate": {
+      "outcome": "The idle case keeps the first gate shut. The R2 pulses raise it from the same state. The analog-only continuation crosses to the square.",
+      "cases": {
+        "native": {
+          "gate-idle": {
+            "seed_sha256": "98f6000c071e2436267dae3c9badb2479fdbc9f7a17faa32c07805e51b964b57",
+            "stop": [
+              12701,
+              62490429366,
+              "frame limit reached"
+            ],
+            "sha256": "f5079f8c08f116c21b046e85f6e4f097804a036b202ad31a6a25ce8e10dcad0b",
+            "captures": [
+              {
+                "frame": 12660,
+                "member": "native/gate-idle/frames/frame_12660.ppm",
+                "sha256": "3a83a08c15a8905f642ad994912fac8d89d65a87bcb328e33d2c442d0ef5e2e9"
+              }
+            ]
+          },
+          "gate-lift": {
+            "seed_sha256": "98f6000c071e2436267dae3c9badb2479fdbc9f7a17faa32c07805e51b964b57",
+            "stop": [
+              12701,
+              62490429362,
+              "frame limit reached"
+            ],
+            "sha256": "c9ed213943ebbd70b5af9887f3742fd864a439d346e8094c9a220e30a7a6bd3f",
+            "captures": [
+              {
+                "frame": 12660,
+                "member": "native/gate-lift/frames/frame_12660.ppm",
+                "sha256": "464a6d83b8988a38eacb0e93222877332f6b9cb4cb80c93f4a49b86c355e6c39"
+              }
+            ]
+          },
+          "shortcut-cross": {
+            "seed_sha256": "c9ed213943ebbd70b5af9887f3742fd864a439d346e8094c9a220e30a7a6bd3f",
+            "stop": [
+              12969,
+              63809021525,
+              "frame limit reached"
+            ],
+            "sha256": "b23d240b335e12fe29570a73bb2dff711c3f1e2771bdb720e159e46c7aae1649",
+            "captures": [
+              {
+                "frame": 12931,
+                "member": "native/shortcut-cross/frames/frame_12931.ppm",
+                "sha256": "425de0c1acb2346f7595d9bea81a8f01aec879c3f12a7d41c5c2119c0a4c8ac8"
+              }
+            ]
+          }
+        },
+        "pcsx2": {
+          "gate-idle": {
+            "seed_sha256": "2caa7e3218fe72e3721ec256906f569852534245f0e170c04d5882a9c697450f",
+            "stop": [
+              13012,
+              64020276831,
+              "frame limit reached"
+            ],
+            "sha256": "222db128968591ee33ccd552bf63521d65d853eaf89734c0950bb9d46eeccba2",
+            "captures": [
+              {
+                "frame": 12960,
+                "member": "pcsx2/gate-idle/frames/God of War_frame12960.png",
+                "sha256": "00bf3a070183414a66d60571a65d1d8d522932b88c9a30513628a5cc01d8162e"
+              }
+            ]
+          },
+          "gate-lift": {
+            "seed_sha256": "2caa7e3218fe72e3721ec256906f569852534245f0e170c04d5882a9c697450f",
+            "stop": [
+              13012,
+              64020276831,
+              "frame limit reached"
+            ],
+            "sha256": "93206a2b4a367e01e4c7ba33f254eb0574dfe5b74e64b748a77dd4ac0bee4a28",
+            "captures": [
+              {
+                "frame": 12960,
+                "member": "pcsx2/gate-lift/frames/God of War_frame12960.png",
+                "sha256": "ffed908ad5110aecd33b4e2754872a38b1a5842e9a1dfb8553c35b19d9d19933"
+              }
+            ]
+          },
+          "shortcut-cross": {
+            "seed_sha256": "93206a2b4a367e01e4c7ba33f254eb0574dfe5b74e64b748a77dd4ac0bee4a28",
+            "stop": [
+              13280,
+              65338868991,
+              "frame limit reached"
+            ],
+            "sha256": "ccc6d1e45987b19515081bbe0312940029d7aa38207f0eea073cd6b659601905",
+            "captures": [
+              {
+                "frame": 13266,
+                "member": "pcsx2/shortcut-cross/frames/God of War_frame13266.png",
+                "sha256": "a082aebedd15545fc22b9acd5eac887e721f76026ad0a968e1a63864b7ab81dc"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "far_gate": {
+      "outcome": "The matching no-R2 control keeps the gate shut. The aligned R2 variant starts lifting in both runtimes, and the offset variant leaves the gate shut. Continued R2 raises it; the analog-only continuation passes the opening and reaches the staircase.",
+      "cases": {
+        "native": {
+          "far-gate-control": {
+            "seed_sha256": "c89c284e691b47e2776ba52dd26fa8eb92626796816bc46ba1d6325c082c9d0d",
+            "stop": [
+              14607,
+              71868178084,
+              "frame limit reached"
+            ],
+            "sha256": "deed5ff81d99300ddaace7325289a080adeb7b5ba5c463631d94271a178c6f5c",
+            "captures": [
+              {
+                "frame": 14560,
+                "member": "native/far-gate-control/frames/frame_14560.ppm",
+                "sha256": "b90b16da5a471dbbd31584f639b2a54123f1e2feae1679e86fc923d3de4e5829"
+              }
+            ]
+          },
+          "far-gate-raise": {
+            "seed_sha256": "c89c284e691b47e2776ba52dd26fa8eb92626796816bc46ba1d6325c082c9d0d",
+            "stop": [
+              14607,
+              71868178085,
+              "frame limit reached"
+            ],
+            "sha256": "02bc3637a9a795e9376a717f3e0967b29ff8c374b60157e22deb5da597281cb3",
+            "captures": [
+              {
+                "frame": 14560,
+                "member": "native/far-gate-raise/frames/frame_14560.ppm",
+                "sha256": "10efcf276549efd5b0cbcd2e25721029423c2ae7351f9462b5082e5564f64c9c"
+              }
+            ]
+          },
+          "far-gate-center": {
+            "seed_sha256": "c89c284e691b47e2776ba52dd26fa8eb92626796816bc46ba1d6325c082c9d0d",
+            "stop": [
+              14607,
+              71868178081,
+              "frame limit reached"
+            ],
+            "sha256": "dccf94b180aa333f03f0c77a7c7155b8d71eeddcae2b681274e3202562b1da65",
+            "captures": [
+              {
+                "frame": 14560,
+                "member": "native/far-gate-center/frames/frame_14560.ppm",
+                "sha256": "c925ccee804b745c67276f8cf5f0397e99578c44b6c3916124d59b746a02596f"
+              }
+            ]
+          },
+          "far-gate-finish": {
+            "seed_sha256": "02bc3637a9a795e9376a717f3e0967b29ff8c374b60157e22deb5da597281cb3",
+            "stop": [
+              15097,
+              74279036881,
+              "frame limit reached"
+            ],
+            "sha256": "f2e5deb4607b51c3a9be888aa1f9cee8d740018e25556a202c188ba8fd7a8677",
+            "captures": [
+              {
+                "frame": 14850,
+                "member": "native/far-gate-finish/frames/frame_14850.ppm",
+                "sha256": "f5f1aadf530e5354879b28e98025557e511591b4526ada71b58272525be7d368"
+              },
+              {
+                "frame": 15030,
+                "member": "native/far-gate-finish/frames/frame_15030.ppm",
+                "sha256": "b2c8004670f9ed78e66db528d8634708165e48de3c5b922171c1d93a10f924b8"
+              }
+            ]
+          },
+          "far-gate-pass": {
+            "seed_sha256": "f2e5deb4607b51c3a9be888aa1f9cee8d740018e25556a202c188ba8fd7a8677",
+            "stop": [
+              15347,
+              75509066882,
+              "frame limit reached"
+            ],
+            "sha256": "b9d671762e113373944ebbb2cebcfb6b24eb882768cf7e475fcf37fd6e7944b9",
+            "captures": [
+              {
+                "frame": 15150,
+                "member": "native/far-gate-pass/frames/frame_15150.ppm",
+                "sha256": "4c0e3fd290f5f6684b6b5ed316d5131034efc3344522afdc42eddf109b4e4cb0"
+              },
+              {
+                "frame": 15300,
+                "member": "native/far-gate-pass/frames/frame_15300.ppm",
+                "sha256": "a2e9bf835806b91d5421e26cdedec0005ed7d0dd1f94ff44fdea92112fdfdb9a"
+              }
+            ]
+          }
+        },
+        "pcsx2": {
+          "far-gate-control": {
+            "seed_sha256": "70e47c7dfd0abac357c843e3a668a13a8393f80c5cb4bf3fae7b831722a58eea",
+            "stop": [
+              14918,
+              73398025551,
+              "frame limit reached"
+            ],
+            "sha256": "5ab22ecb21ff49829658d036fb50910a6d5680870bea8b17f876dabb29ea6b48",
+            "captures": [
+              {
+                "frame": 14910,
+                "member": "pcsx2/far-gate-control/frames/God of War_frame14910.png",
+                "sha256": "29b24b3e128bef3cb58de09a1d18b073b02b915518769cd3f999ff7bd00c9331"
+              }
+            ]
+          },
+          "far-gate-raise": {
+            "seed_sha256": "70e47c7dfd0abac357c843e3a668a13a8393f80c5cb4bf3fae7b831722a58eea",
+            "stop": [
+              14918,
+              73398025551,
+              "frame limit reached"
+            ],
+            "sha256": "e8ff001f73cf99c2f9c7f512dab7b6235ae055f1b98078f467197a58ab5c0095",
+            "captures": [
+              {
+                "frame": 14910,
+                "member": "pcsx2/far-gate-raise/frames/God of War_frame14910.png",
+                "sha256": "71716cc7e90fc9a0d0ae23fb8687b8599b3bc2f0c6069f507fb9d64456efe089"
+              }
+            ]
+          },
+          "far-gate-center": {
+            "seed_sha256": "70e47c7dfd0abac357c843e3a668a13a8393f80c5cb4bf3fae7b831722a58eea",
+            "stop": [
+              14918,
+              73398025551,
+              "frame limit reached"
+            ],
+            "sha256": "5371e0a5b1c7049441da2166fe12109eb844071091f752229873bd727d65c42c",
+            "captures": [
+              {
+                "frame": 14910,
+                "member": "pcsx2/far-gate-center/frames/God of War_frame14910.png",
+                "sha256": "eb5014969088a25ec0bb3b9cc125544c9fccdfd3625e8478c6bc5b958010317d"
+              }
+            ]
+          },
+          "far-gate-finish": {
+            "seed_sha256": "e8ff001f73cf99c2f9c7f512dab7b6235ae055f1b98078f467197a58ab5c0095",
+            "stop": [
+              15408,
+              75808884351,
+              "frame limit reached"
+            ],
+            "sha256": "eb35bb298d9afb4d6096e6b15210229caa1fccca14a1fc4f778063e483a3cc99",
+            "captures": [
+              {
+                "frame": 15120,
+                "member": "pcsx2/far-gate-finish/frames/God of War_frame15120.png",
+                "sha256": "d72a3e1a3c406a4a47a50ec122de5cb07423e69096f902607c05291e1c5df36e"
+              },
+              {
+                "frame": 15390,
+                "member": "pcsx2/far-gate-finish/frames/God of War_frame15390.png",
+                "sha256": "5886aff5e6dfba559ce950147959a7dfb2df0980462883b3071cf292e3464d4d"
+              }
+            ]
+          },
+          "far-gate-pass": {
+            "seed_sha256": "eb35bb298d9afb4d6096e6b15210229caa1fccca14a1fc4f778063e483a3cc99",
+            "stop": [
+              15658,
+              77038914351,
+              "frame limit reached"
+            ],
+            "sha256": "dbe026a78bee2c6330ba846be224adbe6603cf441421df3692583d69005a44c2",
+            "captures": [
+              {
+                "frame": 15500,
+                "member": "pcsx2/far-gate-pass/frames/God of War_frame15500.png",
+                "sha256": "26aa6bc9014f376c277a4bbc61be66c25cf7302ce45741ce91db6f1e050be42a"
+              },
+              {
+                "frame": 15650,
+                "member": "pcsx2/far-gate-pass/frames/God of War_frame15650.png",
+                "sha256": "77b4c5082cf17d158b3cb561ac0cdfd44e643bd0468c28e47545809750fd196b"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "card_io": {
+    "native": {
+      "written_card": {
+        "member": "native/save-lower-tunnel/card.ps2",
+        "bytes": 8650752,
+        "sha256": "3715d6ccc6d8bae04c70d42babd62565d83194f604f894baaa6514b194e1f14e"
+      },
+      "write": {
+        "before_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "after_sha256": "3715d6ccc6d8bae04c70d42babd62565d83194f604f894baaa6514b194e1f14e",
+        "stop": [
+          13633,
+          67075981205,
+          "frame limit reached"
+        ],
+        "state_sha256": "5519444928fc4e48724b623a84e0c24e0fd026715c5b83bd527736851fce393a",
+        "captures": [
+          {
+            "frame": 13248,
+            "member": "native/save-lower-tunnel/frames/frame_13248.ppm",
+            "sha256": "3ec87258297421d20e5624ed110802c1bd4207d890dae37cc5c0bc5411394c0a"
+          },
+          {
+            "frame": 13608,
+            "member": "native/save-lower-tunnel/frames/frame_13608.ppm",
+            "sha256": "93be1827a95c237e83c8f6882ff1c81a7fbeaf5faae33dc5d150e9f74b736820"
+          }
+        ]
+      },
+      "read": {
+        "before_sha256": "372e21c2da320974bee9b5a8cab858a27c7a885a7292311250fff24992d9cadb",
+        "after_sha256": "372e21c2da320974bee9b5a8cab858a27c7a885a7292311250fff24992d9cadb",
+        "stop": [
+          2701,
+          13289229362,
+          "frame limit reached"
+        ],
+        "state_sha256": "bdd38828688f8ff5b4a6609c58ce256d1a06d6bec03b608b94710e423d9499e9",
+        "captures": [
+          {
+            "frame": 1500,
+            "member": "native/load-pcsx2/frames/frame_01500.ppm",
+            "sha256": "2457def31aef7b05f529f86056ee53e80af8d524b15d0ee4370fbd3218c9b66c"
+          },
+          {
+            "frame": 2700,
+            "member": "native/load-pcsx2/frames/frame_02700.ppm",
+            "sha256": "8ab1744b515138ff05416d25ded5f9e5e761f3e4f955b7dbb3186a85ccb30630"
+          }
+        ],
+        "checkpoint": {
+          "member": "native/load-pcsx2/end.state",
+          "bytes": 45055206,
+          "sha256": "bdd38828688f8ff5b4a6609c58ce256d1a06d6bec03b608b94710e423d9499e9",
+          "frame": 2700,
+          "card_sha256": "372e21c2da320974bee9b5a8cab858a27c7a885a7292311250fff24992d9cadb"
+        }
+      }
+    },
+    "pcsx2": {
+      "written_card": {
+        "member": "pcsx2/save-lower-tunnel/card.ps2",
+        "bytes": 8650752,
+        "sha256": "372e21c2da320974bee9b5a8cab858a27c7a885a7292311250fff24992d9cadb"
+      },
+      "write": {
+        "before_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "after_sha256": "372e21c2da320974bee9b5a8cab858a27c7a885a7292311250fff24992d9cadb",
+        "stop": [
+          13944,
+          68605828671,
+          "frame limit reached"
+        ],
+        "state_sha256": "c72d5031a140cca478345a28e45cee5f03772016b2fb81f678aa99aec86233c6",
+        "captures": [
+          {
+            "frame": 13536,
+            "member": "pcsx2/save-lower-tunnel/frames/God of War_frame13536.png",
+            "sha256": "05a7e533c001f55897fcf9e915bde003ff29764ba6b7ba717645e4fe225079ec"
+          },
+          {
+            "frame": 13896,
+            "member": "pcsx2/save-lower-tunnel/frames/God of War_frame13896.png",
+            "sha256": "0956908847b8e2ba80bbbba775d5c97c3e6b63a584ec41b84de766861e5eb575"
+          }
+        ]
+      },
+      "read": {
+        "before_sha256": "3715d6ccc6d8bae04c70d42babd62565d83194f604f894baaa6514b194e1f14e",
+        "after_sha256": "3715d6ccc6d8bae04c70d42babd62565d83194f604f894baaa6514b194e1f14e",
+        "stop": [
+          2700,
+          13283999391,
+          "frame limit reached"
+        ],
+        "state_sha256": "9ce9d20e41323b66fa16b6afc8e3c582bf08077348faf44506de6b2c393f7991",
+        "captures": [
+          {
+            "frame": 1500,
+            "member": "pcsx2/load-native/frames/God of War_frame01500.png",
+            "sha256": "4cb8a68e60cf68d99bce5d5c366ee4b58639552c381518b619558650a575674d"
+          },
+          {
+            "frame": 2400,
+            "member": "pcsx2/load-native/frames/God of War_frame02400.png",
+            "sha256": "5eb553127ba3087c971212912d909bf55d5431f63acd95c748296f6827ff90fc"
+          }
+        ],
+        "checkpoint": {
+          "member": "pcsx2/load-native/reference-end.p2s",
+          "bytes": 13220268,
+          "sha256": "9ce9d20e41323b66fa16b6afc8e3c582bf08077348faf44506de6b2c393f7991",
+          "frame": 2700,
+          "card_sha256": "3715d6ccc6d8bae04c70d42babd62565d83194f604f894baaa6514b194e1f14e"
+        }
+      }
+    }
+  },
+  "native_vu1_interpreted_calls": {
+    "gate-drive": 1998,
+    "gate-diagonal": 3145,
+    "far-gate-control": 13061,
+    "far-gate-raise": 13061,
+    "far-gate-center": 13061,
+    "far-gate-finish": 18167,
+    "far-gate-pass": 7178
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "far-gate-straight": {
+        "frame": 13918,
+        "member": "native/far-gate-straight/end.state",
+        "bytes": 43662179,
+        "sha256": "208eec86f25bb13332453ab345a53df94cd681e37fe26d67d7478a4e1d2aba96",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "far-gate-pass": {
+        "frame": 15346,
+        "member": "native/far-gate-pass/end.state",
+        "bytes": 43886735,
+        "sha256": "b9d671762e113373944ebbb2cebcfb6b24eb882768cf7e475fcf37fd6e7944b9",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "far-gate-pass": {
+        "frame": 15658,
+        "member": "pcsx2/far-gate-pass/reference-end.p2s",
+        "bytes": 17074111,
+        "sha256": "dbe026a78bee2c6330ba846be224adbe6603cf441421df3692583d69005a44c2",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "observations": [
+    "The original input cards and protected saves retained their hashes. Each write replaced the first slot only on its own test-card copy; both showed Save Complete.",
+    "Each fresh process selected Tunnel Passage through the title menu and returned to the gold save beam on the test card written by the other runtime. Both read-side card hashes were unchanged.",
+    "The reference runner refused one additional test while its read process was still active. The route was retried sequentially once the read completed. The refused attempt is outside the completed counts."
+  ],
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C797-athens-lower-tunnel/C797-athens-tunnel-passage.zip",
+      "sha256": "f90935a73d49278e23ef1363926b86864cad3741c4f78cd9f96d4e126eef9e01",
+      "bytes": 102589254,
+      "members": 241
+    },
+    "method": [
+      "With the verified C796 and C789 proofs, the C788 retained native runner and the pinned C417 reference runner in their recorded locations, restore the three method scripts, selection.json and the input plans to a fresh sibling case directory. Keep the archived source.json as a receipt for the original run.",
+      "Keep the existing C796 route, C415 save helper and C417 reference helper in their recorded paths. Initialize seeds with python3 -B route.py init. Run the plans in method/selection.json in order for each runtime. The reference runner requires sequential invocations.",
+      "Run card.py for each runtime with write-lower.json after exits.json. Then run each read plan with the other runtime's card. Each session uses its own copy. Preserve the terminal logs under the names in selection.json. To seal a repeat, remove the historical refusal entry from selection.json and run python3 -B seal.py."
+    ]
+  },
+  "limits": [
+    "These are bounded headless replays from per-runtime checkpoints. Frame indices, clock values and HUD timing may differ between runtimes.",
+    "The paired route and card interoperability are verified through this staircase. Full campaigns, physical audio and sustained performance have separate acceptance criteria."
+  ]
+}
