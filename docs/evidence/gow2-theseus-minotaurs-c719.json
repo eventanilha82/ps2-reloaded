@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "id": "C719",
+  "date": "2026-12-15",
+  "scope": "GoW II SCUS-97481, staged input replays from the C718 Theseus checkpoints in Reloaded GS/Metal 2x and PCSX2 software 1x.",
+  "input_checkpoints": {
+    "previous_receipt": "docs/evidence/gow2-theseus-roof-c718.json",
+    "previous_proof_sha256": "e9e598b06406a8388a09b1380743fad16f2976636bf308756d2e7680eb4657c6",
+    "reloaded": {
+      "frame": 140586,
+      "sha256": "1104f3bf87ea12c4f462951b74db69af3ef4a70be08fdba0e472a8f48c5f9c29",
+      "version": 46,
+      "bytes": 46545123
+    },
+    "reloaded_runner": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/retail/state/native-gs/artifacts/8309c221d79421423f0f7295104e848b5ed0131b9c269e947cf0b48ddeaa9e74/ps2run",
+      "sha256": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51"
+    },
+    "pcsx2": {
+      "frame": 140685,
+      "sha256": "4f0bda66bb10a94119601c2f3399549dadbebb30916529786a61475bcf3523f7",
+      "bytes": 18739908,
+      "ee_ram_sha256": "a3733c036d479728bf04b6227a84c7f547108b7c690311a511fc6d4a5779b2d6"
+    },
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "trials": {
+    "reloaded/roof-wave": {
+      "seed": "base",
+      "span": 720,
+      "stop": [
+        141306,
+        695242461964,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/roof-wave/result.json"
+    },
+    "reloaded/wave-arrival": {
+      "seed": "base",
+      "span": 474,
+      "stop": [
+        141060,
+        694032112447,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-arrival/result.json"
+    },
+    "reloaded/wave-counter": {
+      "seed": "wave-arrival",
+      "span": 420,
+      "stop": [
+        141479,
+        696093642721,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-counter/result.json"
+    },
+    "reloaded/wave-duel": {
+      "seed": "wave-counter",
+      "span": 480,
+      "stop": [
+        141958,
+        698450380206,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-duel/result.json"
+    },
+    "reloaded/wave-edge": {
+      "seed": "wave-duel",
+      "span": 480,
+      "stop": [
+        142437,
+        700807117681,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/wave-edge/result.json"
+    },
+    "reloaded/reopen-wave": {
+      "seed": "wave-arrival",
+      "span": 120,
+      "stop": [
+        141179,
+        694617606727,
+        "frame limit reached"
+      ],
+      "result_member": "reloaded/reopen-wave/result.json"
+    },
+    "pcsx2/ground-guard": {
+      "seed": "base",
+      "span": 240,
+      "stop": [
+        140925,
+        693367563099,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/ground-guard/result.json"
+    },
+    "pcsx2/ice-window": {
+      "seed": "ground-guard",
+      "span": 360,
+      "stop": [
+        141285,
+        695138806299,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/ice-window/result.json"
+    },
+    "pcsx2/ordinary-retry": {
+      "seed": "ice-window",
+      "span": 660,
+      "stop": [
+        141945,
+        698386085499,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/ordinary-retry/result.json"
+    },
+    "pcsx2/retry-pressure": {
+      "seed": "ordinary-retry",
+      "span": 900,
+      "stop": [
+        142845,
+        702814193499,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/retry-pressure/result.json"
+    },
+    "pcsx2/reopen-wave": {
+      "seed": "retry-pressure",
+      "span": 120,
+      "stop": [
+        142965,
+        703404607899,
+        "frame limit reached"
+      ],
+      "result_member": "pcsx2/reopen-wave/result.json"
+    }
+  },
+  "observations": {
+    "reloaded": "The first minotaurs appear while Theseus is on the roof. The shorter input replay reproduces four sampled raw frames. One branch lands hits and later reaches the defeat menu. A new process resumes from the earlier active wave.",
+    "repeated_raw_frames_sha256": {
+      "frame_140640.ppm": "2cfb81dba8e667d53a063e725115d687d282dc7d4a5bdc9cb0956016b7bc764e",
+      "frame_140760.ppm": "8a5914b0e6d425dc21be9ecbacf3c5ca0b6929d01cb8c54932c8fd9107a4ec5a",
+      "frame_140880.ppm": "a9a1e4c2fea6fb320cf23de900009a9785775af0ecda7675dd0cd42f0e3eeaa6",
+      "frame_141000.ppm": "4105169b9e1f44b7d183b83ebcff00c81742e86edf9125d1b0400a6678968392"
+    },
+    "pcsx2": "Confirming the regular restart menu restores health and returns to ground combat. A new process reopens an active ground checkpoint from the retry.",
+    "frames": {
+      "reloaded_first_wave": {
+        "member": "reloaded/roof-wave/frames/frame_141120.jpg",
+        "sha256": "2f6c83ae34190cef873d101da13a7812f1027b3d878e3cdef1b68b8be95016eb"
+      },
+      "reloaded_wave_hits": {
+        "member": "reloaded/wave-counter/frames/frame_141330.jpg",
+        "sha256": "5e7e633373d791648ce8fec6973e8e03d306b40ef9504bf8b82e17b0d3f1a7bb"
+      },
+      "reloaded_defeat": {
+        "member": "reloaded/wave-edge/frames/frame_142320.jpg",
+        "sha256": "ee250d1f0733bee3c284402ae2070b89b8f17275ed73ea7293dc9f8142acfb35"
+      },
+      "reloaded_resume": {
+        "member": "reloaded/reopen-wave/frames/frame_141160.jpg",
+        "sha256": "79f9389d26b614c37d0913a21d63ccee66c3b1db902c48d9f22bb8a18d9ec11d"
+      },
+      "pcsx2_retry_menu": {
+        "member": "pcsx2/ice-window/frames/God of War II_frame141240.jpg",
+        "sha256": "d6a606494587df0f4051b7d50669195d835a992184d5be8b5bc0e401b9f821b8"
+      },
+      "pcsx2_health_restored": {
+        "member": "pcsx2/ordinary-retry/frames/God of War II_frame141350.jpg",
+        "sha256": "2a51c7350f06a516ce410f84acdaa0e3c40f92cd8d27061c61da0cbb9dba6b84"
+      },
+      "pcsx2_retry_combo": {
+        "member": "pcsx2/ordinary-retry/frames/God of War II_frame141680.jpg",
+        "sha256": "b06357161ebdf8c25810379912f274108ab7c10d97037a4ae579bbb27c54421c"
+      },
+      "pcsx2_resume": {
+        "member": "pcsx2/reopen-wave/frames/God of War II_frame142960.jpg",
+        "sha256": "b494b334e062f16feef166147601ab08a6bc55365a1db3013fee0e12581957c0"
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "1104f3bf87ea12c4f462951b74db69af3ef4a70be08fdba0e472a8f48c5f9c29",
+      "target": {
+        "frame": 141178,
+        "sha256": "a5aff75610bec4a1b5d70c8bb8065448b8fe71707650ec6b20b80750d6385245",
+        "version": 46
+      },
+      "bytes": 47091676,
+      "delta_sha256": "22de6eaec23b80708fdc6eff483460df65c8fba386e2739ffe2a4e9529bc7ba3"
+    },
+    "pcsx2": {
+      "frame": 142965,
+      "sha256": "951412fcd65dfc3580bfeb46760eba00f2ce29989ab4e34586831eb9243e8ce8",
+      "bytes": 18772412,
+      "ee_ram_sha256": "ed28d8e830c04ce17108d84bc86efdf873c99a7e0d421d3476fcbf0f62b6b6ae"
+    },
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-15/C719-theseus-waves/C719-theseus-waves-proof.zip",
+    "sha256": "f9b8749cbf30ded6fabed9d932236f3718e9a0260f21257d1efa8f82fc1970ad",
+    "bytes": 30214608,
+    "entries": 130
+  },
+  "reproduction": {
+    "method": "replay.py",
+    "inputs": "start.json",
+    "plans": "plans.json"
+  },
+  "limits": "The two routes start in different phases and follow independent inputs. Each fresh process reopens for 120 frames. Victory, timing equivalence and the PCSX2 roof phase remain open."
+}

@@ -40,8 +40,10 @@ engines and mechanisms with a third retail ISO.
   strike. Both subsequent resumes preserve active combat and the cards.
   In C718, paced Typhon's Bane shots take Reloaded into the rooftop phase
   and its checkpoint reopens with Theseus firing from above. PCSX2
-  reopens the ground fight. Both card hashes match their inputs. The
-  rooftop phase in PCSX2 and victory in both runtimes remain open.
+  reopens the ground fight. In C719, Reloaded reaches the first minotaur
+  wave and reopens during the fight. In PCSX2, the defeat menu restarts
+  the ground duel with restored health. Both card hashes match their
+  inputs. The rooftop phase in PCSX2 and victory in both runtimes remain open.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -64,6 +66,7 @@ engines and mechanisms with a third retail ISO.
   [Dodges, counter and resume](../evidence/gow2-theseus-defense-c706.json) ·
   [Counters and resumes](../evidence/gow2-theseus-counter-flow-c712.json) ·
   [Rooftop transition](../evidence/gow2-theseus-roof-c718.json) ·
+  [Minotaurs and duel restart](../evidence/gow2-theseus-minotaurs-c719.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.

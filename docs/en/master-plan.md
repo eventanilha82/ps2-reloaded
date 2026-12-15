@@ -1444,6 +1444,11 @@ open while independent work may continue.
   Reloaded. Both independent resumes complete 120 frames with the same
   card hashes. PCSX2 remains in ground combat.
   [C718](../evidence/gow2-theseus-roof-c718.json).
+  C719 reaches the first minotaur wave in Reloaded. A shorter replay of
+  the same inputs reproduces four raw captures. In PCSX2, restarting
+  from the defeat menu restores health and resumes the ground duel.
+  Both resumes complete 120 frames and preserve the cards.
+  [C719](../evidence/gow2-theseus-minotaurs-c719.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

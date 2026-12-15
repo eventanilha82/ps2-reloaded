@@ -1462,6 +1462,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Reloaded. As duas retomadas independentes completam 120 quadros com
   cartões intactos. O PCSX2 segue no combate no piso.
   [C718](evidence/gow2-theseus-roof-c718.json).
+  O C719 avança até a primeira onda de minotauros no Reloaded. O replay
+  mais curto repete quatro capturas brutas da mesma sequência de entrada.
+  No PCSX2, o reinício pelo menu de derrota restaura a vida e retoma o
+  duelo no piso. As duas retomadas completam 120 quadros e preservam os
+  cartões. [C719](evidence/gow2-theseus-minotaurs-c719.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
