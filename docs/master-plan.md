@@ -841,6 +841,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   de Cruz alcança a hera abaixo do telhado. Processos novos reabrem os
   checkpoints do patamar e entram na sala com os mesmos comandos. Os
   cartões de entrada ficam intactos. [C804](evidence/gow1-athens-upper-landing-c804.json).
+  No C806, quatro sequências iguais de comandos nos dois runtimes cobrem
+  a introdução do inimigo, a devolução do controle e o início da luta.
+  A vida lida no retorno é 73 nos dois. Ao fim do trecho de combate, é
+  62 no Reloaded e 63 no PCSX2. A barreira permanece nas capturas finais.
+  [C806](evidence/gow1-athens-rooftop-encounter-c806.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -2256,6 +2261,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   primitivas pendentes. C66 confere invariância de Flush no conjunto próprio;
   entrelaçamento e cenas prolongadas continuam abertos.
   [Targets](evidence/gs-metal-target-state.json) · [Primitivas](evidence/gs-primitive-state.json).
+  No C806, repetir a cinemática de Atenas com o valor de `SMODE1` da
+  referência numa cópia do checkpoint muda a captura de 1280×960 para
+  1280×896 e elimina a faixa inferior na amostra. Os dois ensaios nativos
+  param no mesmo quadro e ciclo. O resultado cobre a captura sem janela.
+  A correção do runtime e a apresentação visível ainda exigem validação.
+  [C806](evidence/gow1-athens-rooftop-encounter-c806.json).
 - [x] Isolar a perda de histórico de cor em 2×: contrafactual privado recupera
   o primeiro frame dos dois jogos e 96 históricos próprios em 1×/2×/4×;
   controle de subpixels mantém binário/estado/metadados e volta a falhar.

@@ -835,6 +835,11 @@ open while independent work may continue.
   press reaches the ivy below the rooftop. Fresh processes resume from
   the landing checkpoints and enter the room with matching commands.
   The input cards remain intact. [C804](../evidence/gow1-athens-upper-landing-c804.json).
+  In C806, four matching input sequences cover the enemy introduction,
+  the return of control, and the start of combat in both runtimes. Health
+  reads 73 in both when control returns. At the end of the combat sample,
+  it reads 62 in Reloaded and 63 in PCSX2. The final captures show the barrier.
+  [C806](../evidence/gow1-athens-rooftop-encounter-c806.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -2232,6 +2237,12 @@ and full campaigns explicit.
   C66 checks Flush invariance in the own suite; interlacing and extended
   scenes remain open.
   [Targets](../evidence/gs-metal-target-state.json) · [Primitives](../evidence/gs-primitive-state.json).
+  In C806, replaying the Athens cinematic with the reference `SMODE1` value
+  in a checkpoint copy changes the capture from 1280×960 to 1280×896 and
+  removes the lower band in the sample. Both native runs stop at the same
+  frame and cycle. The result covers headless capture. The runtime fix
+  and on-screen presentation still need validation.
+  [C806](../evidence/gow1-athens-rooftop-encounter-c806.json).
 - [x] Isolate color-history loss at 2×: a private counterfactual restores both
   games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
   retains binary/state/metadata and breaks equality again.

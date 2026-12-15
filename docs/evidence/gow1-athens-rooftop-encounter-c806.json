@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "id": "C806",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Matched replays continue from the rooftop room doorway through the enemy introduction and into combat. Reloaded uses headless GS/Metal at 2× and the pinned PCSX2 comparison uses software rendering. A separate native replay probes the cinematic capture.",
+  "parents": [
+    "docs/evidence/gow1-athens-upper-landing-c804.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "starting_checkpoints": {
+    "native": {
+      "frame": 21142,
+      "member": "native/enter-roof-door/end.state",
+      "bytes": 45087032,
+      "sha256": "dd6ad2924c2aefc749ccf282f577b6ffe1121e3100f2341b5ca4164705d7ebbb",
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "frame": 21454,
+      "member": "pcsx2/enter-roof-door/reference-end.p2s",
+      "bytes": 17896384,
+      "sha256": "ac3c074c7cebd8f0a3bfa7eef1920ef8851be6bd1dcf3056dc4977f6e1ee68f8",
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "matching_relative_plans": 4,
+  "completed_processes": {
+    "native": 4,
+    "pcsx2": 4
+  },
+  "observations": [
+    {
+      "case": "room-left",
+      "seed": "enter-roof-door",
+      "input_frames": 404,
+      "outcome": "The leftward walk triggers the enemy-introduction cinematic in both runtimes.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            21547,
+            106013810882,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "c77d768544c777bb91b8bf899dabe33cb5c999f63536bd63a399adec11c60aeb",
+          "last_retained_capture": {
+            "frame": 21483,
+            "member": "native/room-left/frames/frame_21483.ppm",
+            "sha256": "6320f604096ea45c1900a7e4549f8dbec5b6e20a08be3459f156ca90b2b30d15"
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            21858,
+            107543659006,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "9a34af50234f63310fa7215b67b6fbc69b2ae0224340c2f2db7ae8799016894a",
+          "last_retained_capture": {
+            "frame": 21780,
+            "member": "pcsx2/room-left/frames/God of War_frame21780.png",
+            "sha256": "f2f35cbb5e07981b5ec09e7e19c78ae6ea14cf4dab54933e54e0a8c6a47cba29"
+          }
+        }
+      }
+    },
+    {
+      "case": "room-scene",
+      "seed": "room-left",
+      "input_frames": 930,
+      "outcome": "The introduction continues in both runtimes during neutral input.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            22477,
+            110589522490,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "a734ab8aa1f35da3f9f12295b4541931770de7785eabd109d9c8a183f10e8831",
+          "last_retained_capture": {
+            "frame": 22475,
+            "member": "native/room-scene/frames/frame_22475.ppm",
+            "sha256": "a2369404057f95f9bdb9243b4fc22aaefb800c23a53814e005fc030c9c0c2179"
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            22788,
+            112119370606,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "eb1a7b56b3ca618b245d50840f2b7823c4a12f9375abad33e5ae9f71f4d10166",
+          "last_retained_capture": {
+            "frame": 22785,
+            "member": "pcsx2/room-scene/frames/God of War_frame22785.png",
+            "sha256": "2c133910d94fe5033a43795abf5f1ec0a30e05cb6a251a4423606e99ba089aef"
+          }
+        }
+      }
+    },
+    {
+      "case": "return-to-gameplay",
+      "seed": "room-scene",
+      "input_frames": 450,
+      "outcome": "Control returns in the room with enemies and the red exit barrier. The sampled health value is 73 in both runtimes.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            22927,
+            112803576481,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "c1c453551aa613a441723169032efc6ab5435963d8036c2c783d648ba1f811e3",
+          "last_retained_capture": {
+            "frame": 22848,
+            "member": "native/return-to-gameplay/frames/frame_22848.ppm",
+            "sha256": "64286ec5c566513f6602cf1334fd4f33a70b4207b53424be87b42f8e1b22b88a"
+          },
+          "sampled_hud": {
+            "HealthMeter_Value": 73,
+            "HitCounter_Value": 0
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            23238,
+            114333424605,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "a8653ebcc32b6cb217d9f8904261c0675d42ffc699e853c669e28d1b50efd451",
+          "last_retained_capture": {
+            "frame": 23184,
+            "member": "pcsx2/return-to-gameplay/frames/God of War_frame23184.png",
+            "sha256": "38bcb67da7cdfd2f97da6cc89e4896bf743f1549a840f89d574d909fa6366784"
+          },
+          "sampled_hud": {
+            "HealthMeter_Value": 73,
+            "HitCounter_Value": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "room-first-fight",
+      "seed": "return-to-gameplay",
+      "input_frames": 698,
+      "outcome": "The same approach and Square/Square/Triangle inputs engage the enemies in both runtimes. Late captures show the red barrier still active.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            23625,
+            116237820244,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "9c11a79c65397fe07fb21bfaf25cb27d7e10fd454d3181b7667d166ed6062315",
+          "last_retained_capture": {
+            "frame": 23490,
+            "member": "native/room-first-fight/frames/frame_23490.ppm",
+            "sha256": "da7f2be0c232a44021ba9a40600fdb9aea9477d35714d4664bdf0af2a8871b0a"
+          },
+          "sampled_hud": {
+            "HealthMeter_Value": 62,
+            "HitCounter_Value": 2
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            23936,
+            117767668365,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "7536edd627a7daa708fba085f6da6c2c75d47355e7410bb60ea2d9060778e2f0",
+          "last_retained_capture": {
+            "frame": 23838,
+            "member": "pcsx2/room-first-fight/frames/God of War_frame23838.png",
+            "sha256": "06df7fcc7e3020bd87d3b727b18bee4adc05d6e190bb30db579c8bdf67a74209"
+          },
+          "sampled_hud": {
+            "HealthMeter_Value": 63,
+            "HitCounter_Value": 0
+          }
+        }
+      }
+    }
+  ],
+  "continuation_checkpoints": {
+    "native": {
+      "room-left": {
+        "frame": 21546,
+        "member": "native/room-left/end.state",
+        "bytes": 43311168,
+        "sha256": "c77d768544c777bb91b8bf899dabe33cb5c999f63536bd63a399adec11c60aeb",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "room-first-fight": {
+        "frame": 23624,
+        "member": "native/room-first-fight/end.state",
+        "bytes": 45561926,
+        "sha256": "9c11a79c65397fe07fb21bfaf25cb27d7e10fd454d3181b7667d166ed6062315",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "room-left": {
+        "frame": 21858,
+        "member": "pcsx2/room-left/reference-end.p2s",
+        "bytes": 16540554,
+        "sha256": "9a34af50234f63310fa7215b67b6fbc69b2ae0224340c2f2db7ae8799016894a",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "room-first-fight": {
+        "frame": 23936,
+        "member": "pcsx2/room-first-fight/reference-end.p2s",
+        "bytes": 17701980,
+        "sha256": "7536edd627a7daa708fba085f6da6c2c75d47355e7410bb60ea2d9060778e2f0",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "crt_diagnostic": {
+    "scope": "Single headless cinematic capture at frame 22320. The baseline shows a largely black lower band followed by a speckled last row. The retained software-reference capture shows the cinematic filling its 640×480 image.",
+    "matching_seed_registers": [
+      "PMODE",
+      "SMODE2",
+      "DISPFB1",
+      "DISPLAY1",
+      "DISPFB2",
+      "DISPLAY2"
+    ],
+    "intervention": "Copy the native room-left snapshot and replace both stored 64-bit copies of SMODE1 (0x0 to the PCSX2 value 0x0000000740814504). Recompute the GS5 XXH3 checksum. Leave SYNCV and all other snapshot bytes unchanged.",
+    "branch": {
+      "original_sha256": "c77d768544c777bb91b8bf899dabe33cb5c999f63536bd63a399adec11c60aeb",
+      "reference_sha256": "9a34af50234f63310fa7215b67b6fbc69b2ae0224340c2f2db7ae8799016894a",
+      "fork_sha256": "159e6deb7a09b565feac45237509fc7dccd2a81a467c2b71480ceea7397ddfe2",
+      "saved_frame": 21546,
+      "native_registers": {
+        "PMODE": 32806,
+        "SMODE1": 0,
+        "SMODE2": 1,
+        "SYNCV": 0,
+        "DISPFB1": 8796093027536,
+        "DISPLAY1": 8420055775912572,
+        "DISPFB2": 5224,
+        "DISPLAY2": 8437647961956988
+      },
+      "reference_registers": {
+        "PMODE": 32806,
+        "SMODE1": 31146984708,
+        "SMODE2": 1,
+        "SYNCV": 56154283650848769,
+        "DISPFB1": 8796093027536,
+        "DISPLAY1": 8420055775912572,
+        "DISPFB2": 5224,
+        "DISPLAY2": 8437647961956988
+      },
+      "modified_u64_offsets": [
+        33620663,
+        33620984,
+        39021750
+      ],
+      "checksum_header_sha256": "17973c0dc49d9854ca26caa191f0e12f7a424b68858d9a78de3860d959d85e4b"
+    },
+    "cases": {
+      "room-scene": {
+        "capture_sha256": "6e90e28bf8b0f6a89028995ccd9d064664bfd119c810092100711aee2a78f4c5",
+        "stop": [
+          22477,
+          110589522490,
+          "frame limit reached"
+        ],
+        "saved_smode1": 0,
+        "dimensions": [
+          1280,
+          960
+        ],
+        "sampled_bottom_rows": 64,
+        "rows_with_at_most_3_nonzero_components": 62,
+        "last_row_nonzero_components": 3249,
+        "last_row_sha256": "62f7f061ee7e6ba5741c8afba2c6ba53afe0396231e87db2209c970a9f07318b",
+        "rgb_sha256": "bacce92576b2acc5f43dfa528dfd555c6abf0fcfbdc8272ed49a60edf1aaf1e1"
+      },
+      "movie-smode1-control": {
+        "capture_sha256": "9510b64a1aaa9f3e3877f8c63ebaa68914a99a3836badc6d549d8aa454ff227f",
+        "stop": [
+          22477,
+          110589522490,
+          "frame limit reached"
+        ],
+        "saved_smode1": 31146984708,
+        "dimensions": [
+          1280,
+          896
+        ],
+        "sampled_bottom_rows": 64,
+        "rows_with_at_most_3_nonzero_components": 0,
+        "last_row_nonzero_components": 3776,
+        "last_row_sha256": "ea9dfd4d81b55604ae3c147da383177ba8c274cceab38c30683b19b2dac6b4c3",
+        "rgb_sha256": "096b96194440d78b08b0bafac4b7923e518926d9a2396946aa331b9cea9f8d1c"
+      }
+    },
+    "capture_frame": 22320,
+    "baseline_capture": "native/room-scene/frames/frame_22320.ppm",
+    "modified_capture": "diagnostic/frame_22320.ppm",
+    "reference_capture": {
+      "frame": 22785,
+      "member": "pcsx2/room-scene/frames/God of War_frame22785.png",
+      "sha256": "2c133910d94fe5033a43795abf5f1ec0a30e05cb6a251a4423606e99ba089aef"
+    },
+    "conclusion": "The lower band disappears at the sampled frame and the capture height changes from 960 to 896 pixels. Both native runs reach the same frame and EE cycle limit. The modified state is diagnostic only.",
+    "capture_schedule": "Both replays use the same runner, neutral input and a 930-frame cap. The baseline captures every 155 frames and the diagnostic captures once at the shared frame 22320.",
+    "receipt": "method/crt-result.json"
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C806-athens-rooftop-interior/C806-athens-rooftop-interior.zip",
+      "sha256": "052746a3c1a5d7acca33c213a009ce3c41c2b15705b0e0568722bab47211f46b",
+      "bytes": 86598870,
+      "members": 65
+    },
+    "recipe_members": [
+      "method/route.py",
+      "method/seal.py",
+      "method/crt_probe.py",
+      "method/left.json",
+      "method/scene.json",
+      "method/recover.json",
+      "method/attack.json",
+      "method/crt-control.json",
+      "method/native-crt-preflight-label.log"
+    ],
+    "setup": "Create a fresh directory beside C804-athens-upper-landing and extract each listed method member there by basename. The preflight log is a historical receipt included by seal.py. Keep C804 route.py and seal.py, their private replay helpers, the C417 pin, C788 runner, C789 cards, C804 evidence and read-only source ISO available. Use the same host replay setup with isolated scratch cards.",
+    "crt_tools": {
+      "compiler": "/usr/bin/clang from the macOS developer tools",
+      "xxhash_header": ".work/gs-wgpu/source/05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307/pcsx2-fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/3rdparty/include/xxhash.h",
+      "xxhash_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "xxhash_sha256": "17973c0dc49d9854ca26caa191f0e12f7a424b68858d9a78de3860d959d85e4b"
+    },
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native PLAN.json",
+      "python3 -B route.py pcsx2 PLAN.json",
+      "python3 -B crt_probe.py prepare",
+      "python3 -B route.py native crt-control.json",
+      "python3 -B crt_probe.py compare",
+      "python3 -B seal.py"
+    ],
+    "plan_order": [
+      "left.json",
+      "scene.json",
+      "recover.json",
+      "attack.json"
+    ],
+    "run_order": "Run both runtimes sequentially for each of the four plans in order. Then run the three diagnostic commands and seal.",
+    "run_receipts": "index.json contains the full capture inventory, checkpoint metadata, the sampled game variables and the audited stop reasons."
+  },
+  "limits": [
+    "The sampled gameplay outcomes agree through engagement. At the final checkpoints health is 62 in Reloaded and 63 in PCSX2, and the hit counter reads 2 and 0. Earlier PCSX2 fight captures show 4 and 6 hits. Enemy positions differ. Fight clearance, the next memory-card save, campaign completion and timing equivalence remain open.",
+    "The diagnostic covers one headless capture. A runtime fix, wider CRT-mode regression, on-screen presentation fidelity and audio require separate validation."
+  ]
+}
