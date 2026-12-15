@@ -244,6 +244,15 @@ pela rua, com 94 de vida. A sequência dos ataques e o próximo save
 seguem em validação.
 [Rua de Atenas nos dois runtimes](evidence/gow1-athens-paired-street-c767.json).
 
+Na retomada do Reloaded, alternar o analógico quebra a petrificação. A
+entrada neutra leva à tela de morte. O PCSX2 retoma com o ataque anterior
+já terminando e aparecem orbes. Os dois alcançam a mesma
+porta arqueada por caminhos ajustados. Com os mesmos comandos a partir da
+porta, o PCSX2 entra no edifício. No Reloaded, acrescentar o gesto de fuga
+preserva a captura anterior ao gesto e mantém Kratos vivo na escada.
+A travessia no Reloaded e o próximo save seguem abertos.
+[Petrificação e porta arqueada](evidence/gow1-athens-gorgon-recovery-c771.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

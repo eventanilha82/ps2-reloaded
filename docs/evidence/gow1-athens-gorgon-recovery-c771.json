@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "C771",
+  "date": "2026-12-15",
+  "scope": "GoW I retail replay with ordinary controller input. Reloaded reuses C769 at headless GS/Metal 2x. PCSX2 reuses the pinned reference core and its software renderer.",
+  "parents": {
+    "C767": "docs/evidence/gow1-athens-paired-street-c767.json",
+    "C769": "docs/evidence/gow1-athens-street-vu-aot-c769.json"
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "native_runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+  "native_runner_origin_sha256": "6c7eb1db9a05f747d51d519ba81d3c3c326c88784b428ced64a4139b807ab64e",
+  "processes": {
+    "native": 11,
+    "pcsx2": 9,
+    "all_stopped_at_frame_limit": true,
+    "native_interpreted_vu1_calls": 0,
+    "card_copies_unchanged": true
+  },
+  "first_gorgon": {
+    "native_neutral": {
+      "frame": 13440,
+      "member": "native/frozen-neutral/frames/frame_13440.ppm",
+      "sha256": "7cf437d5e507a47f28e20cd0db6059aa02046a6d5a7e8644cd8fd2f7b6a5857e"
+    },
+    "native_analog_recovery": {
+      "frame": 13320,
+      "member": "native/frozen-escape/frames/frame_13320.ppm",
+      "sha256": "a3e8d5fedf759d270e3d79b1ad207bd4d05000f2c2e204ee3796c6fd21bd936f"
+    },
+    "pcsx2_after_attack": {
+      "frame": 18048,
+      "member": "pcsx2/frozen-neutral/frames/God of War_frame18048.png",
+      "sha256": "fabb2412ea574fd4e6bed6866fc821a720fa60878c2251d00a2a6eb86fc884e7"
+    },
+    "native_spell_immunity_prompt": {
+      "frame": 13604,
+      "member": "native/head-ray/frames/frame_13604.ppm",
+      "sha256": "7a20c6148e81d3a567cbac91fc2de2bc924b147a856dc87a24cf463efde0f3ee"
+    },
+    "observation": "From the same native checkpoint, a neutral controller leads to the death screen. Alternating the left stick breaks the stone effect and returns control. In the paired PCSX2 checkpoint the previous attack is already completing and orbs appear. Medusa’s Gaze against the Gorgon in Reloaded displays the game’s immunity prompt."
+  },
+  "arched_door": {
+    "approach_uses_adjusted_trajectories": true,
+    "same_followup_buttons_and_axes": true,
+    "arrival": [
+      {
+        "frame": 14592,
+        "member": "native/street-left-lane/frames/frame_14592.ppm",
+        "sha256": "389d7f3cbfe7f95fc3356afab1246519a956b0634bd44aae3796509826b4d71c"
+      },
+      {
+        "frame": 19304,
+        "member": "pcsx2/street-straight/frames/God of War_frame19304.png",
+        "sha256": "c035d2ecdcd863b706779b01b9edf0add66c4d7779c98d37616645ce6d0ab353"
+      }
+    ],
+    "native_before_added_input_sha256": "bdac3f14fc5aef906a4df5d146912e47a105badff6baa886e4148abf9e2bb4ed",
+    "added_left_x_pulses": 29,
+    "added_input_starts_after_relative_frame": 279,
+    "native_baseline": {
+      "frame": 15390,
+      "member": "native/arched-door/frames/frame_15390.ppm",
+      "sha256": "2442b7871ece24ee952a44e2b23b91c5463bdeeed9d0a88dc8af9e82a6801a3f"
+    },
+    "native_with_escape": {
+      "frame": 15390,
+      "member": "native/arched-door-escape/frames/frame_15390.ppm",
+      "sha256": "262b359429eaeb95a299a0e40402a807594a30a61e4e826f834f166b0c04a26a"
+    },
+    "pcsx2_inside": {
+      "frame": 19646,
+      "member": "pcsx2/arched-door/frames/God of War_frame19646.png",
+      "sha256": "409eedd0affa88f740c8228232fbf6abee1442a968ce70befac7a6c1b08117a3"
+    },
+    "observation": "Both reach the same arched entrance by adjusted paths. The shared follow-up leads into the building in PCSX2. Reloaded petrifies at the threshold and reaches the death screen. Adding only the left-stick escape preserves the pre-input capture, breaks the stone effect and leaves Kratos alive on the steps in the final capture."
+  },
+  "checkpoints": {
+    "native": {
+      "street-left-lane": {
+        "frame": 14655,
+        "sha256": "4dcf93bc8abb056f6e1e3351424a3477748dd66e23bbe3c6a7fbefd8b000474c",
+        "bytes": 45033097,
+        "member": "native/street-left-lane/end.state"
+      },
+      "arched-door-escape": {
+        "frame": 15415,
+        "sha256": "af7b72a51e51d71dad3e89053b14ee9f559d62eb5833b283cee9ff4ae2fe2c9c",
+        "bytes": 44454109,
+        "member": "native/arched-door-escape/end.state"
+      }
+    },
+    "pcsx2": {
+      "street-straight": {
+        "frame": 19367,
+        "sha256": "c9ae7e5a1030de433894edd79e9069fae1cdc6db45a9c8b73200a2448925f9a8",
+        "bytes": 16738251,
+        "member": "pcsx2/street-straight/reference-end.p2s"
+      },
+      "arched-door": {
+        "frame": 20127,
+        "sha256": "df5a49f4943ade40237c248bf2cfe26152e2bfdf311fe4d40993324da0bf045f",
+        "bytes": 16683871,
+        "member": "pcsx2/arched-door/reference-end.p2s"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C771-athens-gorgon/C771-athens-gorgon.zip",
+      "sha256": "b5a11d1b2d1eae4308aaf0d9a321ed652df2464c0aa8026d3aaeaaf5a8a4fe0e",
+      "bytes": 107850387,
+      "members": 151
+    },
+    "setup": "Extract method/ beside C767 while leaving method/source.json in the archive. Run init from the fresh directory with the pinned C748, C767, C769, C417 inputs and the retained runtime. The host driver needs local process lookup and the Reloaded child uses its own network and file restrictions.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native early.json",
+      "python3 -B route.py native combat.json",
+      "python3 -B route.py native magic.json",
+      "python3 -B route.py native lane.json",
+      "python3 -B route.py native ridge.json",
+      "python3 -B route.py native native-street.json",
+      "python3 -B route.py native native-door.json",
+      "python3 -B route.py native native-door-escape.json",
+      "python3 -B route.py pcsx2 early.json",
+      "python3 -B route.py pcsx2 combat.json",
+      "python3 -B route.py pcsx2 lane.json",
+      "python3 -B route.py pcsx2 reference-lane.json",
+      "python3 -B route.py pcsx2 pcsx2-street.json",
+      "python3 -B route.py pcsx2 pcsx2-door.json",
+      "python3 -B seal.py"
+    ]
+  },
+  "open_gates": [
+    "First Gorgon defeat in Reloaded and passage through the arched entrance on a surviving continuation.",
+    "The next in-game memory-card save and the source of the paired combat/timing difference."
+  ]
+}

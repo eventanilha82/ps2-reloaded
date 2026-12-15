@@ -740,6 +740,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   rua, os dois chegam à primeira Górgona com 94. As capturas pareadas
   mostram ações diferentes da Górgona durante a aproximação e o combate.
   [C767](evidence/gow1-athens-paired-street-c767.json).
+  Em dois testes do C771, alternar o analógico quebra a petrificação no
+  Reloaded. Os dois runtimes chegam à porta arqueada. O PCSX2
+  entra no edifício. No Reloaded, a variante com fuga conserva Kratos
+  vivo na escada. [C771](evidence/gow1-athens-gorgon-recovery-c771.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

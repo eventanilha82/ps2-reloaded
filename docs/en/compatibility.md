@@ -247,6 +247,15 @@ through the street with 94 health. Attack timing and the next save
 remain in validation.
 [Athens street in both runtimes](../evidence/gow1-athens-paired-street-c767.json).
 
+On the Reloaded continuation, alternating the stick breaks petrification.
+Neutral input leads to the death screen. PCSX2 resumes as the previous
+attack finishes and orbs appear. Both reach the same arched
+door by adjusted paths. With the same follow-up input at the door, PCSX2
+enters the building. Adding the escape gesture in Reloaded preserves
+the capture before the gesture and keeps Kratos alive on the steps.
+Crossing in Reloaded and the next save remain open.
+[Petrification and arched door](../evidence/gow1-athens-gorgon-recovery-c771.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

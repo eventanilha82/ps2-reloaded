@@ -734,6 +734,10 @@ open while independent work may continue.
   middle of the street, both reach the first Gorgon with 94 health.
   Paired captures show different Gorgon actions during the approach
   and fight. [C767](../evidence/gow1-athens-paired-street-c767.json).
+  In two C771 trials, alternating the analog stick breaks petrification
+  in Reloaded. Both runtimes reach the arched door. PCSX2
+  enters the building. In Reloaded, the escape variant keeps Kratos alive
+  on the steps. [C771](../evidence/gow1-athens-gorgon-recovery-c771.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
