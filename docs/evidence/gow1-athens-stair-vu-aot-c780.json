@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "id": "C780",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Incremental VU1 build and paired headless GS/Metal 2× replays, with PCSX2 SPU2 and dummy audio output.",
+  "parents": [
+    "docs/evidence/gow1-athens-street-vu-aot-c769.json",
+    "docs/evidence/gow1-athens-rope-crossing-c777.json",
+    "docs/evidence/gow1-athens-town-square-c778.json"
+  ],
+  "parent_origin_sha256": "6c7eb1db9a05f747d51d519ba81d3c3c326c88784b428ced64a4139b807ab64e",
+  "child_origin_sha256": "a46c8fd432552e7001f1dfefbe05b2184e234a1626b6bfc2e5d360247d172a5d",
+  "parent_runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+  "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+  "cli_sha256": "5d7af3078bc16994153ecf2ece204a76ce1c96709ad33d4e91eeb94fd30c23b7",
+  "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "compiler_sha256": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db",
+  "recorded_entry_sha256": {
+    "037424BA260127F7_38B8.bin": "d6585fd3d357298811f63f3e8782589fe95b17245bf61da98097ae228f838157",
+    "062F89A3AEBAB1AB_3C20.bin": "8f3f9816e8065741d51581b7ad603bffcc74e6ed720015b83197e0c1d6141cd0",
+    "0A956DD77DB1A6B7_38D0.bin": "91b3e645971e2657de8289eb937ef2d62c2d3bcb71afed0976baf8aaeb0dfce4",
+    "0E669478C37F6C9B_2840.bin": "2da7c91d98d11ce69b190ca87b1bff6dc891812c783602cac32a8de2cd8a5248",
+    "1921815BCA7F825F_2B90.bin": "1172059f37dc18ab47a2fa97b3dbf610980a5e30453ca6aa83ea0c37096c6475",
+    "3BE40BF1D6C09907_3C08.bin": "6608ad5e64cc851f7104749d64ebf5d39245e0e2b24c211369df021b5f208a8c",
+    "3D58ED8C6582D15B_2828.bin": "f036f53e9b5e7585ca874ffaf3fff464c7660c1790b48a79fed434af46104dec",
+    "520DFD84082ECAE6_2B78.bin": "1172059f37dc18ab47a2fa97b3dbf610980a5e30453ca6aa83ea0c37096c6475",
+    "7E575CEE90E82EFB_3580.bin": "2e95d89117891010c5b8cd43594405531c7bbaa7a9e9515451a8546ac40cad9d",
+    "86E2962FB86E2F4B_3230.bin": "42280bbfb1d49ed8a67c0adce23ddde823b0b2b6d1bf3ed5a4bab6809443b4eb",
+    "8C1322B19F4D23C1_3218.bin": "42280bbfb1d49ed8a67c0adce23ddde823b0b2b6d1bf3ed5a4bab6809443b4eb",
+    "92F27EA82EBCE488_3568.bin": "1583685c36510104085bdcd78f56767d901b7e51e19041807201f386c044e723",
+    "C3F34FFD4245341F_2EE0.bin": "8338e2b8890b2fad64255d904c27ce80c3e8d6855665d28ceb9db0405e0ff244",
+    "E49A957D8031C3F1_2EC8.bin": "39c833b633f86d00d8b256a84aaec556d5c9fd9aecf89573900484bf7e7ba1b3"
+  },
+  "changed_vu1_cpp_files": [
+    "vu1_000.cpp",
+    "vu1_001.cpp",
+    "vu1_002.cpp",
+    "vu1_003.cpp",
+    "vu1_004.cpp",
+    "vu1_005.cpp",
+    "vu1_006.cpp",
+    "vu1_007.cpp",
+    "vu1_008.cpp",
+    "vu1_009.cpp",
+    "vu1_010.cpp",
+    "vu1_011.cpp",
+    "vu1_012.cpp",
+    "vu1_013.cpp",
+    "vu1_014.cpp",
+    "vu1_015.cpp",
+    "vu1_016.cpp",
+    "vu1_017.cpp",
+    "vu1_018.cpp",
+    "vu1_019.cpp",
+    "vu1_020.cpp",
+    "vu1_021.cpp",
+    "vu1_022.cpp",
+    "vu1_023.cpp",
+    "vu1_024.cpp",
+    "vu1_025.cpp",
+    "vu1_026.cpp",
+    "vu1_027.cpp",
+    "vu1_028.cpp",
+    "vu1_029.cpp",
+    "vu1_030.cpp",
+    "vu1_031.cpp",
+    "vu1_032.cpp",
+    "vu1_033.cpp",
+    "vu1_034.cpp",
+    "vu1_035.cpp",
+    "vu1_036.cpp",
+    "vu1_037.cpp",
+    "vu1_table.cpp"
+  ],
+  "observations": {
+    "stair-up": {
+      "checkpoint": "street-forward",
+      "start_frame": 22309,
+      "stop_frame": 22774,
+      "ee_cycles": 112050798121,
+      "stop_reason": "frame limit reached",
+      "interpreted_calls": {
+        "before": 695,
+        "after": 0
+      },
+      "seed_sha256": "a93904e86d33ff71e6f8cc83e1013614f75047329d2621a9b1bd8ed50f193787",
+      "end_state_sha256": "a6c7aeadd12ecec65d7f2f7ebba9d4972839ef4fc3c3f0804eae0be76c3285d3",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "gs_counters": [
+        "22774",
+        "5203313761",
+        "741468440",
+        "0"
+      ],
+      "capture_count": 12,
+      "capture_manifest_sha256": "3b06d2e61933fca0e51209f7a92696edc03e6ceff8f7107d771b04774e24b50d",
+      "pcm": {
+        "sample_frames": 372378,
+        "peak_s16": 32766,
+        "pcm_sha256": "b7f9db1517ba97bb277e9c05a76b09a7b29b66204f39aeea34ace631a9498f72"
+      },
+      "matching_before_after": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "stair-diagonal": {
+      "checkpoint": "street-forward",
+      "start_frame": 22309,
+      "stop_frame": 22814,
+      "ee_cycles": 112247602927,
+      "stop_reason": "frame limit reached",
+      "interpreted_calls": {
+        "before": 212,
+        "after": 0
+      },
+      "seed_sha256": "a93904e86d33ff71e6f8cc83e1013614f75047329d2621a9b1bd8ed50f193787",
+      "end_state_sha256": "a1e6fc589793149688554304aa6c4e908ec7e716387542def69f9ba79a212e51",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "gs_counters": [
+        "22814",
+        "5214057690",
+        "743864579",
+        "0"
+      ],
+      "capture_count": 14,
+      "capture_manifest_sha256": "6c394eafc3c0d3689b7e70ec7fa26879c3280409aaeb4f576d8c8ee0e8415044",
+      "pcm": {
+        "sample_frames": 404410,
+        "peak_s16": 32766,
+        "pcm_sha256": "0c9261e7c7865070e8fcba6148f3ff8c7f0c535f8a3a65f784e8f567b6ff06f4"
+      },
+      "matching_before_after": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "cyclops-opening": {
+      "checkpoint": "square-first-cyclops",
+      "start_frame": 23223,
+      "stop_frame": 23560,
+      "ee_cycles": 115918012444,
+      "stop_reason": "frame limit reached",
+      "interpreted_calls": {
+        "before": 0,
+        "after": 0
+      },
+      "seed_sha256": "9c99d9aae68454cdecbaba1e7a322bef2863d1d1918a5e94225279e0e0c726f8",
+      "end_state_sha256": "47ff49c172747c07852a98c51a3f954a09dd00b2c1f03769f6b78d4785de88f1",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "gs_counters": [
+        "23560",
+        "5434505458",
+        "776458504",
+        "0"
+      ],
+      "capture_count": 12,
+      "capture_manifest_sha256": "c4b8745d7eaf36837da784bcd6a27f3f434b8e19dd992437819de7b0a0fb2aa4",
+      "pcm": {
+        "sample_frames": 269872,
+        "peak_s16": 32766,
+        "pcm_sha256": "ba54cda675bd51f84094c60ae7bf5ab163b9c17ae1ab543279c4d94180c6f91c"
+      },
+      "matching_before_after": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    }
+  },
+  "processes_reaped": 9,
+  "original_inputs_preserved": true,
+  "retained_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C780-athens-stair-vu-aot/retained-runners/a46c8fd432552e7001f1dfefbe05b2184e234a1626b6bfc2e5d360247d172a5d",
+    "runner_sha256": "81c452a897eaedf5fd64827368d876c5d7469c3d3d96a0f7f8b98daaef977b7f",
+    "origin_sha256": "a46c8fd432552e7001f1dfefbe05b2184e234a1626b6bfc2e5d360247d172a5d",
+    "inventory_files": 24
+  },
+  "continuation_inputs": 675,
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C780-athens-stair-vu-aot/C780-athens-stair-vu-aot.zip",
+    "sha256": "2af43495dedfb5e286173e80ceba246f0192537d709ef26e22a0a0b83590ebab",
+    "bytes": 16968770,
+    "entries": 720
+  },
+  "reproduction": [
+    "Preserve the C769 runner and continuation ZIP, the C750/C763/C769 replay and build helpers, the C748 card archive, and the C777/C778 route ZIPs. Check the launcher, GS source and compiler pins before use.",
+    "Use the private run/extend.py with python3 -B from its recorded sibling directory, with the temporary path from C769 absent. It invokes verify, compile-vu and verify again. It repeats both stair routes from the C777 checkpoint and the control from the C778 Cyclops checkpoint.",
+    "Run python3 -B extend.py --verify-existing to read the raw results before cleanup, and python3 -B seal.py to retain the runner and continuation inputs. run/comparison.json contains each capture and PCM hash. Capture manifest hashes use UTF-8 sorted-key compact JSON."
+  ],
+  "open_gates": [
+    "Windowed frame pacing and physical audio with this profile.",
+    "Wider VU1 coverage and campaign acceptance."
+  ]
+}

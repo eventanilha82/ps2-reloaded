@@ -1824,9 +1824,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Na escadaria de Athens Town Square, o C778 registra 695 e 212
   chamadas interpretadas em duas rotas. As gravações preservam estado,
   ciclos e capturas. O compilador fixado gera o mesmo código para as duas
-  variantes de cada uma das 14 entradas. A integração ao perfil AOT e o
-  replay após a recompilação seguem abertos.
-  [C778](evidence/gow1-athens-town-square-c778.json).
+  variantes de cada uma das 14 entradas. O C780 incorpora essas entradas
+  pelo `compile-vu --native-gs` e zera as chamadas interpretadas nas duas
+  rotas em Metal 2× sem janela. Estado integral, ciclos, contadores do GS,
+  capturas, PCM e cartão coincidem, inclusive no controle do primeiro
+  Ciclope. Falta medir o perfil em janela.
+  [C778](evidence/gow1-athens-town-square-c778.json) ·
+  [C780](evidence/gow1-athens-stair-vu-aot-c780.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

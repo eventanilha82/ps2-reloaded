@@ -1802,9 +1802,13 @@ and full campaigns explicit.
   On the stairs to Athens Town Square, C778 records 695 and 212
   interpreted calls in two routes. Recording preserves state, cycles and
   captures. The pinned compiler generates identical code for both
-  variants of each of the 14 entry points. The AOT profile update and
-  replay after recompilation remain open.
-  [C778](../evidence/gow1-athens-town-square-c778.json).
+  variants of each of the 14 entry points. C780 adds those entry points
+  through `compile-vu --native-gs` and removes all interpreted calls in
+  both routes in headless Metal 2×. Whole state, cycles, GS counters,
+  captures, PCM and card match, including the first Cyclops control.
+  Windowed measurement of this profile remains open.
+  [C778](../evidence/gow1-athens-town-square-c778.json) ·
+  [C780](../evidence/gow1-athens-stair-vu-aot-c780.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,
