@@ -272,9 +272,17 @@ Partindo do mesmo checkpoint do Reloaded, alternar o analógico rompe a
 petrificação. Em outro par, só a adição dos golpes muda. As tábuas cedem
 e um novo processo atravessa a abertura e desce até o rebaixo observado
 no PCSX2. A referência repete o começo da quebra até um checkpoint antes
-da descida, com três capturas iguais ao replay anterior. A travessia pelas
-cordas e o próximo save seguem abertos.
+da descida, com três capturas iguais ao replay anterior.
 [Quebra e passagem da barricada](evidence/gow1-athens-roadblock-crossing-c776.json).
+
+Do checkpoint da barricada aberta, dois pulsos de X levam o Reloaded à
+primeira corda. A mesma direção sem os saltos leva ao rebaixo. Em novos
+processos, X fecha o tutorial e Círculo inicia o balanço. A adição de
+direção e um segundo X no salto leva à segunda corda. O Reloaded retoma
+nessa corda, alcança a rua do outro lado e reabre após o pouso. O replay
+avança até a rua diante da escadaria. A travessia no PCSX2 e o próximo save
+continuam em validação.
+[Travessia pelas cordas](evidence/gow1-athens-rope-crossing-c777.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

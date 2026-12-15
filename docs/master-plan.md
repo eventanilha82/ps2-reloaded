@@ -755,8 +755,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C776, alternar o analógico solta Kratos da petrificação no Reloaded.
   Os golpes rompem as tábuas com a mesma sequência de esquivas do controle.
   Uma retomada independente chega ao rebaixo já observado no PCSX2.
-  A travessia pelas cordas e o próximo save seguem abertos.
   [C776](evidence/gow1-athens-roadblock-crossing-c776.json).
+  No C777, o Reloaded agarra a primeira corda com dois pulsos de X,
+  confirma o tutorial, balança com Círculo e chega à segunda corda.
+  Novos processos retomam na segunda corda e na rua após a travessia.
+  O jogo chega à rua diante da escadaria. A passagem equivalente no PCSX2
+  e o próximo save seguem abertos.
+  [C777](evidence/gow1-athens-rope-crossing-c777.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

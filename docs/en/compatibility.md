@@ -275,8 +275,17 @@ petrification. In another pair, adding strikes is the only input change.
 The planks give way, and a fresh process goes through the opening and
 descends to the lower area observed in PCSX2. The reference repeats the
 start of the break up to a checkpoint before the descent, with three captures
-matching the previous replay. The rope crossing and next save remain open.
+matching the previous replay.
 [Breaking and passing the roadblock](../evidence/gow1-athens-roadblock-crossing-c776.json).
+
+From the open-roadblock checkpoint, two Cross presses take Reloaded to
+the first rope. The same movement without the jumps reaches the lower area.
+In fresh processes, Cross dismisses the tutorial and Circle starts the
+swing. Adding direction and a second Cross press during the jump takes
+Kratos to the second rope. Reloaded resumes on that rope, lands on the street
+beyond it and reopens after landing. The replay proceeds to the road in front
+of the stairs. The PCSX2 crossing and next save remain in validation.
+[Rope crossing](../evidence/gow1-athens-rope-crossing-c777.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

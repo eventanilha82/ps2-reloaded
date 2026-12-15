@@ -749,8 +749,13 @@ open while independent work may continue.
   In C776, alternating the analog stick frees Kratos from petrification in
   Reloaded. Strikes break the planks with the same dodge sequence as the
   control. A fresh process reaches the lower area already observed in PCSX2.
-  The rope crossing and next save remain open.
   [C776](../evidence/gow1-athens-roadblock-crossing-c776.json).
+  In C777, Reloaded grabs the first rope with two Cross presses,
+  dismisses the tutorial, swings with Circle and reaches the second rope.
+  Fresh processes resume on the second rope and on the street beyond it.
+  The run reaches the road in front of the stairs. The matching PCSX2 crossing
+  and next save remain open.
+  [C777](../evidence/gow1-athens-rope-crossing-c777.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

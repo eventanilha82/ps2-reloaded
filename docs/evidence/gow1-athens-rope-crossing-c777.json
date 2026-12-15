@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "id": "C777",
+  "date": "2026-12-15",
+  "scope": "GoW I retail in C769 Reloaded GS/Metal 2x headless and the same PCSX2 core and software renderer as C776. Every case uses regular controller input from an isolated checkpoint and card copy.",
+  "parent": "docs/evidence/gow1-athens-roadblock-crossing-c776.json",
+  "native_runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes": {
+    "native": 21,
+    "pcsx2": 10,
+    "all_stopped_at_frame_limit": true,
+    "native_interpreted_vu1_calls": 0,
+    "card_copies_unchanged": true
+  },
+  "first_rope": {
+    "launch": {
+      "only_added_input": [
+        "54:cross:7",
+        "80:cross:7"
+      ],
+      "before_change": {
+        "frame": 20804,
+        "member": "native/launch-walk-control/frames/frame_20804.ppm",
+        "sha256": "4161555e71a39881ee6d7ec3bb4d652543d69c1d63aecc89320f9d38ccaa94c6"
+      },
+      "control_in_lower_area": {
+        "frame": 21028,
+        "member": "native/launch-walk-control/frames/frame_21028.ppm",
+        "sha256": "4c36729a8e0351a8255b433e7afe53a38f65cf303dd3bab1784701e9bb066b91"
+      },
+      "attached_with_tutorial": {
+        "frame": 21028,
+        "member": "native/jump-without-circle/frames/frame_21028.ppm",
+        "sha256": "f7b3544c04a5d872f13c63af4c0ead657f5587b6676f0a7a2849a6bb7ac94764"
+      }
+    },
+    "tutorial": {
+      "only_added_input": "12:cross:7",
+      "waiting": {
+        "frame": 21088,
+        "member": "native/rope-tutorial-held/frames/frame_21088.ppm",
+        "sha256": "713b7444b14b9e350d7d8d5d7e9f99acc4ff024974563f5306bb208deb1268be"
+      },
+      "dismissed": {
+        "frame": 21088,
+        "member": "native/rope-tutorial-confirmed/frames/frame_21088.ppm",
+        "sha256": "06698c5c4650d52abcbfc8c251bd94406e695bdae07efd77b9c2a12ca96cf9b0"
+      }
+    },
+    "swing": {
+      "only_added_input": "60:circle:232",
+      "without_circle": {
+        "frame": 21216,
+        "member": "native/rope-tutorial-confirmed/frames/frame_21216.ppm",
+        "sha256": "96c069e441e8bf6248de7d9960fed551c79bf861761a83ca91e961ded6dd6594"
+      },
+      "with_circle": {
+        "frame": 21216,
+        "member": "native/rope-one-swing/frames/frame_21216.ppm",
+        "sha256": "b71848cf1ee2a0835ad6ff84c00dc54feedae11e167d2a9e04e22ddb72ee344a"
+      }
+    }
+  },
+  "second_rope": {
+    "transfer": {
+      "shared_inputs": [
+        "12:cross:7",
+        "60:circle:282",
+        "289:cross:7"
+      ],
+      "only_added_inputs": [
+        "287:ly:0:97",
+        "314:cross:7"
+      ],
+      "first_shared_swing": {
+        "frame": 21312,
+        "member": "native/release-peak/frames/frame_21312.ppm",
+        "sha256": "1d472fd0cc1125ef7b9b4b63c1a1bbca1702f63f6af83c72ff0a42d4688fd120"
+      },
+      "control_in_lower_area": {
+        "frame": 21504,
+        "member": "native/release-peak-matched/frames/frame_21504.ppm",
+        "sha256": "187fb81399fa13db5ca672b4372ecf59de5220f102f8a0df64995c44a90d6ae7"
+      },
+      "second_attachment": {
+        "frame": 21504,
+        "member": "native/release-peak/frames/frame_21504.ppm",
+        "sha256": "bf48496c7497f9f64c03d67e5f906b15190d4e8be7acbeb91f4cd841b201ebd3"
+      }
+    },
+    "fresh_process": {
+      "frame": 21648,
+      "member": "native/rope-two-resume/frames/frame_21648.ppm",
+      "sha256": "5f796723cc82fb442a2178ea25bcabcbee1fc5cc62e45f340e363d398a21a0dc"
+    },
+    "landing": {
+      "frame": 21636,
+      "member": "native/rope-two-direct/frames/frame_21636.ppm",
+      "sha256": "f63d81527104e258060dd1b2a386e04c908316dd5f23fde995cbe3b2526b2907"
+    },
+    "street_reopen": {
+      "frame": 22008,
+      "member": "native/street-resume/frames/frame_22008.ppm",
+      "sha256": "583cfe4d6a30b688fad183b244ffc76cf7892f1751021188f1d91da65fe6005d"
+    },
+    "street_in_front_of_stairs": {
+      "frame": 22284,
+      "member": "native/street-forward/frames/frame_22284.ppm",
+      "sha256": "c10ab957565de2263848f2eb9a22748335f2a6b0c4db315f45c6b18eb9dc6d86"
+    }
+  },
+  "reference": {
+    "observation": "The ten PCSX2 trials reach the barricade edge, the slope or the lower area. The shortened center approach retains an upper checkpoint for the following jumps. The journal and images establish no rope attachment in these sequences.",
+    "center_approach": {
+      "frame": 23940,
+      "member": "pcsx2/reference-center-lip/frames/God of War_frame23940.png",
+      "sha256": "27adac933f1a2e7e389c0337fd813c4bb78b395bf23a50a39c75a2b0a0bdc3cf"
+    },
+    "lower_area_after_jump": {
+      "frame": 24128,
+      "member": "pcsx2/ref-rail-jump-a/frames/God of War_frame24128.png",
+      "sha256": "d2bcd05126f0211d52fb5ebc5dcab9af99494b5ae017672ffedce0417482cd4c"
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "jump-before-edge": {
+        "frame": 21037,
+        "member": "native/jump-before-edge/end.state",
+        "bytes": 44702783,
+        "sha256": "10fecbaa5fbd9cb452701d9c65a16a10a6483214ddccd0a6b7ae30acffd37e09"
+      },
+      "release-peak": {
+        "frame": 21517,
+        "member": "native/release-peak/end.state",
+        "bytes": 44730464,
+        "sha256": "98402f3de3503d63a36a2b9e599e871be6dc9c30ea82d1938eaf766853e161de"
+      },
+      "rope-two-direct": {
+        "frame": 21877,
+        "member": "native/rope-two-direct/end.state",
+        "bytes": 44528296,
+        "sha256": "c257b842faefbc4010ae9af07834d8aad201a9db78c77db01c895a3d6702fcf5"
+      },
+      "street-forward": {
+        "frame": 22309,
+        "member": "native/street-forward/end.state",
+        "bytes": 45023162,
+        "sha256": "a93904e86d33ff71e6f8cc83e1013614f75047329d2621a9b1bd8ed50f193787"
+      }
+    },
+    "pcsx2": {
+      "reference-center-lip": {
+        "frame": 23941,
+        "member": "pcsx2/reference-center-lip/reference-end.p2s",
+        "bytes": 17741894,
+        "sha256": "be2cdd1c609df1d4a1a30666b8748dc1ccc3543dda70a584d21aae3d4c29f143"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C777-athens-rope-launch/C777-athens-rope-launch.zip",
+      "sha256": "fde3769d821455eed48f80625b7d481d7518f717bb546b5e366f09d76fae7994",
+      "bytes": 149187915,
+      "members": 186
+    },
+    "setup": "Extract method/ to a fresh sibling directory of C776. Leave method/source.json in the archive and run init. Keep the C776, C748 and C417 archives, the C776 driver and its pinned support files, and the C769 runner. Local process lookup is needed and the Reloaded child retains network and write restrictions.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native native-launch.json",
+      "python3 -B route.py native native-swing.json",
+      "python3 -B route.py native native-release.json",
+      "python3 -B route.py native native-jump-control.json",
+      "python3 -B route.py native native-second-rope.json",
+      "python3 -B route.py native native-release-control.json",
+      "python3 -B route.py native native-street.json",
+      "python3 -B route.py pcsx2 pcsx2-launch.json",
+      "python3 -B route.py pcsx2 pcsx2-alignment.json",
+      "python3 -B route.py pcsx2 pcsx2-center.json",
+      "python3 -B route.py pcsx2 pcsx2-rail.json",
+      "python3 -B seal.py"
+    ]
+  },
+  "open_gates": [
+    "Reach and cross the ropes in PCSX2 using normal controls.",
+    "Reach the next in-game save in both runtimes and qualify their campaign progression.",
+    "Compare timing and state at equivalent game states."
+  ]
+}
