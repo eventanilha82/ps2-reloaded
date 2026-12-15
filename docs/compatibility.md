@@ -540,6 +540,15 @@ PCSX2 repete o destino e o total de ciclos da travessia segmentada. Os
 hashes da captura bruta no quadro 107250 diferem.
 [C694](evidence/gow2-lahkesis-chain-crossing-c694.json).
 
+No Reloaded, partir da posição preservada no altar, andar à esquerda e
+depois avançar alinha Kratos aos primeiros elos. O controle que mantém a
+direção após a virada da câmera retorna pelos elos. Ao corrigir a direção,
+Kratos passa sob o corcel e chega à plataforma de *The Steeds of Time*.
+Os dois runtimes retomam na plataforma em processos novos com os
+cartões intactos. No Reloaded, o replay contínuo de 4.303 quadros
+iguala os ciclos finais, uma captura bruta compartilhada e o checkpoint
+inteiro da travessia segmentada. [C696](evidence/gow2-steeds-platform-c696.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

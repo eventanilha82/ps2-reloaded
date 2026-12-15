@@ -27,8 +27,8 @@ motores e mecanismos com uma terceira ISO comercial.
   No Reloaded, Kratos recupera a vida no baú. Nos dois runtimes, a
   finalização com Círculo rompe a saída. Os dois atravessam o corredor,
   gravam o slot 10 de *Pathway to the Steeds* em cópias dos cartões e
-  carregam pelo menu a gravação de cada runtime. O PCSX2 atravessa a
-  corrente e chega à plataforma de *The Steeds of Time*.
+  carregam pelo menu a gravação de cada runtime. Os dois atravessam a
+  corrente e retomam na plataforma de *The Steeds of Time*.
   Faltam as campanhas completas, as sessões prolongadas e as diferenças
   de estado e timing do checklist.
   [Controle](evidence/macos-dualshock4-physical.json) ·
@@ -42,7 +42,8 @@ motores e mecanismos com uma terceira ISO comercial.
   [Baú e parede rachada](evidence/gow2-lahkesis-chain-chamber-c691.json) ·
   [Finalizações e avanço da rachadura](evidence/gow2-lahkesis-siren-finalizers-c692.json) ·
   [Recuperação do atordoamento e save do altar externo](evidence/gow2-lahkesis-pathway-save-c693.json) ·
-  [Travessia da sala, altar e corrente](evidence/gow2-lahkesis-chain-crossing-c694.json) ·
+  [Travessia da sala e saves cruzados](evidence/gow2-lahkesis-chain-crossing-c694.json) ·
+  [Travessia e retomada nos dois runtimes](evidence/gow2-steeds-platform-c696.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
@@ -337,6 +338,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW II — finalizações e saída da sala da corrente | Círculo aciona a finalização e a cena da parede rachando nos dois runtimes. Os controles permanecem na arena. Uma finalização posterior abre a passagem no PCSX2, que cruza o corredor e abre o menu do altar com R1. O Reloaded termina esse ensaio na arena. [C692](evidence/gow2-lahkesis-siren-finalizers-c692.json) |
 | GoW II — atordoamento e save na plataforma externa | No Reloaded, a rodada que alterna o analógico esquerdo recupera o controle antes da rodada que só mantém a guarda. No PCSX2, confirmar a sobrescrita altera 11.381 bytes só na cópia do cartão. Pelo menu inicial, o slot 10 volta ao altar externo de *Pathway to the Steeds*. O slot 9 volta à caverna. [C693](evidence/gow2-lahkesis-pathway-save-c693.json) |
 | GoW II — travessia da sala, altar e corrente | No Reloaded, um pulso de Círculo abre a passagem e o controle fica na arena. Kratos cruza o corredor e grava o slot 10 na cópia do cartão. Os dois runtimes carregam a gravação do outro no altar. No PCSX2, a travessia contínua de 4.390 quadros e a segmentada alcançam a plataforma de *The Steeds of Time* com o mesmo total de ciclos. Os hashes da captura final em comum diferem. [C694](evidence/gow2-lahkesis-chain-crossing-c694.json) |
+| GoW II — travessia até The Steeds of Time no Reloaded | Após a virada da câmera, manter a direção faz Kratos voltar. Corrigi-la leva à plataforma. O replay contínuo de 4.303 quadros repete os ciclos finais, a captura comum e o checkpoint da travessia segmentada. Os dois runtimes retomam na plataforma com os cartões intactos. [C696](evidence/gow2-steeds-platform-c696.json) |
 | GoW II — deslocamento do pedestal | O PCSX2 reproduz o deslocamento e mantém o bloco no nicho quando se omite o segundo R1. O Reloaded também empurra pelo lado direito. Os checkpoints reabrem junto ao bloco, com resposta ao controle e o mesmo hash do cartão. [C676](evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — cães e reinício no jardim | Os dois runtimes derrotam cães com os comandos de Círculo. O controle sem os dez acionamentos termina em morte, e confirmar o reinício no pátio retorna à ponte. As duas retomadas no pátio preservam o cartão. [C678](evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC e DMA de entrada | A contagem zero em modo normal inicia uma volta do contador de 16 bits. Normal zero, normal um e tag `END` vazia coincidem com o PCSX2 nos 208 bytes da fixture. [DMA](evidence/ipu-dma-normal-zero.json) |

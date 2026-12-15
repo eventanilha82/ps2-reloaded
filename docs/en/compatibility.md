@@ -540,6 +540,15 @@ previous direction takes him back to the first links. A continuous
 as the segmented run. The raw capture hashes at frame 107250 differ.
 [C694](../evidence/gow2-lahkesis-chain-crossing-c694.json).
 
+In Reloaded, walking left and then forward from the preserved altar
+position lines Kratos up with the first links. The control that holds
+the same direction after the camera turn returns along the chain.
+Changing direction takes Kratos under the steed and onto *The Steeds of
+Time* platform. Both runtimes resume on the platform in fresh processes
+with the cards intact. In Reloaded, the continuous 4,303-frame replay
+matches the segmented run's final cycles, one shared raw capture and the
+complete checkpoint. [C696](../evidence/gow2-steeds-platform-c696.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

@@ -1396,8 +1396,16 @@ open while independent work may continue.
   direction after the camera turns takes Kratos along the chain to
   *The Steeds of Time* platform. The continuous 4,390-frame run reaches the
   same platform and final cycle count as the segmented run. The shared raw
-  capture has different hashes. The chain crossing in Reloaded remains
-  open. [C694](../evidence/gow2-lahkesis-chain-crossing-c694.json).
+  capture has different hashes. [C694](../evidence/gow2-lahkesis-chain-crossing-c694.json).
+  In C696, Reloaded lines up with the first link and changes direction
+  after the camera turn. Both runs start from the same checkpoint and
+  have an identical raw capture before the input changes. Holding the
+  previous direction takes Kratos back. Changing it takes him to *The
+  Steeds of Time* platform, where both runtimes resume in fresh processes
+  with the cards intact. In Reloaded, the continuous 4,303-frame replay
+  matches the segmented replay's final cycles, one raw capture and the
+  complete checkpoint. This build records 6,436,599 interpreted VU1 calls
+  in the continuous run. [C696](../evidence/gow2-steeds-platform-c696.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

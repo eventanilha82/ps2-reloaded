@@ -1411,8 +1411,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   após a mudança da câmera leva Kratos pela corrente até a plataforma
   de *The Steeds of Time*. A execução contínua de 4.390 quadros
   confirma a chegada e os ciclos finais da segmentada. Os hashes da
-  captura bruta em comum diferem. O trecho da corrente no Reloaded segue em
-  homologação. [C694](evidence/gow2-lahkesis-chain-crossing-c694.json).
+  captura bruta em comum diferem. [C694](evidence/gow2-lahkesis-chain-crossing-c694.json).
+  No C696, o Reloaded alinha a aproximação ao primeiro elo e corrige a
+  direção após a virada da câmera. As duas rodadas partem do mesmo
+  checkpoint e têm uma captura bruta igual antes da mudança de comando.
+  Manter a direção faz Kratos voltar. Corrigir a direção leva à
+  plataforma de *The Steeds of Time*, onde os dois runtimes retomam em
+  processos novos com os cartões intactos. No Reloaded, o replay contínuo
+  de 4.303 quadros repete os ciclos finais, uma captura bruta e o
+  checkpoint inteiro do replay segmentado. O build desse ensaio
+  registra 6.436.599 chamadas interpretadas da VU1 na rodada contínua.
+  [C696](evidence/gow2-steeds-platform-c696.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no
