@@ -57,7 +57,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Critérios M5](master-plan.md#m5--validação-diferencial).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
-  proprietário confirmou a abertura de GoW II em 2× no pacote atual.
+  proprietário confirmou a abertura de GoW II em 2× no pacote `9fcb76b`.
   Faltam escuta nas transições desse pacote, desempenho sustentado e o
   aceite completo de fidelidade, DSP e caminho gráfico padrão.
   [UHD](evidence/metal-package-presentation.json) ·
@@ -66,13 +66,16 @@ motores e mecanismos com uma terceira ISO comercial.
 - **M7 em andamento.** A CI da revisão publicada `9fcb76b` passou nos
   três alvos. Linux e Windows passam na primeira abertura e no reparo em
   VMs limpas e na atualização entre revisões na CI. O ZIP Metal local
-  passa na extração APFS, atualização incremental e reparo no Mac
-  preparado. O checklist ainda cobre
+  de `7b1b50f` passa na extração APFS, no reparo e na migração do cache
+  sintético de `9fcb76b` no Mac preparado. O teste da VU1 do ZIP reproduz
+  os cinco casos de MAC e STATUS. Os dois GoWs compilam pelo mesmo ZIP e
+  reabrem sem janela em 1× e 2×. O checklist ainda cobre
   opções restantes da CLI, instalação e recuperação em máquinas de
   usuário, GPU e áudio físicos em Linux e Windows e confiança Apple
   conforme o canal.
   [CI e VMs x86_64](evidence/m7-x86-clean-vms-9fcb76b.json) ·
-  [CI ARM64 e ZIP Metal](evidence/macos-metal-9fcb76b-c695.json) ·
+  [CI ARM64](evidence/macos-metal-9fcb76b-c695.json) ·
+  [ZIP Metal com a correção da VU1](evidence/macos-metal-vu-package-c704.json) ·
   [Sessão acompanhada no Mac](evidence/macos-metal-9fcb76b-attended.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).
 

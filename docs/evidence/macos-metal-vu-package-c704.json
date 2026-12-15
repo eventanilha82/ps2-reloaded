@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "id": "C704",
+  "date": "2026-12-14",
+  "source_commit": "7b1b50fbb94558b6e211e5986729a58fefc9c1e0",
+  "scope": "Local macOS ARM64 Metal framework ZIP from clean source. Test the extracted consumer, native VU flags, the two independent GoW ISOs, and recovery with a real synthetic build cache.",
+  "candidate": {
+    "directory": "dist/ci/macos-aarch64/7b1b50fbb94558b6e211e5986729a58fefc9c1e0-1797299984072650000",
+    "archive": "ps2-reloaded-macos-arm64-1797299612798238000.zip",
+    "archive_SHA256": "1db85d27c84cc8cb1193c7185160ce0f96badf2f93a47b6e00aae2dc23c50892",
+    "receipt": "candidate-receipt.json",
+    "receipt_SHA256": "474a710f3d087c9e2a7091188e8440c14f068f2c6642964798979aeabc8972a9"
+  },
+  "archive_bytes": 49861318,
+  "inventory_files": 5168,
+  "rust_notice_packages": 54,
+  "launcher_SHA256": "a1b7324ee53e676e8e45db79ba59c66c270bf4713ac0c9f1c92ea44d1ee2e0cb",
+  "signing": {
+    "mode": "ad-hoc-local",
+    "notarized": false,
+    "valid_local_codesigning_identities": 0,
+    "verified_Mach_O_members": 11
+  },
+  "host_macos": "27.2.1",
+  "max_arm64_minimum_in_Mach_O_load_commands": "27.0",
+  "fresh_APFS_extraction": {
+    "Unicode_path": true,
+    "closed_owned_process_trees": 28,
+    "synthetic_ISO_build_and_boot": true,
+    "CLI_options_exercised": true,
+    "synthetic_incremental_update": true
+  },
+  "same_archive_recovery": {
+    "same_archive_reapplied": true,
+    "partial_launcher_bytes": 2510824,
+    "cached_boot_frames": 8,
+    "actual_partial_install_rejected": true,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "cycles": 40402403,
+        "log_SHA256": "0768fb8a93690881ae6769ffd2771c119d35e7b9743e7be6512d57c4369d5d3a"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "cycles": 40402403,
+        "log_SHA256": "656f5419e33929980905cd5f4cf43925024ce79b5b94ee88b8b6200e3ebf44cf"
+      }
+    ]
+  },
+  "cross_revision_upgrade": {
+    "from_source": "9fcb76b89fa1054c34c31b10e3ca4d9b60e0389a",
+    "to_source": "7b1b50fbb94558b6e211e5986729a58fefc9c1e0",
+    "platform": "macos-aarch64",
+    "from_launcher_SHA256": "ead80e0c741313f43da6aec98087b0cc74734f2c8a11b342900a5cef485c5b66",
+    "to_launcher_SHA256": "a1b7324ee53e676e8e45db79ba59c66c270bf4713ac0c9f1c92ea44d1ee2e0cb",
+    "mixed_manifest_rejected": true,
+    "changed_managed_files": 20,
+    "added_managed_files": 12,
+    "retired_managed_files": 0,
+    "cached_boot_frames": 8,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "cycles": 40402403,
+        "log_SHA256": "937c41bb551f49281ecb99b85bc5fb0dfa58974965578d6cf7eb5080c8b41329"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "cycles": 40402403,
+        "log_SHA256": "f339cf30854276d28a6b6163a98c279241e14bb41b4c1a0176fa6ebb0c64740b"
+      }
+    ],
+    "from_archive_SHA256": "4ed35254383451ee0f67bc6ab2e4fbcbfc87720bc655625eb83567ff5b485976",
+    "to_archive_SHA256": "1db85d27c84cc8cb1193c7185160ce0f96badf2f93a47b6e00aae2dc23c50892"
+  },
+  "native_VU_fixture": {
+    "cases": 5,
+    "mailbox_bytes": 1504,
+    "dump_bytes": 37748736,
+    "mailbox_SHA256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "discovered_VU_programs": 7,
+    "ELF_SHA256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "ISO_SHA256": "cf9a58db1263cf53365933344bff069933af22e17a6d2016d7ca5b8439df8a5a",
+    "runner_SHA256": "db095c6a7470e2e7021f3abfbdb8dc72c33965d41e8310bf2003bc73c886c1c2",
+    "verified_runtime_sources": {
+      "vu_micro.cpp": "462e234ee89b8b33c1eda781cb89510d3e26a2bcab8ad7792ccfa5327fec5145",
+      "vu_ops.hpp": "4578d4bf1c4500bf0a386bd0b74d0f4db3f2c4216544192c4f05ca802c1136bd"
+    },
+    "run": {
+      "scale": 1,
+      "stop": [
+        8,
+        47185922,
+        "frame limit reached"
+      ],
+      "GS": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "interpreted_VU1_calls": 0,
+      "log_SHA256": "bb958984694b3c3cb77dabc691a240e5995127f939675e036c7539a243a7852d"
+    },
+    "fixture_commands_reused_after_dump_assertion_fix": true
+  },
+  "retail": {
+    "gow1": {
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_SHA256": "56e4d124e8c309bfcb6a93a32891b12d50469f91e1c90a59eb0e38f08153fee8",
+      "origin_SHA256": "97e422661767f356b0234dc80d6559cc954d3474b58a19d63d88843deb5598fb",
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14265909,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "e386f8a19d327c3fbce3b1a20a08980c3f6f71026004108ac85409ba42890d33"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14707134,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "e56bdcc98c418d44b43d6bcc8b7a6898a9a43d06cd700c69d8ce21e0fbca7252"
+        }
+      ]
+    },
+    "gow2": {
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_SHA256": "27d17dc3df6183b5c1ab7a1577cebcda3cacdeefcc82107ef97ff0686fcac5dc",
+      "origin_SHA256": "88d0792b3d1a9b778565c96da12e2c9696af16f05b4b7842ce8b68e7001b0c34",
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4852223,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "3ea6c63024dafdc6d641208781cacafac06aea12e37a90453607c87a7a9622dc"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4867770,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "f023740a0821852217c5c6e894ecebbaf8a4eceacb49ebf4f40201308c8c1ede"
+        }
+      ]
+    }
+  },
+  "retail_and_fixture_checkout_access_denied": true,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-14/C704-macos-vu-package/C704-macos-proof.zip",
+    "sha256": "f09ae6d21c6b9de80f03df18bbb678bd7967c88c144fbda9a0034dce66892d93",
+    "entries": 32,
+    "bytes": 65290
+  },
+  "reproduction": [
+    "Use the verified 9fcb76b Metal package as the --gs-input-package for scripts/package_smoke.py.",
+    "Pass --keep-consumer and --retain. Run the VU and retail exercise after the consumer check across the isolated user profiles.",
+    "Run scripts/package_smoke.py --upgrade PREDECESSOR CANDIDATE using the two retained delivery pairs.",
+    "Run signatures.py on the extracted package. Run scripts/check.sh after installing the public evidence receipt."
+  ],
+  "limits": [
+    "The host is a prepared Apple Silicon Mac. These tests cover a fresh package extraction and new consumer profiles.",
+    "Game runs are headless with dummy audio. Multi-platform CI of this source revision, clean user hosts, physical x86 devices and applicable Apple trust are separate gates."
+  ]
+}

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | CI passed for `7d01324` on all three targets. The Metal ZIP passed a synthetic ISO on the prepared Mac, and the TAR.GZ passed launch and repair in clean Debian. The final revision, installation on user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI](../evidence/m7-hosted-main-7d01324.json) · [Metal](../evidence/macos-metal-7d01324-apfs.json) · [Linux](../evidence/linux-x86-ci-7d01324-clean-consumer-c677.json) |
+| M7 — Distribution | Partial | CI passed for `9fcb76b` on all three targets, with launch and repair in clean x86_64 VMs. The `7b1b50f` Metal ZIP passed APFS extraction on the prepared Mac. The final revision, installation on user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](../evidence/macos-metal-vu-package-c704.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2377,6 +2377,14 @@ stretched output does not satisfy the requirement.
   reached the foreground. The owner confirmed startup in an attended
   test. [C695](../evidence/macos-metal-9fcb76b-c695.json) ·
   [Attended session](../evidence/macos-metal-9fcb76b-attended.json).
+  C704 repeats the local qualification with the `7b1b50f` ZIP. It rejects
+  a partial executable and a mixed installation. Repair and migration
+  from `9fcb76b` preserve the synthetic resume with the same cycle count,
+  hashes and modification times for seven protected files. The newly
+  compiled runner reproduces all five VU1 MAC and STATUS cases. Both
+  games build from their ISOs. The four headless 1×/2× boots preserve
+  the cards and complete 1,500 frames each.
+  [C704](../evidence/macos-metal-vu-package-c704.json).
 - [x] Verify the `9fcb76b` Linux and Windows packages in CI and in clean
   offline VMs. CI runs a synthetic ISO through Vulkan/Lavapipe and
   D3D12/WARP. Debian amd64 and Windows Server 2022 x64 verify 1,130 and

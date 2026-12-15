@@ -12,7 +12,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato verificado |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local `9fcb76b`](evidence/macos-metal-9fcb76b-c695.json) · [ZIP da CLI base na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local `7b1b50f`](evidence/macos-metal-vu-package-c704.json) · [ZIP da CLI base `9fcb76b` na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [ZIP da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [TAR.GZ da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -24,12 +24,20 @@ marcadores sintéticos de save e cache. O dispositivo de áudio virtual
 do Windows reproduz um tom de controle. A atualização dos dois pacotes
 de `7d01324` para `9fcb76b` passou na CI. [Recibos dos pacotes e VMs](evidence/m7-x86-clean-vms-9fcb76b.json).
 
-O ZIP Metal local de `9fcb76b` passa em uma nova extração APFS no Mac
-preparado. A ISO sintética cobre build, retomada, atualização incremental
-com cancelamento e reparo. GoW II abre em GS/Metal a 2× e tem apresentação
-via WebGPU. O proprietário confirmou a abertura numa sessão acompanhada.
-O ZIP tem assinatura ad hoc. Instalação em Mac limpo e confiança Apple
-seguem abertas. [Provas do ZIP Metal](evidence/macos-metal-9fcb76b-c695.json) ·
+O ZIP Metal local de `7b1b50f` tem 5.168 arquivos e passa em extração
+APFS nova no Mac preparado. A ISO sintética cobre build, retomada,
+atualização incremental com cancelamento e reparo do executável parcial.
+Na atualização de `9fcb76b` para `7b1b50f`, o ZIP recusa a instalação
+mista e retoma o cache sintético com os mesmos ciclos, hashes e horários de
+modificação dos sete arquivos protegidos. O runner GS/Metal compilado pelo
+ZIP reproduz os 1.504 bytes dos cinco casos de MAC e STATUS da VU1 com AOT.
+GoW I e GoW II compilam a partir das ISOs e reabrem pelo cache em 1× e 2×.
+Cada execução sem janela completa 1.500 quadros, com zero erros do GS e
+zero chamadas interpretadas de VU1. Os cartões de teste são preservados.
+Os 11 binários Mach-O passam na verificação estrita de assinatura.
+O pacote usa assinatura ad hoc. O teste acompanhado de GoW II a 2×
+usou o ZIP `9fcb76b`. Instalação em Mac limpo e confiança Apple seguem
+abertas. [Provas do ZIP Metal](evidence/macos-metal-vu-package-c704.json) ·
 [Sessão acompanhada](evidence/macos-metal-9fcb76b-attended.json).
 
 Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
