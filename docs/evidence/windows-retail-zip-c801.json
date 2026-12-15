@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "C801",
+  "date": "2026-12-15",
+  "scope": "The exact C784 Windows ZIP builds God of War I from its ISO with a fresh game state, verifies the profile and completes two bounded cached boots. God of War II passes inspection and the CLI announces AOT recompilation before the host free-space guard stops the VM.",
+  "parents": [
+    "docs/evidence/windows-x86-current-package-c784.json",
+    "docs/evidence/windows-retail-warm-reopen-c779.json",
+    "docs/evidence/windows-retail-zip-c792.json"
+  ],
+  "source": {
+    "commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "tree": "a7ecb91cc523fdd5cfd920c2000b3582ea8bb232"
+  },
+  "package": {
+    "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/candidate/ps2-reloaded-windows-x86_64-1797360631834347900.zip",
+    "bytes": 58102620,
+    "sha256": "b506448d6bc5dfd719bb47c9c9c9cfda2e6afaa4a1a20a046169b9487dddfab2",
+    "launcher_sha256": "b0f2041bbb60c481c22678e51074669c61154fb0097f10b41ef25291caff85b1"
+  },
+  "guest": {
+    "os": "Microsoft Windows Server 2022 Standard Evaluation",
+    "build": "20348",
+    "architecture": "x86_64",
+    "virtual_machine": "QEMU TCG",
+    "prepared_native_dependencies": true,
+    "network_adapters": 0,
+    "backend": "Direct3D 12/WARP",
+    "audio": "SDL dummy",
+    "spu2": "web-recomp",
+    "headless": true
+  },
+  "media": {
+    "volume": "exFAT with an immutable VMDK backing and a disposable writable top layer",
+    "game_iso_bytes": 17056464896,
+    "host_allocated_metadata_bytes": 5509120,
+    "original_isos_opened_read_only": true,
+    "original_iso_sha256_verified_after_shutdown": true
+  },
+  "gow1": {
+    "result": "passed",
+    "profile_initially_absent": true,
+    "iso_bytes": 8522792960,
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "aot_source": "direct-iso",
+    "discovery": {
+      "frames": 600,
+      "cycles": 2955006363,
+      "stop": "frame limit reached",
+      "generated_units": 125,
+      "runtime_log_sha256": "98faa2f253a6b7396d81f6fa5a43992ecdea10cde1b02524f6eb41f4e1c7dafd",
+      "build_log_sha256": "b369ab2406a8545010da61492489552738faa26005a6ef000974d4630e3349b9"
+    },
+    "build_wall_seconds": 2175.13,
+    "verify_stdout": "gow1: hashes and native architecture verified; revision status: fingerprinted-unverified. Gameplay is not certified.",
+    "preserved_test_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "runner_sha256": "9fda80740373acea0ede370de4b303da079391900dc5b6b4331db90ec86b3fb9",
+    "registration_sha256": "8a3b78d35d590dfe0594af3424ef9ce318618a49f56a92a5232fee38cc1a21eb",
+    "origin_sha256": "bba9671112f8aba07bd0e75279ca86757d918b3c9c3a54c000e7a5f80dc19fb8",
+    "c779_matching_fields_at_both_scales": [
+      "scale",
+      "frames",
+      "cycles",
+      "stop",
+      "software_flags",
+      "gs_frames",
+      "gs_qwords",
+      "gs_primitives",
+      "gs_errors",
+      "vu1_interpreted_calls"
+    ],
+    "runs": [
+      {
+        "scale": 1,
+        "frames": 300,
+        "cycles": 1478970367,
+        "stop": "frame limit reached",
+        "software_flags": 2,
+        "adapter_device_luid": "00000000:00003f5d",
+        "gs_frames": 300,
+        "gs_qwords": 20578833,
+        "gs_primitives": 1514788,
+        "gs_errors": 0,
+        "vu1_interpreted_calls": 0,
+        "runtime_log_sha256": "d557de135592fa7b1a5f2baa60cbde52ce9339564c72a2673ff0ecf996555c64",
+        "wall_seconds": 172.17
+      },
+      {
+        "scale": 2,
+        "frames": 300,
+        "cycles": 1478970367,
+        "stop": "frame limit reached",
+        "software_flags": 2,
+        "adapter_device_luid": "00000000:00003f5d",
+        "gs_frames": 300,
+        "gs_qwords": 20578833,
+        "gs_primitives": 1559904,
+        "gs_errors": 0,
+        "vu1_interpreted_calls": 0,
+        "runtime_log_sha256": "e5506b27ed8792f72391aedefac40bd408114ead907cce82ff979c12642f5745",
+        "wall_seconds": 433.74
+      }
+    ]
+  },
+  "gow2": {
+    "result": "interrupted",
+    "iso_bytes": 8533671936,
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "inspect_exit": 0,
+    "last_serial_stage": "AOT_DISCOVERY_START",
+    "serial_stage_meaning": "The harness saw the AOT recompilation announcement, which the launcher emits before invoking the build script.",
+    "last_persisted_guest_file_stage": "COMMAND_START build",
+    "stop_source": "macOS free-space guard"
+  },
+  "host_shutdown": {
+    "reason": "The host volume crossed the configured free-space floor during the GoW II build, after the AOT recompilation announcement.",
+    "floor_bytes": 8589934592,
+    "sampled_free_bytes_at_stop": 8552148992,
+    "maximum_combined_layer_bytes": 548339712,
+    "layer_limit_bytes": 2147483648,
+    "qemu_exit": 0,
+    "duration_seconds": 3419.89,
+    "protected_base_disks_unchanged": true,
+    "full_two_game_trial_passed": false
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C801-windows-retail-zip/C801-windows-retail-zip-proof.zip",
+    "sha256": "a13997a536df7440a426d58fbd5f6b382ca94f34e134ccb6a8f76939c84e9161",
+    "bytes": 92195,
+    "archive_entries": 65,
+    "guest_gow1_result_sha256": "f59af26e64a3db69d7ef30d329522cd44c6791c078c5db633550c267595c4b47",
+    "serial_sha256": "454b154a703fdca06baca8c8e3348b598efe0a2244007ca8dc87e698bf402532",
+    "host_shutdown_sha256": "f18cc3191cb06f2b1e8d4586fb8d10a2e6c1a795c0a6fba5a0d049daec3e2514"
+  },
+  "reproduction": {
+    "recipe_member": "recipe/README.md",
+    "command_members": [
+      "guest/gow1/build-process.json",
+      "guest/gow1/verify-process.json",
+      "guest/gow1/run-1x-process.json",
+      "guest/gow1/run-2x-process.json",
+      "guest/gow2/inspect-process.json"
+    ],
+    "host_commands": [
+      "python3 -B run.py carrier",
+      "python3 -B run.py stage",
+      "python3 -B run.py boot",
+      "python3 -B collect.py"
+    ]
+  },
+  "limits": [
+    "The GoW I ISO-to-build-to-cache path passes on this candidate ZIP in the prepared offline VM.",
+    "GoW II build, verification and cache reopening remain pending.",
+    "Final-revision CI, remaining CLI options, and physical GPU and audio acceptance remain open."
+  ]
+}

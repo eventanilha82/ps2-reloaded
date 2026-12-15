@@ -66,11 +66,15 @@ ZIP registra uma ISO sintética e reabre o cache por oito quadros em
 Direct3D 12/WARP, com áudio dummy.
 [Pacote C784](evidence/windows-x86-current-package-c784.json) · [Execução da ISO](evidence/windows-x86-current-vu-c784.json).
 
-Em outra rodada, a CLI do ZIP `67a9c62` abre GoW I em 1× pelo cache
-registrado no C779. A execução sem janela chega a 300 quadros no
-Direct3D 12/WARP, com desenho do GS, zero erros do GS e cartão preservado.
-O build comercial a frio pelo ZIP, GoW II, a CI final e o aceite físico
-continuam em validação. [Prova C792](evidence/windows-retail-zip-c792.json).
+No C801, a CLI do ZIP `67a9c62` compila GoW I a partir da ISO com estado
+novo e dependências nativas preparadas. Depois de verificar o perfil,
+reabre pelo cache em 1× e 2×. As duas execuções sem janela completam
+300 quadros em Direct3D 12/WARP com áudio dummy, zero erros do GS e
+cartão de teste preservado. GoW II passa na inspeção. Depois que a CLI
+anuncia a recompilação AOT, o monitor encerra a VM ao cruzar o piso de
+8 GiB livres no Mac. O build de GoW II, a CI final e o aceite físico
+seguem em validação.
+[Prova C801](evidence/windows-retail-zip-c801.json).
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP

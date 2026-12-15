@@ -32,10 +32,14 @@ com uma ISO sintética. Omitir `--spu2` seleciona `web-recomp`. O teste usa
 WARP e áudio dummy em uma VM preparada.
 [Direct3D 12](evidence/windows-x86-current-vu-c784.json).
 
-Com a mesma CLI, `run gow1 --native-gs --headless --frames 300 --timeout 600 --scale 1`
-reabre o cache comercial do C779 em WARP, conclui os 300 quadros e
-preserva os arquivos protegidos e o cartão de teste.
-[GoW I no ZIP Windows](evidence/windows-retail-zip-c792.json).
+Com a mesma CLI, `build-gs auto --iso` registra GoW I em estado novo
+com as dependências nativas preparadas. `verify --native-gs` passa e
+`run --native-gs --headless --frames 300 --timeout 1200` reabre o cache
+em 1× e 2× com `--scale`. O C801 confere o motivo de parada, o cartão
+e o encerramento de cada processo. GoW II passa em `inspect`. O monitor
+interrompe o build após o anúncio de recompilação AOT, pelo espaço
+livre do host.
+[C801](evidence/windows-retail-zip-c801.json).
 
 | Superfície | Efeito conferido | Cobertura restante |
 |---|---|---|

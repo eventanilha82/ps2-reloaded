@@ -31,10 +31,13 @@ with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses
 WARP and dummy audio in a prepared VM.
 [Direct3D 12](../evidence/windows-x86-current-vu-c784.json).
 
-With the same CLI, `run gow1 --native-gs --headless --frames 300 --timeout 600 --scale 1`
-reopens the C779 retail cache on WARP, completes 300 frames and preserves
-the protected files and test card.
-[GoW I from the Windows ZIP](../evidence/windows-retail-zip-c792.json).
+With the same CLI, `build-gs auto --iso` registers GoW I with fresh game
+state and prepared native dependencies. `verify --native-gs` passes and
+`run --native-gs --headless --frames 300 --timeout 1200` reopens the cache
+at 1× and 2× with `--scale`. C801 checks the stop reason, card and exit
+of each process. GoW II passes `inspect`. The host free-space guard
+stops the build after the CLI announces AOT recompilation.
+[C801](../evidence/windows-retail-zip-c801.json).
 
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|

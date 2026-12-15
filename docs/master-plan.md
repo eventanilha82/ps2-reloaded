@@ -2949,11 +2949,13 @@ esticar a saída não atende ao critério.
   e roda oito quadros em Direct3D 12/WARP. Os 1.504 bytes do teste VU1
   coincidem com a referência.
   [Pacote C784](evidence/windows-x86-current-package-c784.json) · [Execução da ISO](evidence/windows-x86-current-vu-c784.json).
-  No C792, a CLI desse ZIP abre GoW I pelo cache C779 e completa 300
-  quadros sem janela em 1×, com Direct3D 12/WARP e áudio dummy. Os ciclos
-  e contadores do GS coincidem com a rodada C779 em 1×. O build comercial
-  a frio pelo ZIP e GoW II seguem abertos.
-  [C792](evidence/windows-retail-zip-c792.json).
+  No C801, a CLI desse ZIP gera 125 unidades AOT para GoW I a partir da
+  ISO com estado novo. O perfil passa na verificação de hashes e
+  arquitetura. As reaberturas sem janela em 1× e 2× completam 300 quadros
+  cada em Direct3D 12/WARP com áudio dummy, zero erros do GS e o cartão
+  preservado. GoW II passa na inspeção e a CLI anuncia a recompilação
+  AOT. O monitor encerra a VM abaixo de 8 GiB livres. O build e a
+  reabertura de GoW II seguem abertos. [C801](evidence/windows-retail-zip-c801.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

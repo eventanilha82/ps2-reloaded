@@ -68,11 +68,15 @@ synthetic ISO in a prepared VM and reopens its cache for eight frames with
 Direct3D 12/WARP and dummy audio.
 [C784 package](../evidence/windows-x86-current-package-c784.json) · [ISO execution](../evidence/windows-x86-current-vu-c784.json).
 
-In a separate run, the `67a9c62` ZIP's CLI opens GoW I at 1× from the
-registered C779 cache. The headless Direct3D 12/WARP run reaches 300
-frames with GS drawing, zero GS errors and a preserved card. Cold
-retail builds from the ZIP, GoW II, final CI and physical acceptance
-remain open. [C792 evidence](../evidence/windows-retail-zip-c792.json).
+In C801, the `67a9c62` ZIP's CLI builds GoW I from its ISO with fresh
+game state and prepared native dependencies. After verifying the
+profile, it reopens the cache at 1× and 2×. Both headless runs complete
+300 frames on Direct3D 12/WARP with dummy audio, zero GS errors and a
+preserved test card. GoW II passes inspection. After the CLI announces
+AOT recompilation, the monitor stops the VM when free space on the Mac
+falls below 8 GiB. The GoW II build, final CI and physical acceptance
+remain open.
+[C801 evidence](../evidence/windows-retail-zip-c801.json).
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.

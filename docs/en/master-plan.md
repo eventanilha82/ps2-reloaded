@@ -2915,11 +2915,14 @@ stretched output does not satisfy the requirement.
   the cache and runs eight frames on Direct3D 12/WARP. All 1,504 bytes of
   the VU1 test match the reference.
   [C784 package](../evidence/windows-x86-current-package-c784.json) · [ISO execution](../evidence/windows-x86-current-vu-c784.json).
-  In C792, the ZIP's CLI opens GoW I from the C779 cache and completes
-  300 headless frames at 1× with Direct3D 12/WARP and dummy audio.
-  The cycles and GS counters match the C779 run at 1×. Cold retail
-  builds from the ZIP and GoW II remain open.
-  [C792](../evidence/windows-retail-zip-c792.json).
+  In C801, the ZIP's CLI generates 125 AOT units for GoW I from its ISO
+  with fresh game state. The profile passes hash and architecture checks.
+  Headless cache reopens at 1× and 2× each complete 300 frames on
+  Direct3D 12/WARP with dummy audio, zero GS errors and a preserved card.
+  GoW II passes inspection and the CLI announces AOT recompilation.
+  The monitor stops the VM below 8 GiB free. The GoW II build and cache
+  reopens remain pending.
+  [C801](../evidence/windows-retail-zip-c801.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and
