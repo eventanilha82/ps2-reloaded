@@ -1962,8 +1962,21 @@ a homologação parcial e a campanha completa como critérios explícitos.
   apresentações. A perda de foco ocorre durante o aquecimento.
   As cinco execuções chegam ao limite de quadros e somam 21.355 callbacks
   CoreAudio sem faltas. O trecho em 2× ainda registra 51.204 chamadas VU1
-  interpretadas. O aceite 4K sustentado e a escuta seguem em homologação.
+  interpretadas.
   [C679](evidence/gow1-hydra-sustained-metal-c679.json).
+  O C735 repete os casos em janela 2× e 4× com saída 3840×2160 no Apple M4.
+  Em cerca de 86 s contínuos em foco, o Metal apresenta 59,83 e 59,70
+  quadros/s. Os maiores intervalos foram 33,33 e 83,33 ms. Cada sessão
+  registra 4.271 callbacks CoreAudio sem faltas.
+  [C735](evidence/gow1-hydra-sustained-metal-c735.json).
+  O C736 usa o runner com os 18 programas VU1 compilados no C681. No
+  mesmo trecho, mede 59,92 apresentações/s em janela 2× e 59,74 em 4×
+  com saída 3840×2160, com cerca de 86 s contínuos em foco por rodada.
+  As duas execuções têm zero chamadas VU1 interpretadas e zero faltas em
+  4.271 callbacks CoreAudio por rodada. O percentil 99 fica em 16,67 ms,
+  com máximos de 33,33 ms em 2× e 83,33 ms em 4×. Escuta, fidelidade e
+  desempenho do pacote no fluxo padrão continuam em homologação.
+  [C736](evidence/gow1-hydra-expanded-display-c736.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

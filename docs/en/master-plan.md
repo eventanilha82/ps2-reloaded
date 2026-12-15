@@ -1940,8 +1940,20 @@ and full campaigns explicit.
   94 presentations. Focus is lost during warm-up. All five runs
   reach the frame limit and record 21,355 CoreAudio callbacks with zero
   underruns. The 2× scene still reports 51,204 interpreted VU1 calls.
-  Sustained 4K and listening acceptance remain open.
   [C679](../evidence/gow1-hydra-sustained-metal-c679.json).
+  C735 repeats the 2× window and 4× at 3840×2160 on Apple M4. Over about
+  86 continuous seconds in focus, Metal presents 59.83 and 59.70 frames/s.
+  The longest intervals were 33.33 and 83.33 ms. CoreAudio records 4,271
+  callbacks with zero underruns per session.
+  [C735](../evidence/gow1-hydra-sustained-metal-c735.json).
+  C736 uses the runner with the 18 VU1 programs compiled in C681. On the
+  same route, it measures 59.92 presentations/s in a 2× window and 59.74
+  at 4× with 3840×2160 output, with about 86 continuous seconds in focus
+  per run. Both runs have zero interpreted VU1 calls and zero underruns in
+  4,271 CoreAudio callbacks per run. The 99th-percentile interval is
+  16.67 ms, with peaks of 33.33 ms at 2× and 83.33 ms at 4×. Listening,
+  fidelity and performance in the default package flow remain open.
+  [C736](../evidence/gow1-hydra-expanded-display-c736.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

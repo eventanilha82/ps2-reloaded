@@ -74,11 +74,14 @@ engines and mechanisms with a third retail ISO.
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
-  The owner confirmed GoW II startup at 2× in the `9fcb76b` package. Listening
-  during that package's window transitions, sustained performance, and full
-  acceptance of fidelity, DSP and the default graphics path remain open.
+  The owner confirmed GoW II startup at 2× in the `9fcb76b` package. The
+  GoW I Hydra replay sustains about 60 presentations/s at 2× and at 4× with
+  4K output on the instrumented runner. Listening through package window
+  transitions, performance in the default flow, and full fidelity and DSP
+  acceptance remain open.
   [UHD](../evidence/metal-package-presentation.json) ·
   [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
+  [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
 - **M7 in progress.** CI passed for published revision `9fcb76b` on all
   three targets. Linux and Windows pass first launch and repair in clean
@@ -159,7 +162,9 @@ engines and mechanisms with a third retail ISO.
 | GS/Metal profile through Lahkesis transitions | C667 confirms six window actions per run and zero underruns in 2,254 built-in CoreAudio callbacks. At 2×, the profile prepares 67 variants and reduces creation during drawing from 77 to ten in this replay. [C667](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) |
 | GoW I — Hydra presentation cadence | The altar-to-combat replay measures 59.94 presentations/s at 1× and 59.72 at 3× over about 86 seconds in focus. Focus loss limits the 2×, 4× and UHD samples. The five runs record 21,355 CoreAudio callbacks with zero underruns. The 2× path reports 51,204 interpreted VU1 calls. [C679](../evidence/gow1-hydra-sustained-metal-c679.json) |
 | GoW I — VU1 on the Hydra route | The `7d01324` Metal CLI adds 18 programs via `compile-vu --native-gs`. Interpreted calls drop from 51,204 to zero in the headless replay. Cycles, six captures, whole state, PCM and the card match. [C681](../evidence/gow1-hydra-long-route-aot-c681.json) |
-| GoW I — Hydra in Metal 4× | Both runners complete the same 5,460-frame headless replay from the 4× checkpoint. The expanded profile records zero interpreted VU1 calls. Cycles, GS counters, whole state, PCM, card and six captures match. UHD presentation and listening remain open. [C683](../evidence/gow1-hydra-4x-aot-c683.json) |
+| GoW I — Hydra in Metal 4× | Both runners complete the same 5,460-frame headless replay from the 4× checkpoint. The expanded profile records zero interpreted VU1 calls. Cycles, GS counters, whole state, PCM, card and six captures match. [C683](../evidence/gow1-hydra-4x-aot-c683.json) |
+| GoW I — Hydra at 2× and 4× with 4K output | Over about 86 continuous seconds in focus on the M4, the diagnostic runner measures 59.83 presentations/s in a 2× window and 59.70 at 4× with 3840×2160 output. CoreAudio records zero underruns across 4,271 callbacks per run. [C735](../evidence/gow1-hydra-sustained-metal-c735.json) |
+| GoW I — Hydra with the expanded VU1 profile | On the same route, the expanded runner measures 59.92 presentations/s at 2× and 59.74 at 4× with 4K output. It records zero interpreted VU1 calls and zero CoreAudio underruns in both runs. [C736](../evidence/gow1-hydra-expanded-display-c736.json) |
 | UHD drawable in both GoWs | GoW I at 2× and 4× and GoW II at 4× present at 3840×2160 in the diagnostic window. Focused p99 is 16.67 ms in all three cases. Each run records zero CoreAudio underruns and zero interpreted VU1 calls. [C525](../evidence/metal-uhd-presentation.json) |
 | Windowed ZIP runners | Hydra and Rhodes at Metal 2× confirm app switching, macOS fullscreen, minimize/restore and F11 before and after restore. All four runs record zero audio queue underruns in 2,065 CoreAudio callbacks per run on the built-in output. Focused median GS cadence is 59.8–59.9 FPS. [C534](../evidence/metal-package-window-coreaudio.json) |
 | Displayed frames in the ARM64 package | Hydra and Rhodes have windowed measurements at 1× through 4×. At 4× internal with 3840×2160 UHD output, both focused intervals reach about 59.8 presentations/s and a p99 of 16.67 ms. The 2× transition tests confirm video resumption and zero CoreAudio underruns. Listening remains open. [C537](../evidence/metal-package-presentation.json) |

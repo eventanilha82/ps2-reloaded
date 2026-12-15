@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "id": "C735",
+  "date": "2026-12-15",
+  "build_revision": "bae1ffe918c06f6538a2e6f2935b3ed568a447db",
+  "m4_arm64": true,
+  "game": "God of War I SCUS_973.99",
+  "scene": "The Hydra Attacks: altar, chests, deck, cinematic and combat",
+  "backend": "GS/Metal",
+  "mixer": "web-recomp",
+  "runner_sha256": "6d4cc6ad3ef5628757fdee14787ffa98ccafa73752f266c7b074bc8272c7f96b",
+  "present_probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+  "audio_device": {
+    "status": 0,
+    "available": 1,
+    "transport": 1651274862
+  },
+  "previous_receipt": "docs/evidence/gow1-hydra-metal-scale-c636.json",
+  "previous_proof_sha256": "60c24ef924d5b36e7e080ac819ac9c2b4dc6acd81097a0eafdf8d437ba2269b1",
+  "guest_frames": 5460,
+  "headless_preview": {
+    "stop": [
+      8580,
+      42214614842,
+      "frame limit reached"
+    ],
+    "interpreted_VU1": 51204,
+    "captures": {
+      "frame_03680.ppm": "398697450ea28281b02bf9d8055e14ea51c250c1e86d8e3ef85ff0c99fcb68ae",
+      "frame_04600.ppm": "2d6d56b62be57d28a3adcb6809dd594a03bba6a412b5f2435b5eac7448f1efd9",
+      "frame_05520.ppm": "a5cf015a80bb0469ca60468da48a5386c16e070a62ebf7111888a8a3fe52d245",
+      "frame_06440.ppm": "fc3355ce8583c2c7248e862c5353c2748f51f7a55aa3dd5ee82c1062f670aade",
+      "frame_07360.ppm": "7ce6274f6f6a5ad482281dc0e4eafae3c0365c57224426943eddffdd97247047",
+      "frame_08280.ppm": "829322b313ae08e7cb1e137a5e13e6ce86087c48923e9a9bcafd1a1f04ddace7"
+    }
+  },
+  "warmup_excluded_ms": 5000,
+  "cases": {
+    "4x-uhd": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 4,
+      "mode": "uhd",
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "interpreted_VU1": 51204,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        3840,
+        2160
+      ],
+      "raster_px": [
+        2048,
+        1792
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 5430,
+        "published_acquisitions": 5430,
+        "callbacks": 5430,
+        "callbacks_with_zero_presented_time": 9,
+        "positive_callbacks": 5421,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.500833
+      },
+      "present": {
+        "intervals": 5160,
+        "measured_seconds": 86.434,
+        "presentations_per_second": 59.699,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667,
+        "max_ms": 83.333958,
+        "over_25_ms": 20
+      },
+      "longest_focused_seconds": 86.434,
+      "at_least_60_seconds_focused": true,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 39.5,
+        "GPU_command_ms_per_host_frame": 1.8,
+        "EE_wait_pct": 72.0,
+        "VU_wait_pct": 99.5,
+        "GS_wait_pct": 92.5,
+        "resident_MB": 414.0,
+        "audio_queue_ms": 83.0
+      },
+      "focused_host_samples": 90,
+      "checkpoint_sha256": "2bee72180db15627088b2edfc0b7f351ab6b409b2de4842e4a591d5d28d9fd41"
+    },
+    "2x-window": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 2,
+      "mode": "window",
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "interpreted_VU1": 51204,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "raster_px": [
+        1024,
+        896
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 5449,
+        "published_acquisitions": 5449,
+        "callbacks": 5449,
+        "callbacks_with_zero_presented_time": 8,
+        "positive_callbacks": 5441,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.666833
+      },
+      "present": {
+        "intervals": 5142,
+        "measured_seconds": 85.951,
+        "presentations_per_second": 59.825,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.666958,
+        "max_ms": 33.333708,
+        "over_25_ms": 15
+      },
+      "longest_focused_seconds": 85.951,
+      "at_least_60_seconds_focused": true,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 42.0,
+        "GPU_command_ms_per_host_frame": 0.975,
+        "EE_wait_pct": 71.0,
+        "VU_wait_pct": 100.0,
+        "GS_wait_pct": 93.0,
+        "resident_MB": 319.0,
+        "audio_queue_ms": 87.0
+      },
+      "focused_host_samples": 90,
+      "checkpoint_sha256": "5c215c2e0d79391b96f1064060d0397c1ee8a32647ddc861f307a56070de7578"
+    }
+  },
+  "failure": null,
+  "incomplete_cases": {},
+  "earlier_sustained_proof_sha256": "77dfd993b7f485ccc85fccc9fe816eef668f4f6593d80cdc59dd1cb812d36f3a",
+  "host_before": {
+    "utc": "2026-12-15T09:22:24.543089+00:00",
+    "load_average": [
+      5.359375,
+      4.447265625,
+      4.39599609375
+    ],
+    "concurrent_work": "C733 Windows QEMU guest known running at capability check. C734 headless playback planned to end before timed windows.",
+    "scope": "Current physical Apple M4, pinned C635 runner with C537 presentation probe and bulk C679 route."
+  },
+  "scope": "Scene- and build-specific Apple M4 replay with actual CAMetalDrawable display times and built-in CoreAudio counters. This diagnostic used the C635 runner while the independent Windows build was running in QEMU. Listening, production-package acceptance and the complete games are separate gates.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C735-hydra-sustained/C735-hydra-sustained-proof.zip",
+    "sha256": "e21e53b91741d8b190009927ddc91c1b5d1eb6fe71f461e354012a30a9b0b1d6",
+    "bytes": 740487,
+    "entries": 31,
+    "verification_file_sha256": "4b9663bec1a4b18196d55c893c17ec013b22a685ea4636650ce0b5b20bef41ee",
+    "trace_parser_sha256": "d37b0c1a1cd4382d6cf36043af673266b50a55548a894a0af095d41c715eb933"
+  },
+  "reproduction": {
+    "prepare": "Use a new sibling directory and copy run.py from the archive.",
+    "run": "python3 -B run.py, then inspect the preview and send measure to the process.",
+    "verify": "python3 -B .work/m6-native-window/2026-12-15/C735-hydra-sustained/analyze.py"
+  }
+}
