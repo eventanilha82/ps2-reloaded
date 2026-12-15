@@ -17,7 +17,7 @@ use std::{
     time::{Duration, Instant},
 };
 use windows_sys::Win32::{
-    Foundation::WAIT_OBJECT_0,
+    Foundation::{WAIT_OBJECT_0, WAIT_TIMEOUT},
     System::{
         JobObjects::{
             AssignProcessToJobObject, CreateJobObjectW, IsProcessInJob,
@@ -34,6 +34,18 @@ use windows_sys::Win32::{
         },
     },
 };
+
+#[repr(C)]
+struct JobProcessIds {
+    assigned: u32,
+    listed: u32,
+    ids: [usize; 16],
+}
+
+const _: () = assert!(
+    std::mem::offset_of!(JobProcessIds, ids)
+        == std::mem::offset_of!(JOBOBJECT_BASIC_PROCESS_ID_LIST, ProcessIdList)
+);
 
 struct Job(OwnedHandle);
 impl Job {
@@ -96,37 +108,30 @@ impl Job {
         // SAFETY: the successful query initialized the complete structure.
         Ok(unsafe { info.assume_init() }.ActiveProcesses)
     }
-    fn optional_helper(&self, expected: &Path) -> Option<OwnedHandle> {
-        let mut list = MaybeUninit::<JOBOBJECT_BASIC_PROCESS_ID_LIST>::uninit();
-        // SAFETY: the buffer fits one member. Treat failure or truncation as
-        // unknown survivors so the ordinary failure and cleanup still apply.
+    fn process_ids(&self) -> Option<JobProcessIds> {
+        let mut list = JobProcessIds {
+            assigned: 0,
+            listed: 0,
+            ids: [0; 16],
+        };
+        // SAFETY: this buffer follows the Win32 layout with 16 PID slots.
         let complete = unsafe {
             QueryInformationJobObject(
                 self.0.as_raw_handle(),
                 JobObjectBasicProcessIdList,
-                list.as_mut_ptr().cast(),
-                size_of::<JOBOBJECT_BASIC_PROCESS_ID_LIST>() as u32,
+                (&mut list as *mut JobProcessIds).cast(),
+                size_of::<JobProcessIds>() as u32,
                 null_mut(),
             )
         };
-        if complete == 0 {
-            return None;
-        }
-        // SAFETY: the query succeeded with the correct output size.
-        let list = unsafe { list.assume_init() };
-        if list.NumberOfAssignedProcesses != 1 || list.NumberOfProcessIdsInList != 1 {
-            return None;
-        }
-        let pid = u32::try_from(list.ProcessIdList[0]).ok()?;
+        (complete != 0 && list.assigned == list.listed && list.listed as usize <= list.ids.len())
+            .then_some(list)
+    }
+
+    fn open_member(&self, pid: u32, access: u32) -> Option<OwnedHandle> {
         // SAFETY: the non-inheritable handle is used only after checking
         // membership on that same handle, which also guards against PID reuse.
-        let raw = unsafe {
-            OpenProcess(
-                PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | PROCESS_SYNCHRONIZE,
-                0,
-                pid,
-            )
-        };
+        let raw = unsafe { OpenProcess(access, 0, pid) };
         if raw.is_null() {
             return None;
         }
@@ -140,19 +145,58 @@ impl Job {
         {
             return None;
         }
-        let mut image = vec![0u16; 32_768];
-        let mut length = image.len() as u32;
-        // SAFETY: the buffer capacity and the writable length match the API.
-        if unsafe {
-            QueryFullProcessImageNameW(process.as_raw_handle(), 0, image.as_mut_ptr(), &mut length)
-        } == 0
-        {
+        Some(process)
+    }
+
+    fn optional_helper(&self, expected: &Path) -> Option<OwnedHandle> {
+        let list = self.process_ids()?;
+        if list.listed != 1 {
             return None;
         }
-        let image = OsString::from_wide(&image[..length as usize]);
+        let pid = u32::try_from(list.ids[0]).ok()?;
+        let process = self.open_member(
+            pid,
+            PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | PROCESS_SYNCHRONIZE,
+        )?;
+        let image = process_image(&process)?;
         (rea_launcher::paths::simplify_extended_length(Path::new(&image)) == expected)
             .then_some(process)
     }
+
+    fn describe_members(&self) -> String {
+        let Some(list) = self.process_ids() else {
+            return match self.active() {
+                Ok(count) => format!("{count} active, process list unavailable"),
+                Err(_) => "process list unavailable".into(),
+            };
+        };
+        let mut members = Vec::new();
+        for &id in &list.ids[..list.listed as usize] {
+            let image = u32::try_from(id)
+                .ok()
+                .and_then(|pid| {
+                    self.open_member(pid, PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SYNCHRONIZE)
+                })
+                .and_then(|process| {
+                    // SAFETY: the verified member handle has synchronize access.
+                    if unsafe { WaitForSingleObject(process.as_raw_handle(), 0) } == WAIT_TIMEOUT {
+                        return process_image(&process);
+                    }
+                    None
+                });
+            let detail = match image {
+                Some(path) => format!("PID {id} {path:?}"),
+                None => format!("PID {id} (live image unavailable)"),
+            };
+            members.push(detail);
+        }
+        format!(
+            "{} reported member(s) [{}]",
+            list.listed,
+            members.join(", ")
+        )
+    }
+
     fn wait_empty(&self, limit: Duration) -> Result<bool> {
         let until = Instant::now() + limit;
         loop {
@@ -175,6 +219,19 @@ impl Job {
         );
         Ok(())
     }
+}
+
+fn process_image(process: &OwnedHandle) -> Option<OsString> {
+    let mut image = vec![0u16; 32_768];
+    let mut length = image.len() as u32;
+    // SAFETY: the buffer capacity and the writable length match the API.
+    if unsafe {
+        QueryFullProcessImageNameW(process.as_raw_handle(), 0, image.as_mut_ptr(), &mut length)
+    } == 0
+    {
+        return None;
+    }
+    Some(OsString::from_wide(&image[..length as usize]))
 }
 
 fn reap(child: &mut Child) -> Result<()> {
@@ -265,7 +322,12 @@ pub(crate) fn run(
                         *deadline = Instant::now() + Duration::from_secs(5);
                     } else {
                         // The last process can exit during the identity check.
-                        ensure!(drained()?, "Build root exited with active descendants");
+                        ensure!(
+                            drained()?,
+                            "Build root exited with active descendants (root PID {}, {status}): {}",
+                            child.id(),
+                            job.describe_members()
+                        );
                     }
                 }
             }
@@ -500,6 +562,15 @@ mod tests {
         } else if mode == "cancel-helper" {
             let error = outcome.expect_err("Cancelled drain was accepted");
             ensure!(format!("{error:#}").contains("interrupted or time limit reached"));
+        } else if mode == "helper-and-orphan" {
+            let error = outcome.expect_err("A second surviving process was accepted");
+            let report = format!("{error:#}");
+            let leaf = fs::read_to_string(root.join("leaf.pid"))?;
+            let extra = fs::read_to_string(root.join("extra.pid"))?;
+            ensure!(report.contains("2 reported member(s)"), "{report}");
+            ensure!(report.contains(&format!("PID {leaf} ")), "{report}");
+            ensure!(report.contains(&format!("PID {extra} ")), "{report}");
+            ensure!(report.contains("vctip.exe"), "{report}");
         } else {
             ensure!(
                 outcome.is_err(),

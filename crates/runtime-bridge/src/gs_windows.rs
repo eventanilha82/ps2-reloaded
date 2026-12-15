@@ -481,9 +481,11 @@ pub(crate) fn checked_run(
             .context("Invalid CMake tool path")?,
     )?;
     cmd.args(args);
+    let status = run_logged(&mut cmd, log, Some(Duration::from_secs(limit)), cancel)
+        .with_context(|| format!("CMake invocation {args:?}"))?;
     ensure!(
-        run_logged(&mut cmd, log, Some(Duration::from_secs(limit)), cancel)?.success(),
-        "Windows native build failed; log: {}",
+        status.success(),
+        "CMake invocation {args:?} exited with {status}; log: {}",
         log.display()
     );
     Ok(())

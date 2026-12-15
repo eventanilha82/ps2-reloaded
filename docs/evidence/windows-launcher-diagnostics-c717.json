@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "C717",
+  "date": "2026-12-15",
+  "scope": "MSVC x86_64 launcher diagnostic and Job supervisor tests in an offline Windows Server 2022 VM.",
+  "source": {
+    "source_commit": "99d3528fd093d6e5c38813efec0c93f7a6631551",
+    "source_tree": "7dd0c75837e056a06f72ddfd0c5492bb932c92c3",
+    "diagnostic_tree": "fe61f2a261da13a88b487d465b9d98b931c30ab6",
+    "patch_sha256": "38153540287ebfb95176520a89377660411625decab7f5b690f8eb4e21600f14",
+    "launcher_sha256": "8286d4c8f9e1005bb3c7c89fa0ac63d5e63f09cfc4a2782863112fb1653da20e",
+    "package_sha256": "5bc65cd975feb92f92cdc2cec172d9510b7e743d02c4354879de0843e9818f53"
+  },
+  "host": {
+    "emulator": "QEMU TCG",
+    "rust": "1.100.0 x86_64-pc-windows-msvc",
+    "online_adapters": 0,
+    "archived_base_unchanged": true
+  },
+  "supervisor": {
+    "command": [
+      "cargo",
+      "test",
+      "--release",
+      "--locked",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-p",
+      "runtime-bridge",
+      "--lib",
+      "windows_process::tests",
+      "--",
+      "--test-threads=1"
+    ],
+    "passed": 9,
+    "failed": 0,
+    "ignored_child_fixture": 1,
+    "stdout_SHA256": "fdb5ff1c5754b252bb6441b6b2bd58cb2532206312b712a3bcfba21418eb5e9c"
+  },
+  "launcher": {
+    "synthetic_fixture_exit": 1,
+    "outer_fixture_timed_out": false,
+    "operation": "CMake configure of pinned SDL2 static Windows build",
+    "configured_limit_seconds": 120,
+    "last_sdl_log_line": "-- Looking for immintrin.h",
+    "sdl_log_SHA256": "3325fdfa50dca9fd95ca18561d96a45d2e1b3e06ee905d3a797ada73f4f3edd6",
+    "internal_stop": "The launcher reports the combined cancellation or time-limit branch. The SDL configuration was still reporting compiler checks in the recorded tail.",
+    "guest_shutdown": "normal"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C717-windows-launcher-proof.zip",
+    "sha256": "e8c395b155bf248353ca00636b9902fd8ee29df65459eeb148bb2d62154b91f6",
+    "bytes": 121634,
+    "receipt_member": "C717RUN.JSON",
+    "guest_logs_member": "C717LOG.ZIP",
+    "sdl_log_member": "windows-sdl-dbe5ffef4a092dd2-build-tail.log",
+    "supervisor_log_member": "job-supervisor-tests.stdout"
+  },
+  "limits": "The VU and D3D12 fixture stopped before game registration. The diagnosis records this SDL setup stop independently of the earlier C707 descendant error. The elapsed configure time and a completed native launcher build remain to be validated."
+}

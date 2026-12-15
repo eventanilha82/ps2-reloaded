@@ -2478,6 +2478,11 @@ esticar a saída não atende ao critério.
   um ZIP sintético e o reuso do diretório de fontes. O teste integra
   a sonda da CI Windows desde `cb10d9e`.
   [C713](evidence/windows-system-tar-c713.json).
+  O C717 passa nove testes nativos do supervisor de processos, incluindo
+  a recusa de um descendente inesperado. O ensaio do launcher para
+  durante a configuração do SDL2, na verificação do header `immintrin.h`.
+  A execução da ISO própria por esse launcher permanece em validação.
+  [C717](evidence/windows-launcher-diagnostics-c717.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

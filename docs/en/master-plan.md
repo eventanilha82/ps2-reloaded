@@ -2446,6 +2446,11 @@ stretched output does not satisfy the requirement.
   ZIP and warm source reuse under MSVC. The Windows CI probe includes
   the test from `cb10d9e`.
   [C713](../evidence/windows-system-tar-c713.json).
+  C717 passes nine native process supervisor tests, including rejection
+  of an unexpected descendant. The launcher test stops during SDL2
+  configuration at the `immintrin.h` header check. Running the synthetic
+  ISO with this launcher remains open.
+  [C717](../evidence/windows-launcher-diagnostics-c717.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
