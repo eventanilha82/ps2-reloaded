@@ -162,6 +162,11 @@ engines and mechanisms with a third retail ISO.
   the card. Cached starts after repair and upgrade repeat 40,402,403
   cycles. Linux uses Vulkan/Lavapipe in the VM and preserves the base disk.
   [C785](../evidence/macos-arm64-current-cli-c785.json) · [C786](../evidence/linux-x86-current-cli-c786.json).
+  C795 uses the same Linux TAR.GZ's CLI to build both GoW ISOs, verify
+  their profiles and reopen the games from cache at 1× and 2×. The four
+  boots complete 600 frames each, with zero GS errors and cycles
+  matching C765. The offline Debian amd64 VM uses Vulkan/Lavapipe and
+  dummy audio. [C795](../evidence/linux-x86-retail-package-c795.json).
   The Windows ZIP at the same revision passes the MSVC build and the
   1,212-file inventory. A clean VM opens the CLI, repairs a truncated
   executable, returns to `10aa92c` after rejecting a mixed installation,

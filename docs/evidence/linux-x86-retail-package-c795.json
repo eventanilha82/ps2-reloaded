@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "id": "C795",
+  "date": "2026-12-15",
+  "scope": "Cold direct ISO builds of God of War I and II through the CLI extracted from the exact C786 Linux x86_64 TAR.GZ, followed by verification and four bounded cached boots.",
+  "parents": [
+    "docs/evidence/linux-x86-current-cli-c786.json",
+    "docs/evidence/linux-x86-aligned-retail-c765.json"
+  ],
+  "source": {
+    "commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "tree": "a7ecb91cc523fdd5cfd920c2000b3582ea8bb232"
+  },
+  "package": {
+    "file": "dist/ci/linux-x86_64/67a9c62f9edb6cdcf3a2e06c6533e517832595fe-local-C786/ps2-reloaded-linux-x86_64-1797359108585640910.tar.gz",
+    "sha256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "bytes": 31939185,
+    "inventory_files": 1205,
+    "launcher_sha256": "7b947a4b861f63c4ea73c600316407702bd82e3dbe22ca988c281db9122c6e47",
+    "receipt_sha256": "42f48bbee6a707f204ee831f4e0b567d0ec5885166e7620411f1608d6fdffcd7",
+    "elf64_amd64": true
+  },
+  "environment": {
+    "guest": "Debian 12 amd64 userland under Rosetta in VFKit",
+    "vcpus": 3,
+    "memory_mib": 4096,
+    "network_adapters": 0,
+    "iso_mount": "virtiofs read-only",
+    "backend": "Vulkan",
+    "device": "Lavapipe",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "audio": "SDL dummy",
+    "spu2": "web-recomp",
+    "spu2_option_omitted": true
+  },
+  "execution": {
+    "native_input_pins_verified": true,
+    "package_inventory_unchanged": true,
+    "closed_game_command_groups": 8,
+    "games": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "e5fd6694d57f2ea5aa73564ef9e70532462b708649aed349189ad242b29451ca",
+        "origin_sha256": "57a43e5759eea48a5a240410f64ca7729161b95f716532630ea94ca73536c41e",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "bddf362585cb7ddfc5fb9f8417750c2e6a8eb124a00fdae23eb78a340b4eaf97"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "6900bbbb318f5d5fd2cecff54774b51a527e739d25bd23aa39c5f6ab59928034"
+          }
+        ]
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "a59e2171f9b749f5aaf6f454ed76ed1ecabb9a0aca7587f1057eb44bca5d5e82",
+        "origin_sha256": "ee2c8a6129dc9d2922605c40b5c05feef173b4967a9f200c6e19d6daa0b72579",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "7b5ce21fac7dcb87ffcb1a6474ff966bb41b9b5fbdc99db485819b77dfe46b9c"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "dc2a37a6c785045c12db0cb3553e1f84cfcda39eaeb510c2027ede2d664e2d8b"
+          }
+        ]
+      }
+    },
+    "game_registration": {
+      "gow1": {
+        "cli": "gow1: hashes and native architecture verified; revision status: fingerprinted-unverified. Gameplay is not certified.",
+        "direct": {
+          "aot_source": "direct-iso",
+          "backend": "vulkan",
+          "spu2": "web-recomp",
+          "profile_initially_absent": true,
+          "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+          "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+          "origin_sha256": "57a43e5759eea48a5a240410f64ca7729161b95f716532630ea94ca73536c41e",
+          "build_log_sha256": "140406ace08e444a1600c73f196d3a544e1c270c9453e4734f48d2e57129c154"
+        }
+      },
+      "gow2": {
+        "cli": "gow2: hashes and native architecture verified; revision status: fingerprinted-unverified. Gameplay is not certified.",
+        "direct": {
+          "aot_source": "direct-iso",
+          "backend": "vulkan",
+          "spu2": "web-recomp",
+          "profile_initially_absent": true,
+          "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+          "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+          "origin_sha256": "ee2c8a6129dc9d2922605c40b5c05feef173b4967a9f200c6e19d6daa0b72579",
+          "build_log_sha256": "993a5a103dedde8eb189c4f9bdb2981c9a6ddf6ab2724e03218853d5c1aa52b5"
+        }
+      }
+    },
+    "comparison_to_c765": {
+      "keys": [
+        "frames",
+        "cycles",
+        "stop",
+        "gs_frames",
+        "gs_qwords",
+        "gs_primitives",
+        "gs_errors",
+        "vu1_interpreted_calls"
+      ],
+      "runs": {
+        "gow1": [
+          {
+            "scale": 1,
+            "differences": {}
+          },
+          {
+            "scale": 2,
+            "differences": {}
+          }
+        ],
+        "gow2": [
+          {
+            "scale": 1,
+            "differences": {}
+          },
+          {
+            "scale": 2,
+            "differences": {}
+          }
+        ]
+      }
+    },
+    "vm_exit": 0,
+    "vm_reaped": true,
+    "vm_group_absent": true,
+    "prepared_base_unchanged": true,
+    "original_iso_metadata_and_test_cards_preserved": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C795-linux-retail/C795-linux-retail-proof.zip",
+    "sha256": "87dba420e2c57382e7a29928910c615a56dcae93d4984041e1f957bf1586b1e0",
+    "entries": 66,
+    "bytes": 69956
+  },
+  "reproduction": {
+    "setup": "Copy the sealed run.py, seal.py and prepare-recipes.py into a fresh sibling of C765, C756 and C786 before preparing the run. Keep those baselines, the C591 boot helper, the C606 and C623 receipts and required files, the C705 pinned Debian base and kernel, the exact C786 TAR.GZ and the two owned ISO and card inputs.",
+    "host_commands": [
+      "python3 -B run.py prepare",
+      "python3 -B run.py boot",
+      "python3 -B seal.py"
+    ],
+    "guest_commands": [
+      "build-gs auto ARCHIVE --iso ISO --frames 1800 --rounds 3",
+      "verify GAME --native-gs",
+      "run GAME --native-gs --headless --frames 600 --timeout 220 --scale N (N=1,2)"
+    ]
+  },
+  "limits": [
+    "The run covers compilation, registration and short headless cached boots in a prepared VM. Full gameplay, physical GPU/audio, final release CI and installation on user machines retain separate acceptance."
+  ]
+}

@@ -43,6 +43,13 @@ compila e executa a ISO sintética em Metal e Vulkan/Lavapipe. O launcher
 do ZIP ARM64 tem assinatura ad hoc. O TAR.GZ foi testado em Debian amd64
 offline via Rosetta. [Mac C785](evidence/macos-arm64-current-cli-c785.json) · [Linux C786](evidence/linux-x86-current-cli-c786.json).
 
+O mesmo TAR.GZ Linux de `67a9c62` compila GoW I e II a partir de ISOs
+em uma VM Debian amd64 offline. A CLI verifica os dois perfis e reabre
+cada jogo pelo cache em 1× e 2×. Os quatro ensaios de 600 quadros
+repetem os ciclos e contadores do GS do C765, com Vulkan/Lavapipe e
+áudio dummy. Os cartões de teste são preservados.
+[Prova C795](evidence/linux-x86-retail-package-c795.json).
+
 O ZIP Windows x86_64 de `67a9c62` é compilado com MSVC e tem 1.212
 arquivos verificados. Em uma VM Windows Server 2022 limpa e offline, a
 CLI passa na abertura, no reparo do executável truncado e na atualização

@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três pacotes locais de `10aa92c` passaram em extração, abertura, reparo e atualização de `cf6e5a4`. A CI da revisão final, o aceite em máquinas de usuário com GPU e áudio físicos x86_64 e a confiança Apple quando aplicável seguem abertos. [Pacotes de `10aa92c`](evidence/native-packages-10aa92c.json) · [CI e VMs de `9fcb76b`](evidence/m7-x86-clean-vms-9fcb76b.json) |
+| M7 — Distribuição | Parcial | Os três candidatos locais de `67a9c62` passaram em extração, abertura, reparo e atualização. A CI da revisão final, o aceite em máquinas de usuário com GPU e áudio físicos x86_64 e a confiança Apple quando aplicável seguem abertos. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -2818,6 +2818,11 @@ esticar a saída não atende ao critério.
   casos de descoberta, as escalas até 8× e o timeout têm recibos da CLI
   entregue. O Mac também repete a atualização incremental nativa.
   [C785](evidence/macos-arm64-current-cli-c785.json) · [C786](evidence/linux-x86-current-cli-c786.json).
+  O C795 confirma o build das duas ISOs de GoW com a CLI extraída do
+  mesmo TAR.GZ Linux. Os perfis passam em `verify --native-gs` e os
+  quatro boots pelo cache em 1× e 2× repetem os ciclos e contadores do
+  C765. O ensaio usa Vulkan/Lavapipe e áudio dummy.
+  [C795](evidence/linux-x86-retail-package-c795.json).
   Os dois pacotes também exigem atualização incremental com a CLI
   extraída, incluindo cancelamento e preservação de cartão/cache.
   O TAR.GZ Linux e o ZIP Windows passaram na CI com ISO própria. As

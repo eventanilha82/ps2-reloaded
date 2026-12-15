@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three local `10aa92c` packages pass extraction, startup, repair and update from `cf6e5a4`. Final-revision native CI, acceptance on user machines with physical x86_64 GPU and audio, and Apple trust where applicable remain open. [`10aa92c` packages](../evidence/native-packages-10aa92c.json) · [`9fcb76b` CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) |
+| M7 — Distribution | Partial | All three local `67a9c62` candidates pass extraction, startup, repair and upgrade. Final-revision native CI, acceptance on user machines with physical x86_64 GPU and audio, and Apple trust where applicable remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2783,6 +2783,11 @@ stretched output does not satisfy the requirement.
   two discovery cases, scales up to 8× and timeout have receipts from the
   shipped CLI. The Mac also repeats the incremental native update.
   [C785](../evidence/macos-arm64-current-cli-c785.json) · [C786](../evidence/linux-x86-current-cli-c786.json).
+  C795 confirms builds from both GoW ISOs through the CLI extracted
+  from the same Linux TAR.GZ. Both profiles pass `verify --native-gs`.
+  The four cached boots at 1× and 2× repeat the C765 cycles and GS
+  counters with Vulkan/Lavapipe and dummy audio.
+  [C795](../evidence/linux-x86-retail-package-c795.json).
   Both packages also require an incremental update through the extracted
   CLI, including cancellation and card/cache preservation.
   The Linux TAR.GZ and Windows ZIP passed in CI with an owned ISO. The

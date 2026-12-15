@@ -45,6 +45,13 @@ launcher signed ad hoc. The TAR.GZ was tested in offline Debian amd64
 under Rosetta.
 [Mac C785](../evidence/macos-arm64-current-cli-c785.json) · [Linux C786](../evidence/linux-x86-current-cli-c786.json).
 
+The same Linux TAR.GZ from `67a9c62` builds GoW I and II from their ISOs
+in an offline Debian amd64 VM. The CLI verifies both profiles and
+reopens each game from cache at 1× and 2×. The four 600-frame runs
+repeat the C765 cycles and GS counters on Vulkan/Lavapipe with dummy
+audio. The test cards are preserved.
+[C795 evidence](../evidence/linux-x86-retail-package-c795.json).
+
 The Windows x86_64 ZIP from `67a9c62` builds with MSVC and has 1,212
 verified files. Its CLI passes first launch, repair of a truncated
 executable and upgrade from `10aa92c` in a clean offline Windows Server
