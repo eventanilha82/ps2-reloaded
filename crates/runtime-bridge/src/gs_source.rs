@@ -5,6 +5,7 @@ use rea_launcher::{fsx, identify, instance};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
+    ffi::OsStr,
     fs,
     io::Read,
     path::{Path, PathBuf},
@@ -324,7 +325,11 @@ pub(crate) fn private_mutable_file(path: &Path) -> Result<()> {
     Ok(())
 }
 
-pub(crate) fn command(ctx: &ContextPaths, base: &Path, program: &str) -> Result<Command> {
+pub(crate) fn command(
+    ctx: &ContextPaths,
+    base: &Path,
+    program: impl AsRef<OsStr>,
+) -> Result<Command> {
     for part in ["home", "tmp", "cache"] {
         private_directory(&base.join(part))?;
     }
@@ -374,6 +379,40 @@ pub(crate) fn command(ctx: &ContextPaths, base: &Path, program: &str) -> Result<
             .env("TMP", base.join("tmp"));
     }
     Ok(command)
+}
+
+#[cfg(windows)]
+pub(crate) fn windows_tar_path() -> Result<PathBuf> {
+    use std::{ffi::OsString, os::windows::ffi::OsStringExt};
+    use windows_sys::Win32::{
+        Foundation::MAX_PATH, System::SystemInformation::GetSystemDirectoryW,
+    };
+
+    let mut directory = [0u16; MAX_PATH as usize];
+    // SAFETY: the API receives the capacity of the writable UTF-16 buffer.
+    let length =
+        unsafe { GetSystemDirectoryW(directory.as_mut_ptr(), directory.len() as u32) } as usize;
+    ensure!(
+        length > 0 && length < directory.len(),
+        "Cannot locate the Windows system directory for archive extraction"
+    );
+    // The pinned dependencies include ZIPs. Use Windows' libarchive tar
+    // even if Git Bash puts GNU tar ahead of it on PATH.
+    let tar = PathBuf::from(OsString::from_wide(&directory[..length])).join("tar.exe");
+    ensure!(
+        tar.is_file(),
+        "Windows system archive tool is missing: {}",
+        tar.display()
+    );
+    Ok(tar)
+}
+
+pub(crate) fn tar_command(ctx: &ContextPaths, base: &Path) -> Result<Command> {
+    #[cfg(windows)]
+    let tar = windows_tar_path()?;
+    #[cfg(not(windows))]
+    let tar = Path::new("tar");
+    command(ctx, base, tar)
 }
 
 pub(crate) fn private_tree(directory: &Path) -> Result<()> {
@@ -591,7 +630,7 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
         fsx::write_atomic(&archive_copy, &bytes)?;
         let log = base.join("extract.log");
         private_mutable_file(&log)?;
-        let mut tar = command(ctx, &stage, "tar")?;
+        let mut tar = tar_command(ctx, &stage)?;
         tar.arg("-xf").arg(&archive_copy).arg("-C").arg(&stage);
         ensure!(
             run_logged(&mut tar, &log, Some(Duration::from_secs(60)), cancel)?.success(),

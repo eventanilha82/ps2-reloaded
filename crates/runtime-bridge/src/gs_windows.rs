@@ -232,7 +232,7 @@ pub(crate) fn tool(tc: &Toolchain, name: &str) -> Result<String> {
 pub(crate) fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
     let mut tools = BTreeMap::new();
     for name in [
-        "cmake", "ninja", "clang-cl", "link", "lib", "rc", "mt", "tar", "ml64",
+        "cmake", "ninja", "clang-cl", "link", "lib", "rc", "mt", "ml64",
     ] {
         tools.insert(
             name.into(),
@@ -240,6 +240,11 @@ pub(crate) fn toolchain(ctx: &ContextPaths) -> Result<Toolchain> {
                 .with_context(|| format!("Installed Windows tool is missing: {name}"))?,
         );
     }
+    #[cfg(windows)]
+    let tar = file_input(&gs_source::windows_tar_path()?)?;
+    #[cfg(not(windows))]
+    let tar = find_tool(ctx, "tar.exe")?.context("Installed Windows tool is missing: tar")?;
+    tools.insert("tar".into(), tar);
     if let Some(tool) = find_tool(ctx, "nasm.exe")? {
         tools.insert("nasm".into(), tool);
     }
@@ -398,7 +403,7 @@ pub(crate) fn prepare_sources(
             fsx::write_atomic(&local, &data)?;
             let log = container.join("extract.log");
             gs_source::private_mutable_file(&log)?;
-            let mut cmd = gs_source::command(ctx, &stage, "tar")?;
+            let mut cmd = gs_source::tar_command(ctx, &stage)?;
             for exclude in &p.exclude {
                 cmd.arg(format!("--exclude={exclude}"));
             }
@@ -924,12 +929,26 @@ mod compact_cache_tests {
         dependency.files = tree.files;
         dependency.bytes = tree.bytes;
         dependency.tree_sha256 = tree.sha256;
-        dependency.archive = "owned.tar".into();
+        #[cfg(windows)]
+        let (archive_name, archive_flags) = ("owned.zip", "-caf");
+        #[cfg(not(windows))]
+        let (archive_name, archive_flags) = ("owned.tar", "-cf");
+        dependency.archive = archive_name.into();
         dependency.exclude.clear();
         let archive = ctx.project.join(&dependency.archive);
+        let mut tar = gs_source::tar_command(&ctx, &checkout)?;
+        #[cfg(windows)]
+        {
+            let system = Path::new(tar.get_program())
+                .parent()
+                .context("Missing Windows system archive directory")?;
+            let project_tools = ctx.project.join(".tools/native/bin");
+            fs::create_dir_all(&project_tools)?;
+            // Give the project tool path a usable executable that cannot unpack the ZIP.
+            fs::copy(system.join("where.exe"), project_tools.join("tar.exe"))?;
+        }
         assert!(
-            std::process::Command::new("tar")
-                .arg("-cf")
+            tar.arg(archive_flags)
                 .arg(&archive)
                 .arg("-C")
                 .arg(&checkout)

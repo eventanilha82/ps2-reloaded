@@ -212,6 +212,8 @@ python3 scripts/package_framework.py --verify .
 
 No Windows, execute na pasta extraída em um PowerShell com o ambiente
 MSVC x64. O build usa `clang-cl`, CMake, Ninja, Python e Git for Windows com Bash.
+O launcher usa o `tar.exe` do diretório de sistema do Windows para extrair
+os arquivos fixados do GS e de suas dependências, incluindo ZIPs.
 
 ```powershell
 python scripts/package_framework.py --verify .
