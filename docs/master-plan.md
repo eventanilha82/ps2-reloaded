@@ -2827,6 +2827,11 @@ esticar a saída não atende ao critério.
   casos de descoberta, as escalas até 8× e o timeout têm recibos da CLI
   entregue. O Mac também repete a atualização incremental nativa.
   [C785](evidence/macos-arm64-current-cli-c785.json) · [C786](evidence/linux-x86-current-cli-c786.json).
+  Em extração nova do mesmo ZIP ARM64, o C798 prepara as dependências
+  fixadas offline e compila os dois GoWs a partir das ISOs. Os perfis passam
+  em `verify --native-gs`. Os quatro boots sem janela, em 1× e 2×,
+  completam 1.500 quadros por ensaio em Metal, com os mesmos ciclos e
+  contadores do GS do C761. [C798](evidence/macos-metal-retail-current-c798.json).
   O C795 confirma o build das duas ISOs de GoW com a CLI extraída do
   mesmo TAR.GZ Linux. Os perfis passam em `verify --native-gs` e os
   quatro boots pelo cache em 1× e 2× repetem os ciclos e contadores do

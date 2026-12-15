@@ -163,6 +163,12 @@ motores e mecanismos com uma terceira ISO comercial.
   A reabertura do cache após o reparo e a atualização repete 40.402.403
   ciclos. O Linux usa Vulkan/Lavapipe na VM, com mídia base preservada.
   [C785](evidence/macos-arm64-current-cli-c785.json) · [C786](evidence/linux-x86-current-cli-c786.json).
+  O C798 usa o mesmo ZIP ARM64 para compilar GoW I e II a partir das ISOs
+  em extração nova no Mac. O bootstrap offline reutiliza as dependências
+  fixadas. Os dois perfis passam em `verify --native-gs`. Os quatro
+  boots pelo cache em 1× e 2× repetem os ciclos e contadores do GS do
+  C761, com Metal, áudio dummy e cartões preservados.
+  [C798](evidence/macos-metal-retail-current-c798.json).
   O C795 usa a CLI desse mesmo TAR.GZ Linux para compilar as duas ISOs
   de GoW, verificar os perfis e reabrir os jogos pelo cache em 1× e 2×.
   Os quatro boots completam 600 quadros cada, com zero erros do GS e

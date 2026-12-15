@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "C798",
+  "date": "2026-12-15",
+  "scope": "Both owned retail ISOs through the exact C785 macOS ARM64 ZIP. Fresh extraction and game state, offline dependency preparation and native GS/Metal.",
+  "parents": [
+    "docs/evidence/macos-arm64-current-cli-c785.json",
+    "docs/evidence/macos-metal-retail-cold-c761.json",
+    "docs/evidence/macos-metal-vu-package-c704.json"
+  ],
+  "source_commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+  "archive": {
+    "file": "dist/ci/macos-aarch64/67a9c62f9edb6cdcf3a2e06c6533e517832595fe-1797359351453490000/ps2-reloaded-macos-arm64-1797358779671590000.zip",
+    "sha256": "ef651f3cbc585c20fbbf9c63d2ae6375c3082a50558045e5f8ef970d3b864dc2",
+    "bytes": 50059399,
+    "inventory_files": 5231,
+    "launcher_sha256": "6f2d07190f81ebe866cdb641565b6d8727853a29fcd226bed3a2f618ebd42fc3",
+    "receipt_sha256": "2f6827842852b72cc18addb0d90e3e81784cb29648a982d84279b63641468fd3",
+    "launcher_signature": "ad-hoc-local, strict verification passed",
+    "notarized": false
+  },
+  "launcher_sha256": "6f2d07190f81ebe866cdb641565b6d8727853a29fcd226bed3a2f618ebd42fc3",
+  "metal_sources_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "games": {
+    "gow1": {
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_SHA256": "fbdf25d23de274b4c300acf33c39444b9fb02e4ff728c36081d9eb86a6478996",
+      "origin_SHA256": "fe5591e3daea7e06124b8a272cf0a7c1292b94dd5bcf6b4a36effb476ae50cd1",
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14265909,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "c33f7fd6a002bc433a401ce15843c95b5dd4c3982e2054a232b4818132c36165"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14707134,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "65f8949191e5a1081faa1027b1b5e2fca6002379fa4d88ed077d0b4cb3b8d337"
+        }
+      ],
+      "comparison_to_c761": [
+        {},
+        {}
+      ],
+      "build": {
+        "generated_units": 125,
+        "exploration_halt": "frame limit reached",
+        "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "build_log_sha256": "e6757ade8b1cd45b884790be85f5029d1c5eca7f26ce115011a856ea31062e2d",
+        "build_seconds": 228.157
+      }
+    },
+    "gow2": {
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_SHA256": "738df629072c8d00b05467959e51fc96b497cba5ef93f04282716a016e113670",
+      "origin_SHA256": "31733ce92120126891700570034f8dceaee81084f04dbb0be52bd4f995431ae6",
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4852223,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "a3f47eeeb80565ba9bea2437ce251400cc813fc7ad44d8e83ec1a3a0c4c6b7e2"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4867770,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "466d5f674111302c49b0ef0640a5980a0632704633253a989540f49f69aa88b9"
+        }
+      ],
+      "comparison_to_c761": [
+        {},
+        {}
+      ],
+      "build": {
+        "generated_units": 128,
+        "exploration_halt": "frame limit reached",
+        "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "build_log_sha256": "5200c7b5575d8770100316a39a452e6816009c71197765e10d791fec7d3d7490",
+        "build_seconds": 112.724
+      }
+    }
+  },
+  "started_with_empty_game_state": true,
+  "dependencies_only_bootstrap": true,
+  "game_runs_offline_and_checkout_access_denied": true,
+  "dependency_preparation_offline": true,
+  "headless_dummy_audio": true,
+  "commands": 16,
+  "preparation": {
+    "command": "bash scripts/bootstrap.sh --dependencies-only",
+    "before_doctor": "The unprepared ZIP reports the missing pinned runtime and exits 1.",
+    "checkout_guard": "Reading Cargo.toml from the checkout is denied by the same profile used for preparation and game runs.",
+    "verified_pins": [
+      "Pinned rea-launcher-sdk at ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+      "Pinned ps2-web-recomp at e026b971324068773eed88bf502437de9e581b6b",
+      "Pinned SDL2 at 5d249570393f7a37e037abf22cd6012a4cc56a71"
+    ],
+    "reused_dependency_paths": [
+      ".tools",
+      ".cache",
+      "third_party/ps2-web-recomp",
+      "third_party/rea-launcher-sdk",
+      "third_party/SDL2"
+    ],
+    "seed_dependency_proof_sha256": "3276868cd4f14a1ac9462ec2d615bf63d21098e07b7ed97e9e7a250fe2601a4d"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C798-macos-retail-current/C798-macos-retail-current.zip",
+    "sha256": "aa1d30f2b58adf4972187f08902616a4974a37998535432dd6911c92f122cb1d",
+    "bytes": 75962,
+    "entries": 65
+  },
+  "reproduction": [
+    "Keep the exact C785 ZIP, its verified offline dependency snapshot, the existing C704 exercise helper and the owned pinned disc and test-card inputs.",
+    "Extract cold.py from the proof to a fresh sibling evidence directory and run python3 -B cold.py. It extracts the ZIP outside the checkout, verifies and seeds only dependencies, checks the launcher signature, runs the packaged bootstrap and verifies the pinned sources.",
+    "For each owned ISO, the packaged CLI uses inspect, build-gs auto, verify --native-gs and cached boots in 1\u00d7 and 2\u00d7. The test compares the stops, cycles, GS counts and interpreted VU1 calls with C761."
+  ],
+  "limits": [
+    "Prepared macOS ARM64 host with its existing Command Line Tools and Python. The dependency-only bootstrap uses an already verified offline snapshot.",
+    "The four game sessions are bounded headless starts with dummy audio. Window, physical audio, sustained performance and campaigns have separate acceptance criteria.",
+    "The ZIP uses ad hoc signing. Final native CI, acceptance on clean target hosts, physical x86_64 GPU/audio and applicable Apple trust remain open."
+  ]
+}

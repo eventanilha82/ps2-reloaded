@@ -43,6 +43,13 @@ compila e executa a ISO sintética em Metal e Vulkan/Lavapipe. O launcher
 do ZIP ARM64 tem assinatura ad hoc. O TAR.GZ foi testado em Debian amd64
 offline via Rosetta. [Mac C785](evidence/macos-arm64-current-cli-c785.json) · [Linux C786](evidence/linux-x86-current-cli-c786.json).
 
+O mesmo ZIP ARM64 de `67a9c62` compila GoW I e GoW II a partir das ISOs
+em extração nova no Mac preparado. O bootstrap offline reaproveita as
+dependências fixadas. A CLI verifica os dois perfis e reabre cada jogo
+pelo cache em 1× e 2×. Os quatro ensaios de 1.500 quadros repetem os
+ciclos e contadores do GS do C761, com Metal e áudio dummy. Os cartões
+de teste são preservados. [Prova C798](evidence/macos-metal-retail-current-c798.json).
+
 O mesmo TAR.GZ Linux de `67a9c62` compila GoW I e II a partir de ISOs
 em uma VM Debian amd64 offline. A CLI verifica os dois perfis e reabre
 cada jogo pelo cache em 1× e 2×. Os quatro ensaios de 600 quadros

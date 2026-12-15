@@ -162,6 +162,12 @@ engines and mechanisms with a third retail ISO.
   the card. Cached starts after repair and upgrade repeat 40,402,403
   cycles. Linux uses Vulkan/Lavapipe in the VM and preserves the base disk.
   [C785](../evidence/macos-arm64-current-cli-c785.json) · [C786](../evidence/linux-x86-current-cli-c786.json).
+  C798 uses the same ARM64 ZIP to build GoW I and II from their ISOs in
+  a fresh extraction on the Mac. The offline bootstrap reuses the
+  pinned dependencies. Both profiles pass `verify --native-gs`. The four
+  cached boots at 1× and 2× repeat C761's cycles and GS counters with
+  Metal, dummy audio, and preserved cards.
+  [C798](../evidence/macos-metal-retail-current-c798.json).
   C795 uses the same Linux TAR.GZ's CLI to build both GoW ISOs, verify
   their profiles and reopen the games from cache at 1× and 2×. The four
   boots complete 600 frames each, with zero GS errors and cycles

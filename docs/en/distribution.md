@@ -45,6 +45,13 @@ launcher signed ad hoc. The TAR.GZ was tested in offline Debian amd64
 under Rosetta.
 [Mac C785](../evidence/macos-arm64-current-cli-c785.json) · [Linux C786](../evidence/linux-x86-current-cli-c786.json).
 
+The same ARM64 ZIP from `67a9c62` builds GoW I and GoW II from their ISOs
+in a fresh extraction on the prepared Mac. The offline bootstrap reuses
+the pinned dependencies. The CLI verifies both profiles and reopens each
+game from cache at 1× and 2×. The four 1,500-frame runs repeat C761's
+cycles and GS counters with Metal and dummy audio. The test cards are
+preserved. [C798 evidence](../evidence/macos-metal-retail-current-c798.json).
+
 The same Linux TAR.GZ from `67a9c62` builds GoW I and II from their ISOs
 in an offline Debian amd64 VM. The CLI verifies both profiles and
 reopens each game from cache at 1× and 2×. The four 600-frame runs

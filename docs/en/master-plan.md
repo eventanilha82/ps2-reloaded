@@ -2793,6 +2793,11 @@ stretched output does not satisfy the requirement.
   two discovery cases, scales up to 8× and timeout have receipts from the
   shipped CLI. The Mac also repeats the incremental native update.
   [C785](../evidence/macos-arm64-current-cli-c785.json) · [C786](../evidence/linux-x86-current-cli-c786.json).
+  In a fresh extraction of the same ARM64 ZIP, C798 prepares the pinned
+  dependencies offline and builds both GoW games from their ISOs. Both
+  profiles pass `verify --native-gs`. The four headless boots at 1× and 2× each
+  complete 1,500 frames on Metal with C761's cycles and GS counters.
+  [C798](../evidence/macos-metal-retail-current-c798.json).
   C795 confirms builds from both GoW ISOs through the CLI extracted
   from the same Linux TAR.GZ. Both profiles pass `verify --native-gs`.
   The four cached boots at 1× and 2× repeat the C765 cycles and GS
