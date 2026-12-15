@@ -78,15 +78,18 @@ motores e mecanismos com uma terceira ISO comercial.
   em extração independente, reparo, janelas X11 virtuais e nos mesmos cinco
   casos da VU1 em Debian amd64 offline. O TAR.GZ dessa plataforma em
   `cf6e5a4` passa em extração, abertura e reparo com o mesmo launcher e os
-  mesmos insumos do Vulkan. O checklist ainda cobre a CI da
-  revisão final, as opções restantes da CLI, a instalação e recuperação
-  em máquinas de usuário, GPU e áudio físicos em Linux e Windows e
+  mesmos insumos do Vulkan. O ZIP Windows da mesma revisão foi compilado
+  com MSVC offline e passou em extração, abertura e reparo numa VM limpa
+  sem ferramentas de build ou redistribuível MSVC. O checklist ainda
+  cobre a CI da revisão final, as opções restantes da CLI, a instalação
+  e recuperação em máquinas de usuário, GPU e áudio físicos em Linux e Windows e
   confiança Apple conforme o canal.
   [CI e VMs x86_64](evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [CI ARM64](evidence/macos-metal-9fcb76b-c695.json) ·
   [ZIP Metal de `cf6e5a4`](evidence/macos-metal-matched-revision-c708.json) ·
   [ZIP Metal com a correção da VU1](evidence/macos-metal-vu-package-c704.json) ·
   [TAR.GZ Vulkan de `cf6e5a4`](evidence/linux-vulkan-matched-revision-c709.json) ·
+  [ZIP Windows de `cf6e5a4`](evidence/windows-d3d12-matched-revision-c707.json) ·
   [TAR.GZ Vulkan com a correção da VU1](evidence/linux-x86-vu-package-c705.json) ·
   [Sessão acompanhada no Mac](evidence/macos-metal-9fcb76b-attended.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).

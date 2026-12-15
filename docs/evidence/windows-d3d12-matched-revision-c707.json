@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "C707",
+  "date": "2026-12-15",
+  "source_commit": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+  "scope": "Windows x86_64 package build with MSVC in an offline Windows Server 2022 VM. Extraction, CLI startup and repair of the exact ZIP in a separate clean offline Windows VM.",
+  "candidate": {
+    "directory": "dist/ci/windows-x86_64/cf6e5a404bc50c506ce98a88291ebfc1edafb3ba-1797311223036114000",
+    "archive": "ps2-reloaded-windows-x86_64-1797310995477937900.zip",
+    "archive_SHA256": "5bc65cd975feb92f92cdc2cec172d9510b7e743d02c4354879de0843e9818f53",
+    "receipt": "candidate-receipt.json",
+    "receipt_SHA256": "5dac69f3c2f668d0c3cebee30d420082836230e1b9a5a8857a458831faa769b0"
+  },
+  "archive_bytes": 57886659,
+  "inventory_files": 1152,
+  "aligned_candidates": [
+    "C708",
+    "C709"
+  ],
+  "prepared_build": {
+    "source_worktree_dirty": false,
+    "Windows_build": "20348",
+    "online_adapters": 0,
+    "emulator": "QEMU TCG",
+    "guest_cpu": "max,-avx,-avx2,-fma,-f16c,-avx512f",
+    "MSVC_and_Windows_SDK_compile_link_run": true,
+    "launcher_PE32_plus_AMD64": true,
+    "launcher_SHA256": "9c4a138c1982a991ad21937aab96867dfedd5794801b2778aee91eeade3fabe6",
+    "truncated_launcher_bytes_rejected_and_repaired": 4096,
+    "synthetic_save_and_cache_markers_preserved_SHA256_and_mtime": 2
+  },
+  "clean_consumer": {
+    "Windows_build": "20348",
+    "online_adapters": 0,
+    "build_tools_present": false,
+    "MSVC_redistributable_present": false,
+    "Windows_only_PATH": true,
+    "CLI_version": "ps2-reloaded 0.1.0",
+    "CLI_help_passed": true,
+    "same_archive_reapplied": true,
+    "truncated_launcher_bytes_rejected_and_repaired": 128,
+    "synthetic_save_and_cache_markers_preserved_SHA256_and_mtime": 2,
+    "archived_base_unchanged": true
+  },
+  "virtual_audio_control": {
+    "nominal_frequency_hz": 750,
+    "wav_sample_rate_hz": 44100,
+    "wav_channels": 2,
+    "matched_frequency_energy_share": 1.0,
+    "wav_SHA256": "f651f3738fb97c8e0821d11c48d5f7286a1b701c748115ab3480d41e0a33f3ea",
+    "submitted_through_elevated_Windows_audio_endpoint": true
+  },
+  "initial_native_vu_fixture": {
+    "result": "incomplete",
+    "stage": "offline runtime checkout",
+    "reason": "Git bundle from shallow source lacked parents required by fetch."
+  },
+  "proofs": {
+    "prepared_build": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C707-windows-proof.zip",
+      "bytes": 88253,
+      "SHA256": "3475b723d773371b335d12ddc2283374a06a97e053a3769c9e9ab711a46fd598",
+      "entries": 49
+    },
+    "clean_consumer": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C707-windows-clean-consumer-proof.zip",
+      "SHA256": "eff26ffe3b109f265378621837ac9f6d1cbce52d4323265a8d86e6cb8d398405",
+      "bytes": 25572,
+      "entries": 11
+    }
+  },
+  "limits": [
+    "The audio control measures a synthetic tone on a virtual HDA device.",
+    "Game execution, the Windows native VU fixture, physical GPU and audio, and CI at the final revision have separate acceptance criteria."
+  ]
+}

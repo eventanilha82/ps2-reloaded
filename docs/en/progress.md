@@ -76,7 +76,10 @@ engines and mechanisms with a third retail ISO.
   at 1× and 2×. The local `ba454f3` Vulkan TAR.GZ passes standalone extraction,
   repair, virtual X11 windows and the same five VU1 cases in offline
   Debian amd64. The `cf6e5a4` Vulkan TAR.GZ passes extraction, startup and
-  repair with the same launcher and Vulkan inputs. The checklist still
+  repair with the same launcher and Vulkan inputs. The Windows ZIP from
+  the same revision was built with MSVC offline and passed extraction,
+  startup and repair in a clean VM without build tools or the MSVC
+  redistributable. The checklist still
   covers native CI at the final
   revision, remaining CLI options, installation and recovery on user
   machines, physical GPU and audio on Linux and Windows, and Apple trust
@@ -86,6 +89,7 @@ engines and mechanisms with a third retail ISO.
   [`cf6e5a4` Metal ZIP](../evidence/macos-metal-matched-revision-c708.json) ·
   [Metal ZIP with the VU1 fix](../evidence/macos-metal-vu-package-c704.json) ·
   [`cf6e5a4` Vulkan TAR.GZ](../evidence/linux-vulkan-matched-revision-c709.json) ·
+  [`cf6e5a4` Windows ZIP](../evidence/windows-d3d12-matched-revision-c707.json) ·
   [Vulkan TAR.GZ with the VU1 fix](../evidence/linux-x86-vu-package-c705.json) ·
   [Attended Mac session](../evidence/macos-metal-9fcb76b-attended.json) ·
   [M7 criteria](master-plan.md#m7--distribution).

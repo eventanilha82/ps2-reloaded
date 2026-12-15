@@ -13,7 +13,7 @@ game executables, cards or developer caches.
 | Package | Initial architecture | Native GS backend | Verified candidate |
 |---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [Local `cf6e5a4` Metal ZIP](../evidence/macos-metal-matched-revision-c708.json) · [CI `9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | [`9fcb76b` CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | [Local `cf6e5a4` Windows ZIP](../evidence/windows-d3d12-matched-revision-c707.json) · [`9fcb76b` CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [Local `cf6e5a4` Vulkan TAR.GZ](../evidence/linux-vulkan-matched-revision-c709.json) · [`9fcb76b` CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 All three `9fcb76b` CI packages passed inventory verification after download.
@@ -61,6 +61,14 @@ repair preserves the synthetic save marker. The 12 inventory changes
 since `ba454f3` are documentation changes. The ELF launcher and pinned
 Vulkan inputs have the same hashes.
 [C709 receipt](../evidence/linux-vulkan-matched-revision-c709.json).
+
+The `cf6e5a4` Windows x86_64 ZIP was built with MSVC on offline Windows
+Server 2022. Verification covers 1,152 files and the PE32+ AMD64
+launcher. A clean Windows VM without build tools or the MSVC
+redistributable confirmed CLI startup and repair while preserving two
+synthetic save and cache markers. A separate test confirmed a 750 Hz
+tone on the virtual audio output. Game execution with this ZIP and
+physical hardware acceptance remain open. [C707 receipt](../evidence/windows-d3d12-matched-revision-c707.json).
 
 Each package delivers the framework. The user points it at their ISO;
 preparation identifies format/edition, reports known coverage and builds
