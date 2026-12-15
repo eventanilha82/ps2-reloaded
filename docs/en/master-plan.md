@@ -1417,6 +1417,11 @@ open while independent work may continue.
   match the C700 checkpoints in Reloaded. PCSX2 matches the stops and cycle
   counts, with different checkpoint hashes. The victory and full
   campaigns remain open. [C701](../evidence/gow2-steeds-theseus-c701.json).
+  In C702, both activate Rage of the Titans and resume in guard with the
+  same card hash. The leftward semicircle resolves the grab observed in
+  Reloaded. The same input in PCSX2 produces movement during combat.
+  The counter in the reference and the next phase remain open.
+  [C702](../evidence/gow2-theseus-duel-c702.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

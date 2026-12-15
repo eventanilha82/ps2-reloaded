@@ -569,6 +569,12 @@ Os dois exibem a cena de Teseu, registram dois acertos com as lâminas
 e retomam com a luta em andamento. A vitória sobre o chefe segue em
 homologação. [C701](evidence/gow2-steeds-theseus-c701.json).
 
+No C702, L3 e R3 ativam a Fúria dos Titãs nos dois runtimes. No Reloaded,
+o gesto de cima para baixo pela esquerda libera Kratos do agarrão de
+Teseu. No controle com analógico neutro, o indicador persiste no quadro
+correspondente. Os dois retomam em guarda, com o cartão intacto.
+[C702](evidence/gow2-theseus-duel-c702.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

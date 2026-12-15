@@ -181,6 +181,15 @@ a corda sobe e o salto termina no primeiro patamar. A progressão segue
 até a abertura do combate com Teseu nos dois runtimes.
 [C701](evidence/gow2-steeds-theseus-c701.json).
 
+No C702, dois replays por runtime partem do mesmo checkpoint e mantêm
+os mesmos botões. Um envia o semicírculo do analógico esquerdo e o outro
+mantém o analógico neutro. No Reloaded, as três capturas anteriores ao
+gesto coincidem byte a byte e a primeira captura posterior mostra que o
+indicador do agarrão desaparece após o gesto. O arquivo de entrada do
+PCSX2 confirma os valores do eixo nas amostras previstas. O movimento de
+Kratos muda nesse trecho, e reproduzir o contra-ataque no PCSX2 segue em
+aberto. [C702](evidence/gow2-theseus-duel-c702.json).
+
 Em GoW II, o valor inicial do gerador é `1` no ELF e ambos os runtimes
 alcançam a mesma palavra na parada de 120 quadros sem comandos de menu.
 Na parada de 320, o Reloaded está no menu e o PCSX2 ainda exibe a abertura.

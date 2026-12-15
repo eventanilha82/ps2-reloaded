@@ -1434,6 +1434,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O PCSX2 repete as paradas e os ciclos, com hashes de checkpoint distintos.
   A vitória e as campanhas completas seguem em homologação.
   [C701](evidence/gow2-steeds-theseus-c701.json).
+  No C702, os dois ativam a Fúria dos Titãs e retomam em guarda com o
+  mesmo hash do cartão. O semicírculo à esquerda resolve o agarrão
+  observado no Reloaded. O mesmo ensaio no PCSX2 registra movimento
+  durante o combate. O contra-ataque na referência e a fase seguinte
+  seguem em homologação. [C702](evidence/gow2-theseus-duel-c702.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

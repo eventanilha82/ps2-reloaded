@@ -569,6 +569,12 @@ register two hits with the blades and resume during the fight. Defeating
 the boss remains open.
 [C701](../evidence/gow2-steeds-theseus-c701.json).
 
+In C702, L3 and R3 activate Rage of the Titans in both runtimes. In Reloaded,
+moving the stick from up to down through the left side frees Kratos from
+Theseus's grab. The prompt remains visible at the corresponding frame
+with the stick neutral. Both runtimes resume in guard with the card intact.
+[C702](../evidence/gow2-theseus-duel-c702.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

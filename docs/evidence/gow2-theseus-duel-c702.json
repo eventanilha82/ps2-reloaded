@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "id": "C702",
+  "date": "2026-12-14",
+  "scope": "Paired GoW II Theseus encounter continuations from the C701 retail checkpoints. Compare Rage of the Titans, a left-stick spear-grab response with a neutral-stick control, and reopening the active duel.",
+  "source": {
+    "file": "docs/evidence/gow2-steeds-theseus-c701.json",
+    "sha256": "332abae951c5c550a57148b83e9018a68f80a0b31d4a31477e9afc4f4a63a79d"
+  },
+  "runners": {
+    "reloaded": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51",
+    "pcsx2": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 118651,
+      "sha256": "1d5a1d95c7960872453b6740285f3a75288de1532636e200dc666e8a10bf40e3",
+      "version": 46,
+      "bytes": 46603402
+    },
+    "pcsx2": {
+      "frame": 119301,
+      "sha256": "c1a5a3359f8915bfa8e36cae452972f482acabc22805b8b83f3da1f1fda7f07f",
+      "bytes": 19285663,
+      "ee_ram_sha256": "6b30587afa6f9b1e15dbafc37b8a0fd63b49c395870f557787d05a168a941004"
+    }
+  },
+  "paired_trials": {
+    "rage-and-blade-combos": {
+      "reloaded": {
+        "start": 118651,
+        "stop": [
+          120131,
+          591058920967,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 120130,
+          "sha256": "0413f564dc4d3674b04987e24bc0fd83a75f034235131818ae21194a95c8d314",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 28226
+      },
+      "pcsx2": {
+        "start": 119301,
+        "stop": [
+          120781,
+          594256665819,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 120781,
+          "sha256": "31d265d240be4586f0c4aa147cdbca40d7d1f8f783b328dc95460df0f3824fe6"
+        }
+      }
+    },
+    "pressure-after-rage": {
+      "reloaded": {
+        "start": 120130,
+        "stop": [
+          121480,
+          597696162843,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 121479,
+          "sha256": "f597a29b543bd81425f3f768ab055c8b937333dd0d24a971c1cd4b129fea2e96",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 21114
+      },
+      "pcsx2": {
+        "start": 120781,
+        "stop": [
+          122131,
+          600898827819,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 122131,
+          "sha256": "f16cd4e05f6baf6251b0dc6a5639a0c21c4c0b70fafc8cc33218c00055a6829c"
+        }
+      }
+    },
+    "spear-arc-input": {
+      "reloaded": {
+        "start": 120130,
+        "stop": [
+          120658,
+          593651824203,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 120657,
+          "sha256": "f9828209d4756e1d6cdb15940275620b75cda5ccbdf06e6818797f95c793437b",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 5611
+      },
+      "pcsx2": {
+        "start": 120781,
+        "stop": [
+          121309,
+          596854489179,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 121309,
+          "sha256": "994000a971bb756bff41d9e834bddc7098cf872fe9ca5f5f10872d4bed1dc55c"
+        }
+      }
+    },
+    "spear-arc-neutral": {
+      "reloaded": {
+        "start": 120130,
+        "stop": [
+          120658,
+          593651824205,
+          "frame limit reached"
+        ],
+        "checkpoint": null,
+        "VU1_interpreted_calls": 7213
+      },
+      "pcsx2": {
+        "start": 120781,
+        "stop": [
+          121309,
+          596854489179,
+          "frame limit reached"
+        ],
+        "checkpoint": null
+      }
+    },
+    "spear-early-reopen": {
+      "reloaded": {
+        "start": 120657,
+        "stop": [
+          120827,
+          594483324485,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 120826,
+          "sha256": "4ab30149122bd92f5f5e5f205d8a1642d0404e33ca149b6b1b3170b127b2c3f3",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 2873
+      },
+      "pcsx2": {
+        "start": 121309,
+        "stop": [
+          121479,
+          597690909579,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 121479,
+          "sha256": "45cf94d9568d0c4616148a201bc32db88059b6c08c5055ab7621d3be837f158b"
+        }
+      }
+    }
+  },
+  "left_stick_control": {
+    "reference_movie_changes_only_at_requested_axes": true,
+    "reloaded_identical_before_arc": [
+      "frame_120198.jpg",
+      "frame_120276.jpg",
+      "frame_120354.jpg"
+    ],
+    "reloaded_different_after_arc": [
+      "frame_120432.jpg",
+      "frame_120510.jpg",
+      "frame_120588.jpg"
+    ],
+    "left_stick_events": [
+      "265:lx:128:7",
+      "265:ly:0:7",
+      "272:lx:37:7",
+      "272:ly:37:7",
+      "279:lx:0:7",
+      "279:ly:128:7",
+      "286:lx:37:7",
+      "286:ly:219:7",
+      "293:lx:128:7",
+      "293:ly:255:7"
+    ]
+  },
+  "observations": {
+    "rage-of-the-titans": {
+      "reloaded": {
+        "member": "reloaded/rage-and-blade-combos/frames/frame_118948.jpg",
+        "sha256": "6b486fd2c6134d5c56871485568521deb91b66839d07197b28ab29bd470c0bf3"
+      },
+      "pcsx2": {
+        "member": "pcsx2/rage-and-blade-combos/frames/God of War II_frame119402.jpg",
+        "sha256": "8c652511368053fee557a034ff95c400e7fc75948030ce66624625a20702e412"
+      }
+    },
+    "native-semicircle-prompt": {
+      "reloaded": {
+        "member": "reloaded/pressure-after-rage/frames/frame_120399.jpg",
+        "sha256": "4b55afb62560f19b4278be9404d223f2a3ca749684cf5594ffbd223e01925f05"
+      }
+    },
+    "neutral-extended-branch": {
+      "reloaded": {
+        "member": "reloaded/pressure-after-rage/frames/frame_121203.jpg",
+        "sha256": "6508fe5681f200fe6de9086206746cfe78a45fe501f537b6bf181fb558deb72e"
+      },
+      "pcsx2": {
+        "member": "pcsx2/pressure-after-rage/frames/God of War II_frame121806.jpg",
+        "sha256": "5676f0f94d7d7d05ee7a0e59902f003f384eb2dab5117e17900c1e15cefb575a"
+      }
+    },
+    "arc-pre-input": {
+      "reloaded": {
+        "member": "reloaded/spear-arc-input/frames/frame_120354.jpg",
+        "sha256": "ef82244c7f329760caefdb43025454bfcfdc2df3c308d3efbdaada2935884df7"
+      },
+      "pcsx2": {
+        "member": "pcsx2/spear-arc-input/frames/God of War II_frame120978.jpg",
+        "sha256": "5a8b09a079ba5ecf088a669b4bd32d1aef855db4ede1f756fdd59b64b8021689"
+      }
+    },
+    "neutral-pre-input": {
+      "reloaded": {
+        "member": "reloaded/spear-arc-neutral/frames/frame_120354.jpg",
+        "sha256": "ef82244c7f329760caefdb43025454bfcfdc2df3c308d3efbdaada2935884df7"
+      },
+      "pcsx2": {
+        "member": "pcsx2/spear-arc-neutral/frames/God of War II_frame120978.jpg",
+        "sha256": "5a8b09a079ba5ecf088a669b4bd32d1aef855db4ede1f756fdd59b64b8021689"
+      }
+    },
+    "prompt-cleared-after-arc": {
+      "reloaded": {
+        "member": "reloaded/spear-arc-input/frames/frame_120432.jpg",
+        "sha256": "32f825e5e08a227c1eaf040a4967f5e2e8a03064554ccef0e1bf2108186adb6f"
+      }
+    },
+    "prompt-remains-with-neutral-stick": {
+      "reloaded": {
+        "member": "reloaded/spear-arc-neutral/frames/frame_120432.jpg",
+        "sha256": "777564754121aeaff86cba1cebed9fbab44c1d987bc57727c10cfc9b6573cf57"
+      }
+    },
+    "position-after-arc": {
+      "reloaded": {
+        "member": "reloaded/spear-arc-input/frames/frame_120588.jpg",
+        "sha256": "eb6e4e8f75afac32d6b61a237b52a0127e5f244544ade7ebd30f4e13d430d28b"
+      },
+      "pcsx2": {
+        "member": "pcsx2/spear-arc-input/frames/God of War II_frame121290.jpg",
+        "sha256": "45c13d8874b20a9c764dd80a77b330976e59ac4f29b975e6e3a8c16d56149962"
+      }
+    },
+    "position-with-neutral-stick": {
+      "reloaded": {
+        "member": "reloaded/spear-arc-neutral/frames/frame_120588.jpg",
+        "sha256": "d060f30d5374096219215a0b72e1820cfece46ad9047f925690229af552d9a58"
+      },
+      "pcsx2": {
+        "member": "pcsx2/spear-arc-neutral/frames/God of War II_frame121290.jpg",
+        "sha256": "adc9e32b955a7a8f64f0284b43fd63324db3083fda624f25af7abc74169cf8b1"
+      }
+    },
+    "reopened-duel-in-guard": {
+      "reloaded": {
+        "member": "reloaded/spear-early-reopen/frames/frame_120708.jpg",
+        "sha256": "b81c489158fd10e591cc6667ca043609d29c76c7c6460477d063de7f4bb44b34"
+      },
+      "pcsx2": {
+        "member": "pcsx2/spear-early-reopen/frames/God of War II_frame121356.jpg",
+        "sha256": "1dc40ea76005540da009a6d8167d455ec85c398f0c37badd3a28b42c956c915e"
+      }
+    },
+    "final-combat-samples": {
+      "reloaded": {
+        "member": "reloaded/spear-early-reopen/frames/frame_120816.jpg",
+        "sha256": "471bff0f12d82a6378628b19668b337f7f0208e06025be3646e5d36c61a49554"
+      },
+      "pcsx2": {
+        "member": "pcsx2/spear-early-reopen/frames/God of War II_frame121464.jpg",
+        "sha256": "a471edc9171c5dcd76e8b7885351a8497f720d39d171253b94cfaf3735a3586b"
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "1d5a1d95c7960872453b6740285f3a75288de1532636e200dc666e8a10bf40e3",
+      "target": {
+        "frame": 120826,
+        "sha256": "4ab30149122bd92f5f5e5f205d8a1642d0404e33ca149b6b1b3170b127b2c3f3",
+        "version": 46
+      },
+      "bytes": 46376511,
+      "delta_sha256": "0b4e72eddd7af92510374bf51434470418c4e954e84c20307950ef9854f563e6"
+    },
+    "pcsx2": {
+      "frame": 121479,
+      "sha256": "45cf94d9568d0c4616148a201bc32db88059b6c08c5055ab7621d3be837f158b",
+      "bytes": 19278562,
+      "ee_ram_sha256": "cf293840e4ed0fa21dbd4335957ec2db22e0402c934aa3677d9eebe33d58352b"
+    },
+    "case": "spear-early-reopen",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/C702-theseus-duel-proof.zip",
+    "sha256": "4eb489ade41469f8444a3cf4c6a65cd790ab562f464ae33d1a150b6c7c109ffd",
+    "bytes": 30276057,
+    "entries": 130,
+    "analyzer": {
+      "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/analyze.py",
+      "sha256": "4f69b39eecf590947ea868e36fdc33ae10700fefe5c48c979fc85bb940bb45e7"
+    },
+    "observations": {
+      "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/observations.json",
+      "sha256": "512520684194c2c8fbf6a8c4be52e76b3d0cfd026083fb75cb58a2bd3cdeba8a"
+    }
+  },
+  "reproduction": {
+    "entry": {
+      "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/session.py",
+      "sha256": "b6873175858565c3d255e57cb333a110134dfd693e80159d8d6cd01b0b688b28"
+    },
+    "case_requests": [
+      {
+        "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/requests/03-rage-and-blades.json",
+        "sha256": "7dd5cf74b960609e0e37dbc238600a2acebed661e906d808514c65710bed1429"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/requests/05-pressure-after-rage.json",
+        "sha256": "8a1a0c28b79da2b4170b0dd187dac0fc2ccc8409ff7df804e0fd16f5e68dfdb2"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/requests/08-compare-spear-arc.json",
+        "sha256": "543f772e74d88699f00da6b5d4c20a1ad195c351e2dbbafc80006f76eecb0bdb"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/requests/10-verify-reopen-in-guard.json",
+        "sha256": "c08448487c77c695b57e2a62bdbd09f576d119986fbca457ca0051026bce6077"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C702-theseus-duel/requests/11-seal-spear-duel.json",
+        "sha256": "a8fd3df3ef6db7dcca273022aaab2949fc4bc5365692a70fc50ecc13b73528e4"
+      }
+    ],
+    "procedure": "Start session.py from the project root. Send the listed numbered requests on READY, run analyze.py after sealing, then send the done request."
+  },
+  "limits": [
+    "Both replays activate Rage of the Titans and reopen during the melee phase on unmodified commercial inputs with ordinary controller events and preserved test cards.",
+    "The leftward semicircle clears the observed spear-grab prompt in Reloaded. Its control still shows the prompt at the paired sample and a different outcome in the following screenshots.",
+    "The reference movie contains the same stick movement. The reference previews at the chosen timing show a different melee exchange and position changes. Reproducing the spear counter in the reference remains open.",
+    "A longer neutral-stick branch reaches the death menu in Reloaded and continues melee in PCSX2. The initial runtime checkpoints encode different positions and fight state.",
+    "The next boss phase, the full campaign, and general equivalence of timing and state remain open."
+  ]
+}

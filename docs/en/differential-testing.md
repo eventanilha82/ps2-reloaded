@@ -180,6 +180,14 @@ control, the rope retracts and the jump ends on the original landing.
 Both runtimes continue to the start of the Theseus fight.
 [C701](../evidence/gow2-steeds-theseus-c701.json).
 
+In C702, two replays per runtime use the same checkpoint and button inputs.
+One sends a left-stick semicircle and one keeps the stick neutral. In
+Reloaded, the three captures before the gesture match byte for byte, and
+the first capture afterward shows the grab prompt clearing after the
+gesture. The PCSX2 input movie confirms the expected axis samples.
+Kratos moves differently in that excerpt, and reproducing the counter in
+PCSX2 remains open. [C702](../evidence/gow2-theseus-duel-c702.json).
+
 In GoW II, the generator starts at `1` in the ELF. Both runtimes reach the
 same word at the 120-frame stop with no menu commands. At the 320-frame stop,
 Reloaded is at the title menu while PCSX2 still shows the opening screen.
