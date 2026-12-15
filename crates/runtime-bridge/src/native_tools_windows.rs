@@ -107,7 +107,8 @@ pub fn prepare(ctx: &ContextPaths, cancel: &AtomicBool) -> Result<Build> {
     }
     gs_windows::verify_toolchain(&toolchain)?;
     if !reused {
-        let cmake = gs_windows::CmakeBuild::new(ctx, &base, &toolchain, &log, cancel)?;
+        let tools = gs_windows::WindowsToolDirectory::prepare(ctx, &base)?;
+        let cmake = gs_windows::CmakeBuild::new(ctx, tools.path(), &toolchain, &log, cancel)?;
         cmake.run(
             &gs_windows::configure_args(&source, &directory, &prefix, &toolchain)?,
             90,

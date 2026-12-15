@@ -31,5 +31,24 @@
     "sha256": "9b16286914eecd7c3452b0a02189831485d1a5db4cbd3644ba8cf56f4b8dbbbd",
     "bytes": 38634,
     "entries": 51
+  },
+  "retry_same_package": {
+    "phase": "Private cache audit before zlib configure",
+    "elapsed_seconds": 193.98,
+    "remaining_profile_entry": "home/AppData/Local/Microsoft/Windows/INetCache/Content.IE5",
+    "verified_iso_reused": true,
+    "prior_zlib_log_sha256": "14b5b970985194f84b88ac3390217c46550759921917f3f26fe42136c09663b5",
+    "build_exit": 1,
+    "new_scoped_processes_after_exit": 0,
+    "timed_out": false,
+    "guest_shutdown_exit": 0,
+    "game_aot_started": false,
+    "warp_executed": false,
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C768-windows-aligned-retail/C768-windows-retail-partial.zip",
+      "sha256": "29cc217246dd2d38433a7c03773489db26c638e47fbaf8441c99a9577bb0531a",
+      "bytes": 42547,
+      "entries": 43
+    }
   }
 }

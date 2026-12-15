@@ -46,59 +46,6 @@ pub struct Build {
 
 const METAL_PROFILE_PATCH: &str = "patches/pcsx2-metal-pipeline-profile.toml";
 
-#[cfg(windows)]
-struct WindowsToolDirectory(PathBuf);
-
-#[cfg(windows)]
-impl WindowsToolDirectory {
-    fn prepare(slot: &Path) -> Result<Self> {
-        use std::io::ErrorKind;
-        use std::time::{SystemTime, UNIX_EPOCH};
-
-        let parent = slot.parent().context("Missing Windows GS cache parent")?;
-        let root = parent.with_file_name("gs-tools");
-        match fs::create_dir(&root) {
-            Ok(()) => {}
-            Err(error) if error.kind() == ErrorKind::AlreadyExists => {
-                gs_source::private_directory(&root)?;
-            }
-            Err(error) => return Err(error.into()),
-        }
-        let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
-        let base = root.join(format!("{:x}-{stamp:x}", std::process::id()));
-        fs::create_dir(&base)?;
-        let tools = Self(base);
-
-        // The Windows tool profile may contain system-managed junctions.
-        // Move legacy scratch directories as a unit outside the build cache.
-        let retired = tools.0.with_extension("previous");
-        for name in ["home", "tmp", "cache"] {
-            let legacy = slot.join(name);
-            match fs::symlink_metadata(&legacy) {
-                Ok(meta) => ensure!(
-                    meta.is_dir() && !meta.is_symlink(),
-                    "Legacy GS tool directory must be a private directory: {}",
-                    legacy.display()
-                ),
-                Err(error) if error.kind() == ErrorKind::NotFound => continue,
-                Err(error) => return Err(error.into()),
-            }
-            gs_source::private_directory(&retired)?;
-            fs::rename(&legacy, retired.join(name)).with_context(|| {
-                format!("Cannot move legacy GS tool directory {}", legacy.display())
-            })?;
-        }
-        Ok(tools)
-    }
-}
-
-#[cfg(windows)]
-impl Drop for WindowsToolDirectory {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.0);
-    }
-}
-
 pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String>) -> Result<()> {
     for (name, expected) in inputs {
         let path = if name == "native/macos_autorelease.hpp"
@@ -450,14 +397,12 @@ pub(crate) fn component(
     if windows.is_some() {
         gs_windows::claim_cache_slot(&directory, &revision)?;
     }
-    #[cfg(windows)]
     let tools = windows
-        .map(|_| WindowsToolDirectory::prepare(&directory))
+        .map(|_| gs_windows::WindowsToolDirectory::prepare(ctx, &directory))
         .transpose()?;
-    #[cfg(windows)]
-    let process_directory = tools.as_ref().map_or(directory.as_path(), |tools| &tools.0);
-    #[cfg(not(windows))]
-    let process_directory = directory.as_path();
+    let process_directory = tools
+        .as_ref()
+        .map_or(directory.as_path(), gs_windows::WindowsToolDirectory::path);
     gs_source::private_tree(&directory)?;
     let log = directory.join("build.log");
     gs_source::private_mutable_file(&log)?;
@@ -793,26 +738,32 @@ mod tests {
         fs::hard_link(&seed, slot.join("home/old-profile"))?;
         assert!(gs_source::private_tree(&slot).is_err());
 
-        let tools = WindowsToolDirectory::prepare(&slot)?;
-        assert!(!tools.0.starts_with(&slot));
-        assert!(!slot.join("home").exists());
-        gs_source::private_tree(&slot)?;
-        let legacy = tools.0.with_extension("previous").join("home/old-profile");
-        assert_eq!(fs::read(&legacy)?, b"owned fixture");
         let ctx = ContextPaths {
             state: project.join("state"),
             project: project.clone(),
         };
-        let command = gs_source::command(&ctx, &tools.0, "cmake.exe")?;
+        let tools = gs_windows::WindowsToolDirectory::prepare(&ctx, &slot)?;
+        assert_eq!(
+            tools.path().parent(),
+            Some(project.join(".work/gs-tools").as_path())
+        );
+        assert!(!slot.join("home").exists());
+        gs_source::private_tree(&slot)?;
+        let legacy = tools
+            .path()
+            .with_extension("previous")
+            .join("home/old-profile");
+        assert_eq!(fs::read(&legacy)?, b"owned fixture");
+        let command = gs_source::command(&ctx, tools.path(), "cmake.exe")?;
         assert_eq!(
             command
                 .get_envs()
                 .find(|(key, _)| *key == "USERPROFILE")
                 .and_then(|(_, value)| value)
                 .map(Path::new),
-            Some(tools.0.join("home").as_path())
+            Some(tools.path().join("home").as_path())
         );
-        let current = tools.0.clone();
+        let current = tools.path().to_path_buf();
         drop(tools);
         assert!(!current.exists());
         assert_eq!(fs::read(&seed)?, b"owned fixture");

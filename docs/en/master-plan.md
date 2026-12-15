@@ -2747,7 +2747,8 @@ stretched output does not satisfy the requirement.
   [C765](../evidence/linux-x86-aligned-retail-c765.json).
   In the Windows VM, the same revision stops during a cold zlib configure.
   The supervisor reports CMake exiting with code zero while an MSVC helper
-  remains active. The run stops before game AOT.
+  remains active. The retry stops before CMake when the cache audit finds
+  a link in the tool profile. Both runs stop before game AOT.
   [C768](../evidence/windows-x86-aligned-retail-c768.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery

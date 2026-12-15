@@ -180,6 +180,68 @@ pub(crate) fn claim_cache_slot(directory: &Path, identity: &str) -> Result<()> {
     Ok(())
 }
 
+pub(crate) struct WindowsToolDirectory(PathBuf);
+
+impl WindowsToolDirectory {
+    #[cfg(windows)]
+    pub(crate) fn prepare(ctx: &ContextPaths, slot: &Path) -> Result<Self> {
+        use std::io::ErrorKind;
+
+        let root = ctx.project.join(".work/gs-tools");
+        match fs::create_dir(&root) {
+            Ok(()) => {}
+            Err(error) if error.kind() == ErrorKind::AlreadyExists => {
+                gs_source::private_directory(&root)?;
+            }
+            Err(error) => return Err(error.into()),
+        }
+        let stamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+        let base = root.join(format!("{:x}-{stamp:x}", std::process::id()));
+        fs::create_dir(&base)?;
+        let tools = Self(base);
+
+        // Windows may create system-managed junctions in its process profile.
+        // Move legacy scratch directories as a unit outside the checked cache.
+        let retired = tools.0.with_extension("previous");
+        for name in ["home", "tmp", "cache"] {
+            let legacy = slot.join(name);
+            match fs::symlink_metadata(&legacy) {
+                Ok(meta) => ensure!(
+                    meta.is_dir() && !meta.is_symlink(),
+                    "Legacy Windows tool directory must be a private directory: {}",
+                    legacy.display()
+                ),
+                Err(error) if error.kind() == ErrorKind::NotFound => continue,
+                Err(error) => return Err(error.into()),
+            }
+            gs_source::private_directory(&retired)?;
+            fs::rename(&legacy, retired.join(name)).with_context(|| {
+                format!(
+                    "Cannot move legacy Windows tool directory {}",
+                    legacy.display()
+                )
+            })?;
+        }
+        Ok(tools)
+    }
+
+    #[cfg(not(windows))]
+    pub(crate) fn prepare(_ctx: &ContextPaths, slot: &Path) -> Result<Self> {
+        Ok(Self(slot.to_path_buf()))
+    }
+
+    pub(crate) fn path(&self) -> &Path {
+        &self.0
+    }
+}
+
+#[cfg(windows)]
+impl Drop for WindowsToolDirectory {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 struct FileInput {
     path: PathBuf,
@@ -657,7 +719,6 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let sources = prepare_sources(ctx, &base, archives, &inputs.recipe, cancel)?;
     let directory = compact_cache_slot(&base, &identity);
     gs_source::private_directory(&directory)?;
-    gs_source::private_tree(&directory)?;
     let lock = directory.join("build.lock");
     gs_source::private_mutable_file(&lock)?;
     let guard = instance::single_at(&lock)?;
@@ -666,6 +727,8 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         "Windows dependency build is already active"
     );
     claim_cache_slot(&directory, &identity)?;
+    let tools = WindowsToolDirectory::prepare(ctx, &directory)?;
+    gs_source::private_tree(&directory)?;
     let prefix = directory.join("prefix");
     gs_source::private_directory(&prefix)?;
     let probe_dir = directory.join("probe");
@@ -696,7 +759,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         verify_imports(&prefix, &imports)?;
         origin.c_runtime_checked_units
     } else {
-        let cmake = CmakeBuild::new(ctx, &directory, &inputs.toolchain, &log, cancel)?;
+        let cmake = CmakeBuild::new(ctx, tools.path(), &inputs.toolchain, &log, cancel)?;
         let mut total = 0;
         for p in &inputs.recipe.dependency {
             let build = directory.join(format!("b-{}", p.name));
@@ -799,7 +862,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let log_offset = fs::metadata(&log).map_or(0, |m| m.len());
     let mut check = gs_source::command(
         ctx,
-        &directory,
+        tools.path(),
         probe.to_str().context("Invalid dependency probe path")?,
     )?;
     ensure!(

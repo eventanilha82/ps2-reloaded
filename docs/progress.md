@@ -138,6 +138,8 @@ motores e mecanismos com uma terceira ISO comercial.
   Na VM Windows offline, o C768 verifica o ZIP da mesma revisão e a ISO
   de GoW I. A configuração da zlib termina com código zero e deixa o
   auxiliar do MSVC ativo. O launcher encerra o build antes do AOT.
+  A repetição com o mesmo ZIP para ao encontrar um link no perfil das
+  ferramentas dentro do cache de dependências.
   [C768](evidence/windows-x86-aligned-retail-c768.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,

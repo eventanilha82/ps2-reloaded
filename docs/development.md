@@ -159,7 +159,7 @@ repete esse teste com o binário release já compilado.
 | `.work/gs-wgpu/resources/` | Shaders GS adaptados, header e receipt por hash do manifesto; fora do runner vigente |
 | `.work/gs-wgpu/source/`, `component/` | Fonte verificada, objetos, bibliotecas e fixture do GS experimental; pré-requisitos de desenvolvimento fixados |
 | `.work/gs/` | Objetos e bibliotecas do GS no Windows, com slots curtos vinculados ao SHA-256 completo |
-| `.work/gs-tools/` | Perfis temporários das ferramentas do GS no Windows. Perfis antigos são preservados em diretórios `.previous` quando migram para fora do cache. |
+| `.work/gs-tools/` | Perfis temporários do CMake, dos geradores e das sondas GS/SDL no Windows. Perfis antigos são movidos para `.previous`, fora das árvores de artefatos verificadas. |
 | `.work/gs-wgpu/runners/` | Staging e executáveis GS/AOT experimentais por jogo/revisão; não substituem os receipts normais |
 | `<state-dir>/native-gs/artifacts/` | Cópias verificadas do GS nativo por hash de origem; não dependem dos objetos AOT de build |
 | `<state-dir>/metal-pipelines/` | Perfis descartáveis de seletores observados no GS/Metal, por jogo, escala e origem do runner |

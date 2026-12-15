@@ -137,6 +137,8 @@ engines and mechanisms with a third retail ISO.
   In the offline Windows VM, C768 verifies the ZIP for the same revision
   and the GoW I ISO. The zlib configure exits with code zero and leaves
   the MSVC helper running. The launcher stops the build before AOT.
+  The retry with the same ZIP finds a link in the tool profile inside
+  the dependency cache and stops.
   [C768](../evidence/windows-x86-aligned-retail-c768.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,

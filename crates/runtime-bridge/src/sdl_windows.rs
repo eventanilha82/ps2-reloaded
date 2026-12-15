@@ -111,12 +111,13 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let pin = &recipe.dependency[0];
     let directory = gs_windows::compact_cache_slot(&base, &identity);
     gs_source::private_directory(&directory)?;
-    gs_source::private_tree(&directory)?;
     let lock = directory.join("build.lock");
     gs_source::private_mutable_file(&lock)?;
     let guard = instance::single_at(&lock)?;
     ensure!(guard.is_held(), "Another Windows SDL build is active");
     gs_windows::claim_cache_slot(&directory, &identity)?;
+    let tools = gs_windows::WindowsToolDirectory::prepare(ctx, &directory)?;
+    gs_source::private_tree(&directory)?;
     let prefix = directory.join("prefix");
     gs_source::private_directory(&prefix)?;
     let build = directory.join("build");
@@ -149,7 +150,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
         static_import(&prefix, &imports)?;
         previous.configured_md_units
     } else {
-        let cmake = gs_windows::CmakeBuild::new(ctx, &directory, &toolchain, &log, cancel)?;
+        let cmake = gs_windows::CmakeBuild::new(ctx, tools.path(), &toolchain, &log, cancel)?;
         let mut args = gs_windows::configure_args(&source, &build, &prefix, &toolchain)?;
         args.extend(pin.cmake_args.iter().map(|s| format!("-D{s}")));
         // SDL2's compiler checks can take several minutes on a cold configure.
@@ -197,7 +198,7 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     let offset = fs::metadata(&log)?.len();
     let mut command = gs_source::command(
         ctx,
-        &directory,
+        tools.path(),
         probe.to_str().context("Invalid SDL probe path")?,
     )?;
     ensure!(
