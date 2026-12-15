@@ -67,8 +67,10 @@ engines and mechanisms with a third retail ISO.
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
 - **M7 in progress.** CI passed for published revision `9fcb76b` on all
   three targets. Linux and Windows pass first launch and repair in clean
-  VMs and upgrades between revisions in CI. The local `7b1b50f` Metal ZIP
-  passes APFS extraction, repair, and synthetic cache migration from
+  VMs and upgrades between revisions in CI. The `cf6e5a4` Metal ZIP
+  passes extraction, CLI startup and repair with the same native inputs as
+  the `7b1b50f` ZIP. The `7b1b50f` ZIP passes APFS extraction, repair, and
+  synthetic cache migration from
   `9fcb76b` on a prepared Mac. The ZIP's VU1 test reproduces all five MAC
   and STATUS cases. Both GoWs build through the same ZIP and reopen headless
   at 1× and 2×. The local `ba454f3` Vulkan TAR.GZ passes standalone extraction,
@@ -79,6 +81,7 @@ engines and mechanisms with a third retail ISO.
   where the distribution channel requires it.
   [x86_64 CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [ARM64 CI](../evidence/macos-metal-9fcb76b-c695.json) ·
+  [`cf6e5a4` Metal ZIP](../evidence/macos-metal-matched-revision-c708.json) ·
   [Metal ZIP with the VU1 fix](../evidence/macos-metal-vu-package-c704.json) ·
   [Vulkan TAR.GZ with the VU1 fix](../evidence/linux-x86-vu-package-c705.json) ·
   [Attended Mac session](../evidence/macos-metal-9fcb76b-attended.json) ·

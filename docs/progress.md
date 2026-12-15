@@ -68,8 +68,10 @@ motores e mecanismos com uma terceira ISO comercial.
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
 - **M7 em andamento.** A CI da revisão publicada `9fcb76b` passou nos
   três alvos. Linux e Windows passam na primeira abertura e no reparo em
-  VMs limpas e na atualização entre revisões na CI. O ZIP Metal local
-  de `7b1b50f` passa na extração APFS, no reparo e na migração do cache
+  VMs limpas e na atualização entre revisões na CI. O ZIP Metal de
+  `cf6e5a4` passa na extração, na abertura da CLI e no reparo com os
+  mesmos insumos nativos do ZIP `7b1b50f`. O ZIP de `7b1b50f` passa na
+  extração APFS, no reparo e na migração do cache
   sintético de `9fcb76b` no Mac preparado. O teste da VU1 do ZIP reproduz
   os cinco casos de MAC e STATUS. Os dois GoWs compilam pelo mesmo ZIP e
   reabrem sem janela em 1× e 2×. O TAR.GZ Vulkan local de `ba454f3` passa
@@ -80,6 +82,7 @@ motores e mecanismos com uma terceira ISO comercial.
   confiança Apple conforme o canal.
   [CI e VMs x86_64](evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [CI ARM64](evidence/macos-metal-9fcb76b-c695.json) ·
+  [ZIP Metal de `cf6e5a4`](evidence/macos-metal-matched-revision-c708.json) ·
   [ZIP Metal com a correção da VU1](evidence/macos-metal-vu-package-c704.json) ·
   [TAR.GZ Vulkan com a correção da VU1](evidence/linux-x86-vu-package-c705.json) ·
   [Sessão acompanhada no Mac](evidence/macos-metal-9fcb76b-attended.json) ·

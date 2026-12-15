@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "C708",
+  "date": "2026-12-15",
+  "source_commit": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+  "scope": "Native macOS ARM64 Metal package production, extraction, CLI startup and repair on a prepared Mac.",
+  "candidate": {
+    "directory": "dist/ci/macos-aarch64/cf6e5a404bc50c506ce98a88291ebfc1edafb3ba-1797306593074675000",
+    "archive": "ps2-reloaded-macos-arm64-1797306571073480000.zip",
+    "archive_SHA256": "9bcaa36279844ef4ceab0f34c62e21c6f0d114ba447f44df4f239e015467f21a",
+    "receipt": "candidate-receipt.json",
+    "receipt_SHA256": "8981c9cfb06bb581c36ab4a1d253c8379dd954db3c3ac97f01865ffff22a59ec"
+  },
+  "archive_bytes": 49877010,
+  "inventory_files": 5171,
+  "identity_against_C704": {
+    "predecessor_source_commit": "7b1b50fbb94558b6e211e5986729a58fefc9c1e0",
+    "predecessor_archive_SHA256": "1db85d27c84cc8cb1193c7185160ce0f96badf2f93a47b6e00aae2dc23c50892",
+    "launcher_SHA256_both": "a1b7324ee53e676e8e45db79ba59c66c270bf4713ac0c9f1c92ea44d1ee2e0cb",
+    "pinned_Metal_and_build_tool_inputs_equal": true,
+    "changed_documentation_paths": [
+      "docs/compatibility.md",
+      "docs/differential-testing.md",
+      "docs/distribution.md",
+      "docs/en/compatibility.md",
+      "docs/en/differential-testing.md",
+      "docs/en/distribution.md",
+      "docs/en/master-plan.md",
+      "docs/en/progress.md",
+      "docs/evidence/gow2-theseus-defense-c706.json",
+      "docs/evidence/linux-x86-vu-package-c705.json",
+      "docs/evidence/macos-metal-vu-package-c704.json",
+      "docs/master-plan.md",
+      "docs/progress.md"
+    ],
+    "changed_non_documentation_paths": []
+  },
+  "local_checks": {
+    "source_worktree_dirty": false,
+    "new_APFS_extraction_with_Unicode_and_spaces": true,
+    "architecture": "arm64",
+    "launcher_strict_ad_hoc_signature_verified": true,
+    "notarized": false,
+    "CLI_version": "ps2-reloaded 0.1.0",
+    "CLI_help_and_shell_wrapper_passed": true,
+    "short_launcher_bytes_rejected": 4096,
+    "same_archive_reapplied": true,
+    "synthetic_save_and_cache_markers_preserved_SHA256_and_mtime": 2
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C708-macos-aligned-package/C708-macos-aligned-proof.zip",
+    "SHA256": "2d188b1e44f3d5393878ea4420cb1154416370dfa04d07963368b6eb22ebccba",
+    "entries": 36,
+    "bytes": 11131
+  },
+  "limits": [
+    "C704 supplies the Metal build, VU and game evidence for the identical non-documentation payload.",
+    "Clean macOS, physical A/V and the final CI revision retain their own acceptance criteria."
+  ]
+}

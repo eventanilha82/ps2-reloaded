@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | A CI de `9fcb76b` passou nos três alvos, com abertura e reparo em VMs limpas x86_64. O ZIP Metal de `7b1b50f` e o TAR.GZ Vulkan de `ba454f3` passaram nos testes locais em ambientes preparados. CI da revisão final, máquinas de usuário, GPU e áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI e VMs](evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](evidence/macos-metal-vu-package-c704.json) · [Vulkan](evidence/linux-x86-vu-package-c705.json) |
+| M7 — Distribuição | Parcial | A CI de `9fcb76b` passou nos três alvos, com abertura e reparo em VMs limpas x86_64. O ZIP Metal de `cf6e5a4` passou em extração, abertura e reparo. O TAR.GZ Vulkan de `ba454f3` passou nos testes locais em Debian amd64. CI da revisão final, máquinas de usuário, GPU e áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI e VMs](evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](evidence/macos-metal-matched-revision-c708.json) · [Vulkan](evidence/linux-x86-vu-package-c705.json) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -2423,6 +2423,10 @@ esticar a saída não atende ao critério.
   dois jogos compilam pelas ISOs e os quatro boots sem janela em 1×/2×
   preservam cartões e completam 1.500 quadros cada.
   [C704](evidence/macos-metal-vu-package-c704.json).
+  O C708 confere os 5.171 arquivos do ZIP `cf6e5a4`, a abertura da CLI e
+  o reparo do executável truncado. Os 13 caminhos alterados em relação ao
+  C704 ficam em `docs/`. O launcher assinado e os insumos do Metal têm os
+  mesmos hashes. [C708](evidence/macos-metal-matched-revision-c708.json).
 - [x] Verificar os pacotes Linux e Windows de `9fcb76b` na CI e em VMs
   limpas e offline. A CI executa ISO sintética em Vulkan/Lavapipe e
   D3D12/WARP. Debian amd64 e Windows Server 2022 x64 conferem 1.130 e

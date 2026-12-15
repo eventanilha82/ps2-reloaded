@@ -12,7 +12,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato verificado |
 |---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local `7b1b50f`](evidence/macos-metal-vu-package-c704.json) · [ZIP da CLI base `9fcb76b` na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local `cf6e5a4`](evidence/macos-metal-matched-revision-c708.json) · [ZIP da CLI base `9fcb76b` na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [ZIP da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [TAR.GZ Vulkan local `ba454f3`](evidence/linux-x86-vu-package-c705.json) · [TAR.GZ da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -39,6 +39,13 @@ O pacote usa assinatura ad hoc. O teste acompanhado de GoW II a 2×
 usou o ZIP `9fcb76b`. Instalação em Mac limpo e confiança Apple seguem
 abertas. [Provas do ZIP Metal](evidence/macos-metal-vu-package-c704.json) ·
 [Sessão acompanhada](evidence/macos-metal-9fcb76b-attended.json).
+
+O ZIP Metal de `cf6e5a4` passa na extração APFS, na abertura da CLI e no
+reparo do executável por reaplicação do arquivo. A verificação cobre 5.171
+arquivos, e o reparo preserva o save e o cache sintéticos. As 13 mudanças
+no inventário em relação ao ZIP de `7b1b50f` ficam na documentação. O
+launcher ARM64 assinado e os insumos fixados do Metal têm os mesmos hashes.
+[Recibo C708](evidence/macos-metal-matched-revision-c708.json).
 
 O TAR.GZ Vulkan local de `ba454f3` tem 1.143 arquivos verificados. O
 reparo do executável preserva os bytes e o horário de modificação do
