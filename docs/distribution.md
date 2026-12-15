@@ -17,12 +17,14 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 | Linux | x86_64 | Vulkan | TAR.GZ `10aa92c` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Os três candidatos locais passaram em extração, abertura da CLI, reparo
-e atualização de `cf6e5a4`. No Mac preparado, o ZIP reabre GoW I e II
-em 1× e 2× pelo cache AOT de `7b1b50f`. Os quatro boots sem janela
-completam 1.500 quadros com zero erros do GS e preservam o cartão
-e os arquivos AOT de cada jogo.
+e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
+de dependências, compila GoW I e II a partir das ISOs e gera um cache
+novo por jogo. Os quatro boots sem janela pelo cache, em 1× e 2×,
+completam 1.500 quadros com zero erros do GS e preservam os
+cartões. O mesmo launcher também reabre os caches de `7b1b50f`.
 [Recibos dos três pacotes](evidence/native-packages-10aa92c.json) ·
-[Retomada dos GoWs no Mac](evidence/macos-metal-retail-reopen-c760.json).
+[Compilação das ISOs no Mac](evidence/macos-metal-retail-cold-c761.json) ·
+[Retomada dos caches anteriores](evidence/macos-metal-retail-reopen-c760.json).
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP

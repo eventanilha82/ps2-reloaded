@@ -2644,6 +2644,12 @@ esticar a saída não atende ao critério.
   completam 1.500 quadros cada e repetem ciclos e contadores do GS
   do C704, com cartões e arquivos AOT preservados.
   [C760](evidence/macos-metal-retail-reopen-c760.json).
+  Em uma nova extração do mesmo ZIP, o C761 executa o bootstrap
+  documentado e compila as duas ISOs sem rede, com um cache novo
+  por jogo. O launcher registra 125 unidades AOT em GoW I e
+  128 em GoW II. A verificação e os quatro boots de 1.500 quadros
+  em 1× e 2× passam com cartões preservados e zero chamadas
+  interpretadas de VU1. [C761](evidence/macos-metal-retail-cold-c761.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

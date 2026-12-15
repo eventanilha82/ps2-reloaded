@@ -17,11 +17,14 @@ game executables, cards or developer caches.
 | Linux | x86_64 | Vulkan | `10aa92c` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 All three local candidates pass extraction, CLI startup, repair and update
-from `cf6e5a4`. On the prepared Mac, the ZIP reopens GoW I and II
-at 1× and 2× from the `7b1b50f` AOT cache. The four headless boots complete 1,500
-frames with zero GS errors and preserve each game's card and AOT files.
+from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap
+and builds GoW I and II from the ISOs with a new cache for each game.
+The four headless starts from cache at 1× and 2× complete 1,500
+frames with zero GS errors and preserve both cards. The same launcher
+also reopens the `7b1b50f` caches.
 [Receipts for all three packages](../evidence/native-packages-10aa92c.json) ·
-[GoW cache reuse on Mac](../evidence/macos-metal-retail-reopen-c760.json).
+[GoW ISO builds on Mac](../evidence/macos-metal-retail-cold-c761.json) ·
+[Earlier cache reuse](../evidence/macos-metal-retail-reopen-c760.json).
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.

@@ -125,6 +125,10 @@ engines and mechanisms with a third retail ISO.
   The same Metal ZIP reopens both GoWs at 1× and 2× from the C704
   caches without recompilation, matching the previous cycle counts
   and GS counters. [C760](../evidence/macos-metal-retail-reopen-c760.json).
+  In C761, a fresh extraction of the same ZIP prepares dependencies
+  through bootstrap and builds both ISOs offline with a new cache for each game.
+  The four starts from the new caches match the C704 cycle counts
+  and GS counters. [C761](../evidence/macos-metal-retail-cold-c761.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

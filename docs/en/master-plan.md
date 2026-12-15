@@ -2609,6 +2609,12 @@ stretched output does not satisfy the requirement.
   complete 1,500 frames each and match the C704 cycle counts and
   GS counters, preserving cards and AOT files.
   [C760](../evidence/macos-metal-retail-reopen-c760.json).
+  In a fresh extraction of the same ZIP, C761 runs the documented
+  bootstrap and builds both ISOs offline with a new cache for each game.
+  The launcher registers 125 AOT units in GoW I and 128 in GoW II.
+  Verification and all four 1,500-frame starts at 1× and 2× pass
+  with the cards preserved and zero interpreted VU1 calls.
+  [C761](../evidence/macos-metal-retail-cold-c761.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
