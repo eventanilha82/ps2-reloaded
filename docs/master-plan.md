@@ -665,6 +665,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   preservam vida 100 e os cartões. O mesmo avanço a partir da base chega
   aos soldados no corredor inferior. A saída e o próximo save seguem
   em homologação. [C732](evidence/gow1-athens-minotaur-passage-c732.json).
+  O C737 retoma o ponto anterior à bifurcação. O analógico fica à esquerda
+  por 31 quadros no Reloaded e 38 no PCSX2. Ambos entram no corredor
+  principal com vida 100. A caminhada com os mesmos comandos chega à
+  escada e ao baú verde no fim do corredor. Após o salto e o avanço
+  à esquerda da escada, os dois checkpoints reabrem por 120 quadros com
+  vida 100 e cartões intactos. A saída, a ponte e o próximo save seguem
+  em homologação. [C737](evidence/gow1-athens-main-hall-c737.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

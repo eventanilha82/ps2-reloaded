@@ -660,6 +660,13 @@ open while independent work may continue.
   Fresh resumes preserve 100 health and both memory cards. The same route
   from the base reaches the soldiers in the lower corridor. The exterior
   and next save remain open. [C732](../evidence/gow1-athens-minotaur-passage-c732.json).
+  C737 resumes before the fork. The stick is held left for 31 frames in
+  Reloaded and 38 in PCSX2. Both reach the main hallway at 100 health,
+  then use the same walking inputs to reach the ladder and green chest.
+  After jumping and moving to the left of the ladder, both checkpoints
+  reopen for 120 frames with 100 health and unchanged memory cards.
+  The exterior, bridge and next save remain open.
+  [C737](../evidence/gow1-athens-main-hall-c737.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
