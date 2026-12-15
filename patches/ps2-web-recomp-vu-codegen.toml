@@ -1,9 +1,9 @@
-# Schedule EFU results and preserve pending P across native VU1 dispatch.
+# Carry EFU pending P and emit architectural MAC/STATUS updates in native AOT.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 [[files]]
 path = "vurecomp.cpp"
 before_sha256 = "36da662d9bd830c520058471fc5e6fa38efbb3b0820f135d9c1381b44f267533"
-after_sha256 = "5ae173b6a66610526c70090bac2de3d74b473649b1ce7eef47e2ff0ac2481e74"
+after_sha256 = "dac4875111c59b11fad59f1049f602171813db468bb36b810e4b0e0e895592e4"
 
 [[files.edits]]
 before = '''    return local_vi(o);
@@ -88,3 +88,186 @@ after = '''            l.waits_p = true;
 [[files.edits]]
 before = '''        if (ps2::vuops::p_interlock(lo, hi)) o += "fl.wait_p(r); ";'''
 after = '''        if (l.waits_p) o += "fl.wait_p(r); ";'''
+
+[[files.edits]]
+before = '''    bool sets_flags = false;
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''Upper upper(std::uint32_t hi, bool flags_live) {'''
+after = '''Upper upper(std::uint32_t hi, bool record_mac_history) {'''
+
+[[files.edits]]
+before = '''    if (d == 0 || (target == 0 && !(flags && flags_live))) return u;
+'''
+after = '''    // MAC and sticky STATUS survive E and later microcode uploads. Only the
+    // delayed history can be omitted when this entry has no direct reader.
+    const auto emit_flags = [&](const std::string &value) {
+        std::string code = std::format("flags(r, {}, {}u); ", value, d);
+        if (record_mac_history) code += "fl.set_mac(r.mac, r.status); ";
+        return code;
+    };
+    if (!d) {
+        if (flags) u.post = emit_flags("Reg128{}");
+        return u;
+    }
+    if (target == 0 && !flags) return u;
+'''
+
+[[files.edits]]
+before = '''            u.post = std::format("{{ Reg128 uf; vstore(uf, uv); flags(r, uf, {}u); fl.set_mac(r.mac, r.status); }} ", d);
+            u.sets_flags = true;
+'''
+after = '''            u.post = "{ Reg128 uf; vstore(uf, uv); " + emit_flags("uf") + "} ";
+'''
+
+[[files.edits]]
+before = '''        u.sets_flags = flags;
+        if (flags && flags_live) u.post += std::format("flags(r, {}, {}u); fl.set_mac(r.mac, r.status); ", dst, d);
+'''
+after = '''        if (flags) u.post += emit_flags(dst);
+'''
+
+[[files.edits]]
+before = '''        u.post += std::format("flags(r, uf, {}u); fl.set_mac(r.mac, r.status); }} ", d);
+        u.sets_flags = true;
+'''
+after = '''        u.post += emit_flags("uf") + "} ";
+'''
+
+[[files.edits]]
+before = '''    u.sets_flags = flags;
+    if (flags && flags_live) u.post += std::format("flags(r, {}, {}u); fl.set_mac(r.mac, r.status); ", dst, d);
+'''
+after = '''    if (flags) u.post += emit_flags(dst);
+'''
+
+[[files.edits]]
+before = '''    bool reads_flags = false, reads_status = false;
+'''
+after = '''    bool reads_flags = false;
+'''
+
+[[files.edits]]
+before = '''    case 0x14: c = std::format("set_vi(r, {}, (fl.status() & 0xFFFu) == {}u ? 1u : 0u); ", it, imm12); l.reads_flags = l.reads_status = true; break;
+    case 0x15: l.after_upper = std::format("r.status = (r.status & 0x3Fu) | {}u; fl.force_mac(r.mac, r.status); ", imm12 & 0xFC0u); l.reads_flags = l.reads_status = true; break;
+    case 0x16: c = std::format("set_vi(r, {}, fl.status() & {}u); ", it, imm12); l.reads_flags = l.reads_status = true; break;
+    case 0x17: c = std::format("set_vi(r, {}, (fl.status() & 0xFFFu) | {}u); ", it, imm12); l.reads_flags = l.reads_status = true; break;
+'''
+after = '''    case 0x14: c = std::format("set_vi(r, {}, (fl.status() & 0xFFFu) == {}u ? 1u : 0u); ", it, imm12); l.reads_flags = true; break;
+    case 0x15: l.after_upper = std::format("r.status = (r.status & 0x3Fu) | {}u; fl.force_mac(r.mac, r.status); ", imm12 & 0xFC0u); l.reads_flags = true; break;
+    case 0x16: c = std::format("set_vi(r, {}, fl.status() & {}u); ", it, imm12); l.reads_flags = true; break;
+    case 0x17: c = std::format("set_vi(r, {}, (fl.status() & 0xFFFu) | {}u); ", it, imm12); l.reads_flags = true; break;
+'''
+
+[[files.edits]]
+before = '''bool upper_sets_flags(std::uint32_t hi) { return upper(hi, true).sets_flags; }
+
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''    bool any_status = false, any_flags = false, any_q = false, any_clip = false;
+'''
+after = '''    bool any_flags = false, any_q = false, any_clip = false;
+'''
+
+[[files.edits]]
+before = '''        any_status = any_status || l.reads_status;
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''    std::map<std::uint32_t, bool> live_in;
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''    for (std::uint32_t pc : pcs) live_in[pc] = false;
+    for (bool changed = true; changed;) {
+        changed = false;
+        for (auto it = pcs.rbegin(); it != pcs.rend(); ++it) {
+            const std::uint32_t pc = *it;
+            bool out = false;
+            for (std::int64_t s : successors(pc)) out = out || s < 0 || !in.count(static_cast<std::uint32_t>(s)) || live_in[static_cast<std::uint32_t>(s)];
+            const std::uint32_t hi = word(p.code, pc + 4);
+            bool reader_near = false;
+            for (std::uint32_t k = 1; k <= 3; ++k) {
+                const std::uint32_t q = (pc + 8u * k) & kMask;
+                if (in.count(q) && (lowers[q].reads_flags || lowers[q].branch || lowers[q].jump)) reader_near = true;
+            }
+            const bool kills = upper_sets_flags(hi) && !reader_near;
+            const bool v = lowers[pc].reads_flags || (!kills && out);
+            if (v != live_in[pc]) {
+                live_in[pc] = v;
+                changed = true;
+            }
+        }
+    }
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''upper(word(p.code, pc + 4), true).shadow_reads'''
+after = '''upper(word(p.code, pc + 4), any_flags).shadow_reads'''
+
+[[files.edits]]
+before = '''        bool out_live = false;
+        for (std::int64_t s : successors(pc)) out_live = out_live || s < 0 || !in.count(static_cast<std::uint32_t>(s)) || live_in[static_cast<std::uint32_t>(s)];
+        const Upper u = upper(hi, any_status ? true : (any_flags && out_live));
+'''
+after = '''        const Upper u = upper(hi, any_flags);
+'''
+
+[[files.edits]]
+before = '''"vu::interpret_with_p(fl.transfer_p(r), "'''
+after = '''"vu::interpret_with_pipe(fl, "'''
+
+[[files.edits]]
+before = '''    fl.start(r);\n    fl.start_p(vu::take_pending_p());\n'''
+after = '''    fl.start_vu1(r);\n'''
+
+[[files.edits]]
+before = '''void {}(Vu0Regs &, std::uint8_t *) {{ vu::interpret_with_p(vu::take_pending_p(), {}u, true); }}\n\n'''
+after = '''void {}(Vu0Regs &r, std::uint8_t *) {{ FlagPipe fl; fl.start_vu1(r); vu::interpret_with_pipe(fl, {}u, true); }}\n\n'''
+
+[[files.edits]]
+before = '''    // delayed history can be omitted when this entry has no direct reader.
+'''
+after = '''    // delayed history is needed by local readers and internal continuations.
+'''
+
+[[files.edits]]
+before = '''    bool any_flags = false, any_q = false, any_clip = false;
+'''
+after = '''    bool track_mac = false, any_q = false, track_clip = false;
+'''
+
+[[files.edits]]
+before = '''        any_flags = any_flags || l.reads_flags;
+'''
+after = '''        track_mac = track_mac || l.reads_flags || l.jump;
+'''
+
+[[files.edits]]
+before = '''        any_clip = any_clip || ps2::vu::reads_clip(lo, hi);
+'''
+after = '''        track_clip = track_clip || ps2::vu::reads_clip(lo, hi) || l.jump;
+'''
+
+[[files.edits]]
+before = '''upper(word(p.code, pc + 4), any_flags).shadow_reads'''
+after = '''upper(word(p.code, pc + 4), track_mac).shadow_reads'''
+
+[[files.edits]]
+before = '''        const Upper u = upper(hi, any_flags);
+'''
+after = '''        const Upper u = upper(hi, track_mac);
+'''
+
+[[files.edits]]
+before = '''            if (!any_clip) o += "if (fl.p_pending) ";
+'''
+after = '''            if (!track_clip) o += "if (fl.p_pending) ";
+'''

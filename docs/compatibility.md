@@ -549,10 +549,11 @@ cartões intactos. No Reloaded, o replay contínuo de 4.303 quadros
 iguala os ciclos finais, uma captura bruta compartilhada e o checkpoint
 inteiro da travessia segmentada. [C696](evidence/gow2-steeds-platform-c696.json).
 
-No trecho de 495 quadros antes da plataforma, a ampliação da cobertura
-AOT em Metal 2× preserva ciclos, seis capturas, PCM e cartão. O estado
-final difere nos registradores MAC e STATUS da VU1. A equivalência do
-perfil ampliado segue em aberto. [C697](evidence/gow2-steeds-vu-aot-c697.json).
+No trecho de 495 quadros antes da plataforma, o perfil C697 preserva
+ciclos, seis capturas, PCM e cartão. O checkpoint difere nos registradores
+MAC e STATUS da VU1. Com a correção C699, o AOT em Metal 2× repete o estado
+integral do interpretador nesse trecho, com zero chamadas interpretadas.
+[C697](evidence/gow2-steeds-vu-aot-c697.json) · [C699](evidence/vu1-mac-status-c699.json).
 
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos

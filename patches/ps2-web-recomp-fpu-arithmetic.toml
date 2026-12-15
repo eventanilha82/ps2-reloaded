@@ -188,7 +188,7 @@ after = '''enum Kind { X11, Wayland, Canvas, Metal, Win32 }'''
 [[files]]
 path = "vu_ops.hpp"
 before_sha256 = "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49"
-after_sha256 = "c1ab3450679b1c6a903cdd7271a83c09cfff8ed1942f890d0d3b0b0ab6d3b124"
+after_sha256 = "4578d4bf1c4500bf0a386bd0b74d0f4db3f2c4216544192c4f05ca802c1136bd"
 
 [[files.edits]]
 before = '''#include "cpu.hpp"'''
@@ -463,3 +463,32 @@ after = '''    case 0x7E: {
         break;
     }
 '''
+
+[[files.edits]]
+before = '''namespace ps2::vu {
+'''
+after = '''namespace ps2::vuops { struct FlagPipe; }
+
+namespace ps2::vu {
+'''
+
+[[files.edits]]
+before = '''void interpret_with_p(PendingP pending, std::uint32_t pc, bool fallback = false);
+'''
+after = '''void interpret_with_p(PendingP pending, std::uint32_t pc, bool fallback = false);
+extern const vuops::FlagPipe *g_pending_pipeline;
+void interpret_with_pipe(const vuops::FlagPipe &pipe, std::uint32_t pc, bool fallback = false);
+'''
+
+[[files.edits]]
+before = '''    PS2_VU_INLINE void set_mac(std::uint32_t mac, std::uint32_t status) {'''
+after = '''    PS2_VU_INLINE void start_vu1(const Vu0Regs &r) {
+        if (const auto *pending = vu::g_pending_pipeline) {
+            *this = *pending;
+            vu::g_pending_pipeline = nullptr;
+            return;
+        }
+        start(r);
+        start_p(vu::take_pending_p());
+    }
+    PS2_VU_INLINE void set_mac(std::uint32_t mac, std::uint32_t status) {'''

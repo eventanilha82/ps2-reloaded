@@ -912,6 +912,28 @@ FCGET exposes only the lower 12 bits. This set does not certify the entire
 or game fidelity/performance. No runtime fix was needed: the base already
 passes this domain. [Identities, results and limits](../evidence/vu-clip.json).
 
+## VU1 MAC and STATUS persistence
+
+Generated AOT code and the interpreters share the helper that updates MAC
+and sticky STATUS. The generated code retains the register values across
+entries. A register jump resumes the originating block's pipeline, including
+when the destination uses the interpreter. The flag read delay therefore
+survives the jump. An instruction that overwrites MAC preserves accumulated
+STATUS bits until another operation changes them.
+[VU manual, section 3.3](https://docs.alexrp.com/mips/ee_vu.pdf#page=39).
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vu-flags
+```
+
+The suite covers local reads, two microcode loading orders, accumulation
+after overwriting MAC, and the read window across a `JR` jump. Across the
+jump, the third pair reads the previous MAC and the fourth reads the new
+STATUS. All six native modes match the 1,504 bytes from the PCSX2 2.8.2 VU1
+interpreter with the flag shortcut disabled. The cases cover zero and sign.
+General flag timing and arithmetic exceptions retain separate acceptance
+criteria. [C699](../evidence/vu1-mac-status-c699.json).
+
 ## VU Q register
 
 ```sh

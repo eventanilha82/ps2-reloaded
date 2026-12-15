@@ -1649,6 +1649,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   MAC e STATUS da VU1. Forçar o interpretador no binário ampliado
   reproduz o estado integral de referência. A equivalência e o desempenho
   em janela seguem abertos. [C697](evidence/gow2-steeds-vu-aot-c697.json).
+  No C699, a atualização do runtime conserva MAC e STATUS da VU1 e
+  transporta o pipeline nos saltos internos. Os 495 quadros dos corcéis
+  passam com zero chamadas interpretadas no AOT e com estado integral,
+  ciclos, seis capturas e PCM iguais ao interpretador. O cartão permanece
+  intacto. A cadência e o áudio em janela têm aceite próprio para esse
+  perfil. [C699](evidence/vu1-mac-status-c699.json).
   O C632 compara os runners em janela Metal 2× durante 1.440 quadros de
   combate. Com saída 1920×1440, a cadência medida sobe de 24,27 para 59,96
   apresentações/s. O CoreAudio passa de 264 faltas de amostras a zero.

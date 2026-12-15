@@ -549,10 +549,11 @@ with the cards intact. In Reloaded, the continuous 4,303-frame replay
 matches the segmented run's final cycles, one shared raw capture and the
 complete checkpoint. [C696](../evidence/gow2-steeds-platform-c696.json).
 
-Across the 495 frames before the platform, expanded AOT coverage in
-Metal 2× preserves cycles, six captures, PCM and the card. The final
-state differs in the VU1 MAC and STATUS registers. Equivalence of the
-expanded profile remains open. [C697](../evidence/gow2-steeds-vu-aot-c697.json).
+Across the 495 frames before the platform, the C697 profile preserves
+cycles, six captures, PCM and the card. The checkpoint differs in the
+VU1 MAC and STATUS registers. With the C699 correction, Metal 2× AOT
+matches the interpreter's complete state with zero interpreted calls.
+[C697](../evidence/gow2-steeds-vu-aot-c697.json) · [C699](../evidence/vu1-mac-status-c699.json).
 
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the

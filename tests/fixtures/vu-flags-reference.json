@@ -1,0 +1,38 @@
+{
+  "reference": "PCSX2 2.8.2, VU1 interpreter with vuFlagHack disabled, MTVU disabled.",
+  "elf_sha256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+  "layout_canonical_sha256": "b2c0b76910940e0da2a5bd0fb4b2c2595f6f794ef5682ad03632a5b1134d3980",
+  "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+  "observations": {
+    "reader-loaded-later": [
+      "000000c2",
+      "000000c3",
+      "bf800000",
+      "00000000"
+    ],
+    "reader-in-another-entry": [
+      "000000c2",
+      "000000c3",
+      "bf800000",
+      "00000000"
+    ],
+    "sticky-after-mac-overwrite": [
+      "00000000",
+      "000000c0",
+      "40000000",
+      "40000000"
+    ],
+    "local-reader": [
+      "000000c2",
+      "000000c3",
+      "bf800000",
+      "00000000"
+    ],
+    "pending-across-jump": [
+      "00000000",
+      "000000c3",
+      "bf800000",
+      "00000000"
+    ]
+  }
+}

@@ -2,10 +2,10 @@
   "format": 1,
   "scope": "Adapted EE/VU generators on owned inputs. Reference files are emitted on macOS ARM64. Expected Windows raw VU output accounts for original std::ofstream text-mode CRLF. EE output is binary. Native Windows execution has a separate CI proof.",
   "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
-  "generator_revision": "3ed2b84297ea90c8c2fbe9abaf5f0b34200628993a298fe7edba6d1029a2e6d7",
+  "generator_revision": "1e6a276932d123a21e2f78bcca2bd7a404bd55e54e7d86b85a0f39f294cda9d7",
   "generator_patch_SHA256": {
     "patches/ps2-web-recomp-fpu-codegen.toml": "b1861491ff5e9d38402b0571b651ce309d62a970731fd0df2b96781a8bd1283d",
-    "patches/ps2-web-recomp-vu-codegen.toml": "64eaa9fdd4a2a7b8e0840dc7aaca6134ac4fcf265197aa9d5b763bd045c6d7e9"
+    "patches/ps2-web-recomp-vu-codegen.toml": "789f81b1df99abfe1355e774f8dadca56c83484f86e53e7d1ba11e9e81bf09ff"
   },
   "fixture": {
     "EE_source": "tests/ee_fixture.py",
@@ -50,10 +50,10 @@
     },
     "vu": {
       "vu1_000.cpp": {
-        "unix_SHA256": "40967b27e869e996fe2767e568ed570f0765328fb662b346f4e40222730e2950",
-        "windows_SHA256": "7cfb4033a4a3a77481899a9c11dfc3a33bdbb3bf5b29dbe7df946b6979ed79f6",
-        "unix_bytes": 140587,
-        "windows_bytes": 142652
+        "unix_SHA256": "b65717b9bc004e5b3daba10325c413263b692180cc52e75473bb9de275b86d63",
+        "windows_SHA256": "5b9064e77ab540ea56b63bf38c669513ee8e87812c3421bc4c03cc8332ca21d3",
+        "unix_bytes": 188739,
+        "windows_bytes": 190802
       },
       "vu1_table.cpp": {
         "unix_SHA256": "f9fa0027c68f7f4c797a6dbc2479fed4f0c3e75401789033fc46915871934953",
@@ -65,7 +65,7 @@
   },
   "reference_tool_SHA256": {
     "eerecomp": "f3937d4d930e314db875a8504cba46d50c6cf8a006805d48e7ac1cd5a7c7bc5c",
-    "vurecomp": "6d50bf3da12b9986b90f8aa6073544b81a7068b2c7985a1808da144342da03a2"
+    "vurecomp": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db"
   },
   "helper_source_SHA256": "4bf0945f386ad5799ee2ecd7786123e991bd179f041177e399aabbf7b1fe9f4a",
   "guest_CPU_started": false

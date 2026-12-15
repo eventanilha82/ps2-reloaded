@@ -919,6 +919,28 @@ os 24 bits de histórico, outras flags/instruções, estados completos, timing
 global, fidelidade ou desempenho dos jogos. Não houve correção de runtime:
 a base já passa nesse domínio. [Identidades, resultados e limites](evidence/vu-clip.json).
 
+## Persistência de MAC e STATUS na VU1
+
+O gerador AOT e os intérpretes atualizam MAC e os bits acumulados de
+STATUS pelo mesmo helper. O código gerado conserva esses valores entre
+entradas. Um salto por registrador retoma o pipeline do bloco de origem,
+inclusive quando o destino usa o interpretador. Assim o atraso de leitura
+atravessa o salto. Uma instrução que sobrescreve MAC preserva as ocorrências
+acumuladas em STATUS até uma operação que as altere.
+[Manual da VU, seção 3.3](https://docs.alexrp.com/mips/ee_vu.pdf#page=39).
+
+```sh
+python3 scripts/ee_reference_smoke.py --suite vu-flags
+```
+
+A suíte cobre a leitura local, duas ordens de carregamento de microcódigo,
+a acumulação após sobrescrever MAC e a janela de leitura de um salto `JR`.
+No salto, o terceiro par lê o MAC anterior e o quarto lê o STATUS novo.
+Os seis modos nativos coincidem com os 1.504 bytes do interpretador VU1
+do PCSX2 2.8.2 com o atalho de flags desativado. Os casos cobrem zero e
+sinal. O timing geral das flags e as exceções aritméticas mantêm seus
+próprios critérios. [C699](evidence/vu1-mac-status-c699.json).
+
 ## Registrador Q da VU
 
 ```sh

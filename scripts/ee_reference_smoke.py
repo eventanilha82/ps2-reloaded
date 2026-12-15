@@ -45,6 +45,7 @@ from vif_tag_fixture import packed_fixture as vif_tag_packed_fixture
 from vu_clip_fixture import fixture as vu_clip_fixture, expected_mailbox as vu_clip_expected_mailbox
 from vu_fdiv_fixture import fixture as vu_fdiv_fixture, expected_mailbox as vu_fdiv_expected_mailbox
 from vu_efu_fixture import fixture as vu_efu_fixture, expected_mailbox as vu_efu_expected_mailbox
+from vu_flags_fixture import JUMP_TARGET, fixture as vu_flags_fixture, expected_mailbox as vu_flags_expected_mailbox
 from vu_p_timing_fixture import (
     DYNAMIC_LAUNCHES, fixture as vu_p_fixture, expected_mailbox as vu_p_expected_mailbox,
 )
@@ -60,7 +61,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vif-irq": vif_irq_fixture, "vif-tag": vif_tag_fixture, "vif-tag-packed": vif_tag_packed_fixture,
               "vif-mfifo": vif_mfifo_fixture, "vif-mfifo-irq": vif_mfifo_irq_fixture,
               "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
-              "vu-p-timing": vu_p_fixture,
+              "vu-flags": vu_flags_fixture, "vu-p-timing": vu_p_fixture,
               "dma-chcr": dma_chcr_fixture,
               "ipu-dma": ipu_dma_fixture,
               "ipu-fifo": ipu_fifo_fixture,
@@ -71,16 +72,18 @@ MAILBOX_EXPANDERS = {
     "vif-stream": vif_stream_expected_mailbox, "vif-formats": vif_formats_expected_mailbox,
     "vif-irq": vif_irq_expected_mailbox,
     "vu-clip": vu_clip_expected_mailbox, "vu-fdiv": vu_fdiv_expected_mailbox,
-    "vu-efu": vu_efu_expected_mailbox, "vu-p-timing": vu_p_expected_mailbox,
+    "vu-efu": vu_efu_expected_mailbox, "vu-flags": vu_flags_expected_mailbox, "vu-p-timing": vu_p_expected_mailbox,
     "fpu-divunit": divunit_expected_mailbox, "fpu-minmax": minmax_expected_mailbox,
     "fpu-mul": mul_expected_mailbox, "fpu-accumulator": accumulator_expected_mailbox,
 }
 VU_DISPATCH_CASES = {
-    "vu-clip": (16, {"published_vu0_values": 28, "projected_vu1_values": 28}),
-    "vu-fdiv": (28, {"published_vu0_values": 1284, "projected_vu1_values": 1284}),
-    "vu-efu": (208, {"published_vu1_values": 208}),
-    "vu-p-timing": (9, {"timing_sequences": 7}),
+    "vu-clip": (16, 16, {"published_vu0_values": 28, "projected_vu1_values": 28}),
+    "vu-fdiv": (28, 28, {"published_vu0_values": 1284, "projected_vu1_values": 1284}),
+    "vu-efu": (208, 208, {"published_vu1_values": 208}),
+    "vu-flags": (7, 13, {"flag_sequences": 5}),
+    "vu-p-timing": (9, DYNAMIC_LAUNCHES + 7, {"timing_sequences": 7}),
 }
+VU_MISSING_TARGETS = {"vu-flags": (JUMP_TARGET * 8, 1), "vu-p-timing": (0x80, DYNAMIC_LAUNCHES)}
 
 
 def bounded(command, directory, env, name, timeout, *, cwd=ROOT, expected_exit=0):
@@ -287,7 +290,8 @@ def accumulator_controls(receipt, work, env):
             "scope": "Own CPU/thread component records and semantic histories; ASan/UBSan cover the harness and included system/kernel sources. Other linked objects retain normal builds. Separate from full-machine snapshots, physical-console, flags, timing or game qualification."}
 
 
-def vu_execution_controls(receipt, work, env, layout, expected, program_count, *, p_timing=False):
+def vu_execution_controls(receipt, work, env, layout, expected, program_count, fast_calls, *,
+                          sample=False, missing_target=None):
     """Prove native VU1 dispatch over unchanged AOT/host inputs, without a window."""
     native = Path(receipt["runner"]).parent
     stage = native.parents[1]
@@ -320,10 +324,10 @@ def vu_execution_controls(receipt, work, env, layout, expected, program_count, *
         ("registered", [], []),
         ("empty", ["-DPS2_TEST_EMPTY_VU_REGISTRY"], []),
     ]
-    missing_target = {}
-    if p_timing:
-        target, = (name for name in cold if name.endswith("_0080.bin"))
-        missing_target = {target: cold[target]}
+    if missing_target:
+        address, missing_calls = missing_target
+        target, = (name for name in cold if name.endswith(f"_{address:04X}.bin"))
+        removed = {target: cold[target]}
         key = target.split("_", 1)[0]
         original = stage / "generated/eeprobe/vu1_table.cpp"
         inputs.append(original)
@@ -331,7 +335,7 @@ def vu_execution_controls(receipt, work, env, layout, expected, program_count, *
         entry = f"    {{0x{key}ull, vu1_{key}}},\n"
         count = f"register_programs(gen::kVuPrograms, {program_count}u)"
         if table.count(entry) != 1 or table.count(count) != 1:
-            raise RuntimeError("VU timing control requires a unique generated JR target")
+            raise RuntimeError("VU control requires a unique generated JR target")
         filtered = work / "vu-table-without-target.cpp"
         filtered.write_text(table.replace(entry, "").replace(count, count.replace(
             f"{program_count}u", f"{program_count - 1}u",
@@ -355,7 +359,6 @@ def vu_execution_controls(receipt, work, env, layout, expected, program_count, *
             bounded(["/usr/bin/codesign", "--force", "--sign", "-", str(runner)], work, env, f"vu-{name}-sign", 15)
             bounded(["/usr/bin/codesign", "--verify", "--strict", str(runner)], work, env, f"vu-{name}-verify", 15)
         runners[name] = runner
-    fast_calls = DYNAMIC_LAUNCHES + 7 if p_timing else program_count
     modes = [
         ("aot", "registered", {}, 0, {}),
         ("fast", "registered", {"PS2_VU_INTERPRET": "1"}, fast_calls, {}),
@@ -363,9 +366,10 @@ def vu_execution_controls(receipt, work, env, layout, expected, program_count, *
         ("no-registration", "empty", {}, fast_calls, cold),
         ("no-registration-exact", "empty", {"PS2_VU_EXACT": "1"}, 0, {}),
     ]
-    if p_timing:
+    if sample:
         modes.append(("sample", "registered", {"PS2_VU_CHECK": "1"}, 0, {}))
-        modes.append(("missing-target", "without-target", {}, DYNAMIC_LAUNCHES, missing_target))
+    if missing_target:
+        modes.append(("missing-target", "without-target", {}, missing_calls, removed))
     results = []
     for name, binary, extra, count, recorded in modes:
         records = work / f"vu-{name}-records"
@@ -628,9 +632,10 @@ def main():
     kernel_controls = kernel_thread_controls(receipt, work, env) if args.suite == "ee" else None
     vu_controls = None
     if args.suite in VU_DISPATCH_CASES:
-        program_count, observations = VU_DISPATCH_CASES[args.suite]
+        program_count, fast_calls, observations = VU_DISPATCH_CASES[args.suite]
         vu_controls = vu_execution_controls(
-            receipt, work, env, layout, expected, program_count, p_timing=args.suite == "vu-p-timing",
+            receipt, work, env, layout, expected, program_count, fast_calls,
+            sample=args.suite == "vu-p-timing", missing_target=VU_MISSING_TARGETS.get(args.suite),
         )
         vu_controls.update(observations)
     if args.suite == "fpu-div":

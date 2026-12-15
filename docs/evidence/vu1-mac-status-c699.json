@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "id": "C699",
+  "date": "2026-12-14",
+  "scope": "Native VU1 MAC and sticky STATUS across microprogram entries and pipelined reads across internal register jumps.",
+  "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+  "reference": {
+    "version": "PCSX2 2.8.2",
+    "binary_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "VU1_mode": "interpreter",
+    "EE_mode": "recompiler",
+    "vu_flag_shortcut_enabled": false,
+    "MTVU": false,
+    "manual": "https://docs.alexrp.com/mips/ee_vu.pdf#page=39"
+  },
+  "earlier_fixture": {
+    "C698_proof": {
+      "file": ".work/m6-native-window/2026-12-14/C698-vu-flags/C698-vu-flag-fixture.zip",
+      "sha256": "9558c85e07287698f59d9c68b089c9305c9ea3054574c7e21da5034b872a2189"
+    },
+    "C697_different_words": {
+      "aot": 5,
+      "fast": 2,
+      "exact": 0
+    }
+  },
+  "fixture": {
+    "files": [
+      {
+        "file": "tests/vu_flags_fixture.py",
+        "sha256": "7cb8c7220916c46549d9f732eeec0f018c51d5ea9c1c9a14eab26e5e6a5969b7"
+      },
+      {
+        "file": "tests/fixtures/vu-flags-reference.json",
+        "sha256": "58e9e6743976c64f79318acd4bb6f4d73248351bbf8800dc672f406109f97ce8"
+      }
+    ],
+    "ELF_sha256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "command": "python3 scripts/ee_reference_smoke.py --suite vu-flags",
+    "cases": 5,
+    "mailbox_bytes": 1504,
+    "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "register_jump": {
+      "read_pairs_after_producer": {
+        "MAC": 3,
+        "STATUS": 4
+      },
+      "C698_aot_words": [
+        "000000c2",
+        "000000c3"
+      ],
+      "reference_and_corrected_words": [
+        "00000000",
+        "000000c3"
+      ]
+    },
+    "corrected_dispatch_modes": [
+      {
+        "mode": "aot",
+        "mailbox_equal": true,
+        "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "2259c02502710248bf0c33c058f430e089039b4b816401282e439716c8115e20"
+      },
+      {
+        "mode": "fast",
+        "mailbox_equal": true,
+        "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+        "fast_interpreted_calls": 13,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "d33b4686a58103caecca7c97af96530a9f46979620dc2cbb1fa75dbad49655b9"
+      },
+      {
+        "mode": "exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "9a7e32e8fc075adda21b7cdea65170ccdce74bf9ffe719034c1edd8db53277e9"
+      },
+      {
+        "mode": "no-registration",
+        "mailbox_equal": true,
+        "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+        "fast_interpreted_calls": 13,
+        "counter_verified": true,
+        "missing_programs": 7,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "25f5e6d8d940a1486d910fdde0934414127cfc49cacc24eb9468250882a87cc4"
+      },
+      {
+        "mode": "no-registration-exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "df524b5251156a198fb80ce63d3c739f528fd49575880b6a2e530bc566d3513f"
+      },
+      {
+        "mode": "missing-target",
+        "mailbox_equal": true,
+        "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+        "fast_interpreted_calls": 1,
+        "counter_verified": true,
+        "missing_programs": 1,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "aafc45a50d0d03665495b0f2903692d0a6752d10c484de9b9a1229bd10c600cf"
+      }
+    ],
+    "result": {
+      "file": ".work/ee-differential/1797295280783630000/result.json",
+      "sha256": "c0d34a1d22a9cfdf37086c58ff1e23c127d1fe74644841e72d58380f3ae0dc24"
+    },
+    "proof": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/C699-vu-handoff-fixture.zip",
+      "sha256": "afb7868e5c71f253d840997029463d6733e55f80d4dd7c8dca6e22e1cd627ed5"
+    }
+  },
+  "staging": {
+    "patches": [
+      {
+        "file": "patches/ps2-web-recomp-vu-efu.toml",
+        "sha256": "9b394bd5090a5d8cb415b4a5973cff2bcd8237bdbfdfb740ea79a6e0309b0da4",
+        "source": "vu_micro.cpp",
+        "before_sha256": "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06",
+        "after_sha256": "462e234ee89b8b33c1eda781cb89510d3e26a2bcab8ad7792ccfa5327fec5145"
+      },
+      {
+        "file": "patches/ps2-web-recomp-vu-codegen.toml",
+        "sha256": "789f81b1df99abfe1355e774f8dadca56c83484f86e53e7d1ba11e9e81bf09ff",
+        "source": "vurecomp.cpp",
+        "before_sha256": "36da662d9bd830c520058471fc5e6fa38efbb3b0820f135d9c1381b44f267533",
+        "after_sha256": "dac4875111c59b11fad59f1049f602171813db468bb36b810e4b0e0e895592e4"
+      },
+      {
+        "file": "patches/ps2-web-recomp-fpu-arithmetic.toml",
+        "sha256": "211a53b8515149a8b6a8cf58ec85704033f7aeddad5d71e6d367f1efa4600a7f",
+        "source": "vu_ops.hpp",
+        "before_sha256": "890f410dc4accc8c43398dce62c1afb862f1487b7b0c97e6d42545a068daaf49",
+        "after_sha256": "4578d4bf1c4500bf0a386bd0b74d0f4db3f2c4216544192c4f05ca802c1136bd"
+      },
+      {
+        "file": "patches/ps2-web-recomp-gs-hardware.toml",
+        "sha256": "42e7d189f0f91cfea7f28f2d4d301ab4d21f06ebc8f59f419e8dc53d51c78132",
+        "source": "CMakeLists.txt",
+        "before_sha256": "22beb912c0c97037079825518045ed53645b47a427dccae5d9c08624f8a3e37a",
+        "after_sha256": "1d311802ee805879fe8a7b5b04fa15f5b88082ef64ba0d5f278d19ef502b745c"
+      }
+    ],
+    "generator_revision": "1e6a276932d123a21e2f78bcca2bd7a404bd55e54e7d86b85a0f39f294cda9d7",
+    "whole_output_contract": {
+      "file": "tests/fixtures/recompiler-contract.json",
+      "sha256": "dcbbda36c8dc3f83ad10dcd841c500eadb3b161e5a15b38e2cd882fc1812e4d3"
+    },
+    "whole_output_receipt": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/generators/result.json",
+      "sha256": "74b7fff631e3d3b75fd362eeacc589bced43eeb90fb3b874fa9a286ce63bdb88"
+    },
+    "changed_generated_files": [
+      "vu/vu1_000.cpp"
+    ]
+  },
+  "refreshed_Metal_profile": {
+    "parent_origin_sha256": "7bf48d6f0bb224d0f27e63ea89d63f6cfedda23e8221348ab2751679279f2e74",
+    "origin_sha256": "8309c221d79421423f0f7295104e848b5ed0131b9c269e947cf0b48ddeaa9e74",
+    "runner_sha256": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51",
+    "same_discovery_files": 431,
+    "original_files_preserved": 627,
+    "local_CLI_sha256": "5d7af3078bc16994153ecf2ece204a76ce1c96709ad33d4e91eeb94fd30c23b7",
+    "receipt": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/retail/result.json",
+      "sha256": "f367900b3ad55fd288016d20a59f24a8ecb970405433cd1934ed6cbc4ff41fe8"
+    }
+  },
+  "limits": [
+    "Reference observations are from PCSX2 VU1 interpretation. Physical-console behavior retains separate acceptance.",
+    "The synthetic sequences cover MAC and STATUS for zero and sign, plus the tested read boundary. General flag timing and arithmetic exceptions retain separate gates.",
+    "The retail pair is a headless replay of one checkpoint. Windowed cadence, live audio and physical platform acceptance retain separate gates."
+  ],
+  "steeds_replay": {
+    "profile": "God of War II GS/Metal 2x on Apple M4, headless with web-recomp mixer",
+    "source": {
+      "file": "docs/evidence/gow2-steeds-vu-aot-c697.json",
+      "sha256": "1322e9ea010b5e177730a818df796cb6212178afd47e2cf6d87c4d69accafca3"
+    },
+    "frames": 495,
+    "stop": [
+      105801,
+      520553601366,
+      "frame limit reached"
+    ],
+    "seed_sha256": "76564d2d5ac690bc6f64797d03e12511fa8812f883d63159f823b1e480b9eca4",
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+    "runner_sha256": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51",
+    "checkpoint": {
+      "bytes": 46162960,
+      "sha256": "08e11ef92aa0854734b06053f7cd000b605946de14d57732620ebc540ab05637",
+      "format": 46
+    },
+    "CPU_seconds": {
+      "parent-aot": 8.3585,
+      "refreshed-aot": 9.9251,
+      "refreshed-interpreter": 32.8144
+    },
+    "interpreted_calls": {
+      "parent-aot": 0,
+      "refreshed-aot": 0,
+      "refreshed-interpreter": 1662434
+    },
+    "matched_PCM": {
+      "bytes": 1585664,
+      "sha256": "4013bc3a3cba35f976ed6c4b7a7b7417824bfdc135af651c687a9ad3baaeee2c",
+      "rate_hz": 48000,
+      "channels": 2
+    },
+    "matched_capture_hashes": {
+      "frame_105336.ppm": "a1db5057e466acb2a2b5b78a6b4ca27d6f0a06a3cc35b1d5daf6405e44d581b1",
+      "frame_105420.ppm": "0e48658e8786d97d876f13dd5e8ce2967e0941806a4b93703f770667b71a8f04",
+      "frame_105504.ppm": "c38f520e09a57b023d0d48f819979b665afa7e7c6958bae199862cfdd7fcf47b",
+      "frame_105588.ppm": "857b006c3644f44f12dabdd34daa2ab55fe6b961cb7855556f53cb0862cad7f4",
+      "frame_105672.ppm": "3fc9f38917984c339b9445b664f2efff30f767f5bbc7fc3694cd2cf69f75fdd9",
+      "frame_105756.ppm": "0a16f4a8e89c5828e962b17db51bd8eff2b777182217e33ebd6530d9c4d627bf"
+    },
+    "GS": [
+      105801,
+      23559894620,
+      3235055233,
+      0
+    ],
+    "equals_forced_interpreter": true,
+    "equals_original_C697_reference": true,
+    "bytes_changed_from_C697_AOT": [
+      [
+        33576732,
+        240,
+        0
+      ],
+      [
+        33576736,
+        194,
+        192
+      ]
+    ],
+    "card_unchanged": true,
+    "result": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/replay-result.json",
+      "sha256": "207a687bddbf5b15dc41ef31ec08bbd3d4fd959b3e56515f25a2610bf625e96d"
+    },
+    "proof": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/C699-steeds-vu-replay.zip",
+      "sha256": "625320eeacac18aba01a39d60990dc7622faef1912a2b5e84e9e4f5f03abb93e"
+    }
+  },
+  "targeted_regressions": [
+    {
+      "suite": "vu-p-timing",
+      "cases": 7,
+      "mailbox_bytes": 2080,
+      "result": {
+        "file": ".work/ee-differential/1797295508521622000/result.json",
+        "sha256": "23ac6216cb745b002f54b0b45e723cd556af35f3e29c75b63aedbff202291449"
+      }
+    },
+    {
+      "suite": "vu-clip",
+      "cases": 32,
+      "mailbox_bytes": 9280,
+      "result": {
+        "file": ".work/ee-differential/1797295522397152000/result.json",
+        "sha256": "113b9ca0a43e8188ed5bbcd8eb2a4c3d431ebf8e909e98775f542a2ec3e94deb"
+      }
+    },
+    {
+      "suite": "vu-fdiv",
+      "cases": 56,
+      "mailbox_bytes": 16192,
+      "result": {
+        "file": ".work/ee-differential/1797295533637705000/result.json",
+        "sha256": "e9f02bbf80db6ef36b3958419d73898fae7e2748b2de3710cf1686e04f1c0c95"
+      }
+    },
+    {
+      "suite": "vu-efu",
+      "cases": 208,
+      "mailbox_bytes": 59968,
+      "result": {
+        "file": ".work/ee-differential/1797295545301244000/result.json",
+        "sha256": "a5414743c91d24e385b26d3a66861d472489ff2a19a9e2756306d4211e9dd6ba"
+      }
+    }
+  ],
+  "repository_checks": {
+    "command": "scripts/check.sh",
+    "rust_tests": 74,
+    "python_tests": 140,
+    "passed": true
+  }
+}

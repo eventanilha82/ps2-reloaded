@@ -1629,6 +1629,12 @@ and full campaigns explicit.
   registers. Forcing the interpreter in the expanded binary reproduces
   the complete baseline state. Equivalence and windowed performance
   remain open. [C697](../evidence/gow2-steeds-vu-aot-c697.json).
+  C699 refreshes the runtime to preserve VU1 MAC and STATUS and carry
+  the pipeline across internal jumps. Across the 495 Steeds frames, AOT
+  records zero interpreted calls and matches the interpreter's complete
+  state, cycles, six captures and PCM. The card stays intact. Windowed
+  cadence and audio retain separate acceptance for this profile.
+  [C699](../evidence/vu1-mac-status-c699.json).
   C632 compares the runners across 1,440 combat frames in a Metal 2×
   window. At 1920×1440 output, measured cadence rises from 24.27 to 59.96
   presentations/s. CoreAudio underruns fall from 264 to zero. Attended

@@ -1,10 +1,10 @@
-# VU EFU scalar and vector results share the native AOT helper.
+# Share native VU flags arithmetic and preserve EFU result timing.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 
 [[files]]
 path = "vu_micro.cpp"
 before_sha256 = "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
-after_sha256 = "78fc54873e59f7badd5b81dff7cdbe4289b21444f534531d654d6d2340890026"
+after_sha256 = "462e234ee89b8b33c1eda781cb89510d3e26a2bcab8ad7792ccfa5327fec5145"
 
 [[files.edits]]
 before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
@@ -291,3 +291,245 @@ after = '''        case 0x64:
             if (ft) for (int i = 0; i < 4; ++i) if (dest & (8u >> i)) r.vf[ft].w[i] = r.p;
             break;
 '''
+
+[[files.edits]]
+before = '''std::uint32_t mac_flags(const Reg128 &v, unsigned dest) {
+    std::uint32_t mac = 0;
+    for (int i = 0; i < 4; ++i) {
+        if (!(dest & (8u >> i))) continue;
+        const std::uint32_t bit = 3u - static_cast<std::uint32_t>(i);
+        const std::uint32_t x = v.w[i];
+        if (!(x & 0x7F800000u)) mac |= 1u << bit;
+        if (x & 0x80000000u) mac |= 1u << (bit + 4);
+        if ((x & 0x7FFFFFFFu) == 0x7FFFFFFFu) mac |= 1u << (bit + 12);
+    }
+    return mac;
+}
+
+void set_flags(Vu0Regs &r, const Reg128 &v, unsigned dest) {
+    const std::uint32_t mac = mac_flags(v, dest);
+    r.mac = mac;
+    std::uint32_t status = r.status & 0xFF0u;
+    if (mac & 0x000Fu) status |= 0x1u;
+    if (mac & 0x00F0u) status |= 0x2u;
+    if (mac & 0x0F00u) status |= 0x4u;
+    if (mac & 0xF000u) status |= 0x8u;
+    status |= (status & 0xFu) << 6;
+    r.status = (status & ~0x30u) | (r.status & 0x30u);
+}
+
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''bool g_flags_used[2] = {true, true};
+bool g_scan[2] = {true, true};
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''void scan_flags(int unit, const std::uint8_t *code, std::uint32_t size) {
+    bool used = false;
+    for (std::uint32_t pc = 0; pc < size && !used; pc += 8) {
+        std::uint32_t lo, hi;
+        std::memcpy(&lo, code + pc, 4);
+        std::memcpy(&hi, code + pc + 4, 4);
+        if (hi & 0x80000000u) continue;
+        switch (lo >> 25) {
+        case 0x14: case 0x15: case 0x16: case 0x17: case 0x18: case 0x1A: case 0x1B: used = true; break;
+        default: break;
+        }
+    }
+    g_flags_used[unit] = used;
+    g_scan[unit] = false;
+}
+
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''if (o.flags) set_flags(r, o.value, o.dest);'''
+after = '''if (o.flags) vuops::flags(r, o.value, o.dest);'''
+
+[[files.edits]]
+before = '''    g_scan[unit & 1] = true;
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''    if (g_scan[n]) scan_flags(n, u.code, u.code_mask + 1);
+    const bool flags = g_flags_used[n];
+'''
+after = ''''''
+
+[[files.edits]]
+before = '''        if (!d.valid || d.lo != lo || d.hi != hi) {
+            d = decode_upper(lo, hi);
+            if (g_scan[n]) scan_flags(n, u.code, u.code_mask + 1);
+        }
+'''
+after = '''        if (!d.valid || d.lo != lo || d.hi != hi) d = decode_upper(lo, hi);
+'''
+
+[[files.edits]]
+before = '''        if (out.target >= 0 && out.flags && flags) {
+            set_flags(r, out.value, out.dest);'''
+after = '''        if (out.target >= 0 && out.flags) {
+            vuops::flags(r, out.value, out.dest);'''
+
+[[files.edits]]
+before = '''#include <fstream>
+'''
+after = '''#include <fstream>
+#include <optional>
+#include <utility>
+'''
+
+[[files.edits]]
+before = '''    PendingP pending_p;
+    bool fallback = false;
+};
+Continuation *g_capture = nullptr;'''
+after = '''    PendingP pending_p;
+    bool fallback = false;
+    std::optional<vuops::FlagPipe> pipeline;
+};
+Continuation *g_capture = nullptr;
+const vuops::FlagPipe *g_pending_pipeline = nullptr;
+void run_continuation(Continuation next);'''
+
+[[files.edits]]
+before = '''    if (escape.pc >= 0) interpret_with_p(escape.pending_p, static_cast<std::uint32_t>(escape.pc), escape.fallback);
+}
+
+void run_entry'''
+after = '''    if (escape.pc >= 0) run_continuation(std::move(escape));
+}
+
+void run_entry'''
+
+[[files.edits]]
+before = '''void interpret_with_p(PendingP pending_p, std::uint32_t pc, bool fallback) {
+    if (g_capture) {
+        *g_capture = {pc, pending_p, fallback};
+        return;
+    }
+    if (g_chaining) {
+        g_chained = {pc, pending_p, fallback};
+        return;
+    }
+    g_pending_p = pending_p;
+    g_chaining = true;
+    for (;;) {
+        if (fallback) {
+            g_interpreted_calls.fetch_add(1, std::memory_order_relaxed);
+            run_fast(1, pc);
+        } else {
+            run_entry(1, pc);
+        }
+        if (g_chained.pc < 0) break;
+        pc = static_cast<std::uint32_t>(g_chained.pc);
+        g_pending_p = g_chained.pending_p;
+        fallback = g_chained.fallback;
+        g_chained = {};
+    }
+    g_pending_p = {};
+    g_chaining = false;
+}'''
+after = '''void run_continuation(Continuation next) {
+    if (g_capture) {
+        *g_capture = std::move(next);
+        return;
+    }
+    if (g_chaining) {
+        g_chained = std::move(next);
+        return;
+    }
+    g_chaining = true;
+    do {
+        const auto pc = static_cast<std::uint32_t>(next.pc);
+        g_pending_p = next.pending_p;
+        g_pending_pipeline = next.pipeline ? &*next.pipeline : nullptr;
+        if (next.fallback) {
+            g_interpreted_calls.fetch_add(1, std::memory_order_relaxed);
+            run_fast(1, pc);
+        } else {
+            run_entry(1, pc);
+        }
+        next = std::move(g_chained);
+        g_chained = {};
+    } while (next.pc >= 0);
+    g_pending_pipeline = nullptr;
+    g_pending_p = {};
+    g_chaining = false;
+}
+
+void interpret_with_p(PendingP pending_p, std::uint32_t pc, bool fallback) {
+    run_continuation({pc, pending_p, fallback, {}});
+}
+
+void interpret_with_pipe(const vuops::FlagPipe &pipe, std::uint32_t pc, bool fallback) {
+    run_continuation({pc, {}, fallback, pipe});
+}'''
+
+[[files.edits]]
+before = '''                const auto pending_at_entry = g_pending_p;
+'''
+after = '''                const auto pending_at_entry = g_pending_p;
+                const auto *pipeline_at_entry = g_pending_pipeline;
+'''
+
+[[files.edits]]
+before = '''                g_pending_p = pending_at_entry;
+'''
+after = '''                g_pending_p = pending_at_entry;
+                g_pending_pipeline = pipeline_at_entry;
+'''
+
+[[files.edits]]
+before = '''                if (escape.pc >= 0) interpret_with_p(escape.pending_p, static_cast<std::uint32_t>(escape.pc), escape.fallback);
+'''
+after = '''                if (escape.pc >= 0) run_continuation(std::move(escape));
+'''
+
+[[files.edits]]
+before = '''            const ProgramFn jit = g_entries[(pc & 16383u) >> 3].jit;
+'''
+after = '''            const ProgramFn jit = g_pending_pipeline ? nullptr : g_entries[(pc & 16383u) >> 3].jit;
+'''
+
+[[files.edits]]
+before = '''if (unit == 1 && !interpret_only && jit::mode() == 3)'''
+after = '''if (unit == 1 && !interpret_only && !g_pending_pipeline && jit::mode() == 3)'''
+
+[[files.edits]]
+before = '''    vuops::FlagPipe pipe;
+    pipe.start(r);
+    if (n == 1) pipe.start_p(take_pending_p());
+    u.pipe = &pipe;
+    std::uint32_t pc = address & u.code_mask, npc = (pc + 8u) & u.code_mask;
+    bool ending = false;
+    UpperOut out;'''
+after = '''    vuops::FlagPipe pipe;
+    if (n == 1) pipe.start_vu1(r);
+    else pipe.start(r);
+    u.pipe = &pipe;
+    std::uint32_t pc = address & u.code_mask, npc = (pc + 8u) & u.code_mask;
+    bool ending = false;
+    UpperOut out;'''
+
+[[files.edits]]
+before = '''    vuops::FlagPipe pipe;
+    pipe.start(r);
+    if (n == 1) pipe.start_p(take_pending_p());
+    u.pipe = &pipe;
+    std::uint32_t pc = address & u.code_mask, npc = (pc + 8u) & u.code_mask;
+    bool ending = false;
+    BranchView view;'''
+after = '''    vuops::FlagPipe pipe;
+    if (n == 1) pipe.start_vu1(r);
+    else pipe.start(r);
+    u.pipe = &pipe;
+    std::uint32_t pc = address & u.code_mask, npc = (pc + 8u) & u.code_mask;
+    bool ending = false;
+    BranchView view;'''
