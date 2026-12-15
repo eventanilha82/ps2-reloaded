@@ -1990,6 +1990,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   CoreAudio registra zero faltas em 4.271 callbacks. A cadência de tela
   cheia nessa resolução segue abaixo da meta de aproximadamente 60.
   [C738](evidence/gow1-hydra-native-fullscreen-c738.json).
+  O C742 compara dois prazos de espera por drawable no mesmo executável
+  de diagnóstico e na mesma rota em tela cheia nativa. As rodadas de 8 e
+  13 ms medem 56,03 e 58,76 apresentações/s, com 346 e 85 expirações no
+  teste completo. O CoreAudio registra zero faltas em ambas. O aceite
+  requer repetição nos dois jogos e escuta durante as transições do pacote.
+  [C742](evidence/gow1-hydra-fullscreen-wait-c742.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).

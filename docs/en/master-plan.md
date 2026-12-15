@@ -1967,6 +1967,12 @@ and full campaigns explicit.
   VU1 calls and zero underruns in 4,271 CoreAudio callbacks. Fullscreen at
   this resolution remains below the target of approximately 60.
   [C738](../evidence/gow1-hydra-native-fullscreen-c738.json).
+  C742 compares two drawable wait limits in the same diagnostic executable
+  and on the same native fullscreen route. The 8 and 13 ms runs measure
+  56.03 and 58.76 presentations/s, with 346 and 85 timeouts across the full
+  runs. CoreAudio records zero underruns in both. Acceptance requires
+  repeated tests in both games and listening during package transitions.
+  [C742](../evidence/gow1-hydra-fullscreen-wait-c742.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "id": "C742",
+  "date": "2026-12-15",
+  "build_revision": "7d013244d6b70ad042826fcda8259a75e2d33903",
+  "m4_arm64": true,
+  "game": "God of War I SCUS_973.99",
+  "scene": "The Hydra Attacks: altar, chests, deck, cinematic and combat",
+  "backend": "GS/Metal",
+  "mixer": "web-recomp",
+  "runner_sha256": "ef52f2c8995d1549bcc2de3a016b8fb70a479ae44f4e682efac9e3ae4921008e",
+  "present_probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+  "audio_device": {
+    "status": 0,
+    "available": 1,
+    "transport": 1651274862
+  },
+  "previous_receipt": "docs/evidence/gow1-hydra-metal-scale-c636.json",
+  "previous_proof_sha256": "60c24ef924d5b36e7e080ac819ac9c2b4dc6acd81097a0eafdf8d437ba2269b1",
+  "guest_frames": 5460,
+  "headless_preview": {
+    "stop": [
+      8580,
+      42214614842,
+      "frame limit reached"
+    ],
+    "interpreted_VU1": 0,
+    "captures": {
+      "frame_03680.ppm": "398697450ea28281b02bf9d8055e14ea51c250c1e86d8e3ef85ff0c99fcb68ae",
+      "frame_04600.ppm": "2d6d56b62be57d28a3adcb6809dd594a03bba6a412b5f2435b5eac7448f1efd9",
+      "frame_05520.ppm": "a5cf015a80bb0469ca60468da48a5386c16e070a62ebf7111888a8a3fe52d245",
+      "frame_06440.ppm": "fc3355ce8583c2c7248e862c5353c2748f51f7a55aa3dd5ee82c1062f670aade",
+      "frame_07360.ppm": "7ce6274f6f6a5ad482281dc0e4eafae3c0365c57224426943eddffdd97247047",
+      "frame_08280.ppm": "829322b313ae08e7cb1e137a5e13e6ce86087c48923e9a9bcafd1a1f04ddace7"
+    }
+  },
+  "warmup_excluded_ms": 5000,
+  "cases": {
+    "4x-wait8": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 4,
+      "mode": "full",
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "raster_px": [
+        2048,
+        1792
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 5074,
+        "published_acquisitions": 5074,
+        "callbacks": 5074,
+        "callbacks_with_zero_presented_time": 10,
+        "positive_callbacks": 5064,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.523667
+      },
+      "present": {
+        "intervals": 4845,
+        "measured_seconds": 86.467,
+        "presentations_per_second": 56.033,
+        "p50_ms": 16.66675,
+        "p95_ms": 33.333458,
+        "p99_ms": 33.333625,
+        "max_ms": 100.000458,
+        "over_25_ms": 333
+      },
+      "longest_focused_seconds": 86.467,
+      "at_least_60_seconds_focused": true,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 41.0,
+        "GPU_command_ms_per_host_frame": 1.565,
+        "EE_wait_pct": 68.0,
+        "VU_wait_pct": 99.0,
+        "GS_wait_pct": 80.5,
+        "resident_MB": 302.5,
+        "audio_queue_ms": 86.0
+      },
+      "focused_host_samples": 90,
+      "wait_ms": 8,
+      "fullscreen_misses": 346,
+      "fullscreen_wait_timeouts": 346,
+      "checkpoint_sha256": "2bee72180db15627088b2edfc0b7f351ab6b409b2de4842e4a591d5d28d9fd41"
+    },
+    "4x-wait13": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 4,
+      "mode": "full",
+      "GS": [
+        8580,
+        1053561131,
+        107900539,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "raster_px": [
+        2048,
+        1792
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 4241,
+        "published_acquisitions": 4241,
+        "callbacks": 4241,
+        "callbacks_with_zero_presented_time": 11,
+        "positive_callbacks": 4230,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.530167
+      },
+      "present": {
+        "intervals": 3967,
+        "measured_seconds": 67.517,
+        "presentations_per_second": 58.756,
+        "p50_ms": 16.666708,
+        "p95_ms": 16.666958,
+        "p99_ms": 33.333458,
+        "max_ms": 50.000167,
+        "over_25_ms": 83
+      },
+      "longest_focused_seconds": 67.517,
+      "at_least_60_seconds_focused": true,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 41.0,
+        "GPU_command_ms_per_host_frame": 1.64,
+        "EE_wait_pct": 68.0,
+        "VU_wait_pct": 100.0,
+        "GS_wait_pct": 74.0,
+        "resident_MB": 343.0,
+        "audio_queue_ms": 85.5
+      },
+      "focused_host_samples": 72,
+      "wait_ms": 13,
+      "fullscreen_misses": 85,
+      "fullscreen_wait_timeouts": 85,
+      "checkpoint_sha256": "2bee72180db15627088b2edfc0b7f351ab6b409b2de4842e4a591d5d28d9fd41"
+    }
+  },
+  "failure": null,
+  "incomplete_cases": {},
+  "earlier_sustained_proof_sha256": "77dfd993b7f485ccc85fccc9fe816eef668f4f6593d80cdc59dd1cb812d36f3a",
+  "host_before": {
+    "utc": "2026-12-15T10:26:04.015468+00:00",
+    "load_average": [
+      9.6162109375,
+      6.98193359375,
+      6.0302734375
+    ],
+    "windows_vm_running": true,
+    "scope": "Apple M4, same relink and Hydra replay at 4× in native fullscreen."
+  },
+  "baseline_runner_sha256": "fd75a7629f71732b2364766a4637878cae34f3c3b11ead5468adc214409dac8f",
+  "baseline_fullscreen_proof_sha256": "63c0ead5ccd9b71efd286f45fe7357c42e16989864f2da95fa159fb01bef260b",
+  "control_relink_sections_match": false,
+  "candidate_origin_sha256": "f42098f53cb62734c826d58f66b04369454c66639c7b15ddb481dd7fecb4678c",
+  "package_sha256": "df0b04e163ca03f781254baea99d2bc38896c7792e0fd44a5d65f2128e436cc3",
+  "headless_2x_proof_sha256": "b35753ce38d77d3dc464f68fa37a49ef2da06a1bfdb8da484904ddc844bbb686",
+  "headless_4x_proof_sha256": "025939fba3cc02bcd36802143a5ce4bc4aa67c3543449197b5a03edf195bc400",
+  "scope": "Scene- and build-specific Apple M4 replay with actual CAMetalDrawable display times and built-in CoreAudio counters. Both cases use the same diagnostic relink, with 8 ms followed by 13 ms. The C738 package and listening during window transitions retain their own acceptance checks.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C742-hydra-fullscreen-wait/C742-hydra-fullscreen-wait-proof.zip",
+    "sha256": "a78acb403648524e0be96adef6d125061f5fce3413421d7ae08d8307aec484c0",
+    "bytes": 728536,
+    "entries": 50,
+    "verification_file_sha256": "8d2d0670b7e0acad1edebfbe799763cdab8b1b4c5a05b726235dbfc461abbe01",
+    "trace_parser_sha256": "d37b0c1a1cd4382d6cf36043af673266b50a55548a894a0af095d41c715eb933"
+  },
+  "reproduction": {
+    "prepare": "Use a new sibling directory and copy run.py and relink.py from the archive.",
+    "run": "python3 -B run.py, then inspect the preview and send measure to the process.",
+    "verify": "python3 -B .work/m6-native-window/2026-12-15/C742-hydra-fullscreen-wait/analyze.py"
+  }
+}

@@ -488,6 +488,18 @@ route. Both setups record a running Windows VM.
 [UHD window C736](../evidence/gow1-hydra-expanded-display-c736.json) ·
 [Fullscreen C738](../evidence/gow1-hydra-native-fullscreen-c738.json).
 
+C742 compares two drawable wait limits in the same diagnostic executable
+in native fullscreen. At 8 ms it records 56.03 presentations/s over 86.47
+continuous seconds in focus and 346 timeouts during the run. At 13 ms it
+records 58.76 presentations/s over 67.52 continuous seconds and 85
+timeouts. Both replays finish with the same frames and cycles and zero
+underruns in 4,271 CoreAudio callbacks. Each limit ran once, in order from
+8 ms to 13 ms. The check before each run reported the Windows VM as
+inactive. Host load varied between the runs. Acceptance requires repeating
+the tests in alternating order in both titles and listening during package
+transitions.
+[C742](../evidence/gow1-hydra-fullscreen-wait-c742.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

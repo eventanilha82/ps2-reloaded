@@ -501,6 +501,17 @@ trecho. A preparação de ambas as sessões registra a VM Windows em execução.
 [Janela UHD C736](evidence/gow1-hydra-expanded-display-c736.json) ·
 [Tela cheia C738](evidence/gow1-hydra-native-fullscreen-c738.json).
 
+O C742 compara dois prazos de espera por drawable no mesmo executável de
+diagnóstico em tela cheia nativa. Com 8 ms, registra 56,03 apresentações/s em
+86,47 s contínuos em foco e 346 expirações na sessão. Com 13 ms, registra
+58,76 apresentações/s em 67,52 s contínuos e 85 expirações. Os dois replays
+completam os mesmos quadros e ciclos, com zero faltas em 4.271 callbacks do
+CoreAudio. Cada prazo teve uma execução, na ordem 8 ms e 13 ms. A checagem
+antes de cada rodada registrou a VM Windows como inativa. A carga do Mac
+variou entre as rodadas. O aceite requer repetir os ensaios em ordem
+alternada nos dois títulos e ouvir o áudio nas transições do pacote.
+[C742](evidence/gow1-hydra-fullscreen-wait-c742.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da
