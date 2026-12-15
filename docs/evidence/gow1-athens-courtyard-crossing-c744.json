@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "id": "C744",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS_973.99, Athens courtyard route starting at the C741 gate checkpoints. Reloaded GS/Metal 2x and PCSX2 software 1x.",
+  "observations": [
+    "In the first route, the roll schedule takes PCSX2 outside and brings Reloaded to the raised gate with enemies at the threshold. Replaying that route with the same movements and no R2 pulses leaves both on the original side.",
+    "In the second route, advancing during the R2 pulses and rolling for the first time 174 frames after resuming takes both runtimes outside. Walking and two pairs of jumps across the courtyard rubble lead to the same grass terrace.",
+    "New processes resume both saved checkpoints outside the gate for 120 frames. Health remains 94 in Reloaded and 97 in PCSX2. Each isolated memory card retains its original hash."
+  ],
+  "card_sha256": "a01a9069ab34b33aa06438654f0e6259dc23bfbed60e1ff634b14afba0244673",
+  "outcomes": {
+    "native": {
+      "moving-lift": {
+        "stop": [
+          49289,
+          242507779922,
+          "frame limit reached"
+        ],
+        "health": 91
+      },
+      "delayed-first-roll": {
+        "stop": [
+          49289,
+          242507779922,
+          "frame limit reached"
+        ],
+        "health": 94
+      },
+      "moving-control": {
+        "stop": [
+          49289,
+          242507779921,
+          "frame limit reached"
+        ],
+        "health": 91
+      },
+      "turn-and-clear": {
+        "stop": [
+          49549,
+          243787011124,
+          "frame limit reached"
+        ],
+        "health": 94
+      },
+      "exterior-forward": {
+        "stop": [
+          50039,
+          246197869924,
+          "frame limit reached"
+        ],
+        "health": 94
+      },
+      "exterior-forward-jump": {
+        "stop": [
+          50039,
+          246197869923,
+          "frame limit reached"
+        ],
+        "health": 94
+      },
+      "exterior-left": {
+        "stop": [
+          50039,
+          246197869924,
+          "frame limit reached"
+        ],
+        "health": 94
+      },
+      "reopen-outside": {
+        "stop": [
+          49409,
+          243098194324,
+          "frame limit reached"
+        ],
+        "health": 94
+      }
+    },
+    "pcsx2": {
+      "moving-lift": {
+        "stop": [
+          51512,
+          253444896831,
+          "frame limit reached"
+        ],
+        "health": 97
+      },
+      "delayed-first-roll": {
+        "stop": [
+          51512,
+          253444896831,
+          "frame limit reached"
+        ],
+        "health": 97
+      },
+      "moving-control": {
+        "stop": [
+          51512,
+          253444896831,
+          "frame limit reached"
+        ],
+        "health": 84
+      },
+      "turn-and-clear": {
+        "stop": [
+          51772,
+          254724128031,
+          "frame limit reached"
+        ],
+        "health": 95
+      },
+      "exterior-forward": {
+        "stop": [
+          52262,
+          257134986831,
+          "frame limit reached"
+        ],
+        "health": 97
+      },
+      "exterior-forward-jump": {
+        "stop": [
+          52262,
+          257134986831,
+          "frame limit reached"
+        ],
+        "health": 97
+      },
+      "exterior-left": {
+        "stop": [
+          52262,
+          257134986831,
+          "frame limit reached"
+        ],
+        "health": 97
+      },
+      "reopen-outside": {
+        "stop": [
+          51632,
+          254035311231,
+          "frame limit reached"
+        ],
+        "health": 97
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "member": "native/delayed-first-roll/state/end.state",
+      "sha256": "1742245bb99e5810eb2a1b6ad66fd5fdc7671dea77c3608c284209a4bc08ad35",
+      "frame": 49288,
+      "runner_sha256": "1ab508310caf054d3d8f82891479566231c89559b5a4c0b2b3da0d3c8fdbdbb1",
+      "reopen_stop": [
+        49409,
+        243098194324,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "member": "pcsx2/delayed-first-roll/state/reference-end.p2s",
+      "sha256": "83f2521fc72d1389f80d7b898c5e78a6210add674696aa67652100fd798e01a0",
+      "frame": 51512,
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "reopen_stop": [
+        51632,
+        254035311231,
+        "frame limit reached"
+      ]
+    }
+  },
+  "limits": "The branch reaches the statue courtyard. The route to the Oracle bridge, the next in-game save, both complete campaigns and absolute state and timing equivalence remain open.",
+  "reproduction": {
+    "parents": {
+      "C542": {
+        "file": ".work/m5-hydra-phase/2026-12-06/C542-magic-training/C542-athens-fortress.zip",
+        "sha256": "f2278c96ffda19013ef26998e11d432f8d1f5ba3aa26a54e6e445789701ca887",
+        "bytes": 156646084,
+        "files": 186
+      },
+      "C741": {
+        "file": ".work/m5-hydra-phase/2026-12-15/C741-athens-ladder/C741-athens-exit-gate.zip",
+        "sha256": "66bcac5da1a6970f43f6b55bf5a36ea0aac6eae9a728ec6e9a54ddc6c99aff51",
+        "bytes": 49757694,
+        "files": 92
+      }
+    },
+    "method_member": "method/replay.py",
+    "index_member": "index.json",
+    "plans": [
+      "opening.json",
+      "exterior.json",
+      "reopen.json"
+    ],
+    "prepare": "Copy the method and plans from the archive to a new sibling directory. Run replay.py init, then replay each plan separately in native and pcsx2.",
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C744-athens-gate-crossing/C744-athens-courtyard-crossing.zip",
+      "sha256": "89dcfd648f3b7d4729899ab53f4680d9ca6cb679c86da8fe953d0ff8740c781a",
+      "bytes": 51030922,
+      "files": 58
+    }
+  }
+}

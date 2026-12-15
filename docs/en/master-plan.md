@@ -671,6 +671,10 @@ open while independent work may continue.
   runtimes to the same gate with an R2 prompt and 97/98 health. Both
   checkpoints reopen for 120 frames with unchanged memory cards. Crossing
   the gate and reaching the next save remain open. [C741](../evidence/gow1-athens-exit-gate-c741.json).
+  In C744, advancing during the R2 pulses and rolling for the first time
+  174 frames after resuming takes Reloaded and PCSX2 through the gate.
+  Both reopen outside for 120 frames with unchanged memory cards. The bridge
+  and next save remain open. [C744](../evidence/gow1-athens-courtyard-crossing-c744.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

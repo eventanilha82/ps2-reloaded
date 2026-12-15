@@ -676,6 +676,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   à mesma grade com o comando R2 visível e vida 97/98. Os dois checkpoints
   reabrem por 120 quadros com os cartões intactos. A travessia da grade e
   o próximo save seguem em homologação. [C741](evidence/gow1-athens-exit-gate-c741.json).
+  No C744, a sequência com pulsos de R2 durante o avanço e a primeira
+  esquiva 174 quadros após a retomada leva Reloaded e PCSX2 ao pátio. Eles
+  reabrem do lado externo por 120 quadros com os cartões preservados.
+  A ponte e o próximo save seguem em homologação.
+  [C744](evidence/gow1-athens-courtyard-crossing-c744.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
