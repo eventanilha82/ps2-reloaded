@@ -107,7 +107,11 @@ motores e mecanismos com uma terceira ISO comercial.
   O C733 reutiliza o cache do GS, refaz o link de três executáveis e passa
   cinco casos da ISO sintética em D3D12/WARP. A reabertura pelo cache
   completa oito quadros. O C739 confirma que o supervisor encerra o
-  auxiliar de teste iniciado pelo caminho curto 8.3. O checklist ainda
+  auxiliar de teste iniciado pelo caminho curto 8.3. O C740 localiza um
+  auxiliar ativo depois da configuração do CMake. O C743 compila o launcher
+  revisado e para diante de um link no perfil de ferramentas anterior.
+  [Diagnóstico do build frio](evidence/windows-gs-cold-diagnostics-c740-c743.json).
+  O checklist ainda
   cobre a compilação fria do GS, a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

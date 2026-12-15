@@ -2575,6 +2575,11 @@ esticar a saída não atende ao critério.
   por caminho 8.3. A raiz sai com código zero e o Job Object esvazia.
   O build frio do GS com prazo de 1.200 s segue em homologação.
   [C739](evidence/windows-msvc-short-helper-c739.json).
+  No C740, o CMake termina a configuração e o supervisor detecta
+  `vctip.exe` ativo após a saída da raiz. No C743, o launcher revisado
+  compila e encontra um link no perfil de ferramentas do cache antes do
+  CMake. A recuperação do cache e o build completo estão em homologação.
+  [C740/C743](evidence/windows-gs-cold-diagnostics-c740-c743.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

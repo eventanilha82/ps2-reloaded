@@ -2541,6 +2541,11 @@ stretched output does not satisfy the requirement.
   8.3 path on Windows. The root exits with code zero and the Job Object
   drains. A cold GS build with the 1,200 s deadline remains open.
   [C739](../evidence/windows-msvc-short-helper-c739.json).
+  In C740, CMake finishes configuration and the supervisor detects a
+  surviving `vctip.exe` after the root exits. In C743, the revised launcher
+  builds and finds a link in the cache's tool profile before starting CMake.
+  Cache recovery and the complete cold build remain open.
+  [C740/C743](../evidence/windows-gs-cold-diagnostics-c740-c743.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

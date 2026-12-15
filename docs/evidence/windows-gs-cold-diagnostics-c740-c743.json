@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "scope": "Two attempts at an empty GS component build on the same offline Windows Server 2022 x86_64 guest. SDL and the original VM image were preserved.",
+  "C740": {
+    "stop": "CMake configuration and generation completed. The root exited with code zero and the supervisor reported a surviving vctip.exe. The GS component build did not start.",
+    "configuration_seconds": 64,
+    "generation_seconds": 2.7,
+    "fixture_passed": false,
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C740-windows-gs-cold-proof.zip",
+      "sha256": "58b17b967a95953f3b5bf34c164d39ef15ad7a1defa7fb308ff193a8b1553dec",
+      "bytes": 22705
+    }
+  },
+  "C743": {
+    "stop": "The patched Rust launcher built with MSVC. The GS cache check found a link in the previous isolated Windows tool profile before launching CMake.",
+    "relative_path": "home/AppData/Local/Microsoft/Windows/INetCache/Content.IE5",
+    "gs_log_unchanged_from_C740": true,
+    "fixture_passed": false,
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C743-windows-gs-cold-retry-proof.zip",
+      "sha256": "c70b243b6f38cccbce87ed37a94ad6e95c45d56e222fa7b5308a010f935f62b5",
+      "bytes": 24804
+    }
+  },
+  "remaining": "Recovery of the existing cache, a complete cold configure and build, and the D3D12/WARP fixture opened from the rebuilt launcher."
+}

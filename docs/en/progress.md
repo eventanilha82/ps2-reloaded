@@ -105,7 +105,11 @@ engines and mechanisms with a third retail ISO.
   all nine supervisor tests again. C733 reuses the GS cache, relinks three
   executables, passes five synthetic ISO cases in D3D12/WARP and reopens
   from cache for eight frames. C739 confirms that the supervisor stops
-  an owned test helper launched through its 8.3 path. The checklist still
+  an owned test helper launched through its 8.3 path. C740 finds a helper
+  still running after CMake configuration. C743 builds the revised launcher
+  and stops at a link in the previous tool profile.
+  [Cold build diagnostics](../evidence/windows-gs-cold-diagnostics-c740-c743.json).
+  The checklist still
   covers the cold GS build, native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the
