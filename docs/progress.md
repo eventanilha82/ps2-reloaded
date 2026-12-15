@@ -114,6 +114,10 @@ motores e mecanismos com uma terceira ISO comercial.
   do Ninja e passa cinco casos em D3D12/WARP com a ISO sintética. O teste
   específico do perfil passa em Windows e o jogo de teste reabre pelo cache.
   [Build frio](evidence/windows-gs-cold-profile-c746.json).
+  O ZIP Windows de `10aa92c` compila com MSVC em checkout isolado.
+  Em uma VM limpa e offline, o pacote abre sem elevação, passa no reparo
+  e atualiza `cf6e5a4` com os marcadores de save e cache preservados.
+  [ZIP e VM limpa](evidence/windows-x86-package-c752-c755.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

@@ -112,6 +112,10 @@ engines and mechanisms with a third retail ISO.
   five D3D12/WARP cases with the synthetic ISO. The focused profile test
   passes on Windows and the test game reopens from cache.
   [Cold build](../evidence/windows-gs-cold-profile-c746.json).
+  The `10aa92c` Windows ZIP builds with MSVC from an isolated checkout.
+  In a clean offline VM it launches without elevation, passes repair and
+  updates `cf6e5a4` while preserving the save and cache markers.
+  [ZIP and clean VM](../evidence/windows-x86-package-c752-c755.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | A CI de `9fcb76b` passou nos três alvos, com abertura e reparo em VMs limpas x86_64. Os três pacotes locais de `cf6e5a4` passaram em extração, abertura e reparo. CI da revisão final, máquinas de usuário, GPU e áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI e VMs](evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](evidence/macos-metal-matched-revision-c708.json) · [Vulkan](evidence/linux-vulkan-matched-revision-c709.json) · [Windows](evidence/windows-d3d12-matched-revision-c707.json) |
+| M7 — Distribuição | Parcial | A CI de `9fcb76b` passou nos três alvos. Os três pacotes locais de `cf6e5a4` passaram em extração, abertura e reparo. O ZIP Windows de `10aa92c` passou em extração, primeira abertura, reparo e atualização em VM limpa. CI da revisão final, máquinas de usuário, GPU e áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI e VMs](evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](evidence/macos-metal-matched-revision-c708.json) · [Vulkan](evidence/linux-vulkan-matched-revision-c709.json) · [Windows](evidence/windows-x86-package-c752-c755.json) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -2613,6 +2613,12 @@ esticar a saída não atende ao critério.
   passa no Windows e a ISO própria passa cinco casos em D3D12/WARP, com
   reabertura pelo cache por oito quadros.
   [C746](evidence/windows-gs-cold-profile-c746.json).
+  O C752 gera o ZIP Windows de `10aa92c` a partir de checkout limpo e
+  verifica 1.183 arquivos. O C755 repete a primeira abertura e o reparo
+  em Windows Server 2022 x64 limpo, com usuário sem elevação. A atualização
+  de `cf6e5a4` recupera o manifesto antigo após detectar a mistura de
+  versões e reabre o pacote novo com os marcadores de save e cache intactos.
+  [C752/C755](evidence/windows-x86-package-c752-c755.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

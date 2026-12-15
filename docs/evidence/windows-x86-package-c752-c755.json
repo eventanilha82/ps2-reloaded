@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "C752-C755",
+  "date": "2026-12-15",
+  "scope": "Offline Windows x86_64 package production, first CLI launch, repair and managed ZIP update in a clean Windows Server 2022 guest.",
+  "source_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+  "main_when_recorded": "b19b6691247df9000e2bb94fa8df5381481ae9a9",
+  "later_source_changes_outside_docs": 0,
+  "package": {
+    "file": "dist/ci/windows-x86_64/10aa92c3bf56322ace88c9858235d59a0992d80b-local-C752/ps2-reloaded-windows-x86_64-1797337746186178900.zip",
+    "sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+    "bytes": 57984131,
+    "inventory_count": 1183,
+    "launcher_sha256": "e1915f6fc7ca9346fdd20c2065d7d59c6e585c365bc873b4da1d909984658a25",
+    "cli_version": "ps2-reloaded 0.1.0",
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "offline_build": {
+    "git_tree": "c759763a38f3d8d7418f6605c5fe067dbfa41a56",
+    "tracked_sources_verified": 1075,
+    "dependency_seed_bytes": 19501072,
+    "fresh_compiler_target": true,
+    "online_adapters": 0,
+    "prepared_checkout_preserved": true,
+    "commands_observed": 21,
+    "repair": {
+      "markers": 2,
+      "files": 1183,
+      "version": "ps2-reloaded 0.1.0",
+      "passed": true
+    },
+    "guest_shutdown": "guest shut down"
+  },
+  "clean_consumer": {
+    "environment": {
+      "elevated": false,
+      "online_adapters": 0,
+      "path": "Windows-only",
+      "prepared_checkout_present": false,
+      "build": "20348",
+      "cpu_architecture": 9,
+      "new_install_root": true,
+      "build_tools_present": false,
+      "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+      "developer_tools_on_path": 0,
+      "msvc_redist": false
+    },
+    "open": {
+      "inventory_count": 1183,
+      "source_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+      "archive_sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+      "version": "ps2-reloaded 0.1.0",
+      "launcher_sha256": "e1915f6fc7ca9346fdd20c2065d7d59c6e585c365bc873b4da1d909984658a25"
+    },
+    "repair": {
+      "retained_sha_size_and_mtime": 2,
+      "reopened": true,
+      "launcher_sha256": "e1915f6fc7ca9346fdd20c2065d7d59c6e585c365bc873b4da1d909984658a25",
+      "inventory_count": 1183,
+      "corrupt_bytes": 128
+    },
+    "update": {
+      "predecessor_reopened_after_rollback": true,
+      "from_version": "ps2-reloaded 0.1.0",
+      "to_revision": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+      "from_archive_sha256": "5bc65cd975feb92f92cdc2cec172d9510b7e743d02c4354879de0843e9818f53",
+      "to_launcher_sha256": "e1915f6fc7ca9346fdd20c2065d7d59c6e585c365bc873b4da1d909984658a25",
+      "from_files": 1152,
+      "to_files": 1183,
+      "mixed_rejected_member": "bin/ps2-reloaded.exe",
+      "changed": 22,
+      "from_launcher_sha256": "9c4a138c1982a991ad21937aab96867dfedd5794801b2778aee91eeade3fabe6",
+      "retained_sha_size_and_mtime": 2,
+      "to_version": "ps2-reloaded 0.1.0",
+      "from_revision": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+      "to_archive_sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+      "candidate_reopened": true,
+      "retired": 0,
+      "added": 31
+    },
+    "devices_enumerated": {
+      "d3d12_dll_present": true,
+      "audio": [
+        {
+          "Name": "High Definition Audio Device",
+          "Status": "OK"
+        }
+      ],
+      "video": [
+        {
+          "Name": "Microsoft Basic Display Adapter",
+          "Status": "OK"
+        }
+      ]
+    },
+    "base_preserved": true,
+    "guest_shutdown": "guest shut down",
+    "powerdown_receipt": "acpi-powerdown.json"
+  },
+  "proofs": {
+    "C752": {
+      "file": ".work/m7-closeout/2026-12-15/C752-windows-isolated-package/C752-windows-isolated-proof.zip",
+      "sha256": "38960ed0dc069885505bf4abd67795d1fc08c49e03f2ad6de4003733e33e3a42",
+      "bytes": 84424
+    },
+    "C755": {
+      "file": ".work/m7-closeout/2026-12-15/C755-windows-isolated-consumer/C755-windows-isolated-consumer-proof.zip",
+      "sha256": "ee3d196838683998c4a12ddc67e4a53459cc9cd55207740d0b1888c2fadfe319",
+      "bytes": 21124
+    }
+  },
+  "reproduction": {
+    "builder_method": "scripts/package_framework.py with pinned Windows GS source and dependency archives in a clean checkout",
+    "builder_receipts": "C752 archive includes the offline media manifest, build logs and launcher inventory and repair receipts.",
+    "consumer_method": "C755 archive includes the VM command, staged ZIP receipt, PowerShell walk-through, update checks and serial output."
+  },
+  "open_gates": [
+    "The update covers shipped ZIP content. Real game runner cache, retail game runtime and campaign qualification have separate checks.",
+    "The clean guest checks startup and persistence markers. Physical GPU and audio on x86_64 user machines remain open.",
+    "Native CI on the release revision and the remaining platform distribution checks still apply."
+  ]
+}

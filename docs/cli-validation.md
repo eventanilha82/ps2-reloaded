@@ -12,6 +12,11 @@ na CI, incluindo atualização incremental e recuperação. A primeira
 abertura e o reparo do pacote passam em VMs limpas e offline com Debian
 amd64 e Windows Server 2022 x64. [Recibos x86_64](evidence/m7-x86-clean-vms-9fcb76b.json).
 
+No ZIP Windows de `10aa92c`, a CLI extraída responde a `--version` e
+`--help` em uma VM limpa, fora do checkout e sem elevação. A reparação
+devolve o mesmo launcher e a atualização preserva os marcadores sintéticos de save e cache.
+[C752/C755](evidence/windows-x86-package-c752-c755.json).
+
 | Superfície | Efeito conferido | Cobertura restante |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux e Windows confirmam seleção por ambiente fora da pasta do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Instalação em máquina limpa e combinações com jogos. |
