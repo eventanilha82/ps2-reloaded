@@ -79,9 +79,10 @@ engines and mechanisms with a third retail ISO.
   4K output on the instrumented runner. Listening through package window
   transitions, performance in the default flow, and full fidelity and DSP
   acceptance remain open.
-  C807 isolated the band in the Athens cinematic and measured how the
-  reference programs `SMODE1`. The runtime fix remains open.
-  [CRT registers](../evidence/gs-crt-register-reference-c807.json) ·
+  The updated Metal runner in C808 programs `SMODE1` during `SetGsCrt`.
+  The game's call removes the band in the headless capture of the GoW I
+  Athens cinematic. On-screen presentation and GoW II validation remain open.
+  [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·
   [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·

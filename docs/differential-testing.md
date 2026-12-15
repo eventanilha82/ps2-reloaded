@@ -1213,6 +1213,14 @@ configuração bruta de PAL nessa BIOS. Uma escrita direta em `SMODE1`
 permanece no estado, inclusive com valor zero.
 [Medições, comandos e limites](evidence/gs-crt-register-reference-c807.json).
 
+O C808 usa a escrita privilegiada do GS dentro de `SetGsCrt` para
+programar `SMODE1`. O runner Metal recompilado confere 24 seletores e
+cinco controles, incluindo escritas diretas de zero e de um valor para
+720p. Em GoW I, `refresh-runtime --native-gs` conserva as entradas de
+descoberta e AOT. A chamada do jogo reproduz a captura corrigida a partir
+do checkpoint intacto. A retomada seguinte preserva o registro, o limite
+de quadros e os ciclos. [Implementação e validação](evidence/gs-native-crt-smode1-c808.json).
+
 ## Fases do VBlank visíveis ao jogo
 
 C365 mede INTC VBlank start, GS CSR.VSINT/FIELD e INTC VBlank end

@@ -1198,6 +1198,14 @@ after PAL preserves the raw PAL configuration on this BIOS. A direct
 `SMODE1` write persists in the saved state, including an explicit zero.
 [Measurements, commands, and scope](../evidence/gs-crt-register-reference-c807.json).
 
+C808 uses the privileged GS write in `SetGsCrt` to program `SMODE1`.
+The rebuilt Metal runner checks 24 selectors and five controls, including
+direct writes of zero and a 720p value. In GoW I, `refresh-runtime --native-gs`
+preserves the discovery and AOT inputs. The game's call
+reproduces the corrected capture from the intact checkpoint. The next
+resume preserves the register, frame limit and cycles.
+[Implementation and validation](../evidence/gs-native-crt-smode1-c808.json).
+
 ## Guest-visible VBlank phases
 
 C365 measures INTC VBlank start, GS CSR.VSINT/FIELD, and INTC VBlank end

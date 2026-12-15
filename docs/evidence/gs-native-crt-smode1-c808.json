@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "C808",
+  "date": "2026-12-15",
+  "scope": "Program the GS SMODE1 register at the existing SetGsCrt syscall in the native GS runner. Verify the call, subsequent guest writes and state restoration through the ordinary Mac AOT build and refresh paths.",
+  "parents": [
+    "docs/evidence/gow1-athens-rooftop-encounter-c806.json",
+    "docs/evidence/gs-crt-register-reference-c807.json",
+    "docs/evidence/gow1-athens-balcony-vu-aot-c788.json"
+  ],
+  "integration": {
+    "source_recipe": "patches/ps2-web-recomp-gs-hardware.toml",
+    "source_unit": "runtime/src/hw.cpp",
+    "before_sha256": "cdc9ea253a27bcaffc0e2c6b84b298a6041e26666c123a90d2dab40398e23367",
+    "staged_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+    "mechanism": "Pass the measured CRT mode's SMODE1 through the ordinary GS privileged-register write. The call programs 24 observed selectors. Other selectors preserve the current value. The frame path consumes the raw register state.",
+    "register": "0x12000010",
+    "snapshot_format": 47,
+    "gs_session_format": 5
+  },
+  "synthetic": {
+    "entrypoint": "build-gs auto SOURCE_ARCHIVE --iso own ISO, verify --native-gs, then the linked Metal runner at 2×",
+    "runner_sha256": "5d643a2a2af505a35cc1a0a0131e1acf7e0d7ad6795569d90772abe2f7ae7448",
+    "iso_sha256": "0364da72c07013220014d6bc90bc4d223e9db66aa8998112633739f038457770",
+    "fixture_code_sha256": "3887df1bbb1e683208e9309b7a510730921d7310cd34c663a7401ddbc672fb42",
+    "measured_selectors": 24,
+    "extra_reference_runs": 14,
+    "selector_source": "The C807 standard rows and 14 additional VESA runs on the pinned reference core and BIOS.",
+    "matched_mode_values": {
+      "00": "0x0000000740814504",
+      "01": "0x0000000740814504",
+      "02": "0x0000000740814504",
+      "03": "0x0000000740816504",
+      "1a": "0x000000134040047A",
+      "1b": "0x00000013404004E3",
+      "1c": "0x00000013404004E3",
+      "1d": "0x0000001340400083",
+      "2a": "0x0000001340400083",
+      "2b": "0x000000134040063E",
+      "2c": "0x0000001340400655",
+      "2d": "0x0000001340400563",
+      "2e": "0x00000013404000CB",
+      "3b": "0x00000013404000EB",
+      "3c": "0x000000134020061E",
+      "3d": "0x000000134020051B",
+      "3e": "0x0000001340200039",
+      "4a": "0x0000001340200041",
+      "4b": "0x0000001340200051",
+      "50": "0x0000001740410504",
+      "51": "0x00000003402004B2",
+      "52": "0x00000013402004B2",
+      "72": "0x0000000740814504",
+      "73": "0x0000000740816504"
+    },
+    "controls": {
+      "retains-on-unmodeled-576p": "0x0000000740816504",
+      "retains-on-unmodeled-1080p": "0x0000000740816504",
+      "retains-on-unknown": "0x0000000740816504",
+      "manual-value": "0x00000013402004B2",
+      "manual-zero": "0x0000000000000000"
+    },
+    "checks": "The GS mirror and serialized guest register agree for all 29 cases. The own EE mailbox checks the inputs and completion marker, and every run stops at the intended frame cap with its process group reaped.",
+    "report": "method/probe-result.json"
+  },
+  "retail": {
+    "game": "God of War I SCUS-97399",
+    "entrypoint": "verify --native-gs, refresh-runtime gow1 --native-gs --source-archive SOURCE_ARCHIVE, verify --native-gs",
+    "launcher_sha256": "23043bcd8cc3b6efc1fa2bcec04dd145356546289edc1e5f5a439fad54d7d2e2",
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "original_iso_and_cards_preserved": true,
+    "unchanged_generated_aot_files": 146,
+    "unchanged_discovery_files": 515,
+    "old_runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+    "retained_runner": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "scope": "Metal 2× headless. Resume the original C804 checkpoint before the in-game SetGsCrt call. Resume again after it to exercise the saved register.",
+    "replays": [
+      {
+        "case": "room-left",
+        "stop": [
+          21547,
+          106013810882,
+          "frame limit reached"
+        ],
+        "ee_ram_sha256": "8dcbc7c95101e4d59738ec62a0cacbb7b0476b6aebe5077e66a8ad513a879ef5",
+        "seed_sha256": "dd6ad2924c2aefc749ccf282f577b6ffe1121e3100f2341b5ca4164705d7ebbb",
+        "state_sha256": "159e6deb7a09b565feac45237509fc7dccd2a81a467c2b71480ceea7397ddfe2",
+        "saved_frame": 21546,
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "smode1": 31146984708,
+        "crt_calls": [
+          "[gs] SetGsCrt interlace 1 mode 0x2 field 0"
+        ],
+        "vu_interpreted_calls": 0
+      },
+      {
+        "case": "room-scene",
+        "stop": [
+          22477,
+          110589522490,
+          "frame limit reached"
+        ],
+        "ee_ram_sha256": "059f2531e17b26edbcc9d3b5ae1da302b77a2e799fe1f000bbccdec7a6835dcb",
+        "seed_sha256": "159e6deb7a09b565feac45237509fc7dccd2a81a467c2b71480ceea7397ddfe2",
+        "state_sha256": "892b90cb628b87f7c2285f41707e698003e6e320b454448e9af352c00efd1639",
+        "saved_frame": 22476,
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "smode1": 31146984708,
+        "crt_calls": [],
+        "vu_interpreted_calls": 0
+      }
+    ],
+    "matching_baseline": "The two C806 stops and final EE RAM hashes match, with zero interpreted VU1 calls. The corrected room-left snapshot is byte-identical to the C806 SMODE1 diagnostic copy.",
+    "capture": {
+      "stride": 930,
+      "frame": 22320,
+      "baseline_dimensions": [
+        1280,
+        960
+      ],
+      "corrected_dimensions": [
+        1280,
+        896
+      ],
+      "bottom_rows_checked": 64,
+      "corrected_rows_with_at_most_three_nonzero_rgb_components": 0,
+      "matches_prior_diagnostic_bytes": true,
+      "result": {
+        "archive": "docs/evidence/gow1-athens-rooftop-encounter-c806.json",
+        "member": "diagnostic/frame_22320.ppm",
+        "sha256": "9510b64a1aaa9f3e3877f8c63ebaa68914a99a3836badc6d549d8aa454ff227f"
+      }
+    },
+    "continuation_checkpoint": {
+      "member": "retail/room-left.state",
+      "sha256": "159e6deb7a09b565feac45237509fc7dccd2a81a467c2b71480ceea7397ddfe2",
+      "bytes": 43311168,
+      "frame": 21546,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "report": "method/replay-result.json"
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m6-native-window/2026-12-15/C808-native-crt/C808-native-crt.zip",
+      "bytes": 18855054,
+      "sha256": "e90b8288160c0245b63ef590dd10ddbd46dc5c4b7a74b72abd918ff47ba33da6",
+      "members": 143
+    },
+    "recipe_directory": "method/",
+    "setup": "Extract the five Python methods by basename into a fresh sibling of the case. Keep the C807 reference setup, C788 private AOT archive and C804/C806/C789 replay inputs. Use the original GoW I ISO read-only. The profile restore helper recreates its fixed scratch path when that path is absent.",
+    "required_paths": {
+      "native_process_supervisor": ".work/m6-native-window/2026-12-13/C631-lahkesis-aot/build.py",
+      "profile_restore_helper": ".work/m6-native-window/2026-12-15/C769-athens-street-vu-aot/extend.py",
+      "profile_scratch": "/private/tmp/ps2-c750-fresh-_3v3fgzg",
+      "gs_source_archive": ".work/m7-closeout/requalify-20261130.mcW8nS/pcsx2-source.tar.gz"
+    },
+    "commands": [
+      "REA_NO_FETCH=1 CARGO_NET_OFFLINE=true scripts/cargo.sh build --release --locked -p ps2-reloaded",
+      "python3 -B modes.py",
+      "python3 -B commercial.py",
+      "python3 -B replay.py",
+      "python3 -B probe.py",
+      "python3 -B seal.py"
+    ]
+  },
+  "limits": [
+    "Metal verification covers the SMODE1 register, save/load and the sampled GoW I cinematic. The broader CRT state, on-screen presentation and GoW II validation retain their own acceptance criteria.",
+    "The mode table is grounded in the observed reference BIOS. The exploratory 0x82 program missed its completion mailbox at the bounded stop and remains outside the verified selector set."
+  ]
+}

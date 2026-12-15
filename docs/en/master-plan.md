@@ -2240,15 +2240,19 @@ and full campaigns explicit.
   In C806, replaying the Athens cinematic with the reference `SMODE1` value
   in a checkpoint copy changes the capture from 1280×960 to 1280×896 and
   removes the lower band in the sample. Both native runs stop at the same
-  frame and cycle. The result covers headless capture. The runtime fix
-  and on-screen presentation still need validation.
+  frame and cycle. The result covers headless capture.
   [C806](../evidence/gow1-athens-rooftop-encounter-c806.json).
   C807 uses the same capture interval in three replays. Setting `SMODE1`
   alone or applying the measured NTSC CRT configuration produces the
   same 1280×896 image, with identical EE cycles and RAM across runs. The
-  reference preserves an explicit zero write after `SetGsCrt`. The fix
-  belongs at that call and must preserve subsequent guest writes.
+  reference preserves an explicit zero write after `SetGsCrt`.
   [C807](../evidence/gs-crt-register-reference-c807.json).
+  C808 programs the register at that call and preserves ordinary guest
+  writes. The Metal runner checks 24 selectors and five owned controls.
+  The retail replay resumes from an intact checkpoint, executes the
+  game's call and reproduces the 1280×896 capture. The resulting state
+  reopens with the correct register. On-screen and GoW II validation
+  remain open. [C808](../evidence/gs-native-crt-smode1-c808.json).
 - [x] Isolate color-history loss at 2×: a private counterfactual restores both
   games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
   retains binary/state/metadata and breaks equality again.

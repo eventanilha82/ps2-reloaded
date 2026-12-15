@@ -1369,3 +1369,61 @@ if(NOT PS2_RELOADED_GS_HW AND (EMSCRIPTEN OR EXISTS "${PS2_WGPU_DIR}/lib/libwgpu
     add_custom_command(OUTPUT "${PS2_BLIT_WGSL}"
         COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_SOURCE_DIR}/runtime/src/gs/gpu/blit.wgsl -DOUT=${PS2_BLIT_WGSL} -DNAME=kBlitShader -P ${CMAKE_SOURCE_DIR}/cmake/embed.cmake
 '''
+
+[[files]]
+path = "runtime/src/hw.cpp"
+before_sha256 = "cdc9ea253a27bcaffc0e2c6b84b298a6041e26666c123a90d2dab40398e23367"
+after_sha256 = "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+
+[[files.edits]]
+before = '''
+    if (!g_options.rate_forced) g_options.pal = mode == 3u;
+}
+
+void dmac_raise(unsigned channel) {
+'''
+after = '''
+    if (!g_options.rate_forced) g_options.pal = mode == 3u;
+
+    // SetGsCrt supplies the clock and colorburst fields to the native GS.
+    // The ordinary register write lets later guest MMIO programs change them.
+    struct CrtMode {
+        std::uint32_t mode;
+        std::uint64_t smode1;
+    };
+    static constexpr CrtMode kCrtModes[] = {
+        {0x00u, 0x0000000740814504ull},
+        {0x01u, 0x0000000740814504ull},
+        {0x02u, 0x0000000740814504ull},
+        {0x03u, 0x0000000740816504ull},
+        {0x1Au, 0x000000134040047Aull},
+        {0x1Bu, 0x00000013404004E3ull},
+        {0x1Cu, 0x00000013404004E3ull},
+        {0x1Du, 0x0000001340400083ull},
+        {0x2Au, 0x0000001340400083ull},
+        {0x2Bu, 0x000000134040063Eull},
+        {0x2Cu, 0x0000001340400655ull},
+        {0x2Du, 0x0000001340400563ull},
+        {0x2Eu, 0x00000013404000CBull},
+        {0x3Bu, 0x00000013404000EBull},
+        {0x3Cu, 0x000000134020061Eull},
+        {0x3Du, 0x000000134020051Bull},
+        {0x3Eu, 0x0000001340200039ull},
+        {0x4Au, 0x0000001340200041ull},
+        {0x4Bu, 0x0000001340200051ull},
+        {0x50u, 0x0000001740410504ull},
+        {0x51u, 0x00000003402004B2ull},
+        {0x52u, 0x00000013402004B2ull},
+        {0x72u, 0x0000000740814504ull},
+        {0x73u, 0x0000000740816504ull},
+    };
+    for (const auto &crt : kCrtModes) {
+        if (crt.mode == mode) {
+            gs::write_privileged(0x12000010u, crt.smode1);
+            break;
+        }
+    }
+}
+
+void dmac_raise(unsigned channel) {
+'''

@@ -80,9 +80,11 @@ motores e mecanismos com uma terceira ISO comercial.
   em 2× e em 4× com saída 4K no runner instrumentado. Faltam escuta nas
   transições do pacote, desempenho no fluxo padrão e o aceite completo
   de fidelidade e DSP.
-  O C807 isolou a faixa na cinemática de Atenas e mediu a programação de
-  `SMODE1` na referência. A correção no runtime segue aberta.
-  [Registradores CRT](evidence/gs-crt-register-reference-c807.json) ·
+  O runner Metal atualizado no C808 programa `SMODE1` na chamada
+  `SetGsCrt`. Em GoW I, a chamada real remove a faixa na captura sem
+  janela da cinemática de Atenas. Falta conferir a apresentação em janela
+  e repetir a validação em GoW II.
+  [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
   [UHD](evidence/metal-package-presentation.json) ·
   [Transições](evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·
