@@ -1437,8 +1437,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C702, os dois ativam a Fúria dos Titãs e retomam em guarda com o
   mesmo hash do cartão. O semicírculo à esquerda resolve o agarrão
   observado no Reloaded. O mesmo ensaio no PCSX2 registra movimento
-  durante o combate. O contra-ataque na referência e a fase seguinte
-  seguem em homologação. [C702](evidence/gow2-theseus-duel-c702.json).
+  durante o combate. [C702](evidence/gow2-theseus-duel-c702.json).
+  No C703, o PCSX2 exibe a seta no lado direito. O gesto correspondente
+  derruba Teseu com o restante dos comandos preservado. Os dois retornam
+  pelo menu de derrota e ativam a Fúria com os mesmos comandos relativos.
+  Os dois registram acertos com o arco de Tífon. A fase seguinte continua
+  em homologação.
+  [C703](evidence/gow2-theseus-ice-c703.json).
   Em fixture própria, o FDEC fica ocupado nos dois núcleos até a chegada
   do próximo qword e então devolve o mesmo valor. O Reloaded mostra
   `CTRL.IFC=1` nas leituras antes da espera e após o DMA, com `IFC=0` no

@@ -30,9 +30,10 @@ engines and mechanisms with a third retail ISO.
   Both runtimes cross the chain, climb to *The Steeds of Time* terrace,
   and lower the rope with R1. Both use the rope within the lever's time
   window and resume the Theseus fight in fresh processes with their cards
-  intact. Both activate Rage of the Titans. In Reloaded, a left-stick
-  semicircle responds to Theseus's grab. The counter in PCSX2 and completion
-  of the fight remain open.
+  intact. Both activate Rage of the Titans and escape the grab by following
+  the indicated gesture. Both land hits with Typhon's Bane and return to
+  combat after confirming retry at the death menu.
+  Completion of the fight remains open.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -51,6 +52,7 @@ engines and mechanisms with a third retail ISO.
   [Rope lever and landing](../evidence/gow2-steeds-rope-c700.json) ·
   [Rope crossing and fight entry](../evidence/gow2-steeds-theseus-c701.json) ·
   [Rage and spear counter](../evidence/gow2-theseus-duel-c702.json) ·
+  [Bow, PCSX2 counter and retry](../evidence/gow2-theseus-ice-c703.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
@@ -351,6 +353,7 @@ engines and mechanisms with a third retail ISO.
 | GoW II — Steeds lever and return to the stairs | In Reloaded and PCSX2, Kratos opens the health chest and checks the locked door. R1 operates the lever and the camera shows the lowered rope. The control stays by the lever. Both runtimes resume at the foot of the stairs. [C700](../evidence/gow2-steeds-rope-c700.json) |
 | GoW II — rope crossing to Theseus | With 368 extra frames of waiting, Kratos lands back on the platform after the jump. Within the lever's time window, he crosses in both runtimes. Both guard, register two hits with the blades and resume during the fight. [C701](../evidence/gow2-steeds-theseus-c701.json) |
 | GoW II — duel with Theseus | Both activate Rage and resume in guard. In Reloaded, the three captures before the semicircle match the neutral control. After the gesture, the grab prompt clears and combat continues. In PCSX2, the same gesture changes Kratos's position during combat. [C702](../evidence/gow2-theseus-duel-c702.json) |
+| GoW II — ice and Theseus counter | The hit counters reach ten in replays with the bow. In PCSX2, the rightward semicircle throws Theseus down. With the left stick neutral, Theseus still holds Kratos on the spear at the same frame. Both resume combat and activate Rage again after restarting from the death menu. [C703](../evidence/gow2-theseus-ice-c703.json) |
 | GoW II — moving the pedestal | PCSX2 reproduces the movement and leaves the block in its recess when the second R1 input is omitted. Reloaded also pushes from the right. Both checkpoints reopen by the block, respond to the controller and preserve the card hash. [C676](../evidence/gow2-pedestal-movement-c676.json) |
 | GoW II — hounds and garden retry | Both runtimes defeat hounds with Circle inputs. The control without the ten presses ends in death, and confirming retry from the courtyard returns to the bridge. Both courtyard resumes preserve the card. [C678](../evidence/gow2-lahkesis-hound-control-c678.json) |
 | IPU — FDEC and input DMA | A zero count in normal mode wraps the 16-bit counter. Normal zero, normal one and an empty `END` tag match PCSX2 across the fixture's 208 bytes. [DMA](../evidence/ipu-dma-normal-zero.json) |

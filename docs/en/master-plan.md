@@ -1420,8 +1420,12 @@ open while independent work may continue.
   In C702, both activate Rage of the Titans and resume in guard with the
   same card hash. The leftward semicircle resolves the grab observed in
   Reloaded. The same input in PCSX2 produces movement during combat.
-  The counter in the reference and the next phase remain open.
   [C702](../evidence/gow2-theseus-duel-c702.json).
+  In C703, PCSX2 shows the arrow on the right. The corresponding gesture
+  throws Theseus down with the other inputs preserved. Both retry from the
+  death menu and activate Rage with the same relative inputs. Both register
+  hits with Typhon's Bane. The next phase remains open.
+  [C703](../evidence/gow2-theseus-ice-c703.json).
   In an original fixture, FDEC stays busy in both cores until the next
   qword arrives and then returns the same value. Reloaded reports
   `CTRL.IFC=1` before the wait and after the DMA transfer. PCSX2 reports

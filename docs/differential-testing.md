@@ -187,8 +187,14 @@ mantém o analógico neutro. No Reloaded, as três capturas anteriores ao
 gesto coincidem byte a byte e a primeira captura posterior mostra que o
 indicador do agarrão desaparece após o gesto. O arquivo de entrada do
 PCSX2 confirma os valores do eixo nas amostras previstas. O movimento de
-Kratos muda nesse trecho, e reproduzir o contra-ataque no PCSX2 segue em
-aberto. [C702](evidence/gow2-theseus-duel-c702.json).
+Kratos muda nesse trecho. [C702](evidence/gow2-theseus-duel-c702.json).
+
+No C703, a retomada do PCSX2 mantém checkpoint, botões e esquivas. O
+arquivo de entrada confirma que só variam as amostras do semicírculo
+pelo lado direito. As quatro capturas anteriores ao gesto coincidem.
+Depois dele, Kratos está livre e Teseu está caindo. No controle, Teseu
+ainda gira Kratos na lança no mesmo quadro.
+[C703](evidence/gow2-theseus-ice-c703.json).
 
 Em GoW II, o valor inicial do gerador é `1` no ELF e ambos os runtimes
 alcançam a mesma palavra na parada de 120 quadros sem comandos de menu.

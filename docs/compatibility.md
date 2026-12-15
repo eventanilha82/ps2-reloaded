@@ -575,6 +575,11 @@ Teseu. No controle com analógico neutro, o indicador persiste no quadro
 correspondente. Os dois retomam em guarda, com o cartão intacto.
 [C702](evidence/gow2-theseus-duel-c702.json).
 
+No C703, o PCSX2 exibe o semicírculo pelo lado direito. Kratos escapa
+e derruba Teseu ao seguir a seta. Os dois runtimes registram acertos com
+o arco e voltam à luta pelo menu de derrota. Os cartões permanecem intactos.
+[C703](evidence/gow2-theseus-ice-c703.json).
+
 O mixer padrão mantém as diferenças de roteamento e envelope medidas no
 diagnóstico e segue sem reverb. O mixer PCSX2 opt-in reproduz os casos
 sintéticos de passagem entre núcleos e reverb. A escuta e a fidelidade DSP

@@ -575,6 +575,11 @@ Theseus's grab. The prompt remains visible at the corresponding frame
 with the stick neutral. Both runtimes resume in guard with the card intact.
 [C702](../evidence/gow2-theseus-duel-c702.json).
 
+In C703, PCSX2 displays the semicircle on the right. Kratos escapes and
+throws Theseus down when he follows the arrow. Both runtimes register bow
+hits and return to combat from the death menu. The cards stay intact.
+[C703](../evidence/gow2-theseus-ice-c703.json).
+
 The default mixer retains the routing and envelope differences measured in
 the diagnostic and still lacks reverb. The opt-in PCSX2 mixer matches the
 synthetic inter-core and reverb cases. Listening and DSP fidelity still need

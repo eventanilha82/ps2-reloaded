@@ -185,8 +185,14 @@ One sends a left-stick semicircle and one keeps the stick neutral. In
 Reloaded, the three captures before the gesture match byte for byte, and
 the first capture afterward shows the grab prompt clearing after the
 gesture. The PCSX2 input movie confirms the expected axis samples.
-Kratos moves differently in that excerpt, and reproducing the counter in
-PCSX2 remains open. [C702](../evidence/gow2-theseus-duel-c702.json).
+Kratos moves differently in that excerpt.
+[C702](../evidence/gow2-theseus-duel-c702.json).
+
+In C703, the PCSX2 replays share a checkpoint, button inputs and dodges.
+The input movie confirms that only the rightward semicircle samples differ.
+The four captures before the gesture match. Afterward, Kratos is free and
+Theseus is falling. In the control, Theseus is still spinning Kratos on
+the spear at the same frame. [C703](../evidence/gow2-theseus-ice-c703.json).
 
 In GoW II, the generator starts at `1` in the ELF. Both runtimes reach the
 same word at the 120-frame stop with no menu commands. At the 320-frame stop,

@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "id": "C703",
+  "date": "2026-12-14",
+  "scope": "GoW II Theseus melee from the preserved C702 retail checkpoints. Validate evasion and bow inputs, a reference-specific spear-grab counter against a neutral left-stick control, and active combat after each runtime retries from the death menu.",
+  "source": {
+    "file": "docs/evidence/gow2-theseus-duel-c702.json",
+    "sha256": "866da38e21e2ac5dbdf3ce11009ae49f4596eeee733b93cb27c1f699d9648245"
+  },
+  "runners": {
+    "reloaded": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51",
+    "pcsx2": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "input_checkpoints": {
+    "reloaded": {
+      "frame": 120826,
+      "sha256": "4ab30149122bd92f5f5e5f205d8a1642d0404e33ca149b6b1b3170b127b2c3f3",
+      "version": 46,
+      "bytes": 46376511
+    },
+    "pcsx2": {
+      "frame": 121479,
+      "sha256": "45cf94d9568d0c4616148a201bc32db88059b6c08c5055ab7621d3be837f158b",
+      "bytes": 19278562,
+      "ee_ram_sha256": "cf293840e4ed0fa21dbd4335957ec2db22e0402c934aa3677d9eebe33d58352b"
+    }
+  },
+  "trials": {
+    "evade-spear-ice": {
+      "reloaded": {
+        "start": 120826,
+        "stop": [
+          121336,
+          596987665566,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 121335,
+          "sha256": "43747a79835e3dcfb103eff159a18535e7e57cf29625139e2013e6c888d02bee",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 7856
+      },
+      "pcsx2": {
+        "start": 121479,
+        "stop": [
+          121989,
+          600200170779,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 121989,
+          "sha256": "91777a0706997c8c756f48e57628cf1822f918b3712e89fafe5fa500f24b6f84"
+        }
+      }
+    },
+    "ice-neutral-control": {
+      "reloaded": {
+        "start": 120826,
+        "stop": [
+          121336,
+          596987665563,
+          "frame limit reached"
+        ],
+        "checkpoint": null,
+        "VU1_interpreted_calls": 8850
+      },
+      "pcsx2": {
+        "start": 121479,
+        "stop": [
+          121989,
+          600200170779,
+          "frame limit reached"
+        ],
+        "checkpoint": null
+      }
+    },
+    "arena-bane-barrage": {
+      "reloaded": {
+        "start": 121335,
+        "stop": [
+          121915,
+          599836415045,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 121914,
+          "sha256": "8b915a7b724aae5ce94448b9729de462a178af353e3d99fdd7211858c36f7a56",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 12422
+      },
+      "pcsx2": {
+        "start": 121989,
+        "stop": [
+          122569,
+          603053840379,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 122569,
+          "sha256": "951c79f9fb589f67291bb952ad7d37479a771008c281bd582effd1373dbc253d"
+        }
+      }
+    },
+    "typhon-keep-distance": {
+      "reloaded": {
+        "start": 121335,
+        "stop": [
+          122335,
+          601902865445,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 122334,
+          "sha256": "a55c7ad500b331fda4b548d6b4951d3ffb1c625cea663cdf0a8a9512aa893505",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 18819
+      },
+      "pcsx2": {
+        "start": 121989,
+        "stop": [
+          122989,
+          605120290779,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 122989,
+          "sha256": "3bac2a50558da654b1b39fff5039f5acb4cd7671e0732b476b9f076ce00ff105"
+        }
+      }
+    },
+    "reference-right-spear-arc": {
+      "pcsx2": {
+        "start": 121989,
+        "stop": [
+          122569,
+          603053840379,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 122569,
+          "sha256": "6a9ec6ebebe0a0668b80851c6b625eddeede0cd2827aa8a58e835c645297503c"
+        }
+      }
+    },
+    "drive-theseus-back": {
+      "reloaded": {
+        "start": 122334,
+        "stop": [
+          123534,
+          607802089322,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 123533,
+          "sha256": "33e14d81013e718daec0ca3e112cc9bf038e03001ae454ae8e8bc8e2c67dc792",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 4335
+      },
+      "pcsx2": {
+        "start": 122989,
+        "stop": [
+          124189,
+          611024434779,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 124189,
+          "sha256": "81034236665ecd4b6bcc680fcb9d0340f7754a340a939efd30bf0bf66c5c87c0"
+        }
+      }
+    },
+    "retry-through-death-menu": {
+      "reloaded": {
+        "start": 123533,
+        "stop": [
+          124533,
+          612717289201,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 124532,
+          "sha256": "ac49800ca8440f40635fe0057e2021dbe342f014f1f473b98e799b0c44c7022f",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 14969
+      }
+    },
+    "keep-counter-advantage": {
+      "pcsx2": {
+        "start": 122569,
+        "stop": [
+          123549,
+          607875557979,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 123549,
+          "sha256": "070f33aa5bf6cdc9499671dd0d8d1150b51a4bc1ae1f21ad1f808585eb6dafa3"
+        }
+      }
+    },
+    "retry-rage-offensive": {
+      "reloaded": {
+        "start": 123533,
+        "stop": [
+          124853,
+          614291727606,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 124852,
+          "sha256": "656ae15fcbf063e7aa1d5625c2266e9f2a43d33bb49fa43328b4476c600b9db3",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 21476
+      }
+    },
+    "theseus-ranged-reopen": {
+      "reloaded": {
+        "start": 124852,
+        "stop": [
+          126292,
+          621371780283,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 126291,
+          "sha256": "03cc799f536b965e894db3b542c406807b560dcfc042eb9b0654699fd59d2981",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 16321
+      },
+      "pcsx2": {
+        "start": 123549,
+        "stop": [
+          124989,
+          614960530779,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 124989,
+          "sha256": "6f9a1e0ee8ff6ee5dba6af1a0fad19a69549dda7317c8661a128c892d2fee7c1"
+        }
+      }
+    },
+    "guard-between-short-combos": {
+      "reloaded": {
+        "start": 126291,
+        "stop": [
+          127281,
+          626237778966,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 127280,
+          "sha256": "a53db0010771ae0c437a019fdd1d66c8adc76af1959bf254e2494d7d2eb30d5f",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 12131
+      }
+    },
+    "retry-reference-rage": {
+      "pcsx2": {
+        "start": 124989,
+        "stop": [
+          126309,
+          621455089179,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 126309,
+          "sha256": "0dcca953fdbb444380e1d0dd7d1e70969ab3cbff28cb5fa2ec90fd77ef74c78c"
+        }
+      }
+    },
+    "paired-after-retry": {
+      "reloaded": {
+        "start": 127280,
+        "stop": [
+          127496,
+          627295604763,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 127495,
+          "sha256": "213788bee20e80a58c586a52e60818972c6e7c2cd30169d9141a07cee586d00b",
+          "version": 46
+        },
+        "VU1_interpreted_calls": 700
+      },
+      "pcsx2": {
+        "start": 126309,
+        "stop": [
+          126525,
+          622517835099,
+          "frame limit reached"
+        ],
+        "checkpoint": {
+          "frame": 126525,
+          "sha256": "a762086e102b0904e1a2fe8793f7f568cf4246f24c1267e588f024aaf312a5a6"
+        }
+      }
+    }
+  },
+  "controls": {
+    "right_stick_only_in_evade": [
+      "50:rx:0:12",
+      "195:rx:255:12",
+      "347:rx:0:12",
+      "455:rx:0:12"
+    ],
+    "left_stick_only_in_reference_counter": [
+      "361:lx:128:6",
+      "361:ly:0:6",
+      "367:lx:219:6",
+      "367:ly:37:6",
+      "373:lx:255:6",
+      "373:ly:128:6",
+      "379:lx:219:6",
+      "379:ly:219:6",
+      "385:lx:128:6",
+      "385:ly:255:6"
+    ],
+    "reference_equal_previews_before_counter": [
+      "God of War II_frame122019.jpg",
+      "God of War II_frame122108.jpg",
+      "God of War II_frame122197.jpg",
+      "God of War II_frame122286.jpg"
+    ],
+    "reference_different_previews_after_counter_input": [
+      "God of War II_frame122375.jpg",
+      "God of War II_frame122464.jpg",
+      "God of War II_frame122553.jpg"
+    ],
+    "matched_relative_retry_inputs": true
+  },
+  "observations": {
+    "ice-spikes-and-roll": {
+      "reloaded": {
+        "member": "reloaded/evade-spear-ice/frames/frame_120900.jpg",
+        "sha256": "a9964aea712c5dcbf676942a0cfc24fa2ccc78c70ce62c561c1ad7a42ae87c45"
+      },
+      "pcsx2": {
+        "member": "pcsx2/evade-spear-ice/frames/God of War II_frame121524.jpg",
+        "sha256": "a7a4348ce1761dfd9b4b3d1197919c8c0f01f053293d99ca06be7d7c14d0844b"
+      }
+    },
+    "ice-spikes-with-neutral-stick": {
+      "reloaded": {
+        "member": "reloaded/ice-neutral-control/frames/frame_120900.jpg",
+        "sha256": "1f145bd84099ac4f2eee8028ea13aa943f7974a256bedd493c1c94fc5975bff6"
+      },
+      "pcsx2": {
+        "member": "pcsx2/ice-neutral-control/frames/God of War II_frame121524.jpg",
+        "sha256": "a7a4348ce1761dfd9b4b3d1197919c8c0f01f053293d99ca06be7d7c14d0844b"
+      }
+    },
+    "four-hits-with-typhon": {
+      "reloaded": {
+        "member": "reloaded/arena-bane-barrage/frames/frame_121574.jpg",
+        "sha256": "64574b76f4d6a1bef264d5fbf161995250d28f70774c068bd4bb56aa0adec9cc"
+      },
+      "pcsx2": {
+        "member": "pcsx2/arena-bane-barrage/frames/God of War II_frame122197.jpg",
+        "sha256": "3c33c6cb3754fdf789396cc27f99382623fc8fc547c3f28c638acf83e99680fb"
+      }
+    },
+    "reference-visual-counter-prompt": {
+      "pcsx2": {
+        "member": "pcsx2/arena-bane-barrage/frames/God of War II_frame122375.jpg",
+        "sha256": "e2255dddafb964a41310efdd79180cd039a613e83aeeec15a3c6bf67db138fbb"
+      }
+    },
+    "reference-counter-omitted": {
+      "pcsx2": {
+        "member": "pcsx2/arena-bane-barrage/frames/God of War II_frame122464.jpg",
+        "sha256": "60751bda3e4797cb202a70f6ba484ce3c133cfc146762fd6b96b4ca0425febb7"
+      }
+    },
+    "reference-throws-theseus": {
+      "pcsx2": {
+        "member": "pcsx2/reference-right-spear-arc/frames/God of War II_frame122464.jpg",
+        "sha256": "b0bb4bfae89cc87db37233682e1c085a2fc6a2176b9b45d0adbee86df183091c"
+      }
+    },
+    "reloaded-death-menu": {
+      "reloaded": {
+        "member": "reloaded/drive-theseus-back/frames/frame_123120.jpg",
+        "sha256": "aa5d4e5a94ab45f63d199d6d9c470ccdcea5cc2a45092ae4f981ee04648bb3e4"
+      }
+    },
+    "reloaded-official-checkpoint-reload": {
+      "reloaded": {
+        "member": "reloaded/retry-through-death-menu/frames/frame_123559.jpg",
+        "sha256": "04f2d7b23b48c466d3d65bb4771915539251041fd591f1933b49da5aade1141f"
+      }
+    },
+    "reloaded-returns-to-combat": {
+      "reloaded": {
+        "member": "reloaded/retry-through-death-menu/frames/frame_123716.jpg",
+        "sha256": "62f6df9a9d691b923e4e47329f9e3ee3606df5e9b6fa70bc5aa9dc6f31cbe8cc"
+      }
+    },
+    "reloaded-reactivates-rage": {
+      "reloaded": {
+        "member": "reloaded/retry-rage-offensive/frames/frame_123772.jpg",
+        "sha256": "97ddb452e9052651bba5afc0b882fa8be6a717a7fbfe94826de39058ff8ce18d"
+      }
+    },
+    "reference-ten-hits": {
+      "pcsx2": {
+        "member": "pcsx2/typhon-keep-distance/frames/God of War II_frame122617.jpg",
+        "sha256": "4d82f75ab2c1c986c81df7bd7065528699789742c224a7f65032277a8846c2e8"
+      }
+    },
+    "reloaded-ten-hits": {
+      "reloaded": {
+        "member": "reloaded/theseus-ranged-reopen/frames/frame_125528.jpg",
+        "sha256": "438b88f31d9913204ec1105bc3f49b056af3ce3b1256471d23a21795c5ea6429"
+      }
+    },
+    "reference-death-menu": {
+      "pcsx2": {
+        "member": "pcsx2/theseus-ranged-reopen/frames/God of War II_frame124865.jpg",
+        "sha256": "c8f157f294c50a134abc6dfad2bbbc14ca973005c189e3c10f541d7d4e50c711"
+      }
+    },
+    "reference-reactivates-rage": {
+      "pcsx2": {
+        "member": "pcsx2/retry-reference-rage/frames/God of War II_frame125324.jpg",
+        "sha256": "23dfcac96b76410c35d2f615458f60f5c6d2a0719a3aec859b9f1e6f8d992f07"
+      }
+    },
+    "active-melee-after-both-retries": {
+      "reloaded": {
+        "member": "reloaded/paired-after-retry/frames/frame_127495.jpg",
+        "sha256": "55bc5b41239c8e88e52d3f3496c194a671dfbae4b975b2e918b32d7923b79eca"
+      },
+      "pcsx2": {
+        "member": "pcsx2/paired-after-retry/frames/God of War II_frame126506.jpg",
+        "sha256": "0f74e7fc42469a7c8f8990fcb77a241fb42b90755a00cd1b263c3487f001f525"
+      }
+    }
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "4ab30149122bd92f5f5e5f205d8a1642d0404e33ca149b6b1b3170b127b2c3f3",
+      "target": {
+        "frame": 127495,
+        "sha256": "213788bee20e80a58c586a52e60818972c6e7c2cd30169d9141a07cee586d00b",
+        "version": 46
+      },
+      "bytes": 46638133,
+      "delta_sha256": "c336121be34952c8f3ec4cade54840d375ea1543dd121490d0e047b083105b5f"
+    },
+    "pcsx2": {
+      "frame": 126525,
+      "sha256": "a762086e102b0904e1a2fe8793f7f568cf4246f24c1267e588f024aaf312a5a6",
+      "bytes": 18868026,
+      "ee_ram_sha256": "32e44a6fe57daf73a975c642bc87771e119262497527e2ffa009f6f5027c72ff"
+    },
+    "case": "paired-after-retry",
+    "native_member": "checkpoints/reloaded.zst",
+    "pcsx2_member": "checkpoints/pcsx2.p2s"
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/C703-theseus-ice-proof.zip",
+    "sha256": "44f90696eebb86687e4978f7d97144070351713bc02b8810221e93a5bce73dfc",
+    "bytes": 35600337,
+    "entries": 253,
+    "analyzer": {
+      "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/analyze.py",
+      "sha256": "70ecd6ef5046bc0d9d564c5750e8fd4d86d7ca9f1ceb4bbbc117c8080a4c26f6"
+    },
+    "observations": {
+      "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/observations.json",
+      "sha256": "4e478ecd71a2092fff3a414e13b844a66a90cbe9ccdaa5cfd6257d701d5d55f4"
+    }
+  },
+  "reproduction": {
+    "entry": {
+      "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/session.py",
+      "sha256": "3c49b6a92a68cf1616fd98257c0d6da802a6b42908c35e11ef4a5605848cc543"
+    },
+    "case_requests": [
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/01-evade-and-hold-position.json",
+        "sha256": "c6f2a47727361149cc9d829cb3a7131260014f5da79ca1d23d1b1c62a1f5f673"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/02-test-typhon-and-rampage.json",
+        "sha256": "13baf8c984e1ac738e03d30e28947fcd7456237802d7775487f325e325be76ab"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/03-stay-back-with-the-bow.json",
+        "sha256": "d70e244c39c44f509cd24a8d4a07ded0e41fd16ce7c44669f81abb7a6233edce"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/04-counter-reference-spear.json",
+        "sha256": "1a67004562bca25f8bb65a6bd1cec2c15cfc2bee47e7de9a360a7924ff71b067"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/05-drive-into-phase-two.json",
+        "sha256": "8cb91c268641a6abe951796b455141f76195cbd1882867284ca5ee84d6ecd2d9"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/06-retry-and-continue-reference.json",
+        "sha256": "6f959e1f8fc0ee428a9adebe5af2c0c67e16e9bf50576a4a1c6c9352ed941e7d"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/07-rage-after-the-native-retry.json",
+        "sha256": "73a455dfeaadcd120ed5f34046bc7e5738f952727cac184995511bc6ddc71f16"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/08-reopen-and-press-the-fight.json",
+        "sha256": "be84862b5a295d50727a76af0d4b6eafc9f0cfff500c16b209851f3fce03f7db"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/09-close-in-with-guard.json",
+        "sha256": "2a02a4dc99ef91520369101bdec345de622ff32e85b3b3427405e888a9d12eee"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/10-retry-through-reference-menu.json",
+        "sha256": "ed64da3aae38b989ea316a0e3ed4391a4791fefb0735e04c42e4042b04a362e3"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/11-resume-both-active-duels.json",
+        "sha256": "6ca1533da9bb7ec3373b0055fc83636cb968ba4790a3f7a06012a50606b04294"
+      },
+      {
+        "file": ".work/m5-campaign/2026-12-14/C703-theseus-ice/requests/12-seal-the-duel-and-retries.json",
+        "sha256": "94f1c7fcf457382383d43887544da9ff082a339ffbbaa4b573007d01f4a08514"
+      }
+    ],
+    "procedure": "Start session.py from the project root. Send the numbered requests on READY, run analyze.py after sealing, then send the done request."
+  },
+  "limits": [
+    "The PCSX2 rightward semicircle follows the visible prompt on its own fight checkpoint. In C702 the separate Reloaded checkpoint displayed the other half-circle direction.",
+    "The four PCSX2 previews before the gesture match. At frame 122464 Theseus is falling after the gesture and is still swinging Kratos on the spear in the control.",
+    "The hit counters reach ten in separate bow and combat sequences. The runtime start positions and health differ.",
+    "Both return through the original death menu with the same relative input scripts, activate Rage, and reopen in active melee. Cards remain intact.",
+    "The second phase, victory, campaign completion and general timing or state equivalence remain open."
+  ]
+}
