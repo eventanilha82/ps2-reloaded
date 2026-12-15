@@ -1786,6 +1786,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   janela. Estado completo, ciclos, contadores do GS, PCM, cartão
   e 17 capturas coincidem. A cadência em janela segue em validação.
   [C763](evidence/gow1-athens-fight-vu-aot-c763.json).
+  O C769 incorpora 28 entradas VU1 observadas nos replays de rua do
+  C767. Para 14 nomes com gravações diferentes, o recompilador fixado
+  gera o mesmo código. Em Metal 2× sem janela, as três sequências
+  passam de 408, 1.324 e 5.131 chamadas interpretadas para zero.
+  Ciclos, estado salvo, contadores do GS, capturas, PCM e cartões coincidem.
+  O replay do combate do C763 também conserva esses resultados.
+  [C769](evidence/gow1-athens-street-vu-aot-c769.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

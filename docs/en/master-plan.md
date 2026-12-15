@@ -1764,6 +1764,13 @@ and full campaigns explicit.
   state, cycles, GS counters, PCM, card and 17 captures match.
   Windowed frame pacing remains in validation.
   [C763](../evidence/gow1-athens-fight-vu-aot-c763.json).
+  C769 adds 28 VU1 entry points observed in the C767 street replays.
+  For 14 names with different recordings, the pinned compiler generates
+  identical code. In headless Metal 2×, the three sequences go from 408,
+  1,324 and 5,131 interpreted calls to zero. Cycles, saved state, GS
+  counters, captures, PCM and cards match. The C763 combat replay
+  also preserves these results.
+  [C769](../evidence/gow1-athens-street-vu-aot-c769.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

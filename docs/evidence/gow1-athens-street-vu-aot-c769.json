@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "id": "C769",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Incremental VU1 build and exact replay comparisons in headless GS/Metal 2×, PCSX2 SPU2 and dummy audio output.",
+  "parents": [
+    "docs/evidence/gow1-athens-fight-vu-aot-c763.json",
+    "docs/evidence/gow1-athens-paired-street-c767.json",
+    "docs/evidence/gow1-athens-minotaur-lure-c762.json"
+  ],
+  "parent_origin_sha256": "05eff9f96f4145b357b846131abf7f51cabd3398b1b23668efc07cbaafb9a6b1",
+  "child_origin_sha256": "6c7eb1db9a05f747d51d519ba81d3c3c326c88784b428ced64a4139b807ab64e",
+  "cli_sha256": "5d7af3078bc16994153ecf2ece204a76ce1c96709ad33d4e91eeb94fd30c23b7",
+  "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "recording_selection": {
+    "programs": 28,
+    "names_with_compared_variants": 14,
+    "full_image_variants_compared": 40,
+    "compiler_sha256": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db",
+    "different_compiler_output": 0,
+    "selected_recording_sha256": {
+      "06BFBFEDBF41B1D8_2EE0.bin": "ac6c1ea330301cd59fbf9100d2c67dcb3ca6e565ccaea6ac78bf2255e8ad2f52",
+      "0CD789D66E6CB1E5_2B90.bin": "2ad8a594e0015d0fe2a51c18cca37a39025520d703f5c9e6ce9d8e4e2f26144a",
+      "2A2986B0529D9214_2B78.bin": "2ad8a594e0015d0fe2a51c18cca37a39025520d703f5c9e6ce9d8e4e2f26144a",
+      "2CFA91125AC97B49_2828.bin": "ffbab26ea72894ab8520e6a89199a6063518abd669b3d89ed87f0e6f5cf3c187",
+      "40D005FF4F758D29_3568.bin": "4882ea560357b05f4847f411dc4a62e16d0e4e917d0054bcb447d444b406fed4",
+      "8A58EF2430250D25_3218.bin": "372446d99661e00465ef6d9f7eb309f4faaf6d08b7aba7fc49660cfd1ba90bf1",
+      "8A78291C02728E2F_3230.bin": "372446d99661e00465ef6d9f7eb309f4faaf6d08b7aba7fc49660cfd1ba90bf1",
+      "96EE4F6441B73952_2EC8.bin": "ac6c1ea330301cd59fbf9100d2c67dcb3ca6e565ccaea6ac78bf2255e8ad2f52",
+      "BDC85A32CE4AC072_38B8.bin": "bbde963bc39caca7780db0c150bc06e283c811ab95aad8610816f311bbb29d89",
+      "CD98B9E967FF2F89_2840.bin": "ffbab26ea72894ab8520e6a89199a6063518abd669b3d89ed87f0e6f5cf3c187",
+      "D9C923A7B9D5E2B2_38D0.bin": "bbde963bc39caca7780db0c150bc06e283c811ab95aad8610816f311bbb29d89",
+      "E3D5A858958AEF25_3C20.bin": "5a8f34815a2e8d13ae6fc4fca05ff0eafe9b475b55957008b245f2d2292368a7",
+      "F501C92CA50863E2_3580.bin": "4882ea560357b05f4847f411dc4a62e16d0e4e917d0054bcb447d444b406fed4",
+      "FDB06FEB9A2FE409_3C08.bin": "5a8f34815a2e8d13ae6fc4fca05ff0eafe9b475b55957008b245f2d2292368a7",
+      "08957645267D938F_2828.bin": "7ba2732e4bd7b6224b09b003cad30a1082de964da09979c82abc10816820fc5f",
+      "3D93310CD6543DC3_3C08.bin": "ba7e8d17b463948f0c33a234f60a9536c628900ab9b9406d23212b073a557ca8",
+      "44F624EFD1F918A2_2B90.bin": "da2e7bc160d3d219d93316b3c9e8d11e46497fbbc127ac2b0d31bf809f19c8cb",
+      "6A9F21165B15B669_2EC8.bin": "1edfe4a87985fc941baecc925f8012c82e70038499fa69f925cd593b01775505",
+      "7288077E2D6000BE_2EE0.bin": "1edfe4a87985fc941baecc925f8012c82e70038499fa69f925cd593b01775505",
+      "74E66D0D56AB97D2_38D0.bin": "8bdaaed45351fe400e74a463bfe5939c2298c3bb0c803cd4f1ce35328f6e3c26",
+      "7BBBEA0ECC158796_3230.bin": "dc8f96fd1d333400e9a0628d0b3b0794197fc2bb7839f8c57cb45aa989627b4b",
+      "9EF88FE729F552B2_3580.bin": "f1fc3782c1c8ee1d9602854c5ad4f19b76f0a071874dfda8af63c3c6c64bbd57",
+      "A498CCFC98FA508A_3C20.bin": "ba7e8d17b463948f0c33a234f60a9536c628900ab9b9406d23212b073a557ca8",
+      "A67F7157080002DF_38B8.bin": "8bdaaed45351fe400e74a463bfe5939c2298c3bb0c803cd4f1ce35328f6e3c26",
+      "B917FB5D7DE0D9C5_3218.bin": "dc8f96fd1d333400e9a0628d0b3b0794197fc2bb7839f8c57cb45aa989627b4b",
+      "D01F4FF362939F38_3568.bin": "f1fc3782c1c8ee1d9602854c5ad4f19b76f0a071874dfda8af63c3c6c64bbd57",
+      "D9BADAC9529868B2_2840.bin": "7ba2732e4bd7b6224b09b003cad30a1082de964da09979c82abc10816820fc5f",
+      "DE18A95D034CBDB6_2B78.bin": "da2e7bc160d3d219d93316b3c9e8d11e46497fbbc127ac2b0d31bf809f19c8cb"
+    }
+  },
+  "changed_generated_files": [
+    "vu1_000.cpp",
+    "vu1_001.cpp",
+    "vu1_002.cpp",
+    "vu1_003.cpp",
+    "vu1_004.cpp",
+    "vu1_005.cpp",
+    "vu1_006.cpp",
+    "vu1_007.cpp",
+    "vu1_008.cpp",
+    "vu1_009.cpp",
+    "vu1_010.cpp",
+    "vu1_011.cpp",
+    "vu1_012.cpp",
+    "vu1_013.cpp",
+    "vu1_014.cpp",
+    "vu1_015.cpp",
+    "vu1_016.cpp",
+    "vu1_017.cpp",
+    "vu1_018.cpp",
+    "vu1_019.cpp",
+    "vu1_020.cpp",
+    "vu1_021.cpp",
+    "vu1_022.cpp",
+    "vu1_023.cpp",
+    "vu1_024.cpp",
+    "vu1_025.cpp",
+    "vu1_026.cpp",
+    "vu1_027.cpp",
+    "vu1_028.cpp",
+    "vu1_029.cpp",
+    "vu1_030.cpp",
+    "vu1_031.cpp",
+    "vu1_032.cpp",
+    "vu1_033.cpp",
+    "vu1_034.cpp",
+    "vu1_035.cpp",
+    "vu1_036.cpp",
+    "vu1_table.cpp"
+  ],
+  "interpreted_calls": {
+    "exit-arch": {
+      "before": 408,
+      "after": 0
+    },
+    "avoid-porch": {
+      "before": 1324,
+      "after": 0
+    },
+    "follow-bend": {
+      "before": 5131,
+      "after": 0
+    }
+  },
+  "outcomes": {
+    "before-exit-arch": {
+      "stop": [
+        10457,
+        51449680086,
+        "frame limit reached"
+      ],
+      "runner_sha256": "27d2b1b5436d74237f814a0629a79ee0909246459d318a1ea55176a44d9c180c",
+      "state_sha256": "8976b50c9a0b1c905d50db2b85a25c8a914a4774c9749235b285dd8358918632",
+      "seed_sha256": "989e34af45378755c769ad2a21c767c2f6a210cbd50deb92f756684afb05d60c",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 408,
+      "gs": [
+        "10457",
+        "2066999728",
+        "291990193",
+        "0"
+      ],
+      "pcm": {
+        "sample_frames": 385203,
+        "peak_s16": 32766,
+        "pcm_sha256": "a2a926ac41313b031dc525af23dd5775dbb046f4d3f9183ea79fe2d1e26b204e"
+      },
+      "captures": 10
+    },
+    "after-exit-arch": {
+      "stop": [
+        10457,
+        51449680086,
+        "frame limit reached"
+      ],
+      "runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+      "state_sha256": "8976b50c9a0b1c905d50db2b85a25c8a914a4774c9749235b285dd8358918632",
+      "seed_sha256": "989e34af45378755c769ad2a21c767c2f6a210cbd50deb92f756684afb05d60c",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 0,
+      "gs": [
+        "10457",
+        "2066999728",
+        "291990193",
+        "0"
+      ],
+      "pcm": {
+        "sample_frames": 385203,
+        "peak_s16": 32766,
+        "pcm_sha256": "a2a926ac41313b031dc525af23dd5775dbb046f4d3f9183ea79fe2d1e26b204e"
+      },
+      "captures": 10
+    },
+    "before-avoid-porch": {
+      "stop": [
+        11796,
+        58037720764,
+        "frame limit reached"
+      ],
+      "runner_sha256": "27d2b1b5436d74237f814a0629a79ee0909246459d318a1ea55176a44d9c180c",
+      "state_sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+      "seed_sha256": "1bd3f16bffe24d3876208025d9f3e235273a29ce6709dc925220d53baa95b49a",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 1324,
+      "gs": [
+        "11796",
+        "2391208924",
+        "334949022",
+        "0"
+      ],
+      "pcm": {
+        "sample_frames": 700707,
+        "peak_s16": 32766,
+        "pcm_sha256": "5d7e75d871354a0c6ad3e5f7329e2303ae31b8511f9567bffd24f7aa313958fa"
+      },
+      "captures": 23
+    },
+    "after-avoid-porch": {
+      "stop": [
+        11796,
+        58037720764,
+        "frame limit reached"
+      ],
+      "runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+      "state_sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+      "seed_sha256": "1bd3f16bffe24d3876208025d9f3e235273a29ce6709dc925220d53baa95b49a",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 0,
+      "gs": [
+        "11796",
+        "2391208924",
+        "334949022",
+        "0"
+      ],
+      "pcm": {
+        "sample_frames": 700707,
+        "peak_s16": 32766,
+        "pcm_sha256": "5d7e75d871354a0c6ad3e5f7329e2303ae31b8511f9567bffd24f7aa313958fa"
+      },
+      "captures": 23
+    },
+    "before-follow-bend": {
+      "stop": [
+        12480,
+        61403082844,
+        "frame limit reached"
+      ],
+      "runner_sha256": "27d2b1b5436d74237f814a0629a79ee0909246459d318a1ea55176a44d9c180c",
+      "state_sha256": "1e8e4e8b4048c15ce42da09924988e747a5a46a1157e5d97ae6090f0b6d288dd",
+      "seed_sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 5131,
+      "gs": [
+        "12480",
+        "2581749871",
+        "363764973",
+        "0"
+      ],
+      "pcm": {
+        "sample_frames": 548551,
+        "peak_s16": 32766,
+        "pcm_sha256": "0e8343d1e572739bf557eead521a41160fa41c5aa6b5c5377515ca78e3a99723"
+      },
+      "captures": 18
+    },
+    "after-follow-bend": {
+      "stop": [
+        12480,
+        61403082844,
+        "frame limit reached"
+      ],
+      "runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+      "state_sha256": "1e8e4e8b4048c15ce42da09924988e747a5a46a1157e5d97ae6090f0b6d288dd",
+      "seed_sha256": "4615eab01297c2d76b309f9d1fb6ef79972f23f126b83a3b39691a5be7c2161a",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 0,
+      "gs": [
+        "12480",
+        "2581749871",
+        "363764973",
+        "0"
+      ],
+      "pcm": {
+        "sample_frames": 548551,
+        "peak_s16": 32766,
+        "pcm_sha256": "0e8343d1e572739bf557eead521a41160fa41c5aa6b5c5377515ca78e3a99723"
+      },
+      "captures": 18
+    },
+    "combat-after": {
+      "stop": [
+        9457,
+        46529560081,
+        "frame limit reached"
+      ],
+      "runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+      "state_sha256": "b5773236dcfde5a21fe440c6c7975d00cbc58bb017e697657bcd2431789163f7",
+      "seed_sha256": "ab305f265fb50641507f9d1baf83ae3e9963a75e7831f4acee850847e8562a04",
+      "card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+      "vu_interpreted_calls": 0,
+      "gs": [
+        "9457",
+        "1775424374",
+        "248651676",
+        "0"
+      ],
+      "pcm": {
+        "sample_frames": 654258,
+        "peak_s16": 32766,
+        "pcm_sha256": "93cbdd229a6d73a0d0d4d6ec784932ba3d85265922d9b67608df13ae096e8f61"
+      },
+      "captures": 17
+    }
+  },
+  "equal": {
+    "combat": {
+      "stop": true,
+      "state_sha256": true,
+      "seed_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "images": true,
+      "pcm": true
+    },
+    "exit-arch": {
+      "stop": true,
+      "state_sha256": true,
+      "seed_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "images": true,
+      "pcm": true
+    },
+    "avoid-porch": {
+      "stop": true,
+      "state_sha256": true,
+      "seed_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "images": true,
+      "pcm": true
+    },
+    "follow-bend": {
+      "stop": true,
+      "state_sha256": true,
+      "seed_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "images": true,
+      "pcm": true
+    }
+  },
+  "earlier_combat_raw_gs_counters": [
+    "9457",
+    "1775424374",
+    "248651676",
+    "0"
+  ],
+  "revalidation": "The original combat GS comparison mixed an in-memory tuple with a JSON list. The seven raw outputs were re-read and the ordered counter values, process results, saved state, PCM, captures and card hashes were checked without rerunning the build.",
+  "retained_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C769-athens-street-vu-aot/retained-runners/6c7eb1db9a05f747d51d519ba81d3c3c326c88784b428ced64a4139b807ab64e",
+    "runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+    "origin_sha256": "6c7eb1db9a05f747d51d519ba81d3c3c326c88784b428ced64a4139b807ab64e",
+    "inventory_files": 24
+  },
+  "continuation_inputs": 660,
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C769-athens-street-vu-aot/C769-athens-street-vu-aot.zip",
+    "sha256": "e82861aae970b2d634f67338c4c751c917821951874bb8909b90c89dc1921ea9",
+    "bytes": 16863576,
+    "entries": 709
+  },
+  "reproduction": [
+    "Keep the C750 and C763 helper directories, including the C763 invocation receipt and sandbox profiles. Keep the C763 retained runner, the pinned launcher, graphics source and VU compiler, and the C763, C767, C762, C754 and C748 archives. Use a fresh sibling directory with the C763 registered temporary path absent.",
+    "Extract the run/ Python helpers and execute python3 -B choose-programs.py, python3 -B extend.py and python3 -B seal.py in that order.",
+    "The sealed proof contains every input manifest, numeric replay comparison, tool invocation and process result."
+  ],
+  "open_gates": [
+    "Windowed frame pacing and physical audio during transitions.",
+    "Broader VU1 coverage and both campaigns."
+  ]
+}
