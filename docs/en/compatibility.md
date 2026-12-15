@@ -338,6 +338,10 @@ the ivy-covered wall. Cross dismisses the tutorial in both runtimes.
 Matching stick input and two Cross presses clear the gap and leave
 Kratos holding the ivy on the opposite wall. The checkpoints preserve
 both sides of the jump. [Athens rooftops](../evidence/gow1-athens-rooftops-c799.json).
+From the opposite ivy, both runtimes climb and jump back to the right-side
+wall. Two Cross presses reach higher than the single-press control.
+A fresh process in each runtime resumes from that point and climbs up
+the ivy. [Second rooftop wall jump](../evidence/gow1-athens-second-wall-jump-c802.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

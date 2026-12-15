@@ -832,6 +832,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   variante com os pulsos mais próximos e o analógico mantido por mais
   tempo termina no pátio. A hera após a travessia é o ponto de retomada.
   [C799](evidence/gow1-athens-rooftops-c799.json).
+  No C802, os dois sobem pela parede oposta. Com o mesmo analógico e
+  primeiro pulso de Cruz, o segundo pulso alcança um ponto mais alto na
+  parede direita. A retomada pela hera direita sobe em ambos os runtimes
+  e preserva os cartões. [C802](evidence/gow1-athens-second-wall-jump-c802.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

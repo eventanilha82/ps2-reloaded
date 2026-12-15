@@ -826,6 +826,10 @@ open while independent work may continue.
   variant with closer presses and a longer stick hold ends in the
   courtyard. The opposite ivy is the resume point.
   [C799](../evidence/gow1-athens-rooftops-c799.json).
+  In C802, both climb the opposite wall. With matching stick input and
+  the same first Cross press, the second press reaches higher on the
+  right-side wall. Both runtimes resume there and climb, with cards
+  preserved. [C802](../evidence/gow1-athens-second-wall-jump-c802.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

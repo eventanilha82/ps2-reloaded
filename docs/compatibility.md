@@ -334,6 +334,10 @@ parede de hera. Cruz fecha o tutorial nos dois runtimes. A mesma
 sequência de analógico e dois pulsos de Cruz atravessa o vão e deixa
 Kratos agarrado à hera da parede oposta. Os checkpoints preservam os
 dois lados do salto. [Telhados de Atenas](evidence/gow1-athens-rooftops-c799.json).
+Da hera oposta, os dois runtimes sobem e saltam de volta à parede direita.
+Dois pulsos de Cruz alcançam um ponto mais alto que o controle com um
+pulso. Um processo novo por runtime reabre nesse ponto e sobe pela hera.
+[Segundo salto nos telhados](evidence/gow1-athens-second-wall-jump-c802.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

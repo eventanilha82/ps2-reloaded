@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "id": "C802",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Resume after the C799 rooftop wall jump, climb the opposite ivy and return to the higher part of the other wall. Headless Metal 2× and pinned PCSX2 with isolated card copies.",
+  "parents": [
+    "docs/evidence/gow1-athens-rooftops-c799.json",
+    "docs/evidence/gow1-athens-balcony-vu-aot-c788.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "seeds": {
+    "native": {
+      "prepared-double": {
+        "frame": 17539,
+        "member": "native/prepared-double/end.state",
+        "bytes": 45504924,
+        "sha256": "d5067f3ccd069f4c47e6ead1d01251f1364c7adf9a15882425f5e395f7d6696d",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "prepared-double": {
+        "frame": 17851,
+        "member": "pcsx2/prepared-double/reference-end.p2s",
+        "bytes": 17531721,
+        "sha256": "9c7c4f8c5c4f103c9573add28a1da07aa5019f389a2722d9df7c0239acaa3cef",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "completed_processes": {
+    "native": 9,
+    "pcsx2": 9
+  },
+  "matching_relative_plans": 9,
+  "observations": {
+    "left_wall": {
+      "outcome": "From the wall reached in C799, both remain attached in the neutral control. With up, they climb higher on the ivy. The left and right adjustments approach different edges; the left adjustment leaves Kratos beside the burning opening.",
+      "cases": {
+        "native": {
+          "opposite-idle": {
+            "seed_sha256": "d5067f3ccd069f4c47e6ead1d01251f1364c7adf9a15882425f5e395f7d6696d",
+            "state_sha256": "ac70a3865f05cfa760b43ba153d940b213520b57e7b96b9995c357fbd2148852",
+            "stop": [
+              17960,
+              88365340441,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 17888,
+                "member": "native/opposite-idle/frames/frame_17888.ppm",
+                "sha256": "057248a882f31765f5b631dc282659033509c0773b739de12ee1e34ffe951190"
+              }
+            ]
+          },
+          "opposite-rise": {
+            "seed_sha256": "d5067f3ccd069f4c47e6ead1d01251f1364c7adf9a15882425f5e395f7d6696d",
+            "state_sha256": "36de20ead547d7686d16a5d41b4b4b68155f78ddd6fb1da08f45139a8b2884dc",
+            "stop": [
+              17960,
+              88365340442,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 17888,
+                "member": "native/opposite-rise/frames/frame_17888.ppm",
+                "sha256": "e384a436f87fc0c03c43e32dc7ac146e30bd8e8cda7b01faee9046b67c59905c"
+              }
+            ]
+          },
+          "slide-left-edge": {
+            "seed_sha256": "c649b61e76d1daef936826fc927684fc50a6e2be711283c1d17900bf53fca22a",
+            "state_sha256": "a332fbc2c6dac2d55ebb3acb3dbd68963ec284c7e1ab4241bea45c8b2ee9695a",
+            "stop": [
+              18735,
+              92178433443,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 18700,
+                "member": "native/slide-left-edge/frames/frame_18700.ppm",
+                "sha256": "279cf28d89341641a2ffb3ed4f2e11514ca6fd4d04d6c0e5cea28b96bad4b9b9"
+              }
+            ]
+          },
+          "slide-right-edge": {
+            "seed_sha256": "c649b61e76d1daef936826fc927684fc50a6e2be711283c1d17900bf53fca22a",
+            "state_sha256": "c9f112c4ecd791eaba52d52c3f013a7564143126d13d5259bd417138e7766b37",
+            "stop": [
+              18735,
+              92178433442,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 18700,
+                "member": "native/slide-right-edge/frames/frame_18700.ppm",
+                "sha256": "4820710d12e1f72c168e53c3399e7508e5923a6a798ffb63ef56837722de6ebd"
+              }
+            ]
+          }
+        },
+        "pcsx2": {
+          "opposite-idle": {
+            "seed_sha256": "9c7c4f8c5c4f103c9573add28a1da07aa5019f389a2722d9df7c0239acaa3cef",
+            "state_sha256": "3a9680bbe8deff6e78942b7bf987eb47270b49acd9ef2a21238a6d7b8150e571",
+            "stop": [
+              18271,
+              89895187911,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 18200,
+                "member": "pcsx2/opposite-idle/frames/God of War_frame18200.png",
+                "sha256": "81f1da67ff1769a3692981f9ef41db59fc66ba1c1a524941c3fdd3df655981d3"
+              }
+            ]
+          },
+          "opposite-rise": {
+            "seed_sha256": "9c7c4f8c5c4f103c9573add28a1da07aa5019f389a2722d9df7c0239acaa3cef",
+            "state_sha256": "99eb6628589cd1d6fcab5ff57f5c9fb2c7a71df6c634ad83bd7adfa30e05a966",
+            "stop": [
+              18271,
+              89895187911,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 18200,
+                "member": "pcsx2/opposite-rise/frames/God of War_frame18200.png",
+                "sha256": "1031ccf94ca3ffaa9de241bdb79de800072629701ae07a676cc01c2e381e6a98"
+              }
+            ]
+          },
+          "slide-left-edge": {
+            "seed_sha256": "e4c8103e731dae708d6333a4933911de374cec669e5a15534db3728e93012f96",
+            "state_sha256": "8a23509b6cc9f362f1761fc13f72fe2698e46fb602d5ad013121cab6015cdf73",
+            "stop": [
+              19046,
+              93708280911,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 19000,
+                "member": "pcsx2/slide-left-edge/frames/God of War_frame19000.png",
+                "sha256": "5dd4a1eed3e217fdc253861f842afd5d0c5600a62e1c4f77f320cb21cdcd72a1"
+              }
+            ]
+          },
+          "slide-right-edge": {
+            "seed_sha256": "e4c8103e731dae708d6333a4933911de374cec669e5a15534db3728e93012f96",
+            "state_sha256": "0035182b21b4d04b4962900670fd3dbe900c4bab827702e8a14b570e3cbf9aca",
+            "stop": [
+              19046,
+              93708280911,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 19000,
+                "member": "pcsx2/slide-right-edge/frames/God of War_frame19000.png",
+                "sha256": "637cc6e530668ebb5c6b6eacf3c334f01964c1a3bed76a05d554f749473993e0"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "second_jump": {
+      "outcome": "Pushing the left stick right and pressing Cross twice leaves Kratos higher on the right-side ivy. With the same starting state, stick input and first press, the single-press control attaches to the right-side ivy at a lower point in both runtimes.",
+      "cases": {
+        "native": {
+          "return-right-double": {
+            "seed_sha256": "a332fbc2c6dac2d55ebb3acb3dbd68963ec284c7e1ab4241bea45c8b2ee9695a",
+            "state_sha256": "a10fe00583fa1d7db15c4ba8db9eb502ad93ffcd36145a35d36044c337119e04",
+            "stop": [
+              19065,
+              93802073041,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 18915,
+                "member": "native/return-right-double/frames/frame_18915.ppm",
+                "sha256": "611d6281c05f5221a3dce98af723538039da151415516e9265d60706984bc363"
+              },
+              {
+                "frame": 19045,
+                "member": "native/return-right-double/frames/frame_19045.ppm",
+                "sha256": "579efddf443fdfd1393d87f2d7efd442485184e1d04638c7150b9e90c44de523"
+              }
+            ]
+          },
+          "return-right-single": {
+            "seed_sha256": "a332fbc2c6dac2d55ebb3acb3dbd68963ec284c7e1ab4241bea45c8b2ee9695a",
+            "state_sha256": "bfb730fb67227a3ccdae9496ed5515b922d399dce53ce3aa1c70a14909960382",
+            "stop": [
+              19065,
+              93802073044,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 18915,
+                "member": "native/return-right-single/frames/frame_18915.ppm",
+                "sha256": "0c39dee858c3557640927a10b7f035e1ee4c60082043b4a7feeed42e9308c952"
+              },
+              {
+                "frame": 19045,
+                "member": "native/return-right-single/frames/frame_19045.ppm",
+                "sha256": "91750fe8c8291319c6112dd322eb4605475ee6aa21e83b074ae755db0ef8f87f"
+              }
+            ]
+          }
+        },
+        "pcsx2": {
+          "return-right-double": {
+            "seed_sha256": "8a23509b6cc9f362f1761fc13f72fe2698e46fb602d5ad013121cab6015cdf73",
+            "state_sha256": "b844983fcc3199283b4562cf373328f7b2bc3a0a658fbd1356f448d5113ec1fa",
+            "stop": [
+              19376,
+              95331920511,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 19240,
+                "member": "pcsx2/return-right-double/frames/God of War_frame19240.png",
+                "sha256": "bedeba944a58c846ff255b2390913444327ef22c34c479675ef9c9c07310ef5b"
+              },
+              {
+                "frame": 19370,
+                "member": "pcsx2/return-right-double/frames/God of War_frame19370.png",
+                "sha256": "7984af84bd7343ded569514634551cdf2b2b001aaf296ef265bb79a264dd4b64"
+              }
+            ]
+          },
+          "return-right-single": {
+            "seed_sha256": "8a23509b6cc9f362f1761fc13f72fe2698e46fb602d5ad013121cab6015cdf73",
+            "state_sha256": "0490db9a980103b60ebf0cda592705b47e460852bb20e06d3bf3817d6c400e28",
+            "stop": [
+              19376,
+              95331920511,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 19240,
+                "member": "pcsx2/return-right-single/frames/God of War_frame19240.png",
+                "sha256": "08a675160e885822bbb118937a806f53fcc3da5daf6cd97e5f60450f58c44d56"
+              },
+              {
+                "frame": 19370,
+                "member": "pcsx2/return-right-single/frames/God of War_frame19370.png",
+                "sha256": "5e26e2da5978c59108b2b77bf7777becb4c0846a907ca6120d76cbcc7eeb53f8"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "resume": {
+      "outcome": "A fresh process resumes the double-jump state and climbs farther on the right-side ivy in each runtime.",
+      "cases": {
+        "native": {
+          "high-right-rise": {
+            "seed_sha256": "a10fe00583fa1d7db15c4ba8db9eb502ad93ffcd36145a35d36044c337119e04",
+            "state_sha256": "5395cf4260d8a2d3836eca3a3eb0d994d5e565d4239f039980883967d4f6eb91",
+            "stop": [
+              19591,
+              96390056161,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 19388,
+                "member": "native/high-right-rise/frames/frame_19388.ppm",
+                "sha256": "d8885cf566ba9f51e89e8233a354dbf48c095d774b9be83811f8e1c92cc7c5e4"
+              },
+              {
+                "frame": 19519,
+                "member": "native/high-right-rise/frames/frame_19519.ppm",
+                "sha256": "9f8ce02f148d7fe39d00ff9c77791423778f014cb0621f60a517873a69553125"
+              }
+            ]
+          }
+        },
+        "pcsx2": {
+          "high-right-rise": {
+            "seed_sha256": "b844983fcc3199283b4562cf373328f7b2bc3a0a658fbd1356f448d5113ec1fa",
+            "state_sha256": "4c9bcb3fe75e53f316afcc6875dbffe22453edd95d0711d721d1390498ec1dec",
+            "stop": [
+              19902,
+              97919903631,
+              "frame limit reached"
+            ],
+            "captures": [
+              {
+                "frame": 19650,
+                "member": "pcsx2/high-right-rise/frames/God of War_frame19650.png",
+                "sha256": "65fdc52dacf8bb904510c5b1a28c43e8a5a565eff7484b051cbc90a7339089ae"
+              },
+              {
+                "frame": 19781,
+                "member": "pcsx2/high-right-rise/frames/God of War_frame19781.png",
+                "sha256": "9221fd267b9f491270e8378e1612a45f7a96a57940455b54fce26dd572f8a1a6"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "native_interpreted_vu1_calls": {
+    "opposite-idle": 15577,
+    "opposite-rise": 15577,
+    "upper-rise": 17612,
+    "upper-left": 17612,
+    "slide-left-edge": 11137,
+    "slide-right-edge": 11137,
+    "return-right-double": 12247,
+    "return-right-single": 12247,
+    "high-right-rise": 19499
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "slide-left-edge": {
+        "frame": 18734,
+        "member": "native/slide-left-edge/end.state",
+        "bytes": 45359559,
+        "sha256": "a332fbc2c6dac2d55ebb3acb3dbd68963ec284c7e1ab4241bea45c8b2ee9695a",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "high-right-rise": {
+        "frame": 19590,
+        "member": "native/high-right-rise/end.state",
+        "bytes": 45154582,
+        "sha256": "5395cf4260d8a2d3836eca3a3eb0d994d5e565d4239f039980883967d4f6eb91",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "slide-left-edge": {
+        "frame": 19046,
+        "member": "pcsx2/slide-left-edge/reference-end.p2s",
+        "bytes": 17669616,
+        "sha256": "8a23509b6cc9f362f1761fc13f72fe2698e46fb602d5ad013121cab6015cdf73",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "high-right-rise": {
+        "frame": 19902,
+        "member": "pcsx2/high-right-rise/reference-end.p2s",
+        "bytes": 17969395,
+        "sha256": "4c9bcb3fe75e53f316afcc6875dbffe22453edd95d0711d721d1390498ec1dec",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C802-athens-opposite-wall/C802-athens-second-wall-jump.zip",
+      "sha256": "9d17080262513fdc58c7c5596226735bedb6cad36c31688cb6c729f8625d4b1a",
+      "bytes": 96396506,
+      "members": 111
+    },
+    "steps": [
+      "Keep the C799 route proof, route.py and seal.py in their recorded locations with their supporting C789 card archive, C788 native runner and C417 reference runner.",
+      "Restore C802 route.py, seal.py, selection.json and plans from method/ to a fresh sibling case directory. Run python3 -B route.py init to restore the C799 prepared-double state for each runtime and generate a fresh source.json.",
+      "Replay the plans in selection.json in order and keep the terminal logs under the recorded names. Run reference sessions sequentially. Run python3 -B seal.py to verify the states, command ledgers, card hashes, post-run captures and process receipts. Resume high-right-rise for the next climb."
+    ]
+  },
+  "limits": [
+    "The paired validation reaches the upper ivy of the right-side wall. Later rooftop progress and campaign-wide timing remain open.",
+    "Headless results cover the observed gameplay behavior. They do not establish physical audio, windowed performance or full VU1 coverage."
+  ]
+}
