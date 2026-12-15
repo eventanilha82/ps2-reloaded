@@ -2243,6 +2243,12 @@ and full campaigns explicit.
   frame and cycle. The result covers headless capture. The runtime fix
   and on-screen presentation still need validation.
   [C806](../evidence/gow1-athens-rooftop-encounter-c806.json).
+  C807 uses the same capture interval in three replays. Setting `SMODE1`
+  alone or applying the measured NTSC CRT configuration produces the
+  same 1280×896 image, with identical EE cycles and RAM across runs. The
+  reference preserves an explicit zero write after `SetGsCrt`. The fix
+  belongs at that call and must preserve subsequent guest writes.
+  [C807](../evidence/gs-crt-register-reference-c807.json).
 - [x] Isolate color-history loss at 2×: a private counterfactual restores both
   games' first frame and 96 own histories at 1×/2×/4×; a subpixel control
   retains binary/state/metadata and breaks equality again.

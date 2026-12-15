@@ -2267,6 +2267,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   param no mesmo quadro e ciclo. O resultado cobre a captura sem janela.
   A correção do runtime e a apresentação visível ainda exigem validação.
   [C806](evidence/gow1-athens-rooftop-encounter-c806.json).
+  O C807 mantém o mesmo intervalo de captura nos três replays. Ajustar
+  apenas `SMODE1` ou toda a configuração CRT NTSC medida produz a mesma
+  imagem de 1280×896, com os mesmos ciclos e RAM do EE. A referência
+  preserva até uma escrita explícita de zero após `SetGsCrt`. A correção
+  deve programar o registrador na chamada e conservar escritas do jogo.
+  [C807](evidence/gs-crt-register-reference-c807.json).
 - [x] Isolar a perda de histórico de cor em 2×: contrafactual privado recupera
   o primeiro frame dos dois jogos e 96 históricos próprios em 1×/2×/4×;
   controle de subpixels mantém binário/estado/metadados e volta a falhar.

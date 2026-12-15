@@ -1187,6 +1187,17 @@ register changes, AV sync and game states/timing require separate gates.
 [Frozen oracle](../../tests/fixtures/video-timing-reference.json) ·
 [Results and limits](../evidence/video-timing.json).
 
+### Programming the CRT registers
+
+C807 reads the reference's raw GS registers after 30 runs of owned
+programs. It covers 17 initial configurations, six EE interpreter repeats,
+and seven mode-switch or write controls. Switching to NTSC, PAL or 480p
+reproduces the destination configuration. The `0x01` selector can leave
+the core mode at PAL while the GS registers use NTSC. Calling `0x53`
+after PAL preserves the raw PAL configuration on this BIOS. A direct
+`SMODE1` write persists in the saved state, including an explicit zero.
+[Measurements, commands, and scope](../evidence/gs-crt-register-reference-c807.json).
+
 ## Guest-visible VBlank phases
 
 C365 measures INTC VBlank start, GS CSR.VSINT/FIELD, and INTC VBlank end

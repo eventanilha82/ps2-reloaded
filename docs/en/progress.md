@@ -79,6 +79,9 @@ engines and mechanisms with a third retail ISO.
   4K output on the instrumented runner. Listening through package window
   transitions, performance in the default flow, and full fidelity and DSP
   acceptance remain open.
+  C807 isolated the band in the Athens cinematic and measured how the
+  reference programs `SMODE1`. The runtime fix remains open.
+  [CRT registers](../evidence/gs-crt-register-reference-c807.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·
   [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·

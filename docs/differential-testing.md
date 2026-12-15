@@ -1201,6 +1201,18 @@ gates.
 [Oráculo fixado](../tests/fixtures/video-timing-reference.json) ·
 [Resultados e limites](evidence/video-timing.json).
 
+### Programação dos registradores CRT
+
+O C807 lê os registradores brutos do GS no estado da referência após 30
+execuções de programas próprios. São 17 configurações iniciais, seis
+repetições com o interpretador do EE e sete controles de transição ou
+escrita. NTSC, PAL e 480p repetem a configuração do modo de destino após
+uma troca. O seletor `0x01` pode deixar o modo do núcleo em PAL com
+registradores do GS em NTSC. A chamada `0x53` após PAL preserva a
+configuração bruta de PAL nessa BIOS. Uma escrita direta em `SMODE1`
+permanece no estado, inclusive com valor zero.
+[Medições, comandos e limites](evidence/gs-crt-register-reference-c807.json).
+
 ## Fases do VBlank visíveis ao jogo
 
 C365 mede INTC VBlank start, GS CSR.VSINT/FIELD e INTC VBlank end

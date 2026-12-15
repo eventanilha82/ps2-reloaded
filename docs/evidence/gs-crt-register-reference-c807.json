@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "id": "C807",
+  "date": "2026-12-15",
+  "scope": "Measure the original reference core's GS registers after own SetGsCrt probes. Repeat the God of War I SCUS-97399 cinematic in the verified Metal runner with a common capture interval.",
+  "parent": "docs/evidence/gow1-athens-rooftop-encounter-c806.json",
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_archive_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "bios_sha256": "f4c948e61a291d4b3f92a141e550cf8357204287a31ff784caccbedaef910c9d",
+    "fixture_code_sha256": "94615d7901098bcc9bbc44d14c304255aad8531789405f3561216b25ed7f277b",
+    "core_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "held_frames": 120,
+    "static_inputs": 17,
+    "interpreter_repeats": 6,
+    "registers_equal_in_both_engines": true,
+    "transition_and_write_controls": 7,
+    "method": "Use the owned ELF mailbox to verify inputs and completion. Decode the 0x2000-byte GS register area and the following GS_VideoMode value in the pinned PCSX2 gsFreeze section.",
+    "standard_samples": {
+      "ntsc-i": {
+        "SMODE1": "0x0000000740814504",
+        "SMODE2": "0x0000000000000001",
+        "SYNCV": "0x00C7800601A01801"
+      },
+      "ntsc-p": {
+        "SMODE1": "0x0000000740814504",
+        "SMODE2": "0x0000000000000000",
+        "SYNCV": "0x00C7800601A01802"
+      },
+      "pal-i": {
+        "SMODE1": "0x0000000740816504",
+        "SMODE2": "0x0000000000000001",
+        "SYNCV": "0x00A9000502101401"
+      },
+      "pal-p": {
+        "SMODE1": "0x0000000740816504",
+        "SMODE2": "0x0000000000000000",
+        "SYNCV": "0x00A9000502101404"
+      },
+      "480p": {
+        "SMODE1": "0x0000001740410504",
+        "SMODE2": "0x0000000000000000",
+        "SYNCV": "0x00C7800001E00009"
+      }
+    },
+    "register_checks": [
+      "The six timing registers at the end of PAL-to-NTSC, NTSC-to-PAL and PAL-to-480p match the single-call destinations.",
+      "With the same reference BIOS, PAL-to-alias 0x01 leaves the mode enum at PAL and programs the raw NTSC timing registers. PAL-to-0x53 reports the 576p enum and retains the PAL timing registers.",
+      "The direct SMODE1 writes leave the other measured timing registers intact. The written 720p value and the explicit all-zero value both persist in the final checkpoint."
+    ],
+    "reports": [
+      "method/reference-result.json",
+      "method/transitions-result.json"
+    ]
+  },
+  "cinematic": {
+    "source_checkpoint_sha256": "c77d768544c777bb91b8bf899dabe33cb5c999f63536bd63a399adec11c60aeb",
+    "source_checkpoint_crt_arguments": [
+      1,
+      2,
+      0
+    ],
+    "scope": "Three headless GS/Metal 2× replays from the same C806 checkpoint. The two variants change only the indicated mirrored values and the GS5 checksum in isolated state copies.",
+    "native_runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+    "input_frames": 930,
+    "capture_stride": 930,
+    "capture_frame": 22320,
+    "stop": [
+      22477,
+      110589522490,
+      "frame limit reached"
+    ],
+    "common_ee_ram_sha256": "059f2531e17b26edbcc9d3b5ae1da302b77a2e799fe1f000bbccdec7a6835dcb",
+    "original_inputs_preserved": true,
+    "captures": [
+      {
+        "case": "film-room-left",
+        "overrides": {},
+        "dimensions": [
+          1280,
+          960
+        ],
+        "bottom_rows_with_at_most_three_nonzero_rgb_components": 62,
+        "bottom_rows_sampled": 64,
+        "ppm_sha256": "6e90e28bf8b0f6a89028995ccd9d064664bfd119c810092100711aee2a78f4c5",
+        "c806_archive_member": "native/room-scene/frames/frame_22320.ppm"
+      },
+      {
+        "case": "film-ntsc-smode1",
+        "overrides": {
+          "SMODE1": 31146984708
+        },
+        "dimensions": [
+          1280,
+          896
+        ],
+        "bottom_rows_with_at_most_three_nonzero_rgb_components": 0,
+        "bottom_rows_sampled": 64,
+        "ppm_sha256": "9510b64a1aaa9f3e3877f8c63ebaa68914a99a3836badc6d549d8aa454ff227f",
+        "c806_archive_member": "diagnostic/frame_22320.ppm"
+      },
+      {
+        "case": "film-ntsc-crt",
+        "overrides": {
+          "SMODE1": 31146984708,
+          "SMODE2": 1,
+          "SRFSH": 8,
+          "SYNCH1": 2240487390376000,
+          "SYNCH2": 3384536,
+          "SYNCV": 56154283650848769
+        },
+        "dimensions": [
+          1280,
+          896
+        ],
+        "bottom_rows_with_at_most_three_nonzero_rgb_components": 0,
+        "bottom_rows_sampled": 64,
+        "ppm_sha256": "9510b64a1aaa9f3e3877f8c63ebaa68914a99a3836badc6d549d8aa454ff227f",
+        "c806_archive_member": "diagnostic/frame_22320.ppm"
+      }
+    ],
+    "findings": "The original capture has a lower band. The SMODE1-only and six-register timing variants both remove it and produce byte-identical captures. SMODE2 already matches in the source checkpoint, so the latter variant changes five register values. All three runs match in EE cycles, frame limit and end RAM.",
+    "report": "method/cinematic-result.json"
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m6-native-window/2026-12-15/C807-crt-register-reference/C807-crt-register-reference.zip",
+      "sha256": "116c72cbf5f4ace8dd6cd5ed185b35374aad45755f273880f8c86be97c037b59",
+      "bytes": 872465,
+      "members": 145
+    },
+    "recipe_members": [
+      "method/reference.py",
+      "method/transitions.py",
+      "method/cinematic.py",
+      "method/seal.py"
+    ],
+    "setup": "From the workspace, create a fresh directory alongside this case and extract the four method members there by basename. Keep the pinned reference binary and core archive, the matching local reference BIOS, the C806 and C789 private archives and replay methods, the verified C788 runner and the read-only original GoW I ISO. C806 records the clang and xxhash dependency for the GS5 checksum. The reference uses Rosetta and sandbox-exec with isolated profiles. Synthetic fixtures and the bounded process supervisor come from the checkout.",
+    "reference_execution_receipt": ".work/m5-reference-checkpoints/2026-11-17/execution-prepared.json",
+    "commands": [
+      "python3 -B reference.py",
+      "python3 -B transitions.py",
+      "python3 -B cinematic.py",
+      "python3 -B seal.py"
+    ],
+    "representative_own_checkpoints": [
+      "480p-recompiler",
+      "ntsc-i-recompiler",
+      "pal-manual-zero-recompiler",
+      "pal-p-recompiler",
+      "pal-to-576p-recompiler"
+    ],
+    "duplicate_captures": "The two distinct images are retained in the C806 archive. C807 verifies all three matching-frame hashes against those members."
+  },
+  "preflight_receipts": {
+    "directory": ".work/m6-native-window/2026-12-15/C807-crt-register-reference",
+    "failures_and_recovery": {
+      "preflight-sandbox.log": "The default sandbox refused shared memory. The bounded reference launches use their own sandbox with network disabled.",
+      "preflight-storage.log": "The original storage reservation stopped before allocating a second scratch directory. The synthetic runs use a measured 128 MiB scratch limit.",
+      "preflight-parser.log": "The first complete checkpoint reported Uninitialized in the core enum. The reader now handles the complete pinned enum and reused this checkpoint.",
+      "preflight-storage-accounting.log": "The initial accounting counted the shared BIOS through every symlink. The reader now charges actual files and reused completed controls.",
+      "preflight-readonly.log": "The APFS clone inherited the checkpoint's read-only mode. The retry opened only the diagnostic copy for writing."
+    }
+  },
+  "limits": [
+    "The synthetic rows describe the pinned reference core and local reference BIOS. Physical output, other BIOS versions and full mode coverage remain unqualified.",
+    "The sample isolates SMODE1 as sufficient to change the captured image for this cinematic. Full timing, the runtime implementation, on-screen presentation and validation in both GoWs still have their own gates.",
+    "Saved states and game inputs remain private. The two modified snapshots are diagnostic copies."
+  ]
+}
