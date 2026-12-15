@@ -748,6 +748,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   alcançam os Minotauros de armadura e retomam o combate em processos
   novos com a mesma sequência de recuo e defesa.
   [C773](evidence/gow1-athens-armored-minotaurs-c773.json).
+  No C775, X confirma o mesmo aviso de imunidade da Górgona nos dois
+  runtimes. Ambos avistam a barricada. O PCSX2 rompe as tábuas e retoma
+  abaixo dela. O Reloaded preserva um checkpoint antes da morte no combate.
+  [C775](evidence/gow1-athens-immunity-roadblock-c775.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

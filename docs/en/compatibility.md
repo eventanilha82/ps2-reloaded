@@ -263,6 +263,14 @@ with the same retreat and guard sequence. The Gorgon remains present in
 Reloaded and the next in-game save still needs validation.
 [Armored Minotaurs](../evidence/gow1-athens-armored-minotaurs-c773.json).
 
+Medusa’s Gaze against a Gorgon opens the immunity notice in both runtimes.
+Retreat input keeps the notice visible. Adding Cross closes it and restores
+movement. Both advance until the roadblock comes into view. PCSX2 breaks
+the planks, descends and resumes there in a fresh process. In Reloaded,
+petrification precedes death during the fight near the roadblock.
+The rope crossing and the next save remain open.
+[Medusa notice and roadblock](../evidence/gow1-athens-immunity-roadblock-c775.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

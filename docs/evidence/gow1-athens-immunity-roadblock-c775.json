@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "id": "C775",
+  "date": "2026-12-15",
+  "scope": "GoW I retail with regular controller input, C769 Reloaded GS/Metal 2x headless and the same PCSX2 reference core and software renderer as C773.",
+  "parent": "docs/evidence/gow1-athens-armored-minotaurs-c773.json",
+  "native_runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes": {
+    "native": 17,
+    "pcsx2": 15,
+    "all_stopped_at_frame_limit": true,
+    "native_interpreted_vu1_calls": 0,
+    "card_copies_unchanged": true
+  },
+  "gorgon_immunity_notice": {
+    "same_cast_input": true,
+    "distinct_combat_seeds": true,
+    "sample_relative_51": [
+      {
+        "frame": 18240,
+        "member": "native/wave-stone/frames/frame_18240.ppm",
+        "sha256": "a19bd5ff45f66400b8819e4227253b01a7f2af484064d38d39e1c355a736cec0"
+      },
+      {
+        "frame": 22458,
+        "member": "pcsx2/wave-stone/frames/God of War_frame22458.png",
+        "sha256": "688f799213901e1d8af147ee7b95e0207479859f4638d4e9f60de8cde87dbf3c"
+      }
+    ],
+    "sample_relative_89": [
+      {
+        "frame": 18278,
+        "member": "native/wave-stone/frames/frame_18278.ppm",
+        "sha256": "b927f415ae970a4d36356fd61f570f354010295e9e3e3679b743212f69070dea"
+      },
+      {
+        "frame": 22496,
+        "member": "pcsx2/wave-stone/frames/God of War_frame22496.png",
+        "sha256": "495c40419cd7a8343100f3ed5533258db9c1c122e7772ade4998a28dea4536ea"
+      }
+    ],
+    "control_at_relative_241": [
+      {
+        "frame": 18924,
+        "member": "native/notice-held/frames/frame_18924.ppm",
+        "sha256": "def7ffc9b5cf893da2fd8d165bf0093d48f945f9be1f179e657e8360228662d6"
+      },
+      {
+        "frame": 23142,
+        "member": "pcsx2/notice-held/frames/God of War_frame23142.png",
+        "sha256": "08d6b20cfb675bc5e88b3a71b6935208fc31e772ac37d969356d4a94599fe734"
+      }
+    ],
+    "confirm_at_relative_241": [
+      {
+        "frame": 18924,
+        "member": "native/notice-dismissed/frames/frame_18924.ppm",
+        "sha256": "535e790df4c831d823a609d65d32c05a05b41eedd49bcc4a88bfe8b97d1ceb72"
+      },
+      {
+        "frame": 23142,
+        "member": "pcsx2/notice-dismissed/frames/God of War_frame23142.png",
+        "sha256": "1edaaea4c3d641d8fe05a6e4d75ef9b2fbf465b69b5636d041bc8ce05a552249"
+      }
+    ],
+    "added_confirmation": "8:cross:7",
+    "observation": "The same cast displays the immunity notice in both runtimes. The notice is visible in the +51 sample in Reloaded and the +89 sample in PCSX2. The starting positions differ. With the same retreat input, the notice stays on screen in the controls. Adding the Cross press closes it and both resume movement."
+  },
+  "roadblock": {
+    "native_visible_roadblock": {
+      "frame": 20216,
+      "member": "native/lane-to-wood/frames/frame_20216.ppm",
+      "sha256": "24e30d20a4b973d23de7b2659ac5e5c798927c1280aa01b6663f8542d813b063"
+    },
+    "native_after_attack": {
+      "frame": 20710,
+      "member": "native/lane-to-wood/frames/frame_20710.ppm",
+      "sha256": "6ab3a93ca1e2adbbe73a1088f2608fc148d0684e4cc0d2422747faf8315d3111"
+    },
+    "pcsx2_before_break": {
+      "frame": 23408,
+      "member": "pcsx2/break-roadblock/frames/God of War_frame23408.png",
+      "sha256": "8b5ac79d5fb6e55bbeb233ce0a679b040c0ecca4cd447ce7ef3820425bb63641"
+    },
+    "pcsx2_after_break": {
+      "frame": 24206,
+      "member": "pcsx2/break-roadblock/frames/God of War_frame24206.png",
+      "sha256": "d4389afc65ea3c72b27da553a3b628cfd1f9fda6205e6495628798f3275ca7a9"
+    },
+    "pcsx2_recess_resume": {
+      "frame": 24358,
+      "member": "pcsx2/recess-held/frames/God of War_frame24358.png",
+      "sha256": "74c56a93be95c9abdbed19af52fd4a4e0d29d4bdc9d36308a79126d1ffaf47f8"
+    },
+    "observation": "Reloaded reaches a view of the roadblock. Petrification is followed by death during combat. The shorter replay preserves a checkpoint before the death. PCSX2 breaks the planks with ordinary attacks, reaches the lower area and resumes there in a fresh process."
+  },
+  "verified_input_prefixes": [
+    {
+      "runtime": "native",
+      "original": "follow-the-road",
+      "short_replay": "before-the-strike",
+      "matching_captures": 20
+    },
+    {
+      "runtime": "native",
+      "original": "follow-the-road",
+      "short_replay": "before-white-door",
+      "matching_captures": 9
+    },
+    {
+      "runtime": "native",
+      "original": "lane-to-wood",
+      "short_replay": "before-roadblock",
+      "matching_captures": 8
+    },
+    {
+      "runtime": "pcsx2",
+      "original": "pass-the-porch",
+      "short_replay": "fence-approach",
+      "matching_captures": 5
+    }
+  ],
+  "checkpoints": {
+    "native": {
+      "before-red-bend": {
+        "frame": 19901,
+        "member": "native/before-red-bend/end.state",
+        "bytes": 44585249,
+        "sha256": "579672baee14271c690ad163d4522a60197cb231b0009fb964453eaab190d6c0"
+      },
+      "before-roadblock": {
+        "frame": 20205,
+        "member": "native/before-roadblock/end.state",
+        "bytes": 45611113,
+        "sha256": "791d418208abfc9399a1962e9c29ed8def8794965fce3d2a5d00be1614477f75"
+      }
+    },
+    "pcsx2": {
+      "fence-approach": {
+        "frame": 23395,
+        "member": "pcsx2/fence-approach/reference-end.p2s",
+        "bytes": 17655219,
+        "sha256": "7d7b4b0b314c9d4e7076cd6cf24741ddb9bed1077dc9131097adb643ab718637"
+      },
+      "break-roadblock": {
+        "frame": 24231,
+        "member": "pcsx2/break-roadblock/reference-end.p2s",
+        "bytes": 17639219,
+        "sha256": "71e88c73c5a8b4ee154aceb21d8b4a9be1e0a7fe3f5be81e69fae1a9afcdb5fe"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C775-athens-outer-street/C775-athens-outer-street.zip",
+      "sha256": "23578f7e2fde0a4ddddf20e846ec60cc9e5c66e2c897a07cf2e7ead3753e8626",
+      "bytes": 120782336,
+      "members": 203
+    },
+    "setup": "Extract method/ to a fresh sibling directory of C773. Leave method/source.json in the archive and run init to recreate the receipt. Keep the C773, C748 and C417 archives, the C773 replay driver and its pinned support files, and the C769 runner. Local process lookup is needed and the Reloaded child retains network and write restrictions.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native native-first.json",
+      "python3 -B route.py native notice.json",
+      "python3 -B route.py native native-corner.json",
+      "python3 -B route.py native native-through.json",
+      "python3 -B route.py native native-fence.json",
+      "python3 -B route.py native native-window.json",
+      "python3 -B route.py native native-doorway.json",
+      "python3 -B route.py native native-lane.json",
+      "python3 -B route.py native native-roadblock.json",
+      "python3 -B route.py pcsx2 pcsx2-first.json",
+      "python3 -B route.py pcsx2 notice.json",
+      "python3 -B route.py pcsx2 pcsx2-corner.json",
+      "python3 -B route.py pcsx2 pcsx2-through.json",
+      "python3 -B route.py pcsx2 pcsx2-fence.json",
+      "python3 -B route.py pcsx2 pcsx2-east.json",
+      "python3 -B route.py pcsx2 pcsx2-break.json",
+      "python3 -B route.py pcsx2 pcsx2-recess.json",
+      "python3 -B seal.py"
+    ]
+  },
+  "open_gates": [
+    "Survive and break the barricade in Reloaded.",
+    "Traverse the ropes and write the next in-game save in both runtimes.",
+    "Resolve the differences in combat and the timing of the notice under matched states."
+  ]
+}

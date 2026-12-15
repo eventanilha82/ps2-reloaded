@@ -742,6 +742,10 @@ open while independent work may continue.
   Both reach the armored Minotaurs and resume combat in fresh processes
   with the same retreat and guard sequence.
   [C773](../evidence/gow1-athens-armored-minotaurs-c773.json).
+  In C775, Cross confirms the same Gorgon immunity notice in both runtimes.
+  Both reach a view of the roadblock. PCSX2 breaks through the planks and
+  resumes below. Reloaded retains a checkpoint before dying in combat.
+  [C775](../evidence/gow1-athens-immunity-roadblock-c775.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

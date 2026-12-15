@@ -260,6 +260,14 @@ Processos novos retomam o combate com a mesma sequência de recuo e defesa.
 A Górgona continua no trecho do Reloaded e o próximo save segue aberto.
 [Minotauros de armadura](evidence/gow1-athens-armored-minotaurs-c773.json).
 
+O Olhar da Medusa contra uma Górgona abre o aviso de imunidade nos dois
+runtimes. A entrada de recuo mantém o aviso aberto. Acrescentar X fecha
+o aviso e devolve o movimento. Os dois avançam até avistar a barricada.
+O PCSX2 quebra as tábuas, desce ao rebaixo e retoma ali em processo novo.
+No Reloaded, a petrificação antecede a morte no combate junto à barricada.
+A travessia pelas cordas e o próximo save seguem abertos.
+[Aviso da Medusa e barricada](evidence/gow1-athens-immunity-roadblock-c775.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.
