@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "id": "C705",
+  "date": "2026-12-14",
+  "source_commit": "ba454f30e9bc7d212ea00183c9c294af7b33b5dc",
+  "scope": "Linux x86_64 framework candidate from clean main in an offline Debian amd64 guest.",
+  "candidate": {
+    "directory": "dist/ci/linux-x86_64/ba454f30e9bc7d212ea00183c9c294af7b33b5dc-1797302602191175000",
+    "archive": "ps2-reloaded-linux-x86_64-C705-ba454f3.tar.gz",
+    "archive_SHA256": "0ac9859d3164096374672a7900f01a6928450839f54a6eb52ccabe719a372cbb",
+    "receipt": "candidate-receipt.json",
+    "receipt_SHA256": "79653367f7b5306c2b4db65b4cd4f5e939be6656ad673cda67c37451a06d66e8"
+  },
+  "archive_bytes": 31782610,
+  "verified_files": 1143,
+  "Rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "launcher_SHA256": "33f3cdbf0c59918dec27fa43ee23fa089404837b3ff6ed287c91a9ce4951f90e",
+  "binary_dependencies": {
+    "libraries": [
+      "libc.so.6",
+      "libgcc_s.so.1"
+    ],
+    "versions": [
+      "GLIBC_2.14",
+      "GLIBC_2.15",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.18",
+      "GLIBC_2.2.5",
+      "GLIBC_2.27",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.3",
+      "GLIBC_2.3.4",
+      "GLIBC_2.30",
+      "GLIBC_2.32",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.4",
+      "GLIBC_2.5",
+      "GLIBC_2.9"
+    ],
+    "interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "inspection_tool": "readelf",
+    "inspection_tool_SHA256": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+    "runtime_closure_qualified": false
+  },
+  "environment": {
+    "hypervisor": "VFKit 0.6.1",
+    "guest": "Debian amd64 via Linux Rosetta",
+    "graphics": "Vulkan/Lavapipe",
+    "display": "virtual X11",
+    "audio": "dummy",
+    "network_during_build_and_validation": false
+  },
+  "protected_synthetic_save_and_mtime": true,
+  "short_launcher_refused_and_repaired": true,
+  "native_consumer": {
+    "proof_SHA256": "d7528a399595b951998d4c6afc9e472082047d351137646aba72b115c53e7fda",
+    "proof_files": 210,
+    "closed_process_groups": 62,
+    "expected_refusals": 13,
+    "Vulkan_ICD": "lvp_icd.x86_64.json",
+    "CLI_options_passed": true,
+    "whole_resumed_state_equal": true,
+    "whole_terminal_resumed_state_equal": true,
+    "whole_final_state_SHA256": "e382e982fdb325f8276d7daa508a26ac974288fc9dda98020e321b0d30621577",
+    "headless_runs": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "317697789b8eab93f012b5a6a199db51b790b6e7275e20113c09d888549c2f0c",
+        "cached_inputs_preserved": 5
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "log_SHA256": "68a71d07394ead7db219ae3920e7bf8bff56c37839111d0e6fb71c3658be5153",
+        "cached_inputs_preserved": 5
+      }
+    ],
+    "virtual_X11_window_modes": [
+      "normal",
+      "warm"
+    ]
+  },
+  "native_VU_fixture": {
+    "source_commit": "ba454f30e9bc7d212ea00183c9c294af7b33b5dc",
+    "launcher_SHA256": "33f3cdbf0c59918dec27fa43ee23fa089404837b3ff6ed287c91a9ce4951f90e",
+    "fixture_ELF_SHA256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "cases": 5,
+    "mailbox_bytes": 1504,
+    "mailbox_SHA256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "dump_bytes": 37748736,
+    "discovered_VU_programs": 7,
+    "interpreted_VU1_calls": 0,
+    "SPU2": "web-recomp",
+    "backend": "vulkan",
+    "software_Vulkan_ICD": "lvp_icd.x86_64.json",
+    "cached_run_frames": 8,
+    "guest_cycles": 47185922,
+    "runner_SHA256": "a3ce7adc778e1dbf891753f3b9b6cd8eb9dd3be481b2ad3f3476d3871f604368",
+    "verified_runtime_sources": {
+      "vu_micro.cpp": "462e234ee89b8b33c1eda781cb89510d3e26a2bcab8ad7792ccfa5327fec5145",
+      "vu_ops.hpp": "4578d4bf1c4500bf0a386bd0b74d0f4db3f2c4216544192c4f05ca802c1136bd"
+    }
+  },
+  "reproduction": {
+    "guest_preparation_receipt": {
+      "file": ".work/m7-closeout/2026-12-14/C680-vm-retention/linux-preparation.json",
+      "sha256": "c74147e85518927a33963968e18fc49f003cf1fb58ca055faed02660823a552b"
+    },
+    "guest_preparation_recipe": {
+      "file": ".work/m7-closeout/2026-12-14/C680-vm-retention/linux-vm.py",
+      "sha256": "f9d4f515955618ae368f4e409fe289757b4f15af328026158d260e10c53914b7"
+    },
+    "host_boot_helper": {
+      "file": ".work/m7-closeout/2026-12-09/C591-linux-vm/boot.py",
+      "sha256": "7c10cacd730ab5a8522eb376e94319d5672fd2192607c1b0f9f19b2bb0d6b37f"
+    },
+    "source_freeze_helper": {
+      "file": ".work/m7-closeout/2026-12-09/C595-linux-current-package/stage.py",
+      "sha256": "d6de00c893e6ac3819d7215ce70492bde140a3afe978f030e2f543f9789d61df"
+    },
+    "clean_source_receipt": {
+      "file": ".work/m7-closeout/2026-12-14/C705-linux-vu-package/source-receipt.json",
+      "sha256": "1d2dfe106e71060e5162d87a1ff1f883d5d086150d6ca68888883c7dd8e11aa9"
+    },
+    "commands": [
+      "python3 -B prepare.py",
+      "python3 -B run.py build",
+      "python3 -B prepare-consumer.py",
+      "python3 -B run.py consume"
+    ],
+    "command_cwd": ".work/m7-closeout/2026-12-14/C705-linux-vu-package"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-14/C705-linux-vu-package/C705-linux-proof.zip",
+    "sha256": "04f525e9e01d45d518ec7d61844ffb04eb397f139ad2edb296a83b7b4cbd2b6a",
+    "bytes": 163738,
+    "entries": 48
+  },
+  "limits": [
+    "This is a prepared local VM with a new standalone consumer extraction.",
+    "Linux x86_64 GPU and audio hardware, retail games on this archive, final hosted native CI and clean user hosts retain separate acceptance."
+  ]
+}

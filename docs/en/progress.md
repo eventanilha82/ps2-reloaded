@@ -68,13 +68,16 @@ engines and mechanisms with a third retail ISO.
   passes APFS extraction, repair, and synthetic cache migration from
   `9fcb76b` on a prepared Mac. The ZIP's VU1 test reproduces all five MAC
   and STATUS cases. Both GoWs build through the same ZIP and reopen headless
-  at 1× and 2×. The checklist still covers remaining CLI options,
-  installation and recovery on user machines, physical GPU and audio on
-  Linux and Windows, and Apple trust where the distribution channel
-  requires it.
+  at 1× and 2×. The local `ba454f3` Vulkan TAR.GZ passes standalone extraction,
+  repair, virtual X11 windows and the same five VU1 cases in offline
+  Debian amd64. The checklist still covers native CI at the final
+  revision, remaining CLI options, installation and recovery on user
+  machines, physical GPU and audio on Linux and Windows, and Apple trust
+  where the distribution channel requires it.
   [x86_64 CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [ARM64 CI](../evidence/macos-metal-9fcb76b-c695.json) ·
   [Metal ZIP with the VU1 fix](../evidence/macos-metal-vu-package-c704.json) ·
+  [Vulkan TAR.GZ with the VU1 fix](../evidence/linux-x86-vu-package-c705.json) ·
   [Attended Mac session](../evidence/macos-metal-9fcb76b-attended.json) ·
   [M7 criteria](master-plan.md#m7--distribution).
 

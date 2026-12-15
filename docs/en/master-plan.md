@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | CI passed for `9fcb76b` on all three targets, with launch and repair in clean x86_64 VMs. The `7b1b50f` Metal ZIP passed APFS extraction on the prepared Mac. The final revision, installation on user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](../evidence/macos-metal-vu-package-c704.json) |
+| M7 — Distribution | Partial | CI passed for `9fcb76b` on all three targets, with launch and repair in clean x86_64 VMs. The `7b1b50f` Metal ZIP and `ba454f3` Vulkan TAR.GZ passed local tests in prepared environments. Native CI at the final revision, user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](../evidence/macos-metal-vu-package-c704.json) · [Vulkan](../evidence/linux-x86-vu-package-c705.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2393,6 +2393,13 @@ stretched output does not satisfy the requirement.
   The Windows virtual audio output plays a 750 Hz test tone. Both
   upgrades from `7d01324` to `9fcb76b` passed in CI.
   [Packages and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json).
+  C705 builds the `ba454f3` Linux TAR.GZ in offline Debian amd64.
+  Reapplying the archive repairs the truncated executable and preserves
+  the synthetic marker's hash, size and mtime. A separate extraction runs
+  the synthetic ISO on Vulkan/Lavapipe, including normal and warmed
+  virtual X11 launches and resume with identical state. The rebuilt
+  runner matches all 1,504 bytes from the five VU1 MAC and STATUS cases.
+  [C705](../evidence/linux-x86-vu-package-c705.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

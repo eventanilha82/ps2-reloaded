@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | A CI de `9fcb76b` passou nos três alvos, com abertura e reparo em VMs limpas x86_64. O ZIP Metal de `7b1b50f` passou em extração APFS no Mac preparado. Revisão final, instalação em máquinas de usuário, GPU e áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI e VMs](evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](evidence/macos-metal-vu-package-c704.json) |
+| M7 — Distribuição | Parcial | A CI de `9fcb76b` passou nos três alvos, com abertura e reparo em VMs limpas x86_64. O ZIP Metal de `7b1b50f` e o TAR.GZ Vulkan de `ba454f3` passaram nos testes locais em ambientes preparados. CI da revisão final, máquinas de usuário, GPU e áudio físicos x86_64 e confiança Apple quando aplicável seguem em homologação. [CI e VMs](evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](evidence/macos-metal-vu-package-c704.json) · [Vulkan](evidence/linux-x86-vu-package-c705.json) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -2425,6 +2425,13 @@ esticar a saída não atende ao critério.
   A saída virtual Windows reproduz um tom de controle de 750 Hz. A
   atualização dos dois pacotes de `7d01324` para `9fcb76b` passa na CI.
   [Pacotes e VMs](evidence/m7-x86-clean-vms-9fcb76b.json).
+  O C705 gera o TAR.GZ Linux de `ba454f3` em Debian amd64 offline. A
+  reaplicação repara o executável truncado e preserva hash, tamanho e
+  mtime do marcador sintético. Uma extração separada executa a ISO própria
+  em Vulkan/Lavapipe, incluindo abertura normal e com aquecimento em X11
+  virtual e retomada com estado idêntico. O runner recompilado reproduz
+  os 1.504 bytes dos cinco casos de MAC e STATUS da VU1.
+  [C705](evidence/linux-x86-vu-package-c705.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

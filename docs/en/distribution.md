@@ -14,7 +14,7 @@ game executables, cards or developer caches.
 |---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [Local `7b1b50f` Metal ZIP](../evidence/macos-metal-vu-package-c704.json) · [CI `9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [`9fcb76b` CI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | [`9fcb76b` CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | [Local `ba454f3` Vulkan TAR.GZ](../evidence/linux-x86-vu-package-c705.json) · [`9fcb76b` CI TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
@@ -39,6 +39,14 @@ The package is ad hoc signed. The attended GoW II session at 2× used
 the `9fcb76b` ZIP. Clean Mac installation and Apple trust remain open.
 [Metal ZIP evidence](../evidence/macos-metal-vu-package-c704.json) ·
 [Attended session](../evidence/macos-metal-9fcb76b-attended.json).
+
+The local `ba454f3` Vulkan TAR.GZ contains 1,143 verified files. Executable
+repair preserves the bytes and modification time of the synthetic save
+marker. In a fresh extraction on Debian amd64 via Rosetta, the synthetic
+ISO passes build, resume, CLI options and virtual X11 windows, using
+Lavapipe and dummy audio. The runner matches the 1,504 bytes from the five
+VU1 cases. GoW tests on this TAR.GZ and validation with physical GPU and
+audio remain open. [Vulkan TAR.GZ evidence](../evidence/linux-x86-vu-package-c705.json).
 
 Each package delivers the framework. The user points it at their ISO;
 preparation identifies format/edition, reports known coverage and builds
