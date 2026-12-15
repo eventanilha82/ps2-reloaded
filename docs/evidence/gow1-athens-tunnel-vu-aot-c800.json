@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "id": "C800",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Extend the verified C788 VU1 AOT profile and repeat the C797 Athens tunnel route on macOS ARM64 with headless GS/Metal at internal 2×.",
+  "parents": [
+    "docs/evidence/gow1-athens-tunnel-passage-c797.json",
+    "docs/evidence/gow1-athens-balcony-vu-aot-c788.json"
+  ],
+  "source_replay_proof": {
+    "file": ".work/m5-hydra-phase/2026-12-15/C797-athens-lower-tunnel/C797-athens-tunnel-passage.zip",
+    "sha256": "f90935a73d49278e23ef1363926b86864cad3741c4f78cd9f96d4e126eef9e01",
+    "bytes": 102589254,
+    "members": 241
+  },
+  "parent_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+    "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+    "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+    "inventory_files": 24
+  },
+  "retained_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C800-athens-tunnel-vu/retained-runners/ad238951a6e4b0267adc29a919876696c3f001617c7826c385c850cfbb583b5a",
+    "runner_sha256": "be0446c182ddc5366e9fe694d97906031df01c39e6ee0978dd05c85ad8d95359",
+    "origin_sha256": "ad238951a6e4b0267adc29a919876696c3f001617c7826c385c850cfbb583b5a",
+    "inventory_files": 24
+  },
+  "continuation_inputs": 692,
+  "processes_reaped": 21,
+  "original_inputs_preserved": true,
+  "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+  "VU1": {
+    "compiler_sha256": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db",
+    "new_program_sha256": {
+      "05CF99E973CB93B6_3568.bin": "3a746db311178cfa914f6c833425bc714f268c1c04c265c05c37b860b5668fe6",
+      "121061452AB53805_2B90.bin": "29a702db800fad7a4f651ae8bb5915769f21a7c9768dab3304cd9542e89d44bf",
+      "2472F16BF03BA555_38D0.bin": "a4f141008450c669e6dceaec8997f312d055fdd10100bf76400f393a2e1f88f8",
+      "398130E92BE80615_38B8.bin": "a4f141008450c669e6dceaec8997f312d055fdd10100bf76400f393a2e1f88f8",
+      "3D6958D7BCB35CFB_2EC8.bin": "687fb10b4417c904d4224750a7e90ddc921c6291fbd570c396eb2c5ffca4bc3c",
+      "425F5719211C8521_3230.bin": "519c612ff82eecc06ad4a59c99f935edbd549594101b608a0b1865d441fc17f8",
+      "4F5FB1FCE179F625_2EE0.bin": "687fb10b4417c904d4224750a7e90ddc921c6291fbd570c396eb2c5ffca4bc3c",
+      "784F7719CFFC5FA9_2840.bin": "d047d4d249b5ffd6adb7a36412fdde94994039ee264c45b02cbca0c1fefea5c1",
+      "9C39FC5F8B5BCD4C_2B78.bin": "29a702db800fad7a4f651ae8bb5915769f21a7c9768dab3304cd9542e89d44bf",
+      "A08090AD2B006B7D_3580.bin": "3a746db311178cfa914f6c833425bc714f268c1c04c265c05c37b860b5668fe6",
+      "B148C37A1AAA5FE9_2828.bin": "d047d4d249b5ffd6adb7a36412fdde94994039ee264c45b02cbca0c1fefea5c1",
+      "BF842FA10A612445_3C08.bin": "7ff786e5313e5f408ecfa35ba675bdb17e78a17d461f0bf4f5b520e4cf700465",
+      "E60D224E32403033_3218.bin": "519c612ff82eecc06ad4a59c99f935edbd549594101b608a0b1865d441fc17f8",
+      "E780BA9DAE7A6B99_3C20.bin": "7ff786e5313e5f408ecfa35ba675bdb17e78a17d461f0bf4f5b520e4cf700465"
+    },
+    "unique_filename_sha256_pairs_compared": 68,
+    "names_with_different_compiler_output": [],
+    "changed_generated_files": [
+      "vu1_000.cpp",
+      "vu1_001.cpp",
+      "vu1_002.cpp",
+      "vu1_003.cpp",
+      "vu1_004.cpp",
+      "vu1_005.cpp",
+      "vu1_006.cpp",
+      "vu1_007.cpp",
+      "vu1_008.cpp",
+      "vu1_009.cpp",
+      "vu1_010.cpp",
+      "vu1_011.cpp",
+      "vu1_012.cpp",
+      "vu1_013.cpp",
+      "vu1_014.cpp",
+      "vu1_015.cpp",
+      "vu1_016.cpp",
+      "vu1_017.cpp",
+      "vu1_018.cpp",
+      "vu1_019.cpp",
+      "vu1_020.cpp",
+      "vu1_021.cpp",
+      "vu1_022.cpp",
+      "vu1_023.cpp",
+      "vu1_024.cpp",
+      "vu1_025.cpp",
+      "vu1_026.cpp",
+      "vu1_027.cpp",
+      "vu1_028.cpp",
+      "vu1_029.cpp",
+      "vu1_030.cpp",
+      "vu1_031.cpp",
+      "vu1_032.cpp",
+      "vu1_033.cpp",
+      "vu1_034.cpp",
+      "vu1_035.cpp",
+      "vu1_036.cpp",
+      "vu1_037.cpp",
+      "vu1_038.cpp",
+      "vu1_table.cpp"
+    ],
+    "interpreted_calls_removed": 43549
+  },
+  "observations": {
+    "gate-drive": {
+      "before": 1998,
+      "after": 0,
+      "stop": [
+        14255,
+        70136295844,
+        "frame limit reached"
+      ],
+      "seed_sha256": "208eec86f25bb13332453ab345a53df94cd681e37fe26d67d7478a4e1d2aba96",
+      "snapshot_sha256": "c89c284e691b47e2776ba52dd26fa8eb92626796816bc46ba1d6325c082c9d0d",
+      "captures": 5,
+      "GS": [
+        "14255",
+        "2932980127",
+        "418735676",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 269876,
+        "peak_s16": 17895,
+        "pcm_sha256": "8c104c996e2401c47ea262dc500bff802cfff3eacdcbd73374a0e4219b6e665b"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "gate-diagonal": {
+      "before": 3145,
+      "after": 0,
+      "stop": [
+        14255,
+        70136295842,
+        "frame limit reached"
+      ],
+      "seed_sha256": "208eec86f25bb13332453ab345a53df94cd681e37fe26d67d7478a4e1d2aba96",
+      "snapshot_sha256": "e49f637dd21169e4f88463acca6c22be35bf0c917418f311060f6c964fee4b7c",
+      "captures": 5,
+      "GS": [
+        "14255",
+        "2931511122",
+        "418487772",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 269876,
+        "peak_s16": 17981,
+        "pcm_sha256": "d38bc5c488b6e53fa1b474303c4fe0db2a5bed893195a553485e0ec8969eaef2"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "far-gate-raise": {
+      "before": 13061,
+      "after": 0,
+      "stop": [
+        14607,
+        71868178085,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c89c284e691b47e2776ba52dd26fa8eb92626796816bc46ba1d6325c082c9d0d",
+      "snapshot_sha256": "02bc3637a9a795e9376a717f3e0967b29ff8c374b60157e22deb5da597281cb3",
+      "captures": 5,
+      "GS": [
+        "14607",
+        "2997206534",
+        "427764346",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 282702,
+        "peak_s16": 32766,
+        "pcm_sha256": "8a47162266dec4ed3bff01bae522bd7f8b8ae35db7746676131d6c158a2dd533"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "far-gate-finish": {
+      "before": 18167,
+      "after": 0,
+      "stop": [
+        15097,
+        74279036881,
+        "frame limit reached"
+      ],
+      "seed_sha256": "02bc3637a9a795e9376a717f3e0967b29ff8c374b60157e22deb5da597281cb3",
+      "snapshot_sha256": "f2e5deb4607b51c3a9be888aa1f9cee8d740018e25556a202c188ba8fd7a8677",
+      "captures": 5,
+      "GS": [
+        "15097",
+        "3083219321",
+        "439524449",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 393206,
+        "peak_s16": 32766,
+        "pcm_sha256": "52c270e6f52da2c5c0c0c6aa8c01e85ff365c91adbee80e31f2b0a58d5962c36"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "far-gate-pass": {
+      "before": 7178,
+      "after": 0,
+      "stop": [
+        15347,
+        75509066882,
+        "frame limit reached"
+      ],
+      "seed_sha256": "f2e5deb4607b51c3a9be888aa1f9cee8d740018e25556a202c188ba8fd7a8677",
+      "snapshot_sha256": "b9d671762e113373944ebbb2cebcfb6b24eb882768cf7e475fcf37fd6e7944b9",
+      "captures": 5,
+      "GS": [
+        "15347",
+        "3129754046",
+        "445719996",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 201023,
+        "peak_s16": 32766,
+        "pcm_sha256": "9a0f4581de7301c540da4cdc6b730cd238aba58f779206d1148876dc422287dd"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "toward-bars": {
+      "before": 0,
+      "after": 0,
+      "stop": [
+        12395,
+        60984872642,
+        "frame limit reached"
+      ],
+      "seed_sha256": "84e2566fe176b5087ae2949b0d66a109403b3ffd8a8fb15223dfcb0e1ab61571",
+      "snapshot_sha256": "98f6000c071e2436267dae3c9badb2479fdbc9f7a17faa32c07805e51b964b57",
+      "captures": 4,
+      "GS": [
+        "12395",
+        "2279530499",
+        "307525377",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 201027,
+        "peak_s16": 32766,
+        "pcm_sha256": "2c3dbf8c105bddcbe2b0cc3e7d8a1c24685cf724480807fd541d6aec52938bd5"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    }
+  },
+  "performance": {
+    "scope": "Three sequential timed replays per build, using the same 490-frame gate-lift plan, seed, input events and stop. Internal 2×, headless Metal with dummy audio, no screenshots or audio dump.",
+    "case": "far-gate-finish",
+    "order": [
+      "before",
+      "after",
+      "after",
+      "before",
+      "before",
+      "after"
+    ],
+    "runs": [
+      {
+        "profile": "before",
+        "seconds": {
+          "real": 6.34,
+          "user": 4.53,
+          "sys": 0.28,
+          "cpu": 4.81
+        }
+      },
+      {
+        "profile": "after",
+        "seconds": {
+          "real": 4.03,
+          "user": 3.92,
+          "sys": 0.24,
+          "cpu": 4.16
+        }
+      },
+      {
+        "profile": "after",
+        "seconds": {
+          "real": 4.19,
+          "user": 4.08,
+          "sys": 0.24,
+          "cpu": 4.32
+        }
+      },
+      {
+        "profile": "before",
+        "seconds": {
+          "real": 4.72,
+          "user": 4.62,
+          "sys": 0.23,
+          "cpu": 4.85
+        }
+      },
+      {
+        "profile": "before",
+        "seconds": {
+          "real": 4.76,
+          "user": 4.66,
+          "sys": 0.24,
+          "cpu": 4.9
+        }
+      },
+      {
+        "profile": "after",
+        "seconds": {
+          "real": 4.18,
+          "user": 4.08,
+          "sys": 0.23,
+          "cpu": 4.31
+        }
+      }
+    ],
+    "medians_seconds": {
+      "before": {
+        "real": 4.76,
+        "cpu": 4.85
+      },
+      "after": {
+        "real": 4.18,
+        "cpu": 4.31
+      }
+    },
+    "cpu_reduction_percent": 11.1,
+    "wall_reduction_percent": 12.2
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C800-athens-tunnel-vu/C800-athens-tunnel-vu-aot.zip",
+    "sha256": "8506132920323b5fcb0ece1bdefbf1f5597556da8c2b8e0ae494aa15596ff51f",
+    "bytes": 17570972,
+    "entries": 850
+  },
+  "reproduction": [
+    "Keep the recorded C797 route proof, its C796 checkpoint and C789 test-card proofs, the verified C788 profile and retained runner, and the earlier helpers at their recorded paths. Use the locally owned ISO and verified toolchain.",
+    "Extract record.py, extend.py, benchmark.py and seal.py from run/ into a fresh sibling case directory. Run python3 -B record.py to reproduce the five recorded legs and the no-fallback control.",
+    "With the C788 receipt scratch location vacant, run python3 -B extend.py to compare same-name compiler output, invoke compile-vu with the verified release CLI in the workspace, and verify both registrations. The after tests reuse the original checked seed for each leg.",
+    "Run python3 -B benchmark.py when other replay and build processes have ended. Run python3 -B seal.py to retain the runner, build inputs and checked run evidence."
+  ],
+  "validation_observation": "The first comparison stopped on equal numeric GS values represented as a tuple in memory and a list in the stored receipt. The retry used the same compiled runner and verified that replay directly from the existing command log and outputs before running the other five cases.",
+  "limits": [
+    "The counters, snapshots, frames and PCM qualify these replays in Metal 2×. The timing compares local headless process cost. Windowed cadence, physical audio and campaign-wide VU1 coverage retain their own criteria."
+  ]
+}

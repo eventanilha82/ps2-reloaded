@@ -1895,8 +1895,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   o PCM e o cartão de teste. [C788](evidence/gow1-athens-balcony-vu-aot-c788.json).
   No túnel de Atenas, o C797 registra 1.998 chamadas interpretadas na
   aproximação reta e 7.178 na travessia da segunda grade, em Metal 2×
-  sem janela. O checkpoint anterior à aproximação fica disponível para
-  repetir a gravação e medir o custo. [C797](evidence/gow1-athens-tunnel-passage-c797.json).
+  sem janela. O C800 incorpora 14 entradas VU1 ao perfil C788. Ao repetir
+  cinco trechos do túnel, as 43.549 chamadas interpretadas caem a zero.
+  Os seis pares, incluindo o controle sem interpretação, preservam estado,
+  ciclos, GS, imagens, PCM e cartão. Em três medições sem captura por perfil,
+  a mediana de CPU na abertura da segunda grade cai de 4,85 s para 4,31 s.
+  O desempenho em janela segue aberto.
+  [C797](evidence/gow1-athens-tunnel-passage-c797.json) · [C800](evidence/gow1-athens-tunnel-vu-aot-c800.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

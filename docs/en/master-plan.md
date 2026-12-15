@@ -1873,8 +1873,13 @@ and full campaigns explicit.
   [C788](../evidence/gow1-athens-balcony-vu-aot-c788.json).
   In the Athens tunnel, C797 records 1,998 interpreted calls on the
   straight approach and 7,178 while passing the second gate in headless
-  Metal 2×. The checkpoint before the approach supports recording and
-  cost measurement. [C797](../evidence/gow1-athens-tunnel-passage-c797.json).
+  Metal 2×. C800 adds 14 VU1 entries to the C788 profile. Replaying five
+  tunnel segments reduces 43,549 interpreted calls to zero. The six pairs,
+  including the control with zero interpreted calls, preserve state, cycles,
+  GS counters, captures, PCM, and card. Across three runs per profile with
+  captures disabled, median CPU time while opening the second gate drops
+  from 4.85 s to 4.31 s. Windowed performance remains open.
+  [C797](../evidence/gow1-athens-tunnel-passage-c797.json) · [C800](../evidence/gow1-athens-tunnel-vu-aot-c800.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,
