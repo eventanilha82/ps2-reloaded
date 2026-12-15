@@ -2480,6 +2480,12 @@ stretched output does not satisfy the requirement.
   configuration at the `immintrin.h` header check. Running the synthetic
   ISO with this launcher remains open.
   [C717](../evidence/windows-launcher-diagnostics-c717.json).
+  C721 measures 281.701 s for cold SDL2 configuration in the x86_64 VM.
+  With the 360 s deadline in candidate C723, CMake reports 247.9 s.
+  SDL2 installs and passes the probe with dummy drivers. All nine
+  supervisor tests pass. The synthetic ISO stops in the subsequent GS
+  build, before D3D12 execution.
+  [C723](../evidence/windows-sdl-configuration-c723.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

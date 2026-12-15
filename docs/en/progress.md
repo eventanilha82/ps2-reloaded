@@ -97,10 +97,13 @@ engines and mechanisms with a third retail ISO.
   redistributable. On Windows x86_64, C713 verifies test ZIP extraction
   and cache reuse with MSVC, with GNU tar first on `PATH`. C717 passes the
   native process supervisor suite and identifies SDL2 configuration as the
-  stopping point of the full launcher test. The checklist still covers
-  native CI at the final revision, remaining CLI options, installation
-  and recovery on user machines, physical GPU and audio on Linux and
-  Windows, and Apple trust where the distribution channel requires it.
+  stopping point of the full launcher test. C723 extends the deadline
+  based on the C721 measurement, completes a cold SDL2 build and passes
+  all nine supervisor tests again. The synthetic ISO flow stops in the
+  GS build. The checklist still covers native CI at the final revision,
+  remaining CLI options, installation and recovery on user machines,
+  physical GPU and audio on Linux and Windows, and Apple trust where the
+  distribution channel requires it.
   [x86_64 CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [ARM64 CI](../evidence/macos-metal-9fcb76b-c695.json) ·
   [`cf6e5a4` Metal ZIP](../evidence/macos-metal-matched-revision-c708.json) ·
@@ -109,6 +112,7 @@ engines and mechanisms with a third retail ISO.
   [`cf6e5a4` Windows ZIP](../evidence/windows-d3d12-matched-revision-c707.json) ·
   [Windows extraction and cache](../evidence/windows-system-tar-c713.json) ·
   [Process supervision and the Windows SDL2 stop](../evidence/windows-launcher-diagnostics-c717.json) ·
+  [Windows SDL2 configuration](../evidence/windows-sdl-configuration-c723.json) ·
   [Vulkan TAR.GZ with the VU1 fix](../evidence/linux-x86-vu-package-c705.json) ·
   [Attended Mac session](../evidence/macos-metal-9fcb76b-attended.json) ·
   [M7 criteria](master-plan.md#m7--distribution).

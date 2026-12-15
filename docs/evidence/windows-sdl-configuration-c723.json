@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "C723",
+  "date": "2026-12-15",
+  "scope": "Pinned SDL2 setup and the x86_64 MSVC launcher in an offline Windows Server 2022 QEMU TCG guest.",
+  "source": {
+    "source_commit": "45d3fc4175fd59aa8d5e0e22c8cbcab5c66fcf08",
+    "source_tree": "230e66a004af3eb1b81349294405dca8f5826069",
+    "diagnostic_tree": "4c62c852ac78813bbbc2e7766be5abf3dad0d6bb",
+    "patch_sha256": "7069a436b153e3733344163d1bbb31795a4396aef04446e333722a9e1fb3e4ea",
+    "launcher_sha256": "34df1aa654f63deb6188d30c52e9390aabf18bc64a2837ea1b24db70a019b9b0",
+    "package_sha256": "5bc65cd975feb92f92cdc2cec172d9510b7e743d02c4354879de0843e9818f53"
+  },
+  "standalone_configure": {
+    "id": "C721",
+    "previous_limit_seconds": 120,
+    "limit_seconds": 600,
+    "elapsed_ms": 281701,
+    "cold_build_directory": true,
+    "tools": {
+      "cmake_SHA256": "6fe2e6431b45cf32b9b2f3e50a8efae046a2366eb34d0fb36da027cf56102aec",
+      "sdl_CMakeLists_SHA256": "3a57962621fa8f491be25b0ec5dfd7f1b89acfab59f0bca0dd7c8e051c6f51d4",
+      "compiler_SHA256": "93faf6d0a9e66ed1629eb1c9ca638a070aa1839b9490a87ff89b9cb39eeae36b"
+    },
+    "stdout_sha256": "c3ed89c3510937a4ad682d34cf5e54155768624fd656fdbef5e2d7b50ac28656",
+    "ninja_sha256": "3c873877487ee1e86739da9aab803bd2595627261ccaac9088e98795958acddd"
+  },
+  "launcher_sdl": {
+    "limit_seconds": 360,
+    "cmake_reported_configure_seconds": 247.9,
+    "previous_incomplete_cache": "dbe5ffef4a092dd2",
+    "candidate_cache": "13e74817e5f8fc0a",
+    "guest_log_member": "windows-sdl-13e74817e5f8fc0a-build-tail.log",
+    "guest_log_sha256": "8f262d5fbc704d75504b97cd71ab8910050c07e2718a7e0eaccf4324e675bf2b",
+    "api_probe": {
+      "format": 1,
+      "passed": true,
+      "SDL_version": "2.32.10",
+      "video_driver": "dummy",
+      "audio_driver": "dummy",
+      "window_and_event_checks": 5,
+      "virtual_buttons": 16,
+      "virtual_axes": 6,
+      "virtual_hat_positions": 9,
+      "audio_open_close_cycles": 2,
+      "audio_pause_resume_cycles": 2,
+      "audio_callbacks": 4,
+      "audio_frames": 1024,
+      "physical_AV_or_controller": false,
+      "guest_CPU_or_game_started": false
+    }
+  },
+  "launcher_fixture": {
+    "exit": 1,
+    "outer_timeout": false,
+    "reaped": true,
+    "next_stop": "GS component build at .work/gs/449e4d3a01566bb1/build.log",
+    "stderr_sha256": "e5631c48ce37ac8d7e9a7c06d00048e501c4fc26fbc0c164362206254b42f7f7"
+  },
+  "supervisor": {
+    "passed": 9,
+    "failed": 0,
+    "ignored_child_fixture": 1,
+    "stdout_sha256": "64573f562fefb9bd1d097a83f05dac394def25b77ca162d4bf8222a4eb3f5cf5"
+  },
+  "guest": {
+    "online_adapters": 0,
+    "archived_base_unchanged": true,
+    "shutdown": "normal"
+  },
+  "proof": {
+    "C721": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C721-sdl-measure-proof.zip",
+      "sha256": "9d29b1667cb74fcd160e7376044eddf561a286cafdf796483226466e75ebb9c8",
+      "bytes": 14820
+    },
+    "C723": {
+      "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C723-windows-sdl-launcher-proof.zip",
+      "sha256": "4bd94f10a428f5aaeaf678ce6dcbb39ebc7a1c0730fe94f2320a5c206e08edd4",
+      "bytes": 140115
+    }
+  },
+  "limits": "SDL2 configured, installed and passed its dummy-driver API probe. The synthetic VU1 and D3D12 fixture stopped later in the GS build. This check does not qualify D3D12 execution, audio or controller hardware, or the final Windows package."
+}

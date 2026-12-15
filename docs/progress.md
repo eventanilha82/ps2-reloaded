@@ -99,10 +99,12 @@ motores e mecanismos com uma terceira ISO comercial.
   teste C713 confirma a extração do ZIP de teste e o reuso do cache com
   MSVC, mesmo com o GNU tar em primeiro lugar no `PATH`. O C717 passa a
   suíte nativa de supervisão e localiza a parada do fluxo completo na
-  configuração do SDL2. O checklist ainda cobre a CI da revisão final,
-  as opções restantes da CLI, a instalação e recuperação em máquinas de
-  usuário, GPU e áudio físicos em Linux e Windows e confiança Apple
-  conforme o canal.
+  configuração do SDL2. Com o prazo ajustado pela medição C721, o C723
+  completa o SDL2 a frio e passa novamente os nove testes do supervisor.
+  O fluxo da ISO sintética para na compilação do GS. O checklist ainda
+  cobre a CI da revisão final, as opções restantes da CLI, a instalação
+  e recuperação em máquinas de usuário, GPU e áudio físicos em Linux e
+  Windows e confiança Apple conforme o canal.
   [CI e VMs x86_64](evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [CI ARM64](evidence/macos-metal-9fcb76b-c695.json) ·
   [ZIP Metal de `cf6e5a4`](evidence/macos-metal-matched-revision-c708.json) ·
@@ -111,6 +113,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [ZIP Windows de `cf6e5a4`](evidence/windows-d3d12-matched-revision-c707.json) ·
   [Extração e cache no Windows](evidence/windows-system-tar-c713.json) ·
   [Supervisão e parada do SDL2 no Windows](evidence/windows-launcher-diagnostics-c717.json) ·
+  [Configuração do SDL2 no Windows](evidence/windows-sdl-configuration-c723.json) ·
   [TAR.GZ Vulkan com a correção da VU1](evidence/linux-x86-vu-package-c705.json) ·
   [Sessão acompanhada no Mac](evidence/macos-metal-9fcb76b-attended.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).

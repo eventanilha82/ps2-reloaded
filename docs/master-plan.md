@@ -2512,6 +2512,12 @@ esticar a saída não atende ao critério.
   durante a configuração do SDL2, na verificação do header `immintrin.h`.
   A execução da ISO própria por esse launcher permanece em validação.
   [C717](evidence/windows-launcher-diagnostics-c717.json).
+  O C721 mede 281,701 s para configurar o SDL2 a frio na VM x86_64.
+  Com prazo de 360 s na candidata C723, o CMake registra 247,9 s.
+  O SDL2 instala e passa na sonda com drivers de teste. Os nove testes
+  do supervisor passam. A ISO sintética para na compilação seguinte
+  do GS, antes de executar pelo D3D12.
+  [C723](evidence/windows-sdl-configuration-c723.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

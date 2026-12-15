@@ -151,7 +151,8 @@ pub fn prepare(ctx: &ContextPaths, archives: &Path, cancel: &AtomicBool) -> Resu
     } else {
         let mut args = gs_windows::configure_args(&source, &build, &prefix, &toolchain)?;
         args.extend(pin.cmake_args.iter().map(|s| format!("-D{s}")));
-        gs_windows::checked_run(ctx, &directory, &toolchain, &args, &log, 120, cancel)?;
+        // SDL2's compiler checks can take several minutes on a cold configure.
+        gs_windows::checked_run(ctx, &directory, &toolchain, &args, &log, 360, cancel)?;
         let mut units = gs_windows::crt_units(&build)?;
         gs_windows::checked_run(
             ctx,
