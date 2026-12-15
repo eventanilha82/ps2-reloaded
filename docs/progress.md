@@ -149,9 +149,14 @@ motores e mecanismos com uma terceira ISO comercial.
   o SDL, os geradores e o GS concluem a preparação a frio. A primeira
   descoberta de GoW I executa 600 quadros em D3D12/WARP e termina no
   limite de quadros com zero erros do host. O prazo externo de 4.250 s
-  encerra o build antes da verificação do registro. O reuso e a execução
-  pelo cache seguem em validação.
+  encerra o build antes da verificação do registro.
   [C772](evidence/windows-retail-first-discovery-c772.json).
+  No C779, a mesma candidata reaproveita as dependências gráficas e
+  registra GoW I em perfil novo. `verify --native-gs` passa. Em 1× e 2×,
+  o mesmo runner abre pelo cache e completa 300 quadros com os mesmos
+  ciclos, zero erros do GS e zero chamadas interpretadas da VU1. A ISO
+  e o cartão de teste são preservados. A VM usa WARP e áudio dummy.
+  [C779](evidence/windows-retail-warm-reopen-c779.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

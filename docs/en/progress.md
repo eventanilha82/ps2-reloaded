@@ -148,8 +148,14 @@ engines and mechanisms with a third retail ISO.
   generators and GS complete cold preparation. The first GoW I discovery
   runs 600 frames on D3D12/WARP and reaches the frame limit with zero host
   errors. The external 4,250 s deadline ends the build before registration
-  is verified. Cache reuse and execution remain in validation.
+  is verified.
   [C772](../evidence/windows-retail-first-discovery-c772.json).
+  In C779, the same candidate reuses the graphics dependencies and
+  registers GoW I in a fresh profile. `verify --native-gs` passes. At 1×
+  and 2×, the same runner opens from cache and completes 300 frames with
+  matching cycles, zero GS errors and zero interpreted VU1 calls. The ISO
+  and test card are preserved. The VM uses WARP and dummy audio.
+  [C779](../evidence/windows-retail-warm-reopen-c779.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

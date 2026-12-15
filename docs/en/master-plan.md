@@ -2811,9 +2811,15 @@ stretched output does not satisfy the requirement.
   C772 completes cold preparation of dependencies, SDL, generators and
   GS/Direct3D 12 with a separate tool profile. The first GoW I discovery
   reaches 600 frames with zero host errors on WARP. The external deadline
-  ends the build after that round. Registration, cached execution and
-  physical acceptance remain open.
+  ends that build before registration.
   [C772](../evidence/windows-retail-first-discovery-c772.json).
+  C779 uses the same MSVC launcher and the prepared dependencies. The
+  build registers GoW I in a fresh profile, `verify --native-gs` verifies
+  hashes and architecture, and the 1× and 2× cached starts each complete
+  300 frames with zero GS errors and zero interpreted VU1 calls. The VM
+  shuts down normally. The test uses D3D12/WARP and dummy audio. The
+  final-revision ZIP and physical acceptance remain open.
+  [C779](../evidence/windows-retail-warm-reopen-c779.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

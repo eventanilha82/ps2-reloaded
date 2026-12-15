@@ -32,6 +32,12 @@ passes `verify --native-gs` and reopens from cache at 1× and 2× for 600
 headless frames with Lavapipe and dummy audio.
 [C765 evidence](../evidence/linux-x86-aligned-retail-c765.json).
 
+In the offline Windows x64 VM, a rebuilt MSVC launcher uses the extracted
+`10aa92c` ZIP inputs. The build registers GoW I from the ISO, passes
+`verify --native-gs`, and reopens from cache at 1× and 2× for 300 headless
+frames with D3D12/WARP and dummy audio. The final ZIP revision remains in
+validation. [C779 evidence](../evidence/windows-retail-warm-reopen-c779.json).
+
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
 First launch and repair passed in clean offline VMs running Debian amd64

@@ -2845,9 +2845,15 @@ esticar a saída não atende ao critério.
   O C772 conclui a preparação a frio das dependências, SDL, geradores e
   GS/Direct3D 12 com o perfil das ferramentas separado. A primeira
   descoberta de GoW I alcança 600 quadros e zero erros do host em WARP.
-  O prazo externo encerra o build após essa rodada. Registro, execução
-  pelo cache e aceite físico permanecem abertos.
+  O prazo externo encerra esse build antes do registro.
   [C772](evidence/windows-retail-first-discovery-c772.json).
+  O C779 usa o mesmo launcher MSVC e as dependências já preparadas.
+  Em perfil novo, o build registra GoW I, `verify --native-gs` confere
+  hashes e arquitetura, e as aberturas pelo cache em 1× e 2× completam
+  300 quadros cada, sem erros do GS nem chamadas interpretadas da VU1.
+  A VM encerra normalmente. O ensaio usa D3D12/WARP e áudio dummy. O
+  ZIP da revisão final e o aceite físico seguem abertos.
+  [C779](evidence/windows-retail-warm-reopen-c779.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

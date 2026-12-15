@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "id": "C779",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399 from an owned retail ISO on an offline Windows Server 2022 x86_64 QEMU TCG guest. The MSVC C772 launcher is exercised against the prepared 10aa92c release inputs with Direct3D 12 WARP and dummy audio.",
+  "parent": "docs/evidence/windows-retail-first-discovery-c772.json",
+  "candidate": {
+    "prepared_package_commit": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+    "package_sha256": "735295ae6fc693c80bfa9847fb84759061001a3009fa7d70fdbaca4971da8840",
+    "profile_fix_commit": "27183fb36511ee210c2a39067783e4fc35b25ff3",
+    "patch_sha256": "1e4d48818d18e117deac27ff39a2577a206a13712d35884c4a077f30e2d1ede3",
+    "tested_source_tree": "30dfbae8c24510d51ddecad49f5839197b395bd6",
+    "launcher_sha256": "ae85ce20fb03d1be6ff4431034afcc1fe576257ecb324c071c4564164afedf29",
+    "original_package_launcher_sha256": "e1915f6fc7ca9346fdd20c2065d7d59c6e585c365bc873b4da1d909984658a25"
+  },
+  "cache_reuse": {
+    "cold_proof_sha256": "2a7c4be0ebf2f7ef1a0089d057fc86c4a305ecd9579545e8f35e96db282fb8aa",
+    "receipts_before": {
+      "sdl": "56d9ecc65117401091353924f22dd5a98adaf4707e1d72246cd5ddabeb12117f",
+      "dependencies": "72be522b74691347200af6231870ee3ef3c151dd2a340bd09001e2f3c1a17af3",
+      "gs": "97b16075eeed960e3f9f7a5321f821b3b95a2db351774abdc7ef21b69f5af814",
+      "generators": "ff043406e7bca8bdcb39fd053c69569e0a98856d36fe03a61a74fe9315733af7"
+    },
+    "receipts_after": {
+      "sdl": "56d9ecc65117401091353924f22dd5a98adaf4707e1d72246cd5ddabeb12117f",
+      "dependencies": "72be522b74691347200af6231870ee3ef3c151dd2a340bd09001e2f3c1a17af3",
+      "gs": "a2903c71bfa9f1bfaa66802a7221270f217b4948be64552f46b60140f62eb1ce",
+      "generators": "ff043406e7bca8bdcb39fd053c69569e0a98856d36fe03a61a74fe9315733af7"
+    },
+    "unchanged_receipts": [
+      "dependencies",
+      "generators",
+      "sdl"
+    ],
+    "gs_receipt_refreshed_with_dependencies_reused": true,
+    "gs_active_tree_sha256": "ae66d235113eb58c89ca12684d8974830aa9fc122dac0bdfe6e69f28959b74e7",
+    "gs_aot_library_sha256": "194c25aa30d1ff06eebd733dcb3c28a31783caa20928a7f88b602ca0e8c97e68",
+    "gs_ninja_last_line": "ninja: no work to do.",
+    "gs_log_member": "guest/live-gs-build.log",
+    "new_aot_slots": [
+      "a70492c6f37e9fa4"
+    ]
+  },
+  "direct_iso": {
+    "game": "gow1",
+    "boot_elf": "SCUS_973.99",
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "generated_units": 125,
+    "origin_sha256": "55e64b0c7e9c5dbae6c8892ab8ac5a7d3d171fe8a069a8eab8a69e9d6b4a7e1e",
+    "registered_executable_sha256": "6357c3275a78bf1ee33a74e319a9b4783dd6548f7dd01e537f6699d71b7232ce",
+    "catalog_revision_status": "fingerprinted-unverified",
+    "fresh_launcher_state": true,
+    "requested_maximum_discovery_rounds": 3,
+    "completed_discovery_rounds": 1,
+    "new_ee_entrypoints_in_round": 0,
+    "compiled_vu1_programs": 311,
+    "compiled_vu1_jump_targets": 82,
+    "discovery_summary_member": "guest/stage-build.log",
+    "first_discovery": {
+      "scale": 1,
+      "frames": 600,
+      "cycles": 2955006363,
+      "stop": "frame limit reached",
+      "software_flags": 2,
+      "adapter_device_luid": "00000000:00003e57",
+      "gs_frames": 600,
+      "gs_qwords": 64617490,
+      "gs_primitives": 4798549,
+      "gs_errors": 0,
+      "vu1_interpreted_calls": 306504,
+      "runtime_log_sha256": "1975f5fac472e602ad3ffd905be466441b2ad47057b24d9b50a78e2c5991f650"
+    },
+    "discovery_log_member": "guest/discovery-first.log",
+    "registration_member": "guest/registration.json",
+    "verify_stdout_member": "guest/verify.stdout"
+  },
+  "cached_runs": {
+    "gpu": "Direct3D 12 WARP",
+    "audio": "SDL dummy",
+    "spu2": "web-recomp",
+    "runs": [
+      {
+        "scale": 1,
+        "frames": 300,
+        "cycles": 1478970367,
+        "stop": "frame limit reached",
+        "software_flags": 2,
+        "adapter_device_luid": "00000000:00003e57",
+        "gs_frames": 300,
+        "gs_qwords": 20578833,
+        "gs_primitives": 1514788,
+        "gs_errors": 0,
+        "vu1_interpreted_calls": 0,
+        "runtime_log_sha256": "35f7d77626ffb7aac7ef753824ae436542497b655e1229fef1379768d0243a02",
+        "log_member": "guest/run-1x-runtime.log"
+      },
+      {
+        "scale": 2,
+        "frames": 300,
+        "cycles": 1478970367,
+        "stop": "frame limit reached",
+        "software_flags": 2,
+        "adapter_device_luid": "00000000:00003e57",
+        "gs_frames": 300,
+        "gs_qwords": 20578833,
+        "gs_primitives": 1559904,
+        "gs_errors": 0,
+        "vu1_interpreted_calls": 0,
+        "runtime_log_sha256": "433680f7528b31d48ac7ad088735de15646cca8f3c462ecdab371716c86394f5",
+        "log_member": "guest/run-2x-runtime.log"
+      }
+    ],
+    "files_preserved_by_sha256_bytes_and_mtime": {
+      "ps2run.exe": {
+        "sha256": "6357c3275a78bf1ee33a74e319a9b4783dd6548f7dd01e537f6699d71b7232ce",
+        "mtime_ns": 1797357135805814000,
+        "bytes": 27109888
+      },
+      "SCUS_973.99": {
+        "sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "mtime_ns": 1797355532533171000,
+        "bytes": 1911580
+      },
+      "origin.json": {
+        "sha256": "55e64b0c7e9c5dbae6c8892ab8ac5a7d3d171fe8a069a8eab8a69e9d6b4a7e1e",
+        "mtime_ns": 1797357220138351000,
+        "bytes": 77535
+      },
+      "build-gs.json": {
+        "sha256": "944eaea2e86986bebdb771e14520c05341599ca6cbaede476dc531e3fbe69ade",
+        "mtime_ns": 1797357264603087000,
+        "bytes": 1325
+      },
+      "card.ps2": {
+        "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "mtime_ns": 1797357276179784000,
+        "bytes": 8650752
+      }
+    }
+  },
+  "commands": {
+    "build": {
+      "cli_arguments": [
+        "build-gs",
+        "auto",
+        "C:\\C768\\p\\share\\gs-source\\pcsx2-source.tar.gz",
+        "--iso",
+        "C:\\C768\\retail\\gow1\\gow1.iso",
+        "--dependency-archives",
+        "C:\\C768\\p\\share\\gs-source\\dependencies",
+        "--frames",
+        "600",
+        "--rounds",
+        "3"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 2422.12,
+      "root_waited": true,
+      "remaining_scoped_processes": 0,
+      "forced_timeout": false,
+      "process_member": "guest/build-process.json"
+    },
+    "verify": {
+      "cli_arguments": [
+        "verify",
+        "gow1",
+        "--native-gs"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 50.46,
+      "root_waited": true,
+      "remaining_scoped_processes": 0,
+      "forced_timeout": false,
+      "process_member": "guest/verify-process.json"
+    },
+    "run-1x": {
+      "cli_arguments": [
+        "run",
+        "gow1",
+        "--native-gs",
+        "--headless",
+        "--frames",
+        "300",
+        "--timeout",
+        "1200",
+        "--scale",
+        "1"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 199.97,
+      "root_waited": true,
+      "remaining_scoped_processes": 0,
+      "forced_timeout": false,
+      "process_member": "guest/run-1x-process.json"
+    },
+    "run-2x": {
+      "cli_arguments": [
+        "run",
+        "gow1",
+        "--native-gs",
+        "--headless",
+        "--frames",
+        "300",
+        "--timeout",
+        "1200",
+        "--scale",
+        "2"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 549.1,
+      "root_waited": true,
+      "remaining_scoped_processes": 0,
+      "forced_timeout": false,
+      "process_member": "guest/run-2x-process.json"
+    }
+  },
+  "shutdown": {
+    "guest_exit": 0,
+    "reason": "guest shut down",
+    "read_only_backings_unchanged": true,
+    "source_iso_unchanged": true,
+    "test_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "host_receipt_member": "host/shutdown.json"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C779-windows-warm-retail/C779-windows-warm-retail-proof.zip",
+    "sha256": "0fe05daac6622a82541331dee4de84908d963220b7746117d34f8fcaee9efc0e",
+    "bytes": 158413,
+    "payload_files": 59,
+    "zip_entries": 60
+  },
+  "reproduction": {
+    "inputs": "Use the same pinned C772 candidate, package, runtime inputs, test card and read-only game ISO. C779 resumed the C772 work layer in place. Replay requires a fresh copy of the pre-C779 layer or a recreated cold setup using the parent recipe and matching receipts. The completed C779 layer is a postimage. Keep the C772 stage, shutdown, result and cache-reuse assessment receipts with its proof and resume.py. The parent recipe lists the required backing images and transitive helpers.",
+    "host_recipe_member": "recipe/run.py",
+    "guest_recipe_member": "recipe/guest.ps1",
+    "steps": "Restore the C779 recipe files into a fresh sibling of C772-windows-tool-profile. The run.py stage action verifies the closed C772 layer and pins before recreating the control ISO. Boot the offline guest using the recorded host command, run the media workflow, wait for normal shutdown, extract the proof volume and run seal.py.",
+    "commands_and_environment": "The ZIP includes the host launch and shutdown receipts, runtime and process logs, raw cache records and the exact guest invocations."
+  },
+  "open_gates": [
+    "Qualify the exact final Windows distribution revision and rebuilt ZIP.",
+    "Qualify physical GPU and audio on the supported Windows host."
+  ]
+}
