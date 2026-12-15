@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "id": "C766",
+  "date": "2026-12-15",
+  "scope": "GoW I NTSC-U SCUS-97399. Installed PCSX2 reference, normal controller input after the C764 finisher, pressure-switch gate and onward passage in The Road to Athens.",
+  "parents": [
+    "docs/evidence/gow1-athens-replacement-c764.json",
+    "docs/evidence/gow1-athens-pressure-plate-c754.json"
+  ],
+  "reference_input": {
+    "member": "pcsx2/sustain-finisher/reference-end.p2s",
+    "sha256": "885d3d8017438d50764266898e3f2731b8913f989976c69b53e2d6f3a4cbd948",
+    "bytes": 15781763,
+    "saved_frame": 12720
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes": {
+    "pcsx2": 26,
+    "frame_limit_stops": 26
+  },
+  "matched_crossing": {
+    "anchor": "lure-behind",
+    "condition": "Same saved state and analog inputs. The control omits the L2 and Square events for Medusa\u2019s Gaze.",
+    "with_gaze": {
+      "sha256": "6acc97d70647b713d1259a7ed4cf62ddbece5e1df285b0229b3f5f9db33fd90d",
+      "frame": 14136,
+      "stop": [
+        14136,
+        69550492365,
+        "frame limit reached"
+      ],
+      "seed_sha256": "64749bc721ed579f3022910d19848fb0b7dc2736c1f2dae86aea9b3720e962a8",
+      "captures": [
+        {
+          "frame": 13644,
+          "member": "pcsx2/cross-to-right/frames/God of War_frame13644.png",
+          "sha256": "79d99ca180bc094e8227bc7edfd22b5d70025d1b19d5c6f0117b9c7917e47207"
+        },
+        {
+          "frame": 13896,
+          "member": "pcsx2/cross-to-right/frames/God of War_frame13896.png",
+          "sha256": "33dedc3189211a1335845cd0e0a6883794cab2f3fcc6a64186e7a9d4e8298398"
+        },
+        {
+          "frame": 13932,
+          "member": "pcsx2/cross-to-right/frames/God of War_frame13932.png",
+          "sha256": "83371e01bd7b0498e6490bec75b19c83f8941eacaf582908760a31a36dc1684e"
+        },
+        {
+          "frame": 14112,
+          "member": "pcsx2/cross-to-right/frames/God of War_frame14112.png",
+          "sha256": "c7ed203a11d7a48b8fa97341ecd746689d66db49a779f257296c2a85336d857f"
+        }
+      ],
+      "result": "The petrified Minotaur remains on the switch. Kratos passes the raised gate and reaches the health chest."
+    },
+    "without_gaze": {
+      "sha256": "6bd7af1327c06b07bc3942bd569a20b7a0c4849333141993b6a291079a153732",
+      "frame": 14136,
+      "stop": [
+        14136,
+        69550492365,
+        "frame limit reached"
+      ],
+      "seed_sha256": "64749bc721ed579f3022910d19848fb0b7dc2736c1f2dae86aea9b3720e962a8",
+      "captures": [
+        {
+          "frame": 13644,
+          "member": "pcsx2/cross-right-no-gaze/frames/God of War_frame13644.png",
+          "sha256": "6861c74effc4835131990d94c0e8b947f031023a65771f2e082c3b5ecce9934c"
+        },
+        {
+          "frame": 13896,
+          "member": "pcsx2/cross-right-no-gaze/frames/God of War_frame13896.png",
+          "sha256": "3b31292bb9d9c35a077c1b259da69f1e8b367a2a506bb7c1b83fac925c40ef53"
+        },
+        {
+          "frame": 13932,
+          "member": "pcsx2/cross-right-no-gaze/frames/God of War_frame13932.png",
+          "sha256": "e3ced49f3c5e7ef0ad6d455f415f666b73bfa3a823adb5080b4d86a559768a19"
+        },
+        {
+          "frame": 14112,
+          "member": "pcsx2/cross-right-no-gaze/frames/God of War_frame14112.png",
+          "sha256": "378fe96e77df67b79ad23b8bad00955bbd92fa2d8ba15639a9bc7f5e132fe33e"
+        }
+      ],
+      "result": "Kratos stops on the room side of the closed gate."
+    },
+    "alternate_path": {
+      "sha256": "5ab3e0ef7d66a044b324dacd6dc812eff65ab9a3af49884ed8936ef53cac6f00",
+      "frame": 14136,
+      "stop": [
+        14136,
+        69550492365,
+        "frame limit reached"
+      ],
+      "seed_sha256": "64749bc721ed579f3022910d19848fb0b7dc2736c1f2dae86aea9b3720e962a8",
+      "captures": [
+        {
+          "frame": 13932,
+          "member": "pcsx2/cross-to-mid/frames/God of War_frame13932.png",
+          "sha256": "7d6dd308b3096c304d06603c2fcbba708bdc1a68fa0edcf5eec1227c00c32489"
+        },
+        {
+          "frame": 14112,
+          "member": "pcsx2/cross-to-mid/frames/God of War_frame14112.png",
+          "sha256": "faac45013045170b3b9d135beecd96ea1365667a05798cff5866d93c4d2bbe23"
+        }
+      ],
+      "result": "A longer lateral correction also reaches the health chest beyond the gate."
+    }
+  },
+  "passage": {
+    "resume_near_chest": {
+      "sha256": "e85af1fc8ff97f2c670a9156392d25c393994d2e74ae7bbe22b326e0a43208e5",
+      "frame": 14256,
+      "stop": [
+        14256,
+        70140906765,
+        "frame limit reached"
+      ],
+      "seed_sha256": "6acc97d70647b713d1259a7ed4cf62ddbece5e1df285b0229b3f5f9db33fd90d",
+      "captures": [
+        {
+          "frame": 14160,
+          "member": "pcsx2/reopen-health-chest/frames/God of War_frame14160.png",
+          "sha256": "ed9daa2c91c77174ee0cd55796c9a5c959263bca6e004405b925f23e5809e0a2"
+        },
+        {
+          "frame": 14232,
+          "member": "pcsx2/reopen-health-chest/frames/God of War_frame14232.png",
+          "sha256": "196652ed10002566aa7d291873f9c3f3a724a3489f2612aea47ea9e4eda30780"
+        }
+      ]
+    },
+    "shared_archway": {
+      "reference_captures": [
+        {
+          "frame": 14328,
+          "member": "pcsx2/street-gap-middle/frames/God of War_frame14328.png",
+          "sha256": "8bcd1ec32771abd13a4653a4297c871826bacc298cfeb56fa8ab9cb336e4d4f8"
+        },
+        {
+          "frame": 14664,
+          "member": "pcsx2/street-gap-middle/frames/God of War_frame14664.png",
+          "sha256": "e532a70dae52f22fcb10a1d9ce07427824b40d9efb271c88acf6c8ea046f977a"
+        }
+      ],
+      "earlier_reloaded_capture": {
+        "evidence_file": "docs/evidence/gow1-athens-pressure-plate-c754.json",
+        "member": "inspection/fresh-process-end.jpg",
+        "panel": "left",
+        "sha256": "16a5fe0fb377cdb4a9dc81a336e7f0cb25b956aaabb39af4ba800f6096ac94eb",
+        "frame": 9945
+      },
+      "result": "PCSX2 steers around the health chest to the same archway previously reached in Reloaded."
+    },
+    "street": {
+      "sha256": "fa545d70db733d68d6864448cfb913da5bcd8fcdbca319b9960de0e82b5d50ad",
+      "frame": 15168,
+      "stop": [
+        15168,
+        74628056205,
+        "frame limit reached"
+      ],
+      "seed_sha256": "cc5e2197b3cfb45e079b1a60a4f41c32f60e1a7c465db75431577d7abaf2ee3d",
+      "captures": [
+        {
+          "frame": 14784,
+          "member": "pcsx2/leave-east-room/frames/God of War_frame14784.png",
+          "sha256": "9e6d52fd860e369c105775a8589ac1f02174f6ac2dbb944fc0ea40d64f73d42e"
+        },
+        {
+          "frame": 14856,
+          "member": "pcsx2/leave-east-room/frames/God of War_frame14856.png",
+          "sha256": "8ea097124c14f8d33b6b37d58c5cf3b963e61aaf1c3d5e83945997cb3fd2a319"
+        },
+        {
+          "frame": 14928,
+          "member": "pcsx2/leave-east-room/frames/God of War_frame14928.png",
+          "sha256": "7aa2f512dc72d1a765cf8c2fae28abd7492cd5cd09d585e7187f6b377455e26c"
+        },
+        {
+          "frame": 15144,
+          "member": "pcsx2/leave-east-room/frames/God of War_frame15144.png",
+          "sha256": "8d4468c57e914ef0de7f4e037d92f3d65ef38654493500cddb9f0a1fb63c63f9"
+        }
+      ],
+      "result": "The reference passes under the arch, reaches the paved street and advances to the colonnade."
+    }
+  },
+  "retained_checkpoints": {
+    "street-gap-middle": {
+      "member": "pcsx2/street-gap-middle/reference-end.p2s",
+      "sha256": "cc5e2197b3cfb45e079b1a60a4f41c32f60e1a7c465db75431577d7abaf2ee3d",
+      "bytes": 15805806,
+      "saved_frame": 14688
+    },
+    "leave-east-room": {
+      "member": "pcsx2/leave-east-room/reference-end.p2s",
+      "sha256": "fa545d70db733d68d6864448cfb913da5bcd8fcdbca319b9960de0e82b5d50ad",
+      "bytes": 16694362,
+      "saved_frame": 15168
+    }
+  },
+  "reproduction": {
+    "setup": "Extract the method/ files into a fresh directory beside C754, leaving method/source.json in the ZIP. The init command generates a local source.json. Reuse the pinned installed PCSX2 and the C754/C764 source chain.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py replay approach.json",
+      "python3 -B route.py replay behind-switch.json",
+      "python3 -B route.py replay flank.json",
+      "python3 -B route.py replay stone-on-line.json",
+      "python3 -B route.py replay aligned-flank.json",
+      "python3 -B route.py replay crossing.json",
+      "python3 -B route.py replay crossing-adjusted.json",
+      "python3 -B route.py replay crossing-verify.json",
+      "python3 -B route.py replay out-to-street.json",
+      "python3 -B route.py replay street-gap.json",
+      "python3 -B route.py replay leave-room.json",
+      "python3 -B seal.py"
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C766-athens-switch-line/C766-athens-switch-line.zip",
+      "sha256": "319bb033345a899fe29e619e575b8646f1f15fd9e8bd2216e1e59ef2ac553a5c",
+      "bytes": 44665832,
+      "members": 159
+    }
+  },
+  "open_gates": [
+    "Paired continuation from the shared archway, state and timing comparison at the gate, and the next memory-card save."
+  ]
+}

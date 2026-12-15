@@ -725,8 +725,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C762](evidence/gow1-athens-minotaur-lure-c762.json).
   No C764, o PCSX2 despedaça o segundo Minotauro original e um
   substituto aparece perto da grade. Uma retomada completa a finalização
-  com Círculo e preserva o cartão. A travessia da grade e o próximo
-  save seguem abertos. [C764](evidence/gow1-athens-replacement-c764.json).
+  com Círculo e preserva o cartão. [C764](evidence/gow1-athens-replacement-c764.json).
+  O C766 retoma o PCSX2 depois da finalização, petrifica o Minotauro na
+  placa e atravessa a grade em dois trajetos. No controle com os mesmos
+  movimentos sem o feitiço, Kratos fica do lado da sala. O checkpoint
+  reabre junto ao baú de vida, com o cartão preservado. O PCSX2 chega
+  ao mesmo arco gravado pelo Reloaded no C754 e segue até a rua. A
+  comparação de timing nessa passagem e o próximo save seguem abertos.
+  [C766](evidence/gow1-athens-reference-crossing-c766.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -718,8 +718,15 @@ open while independent work may continue.
   [C762](../evidence/gow1-athens-minotaur-lure-c762.json).
   In C764, PCSX2 shatters the second original Minotaur and a replacement
   appears near the gate. A resumed run completes the Circle finisher
-  and preserves the card. Crossing the gate and reaching the next save
-  remain open. [C764](../evidence/gow1-athens-replacement-c764.json).
+  and preserves the card. [C764](../evidence/gow1-athens-replacement-c764.json).
+  C766 resumes PCSX2 after the finisher, petrifies the Minotaur on the
+  switch and crosses the gate along two paths. In the control with the
+  same movement and no spell, Kratos stays on the room side of the gate. The
+  checkpoint reopens beside the health chest with the card preserved.
+  PCSX2 reaches the same archway Reloaded reached in C754 and continues
+  onto the street. Timing comparison at this passage and the next save
+  remain open.
+  [C766](../evidence/gow1-athens-reference-crossing-c766.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

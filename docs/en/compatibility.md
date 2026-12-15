@@ -216,7 +216,7 @@ save. Crossing with the delayed input remains in validation.
 With the delay applied to the full sequence, final captures put both
 replays on the room side. A PCSX2 variation records the gate open at
 frame 8928 and closed at 8976. The checkpoint before closure reopens
-with the card intact. The PCSX2 crossing remains in validation.
+with the card intact.
 [Gate opening](../evidence/gow1-athens-gate-replay-c759.json).
 
 In PCSX2, Kratos shatters a Minotaur, opens the magic chest and returns
@@ -227,8 +227,17 @@ with a jump or dodge and a second cast end on the room side.
 In PCSX2, the second original Minotaur shatters and a replacement appears
 near the gate. Resuming during the Circle finisher ends with Kratos
 standing and his health restored. The gate is closed in the final
-capture and the crossing remains in validation.
+capture.
 [Replacement Minotaur and finisher](../evidence/gow1-athens-replacement-c764.json).
+
+In PCSX2, petrifying the replacement on the switch keeps the gate open
+as Kratos crosses. Two paths reach the health chest beyond it. The
+control with the same movement and no spell stays on the room side of
+the closed gate.
+A fresh process resumes beside the chest and preserves the card.
+PCSX2 reaches the C754 archway and exits to the street. State and
+timing equivalence remain in validation.
+[PCSX2 crossing](../evidence/gow1-athens-reference-crossing-c766.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
