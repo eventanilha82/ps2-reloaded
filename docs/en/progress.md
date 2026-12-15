@@ -173,6 +173,11 @@ engines and mechanisms with a third retail ISO.
   bytes. PowerShell fails to parse the full stdout after the fixture
   exits zero. The audit checks the result in the output and receipt.
   [C784 native execution](../evidence/windows-x86-current-vu-c784.json).
+  In C792, the same ZIP's CLI opens GoW I from the registered C779 AOT
+  cache. The 1× run completes 300 frames on Direct3D 12/WARP and repeats
+  the C779 baseline cycles and GS counters. The card and cache are
+  preserved. The VM runs headless with dummy audio.
+  [C792](../evidence/windows-retail-zip-c792.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

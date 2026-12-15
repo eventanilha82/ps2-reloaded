@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "id": "C792",
+  "date": "2026-12-15",
+  "scope": "The launcher extracted from the Windows x86_64 C784 ZIP reopens a C779 God of War I SCUS-97399 installation from the registered AOT cache. The offline VM uses headless Direct3D 12/WARP and SDL dummy audio.",
+  "parents": [
+    "docs/evidence/windows-x86-current-package-c784.json",
+    "docs/evidence/windows-retail-warm-reopen-c779.json"
+  ],
+  "source": {
+    "commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "tree": "a7ecb91cc523fdd5cfd920c2000b3582ea8bb232"
+  },
+  "package": {
+    "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/candidate/ps2-reloaded-windows-x86_64-1797360631834347900.zip",
+    "bytes": 58102620,
+    "sha256": "b506448d6bc5dfd719bb47c9c9c9cfda2e6afaa4a1a20a046169b9487dddfab2",
+    "launcher_sha256": "b0f2041bbb60c481c22678e51074669c61154fb0097f10b41ef25291caff85b1"
+  },
+  "guest": {
+    "os": "Microsoft Windows Server 2022 Standard Evaluation",
+    "build": "20348",
+    "architecture": "x86_64",
+    "virtual_machine": "QEMU TCG",
+    "network_adapters": 0,
+    "gpu": "Direct3D 12/WARP",
+    "audio": "SDL dummy",
+    "spu2": "web-recomp",
+    "headless": true
+  },
+  "cached_input": {
+    "baseline": "C779 1\u00d7 cached run",
+    "iso_read_only": true,
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "iso_bytes": 8522792960,
+    "iso_metadata_preserved": true,
+    "files_preserved_by_sha256_bytes_and_mtime": {
+      "ps2run.exe": {
+        "sha256": "6357c3275a78bf1ee33a74e319a9b4783dd6548f7dd01e537f6699d71b7232ce",
+        "mtime_ns": 1797357135805814000,
+        "bytes": 27109888
+      },
+      "SCUS_973.99": {
+        "sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "mtime_ns": 1797355532533171000,
+        "bytes": 1911580
+      },
+      "origin.json": {
+        "sha256": "55e64b0c7e9c5dbae6c8892ab8ac5a7d3d171fe8a069a8eab8a69e9d6b4a7e1e",
+        "mtime_ns": 1797357220138351000,
+        "bytes": 77535
+      },
+      "build-gs.json": {
+        "sha256": "944eaea2e86986bebdb771e14520c05341599ca6cbaede476dc531e3fbe69ade",
+        "mtime_ns": 1797357264603087000,
+        "bytes": 1325
+      },
+      "card.ps2": {
+        "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "mtime_ns": 1797357276179784000,
+        "bytes": 8650752
+      }
+    }
+  },
+  "execution": {
+    "arguments": [
+      "run",
+      "gow1",
+      "--native-gs",
+      "--headless",
+      "--frames",
+      "300",
+      "--timeout",
+      "600",
+      "--scale",
+      "1"
+    ],
+    "scale": 1,
+    "frames": 300,
+    "cycles": 1478970367,
+    "stop": "frame limit reached",
+    "software_flags": 2,
+    "adapter_device_luid": "00000000:00003cdd",
+    "gs_frames": 300,
+    "gs_qwords": 20578833,
+    "gs_primitives": 1514788,
+    "gs_errors": 0,
+    "vu1_interpreted_calls": 0,
+    "runtime_log_sha256": "bb5c47aa1759de1885cf279b45455521d49b47cd537a335d7be6f78786af2a49",
+    "matching_baseline_fields": [
+      "scale",
+      "frames",
+      "cycles",
+      "stop",
+      "software_flags",
+      "gs_frames",
+      "gs_qwords",
+      "gs_primitives",
+      "gs_errors",
+      "vu1_interpreted_calls"
+    ],
+    "launcher_exit": 0,
+    "launcher_waited": true,
+    "forced_timeout_kill": false,
+    "remaining_test_processes": 0,
+    "wall_seconds": 186.35,
+    "qemu_exit": 0,
+    "qemu_stop": "guest shut down",
+    "backings_unchanged": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C792-Windows/C792-windows-retail-proof.zip",
+    "sha256": "d6877896e4d13ba8a1477ddf4490b896d1907b8f11fef8aa762744a3270ecc64",
+    "bytes": 34638,
+    "archive_entries": 27,
+    "manifest_entries": 26,
+    "host_result_sha256": "cfa1332c9c435f5780c9f57a1ac822e16c28d994a8daf1e9db545d93a17921d4",
+    "guest_result_sha256": "1c937e39ce64a015ad4a43e1a1d7889364856886b7761b8f2f930579d2068633"
+  },
+  "reproduction": {
+    "recipe": ".work/m7-closeout/2026-12-15/C792-Windows/README.md",
+    "recipe_member": "recipe/README.md",
+    "setup": "Create a fresh directory next to C784-windows-current-package and C779-windows-warm-retail. Extract recipe/run.py, recipe/guest.ps1, recipe/cached.py and recipe/README.md from the proof directly into the new directory. Run the commands there. Keep C784 bench.py, collect.py, builder-retention.json, builder-result.json and native-qualified.json with their imports and proof archives, and C779 result.json and staged.json with its proof archive.",
+    "commands": [
+      "python3 -B run.py stage",
+      "python3 -B run.py boot",
+      "python3 -B run.py collect"
+    ],
+    "inputs": "Use the C784 candidate ZIP and the prepared C784 child with the retained C779 cache, the matching owned ISO copy with the read-only flag, and the C779 test card. Create a fresh writable child over the preserved read-only QCOW2 chain. The proof includes guest scripts, the expected input identities, host and guest receipts, and the runtime log."
+  },
+  "limits": [
+    "Covers one cached headless boot at 1\u00d7. Cold commercial registration through this ZIP, GoW II, extended gameplay, and the full current CLI matrix remain open.",
+    "Native CI at the final revision, clean user-machine installation, and acceptance with physical GPU and audio on x86_64 remain open."
+  ]
+}

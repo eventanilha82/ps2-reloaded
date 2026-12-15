@@ -51,9 +51,14 @@ executable and upgrade from `10aa92c` in a clean offline Windows Server
 2022 VM. The test rejects a mixed installation, restores the predecessor,
 and preserves the save and cache markers. The same ZIP's CLI registers a
 synthetic ISO in a prepared VM and reopens its cache for eight frames with
-Direct3D 12/WARP and dummy audio. Retail games on this ZIP, final CI and
-physical acceptance have their own verification.
+Direct3D 12/WARP and dummy audio.
 [C784 package](../evidence/windows-x86-current-package-c784.json) · [ISO execution](../evidence/windows-x86-current-vu-c784.json).
+
+In a separate run, the `67a9c62` ZIP's CLI opens GoW I at 1× from the
+registered C779 cache. The headless Direct3D 12/WARP run reaches 300
+frames with GS drawing, zero GS errors and a preserved card. Cold
+retail builds from the ZIP, GoW II, final CI and physical acceptance
+remain open. [C792 evidence](../evidence/windows-retail-zip-c792.json).
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.

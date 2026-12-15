@@ -49,9 +49,14 @@ CLI passa na abertura, no reparo do executável truncado e na atualização
 de `10aa92c`. O teste recusa uma instalação mista, recupera a anterior
 e conserva os marcadores de save e cache. Na VM preparada, a CLI desse
 ZIP registra uma ISO sintética e reabre o cache por oito quadros em
-Direct3D 12/WARP, com áudio dummy. Jogos neste ZIP, CI final e aceite
-físico mantêm verificação própria.
+Direct3D 12/WARP, com áudio dummy.
 [Pacote C784](evidence/windows-x86-current-package-c784.json) · [Execução da ISO](evidence/windows-x86-current-vu-c784.json).
+
+Em outra rodada, a CLI do ZIP `67a9c62` abre GoW I em 1× pelo cache
+registrado no C779. A execução sem janela chega a 300 quadros no
+Direct3D 12/WARP, com desenho do GS, zero erros do GS e cartão preservado.
+O build comercial a frio pelo ZIP, GoW II, a CI final e o aceite físico
+continuam em validação. [Prova C792](evidence/windows-retail-zip-c792.json).
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP

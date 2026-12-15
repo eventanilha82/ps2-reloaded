@@ -174,6 +174,11 @@ motores e mecanismos com uma terceira ISO comercial.
   PowerShell falha ao ler o stdout completo depois que a fixture sai com
   código zero. A auditoria confere o resultado na saída e no recibo.
   [Execução nativa C784](evidence/windows-x86-current-vu-c784.json).
+  No C792, a CLI do mesmo ZIP abre GoW I pelo cache registrado no C779.
+  A rodada em 1× completa 300 quadros em Direct3D 12/WARP e repete os
+  ciclos e contadores do GS da referência C779. O cartão e o cache
+  permanecem íntegros. A VM usa áudio dummy e executa sem janela.
+  [C792](evidence/windows-retail-zip-c792.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

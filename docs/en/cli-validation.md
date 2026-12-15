@@ -31,6 +31,11 @@ with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses
 WARP and dummy audio in a prepared VM.
 [Direct3D 12](../evidence/windows-x86-current-vu-c784.json).
 
+With the same CLI, `run gow1 --native-gs --headless --frames 300 --timeout 600 --scale 1`
+reopens the C779 retail cache on WARP, completes 300 frames and preserves
+the protected files and test card.
+[GoW I from the Windows ZIP](../evidence/windows-retail-zip-c792.json).
+
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux and Windows confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Clean-host installation and game combinations. |

@@ -2891,8 +2891,13 @@ esticar a saída não atende ao critério.
   VM Windows x64 limpa e offline, com save e cache de teste preservados.
   Na VM preparada, a mesma CLI registra a ISO sintética, confere o cache
   e roda oito quadros em Direct3D 12/WARP. Os 1.504 bytes do teste VU1
-  coincidem com a referência. Jogos neste ZIP e o aceite físico seguem abertos.
+  coincidem com a referência.
   [Pacote C784](evidence/windows-x86-current-package-c784.json) · [Execução da ISO](evidence/windows-x86-current-vu-c784.json).
+  No C792, a CLI desse ZIP abre GoW I pelo cache C779 e completa 300
+  quadros sem janela em 1×, com Direct3D 12/WARP e áudio dummy. Os ciclos
+  e contadores do GS coincidem com a rodada C779 em 1×. O build comercial
+  a frio pelo ZIP e GoW II seguem abertos.
+  [C792](evidence/windows-retail-zip-c792.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por
