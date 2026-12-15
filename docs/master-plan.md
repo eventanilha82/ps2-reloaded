@@ -836,6 +836,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   primeiro pulso de Cruz, o segundo pulso alcança um ponto mais alto na
   parede direita. A retomada pela hera direita sobe em ambos os runtimes
   e preserva os cartões. [C802](evidence/gow1-athens-second-wall-jump-c802.json).
+  No C804, o salto duplo desde a hera superior chega ao telhado dos
+  baús nos dois runtimes. O controle com o mesmo analógico e um pulso
+  de Cruz alcança a hera abaixo do telhado. Processos novos reabrem os
+  checkpoints do patamar e entram na sala com os mesmos comandos. Os
+  cartões de entrada ficam intactos. [C804](evidence/gow1-athens-upper-landing-c804.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

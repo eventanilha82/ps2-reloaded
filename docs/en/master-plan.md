@@ -830,6 +830,11 @@ open while independent work may continue.
   the same first Cross press, the second press reaches higher on the
   right-side wall. Both runtimes resume there and climb, with cards
   preserved. [C802](../evidence/gow1-athens-second-wall-jump-c802.json).
+  In C804, both runtimes double-jump from the upper ivy to the rooftop
+  with the chests. The control with matching stick input and one Cross
+  press reaches the ivy below the rooftop. Fresh processes resume from
+  the landing checkpoints and enter the room with matching commands.
+  The input cards remain intact. [C804](../evidence/gow1-athens-upper-landing-c804.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

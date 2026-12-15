@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "id": "C804",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. The continuation from the C802 upper ivy reaches the rooftop with both chests and enters the next room after restoring the landing. Reloaded uses headless GS/Metal 2× and the comparison uses pinned PCSX2.",
+  "parents": [
+    "docs/evidence/gow1-athens-second-wall-jump-c802.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "starting_checkpoints": {
+    "native": {
+      "frame": 19590,
+      "member": "native/high-right-rise/end.state",
+      "sha256": "5395cf4260d8a2d3836eca3a3eb0d994d5e565d4239f039980883967d4f6eb91",
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "frame": 19902,
+      "member": "pcsx2/high-right-rise/reference-end.p2s",
+      "sha256": "4c9bcb3fe75e53f316afcc6875dbffe22453edd95d0711d721d1390498ec1dec",
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "matching_relative_plans": 5,
+  "completed_processes": {
+    "native": 5,
+    "pcsx2": 5
+  },
+  "observations": [
+    {
+      "case": "rise-to-corner",
+      "seed": "high-right-rise",
+      "input_frames": 600,
+      "outcome": "Kratos ascends the right wall until the rooftop with the blue chest comes into view.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            20191,
+            99342128165,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "4fbb878681269be163d289aebad4518f1c96680125050ec92c4973ad72ed2a81",
+          "last_capture": {
+            "frame": 20160,
+            "member": "native/rise-to-corner/frames/frame_20160.ppm",
+            "sha256": "32c623a29ae15786bf6708efefcb79e3b38390c0f952a7d6e10f9ac2b892c7b1"
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            20502,
+            100871975631,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "1c8ec04a2937508ce31d87f1f5b728daab4bcbf4e316aede2a443f4e98e457a1",
+          "last_capture": {
+            "frame": 20448,
+            "member": "pcsx2/rise-to-corner/frames/God of War_frame20448.png",
+            "sha256": "1fd8a705bb057520798374fa424aed84cc5bb0592250226cd7ce5b3cf37efd2a"
+          }
+        }
+      }
+    },
+    {
+      "case": "upper-ivy",
+      "seed": "rise-to-corner",
+      "input_frames": 350,
+      "outcome": "Kratos climbs farther up the right-side ivy before the jump.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            20541,
+            101064170167,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "0a745f3f6c50365e7828c64c0a0e1cacbcc8f82417af59688bb09fca9e36a879",
+          "last_capture": {
+            "frame": 20504,
+            "member": "native/upper-ivy/frames/frame_20504.ppm",
+            "sha256": "ed8e34cecead6c2e81980627f5795c7d73485dfd22db6936bd0b1398e60d7168"
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            20852,
+            102594017631,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "df66d4929eff955241e4ebf8091c8e6b946e95cb210d2af2f8390c159f35d1f5",
+          "last_capture": {
+            "frame": 20768,
+            "member": "pcsx2/upper-ivy/frames/God of War_frame20768.png",
+            "sha256": "549443303002f4dbd73d1c59e0b5b3482e6d649770033334d44a811db7565887"
+          }
+        }
+      }
+    },
+    {
+      "case": "cross-to-roof",
+      "seed": "upper-ivy",
+      "input_frames": 272,
+      "outcome": "Two Cross presses carry Kratos to the platform with the green and blue chests.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            20813,
+            102402442801,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "d32ae8c780feadadf79abc56eb57a51c5b305cba896b97fa581189253d662690",
+          "last_capture": {
+            "frame": 20790,
+            "member": "native/cross-to-roof/frames/frame_20790.ppm",
+            "sha256": "a0e53cadb3b59d13ffca068e90d58220a2a599ae2f10bc169af464554c50bade"
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            21124,
+            103932290271,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "ea1b99e5908460123fa1d59110fe31bf1830b308f8c06465c2290ff1cd050c0c",
+          "last_capture": {
+            "frame": 21120,
+            "member": "pcsx2/cross-to-roof/frames/God of War_frame21120.png",
+            "sha256": "94472005c90395ea2868c96f4d8c32c25353d04506f542fb547dfdbd7a1290b5"
+          }
+        }
+      }
+    },
+    {
+      "case": "enter-roof-door",
+      "seed": "cross-to-roof",
+      "input_frames": 330,
+      "outcome": "A fresh process restores the landing, then movement carries Kratos through the doorway into the room.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            21143,
+            104026082402,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "dd6ad2924c2aefc749ccf282f577b6ffe1121e3100f2341b5ca4164705d7ebbb",
+          "last_capture": {
+            "frame": 21074,
+            "member": "native/enter-roof-door/frames/frame_21074.ppm",
+            "sha256": "c1785bd5538eafd6ee6c00b21d2b741d317411a9c3792acd83c77d1496bd197c"
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            21454,
+            105555929871,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "ac3c074c7cebd8f0a3bfa7eef1920ef8851be6bd1dcf3056dc4977f6e1ee68f8",
+          "last_capture": {
+            "frame": 21402,
+            "member": "pcsx2/enter-roof-door/frames/God of War_frame21402.png",
+            "sha256": "bdabf0695868235ecdac239dd5d9ca827cea1b8d4ba19ab9c3ccb5d62d7241fc"
+          }
+        }
+      }
+    },
+    {
+      "case": "single-jump-control",
+      "seed": "upper-ivy",
+      "input_frames": 272,
+      "outcome": "With the same stick input and first Cross press, Kratos ends up holding the opposite ivy below the platform.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            20813,
+            102402442801,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "241d421b93f43a9121ffe7448f7c47df7fec7ee8e4a328fbda61c85481648680",
+          "last_capture": {
+            "frame": 20790,
+            "member": "native/single-jump-control/frames/frame_20790.ppm",
+            "sha256": "b50680c5dfc9d2bd851430cb9e78fc95e3b6eaec4b7a54f90391bac75fe5c193"
+          }
+        },
+        "pcsx2": {
+          "stop": [
+            21124,
+            103932290271,
+            "frame limit reached"
+          ],
+          "checkpoint_sha256": "a10d3d5bbb98ee2e33829da890d05e13db9282fbb755d9fea3c5427f21373bca",
+          "last_capture": {
+            "frame": 21120,
+            "member": "pcsx2/single-jump-control/frames/God of War_frame21120.png",
+            "sha256": "9733f04713054d7e747c93492261295476205289dc5d8237522d464e60a20f91"
+          }
+        }
+      }
+    }
+  ],
+  "continuation_checkpoints": {
+    "native": {
+      "cross-to-roof": {
+        "frame": 20812,
+        "member": "native/cross-to-roof/end.state",
+        "bytes": 44148315,
+        "sha256": "d32ae8c780feadadf79abc56eb57a51c5b305cba896b97fa581189253d662690",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "enter-roof-door": {
+        "frame": 21142,
+        "member": "native/enter-roof-door/end.state",
+        "bytes": 45087032,
+        "sha256": "dd6ad2924c2aefc749ccf282f577b6ffe1121e3100f2341b5ca4164705d7ebbb",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "cross-to-roof": {
+        "frame": 21124,
+        "member": "pcsx2/cross-to-roof/reference-end.p2s",
+        "bytes": 17274062,
+        "sha256": "ea1b99e5908460123fa1d59110fe31bf1830b308f8c06465c2290ff1cd050c0c",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "enter-roof-door": {
+        "frame": 21454,
+        "member": "pcsx2/enter-roof-door/reference-end.p2s",
+        "bytes": 17896384,
+        "sha256": "ac3c074c7cebd8f0a3bfa7eef1920ef8851be6bd1dcf3056dc4977f6e1ee68f8",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C804-athens-upper-landing/C804-athens-upper-landing.zip",
+      "sha256": "481bd7e3ea52c058f30f5e1d668fed92c96ec59fc6902c5710753eeeba19b64d",
+      "bytes": 84294967,
+      "members": 64
+    },
+    "recipe_members": [
+      "method/route.py",
+      "method/seal.py",
+      "method/climb.json",
+      "method/crest.json",
+      "method/jump.json",
+      "method/door.json",
+      "method/single.json"
+    ],
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native PLAN.json",
+      "python3 -B route.py pcsx2 PLAN.json",
+      "python3 -B seal.py"
+    ],
+    "plan_order": [
+      "climb.json",
+      "crest.json",
+      "jump.json",
+      "door.json",
+      "single.json"
+    ],
+    "inputs": "Use the C802 checkpoint archive, isolated C789 card copies, the pinned C417 reference, the retained C788 native profile and the read-only owned ISO. Reuse the private replay helpers referenced by route.py.",
+    "setup": "Create a fresh directory next to C802-athens-opposite-wall. Extract each listed method/ member directly into it by basename. Keep C802 route.py and seal.py and their imported replay helpers available. Run init to rebuild source.json from the parent evidence. Use the audited host replay setup with pinned runners and isolated scratch cards."
+  },
+  "limits": [
+    "This comparison covers progression from the upper ivy to the interior at the rooftop doorway. Campaign completion, timing equivalence and renderer fidelity require their own evidence.",
+    "The room endpoint is a continuation checkpoint. The trial leaves the input cards byte-identical."
+  ],
+  "excluded_preflights": [
+    {
+      "runtime": "native",
+      "stage": "host setup before gameplay",
+      "reason": "The host rejected sandbox-exec during setup.",
+      "member": "preflight/native.log",
+      "bytes": 53,
+      "sha256": "d34a4e4359a4dc36526cf5b363da32f7b7594a3a09eea17cbdfd6425b052d93e"
+    },
+    {
+      "runtime": "pcsx2",
+      "stage": "host setup before gameplay",
+      "reason": "The host denied the process-list check during setup.",
+      "member": "preflight/pcsx2.log",
+      "bytes": 464,
+      "sha256": "5a242216447d9305ea8ff6e005c11ee5e8864841a1eae00ad7adc17bda75b181"
+    }
+  ]
+}
