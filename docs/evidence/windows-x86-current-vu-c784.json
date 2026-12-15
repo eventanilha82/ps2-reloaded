@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "C784-native",
+  "date": "2026-12-15",
+  "scope": "The exact Windows x86_64 C784 ZIP launcher builds a synthetic VU fixture, verifies its registered AOT and runs it in an offline x64 VM via Direct3D 12 WARP.",
+  "parent": "docs/evidence/windows-x86-current-package-c784.json",
+  "source": {
+    "commit": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "tree": "a7ecb91cc523fdd5cfd920c2000b3582ea8bb232"
+  },
+  "package": {
+    "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/candidate/ps2-reloaded-windows-x86_64-1797360631834347900.zip",
+    "sha256": "b506448d6bc5dfd719bb47c9c9c9cfda2e6afaa4a1a20a046169b9487dddfab2",
+    "launcher_sha256": "b0f2041bbb60c481c22678e51074669c61154fb0097f10b41ef25291caff85b1",
+    "launcher_format": "PE32+ AMD64"
+  },
+  "environment": {
+    "guest": "Windows Server 2022 x64 via QEMU TCG",
+    "online_adapters": 0,
+    "prepared_native_inputs_revision": "10aa92c3bf56322ace88c9858235d59a0992d80b",
+    "matching_native_inputs": 165,
+    "toolchain_linker_sha256": "49a5df25c3182a22684375b1d62a025016deffccea247894fe5ca2c85610c6a6",
+    "gs_objects_reused": true,
+    "headless": true,
+    "audio": "dummy"
+  },
+  "registered": {
+    "game_id": "ps2-smok-000-00-36e2782e27e518b8",
+    "origin_sha256": "09108bb4527fe3c32f09251bae011d9f9b9ee9490bfb84cb753e72a4d9fd4411",
+    "iso_sha256": "cf9a58db1263cf53365933344bff069933af22e17a6d2016d7ca5b8439df8a5a",
+    "generated_units": 66,
+    "discovery_stop": "frame limit reached",
+    "telemetry_helper_stopped": true,
+    "verify_native_gs_passed": true
+  },
+  "execution": {
+    "fixture_elf_sha256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "reached_frame_limit": true,
+    "cached_run_frames": 8,
+    "guest_cycles": 47185922,
+    "cases": 5,
+    "discovered_vu1_programs": 7,
+    "match_bytes": 1504,
+    "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "interpreted_vu1_calls": 0,
+    "gs_host_errors": 0,
+    "gs_qwords": 0,
+    "gs_primitives": 0,
+    "backend": "direct3d12",
+    "mixer": "web-recomp",
+    "software_adapter_flags": 2,
+    "adapter_device_luid": "00000000:00003ce8",
+    "runner_sha256": "81e0fb069402f0ddf7591a2c928615e28367b08977aa2c9eb2dc55419c56df15",
+    "runtime_log_sha256": "22b55751539dbd435df8d2977c32c18087125a08d6e1dc817479bc3675f5f51d"
+  },
+  "verification": {
+    "fixture_process_exit": 0,
+    "wrapper_passed": false,
+    "wrapper_failure": "PowerShell attempted to parse the entire stdout as one JSON value. Argument lines precede the result object. The failure happened after the launcher fixture passed.",
+    "recovered_check": "The final nonempty stdout line parses as the same JSON object saved by the fixture. The offline audit also checks the stored 1,504-byte mailbox, the registration response, and the runner stop and WARP adapter.",
+    "post_test_dependency_reuse_guard_executed": false,
+    "qemu_shutdown_exit": 0,
+    "backings_unchanged": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C784-windows-current-package/C784-windows-native-proof.zip",
+    "sha256": "83d6fd78d874654cb216cc1d7cdd1e5c4af4314d945be2e3a092af01d711602d",
+    "bytes": 34594,
+    "archive_entries": 27,
+    "qualification_sha256": "3593a56d56d0cb0345ffdf18519917d173f90bb53a1ca88221587cd2b47f5941"
+  },
+  "reproduction": {
+    "recipe": ".work/m7-closeout/2026-12-15/C784-windows-current-package/audit-native.py",
+    "recipe_sha256": "1c21404dafbdd3a4835a8e45b71e3c5340a993f08d49aa22c5473a173f070068",
+    "command": "python3 -B audit-native.py in the C784 run directory rechecks the original package, the prepared predecessor ZIP and the sealed outputs. The bench recipe and the actual guest scripts are also retained in the proof ZIP."
+  },
+  "remaining": [
+    "Retail ISO and full current CLI option matrix on Windows.",
+    "User-machine installation, physical GPU/audio and native CI at the final delivery revision."
+  ]
+}

@@ -91,7 +91,8 @@
     "consumer": "Boot a new writable overlay on the clean C695 base using the current and predecessor ZIPs as read-only staging media. Record CLI startup, selective repair, rollback and upgrade, then collect the proof after QEMU exits."
   },
   "remaining": [
-    "ISO compilation and execution with this exact Windows ZIP CLI.",
+    "Retail ISOs and the full current CLI option matrix with this exact Windows ZIP.",
     "Physical GPU and audio, user-machine installation and native CI for the final delivery revision."
-  ]
+  ],
+  "synthetic_iso_followup": "docs/evidence/windows-x86-current-vu-c784.json"
 }

@@ -2848,8 +2848,11 @@ stretched output does not satisfy the requirement.
   The `67a9c62` MSVC ZIP aligns all three candidates to the same revision.
   C784 confirms extraction, launch, repair and upgrade from `10aa92c` in a
   clean offline Windows x64 VM and preserves the test save and cache.
-  Testing an ISO with this ZIP's CLI and physical acceptance remain open.
-  [C784](../evidence/windows-x86-current-package-c784.json).
+  In the prepared VM, the same CLI registers the synthetic ISO, verifies
+  the cache and runs eight frames on Direct3D 12/WARP. All 1,504 bytes of
+  the VU1 test match the reference. Retail games on this ZIP and physical
+  acceptance remain open.
+  [C784 package](../evidence/windows-x86-current-package-c784.json) · [ISO execution](../evidence/windows-x86-current-vu-c784.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

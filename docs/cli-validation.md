@@ -26,6 +26,12 @@ duas sob o teto de três. O prazo de 3 s encerra o runner observado e seu
 grupo. Os dois backends são testados sem janela, com áudio dummy.
 [Metal](evidence/macos-arm64-current-cli-c785.json) · [Vulkan](evidence/linux-x86-current-cli-c786.json).
 
+No Windows x86_64, a CLI extraída de `67a9c62` passa em `build-gs auto --iso`,
+`verify --native-gs` e `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
+com uma ISO sintética. Omitir `--spu2` seleciona `web-recomp`. O teste usa
+WARP e áudio dummy em uma VM preparada.
+[Direct3D 12](evidence/windows-x86-current-vu-c784.json).
+
 | Superfície | Efeito conferido | Cobertura restante |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux e Windows confirmam seleção por ambiente fora da pasta do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Instalação em máquina limpa e combinações com jogos. |

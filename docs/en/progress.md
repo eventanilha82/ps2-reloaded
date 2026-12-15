@@ -167,6 +167,12 @@ engines and mechanisms with a third retail ISO.
   executable, returns to `10aa92c` after rejecting a mixed installation,
   and completes the upgrade with both persistent markers intact.
   [C784](../evidence/windows-x86-current-package-c784.json).
+  The same ZIP's CLI registers and verifies the synthetic ISO in the
+  prepared VM. The cached Direct3D 12/WARP run reaches the eight-frame
+  limit with zero interpreted VU1 calls and matches all 1,504 reference
+  bytes. PowerShell fails to parse the full stdout after the fixture
+  exits zero. The audit checks the result in the output and receipt.
+  [C784 native execution](../evidence/windows-x86-current-vu-c784.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

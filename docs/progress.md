@@ -168,6 +168,12 @@ motores e mecanismos com uma terceira ISO comercial.
   testa o retorno a `10aa92c` após recusar uma instalação mista e conclui a
   atualização com os dois marcadores persistentes preservados.
   [C784](evidence/windows-x86-current-package-c784.json).
+  A CLI do mesmo ZIP registra e verifica a ISO sintética na VM preparada.
+  A retomada em Direct3D 12/WARP para no limite de oito quadros, com
+  zero chamadas VU1 interpretadas e os 1.504 bytes da referência. O
+  PowerShell falha ao ler o stdout completo depois que a fixture sai com
+  código zero. A auditoria confere o resultado na saída e no recibo.
+  [Execução nativa C784](evidence/windows-x86-current-vu-c784.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

@@ -47,9 +47,11 @@ O ZIP Windows x86_64 de `67a9c62` é compilado com MSVC e tem 1.212
 arquivos verificados. Em uma VM Windows Server 2022 limpa e offline, a
 CLI passa na abertura, no reparo do executável truncado e na atualização
 de `10aa92c`. O teste recusa uma instalação mista, recupera a anterior
-e conserva os marcadores de save e cache. A execução da ISO pela CLI
-deste ZIP, a CI final e o aceite físico mantêm verificação própria.
-[Windows C784](evidence/windows-x86-current-package-c784.json).
+e conserva os marcadores de save e cache. Na VM preparada, a CLI desse
+ZIP registra uma ISO sintética e reabre o cache por oito quadros em
+Direct3D 12/WARP, com áudio dummy. Jogos neste ZIP, CI final e aceite
+físico mantêm verificação própria.
+[Pacote C784](evidence/windows-x86-current-package-c784.json) · [Execução da ISO](evidence/windows-x86-current-vu-c784.json).
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP

@@ -49,9 +49,11 @@ The Windows x86_64 ZIP from `67a9c62` builds with MSVC and has 1,212
 verified files. Its CLI passes first launch, repair of a truncated
 executable and upgrade from `10aa92c` in a clean offline Windows Server
 2022 VM. The test rejects a mixed installation, restores the predecessor,
-and preserves the save and cache markers. Running an ISO with this ZIP's
-CLI, final CI and physical acceptance have their own verification.
-[Windows C784](../evidence/windows-x86-current-package-c784.json).
+and preserves the save and cache markers. The same ZIP's CLI registers a
+synthetic ISO in a prepared VM and reopens its cache for eight frames with
+Direct3D 12/WARP and dummy audio. Retail games on this ZIP, final CI and
+physical acceptance have their own verification.
+[C784 package](../evidence/windows-x86-current-package-c784.json) · [ISO execution](../evidence/windows-x86-current-vu-c784.json).
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
