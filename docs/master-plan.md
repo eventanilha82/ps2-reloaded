@@ -2555,9 +2555,11 @@ esticar a saída não atende ao critério.
   O C733 reutiliza o cache do GS preservado no C729.
   O launcher candidato refaz o link de três executáveis. A ISO sintética
   passa cinco casos em D3D12/WARP e reabre pelo cache por oito quadros.
-  Os nove testes do supervisor passam. O prazo de compilação fria e a
-  atuação do supervisor sobre um auxiliar ativo iniciado por caminho 8.3
-  seguem em validação. [C733](evidence/windows-gs-warm-relink-c733.json).
+  Os nove testes do supervisor passam. [C733](evidence/windows-gs-warm-relink-c733.json).
+  O C739 verifica no Windows o encerramento do auxiliar de teste iniciado
+  por caminho 8.3. A raiz sai com código zero e o Job Object esvazia.
+  O build frio do GS com prazo de 1.200 s segue em homologação.
+  [C739](evidence/windows-msvc-short-helper-c739.json).
 - [ ] Auditar e completar a [cobertura de cada opção da CLI](cli-validation.md)
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem

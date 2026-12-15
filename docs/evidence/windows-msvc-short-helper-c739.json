@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "C739",
+  "date": "2026-12-15",
+  "scope": "Focused process-supervisor test on offline Windows Server 2022 x86_64 with MSVC, using an owned copy of the test executable named vctip.exe.",
+  "c733_proof_sha256": "042222704c5e14c25f7299a4c2671770e7bc0d2bfa02431562a08aafe93d24f9",
+  "source_commit": "45d3fc4175fd59aa8d5e0e22c8cbcab5c66fcf08",
+  "c733_tree": "0a54766415b9fcb303316127ae49ea6a89a01316",
+  "test_tree": "3d9be68add3757c7ac5e00f90caa6f380334df07",
+  "test_patch_sha256": "ca9b92e64a47217d7a8f92bc03fe8f36c2dfa9ab90dfdb1df5c5ccff9f1e8b1a",
+  "source_blobs": {
+    "crates/runtime-bridge/src/gs_component.rs": "a21803be31898e4312ca80857c59a3692c0ddbde",
+    "crates/runtime-bridge/src/gs_direct.rs": "954f434c6e740c3564b996571e9362c31a39e132",
+    "crates/runtime-bridge/src/windows_host.rs": "444beea413b17060813c45347476fcb021129de2",
+    "crates/runtime-bridge/src/windows_process.rs": "ada507be6b2aebd39abd5ca8779941efc87a458f"
+  },
+  "fixture_blob": "ada507be6b2aebd39abd5ca8779941efc87a458f",
+  "preflight": {
+    "online_adapters": 0,
+    "elevated": true,
+    "output_volumes": 1,
+    "architecture": 9,
+    "os_build": "20348"
+  },
+  "archived_base_unchanged": true,
+  "result": {
+    "image_path_8_3_observed_before_root_release": true,
+    "resolved_sole_helper_matches_expected": true,
+    "root_exit_status": 0,
+    "helper_exit_status": 1,
+    "all_owned_processes_exited": true,
+    "focused_tests_passed": 1
+  },
+  "limits": "The GS build with an empty build directory and the release package still require qualification.",
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C707-windows-current-package/C739-windows-gs-alias-proof.zip",
+    "sha256": "cc52b199ae8990a89e477f5ccf712e94a765b7a3b7bdc22f469b418ec0dffbd2",
+    "bytes": 17414
+  },
+  "reproduction": {
+    "media_stage": ".work/m7-closeout/2026-12-15/C707-windows-current-package/stage-gs-alias.py",
+    "guest_runner": ".work/m7-closeout/2026-12-15/C707-windows-current-package/native-gs-alias-tail.ps1",
+    "receipt_verifier": ".work/m7-closeout/2026-12-15/C707-windows-current-package/collect-gs-alias.py",
+    "fixture_environment_option": "PS2_RELOADED_TEST_SHORT_HELPER_PATH=1"
+  }
+}

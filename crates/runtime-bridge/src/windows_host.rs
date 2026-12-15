@@ -113,83 +113,6 @@ impl Prepared {
             );
         Ok(command)
     }
-    #[cfg(windows)]
-    pub fn optional_linker_telemetry(
-        &self,
-        ctx: &ContextPaths,
-        directory: &Path,
-        cancel: &AtomicBool,
-    ) -> Option<PathBuf> {
-        use std::os::windows::ffi::OsStringExt;
-        use windows_sys::Win32::{
-            Foundation::{MAX_PATH, S_OK},
-            UI::Shell::{
-                CSIDL_COMMON_APPDATA, CSIDL_PROGRAM_FILESX86, SHGFP_TYPE_CURRENT, SHGetFolderPathW,
-            },
-        };
-
-        let known_folder = |folder| {
-            let mut buffer = [0u16; MAX_PATH as usize];
-            let null = std::ptr::null_mut();
-            // SAFETY: the writable buffer has the MAX_PATH capacity required by the API.
-            let result = unsafe {
-                SHGetFolderPathW(
-                    null,
-                    folder,
-                    null,
-                    SHGFP_TYPE_CURRENT as u32,
-                    buffer.as_mut_ptr(),
-                )
-            };
-            if result != S_OK {
-                return None;
-            }
-            let end = buffer.iter().position(|&unit| unit == 0)?;
-            let path = PathBuf::from(std::ffi::OsString::from_wide(&buffer[..end]));
-            path.is_absolute().then_some(path)
-        };
-        let program_files = known_folder(CSIDL_PROGRAM_FILESX86 as i32)?;
-        let program_data = known_folder(CSIDL_COMMON_APPDATA as i32)?;
-        let vswhere = program_files.join("Microsoft Visual Studio/Installer/vswhere.exe");
-        if !std::fs::symlink_metadata(&vswhere).ok()?.is_file() {
-            return None;
-        }
-        // Require a registered installation independently of the developer shell's PATH.
-        let linker = PathBuf::from(gs_windows::tool(&self.graphics.toolchain, "link").ok()?)
-            .canonicalize()
-            .ok()?;
-        let log = directory.join("vswhere.log");
-        let mut locate = gs_source::command(ctx, directory, vswhere.to_str()?).ok()?;
-        // Setup Configuration keeps the registered instances under the Windows data folder.
-        locate
-            .current_dir(directory)
-            .env("ProgramData", &program_data)
-            .env("ALLUSERSPROFILE", &program_data)
-            .args([
-                "-products",
-                "*",
-                "-utf8",
-                "-find",
-                r"VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe",
-            ]);
-        if !crate::run_logged(&mut locate, &log, Some(Duration::from_secs(5)), cancel)
-            .ok()?
-            .success()
-            || !std::fs::read_to_string(log).ok()?.lines().any(|line| {
-                let path = Path::new(line.trim_start_matches('\u{feff}').trim_end());
-                path.is_absolute() && path.canonicalize().ok().as_ref() == Some(&linker)
-            })
-        {
-            return None;
-        }
-        let helper = linker.with_file_name("vctip.exe");
-        if !std::fs::symlink_metadata(&helper).ok()?.is_file() {
-            return None;
-        }
-        let helper = helper.canonicalize().ok()?;
-        (helper.parent() == linker.parent())
-            .then_some(rea_launcher::paths::simplify_extended_length(&helper))
-    }
     pub fn definitions(
         &self,
         ctx: &ContextPaths,
@@ -246,6 +169,86 @@ impl Prepared {
         Ok(())
     }
 }
+#[cfg(windows)]
+pub(crate) fn optional_linker_telemetry(
+    ctx: &ContextPaths,
+    directory: &Path,
+    toolchain: &gs_windows::Toolchain,
+    cancel: &AtomicBool,
+) -> Option<PathBuf> {
+    use std::os::windows::ffi::OsStringExt;
+    use windows_sys::Win32::{
+        Foundation::{MAX_PATH, S_OK},
+        UI::Shell::{
+            CSIDL_COMMON_APPDATA, CSIDL_PROGRAM_FILESX86, SHGFP_TYPE_CURRENT, SHGetFolderPathW,
+        },
+    };
+
+    let known_folder = |folder| {
+        let mut buffer = [0u16; MAX_PATH as usize];
+        let null = std::ptr::null_mut();
+        // SAFETY: the writable buffer has the MAX_PATH capacity required by the API.
+        let result = unsafe {
+            SHGetFolderPathW(
+                null,
+                folder,
+                null,
+                SHGFP_TYPE_CURRENT as u32,
+                buffer.as_mut_ptr(),
+            )
+        };
+        if result != S_OK {
+            return None;
+        }
+        let end = buffer.iter().position(|&unit| unit == 0)?;
+        let path = PathBuf::from(std::ffi::OsString::from_wide(&buffer[..end]));
+        path.is_absolute().then_some(path)
+    };
+    let program_files = known_folder(CSIDL_PROGRAM_FILESX86 as i32)?;
+    let program_data = known_folder(CSIDL_COMMON_APPDATA as i32)?;
+    let vswhere = program_files.join("Microsoft Visual Studio/Installer/vswhere.exe");
+    if !std::fs::symlink_metadata(&vswhere).ok()?.is_file() {
+        return None;
+    }
+    // Require a registered installation independently of the developer shell's PATH.
+    let linker = PathBuf::from(gs_windows::tool(toolchain, "link").ok()?)
+        .canonicalize()
+        .ok()?;
+    let log = directory.join("vswhere.log");
+    gs_source::private_mutable_file(&log).ok()?;
+    std::fs::File::create(&log).ok()?;
+    let mut locate = gs_source::command(ctx, directory, vswhere.to_str()?).ok()?;
+    // Setup Configuration keeps the registered instances under the Windows data folder.
+    locate
+        .current_dir(directory)
+        .env("ProgramData", &program_data)
+        .env("ALLUSERSPROFILE", &program_data)
+        .args([
+            "-products",
+            "*",
+            "-utf8",
+            "-find",
+            r"VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe",
+        ]);
+    if !crate::run_logged(&mut locate, &log, Some(Duration::from_secs(5)), cancel)
+        .ok()?
+        .success()
+        || !std::fs::read_to_string(log).ok()?.lines().any(|line| {
+            let path = Path::new(line.trim_start_matches('\u{feff}').trim_end());
+            path.is_absolute() && path.canonicalize().ok().as_ref() == Some(&linker)
+        })
+    {
+        return None;
+    }
+    let helper = linker.with_file_name("vctip.exe");
+    if !std::fs::symlink_metadata(&helper).ok()?.is_file() {
+        return None;
+    }
+    let helper = helper.canonicalize().ok()?;
+    (helper.parent() == linker.parent())
+        .then_some(rea_launcher::paths::simplify_extended_length(&helper))
+}
+
 pub(crate) fn stage_directory(ctx: &ContextPaths, identity: &str) -> Result<PathBuf> {
     let mut root = paths::simplify_extended_length(&ctx.project);
     for name in [".work", "win-aot"] {

@@ -680,10 +680,12 @@ O supervisor de ferramentas usa um Job Object privado no Windows. O processo
 nasce suspenso, entra no job e só então sua thread principal é liberada. Assim,
 filhos como Ninja e Clang pertencem à mesma árvore desde a primeira instrução.
 Cancelamento e prazo encerram o job, aguardam a raiz e conferem zero processos
-ativos. Depois que o build AOT termina com sucesso, o supervisor pode encerrar
-`vctip.exe` quando ele é o único processo ativo no job. O caminho completo do
-auxiliar deve corresponder ao executável instalado ao lado do linker selecionado,
-em uma instalação registrada no Visual Studio Installer.
+ativos. Depois que a raiz do build do GS ou do AOT termina com sucesso, o
+supervisor pode encerrar `vctip.exe` quando ele é o único processo ativo no job.
+O caminho canônico da imagem deve corresponder ao executável instalado ao lado
+do linker selecionado em uma instalação registrada no Visual Studio Installer.
+A resolução reconhece caminhos curtos 8.3. A compilação do componente GS no
+Windows tem prazo de 1.200 s.
 O build só prossegue após o auxiliar encerrar e o job esvaziar. Outros processos
 residuais causam falha e limpeza do job. Os handles ficam sob RAII, com
 encerramento do job ao fechar o último handle como proteção adicional. Os grupos
@@ -695,6 +697,9 @@ cobrem conclusão normal, status de erro, cancelamento, prazo, raiz que abandona
 um neto. Também conferem o auxiliar selecionado, um homônimo em outro caminho,
 um processo adicional e o cancelamento durante a drenagem. Handles obtidos com
 os processos vivos comprovam que todos encerraram quando o supervisor retorna.
+O ensaio C739 usa `PS2_RELOADED_TEST_SHORT_HELPER_PATH=1` para exigir o caminho
+8.3 na imagem do processo de teste antes de verificar seu encerramento.
+[C739](evidence/windows-msvc-short-helper-c739.json).
 
 A preparação do componente passa pela mesma API Rust usada no build:
 

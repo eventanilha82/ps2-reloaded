@@ -106,10 +106,11 @@ motores e mecanismos com uma terceira ISO comercial.
   completa o SDL2 a frio e passa novamente os nove testes do supervisor.
   O C733 reutiliza o cache do GS, refaz o link de três executáveis e passa
   cinco casos da ISO sintética em D3D12/WARP. A reabertura pelo cache
-  completa oito quadros. O checklist ainda cobre a compilação fria do GS,
-  a CI da revisão final, as opções restantes da CLI, a instalação
-  e recuperação em máquinas de usuário, GPU e áudio físicos em Linux e
-  Windows e confiança Apple conforme o canal.
+  completa oito quadros. O C739 confirma que o supervisor encerra o
+  auxiliar de teste iniciado pelo caminho curto 8.3. O checklist ainda
+  cobre a compilação fria do GS, a CI da revisão final, as opções
+  restantes da CLI, a instalação e recuperação em máquinas de usuário,
+  GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.
   [CI e VMs x86_64](evidence/m7-x86-clean-vms-9fcb76b.json) ·
   [CI ARM64](evidence/macos-metal-9fcb76b-c695.json) ·
   [ZIP Metal de `cf6e5a4`](evidence/macos-metal-matched-revision-c708.json) ·
@@ -120,6 +121,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Supervisão e parada do SDL2 no Windows](evidence/windows-launcher-diagnostics-c717.json) ·
   [Configuração do SDL2 no Windows](evidence/windows-sdl-configuration-c723.json) ·
   [Retomada do GS no Windows](evidence/windows-gs-warm-relink-c733.json) ·
+  [Auxiliar do linker com caminho 8.3](evidence/windows-msvc-short-helper-c739.json) ·
   [TAR.GZ Vulkan com a correção da VU1](evidence/linux-x86-vu-package-c705.json) ·
   [Sessão acompanhada no Mac](evidence/macos-metal-9fcb76b-attended.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).

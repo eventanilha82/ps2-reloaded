@@ -514,11 +514,27 @@ pub(crate) fn component(
         .arg("--build")
         .arg(gs_windows::cmake_path(&build)?)
         .args(["--parallel", "2"]);
-    ensure!(
-        run_logged(&mut compile, &log, Some(Duration::from_secs(600)), cancel)?.success(),
-        "GS build failed; see {}",
-        log.display()
-    );
+    // A cold Windows Ninja build can reach the previous limit before linking.
+    let deadline = Some(Duration::from_secs(if windows.is_some() {
+        1200
+    } else {
+        600
+    }));
+    #[cfg(windows)]
+    let status = {
+        let telemetry = windows.and_then(|dependencies| {
+            crate::windows_host::optional_linker_telemetry(
+                ctx,
+                &directory,
+                &dependencies.toolchain,
+                cancel,
+            )
+        });
+        crate::run_logged_inner(&mut compile, &log, deadline, cancel, telemetry.as_deref())?
+    };
+    #[cfg(not(windows))]
+    let status = run_logged(&mut compile, &log, deadline, cancel)?;
+    ensure!(status.success(), "GS build failed; see {}", log.display());
     if macos_build_prefix.is_some() {
         ensure!(
             crate::macos_libraries::build_prefix(&ctx.project)? == macos_build_prefix,

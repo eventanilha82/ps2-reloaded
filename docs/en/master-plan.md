@@ -2522,9 +2522,11 @@ stretched output does not satisfy the requirement.
   C733 reuses the GS cache retained in C729.
   The candidate launcher relinks three executables. The synthetic ISO
   passes five cases in D3D12/WARP and reopens from cache for eight frames.
-  All nine supervisor tests pass. The cold build deadline and supervisor
-  handling of a surviving helper launched through an 8.3 path remain open.
-  [C733](../evidence/windows-gs-warm-relink-c733.json).
+  All nine supervisor tests pass. [C733](../evidence/windows-gs-warm-relink-c733.json).
+  C739 verifies termination of an owned test helper launched through an
+  8.3 path on Windows. The root exits with code zero and the Job Object
+  drains. A cold GS build with the 1,200 s deadline remains open.
+  [C739](../evidence/windows-msvc-short-helper-c739.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a

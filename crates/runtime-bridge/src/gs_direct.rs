@@ -385,7 +385,12 @@ fn build_locked(
         let tools = windows
             .as_ref()
             .context("Missing Windows native build tools")?;
-        let telemetry = tools.optional_linker_telemetry(ctx, &stage, cancel);
+        let telemetry = crate::windows_host::optional_linker_telemetry(
+            ctx,
+            &stage,
+            &tools.graphics.toolchain,
+            cancel,
+        );
         crate::run_logged_inner(&mut command, &log, None, cancel, telemetry.as_deref())?
     };
     #[cfg(not(windows))]

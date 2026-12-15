@@ -158,9 +158,9 @@ impl Job {
             pid,
             PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | PROCESS_SYNCHRONIZE,
         )?;
-        let image = process_image(&process)?;
-        (rea_launcher::paths::simplify_extended_length(Path::new(&image)) == expected)
-            .then_some(process)
+        // Linker children can be reported with an 8.3 directory name.
+        let image = std::fs::canonicalize(Path::new(&process_image(&process)?)).ok()?;
+        (rea_launcher::paths::simplify_extended_length(&image) == expected).then_some(process)
     }
 
     fn describe_members(&self) -> String {
@@ -370,6 +370,11 @@ mod tests {
     const ROOT_ENV: &str = "PS2_OWN_PROCESS_FIXTURE_DIR";
     const MODE_ENV: &str = "PS2_OWN_PROCESS_FIXTURE_MODE";
     const ROLE_ENV: &str = "PS2_OWN_PROCESS_FIXTURE_ROLE";
+    const SHORT_HELPER_ENV: &str = "PS2_RELOADED_TEST_SHORT_HELPER_PATH";
+
+    fn requires_short_helper(mode: &str) -> bool {
+        mode == "helper" && std::env::var_os(SHORT_HELPER_ENV).is_some()
+    }
 
     fn fixture_command(root: &Path, mode: &str, role: &str) -> Result<Command> {
         let executable = match (mode, role) {
@@ -383,6 +388,11 @@ mod tests {
                     root.display()
                 )
             })?,
+        };
+        let executable = if role == "leaf" && requires_short_helper(mode) {
+            PathBuf::from(crate::gs_windows::cmake_path(&executable)?)
+        } else {
+            executable
         };
         let mut command = Command::new(executable);
         command
@@ -474,6 +484,22 @@ mod tests {
             );
             // SAFETY: OpenProcess returned a newly owned, non-null handle.
             handles.push(unsafe { OwnedHandle::from_raw_handle(raw) });
+        }
+        if requires_short_helper(&mode) {
+            let image = PathBuf::from(
+                process_image(&handles[1]).context("Cannot read the owned helper process image")?,
+            );
+            let expected = root.join("selected/vctip.exe").canonicalize()?;
+            ensure!(
+                image
+                    .components()
+                    .any(|name| name.as_os_str().to_string_lossy().contains('~'))
+                    && rea_launcher::paths::simplify_extended_length(&image)
+                        != rea_launcher::paths::simplify_extended_length(&expected)
+                    && image.canonicalize()? == expected,
+                "The owned helper did not launch through its 8.3 alias"
+            );
+            eprintln!("Observed the owned telemetry helper through its 8.3 path");
         }
         fs::write(root.join("observed"), "ready").with_context(|| {
             format!("Cannot publish own process observation: {}", root.display())
