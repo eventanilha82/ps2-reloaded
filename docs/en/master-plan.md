@@ -765,8 +765,13 @@ open while independent work may continue.
   In C781, both runtimes show the Circle prompt above the first Cyclops and
   reopen during the fight in fresh processes. With one Circle press after
   approaching, Reloaded grabs a smaller character. The seven captures in
-  that replay pair match in PCSX2. Victory and the later save remain in
-  validation. [C781](../evidence/gow1-athens-cyclops-c781.json).
+  that replay pair match in PCSX2.
+  [C781](../evidence/gow1-athens-cyclops-c781.json).
+  In C782, the same 3,120-frame sequence from each runtime's own checkpoint
+  reaches the wave with two active Cyclopes. The states reopen in that wave
+  in fresh processes. Separate tests capture the Medusa's Gaze beam in both
+  runtimes. The square exit and next save remain in validation.
+  [C782](../evidence/gow1-athens-cyclops-wave-c782.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

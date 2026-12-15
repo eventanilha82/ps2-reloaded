@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "id": "C782",
+  "date": "2026-12-15",
+  "scope": "GoW I SCUS-97399. Athens Town Square combat in GS/Metal 2× headless on macOS ARM64 and the pinned PCSX2 reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-cyclops-c781.json",
+    "docs/evidence/gow1-athens-stair-vu-aot-c780.json"
+  ],
+  "native_runner_sha256": "81c452a897eaedf5fd64827368d876c5d7469c3d3d96a0f7f8b98daaef977b7f",
+  "native_origin_sha256": "a46c8fd432552e7001f1dfefbe05b2184e234a1626b6bfc2e5d360247d172a5d",
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes_reaped": {
+    "native": 35,
+    "pcsx2": 35
+  },
+  "matched_relative_command_count": 32,
+  "matched_progression_commands": [
+    "arena-sustained",
+    "wave-reopen",
+    "wave-push"
+  ],
+  "native_interpreted_vu1_calls": 0,
+  "observations": {
+    "native": {
+      "visible_combo_hits": 13,
+      "representative_captures": {
+        "square-pressure": [
+          {
+            "frame": 26784,
+            "member": "native/square-pressure/frames/frame_26784.ppm",
+            "sha256": "79ddca53b0407d10ec3703b2f567f3ef20c1e17c7df887d9d73c581bca6bebbd"
+          }
+        ],
+        "point-blank-medusa": [
+          {
+            "frame": 26628,
+            "member": "native/point-blank-medusa/frames/frame_26628.ppm",
+            "sha256": "30544ce32319d8df1759f90634a5cef91038fec9f1421ea88f6b4078d87247c4"
+          }
+        ],
+        "arena-sustained": [
+          {
+            "frame": 28990,
+            "member": "native/arena-sustained/frames/frame_28990.ppm",
+            "sha256": "afe5bce895050f4b7cdd4bd2e22bb99a7d4767e46b24496e5000b499088e8842"
+          }
+        ],
+        "wave-reopen": [
+          {
+            "frame": 31416,
+            "member": "native/wave-reopen/frames/frame_31416.ppm",
+            "sha256": "8814b8983b8d374c2510850184b3f104cc12c28923088cd642ec4a537ad00713"
+          }
+        ],
+        "wave-push": [
+          {
+            "frame": 34580,
+            "member": "native/wave-push/frames/frame_34580.ppm",
+            "sha256": "95d9e153f520dc6575646743860835f1c846b0ba1ef3def1d2d509d2a28b8021"
+          }
+        ]
+      },
+      "progression": {
+        "arena-sustained": {
+          "start_frame": 28132,
+          "frames": 3120,
+          "stop": [
+            31253,
+            153768495606,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 31252,
+          "checkpoint_sha256": "62d2cf67e3e75623a5774f134adf1144d228d7d79d6c9fe1217a33623dc8b659",
+          "health_meter_end": 80
+        },
+        "wave-reopen": {
+          "start_frame": 31252,
+          "frames": 168,
+          "stop": [
+            31421,
+            154595075761,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 31420,
+          "checkpoint_sha256": "9391317435ca3f87f6472ddca42d38e5be178b012774b74b91c6cef02a3259ae",
+          "health_meter_end": 80
+        },
+        "wave-push": {
+          "start_frame": 31252,
+          "frames": 3360,
+          "stop": [
+            34613,
+            170300098803,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 34612,
+          "checkpoint_sha256": "766137410768d61553e86fa6cc67c50d16d319d10526f85e0040c0e158584675",
+          "health_meter_end": 100
+        }
+      }
+    },
+    "pcsx2": {
+      "visible_combo_hits": 11,
+      "representative_captures": {
+        "square-pressure": [
+          {
+            "frame": 27936,
+            "member": "pcsx2/square-pressure/frames/God of War_frame27936.png",
+            "sha256": "ff9f6e03c070d20ea026391a571f4f1a5a53ba438aa65b44d875f315a47e81c1"
+          }
+        ],
+        "point-blank-medusa": [
+          {
+            "frame": 27888,
+            "member": "pcsx2/point-blank-medusa/frames/God of War_frame27888.png",
+            "sha256": "8de87c487ccd6ef980d10e95d184a53879c1fa53bc2a8c5771eae375ee970df5"
+          },
+          {
+            "frame": 27916,
+            "member": "pcsx2/point-blank-medusa/frames/God of War_frame27916.png",
+            "sha256": "42d310aa716d8b5f58285314bef621aaadc8224cd0e11c573c165aeb7fcd34f5"
+          }
+        ],
+        "arena-sustained": [
+          {
+            "frame": 31330,
+            "member": "pcsx2/arena-sustained/frames/God of War_frame31330.png",
+            "sha256": "868c07f47667ec19bb00832e741da4178fed1331f29072cb471899dc9c84f465"
+          }
+        ],
+        "wave-reopen": [
+          {
+            "frame": 32664,
+            "member": "pcsx2/wave-reopen/frames/God of War_frame32664.png",
+            "sha256": "5023141b42b5676cf90175714e1a37434b6fffcf321e978632d03d14e1c0b207"
+          }
+        ],
+        "wave-push": [
+          {
+            "frame": 35840,
+            "member": "pcsx2/wave-push/frames/God of War_frame35840.png",
+            "sha256": "a1b4149259a67dd4d05e0c380bd911a46f67314720008e0e5ade005f4aa19153"
+          }
+        ]
+      },
+      "progression": {
+        "arena-sustained": {
+          "start_frame": 29386,
+          "frames": 3120,
+          "stop": [
+            32506,
+            159933096765,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 32506,
+          "checkpoint_sha256": "777575e1aed1e3138f05405433dba07643df28a8732f3d8d9db535c2d42d6736",
+          "health_meter_end": 71
+        },
+        "wave-reopen": {
+          "start_frame": 32506,
+          "frames": 168,
+          "stop": [
+            32674,
+            160759676925,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 32674,
+          "checkpoint_sha256": "30962c5d70a90daba7cf63d2b3dee2b1ab45bc74eb16bebd5d36005de0a47426",
+          "health_meter_end": 71
+        },
+        "wave-push": {
+          "start_frame": 32506,
+          "frames": 3360,
+          "stop": [
+            35866,
+            176464699965,
+            "frame limit reached"
+          ],
+          "checkpoint_frame": 35866,
+          "checkpoint_sha256": "bae56eb19b96ffaa0c06617659db1d29107040806b61c84fb10fa0c6b71013c5",
+          "health_meter_end": 95
+        }
+      }
+    }
+  },
+  "circle_control_capture_counts": {
+    "native": {
+      "aim-circle-only": {
+        "control": "aim-still",
+        "matching_captures": 1,
+        "different_captures": 3
+      },
+      "walk-through-pulses": {
+        "control": "walk-through-wait",
+        "matching_captures": 1,
+        "different_captures": 6
+      },
+      "walk-through-mash": {
+        "control": "walk-through-wait",
+        "matching_captures": 1,
+        "different_captures": 6
+      },
+      "center-pulses": {
+        "control": "center-no-press",
+        "matching_captures": 0,
+        "different_captures": 8
+      }
+    },
+    "pcsx2": {
+      "aim-circle-only": {
+        "control": "aim-still",
+        "matching_captures": 1,
+        "different_captures": 3
+      },
+      "walk-through-pulses": {
+        "control": "walk-through-wait",
+        "matching_captures": 4,
+        "different_captures": 3
+      },
+      "walk-through-mash": {
+        "control": "walk-through-wait",
+        "matching_captures": 2,
+        "different_captures": 5
+      },
+      "center-pulses": {
+        "control": "center-no-press",
+        "matching_captures": 0,
+        "different_captures": 8
+      }
+    }
+  },
+  "checkpoints": {
+    "native": {
+      "arena-sustained": {
+        "frame": 31252,
+        "member": "native/arena-sustained/end.state",
+        "bytes": 46110936,
+        "sha256": "62d2cf67e3e75623a5774f134adf1144d228d7d79d6c9fe1217a33623dc8b659"
+      },
+      "wave-push": {
+        "frame": 34612,
+        "member": "native/wave-push/end.state",
+        "bytes": 46871407,
+        "sha256": "766137410768d61553e86fa6cc67c50d16d319d10526f85e0040c0e158584675"
+      }
+    },
+    "pcsx2": {
+      "arena-sustained": {
+        "frame": 32506,
+        "member": "pcsx2/arena-sustained/reference-end.p2s",
+        "bytes": 18186855,
+        "sha256": "777575e1aed1e3138f05405433dba07643df28a8732f3d8d9db535c2d42d6736"
+      },
+      "wave-push": {
+        "frame": 35866,
+        "member": "pcsx2/wave-push/reference-end.p2s",
+        "bytes": 17954533,
+        "sha256": "bae56eb19b96ffaa0c06617659db1d29107040806b61c84fb10fa0c6b71013c5"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C782-athens-aimed-grab/C782-athens-aimed-grab.zip",
+      "sha256": "bf9aa54fddd9164d6cee314f290169e01e81e5784a8f989a0f7ae3e659c3e624",
+      "bytes": 117678234,
+      "members": 299
+    },
+    "steps": [
+      "Keep the C781 checkpoint ZIP, C748 private test-card ZIP, C780 retained profile and C417-next-altar.zip at their recorded paths. The C782 helpers import route.py and seal.py from the sibling C781-athens-cyclops directory. Both C781 files are in method/ in its ZIP. Keep their transitive helper directories and save.py beside C417-next-altar.zip in .work/m5-hydra-phase/2026-12-05/C417-next-altar/.",
+      "Restore the C782 method scripts and plans from its ZIP into a fresh directory beside C781-athens-cyclops. Run python3 -B route.py init, then python3 -B route.py <native|pcsx2> <plan.json> in the order recorded for each side in method/selection.json.",
+      "Run python3 -B seal.py. The archive records the inputs, cycles, stop reasons, capture hashes, process receipts and four continuation states."
+    ]
+  },
+  "limits": "Each runtime preserves its own game clock, inputs before the checkpoint and frame numbering. The visual hit display covers the arena combo. The beam is a rendering observation. The wave remains active in the follow-up.",
+  "open_gates": [
+    "Clearing the two-Cyclops wave, passing through the square exit, the next persistent save and the remaining campaign and timing checks."
+  ]
+}

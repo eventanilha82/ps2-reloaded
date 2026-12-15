@@ -771,8 +771,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C781, os dois exibem o aviso de Círculo acima do primeiro Ciclope e
   reabrem em processos novos durante a luta. Na aproximação com um pulso
   de Círculo, o Reloaded agarra um personagem menor. As sete capturas
-  desse par de replays coincidem no PCSX2. Vitória e save posterior seguem
-  em validação. [C781](evidence/gow1-athens-cyclops-c781.json).
+  desse par de replays coincidem no PCSX2.
+  [C781](evidence/gow1-athens-cyclops-c781.json).
+  No C782, a mesma sequência de 3.120 quadros, a partir de checkpoints
+  próprios, leva os dois runtimes à onda com dois Ciclopes ativos. Os
+  estados reabrem nessa onda em processos novos. Testes separados
+  registram o feixe do Olhar da Medusa nos dois runtimes. A saída da praça
+  e o próximo save seguem em validação.
+  [C782](evidence/gow1-athens-cyclops-wave-c782.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
