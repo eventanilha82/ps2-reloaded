@@ -14,7 +14,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 |---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [ZIP Metal local `cf6e5a4`](evidence/macos-metal-matched-revision-c708.json) · [ZIP da CLI base `9fcb76b` na CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [ZIP da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | [TAR.GZ Vulkan local `ba454f3`](evidence/linux-x86-vu-package-c705.json) · [TAR.GZ da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | [TAR.GZ Vulkan local `cf6e5a4`](evidence/linux-vulkan-matched-revision-c709.json) · [TAR.GZ da CI `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP
@@ -55,6 +55,13 @@ X11 virtual, com Lavapipe e áudio de teste. O runner reproduz os mesmos
 1.504 bytes dos cinco casos da VU1. A execução dos GoWs neste pacote e a
 validação com GPU e áudio físicos seguem abertas.
 [Provas do TAR.GZ Vulkan](evidence/linux-x86-vu-package-c705.json).
+
+O TAR.GZ Vulkan de `cf6e5a4` passa na extração, na abertura da CLI e no
+reparo do executável em Debian amd64 offline. A verificação cobre 1.145
+arquivos, e o reparo preserva o marcador sintético de save. As 12
+mudanças no inventário em relação a `ba454f3` ficam na documentação. O
+launcher ELF e os insumos fixados do Vulkan têm os mesmos hashes.
+[Recibo C709](evidence/linux-vulkan-matched-revision-c709.json).
 
 Cada pacote entrega o framework. O usuário aponta sua ISO; a preparação
 identifica formato/edição, informa a cobertura conhecida e constrói EE/VU AOT

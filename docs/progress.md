@@ -76,7 +76,9 @@ motores e mecanismos com uma terceira ISO comercial.
   os cinco casos de MAC e STATUS. Os dois GoWs compilam pelo mesmo ZIP e
   reabrem sem janela em 1× e 2×. O TAR.GZ Vulkan local de `ba454f3` passa
   em extração independente, reparo, janelas X11 virtuais e nos mesmos cinco
-  casos da VU1 em Debian amd64 offline. O checklist ainda cobre a CI da
+  casos da VU1 em Debian amd64 offline. O TAR.GZ dessa plataforma em
+  `cf6e5a4` passa em extração, abertura e reparo com o mesmo launcher e os
+  mesmos insumos do Vulkan. O checklist ainda cobre a CI da
   revisão final, as opções restantes da CLI, a instalação e recuperação
   em máquinas de usuário, GPU e áudio físicos em Linux e Windows e
   confiança Apple conforme o canal.
@@ -84,6 +86,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [CI ARM64](evidence/macos-metal-9fcb76b-c695.json) ·
   [ZIP Metal de `cf6e5a4`](evidence/macos-metal-matched-revision-c708.json) ·
   [ZIP Metal com a correção da VU1](evidence/macos-metal-vu-package-c704.json) ·
+  [TAR.GZ Vulkan de `cf6e5a4`](evidence/linux-vulkan-matched-revision-c709.json) ·
   [TAR.GZ Vulkan com a correção da VU1](evidence/linux-x86-vu-package-c705.json) ·
   [Sessão acompanhada no Mac](evidence/macos-metal-9fcb76b-attended.json) ·
   [Critérios M7](master-plan.md#m7--distribuição).

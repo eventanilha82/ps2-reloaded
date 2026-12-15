@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "C709",
+  "date": "2026-12-15",
+  "source_commit": "cf6e5a404bc50c506ce98a88291ebfc1edafb3ba",
+  "scope": "Native Linux x86_64 framework TAR.GZ built, extracted, opened and repaired in offline Debian amd64 under Rosetta.",
+  "candidate": {
+    "directory": "dist/ci/linux-x86_64/cf6e5a404bc50c506ce98a88291ebfc1edafb3ba-1797307057586090000",
+    "archive": "ps2-reloaded-linux-x86_64-C709-cf6e5a4.tar.gz",
+    "archive_SHA256": "8e2a3d90c8f106520d7b49f35b3e7392a8b3c51f431c115640048ff90d2f3294",
+    "receipt": "candidate-receipt.json",
+    "receipt_SHA256": "961194251d9295dc150fe53510bc371605926f45ca959955e346e10f894f2626"
+  },
+  "archive_bytes": 31793265,
+  "inventory_files": 1145,
+  "guest": {
+    "offline": true,
+    "amd64_userland_under_Rosetta": true,
+    "archive_base_unchanged": true,
+    "first_vfkit_start_failed_before_guest_boot": true,
+    "successful_retry": "Verified initramfs in the temporary run directory and GOGC=off for vfkit."
+  },
+  "identity_against_C705": {
+    "predecessor_source_commit": "ba454f30e9bc7d212ea00183c9c294af7b33b5dc",
+    "predecessor_archive_SHA256": "0ac9859d3164096374672a7900f01a6928450839f54a6eb52ccabe719a372cbb",
+    "launcher_SHA256_both": "33f3cdbf0c59918dec27fa43ee23fa089404837b3ff6ed287c91a9ce4951f90e",
+    "pinned_Vulkan_inputs_equal": true,
+    "changed_documentation_paths": [
+      "docs/compatibility.md",
+      "docs/differential-testing.md",
+      "docs/distribution.md",
+      "docs/en/compatibility.md",
+      "docs/en/differential-testing.md",
+      "docs/en/distribution.md",
+      "docs/en/master-plan.md",
+      "docs/en/progress.md",
+      "docs/evidence/gow2-theseus-defense-c706.json",
+      "docs/evidence/linux-x86-vu-package-c705.json",
+      "docs/master-plan.md",
+      "docs/progress.md"
+    ],
+    "changed_non_documentation_paths": []
+  },
+  "local_checks": {
+    "source_worktree_dirty": false,
+    "ELF64_amd64_verified": true,
+    "CLI_version": "ps2-reloaded 0.1.0",
+    "CLI_help_and_missing_dependencies_doctor_passed": true,
+    "short_launcher_bytes_rejected": 4096,
+    "same_archive_reapplied": true,
+    "synthetic_save_marker_preserved_SHA256_size_and_mtime": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C709-linux-aligned-package/C709-linux-aligned-proof.zip",
+    "SHA256": "7d5f44d075351d3937650630f8ad607e71bf12a046a154c5de134aa09fe171f0",
+    "entries": 31,
+    "bytes": 20484
+  },
+  "limits": [
+    "C705 supplies the Vulkan, VU and virtual X11 evidence for the identical non-documentation payload.",
+    "Clean user-machine installation, physical GPU and audio, and the final CI revision retain their own acceptance criteria."
+  ]
+}

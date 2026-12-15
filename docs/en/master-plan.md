@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | CI passed for `9fcb76b` on all three targets, with launch and repair in clean x86_64 VMs. The `cf6e5a4` Metal ZIP passed extraction, startup and repair. The `ba454f3` Vulkan TAR.GZ passed local tests on Debian amd64. Native CI at the final revision, user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](../evidence/macos-metal-matched-revision-c708.json) · [Vulkan](../evidence/linux-x86-vu-package-c705.json) |
+| M7 — Distribution | Partial | CI passed for `9fcb76b` on all three targets, with launch and repair in clean x86_64 VMs. The local `cf6e5a4` Metal and Vulkan packages passed extraction, startup and repair. Native CI at the final revision, user machines, physical x86_64 GPU and audio, and Apple trust where applicable remain in qualification. [CI and VMs](../evidence/m7-x86-clean-vms-9fcb76b.json) · [Metal](../evidence/macos-metal-matched-revision-c708.json) · [Vulkan](../evidence/linux-vulkan-matched-revision-c709.json) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2410,6 +2410,11 @@ stretched output does not satisfy the requirement.
   virtual X11 launches and resume with identical state. The rebuilt
   runner matches all 1,504 bytes from the five VU1 MAC and STATUS cases.
   [C705](../evidence/linux-x86-vu-package-c705.json).
+  C709 verifies all 1,145 files in the `cf6e5a4` TAR.GZ, CLI startup and
+  repair of the truncated executable in offline Debian amd64. The 12
+  inventory paths changed since C705 are under `docs/`. The launcher and
+  Vulkan inputs have the same hashes.
+  [C709](../evidence/linux-vulkan-matched-revision-c709.json).
 - [ ] Audit and complete [every CLI option](cli-validation.md) through its
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
