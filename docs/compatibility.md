@@ -314,6 +314,11 @@ O retorno com a chave leva os dois à luta dos guardas de escudo na sala
 dos murais. Os replays com os mesmos ataques têm vidas e contadores de
 golpes diferentes. Os estados preservam o combate em andamento.
 [Guardas na sala dos murais](evidence/gow1-athens-mural-shields-c793.json).
+Com a chave, ambos sobem até as górgonas e alcançam o balcão dos
+arqueiros. A mesma sequência de dois saltos atravessa o vão. Os
+controles só com o analógico caem no pátio inferior. Os checkpoints
+preservam posições nos dois lados do vão.
+[Travessia com a chave](evidence/gow1-athens-key-balcony-crossing-c794.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

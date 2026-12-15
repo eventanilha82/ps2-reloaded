@@ -318,6 +318,11 @@ Returning with the key takes both runtimes to the shielded guards in the
 mural room. The same attacks produce different health and hit counters,
 and the retained states preserve the fight in progress.
 [Mural-room guards](../evidence/gow1-athens-mural-shields-c793.json).
+With the key collected, both runtimes climb to the Gorgons and reach the
+archer balcony. The same two jumps cross the gap. The stick-only
+controls fall into the lower courtyard. The retained checkpoints
+preserve positions on both sides of the gap.
+[Crossing with the key](../evidence/gow1-athens-key-balcony-crossing-c794.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

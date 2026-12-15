@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "id": "C794",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399 after collecting the Athens key. Paired headless Metal 2\u00d7 and pinned PCSX2 replays from C793 with separate card copies.",
+  "parents": [
+    "docs/evidence/gow1-athens-mural-shields-c793.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C788-athens-balcony-vu/retained-runners/af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "runner_sha256": "1d7acfc2333193410e42369f9d36e483c2e32657bd8ec441a58a31e3806627ad",
+      "origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "seeds": {
+    "native": {
+      "mural-side-right": {
+        "frame": 5800,
+        "member": "native/mural-side-right/end.state",
+        "bytes": 45982723,
+        "sha256": "efd8aa4e642dd23f87065c18d58a0d13e13a04c266363532b54aed6428e7ed18",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "shield-combos-more": {
+        "frame": 7140,
+        "member": "native/shield-combos-more/end.state",
+        "bytes": 44975672,
+        "sha256": "200a1e9a68d02a769eeb6bb4e98e88468f45f0ab9528af8e85ab34ba37998b2e",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "mural-side-right": {
+        "frame": 5800,
+        "member": "pcsx2/mural-side-right/reference-end.p2s",
+        "bytes": 17169235,
+        "sha256": "8e7d471fc03dc29813f86cb1ac2a54d112f09d305ea4beafd38bd5ea34701ec0",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "shield-combos-more": {
+        "frame": 7140,
+        "member": "pcsx2/shield-combos-more/reference-end.p2s",
+        "bytes": 16455998,
+        "sha256": "60ce35038b287260d5f08c1f5e3b65342fd6d5db76d5a4986eb905e92e060689",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "completed_processes": {
+    "native": 30,
+    "pcsx2": 29
+  },
+  "matched_commands": [
+    "stairs-up",
+    "stairs-slant",
+    "stairs-vault",
+    "late-move-center",
+    "stair-center-up",
+    "stair-center-long",
+    "stair-center-jump",
+    "landing-right",
+    "landing-left",
+    "landing-right-up",
+    "landing-left-up",
+    "balcony-edge",
+    "balcony-edge-right",
+    "balcony-edge-direct",
+    "gap-left-40",
+    "gap-left-72",
+    "gap-left-104"
+  ],
+  "same_commands_after_alignment": [
+    "cross-control",
+    "cross-double",
+    "cross-double-late"
+  ],
+  "adjusted_commands": [
+    "gorgon-ascent",
+    "gorgon-ascent-narrow",
+    "balcony-out"
+  ],
+  "native_interpreted_vu1_calls": 0,
+  "gap_control": {
+    "valid_route": {
+      "frames": 156,
+      "capture_every": 24,
+      "presses": [
+        "51:cross:9",
+        "78:cross:11"
+      ],
+      "axes": [
+        "4:lx:0:22",
+        "29:ly:0:100"
+      ]
+    },
+    "native": {
+      "anchor": "ledge-approach-right",
+      "anchor_sha256": "aaca54f62a41441efd50b709e7d533304146c602b17433b8e059e6ad2a683f88",
+      "axes_only": "Lower courtyard",
+      "with_two_jumps": "Opposite balcony with the archers"
+    },
+    "pcsx2": {
+      "anchor": "gap-vault",
+      "anchor_sha256": "181d4d51c22106472b107fac5197ba601d548a3f717d41fa3a80d18a5e509046",
+      "axes_only": "Lower courtyard",
+      "with_two_jumps": "Opposite balcony with the archers"
+    },
+    "late_variant": "At 66 and 94 frames, the changed approach and later jumps reach the opposite balcony in Reloaded and the lower courtyard in PCSX2."
+  },
+  "observations": {
+    "native": {
+      "stairs-up": {
+        "saved_frame": 6190,
+        "stop": [
+          6191,
+          30460448163,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 6180,
+            "member": "native/stairs-up/frames/frame_06180.ppm",
+            "sha256": "21e37dd7a073013fd2412d2779be18dc81c4db137b8a5bc1b2ed34f972ad1eb8"
+          }
+        ]
+      },
+      "stair-center-up": {
+        "saved_frame": 6580,
+        "stop": [
+          6581,
+          32379294962,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 6300,
+            "member": "native/stair-center-up/frames/frame_06300.ppm",
+            "sha256": "839b3fac43668d2acf135b3b5222335e2eaa997e0eee30ad71acf84f962a935a"
+          },
+          {
+            "frame": 6540,
+            "member": "native/stair-center-up/frames/frame_06540.ppm",
+            "sha256": "24d854726a34427e9bd70aae3457fd01eeeac95b8fed30cc91a13e63327f1a69"
+          }
+        ]
+      },
+      "stair-center-jump": {
+        "saved_frame": 6580,
+        "stop": [
+          6581,
+          32379294967,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 6540,
+            "member": "native/stair-center-jump/frames/frame_06540.ppm",
+            "sha256": "32e103652a96df8ce1aa0a9b3c73aeeab67de2249dd804e22525558fc9ae44a3"
+          }
+        ]
+      },
+      "balcony-out": {
+        "saved_frame": 7000,
+        "stop": [
+          7001,
+          34445745364,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 6960,
+            "member": "native/balcony-out/frames/frame_06960.ppm",
+            "sha256": "2c9ebfb3922d8bb57ab8e5aaa809ebfdbbf59df6470b30894701dfc40886e9ad"
+          }
+        ]
+      },
+      "balcony-edge-right": {
+        "saved_frame": 7290,
+        "stop": [
+          7291,
+          35872580166,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 7280,
+            "member": "native/balcony-edge-right/frames/frame_07280.ppm",
+            "sha256": "64e0ee7cd74095eba31ed56d4e2cd4678978155abce8721bf2fdd35d076ef574"
+          }
+        ]
+      },
+      "ledge-approach-right": {
+        "saved_frame": 7750,
+        "stop": [
+          7751,
+          38135835362,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 7740,
+            "member": "native/ledge-approach-right/frames/frame_07740.ppm",
+            "sha256": "32de4efd57604b1ba2a2ab906dbac52497e1debc0501fc02e69cce221b291de6"
+          }
+        ]
+      },
+      "cross-control": {
+        "saved_frame": 7906,
+        "stop": [
+          7907,
+          38903374084,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 7896,
+            "member": "native/cross-control/frames/frame_07896.ppm",
+            "sha256": "6e8f4fd414c597adc16e732424a64856d7617f280be11b50fe3e2036b0eba00c"
+          }
+        ]
+      },
+      "cross-double": {
+        "saved_frame": 7906,
+        "stop": [
+          7907,
+          38903374082,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 7896,
+            "member": "native/cross-double/frames/frame_07896.ppm",
+            "sha256": "e3e9cc27fb451aca67166b81a85d6e2d7cd344f4bb69c725218b887bf05f98f5"
+          }
+        ]
+      },
+      "cross-double-late": {
+        "saved_frame": 7946,
+        "stop": [
+          7947,
+          39100178884,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 7944,
+            "member": "native/cross-double-late/frames/frame_07944.ppm",
+            "sha256": "16c0edacf81d397ba86475f006e917c7b8cf185f0e5052d173f011bdf4dd11cb"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "stairs-up": {
+        "saved_frame": 6190,
+        "stop": [
+          6190,
+          30455218191,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 6180,
+            "member": "pcsx2/stairs-up/frames/God of War_frame06180.png",
+            "sha256": "d4c7ec3c56e860112cd192996523d80403b28d13e830df64c24711318294b149"
+          }
+        ]
+      },
+      "stair-center-up": {
+        "saved_frame": 6580,
+        "stop": [
+          6580,
+          32374064991,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 6360,
+            "member": "pcsx2/stair-center-up/frames/God of War_frame06360.png",
+            "sha256": "60cba49b8ff8ef3ad53ea8bb0528ba864854380ab66ee8a3067b450aa54f4ea8"
+          },
+          {
+            "frame": 6540,
+            "member": "pcsx2/stair-center-up/frames/God of War_frame06540.png",
+            "sha256": "8dde94940eaaebd16fe5c16efcaac3c7f394b1d8eea11b9062b0743c30326a46"
+          }
+        ]
+      },
+      "landing-left-up": {
+        "saved_frame": 7000,
+        "stop": [
+          7000,
+          34440515391,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 6960,
+            "member": "pcsx2/landing-left-up/frames/God of War_frame06960.png",
+            "sha256": "a8a9a0b20351f69a4cd4a26625ce134e9f02f5d2602b2829d7c52dffad143cf5"
+          }
+        ]
+      },
+      "balcony-out": {
+        "saved_frame": 7380,
+        "stop": [
+          7380,
+          36310160991,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 7320,
+            "member": "pcsx2/balcony-out/frames/God of War_frame07320.png",
+            "sha256": "10802b5e2dfed1c261925a01c48d687736116e3f7c0448974cbc27dfe760adfb"
+          }
+        ]
+      },
+      "balcony-edge-right": {
+        "saved_frame": 7670,
+        "stop": [
+          7670,
+          37736995791,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 7640,
+            "member": "pcsx2/balcony-edge-right/frames/God of War_frame07640.png",
+            "sha256": "02b64d89a1195759d0a7cf4442ecee6f0779c72c5cc354a3b6aaa2fcb4151942"
+          }
+        ]
+      },
+      "gap-vault": {
+        "saved_frame": 8062,
+        "stop": [
+          8062,
+          39665682831,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 8028,
+            "member": "pcsx2/gap-vault/frames/God of War_frame08028.png",
+            "sha256": "d1fe32872bdc1dbbb41f82c763ab137be1ee1585ffa7b6201a245ade8d62d408"
+          }
+        ]
+      },
+      "cross-control": {
+        "saved_frame": 8218,
+        "stop": [
+          8218,
+          40433221551,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 8208,
+            "member": "pcsx2/cross-control/frames/God of War_frame08208.png",
+            "sha256": "62e0f7136c0d6f91868da475a3ec050664769718afa66c22df8021cfaa81e066"
+          }
+        ]
+      },
+      "cross-double": {
+        "saved_frame": 8218,
+        "stop": [
+          8218,
+          40433221551,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 8208,
+            "member": "pcsx2/cross-double/frames/God of War_frame08208.png",
+            "sha256": "eb469ce75170e5b33238471c0f64ab0f00e01ba889af5246414250be247127ed"
+          }
+        ]
+      },
+      "cross-double-late": {
+        "saved_frame": 8258,
+        "stop": [
+          8258,
+          40630026351,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 8256,
+            "member": "pcsx2/cross-double-late/frames/God of War_frame08256.png",
+            "sha256": "5cfb069272bb1530fdf8bf352f9a97cd561b6b9f6bc2e4f53301baddd1fb793a"
+          }
+        ]
+      },
+      "second-balcony-early": {
+        "saved_frame": 8494,
+        "stop": [
+          8494,
+          41791174671,
+          "frame limit reached"
+        ],
+        "captures": [
+          {
+            "frame": 8448,
+            "member": "pcsx2/second-balcony-early/frames/God of War_frame08448.png",
+            "sha256": "ca0c21478c6133e03f43b311a4500688b01f817723804034f775fe1b389d90a7"
+          }
+        ]
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "ledge-approach-right": {
+        "frame": 7750,
+        "member": "native/ledge-approach-right/end.state",
+        "bytes": 46381427,
+        "sha256": "aaca54f62a41441efd50b709e7d533304146c602b17433b8e059e6ad2a683f88",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "cross-double": {
+        "frame": 7906,
+        "member": "native/cross-double/end.state",
+        "bytes": 45874557,
+        "sha256": "d7598e91133a0b5a3e206de12c1ecc73b87553b2b1d7a1984b25338dcf49d144",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      }
+    },
+    "pcsx2": {
+      "gap-vault": {
+        "frame": 8062,
+        "member": "pcsx2/gap-vault/reference-end.p2s",
+        "bytes": 17255098,
+        "sha256": "181d4d51c22106472b107fac5197ba601d548a3f717d41fa3a80d18a5e509046",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "cross-double": {
+        "frame": 8218,
+        "member": "pcsx2/cross-double/reference-end.p2s",
+        "bytes": 17264272,
+        "sha256": "fe665703f30acf5c767d4ab5f13e02587ffffe6cfc2ef21555141936ba1d7cd3",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      }
+    }
+  },
+  "outcome": "Both runtimes reach the Gorgons from the shielded-guard room with the same stair commands. Runtime-specific alignments take both to the first archer balcony and the jump start. The same two jump pulses reach the second balcony in both runs. Each axes-only replay starts with the same state as its jump replay and descends into the courtyard.",
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C794-athens-guard-exit/C794-athens-guard-exit.zip",
+      "sha256": "e94c399c9db018fbf925836ebbc466f05ed382a1c008e14f33ff0bc18ef00cfa",
+      "bytes": 93465125,
+      "members": 271
+    },
+    "setup": "Restore route.py, seal.py, selection.json and the plan files from method/ into a fresh sibling of C793. Keep the C793 and C789 proof archives, the C793 route and seal helpers and their imports, the C417 reference harness and the C788 retained runner.",
+    "commands": "Use python3 -B route.py init. For each runtime run route.py native or route.py pcsx2 with the plans listed in selection.json, in order. Keep each terminal log under its listed basename. Run seal.py after both groups finish. The evidence archive includes the raw captured frames, the terminal receipts and four checkpoints."
+  },
+  "remaining": [
+    "Rest of the climb to the hatch, unlock with the key and onward progression.",
+    "Guard and Gorgon combat resolution, campaign acceptance and timing equivalence."
+  ]
+}

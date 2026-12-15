@@ -800,6 +800,13 @@ open while independent work may continue.
   Reloaded and PCSX2. After another 780 frames of attacks, both checkpoints
   still show combat. The stairs and the hatch with the key remain open.
   [C793](../evidence/gow1-athens-mural-shields-c793.json).
+  In C794, matching inputs take both runtimes to the Gorgon landing.
+  After runtime-specific alignment, the same two jumps cross the gap
+  between the balconies. The stick-only variant descends into the lower
+  courtyard in both. Later jumps with a changed approach yield different
+  outcomes. The retained checkpoints support further validation of the
+  hatch.
+  [C794](../evidence/gow1-athens-key-balcony-crossing-c794.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
