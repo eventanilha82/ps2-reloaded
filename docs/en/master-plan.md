@@ -746,6 +746,11 @@ open while independent work may continue.
   Both reach a view of the roadblock. PCSX2 breaks through the planks and
   resumes below. Reloaded retains a checkpoint before dying in combat.
   [C775](../evidence/gow1-athens-immunity-roadblock-c775.json).
+  In C776, alternating the analog stick frees Kratos from petrification in
+  Reloaded. Strikes break the planks with the same dodge sequence as the
+  control. A fresh process reaches the lower area already observed in PCSX2.
+  The rope crossing and next save remain open.
+  [C776](../evidence/gow1-athens-roadblock-crossing-c776.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

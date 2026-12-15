@@ -264,9 +264,17 @@ O Olhar da Medusa contra uma Górgona abre o aviso de imunidade nos dois
 runtimes. A entrada de recuo mantém o aviso aberto. Acrescentar X fecha
 o aviso e devolve o movimento. Os dois avançam até avistar a barricada.
 O PCSX2 quebra as tábuas, desce ao rebaixo e retoma ali em processo novo.
-No Reloaded, a petrificação antecede a morte no combate junto à barricada.
-A travessia pelas cordas e o próximo save seguem abertos.
+Na primeira tentativa do Reloaded, a petrificação antecede a morte junto
+à barricada.
 [Aviso da Medusa e barricada](evidence/gow1-athens-immunity-roadblock-c775.json).
+
+Partindo do mesmo checkpoint do Reloaded, alternar o analógico rompe a
+petrificação. Em outro par, só a adição dos golpes muda. As tábuas cedem
+e um novo processo atravessa a abertura e desce até o rebaixo observado
+no PCSX2. A referência repete o começo da quebra até um checkpoint antes
+da descida, com três capturas iguais ao replay anterior. A travessia pelas
+cordas e o próximo save seguem abertos.
+[Quebra e passagem da barricada](evidence/gow1-athens-roadblock-crossing-c776.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "id": "C776",
+  "date": "2026-12-15",
+  "scope": "GoW I retail with ordinary controller input in C769 Reloaded GS/Metal 2x headless and the same PCSX2 reference core and software renderer as C775.",
+  "parent": "docs/evidence/gow1-athens-immunity-roadblock-c775.json",
+  "native_runner_sha256": "23c95aebb4d4935591afe8773bab0b090e9ec254afe0df2dc8a2cf1ea67dcfd8",
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "processes": {
+    "native": 17,
+    "pcsx2": 7,
+    "all_stopped_at_frame_limit": true,
+    "native_interpreted_vu1_calls": 0,
+    "card_copies_unchanged": true
+  },
+  "petrification": {
+    "same_starting_snapshot": "791d418208abfc9399a1962e9c29ed8def8794965fce3d2a5d00be1614477f75",
+    "only_input_added": "24 alternating four-frame pulses on the left stick X axis.",
+    "first_common_capture": {
+      "frame": 20208,
+      "member": "native/beam-neutral/frames/frame_20208.ppm",
+      "sha256": "8300ae90b411a449649e5970fe6c68b50d4e459a34dea1a42d3ef879a76618db"
+    },
+    "neutral_still_petrified": {
+      "frame": 20400,
+      "member": "native/beam-neutral/frames/frame_20400.ppm",
+      "sha256": "234ca9312ce3e739372b51c4efafeb54600c29f0b4dde7d1abb66381c61aaf0e"
+    },
+    "stones_and_dust": {
+      "frame": 20352,
+      "member": "native/beam-shake/frames/frame_20352.ppm",
+      "sha256": "b722862164c0de37af0d8b85072a7b608c5f0eea5007d19aa75f341c7ee3bfd4"
+    },
+    "active_standing": {
+      "frame": 20400,
+      "member": "native/beam-shake/frames/frame_20400.ppm",
+      "sha256": "97cc52a9966429436da9e367b5f6159fb4bfd642115ba7ca4ca93ab278e8459b"
+    }
+  },
+  "roadblock": {
+    "same_starting_snapshot": "791d418208abfc9399a1962e9c29ed8def8794965fce3d2a5d00be1614477f75",
+    "only_input_added": "Four repetitions of Square, Square, Triangle. Roll and movement inputs are identical to the control.",
+    "first_common_capture": {
+      "frame": 20224,
+      "member": "native/wood-roll-no-strike/frames/frame_20224.ppm",
+      "sha256": "24b48ac0b1584942f88bfe21444cadb4bed1b4887fbb513ede586ea5bf715c57"
+    },
+    "control_boards_still_in_place": {
+      "frame": 20736,
+      "member": "native/wood-roll-no-strike/frames/frame_20736.ppm",
+      "sha256": "878d6348697785556513ae7d46c8486887b86a9f62345dbf81010a35130ad7f7"
+    },
+    "attack_debris": {
+      "frame": 20672,
+      "member": "native/wood-roll-strike/frames/frame_20672.ppm",
+      "sha256": "aa1438119905c9d4de259e67826a211397538c7af91ad976ec930af31e09c280"
+    },
+    "attack_opening": {
+      "frame": 20736,
+      "member": "native/wood-roll-strike/frames/frame_20736.ppm",
+      "sha256": "17246b2c8db54272c117d93ee57150d5835c63152981f9b6268278067b50fa0c"
+    },
+    "fresh_process": {
+      "seed_sha256": "2e34bf3575a38683103abbab808794895046ea2315d78e6db2495125a3fd1ade",
+      "upper_edge": {
+        "frame": 20800,
+        "member": "native/broken-down/frames/frame_20800.ppm",
+        "sha256": "2d15f53bf0fcb5070f5f6e9be27053a312357ce846c2f4653841492353aaa825"
+      },
+      "lower_area": {
+        "frame": 21024,
+        "member": "native/broken-down/frames/frame_21024.ppm",
+        "sha256": "f7106861ce43f5c227ffcc251f7d529f542ac163d7cd38a502557de096b76404"
+      },
+      "input": "3:ly:0:144"
+    },
+    "reference_recess": {
+      "frame": 24358,
+      "member": "pcsx2/recess-held/frames/God of War_frame24358.png",
+      "sha256": "74c56a93be95c9abdbed19af52fd4a4e0d29d4bdc9d36308a79126d1ffaf47f8"
+    }
+  },
+  "reference_shortened_replay": {
+    "parent_case": "C775 pcsx2/break-roadblock",
+    "matching_retained_captures": [
+      23408,
+      23636,
+      23788
+    ],
+    "shorter_result": {
+      "frame": 23788,
+      "member": "pcsx2/ledge-before-descent/frames/God of War_frame23788.png",
+      "sha256": "4e11480b0751318306164755100dc2c5c36bf3f3e857d64863016edf8b282874"
+    },
+    "saved_frame": 23795
+  },
+  "rope_approach": {
+    "native_gap_sample": {
+      "frame": 20844,
+      "member": "native/strong-left-jump/frames/frame_20844.ppm",
+      "sha256": "5d0d578df6ee4d3d3adcc4142144c5e4e86978b9eedaa0ac0968e7c2ac7fa4f7"
+    },
+    "reference_slope_sample": {
+      "frame": 24048,
+      "member": "pcsx2/ledge-jump-right/frames/God of War_frame24048.png",
+      "sha256": "dcfbff8a43aa950778e77294af522a500f99f6d49b69ac95eddfe0c3cc77e66c"
+    },
+    "observation": "Jump trials approach the gap and reach the lower area or its slope. The recorded trials do not verify attachment or crossing."
+  },
+  "checkpoints": {
+    "native": {
+      "wood-roll-strike": {
+        "frame": 20757,
+        "member": "native/wood-roll-strike/end.state",
+        "bytes": 44952599,
+        "sha256": "2e34bf3575a38683103abbab808794895046ea2315d78e6db2495125a3fd1ade"
+      },
+      "broken-down": {
+        "frame": 21045,
+        "member": "native/broken-down/end.state",
+        "bytes": 44462972,
+        "sha256": "caee71b0adb0b230dbbfbc35cb55278bba3832123e1c27fe0d9e0c75162943cd"
+      }
+    },
+    "pcsx2": {
+      "ledge-before-descent": {
+        "frame": 23795,
+        "member": "pcsx2/ledge-before-descent/reference-end.p2s",
+        "bytes": 17772094,
+        "sha256": "35bf419e4dd256dba0a04a580c408655967d1098bdf4dfa8e091572b089e5ae7"
+      }
+    }
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C776-athens-roadblock/C776-athens-roadblock.zip",
+      "sha256": "a54ad70973dbcce25cb3a1fd4c96f5f70acb895880c54871cc92ec1c0ce99932",
+      "bytes": 104767178,
+      "members": 146
+    },
+    "setup": "Extract method/ to a fresh sibling directory of C775. Leave method/source.json in the archive and run init. Keep C775, C748 and C417 archives, the C775 route driver with its pinned support files, and the C769 runner. Local process lookup is needed and the Reloaded child retains network and write restrictions.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native native-beam.json",
+      "python3 -B route.py native native-wood.json",
+      "python3 -B route.py native native-broken.json",
+      "python3 -B route.py native native-rope.json",
+      "python3 -B route.py native native-rope-alignment.json",
+      "python3 -B route.py pcsx2 pcsx2-recess.json",
+      "python3 -B route.py pcsx2 pcsx2-ledge.json",
+      "python3 -B route.py pcsx2 pcsx2-jump.json",
+      "python3 -B seal.py"
+    ]
+  },
+  "open_gates": [
+    "Traverse the ropes and write the next in-game save in both runtimes.",
+    "Resolve state and timing differences under matched game states and finish campaign validation."
+  ]
+}

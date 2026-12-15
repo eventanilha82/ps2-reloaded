@@ -266,10 +266,17 @@ Reloaded and the next in-game save still needs validation.
 Medusa’s Gaze against a Gorgon opens the immunity notice in both runtimes.
 Retreat input keeps the notice visible. Adding Cross closes it and restores
 movement. Both advance until the roadblock comes into view. PCSX2 breaks
-the planks, descends and resumes there in a fresh process. In Reloaded,
-petrification precedes death during the fight near the roadblock.
-The rope crossing and the next save remain open.
+the planks, descends and resumes there in a fresh process. In the first
+Reloaded attempt, petrification precedes death near the roadblock.
 [Medusa notice and roadblock](../evidence/gow1-athens-immunity-roadblock-c775.json).
+
+From the same Reloaded checkpoint, alternating the analog stick breaks
+petrification. In another pair, adding strikes is the only input change.
+The planks give way, and a fresh process goes through the opening and
+descends to the lower area observed in PCSX2. The reference repeats the
+start of the break up to a checkpoint before the descent, with three captures
+matching the previous replay. The rope crossing and next save remain open.
+[Breaking and passing the roadblock](../evidence/gow1-athens-roadblock-crossing-c776.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

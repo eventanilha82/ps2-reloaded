@@ -752,6 +752,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   runtimes. Ambos avistam a barricada. O PCSX2 rompe as tábuas e retoma
   abaixo dela. O Reloaded preserva um checkpoint antes da morte no combate.
   [C775](evidence/gow1-athens-immunity-roadblock-c775.json).
+  No C776, alternar o analógico solta Kratos da petrificação no Reloaded.
+  Os golpes rompem as tábuas com a mesma sequência de esquivas do controle.
+  Uma retomada independente chega ao rebaixo já observado no PCSX2.
+  A travessia pelas cordas e o próximo save seguem abertos.
+  [C776](evidence/gow1-athens-roadblock-crossing-c776.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
