@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "id": "C758",
+  "date": "2026-12-15",
+  "scope": "GoW I NTSC-U SCUS-97399, Athens Minotaur-room approach from the paired C753 checkpoints.",
+  "parents": [
+    "docs/evidence/gow1-athens-minotaur-room-c753.json",
+    "docs/evidence/gow1-athens-pressure-plate-c754.json",
+    "docs/evidence/gow1-athens-vu-aot-c750.json"
+  ],
+  "seed": {
+    "native": {
+      "member": "native/street-gate/end.state",
+      "sha256": "cf07279c28c6225078bcff88d846d0be804db6a81ab3c7b483a5f33140931b92",
+      "bytes": 46286368,
+      "frame": 7906
+    },
+    "pcsx2": {
+      "member": "pcsx2/street-gate/reference-end.p2s",
+      "sha256": "fcc727ac4835c5d2b1ff524f805cbee8cdab01ba9fee400383c1e3095ac0e6ef",
+      "bytes": 16162618,
+      "frame": 7906
+    }
+  },
+  "input_card_sha256": "77e8ff398b239b4b84c0e49676a3a9dea36c907f6ce49f6b7fb1dd5dedd1fea6",
+  "single_process_trials": {
+    "native": 10,
+    "pcsx2": 13
+  },
+  "trial": {
+    "seed_saved_frame": 7906,
+    "base_axes_relative_to_seed": [
+      "364:lx:0:100",
+      "364:ly:245:63"
+    ],
+    "buttons": [],
+    "stop_reason": "frame limit reached",
+    "native_interpreted_vu_calls": 0,
+    "read_only_iso_and_original_card_unchanged": true,
+    "per_trial_card_sha256_unchanged": true
+  },
+  "coarse_health_meter": {
+    "native": {
+      "8266": 100,
+      "8366": 100,
+      "8466": 100,
+      "8506": 100
+    },
+    "pcsx2": {
+      "8266": 100,
+      "8366": 100,
+      "8466": 100,
+      "8506": 98
+    }
+  },
+  "adjacent_saved_frames": {
+    "native": [
+      {
+        "saved_frame": 8492,
+        "health_meter": 100,
+        "stop_frame": 8493,
+        "stop_cycles": 41786564404,
+        "state_sha256": "f240be27ff1a7e653a99cade1ae109aedf18ba63cb56a8c961168755e9b16d0e"
+      },
+      {
+        "saved_frame": 8493,
+        "health_meter": 100,
+        "stop_frame": 8494,
+        "stop_cycles": 41791484525,
+        "state_sha256": "50b296181d50599cbc1ac0e54bb946f00c7d3fb719d43162804a6a017a920858"
+      }
+    ],
+    "pcsx2": [
+      {
+        "saved_frame": 8492,
+        "health_meter": 100,
+        "stop_frame": 8492,
+        "stop_cycles": 41781335085,
+        "state_sha256": "56166906a7e2a78186e343421b387397d4391bb9b66bc419759500bfcf6e0c99"
+      },
+      {
+        "saved_frame": 8493,
+        "health_meter": 98,
+        "stop_frame": 8493,
+        "stop_cycles": 41786255205,
+        "state_sha256": "d5a4a043f0553bbfe0e0995d66cfc81d4a80285cf91311e89daed80b764074ce"
+      }
+    ]
+  },
+  "input_timing_controls": {
+    "saved_frame": 8506,
+    "shift_frames": 16,
+    "native": {
+      "idle": {
+        "health_meter": 96,
+        "axes_relative_to_seed": []
+      },
+      "early": {
+        "health_meter": 100,
+        "axes_relative_to_seed": [
+          "348:lx:0:100",
+          "348:ly:245:63"
+        ]
+      },
+      "late": {
+        "health_meter": 100,
+        "axes_relative_to_seed": [
+          "380:lx:0:100",
+          "380:ly:245:63"
+        ]
+      },
+      "baseline": {
+        "health_meter": 100,
+        "axes_relative_to_seed": [
+          "364:lx:0:100",
+          "364:ly:245:63"
+        ]
+      }
+    },
+    "pcsx2": {
+      "idle": {
+        "health_meter": 96,
+        "axes_relative_to_seed": []
+      },
+      "early": {
+        "health_meter": 98,
+        "axes_relative_to_seed": [
+          "348:lx:0:100",
+          "348:ly:245:63"
+        ]
+      },
+      "late": {
+        "health_meter": 100,
+        "axes_relative_to_seed": [
+          "380:lx:0:100",
+          "380:ly:245:63"
+        ]
+      },
+      "baseline": {
+        "health_meter": 98,
+        "axes_relative_to_seed": [
+          "364:lx:0:100",
+          "364:ly:245:63"
+        ]
+      }
+    }
+  },
+  "retained_checkpoints": {
+    "native": {
+      "move-8493": {
+        "frame": 8493,
+        "sha256": "50b296181d50599cbc1ac0e54bb946f00c7d3fb719d43162804a6a017a920858",
+        "member": "native/move-8493/end.state",
+        "bytes": 45356090
+      },
+      "shiftmp16-8506": {
+        "frame": 8506,
+        "sha256": "e9c5c00fa5c979826edd2acd3eb5030245e8454102df71747e878e5a0c5b3bd8",
+        "member": "native/shiftmp16-8506/end.state",
+        "bytes": 45390514
+      }
+    },
+    "pcsx2": {
+      "move-8493": {
+        "frame": 8493,
+        "sha256": "d5a4a043f0553bbfe0e0995d66cfc81d4a80285cf91311e89daed80b764074ce",
+        "member": "pcsx2/move-8493/reference-end.p2s",
+        "bytes": 16217775
+      },
+      "shiftmp16-8506": {
+        "frame": 8506,
+        "sha256": "5781e29908498d419d97c89ba431286d0a5f8739c5acea61117c856f9995ab38",
+        "member": "pcsx2/shiftmp16-8506/reference-end.p2s",
+        "bytes": 16134255
+      }
+    }
+  },
+  "reproduction": {
+    "setup": "python3 -B probe.py init",
+    "replay": "python3 -B probe.py observe",
+    "seal": "python3 -B seal.py",
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C758-athens-first-contact/C758-athens-first-contact.zip",
+      "sha256": "b4862bbe16e3f72b0032765dc7f6851394435ed1058eba5bac1d46f59ea3b74a",
+      "bytes": 73668625,
+      "members": 97
+    }
+  },
+  "open_gates": [
+    "Observed difference in the health-meter field before the petrification command. The paired checkpoints have distinct runtime clocks and the measurement does not identify the cause.",
+    "A 16-frame movement delay preserved reference health through frame 8506. The delayed trial stops before the spell and gate crossing.",
+    "Cross-runtime route completion and campaign acceptance remain open."
+  ]
+}

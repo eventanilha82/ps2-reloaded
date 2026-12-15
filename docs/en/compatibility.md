@@ -207,6 +207,12 @@ inputs, PCSX2 remains in the room. The difference repeats without restoring
 between inputs. Both checkpoints remain available for continued testing.
 [Floor switch and gate](../evidence/gow1-athens-pressure-plate-c754.json).
 
+On the approach before the cast, the saves show the PCSX2 health field
+drop from 100 to 98 between frames 8492 and 8493. Reloaded stays at 100.
+After delaying movement by 16 frames, both show 100 in the frame-8506
+save. Crossing with the delayed input remains in validation.
+[Approach](../evidence/gow1-athens-approach-c758.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.

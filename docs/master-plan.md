@@ -705,6 +705,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A diferença também aparece em processo único por runtime. O controle
   sem o feitiço fica do lado da sala nos dois.
   [C754](evidence/gow1-athens-pressure-plate-c754.json).
+  O C758 compara a aproximação com analógico e sem botões a partir do
+  quadro 7906. Nos estados salvos dos quadros 8492 e 8493, a vida
+  indicada vai de 100 a 98 no PCSX2 e permanece em 100 no Reloaded.
+  Atrasar o movimento em 16 quadros deixa a vida em 100 nos dois no
+  estado salvo do quadro 8506. A causa e a travessia com esse ajuste seguem
+  abertas. [C758](evidence/gow1-athens-approach-c758.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

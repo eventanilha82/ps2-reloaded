@@ -205,6 +205,12 @@ o PCSX2 permanece na sala. Essa diferença se repete sem retomadas entre
 os comandos. Os dois checkpoints ficam disponíveis para continuar o teste.
 [Placa e grade](evidence/gow1-athens-pressure-plate-c754.json).
 
+Na aproximação anterior ao feitiço, os estados salvos mostram a vida
+indicada cair de 100 para 98 no PCSX2 entre os quadros 8492 e 8493.
+Reloaded mantém 100. Com o movimento atrasado em 16 quadros, ambos
+marcam 100 no quadro salvo 8506. A travessia com esse comando continua
+em validação. [Aproximação](evidence/gow1-athens-approach-c758.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

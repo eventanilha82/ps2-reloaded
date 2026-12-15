@@ -698,6 +698,12 @@ open while independent work may continue.
   remains in the room. The difference also appears in a single process
   per runtime. Both controls without the spell stay on the room side.
   [C754](../evidence/gow1-athens-pressure-plate-c754.json).
+  C758 compares the analog approach from frame 7906 with no buttons
+  pressed. In saves at frames 8492 and 8493, the health field drops
+  from 100 to 98 in PCSX2 and stays at 100 in Reloaded. Delaying
+  movement by 16 frames leaves both health fields at 100 in the
+  frame-8506 save. The cause and crossing with the delayed input
+  remain open. [C758](../evidence/gow1-athens-approach-c758.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
