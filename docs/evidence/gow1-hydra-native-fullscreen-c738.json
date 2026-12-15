@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "id": "C738",
+  "date": "2026-12-15",
+  "build_revision": "7d013244d6b70ad042826fcda8259a75e2d33903",
+  "m4_arm64": true,
+  "game": "God of War I SCUS_973.99",
+  "scene": "The Hydra Attacks: altar, chests, deck, cinematic and combat",
+  "backend": "GS/Metal",
+  "mixer": "web-recomp",
+  "runner_sha256": "fd75a7629f71732b2364766a4637878cae34f3c3b11ead5468adc214409dac8f",
+  "present_probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+  "audio_device": {
+    "status": 0,
+    "available": 1,
+    "transport": 1651274862
+  },
+  "previous_receipt": "docs/evidence/gow1-hydra-metal-scale-c636.json",
+  "previous_proof_sha256": "60c24ef924d5b36e7e080ac819ac9c2b4dc6acd81097a0eafdf8d437ba2269b1",
+  "guest_frames": 5460,
+  "headless_preview": {
+    "stop": [
+      8580,
+      42214614842,
+      "frame limit reached"
+    ],
+    "interpreted_VU1": 0,
+    "captures": {
+      "frame_03680.ppm": "398697450ea28281b02bf9d8055e14ea51c250c1e86d8e3ef85ff0c99fcb68ae",
+      "frame_04600.ppm": "2d6d56b62be57d28a3adcb6809dd594a03bba6a412b5f2435b5eac7448f1efd9",
+      "frame_05520.ppm": "a5cf015a80bb0469ca60468da48a5386c16e070a62ebf7111888a8a3fe52d245",
+      "frame_06440.ppm": "fc3355ce8583c2c7248e862c5353c2748f51f7a55aa3dd5ee82c1062f670aade",
+      "frame_07360.ppm": "7ce6274f6f6a5ad482281dc0e4eafae3c0365c57224426943eddffdd97247047",
+      "frame_08280.ppm": "829322b313ae08e7cb1e137a5e13e6ce86087c48923e9a9bcafd1a1f04ddace7"
+    }
+  },
+  "warmup_excluded_ms": 5000,
+  "cases": {
+    "4x-full": {
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "scale": 4,
+      "mode": "full",
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 4372384,
+        "consumed": 4372384,
+        "callbacks": 4271,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "drawable_px": [
+        4480,
+        2520
+      ],
+      "raster_px": [
+        2048,
+        1792
+      ],
+      "trace_accounting": {
+        "capacity": 16384,
+        "acquisition_count": 5148,
+        "published_acquisitions": 5148,
+        "callbacks": 5148,
+        "callbacks_with_zero_presented_time": 7,
+        "positive_callbacks": 5141,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.498833
+      },
+      "present": {
+        "intervals": 4919,
+        "measured_seconds": 86.434,
+        "presentations_per_second": 56.911,
+        "p50_ms": 16.66675,
+        "p95_ms": 33.333417,
+        "p99_ms": 33.333625,
+        "max_ms": 100.000417,
+        "over_25_ms": 260
+      },
+      "longest_focused_seconds": 86.434,
+      "at_least_60_seconds_focused": true,
+      "host_medians_in_focus": {
+        "GS_cadence_fps": 59.9,
+        "CPU_pct_one_core": 36.0,
+        "GPU_command_ms_per_host_frame": 1.53,
+        "EE_wait_pct": 73.0,
+        "VU_wait_pct": 100.0,
+        "GS_wait_pct": 80.5,
+        "resident_MB": 412.0,
+        "audio_queue_ms": 87.0
+      },
+      "focused_host_samples": 90,
+      "checkpoint_sha256": "2bee72180db15627088b2edfc0b7f351ab6b409b2de4842e4a591d5d28d9fd41"
+    }
+  },
+  "failure": null,
+  "incomplete_cases": {},
+  "earlier_sustained_proof_sha256": "77dfd993b7f485ccc85fccc9fe816eef668f4f6593d80cdc59dd1cb812d36f3a",
+  "uhd_window_control_proof_sha256": "bc7d1aca4abeae0f1e273ee857afa9c727762a391e2496e03cea4eaebcb01863",
+  "host_before": {
+    "utc": "2026-12-15T09:45:48.896615+00:00",
+    "load_average": [
+      15.06201171875,
+      14.57373046875,
+      9.27880859375
+    ],
+    "concurrent_work": "C733 Windows QEMU guest running at measurement setup.",
+    "scope": "Physical Apple M4 and C736 expanded runner in AppKit fullscreen at scale 4."
+  },
+  "candidate_origin_sha256": "edb0d4ae78cc5644f9c2ba7df3b8bc40a643190f6a47c17cd77422a19ac14d48",
+  "package_sha256": "df0b04e163ca03f781254baea99d2bc38896c7792e0fd44a5d65f2128e436cc3",
+  "headless_2x_proof_sha256": "b35753ce38d77d3dc464f68fa37a49ef2da06a1bfdb8da484904ddc844bbb686",
+  "headless_4x_proof_sha256": "025939fba3cc02bcd36802143a5ce4bc4aa67c3543449197b5a03edf195bc400",
+  "scope": "Scene- and build-specific Apple M4 replay with actual CAMetalDrawable display times and built-in CoreAudio counters. The C681 expanded AOT runner enters AppKit fullscreen at 4x. Listening, fidelity and performance of the production package still require qualification.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-15/C738-hydra-native-fullscreen/C738-hydra-native-fullscreen-proof.zip",
+    "sha256": "63c0ead5ccd9b71efd286f45fe7357c42e16989864f2da95fa159fb01bef260b",
+    "bytes": 624116,
+    "entries": 23,
+    "verification_file_sha256": "661ba8919c67cb4539446b52973bd7b2f5bbda2774d288441511e3c5aa0c171c",
+    "trace_parser_sha256": "d37b0c1a1cd4382d6cf36043af673266b50a55548a894a0af095d41c715eb933"
+  },
+  "reproduction": {
+    "prepare": "Use a new sibling directory and copy run.py from the archive.",
+    "run": "python3 -B run.py, then inspect the preview and send measure to the process.",
+    "verify": "python3 -B .work/m6-native-window/2026-12-15/C738-hydra-native-fullscreen/analyze.py"
+  }
+}

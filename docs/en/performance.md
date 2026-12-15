@@ -470,6 +470,24 @@ successful return of `nextDrawable`. Measuring acquisition duration
 also requires its start time.
 [C648](../evidence/gow2-lahkesis-drawable-gap-c648.json).
 
+### Sustained Hydra presentation at 4×
+
+The same runner with compiled VU1 replays 5,460 frames from the altar to
+combat on Apple M4. Both runs use a 2048×1792 internal raster and measure
+drawable presentation times with the game in focus after initial warmup.
+
+| Mode and drawable resolution | Time in focus | Presentations/s | p99 | Intervals above 25 ms |
+|---|---:|---:|---:|---:|
+| UHD window, 3840×2160 | 86.28 s | 59.74 | 16.67 ms | 16 |
+| Native fullscreen, 4480×2520 | 86.43 s | 56.91 | 33.33 ms | 260 |
+
+The GS reports a median of 59.9 FPS in both sessions. Built-in audio
+records zero underruns in 4,271 callbacks per session. The fullscreen
+measurement confirms longer intervals between displayed frames on this
+route. Both setups record a running Windows VM.
+[UHD window C736](../evidence/gow1-hydra-expanded-display-c736.json) ·
+[Fullscreen C738](../evidence/gow1-hydra-native-fullscreen-c738.json).
+
 ## GPU raster
 
 The GoW II Palace profile at 2× on Apple M4 places about 96% of summed GPU

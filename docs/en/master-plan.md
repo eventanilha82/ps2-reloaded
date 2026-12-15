@@ -1954,6 +1954,12 @@ and full campaigns explicit.
   16.67 ms, with peaks of 33.33 ms at 2× and 83.33 ms at 4×. Listening,
   fidelity and performance in the default package flow remain open.
   [C736](../evidence/gow1-hydra-expanded-display-c736.json).
+  C738 uses the same runner at 4× in native 4480×2520 fullscreen. Over
+  86.43 continuous seconds in focus, it measures 56.91 presentations/s,
+  a p99 of 33.33 ms and a maximum of 100.00 ms. It records zero interpreted
+  VU1 calls and zero underruns in 4,271 CoreAudio callbacks. Fullscreen at
+  this resolution remains below the target of approximately 60.
+  [C738](../evidence/gow1-hydra-native-fullscreen-c738.json).
 - [x] Opt-in native GS CLI flow: `build-gs`, `verify/run --native-gs`, atomic
   publication and resources independent of build caches; own program at
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).

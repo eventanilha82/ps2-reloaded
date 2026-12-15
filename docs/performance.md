@@ -482,6 +482,25 @@ marca o retorno bem-sucedido de `nextDrawable`. Para medir a
 duração da aquisição, falta registrar seu início.
 [C648](evidence/gow2-lahkesis-drawable-gap-c648.json).
 
+### Cadência sustentada da Hydra em 4×
+
+O mesmo runner com VU1 compilada percorre 5.460 quadros do altar ao
+combate no Apple M4. As duas execuções usam raster interno de 2048×1792
+e medem o horário de apresentação dos drawables com o jogo em foco após
+o aquecimento inicial.
+
+| Modo e resolução do drawable | Tempo em foco | Apresentações/s | p99 | Intervalos acima de 25 ms |
+|---|---:|---:|---:|---:|
+| Janela UHD, 3840×2160 | 86,28 s | 59,74 | 16,67 ms | 16 |
+| Tela cheia nativa, 4480×2520 | 86,43 s | 56,91 | 33,33 ms | 260 |
+
+O GS registra mediana de 59,9 FPS nas duas sessões. A saída integrada
+registra zero faltas em 4.271 callbacks por sessão. A medição de tela
+cheia confirma intervalos mais longos entre quadros exibidos nesse
+trecho. A preparação de ambas as sessões registra a VM Windows em execução.
+[Janela UHD C736](evidence/gow1-hydra-expanded-display-c736.json) ·
+[Tela cheia C738](evidence/gow1-hydra-native-fullscreen-c738.json).
+
 ## Raster GPU
 
 O perfil de GoW II no Palácio, em 2× no Apple M4, concentra cerca de 96% da

@@ -1977,6 +1977,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   com máximos de 33,33 ms em 2× e 83,33 ms em 4×. Escuta, fidelidade e
   desempenho do pacote no fluxo padrão continuam em homologação.
   [C736](evidence/gow1-hydra-expanded-display-c736.json).
+  O C738 usa o mesmo runner em 4× com tela cheia nativa de 4480×2520.
+  Em 86,43 s contínuos em foco, mede 56,91 apresentações/s, p99 de 33,33 ms
+  e máximo de 100,00 ms. A VU1 tem zero chamadas interpretadas e o
+  CoreAudio registra zero faltas em 4.271 callbacks. A cadência de tela
+  cheia nessa resolução segue abaixo da meta de aproximadamente 60.
+  [C738](evidence/gow1-hydra-native-fullscreen-c738.json).
 - [x] Fluxo GS nativo opt-in na CLI: `build-gs`, `verify/run --native-gs`,
   publicação atômica e recursos independentes do cache; programa próprio em
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
