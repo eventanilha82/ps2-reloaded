@@ -664,6 +664,8 @@ shared CLI snapshots and tests: synthetic ISO reading, Unicode/space paths,
 malformed metadata and absent builds. The ISO reader comes from the pinned
 runtime. Reports bind the `.exe`, lockfile and reader revision; read-only
 fixtures are preserved during the checks.
+The preflight exercises extraction and cache reuse for a ZIP dependency
+with an incompatible `tar.exe` on the tool path.
 Help displays the canonical `ps2-reloaded` command on all three systems; the
 compiled Windows file has the `.exe` extension. The Rust verifier uses the SDK
 PE parser to check PE32+ and CPU architecture with bounded header reads. Mach-O

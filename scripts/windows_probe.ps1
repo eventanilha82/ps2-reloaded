@@ -361,6 +361,13 @@ $linkGuard = Invoke-ProbeStep -Name 'GS-cache-hardlink-guard' -Executable $tools
 if ($linkGuard -notmatch '(?m)^test result: ok[.] 1 passed; 0 failed; 0 ignored;') {
     throw 'Missing native Windows hardlink rejection and handle-release control.'
 }
+$archiveTest = Invoke-ProbeStep -Name 'GS-system-tar' -Executable $tools['cargo'].path -Arguments @(
+    'test', '--release', '--locked', '-p', 'runtime-bridge',
+    'gs_windows::compact_cache_tests::pinned_dependency_is_extracted_and_reused_in_a_short_source_directory',
+    '--', '--exact', '--test-threads=1') -Seconds 120
+if ($archiveTest -notmatch '(?m)^test result: ok[.] 1 passed; 0 failed; 0 ignored;') {
+    throw 'Missing native Windows ZIP extraction and cache reuse control.'
+}
 $gsSourceReport = [ordered]@{
     source_commit = $gsRecipe.pcsx2_commit; archive_SHA256 = $archiveHash
     recipe_SHA256 = (Get-FileHash -LiteralPath $gsRecipePath -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -370,7 +377,8 @@ $gsSourceReport = [ordered]@{
     helpers_SHA256 = $gsRecipe.helpers_output_sha256; preparer_PE32plus_AMD64 = $true
     preparer_SHA256 = (Get-FileHash -LiteralPath $preparer -Algorithm SHA256).Hash.ToLowerInvariant()
     cold_and_warm_preparation_passed = $true; warm_sources_unchanged = $true
-    native_hardlink_guard_and_handle_release_passed = $true; GS_or_guest_CPU_started = $false
+    native_hardlink_guard_and_handle_release_passed = $true; windows_system_tar_passed = $true
+    GS_or_guest_CPU_started = $false
 }
 # The production logged-process adapter must own descendants before any tool
 # starts executing. Use native own fixtures, observing both live process handles.

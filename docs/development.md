@@ -668,6 +668,8 @@ os snapshots e os testes de CLI compartilhados: leitura de ISOs sintéticas,
 caminhos com Unicode/espaços, metadados inválidos e ausência de builds. O leitor
 ISO vem do runtime fixado. Os relatórios vinculam o `.exe`, lockfile e revisão
 do leitor; as fixtures somente leitura são preservadas durante as verificações.
+A pré-verificação exercita a extração e a reutilização do cache de uma
+dependência ZIP com um `tar.exe` incompatível no caminho de ferramentas.
 A ajuda apresenta o comando canônico `ps2-reloaded` nos três sistemas; no
 Windows, o arquivo compilado tem a extensão `.exe`. O verificador Rust usa
 o parser PE do SDK para conferir PE32+ e a arquitetura da CPU, com leitura de
