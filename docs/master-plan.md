@@ -846,6 +846,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A vida lida no retorno é 73 nos dois. Ao fim do trecho de combate, é
   62 no Reloaded e 63 no PCSX2. A barreira permanece nas capturas finais.
   [C806](evidence/gow1-athens-rooftop-encounter-c806.json).
+  No C810, o Metal com a correção CRT repete a entrada no combate do C806
+  com os mesmos ciclos, RAM do EE e valores do HUD. A partir dos estados de
+  luta de cada runtime, três sequências iguais somam 1.990 quadros por lado.
+  As esquivas aproximam Kratos do baú, ainda fechado nas amostras, que
+  mostram o combate em andamento. Os estados finais registram vida 27
+  no Reloaded e 42 no PCSX2. A vitória e o próximo save seguem abertos.
+  [C810](evidence/gow1-athens-rooftop-fight-c810.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

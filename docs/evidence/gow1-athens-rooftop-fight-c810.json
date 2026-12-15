@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "id": "C810",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Continue the live Athens rooftop room fight in headless Metal at 2× and the pinned PCSX2 software reference. Use independent save states and the same relative input plans.",
+  "parents": [
+    "docs/evidence/gow1-athens-rooftop-encounter-c806.json",
+    "docs/evidence/gs-native-crt-smode1-c808.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "input_cards_preserved": true,
+  "original_iso_preserved": true,
+  "native_entry": {
+    "seed": {
+      "member": "retail/room-left.state",
+      "sha256": "159e6deb7a09b565feac45237509fc7dccd2a81a467c2b71480ceea7397ddfe2",
+      "bytes": 43311168,
+      "frame": 21546,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "states": {
+      "room-scene": {
+        "stop": [
+          22477,
+          110589522490,
+          "frame limit reached"
+        ],
+        "frame": 22476,
+        "state_sha256": "892b90cb628b87f7c2285f41707e698003e6e320b454448e9af352c00efd1639",
+        "seed_sha256": "159e6deb7a09b565feac45237509fc7dccd2a81a467c2b71480ceea7397ddfe2",
+        "ram_sha256": "059f2531e17b26edbcc9d3b5ae1da302b77a2e799fe1f000bbccdec7a6835dcb",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "smode1": 31146984708,
+        "hud": {
+          "HealthMeter_Value": 73,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        }
+      },
+      "return-to-gameplay": {
+        "stop": [
+          22927,
+          112803576481,
+          "frame limit reached"
+        ],
+        "frame": 22926,
+        "state_sha256": "41e64ad359cd0d296799e9bacf991193e92695af5812cf0399133ee1c3922621",
+        "seed_sha256": "892b90cb628b87f7c2285f41707e698003e6e320b454448e9af352c00efd1639",
+        "ram_sha256": "b3f42d4a52fd58e61433ad477500ddef4a0df9a153f477f31cc07e4a9fa4df4a",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "smode1": 31146984708,
+        "hud": {
+          "HealthMeter_Value": 73,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        }
+      },
+      "room-first-fight": {
+        "stop": [
+          23625,
+          116237820244,
+          "frame limit reached"
+        ],
+        "frame": 23624,
+        "state_sha256": "516f0bd1a19a9829545ed9bacb969afe8bd81217cfe35933ba3edd9ec698864d",
+        "seed_sha256": "41e64ad359cd0d296799e9bacf991193e92695af5812cf0399133ee1c3922621",
+        "ram_sha256": "7f52c9d672563bd6f78f0715267802c384a16be8ca21acb900c95c0500f526ed",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "smode1": 31146984708,
+        "hud": {
+          "HealthMeter_Value": 62,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 2,
+          "HitCounter_Event": -1
+        }
+      }
+    },
+    "checks": "All three Metal carry-through runs have the original C806 EE RAM, cycles and HUD values with zero interpreted VU1 calls. The cinematic-end state matches C808 exactly. The corrected SMODE1 persists without a new SetGsCrt call."
+  },
+  "paired_starting_checkpoints": {
+    "native": {
+      "sha256": "516f0bd1a19a9829545ed9bacb969afe8bd81217cfe35933ba3edd9ec698864d",
+      "frame": 23624,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "sha256": "7536edd627a7daa708fba085f6da6c2c75d47355e7410bb60ea2d9060778e2f0",
+      "frame": 23936,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "matching_relative_frames_per_runtime": 1990,
+  "observations": [
+    {
+      "case": "extend-combo",
+      "seed": "room-first-fight",
+      "relative_frames": 808,
+      "capture_stride": 168,
+      "observation": "Both runtimes keep fighting with the same Square, Square, Triangle sequences. The selected captures show fallen and active enemies. The sampled health is 44 in Reloaded and 59 in PCSX2.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            24433,
+            120213277201,
+            "frame limit reached"
+          ],
+          "saved_frame": 24432,
+          "state_sha256": "ac9b0c077dc8b954ababaa94bfe011ac24e4337beb1368d43f82ed8fb5149f99",
+          "seed_sha256": "516f0bd1a19a9829545ed9bacb969afe8bd81217cfe35933ba3edd9ec698864d",
+          "health": 44,
+          "hit_counter": 0,
+          "capture_examples": [
+            {
+              "frame": 23856,
+              "member": "native/extend-combo/frames/frame_23856.ppm",
+              "sha256": "3ab6d047855a66a9e79d13748052777b708910ec1c806837a93b17f8b8e189c9"
+            },
+            {
+              "frame": 24360,
+              "member": "native/extend-combo/frames/frame_24360.ppm",
+              "sha256": "261ad451e222135fc1bc937476e387a1b3c5e0ccfe39391701d2885e9c7eff8f"
+            }
+          ],
+          "vu1_interpreted_calls": 0,
+          "smode1": "0x0000000740814504"
+        },
+        "pcsx2": {
+          "stop": [
+            24744,
+            121743125325,
+            "frame limit reached"
+          ],
+          "saved_frame": 24744,
+          "state_sha256": "c1e57ad3bad8d25036d476afe23d71a26a0f9ae5bdeb91fba5b12380832f2c38",
+          "seed_sha256": "7536edd627a7daa708fba085f6da6c2c75d47355e7410bb60ea2d9060778e2f0",
+          "health": 59,
+          "hit_counter": 0,
+          "capture_examples": [
+            {
+              "frame": 24360,
+              "member": "pcsx2/extend-combo/frames/God of War_frame24360.png",
+              "sha256": "bc986415ff03d64ae945540d65860938e6c9568fcf15308c064248af5152d29e"
+            },
+            {
+              "frame": 24696,
+              "member": "pcsx2/extend-combo/frames/God of War_frame24696.png",
+              "sha256": "a8ae9c794dcd489174922970bc49909a8d29f486ae9f5fa1e1023d0ae7cbe182"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "cross-to-chest",
+      "seed": "extend-combo",
+      "relative_frames": 690,
+      "capture_stride": 144,
+      "observation": "With the same movement, interactions, and attacks, sampled views show active combat and a closed chest. The final states record 37 health in Reloaded and 47 in PCSX2.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            25123,
+            123608160006,
+            "frame limit reached"
+          ],
+          "saved_frame": 25122,
+          "state_sha256": "b344075967570d1b5c2856c1b4e63226a87e274ae1ddb8eb7bb9d2e7db53ef43",
+          "seed_sha256": "ac9b0c077dc8b954ababaa94bfe011ac24e4337beb1368d43f82ed8fb5149f99",
+          "health": 37,
+          "hit_counter": 5,
+          "capture_examples": [
+            {
+              "frame": 24768,
+              "member": "native/cross-to-chest/frames/frame_24768.ppm",
+              "sha256": "d99e9e3f3dea3793939e4171f6180978d81ab8472d555a2d8b23a37b3d8ff486"
+            },
+            {
+              "frame": 25056,
+              "member": "native/cross-to-chest/frames/frame_25056.ppm",
+              "sha256": "e648c37a516de4bb8f412aa03c224aa666dfca410a7c127f4065c088507ecd65"
+            }
+          ],
+          "vu1_interpreted_calls": 0,
+          "smode1": "0x0000000740814504"
+        },
+        "pcsx2": {
+          "stop": [
+            25434,
+            125138008125,
+            "frame limit reached"
+          ],
+          "saved_frame": 25434,
+          "state_sha256": "5f66937e90f706cd3e97b94c2568e7e26adfe2b0f9031925e45d1f33eaa3d107",
+          "seed_sha256": "c1e57ad3bad8d25036d476afe23d71a26a0f9ae5bdeb91fba5b12380832f2c38",
+          "health": 47,
+          "hit_counter": 6,
+          "capture_examples": [
+            {
+              "frame": 24912,
+              "member": "pcsx2/cross-to-chest/frames/God of War_frame24912.png",
+              "sha256": "64b66f39497641143c5ed3f74c3815f18e8821e62c02217485e2fc7699316324"
+            },
+            {
+              "frame": 25344,
+              "member": "pcsx2/cross-to-chest/frames/God of War_frame25344.png",
+              "sha256": "1978ee6501aca985706f927110615ed1c31830ad86d66583eaf94cc8bfc031c4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "roll-to-chest",
+      "seed": "cross-to-chest",
+      "relative_frames": 492,
+      "capture_stride": 144,
+      "observation": "Matching right-stick dodges and movement bring Kratos closer to the chest in both runtimes. PCSX2 reaches the side of the chest, with the red barrier visible at the final capture. The chest is closed in the selected captures. The sampled health is 27 in Reloaded and 42 in PCSX2.",
+      "runtime_receipts": {
+        "native": {
+          "stop": [
+            25615,
+            126028859044,
+            "frame limit reached"
+          ],
+          "saved_frame": 25614,
+          "state_sha256": "5fd441b44ff2ca07a203ee5acd80104839e5a23d175fee126a9825fecf8e19f2",
+          "seed_sha256": "b344075967570d1b5c2856c1b4e63226a87e274ae1ddb8eb7bb9d2e7db53ef43",
+          "health": 27,
+          "hit_counter": 0,
+          "capture_examples": [
+            {
+              "frame": 25344,
+              "member": "native/roll-to-chest/frames/frame_25344.ppm",
+              "sha256": "0165d4fdd20e1ec945bbfd8c5c65a7370cc731662807064223ec3879729381b8"
+            },
+            {
+              "frame": 25488,
+              "member": "native/roll-to-chest/frames/frame_25488.ppm",
+              "sha256": "a177f5ab86c4077fea1e790f6240f86dfe70179fc28a0d41e6de1a5ed307e67b"
+            }
+          ],
+          "vu1_interpreted_calls": 0,
+          "smode1": "0x0000000740814504"
+        },
+        "pcsx2": {
+          "stop": [
+            25926,
+            127558707165,
+            "frame limit reached"
+          ],
+          "saved_frame": 25926,
+          "state_sha256": "e2d955159118601de5fa5d56e49213191d46865ee3568b68e11be6ff97eedf20",
+          "seed_sha256": "5f66937e90f706cd3e97b94c2568e7e26adfe2b0f9031925e45d1f33eaa3d107",
+          "health": 42,
+          "hit_counter": 0,
+          "capture_examples": [
+            {
+              "frame": 25632,
+              "member": "pcsx2/roll-to-chest/frames/God of War_frame25632.png",
+              "sha256": "6256ebd2d5008b2d2a11515d3d64004ce5f571eebb4ee984ab91b48208b37394"
+            },
+            {
+              "frame": 25920,
+              "member": "pcsx2/roll-to-chest/frames/God of War_frame25920.png",
+              "sha256": "31560f28c852d33e78287b2ae461db71d2f2456e22b2f3c6b7d3dac581fbc52f"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/roll-to-chest/end.state",
+      "sha256": "5fd441b44ff2ca07a203ee5acd80104839e5a23d175fee126a9825fecf8e19f2",
+      "bytes": 45367677,
+      "frame": 25614,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "member": "pcsx2/roll-to-chest/reference-end.p2s",
+      "sha256": "e2d955159118601de5fa5d56e49213191d46865ee3568b68e11be6ff97eedf20",
+      "bytes": 17845912,
+      "frame": 25926,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "completed_gameplay_processes": {
+    "entry_on_native": 3,
+    "paired_native": 3,
+    "paired_reference": 3
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C810-athens-rooftop-fight/C810-athens-rooftop-fight.zip",
+      "sha256": "81450afb17c22ab86889905651d1f891877aa0514607e03887c9a4d6d8f11b90",
+      "bytes": 48981726,
+      "members": 71
+    },
+    "recipe_members": [
+      "method/route.py",
+      "method/seal.py",
+      "method/selection.json",
+      "method/extend-combo.json",
+      "method/cross-to-chest.json",
+      "method/roll-to-chest.json"
+    ],
+    "cleanup_member": "method/trash.py",
+    "setup": "Extract the recipe members by basename to a fresh sibling directory of C806 and C804. Keep their route and seal helpers, the pinned C417 worker and core, the C806 and C808 replay archives, the C808 Metal runner, the C789 card archive, and the original read-only ISO. Run the replay processes where macOS permits sandbox-exec to apply the contained policy.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py carry",
+      "python3 -B route.py native PLAN.json",
+      "python3 -B route.py pcsx2 PLAN.json",
+      "python3 -B seal.py"
+    ],
+    "run_order": "After init and carry, run both runtimes sequentially for each selected plan in the order listed in selection.json, then seal.",
+    "run_receipts": "index.json contains the full samples, saved EE clocks, HUD values and checkpoint lineage. Every successful run stops at its frame cap and reaps its process group."
+  },
+  "harness_recoveries": [
+    {
+      "member": "preflights/pcsx2-fsize/result.json",
+      "result": "The 96 MiB file-size cap interrupted the reference at host-memory initialization with signal 25. Use the cap for the Metal runner and keep the prelaunch space and bounded replay checks for PCSX2."
+    },
+    {
+      "member": "preflights/pcsx2-ipc/C309-ref-extend-combo.worker.log",
+      "result": "The first retry found the previous worker's IPC directory before spawning the core. Isolating both incomplete attempts allowed the same input plan to run."
+    },
+    {
+      "member": "method/seal-import.log",
+      "result": "The first packaging command found a name collision between private Python helpers. Loading the case scripts by path packaged the existing results without repeating gameplay."
+    }
+  ],
+  "limits": [
+    "The matched schedules start from independent states. Health and hit-counter differences remain visible and the captures provide sampled observations only.",
+    "The sampled captures show combat while the final checkpoints record health. Reopening those final checkpoints, opening the chest, recovering health, clearing the barrier, and reaching the next in-game save remain unverified.",
+    "Metal was headless. This sample does not qualify on-screen presentation, physical audio, or a complete campaign."
+  ]
+}

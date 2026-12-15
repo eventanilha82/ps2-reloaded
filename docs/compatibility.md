@@ -345,8 +345,11 @@ o checkpoint do telhado em um processo novo e entra na sala pela porta.
 [Travessia até o telhado dos baús](evidence/gow1-athens-upper-landing-c804.json).
 Na sala dos telhados, a mesma entrada dispara a cinemática de apresentação
 do inimigo, devolve o controle e acerta golpes nos dois runtimes. As
-capturas finais ainda mostram a barreira. A vitória e o próximo save
-continuam pendentes. [Combate nos telhados](evidence/gow1-athens-rooftop-encounter-c806.json).
+capturas finais do C806 ainda mostram a barreira. No C810, as esquivas
+aproximam Kratos do baú enquanto a luta continua nas amostras. Os estados
+salvos registram valores distintos de vida. A vitória e o próximo save
+continuam pendentes. [Entrada no combate](evidence/gow1-athens-rooftop-encounter-c806.json) ·
+[Aproximação do baú](evidence/gow1-athens-rooftop-fight-c810.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

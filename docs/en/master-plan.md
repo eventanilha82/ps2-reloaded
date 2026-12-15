@@ -840,6 +840,13 @@ open while independent work may continue.
   reads 73 in both when control returns. At the end of the combat sample,
   it reads 62 in Reloaded and 63 in PCSX2. The final captures show the barrier.
   [C806](../evidence/gow1-athens-rooftop-encounter-c806.json).
+  In C810, Metal with the CRT fix repeats the C806 fight entry with
+  identical cycles, EE RAM, and HUD values. From each runtime's own fight
+  state, three matching input sequences cover 1,990 frames per side.
+  Dodges bring Kratos closer to the chest. The selected captures show it
+  closed and the fight still underway. The final states record 27 health
+  in Reloaded and 42 in PCSX2. Clearing the fight and reaching the next save
+  remain open. [C810](../evidence/gow1-athens-rooftop-fight-c810.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -349,9 +349,13 @@ runtime reloads the rooftop checkpoint in a fresh process and walks
 through the doorway into the room.
 [Crossing to the rooftop chests](../evidence/gow1-athens-upper-landing-c804.json).
 In the rooftop room, matching inputs trigger the enemy introduction,
-return control, and land hits in both runtimes. The final captures still
-show the barrier. Clearing the fight and reaching the next save remain open.
-[Rooftop room combat](../evidence/gow1-athens-rooftop-encounter-c806.json).
+return control, and land hits in both runtimes. The final C806 captures
+show the barrier. In C810, dodges bring Kratos closer to the chest while
+combat continues in the sampled captures. The saved states record
+different health values. Clearing the fight and reaching the next save
+remain open.
+[Fight entry](../evidence/gow1-athens-rooftop-encounter-c806.json) ·
+[Chest approach](../evidence/gow1-athens-rooftop-fight-c810.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
