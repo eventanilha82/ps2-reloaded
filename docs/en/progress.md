@@ -98,6 +98,9 @@ engines and mechanisms with a third retail ISO.
   83.33 ms between displayed frames during that underrun. The three
   qualified runs record zero underruns. Listening and the source of the
   wait remain under validation.
+  In Lahkesis at 2×, the C825 profile moves the 80 pipeline creations
+  from playback to startup. The first cold run records one underrun.
+  The second cold run and both warm runs record zero.
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·
@@ -105,6 +108,7 @@ engines and mechanisms with a third retail ISO.
   [CRT-corrected window transitions](../evidence/metal-crt-coreaudio-transitions-c818.json) ·
   [CoreAudio timeline](../evidence/gow2-crt-coreaudio-callback-timeline-c819.json) ·
   [Drawable intervals](../evidence/gow2-crt-coreaudio-drawable-c824.json) ·
+  [Pipeline profile and CoreAudio](../evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
 - **M7 in progress.** CI passed for published revision `9fcb76b` on all

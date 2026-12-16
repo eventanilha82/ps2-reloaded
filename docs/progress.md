@@ -99,6 +99,9 @@ motores e mecanismos com uma terceira ISO comercial.
   aquisições de drawable e 83,33 ms entre quadros exibidos nessa falta.
   As três rodadas qualificadas registram zero faltas. A escuta e a origem
   da espera seguem em validação.
+  Em Lahkesis 2×, o perfil do C825 antecipa as 80 criações de pipeline das
+  rodadas frias. A primeira rodada fria registra uma falta. A segunda fria
+  e as duas aquecidas registram zero.
   [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
   [Abertura de GoW II](evidence/gow2-native-crt-c809.json) ·
   [UHD](evidence/metal-package-presentation.json) ·
@@ -106,6 +109,7 @@ motores e mecanismos com uma terceira ISO comercial.
   [Transições com a correção CRT](evidence/metal-crt-coreaudio-transitions-c818.json) ·
   [Cronologia do CoreAudio](evidence/gow2-crt-coreaudio-callback-timeline-c819.json) ·
   [Intervalos do drawable](evidence/gow2-crt-coreaudio-drawable-c824.json) ·
+  [Perfil de pipelines e CoreAudio](evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
 - **M7 em andamento.** A CI da revisão publicada `9fcb76b` passou nos

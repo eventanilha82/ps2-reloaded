@@ -2249,6 +2249,14 @@ a homologação parcial e a campanha completa como critérios explícitos.
   bem-sucedidas de drawable e de 83,33 ms entre quadros exibidos. Os
   intervalos se sobrepõem a `post_present` e a origem da espera segue aberta.
   [C824](evidence/gow2-crt-coreaudio-drawable-c824.json).
+  O C825 usa o mesmo runner de diagnóstico em quatro rodadas com trocas de
+  janela em Metal 2×. Os dois controles frios criam 80 pipelines durante
+  o replay. As duas rodadas com o perfil preparam os pipelines na abertura
+  e registram zero criações durante o replay. A primeira rodada fria
+  registra uma falta de 96 quadros PCM durante `post_present`, sem uma
+  chamada a `nextDrawable` em andamento naquele instante. As outras
+  três rodadas registram zero faltas.
+  [C825](evidence/gow2-metal-pipeline-coreaudio-c825.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

@@ -2226,6 +2226,13 @@ and full campaigns explicit.
   drawable acquisitions and an 83.33 ms gap between displayed frames.
   Both intervals overlap `post_present`. The source of the wait remains open.
   [C824](../evidence/gow2-crt-coreaudio-drawable-c824.json).
+  C825 uses the same diagnostic runner for four Metal 2× window-transition
+  runs. Both cold controls create 80 pipelines during playback. Both
+  profiled runs prepare those pipelines at startup and create none during
+  playback. The first cold run records a shortage of 96 PCM frames during
+  `post_present`, with no `nextDrawable` call active at the callback.
+  The other three runs record zero underruns.
+  [C825](../evidence/gow2-metal-pipeline-coreaudio-c825.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window
