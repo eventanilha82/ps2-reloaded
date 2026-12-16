@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "id": "C845",
+  "date": "2026-12-16",
+  "scope": "God of War I SCUS-97399. Three common input sequences from the C815 torch-opening checkpoints back down the rooftop stairs, in headless Reloaded GS/Metal 2x and pinned PCSX2 software.",
+  "parents": [
+    "docs/evidence/gow1-athens-stair-landing-c815.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_checkpoints": {
+    "native": {
+      "member": "native/top-platform/end.state",
+      "sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+      "bytes": 44939288,
+      "frame": 30242,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "top-platform"
+    },
+    "pcsx2": {
+      "member": "pcsx2/top-platform/reference-end.p2s",
+      "sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+      "bytes": 17379201,
+      "frame": 29946,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "top-platform"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "legs": [
+    {
+      "case": "C844",
+      "relative_frames": [
+        460,
+        432
+      ],
+      "results": {
+        "native": {
+          "lower-hall": {
+            "sha256": "f6ac19ac285346299483585d1b6edaf8730cffd471163f5a5665ee183e9d93dd",
+            "frame": 30702,
+            "stop": [
+              30703,
+              151062429607,
+              "frame limit reached"
+            ],
+            "seed_sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+            "capture_count": 9,
+            "vu_interpreted_calls": 0,
+            "state_member": null,
+            "bytes": 44333543,
+            "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+            "hud": {
+              "HealthMeter_Value": 69,
+              "EnemyMeter_Value1": 0,
+              "EnemyMeter_Value2": 0,
+              "EnemyMeter_Value3": 0,
+              "EnemyState_Value1": 0,
+              "EnemyState_Value2": 0,
+              "EnemyState_Value3": 0,
+              "HitCounter_Value": 0,
+              "HitCounter_Event": -1
+            },
+            "captures": [
+              {
+                "member": "native/lower-hall/frames/frame_30288.ppm",
+                "sha256": "416f87f86c8924a5ae41389a7267970785e94d0faa2ff941edf17130657f106b"
+              },
+              {
+                "member": "native/lower-hall/frames/frame_30480.ppm",
+                "sha256": "d2c4b7aae0d2c22be2700d5727eb80fa896e3025a897274db62cff50706cd9c8"
+              },
+              {
+                "member": "native/lower-hall/frames/frame_30672.ppm",
+                "sha256": "cfcee0c08857a5ba70252cec19a6e4a8a03027f5e79f4906a29c8675dc410a73"
+              }
+            ]
+          },
+          "stair-descent": {
+            "sha256": "96488611a9ca30737b87924f7b5ce5374db9d6b07273e3259f16e48184ef0576",
+            "frame": 31134,
+            "stop": [
+              31135,
+              153187921441,
+              "frame limit reached"
+            ],
+            "seed_sha256": "f6ac19ac285346299483585d1b6edaf8730cffd471163f5a5665ee183e9d93dd",
+            "capture_count": 9,
+            "vu_interpreted_calls": 0,
+            "state_member": "native/stair-descent/end.state",
+            "bytes": 44380192,
+            "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+            "hud": {
+              "HealthMeter_Value": 69,
+              "EnemyMeter_Value1": 0,
+              "EnemyMeter_Value2": 0,
+              "EnemyMeter_Value3": 0,
+              "EnemyState_Value1": 0,
+              "EnemyState_Value2": 0,
+              "EnemyState_Value3": 0,
+              "HitCounter_Value": 0,
+              "HitCounter_Event": -1
+            },
+            "captures": [
+              {
+                "member": "native/stair-descent/frames/frame_30720.ppm",
+                "sha256": "60dd2a941a6d0e3364c9b208cc9891fd2a54b6a4622259694ba1f11b024b830c"
+              },
+              {
+                "member": "native/stair-descent/frames/frame_30912.ppm",
+                "sha256": "8e22d34c0ee2d725b7398995526ff83940e8b88fa5aebf99f7766a74e5b6a9a2"
+              },
+              {
+                "member": "native/stair-descent/frames/frame_31104.ppm",
+                "sha256": "8a49500415a032b045106de6259798b8e963c346e0858403729485693e4054b2"
+              }
+            ]
+          }
+        },
+        "pcsx2": {
+          "lower-hall": {
+            "sha256": "1a944a74151f2fe245e871de7167acfb28369a386c58a3c946dae9c53f94d00f",
+            "frame": 30406,
+            "stop": [
+              30406,
+              149600844765,
+              "frame limit reached"
+            ],
+            "seed_sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+            "capture_count": 10,
+            "state_member": null,
+            "bytes": 17129831,
+            "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+            "hud": {
+              "HealthMeter_Value": 98,
+              "EnemyMeter_Value1": 0,
+              "EnemyMeter_Value2": 0,
+              "EnemyMeter_Value3": 0,
+              "EnemyState_Value1": 0,
+              "EnemyState_Value2": 0,
+              "EnemyState_Value3": 0,
+              "HitCounter_Value": 0,
+              "HitCounter_Event": -1
+            },
+            "captures": [
+              {
+                "member": "pcsx2/lower-hall/frames/God of War_frame29952.png",
+                "sha256": "b27f20da1d3dbfb3cf7d59f4c4e97b422ac84f20bb8b9c540122f7cd3901301c"
+              },
+              {
+                "member": "pcsx2/lower-hall/frames/God of War_frame30192.png",
+                "sha256": "98c3166796fb3febd702a128651b217146ded28754cbe83804d970b3d777e636"
+              },
+              {
+                "member": "pcsx2/lower-hall/frames/God of War_frame30384.png",
+                "sha256": "7dea61c931841d9e62f72d9290f4994342aa1b92616761ea720ea70e68e1927f"
+              }
+            ]
+          },
+          "stair-descent": {
+            "sha256": "ffe2a628c5abfccc3c4a37c80099a870e142828d9a8ca348dc90165223dfd8a0",
+            "frame": 30838,
+            "stop": [
+              30838,
+              151726336605,
+              "frame limit reached"
+            ],
+            "seed_sha256": "1a944a74151f2fe245e871de7167acfb28369a386c58a3c946dae9c53f94d00f",
+            "capture_count": 9,
+            "state_member": "pcsx2/stair-descent/reference-end.p2s",
+            "bytes": 17231821,
+            "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+            "hud": {
+              "HealthMeter_Value": 98,
+              "EnemyMeter_Value1": 0,
+              "EnemyMeter_Value2": 0,
+              "EnemyMeter_Value3": 0,
+              "EnemyState_Value1": 0,
+              "EnemyState_Value2": 0,
+              "EnemyState_Value3": 0,
+              "HitCounter_Value": 0,
+              "HitCounter_Event": -1
+            },
+            "captures": [
+              {
+                "member": "pcsx2/stair-descent/frames/God of War_frame30432.png",
+                "sha256": "1cc062b65688efadd7f2af9dfe0b36144e607993ef573a65fda43d7e3660cc2b"
+              },
+              {
+                "member": "pcsx2/stair-descent/frames/God of War_frame30624.png",
+                "sha256": "850a67239200fe03a0610fb0f79d96522ac24e441e31395769380e4ad3bec38f"
+              },
+              {
+                "member": "pcsx2/stair-descent/frames/God of War_frame30816.png",
+                "sha256": "a1577fdd7c1109567d5ffbe41d886598e55ce2081179d4d24dbc4bb18b966708"
+              }
+            ]
+          }
+        }
+      },
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-16/C844-athens-rooftop-descent/C844-athens-rooftop-descent-proof.zip",
+        "sha256": "452607c7feaa147d5f8fa6dbec76aa7a223693971b3dd0918c8f2b88afd45537",
+        "bytes": 44053240,
+        "files": 40
+      },
+      "observations": [
+        "Both reach the top of the wooden stairs, then stop on the stairs. The health meters remain at 69 and 98."
+      ]
+    },
+    {
+      "case": "C845",
+      "relative_frames": [
+        410
+      ],
+      "results": {
+        "native": {
+          "sha256": "630cd2ac56fec215f92bdeb3731d7f6f6bbb1f193cb9f540957c9b033641b436",
+          "frame": 31544,
+          "stop": [
+            31545,
+            155205170642,
+            "frame limit reached"
+          ],
+          "seed_sha256": "96488611a9ca30737b87924f7b5ce5374db9d6b07273e3259f16e48184ef0576",
+          "capture_count": 9,
+          "vu_interpreted_calls": 0,
+          "state_member": "native/base-of-stairs/end.state",
+          "bytes": 45432135,
+          "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+          "hud": {
+            "HealthMeter_Value": 63,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "captures": [
+            {
+              "member": "native/base-of-stairs/frames/frame_31152.ppm",
+              "sha256": "7c083fa53c7063f89d5c7f10d5c514ad5d45c71853f42da5f2d270aa1433294d"
+            },
+            {
+              "member": "native/base-of-stairs/frames/frame_31344.ppm",
+              "sha256": "4ee7de61523edcbcc99c898e2c948aa160941c8f9f5ec33092db805d2d473593"
+            },
+            {
+              "member": "native/base-of-stairs/frames/frame_31536.ppm",
+              "sha256": "4ed62f294df71bfdcf07085b6d39471a65cca41475727ac3f3ad21748a2db036"
+            }
+          ]
+        },
+        "pcsx2": {
+          "sha256": "c921aa89e365e70f8451ac576565fa57bb56deed3c6f317af36b488d9a5e64f6",
+          "frame": 31248,
+          "stop": [
+            31248,
+            153743585805,
+            "frame limit reached"
+          ],
+          "seed_sha256": "ffe2a628c5abfccc3c4a37c80099a870e142828d9a8ca348dc90165223dfd8a0",
+          "capture_count": 8,
+          "state_member": "pcsx2/base-of-stairs/reference-end.p2s",
+          "bytes": 17757503,
+          "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+          "hud": {
+            "HealthMeter_Value": 97,
+            "EnemyMeter_Value1": 0,
+            "EnemyMeter_Value2": 0,
+            "EnemyMeter_Value3": 0,
+            "EnemyState_Value1": 0,
+            "EnemyState_Value2": 0,
+            "EnemyState_Value3": 0,
+            "HitCounter_Value": 0,
+            "HitCounter_Event": -1
+          },
+          "captures": [
+            {
+              "member": "pcsx2/base-of-stairs/frames/God of War_frame30864.png",
+              "sha256": "47e8e851c09da987f409b41b8c68b6a56f3980db90e2a1de68582743e432f8a6"
+            },
+            {
+              "member": "pcsx2/base-of-stairs/frames/God of War_frame31056.png",
+              "sha256": "c7090eb6e368c5e82359d1f3c75473656f47d1759c67ef9e8bb856d702070b5a"
+            },
+            {
+              "member": "pcsx2/base-of-stairs/frames/God of War_frame31200.png",
+              "sha256": "9831bd9c460cf51ff1d58ef6e03d23f9e4a41737bafc0b69519f3ef1e2ea2f35"
+            }
+          ]
+        }
+      },
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-16/C845-athens-hall-return/C845-athens-hall-return-proof.zip",
+        "sha256": "87c484821ee2782e5832a292cdbaa3f228e9d64f53f9a8ac5e8940379af61108",
+        "bytes": 43120270,
+        "files": 24
+      },
+      "observations": [
+        "Both reach the floor at the base of the stairs with enemies still active. Reloaded and PCSX2 finish at 63 and 97 health."
+      ]
+    }
+  ],
+  "counter_comparison": {
+    "native": {
+      "stop_cycle_difference_on_first_descent": 2125491834,
+      "stop_cycle_difference_on_descent_to_floor": 2017249201
+    },
+    "pcsx2": {
+      "stop_cycle_difference_on_first_descent": 2125491840,
+      "stop_cycle_difference_on_descent_to_floor": 2017249200
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/base-of-stairs/end.state",
+      "sha256": "630cd2ac56fec215f92bdeb3731d7f6f6bbb1f193cb9f540957c9b033641b436",
+      "frame": 31544,
+      "bytes": 45432135,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "member": "pcsx2/base-of-stairs/reference-end.p2s",
+      "sha256": "c921aa89e365e70f8451ac576565fa57bb56deed3c6f317af36b488d9a5e64f6",
+      "frame": 31248,
+      "bytes": 17757503,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "reproduction": [
+    "Keep the C815 and C789 source archives, the retained Metal runner and its build origin, the pinned PCSX2 reference harness, the original ISOs and the two test cards. Keep C823/route.py and C804/seal.py with their imported harnesses in the existing 2026-12-15 case hierarchy.",
+    "In a new sibling of the observed C844 case under 2026-12-16, restore only method/run.py, method/native.json, method/pcsx2.json, method/stairs.json and method/selection.json by basename. Reserve with 'python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 512 --reserve-mib 18432 --prefix ps2-c844-mac.'. Run run.py prepare, run.py native, run.py pcsx2, repeat the two runtime commands with --stairs, then run.py seal and verify both selected checkpoints.",
+    "Keep the observed C844 archive, qualified.json and run.py in the recorded C844 case. In a new sibling of the observed C845 case under 2026-12-16, restore only method/run.py, method/native.json, method/pcsx2.json and method/selection.json by basename. Reserve the same budget with '--prefix ps2-c845-mac.'. Run run.py prepare, run.py native, run.py pcsx2 and run.py seal.",
+    "Retire both scratch areas through scripts/validation_scratch.py retire after checking the proof archives and both process groups are closed."
+  ],
+  "limits": [
+    "The starting checkpoints are different emulated states. The matched route does not establish state equivalence.",
+    "The captures confirm return to the lower floor with combat active. Clearing the exit, reaching the next save and the full campaign remain open."
+  ]
+}

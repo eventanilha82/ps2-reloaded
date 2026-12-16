@@ -896,9 +896,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C827](evidence/gow1-athens-rooftop-route-c827.json).
   No C840, os dois checkpoints reabrem e recebem a mesma sequência de
   combate por 760 quadros. A vida termina em 26 no Reloaded e 84 no PCSX2.
-  As capturas mostram a luta em andamento. Liberar a saída e alcançar o
-  próximo save seguem pendentes. A retomada parte do C827.
+  As capturas mostram a luta em andamento.
   [C840](evidence/gow1-athens-rooftop-combat-c840.json).
+  Em C844/C845, os dois runtimes retomam os checkpoints do patamar do
+  C815 e descem a escada com três sequências compartilhadas, até o piso
+  inferior. Os estados preservados mantêm vida 63 e 97, com os cartões
+  intactos. Liberar a saída e alcançar o próximo save seguem pendentes.
+  [C844/C845](evidence/gow1-athens-rooftop-descent-c845.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
