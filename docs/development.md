@@ -692,6 +692,12 @@ residuais causam falha e limpeza do job. Os handles ficam sob RAII, com
 encerramento do job ao fechar o último handle como proteção adicional. Os grupos
 de processos Unix mantêm seu contrato existente.
 
+A extração do código-fonte GS no Windows tem um prazo de 180 s. O
+processo extrator ainda rodava na marca de 75 s na VM C833. A preparação
+tenta remover sua pasta temporária após sucesso, erro ou cancelamento. O
+`extract.log` fica no cache, e a árvore de fontes é publicada após a
+verificação do inventário. [Medição C833](evidence/windows-gs-source-extraction-c833.json).
+
 Rust 1.100 é o mínimo para usar `ChildExt::main_thread_handle` estável. A CI
 Windows usa a instalação existente; Linux fixa a mesma versão. Os testes nativos
 cobrem conclusão normal, status de erro, cancelamento, prazo, raiz que abandona

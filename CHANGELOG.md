@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- A extração do GS tem um limite de 180 s no Windows. A preparação tenta
+  remover a pasta temporária após sucesso ou falha. A VM registrou o extrator
+  ativo na marca de 75 s. [Medição](docs/evidence/windows-gs-source-extraction-c833.json).
+
 - **Aquecimento GS/Metal:** o launcher reaproveita pipelines observados
   localmente, por jogo, escala e identidade do build. Os replays a 2× de
   GoW I e II preservam estado, PCM e imagens amostradas.

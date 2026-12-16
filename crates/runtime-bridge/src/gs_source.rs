@@ -17,6 +17,8 @@ use std::{
 const RECIPE: &str = include_str!("../../../native/gs_wgpu/source.json");
 const PINS: &str = include_str!("../../../third_party/pins.toml");
 const MAX_ARCHIVE_BYTES: u64 = 32 * 1024 * 1024;
+// The pinned GS archive can take over a minute to extract on Windows.
+const SOURCE_EXTRACT_TIMEOUT: Duration = Duration::from_secs(if cfg!(windows) { 180 } else { 60 });
 
 #[derive(Deserialize)]
 struct Recipe {
@@ -626,21 +628,26 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
         let unique = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let stage = base.join(format!("unpack-{}-{unique}", std::process::id()));
         fs::create_dir(&stage)?;
-        let archive_copy = stage.join("source.tar.gz");
-        fsx::write_atomic(&archive_copy, &bytes)?;
-        let log = base.join("extract.log");
-        private_mutable_file(&log)?;
-        let mut tar = tar_command(ctx, &stage)?;
-        tar.arg("-xf").arg(&archive_copy).arg("-C").arg(&stage);
-        ensure!(
-            run_logged(&mut tar, &log, Some(Duration::from_secs(60)), cancel)?.success(),
-            "Cannot extract pinned GS source; see {}",
-            log.display()
-        );
-        let unpacked = stage.join(&recipe.root);
-        verify(&unpacked, &recipe, cancel)?;
-        fs::rename(unpacked, &source)?;
-        fs::remove_dir_all(stage)?; // Only this freshly created unpacking directory.
+        let extraction = (|| -> Result<()> {
+            let archive_copy = stage.join("source.tar.gz");
+            fsx::write_atomic(&archive_copy, &bytes)?;
+            let log = base.join("extract.log");
+            private_mutable_file(&log)?;
+            let mut tar = tar_command(ctx, &stage)?;
+            tar.arg("-xf").arg(&archive_copy).arg("-C").arg(&stage);
+            ensure!(
+                run_logged(&mut tar, &log, Some(SOURCE_EXTRACT_TIMEOUT), cancel)?.success(),
+                "Cannot extract pinned GS source; see {}",
+                log.display()
+            );
+            let unpacked = stage.join(&recipe.root);
+            verify(&unpacked, &recipe, cancel)?;
+            fs::rename(unpacked, &source)?;
+            Ok(())
+        })();
+        let cleanup = fs::remove_dir_all(&stage); // This invocation owns the unpacking directory.
+        extraction?;
+        cleanup.with_context(|| format!("Cannot remove GS source scratch: {}", stage.display()))?;
     }
     verify(&source, &recipe, cancel)?;
     let frontend = source_patch::gs_frontend(&source)?;

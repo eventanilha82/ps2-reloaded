@@ -254,6 +254,12 @@ engines and mechanisms with a third retail ISO.
   preserves the save and cache markers. A clean offline Debian amd64 guest
   with no persistent disk verifies 1,248 files and repeats CLI repair.
   [C831](../evidence/linux-x86-aligned-package-c831.json).
+  On Windows, C833 repeats the cold GS archive extraction timeout of the
+  `274537b` ZIP. The control extractor is still running at the reported
+  75-second mark. Windows extraction now allows 180 seconds and attempts
+  to remove the temporary directory on exit. The C835 Mac control confirms
+  cleanup after a partial extraction and reuse of the tree after retry.
+  [C833/C835](../evidence/windows-gs-source-extraction-c833.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+- GS source extraction has a 180-second limit on Windows. Preparation
+  attempts to remove its temporary directory after success or failure. The
+  extractor was still running at the reported 75-second mark in the VM.
+  [Measurement](docs/evidence/windows-gs-source-extraction-c833.json).
+
 - **GS/Metal warmup:** the launcher reuses locally observed pipelines by
   game, scale and build identity. The 2× replays of GoW I and II preserve
   state, PCM and sampled images.

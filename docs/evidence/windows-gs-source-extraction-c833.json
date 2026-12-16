@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "C833",
+  "date": "2026-12-16",
+  "scope": "Source extraction from the exact Windows C826 ZIP in an offline Windows Server 2022 x64 QEMU guest. The retry reuses prepared native dependencies and starts with the pinned GS source cache absent.",
+  "source": {
+    "source_commit": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "package_sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+    "launcher_sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+    "archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "recipe_sha256": "86c47a725cc3401a87375fd1cb358104e8a68940f3e165635a01ed6ec080915e",
+    "pinned_files": 2934,
+    "pinned_bytes": 129603536,
+    "pinned_tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273"
+  },
+  "observation": {
+    "earlier_cold_attempt": "C828",
+    "cold_extract_deadline_seconds": 60,
+    "cold_extract_stop": "extract.log: Process stopped (interrupted or time limit reached)",
+    "cold_extract_stderr_sha256": "5020cd2a1d4989b94bb896a446e72746d5b49acdd7f1aac077e617e63da3422f",
+    "native_dependencies_receipt_sha256": "a32ae93ddd2c5436ef0d53c82ba781cfe6684b2ddaa474f8bcddccccdcadb2ee",
+    "control": "Windows system tar on the same pinned archive with a 240-second supervisor bound and a private output directory.",
+    "control_running_at_reported_seconds": 75,
+    "control_exit": 0,
+    "control_reaped": true,
+    "control_tree_accepted": false,
+    "control_tree_check_stop": "The diagnostic verifier failed its regular-file/count assertion after extraction. No source cache was published in this run.",
+    "guest_stopped_normally": true,
+    "retained_parent_disks_unchanged": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C833-windows-warp-resume/C833-windows-warp-retry-proof.zip",
+    "sha256": "6691dd9ab4a634fc2eb88adc04f3e4b1f0343a0f9f87cfce05a055ecab88f33b",
+    "bytes": 27379,
+    "files": 22
+  },
+  "earlier_proof": {
+    "file": ".work/m7-closeout/2026-12-15/C826-windows-foundation/C828-windows-warp-proof.zip",
+    "sha256": "d914d5b3fdcdbd71a34d1c4d2ece515c7c1cfd59e67597a0680f5c8958955244"
+  },
+  "cleanup_control": {
+    "id": "C835",
+    "host": "macOS ARM64",
+    "entry_point": "scripts/cargo.sh build --locked -p ps2-reloaded --example prepare_gs_source",
+    "method": "A local extractor fixture writes a partial file and exits with an error. The normal extractor then runs twice against the same pinned archive and workspace.",
+    "failed_extraction_exit": 1,
+    "retry_exit": 0,
+    "warm_exit": 0,
+    "failure_log_preserved": true,
+    "unpack_directories_left": 0,
+    "verified_files": 2934,
+    "verified_tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-16/C835-gs-extraction-cleanup/C835-gs-source-extraction-cleanup-proof.zip",
+      "sha256": "59b36db05748b5117eab9e2aa9f4e134775184692dc27324d9b9ef6a663a2daf"
+    }
+  },
+  "reproduction": [
+    "Keep the C826 Windows ZIP with its recorded hash and the stopped C828 guest with its native tools and dependency prefix.",
+    "Use the C833 phase and media files sealed under host/ and media/. Boot a disposable offline x86_64 child of C828, with the child and FAT proof disk writable and all ancestors and control media read-only.",
+    "Run the guest script from the control media. The cold step calls the packaged launcher with the synthetic VU1 ISO. A cold extraction stop triggers the same system tar with the larger bound in a private source diagnostic directory.",
+    "Compare PROCESS_RUNNING and ERROR events in host/serial.log with the build stderr and the command results retained in guest/hostlog.zip."
+  ],
+  "limits": [
+    "The direct tar probe establishes a lower bound on extraction time in this x86 guest. The child used software graphics settings and never reached renderer execution.",
+    "The timing applies to the recorded virtual guest. Physical Windows hardware and a rebuild with the adjusted deadline have separate acceptance."
+  ]
+}

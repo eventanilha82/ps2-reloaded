@@ -688,6 +688,12 @@ cleanup. RAII owns the handles.
 Closing the last job handle also terminates its processes as a final backstop.
 Unix process groups retain their existing contract.
 
+GS source extraction on Windows has a 180-second deadline. The extractor
+was still running at the reported 75-second mark in the C833 VM. Each
+attempt tries to remove its temporary directory after success, failure or
+cancellation. The cache retains `extract.log` and publishes the source tree
+after inventory verification. [C833 measurement](../evidence/windows-gs-source-extraction-c833.json).
+
 Rust 1.100 is the minimum for stable `ChildExt::main_thread_handle`. Windows CI
 uses its existing installation; Linux pins the same version. Native tests cover
 normal completion, error status, cancellation, deadline and a root abandoning

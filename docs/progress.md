@@ -253,6 +253,12 @@ motores e mecanismos com uma terceira ISO comercial.
   os marcadores de save e cache. Um Debian amd64 limpo, offline e sem disco
   persistente confere 1.248 arquivos e repete o reparo da CLI.
   [C831](evidence/linux-x86-aligned-package-c831.json).
+  No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
+  `274537b`. O controle ainda executa na marca de 75 s. O código agora
+  dá 180 s à extração no Windows e tenta retirar a área temporária da
+  tentativa ao encerrar. O controle C835 no Mac verifica a limpeza após
+  uma extração parcial e o reaproveitamento da árvore após a nova tentativa.
+  [C833/C835](evidence/windows-gs-source-extraction-c833.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.
