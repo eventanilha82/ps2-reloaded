@@ -123,6 +123,13 @@ eight-frame limit and reproduces the 1,504 reference bytes with zero
 interpreted VU1 calls. The GS reports zero qwords and primitives.
 [C834 evidence](../evidence/windows-x86-prepared-warp-c834.json).
 
+C829 uses the same ZIP to recompile GoW I and II from read-only ISOs.
+GoW I completes 300 frames at 1×. GoW II completes 300 frames at both 1×
+and 2×, with matching guest cycles and its memory card preserved. All
+three boots use WARP and dummy audio with zero GS errors or interpreted
+VU1 calls. The VM process probe times out before starting GoW I at 2×.
+[C829](../evidence/windows-x86-aligned-retail-c829.json).
+
 C830 builds the `274537b` ARM64 Metal ZIP from the same revision as the
 C826 Windows ZIP. The rebuilt launcher matches the C816 bytes. A fresh
 extraction on the prepared Mac verifies 5,274 files and builds a synthetic

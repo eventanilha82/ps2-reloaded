@@ -119,6 +119,13 @@ limite de oito quadros e reproduz os 1.504 bytes da referência com zero
 chamadas VU1 interpretadas. O GS registra zero qwords e primitivas.
 [Prova C834](evidence/windows-x86-prepared-warp-c834.json).
 
+O C829 usa o mesmo ZIP para recompilar GoW I e II de ISOs somente leitura.
+GoW I completa 300 quadros em 1×. GoW II completa 300 quadros em 1× e 2×,
+com os mesmos ciclos e cartão preservado. Os três boots usam WARP e áudio
+dummy, com zero erros do GS e zero chamadas VU1 interpretadas. A sonda de
+processos da VM expira antes de iniciar GoW I em 2×.
+[C829](evidence/windows-x86-aligned-retail-c829.json).
+
 O C830 gera o ZIP Metal ARM64 de `274537b`, a mesma revisão do ZIP
 Windows C826. O launcher recompilado tem os mesmos bytes do C816. A
 extração nova no Mac preparado confere 5.274 arquivos e compila uma ISO

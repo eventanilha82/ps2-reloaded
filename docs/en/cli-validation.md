@@ -39,6 +39,12 @@ of each process. GoW II passes `inspect`. The host free-space guard
 stops the build after the CLI announces AOT recompilation.
 [C801](../evidence/windows-retail-zip-c801.json).
 
+In the `274537b` ZIP, `build-gs auto --iso` and `verify --native-gs`
+pass with fresh profiles for both GoW titles. `run --native-gs` reopens GoW I
+at 1× and GoW II at 1× and 2× at the 300-frame limit. The test process
+probe times out before launching GoW I at 2×. The boots use WARP.
+[C829](../evidence/windows-x86-aligned-retail-c829.json).
+
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux and Windows confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Clean-host installation and game combinations. |

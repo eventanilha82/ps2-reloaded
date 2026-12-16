@@ -41,6 +41,12 @@ interrompe o build após o anúncio de recompilação AOT, pelo espaço
 livre do host.
 [C801](evidence/windows-retail-zip-c801.json).
 
+No ZIP de `274537b`, `build-gs auto --iso` e `verify --native-gs`
+passam para os dois GoWs em perfis novos. `run --native-gs` reabre GoW I
+em 1× e GoW II em 1× e 2× no limite de 300 quadros. A consulta de processos
+da bancada expirou antes de lançar GoW I em 2×. Os boots usam WARP.
+[C829](evidence/windows-x86-aligned-retail-c829.json).
+
 | Superfície | Efeito conferido | Cobertura restante |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux e Windows confirmam seleção por ambiente fora da pasta do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Instalação em máquina limpa e combinações com jogos. |

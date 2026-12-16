@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `274537b` candidates pass extraction, startup, repair, and upgrade. The VU1 fixture runs in Metal and WARP. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `274537b` candidates pass extraction, startup, repair, and upgrade. Both GoWs recompile and reopen in Metal, Vulkan/Lavapipe, and D3D12/WARP. GoW I at 2× on Windows, final CI, physical x86_64 acceptance, and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3107,6 +3107,12 @@ stretched output does not satisfy the requirement.
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504
   mailbox bytes match, with dummy audio and zero interpreted VU1 calls.
   [C834](../evidence/windows-x86-prepared-warp-c834.json).
+  C829 uses the same ZIP to recompile GoW I and II from read-only ISOs.
+  GoW I completes 300 frames at 1×. GoW II completes 300 frames at both 1×
+  and 2×, with matching guest cycles and its memory card preserved. All
+  three boots use WARP and dummy audio with zero GS errors or interpreted
+  VU1 calls. The VM process probe times out before starting GoW I at 2×.
+  [C829](../evidence/windows-x86-aligned-retail-c829.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and
