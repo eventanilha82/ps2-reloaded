@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "C853",
+  "date": "2026-12-16",
+  "scope": "Matched GoW I input replay from paired C845 lower-floor checkpoints on native Metal and PCSX2.",
+  "prerequisite": "docs/evidence/gow1-athens-rooftop-descent-c845.json",
+  "route": {
+    "frames_per_runtime": 540,
+    "input_plan_sha256": "eebdafd76db33c8087abd7bbe94e1cc5507042156312ec7b6d0855a50547061e",
+    "same_input_schedule": true,
+    "observed": "Both runtimes break the wood covering the alcove beside the torch. The exposed chest remains closed while enemies are active.",
+    "new_in_game_save": false
+  },
+  "runners": {
+    "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "pcsx2_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "results": {
+    "native": {
+      "sha256": "6be127f15e223e60bfbd8324119de5d51557db40ef3d06e2605c8002ba9e5228",
+      "frame": 32084,
+      "stop": [
+        32085,
+        157862035445,
+        "frame limit reached"
+      ],
+      "seed_sha256": "630cd2ac56fec215f92bdeb3731d7f6f6bbb1f193cb9f540957c9b033641b436",
+      "capture_count": 9,
+      "vu_interpreted_calls": 0,
+      "state_member": "native/right-passage/end.state",
+      "bytes": 45617321,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "hud": {
+        "HealthMeter_Value": 61,
+        "EnemyMeter_Value1": 0,
+        "EnemyMeter_Value2": 0,
+        "EnemyMeter_Value3": 0,
+        "EnemyState_Value1": 0,
+        "EnemyState_Value2": 0,
+        "EnemyState_Value3": 0,
+        "HitCounter_Value": 5,
+        "HitCounter_Event": -1
+      },
+      "captures": [
+        {
+          "member": "native/right-passage/frames/frame_31560.ppm",
+          "sha256": "9e810d16abaea664a0944c635f5466834115ee2ca4de42c457ac8a2fa875f3ff"
+        },
+        {
+          "member": "native/right-passage/frames/frame_31740.ppm",
+          "sha256": "f0dbedc7f613d13964e2d884effbb31ef71f31964aae672495165f63a394de35"
+        },
+        {
+          "member": "native/right-passage/frames/frame_32040.ppm",
+          "sha256": "cda67a8dbbf79cfbbdf7c95a9690875c69eeeb343e24f32800fa7f74faeb60f7"
+        }
+      ]
+    },
+    "pcsx2": {
+      "sha256": "70ffb9984463b24f566b4285d7e4c050eac85a4e224e1eeb81dd430c3024c8cd",
+      "frame": 31788,
+      "stop": [
+        31788,
+        156400450605,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c921aa89e365e70f8451ac576565fa57bb56deed3c6f317af36b488d9a5e64f6",
+      "capture_count": 9,
+      "state_member": "pcsx2/right-passage/reference-end.p2s",
+      "bytes": 17752168,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "hud": {
+        "HealthMeter_Value": 100,
+        "EnemyMeter_Value1": 0,
+        "EnemyMeter_Value2": 0,
+        "EnemyMeter_Value3": 0,
+        "EnemyState_Value1": 0,
+        "EnemyState_Value2": 0,
+        "EnemyState_Value3": 0,
+        "HitCounter_Value": 0,
+        "HitCounter_Event": -1
+      },
+      "captures": [
+        {
+          "member": "pcsx2/right-passage/frames/God of War_frame31260.png",
+          "sha256": "9727a30e6a365889c933fb2787b09e2780067d727c376dfaf071750f6d3fd132"
+        },
+        {
+          "member": "pcsx2/right-passage/frames/God of War_frame31440.png",
+          "sha256": "acbabcf8ceb5a75b682d2881a375986c0239a4749ead5d5af9077c8d4af3f63c"
+        },
+        {
+          "member": "pcsx2/right-passage/frames/God of War_frame31740.png",
+          "sha256": "3cbcf962f13b04d60a38c839e81730fd4769609c1ffb12b117e08349292b01e9"
+        }
+      ]
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-16/C853-athens-right-passage/C853-athens-right-passage-proof.zip",
+    "sha256": "e0c89d30e8d0baf93128154ffb2b466266f2098a264e7f6557c7c2b25b44ea1c",
+    "bytes": 44273900,
+    "files": 24
+  },
+  "reproduction": [
+    "Retain the C845 proof and both continuation checkpoints, the C789 source cards, the pinned native and PCSX2 runners and C846/C845 harness scripts.",
+    "Restore method/run.py, method/native.json, method/pcsx2.json and method/selection.json from the proof by basename in a fresh sibling case. From the project root reserve <case>/scratch.json with scripts/validation_scratch.py reserve and --budget-mib 512 --reserve-mib 18432 --prefix ps2-c853-mac.",
+    "Run the case script with prepare, native, pcsx2 and seal in that order. The selected three captures per runtime show the approach, boards, and revealed chest. Verify each output state and its original card hash before retiring scratch."
+  ],
+  "limits": [
+    "The starting checkpoints are different emulated states. Health and hit counters are reported per runtime.",
+    "This qualifies the matched interaction in the side alcove. The ongoing combat, opening the chest, reaching the next in-game save and the full campaign are still open."
+  ]
+}

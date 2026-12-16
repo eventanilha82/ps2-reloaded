@@ -903,6 +903,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   inferior. Os estados preservados mantêm vida 63 e 97, com os cartões
   intactos. Liberar a saída e alcançar o próximo save seguem pendentes.
   [C844/C845](evidence/gow1-athens-rooftop-descent-c845.json).
+  No C853, a mesma sequência rompe as tábuas do nicho ao lado da
+  tocha nas duas execuções. O baú fica exposto e os inimigos continuam
+  ativos. Os novos checkpoints preservam os cartões.
+  [C853](evidence/gow1-athens-side-alcove-c853.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

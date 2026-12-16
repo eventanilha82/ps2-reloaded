@@ -897,6 +897,10 @@ open while independent work may continue.
   The retained states preserve 63 and 97 health and intact cards.
   Clearing the exit and reaching the next save remain pending.
   [C844/C845](../evidence/gow1-athens-rooftop-descent-c845.json).
+  In C853, the same input sequence breaks the wooden boards in the
+  alcove beside the torch on both runtimes. The chest is exposed while
+  enemies remain active. Both new checkpoints preserve their memory cards.
+  [C853](../evidence/gow1-athens-side-alcove-c853.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
