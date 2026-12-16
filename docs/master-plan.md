@@ -3089,6 +3089,12 @@ esticar a saída não atende ao critério.
   e os contadores coincidem com o C795. Os cartões de teste e os arquivos
   do cache conservam hash e data de modificação.
   [C822](evidence/linux-x86-current-retail-c822.json).
+  O C826 produz o ZIP Windows x86_64 de `274537b` com MSVC offline. Em
+  Windows Server 2022 limpo, a CLI abre sem elevação e sem redistribuível
+  MSVC. O teste confirma os 1.255 arquivos, repara a CLI truncada e migra
+  `67a9c62`, com restauração da versão anterior após a recusa do estado
+  misto e preservação dos marcadores de save e cache.
+  [C826](evidence/windows-x86-clean-package-c826.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

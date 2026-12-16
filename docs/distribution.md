@@ -13,8 +13,8 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | ZIP `7eff77c` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | ZIP `67a9c62` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | TAR.GZ `67a9c62` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Windows | x86_64 | Direct3D 12 | ZIP `274537b` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | TAR.GZ `23fe790` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
@@ -104,6 +104,13 @@ anuncia a recompilação AOT, o monitor encerra a VM ao cruzar o piso de
 8 GiB livres no Mac. O build de GoW II, a CI final e o aceite físico
 seguem em validação.
 [Prova C801](evidence/windows-retail-zip-c801.json).
+
+O C826 produz o ZIP Windows x86_64 de `274537b` com MSVC e a rede
+desligada. Em Windows Server 2022 limpo, a CLI abre sem elevação ou
+redistribuível MSVC. Os 1.255 arquivos passam no inventário após reparar
+o executável truncado. A atualização de `67a9c62` recusa a instalação
+mista, restaura o antecessor e aplica o novo ZIP, com os marcadores de
+save e cache preservados. [Prova C826](evidence/windows-x86-clean-package-c826.json).
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP

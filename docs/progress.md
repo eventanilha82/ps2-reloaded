@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram ao fundo da arena dos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | ZIP macOS com o ajuste CRT verifica reparo e recompila os dois GoWs. No Linux, `67a9c62` compila ambos em VM com Vulkan por software, e o TAR.GZ de `23fe790` passa em instalação limpa, reparo e atualização. Windows recompila GoW I em VM com D3D12/WARP. | Instalação, atualização e CLI na revisão de entrega, CI nativa final, build limpo e cache de GoW II pelo ZIP Windows, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
+| M7 | O ZIP macOS com o ajuste CRT passa no reparo e compila os dois GoWs. O TAR.GZ Linux de `23fe790` passa em instalação limpa, reparo, atualização e build dos dois GoWs com Vulkan por software. O ZIP Windows de `274537b` passa em instalação limpa, reparo e atualização. | CI nativa, opções da CLI, instalação e recuperação em máquinas de usuário na revisão de entrega, execução dos GoWs pelo ZIP Windows de `274537b`, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -241,6 +241,10 @@ motores e mecanismos com uma terceira ISO comercial.
   Os quatro boots pelo cache em 1× e 2× repetem os ciclos e contadores do
   C795 durante 600 quadros, com cartões preservados e zero chamadas VU1
   interpretadas. [C822](evidence/linux-x86-current-retail-c822.json).
+  O ZIP Windows x86_64 de `274537b` abre em Windows Server 2022 limpo,
+  offline e sem elevação. O C826 verifica 1.255 arquivos, repara a CLI,
+  recusa a instalação mista e migra `67a9c62` com os marcadores de save
+  e cache preservados. [C826](evidence/windows-x86-clean-package-c826.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

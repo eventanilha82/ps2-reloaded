@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the back of the Athens rooftop arena in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | The macOS ZIP with the CRT correction passes repair and builds both GoWs. On Linux, `67a9c62` builds both in a VM with software Vulkan, and the `23fe790` TAR.GZ passes clean installation, repair, and upgrade. Windows builds GoW I in a VM with D3D12/WARP. | Installation, upgrades and CLI coverage on the delivery revision, final native CI, cold build and cache reopening of GoW II through the Windows ZIP, physical Linux/Windows acceptance, and Apple trust where the channel requires it. |
+| M7 | The macOS ZIP with the CRT fix passes repair and builds both GoWs. The Linux `23fe790` TAR.GZ passes clean install, repair, upgrade, and both GoW builds with software Vulkan. The Windows `274537b` ZIP passes clean install, repair, and upgrade. | Native CI, CLI options, installation and recovery on user machines for the delivery revision, GoW execution through the Windows `274537b` ZIP, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -242,6 +242,10 @@ engines and mechanisms with a third retail ISO.
   The four cached boots at 1× and 2× repeat the C795 cycles and counters
   over 600 frames, with both cards preserved and zero interpreted VU1
   calls. [C822](../evidence/linux-x86-current-retail-c822.json).
+  The `274537b` Windows x86_64 ZIP opens on clean Windows Server 2022
+  offline and without elevation. C826 verifies 1,255 files, repairs the
+  CLI, rejects a mixed installation and upgrades `67a9c62` with the save
+  and cache markers preserved. [C826](../evidence/windows-x86-clean-package-c826.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

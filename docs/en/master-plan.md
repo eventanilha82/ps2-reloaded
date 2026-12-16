@@ -3052,6 +3052,12 @@ stretched output does not satisfy the requirement.
   cycles and counters match C795 on Vulkan/Lavapipe with dummy audio
   in all four runs. Test cards and cache files retain their hashes and
   modification times. [C822](../evidence/linux-x86-current-retail-c822.json).
+  C826 builds the `274537b` Windows x86_64 ZIP with MSVC offline. On clean
+  Windows Server 2022, the CLI opens without elevation or the MSVC
+  redistributable. The test verifies all 1,255 files, repairs the truncated
+  CLI and upgrades `67a9c62` after rejecting a mixed installation and
+  restoring the predecessor. Save and cache markers are preserved.
+  [C826](../evidence/windows-x86-clean-package-c826.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

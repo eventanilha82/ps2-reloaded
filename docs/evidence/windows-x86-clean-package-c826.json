@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "C826",
+  "date": "2026-12-16",
+  "scope": "Local Windows x86_64 release ZIP and CLI acceptance in Windows Server 2022 x64 guests on QEMU.",
+  "source": {
+    "source_commit": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "source_tree": "ed3903e3a8a20ab627d14a22e6c0d70765da348c",
+    "source_files": 1147
+  },
+  "package": {
+    "file": "dist/ci/windows-x86_64/274537b2ddbd1a66adcce0cceb60987b1b5fbc11-local-C826/ps2-reloaded-windows-x86_64-1797393646502796900.zip",
+    "sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+    "bytes": 58280954,
+    "inventory": 1255,
+    "launcher": {
+      "format": "PE32+ AMD64",
+      "bytes": 4933632,
+      "sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+      "inventory_count": 1255
+    }
+  },
+  "toolchain": {
+    "bootstrap_sha256": "83fd908a87523ed6430a7ab69473ff075ee55f04b69d7c6ee0cee1b9a30aa2f0",
+    "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "clang": "clang version 19.1.5",
+    "cmake": "cmake version 3.31.6-msvc6",
+    "ninja": "1.12.1",
+    "installer_exit": 0
+  },
+  "isolation": {
+    "base_image_sha256": "6eae6385013ac36db310aaea61d997869f45551df2bd788d8d9b19c112f4a883",
+    "windows_setup_sha256": "3e4fa6d8507b554856fc9ca6079cc402df11a8b79344871669f0251535255325",
+    "build_media_sha256": "9ddfab0c15e0ab1539c9d4d4d494a4390f6781237fd1648bd8bbd0e7848b9bb1",
+    "consumer_media_sha256": "a700302a44ee4546b746890b2cf6f95a4606af9c47adcc0019f4bebd8d2aa52e",
+    "builder_online_adapters": 0,
+    "consumer_online_adapters": 0,
+    "consumer_parent": "Unmodified clean Windows disk before toolchain installation.",
+    "producer_and_consumer_exited_normally": true
+  },
+  "prepared_guest": {
+    "version": "ps2-reloaded 0.1.0",
+    "archive_repaired": true,
+    "corrupt_bytes": 4096,
+    "preserved_markers": 2
+  },
+  "clean_guest": {
+    "windows": "Microsoft Windows Server 2022 Standard Evaluation",
+    "os_build": "20348",
+    "toolchain_present": false,
+    "msvc_redist_present": false,
+    "elevated": false,
+    "version": "ps2-reloaded 0.1.0",
+    "inventory_verified": 1255,
+    "repair": {
+      "retained_sha_size_and_mtime": 2,
+      "reopened": true,
+      "launcher_sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+      "inventory_count": 1255,
+      "corrupt_bytes": 128
+    },
+    "upgrade": {
+      "predecessor_reopened_after_rollback": true,
+      "from_version": "ps2-reloaded 0.1.0",
+      "to_revision": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+      "from_archive_sha256": "b506448d6bc5dfd719bb47c9c9c9cfda2e6afaa4a1a20a046169b9487dddfab2",
+      "to_launcher_sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+      "from_files": 1212,
+      "to_files": 1255,
+      "mixed_rejected_member": "bin/ps2-reloaded.exe",
+      "changed": 16,
+      "from_launcher_sha256": "b0f2041bbb60c481c22678e51074669c61154fb0097f10b41ef25291caff85b1",
+      "retained_sha_size_and_mtime": 2,
+      "to_version": "ps2-reloaded 0.1.0",
+      "from_revision": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+      "to_archive_sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+      "candidate_reopened": true,
+      "retired": 0,
+      "added": 43
+    }
+  },
+  "proofs": {
+    "producer": {
+      "path": ".work/m7-closeout/2026-12-15/C826-windows-foundation/C826-windows-builder-proof.zip",
+      "sha256": "b5ed46a466d30d9b7f6b6078cb6a728d88de8cda680d38dc3b8b4d6039dd0ebe",
+      "bytes": 90526,
+      "files": 23
+    },
+    "clean_consumer": {
+      "path": ".work/m7-closeout/2026-12-15/C826-windows-foundation/C826-windows-clean-consumer-proof.zip",
+      "sha256": "7c777a535f1ba14627d382ae75f8ccb309bd87f91ff4d21bee34d9c56610fb03",
+      "bytes": 18355,
+      "files": 14
+    }
+  },
+  "reproduction": {
+    "recipe_directory": ".work/m7-closeout/2026-12-15/C826-windows-foundation",
+    "sequence": [
+      "Use an isolated clean checkout with HEAD and refs/heads/main at the recorded source commit. Create a fresh sibling of the case directory for receipts and copy the recipe scripts there.",
+      "Retain the C680/C695 Windows template, the C707 producer proof and scratch-retention receipt, the C752/C755/C784/C768 validation helpers, and the verified C784 predecessor ZIP. The recipes keep those relative paths.",
+      "Stage the pinned MSVC bootstrap and the C707 CACHE.TGZ, GSINPUTS.TAR, MINGIT.ZIP, PYTHON.ZIP and RUST.TGZ from the archived scratch identified by its retention receipt. Match their hashes against the producer proof.",
+      "Run python3 media.py and python3 prepare.py, then boot the offline base with python3 windows-vm.py install.",
+      "Run foundation.py powerdown after FRESH and foundation.py seal after guest shutdown. Stage the pinned MSVC and source media with stage-package.py.",
+      "Run package-vm.py boot msvc and start RUN.CMD elevated on the toolchain media. Wait for READY and normal shutdown.",
+      "Run package-vm.py boot package and start RUN.CMD elevated on the offline build media. Wait for COMPLETE and shutdown. Verify and extract the output with collect-package.py.",
+      "Run consumer.py stage in the new case before moving its candidate directory. Run package-vm.py boot consumer and start RUN.CMD without elevation on the read-only consumer media. After PASSED, use consumer.py powerdown if needed and consumer.py collect after shutdown."
+    ]
+  },
+  "limits": [
+    "The clean guest test covers the CLI, installation, repair, rollback, and upgrade. The D3D12 DLL and virtual display device are inventory observations.",
+    "Game execution, physical GPU and audio, and native CI for this delivery revision have separate acceptance checks."
+  ],
+  "build_warning": "The Windows build recorded one Rust unused-import warning in Linux-specific runtime-bridge code."
+}

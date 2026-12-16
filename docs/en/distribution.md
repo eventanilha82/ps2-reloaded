@@ -13,8 +13,8 @@ game executables, cards or developer caches.
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | `7eff77c` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | `67a9c62` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | `67a9c62` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Windows | x86_64 | Direct3D 12 | `274537b` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | `23fe790` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap
@@ -107,6 +107,14 @@ AOT recompilation, the monitor stops the VM when free space on the Mac
 falls below 8 GiB. The GoW II build, final CI and physical acceptance
 remain open.
 [C801 evidence](../evidence/windows-retail-zip-c801.json).
+
+C826 builds the `274537b` Windows x86_64 ZIP with MSVC offline. On clean
+Windows Server 2022, the CLI opens without elevation or the MSVC
+redistributable. All 1,255 managed files pass inventory verification after
+repairing the truncated executable. The update from `67a9c62` rejects a
+mixed installation, restores the predecessor, then applies the new ZIP
+with the save and cache markers preserved.
+[C826 evidence](../evidence/windows-x86-clean-package-c826.json).
 
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
