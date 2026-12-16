@@ -12,6 +12,12 @@ motores e mecanismos com uma terceira ISO comercial.
 
 ## Checklist de M5 a M7
 
+| Marco | Já verificado | O que falta para o aceite |
+|---|---|---|
+| M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram à abertura junto à tocha nos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
+| M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
+| M7 | ZIP macOS com a correção CRT verificado em extração e reparo com ISO sintética. Linux recompila os dois GoWs em VM Debian com Vulkan por software. Windows recompila GoW I em VM com D3D12/WARP. | Instalação, atualização e CLI na revisão de entrega, CI nativa final, build limpo e cache de GoW II pelo ZIP Windows, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
+
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
   os dois cartões de teste pelo menu inicial em processos novos. Depois,
