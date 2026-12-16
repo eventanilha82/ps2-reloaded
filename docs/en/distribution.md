@@ -306,6 +306,29 @@ Wait for that receipt before reopening the case.
 python3 -B scripts/validation_scratch.py retire "$case_dir/scratch.json" "$case_dir/proof.zip"
 ```
 
+### Recreate the validation VMs
+
+- **Windows x86_64.** Use the Windows Server 2022 Standard Evaluation
+  media (build 20348) and x86_64 QEMU from UTM 5.0.8. The C826 recipe checks
+  the media by SHA-256, installs offline in a 40 GiB virtual disk,
+  and creates disposable overlays for build and consumption. The recorded
+  replays use four vCPUs and 6 GiB of RAM.
+  Run the CLI without elevation in the clean guest. To repeat game
+  recompilation, prepare MSVC and the pinned archives in the build
+  guest and use the C829 replay with the source ISOs and test cards.
+  [Build and clean guest](../evidence/windows-x86-clean-package-c826.json) ·
+  [GoW recompilation](../evidence/windows-x86-aligned-retail-c829.json).
+- **Linux x86_64.** Use Debian amd64 through Rosetta in the ARM64 Linux
+  guest. C831 points to `workbench.py prepare` to recreate the environment
+  from pinned inputs. The candidate TAR.GZ opens and repairs in a second
+  clean guest. For window and test audio observation, use X11, Lavapipe,
+  and C849's virtual ALSA output.
+  [Debian recipe](../evidence/linux-x86-aligned-package-c831.json) ·
+  [Window and virtual ALSA](../evidence/linux-x86-aligned-window-alsa-c849.json).
+
+Keep the packages, receipts, source ISOs, and saves. Move disposable
+overlays to the Trash once the VM has exited and its proof is verified.
+
 ## Shared candidate contract
 
 `scripts/check.sh` runs the same source validator used by package builders:

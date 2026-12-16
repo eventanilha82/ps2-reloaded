@@ -305,6 +305,29 @@ Retome o caso somente depois do recibo.
 python3 -B scripts/validation_scratch.py retire "$case_dir/scratch.json" "$case_dir/proof.zip"
 ```
 
+### Recriar as VMs de validação
+
+- **Windows x86_64.** Use a mídia de avaliação do Windows Server 2022
+  Standard (build 20348) e o QEMU x86_64 do UTM 5.0.8. A receita C826
+  verifica as mídias pelo SHA-256, instala offline sobre um disco virtual
+  de 40 GiB e cria camadas descartáveis para o build e o consumo. Os
+  replays registrados usam quatro vCPUs e 6 GiB de RAM.
+  Use a CLI sem elevação no guest limpo. Para repetir a recompilação dos
+  jogos, prepare MSVC e os arquivos fixados no guest de build e use o
+  replay C829 com as ISOs e os cartões de teste em suas origens.
+  [Build e guest limpo](evidence/windows-x86-clean-package-c826.json) ·
+  [Recompilação dos GoWs](evidence/windows-x86-aligned-retail-c829.json).
+- **Linux x86_64.** Use um ambiente Debian amd64 via Rosetta no guest
+  Linux ARM64. A receita C831 aponta para `workbench.py prepare` para recriar o
+  ambiente a partir dos insumos fixados. O TAR.GZ do candidato abre e
+  repara em um segundo guest limpo. Para observar janela e áudio de teste,
+  use X11, Lavapipe e a saída ALSA virtual do C849.
+  [Receita Debian](evidence/linux-x86-aligned-package-c831.json) ·
+  [Janela e ALSA virtual](evidence/linux-x86-aligned-window-alsa-c849.json).
+
+Guarde os pacotes, recibos, ISOs de origem e saves. Retire para a Lixeira
+as camadas recriáveis após o encerramento da VM e a verificação da prova.
+
 ## Contrato comum dos candidatos
 
 `scripts/check.sh` executa o mesmo validador de fontes usado pelos
