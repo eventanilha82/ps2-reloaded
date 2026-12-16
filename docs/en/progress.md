@@ -266,6 +266,10 @@ engines and mechanisms with a third retail ISO.
   TAR.GZ. All four headless boots at 1× and 2× preserve cache and cards
   and match C822 with Vulkan/Lavapipe and dummy audio.
   [C839](../evidence/linux-x86-aligned-retail-c839.json).
+  C849 reopens both GoW profiles in X11 with stereo PCM at the virtual
+  ALSA sink. Both complete 900 frames with cards intact. The VM test
+  reports runtime audio queue underruns.
+  [C849](../evidence/linux-x86-aligned-window-alsa-c849.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts

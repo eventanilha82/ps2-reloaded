@@ -160,6 +160,12 @@ audio. Cycles and GS counters match C822. The package inventory, test
 cards, and each game's cache verify after execution.
 [C839 evidence](../evidence/linux-x86-aligned-retail-c839.json).
 
+C849 reopens both C839 profiles in X11 windows and confirms stereo PCM
+at the virtual ALSA sink. Both boots reach the 900-frame limit, close
+their windows, and preserve profiles and cards. The runtime audio queue
+reports 160 and 165 underruns during this test under VM load.
+[C849 evidence](../evidence/linux-x86-aligned-window-alsa-c849.json).
+
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
 First launch and repair passed in clean offline VMs running Debian amd64

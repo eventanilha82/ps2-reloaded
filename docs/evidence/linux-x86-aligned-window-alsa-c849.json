@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C849",
+  "date": "2026-12-16",
+  "scope": "Standard cached launch of both GoWs with the exact C831 Linux TAR.GZ. Offline Debian amd64 under Rosetta with Xvfb, Vulkan/Lavapipe and a file-backed virtual ALSA sink.",
+  "parents": [
+    "docs/evidence/linux-x86-aligned-package-c831.json",
+    "docs/evidence/linux-x86-aligned-retail-c839.json",
+    "docs/evidence/linux-x86-package-f96a410-retail-window.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/274537b2ddbd1a66adcce0cceb60987b1b5fbc11-local-C831/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "3d3a16d26783bd8de592c95269943cfea00cb28131d05d10ebe818363bbe4338",
+    "bytes": 32080035,
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "inventory_files": 1248,
+    "same_launcher_bytes_as_c820": true,
+    "revision": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11"
+  },
+  "guest": {
+    "offline": true,
+    "render_backend": "Vulkan/Lavapipe",
+    "window_system": "X11 on Xvfb",
+    "audio_backend": "SDL ALSA with a paced file-backed PCM sink",
+    "cores": 3,
+    "memory_mib": 4096,
+    "copy_on_write_parent": "C839 Debian amd64 retired disk",
+    "parent_and_readonly_inputs_preserved": true,
+    "process": {
+      "exit": 0,
+      "reaped": true,
+      "group_absent": true,
+      "forced_kill": false
+    }
+  },
+  "inventory_verified_before_and_after": true,
+  "games": {
+    "gow1": {
+      "ALSA_pcm_capture": {
+        "bytes": 11341824,
+        "channels": 2,
+        "int16_nonzero": 1223703,
+        "int16_peak": 18163,
+        "rate_hz": 48000,
+        "sha256": "d296b7a5bdd3447e4f45cc03bf4b6ad782585e698142c4c534be9156e8fd2a09",
+        "stream_format": "s16le"
+      },
+      "X11": {
+        "max_distinct_colours": 229,
+        "max_nonblack_sample_points": 256,
+        "seen": 90,
+        "sizes": [
+          [
+            960,
+            720
+          ]
+        ],
+        "window_gone_after_run": true
+      },
+      "argv": [
+        "/opt/ps2-c839-native/ps2-reloaded-linux-x86_64/bin/ps2-reloaded",
+        "--project",
+        "/opt/ps2-c839-native/ps2-reloaded-linux-x86_64",
+        "--state-dir",
+        "/opt/ps2-c839-native/retail-state",
+        "run",
+        "gow1",
+        "--native-gs",
+        "--frames",
+        "900",
+        "--timeout",
+        "360",
+        "--scale",
+        "1"
+      ],
+      "audio_counters": {
+        "callbacks": 2673,
+        "concealed_frames": 2020672,
+        "consumed": 716256,
+        "peak_frames": 4640,
+        "queued_frames": 0,
+        "refill_callbacks": 1913,
+        "underruns": 160,
+        "write_stalls": 0,
+        "written": 716256
+      },
+      "cache_SHA256": {
+        "ELF": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "build_gs": "b80fe8da45a69ac262895521255673d60a67cd04e75993c159a6af5e6af14126",
+        "origin": "18a9f0b4c7f96bb98e933e05da90fb20147d5ffa027862adf1522b3c43041145",
+        "runner": "2b06078aa958c56f3cce754b378b7f966b92f5268af72704f40f01e7ae94dcf1"
+      },
+      "card_unchanged": true,
+      "cli_exit": 0,
+      "cycles": 4431042361,
+      "frames": 900,
+      "game": "gow1",
+      "readonly_iso": "/mnt/c820-input/gow1.iso",
+      "runtime_log_SHA256": "b5c0341fa754c7cc4a04b5aa9e6a0bc812f23d034dff0ef86f68bfff67a678fb",
+      "scale": 1,
+      "stop": "frame limit reached",
+      "vu1_interpreted_calls": 0
+    },
+    "gow2": {
+      "ALSA_pcm_capture": {
+        "bytes": 13312000,
+        "channels": 2,
+        "int16_nonzero": 1085767,
+        "int16_peak": 8818,
+        "rate_hz": 48000,
+        "sha256": "c0dc438ece6256419b3e165a3706b0039e6ab6536b5e28fa6d2c67692f9a65d5",
+        "stream_format": "s16le"
+      },
+      "X11": {
+        "max_distinct_colours": 249,
+        "max_nonblack_sample_points": 256,
+        "seen": 106,
+        "sizes": [
+          [
+            960,
+            720
+          ]
+        ],
+        "window_gone_after_run": true
+      },
+      "argv": [
+        "/opt/ps2-c839-native/ps2-reloaded-linux-x86_64/bin/ps2-reloaded",
+        "--project",
+        "/opt/ps2-c839-native/ps2-reloaded-linux-x86_64",
+        "--state-dir",
+        "/opt/ps2-c839-native/retail-state",
+        "run",
+        "gow2",
+        "--native-gs",
+        "--frames",
+        "900",
+        "--timeout",
+        "360",
+        "--scale",
+        "1"
+      ],
+      "audio_counters": {
+        "callbacks": 3203,
+        "concealed_frames": 2562112,
+        "consumed": 717088,
+        "peak_frames": 4640,
+        "queued_frames": 0,
+        "refill_callbacks": 2361,
+        "underruns": 165,
+        "write_stalls": 0,
+        "written": 717088
+      },
+      "cache_SHA256": {
+        "ELF": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "build_gs": "57293cc51b59b1e1de53391881dfde53fe68745dfe64de7f97d8d864b1da06fb",
+        "origin": "5e2472d67cf931d58857c3bdc33e7c2ea0f59e26abbedcfc0c3b6355246a75d3",
+        "runner": "7ecf0651b0472ef3097ef80e66f74b5c90adac7d6b8f00a14d2ba8d56e77fa50"
+      },
+      "card_unchanged": true,
+      "cli_exit": 0,
+      "cycles": 4431042364,
+      "frames": 900,
+      "game": "gow2",
+      "readonly_iso": "/mnt/c820-input/gow2.iso",
+      "runtime_log_SHA256": "00eea74901919c915bf4918a444de05e7576a58bc8d7f3ede23b1d259e0c6011",
+      "scale": 1,
+      "stop": "frame limit reached",
+      "vu1_interpreted_calls": 0
+    }
+  },
+  "retention": {
+    "sample_count": 29,
+    "peak_accounted_bytes": 4753223680,
+    "minimum_free_bytes": 96350650368,
+    "staging_disk_retired_after_seal": true
+  },
+  "reproduction": [
+    "In a fresh sibling of the observed C849 case, restore method/run.py, method/freeze.py and method/window.sh by basename. Keep the C831 TAR.GZ, C839 records and sealed archive and the C820 VM boot tooling and assets.",
+    "The exact replay uses the sealed C839 retirement receipt and checks the C538 X11/ALSA observer from its proof. After permanent removal, rebuild and qualify a new C839 guest with the same ISO and card inputs. The recorded stage command continues to point to the original C839 receipt. For a fresh run, clone the replacement guest, use the boot init and mounts from vm/init.sh and vm/command.json, supply expected.json from the replacement C839 candidate and execution.games records, and run the recorded media/window.sh, media/freeze.py and media/observe.py in that guest.",
+    "Reserve with 'python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 8192 --reserve-mib 18432 --prefix ps2-c849-linux.'. Run run.py stage, run.py exercise, then run.py seal.",
+    "After the guest process is reaped and the proof archive verifies, run scripts/validation_scratch.py retire with the scratch record and proof ZIP."
+  ],
+  "limits": [
+    "Each windowed run stops at 900 frames. The guest confirms visible pixels in the mapped X11 window, nonzero PCM and clean process closure in a software environment.",
+    "The runtime audio queue reports 160 and 165 underruns while other VM work runs on the host. These runs cover functional output. Sustained performance, audio quality and physical GPU/audio are separate acceptance checks."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C849-linux-window-alsa/C849-linux-window-alsa-proof.zip",
+    "sha256": "46cf95030f393d4b2e3321eecf37c4a3a8e83b90354512afe174f05e89f01422",
+    "bytes": 38712,
+    "members": 32
+  }
+}

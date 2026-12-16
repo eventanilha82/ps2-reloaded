@@ -3092,6 +3092,10 @@ stretched output does not satisfy the requirement.
   their ISOs. All four 1× and 2× boots complete 600 frames with
   Vulkan/Lavapipe and dummy audio. Cycles, counters, inventory and profile
   data verify. [C839](../evidence/linux-x86-aligned-retail-c839.json).
+  C849 reopens both profiles in X11 windows with stereo PCM at the virtual
+  ALSA sink. The boots complete 900 frames and preserve the cards and
+  cache. The runtime reports audio queue underruns in the VM.
+  [C849](../evidence/linux-x86-aligned-window-alsa-c849.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

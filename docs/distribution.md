@@ -156,6 +156,12 @@ dummy. Os ciclos e contadores do GS repetem os do C822, e o inventário,
 os cartões de teste e o cache de cada jogo conferem após a execução.
 [Prova C839](evidence/linux-x86-aligned-retail-c839.json).
 
+O C849 reabre os dois perfis do C839 em janelas X11 e confirma PCM
+estéreo na saída ALSA virtual. Os dois boots chegam ao limite de 900
+quadros, encerram a janela e preservam perfis e cartões. A fila de áudio
+do runtime registra 160 e 165 ocorrências de underrun sob carga da VM.
+[Prova C849](evidence/linux-x86-aligned-window-alsa-c849.json).
+
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP
 no Windows. A primeira abertura e o reparo passam em VMs limpas e

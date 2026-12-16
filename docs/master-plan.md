@@ -3129,6 +3129,10 @@ esticar a saída não atende ao critério.
   a partir das ISOs. Os quatro boots em 1× e 2× completam 600 quadros
   com Vulkan/Lavapipe e áudio dummy. Ciclos, contadores, inventário e dados
   dos perfis conferem. [C839](evidence/linux-x86-aligned-retail-c839.json).
+  O C849 reabre os dois perfis em janelas X11 com PCM estéreo na saída
+  ALSA virtual. Os boots completam 900 quadros e preservam cartões
+  e cache. O runtime registra underruns na fila de áudio da VM.
+  [C849](evidence/linux-x86-aligned-window-alsa-c849.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

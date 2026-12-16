@@ -265,6 +265,10 @@ motores e mecanismos com uma terceira ISO comercial.
   do C831. Os quatro boots sem janela em 1× e 2× preservam o cache e os
   cartões e repetem o C822, com Vulkan/Lavapipe e áudio dummy.
   [C839](evidence/linux-x86-aligned-retail-c839.json).
+  O C849 reabre os perfis dos dois GoWs em X11 com PCM estéreo no ALSA
+  virtual. Ambos completam 900 quadros com os cartões intactos. O ensaio
+  registra underruns na fila de áudio do runtime.
+  [C849](evidence/linux-x86-aligned-window-alsa-c849.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da
