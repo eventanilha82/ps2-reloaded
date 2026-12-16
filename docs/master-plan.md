@@ -2244,6 +2244,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   com as seis transições somam 3.942 callbacks sem faltas. A localização
   da falta do C818 e a escuta na revisão de entrega seguem abertas.
   [C819](evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
+  Na pré-rodada do C819, o C824 cruza os relógios já gravados. A falta de
+  96 quadros PCM estéreo ocorre num intervalo de 87,27 ms entre aquisições
+  bem-sucedidas de drawable e de 83,33 ms entre quadros exibidos. Os
+  intervalos se sobrepõem a `post_present` e a origem da espera segue aberta.
+  [C824](evidence/gow2-crt-coreaudio-drawable-c824.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "id": "C824",
+  "date": "2026-12-15",
+  "scope": "Read-only alignment of C819 CoreAudio and Metal captures in GoW II Lahkesis, using their shared host clock. No new runtime execution.",
+  "parent": "docs/evidence/gow2-crt-coreaudio-callback-timeline-c819.json",
+  "parent_sha256": "f6eec8837b910f10430a6d2c9d6293aa08f71e285c0e3c6adc20c10571b13935",
+  "input_proof": {
+    "file": ".work/m6-native-window/2026-12-15/C819-lahkesis-crt-audio-timeline/C819-lahkesis-crt-audio-timeline-proof.zip",
+    "sha256": "4ded4856ce13e50257152881c393b6acfefe0014a4c0f7b44b65255629c91c7e",
+    "bytes": 285995,
+    "members": 65
+  },
+  "startup_ms_from_first_callback": [
+    100,
+    2000
+  ],
+  "runs": {
+    "precheck_fixed_window": {
+      "callback_count": 1317,
+      "startup": {
+        "successful_acquisitions": {
+          "samples": 105,
+          "max_gap_ms": 87.272,
+          "gap_bounds_from_first_callback_ms": [
+            525.106,
+            612.378
+          ]
+        },
+        "displayed_frames": {
+          "samples": 105,
+          "max_gap_ms": 83.334,
+          "gap_bounds_from_first_callback_ms": [
+            554.086,
+            637.42
+          ]
+        }
+      },
+      "shortages": [
+        {
+          "ms_from_first_callback": 597.27,
+          "missing_audio_frames": 96,
+          "post_present_duration_ms": 82.864,
+          "post_present_bounds_from_shortage_ms": [
+            -67.763,
+            15.101
+          ],
+          "successful_acquisitions": {
+            "previous_from_shortage_ms": -72.164,
+            "next_from_shortage_ms": 15.108,
+            "gap_ms": 87.272,
+            "samples_inside_post_present_call": 0
+          },
+          "displayed_frames": {
+            "previous_from_shortage_ms": -43.184,
+            "next_from_shortage_ms": 40.15,
+            "gap_ms": 83.334,
+            "samples_inside_post_present_call": 2
+          }
+        }
+      ]
+    },
+    "fixed_window": {
+      "callback_count": 1314,
+      "startup": {
+        "successful_acquisitions": {
+          "samples": 115,
+          "max_gap_ms": 17.155,
+          "gap_bounds_from_first_callback_ms": [
+            346.975,
+            364.13
+          ]
+        },
+        "displayed_frames": {
+          "samples": 114,
+          "max_gap_ms": 16.667,
+          "gap_bounds_from_first_callback_ms": [
+            696.151,
+            712.819
+          ]
+        }
+      },
+      "shortages": []
+    },
+    "transitions_1": {
+      "callback_count": 1314,
+      "startup": {
+        "successful_acquisitions": {
+          "samples": 113,
+          "max_gap_ms": 31.804,
+          "gap_bounds_from_first_callback_ms": [
+            169.271,
+            201.075
+          ]
+        },
+        "displayed_frames": {
+          "samples": 114,
+          "max_gap_ms": 16.667,
+          "gap_bounds_from_first_callback_ms": [
+            768.147,
+            784.814
+          ]
+        }
+      },
+      "shortages": []
+    },
+    "transitions_2": {
+      "callback_count": 1314,
+      "startup": {
+        "successful_acquisitions": {
+          "samples": 114,
+          "max_gap_ms": 21.721,
+          "gap_bounds_from_first_callback_ms": [
+            108.292,
+            130.013
+          ]
+        },
+        "displayed_frames": {
+          "samples": 114,
+          "max_gap_ms": 16.667,
+          "gap_bounds_from_first_callback_ms": [
+            795.48,
+            812.147
+          ]
+        }
+      },
+      "shortages": []
+    }
+  },
+  "limits": [
+    "The shortage comes from the preliminary run after an unexpected focus loss. The three qualified C819 sessions had no recorded shortage.",
+    "Acquisition is logged only after nextDrawable returns a drawable. The gap in successful returns gives no start time or outcome for individual requests.",
+    "Display uses positive presentedTime values. The timestamps overlap the producer post_present call without isolating render-queue backpressure, scheduling or a Metal stall."
+  ],
+  "reproduction": {
+    "script": ".work/m6-native-window/2026-12-15/C824-lahkesis-crt-drawable-timeline/analyze.py",
+    "sha256": "d74c27c29c1d2e5029d321b137280e2502110f81d847d4271e7cca5303d3719d",
+    "command_from_repo_root": "python3 -B .work/m6-native-window/2026-12-15/C824-lahkesis-crt-drawable-timeline/analyze.py"
+  }
+}

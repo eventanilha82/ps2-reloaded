@@ -2221,6 +2221,11 @@ and full campaigns explicit.
   six transitions record 3,942 callbacks with zero underruns. The time of
   the C818 underrun and listening on the release revision remain open.
   [C819](../evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
+  C824 aligns the recorded C819 precheck timestamps. The shortage of 96
+  stereo audio frames falls inside an 87.27 ms gap between successful
+  drawable acquisitions and an 83.33 ms gap between displayed frames.
+  Both intervals overlap `post_present`. The source of the wait remains open.
+  [C824](../evidence/gow2-crt-coreaudio-drawable-c824.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window
