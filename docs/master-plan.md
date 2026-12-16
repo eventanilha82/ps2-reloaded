@@ -2271,6 +2271,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   chamada a `nextDrawable` em andamento naquele instante. As outras
   três rodadas registram zero faltas.
   [C825](evidence/gow2-metal-pipeline-coreaudio-c825.json).
+  O C850 reproduz a falta de 96 quadros PCM. No ensaio compilado, retornar
+  com um bloco reduz de 3.168 a 2.144 os quadros preenchidos durante a falta. Na
+  reprodução dos 20 traços, os critérios de um e dois blocos elevam
+  os underruns de 85 a 121 e 101, respectivamente. A validação reprova
+  a adoção dessas políticas.
+  [C850](evidence/macos-audio-short-gap-recovery-c850.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

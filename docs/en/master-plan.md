@@ -2247,6 +2247,12 @@ and full campaigns explicit.
   `post_present`, with no `nextDrawable` call active at the callback.
   The other three runs record zero underruns.
   [C825](../evidence/gow2-metal-pipeline-coreaudio-c825.json).
+  C850 reproduces the shortage of 96 PCM frames. In the compiled replay,
+  one-block recovery reduces concealed audio from 3,168 to 2,144 frames.
+  Across 20 replayed traces, the one- and two-block thresholds increase
+  underruns from 85 to 121 and 101, respectively. The comparison rejects
+  both policies.
+  [C850](../evidence/macos-audio-short-gap-recovery-c850.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "C850",
+  "date": "2026-12-16",
+  "scope": "Offline evaluation of brief-underrun recovery in the SDL host queue. A compiled replay of one C825 producer gap and a count-model replay of 20 previously recorded C505/C825 sessions.",
+  "parents": [
+    "docs/evidence/gow2-metal-pipeline-coreaudio-c825.json",
+    "docs/evidence/metal-window-drawable-audio.json"
+  ],
+  "current_header_sha256": "fa6bcbc59bab0de9408976b726d69e479cdf39a64307d3559b75bc14bac364ed",
+  "compiled_case": {
+    "capture_sha256": "56b1e5624a0f3b749b51d72df05bdb7ec4b93682e1cedbd3ddf6c00387782136",
+    "rate_hz": 48000,
+    "callback_frames": 1024,
+    "first_missing_frames": 96,
+    "current": {
+      "resume_callback": 4,
+      "underruns": 1,
+      "refill_callbacks": 3,
+      "concealed_frames": 3168,
+      "source_frames_consumed": 10432
+    },
+    "one_block": {
+      "resume_callback": 3,
+      "underruns": 1,
+      "refill_callbacks": 2,
+      "concealed_frames": 2144,
+      "source_frames_consumed": 10432
+    },
+    "milliseconds_of_concealment_reduced": 21.333
+  },
+  "historical_replay": {
+    "matched_runs": 20,
+    "excluded_runs": 0,
+    "metrics": {
+      "baseline": {
+        "underruns": 85,
+        "concealed": 512512,
+        "refills": 473,
+        "runs_with_more_underruns_than_baseline": 0
+      },
+      "one_block": {
+        "underruns": 121,
+        "concealed": 510526,
+        "refills": 465,
+        "runs_with_more_underruns_than_baseline": 10
+      },
+      "two_blocks": {
+        "underruns": 101,
+        "concealed": 512767,
+        "refills": 471,
+        "runs_with_more_underruns_than_baseline": 6
+      }
+    }
+  },
+  "verdict": "Reject one- and two-block early refill. Both increase underruns across the recorded arrival sequences.",
+  "reproduction": [
+    "Keep the C825 proof and the 16 historical C505 logs and hashes named in inputs/historical-c505-analysis.json.",
+    "Restore method/replay.py, method/replay.cpp and method/compare_policy.py by basename in a fresh sibling of C850. Place inputs/historical-c505-analysis.json in the sibling C847-metal-phase-probe directory if needed.",
+    "Reserve a 64 MiB scratch directory with an 18 GiB free-space floor. Run 'python3 -B replay.py <scratch-directory>' and 'python3 -B compare_policy.py' from the fresh case. Retire disposable build outputs after checking the generated proof."
+  ],
+  "limits": [
+    "The exact compiled case keeps the measured producer arrival sequence. The multi-session replay measures queue counts before drain.",
+    "The comparison detects a risk of extra underruns. Recorded arrival times are fixed, and the proposed policies have no physical listening acceptance."
+  ],
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-16/C850-audio-brief-underflow/C850-audio-recovery-policy-proof.zip",
+    "sha256": "250ef88199fed5b896f374ccd8ffa75f93bc702d71ea2a87d92ca9003adae198",
+    "bytes": 13326,
+    "members": 7
+  }
+}

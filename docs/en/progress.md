@@ -101,6 +101,10 @@ engines and mechanisms with a third retail ISO.
   In Lahkesis at 2×, the C825 profile moves the 80 pipeline creations
   from playback to startup. The first cold run records one underrun.
   The second cold run and both warm runs record zero.
+  C850 rejects early queue recovery. Across 20 replayed traces, the
+  one-block threshold raises underruns from 85 to 121 and the two-block
+  threshold raises them to 101.
+  [C850](../evidence/macos-audio-short-gap-recovery-c850.json).
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·

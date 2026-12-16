@@ -102,6 +102,9 @@ motores e mecanismos com uma terceira ISO comercial.
   Em Lahkesis 2×, o perfil do C825 antecipa as 80 criações de pipeline das
   rodadas frias. A primeira rodada fria registra uma falta. A segunda fria
   e as duas aquecidas registram zero.
+  O C850 reprovou a retomada antecipada da fila. Nos 20 traços reexecutados,
+  o critério de um bloco elevou os underruns de 85 a 121, e o de dois a 101.
+  [C850](evidence/macos-audio-short-gap-recovery-c850.json).
   [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
   [Abertura de GoW II](evidence/gow2-native-crt-c809.json) ·
   [UHD](evidence/metal-package-presentation.json) ·
