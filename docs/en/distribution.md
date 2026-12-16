@@ -139,6 +139,12 @@ counters with zero GS errors and zero interpreted VU1 calls. Both test
 cards and the cache files retain their hashes and modification times.
 [C838 evidence](../evidence/macos-metal-aligned-retail-c838.json).
 
+C841 upgrades the prepared `67a9c62` installation with the C830 ZIP.
+The verifier rejects the mixed manifest. After applying the upgrade, the
+synthetic profile reopens in Metal with the same 47,185,922 cycles. The
+five AOT files, test card, and marker retain their hashes and modification
+times. [C841 evidence](../evidence/macos-metal-aligned-upgrade-c841.json).
+
 C831 builds the Linux x86_64 `274537b` TAR.GZ from the same revision as
 both local ZIPs. The rebuilt ELF matches the C820 bytes. The update from
 `67a9c62` rejects a mixed installation and preserves the save and cache

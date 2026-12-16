@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "C841",
+  "date": "2026-12-16",
+  "scope": "Local offline cross-revision upgrade of a prepared macOS ARM64 CLI installation. Synthetic VU1 cache and memory card, Metal and dummy audio.",
+  "parents": [
+    "docs/evidence/macos-arm64-current-cli-c785.json",
+    "docs/evidence/macos-metal-aligned-package-c830.json"
+  ],
+  "predecessor_inventory_files": 5231,
+  "candidate_inventory_files": 5274,
+  "old_archive_sha256": "ef651f3cbc585c20fbbf9c63d2ae6375c3082a50558045e5f8ef970d3b864dc2",
+  "new_archive_sha256": "fd5d4ef862fa97bfb0ea83ed257eead29f05146dcae24c71983a92816cd1bafc",
+  "predecessor_native": {
+    "mailbox_SHA256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "cycles": 47185922,
+    "mailbox_bytes": 1504,
+    "native_log_sha256": "67706be86f76e4368a97eb0a851271dc6e7b79bc938ad5a4fa5b797770f60f83"
+  },
+  "update": {
+    "from_source": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "to_source": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "platform": "macos-aarch64",
+    "from_launcher_SHA256": "6f2d07190f81ebe866cdb641565b6d8727853a29fcd226bed3a2f618ebd42fc3",
+    "to_launcher_SHA256": "29ed64f9f202cf5c8834fe591efc765d1aad6ecaa81afdbafd6e42ad8c519e03",
+    "mixed_manifest_rejected": true,
+    "changed_managed_files": 16,
+    "added_managed_files": 43,
+    "retired_managed_files": 0,
+    "cached_boot_frames": 8,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 47185922,
+        "log_SHA256": "eb6e236bd9a85dd161762586660d51dbbabda1efa1961a08b46eb4378377e918"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 47185922,
+        "log_SHA256": "aa271bfa6b249e44e9397b4a980e7a55d0703d476c5b2364fcc119d38cd7f98a"
+      }
+    ],
+    "mixed_manifest_refused_member": "bin/ps2-reloaded"
+  },
+  "consumer": {
+    "primary_checkout_denied": true,
+    "offline": true,
+    "supervised_commands_closed": 21,
+    "allocated_before_retention_bytes": 1145970688
+  },
+  "observed_preparation": [
+    "The first pass compiled and ran the predecessor fixture, then stopped at the missing-card check before replacing the predecessor manifest.",
+    "The second pass verified that predecessor installation, used the existing recovery helper to create an erased synthetic memory card and reran the upgrade from the preserved cache."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C841-macos-aligned-upgrade/C841-macos-aligned-upgrade-proof-v2.zip",
+    "sha256": "5ba0c4f05782f84aa5a24fcb9608b5303177da8643657914aed5b0abbdd2f41e",
+    "bytes": 44808,
+    "files": 75
+  },
+  "recorded_proof": {
+    "file": ".work/m7-closeout/2026-12-16/C841-macos-aligned-upgrade/C841-macos-aligned-upgrade-proof.zip",
+    "sha256": "a3d744576fc04f3072e50809b27153677de0e40b105e5bcd42b4257eb55b7b78",
+    "bytes": 41242,
+    "files": 74
+  },
+  "reproduction": [
+    "Verify the C785 and C830 ZIPs by their recorded checksums. Keep the C704 fixture and C830 offline dependency seed recipes in their recorded directories.",
+    "Create an empty sibling of C841 and extract case/run.py from the v2 proof. This script includes explicit setup of the test memory card and the corrected path for the clean preparation report.",
+    "From the repository root run python3 scripts/validation_scratch.py reserve <case>/scratch.json --prefix ps2-c841-mac. --budget-mib 2304 --reserve-mib 18432. Run python3 -B run.py preflight and python3 -B run.py exercise --gpu-seed <pinned-wgpu-archive> in the new case.",
+    "Verify the sealed predecessor and candidate logs, exact launcher hashes and preserved file count. Retire scratch after retaining the new proof."
+  ],
+  "limits": [
+    "The test exercises an in-place manual upgrade and refusal of a mixed manifest. Window and physical audio acceptance, interruption and recovery scenarios beyond this run, and channel trust retain their own evidence."
+  ]
+}

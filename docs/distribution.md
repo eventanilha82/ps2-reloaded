@@ -135,6 +135,12 @@ contadores do C817, com zero erros do GS e zero chamadas VU1 interpretadas.
 Os dois cartões de teste e os arquivos do cache preservam hashes e datas
 de modificação. [Prova C838](evidence/macos-metal-aligned-retail-c838.json).
 
+O C841 atualiza a instalação preparada de `67a9c62` com o ZIP C830.
+O verificador recusa o manifesto misto. Após aplicar a atualização, o
+perfil sintético reabre em Metal nos mesmos 47.185.922 ciclos. Os cinco
+arquivos AOT, o cartão de teste e o marcador preservam hashes e datas de
+modificação. [Prova C841](evidence/macos-metal-aligned-upgrade-c841.json).
+
 O C831 gera o TAR.GZ Linux x86_64 de `274537b`, a mesma revisão dos
 ZIPs locais. O ELF recompilado tem os mesmos bytes do C820. A atualização
 de `67a9c62` recusa a instalação mista e preserva os marcadores de save e

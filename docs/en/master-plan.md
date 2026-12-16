@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `274537b` candidates pass extraction, startup, and repair. Linux and Windows pass upgrade. The VU1 fixture runs in Metal and WARP. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `274537b` candidates pass extraction, startup, repair, and upgrade. The VU1 fixture runs in Metal and WARP. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3074,6 +3074,10 @@ stretched output does not satisfy the requirement.
   dummy audio and zero interpreted VU1 calls. The test cards retain their
   hashes and modification times.
   [C838](../evidence/macos-metal-aligned-retail-c838.json).
+  C841 upgrades the prepared `67a9c62` installation with the C830 ZIP.
+  Verification rejects the mixed manifest. The synthetic cache reopens
+  before and after with the same cycles, preserving the card, marker, and
+  five AOT files. [C841](../evidence/macos-metal-aligned-upgrade-c841.json).
   C831 builds the Linux x86_64 `274537b` TAR.GZ on Debian under Rosetta.
   The upgrade from `67a9c62` rejects a mixed installation, restores the
   predecessor and preserves the save and cache markers. A clean offline

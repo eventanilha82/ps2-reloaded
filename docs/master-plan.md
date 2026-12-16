@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três candidatos de `274537b` passam em extração, abertura e reparo. Linux e Windows passam na atualização. A fixture VU1 executa em Metal e WARP. A CI final, os aceites físicos x86_64 e a confiança Apple quando aplicável seguem abertos. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três candidatos de `274537b` passam em extração, abertura, reparo e atualização. A fixture VU1 executa em Metal e WARP. A CI final, os aceites físicos x86_64 e a confiança Apple quando aplicável seguem abertos. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3111,6 +3111,10 @@ esticar a saída não atende ao critério.
   janela, com áudio dummy e zero chamadas VU1 interpretadas. Os cartões
   preservam hashes e datas de modificação.
   [C838](evidence/macos-metal-aligned-retail-c838.json).
+  O C841 aplica o ZIP C830 à instalação preparada de `67a9c62`. A
+  verificação recusa o manifesto misto. O cache sintético reabre antes
+  e depois com os mesmos ciclos, com cartão, marcador e cinco arquivos
+  AOT preservados. [C841](evidence/macos-metal-aligned-upgrade-c841.json).
   O C831 gera o TAR.GZ Linux x86_64 de `274537b` em Debian sob Rosetta.
   A atualização de `67a9c62` recusa a instalação mista, restaura o
   antecessor e preserva os marcadores de save e cache. Um Debian amd64
