@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "id": "C827",
+  "date": "2026-12-16",
+  "scope": "God of War SCUS-97399. Headless Reloaded GS/Metal at 2× and pinned PCSX2 software reference from the C823 arena floor checkpoints.",
+  "parent": "docs/evidence/gow1-athens-torch-opening-c823.json",
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_states": {
+    "native": {
+      "member": "native/jump-left/end.state",
+      "sha256": "1fcc8ecfbc434907ec1c000fea4236542535a80bf2af84bb0d4babe021541b48",
+      "bytes": 44789620,
+      "frame": 30494,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "jump-left"
+    },
+    "pcsx2": {
+      "member": "pcsx2/jump-left/reference-end.p2s",
+      "sha256": "0d4379d16ba62d6664ec8b680e4a01c241b2371cd381ae7d868294937cb98820",
+      "bytes": 17488891,
+      "frame": 30198,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "jump-left"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "shared_input_plan": "plan.json",
+  "adjusted_input_plans": {
+    "native": "native-chest.json",
+    "pcsx2": "pcsx2-chest.json"
+  },
+  "cases": {
+    "native": {
+      "back-wall-chest": {
+        "sha256": "c71d3d17c7e9d4539ec7bf7119377ae12dbc68fb9bce8f36f98178e261c2bb5b",
+        "frame": 30909,
+        "stop": [
+          30910,
+          152080894444,
+          "frame limit reached"
+        ],
+        "seed_sha256": "1fcc8ecfbc434907ec1c000fea4236542535a80bf2af84bb0d4babe021541b48",
+        "capture_count": 6,
+        "vu_interpreted_calls": 0,
+        "relative_frames": 415,
+        "inputs": "plan.json",
+        "health": 61,
+        "observation": "Kratos remains on the arena floor. The green chest is visible and shut.",
+        "last_capture": {
+          "member": "native/back-wall-chest/frames/frame_30848.ppm",
+          "sha256": "635fbfb5de0af5fc0131c0e23f249b1f9a0aa75a1d84130f382a9cc2bfa694af"
+        }
+      },
+      "native-chest": {
+        "sha256": "1a82219fb89653edde33e56d70be71ba11ecd3d3a892c90e3254144eead1c6cf",
+        "frame": 31367,
+        "stop": [
+          31368,
+          154334309401,
+          "frame limit reached"
+        ],
+        "seed_sha256": "c71d3d17c7e9d4539ec7bf7119377ae12dbc68fb9bce8f36f98178e261c2bb5b",
+        "capture_count": 6,
+        "vu_interpreted_calls": 0,
+        "relative_frames": 458,
+        "inputs": "native-chest.json",
+        "health": 47,
+        "observation": "Kratos reaches the back of the arena to the right of the green chest. Enemies interrupt the approach and the chest is shut.",
+        "last_capture": {
+          "member": "native/native-chest/frames/frame_31360.ppm",
+          "sha256": "853eda0d29196401bb7c668366099983ef3721157766df0a4710dbd4a69c8ae0"
+        }
+      }
+    },
+    "pcsx2": {
+      "back-wall-chest": {
+        "sha256": "3ace1569445f7858c9540ad2a4ebd084df0caaf0630052e6242232b70e5a7445",
+        "frame": 30613,
+        "stop": [
+          30613,
+          150619309605,
+          "frame limit reached"
+        ],
+        "seed_sha256": "0d4379d16ba62d6664ec8b680e4a01c241b2371cd381ae7d868294937cb98820",
+        "capture_count": 7,
+        "relative_frames": 415,
+        "inputs": "plan.json",
+        "health": 93,
+        "observation": "Kratos reaches the back of the arena to the left of the green chest. The lid stays shut during the R2 hold.",
+        "last_capture": {
+          "member": "pcsx2/back-wall-chest/frames/God of War_frame30592.png",
+          "sha256": "4f326de41240b2bb60b1546ce32fbd3a77454a0ea3ed0abb9ee89c9ece1dfca3"
+        }
+      },
+      "pcsx2-chest": {
+        "sha256": "de1bfd28bd8df2197fd2f769e8cf2c30cf29706f5fd71b4dc9528f7046e46369",
+        "frame": 30945,
+        "stop": [
+          30945,
+          152252789445,
+          "frame limit reached"
+        ],
+        "seed_sha256": "3ace1569445f7858c9540ad2a4ebd084df0caaf0630052e6242232b70e5a7445",
+        "capture_count": 5,
+        "relative_frames": 332,
+        "inputs": "pcsx2-chest.json",
+        "health": 82,
+        "observation": "After the adjusted inputs Kratos ends farther left. The green chest remains shut with enemies active.",
+        "last_capture": {
+          "member": "pcsx2/pcsx2-chest/frames/God of War_frame30912.png",
+          "sha256": "8c067755bcea045a9427ca5dd75a860580c2e84cd87869c2bdb3805606a2738e"
+        }
+      }
+    }
+  },
+  "source_iso_and_memory_cards_preserved": true,
+  "chest_opened": false,
+  "continuation_checkpoints": {
+    "native": {
+      "case": "native-chest",
+      "member": "native/native-chest/end.state",
+      "sha256": "1a82219fb89653edde33e56d70be71ba11ecd3d3a892c90e3254144eead1c6cf",
+      "bytes": 45168883,
+      "frame": 31367,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "case": "back-wall-chest",
+      "member": "pcsx2/back-wall-chest/reference-end.p2s",
+      "sha256": "3ace1569445f7858c9540ad2a4ebd084df0caaf0630052e6242232b70e5a7445",
+      "bytes": 17507771,
+      "frame": 30613,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "continuation_choice": {
+    "native": "The adjusted route reaches the back of the arena to the right of the chest.",
+    "pcsx2": "The shared route leaves Kratos closer to the chest with 93 health."
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-16/C827-athens-rooftop-route/C827-athens-rooftop-route.zip",
+      "sha256": "e549295493d0a0e38e2c37d6d19265317423c7d7624e1107cde72d372d832cac",
+      "bytes": 41342426,
+      "members": 31
+    },
+    "recipe": [
+      "Create a fresh sibling of the C827 case. Extract method/replay.py, method/seal.py, method/plan.json, method/native-chest.json and method/pcsx2-chest.json there by basename.",
+      "Leave the C823/C789 archives, the C804 verification helpers, the pinned C417 reference and the retained C808 runner in their original locations.",
+      "After the previous C827 volume is released, run python3 replay.py mount and python3 replay.py init. Initialization records the new source receipt.",
+      "Run python3 replay.py native and python3 replay.py pcsx2 for the shared plan. Run the same commands with --plan native-chest.json and --plan pcsx2-chest.json respectively. Inspect the captures and run python3 seal.py."
+    ],
+    "working_volume_mib": 512
+  },
+  "limits": [
+    "The input states have different enemy timing and health. The follow-up input plans differ by runtime.",
+    "The selected captures show the chest shut. Defeating the enemies, clearing the barrier and reaching the next in-game save await validation."
+  ]
+}

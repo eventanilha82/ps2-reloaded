@@ -889,6 +889,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   fechado e vida menor nos dois. Os checkpoints guardados precedem essa
   tentativa e preservam os cartões e a vida inicial de cada runtime.
   [C823](evidence/gow1-athens-torch-opening-c823.json).
+  No C827, o PCSX2 chega à esquerda do baú com o roteiro comum de 415
+  quadros. O Reloaded chega à direita após ajustar a direção. O baú
+  continua fechado e a luta segue. Os checkpoints escolhidos mantêm vida
+  47 no Reloaded e 93 no PCSX2, com os cartões preservados.
+  [C827](evidence/gow1-athens-rooftop-route-c827.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

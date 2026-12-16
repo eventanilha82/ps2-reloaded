@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated December 15, 2026. Technical pages record decisions and mechanisms.
+Updated December 16, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -14,7 +14,7 @@ engines and mechanisms with a third retail ISO.
 
 | Milestone | Verified | Remaining acceptance |
 |---|---|---|
-| M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the opening by the torch on the Athens rooftops in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
+| M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the back of the Athens rooftop arena in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
 | M7 | The macOS ZIP with the CRT correction passes repair and builds both GoWs. On Linux, `67a9c62` builds both in a VM with software Vulkan, and the `23fe790` TAR.GZ passes clean installation, repair, and upgrade. Windows builds GoW I in a VM with D3D12/WARP. | Installation, upgrades and CLI coverage on the delivery revision, final native CI, cold build and cache reopening of GoW II through the Windows ZIP, physical Linux/Windows acceptance, and Apple trust where the channel requires it. |
 
@@ -483,6 +483,7 @@ engines and mechanisms with a third retail ISO.
 | GoW I — Rooftop room stairs | Both reopen during combat. Kratos reaches the wooden stairs in Reloaded. Matching ascent inputs from different positions put Kratos on the stairs in PCSX2, while Reloaded returns to the foot. The final states record 73 and 98 health, respectively, with intact test cards. [C814](../evidence/gow1-athens-wraith-grabs-c814.json) |
 | GoW I — Upper rooftop landing | Reloaded goes around the foot of the stairs and climbs. Both runtimes reach the upper landing and the opening by the torch. The final states record 69 health in Reloaded and 98 in PCSX2, with the cards preserved. [C815](../evidence/gow1-athens-stair-landing-c815.json) |
 | GoW I — Low wall by the torch | Both runtimes cross the low wall with the double-jump sequence and return to the arena floor. The chest remains shut after the approach with R2. The retained checkpoints precede that approach, with 69 and 98 health and intact cards. [C823](../evidence/gow1-athens-torch-opening-c823.json) |
+| GoW I — Chest at the back of the rooftop arena | PCSX2 reaches the left side of the chest with the shared inputs. Reloaded reaches the right side after adjusting direction. The chest remains shut. The checkpoints retain 47 and 93 health and intact cards. [C827](../evidence/gow1-athens-rooftop-route-c827.json) |
 | GoW I — Recompiled VU1 in the tunnel | Compiling 14 additional entries reduces 43,549 interpreted calls to zero across five Metal 2× replays. All six pairs preserve state, cycles, GS counters, captures, PCM, and card. While opening the second gate, median CPU time drops from 4.85 s to 4.31 s in headless runs with captures disabled. [C800](../evidence/gow1-athens-tunnel-vu-aot-c800.json) |
 | GoW I — VU1 in the second rooftop jump | The tunnel runner reduces 31,746 interpreted calls to zero in the jump and subsequent climb. Both Metal 2× pairs preserve state, cycles, GS counters, captures, PCM, and card. [C803](../evidence/gow1-athens-rooftop-profile-c803.json) |
 | GoW I — PCSX2 Fortress save | Restarting returns to training with 100 health and Medusa’s Gaze. PCSX2 clears the training on its own route, crosses the doorway and writes *Fortress of Athens* to slot 4 on a card copy. Declining the overwrite preserves the control card. Both load the save from the menu in fresh processes and return to the altar. [C544](../evidence/gow1-athens-fortress-terrace.json) |

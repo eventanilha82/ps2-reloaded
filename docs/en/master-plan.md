@@ -883,6 +883,11 @@ open while independent work may continue.
   shut and less health in both. The retained checkpoints precede that
   attempt and preserve the cards and each runtime's starting health.
   [C823](../evidence/gow1-athens-torch-opening-c823.json).
+  In C827, PCSX2 reaches the left side of the chest with the shared
+  415-frame input plan. Reloaded reaches the right side after adjusting
+  its direction. The chest remains shut and the fight continues. The
+  selected checkpoints retain 47 health in Reloaded and 93 in PCSX2,
+  with the cards preserved. [C827](../evidence/gow1-athens-rooftop-route-c827.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

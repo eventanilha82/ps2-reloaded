@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 15/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 16/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -14,7 +14,7 @@ motores e mecanismos com uma terceira ISO comercial.
 
 | Marco | Já verificado | O que falta para o aceite |
 |---|---|---|
-| M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram à abertura junto à tocha nos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
+| M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram ao fundo da arena dos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
 | M7 | ZIP macOS com o ajuste CRT verifica reparo e recompila os dois GoWs. No Linux, `67a9c62` compila ambos em VM com Vulkan por software, e o TAR.GZ de `23fe790` passa em instalação limpa, reparo e atualização. Windows recompila GoW I em VM com D3D12/WARP. | Instalação, atualização e CLI na revisão de entrega, CI nativa final, build limpo e cache de GoW II pelo ZIP Windows, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
 
@@ -481,6 +481,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW I — Escada na sala dos telhados | Ambos reabrem durante o combate. Kratos chega à escada de madeira no Reloaded. Com a mesma sequência de subida a partir de posições distintas, o PCSX2 mostra Kratos nos degraus e o Reloaded volta à base. Os estados finais registram vida 73 e 98, respectivamente, com os cartões intactos. [C814](evidence/gow1-athens-wraith-grabs-c814.json) |
 | GoW I — Patamar superior dos telhados | O Reloaded contorna a base e sobe a escada. Os dois runtimes chegam ao patamar superior e alcançam a abertura junto à tocha. Os estados finais registram vida 69 no Reloaded e 98 no PCSX2, com os cartões preservados. [C815](evidence/gow1-athens-stair-landing-c815.json) |
 | GoW I — Parapeito junto à tocha | Os dois runtimes passam pelo parapeito com a sequência de salto duplo e voltam ao piso da arena. O baú continua fechado após a aproximação com R2. Os checkpoints guardados precedem essa aproximação, com vida 69 e 98 e os cartões intactos. [C823](evidence/gow1-athens-torch-opening-c823.json) |
+| GoW I — Baú ao fundo da arena dos telhados | O PCSX2 alcança o lado esquerdo do baú com o roteiro comum. O Reloaded chega ao lado direito com o ajuste de direção. O baú permanece fechado. Os checkpoints mantêm vida 47 e 93, com os cartões intactos. [C827](evidence/gow1-athens-rooftop-route-c827.json) |
 | GoW I — VU1 recompilada no túnel | A compilação incremental de 14 entradas reduz 43.549 chamadas interpretadas a zero em cinco replays Metal 2×. Os seis pares preservam estado, ciclos, GS, capturas, PCM e cartão. Na abertura da segunda grade, a mediana de CPU cai de 4,85 s para 4,31 s sem janela ou captura. [C800](evidence/gow1-athens-tunnel-vu-aot-c800.json) |
 | GoW I — VU1 no segundo salto dos telhados | O mesmo runner do túnel reduz a zero as 31.746 chamadas interpretadas no salto e na subida seguinte. Os dois pares em Metal 2× preservam estado, ciclos, GS, capturas, PCM e cartão. [C803](evidence/gow1-athens-rooftop-profile-c803.json) |
 | GoW I — Save da Fortaleza no PCSX2 | O reinício volta ao treino com 100 de vida e com o Olhar da Medusa. O PCSX2 conclui o treino pela própria rota, atravessa a porta e grava *Fortress of Athens* no slot 4 de uma cópia. Cancelar conserva o cartão de controle. Ambos carregam a gravação pelo menu em processos novos e voltam ao altar. [C544](evidence/gow1-athens-fortress-terrace.json) |
