@@ -356,6 +356,10 @@ No patamar externo, ambos retomam os estados do C804 e abrem os baús de
 vida e magia com a mesma sequência de aproximação e R2 sustentado. Os
 estados preservados registram vida 100 antes de entrar na sala.
 [Reposição no patamar](evidence/gow1-athens-rooftop-supplies-c812.json).
+Com a reposição feita, ambos reabrem, passam pela cinemática e usam a
+magia de Poseidon no encontro. As capturas finais mostram o combate em
+andamento. Os checkpoints registram vida 82 no Reloaded e 100 no PCSX2.
+[Combate após a reposição](evidence/gow1-athens-recharged-fight-c813.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

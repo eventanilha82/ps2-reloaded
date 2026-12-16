@@ -858,6 +858,13 @@ open while independent work may continue.
   chest, increasing health from 73 to 100, and then the blue chest, with
   magic visibly replenished on the HUD. The retained states are outside
   the room. [C812](../evidence/gow1-athens-rooftop-supplies-c812.json).
+  In C813, both runtimes reopen those states, enter the room, and pass
+  the cinematic with 100 health. Matching schedules cover 3,396 combat
+  frames per runtime. Both show Poseidon's Rage. The first combat segment
+  ends with hit counters of 10 in Reloaded and 32 in PCSX2. The final
+  states record 82 and 100 health, respectively. Enemies remain active
+  in the captures. Leaving the room and reaching the next save remain
+  open. [C813](../evidence/gow1-athens-recharged-fight-c813.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

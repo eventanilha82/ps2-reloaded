@@ -362,6 +362,10 @@ On the outside landing, both runtimes resume the C804 states and open the
 health and magic chests with matching movement and sustained R2 presses.
 The retained states record 100 health before entering the room.
 [Supplies on the landing](../evidence/gow1-athens-rooftop-supplies-c812.json).
+After replenishment, both runtimes reopen, pass the cinematic, and use
+Poseidon's Rage in the encounter. The final captures show the fight
+underway. The checkpoints record 82 health in Reloaded and 100 in PCSX2.
+[Fight after replenishment](../evidence/gow1-athens-recharged-fight-c813.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

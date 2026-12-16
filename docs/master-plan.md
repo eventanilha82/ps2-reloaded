@@ -864,6 +864,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   elevando a vida de 73 a 100, e depois o azul, com reposição de magia
   visível no HUD. Os estados preservados ainda estão do lado de fora da
   sala. [C812](evidence/gow1-athens-rooftop-supplies-c812.json).
+  No C813, os dois reabrem esses estados, entram na sala e passam pela
+  cinemática com vida 100. As mesmas sequências somam 3.396 quadros de
+  combate por runtime. A magia de Poseidon aparece nos dois, com 10
+  golpes no Reloaded e 32 no PCSX2 ao fim do primeiro trecho de combate.
+  Os estados finais registram vida 82 e 100, respectivamente. As
+  capturas mostram inimigos ativos. A passagem e o próximo save seguem
+  pendentes. [C813](evidence/gow1-athens-recharged-fight-c813.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
