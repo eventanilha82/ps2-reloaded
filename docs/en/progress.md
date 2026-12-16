@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes exposed the Athens alcove chest in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `274537b` packages pass extraction, repair, and upgrade. Metal and Vulkan/Lavapipe recompile and reopen both GoWs at 1× and 2× headlessly. The Windows ZIP recompiles both in WARP and reopens GoW I at 1× and GoW II at 1× and 2×. | Reopen GoW I at 2× from the Windows ZIP. On the delivery revision, complete CI, CLI coverage, installation and recovery, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
+| M7 | All three `274537b` packages pass extraction, repair, and upgrade. Metal, Vulkan/Lavapipe, and D3D12/WARP recompile and reopen both GoWs at 1× and 2× headlessly. Linux X11 and virtual ALSA pass functional tests. | On the delivery revision, complete CI, CLI coverage, installation and recovery, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -300,6 +300,10 @@ engines and mechanisms with a third retail ISO.
   three boots use WARP and dummy audio with zero GS errors or interpreted
   VU1 calls. The VM process probe times out before starting GoW I at 2×.
   [C829](../evidence/windows-x86-aligned-retail-c829.json).
+  C852 reopens GoW I at 2× from the same Windows ZIP cache. The runner
+  completes 300 frames with the same cycles and GS qwords as 1×. The
+  guest disk confirms the CLI exit despite the missing exit code in
+  the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-c852.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

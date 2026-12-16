@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três candidatos de `274537b` passam em extração, abertura, reparo e atualização. Os dois GoWs recompilam e reabrem em Metal, Vulkan/Lavapipe e D3D12/WARP. GoW I em 2× no Windows, CI final, aceites físicos x86_64 e confiança Apple conforme o canal seguem abertos. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três candidatos de `274537b` passam em extração, abertura, reparo e atualização. Os dois GoWs recompilam e reabrem em Metal, Vulkan/Lavapipe e D3D12/WARP. CI final, aceites físicos x86_64 e confiança Apple conforme o canal seguem abertos. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3164,6 +3164,10 @@ esticar a saída não atende ao critério.
   dummy, com zero erros do GS e zero chamadas VU1 interpretadas. A sonda de
   processos da VM expira antes de iniciar GoW I em 2×.
   [C829](evidence/windows-x86-aligned-retail-c829.json).
+  O C852 reabre GoW I em 2× pelo mesmo cache do ZIP Windows. O runner
+  completa 300 quadros com os mesmos ciclos e qwords do GS de 1×.
+  O recibo no disco da VM confirma o encerramento da CLI apesar do
+  código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86-aligned-gow1-scale-c852.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

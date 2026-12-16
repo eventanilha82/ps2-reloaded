@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes expuseram o baú do nicho de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização. Metal e Vulkan/Lavapipe recompilam e reabrem os dois GoWs em 1× e 2× sem janela. O ZIP Windows recompila ambos em WARP e reabre GoW I em 1× e GoW II em 1× e 2×. | Reabrir GoW I em 2× no ZIP Windows. Na revisão de entrega, completar CI, cobertura da CLI, instalação e recuperação, aceites físicos em Linux/Windows e confiança Apple conforme o canal. |
+| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização. Metal, Vulkan/Lavapipe e D3D12/WARP recompilam e reabrem os dois GoWs em 1× e 2× sem janela. No Linux, X11 e ALSA virtual passam no teste funcional. | Na revisão de entrega, completar CI, cobertura da CLI, instalação e recuperação, aceites físicos em Linux/Windows e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -299,6 +299,10 @@ motores e mecanismos com uma terceira ISO comercial.
   dummy, com zero erros do GS e zero chamadas VU1 interpretadas. A sonda de
   processos da VM expira antes de iniciar GoW I em 2×.
   [C829](evidence/windows-x86-aligned-retail-c829.json).
+  O C852 reabre GoW I em 2× pelo mesmo cache do ZIP Windows. O runner
+  completa 300 quadros com os mesmos ciclos e qwords do GS de 1×.
+  O recibo no disco da VM confirma o encerramento da CLI apesar do
+  código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86-aligned-gow1-scale-c852.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

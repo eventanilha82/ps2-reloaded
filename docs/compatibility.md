@@ -7,9 +7,11 @@ de validação, sem limitar quais jogos entram no build. GoW I/II continuam
 como regressão; cada novo motor amplia a cobertura do runtime compartilhado.
 [Entrada suportada e limites](development.md#identificação-e-build-genéricos).
 
-Alvo validado: macOS ARM64 / Apple M4. Ambos os títulos usam PS2 Web Recomp
-→ wgpu → Metal e escala interna padrão 1×. Reconhecimento de serial e hash
-identificam a entrada; não certificam compatibilidade completa.
+As validações recentes usam execução AOT de EE/VU e GS/Metal no macOS
+ARM64. A escala interna padrão é 1×. Os pacotes locais também recompilam
+e reabrem GoW I e II em 1× e 2× sem janela em Vulkan/Lavapipe no Linux e
+D3D12/WARP no Windows, ambos em VMs. Cada resultado vale para a edição,
+o alvo e o cenário registrado. [Distribuição](distribution.md).
 
 | Critério | GoW I — SCUS_973.99 | GoW II — SCUS_974.81 |
 |---|---|---|

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "C852",
+  "date": "2026-12-16",
+  "scope": "Cached GoW I run at 2\u00d7 from the C826 Windows x86_64 ZIP in an offline copy-on-write child of C829.",
+  "package": {
+    "evidence": "docs/evidence/windows-x86-clean-package-c826.json",
+    "source_commit": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+    "launcher_sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+    "prepared_dependency_receipt_sha256": "a32ae93ddd2c5436ef0d53c82ba781cfe6684b2ddaa474f8bcddccccdcadb2ee"
+  },
+  "prior_retail_proof": "docs/evidence/windows-x86-aligned-retail-c829.json",
+  "game": {
+    "id": "gow1",
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "cached_profile_reused": true,
+    "headless": true,
+    "audio": "SDL dummy",
+    "renderer": "Direct3D 12/WARP",
+    "run": {
+      "scale": 2,
+      "frames": 300,
+      "cycles": 1478970367,
+      "stop": "frame limit reached",
+      "software_flags": 2,
+      "adapter_device_luid": "00000000:000045f7",
+      "gs_frames": 300,
+      "gs_qwords": 20578833,
+      "gs_primitives": 1559904,
+      "gs_errors": 0,
+      "vu1_interpreted_calls": 0,
+      "runtime_log_sha256": "83758cf9acaaae9af4e549dfebcd7c071eb938c1ae30fc2a529bfad2210aaba4"
+    },
+    "vm_wall_seconds": 473.2,
+    "matching_1x_cycles_and_gs_qwords": true,
+    "preserved_artifacts": {
+      "ps2run.exe": {
+        "sha256": "6f09363e584c66bb0b1e7d5207eb1e35f21d8ab12c7e9fb057bf193c64687258",
+        "mtime_ns": 1797406387862609000,
+        "bytes": 27111936
+      },
+      "SCUS_973.99": {
+        "sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "mtime_ns": 1797404958707856000,
+        "bytes": 1911580
+      },
+      "origin.json": {
+        "sha256": "4a2b3149b26fe03c8ef3357d5cf1e2cea8639dacc9c3016d83d63afb856f6e7a",
+        "mtime_ns": 1797406481232629000,
+        "bytes": 77778
+      },
+      "build-gs.json": {
+        "sha256": "d7d808cf31222959419902b77c5c2647cc0fa33401964fa086854f0327b7ccd3",
+        "mtime_ns": 1797406526712068000,
+        "bytes": 1349
+      },
+      "card.ps2": {
+        "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "mtime_ns": 1797406543242017000,
+        "bytes": 8650752
+      },
+      "ps2-reloaded.exe": {
+        "sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+        "mtime_ns": 1797393652000000000,
+        "bytes": 4933632
+      }
+    }
+  },
+  "lifecycle": {
+    "launcher_exit": 0,
+    "no_remaining_scoped_processes": true,
+    "normal_guest_shutdown": true,
+    "ancestors_remained_read_only": true,
+    "network": "none",
+    "output_disk_sha256": "c688dede1431264a28ec39ab5fa3aac8493fb57680c3b367163fc92655feb0d2",
+    "wrapper_passed": false,
+    "wrapper_error": "Cached proof script exit ",
+    "guest_result_verified_from_stopped_disk": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C852-windows-gow1-cached-scale/C852-windows-gow1-cached-scale-proof.zip",
+    "sha256": "1a3df462a8851cb14adba35ddf18e26b54b935e6124529dddd44cea69baac08a",
+    "bytes": 23933,
+    "files_excluding_manifest": 21
+  },
+  "reproduction": [
+    "Verify the C826 ZIP and reproduce the C829 prepared guest and GoW I cache with the original read-only inputs and a private test card.",
+    "Restore host/phase.py and host/collect.py as phase.py and collect.py, media/RESUME.PY as resume.py, and media/PROBE.PS1 as run.ps1 in a fresh C852 case. Retain the C837 shutdown receipt and point phase.py at the recreated C829 case. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1536 --reserve-mib 16384 --prefix ps2-c852-win.",
+    "Run phase.py stage and phase.py boot. Start RUN.CMD from the control media; it invokes the packaged CLI run gow1 --native-gs --headless --frames 300 --timeout 1200 --scale 2 on the same cache.",
+    "After guest shutdown, run collect.py. The archived run reported an empty exit code in the outer PowerShell helper after the game command returned. The stopped output disk contains the verified CLI exit, the explicit runtime stop, the preserved file hashes and the completed guest result."
+  ],
+  "limits": [
+    "WARP is a software graphics device and the audio backend is dummy. This qualifies cached headless execution of the aligned ZIP.",
+    "Final native CI, physical performance, presentation and audio acceptance have separate gates."
+  ]
+}

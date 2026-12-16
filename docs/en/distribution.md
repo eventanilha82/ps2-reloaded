@@ -136,6 +136,11 @@ three boots use WARP and dummy audio with zero GS errors or interpreted
 VU1 calls. The VM process probe times out before starting GoW I at 2×.
 [C829](../evidence/windows-x86-aligned-retail-c829.json).
 
+C852 reopens GoW I at 2× from the same Windows ZIP cache. The runner
+completes 300 frames with the same cycles and GS qwords as 1×. The
+guest disk confirms the CLI exit despite the missing exit code in
+the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-c852.json).
+
 C830 builds the `274537b` ARM64 Metal ZIP from the same revision as the
 C826 Windows ZIP. The rebuilt launcher matches the C816 bytes. A fresh
 extraction on the prepared Mac verifies 5,274 files and builds a synthetic

@@ -51,27 +51,23 @@ Improvements target shared mechanisms while preserving original game logic.
 
 ## Status
 
-GoW I runs its menu, cinematic and initial ship gameplay. GoW II crosses the
-Eastern Ramparts beams and saves at the altar, alongside the Bathhouse/Palace
-saves. The new save loads through menus in native AOT and the original PCSX2
-core. M4 is complete
-for initial functional integration. Full acceptance remains per game.
-Bluetooth DualShock 4 was validated in GoW II on Mac. Campaigns, timing and
-extended audio/rendering coverage remain open. [Compatibility matrix](docs/en/compatibility.md).
-
-On Apple Silicon, the C668 Metal ZIP runs both GoW titles headless at 1× and
-2× internal resolution on a prepared Mac. Separate sessions measure 3840×2160
-UHD output in both titles. [Metal package](docs/evidence/macos-metal-delivery-c668.json) ·
-[Output measurements](docs/evidence/metal-package-presentation.json).
-
-Revision `7d01324` passes CI on all three targets. The Linux and Windows
-packages run a synthetic ISO through Vulkan/Lavapipe and D3D12/WARP. The
-local Metal ZIP from the same revision passes with a synthetic ISO on the
-prepared Mac. Clean installation, physical GPU and audio on x86_64 targets,
-and distribution trust remain in qualification.
-[Distribution](docs/en/distribution.md) ·
+On Mac, GoW I reached the Athens rooftops and GoW II reached the Theseus
+fight. Both runtimes load shared saves, and DualShock 4 passed in gameplay.
+Full campaigns, timing, and audio transitions still have open acceptance
+criteria. [Compatibility](docs/en/compatibility.md) ·
 [M5–M7 checklist](docs/en/progress.md#m5-to-m7-checklist).
-[CPU, GPU and system requirements](docs/en/distribution.md#cpu-gpu-and-system-requirements).
+
+The three local `274537b` packages passed extraction, repair, and upgrade.
+Each package recompiled and reopened both GoW titles at 1× and 2× headlessly.
+The Mac renderer uses Metal. The Linux and Windows VM tests use
+Vulkan/Lavapipe and Direct3D 12/WARP. Delivery revision CI, physical x86_64
+devices, and Apple trust for the intended channel remain in qualification.
+[Distribution](docs/en/distribution.md).
+
+Apple Silicon sessions measured 3840×2160 UHD output in both titles.
+Internal resolution has separate per-scene measurements.
+[Measurements](docs/evidence/metal-package-presentation.json) ·
+[CPU, GPU, and system requirements](docs/en/distribution.md#cpu-gpu-and-system-requirements).
 
 Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.
 The [experimental CLI](docs/en/development.md#experimental-gs-runner-build)

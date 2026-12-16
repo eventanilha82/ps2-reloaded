@@ -54,25 +54,22 @@ original dos jogos. [Créditos e origem do código](docs/credits.md) ·
 
 ## Estado
 
-GoW I executa menu, cinematic e gameplay inicial no navio. GoW II atravessa
-as vigas de Eastern Ramparts e grava no altar, além dos saves no banho e no
-Palácio. O novo save carrega pelo menu no nativo e no núcleo original PCSX2.
-M4 está concluído como integração funcional inicial. A homologação completa
-é registrada por jogo. O DualShock 4 com Bluetooth foi validado em GoW II no
-Mac. Campanha, timing e cobertura longa de áudio/renderização continuam
-abertos. [Matriz de compatibilidade](docs/compatibility.md).
-
-No Apple Silicon, o ZIP Metal C668 executa os dois GoWs sem janela a 1× e 2×
-internos em um Mac preparado. Sessões separadas medem saída UHD de 3840×2160 nos
-dois títulos. [Pacote Metal](docs/evidence/macos-metal-delivery-c668.json) ·
-[Medições de saída](docs/evidence/metal-package-presentation.json).
-
-A revisão `7d01324` passa na CI dos três alvos. Os pacotes Linux e Windows
-executam uma ISO sintética com Vulkan/Lavapipe e D3D12/WARP. O ZIP Metal local
-da mesma revisão passa com ISO sintética no Mac preparado. Instalação limpa,
-GPU e áudio físicos nos alvos x86_64 e confiança de distribuição seguem
-em homologação. [Distribuição](docs/distribution.md) ·
+No Mac, GoW I chegou aos telhados de Atenas e GoW II ao duelo com Teseu.
+Há saves carregados nos dois runtimes e controle DualShock 4 validado em
+gameplay. Campanhas completas, timing e transições de áudio ainda têm
+critérios abertos. [Compatibilidade](docs/compatibility.md) ·
 [Checklist M5–M7](docs/progress.md#checklist-de-m5-a-m7).
+
+Os três pacotes locais de `274537b` passaram em extração, reparo e
+atualização. Cada pacote recompilou e reabriu os dois GoWs em 1× e 2×
+sem janela. No Mac, o renderer usa Metal. No Linux e no Windows, o teste
+em VM usa Vulkan/Lavapipe e Direct3D 12/WARP. A CI da revisão de entrega,
+os dispositivos físicos x86_64 e a confiança Apple conforme o canal
+seguem em validação. [Distribuição](docs/distribution.md).
+
+Sessões no Apple Silicon mediram saída UHD de 3840×2160 nos dois títulos.
+A resolução interna tem medições próprias por cena.
+[Medições](docs/evidence/metal-package-presentation.json) ·
 [Requisitos de CPU, GPU e sistema](docs/distribution.md#requisitos-de-cpu-gpu-e-sistema).
 
 Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.

@@ -51,6 +51,11 @@ at 1× and GoW II at 1× and 2× at the 300-frame limit. The test process
 probe times out before launching GoW I at 2×. The boots use WARP.
 [C829](../evidence/windows-x86-aligned-retail-c829.json).
 
+C852 reopens GoW I at 2× from the same Windows ZIP cache. The runner
+completes 300 frames with the same cycles and GS qwords as 1×. The
+guest disk confirms the CLI exit despite the missing exit code in
+the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-c852.json).
+
 | Surface | Checked effect | Remaining coverage |
 |---|---|---|
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux and Windows confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Clean-host installation and game combinations. |

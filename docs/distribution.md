@@ -132,6 +132,11 @@ dummy, com zero erros do GS e zero chamadas VU1 interpretadas. A sonda de
 processos da VM expira antes de iniciar GoW I em 2×.
 [C829](evidence/windows-x86-aligned-retail-c829.json).
 
+O C852 reabre GoW I em 2× pelo mesmo cache do ZIP Windows. O runner
+completa 300 quadros com os mesmos ciclos e qwords do GS de 1×.
+O recibo no disco da VM confirma o encerramento da CLI apesar do
+código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86-aligned-gow1-scale-c852.json).
+
 O C830 gera o ZIP Metal ARM64 de `274537b`, a mesma revisão do ZIP
 Windows C826. O launcher recompilado tem os mesmos bytes do C816. A
 extração nova no Mac preparado confere 5.274 arquivos e compila uma ISO

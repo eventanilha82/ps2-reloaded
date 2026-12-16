@@ -7,9 +7,11 @@ validation cases and do not restrict which games enter the build. GoW I/II
 remain regression references; each new engine extends shared-runtime coverage.
 [Supported input and limits](development.md#generic-identification-and-builds).
 
-Validated target: macOS ARM64 / Apple M4. Both titles use PS2 Web Recomp →
-wgpu → Metal, default internal 1×. Serial/hash identification establishes
-input identity, not complete compatibility.
+Recent validation uses EE/VU AOT execution and GS/Metal on ARM64 macOS.
+The default internal scale is 1×. Local packages also recompile and reopen
+GoW I and II at 1× and 2× headlessly through Vulkan/Lavapipe on Linux and
+D3D12/WARP on Windows, both in VMs. Results apply to the recorded edition,
+target, and scenario. [Distribution](distribution.md).
 
 | Criterion | GoW I — SCUS_973.99 | GoW II — SCUS_974.81 |
 |---|---|---|
