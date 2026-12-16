@@ -883,6 +883,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   tocha em retomadas com direção ajustada. Os checkpoints de continuação
   registram vida 69 no Reloaded e 98 no PCSX2, com os cartões preservados.
   [C815](evidence/gow1-athens-stair-landing-c815.json).
+  No C823, a sequência com salto duplo passa pelo parapeito junto à tocha
+  e volta ao piso da arena nos dois runtimes. Na sequência a pé, Kratos
+  permanece junto ao parapeito. A aproximação com R2 termina com o baú
+  fechado e vida menor nos dois. Os checkpoints guardados precedem essa
+  tentativa e preservam os cartões e a vida inicial de cada runtime.
+  [C823](evidence/gow1-athens-torch-opening-c823.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

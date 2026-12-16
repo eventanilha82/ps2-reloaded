@@ -877,6 +877,12 @@ open while independent work may continue.
   opening by the torch using separately adjusted movement. The retained
   states record 69 health in Reloaded and 98 in PCSX2, with the cards
   preserved. [C815](../evidence/gow1-athens-stair-landing-c815.json).
+  In C823, the double-jump sequence crosses the low wall by the torch and
+  returns to the arena floor in both runtimes. In the walking sequence,
+  Kratos stays next to the low wall. The approach with R2 ends with the chest
+  shut and less health in both. The retained checkpoints precede that
+  attempt and preserve the cards and each runtime's starting health.
+  [C823](../evidence/gow1-athens-torch-opening-c823.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

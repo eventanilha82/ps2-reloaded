@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "id": "C823",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Resume the rooftop fight from the C815 checkpoints by the torch in headless Metal 2× and the pinned PCSX2 software reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-stair-landing-c815.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "starting_checkpoints": {
+    "native": {
+      "member": "native/top-platform/end.state",
+      "sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+      "bytes": 44939288,
+      "frame": 30242,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "top-platform"
+    },
+    "pcsx2": {
+      "member": "pcsx2/top-platform/reference-end.p2s",
+      "sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+      "bytes": 17379201,
+      "frame": 29946,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "top-platform"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "original_iso_and_cards_preserved": true,
+  "completed_replays": {
+    "native": 3,
+    "pcsx2": 3
+  },
+  "relative_frames_executed": {
+    "native": 828,
+    "pcsx2": 828
+  },
+  "shared_relative_input_plans": [
+    "walk-left.json",
+    "jump-left.json",
+    "approach-chest.json"
+  ],
+  "starting_health": {
+    "native": 69,
+    "pcsx2": 98
+  },
+  "cases": {
+    "native": {
+      "walk-left": {
+        "plan": "walk-left.json",
+        "anchor": "c815-torch-opening",
+        "relative_frames": 288,
+        "capture_stride": 48,
+        "observed": "Kratos stays behind the low wall by the torch in the final capture after the walking and attack inputs.",
+        "stop": [
+          30531,
+          150216168961,
+          "frame limit reached"
+        ],
+        "saved_frame": 30530,
+        "seed_sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+        "state_sha256": "63e2cb4ca2e97d92e448b196469073b944640f11df22de50dee59c4b99bd4801",
+        "health": 69,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 30528,
+            "member": "native/walk-left/frames/frame_30528.ppm",
+            "sha256": "57e89fa91b68f75b3a25d638cca826baa183fc97946ea456d2c7d34ccb343fa3"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      },
+      "jump-left": {
+        "plan": "jump-left.json",
+        "anchor": "c815-torch-opening",
+        "relative_frames": 252,
+        "capture_stride": 36,
+        "observed": "The jump inputs carry Kratos over the low wall. The final capture places him back on the rooftop arena floor with the green chest and enemies in view.",
+        "stop": [
+          30495,
+          150039044642,
+          "frame limit reached"
+        ],
+        "saved_frame": 30494,
+        "seed_sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+        "state_sha256": "1fcc8ecfbc434907ec1c000fea4236542535a80bf2af84bb0d4babe021541b48",
+        "health": 69,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 30312,
+            "member": "native/jump-left/frames/frame_30312.ppm",
+            "sha256": "43e2e17945227f723c0cf8b49f95f362d67231aff850470e2bc60584e2e709a5"
+          },
+          {
+            "frame": 30492,
+            "member": "native/jump-left/frames/frame_30492.ppm",
+            "sha256": "f8ca30be6828f59c2927758aa28c46315d21e9edd414144b13eb20aae23dedeb"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      },
+      "approach-chest": {
+        "plan": "approach-chest.json",
+        "anchor": "jump-left",
+        "relative_frames": 288,
+        "capture_stride": 48,
+        "observed": "The final capture still shows the green chest closed, with enemies active on the rooftop. Health falls from 69 to 62.",
+        "stop": [
+          30783,
+          151456039204,
+          "frame limit reached"
+        ],
+        "saved_frame": 30782,
+        "seed_sha256": "1fcc8ecfbc434907ec1c000fea4236542535a80bf2af84bb0d4babe021541b48",
+        "state_sha256": "3b743c3eb6f3a66961cb870c858cda6e52a9c3b169b76e0b4391b955b18a0171",
+        "health": 62,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 30768,
+            "member": "native/approach-chest/frames/frame_30768.ppm",
+            "sha256": "0e5f4440f56c074c0a4b1db36ee8e06c20424eec00c2aec55227552742b454c3"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      }
+    },
+    "pcsx2": {
+      "walk-left": {
+        "plan": "walk-left.json",
+        "anchor": "c815-torch-opening",
+        "relative_frames": 288,
+        "capture_stride": 48,
+        "observed": "Kratos stays behind the low wall by the torch in the final capture after the walking and attack inputs.",
+        "stop": [
+          30234,
+          148754584125,
+          "frame limit reached"
+        ],
+        "saved_frame": 30234,
+        "seed_sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+        "state_sha256": "dca27abd48f6b064e44f2a5c2dbf5c5cfcbba50b0e5e4532645d1d302b893fa0",
+        "health": 98,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 30192,
+            "member": "pcsx2/walk-left/frames/God of War_frame30192.png",
+            "sha256": "14d18acdacb8361a4a913ddbbb91bd07f0b891ead59b2716a2b998ec16a15244"
+          }
+        ]
+      },
+      "jump-left": {
+        "plan": "jump-left.json",
+        "anchor": "c815-torch-opening",
+        "relative_frames": 252,
+        "capture_stride": 36,
+        "observed": "The jump inputs carry Kratos over the low wall. The final capture places him back on the rooftop arena floor with the green chest and enemies in view.",
+        "stop": [
+          30198,
+          148577459805,
+          "frame limit reached"
+        ],
+        "saved_frame": 30198,
+        "seed_sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+        "state_sha256": "0d4379d16ba62d6664ec8b680e4a01c241b2371cd381ae7d868294937cb98820",
+        "health": 98,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 30024,
+            "member": "pcsx2/jump-left/frames/God of War_frame30024.png",
+            "sha256": "648bd3277e6135405f015fa4b2e504b1351a5420c5179e7f3d4e836127ec7ef1"
+          },
+          {
+            "frame": 30168,
+            "member": "pcsx2/jump-left/frames/God of War_frame30168.png",
+            "sha256": "3842619d4bda4be75aac21a33f8d7234978d490f52b732642523dd60bebbb981"
+          }
+        ]
+      },
+      "approach-chest": {
+        "plan": "approach-chest.json",
+        "anchor": "jump-left",
+        "relative_frames": 288,
+        "capture_stride": 48,
+        "observed": "The final capture still shows the green chest closed, with enemies active on the rooftop. Health falls from 98 to 87.",
+        "stop": [
+          30486,
+          149994454365,
+          "frame limit reached"
+        ],
+        "saved_frame": 30486,
+        "seed_sha256": "0d4379d16ba62d6664ec8b680e4a01c241b2371cd381ae7d868294937cb98820",
+        "state_sha256": "ba781431336923341e334abc6864a2e862fd7a1fd53c6859702696ef33d4090a",
+        "health": 87,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 30480,
+            "member": "pcsx2/approach-chest/frames/God of War_frame30480.png",
+            "sha256": "6e257bdcfdf69ba30f2501956c979191abe01bcd6a3c7b559d1e25d119038863"
+          }
+        ]
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/jump-left/end.state",
+      "sha256": "1fcc8ecfbc434907ec1c000fea4236542535a80bf2af84bb0d4babe021541b48",
+      "bytes": 44789620,
+      "frame": 30494,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "jump-left"
+    },
+    "pcsx2": {
+      "member": "pcsx2/jump-left/reference-end.p2s",
+      "sha256": "0d4379d16ba62d6664ec8b680e4a01c241b2371cd381ae7d868294937cb98820",
+      "bytes": 17488891,
+      "frame": 30198,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "jump-left"
+    }
+  },
+  "continuation_health": {
+    "native": 69,
+    "pcsx2": 98
+  },
+  "reproduction": {
+    "script": ".work/m5-hydra-phase/2026-12-15/C823-athens-torch-opening/route.py",
+    "steps": [
+      "Verify the archive and extract method/route.py, method/ram-volume.py, method/seal.py, method/selection.json, method/evidence.py, method/observations.json and the selected plan JSONs by basename into a fresh sibling directory. Leave the parent receipts, verified runners and helper directories in place.",
+      "After releasing the original C823 scratch volume, run python3 ram-volume.py and python3 route.py init from the new case directory to create new mount and input receipts.",
+      "Run both python3 route.py native <plan> --record-vu and python3 route.py pcsx2 <plan> for each plan in the selected order. Run python3 seal.py to verify and archive the evidence. The scripts reuse the C815 route helper and the C804 seal helper from their original sibling directories."
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C823-athens-torch-opening/C823-athens-torch-opening.zip",
+      "sha256": "c374ed3cdca13329407bcaaf513dda5355e789f001aed626a2be0c0f8b45479a",
+      "bytes": 43209146,
+      "members": 50
+    }
+  },
+  "limits": [
+    "The shared controls start from independent checkpoints with different health and phase. The walking and jumping plans also differ in other inputs and duration.",
+    "World positions come from the captures at the listed frames. The continuation states have their own stop frames.",
+    "The observed route returns to the rooftop arena. Opening the chest and barrier, clearing the encounter and reaching the next in-game save remain open. These replays do not qualify the window, physical audio or performance."
+  ]
+}
