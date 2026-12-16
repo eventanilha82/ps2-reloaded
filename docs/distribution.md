@@ -190,6 +190,30 @@ A primeira compilação a partir da ISO, o consumo total do sistema e o
 desempenho em GPU física ainda exigem medições próprias.
 [Medições e escopo](evidence/host-memory-observations.json)
 
+## Temporários da validação local em VM
+
+No Mac, reserve o diretório de trabalho antes de gerar os discos da VM.
+Use o caminho retornado para o overlay gravável, a mídia temporária e a
+saída bruta. A repetição do mesmo comando reutiliza o diretório e confere
+o orçamento restante. Mantenha o disco-base, as ISOs e os saves persistentes
+nos seus caminhos de origem.
+
+```sh
+case_dir=.work/m7-closeout/local-windows-current
+mkdir -p "$case_dir"
+scratch=$(python3 -B scripts/validation_scratch.py reserve "$case_dir/scratch.json" \
+  --budget-mib 12288 --reserve-mib 18432)
+```
+
+Ao coletar o resultado, grave o ZIP de prova no diretório do caso. Depois
+que a VM encerrar, `retire` confere o ZIP e os arquivos abertos, move o
+diretório para a Lixeira no mesmo volume e registra os bytes movidos.
+Retome o caso somente depois do recibo.
+
+```sh
+python3 -B scripts/validation_scratch.py retire "$case_dir/scratch.json" "$case_dir/proof.zip"
+```
+
 ## Contrato comum dos candidatos
 
 `scripts/check.sh` executa o mesmo validador de fontes usado pelos

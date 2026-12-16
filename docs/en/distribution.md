@@ -190,6 +190,30 @@ of about 441 MiB for the game process on Mac, with a 661 MiB peak. In a
 system memory and physical GPU performance still need separate measurements.
 [Measurements and scope](../evidence/host-memory-observations.json)
 
+## Scratch space for local VM validation
+
+On macOS, reserve the working directory before generating the VM disks.
+Use the returned path for the writable overlay, temporary media and raw
+output. Repeating the same command reuses the directory and checks the
+remaining budget. Keep the base disk, ISOs and persistent saves in their
+original locations.
+
+```sh
+case_dir=.work/m7-closeout/local-windows-current
+mkdir -p "$case_dir"
+scratch=$(python3 -B scripts/validation_scratch.py reserve "$case_dir/scratch.json" \
+  --budget-mib 12288 --reserve-mib 18432)
+```
+
+Write the proof ZIP to the case directory when collecting the result.
+After the VM shuts down, `retire` checks the ZIP and open handles, moves
+the directory to the Trash on the same volume, and records the bytes moved.
+Wait for that receipt before reopening the case.
+
+```sh
+python3 -B scripts/validation_scratch.py retire "$case_dir/scratch.json" "$case_dir/proof.zip"
+```
+
 ## Shared candidate contract
 
 `scripts/check.sh` runs the same source validator used by package builders:
