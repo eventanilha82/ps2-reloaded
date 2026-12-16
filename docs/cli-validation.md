@@ -158,6 +158,12 @@ O TAR.GZ de `10aa92c` repete o bootstrap e a sequência
 de um estado novo. A opção omitida mantém `web-recomp`, e os quatro boots
 preservam os cartões e os arquivos dos dois perfis.
 [C765](evidence/linux-x86-aligned-retail-c765.json).
+Na instalação Linux `23fe790` preparada no C821, o C822 compila os dois
+GoWs a partir de ISOs e verifica os perfis. O build usa
+`--frames 1800 --rounds 3`. Os quatro boots headless usam `--frames 600`
+e `--timeout 220` com `--scale 1` e `--scale 2`. Os oito grupos de
+processos encerram, e os boots preservam os perfis de jogo.
+[C822](evidence/linux-x86-current-retail-c822.json).
 
 A prova de consumo Windows usa o mesmo driver nativo da CI com a CLI extraída.
 Para os dois mixers, ela exige inspeções idênticas pelo ambiente e por

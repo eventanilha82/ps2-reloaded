@@ -83,6 +83,11 @@ In C821, the extracted CLI builds the synthetic CRT ISO. Vulkan/Lavapipe
 at 2× confirms `SMODE1` in the guest and GS state across 24 modes and five
 controls. The installed inventory passes verification after the run.
 [C821 evidence](../evidence/linux-x86-vulkan-crt-c821.json).
+In C822, that installation builds GoW I and II from their ISOs and
+verifies both profiles. The four 600-frame headless boots at 1× and 2×
+repeat the C795 cycles and counters with Vulkan/Lavapipe and dummy audio.
+Both test cards and game caches remain intact.
+[C822 evidence](../evidence/linux-x86-current-retail-c822.json).
 
 The Windows x86_64 ZIP from `67a9c62` builds with MSVC and has 1,212
 verified files. Its CLI passes first launch, repair of a truncated

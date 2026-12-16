@@ -3035,6 +3035,11 @@ stretched output does not satisfy the requirement.
   state on Vulkan/Lavapipe at 2×. The inventory verifier passes before
   and after the run.
   [C821](../evidence/linux-x86-vulkan-crt-c821.json).
+  In C822, that package's CLI builds both GoW ISOs, verifies their
+  profiles and reopens both headless at 1× and 2×. The 600-frame limit,
+  cycles and counters match C795 on Vulkan/Lavapipe with dummy audio
+  in all four runs. Test cards and cache files retain their hashes and
+  modification times. [C822](../evidence/linux-x86-current-retail-c822.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

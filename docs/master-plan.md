@@ -3070,6 +3070,12 @@ esticar a saída não atende ao critério.
   no estado do guest e do GS. O verificador do inventário passa antes e
   depois do teste.
   [C821](evidence/linux-x86-vulkan-crt-c821.json).
+  No C822, a CLI desse pacote compila as duas ISOs de GoW, verifica os
+  perfis e reabre ambos em 1× e 2× sem janela. Nas quatro rodadas em
+  Vulkan/Lavapipe com áudio dummy, o limite de 600 quadros, os ciclos
+  e os contadores coincidem com o C795. Os cartões de teste e os arquivos
+  do cache conservam hash e data de modificação.
+  [C822](evidence/linux-x86-current-retail-c822.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

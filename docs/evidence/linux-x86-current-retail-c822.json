@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "C822",
+  "scope": "Cold ISO builds and cached headless boots in prepared Debian x86_64 under Rosetta, from the exact installed C820 package. Vulkan via Lavapipe and SDL dummy audio.",
+  "parents": [
+    "docs/evidence/linux-x86-clean-current-c820.json",
+    "docs/evidence/linux-x86-vulkan-crt-c821.json",
+    "docs/evidence/linux-x86-retail-package-c795.json"
+  ],
+  "candidate": {
+    "file": ".work/m7-closeout/2026-12-15/C820-linux-crt-package/build/output/reloaded-linux.tar.gz",
+    "sha256": "24c3f1fa4c37c7069a740900468bc6560bc405db7cf655d30aed1011ed5e5c9f",
+    "bytes": 32062800,
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "inventory_files": 1242,
+    "revision": "23fe790bd8914384383827a53f874098420ee85d"
+  },
+  "inventory_verified_before_and_after": true,
+  "serial_sha256": "3906c76665b63ea3c4ac44ed1a42d53c02ebc637283cfd9f92bca5333945c37d",
+  "execution": {
+    "backend": "vulkan",
+    "device": "Lavapipe",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "spu2_option_omitted": true,
+    "mixer_observed": "web-recomp",
+    "staged_mfifo_sources_sha256": {
+      "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+      "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+      "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872",
+      "hw.cpp": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+    },
+    "closed_command_groups": 8,
+    "games": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "5a445195176939ec9ee647a2f06df2fc3ec47d30fc0929fcd84a8fe00c735740",
+        "origin_sha256": "890ef88b0f519f10ba33b5e800690f28a79dda762e1a4f13f61146a97013d137",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "12e09b51ce0e2d8a124ba6fffe7ee524dcdd8c70d350d67091ff1935a42bd474"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "7fe88537348a4b07952f00aa1796f7882f1ad84fd0ae8416e809e7786122e09f"
+          }
+        ]
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "f2067e394f899d8fdd0b55cef6a72ea773474815838846529096b9ef2ba2f660",
+        "origin_sha256": "840e3380522ec867877c0f42630646c1da4aa8902da959bc48eb87b31cb1961c",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "cba9a04171f9e6fd58228a0035e65c57cf9b7386b7cc50a18e0e30dc4fe56297"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "9be68c3f80b9a43030e6ed0629383dacfe3a3fe06b21143f28e22ef7eb6cb0c6"
+          }
+        ]
+      }
+    }
+  },
+  "comparison_to_c795": {
+    "gow1": [
+      {},
+      {}
+    ],
+    "gow2": [
+      {},
+      {}
+    ]
+  },
+  "original_iso_and_card_stamps_preserved": true,
+  "limits": "Each cached boot runs through frame 600. Gameplay, campaigns, window transitions and physical GPU and audio retain their own acceptance checks.",
+  "reproduction": {
+    "steps": [
+      "Use the preserved C820 TAR.GZ. Follow the C821 recipe through workbench.py prepare and native in a new case. Keep the newly prepared Debian scratch active for C822.",
+      "Extract method/run.py and method/seal.py to a new sibling of the Debian case. Retain the C795 run.py and proof ZIP along with the owned ISO and card inputs referenced there.",
+      "Set PS2_RELOADED_C822_DEBIAN_CASE to the absolute path of the fresh C821 case directory. Run python3 -B run.py, then python3 -B seal.py with the same setting. C822 uses the installed package and adds fresh retail profiles on that same scratch disk.",
+      "After checking the new C822 proof ZIP, retire the scratch record from the new Debian case with scripts/validation_scratch.py retire and the new C822 proof ZIP."
+    ]
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-15/C822-linux-current-retail/C822-linux-current-retail-proof.zip",
+    "sha256": "59f345710fbd263514c05e26d79cc54289d0c22ec682a28793004dda5fd7ddfb",
+    "bytes": 51376,
+    "members": 54
+  }
+}

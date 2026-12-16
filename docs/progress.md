@@ -233,6 +233,10 @@ motores e mecanismos com uma terceira ISO comercial.
   Vulkan/Lavapipe. Os 29 casos conferem `SMODE1` nas duas cópias do
   registrador, com 31 processos de teste encerrados pela supervisão normal.
   [C821](evidence/linux-x86-vulkan-crt-c821.json).
+  O C822 compila GoW I e II pela CLI do mesmo TAR.GZ em Debian preparado.
+  Os quatro boots pelo cache em 1× e 2× repetem os ciclos e contadores do
+  C795 durante 600 quadros, com cartões preservados e zero chamadas VU1
+  interpretadas. [C822](evidence/linux-x86-current-retail-c822.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

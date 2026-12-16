@@ -155,6 +155,12 @@ The `10aa92c` TAR.GZ repeats bootstrap and the
 from a fresh state directory. Omitting the option still selects
 `web-recomp`, and the four starts preserve the cards and files for both
 profiles. [C765](../evidence/linux-x86-aligned-retail-c765.json).
+On the `23fe790` Linux installation prepared in C821, C822 builds both
+GoWs from ISOs and verifies their profiles. The build uses
+`--frames 1800 --rounds 3`. The four headless boots use `--frames 600`
+and `--timeout 220` with `--scale 1` and `--scale 2`. All eight process
+groups exit and the boots preserve both game profiles.
+[C822](../evidence/linux-x86-current-retail-c822.json).
 
 The Windows consumer proof uses the same native CI driver with the extracted
 CLI. For both mixers it requires identical inspection through the environment

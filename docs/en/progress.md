@@ -234,6 +234,10 @@ engines and mechanisms with a third retail ISO.
   Vulkan/Lavapipe. All 29 cases confirm `SMODE1` in both register copies.
   The supervisor reaps all 31 test command groups.
   [C821](../evidence/linux-x86-vulkan-crt-c821.json).
+  C822 builds GoW I and II through the same TAR.GZ CLI on prepared Debian.
+  The four cached boots at 1× and 2× repeat the C795 cycles and counters
+  over 600 frames, with both cards preserved and zero interpreted VU1
+  calls. [C822](../evidence/linux-x86-current-retail-c822.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

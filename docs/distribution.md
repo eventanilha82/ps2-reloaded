@@ -80,6 +80,11 @@ No C821, a CLI extraída desse TAR.GZ compila a ISO sintética CRT. Em
 Vulkan/Lavapipe 2×, os 24 modos e cinco controles confirmam `SMODE1`
 no estado do guest e no estado do GS. O inventário da instalação
 confere após a execução. [Prova C821](evidence/linux-x86-vulkan-crt-c821.json).
+No C822, essa instalação compila GoW I e II a partir das ISOs e verifica
+os dois perfis. Os quatro boots headless de 600 quadros em 1× e 2×
+repetem os ciclos e contadores do C795, com Vulkan/Lavapipe e áudio dummy.
+Os cartões de teste e o cache de cada jogo permanecem íntegros.
+[Prova C822](evidence/linux-x86-current-retail-c822.json).
 
 O ZIP Windows x86_64 de `67a9c62` é compilado com MSVC e tem 1.212
 arquivos verificados. Em uma VM Windows Server 2022 limpa e offline, a
