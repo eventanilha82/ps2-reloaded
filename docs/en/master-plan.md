@@ -2209,6 +2209,12 @@ and full campaigns explicit.
   repeat, with the same cycles and GS counters. Listening and the timing
   of the underrun remain open.
   [C818](../evidence/metal-crt-coreaudio-transitions-c818.json).
+  C819 timestamps GoW II callbacks and sample delivery on the same host
+  clock. A precheck records an underrun after unexpected focus loss,
+  during a call to `post_present`. A focused control and two runs with all
+  six transitions record 3,942 callbacks with zero underruns. The time of
+  the C818 underrun and listening on the release revision remain open.
+  [C819](../evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

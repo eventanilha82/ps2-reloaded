@@ -275,6 +275,14 @@ três rodadas de GoW II. A saída da tela cheia na rodada da falta demora
 de áudio é agregado por rodada. O instante da falta e o aceite por
 escuta seguem abertos. [C818](evidence/metal-crt-coreaudio-transitions-c818.json).
 
+No C819, GoW II em Metal 2× registra zero faltas em 3.942 callbacks
+nas três rodadas qualificadas. Duas incluem as seis transições. Uma
+pré-rodada em janela fixa perde o foco de forma imprevista e registra
+uma falta de 96 quadros de áudio 597,27 ms após o primeiro callback. O callback
+ocorre durante uma chamada de 82,86 ms a `post_present`. O produtor havia
+entregado o último lote 67,78 ms antes. A causa e o aceite por escuta
+seguem abertos. [C819](evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
+
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete
 seu trabalho sem adquirir uma nova imagem de apresentação. Isso evita

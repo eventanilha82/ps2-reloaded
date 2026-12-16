@@ -270,6 +270,14 @@ AppKit confirmation to the next presentation. Audio counters are
 aggregated per run. The underrun timestamp and listening acceptance
 remain open. [C818](../evidence/metal-crt-coreaudio-transitions-c818.json).
 
+At C819, GoW II on Metal at 2× records zero underruns in 3,942 callbacks
+across three qualified runs. Two include all six transitions. An initial
+fixed-window run loses focus unexpectedly and records a shortage of 96
+frames 597.27 ms after the first callback. That callback occurs during an
+82.86 ms call to `post_present`. The producer last delivered a batch 67.78 ms
+earlier. The cause and listening acceptance remain open.
+[C819](../evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
+
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring
 a new presentation image. This avoids `nextDrawable` waits in that state;

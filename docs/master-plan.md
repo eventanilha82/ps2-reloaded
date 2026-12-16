@@ -2232,6 +2232,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   e a repetição registram zero com os mesmos ciclos e contadores GS.
   A escuta e a localização temporal da falta seguem abertas.
   [C818](evidence/metal-crt-coreaudio-transitions-c818.json).
+  O C819 mede o callback e a entrega de amostras em GoW II no mesmo
+  relógio. Uma pré-rodada registra falta após perda de foco imprevista,
+  durante uma chamada a `post_present`. Um controle em foco e duas rodadas
+  com as seis transições somam 3.942 callbacks sem faltas. A localização
+  da falta do C818 e a escuta na revisão de entrega seguem abertas.
+  [C819](evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais
