@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "C842",
+  "date": "2026-12-16",
+  "scope": "Local macOS ARM64 integrated native suite for the Rust launcher, synthetic native execution, pinned EE/VU/VIF/IOP observations and CRT cadence and phase.",
+  "parent": "docs/evidence/macos-native-suite-c791.json",
+  "revision": "23e43eb29ca2fd9b3423ff535b5dba98edbadf03",
+  "revision_at_shutdown": "abd906f37c65bb09ee13e14ef7ad86b1b5a203bf",
+  "tracked_changes_during_test": "Documentation and evidence only. The collector verifies the source tree outside docs against the starting revision.",
+  "command": "env REA_NO_FETCH=1 scripts/check.sh --native",
+  "exit_code": 0,
+  "host": {
+    "os": "27.2.1",
+    "arch": "arm64"
+  },
+  "standard_tests": {
+    "rust_passed": 74,
+    "python_passed": 140
+  },
+  "vu_codegen": {
+    "native_regressions": 10,
+    "wasm_regressions": 10
+  },
+  "native_smoke": {
+    "result": "passed",
+    "entry": "synthetic ISO boot path",
+    "external_recompiler_regressions": [
+      "tail-call discovery",
+      "ELF BSS",
+      "untranslated fallthrough"
+    ]
+  },
+  "frozen_cpu_observations": {
+    "suites_passed": 29,
+    "cases": 3055,
+    "matching_mailbox_bytes": 377504,
+    "suite_names": [
+      "ee",
+      "cpcond",
+      "fpu-control",
+      "fpu-flags",
+      "fpu-status",
+      "fpu-div",
+      "fpu-sqrt",
+      "fpu-rsqrt-flags",
+      "fpu-rsqrt",
+      "fpu-divunit",
+      "fpu-minmax",
+      "fpu-mul",
+      "fpu-accumulator",
+      "vif",
+      "vif-partial",
+      "vif-stream",
+      "vif-irq",
+      "vif-tag",
+      "vif-tag-packed",
+      "vif-mfifo",
+      "vif-mfifo-irq",
+      "dma-chcr",
+      "ipu-dma",
+      "ipu-command-data",
+      "vu-clip",
+      "vu-fdiv",
+      "vu-efu",
+      "vu-flags",
+      "vu-p-timing"
+    ]
+  },
+  "cpu_gs_reference": {
+    "cases": 28800,
+    "gpu": false,
+    "scale": 1,
+    "bad_pixels": 0
+  },
+  "crt_cadence": {
+    "mode_cases": 6,
+    "native_runs": 30,
+    "state_restorations": 2,
+    "whole_own_snapshots_equal": true,
+    "failures": 0
+  },
+  "vertical_blank_phase": {
+    "modes": 5,
+    "restored_pending_phase": true
+  },
+  "storage": {
+    "peak_new_test_bytes_sampled": 723341312,
+    "min_free_bytes_sampled": 100046979072
+  },
+  "proof": {
+    "file": ".work/m5-m7-closeout/2026-12-16/C842-native-suite/C842-native-suite-proof.zip",
+    "sha256": "45b99f0adcbdfc706e1868415cd8de69b214ee292c41b5e7a4c5fccd3e445406",
+    "bytes": 211304,
+    "entries": 107
+  },
+  "reproduction": [
+    "Use a clean checkout of the recorded source on main on a prepared ARM64 Mac. Keep the upstream and dependency revisions recorded in third_party/pins.toml, and the offline prerequisites and adapted native tools used by the project.",
+    "Create a fresh sibling of C842 and extract run/run.py, run/collect.py and run/retire.py by basename from the proof. Run python3 -B run.py preflight and python3 -B run.py exercise in that case.",
+    "After normal completion run python3 -B collect.py. Check the terminal report, receipts and proof before retiring any isolated suites with retire.py."
+  ],
+  "limits": [
+    "The integrated run uses synthetic inputs and finite reference observations on macOS ARM64. Campaign completion, physical listening and window transitions, sustained presentation performance, and delivery CI retain separate acceptance."
+  ]
+}
