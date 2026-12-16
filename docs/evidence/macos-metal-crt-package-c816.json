@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "id": "C816",
+  "date": "2026-12-15",
+  "scope": "Mac ARM64 GS/Metal ZIP containing the C808 CRT correction. Own ISO in a fresh extraction with pinned offline dependencies.",
+  "parents": [
+    "docs/evidence/gs-native-crt-smode1-c808.json",
+    "docs/evidence/macos-arm64-current-cli-c785.json"
+  ],
+  "source": {
+    "commit": "7eff77c2f3937a9dd3412b93533bd0772faa9028",
+    "tree": "3690ac2370e0bc6acdb1f32036f3449c3abea5a3",
+    "dirty": false,
+    "builder_sha256": "9ab632aa989962733076bd9b8ec094587f484f9d6f1516213202c50017825325"
+  },
+  "package": {
+    "file": "dist/ps2-reloaded-macos-arm64-1797382052112179000.zip",
+    "sha256": "caf79b8c2479c74091cb4ebb3f950d2da70438cff4e65b6b4c8408f5abb55d2e",
+    "bytes": 50196458,
+    "inventory_files": 5263,
+    "manifest_sha256": "02c2dc51c7d2d4f45251ee22ecbb892e8f5946edabfb9e91dc6fea1fee1dd48c",
+    "launcher_sha256": "29ed64f9f202cf5c8834fe591efc765d1aad6ecaa81afdbafd6e42ad8c519e03",
+    "predecessor_sha256": "ef651f3cbc585c20fbbf9c63d2ae6375c3082a50558045e5f8ef970d3b864dc2",
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "consumer": {
+    "architecture": "arm64",
+    "version": "ps2-reloaded 0.1.0",
+    "fresh_extract": true,
+    "checkout_denied": true,
+    "network_blocked_by_policy": true,
+    "doctor_before_bootstrap_exit": 1,
+    "doctor_after_bootstrap_exit": 0,
+    "updated_hardware_recipe_sha256": "c263a3b1d5c348d6dacc26afc4d606166b7c6975089446523fc645d33a966bf8",
+    "dependency_seed": {
+      "prefixes": [
+        ".tools",
+        ".cache",
+        "third_party/ps2-web-recomp",
+        "third_party/rea-launcher-sdk",
+        "third_party/SDL2"
+      ],
+      "predecessor_proof_sha256": "3276868cd4f14a1ac9462ec2d615bf63d21098e07b7ed97e9e7a250fe2601a4d"
+    },
+    "process_receipts": 49,
+    "recorded_driver_sha256": "d46eb728e5b235d1cfe9864ca754bc052d2d90b348d6632e62d5ae2db28547e6"
+  },
+  "native": {
+    "runner_sha256": "361843d9fa6f23df94e5b903120fa5f65847d0890e0fddf4a7dfdee2d521090a",
+    "iso_sha256": "0364da72c07013220014d6bc90bc4d223e9db66aa8998112633739f038457770",
+    "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+    "modes": [
+      {
+        "case": "mode-00",
+        "SMODE1": "0x0000000740814504",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-01",
+        "SMODE1": "0x0000000740814504",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-02",
+        "SMODE1": "0x0000000740814504",
+        "stop": [
+          "4",
+          "20658602",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-03",
+        "SMODE1": "0x0000000740816504",
+        "stop": [
+          "4",
+          "23592962",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-1a",
+        "SMODE1": "0x000000134040047A",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-1b",
+        "SMODE1": "0x00000013404004E3",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-1c",
+        "SMODE1": "0x00000013404004E3",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-1d",
+        "SMODE1": "0x0000001340400083",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-2a",
+        "SMODE1": "0x0000001340400083",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-2b",
+        "SMODE1": "0x000000134040063E",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-2c",
+        "SMODE1": "0x0000001340400655",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-2d",
+        "SMODE1": "0x0000001340400563",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-2e",
+        "SMODE1": "0x00000013404000CB",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-3b",
+        "SMODE1": "0x00000013404000EB",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-3c",
+        "SMODE1": "0x000000134020061E",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-3d",
+        "SMODE1": "0x000000134020051B",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-3e",
+        "SMODE1": "0x0000001340200039",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-4a",
+        "SMODE1": "0x0000001340200041",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-4b",
+        "SMODE1": "0x0000001340200051",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-50",
+        "SMODE1": "0x0000001740410504",
+        "stop": [
+          "4",
+          "20658602",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-51",
+        "SMODE1": "0x00000003402004B2",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-52",
+        "SMODE1": "0x00000013402004B2",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-72",
+        "SMODE1": "0x0000000740814504",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "mode-73",
+        "SMODE1": "0x0000000740816504",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "retains-on-unmodeled-576p",
+        "SMODE1": "0x0000000740816504",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "retains-on-unmodeled-1080p",
+        "SMODE1": "0x0000000740816504",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "retains-on-unknown",
+        "SMODE1": "0x0000000740816504",
+        "stop": [
+          "4",
+          "20643842",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "manual-value",
+        "SMODE1": "0x00000013402004B2",
+        "stop": [
+          "4",
+          "23592961",
+          "frame limit reached"
+        ]
+      },
+      {
+        "case": "manual-zero",
+        "SMODE1": "0x0000000000000000",
+        "stop": [
+          "4",
+          "23592961",
+          "frame limit reached"
+        ]
+      }
+    ]
+  },
+  "repair": {
+    "same_archive_reapplied": true,
+    "partial_launcher_bytes": 2519016,
+    "cached_boot_frames": 8,
+    "actual_partial_install_rejected": true,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "cycles": 40304642,
+        "log_SHA256": "4b66a03d62843513aecc1124059dba4075c59779de021ccf24e36e2ae71c8b4d"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "pcsx2",
+        "cycles": 40304642,
+        "log_SHA256": "8c861b7daf1711901a6a3629aed4f1dd74baf6be132b31d5730b4bbc56519a56"
+      }
+    ]
+  },
+  "reproduction": {
+    "case_directory": ".work/m7-closeout/2026-12-15/C816-macos-crt-package",
+    "steps": [
+      "Use a clean checkout of the recorded source and the verified C785 package. Keep the C812 RAM helper, the C807/C808 fixture helpers and their reference inputs.",
+      "Extract method/ram-volume.py, method/produce.py, method/consume.py, method/release-producer-scratch.py and method/seal.py by basename into an empty sibling of the original case. Use a fresh RAM mount and let the producer and consumer write new receipts there.",
+      "The original C816 run copied five pinned source and tool directories from the prepared C785 installation located by its qualified and trash receipts. To recreate that seed, extract the verified C785 ZIP and prepare its pinned dependencies by the C785 recipe. Pass the prepared installation to consume.py with --dependency-seed.",
+      "Run python3 -B ram-volume.py create, python3 -B produce.py and python3 -B ram-volume.py mount-consumer in the case directory.",
+      "Before running the consumer in the new case, use cp consume.py consume-recorded.py to retain the exact driver used for that execution.",
+      "Run python3 -B consume.py --dependency-seed <C785-installation> to extract, prepare and build the fixture offline, compare the CRT cases and verify same-archive repair. The original C816 run omitted the option and used the C785 retention receipts.",
+      "If temporary space is needed during consumption, wait for consumer-preflight.json before running python3 -B release-producer-scratch.py. Run python3 -B seal.py after consumption completes."
+    ],
+    "recorded_consumer": "method/consume-recorded.py",
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C816-macos-crt-package/C816-macos-crt-package-proof.zip",
+      "sha256": "95aea221dc748de2399896b22fa1d1400d98ca9b0f37b1fe51eed229acb9abb1",
+      "bytes": 98933,
+      "members": 171
+    }
+  },
+  "limits": [
+    "The Mac used its installed compiler and dependencies seeded from the pinned C785 proof.",
+    "Fresh package extraction, the synthetic CRT fixture and repair were exercised. Retail ISO builds and cross-revision upgrade of this ZIP remain open.",
+    "Window presentation, audio device output, sustained performance, final native CI, x86_64 packages and applicable Apple distribution trust have separate gates."
+  ]
+}

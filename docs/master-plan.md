@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três candidatos locais de `67a9c62` passaram em extração, abertura, reparo e atualização. A CI da revisão final, o aceite em máquinas de usuário com GPU e áudio físicos x86_64 e a confiança Apple quando aplicável seguem abertos. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três candidatos de `67a9c62` passaram em extração, abertura, reparo e atualização. O ZIP Metal de `7eff77c` passa na fixture CRT e no reparo. A CI final, os aceites físicos x86_64 e a confiança Apple quando aplicável seguem abertos. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3026,6 +3026,12 @@ esticar a saída não atende ao critério.
   preservado. GoW II passa na inspeção e a CLI anuncia a recompilação
   AOT. O monitor encerra a VM abaixo de 8 GiB livres. O build e a
   reabertura de GoW II seguem abertos. [C801](evidence/windows-retail-zip-c801.json).
+  No C816, o ZIP Metal de `7eff77c` inclui a receita CRT do C808.
+  Uma extração independente prepara as dependências offline e registra a ISO
+  sintética pelo launcher do ZIP. Os 29 valores de `SMODE1` conferem.
+  O reparo do launcher truncado reaplica o mesmo ZIP e conserva os ciclos de
+  reabertura, o cartão e os cinco arquivos do perfil.
+  [C816](evidence/macos-metal-crt-package-c816.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three local `67a9c62` candidates pass extraction, startup, repair and upgrade. Final-revision native CI, acceptance on user machines with physical x86_64 GPU and audio, and Apple trust where applicable remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `67a9c62` candidates pass extraction, startup, repair and upgrade. The Metal ZIP from `7eff77c` passes the CRT fixture and repair. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2991,6 +2991,12 @@ stretched output does not satisfy the requirement.
   The monitor stops the VM below 8 GiB free. The GoW II build and cache
   reopens remain pending.
   [C801](../evidence/windows-retail-zip-c801.json).
+  In C816, the Metal ZIP from `7eff77c` includes the C808 CRT recipe.
+  An external extraction prepares the dependencies offline and registers
+  the synthetic ISO with the packaged launcher. All 29 `SMODE1` values
+  match. Repairing the truncated launcher reapplies the same ZIP and
+  preserves the cached boot cycles, card, and five profile files.
+  [C816](../evidence/macos-metal-crt-package-c816.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

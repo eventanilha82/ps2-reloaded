@@ -199,6 +199,12 @@ engines and mechanisms with a third retail ISO.
   announces AOT recompilation before the host free-space guard stops
   the VM.
   [C801](../evidence/windows-retail-zip-c801.json).
+  The Metal ZIP from `7eff77c` includes the CRT correction. In a
+  fresh extraction the CLI builds the synthetic ISO on Metal and
+  confirms all 29 `SMODE1` values. Repairing the truncated launcher
+  restores the eight-frame cached boot with matching cycles and preserves
+  the profile, card, and test marker.
+  [C816](../evidence/macos-metal-crt-package-c816.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

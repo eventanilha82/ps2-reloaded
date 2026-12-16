@@ -199,6 +199,11 @@ motores e mecanismos com uma terceira ISO comercial.
   do C779. O cartão de teste é preservado. GoW II passa na inspeção e a
   CLI anuncia a recompilação AOT antes de o monitor desligar a VM pelo
   espaço livre do host. [C801](evidence/windows-retail-zip-c801.json).
+  O ZIP Metal de `7eff77c` inclui o ajuste CRT. Em extração nova, a
+  CLI compila a ISO sintética em Metal e confirma os 29 valores de
+  `SMODE1`. O reparo do launcher truncado recupera a execução pelo
+  cache em oito quadros com os mesmos ciclos e preserva o perfil,
+  o cartão e o marcador de teste. [C816](evidence/macos-metal-crt-package-c816.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

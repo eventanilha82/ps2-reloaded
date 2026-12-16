@@ -12,7 +12,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | ZIP `67a9c62` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | ZIP `7eff77c` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | ZIP `67a9c62` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | TAR.GZ `67a9c62` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -49,6 +49,14 @@ dependências fixadas. A CLI verifica os dois perfis e reabre cada jogo
 pelo cache em 1× e 2×. Os quatro ensaios de 1.500 quadros repetem os
 ciclos e contadores do GS do C761, com Metal e áudio dummy. Os cartões
 de teste são preservados. [Prova C798](evidence/macos-metal-retail-current-c798.json).
+
+O ZIP ARM64 de `7eff77c` inclui o ajuste CRT do C808. Em extração nova
+no Mac preparado, o bootstrap offline prepara as dependências e a CLI
+compila a ISO sintética CRT. Em Metal 2×, os 24 modos e cinco controles
+repetem os valores de `SMODE1`. O verificador recusa o launcher truncado.
+Após reaplicar o ZIP, o perfil reabre pelo cache nos mesmos ciclos, com
+cinco arquivos do perfil, cartão e marcador preservados.
+[Prova C816](evidence/macos-metal-crt-package-c816.json).
 
 O mesmo TAR.GZ Linux de `67a9c62` compila GoW I e II a partir de ISOs
 em uma VM Debian amd64 offline. A CLI verifica os dois perfis e reabre
