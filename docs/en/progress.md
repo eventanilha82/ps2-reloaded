@@ -105,6 +105,10 @@ engines and mechanisms with a third retail ISO.
   one-block threshold raises underruns from 85 to 121 and the two-block
   threshold raises them to 101.
   [C850](../evidence/macos-audio-short-gap-recovery-c850.json).
+  C847 prepares nine internal Metal timing spans. In Lahkesis, the
+  instrumented runner replays 240 frames at 2× headlessly with identical
+  cycles, GS counters, and memory card. CoreAudio capture remains open.
+  [C847](../evidence/gow2-metal-phase-instrumentation-c847.json).
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·

@@ -2277,6 +2277,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   os underruns de 85 a 121 e 101, respectivamente. A validação reprova
   a adoção dessas políticas.
   [C850](evidence/macos-audio-short-gap-recovery-c850.json).
+  O C847 instrumenta nove operações do Metal no mesmo relógio usado pelo
+  runtime. O controle em 2× repete os mesmos ciclos e contadores do GS ao
+  longo de 240 quadros sem janela. As transições com áudio real seguem
+  abertas. [C847](evidence/gow2-metal-phase-instrumentation-c847.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

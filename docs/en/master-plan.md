@@ -2253,6 +2253,10 @@ and full campaigns explicit.
   underruns from 85 to 121 and 101, respectively. The comparison rejects
   both policies.
   [C850](../evidence/macos-audio-short-gap-recovery-c850.json).
+  C847 instruments nine Metal operations on the runtime clock. The 2×
+  control reproduces the same cycles and GS counters over 240 headless
+  frames. Window transitions with real audio remain open.
+  [C847](../evidence/gow2-metal-phase-instrumentation-c847.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window
