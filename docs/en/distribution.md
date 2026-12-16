@@ -60,6 +60,11 @@ verifier rejects the truncated launcher. Reapplying the ZIP restores
 the cached boot with the same cycles and preserves five profile
 files, the card, and the marker.
 [C816 evidence](../evidence/macos-metal-crt-package-c816.json).
+In C817, the same ZIP builds GoW I and II from their ISOs in a fresh
+extraction on the prepared Mac. The four headless cached boots at 1×
+and 2× each complete 1,500 frames. Cycles, GS counters, and interpreted
+VU1 calls repeat C798. Both test cards are preserved.
+[C817 evidence](../evidence/macos-metal-crt-retail-c817.json).
 
 The same Linux TAR.GZ from `67a9c62` builds GoW I and II from their ISOs
 in an offline Debian amd64 VM. The CLI verifies both profiles and

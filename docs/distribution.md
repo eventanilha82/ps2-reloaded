@@ -57,6 +57,11 @@ repetem os valores de `SMODE1`. O verificador recusa o launcher truncado.
 Após reaplicar o ZIP, o perfil reabre pelo cache nos mesmos ciclos, com
 cinco arquivos do perfil, cartão e marcador preservados.
 [Prova C816](evidence/macos-metal-crt-package-c816.json).
+No C817, o mesmo ZIP compila GoW I e II a partir das ISOs em extração
+nova no Mac preparado. Os quatro boots headless pelo cache, em 1× e 2×,
+completam 1.500 quadros cada. Ciclos, contadores do GS e chamadas VU1
+interpretadas repetem o C798. Os dois cartões de teste são preservados.
+[Prova C817](evidence/macos-metal-crt-retail-c817.json).
 
 O mesmo TAR.GZ Linux de `67a9c62` compila GoW I e II a partir de ISOs
 em uma VM Debian amd64 offline. A CLI verifica os dois perfis e reabre

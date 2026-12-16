@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `67a9c62` candidates pass extraction, startup, repair and upgrade. The Metal ZIP from `7eff77c` passes the CRT fixture and repair. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `67a9c62` candidates pass extraction, startup, repair and upgrade. The Metal ZIP from `7eff77c` passes the CRT fixture, repair, and builds of both GoWs on a prepared Mac. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -2997,6 +2997,10 @@ stretched output does not satisfy the requirement.
   match. Repairing the truncated launcher reapplies the same ZIP and
   preserves the cached boot cycles, card, and five profile files.
   [C816](../evidence/macos-metal-crt-package-c816.json).
+  In C817, the same ZIP builds both ISOs in a fresh extraction. The
+  four headless cached boots at 1× and 2× each reach 1,500 frames and
+  repeat the C798 cycles and counters, with both test cards preserved.
+  [C817](../evidence/macos-metal-crt-retail-c817.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

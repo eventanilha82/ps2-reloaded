@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the opening by the torch on the Athens rooftops in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | The macOS ZIP includes the CRT correction and passes extraction and repair with a synthetic ISO. Linux builds both GoWs in a Debian VM with software Vulkan. Windows builds GoW I in a VM with D3D12/WARP. | Installation, upgrades and CLI coverage on the delivery revision, final native CI, cold build and cache reopening of GoW II through the Windows ZIP, physical Linux/Windows acceptance, and Apple trust where the channel requires it. |
+| M7 | The macOS ZIP with the CRT correction passes repair and builds both GoWs in a fresh extraction on a prepared Mac. Linux builds both in a Debian VM with software Vulkan. Windows builds GoW I in a VM with D3D12/WARP. | Installation, upgrades and CLI coverage on the delivery revision, final native CI, cold build and cache reopening of GoW II through the Windows ZIP, physical Linux/Windows acceptance, and Apple trust where the channel requires it. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -211,6 +211,10 @@ engines and mechanisms with a third retail ISO.
   restores the eight-frame cached boot with matching cycles and preserves
   the profile, card, and test marker.
   [C816](../evidence/macos-metal-crt-package-c816.json).
+  C817 builds both GoWs from their ISOs with the same ZIP. The four
+  headless cached starts at 1× and 2× each complete 1,500 frames and
+  repeat the C798 cycles and counters, with the test cards preserved.
+  [C817](../evidence/macos-metal-crt-retail-c817.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

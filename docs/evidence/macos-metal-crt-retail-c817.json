@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "C817",
+  "date": "2026-12-15",
+  "scope": "Mac ARM64 C816 ZIP. Cold AOT builds from two owned retail ISOs in a fresh extraction, followed by four headless Metal cached starts.",
+  "parents": [
+    "docs/evidence/macos-metal-crt-package-c816.json",
+    "docs/evidence/macos-metal-retail-current-c798.json"
+  ],
+  "source_commit": "7eff77c2f3937a9dd3412b93533bd0772faa9028",
+  "package": {
+    "file": "dist/ps2-reloaded-macos-arm64-1797382052112179000.zip",
+    "sha256": "caf79b8c2479c74091cb4ebb3f950d2da70438cff4e65b6b4c8408f5abb55d2e",
+    "bytes": 50196458,
+    "inventory_files": 5263,
+    "manifest_sha256": "02c2dc51c7d2d4f45251ee22ecbb892e8f5946edabfb9e91dc6fea1fee1dd48c",
+    "launcher_sha256": "29ed64f9f202cf5c8834fe591efc765d1aad6ecaa81afdbafd6e42ad8c519e03",
+    "predecessor_sha256": "ef651f3cbc585c20fbbf9c63d2ae6375c3082a50558045e5f8ef970d3b864dc2",
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "consumer": {
+    "offline": true,
+    "fresh_game_state": true,
+    "checkout_denied": true,
+    "dependency_seed": {
+      "prefixes": [
+        ".tools",
+        ".cache",
+        "third_party/ps2-web-recomp",
+        "third_party/rea-launcher-sdk",
+        "third_party/SDL2"
+      ],
+      "predecessor_proof_sha256": "3276868cd4f14a1ac9462ec2d615bf63d21098e07b7ed97e9e7a250fe2601a4d"
+    },
+    "headless_dummy_audio": true,
+    "process_receipts": 17,
+    "ram_volume_bytes": 2147483648,
+    "ram_volume_free_after": 653787136
+  },
+  "games": {
+    "gow1": {
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_SHA256": "fab0daa25560ba8f9e2cc17a61ce2b41ecfcb919b0f58fcce81c525ab014c667",
+      "origin_SHA256": "093e7e3a4c3d887ef0f1352eb8a9417b2ca67a322cd16760be51bb51f7cde6d4",
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14265909,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "2286c1b8b9e55627909e009f71d383b65f35a9114363737962da3d96f02593de"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14707134,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "cf4e913d1fa2c2003013e56c02fa01c4701b5efb6fefef83023ae15d20a459b2"
+        }
+      ],
+      "build": {
+        "generated_units": 125,
+        "exploration_halt": "frame limit reached",
+        "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+        "build_log_sha256": "e71a24f00e19982d20dedd5b1b1a5a23ef0c711580b000deb030cb02d1052a6d",
+        "build_seconds": 328.453
+      },
+      "comparison_to_c798": [
+        {},
+        {}
+      ]
+    },
+    "gow2": {
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_SHA256": "c1294ad2b8f8b16c62e24467c19e5e353884f67147d5cf3d95b73f6865a813d3",
+      "origin_SHA256": "8f64ab9e29845157b2c40f6706a47453580a70943c512303c47b0b22cf01b86b",
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4852223,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "85506ba2e8db064a2e1c7755a11108366d69d5dc82d9bfb1dc585ae631c9f876"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4867770,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "25fae98abfab580c69c4d882231f9192391781f3f5fcc065c9b1c0a5dc201d05"
+        }
+      ],
+      "build": {
+        "generated_units": 128,
+        "exploration_halt": "frame limit reached",
+        "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+        "build_log_sha256": "074c7955f47fc2cf10d3c5f240b1d23dfded302e354defc12ee8fc01ec814122",
+        "build_seconds": 119.017
+      },
+      "comparison_to_c798": [
+        {},
+        {}
+      ]
+    }
+  },
+  "reproduction": {
+    "case_directory": ".work/m7-closeout/2026-12-15/C817-macos-crt-retail",
+    "steps": [
+      "Use the verified C816 ZIP and the owned ISO and card inputs recorded by C798. Keep the C704 retail, C812 RAM and C816 seed helpers available.",
+      "Extract method/ram-volume.py, method/exercise.py and method/seal.py by basename into a new sibling case. Run python3 -B ram-volume.py to mount an empty workspace.",
+      "Run python3 -B exercise.py prepare --dependency-seed <prepared-C785-installation>, then python3 -B exercise.py gow1, python3 -B exercise.py gow2 and python3 -B exercise.py finish. The original C817 run used the seed path from the C785 retention receipt.",
+      "Run python3 -B seal.py before releasing the RAM disk. When the tracked C817 receipt already exists, the new receipt is written as reproduced-evidence.json in the case directory."
+    ],
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C817-macos-crt-retail/C817-macos-crt-retail-proof.zip",
+      "sha256": "5c3863012ffa3cfff71a26092d87e354f1a105b92a798d37fb199ef321ec92a0",
+      "bytes": 90123,
+      "members": 90
+    }
+  },
+  "limits": [
+    "This run covers extraction, dependency preparation, new retail profiles and cache reopening on a prepared Mac.",
+    "Cross-revision upgrades, full campaigns, window transitions, physical audio, and sustained presentation performance have separate acceptance checks.",
+    "The package retains its C816 ad hoc signing."
+  ]
+}
