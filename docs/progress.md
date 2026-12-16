@@ -282,6 +282,10 @@ motores e mecanismos com uma terceira ISO comercial.
   tentativa ao encerrar. O controle C835 no Mac verifica a limpeza após
   uma extração parcial e o reaproveitamento da árvore após a nova tentativa.
   [C833/C835](evidence/windows-gs-source-extraction-c833.json).
+  O C837 recompila o módulo corrigido em MSVC e confirma a árvore GS a
+  frio no Windows. Os 2.934 arquivos conferem e a preparação termina
+  sem diretórios temporários de extração.
+  [C837](evidence/windows-gs-source-extraction-c837.json).
   O C834 confere os 2.934 arquivos extraídos no controle C833 e prepara o
   cache privado. A CLI do ZIP Windows `274537b` compila a fixture VU1 e
   reabre o perfil em Direct3D 12/WARP. Os oito quadros sem janela repetem

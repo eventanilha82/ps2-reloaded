@@ -284,6 +284,9 @@ engines and mechanisms with a third retail ISO.
   to remove the temporary directory on exit. The C835 Mac control confirms
   cleanup after a partial extraction and reuse of the tree after retry.
   [C833/C835](../evidence/windows-gs-source-extraction-c833.json).
+  C837 builds the corrected module with MSVC and confirms cold GS source
+  preparation on Windows. All 2,934 files match and no temporary extraction
+  directories remain. [C837](../evidence/windows-gs-source-extraction-c837.json).
   C834 verifies the 2,934 files extracted by the C833 control and prepares
   the private cache. The `274537b` Windows ZIP's CLI builds the VU1 fixture
   and reopens the profile in Direct3D 12/WARP. The eight headless frames

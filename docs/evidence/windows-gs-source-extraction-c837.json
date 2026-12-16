@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "C837",
+  "date": "2026-12-16",
+  "scope": "Offline cold GS source preparation in the Windows x86_64 MSVC example using the exact revised module and the archive shipped in C826.",
+  "inputs": {
+    "source_revision": "7c5a6949fb4083e97551efd4d72b7cadced67c1f",
+    "changed_module": "crates/runtime-bridge/src/gs_source.rs",
+    "module_sha256": "7f8f8e4f89d51115ca2a31bab3865e8a204633f2333783548963c1f26f4b3531",
+    "package_sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "prior_control": "docs/evidence/windows-gs-source-extraction-c833.json"
+  },
+  "validation": {
+    "target": "x86_64-pc-windows-msvc",
+    "example_sha256": "84594ff5900d18172f3e546870d028d394cc8070fdd29e4d71a7f9c614650588",
+    "origin_sha256": "d8cf5a6bf82f4d466bb92179b2476cf9e9eb061371a8442700d8d237c80f97bd",
+    "verified_tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "files": 2934,
+    "original_bytes": 129603536,
+    "unpack_directories_left": 0,
+    "full_preparation_ms": 208423,
+    "normal_guest_shutdown": true,
+    "ancestors_unchanged": true,
+    "network": "none"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C837-windows-source-deadline/C837-windows-source-deadline-proof.zip",
+    "sha256": "6b4fc743ae193104f016236d42499e6d559206cf89c0c70d78ce60357349e6a4",
+    "bytes": 34139,
+    "files_excluding_manifest": 24
+  },
+  "reproduction": [
+    "Reproduce the C826 Windows Server 2022 package-builder profile and its records. Start an offline copy-on-write child with its own checked control media and evidence disk.",
+    "Stage the archived C837 host and guest methods and verify the C826 archive and 7c5a694 module. Run the guest recipe to build the existing prepare_gs_source example with the copied module, pinned MSVC x64 toolchain and offline Cargo cache.",
+    "Extract the source member into scratch with no pre-existing GS source cache. Run the example and verify origin.json, the recorded pin and the absence of unpack directories. Retain results after normal guest shutdown."
+  ],
+  "limits": [
+    "The 208.423 s measurement includes extraction, repeated tree verification, and source preparation. It does not isolate the tar duration.",
+    "The example uses the corrected module. The C826 package launcher retains its original build revision, so final package and CI acceptance are separate."
+  ]
+}

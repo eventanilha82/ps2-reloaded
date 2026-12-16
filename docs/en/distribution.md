@@ -123,6 +123,12 @@ eight-frame limit and reproduces the 1,504 reference bytes with zero
 interpreted VU1 calls. The GS reports zero qwords and primitives.
 [C834 evidence](../evidence/windows-x86-prepared-warp-c834.json).
 
+C837 builds the `7c5a694` extraction module with MSVC. Cold preparation
+validates the 2,934-file tree from the C826 source archive and removes
+the temporary extraction directory. The proof uses the corrected
+preparation example. The distributed CLI still needs this revision.
+[C837](../evidence/windows-gs-source-extraction-c837.json).
+
 C829 uses the same ZIP to recompile GoW I and II from read-only ISOs.
 GoW I completes 300 frames at 1×. GoW II completes 300 frames at both 1×
 and 2×, with matching guest cycles and its memory card preserved. All

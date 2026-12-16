@@ -119,6 +119,12 @@ limite de oito quadros e reproduz os 1.504 bytes da referência com zero
 chamadas VU1 interpretadas. O GS registra zero qwords e primitivas.
 [Prova C834](evidence/windows-x86-prepared-warp-c834.json).
 
+O C837 recompila o módulo de extração de `7c5a694` em MSVC. A preparação
+a frio valida a árvore de 2.934 arquivos do archive incluído no C826 e
+retira a pasta temporária da tentativa. A prova usa o exemplo de preparo
+com a correção. A CLI distribuída ainda precisa incorporar essa revisão.
+[C837](evidence/windows-gs-source-extraction-c837.json).
+
 O C829 usa o mesmo ZIP para recompilar GoW I e II de ISOs somente leitura.
 GoW I completa 300 quadros em 1×. GoW II completa 300 quadros em 1× e 2×,
 com os mesmos ciclos e cartão preservado. Os três boots usam WARP e áudio

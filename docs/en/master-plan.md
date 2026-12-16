@@ -3111,6 +3111,9 @@ stretched output does not satisfy the requirement.
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504
   mailbox bytes match, with dummy audio and zero interpreted VU1 calls.
   [C834](../evidence/windows-x86-prepared-warp-c834.json).
+  C837 qualifies cold extraction with the corrected MSVC module. The
+  pinned tree passes and the temporary directory is removed. The correction
+  still needs the delivery package. [C837](../evidence/windows-gs-source-extraction-c837.json).
   C829 uses the same ZIP to recompile GoW I and II from read-only ISOs.
   GoW I completes 300 frames at 1×. GoW II completes 300 frames at both 1×
   and 2×, with matching guest cycles and its memory card preserved. All

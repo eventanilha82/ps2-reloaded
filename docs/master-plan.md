@@ -3148,6 +3148,9 @@ esticar a saída não atende ao critério.
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do
   mailbox conferem, com áudio dummy e sem chamadas VU1 interpretadas.
   [C834](evidence/windows-x86-prepared-warp-c834.json).
+  O C837 qualifica a extração fria do módulo corrigido em MSVC. A árvore
+  fixada passa e a pasta temporária é retirada. Falta empacotar a correção
+  na revisão de entrega. [C837](evidence/windows-gs-source-extraction-c837.json).
   O C829 usa o mesmo ZIP para recompilar GoW I e II de ISOs somente leitura.
   GoW I completa 300 quadros em 1×. GoW II completa 300 quadros em 1× e 2×,
   com os mesmos ciclos e cartão preservado. Os três boots usam WARP e áudio
