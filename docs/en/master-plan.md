@@ -888,6 +888,11 @@ open while independent work may continue.
   its direction. The chest remains shut and the fight continues. The
   selected checkpoints retain 47 health in Reloaded and 93 in PCSX2,
   with the cards preserved. [C827](../evidence/gow1-athens-rooftop-route-c827.json).
+  C840 reopens the two checkpoints and runs the same combat inputs for
+  760 frames. Health ends at 26 in Reloaded and 84 in PCSX2. The captures
+  show the fight in progress. Clearing the exit and reaching the next
+  save remain pending. Continuation starts from C827.
+  [C840](../evidence/gow1-athens-rooftop-combat-c840.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
