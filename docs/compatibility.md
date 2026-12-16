@@ -352,6 +352,10 @@ C810 reabrem e novas aproximações chegam junto ao baú fechado. A vitória e o
 próximo save continuam pendentes. [Entrada no combate](evidence/gow1-athens-rooftop-encounter-c806.json) ·
 [Aproximação do baú](evidence/gow1-athens-rooftop-fight-c810.json) ·
 [Retomada junto ao baú](evidence/gow1-athens-rooftop-chest-c811.json).
+No patamar externo, ambos retomam os estados do C804 e abrem os baús de
+vida e magia com a mesma sequência de aproximação e R2 sustentado. Os
+estados preservados registram vida 100 antes de entrar na sala.
+[Reposição no patamar](evidence/gow1-athens-rooftop-supplies-c812.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "id": "C812",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Reopen the C804 outside landing and compare the green and blue supply chests before the rooftop room in headless Metal 2× and the pinned PCSX2 software reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-upper-landing-c804.json",
+    "docs/evidence/gs-native-crt-smode1-c808.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "starting_checkpoints": {
+    "native": {
+      "frame": 20812,
+      "member": "native/cross-to-roof/end.state",
+      "bytes": 44148315,
+      "sha256": "d32ae8c780feadadf79abc56eb57a51c5b305cba896b97fa581189253d662690",
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "frame": 21124,
+      "member": "pcsx2/cross-to-roof/reference-end.p2s",
+      "bytes": 17274062,
+      "sha256": "ea1b99e5908460123fa1d59110fe31bf1830b308f8c06465c2290ff1cd050c0c",
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "original_iso_and_cards_preserved": true,
+  "initial_health_both": 73,
+  "completed_replays": {
+    "native": 4,
+    "pcsx2": 4
+  },
+  "observations": {
+    "outside-supplies": "The two chest approaches end at 73 health in both runtimes. The selected captures show the lids closed.",
+    "face-health-chest": "The shorter hold and the subsequent adjustment end at 73 health in both runtimes. The selected captures show the green chest still closed.",
+    "hold-health-chest": "Starting from the retained outside-supplies states on the memory-backed workspace, the same 230-frame R2 hold opens the green chest, releases green orbs, and yields 100 health on both runtimes.",
+    "hold-magic-chest": "Starting from the healed states, the same movement and R2 holds open the blue chest in both runtimes. The captures show blue orbs and a visibly filled blue HUD bar. Both selected states record 100 health."
+  },
+  "cases": {
+    "outside-supplies": {
+      "plan": "outside-supplies.json",
+      "anchor": "cross-to-roof",
+      "relative_frames": 444,
+      "capture_stride": 60,
+      "runtimes": {
+        "native": {
+          "stop": [
+            21257,
+            104586976085,
+            "frame limit reached"
+          ],
+          "saved_frame": 21256,
+          "seed_sha256": "d32ae8c780feadadf79abc56eb57a51c5b305cba896b97fa581189253d662690",
+          "state_sha256": "c7677e81d2b05b319d3ac5d9f212505e9913fc42010e3882b0cf2269d68aae38",
+          "health": 73,
+          "captures": [
+            {
+              "frame": 20880,
+              "member": "native/outside-supplies/frames/frame_20880.ppm",
+              "sha256": "e9a5361afbd6c3b99b796207dbd057e3666f0e7309476ace776418c2fad10dab"
+            },
+            {
+              "frame": 21240,
+              "member": "native/outside-supplies/frames/frame_21240.ppm",
+              "sha256": "7bf25721325b01b2864d1b893b04a3beeb1c098c0334afe5cd5d472ac895860b"
+            }
+          ],
+          "vu1_interpreted_calls": 0,
+          "smode1": 0
+        },
+        "pcsx2": {
+          "stop": [
+            21568,
+            106116823551,
+            "frame limit reached"
+          ],
+          "saved_frame": 21568,
+          "seed_sha256": "ea1b99e5908460123fa1d59110fe31bf1830b308f8c06465c2290ff1cd050c0c",
+          "state_sha256": "7ba1e0a471e84ab1230b90ee64dbc134c34c986274f6e7c2dfe2c0c41e38dd04",
+          "health": 73,
+          "captures": [
+            {
+              "frame": 21240,
+              "member": "pcsx2/outside-supplies/frames/God of War_frame21240.png",
+              "sha256": "c9ec35df6f3389534c44c6269ae8ebf3ed4602bfbfc839fecd48bbb69ff3a4e8"
+            },
+            {
+              "frame": 21540,
+              "member": "pcsx2/outside-supplies/frames/God of War_frame21540.png",
+              "sha256": "53eccc2bb11ccc75e9c3bdbb20c2ad785379f3cd20db493c09770df6f7e6a369"
+            }
+          ]
+        }
+      }
+    },
+    "face-health-chest": {
+      "plan": "face-health-chest.json",
+      "anchor": "outside-supplies",
+      "relative_frames": 270,
+      "capture_stride": 60,
+      "runtimes": {
+        "native": {
+          "stop": [
+            21527,
+            105915408486,
+            "frame limit reached"
+          ],
+          "saved_frame": 21526,
+          "seed_sha256": "c7677e81d2b05b319d3ac5d9f212505e9913fc42010e3882b0cf2269d68aae38",
+          "state_sha256": "c44ac7ccaa6ab272d8b1156e29df788fdba84712250f60102a57c3fd1b4257d3",
+          "health": 73,
+          "captures": [
+            {
+              "frame": 21480,
+              "member": "native/face-health-chest/frames/frame_21480.ppm",
+              "sha256": "d3a542c249ca7a12ae986abb33ec202db1048bc2c51ddca6525e1aa689787d69"
+            }
+          ],
+          "vu1_interpreted_calls": 0,
+          "smode1": 0
+        },
+        "pcsx2": {
+          "stop": [
+            21838,
+            107445255951,
+            "frame limit reached"
+          ],
+          "saved_frame": 21838,
+          "seed_sha256": "7ba1e0a471e84ab1230b90ee64dbc134c34c986274f6e7c2dfe2c0c41e38dd04",
+          "state_sha256": "173a821075b96f07bbd5ca405b80d27ee3ee108b92bb35e3c25cc1096283b366",
+          "health": 73,
+          "captures": [
+            {
+              "frame": 21780,
+              "member": "pcsx2/face-health-chest/frames/God of War_frame21780.png",
+              "sha256": "d4c41614fac352628ab861cf52a1c53fc217214f6407aff81de610d507d718a7"
+            }
+          ]
+        }
+      }
+    },
+    "hold-health-chest": {
+      "plan": "hold-health-chest.json",
+      "anchor": "outside-supplies",
+      "relative_frames": 300,
+      "capture_stride": 60,
+      "runtimes": {
+        "native": {
+          "stop": [
+            21557,
+            106063012084,
+            "frame limit reached"
+          ],
+          "saved_frame": 21556,
+          "seed_sha256": "c7677e81d2b05b319d3ac5d9f212505e9913fc42010e3882b0cf2269d68aae38",
+          "state_sha256": "75a289129b630d653055ebc0a59178a7f221c2d56f877be11c5f3bad82a93d12",
+          "health": 100,
+          "captures": [
+            {
+              "frame": 21420,
+              "member": "native/hold-health-chest/frames/frame_21420.ppm",
+              "sha256": "9014249305e3d4df422969407a7c9e0f15cc382e2c1fdd0dd4f901aae6a06815"
+            },
+            {
+              "frame": 21540,
+              "member": "native/hold-health-chest/frames/frame_21540.ppm",
+              "sha256": "e5ed1b16201cb83b0b87dc50476ea1b6064501ca5f1adf59892984cb9edafde0"
+            }
+          ],
+          "vu1_interpreted_calls": 0,
+          "smode1": 0
+        },
+        "pcsx2": {
+          "stop": [
+            21868,
+            107592859551,
+            "frame limit reached"
+          ],
+          "saved_frame": 21868,
+          "seed_sha256": "7ba1e0a471e84ab1230b90ee64dbc134c34c986274f6e7c2dfe2c0c41e38dd04",
+          "state_sha256": "a1f5bed8ed946c561fe956b04cd64482ab43f7472cd549af0a90b749d5efd56a",
+          "health": 100,
+          "captures": [
+            {
+              "frame": 21780,
+              "member": "pcsx2/hold-health-chest/frames/God of War_frame21780.png",
+              "sha256": "e16a9900bcf15442ccaab89a48cb875a7f73f13aa446e996d85c9557139405d5"
+            },
+            {
+              "frame": 21840,
+              "member": "pcsx2/hold-health-chest/frames/God of War_frame21840.png",
+              "sha256": "b854c50051ed021f5c31335900d91b0757ed441f44bae0bf8751fccff576eb67"
+            }
+          ]
+        }
+      }
+    },
+    "hold-magic-chest": {
+      "plan": "hold-magic-chest.json",
+      "anchor": "hold-health-chest",
+      "relative_frames": 588,
+      "capture_stride": 96,
+      "runtimes": {
+        "native": {
+          "stop": [
+            22145,
+            108956042645,
+            "frame limit reached"
+          ],
+          "saved_frame": 22144,
+          "seed_sha256": "75a289129b630d653055ebc0a59178a7f221c2d56f877be11c5f3bad82a93d12",
+          "state_sha256": "177d47a6ef7ee5131859f4b04189133c463bde6e8d9bb6e2cec759b90fae73ed",
+          "health": 100,
+          "captures": [
+            {
+              "frame": 21792,
+              "member": "native/hold-magic-chest/frames/frame_21792.ppm",
+              "sha256": "399b69e705e801636ba5cbe94af84c192513543f1c43e5a70f6ef87b0db75cc8"
+            },
+            {
+              "frame": 21888,
+              "member": "native/hold-magic-chest/frames/frame_21888.ppm",
+              "sha256": "a996a8ddc91023291e68b4d26303b299404fb6776a7f35483e14e54854ea9d8b"
+            },
+            {
+              "frame": 21984,
+              "member": "native/hold-magic-chest/frames/frame_21984.ppm",
+              "sha256": "b70a38bd1df0fb1f68d4fca99bd431b977382d417488e575b2ea71049e46e141"
+            }
+          ],
+          "vu1_interpreted_calls": 0,
+          "smode1": 0
+        },
+        "pcsx2": {
+          "stop": [
+            22456,
+            110485890111,
+            "frame limit reached"
+          ],
+          "saved_frame": 22456,
+          "seed_sha256": "a1f5bed8ed946c561fe956b04cd64482ab43f7472cd549af0a90b749d5efd56a",
+          "state_sha256": "c37a2302d2b08944aaffae733c2b67d44f9f246cd9856ed85912b5ce9b23a966",
+          "health": 100,
+          "captures": [
+            {
+              "frame": 22176,
+              "member": "pcsx2/hold-magic-chest/frames/God of War_frame22176.png",
+              "sha256": "5130872676bb194f27ed4ffa7a59f57f2972197e39175401e69e95cdd0f87b6f"
+            },
+            {
+              "frame": 22272,
+              "member": "pcsx2/hold-magic-chest/frames/God of War_frame22272.png",
+              "sha256": "7995aa7bbfec734cec1913e2efedfbc515af0be7ab1b1e72d55635ddfc76df22"
+            },
+            {
+              "frame": 22368,
+              "member": "pcsx2/hold-magic-chest/frames/God of War_frame22368.png",
+              "sha256": "1e9ddb8d3c5a2effc93cb40fb1097ac3ca7ca14b950075772369c3c6ec618a59"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/hold-magic-chest/end.state",
+      "sha256": "177d47a6ef7ee5131859f4b04189133c463bde6e8d9bb6e2cec759b90fae73ed",
+      "bytes": 44100948,
+      "frame": 22144,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "hold-magic-chest"
+    },
+    "pcsx2": {
+      "member": "pcsx2/hold-magic-chest/reference-end.p2s",
+      "sha256": "c37a2302d2b08944aaffae733c2b67d44f9f246cd9856ed85912b5ce9b23a966",
+      "bytes": 17263271,
+      "frame": 22456,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "hold-magic-chest"
+    }
+  },
+  "continuation_health": {
+    "native": 100,
+    "pcsx2": 100
+  },
+  "scratch": {
+    "disk_trial_reserve_bytes": 81788928,
+    "memory_volume_bytes": 402653184,
+    "memory_volume_receipt": "method/ram-mounted.plist",
+    "memory_volume_cases": [
+      "hold-health-chest",
+      "hold-magic-chest"
+    ],
+    "method": "The initial replays use bounded SSD scratch. The successful plans copy verified inputs to a newly allocated memory-backed volume and keep their frame dumps and snapshots there until sealing the continuation archive."
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C812-athens-rooftop-supplies/C812-athens-rooftop-supplies.zip",
+      "sha256": "302a09e1bd9893fd56a2299aec5508dd1952284985b30a0fb7864fd960d00d4b",
+      "bytes": 45498538,
+      "members": 69
+    },
+    "recipe_members": [
+      "method/route.py",
+      "method/ram-volume.py",
+      "method/ram-replay.py",
+      "method/seal.py",
+      "method/selection.json",
+      "method/outside-supplies.json",
+      "method/face-health-chest.json",
+      "method/hold-health-chest.json",
+      "method/hold-magic-chest.json"
+    ],
+    "cleanup_member": "method/cleanup.py",
+    "setup": "Extract the recipe files by basename to a fresh sibling of C811 and C804. Keep their private route and replay helpers, the C804 and C789 archives, the C808 runner, the pinned C417 worker and core, and the original read-only ISO. Use macOS with permission to apply the isolated replay profiles and to mount a newly allocated memory-backed volume.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native PLAN.json",
+      "python3 -B route.py pcsx2 PLAN.json",
+      "python3 -B ram-volume.py",
+      "python3 -B ram-replay.py init outside-supplies",
+      "python3 -B ram-replay.py native PLAN.json",
+      "python3 -B ram-replay.py pcsx2 PLAN.json",
+      "python3 -B seal.py"
+    ],
+    "run_order": "Run both runtimes for the disk plans in selection.json, create the RAM volume, and stage the verified outside-supplies states there. Run both runtimes for the RAM plans in order, then seal before releasing the temporary volume.",
+    "receipts": "index.json and the raw logs bind the input states, command schedules, frame limits, HUD readings, files, and process teardown."
+  },
+  "limits": [
+    "The two runtimes start from independent states with the same relative command schedules. The shorter green-chest attempt also adjusts movement after its first R2 hold.",
+    "The magic meter comparison is visual. The retained checkpoints are outside the room with 100 health. The rooftop fight, the barrier, and the next in-game save remain under validation.",
+    "This was a headless Metal run and a software-reference run. Window presentation, physical audio, performance and full-campaign acceptance require separate evidence."
+  ]
+}

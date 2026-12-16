@@ -853,6 +853,11 @@ open while independent work may continue.
   23 health in Reloaded and 41 in PCSX2. The cards retain their hashes.
   Opening the chest and leaving the room remain under validation.
   [C811](../evidence/gow1-athens-rooftop-chest-c811.json).
+  In C812, both runtimes return to C804's outside landing before the
+  encounter. Matching movement and sustained R2 presses open the green
+  chest, increasing health from 73 to 100, and then the blue chest, with
+  magic visibly replenished on the HUD. The retained states are outside
+  the room. [C812](../evidence/gow1-athens-rooftop-supplies-c812.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

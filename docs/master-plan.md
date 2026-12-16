@@ -859,6 +859,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   próxima retomada registram vida 23 no Reloaded e 41 no PCSX2. Os cartões
   preservam seus hashes. A abertura do baú e a saída continuam em validação.
   [C811](evidence/gow1-athens-rooftop-chest-c811.json).
+  No C812, ambos voltam ao patamar externo do C804 antes da luta. A mesma
+  aproximação e a pressão sustentada de R2 abrem primeiro o baú verde,
+  elevando a vida de 73 a 100, e depois o azul, com reposição de magia
+  visível no HUD. Os estados preservados ainda estão do lado de fora da
+  sala. [C812](evidence/gow1-athens-rooftop-supplies-c812.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

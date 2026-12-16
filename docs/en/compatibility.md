@@ -358,6 +358,10 @@ next save remain open.
 [Fight entry](../evidence/gow1-athens-rooftop-encounter-c806.json) ·
 [Chest approach](../evidence/gow1-athens-rooftop-fight-c810.json) ·
 [Resume beside the chest](../evidence/gow1-athens-rooftop-chest-c811.json).
+On the outside landing, both runtimes resume the C804 states and open the
+health and magic chests with matching movement and sustained R2 presses.
+The retained states record 100 health before entering the room.
+[Supplies on the landing](../evidence/gow1-athens-rooftop-supplies-c812.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
