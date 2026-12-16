@@ -3013,6 +3013,12 @@ stretched output does not satisfy the requirement.
   four headless cached boots at 1× and 2× each reach 1,500 frames and
   repeat the C798 cycles and counters, with both test cards preserved.
   [C817](../evidence/macos-metal-crt-retail-c817.json).
+  C820 builds the `23fe790` Linux x86_64 TAR.GZ in Debian under Rosetta
+  and upgrades `67a9c62`. It rejects a mixed installation and recovers
+  the previous manifest. A clean Debian guest with no writable disk
+  verifies 1,242 files and reopens the CLI after repairing the truncated
+  executable. Save and cache markers retain hashes and modification times.
+  [C820](../evidence/linux-x86-clean-current-c820.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

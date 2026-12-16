@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram à abertura junto à tocha nos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | ZIP macOS com o ajuste CRT verifica reparo e recompila os dois GoWs em extração nova no Mac preparado. Linux recompila os dois em VM Debian com Vulkan por software. Windows recompila GoW I em VM com D3D12/WARP. | Instalação, atualização e CLI na revisão de entrega, CI nativa final, build limpo e cache de GoW II pelo ZIP Windows, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
+| M7 | ZIP macOS com o ajuste CRT verifica reparo e recompila os dois GoWs. No Linux, `67a9c62` compila ambos em VM com Vulkan por software, e o TAR.GZ de `23fe790` passa em instalação limpa, reparo e atualização. Windows recompila GoW I em VM com D3D12/WARP. | Instalação, atualização e CLI na revisão de entrega, CI nativa final, build limpo e cache de GoW II pelo ZIP Windows, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -221,6 +221,11 @@ motores e mecanismos com uma terceira ISO comercial.
   quatro boots headless pelo cache em 1× e 2× completam 1.500 quadros
   cada e repetem os ciclos e contadores do C798. Os cartões de teste
   são preservados. [C817](evidence/macos-metal-crt-retail-c817.json).
+  O C820 produz o TAR.GZ Linux x86_64 de `23fe790` offline. A migração
+  rejeita a instalação mista e conserva dois marcadores por SHA-256 e
+  data de modificação. Em Debian limpo, 1.242 arquivos conferem e a
+  reaplicação do TAR.GZ recupera a CLI truncada.
+  [C820](evidence/linux-x86-clean-current-c820.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

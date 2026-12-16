@@ -70,6 +70,13 @@ repetem os ciclos e contadores do GS do C765, com Vulkan/Lavapipe e
 áudio dummy. Os cartões de teste são preservados.
 [Prova C795](evidence/linux-x86-retail-package-c795.json).
 
+O C820 produz o TAR.GZ Linux x86_64 de `23fe790` com a receita de
+`SetGsCrt` em uma VM Debian sob Rosetta. A atualização de `67a9c62`
+recusa a instalação mista e preserva os marcadores de save e cache.
+Um segundo Debian amd64, limpo, sem disco gravável e sem rede, confere
+1.242 arquivos, abre a CLI e repete o reparo do launcher truncado.
+[Prova C820](evidence/linux-x86-clean-current-c820.json).
+
 O ZIP Windows x86_64 de `67a9c62` é compilado com MSVC e tem 1.212
 arquivos verificados. Em uma VM Windows Server 2022 limpa e offline, a
 CLI passa na abertura, no reparo do executável truncado e na atualização

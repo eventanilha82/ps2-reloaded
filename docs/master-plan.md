@@ -3048,6 +3048,12 @@ esticar a saída não atende ao critério.
   reaberturas headless em 1× e 2× completam 1.500 quadros cada e repetem
   os ciclos e contadores do C798, com os cartões de teste preservados.
   [C817](evidence/macos-metal-crt-retail-c817.json).
+  O C820 compila o TAR.GZ Linux x86_64 de `23fe790` em Debian sob Rosetta
+  e migra `67a9c62`, com recusa da instalação mista e recuperação do
+  manifesto anterior. Um Debian limpo sem disco gravável verifica 1.242
+  arquivos e reabre a CLI após reparar o executável truncado. Os
+  marcadores de save e cache conservam hashes e datas de modificação.
+  [C820](evidence/linux-x86-clean-current-c820.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

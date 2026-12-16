@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "id": "C820",
+  "date": "2026-12-15",
+  "scope": "Linux x86_64 release-format build and clean package acceptance for the CRT revision of local main.",
+  "parents": [
+    "docs/evidence/linux-x86-current-cli-c786.json",
+    "docs/evidence/linux-x86-ci-7d01324-clean-consumer-c677.json",
+    "docs/evidence/gs-native-crt-smode1-c808.json"
+  ],
+  "source": {
+    "revision": "23fe790bd8914384383827a53f874098420ee85d",
+    "tree": "5708b3c2002348e19cf0aa6e8440d154d540c864",
+    "files": 1141,
+    "manifest_sha256": "e89fee3f4e80df4bce8b8f4ee7f24128f8b89cd6f2935071bb0e0f62c50614cb",
+    "previous": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe"
+  },
+  "package": {
+    "file": ".work/m7-closeout/2026-12-15/C820-linux-crt-package/build/output/reloaded-linux.tar.gz",
+    "sha256": "24c3f1fa4c37c7069a740900468bc6560bc405db7cf655d30aed1011ed5e5c9f",
+    "bytes": 32062800,
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "inventory_files": 1242,
+    "receipt_sha256": "93cee17a12f205aeedcd86817403125ec1516db5084a7e6eecb7b39c77fca441",
+    "crt_recipe_sha256": "c263a3b1d5c348d6dacc26afc4d606166b7c6975089446523fc645d33a966bf8",
+    "elf64_amd64": true
+  },
+  "upgrade": {
+    "from_source": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "to_source": "23fe790bd8914384383827a53f874098420ee85d",
+    "from_archive_SHA256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "old_launcher_SHA256": "7b947a4b861f63c4ea73c600316407702bd82e3dbe22ca988c281db9122c6e47",
+    "launcher_SHA256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "old_version": "ps2-reloaded 0.1.0",
+    "version": "ps2-reloaded 0.1.0",
+    "mixed_refused_member": "bin/ps2-reloaded",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "changed": 16,
+    "added": 37,
+    "retired": 0,
+    "markers": {
+      ".work/c756-synthetic-save/card": [
+        "c36e9ea613ae97afab33fc92aec9624b3c292f2b7883558fd7728f778c50d8f4",
+        47,
+        1797386033447000029
+      ],
+      ".work/c756-synthetic-cache/profile": [
+        "269f6cfcf6313996c3faedadff90be63ccaa251d3e90851f7e75a621ce37ccfc",
+        51,
+        1797386033447000029
+      ]
+    }
+  },
+  "clean_consumer": {
+    "diskless": true,
+    "checks": {
+      "NO_NETWORK_DEVICE": "1",
+      "KERNEL": "6.12.115-0-virt aarch64",
+      "DEBIAN": "12.15 amd64",
+      "CLEAN_DEVELOPMENT_PATH": "1",
+      "VERIFIED_FILES": "1242",
+      "LAUNCHER_BEFORE": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+      "CLI_VERSION": "ps2-reloaded 0.1.0",
+      "UNPREPARED_DIAGNOSTIC": "1",
+      "SHORT_PAYLOAD_BYTES": "128",
+      "BROKEN_LAUNCHER_REFUSED": "1",
+      "TAMPER_REFUSED": "1",
+      "MARKERS_SHA_AND_MTIME": "2",
+      "LAUNCHER_AFTER": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+      "REPAIR_AND_REOPEN": "1",
+      "EXIT": "0"
+    },
+    "serial_sha256": "8fe230a2fdd1a4efdd44e23f40f35be666207822b17ade31b048b466ab18e8c5",
+    "rootfs_sha256": "dd051e1b8c92ff101fa3071ab97ea4924885942f15644e01c3dc095764e863e3",
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81"
+  },
+  "guest": {
+    "builder_network": false,
+    "clean_consumer_network": false,
+    "rosetta": true,
+    "fresh_preparation_used_network_only_for_dependencies": true,
+    "builder_dependencies": {
+      "cmake": "3.25.1-1",
+      "clang-19": "1:19.1.7-3~deb12u1",
+      "ninja-build": "1.11.1-2~deb12u1",
+      "mesa-vulkan-drivers:amd64": "22.3.6-1+deb12u2",
+      "libvulkan1:amd64": "1.3.239.0-1"
+    },
+    "preparation_serial_sha256": "3901be6d0f8963fa69a3cb47ed9037fb712b3222df7090ba5a3a4351fe4f88af",
+    "producer_serial_sha256": "5de7d3c3a0fc341c6ac22aa4b0aa8bc26bab33ee4d8a922686d82e381cd65cc1",
+    "same_sparse_disk_for_prepare_and_build": true,
+    "preparation_disk_allocated_bytes": 1797111808
+  },
+  "reproduction": {
+    "steps": [
+      "Unpack method/workbench.py, method/qualification.py and method/seal-package.py from this proof into an empty sibling directory. Keep the previously verified VFKit binary, the C591 boot helper and Debian rootfs with its receipt, and C593 prepare/ and prepare-proc/ with the pinned boot inputs.",
+      "Keep the C595 inputs-current Rust/cache archives, C705 build-run/init.sh, C756 upgrade.py and source-receipt.json, C786 TAR.GZ plus guest-build.sh and source-receipt.json, and the C677 guest.sh and command.json. The C820 preparation serial records the observed Debian tool versions.",
+      "From a clean local main at 23fe790, run python3 -B workbench.py prepare, python3 -B workbench.py stage, then python3 -B workbench.py qualify. Only the preparation VM has a network adapter. The producer shares the staged revision read-only, and the clean consumer attaches no writable disk.",
+      "Run python3 -B seal-package.py to check the artifact and collect the compact proof. Run python3 -B workbench.py retire after the guest and any subsequent native test are closed."
+    ],
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C820-linux-crt-package/C820-linux-crt-package-proof.zip",
+      "sha256": "c053d4648f8f7d931724fdf9f9a15f16f4a5cc2418335041e44934e41fb47da6",
+      "bytes": 73822,
+      "members": 42
+    }
+  },
+  "open_gates": [
+    "The build and clean consumer ran in x86_64 Debian user space under Rosetta. Hardware GPU and audio, commercial game acceptance on this artifact, hosted CI and the Windows package remain separate."
+  ]
+}

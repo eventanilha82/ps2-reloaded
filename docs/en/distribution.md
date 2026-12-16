@@ -73,6 +73,13 @@ repeat the C765 cycles and GS counters on Vulkan/Lavapipe with dummy
 audio. The test cards are preserved.
 [C795 evidence](../evidence/linux-x86-retail-package-c795.json).
 
+C820 builds the `23fe790` Linux x86_64 TAR.GZ with the `SetGsCrt`
+recipe in a Debian VM under Rosetta. Upgrading from `67a9c62` rejects
+the mixed installation and preserves the save and cache markers.
+A second clean Debian amd64 guest, with no writable disk or network,
+verifies 1,242 files, opens the CLI, and repeats the truncated launcher
+repair. [C820 evidence](../evidence/linux-x86-clean-current-c820.json).
+
 The Windows x86_64 ZIP from `67a9c62` builds with MSVC and has 1,212
 verified files. Its CLI passes first launch, repair of a truncated
 executable and upgrade from `10aa92c` in a clean offline Windows Server
