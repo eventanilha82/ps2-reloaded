@@ -249,6 +249,10 @@ motores e mecanismos com uma terceira ISO comercial.
   confere 5.274 arquivos, compila a ISO sintética e reproduz os 1.504 bytes
   da VU1. A reabertura pelo cache após reparar a CLI conserva os ciclos,
   o cartão e seis arquivos de teste. [C830](evidence/macos-metal-aligned-package-c830.json).
+  O C831 gera o TAR.GZ Linux x86_64 da mesma revisão. A atualização preserva
+  os marcadores de save e cache. Um Debian amd64 limpo, offline e sem disco
+  persistente confere 1.248 arquivos e repete o reparo da CLI.
+  [C831](evidence/linux-x86-aligned-package-c831.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

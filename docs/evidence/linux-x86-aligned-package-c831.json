@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "C831",
+  "date": "2026-12-16",
+  "scope": "Linux x86_64 TAR.GZ from the same Git tree as the macOS C830 and Windows C826 packages. Prepared amd64 Debian in a Rosetta guest and a second clean diskless guest.",
+  "parents": [
+    "docs/evidence/linux-x86-clean-current-c820.json",
+    "docs/evidence/linux-x86-current-retail-c822.json",
+    "docs/evidence/macos-metal-aligned-package-c830.json",
+    "docs/evidence/windows-x86-clean-package-c826.json"
+  ],
+  "source": {
+    "revision": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "tree": "ed3903e3a8a20ab627d14a22e6c0d70765da348c",
+    "files": 1147,
+    "manifest_sha256": "4c7ee5617e8207400e5e13d464e03c2758df8818ca3cbd5a3110c298e2d0042b",
+    "previous": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe"
+  },
+  "package": {
+    "file": "dist/ci/linux-x86_64/274537b2ddbd1a66adcce0cceb60987b1b5fbc11-local-C831/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "3d3a16d26783bd8de592c95269943cfea00cb28131d05d10ebe818363bbe4338",
+    "bytes": 32080035,
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "inventory_files": 1248,
+    "same_launcher_bytes_as_c820": true
+  },
+  "prepared_guest": {
+    "offline": true,
+    "read_only_virtiofs_inputs": true,
+    "reused_disk_unchanged": true,
+    "method": "APFS clonefile of the sealed C820/C822 Linux guest",
+    "builder_process_reaped": true,
+    "host_architecture": "aarch64",
+    "guest_architecture": "amd64"
+  },
+  "upgrade": {
+    "from_source": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "to_source": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "from_archive_SHA256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "old_launcher_SHA256": "7b947a4b861f63c4ea73c600316407702bd82e3dbe22ca988c281db9122c6e47",
+    "launcher_SHA256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "old_version": "ps2-reloaded 0.1.0",
+    "version": "ps2-reloaded 0.1.0",
+    "mixed_refused_member": "bin/ps2-reloaded",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "changed": 16,
+    "added": 43,
+    "retired": 0,
+    "markers": {
+      ".work/c756-synthetic-save/card": [
+        "c36e9ea613ae97afab33fc92aec9624b3c292f2b7883558fd7728f778c50d8f4",
+        47,
+        1797397404631000033
+      ],
+      ".work/c756-synthetic-cache/profile": [
+        "269f6cfcf6313996c3faedadff90be63ccaa251d3e90851f7e75a621ce37ccfc",
+        51,
+        1797397404631000033
+      ]
+    }
+  },
+  "clean_consumer": {
+    "diskless": true,
+    "checks": {
+      "NO_NETWORK_DEVICE": "1",
+      "KERNEL": "6.12.115-0-virt aarch64",
+      "DEBIAN": "12.15 amd64",
+      "CLEAN_DEVELOPMENT_PATH": "1",
+      "VERIFIED_FILES": "1248",
+      "LAUNCHER_BEFORE": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+      "CLI_VERSION": "ps2-reloaded 0.1.0",
+      "UNPREPARED_DIAGNOSTIC": "1",
+      "SHORT_PAYLOAD_BYTES": "128",
+      "BROKEN_LAUNCHER_REFUSED": "1",
+      "TAMPER_REFUSED": "1",
+      "MARKERS_SHA_AND_MTIME": "2",
+      "LAUNCHER_AFTER": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+      "REPAIR_AND_REOPEN": "1",
+      "EXIT": "0"
+    },
+    "serial_sha256": "c749d39f5fe810c037e2a0c086b0a7675632c58ce5f390132455b3e5247f7167",
+    "rootfs_sha256": "dd051e1b8c92ff101fa3071ab97ea4924885942f15644e01c3dc095764e863e3",
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C831-linux-aligned-package/C831-linux-aligned-package-proof-v2.zip",
+    "sha256": "df18177b5927fe4fafd29f9640ba4c34fc60b3bcd06146a22d7c3ad153dbe252",
+    "bytes": 27513,
+    "files": 34
+  },
+  "reproduction": [
+    "From this case proof, extract method/align.py and method/seal.py by basename into a fresh sibling case.",
+    "Use the C820/C822 prepared Debian guest. The recorded run clones the retired raw disk with APFS clonefile and verifies the C822 proof.",
+    "If the retired disk has been removed, run workbench.py prepare from the C820 recipe in a fresh C820 sibling. Pass its directory to align.py with --prepared-case.",
+    "Keep the pinned VM boot assets and the C820, C705, C786, C756, C677 and C595 packaging or VM recipes in their recorded locations.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 10240 --reserve-mib 18432 --prefix ps2-c831-linux. Run python3 -B align.py and python3 -B seal.py in the new case."
+  ],
+  "limits": [
+    "The exact TAR.GZ is qualified for package production, CLI, repair and upgrade on the recorded VMs.",
+    "The prior C821/C822 runs cover Vulkan and the retail ISOs on the byte-identical C820 launcher. This exact TAR.GZ has its own Vulkan, retail and hosted CI gates.",
+    "Physical GPU and audio output remain separate acceptance criteria."
+  ],
+  "recorded_run_proof": {
+    "file": ".work/m7-closeout/2026-12-16/C831-linux-aligned-package/C831-linux-aligned-package-proof.zip",
+    "sha256": "65ed9b301e7f91743879d9935d921b2204e2e286ad6a9ec4f9e98d0669bbbc1b"
+  }
+}

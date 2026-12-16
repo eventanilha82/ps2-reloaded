@@ -3101,6 +3101,12 @@ esticar a saída não atende ao critério.
   com a referência. O reparo repete os ciclos da abertura pelo cache e
   preserva o cartão e seis arquivos de teste.
   [C830](evidence/macos-metal-aligned-package-c830.json).
+  O C831 gera o TAR.GZ Linux x86_64 de `274537b` em Debian sob Rosetta.
+  A atualização de `67a9c62` recusa a instalação mista, restaura o
+  antecessor e preserva os marcadores de save e cache. Um Debian amd64
+  limpo, offline e sem disco persistente confere 1.248 arquivos e reabre
+  a CLI após reaplicar o TAR.GZ.
+  [C831](evidence/linux-x86-aligned-package-c831.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

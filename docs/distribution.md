@@ -14,7 +14,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | ZIP `274537b` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | ZIP `274537b` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | TAR.GZ `23fe790` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | TAR.GZ `274537b` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
@@ -120,6 +120,14 @@ reproduz os 1.504 bytes de referência da VU1 com o GS/Metal ativo. O reparo
 conserva os ciclos da abertura pelo cache, cinco arquivos AOT, um marcador
 de teste e o cartão.
 [Prova C830](evidence/macos-metal-aligned-package-c830.json).
+
+O C831 gera o TAR.GZ Linux x86_64 de `274537b`, a mesma revisão dos
+ZIPs locais. O ELF recompilado tem os mesmos bytes do C820. A atualização
+de `67a9c62` recusa a instalação mista e preserva os marcadores de save e
+cache. Um segundo Debian amd64, limpo e sem disco persistente, confere
+1.248 arquivos e reabre a CLI após reparar o executável truncado. As duas
+VMs executam sob Rosetta com a rede bloqueada.
+[Prova C831](evidence/linux-x86-aligned-package-c831.json).
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP

@@ -3064,6 +3064,12 @@ stretched output does not satisfy the requirement.
   bytes match the reference. Repair repeats the cached boot cycles and
   preserves the card and six test files.
   [C830](../evidence/macos-metal-aligned-package-c830.json).
+  C831 builds the Linux x86_64 `274537b` TAR.GZ on Debian under Rosetta.
+  The upgrade from `67a9c62` rejects a mixed installation, restores the
+  predecessor and preserves the save and cache markers. A clean offline
+  Debian amd64 guest with no persistent disk verifies 1,248 files and
+  reopens the CLI after reapplying the TAR.GZ.
+  [C831](../evidence/linux-x86-aligned-package-c831.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

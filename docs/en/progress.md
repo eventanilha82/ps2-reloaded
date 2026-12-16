@@ -250,6 +250,10 @@ engines and mechanisms with a third retail ISO.
   extraction verifies 5,274 files, builds the synthetic ISO and reproduces
   the 1,504 VU1 bytes. After CLI repair, the cached boot preserves its cycles,
   the card and six test files. [C830](../evidence/macos-metal-aligned-package-c830.json).
+  C831 builds the Linux x86_64 TAR.GZ from the same revision. The update
+  preserves the save and cache markers. A clean offline Debian amd64 guest
+  with no persistent disk verifies 1,248 files and repeats CLI repair.
+  [C831](../evidence/linux-x86-aligned-package-c831.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the
