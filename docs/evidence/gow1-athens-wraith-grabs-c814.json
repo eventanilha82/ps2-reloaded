@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "id": "C814",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Resume the C813 rooftop fight with the C808 Metal 2× runner and pinned headless PCSX2 software reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-recharged-fight-c813.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "starting_checkpoints": {
+    "native": {
+      "member": "native/continue-wraiths/end.state",
+      "sha256": "c3498bbdd7b3af291e94b0721ba30dc28f6267a19b34704b9b46abf51fd8d6f0",
+      "bytes": 44832591,
+      "frame": 27654,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "continue-wraiths"
+    },
+    "pcsx2": {
+      "member": "pcsx2/continue-wraiths/reference-end.p2s",
+      "sha256": "7bd0a07c9a78198777087e6eca8bd2d5b21a0c79a7ba0cbe4e45d5578b9f750a",
+      "bytes": 17543268,
+      "frame": 27966,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "continue-wraiths"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "original_iso_and_cards_preserved": true,
+  "completed_replays": {
+    "native": 4,
+    "pcsx2": 2
+  },
+  "relative_frames_executed": {
+    "native": 1328,
+    "pcsx2": 720
+  },
+  "ascent_schedule": {
+    "native": "follow-stairs",
+    "pcsx2": "stair-approach",
+    "matching_relative_frames": 288,
+    "starting_positions": "different"
+  },
+  "cases": {
+    "native": {
+      "close-grab": {
+        "plan": "native-close-grab.json",
+        "anchor": "continue-wraiths",
+        "relative_frames": 432,
+        "capture_stride": 48,
+        "observed": "Reloaded resumes the C813 fight and tries the grab/jump input near the corner. The captures still show enemies.",
+        "stop": [
+          28087,
+          138191395681,
+          "frame limit reached"
+        ],
+        "saved_frame": 28086,
+        "seed_sha256": "c3498bbdd7b3af291e94b0721ba30dc28f6267a19b34704b9b46abf51fd8d6f0",
+        "state_sha256": "8abba3fd5b2a988f21a7855f6efd7f4b348a128c1e487283a2a596fa0a1ef333",
+        "health": 79,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 27792,
+            "member": "native/close-grab/frames/frame_27792.ppm",
+            "sha256": "6cff6aea669a59b2b633afba19a5981f304ec461dbbd57cd1850fa89b408c2a9"
+          },
+          {
+            "frame": 28080,
+            "member": "native/close-grab/frames/frame_28080.ppm",
+            "sha256": "0b13dc6a4e26ad573ec38dd907d576ab9745d51a7ef78c94fef7fdeb35c73c02"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      },
+      "stair-approach": {
+        "plan": "native-stair-approach.json",
+        "anchor": "close-grab",
+        "relative_frames": 288,
+        "capture_stride": 36,
+        "observed": "The angle from the corner shows the wall brace. Kratos jumps there and lands near the same corner.",
+        "stop": [
+          28375,
+          139608390244,
+          "frame limit reached"
+        ],
+        "saved_frame": 28374,
+        "seed_sha256": "8abba3fd5b2a988f21a7855f6efd7f4b348a128c1e487283a2a596fa0a1ef333",
+        "state_sha256": "2f1170c84f19b259a75be17d858ecf4a05fa20e80af38cab7e3b14a184fe7940",
+        "health": 77,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 28188,
+            "member": "native/stair-approach/frames/frame_28188.ppm",
+            "sha256": "2e5435b13a98e27dfb35163f152ca4af6d0b73785cb21def72fe2a44209168f9"
+          },
+          {
+            "frame": 28368,
+            "member": "native/stair-approach/frames/frame_28368.ppm",
+            "sha256": "b615d84cf45ab11b791186c51cff6a06bbf00977362846d27dc91213641bdbd6"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      },
+      "exit-niche": {
+        "plan": "native-exit-niche.json",
+        "anchor": "stair-approach",
+        "relative_frames": 320,
+        "capture_stride": 40,
+        "observed": "The capture sequence shows the red barrier, the green chest, then Kratos on the floor by the wooden stairs.",
+        "stop": [
+          28695,
+          141182828643,
+          "frame limit reached"
+        ],
+        "saved_frame": 28694,
+        "seed_sha256": "2f1170c84f19b259a75be17d858ecf4a05fa20e80af38cab7e3b14a184fe7940",
+        "state_sha256": "d13a7b1f7ba9e99a757ce833d956e3f364bdbed224a13b000ec872c80737d66b",
+        "health": 77,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 28480,
+            "member": "native/exit-niche/frames/frame_28480.ppm",
+            "sha256": "d96da4adc5986209faf9eb38b12f62194ef159326b7adc6045054a819d310876"
+          },
+          {
+            "frame": 28560,
+            "member": "native/exit-niche/frames/frame_28560.ppm",
+            "sha256": "d63bff33d2dcfdc04f0981f8a22d51a44ca0494f645fbcdb104980f6a68c21e3"
+          },
+          {
+            "frame": 28680,
+            "member": "native/exit-niche/frames/frame_28680.ppm",
+            "sha256": "0db0608502623e16e522c0425f8d25327e1e2c59ebea7fcbe67511a05f3de9cf"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      },
+      "follow-stairs": {
+        "plan": "native-follow-stairs.json",
+        "anchor": "exit-niche",
+        "relative_frames": 288,
+        "capture_stride": 36,
+        "observed": "Kratos jumps beside the wooden stairs. The last capture shows him back by the foot with enemies nearby.",
+        "stop": [
+          28983,
+          142599823205,
+          "frame limit reached"
+        ],
+        "saved_frame": 28982,
+        "seed_sha256": "d13a7b1f7ba9e99a757ce833d956e3f364bdbed224a13b000ec872c80737d66b",
+        "state_sha256": "2ca00327813e506410edd97f859289b222111a91205b16c786909d5c77a811c0",
+        "health": 73,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 28908,
+            "member": "native/follow-stairs/frames/frame_28908.ppm",
+            "sha256": "e1b3ebf70ec6f289d698be6279ce75afab66ee4ba2e5231c7638cfa68ca40e83"
+          },
+          {
+            "frame": 28980,
+            "member": "native/follow-stairs/frames/frame_28980.ppm",
+            "sha256": "760cc40816ff18bac0f2f4fe20c3ec723edd21279cc5ab801be17b00db58a074"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      }
+    },
+    "pcsx2": {
+      "close-grab": {
+        "plan": "pcsx2-close-grab.json",
+        "anchor": "continue-wraiths",
+        "relative_frames": 432,
+        "capture_stride": 48,
+        "observed": "PCSX2 resumes the C813 fight and tries adjusted grab/jump inputs near the scaffold. The captures still show enemies.",
+        "stop": [
+          28398,
+          139721243805,
+          "frame limit reached"
+        ],
+        "saved_frame": 28398,
+        "seed_sha256": "7bd0a07c9a78198777087e6eca8bd2d5b21a0c79a7ba0cbe4e45d5578b9f750a",
+        "state_sha256": "b5f5f536516edd6ad762231accc0867d19cc45260289c69fc7dde8b9d45310f6",
+        "health": 98,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 27984,
+            "member": "pcsx2/close-grab/frames/God of War_frame27984.png",
+            "sha256": "f7843ea28ccdcb23c9bf97987307f414f00323fbb984795da36fdd526730fb49"
+          },
+          {
+            "frame": 28368,
+            "member": "pcsx2/close-grab/frames/God of War_frame28368.png",
+            "sha256": "b7039fa7e27578b8cf94e1ce8ab8927f103df3766e574d8eb4ded2d9021e49ec"
+          }
+        ]
+      },
+      "stair-approach": {
+        "plan": "pcsx2-stair-approach.json",
+        "anchor": "close-grab",
+        "relative_frames": 288,
+        "capture_stride": 36,
+        "observed": "The last two captures show Kratos on the wooden stairs.",
+        "stop": [
+          28686,
+          141138238365,
+          "frame limit reached"
+        ],
+        "saved_frame": 28686,
+        "seed_sha256": "b5f5f536516edd6ad762231accc0867d19cc45260289c69fc7dde8b9d45310f6",
+        "state_sha256": "0a545003772d2d4156d29a92135602546b98d0b359b8ac21709874501f61d242",
+        "health": 98,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 28584,
+            "member": "pcsx2/stair-approach/frames/God of War_frame28584.png",
+            "sha256": "77a25bc69c9afd7c21c161943cf4837c5a9499ac170181dc4b046611c5f33e50"
+          },
+          {
+            "frame": 28620,
+            "member": "pcsx2/stair-approach/frames/God of War_frame28620.png",
+            "sha256": "cdb900ea684ea7a926526be3f7b68a51667a6b0180fd5b19839df7051ffe93fc"
+          },
+          {
+            "frame": 28656,
+            "member": "pcsx2/stair-approach/frames/God of War_frame28656.png",
+            "sha256": "b9b66c544e7d2f13e3e28d128618f7491f66add5c611034ada9f4cc30027779d"
+          }
+        ]
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/follow-stairs/end.state",
+      "sha256": "2ca00327813e506410edd97f859289b222111a91205b16c786909d5c77a811c0",
+      "bytes": 44979438,
+      "frame": 28982,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "follow-stairs"
+    },
+    "pcsx2": {
+      "member": "pcsx2/stair-approach/reference-end.p2s",
+      "sha256": "0a545003772d2d4156d29a92135602546b98d0b359b8ac21709874501f61d242",
+      "bytes": 16918561,
+      "frame": 28686,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "stair-approach"
+    }
+  },
+  "continuation_health": {
+    "native": 73,
+    "pcsx2": 98
+  },
+  "reproduction": {
+    "script": ".work/m5-hydra-phase/2026-12-15/C814-athens-wraith-grabs/route.py",
+    "steps": [
+      "Verify the private archive hash. Extract method/route.py, method/ram-volume.py, method/seal.py, method/selection.json and the six plan JSONs by basename into a new sibling directory of the original case. Keep the pinned runners, parent archives and C804/C812/C813 helpers in their recorded locations.",
+      "With the original RAM volume unmounted, run python3 ram-volume.py and python3 route.py init in the new case directory. These commands produce fresh mount and input receipts.",
+      "Run python3 route.py native <plan> --record-vu and python3 route.py pcsx2 <plan> for their respective plans in selection.json order. Run python3 seal.py to verify the new trace and retain captures and states."
+    ],
+    "setup_attempt": "method/sandbox-attempt.stderr records a host sandbox denial before the runner started. The counted runs used the harness sandbox.",
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C814-athens-wraith-grabs/C814-athens-wraith-grabs.zip",
+      "sha256": "9790852bf8d5b8af908bdf3c328061ffdd10d49067ef6e3176bb08df070692b8",
+      "bytes": 50964933,
+      "members": 58
+    },
+    "route_reference": "https://gamefaqs.gamespot.com/ps2/919864-god-of-war/faqs/42125"
+  },
+  "limits": [
+    "The retained captures document position at their recorded frames. The end states have their own stop frames.",
+    "Both stair trials use the same relative inputs after different approach paths. Their outcomes do not establish a behavioral divergence for the same starting state.",
+    "Fight completion, the exit and the next in-game save remain open. Window presentation, physical audio, frame rate and full campaign are separate checks."
+  ]
+}

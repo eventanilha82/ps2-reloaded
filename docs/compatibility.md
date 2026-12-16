@@ -360,6 +360,12 @@ Com a reposição feita, ambos reabrem, passam pela cinemática e usam a
 magia de Poseidon no encontro. As capturas finais mostram o combate em
 andamento. Os checkpoints registram vida 82 no Reloaded e 100 no PCSX2.
 [Combate após a reposição](evidence/gow1-athens-recharged-fight-c813.json).
+Dos checkpoints do combate, o Reloaded sai do canto junto à barreira
+e chega à base da escada de madeira. A sequência de subida leva Kratos
+aos degraus no PCSX2. No Reloaded, a mesma sequência começa em outra
+posição e Kratos volta à base depois do salto. A vitória e o próximo
+save continuam pendentes.
+[Escada na sala dos telhados](evidence/gow1-athens-wraith-grabs-c814.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

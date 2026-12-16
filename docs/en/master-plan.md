@@ -865,6 +865,12 @@ open while independent work may continue.
   states record 82 and 100 health, respectively. Enemies remain active
   in the captures. Leaving the room and reaching the next save remain
   open. [C813](../evidence/gow1-athens-recharged-fight-c813.json).
+  In C814, both states reopen during combat. In Reloaded, Kratos leaves
+  the corner by the barrier and reaches the foot of the wooden stairs.
+  With matching ascent inputs from each runtime's position, PCSX2
+  shows Kratos on the stairs while Reloaded returns to the foot after
+  the jump. The checkpoints and test cards are retained.
+  [C814](../evidence/gow1-athens-wraith-grabs-c814.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

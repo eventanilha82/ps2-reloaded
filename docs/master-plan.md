@@ -871,6 +871,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os estados finais registram vida 82 e 100, respectivamente. As
   capturas mostram inimigos ativos. A passagem e o próximo save seguem
   pendentes. [C813](evidence/gow1-athens-recharged-fight-c813.json).
+  No C814, os dois estados reabrem durante o combate. No Reloaded,
+  Kratos sai do canto junto à barreira e alcança a base da escada de
+  madeira. Com a mesma sequência de subida aplicada a partir dos pontos
+  de cada runtime, o PCSX2 mostra Kratos nos degraus e o Reloaded volta
+  à base após o salto. Os checkpoints e cartões de teste são preservados.
+  [C814](evidence/gow1-athens-wraith-grabs-c814.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

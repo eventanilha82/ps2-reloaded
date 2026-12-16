@@ -366,6 +366,12 @@ After replenishment, both runtimes reopen, pass the cinematic, and use
 Poseidon's Rage in the encounter. The final captures show the fight
 underway. The checkpoints record 82 health in Reloaded and 100 in PCSX2.
 [Fight after replenishment](../evidence/gow1-athens-recharged-fight-c813.json).
+From the combat checkpoints, Reloaded leaves the corner by the barrier
+and reaches the foot of the wooden stairs. The ascent inputs take Kratos
+onto the stairs in PCSX2. In Reloaded, the same inputs start at a
+different position and Kratos returns to the foot after the jump.
+Clearing the fight and reaching the next save remain open.
+[Rooftop room stairs](../evidence/gow1-athens-wraith-grabs-c814.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
