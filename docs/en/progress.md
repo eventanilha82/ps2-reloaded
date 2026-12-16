@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the back of the Athens rooftop arena in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `274537b` packages pass extraction, repair, and upgrade. The macOS ZIP builds and reopens both GoWs in Metal. The Windows ZIP runs the VU1 fixture in WARP. | Native CI, CLI options, installation and recovery on user machines for the delivery revision, GoW execution through the Linux and Windows `274537b` packages, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
+| M7 | All three `274537b` packages pass extraction, repair, and upgrade. The macOS/Metal and Linux/Vulkan-Lavapipe packages build and reopen both GoWs headlessly with dummy audio. The Windows ZIP runs the VU1 fixture in WARP. | Native CI, CLI options, installation and recovery on user machines for the delivery revision, execution of both GoWs through the `274537b` Windows ZIP, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -262,6 +262,10 @@ engines and mechanisms with a third retail ISO.
   preserves the save and cache markers. A clean offline Debian amd64 guest
   with no persistent disk verifies 1,248 files and repeats CLI repair.
   [C831](../evidence/linux-x86-aligned-package-c831.json).
+  C839 repeats the 29 CRT cases and rebuilds GoW I and II with the C831
+  TAR.GZ. All four headless boots at 1× and 2× preserve cache and cards
+  and match C822 with Vulkan/Lavapipe and dummy audio.
+  [C839](../evidence/linux-x86-aligned-retail-c839.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts

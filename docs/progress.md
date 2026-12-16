@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram ao fundo da arena dos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização. O ZIP macOS compila e reabre os dois GoWs em Metal. O ZIP Windows executa a fixture VU1 em WARP. | CI nativa, opções da CLI, instalação e recuperação em máquinas de usuário na revisão de entrega, execução dos GoWs pelos pacotes Linux e Windows de `274537b`, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
+| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização. Os pacotes macOS/Metal e Linux/Vulkan-Lavapipe compilam e reabrem os dois GoWs sem janela, com áudio dummy. O ZIP Windows executa a fixture VU1 em WARP. | CI nativa, opções da CLI, instalação e recuperação em máquinas de usuário na revisão de entrega, execução dos dois GoWs pelo ZIP Windows de `274537b`, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -261,6 +261,10 @@ motores e mecanismos com uma terceira ISO comercial.
   os marcadores de save e cache. Um Debian amd64 limpo, offline e sem disco
   persistente confere 1.248 arquivos e repete o reparo da CLI.
   [C831](evidence/linux-x86-aligned-package-c831.json).
+  O C839 repete os 29 casos CRT e a recompilação de GoW I e II com o TAR.GZ
+  do C831. Os quatro boots sem janela em 1× e 2× preservam o cache e os
+  cartões e repetem o C822, com Vulkan/Lavapipe e áudio dummy.
+  [C839](evidence/linux-x86-aligned-retail-c839.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da

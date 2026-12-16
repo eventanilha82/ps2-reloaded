@@ -3121,6 +3121,10 @@ esticar a saída não atende ao critério.
   limpo, offline e sem disco persistente confere 1.248 arquivos e reabre
   a CLI após reaplicar o TAR.GZ.
   [C831](evidence/linux-x86-aligned-package-c831.json).
+  O C839 usa esse TAR.GZ para verificar 29 casos CRT e compilar GoW I e II
+  a partir das ISOs. Os quatro boots em 1× e 2× completam 600 quadros
+  com Vulkan/Lavapipe e áudio dummy. Ciclos, contadores, inventário e dados
+  dos perfis conferem. [C839](evidence/linux-x86-aligned-retail-c839.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

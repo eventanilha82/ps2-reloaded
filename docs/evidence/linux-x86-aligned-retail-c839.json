@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "id": "C839",
+  "date": "2026-12-16",
+  "scope": "Exact C831 Linux x86_64 TAR.GZ. Synthetic CRT checks and cold GoW I/II ISO builds with cached headless boots in prepared Debian amd64 under Rosetta, offline.",
+  "parents": [
+    "docs/evidence/linux-x86-aligned-package-c831.json",
+    "docs/evidence/linux-x86-vulkan-crt-c821.json",
+    "docs/evidence/linux-x86-current-retail-c822.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/274537b2ddbd1a66adcce0cceb60987b1b5fbc11-local-C831/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "3d3a16d26783bd8de592c95269943cfea00cb28131d05d10ebe818363bbe4338",
+    "bytes": 32080035,
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "inventory_files": 1248,
+    "same_launcher_bytes_as_c820": true,
+    "revision": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11"
+  },
+  "guest": {
+    "markers": [
+      "PS2_VM_C820_BOOTSTRAP=1",
+      "PS2_VM_C820_CRT_PASSED=1",
+      "PS2_VM_C839_COMPLETE=1",
+      "PS2_VM_C839_CRT_COMPLETE=1",
+      "PS2_VM_C839_RETAIL_PASSED=1",
+      "PS2_VM_OFFLINE=1"
+    ],
+    "network": "none",
+    "parent_unchanged": true,
+    "staged_inputs_and_originals_unchanged": true,
+    "serial_sha256": "a882c84f3754b7f947edb83ba543e8af4673f16fb79e5b37eceafa3152649503",
+    "process_sha256": "e11f522a20e625d1dd0ca0ad4a544a25885bf4feac813fa8ca3d251526ff0129",
+    "space_history_sha256": "a3d2503b03f73fce5bef30304e7441d2028d7d4dabe6d7df681671079bc829d3",
+    "distribution": "Debian 12 amd64",
+    "cpu_count": 3,
+    "ram_mib": 4096,
+    "disk_method": "APFS clonefile of the sealed C820 disk",
+    "read_only_virtiofs_inputs": true,
+    "exit": 0,
+    "reaped": true,
+    "group_absent": true,
+    "forced_kill": false
+  },
+  "inventory_verified_before_and_after": true,
+  "crt": {
+    "backend": "vulkan",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "runner_sha256": "0e93f93ae6e0cfd759db288da20646d9bd653542dccc9bff5ae9c246ff7af20c",
+    "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+    "closed_commands": 31,
+    "matching_cases": 29,
+    "published_modes": 24,
+    "controls": 5,
+    "expected_register": "SMODE1"
+  },
+  "execution": {
+    "audio_output": "SDL dummy",
+    "backend": "vulkan",
+    "device": "Lavapipe",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "spu2_option_omitted": true,
+    "mixer_observed": "web-recomp",
+    "staged_mfifo_sources_sha256": {
+      "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+      "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+      "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872",
+      "hw.cpp": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+    },
+    "closed_command_groups": 8,
+    "games": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "2b06078aa958c56f3cce754b378b7f966b92f5268af72704f40f01e7ae94dcf1",
+        "origin_sha256": "18a9f0b4c7f96bb98e933e05da90fb20147d5ffa027862adf1522b3c43041145",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "de7c93986517c0a22c0dbed10c0823110cfef7c6a4d8ea8c7f931ee23a8539d4"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "591b06b06b69949a863a5c4657cba3d33cbd90e0b8cd554c2657cdabfb32a4be"
+          }
+        ]
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "7ecf0651b0472ef3097ef80e66f74b5c90adac7d6b8f00a14d2ba8d56e77fa50",
+        "origin_sha256": "5e2472d67cf931d58857c3bdc33e7c2ea0f59e26abbedcfc0c3b6355246a75d3",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "9c9470621ad53a3d2e5ecd0be83354555b3433653d62768f471f368281ae0d62"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "f7dd3af0c563ac546ffc88630b6e51b7b903aafa28d809784cd939ddb6924416"
+          }
+        ]
+      }
+    },
+    "exact_c822_cycles_and_gs_counts_by_title_and_scale": true
+  },
+  "scratch": {
+    "monitored_samples": 187,
+    "maximum_accounted_bytes_excluding_read_only_iso_clones": 4803080192,
+    "minimum_host_free_bytes": 99635486720
+  },
+  "reproduction": [
+    "Extract recipe/run.py from the retained proof into a fresh sibling of C839. The exact executed script remains at method/run.py.",
+    "Keep the exact C831 TAR.GZ and restore method/align.py from the C831 proof as align.py in the existing C831 case. Retain the C820/C821/C822 recipes and receipts, including C820/native/init.sh and its boot assets, the C786 bootstrap, the C808 CRT fixture builder and the C795 input recipe. Keep the two original read-only ISOs and test cards.",
+    "From the repository root, reserve with 'python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 10240 --reserve-mib 18432 --prefix ps2-c839-linux.' and run 'python3 -B <case>/run.py stage'.",
+    "Run python3 -B <case>/run.py exercise. If the retired C820 disk is unavailable, prepare a new C820 guest in a sibling case with the retained C820 workbench.py prepare recipe, then append --prepared-case <fresh-C820-case> to the exercise command.",
+    "Run python3 -B <case>/run.py seal. Once the guest process is reaped and the new proof archive verifies, retire scratch with scripts/validation_scratch.py retire using that archive."
+  ],
+  "limits": [
+    "Lavapipe software GPU, dummy audio and headless replay. Each cached boot stops at the 600-frame limit.",
+    "Physical GPU/audio, window transitions, campaign progression and final native CI have separate acceptance checks."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C839-linux-aligned-retail/C839-linux-aligned-retail-proof-v2.zip",
+    "sha256": "22a07367e2c16c664ef7005bceb2456587e3d51bb0f4c4f1fe7957a2d31b64ed",
+    "bytes": 108734,
+    "members": 161,
+    "observed_proof_sha256": "d429f3d6076b1a9db4fd4db1642e965c38ebf22c32423e5a7c98f6a568603656",
+    "reproduction_script_sha256": "0711e7bdead7455764ce7516c708a2f5f9b9fa26cd1467660327c85a96c25d95"
+  }
+}

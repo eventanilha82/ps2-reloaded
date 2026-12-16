@@ -153,6 +153,13 @@ markers. A second clean Debian amd64 guest with no persistent disk verifies
 Both guests run under Rosetta with networking blocked.
 [C831 evidence](../evidence/linux-x86-aligned-package-c831.json).
 
+C839 uses the C831 TAR.GZ CLI to pass all 29 CRT cases and build GoW I
+and II from their ISOs in offline Debian amd64. All four cached boots at
+1× and 2× reach the 600-frame limit with Vulkan/Lavapipe and dummy
+audio. Cycles and GS counters match C822. The package inventory, test
+cards, and each game's cache verify after execution.
+[C839 evidence](../evidence/linux-x86-aligned-retail-c839.json).
+
 All three `9fcb76b` CI packages passed inventory verification after download.
 CI runs a synthetic ISO on Vulkan/Lavapipe on Linux and D3D12/WARP on Windows.
 First launch and repair passed in clean offline VMs running Debian amd64

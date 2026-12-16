@@ -163,7 +163,9 @@ GoWs a partir de ISOs e verifica os perfis. O build usa
 `--frames 1800 --rounds 3`. Os quatro boots headless usam `--frames 600`
 e `--timeout 220` com `--scale 1` e `--scale 2`. Os oito grupos de
 processos encerram, e os boots preservam os perfis de jogo.
-[C822](evidence/linux-x86-current-retail-c822.json).
+O C839 repete as mesmas opções com o TAR.GZ `274537b`.
+[C822](evidence/linux-x86-current-retail-c822.json) ·
+[C839](evidence/linux-x86-aligned-retail-c839.json).
 
 A prova de consumo Windows usa o mesmo driver nativo da CI com a CLI extraída.
 Para os dois mixers, ela exige inspeções idênticas pelo ambiente e por

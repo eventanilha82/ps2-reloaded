@@ -3084,6 +3084,10 @@ stretched output does not satisfy the requirement.
   Debian amd64 guest with no persistent disk verifies 1,248 files and
   reopens the CLI after reapplying the TAR.GZ.
   [C831](../evidence/linux-x86-aligned-package-c831.json).
+  C839 uses that TAR.GZ to check 29 CRT cases and build GoW I and II from
+  their ISOs. All four 1× and 2× boots complete 600 frames with
+  Vulkan/Lavapipe and dummy audio. Cycles, counters, inventory and profile
+  data verify. [C839](../evidence/linux-x86-aligned-retail-c839.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

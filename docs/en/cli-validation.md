@@ -160,7 +160,9 @@ GoWs from ISOs and verifies their profiles. The build uses
 `--frames 1800 --rounds 3`. The four headless boots use `--frames 600`
 and `--timeout 220` with `--scale 1` and `--scale 2`. All eight process
 groups exit and the boots preserve both game profiles.
-[C822](../evidence/linux-x86-current-retail-c822.json).
+C839 repeats the same options with the `274537b` TAR.GZ.
+[C822](../evidence/linux-x86-current-retail-c822.json) ·
+[C839](../evidence/linux-x86-aligned-retail-c839.json).
 
 The Windows consumer proof uses the same native CI driver with the extracted
 CLI. For both mixers it requires identical inspection through the environment

@@ -149,6 +149,13 @@ cache. Um segundo Debian amd64, limpo e sem disco persistente, confere
 VMs executam sob Rosetta com a rede bloqueada.
 [Prova C831](evidence/linux-x86-aligned-package-c831.json).
 
+No C839, a CLI do TAR.GZ C831 passa pelos 29 casos CRT e compila GoW I e
+II a partir das ISOs em Debian amd64 offline. Os quatro boots pelo cache
+em 1× e 2× chegam ao limite de 600 quadros, com Vulkan/Lavapipe e áudio
+dummy. Os ciclos e contadores do GS repetem os do C822, e o inventário,
+os cartões de teste e o cache de cada jogo conferem após a execução.
+[Prova C839](evidence/linux-x86-aligned-retail-c839.json).
+
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP
 no Windows. A primeira abertura e o reparo passam em VMs limpas e
