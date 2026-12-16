@@ -25,6 +25,12 @@ under a cap of three. The 3 s timeout ends the observed runner and its
 process group. Both backends run headless with dummy audio.
 [Metal](../evidence/macos-arm64-current-cli-c785.json) · [Vulkan](../evidence/linux-x86-current-cli-c786.json).
 
+C851 repeats the CLI matrix shipped in the `274537b` ARM64 ZIP. Four
+cases stop after 1, 5, 8, and 8 frames at 1×, 1×, 3×, and 8×. The test
+compares one AOT round with two and observes the runner and its process
+group exit after the 3 s limit. The cached profile and synthetic ISO stay intact.
+[C851](../evidence/macos-metal-aligned-cli-c851.json).
+
 On Windows x86_64, the extracted `67a9c62` CLI passes `build-gs auto --iso`,
 `verify --native-gs` and `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses

@@ -145,6 +145,11 @@ launcher preserves the cached boot cycles, five AOT files, a test marker
 and the card.
 [C830 evidence](../evidence/macos-metal-aligned-package-c830.json).
 
+C851 checks project selection, discovery limits, frame counts, and
+scale on the same ZIP. With process observation enabled, the repeated
+matrix confirms native process exit at the 3 s timeout.
+[C851](../evidence/macos-metal-aligned-cli-c851.json).
+
 In C838, the same ZIP's CLI builds GoW I and II from their ISOs in a fresh
 offline extraction. Four cached boots at 1× and 2× complete 1,500 frames
 each in Metal with dummy audio. They reproduce the C817 cycles and

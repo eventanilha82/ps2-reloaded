@@ -258,6 +258,8 @@ engines and mechanisms with a third retail ISO.
   extraction verifies 5,274 files, builds the synthetic ISO and reproduces
   the 1,504 VU1 bytes. After CLI repair, the cached boot preserves its cycles,
   the card and six test files. [C830](../evidence/macos-metal-aligned-package-c830.json).
+  C851 checks the same ZIP's CLI options and observes runner and
+  process group exit at the timeout. [C851](../evidence/macos-metal-aligned-cli-c851.json).
   C838 uses the same ZIP to build GoW I and II from their ISOs. The four
   headless boots at 1× and 2× complete 1,500 frames each. Their cycles and
   GS counters match C817, and the test cards and caches are preserved.

@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "id": "C851",
+  "date": "2026-12-16",
+  "scope": "Packaged ARM64 CLI option behavior using a synthetic ISO and Metal at the aligned C830 revision.",
+  "package": {
+    "evidence": "docs/evidence/macos-metal-aligned-package-c830.json",
+    "source_revision": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "archive_sha256": "fd5d4ef862fa97bfb0ea83ed257eead29f05146dcae24c71983a92816cd1bafc",
+    "launcher_sha256": "29ed64f9f202cf5c8834fe591efc765d1aad6ecaa81afdbafd6e42ad8c519e03",
+    "package_files": 5274,
+    "packaged_cli_option_script_sha256": "1b3790ced0f6f28d4ff28c662a0b2779aff65ddaff6a5f749ddd7ccdadc8679a"
+  },
+  "fixture": {
+    "iso_sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+    "runner_sha256": "ee9c1487779792cd58cc35a963e49d9365051224583f9a8ca4737f21fa8eacad",
+    "cache_files_preserved_by_hash_and_mtime": 5,
+    "iso_preserved": true,
+    "audio": "SDL dummy",
+    "headless": true
+  },
+  "options": {
+    "project_environment_and_explicit_precedence": true,
+    "inspection_did_not_create_state": true,
+    "actual_runs": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "discovery_round_limit": {
+      "ceiling_1_actual_rounds": 1,
+      "ceiling_3_actual_rounds": 2,
+      "limited_observed_frames": 0,
+      "limited_observed_halt": "missing code at 0x00110000 (ra 0x00100014)",
+      "complete_observed_frames": 2,
+      "complete_observed_halt": "frame limit reached",
+      "limited_final_VU_interpreted_calls": 1,
+      "complete_final_VU_interpreted_calls": 0,
+      "final_FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "final_VU": 37,
+      "final_boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "limited_final_cycles": 40402403,
+      "both_cached_artifacts_preserved": true,
+      "whole_state_or_timing_equivalence_qualified": false
+    },
+    "invalid_discovery_bounds_refused_without_state": [
+      "zero-discovery-frames",
+      "zero-rounds",
+      "too-many-rounds"
+    ],
+    "invalid_bounds_refused_before_launch": [
+      "headless-without-frames",
+      "zero-frames",
+      "zero-timeout"
+    ],
+    "timeout": {
+      "pid": 4167,
+      "pgid": 4167,
+      "CLI_pid": 4163,
+      "observed_alive": true,
+      "requested_seconds": 3,
+      "wall_seconds": 3.670854166994104,
+      "native_PID_and_PGID_absent_after_CLI_return": true,
+      "failure_cleanup": {
+        "needed": false,
+        "initial": {
+          "PID": false,
+          "PGID": false
+        },
+        "signals": [],
+        "final": {
+          "PID": false,
+          "PGID": false
+        },
+        "complete": true
+      }
+    }
+  },
+  "isolation": {
+    "fresh_archive_extraction": true,
+    "initial_setup_files_and_network_sandboxed": true,
+    "initial_observer_denied_process_access": true,
+    "same_installation_and_cache_reused": true,
+    "retry_disabled_fetches_by_environment": true,
+    "retry_had_os_level_network_isolation": false
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C851-macos-aligned-cli/C851-macos-aligned-cli-proof.zip",
+    "sha256": "4b92fb8bc21307a49dfa56d799a97f4cc8a03918b50e29f0165d199d84096086",
+    "bytes": 13619,
+    "files_excluding_manifest": 16
+  },
+  "reproduction": [
+    "Verify the C830 ZIP and retain its pinned offline inputs. Restore producer.json, consume.py and resume.py by basename in a new case under the same date hierarchy.",
+    "Run python3 scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 3072 --reserve-mib 16384 --prefix ps2-c851-mac. from the project root. Copy the verified wgpu-native-macos-aarch64-v29.0.1.1.zip into that scratch directory.",
+    "Run python3 <case>/consume.py. It extracts the ZIP, verifies the offline inputs and builds the owned GS option fixture. The sandboxed process observer returns PermissionError. Retain that extraction and the first attempt receipts.",
+    "Run python3 <case>/resume.py with the same installation and fixture. This retry disables fetching through environment variables and enables process observation on the host. Verify the CLI and runner hashes, option effects, explicit limits, native process group exit and preserved cache."
+  ],
+  "limits": [
+    "This is the bundled option matrix for a prepared ARM64 Mac. Game performance, actual audio and final hosted CI remain separate."
+  ]
+}

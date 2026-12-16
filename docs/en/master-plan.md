@@ -3083,6 +3083,9 @@ stretched output does not satisfy the requirement.
   bytes match the reference. Repair repeats the cached boot cycles and
   preserves the card and six test files.
   [C830](../evidence/macos-metal-aligned-package-c830.json).
+  C851 repeats the CLI option matrix from the same ZIP using a synthetic ISO.
+  The discovery, frame, scale, and timeout limits pass.
+  [C851](../evidence/macos-metal-aligned-cli-c851.json).
   C838 builds both GoWs through the same ZIP. Cached boots at 1× and 2×
   repeat the C817 cycles and GS counters over 1,500 headless frames with
   dummy audio and zero interpreted VU1 calls. The test cards retain their

@@ -256,6 +256,8 @@ motores e mecanismos com uma terceira ISO comercial.
   confere 5.274 arquivos, compila a ISO sintética e reproduz os 1.504 bytes
   da VU1. A reabertura pelo cache após reparar a CLI conserva os ciclos,
   o cartão e seis arquivos de teste. [C830](evidence/macos-metal-aligned-package-c830.json).
+  O C851 valida as opções da CLI do mesmo ZIP e observa o encerramento
+  do runner e de seu grupo no timeout. [C851](evidence/macos-metal-aligned-cli-c851.json).
   O C838 usa o mesmo ZIP para compilar GoW I e II a partir das ISOs. Os
   quatro boots sem janela em 1× e 2× completam 1.500 quadros cada. Ciclos
   e contadores do GS coincidem com o C817, e os cartões e caches de teste

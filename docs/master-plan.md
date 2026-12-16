@@ -3120,6 +3120,9 @@ esticar a saída não atende ao critério.
   com a referência. O reparo repete os ciclos da abertura pelo cache e
   preserva o cartão e seis arquivos de teste.
   [C830](evidence/macos-metal-aligned-package-c830.json).
+  O C851 repete no mesmo ZIP a matriz de opções da CLI com ISO sintética.
+  Os limites de descoberta, quadros, escala e timeout conferem.
+  [C851](evidence/macos-metal-aligned-cli-c851.json).
   O C838 compila os dois GoWs pelo mesmo ZIP. As reaberturas em 1× e 2×
   repetem os ciclos e contadores do GS do C817 em 1.500 quadros sem
   janela, com áudio dummy e zero chamadas VU1 interpretadas. Os cartões

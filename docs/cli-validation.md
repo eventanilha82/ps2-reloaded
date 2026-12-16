@@ -26,6 +26,12 @@ duas sob o teto de três. O prazo de 3 s encerra o runner observado e seu
 grupo. Os dois backends são testados sem janela, com áudio dummy.
 [Metal](evidence/macos-arm64-current-cli-c785.json) · [Vulkan](evidence/linux-x86-current-cli-c786.json).
 
+O C851 repete a matriz da CLI incluída no ZIP ARM64 `274537b`. Os quatro
+casos param em 1, 5, 8 e 8 quadros nas escalas 1×, 1×, 3× e 8×. O teste
+compara uma rodada AOT com duas e observa o encerramento do runner e de seu
+grupo após o prazo de 3 s. O cache e a ISO sintética permanecem íntegros.
+[C851](evidence/macos-metal-aligned-cli-c851.json).
+
 No Windows x86_64, a CLI extraída de `67a9c62` passa em `build-gs auto --iso`,
 `verify --native-gs` e `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 com uma ISO sintética. Omitir `--spu2` seleciona `web-recomp`. O teste usa

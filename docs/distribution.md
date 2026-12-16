@@ -141,6 +141,11 @@ conserva os ciclos da abertura pelo cache, cinco arquivos AOT, um marcador
 de teste e o cartão.
 [Prova C830](evidence/macos-metal-aligned-package-c830.json).
 
+O C851 verifica seleção de projeto, limites de descoberta, quadros e
+escala no mesmo ZIP. A repetição da matriz com o observador habilitado
+confirma o encerramento do processo nativo no timeout de 3 s.
+[C851](evidence/macos-metal-aligned-cli-c851.json).
+
 No C838, a CLI desse mesmo ZIP compila GoW I e II a partir das ISOs em
 uma extração nova e offline. Os quatro boots pelo cache em 1× e 2×
 completam 1.500 quadros cada com Metal e áudio dummy. Repetem os ciclos e
