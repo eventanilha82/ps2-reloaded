@@ -112,6 +112,13 @@ o executável truncado. A atualização de `67a9c62` recusa a instalação
 mista, restaura o antecessor e aplica o novo ZIP, com os marcadores de
 save e cache preservados. [Prova C826](evidence/windows-x86-clean-package-c826.json).
 
+No C834, a CLI desse ZIP compila e verifica a fixture VU1 em uma VM
+preparada com as dependências e a árvore de fontes GS verificada. O
+perfil reabre pelo cache em Direct3D 12/WARP com áudio dummy. Chega ao
+limite de oito quadros e reproduz os 1.504 bytes da referência com zero
+chamadas VU1 interpretadas. O GS registra zero qwords e primitivas.
+[Prova C834](evidence/windows-x86-prepared-warp-c834.json).
+
 O C830 gera o ZIP Metal ARM64 de `274537b`, a mesma revisão do ZIP
 Windows C826. O launcher recompilado tem os mesmos bytes do C816. A
 extração nova no Mac preparado confere 5.274 arquivos e compila uma ISO

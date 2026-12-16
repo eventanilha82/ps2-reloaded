@@ -116,6 +116,13 @@ mixed installation, restores the predecessor, then applies the new ZIP
 with the save and cache markers preserved.
 [C826 evidence](../evidence/windows-x86-clean-package-c826.json).
 
+In C834, the same ZIP's CLI builds and verifies the VU1 fixture in a
+VM with prepared dependencies and a verified GS source tree. The cached
+profile reopens in Direct3D 12/WARP with dummy audio. It reaches the
+eight-frame limit and reproduces the 1,504 reference bytes with zero
+interpreted VU1 calls. The GS reports zero qwords and primitives.
+[C834 evidence](../evidence/windows-x86-prepared-warp-c834.json).
+
 C830 builds the `274537b` ARM64 Metal ZIP from the same revision as the
 C826 Windows ZIP. The rebuilt launcher matches the C816 bytes. A fresh
 extraction on the prepared Mac verifies 5,274 files and builds a synthetic

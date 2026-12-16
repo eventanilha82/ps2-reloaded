@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the back of the Athens rooftop arena in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | The macOS ZIP with the CRT fix passes repair and builds both GoWs. The Linux `23fe790` TAR.GZ passes clean install, repair, upgrade, and both GoW builds with software Vulkan. The Windows `274537b` ZIP passes clean install, repair, and upgrade. | Native CI, CLI options, installation and recovery on user machines for the delivery revision, GoW execution through the Windows `274537b` ZIP, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
+| M7 | The `274537b` packages pass extraction and repair. Linux and Windows also pass upgrade, and the macOS and Windows ZIPs run the VU1 fixture in Metal and WARP. Earlier revisions verify both GoW builds in Metal and software Vulkan. | Native CI, CLI options, installation and recovery on user machines for the delivery revision, GoW execution through the Windows `274537b` ZIP, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -260,6 +260,11 @@ engines and mechanisms with a third retail ISO.
   to remove the temporary directory on exit. The C835 Mac control confirms
   cleanup after a partial extraction and reuse of the tree after retry.
   [C833/C835](../evidence/windows-gs-source-extraction-c833.json).
+  C834 verifies the 2,934 files extracted by the C833 control and prepares
+  the private cache. The `274537b` Windows ZIP's CLI builds the VU1 fixture
+  and reopens the profile in Direct3D 12/WARP. The eight headless frames
+  reproduce the 1,504 reference bytes with zero interpreted VU1 calls.
+  [C834](../evidence/windows-x86-prepared-warp-c834.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

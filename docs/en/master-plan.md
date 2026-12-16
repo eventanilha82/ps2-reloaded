@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `67a9c62` candidates pass extraction, startup, repair and upgrade. The Metal ZIP from `7eff77c` passes the CRT fixture, repair, and builds of both GoWs on a prepared Mac. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `274537b` candidates pass extraction, startup, and repair. Linux and Windows pass upgrade. The VU1 fixture runs in Metal and WARP. Final native CI, physical x86_64 acceptance, and Apple trust where applicable remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3070,6 +3070,11 @@ stretched output does not satisfy the requirement.
   Debian amd64 guest with no persistent disk verifies 1,248 files and
   reopens the CLI after reapplying the TAR.GZ.
   [C831](../evidence/linux-x86-aligned-package-c831.json).
+  C834 verifies the GS tree extracted by the C833 control and uses the
+  `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
+  cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504
+  mailbox bytes match, with dummy audio and zero interpreted VU1 calls.
+  [C834](../evidence/windows-x86-prepared-warp-c834.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

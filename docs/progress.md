@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram ao fundo da arena dos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | O ZIP macOS com o ajuste CRT passa no reparo e compila os dois GoWs. O TAR.GZ Linux de `23fe790` passa em instalação limpa, reparo, atualização e build dos dois GoWs com Vulkan por software. O ZIP Windows de `274537b` passa em instalação limpa, reparo e atualização. | CI nativa, opções da CLI, instalação e recuperação em máquinas de usuário na revisão de entrega, execução dos GoWs pelo ZIP Windows de `274537b`, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
+| M7 | Os pacotes de `274537b` passam em extração e reparo. Linux e Windows passam também na atualização, e os ZIPs macOS e Windows executam a fixture VU1 em Metal e WARP. As revisões anteriores verificam o build dos dois GoWs em Metal e Vulkan por software. | CI nativa, opções da CLI, instalação e recuperação em máquinas de usuário na revisão de entrega, execução dos GoWs pelo ZIP Windows de `274537b`, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -259,6 +259,11 @@ motores e mecanismos com uma terceira ISO comercial.
   tentativa ao encerrar. O controle C835 no Mac verifica a limpeza após
   uma extração parcial e o reaproveitamento da árvore após a nova tentativa.
   [C833/C835](evidence/windows-gs-source-extraction-c833.json).
+  O C834 confere os 2.934 arquivos extraídos no controle C833 e prepara o
+  cache privado. A CLI do ZIP Windows `274537b` compila a fixture VU1 e
+  reabre o perfil em Direct3D 12/WARP. Os oito quadros sem janela repetem
+  os 1.504 bytes de referência, com zero chamadas VU1 interpretadas.
+  [C834](evidence/windows-x86-prepared-warp-c834.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "C834",
+  "date": "2026-12-16",
+  "scope": "Offline Windows Server 2022 x86_64 QEMU guest. Build, verify, and cached execution of an owned synthetic VU1 fixture with the exact C826 Windows ZIP, prepared native dependencies, and independently verified GS sources.",
+  "package": {
+    "evidence": "docs/evidence/windows-x86-clean-package-c826.json",
+    "source_commit": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+    "launcher_sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+    "native_dependency_receipt_sha256": "a32ae93ddd2c5436ef0d53c82ba781cfe6684b2ddaa474f8bcddccccdcadb2ee"
+  },
+  "gs_source": {
+    "previous_extraction": "C833 control extraction with Windows system tar",
+    "previous_extraction_evidence": "docs/evidence/windows-gs-source-extraction-c833.json",
+    "canonical_cache_before_preparation": false,
+    "archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "tree_sha256": "1d7741055f5b979ce5ef3881b279b93ad707fe834b1a6b9de3e7871e5fd35273",
+    "files": 2934,
+    "bytes": 129603536,
+    "max_plain_path_chars": 276,
+    "longest_file_readable_with_plain_path": false,
+    "longest_file_readable_with_extended_path": true
+  },
+  "run": {
+    "unmodified_package_launcher": true,
+    "fixture_elf_sha256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "matching_native_inputs": 165,
+    "fixture_cases": 5,
+    "aot_units": 66,
+    "discovered_vu_programs": 7,
+    "mailbox_bytes": 1504,
+    "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "interpreted_vu1_calls": 0,
+    "backend": "D3D12/WARP",
+    "software_adapter_flags": 2,
+    "adapter_and_device_luid": "00000000:00004368",
+    "mixer": "web-recomp",
+    "audio_output": "dummy",
+    "window": "headless",
+    "internal_scale": 1,
+    "frames": 8,
+    "guest_cycles": 47185922,
+    "gs_qwords": 0,
+    "gs_primitives": 0,
+    "gs_host_errors": 0,
+    "stop": "frame limit reached",
+    "runner_sha256": "dbf9918e25c88e9aef5912fe08d7318efd95aa3c90cff1358f92875fa362e47d",
+    "runtime_log_sha256": "9ccdd7e7703ad0bb3b932f03c54a2fe7555d643903d058953d363980ad93f5e7",
+    "result_sha256": "e1b80ae432724d0c691e25f08f4ff75e476a7d5ea0400c93fb76a3089489ec18"
+  },
+  "isolation": {
+    "guest_shutdown_normal": true,
+    "network": "none",
+    "ancestor_disks_unchanged": true,
+    "peak_scratch_bytes": 558665728
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C834-windows-warp-source/C834-windows-warp-retry-proof.zip",
+    "sha256": "983bfa5f027d0b56864d64016752aeb23354ab634191cc7624e2ac4dca8541bd",
+    "bytes": 31289,
+    "files_excluding_manifest": 30
+  },
+  "reproduction": [
+    "Verify the C826 ZIP and keep the stopped C833 child carrying the diagnostic extraction, its C828/producer/toolchain/base ancestors, and the C833 proof. The ZIP includes the case-specific host and guest recipes.",
+    "Create an empty sibling of the recorded case directory. Extract host/phase.py, host/pin.py, host/warp-resume.ps1 and host/collect.py from the proof into that sibling by basename. Run python3 scripts/validation_scratch.py reserve <case>/scratch.json --prefix ps2-c834-win. --budget-mib 4096 --reserve-mib 18432 from the project root.",
+    "In the new case run python3 phase.py stage, then python3 phase.py boot. Verify the recorded ancestors and optical media are read-only and attach no network.",
+    "In the guest start RUN.CMD from the control media. PIN.PY reads the C833 extraction with the Windows extended path prefix and verifies the file count and pinned tree before adopting it into the private cache. VU.PY then builds and verifies the fixture through the unchanged launcher and runs it from the cache.",
+    "After normal shutdown run collect.py. Compare guest/prepared/vu-result.json, vu-runtime.log and vu-mailbox.bin against this receipt. The retained C834 child can seed the next Windows game test, with it and its ancestors read-only."
+  ],
+  "limits": [
+    "The run starts with prepared dependencies and supplies a checked GS source tree before invoking the package. The C826 clean CLI and the extraction deadline are separate checks.",
+    "The fixture covers AOT VU1, the selected software adapter, and GS initialization and shutdown. It sends zero GS qwords and draws zero primitives. Game execution, physical GPU and audio, and final native CI have separate acceptance."
+  ]
+}
