@@ -91,11 +91,15 @@ motores e mecanismos com uma terceira ISO comercial.
   janela da cinemática de Atenas. No C809, a abertura de GoW II em 2×
   preserva as quatro capturas, o PCM e a RAM do EE durante 1.200 quadros.
   O estado anterior de GoW II reabre nos dois runners e produz o mesmo
-  estado final. A apresentação em janela segue aberta.
+  estado final. No C818, os runners corrigidos recuperam a apresentação
+  após as transições em Metal 2×. GoW I registra zero faltas no CoreAudio.
+  GoW II registra uma na primeira rodada e zero no controle em janela fixa
+  e na repetição. A escuta e o instante da falta seguem em validação.
   [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
   [Abertura de GoW II](evidence/gow2-native-crt-c809.json) ·
   [UHD](evidence/metal-package-presentation.json) ·
   [Transições](evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
+  [Transições com a correção CRT](evidence/metal-crt-coreaudio-transitions-c818.json) ·
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
 - **M7 em andamento.** A CI da revisão publicada `9fcb76b` passou nos

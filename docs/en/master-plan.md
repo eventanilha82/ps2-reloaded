@@ -2203,6 +2203,12 @@ and full campaigns explicit.
   created during drawing. Supervised listening, sustained profiling and
   final package acceptance remain open.
   [C667](../evidence/gow2-lahkesis-metal-coreaudio-c667.json).
+  At C818, the CRT-corrected runners complete all six window transitions
+  in both games with Metal at 2×. GoW I records zero underruns. GoW II
+  records one in the first run and zero in the fixed-window control and
+  repeat, with the same cycles and GS counters. Listening and the timing
+  of the underrun remain open.
+  [C818](../evidence/metal-crt-coreaudio-transitions-c818.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

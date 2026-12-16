@@ -259,6 +259,17 @@ presented frame after confirmed restoration arrives in 10.95 ms with
 the profile and 12.53 ms in the control. The timings describe these two runs.
 [C667](../evidence/gow2-lahkesis-metal-coreaudio-c667.json).
 
+In Metal 2× at C818, the CRT-corrected runners resume presentation
+after focus switching, fullscreen exit, and window restoration.
+GoW I records zero underruns in 1,314 callbacks. The first GoW II
+run records one underrun and 2,144 concealed frames in 1,317 callbacks.
+The fixed-window control and transition repeat record zero underruns,
+with the same cycles and GS counters in all three GoW II runs.
+Fullscreen exit in the run with the underrun takes 60.46 ms from
+AppKit confirmation to the next presentation. Audio counters are
+aggregated per run. The underrun timestamp and listening acceptance
+remain open. [C818](../evidence/metal-crt-coreaudio-transitions-c818.json).
+
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring
 a new presentation image. This avoids `nextDrawable` waits in that state;

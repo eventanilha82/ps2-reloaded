@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "id": "C818",
+  "date": "2026-12-15",
+  "scope": "Instrumented windows on Apple Silicon, GS/Metal 2\u00d7 and built-in CoreAudio. The C808 and C809 CRT runners start from the recorded Athens and Lahkesis states.",
+  "parents": [
+    "docs/evidence/gs-native-crt-smode1-c808.json",
+    "docs/evidence/gow2-native-crt-c809.json",
+    "docs/evidence/gow2-lahkesis-metal-coreaudio-c667.json",
+    "docs/evidence/gow1-athens-stair-landing-c815.json"
+  ],
+  "backend": "GS/Metal",
+  "internal_scale": 2,
+  "physical_audio_device": {
+    "status": 0,
+    "available": 1,
+    "transport": 1651274862
+  },
+  "initial_transitions": {
+    "gow1": {
+      "scene": "Atenas",
+      "runner": {
+        "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+        "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+        "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+        "inventory_files": 24
+      },
+      "snapshot_format": 47,
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "start_frame": 30242,
+      "frame_count": 1680,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "snapshot_sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+      "mixer": "pcsx2",
+      "actions": [
+        "focus_loss",
+        "focus_return",
+        "fullscreen_enter",
+        "fullscreen_exit",
+        "minimize",
+        "restore"
+      ],
+      "stop": [
+        31922,
+        157060055883,
+        "frame limit reached"
+      ],
+      "GS": [
+        31922,
+        6453480210,
+        978865507,
+        0
+      ],
+      "interpreted_VU1": 0,
+      "audio": {
+        "written": 1345368,
+        "consumed": 1345368,
+        "callbacks": 1314,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 834,
+        "measured_seconds": 13.967,
+        "presentations_per_second": 59.713,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667042,
+        "max_ms": 50.000208,
+        "over_25_ms": 3
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1397,
+        "published_acquisitions": 1397,
+        "callbacks": 1397,
+        "callbacks_with_zero_presented_time": 14,
+        "positive_callbacks": 1383,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 24.075167
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {
+        "focus_return": 3.69,
+        "fullscreen_enter": 15.084,
+        "fullscreen_exit": 12.418,
+        "restore": 9.991
+      },
+      "fullscreen_present": {
+        "intervals": 179,
+        "measured_seconds": 3.017,
+        "presentations_per_second": 59.337,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.667,
+        "p99_ms": 33.333375,
+        "max_ms": 33.333667,
+        "over_25_ms": 2
+      },
+      "fullscreen_drawable_px": [
+        4480,
+        2520
+      ],
+      "minimized_stable_window_seconds": 1.7351049999892711,
+      "minimized_stable_presentations": 0,
+      "input_card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "process_reaped": true
+    },
+    "gow2": {
+      "scene": "Lahkesis",
+      "runner": {
+        "directory": ".work/m6-native-window/2026-12-15/C809-gow2-native-crt/retained-runners/98957bd43ef0b5c71fe8beb8564aa533cd2f69d5d0b29032af640b6bfbe78034",
+        "runner_sha256": "9c63f31ca68ba45f7f8b23811db374999b38e1a0f944cdc22c27ddbb288c3bd9",
+        "origin_sha256": "98957bd43ef0b5c71fe8beb8564aa533cd2f69d5d0b29032af640b6bfbe78034",
+        "inventory_files": 24
+      },
+      "snapshot_format": 46,
+      "probe_sha256": "204d8d433238fb2c3d8842f97dad6b163a0dcc291429ecbcd835f992bb46fcc7",
+      "start_frame": 5331,
+      "frame_count": 1680,
+      "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "snapshot_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+      "mixer": "web-recomp",
+      "actions": [
+        "focus_loss",
+        "focus_return",
+        "fullscreen_enter",
+        "fullscreen_exit",
+        "minimize",
+        "restore"
+      ],
+      "stop": [
+        7011,
+        34494946566,
+        "frame limit reached"
+      ],
+      "GS": [
+        7011,
+        1517356945,
+        157300468,
+        0
+      ],
+      "interpreted_VU1": 201,
+      "audio": {
+        "written": 1345344,
+        "consumed": 1345344,
+        "callbacks": 1317,
+        "underruns": 1,
+        "concealed_frames": 2144,
+        "refill_callbacks": 2,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 821,
+        "measured_seconds": 13.833,
+        "presentations_per_second": 59.349,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666875,
+        "p99_ms": 16.666958,
+        "max_ms": 83.333833,
+        "over_25_ms": 5
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1389,
+        "published_acquisitions": 1389,
+        "callbacks": 1389,
+        "callbacks_with_zero_presented_time": 11,
+        "positive_callbacks": 1378,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 4.19325
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {
+        "focus_return": 12.63,
+        "fullscreen_enter": 10.159,
+        "fullscreen_exit": 60.459,
+        "restore": 0.133
+      },
+      "fullscreen_present": {
+        "intervals": 177,
+        "measured_seconds": 3.017,
+        "presentations_per_second": 58.674,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 33.333625,
+        "max_ms": 33.333667,
+        "over_25_ms": 4
+      },
+      "fullscreen_drawable_px": [
+        4480,
+        2520
+      ],
+      "minimized_stable_window_seconds": 1.7267138333320617,
+      "minimized_stable_presentations": 0,
+      "input_card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "process_reaped": true
+    }
+  },
+  "gow2_controls": {
+    "fixed_window": {
+      "input_card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "actions": [],
+      "process_reaped": true,
+      "stop": [
+        7011,
+        34494946566,
+        "frame limit reached"
+      ],
+      "GS": [
+        7011,
+        1517356945,
+        157300468,
+        0
+      ],
+      "interpreted_VU1": 201,
+      "mixer": "web-recomp",
+      "audio": {
+        "written": 1345344,
+        "consumed": 1345344,
+        "callbacks": 1314,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 1629,
+        "measured_seconds": 27.3,
+        "presentations_per_second": 59.67,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.667,
+        "max_ms": 49.999917,
+        "over_25_ms": 8
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1671,
+        "published_acquisitions": 1671,
+        "callbacks": 1671,
+        "callbacks_with_zero_presented_time": 9,
+        "positive_callbacks": 1662,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 7.212625
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {}
+    },
+    "repeated_transitions": {
+      "input_card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+      "actions": [
+        "focus_loss",
+        "focus_return",
+        "fullscreen_enter",
+        "fullscreen_exit",
+        "minimize",
+        "restore"
+      ],
+      "process_reaped": true,
+      "stop": [
+        7011,
+        34494946566,
+        "frame limit reached"
+      ],
+      "GS": [
+        7011,
+        1517356945,
+        157300468,
+        0
+      ],
+      "interpreted_VU1": 201,
+      "mixer": "web-recomp",
+      "audio": {
+        "written": 1345344,
+        "consumed": 1345344,
+        "callbacks": 1314,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "present": {
+        "intervals": 789,
+        "measured_seconds": 13.15,
+        "presentations_per_second": 60.0,
+        "p50_ms": 16.66675,
+        "p95_ms": 16.666917,
+        "p99_ms": 16.666958,
+        "max_ms": 16.667167,
+        "over_25_ms": 0
+      },
+      "drawable_px": [
+        1920,
+        1440
+      ],
+      "present_trace": {
+        "capacity": 16384,
+        "acquisition_count": 1364,
+        "published_acquisitions": 1364,
+        "callbacks": 1364,
+        "callbacks_with_zero_presented_time": 12,
+        "positive_callbacks": 1352,
+        "presented_layers": 1,
+        "max_callback_delay_ms": 0.606208
+      },
+      "external_focus_verified": true,
+      "recovered_ms_to_drawable_after_confirmation": {
+        "focus_return": 0.022,
+        "fullscreen_enter": 18.688,
+        "fullscreen_exit": 4.905,
+        "restore": 16.426
+      },
+      "fullscreen_present": {
+        "intervals": 154,
+        "measured_seconds": 2.833,
+        "presentations_per_second": 54.353,
+        "p50_ms": 16.666792,
+        "p95_ms": 33.333583,
+        "p99_ms": 33.333708,
+        "max_ms": 33.333792,
+        "over_25_ms": 16
+      },
+      "fullscreen_drawable_px": [
+        4480,
+        2520
+      ],
+      "minimized_stable_window_seconds": 1.699264083340764,
+      "minimized_stable_presentations": 0
+    }
+  },
+  "reproduction": {
+    "case_directory": ".work/m6-native-window/2026-12-15/C818-retail-crt-transitions",
+    "steps": [
+      "Extract method/ram-volume.py, method/run.py, method/run-recorded.py, method/followup.py and method/seal.py by basename into an empty sibling of the case directory.",
+      "Keep the C812-athens-rooftop-supplies/ram-volume.py helper in .work/m5-hydra-phase/2026-12-15/. Keep C631, C632 and C633 under .work/m6-native-window/2026-12-13/ and the focus fixture (C521), window probe (C534) and presentation trace helper (C537) under .work/m6-native-window/2026-12-06/. Keep each initial_transitions runner directory and the checkpoint archives identified by the corresponding replay-inputs member.",
+      "Use your own God of War.iso and God of War II.iso under ~/Downloads, with the C817 SHA-256s. Verify those ISO hashes before running the replay. The replay protects the disc directory from writes and uses copies of the saved cards.",
+      "With the desktop unlocked, the accessibility and event-posting permissions available, and built-in audio selected, run python3 -B ram-volume.py, then caffeinate -di python3 -B run.py for the initial transition passes.",
+      "Run caffeinate -di python3 -B followup.py for the fixed-window control and the repeated transitions in GoW II. Run python3 -B seal.py before ejecting the RAM disk. If the tracked receipt already exists, the new receipt is written to reproduced-evidence.json.",
+      "After verifying the new proof ZIP and confirming that both the game and the focus fixture have exited, eject the virtual disk identified by ram-attach.plist and mounted at /private/tmp/ps2-c818-metal-window."
+    ],
+    "proof": {
+      "file": ".work/m6-native-window/2026-12-15/C818-retail-crt-transitions/C818-retail-crt-transitions-proof.zip",
+      "sha256": "40c1b6dff8449d209762b79c4f75e90ba5159fc4d8562554a027df9d0cfd43ca",
+      "bytes": 160025,
+      "members": 50
+    }
+  },
+  "limits": [
+    "The measured apps are signed diagnostic bundles of the retained runners. The tests cover the listed scenes, mixers, device and display.",
+    "Audio telemetry reports aggregate queue counters across each run. Event-level timing of an underrun and listening acceptance remain open.",
+    "The fixed-window control and the repeat reuse the original input schedule, with the system shader cache left in its ordinary state."
+  ]
+}

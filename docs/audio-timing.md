@@ -264,6 +264,17 @@ quadro após a confirmação de restauração chega em 10,95 ms na rodada
 com perfil e em 12,53 ms no controle. Os tempos descrevem as duas rodadas.
 [C667](evidence/gow2-lahkesis-metal-coreaudio-c667.json).
 
+Em Metal 2× no C818, os runners com o ajuste CRT voltam a apresentar
+quadros após trocar o foco, sair da tela cheia e restaurar a janela.
+GoW I registra zero faltas em 1.314 callbacks. A primeira rodada de
+GoW II registra uma falta e 2.144 quadros de preenchimento em 1.317
+callbacks. O controle em janela fixa e a repetição das transições
+registram zero faltas, com os mesmos ciclos e contadores do GS nas
+três rodadas de GoW II. A saída da tela cheia na rodada da falta demora
+60,46 ms até a próxima apresentação após confirmação do AppKit. O contador
+de áudio é agregado por rodada. O instante da falta e o aceite por
+escuta seguem abertos. [C818](evidence/metal-crt-coreaudio-transitions-c818.json).
+
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete
 seu trabalho sem adquirir uma nova imagem de apresentação. Isso evita

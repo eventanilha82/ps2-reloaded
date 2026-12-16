@@ -2226,6 +2226,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   criadas durante o desenho. A escuta acompanhada, o desempenho sustentado
   e o aceite do pacote final continuam em validação.
   [C667](evidence/gow2-lahkesis-metal-coreaudio-c667.json).
+  No C818, os runners com a correção CRT fazem as seis transições em
+  Metal 2× nos dois jogos. GoW I registra zero faltas. Em GoW II a
+  primeira rodada registra uma falta, e o controle em janela fixa
+  e a repetição registram zero com os mesmos ciclos e contadores GS.
+  A escuta e a localização temporal da falta seguem abertas.
+  [C818](evidence/metal-crt-coreaudio-transitions-c818.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

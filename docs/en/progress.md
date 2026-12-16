@@ -89,12 +89,16 @@ engines and mechanisms with a third retail ISO.
   The game's call removes the band in the headless capture of the GoW I
   Athens cinematic. In C809, the GoW II boot at 2× preserves all four
   captures, PCM, and EE RAM across 1,200 frames. The prior GoW II state
-  resumes on both runners and produces the same final state. On-screen
-  presentation remains open.
+  resumes on both runners and produces the same final state. At C818, the
+  corrected runners resume presentation after window transitions on Metal
+  at 2×. GoW I records zero CoreAudio underruns. GoW II records one in the
+  first run and zero in the fixed-window control and repeat. Listening and
+  the timing of the underrun remain under validation.
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·
   [Transitions](../evidence/gow2-lahkesis-metal-coreaudio-c667.json) ·
+  [CRT-corrected window transitions](../evidence/metal-crt-coreaudio-transitions-c818.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
 - **M7 in progress.** CI passed for published revision `9fcb76b` on all
