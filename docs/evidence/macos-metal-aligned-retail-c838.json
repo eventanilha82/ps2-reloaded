@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "C838",
+  "date": "2026-12-16",
+  "scope": "Exact C830 ARM64 ZIP on a prepared Mac. Offline fresh extraction, private cold profiles from both owned PS2 ISOs and four headless Metal cached boots with dummy audio.",
+  "parents": [
+    "docs/evidence/macos-metal-aligned-package-c830.json",
+    "docs/evidence/macos-metal-crt-retail-c817.json",
+    "docs/evidence/macos-metal-retail-current-c798.json"
+  ],
+  "source_commit": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+  "package": {
+    "file": "dist/ci/macos-arm64/274537b2ddbd1a66adcce0cceb60987b1b5fbc11-local-C830/ps2-reloaded-macos-arm64-1797396636391641000.zip",
+    "sha256": "fd5d4ef862fa97bfb0ea83ed257eead29f05146dcae24c71983a92816cd1bafc",
+    "bytes": 50237380,
+    "inventory_files": 5274,
+    "manifest_sha256": "513af87824f0f237dec986bdbfa7348653cab75d5bd387b2ae8bea5c91e37601",
+    "launcher_sha256": "29ed64f9f202cf5c8834fe591efc765d1aad6ecaa81afdbafd6e42ad8c519e03",
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "consumer": {
+    "offline": true,
+    "primary_checkout_denied": true,
+    "fresh_game_state": true,
+    "headless_dummy_audio": true,
+    "supervised_commands_closed": 17,
+    "scratch_budget_bytes": 2415919104,
+    "allocated_before_retention_bytes": 1483542528,
+    "gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "pinned_dependency_inputs": {
+      "rea-launcher-sdk": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+      "ps2-web-recomp": "e026b971324068773eed88bf502437de9e581b6b",
+      "SDL2": "5d249570393f7a37e037abf22cd6012a4cc56a71",
+      "wgpu-native-macos-aarch64-v29.0.1.1.zip": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
+      "PS2Float.cpp": "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511",
+      "PS2Float.h": "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68",
+      "BitUtils.h": "6b669c934089c13d7ceb8df54f12e12651dcfc5495ef0165a52215ce3d44192e"
+    }
+  },
+  "games": {
+    "gow1": {
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_SHA256": "9137ba3706b4697f90059e4b749da0aafc62c610dd1d3feefb5bf1c13f09b54f",
+      "origin_SHA256": "e734e4d2c139c71edeb108d7d714c6c5f10ff53ad915380bd973e4d857431acc",
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14265909,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "28ae2436e111da3b1489a162dfc7df21103a0e70455d0c9b16b433481be03cf2"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14707134,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "da78f97796237b0e9bb740741108eba6b6f8fb2502bb8ec8967a5b6fb68b03df"
+        }
+      ],
+      "build": {
+        "generated_units": 125,
+        "exploration_halt": "frame limit reached",
+        "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+        "build_log_sha256": "46c84f1141986543654ad1424ccfd1bb40aaa2f968a04145a87369fc32e730b6",
+        "build_seconds": 113.735
+      },
+      "comparison_to_c798": [
+        {},
+        {}
+      ]
+    },
+    "gow2": {
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_SHA256": "2f8afa2d55855f9cda648626bdfc692e09125c533e3336a6a55e5eb44789602b",
+      "origin_SHA256": "bd420c53965be77b6cfa718a7c637f5008dbc4387103b24b3f23dae6889fc119",
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "file_hashes_and_mtimes_preserved": true,
+      "cached_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4852223,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "ccc9c8313a07ce1b217ff8bcde0c3a5da1e34314655039c766c4c73b6f238d89"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4867770,
+            0
+          ],
+          "interpreted_VU1_calls": 0,
+          "log_SHA256": "afef76986a7a6ebb1ee4d3dc06ea765eafdb98876ebecc84063f13e8630360ee"
+        }
+      ],
+      "build": {
+        "generated_units": 128,
+        "exploration_halt": "frame limit reached",
+        "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+        "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+        "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+        "build_log_sha256": "b7f76861c244292f5dec080eb331859f3584ea045f8557a5876279c3b1f6c077",
+        "build_seconds": 254.535
+      },
+      "comparison_to_c798": [
+        {},
+        {}
+      ]
+    }
+  },
+  "matches_c817_and_c798": [
+    "frames",
+    "guest_cycles",
+    "stop_reason",
+    "GS_counters",
+    "VU1_interpreted_calls"
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C838-macos-aligned-retail/C838-macos-aligned-retail-proof.zip",
+    "sha256": "2a980d2cb7e3760af5bcf287e6bd3fad1125433450544f5c6e7dce7165bb25a1",
+    "bytes": 79953,
+    "files": 84
+  },
+  "reproduction": [
+    "Verify the C830 ZIP and C817 proof. Retain the C817, C704 and C830 recipe directories named in the sealed method and the original ISO and card inputs pinned by C704.",
+    "Create a fresh sibling of the C838 case and extract case/run.py from the proof into it. From the repository root run python3 scripts/validation_scratch.py reserve <case>/scratch.json --prefix ps2-c838-mac. --budget-mib 2304 --reserve-mib 18432.",
+    "Run python3 -B run.py prepare --gpu-seed <pinned-wgpu-archive> in the new case. Use the pinned repository checkouts and EE files already present in the workspace with the hashes in the C830 receipt. The prepared consumer executes offline.",
+    "Run python3 -B run.py gow2, python3 -B run.py gow1 and python3 -B run.py finish. After verifying the proof, retire the temporary extraction with validation_scratch.py."
+  ],
+  "limits": [
+    "The test covers fresh retail builds on a prepared Mac and four headless boots with dummy audio. Cross-revision upgrade on this ZIP, interactive window/audio, sustained performance and full campaigns have separate acceptance.",
+    "The packaged launcher retains its ad hoc signature and was verified locally. Native CI and distributed macOS trust depend on the delivery channel."
+  ]
+}

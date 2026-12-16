@@ -132,6 +132,13 @@ launcher preserves the cached boot cycles, five AOT files, a test marker
 and the card.
 [C830 evidence](../evidence/macos-metal-aligned-package-c830.json).
 
+In C838, the same ZIP's CLI builds GoW I and II from their ISOs in a fresh
+offline extraction. Four cached boots at 1× and 2× complete 1,500 frames
+each in Metal with dummy audio. They reproduce the C817 cycles and
+counters with zero GS errors and zero interpreted VU1 calls. Both test
+cards and the cache files retain their hashes and modification times.
+[C838 evidence](../evidence/macos-metal-aligned-retail-c838.json).
+
 C831 builds the Linux x86_64 `274537b` TAR.GZ from the same revision as
 both local ZIPs. The rebuilt ELF matches the C820 bytes. The update from
 `67a9c62` rejects a mixed installation and preserves the save and cache

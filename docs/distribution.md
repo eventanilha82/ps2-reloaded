@@ -128,6 +128,13 @@ conserva os ciclos da abertura pelo cache, cinco arquivos AOT, um marcador
 de teste e o cartão.
 [Prova C830](evidence/macos-metal-aligned-package-c830.json).
 
+No C838, a CLI desse mesmo ZIP compila GoW I e II a partir das ISOs em
+uma extração nova e offline. Os quatro boots pelo cache em 1× e 2×
+completam 1.500 quadros cada com Metal e áudio dummy. Repetem os ciclos e
+contadores do C817, com zero erros do GS e zero chamadas VU1 interpretadas.
+Os dois cartões de teste e os arquivos do cache preservam hashes e datas
+de modificação. [Prova C838](evidence/macos-metal-aligned-retail-c838.json).
+
 O C831 gera o TAR.GZ Linux x86_64 de `274537b`, a mesma revisão dos
 ZIPs locais. O ELF recompilado tem os mesmos bytes do C820. A atualização
 de `67a9c62` recusa a instalação mista e preserva os marcadores de save e

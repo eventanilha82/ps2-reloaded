@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram ao fundo da arena dos telhados de Atenas em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os pacotes de `274537b` passam em extração e reparo. Linux e Windows passam também na atualização, e os ZIPs macOS e Windows executam a fixture VU1 em Metal e WARP. As revisões anteriores verificam o build dos dois GoWs em Metal e Vulkan por software. | CI nativa, opções da CLI, instalação e recuperação em máquinas de usuário na revisão de entrega, execução dos GoWs pelo ZIP Windows de `274537b`, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
+| M7 | Os pacotes de `274537b` passam em extração e reparo. Linux e Windows passam também na atualização. O ZIP macOS compila e reabre os dois GoWs em Metal. O ZIP Windows executa a fixture VU1 em WARP. | CI nativa, opções da CLI, instalação e recuperação em máquinas de usuário na revisão de entrega, execução dos GoWs pelos pacotes Linux e Windows de `274537b`, aceites físicos Linux/Windows e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -249,6 +249,10 @@ motores e mecanismos com uma terceira ISO comercial.
   confere 5.274 arquivos, compila a ISO sintética e reproduz os 1.504 bytes
   da VU1. A reabertura pelo cache após reparar a CLI conserva os ciclos,
   o cartão e seis arquivos de teste. [C830](evidence/macos-metal-aligned-package-c830.json).
+  O C838 usa o mesmo ZIP para compilar GoW I e II a partir das ISOs. Os
+  quatro boots sem janela em 1× e 2× completam 1.500 quadros cada. Ciclos
+  e contadores do GS coincidem com o C817, e os cartões e caches de teste
+  são preservados. [C838](evidence/macos-metal-aligned-retail-c838.json).
   O C831 gera o TAR.GZ Linux x86_64 da mesma revisão. A atualização preserva
   os marcadores de save e cache. Um Debian amd64 limpo, offline e sem disco
   persistente confere 1.248 arquivos e repete o reparo da CLI.

@@ -3064,6 +3064,11 @@ stretched output does not satisfy the requirement.
   bytes match the reference. Repair repeats the cached boot cycles and
   preserves the card and six test files.
   [C830](../evidence/macos-metal-aligned-package-c830.json).
+  C838 builds both GoWs through the same ZIP. Cached boots at 1× and 2×
+  repeat the C817 cycles and GS counters over 1,500 headless frames with
+  dummy audio and zero interpreted VU1 calls. The test cards retain their
+  hashes and modification times.
+  [C838](../evidence/macos-metal-aligned-retail-c838.json).
   C831 builds the Linux x86_64 `274537b` TAR.GZ on Debian under Rosetta.
   The upgrade from `67a9c62` rejects a mixed installation, restores the
   predecessor and preserves the save and cache markers. A clean offline
