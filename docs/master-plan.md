@@ -877,6 +877,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   de cada runtime, o PCSX2 mostra Kratos nos degraus e o Reloaded volta
   à base após o salto. Os checkpoints e cartões de teste são preservados.
   [C814](evidence/gow1-athens-wraith-grabs-c814.json).
+  No C815, o Reloaded contorna a base e sobe a escada. O trecho seguinte
+  repete 468 quadros de comandos a partir das posições de cada runtime.
+  Os dois alcançam o patamar superior e seguem até a abertura junto à
+  tocha em retomadas com direção ajustada. Os checkpoints de continuação
+  registram vida 69 no Reloaded e 98 no PCSX2, com os cartões preservados.
+  [C815](evidence/gow1-athens-stair-landing-c815.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

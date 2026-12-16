@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "id": "C815",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Continue the rooftop staircase from both C814 checkpoints in headless Metal 2× and the pinned PCSX2 software reference.",
+  "parents": [
+    "docs/evidence/gow1-athens-wraith-grabs-c814.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "starting_checkpoints": {
+    "native": {
+      "member": "native/follow-stairs/end.state",
+      "sha256": "2ca00327813e506410edd97f859289b222111a91205b16c786909d5c77a811c0",
+      "bytes": 44979438,
+      "frame": 28982,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "follow-stairs"
+    },
+    "pcsx2": {
+      "member": "pcsx2/stair-approach/reference-end.p2s",
+      "sha256": "0a545003772d2d4156d29a92135602546b98d0b359b8ac21709874501f61d242",
+      "bytes": 16918561,
+      "frame": 28686,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "stair-approach"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "original_iso_and_cards_preserved": true,
+  "completed_replays": {
+    "native": 3,
+    "pcsx2": 3
+  },
+  "relative_frames_executed": {
+    "native": 1260,
+    "pcsx2": 1260
+  },
+  "shared_stair_schedule": {
+    "case": "reach-terrace",
+    "relative_frames": 468,
+    "starting_positions": "different"
+  },
+  "cases": {
+    "native": {
+      "walk-around-stair": {
+        "plan": "native-walk-around-stair.json",
+        "anchor": "c814-stairs",
+        "relative_frames": 360,
+        "capture_stride": 40,
+        "observed": "Kratos moves around the foot of the wooden staircase, jumps and reaches its first landing. An enemy is next to him in the last capture.",
+        "stop": [
+          29343,
+          144371066403,
+          "frame limit reached"
+        ],
+        "saved_frame": 29342,
+        "seed_sha256": "2ca00327813e506410edd97f859289b222111a91205b16c786909d5c77a811c0",
+        "state_sha256": "1479e820b0e396c828d351e0de28bd518ba15d7feec68fa6d43eb00f9b1ef297",
+        "health": 69,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 29080,
+            "member": "native/walk-around-stair/frames/frame_29080.ppm",
+            "sha256": "3d5cd4b6071ac8432ac3044fc249e0e78afc1074590bba4c7fe5e0f23b6031e6"
+          },
+          {
+            "frame": 29280,
+            "member": "native/walk-around-stair/frames/frame_29280.ppm",
+            "sha256": "41e62cb948305abe07df67a867a8b5ad1e3ab078d9eac35e1196fe13adf3c223"
+          },
+          {
+            "frame": 29320,
+            "member": "native/walk-around-stair/frames/frame_29320.ppm",
+            "sha256": "26f7de8132243f65a4dca6263cc06666f7bd9230d5bf21b60906ee1acc32becd"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      },
+      "reach-terrace": {
+        "plan": "native-reach-terrace.json",
+        "anchor": "walk-around-stair",
+        "relative_frames": 468,
+        "capture_stride": 52,
+        "observed": "Kratos approaches the upper landing along the second flight, with the city visible beyond the broken wall.",
+        "stop": [
+          29811,
+          146673682562,
+          "frame limit reached"
+        ],
+        "saved_frame": 29810,
+        "seed_sha256": "1479e820b0e396c828d351e0de28bd518ba15d7feec68fa6d43eb00f9b1ef297",
+        "state_sha256": "47020d81324ec2309eea1c615c23dbfbfc458cfae5724e6f76e5ce42820d17da",
+        "health": 69,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 29588,
+            "member": "native/reach-terrace/frames/frame_29588.ppm",
+            "sha256": "9900174d904e8672c2b1ca35ee1a1141a55c60535b45ece70e4d4f77453b878f"
+          },
+          {
+            "frame": 29796,
+            "member": "native/reach-terrace/frames/frame_29796.ppm",
+            "sha256": "250d33a2c1c69d2a3e3327c3e85b85719686edc36408d23b16be7c5735b1d866"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      },
+      "top-platform": {
+        "plan": "native-top-platform.json",
+        "anchor": "reach-terrace",
+        "relative_frames": 432,
+        "capture_stride": 48,
+        "observed": "Kratos reaches the level upper landing and follows the torchlit walkway to the opening. The last capture shows an attack at the opening.",
+        "stop": [
+          30243,
+          148799174405,
+          "frame limit reached"
+        ],
+        "saved_frame": 30242,
+        "seed_sha256": "47020d81324ec2309eea1c615c23dbfbfc458cfae5724e6f76e5ce42820d17da",
+        "state_sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+        "health": 69,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 29904,
+            "member": "native/top-platform/frames/frame_29904.ppm",
+            "sha256": "60048ad270b059aaf5d06f5cfefc77168b60f5fe03e57a8db302632c533dc597"
+          },
+          {
+            "frame": 30144,
+            "member": "native/top-platform/frames/frame_30144.ppm",
+            "sha256": "d35e332fdb9efd97f0496da05671fe60a56d642e98d185559ab1be524d64e19b"
+          },
+          {
+            "frame": 30240,
+            "member": "native/top-platform/frames/frame_30240.ppm",
+            "sha256": "cebd0e9d4534a4cc4384942940ad318c6578155ca4f17b319c5836f237e40681"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "vu_programs_recorded": 0
+      }
+    },
+    "pcsx2": {
+      "climb-stair": {
+        "plan": "pcsx2-climb-stair.json",
+        "anchor": "c814-stairs",
+        "relative_frames": 360,
+        "capture_stride": 40,
+        "observed": "Kratos starts on the wooden stairs and reaches the second flight, with the city visible beyond the broken wall.",
+        "stop": [
+          29046,
+          142909481565,
+          "frame limit reached"
+        ],
+        "saved_frame": 29046,
+        "seed_sha256": "0a545003772d2d4156d29a92135602546b98d0b359b8ac21709874501f61d242",
+        "state_sha256": "b87b88b868701d527730546f7b60838c8d523e6c6a366356e46ac9dacdf3e48d",
+        "health": 98,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 28760,
+            "member": "pcsx2/climb-stair/frames/God of War_frame28760.png",
+            "sha256": "b66a4a1f143398f023df8e97a42e83ed66b6e57815f068d4213d90b9488e4e84"
+          },
+          {
+            "frame": 29040,
+            "member": "pcsx2/climb-stair/frames/God of War_frame29040.png",
+            "sha256": "367fbfcb65875a347e141fb3afd753ac27f2bd696309675b7a78cdcfd694b5bb"
+          }
+        ]
+      },
+      "reach-terrace": {
+        "plan": "pcsx2-reach-terrace.json",
+        "anchor": "climb-stair",
+        "relative_frames": 468,
+        "capture_stride": 52,
+        "observed": "Kratos finishes the climb. The last capture shows him on the level wooden landing.",
+        "stop": [
+          29514,
+          145212097725,
+          "frame limit reached"
+        ],
+        "saved_frame": 29514,
+        "seed_sha256": "b87b88b868701d527730546f7b60838c8d523e6c6a366356e46ac9dacdf3e48d",
+        "state_sha256": "1c292e08508f5989a7efaac6eeda2f75f11f87896a38ecebd95d4040a5e7ff37",
+        "health": 98,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 29224,
+            "member": "pcsx2/reach-terrace/frames/God of War_frame29224.png",
+            "sha256": "551a069317d96e580763b0968fcd40407830dfdff564e8f318bdf4029c453abb"
+          },
+          {
+            "frame": 29484,
+            "member": "pcsx2/reach-terrace/frames/God of War_frame29484.png",
+            "sha256": "d7203515fc7c5e7738246dc7518f62437d53cbe807e609e4fd56da11a3cb582f"
+          }
+        ]
+      },
+      "top-platform": {
+        "plan": "pcsx2-top-platform.json",
+        "anchor": "reach-terrace",
+        "relative_frames": 432,
+        "capture_stride": 48,
+        "observed": "Kratos follows the torchlit walkway to the same opening. An enemy is visible ahead and Kratos attacks beside the opening.",
+        "stop": [
+          29946,
+          147337589565,
+          "frame limit reached"
+        ],
+        "saved_frame": 29946,
+        "seed_sha256": "1c292e08508f5989a7efaac6eeda2f75f11f87896a38ecebd95d4040a5e7ff37",
+        "state_sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+        "health": 98,
+        "hit_counter": 0,
+        "captures": [
+          {
+            "frame": 29568,
+            "member": "pcsx2/top-platform/frames/God of War_frame29568.png",
+            "sha256": "40fd31ab1a2b0b1e44521d7bab083a487e559e07129ff8de3fae4d270d71dd97"
+          },
+          {
+            "frame": 29664,
+            "member": "pcsx2/top-platform/frames/God of War_frame29664.png",
+            "sha256": "201e693eacc6fd89a49520d1c1664e7d329fa563a9540ae3334d0f091af8f28b"
+          },
+          {
+            "frame": 29904,
+            "member": "pcsx2/top-platform/frames/God of War_frame29904.png",
+            "sha256": "11aad04231ddf08c56a222a26e16a4e79c87924fbd85d16ed3c37767568d538a"
+          }
+        ]
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/top-platform/end.state",
+      "sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+      "bytes": 44939288,
+      "frame": 30242,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "top-platform"
+    },
+    "pcsx2": {
+      "member": "pcsx2/top-platform/reference-end.p2s",
+      "sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+      "bytes": 17379201,
+      "frame": 29946,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "top-platform"
+    }
+  },
+  "continuation_health": {
+    "native": 69,
+    "pcsx2": 98
+  },
+  "reproduction": {
+    "script": ".work/m5-hydra-phase/2026-12-15/C815-athens-stair-landing/route.py",
+    "steps": [
+      "Verify the archive and extract method/route.py, method/ram-volume.py, method/seal.py, method/selection.json, method/evidence.py, method/observations.json and the selected plan JSONs by basename into a fresh sibling directory. Leave the parent receipts, verified runners and helper directories in place.",
+      "After releasing the original C815 scratch volume, run python3 ram-volume.py and python3 route.py init from the new case directory to create new mount and input receipts.",
+      "Replay the selected plans in order with python3 route.py native <plan> --record-vu or python3 route.py pcsx2 <plan>, then run python3 seal.py to verify and archive the evidence."
+    ],
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C815-athens-stair-landing/C815-athens-stair-landing.zip",
+      "sha256": "9af216de636e7797288b4d940ac412759fe628cff742813371346a0a7fced78e",
+      "bytes": 47662622,
+      "members": 60
+    }
+  },
+  "limits": [
+    "The shared controls start from different checkpoints and do not establish state or timing equivalence.",
+    "World positions come from the captures at the listed frames. The continuation states have their own stop frames.",
+    "Clearing the encounter, opening the barrier and reaching the next in-game save remain open. These replays do not qualify the window, physical audio or performance."
+  ]
+}

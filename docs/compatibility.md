@@ -366,6 +366,10 @@ aos degraus no PCSX2. No Reloaded, a mesma sequência começa em outra
 posição e Kratos volta à base depois do salto. A vitória e o próximo
 save continuam pendentes.
 [Escada na sala dos telhados](evidence/gow1-athens-wraith-grabs-c814.json).
+Na retomada seguinte, o Reloaded contorna a base e sobe a escada. Os
+dois runtimes chegam ao patamar superior de madeira e avançam até a
+abertura junto à tocha. Os dois pontos de retomada foram preservados.
+[Patamar superior](evidence/gow1-athens-stair-landing-c815.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

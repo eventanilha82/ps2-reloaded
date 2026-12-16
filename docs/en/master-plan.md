@@ -871,6 +871,12 @@ open while independent work may continue.
   shows Kratos on the stairs while Reloaded returns to the foot after
   the jump. The checkpoints and test cards are retained.
   [C814](../evidence/gow1-athens-wraith-grabs-c814.json).
+  In C815, Reloaded goes around the foot of the stairs and climbs.
+  The following segment repeats 468 frames of controls from each
+  runtime's position. Both reach the upper landing and continue to the
+  opening by the torch using separately adjusted movement. The retained
+  states record 69 health in Reloaded and 98 in PCSX2, with the cards
+  preserved. [C815](../evidence/gow1-athens-stair-landing-c815.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

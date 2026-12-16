@@ -372,6 +372,10 @@ onto the stairs in PCSX2. In Reloaded, the same inputs start at a
 different position and Kratos returns to the foot after the jump.
 Clearing the fight and reaching the next save remain open.
 [Rooftop room stairs](../evidence/gow1-athens-wraith-grabs-c814.json).
+On the next replay, Reloaded goes around the foot of the stairs and
+climbs. Both runtimes reach the upper wooden landing and continue to
+the opening by the torch. Both continuation points are retained.
+[Upper landing](../evidence/gow1-athens-stair-landing-c815.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
