@@ -246,6 +246,10 @@ engines and mechanisms with a third retail ISO.
   offline and without elevation. C826 verifies 1,255 files, repairs the
   CLI, rejects a mixed installation and upgrades `67a9c62` with the save
   and cache markers preserved. [C826](../evidence/windows-x86-clean-package-c826.json).
+  C830 also uses `274537b` for the ARM64 Metal ZIP. A fresh offline
+  extraction verifies 5,274 files, builds the synthetic ISO and reproduces
+  the 1,504 VU1 bytes. After CLI repair, the cached boot preserves its cycles,
+  the card and six test files. [C830](../evidence/macos-metal-aligned-package-c830.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

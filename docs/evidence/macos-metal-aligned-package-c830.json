@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "id": "C830",
+  "date": "2026-12-16",
+  "scope": "Local macOS ARM64 Metal ZIP from the same Git revision as the Windows C826 ZIP. Native synthetic fixture and repair in a fresh offline extraction.",
+  "parents": [
+    "docs/evidence/macos-metal-crt-package-c816.json",
+    "docs/evidence/windows-x86-clean-package-c826.json",
+    "docs/evidence/vu1-mac-status-c699.json"
+  ],
+  "source": {
+    "commit": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "tree": "ed3903e3a8a20ab627d14a22e6c0d70765da348c",
+    "tracked_files": 1147,
+    "dirty": false,
+    "builder_sha256": "9ab632aa989962733076bd9b8ec094587f484f9d6f1516213202c50017825325"
+  },
+  "package": {
+    "file": "dist/ci/macos-arm64/274537b2ddbd1a66adcce0cceb60987b1b5fbc11-local-C830/ps2-reloaded-macos-arm64-1797396636391641000.zip",
+    "sha256": "fd5d4ef862fa97bfb0ea83ed257eead29f05146dcae24c71983a92816cd1bafc",
+    "bytes": 50237380,
+    "inventory_files": 5274,
+    "manifest_sha256": "513af87824f0f237dec986bdbfa7348653cab75d5bd387b2ae8bea5c91e37601",
+    "launcher_sha256": "29ed64f9f202cf5c8834fe591efc765d1aad6ecaa81afdbafd6e42ad8c519e03",
+    "previous_package_sha256": "caf79b8c2479c74091cb4ebb3f950d2da70438cff4e65b6b4c8408f5abb55d2e",
+    "same_launcher_bytes_as_c816": true,
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "consumer": {
+    "fresh_extract": true,
+    "prepared_arm64_mac": true,
+    "network_denied": true,
+    "primary_checkout_denied": true,
+    "producer_checkout_denied": true,
+    "version": "ps2-reloaded 0.1.0",
+    "offline_seeds": {
+      "rea-launcher-sdk": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+      "ps2-web-recomp": "e026b971324068773eed88bf502437de9e581b6b",
+      "SDL2": "5d249570393f7a37e037abf22cd6012a4cc56a71",
+      "wgpu-native-macos-aarch64-v29.0.1.1.zip": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
+      "PS2Float.cpp": "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511",
+      "PS2Float.h": "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68",
+      "BitUtils.h": "6b669c934089c13d7ceb8df54f12e12651dcfc5495ef0165a52215ce3d44192e"
+    },
+    "process_exit_codes": {
+      "architecture": 0,
+      "bootstrap": 0,
+      "checkout-denied": 1,
+      "doctor-after": 0,
+      "doctor-before": 1,
+      "fresh-extract": 0,
+      "help": 0,
+      "producer-denied": 1,
+      "recovery-after-1": 0,
+      "recovery-after-1-verify": 0,
+      "recovery-before-1": 0,
+      "recovery-before-1-verify": 0,
+      "recovery-extract-input": 0,
+      "recovery-partial-refused": 1,
+      "recovery-reapply": 0,
+      "recovery-verify-input": 0,
+      "recovery-verify-installed": 0,
+      "signature": 0,
+      "verify-pinned-sources": 0,
+      "version": 0,
+      "vu-boot": 0,
+      "vu-build": 0,
+      "vu-fixture": 0,
+      "vu-verify": 0
+    }
+  },
+  "native": {
+    "cases": 5,
+    "mailbox_bytes": 1504,
+    "dump_bytes": 37748736,
+    "mailbox_SHA256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "discovered_VU_programs": 7,
+    "ELF_SHA256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "ISO_SHA256": "cf9a58db1263cf53365933344bff069933af22e17a6d2016d7ca5b8439df8a5a",
+    "runner_SHA256": "0b6f64af0f8454e559a145d1d91d89e6b86af777e0d118120afa3825038980e1",
+    "verified_runtime_sources": {
+      "vu_micro.cpp": "462e234ee89b8b33c1eda781cb89510d3e26a2bcab8ad7792ccfa5327fec5145",
+      "vu_ops.hpp": "4578d4bf1c4500bf0a386bd0b74d0f4db3f2c4216544192c4f05ca802c1136bd"
+    },
+    "run": {
+      "scale": 1,
+      "stop": [
+        8,
+        47185922,
+        "frame limit reached"
+      ],
+      "GS": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "interpreted_VU1_calls": 0,
+      "log_SHA256": "50a483e2cf1584b1875f4c0641d6c4696d9ae5a80b1610ad4d5393cf6f873e37"
+    },
+    "backend": "metal",
+    "audio": "dummy"
+  },
+  "repair": {
+    "same_archive_reapplied": true,
+    "partial_launcher_bytes": 2519016,
+    "cached_boot_frames": 8,
+    "actual_partial_install_rejected": true,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 47185922,
+        "log_SHA256": "66d73b1c936fee1e2f42c466451e962fce418b49dc7420b9c3de23d767a77e2f"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 47185922,
+        "log_SHA256": "353f29d3757fea6287952da8c0138f841cde4ca2837e95fdb10481363a748912"
+      }
+    ]
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-16/C830-macos-aligned-package/C830-macos-aligned-package-proof-v2.zip",
+    "sha256": "42c6ecddc680f314e0719ae4a05b38b9cc8fafa961a00ab7bc26bde13d003ab2",
+    "bytes": 54410,
+    "files": 87
+  },
+  "reproduction": [
+    "Keep the commit and C816 ZIP recorded above, the pinned Git/source inputs and the local Cargo cache.",
+    "Make a fresh sibling of this case. Copy the proof members method/produce.py, method/consume.py and method/seal.py into it by basename.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 2304 --reserve-mib 18432 --prefix ps2-c830-mac.",
+    "Run python3 -B produce.py in the new case. Place the pinned wgpu-native archive in its scratch directory for the normal offline bootstrap.",
+    "Keep .work/m7-closeout/2026-12-14/C704-macos-vu-package/exercise.py in its recorded location for the fixture and cached boot checks.",
+    "Run python3 -B consume.py on the prepared ARM64 Mac and python3 -B seal.py to retain the new case. If the tracked receipt exists, the replay writes reproduced-evidence.json in the new case."
+  ],
+  "limits": [
+    "The reported native runs are headless, with dummy audio, on the prepared Mac.",
+    "The VU1 fixture submits zero GS qwords and primitives. Its display backend starts and tears down normally.",
+    "The package uses ad hoc signing. Distribution trust depends on the channel.",
+    "Retail builds, upgrade from a preceding package and hosted CI for this exact ZIP have separate gates."
+  ],
+  "recorded_run_proof": {
+    "file": ".work/m7-closeout/2026-12-16/C830-macos-aligned-package/C830-macos-aligned-package-proof.zip",
+    "sha256": "f968869f1f9f0582202ed8f6141be4187874c8eccb551cc48fadd27c139fd1e5"
+  }
+}

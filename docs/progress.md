@@ -245,6 +245,10 @@ motores e mecanismos com uma terceira ISO comercial.
   offline e sem elevação. O C826 verifica 1.255 arquivos, repara a CLI,
   recusa a instalação mista e migra `67a9c62` com os marcadores de save
   e cache preservados. [C826](evidence/windows-x86-clean-package-c826.json).
+  O C830 usa `274537b` também no ZIP Metal ARM64. A extração nova e offline
+  confere 5.274 arquivos, compila a ISO sintética e reproduz os 1.504 bytes
+  da VU1. A reabertura pelo cache após reparar a CLI conserva os ciclos,
+  o cartão e seis arquivos de teste. [C830](evidence/macos-metal-aligned-package-c830.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

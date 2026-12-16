@@ -3095,6 +3095,12 @@ esticar a saída não atende ao critério.
   `67a9c62`, com restauração da versão anterior após a recusa do estado
   misto e preservação dos marcadores de save e cache.
   [C826](evidence/windows-x86-clean-package-c826.json).
+  O C830 gera o ZIP Metal ARM64 da mesma revisão, `274537b`, com assinatura
+  ad hoc. A extração nova confere 5.274 arquivos e compila a ISO sintética
+  com a rede bloqueada no Mac preparado. Os 1.504 bytes da VU1 coincidem
+  com a referência. O reparo repete os ciclos da abertura pelo cache e
+  preserva o cartão e seis arquivos de teste.
+  [C830](evidence/macos-metal-aligned-package-c830.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

@@ -12,7 +12,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | ZIP `7eff77c` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | ZIP `274537b` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | ZIP `274537b` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | TAR.GZ `23fe790` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -111,6 +111,15 @@ redistribuível MSVC. Os 1.255 arquivos passam no inventário após reparar
 o executável truncado. A atualização de `67a9c62` recusa a instalação
 mista, restaura o antecessor e aplica o novo ZIP, com os marcadores de
 save e cache preservados. [Prova C826](evidence/windows-x86-clean-package-c826.json).
+
+O C830 gera o ZIP Metal ARM64 de `274537b`, a mesma revisão do ZIP
+Windows C826. O launcher recompilado tem os mesmos bytes do C816. A
+extração nova no Mac preparado confere 5.274 arquivos e compila uma ISO
+sintética com as dependências fixadas e a rede bloqueada. A execução AOT
+reproduz os 1.504 bytes de referência da VU1 com o GS/Metal ativo. O reparo
+conserva os ciclos da abertura pelo cache, cinco arquivos AOT, um marcador
+de teste e o cartão.
+[Prova C830](evidence/macos-metal-aligned-package-c830.json).
 
 Os três pacotes da CI de `9fcb76b` têm inventário conferido após download.
 A CI executa uma ISO sintética em Vulkan/Lavapipe no Linux e D3D12/WARP

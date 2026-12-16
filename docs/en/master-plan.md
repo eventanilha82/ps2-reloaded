@@ -3058,6 +3058,12 @@ stretched output does not satisfy the requirement.
   CLI and upgrades `67a9c62` after rejecting a mixed installation and
   restoring the predecessor. Save and cache markers are preserved.
   [C826](../evidence/windows-x86-clean-package-c826.json).
+  C830 builds the ARM64 Metal ZIP from the same revision, `274537b`, with
+  ad hoc signing. A fresh extraction verifies 5,274 files and builds the
+  synthetic ISO with networking blocked on the prepared Mac. The 1,504 VU1
+  bytes match the reference. Repair repeats the cached boot cycles and
+  preserves the card and six test files.
+  [C830](../evidence/macos-metal-aligned-package-c830.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and
