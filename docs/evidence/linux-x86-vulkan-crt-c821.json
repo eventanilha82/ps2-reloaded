@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "id": "C821",
+  "date": "2026-12-15",
+  "scope": "Native Vulkan synthetic SetGsCrt and guest MMIO validation using the exact extracted C820 Linux package.",
+  "parents": [
+    "docs/evidence/linux-x86-clean-current-c820.json",
+    "docs/evidence/gs-native-crt-smode1-c808.json"
+  ],
+  "package": {
+    "file": ".work/m7-closeout/2026-12-15/C820-linux-crt-package/build/output/reloaded-linux.tar.gz",
+    "sha256": "24c3f1fa4c37c7069a740900468bc6560bc405db7cf655d30aed1011ed5e5c9f",
+    "bytes": 32062800,
+    "launcher_sha256": "392c49c2f30ee6feddca65df5fc36158498aa1401cd92a996227331642180f81",
+    "inventory_files": 1242,
+    "revision": "23fe790bd8914384383827a53f874098420ee85d"
+  },
+  "execution": {
+    "architecture": "Debian amd64 under Rosetta",
+    "network": false,
+    "graphics": "Vulkan/Lavapipe",
+    "audio": "dummy",
+    "internal_scale": 2,
+    "gs_snapshot_format": 5,
+    "ee_snapshot_format": 48,
+    "fixture_iso_sha256": "0364da72c07013220014d6bc90bc4d223e9db66aa8998112633739f038457770",
+    "both_guest_and_native_register_copies_verified": true,
+    "installed_package_inventory_verified_before_and_after": true,
+    "serial_sha256": "a26a406f1bb11817751d496487fbf50416641c22777916d93a1de380ac481f88",
+    "native": {
+      "backend": "vulkan",
+      "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+      "runner_sha256": "2ede7a172b303248fe4e8d556fd75fa43a244ac9fb94a0bf8b101d5e40653e99",
+      "staged_hw_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c",
+      "cases": [
+        {
+          "case": "mode-00",
+          "SMODE1": "0x0000000740814504",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "8427a3329aac3b3261a3737bb49c9a0245626b3ad2b243d797cee7a1124f442c"
+        },
+        {
+          "case": "mode-01",
+          "SMODE1": "0x0000000740814504",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "c15be1a28749d2344164204efb1148d5efb4a1266940758ccea305bd7316debb"
+        },
+        {
+          "case": "mode-02",
+          "SMODE1": "0x0000000740814504",
+          "stop": [
+            "4",
+            "20658602",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026468,
+          "snapshot_sha256": "dd7677bfecbbc542dfea073d8f9935b311af122d03aa84ebaa8e14502965418b"
+        },
+        {
+          "case": "mode-03",
+          "SMODE1": "0x0000000740816504",
+          "stop": [
+            "4",
+            "23592962",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026468,
+          "snapshot_sha256": "37b7ad2190bea81117e8c17bac9d908405060decc9b2a542cd2ccd4776c2a264"
+        },
+        {
+          "case": "mode-1a",
+          "SMODE1": "0x000000134040047A",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "0ea4ebcb157568e9dd80efe4dfa99e984aa844e4ec62a644f56cf58ab944a429"
+        },
+        {
+          "case": "mode-1b",
+          "SMODE1": "0x00000013404004E3",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "aa22bd77f946ff0ab56f0babef575b403c80073a7f2c3cf0d08dcb3fec207c5d"
+        },
+        {
+          "case": "mode-1c",
+          "SMODE1": "0x00000013404004E3",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "e219e07802170aa4741b26edea6e85aa63a3b61368feae593c9fae0d3627a81b"
+        },
+        {
+          "case": "mode-1d",
+          "SMODE1": "0x0000001340400083",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "54c13e894604a18a481dd990e4dbedc99bd60256cd1fb47a7ad1e12d808a9ec8"
+        },
+        {
+          "case": "mode-2a",
+          "SMODE1": "0x0000001340400083",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "6dc2bf894e514c17634cd508b6c62b8281f444aab5878d0b2db0d7438b066efa"
+        },
+        {
+          "case": "mode-2b",
+          "SMODE1": "0x000000134040063E",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "9127b13aa74adb982461db4fc7513783ab0b05f4eca2a5d398dfbd729cbbe7ac"
+        },
+        {
+          "case": "mode-2c",
+          "SMODE1": "0x0000001340400655",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "4af253a3d1edddcc485da66359d4edffd0e0a7296dfcb47decfe736b633b4163"
+        },
+        {
+          "case": "mode-2d",
+          "SMODE1": "0x0000001340400563",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "ce14fc9e86ebc53656ca03f4418d5cae661f7c07d3aa4f98864c8ce6b8c09a1a"
+        },
+        {
+          "case": "mode-2e",
+          "SMODE1": "0x00000013404000CB",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "ab2d4a3f8c4f58b27958b45b60211d56830d3c693eb1dd46764d50bf1b1d90c0"
+        },
+        {
+          "case": "mode-3b",
+          "SMODE1": "0x00000013404000EB",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "f0ba320c8108114dd71cfd0f8d9097cb4f62d38de5b30b4390649ce7068e31b7"
+        },
+        {
+          "case": "mode-3c",
+          "SMODE1": "0x000000134020061E",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "82c1b2375e66c603a75289c8cf16fe3f84b9764c6017383cb475da5a4961a4bd"
+        },
+        {
+          "case": "mode-3d",
+          "SMODE1": "0x000000134020051B",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "52e8eed8e7d2305d3ceea43aba868458adc9eb8599aba1d3c9819743c65170fe"
+        },
+        {
+          "case": "mode-3e",
+          "SMODE1": "0x0000001340200039",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "d0ed9976bd88ac038cd7e91baabc01668e752bf04c4e865ffc2201b832079e60"
+        },
+        {
+          "case": "mode-4a",
+          "SMODE1": "0x0000001340200041",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "b7026a3b935f6905a4f73ce4675e216dbf6abe4966613bb9a5c77c929456b09d"
+        },
+        {
+          "case": "mode-4b",
+          "SMODE1": "0x0000001340200051",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "d7d89e952a1d03be11ec2f018b6f0168b395ee9bc1359fb83738d842bbc940e6"
+        },
+        {
+          "case": "mode-50",
+          "SMODE1": "0x0000001740410504",
+          "stop": [
+            "4",
+            "20658602",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026468,
+          "snapshot_sha256": "49b917d1f69d490fdfcd8f4b103daa34c91edee65e9da1d25dc23526a9930eb7"
+        },
+        {
+          "case": "mode-51",
+          "SMODE1": "0x00000003402004B2",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "1f266206c2633b30c04de042de70e933ee8e84282b23459d35b37b97092e77c0"
+        },
+        {
+          "case": "mode-52",
+          "SMODE1": "0x00000013402004B2",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "f77498d2ac2cd51cc0fdf5d7711dd6445e36b86bf74a01a78eb3172f2883d494"
+        },
+        {
+          "case": "mode-72",
+          "SMODE1": "0x0000000740814504",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "3e6b6ac57423a5b8258927214936ddf8c80ad16cbda3ab0558e4ce67196f65ea"
+        },
+        {
+          "case": "mode-73",
+          "SMODE1": "0x0000000740816504",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "269a6bea01f9a2e3fdb9ff76cefecbaddf8b606627e9d9d3cfbd72c3ad305164"
+        },
+        {
+          "case": "retains-on-unmodeled-576p",
+          "SMODE1": "0x0000000740816504",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "3773266c28b080d898555ce3f029ef26ab42c74db819ef103085078f68386ad5"
+        },
+        {
+          "case": "retains-on-unmodeled-1080p",
+          "SMODE1": "0x0000000740816504",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "d8352dd7a8b61ed46eb372914be70238c98c61dee7ddb4a8c8889707ad44559b"
+        },
+        {
+          "case": "retains-on-unknown",
+          "SMODE1": "0x0000000740816504",
+          "stop": [
+            "4",
+            "20643842",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026456,
+          "snapshot_sha256": "3c58eda4d8aee0eb056bf9003e80476917118b6cd9b83a27c33aed1d8309822e"
+        },
+        {
+          "case": "manual-value",
+          "SMODE1": "0x00000013402004B2",
+          "stop": [
+            "4",
+            "23592961",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026468,
+          "snapshot_sha256": "974f38d60206d8a07fdd79adc055ea774d919ac09f99be44e741cf6c662c50c9"
+        },
+        {
+          "case": "manual-zero",
+          "SMODE1": "0x0000000000000000",
+          "stop": [
+            "4",
+            "23592961",
+            "frame limit reached"
+          ],
+          "snapshot_bytes": 42026468,
+          "snapshot_sha256": "e4dba0c2d8b541d371acb322d0d09e22545f637be9f14ca668ce98993185b888"
+        }
+      ],
+      "closed_commands": 31
+    }
+  },
+  "reproduction": {
+    "steps": [
+      "Use the preserved C820 TAR.GZ at the path and SHA-256 recorded in the C820 receipt. Extract method/workbench.py and method/result.json from the C820 proof into an empty sibling of its case directory. Keep the C820 preparation inputs, the C786 native.sh and source-receipt.json, and the C808 probe and its fixture inputs including the C806 and C807 proofs.",
+      "Add method/native-phase.py, method/crt-vulkan.py and method/seal-native.py from this ZIP to the new case. Run python3 -B workbench.py prepare, then python3 -B workbench.py native. The new Debian uses the preserved TAR.GZ referenced by result.json.",
+      "Run python3 -B seal-native.py and, once other uses of the guest are finished, retire its scratch record with scripts/validation_scratch.py retire and the new C821 proof ZIP."
+    ],
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-15/C820-linux-crt-package/C821-linux-vulkan-crt-proof.zip",
+      "sha256": "84797f307831347e8d268cf2f408e3174a12e94f7367709d2e1aa4d559b7e096",
+      "bytes": 67291,
+      "members": 110
+    }
+  },
+  "open_gates": [
+    "This synthetic replay uses software Vulkan and dummy audio. Commercial games, physical hardware and sustained performance on this release need their own checks."
+  ]
+}

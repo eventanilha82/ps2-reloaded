@@ -3054,6 +3054,11 @@ esticar a saída não atende ao critério.
   arquivos e reabre a CLI após reparar o executável truncado. Os
   marcadores de save e cache conservam hashes e datas de modificação.
   [C820](evidence/linux-x86-clean-current-c820.json).
+  O C821 compila a ISO sintética CRT pela CLI extraída do TAR.GZ C820.
+  Os 24 modos e cinco controles conferem `SMODE1` em Vulkan/Lavapipe 2×,
+  no estado do guest e do GS. O verificador do inventário passa antes e
+  depois do teste.
+  [C821](evidence/linux-x86-vulkan-crt-c821.json).
 - [ ] Qualificar os pacotes Linux x86_64/Vulkan e Windows x86_64/D3D12
   com GPU e dispositivo de áudio físicos. Os builders, a instalação e a
   recuperação em ambientes preparados já passam com ISO própria, GPU por

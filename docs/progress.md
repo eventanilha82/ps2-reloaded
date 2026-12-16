@@ -226,6 +226,10 @@ motores e mecanismos com uma terceira ISO comercial.
   data de modificação. Em Debian limpo, 1.242 arquivos conferem e a
   reaplicação do TAR.GZ recupera a CLI truncada.
   [C820](evidence/linux-x86-clean-current-c820.json).
+  O C821 usa a CLI desse TAR.GZ para compilar a ISO sintética em
+  Vulkan/Lavapipe. Os 29 casos conferem `SMODE1` nas duas cópias do
+  registrador, com 31 processos de teste encerrados pela supervisão normal.
+  [C821](evidence/linux-x86-vulkan-crt-c821.json).
   O checklist ainda cobre a CI da revisão final, as opções
   restantes da CLI, a instalação e recuperação em máquinas de usuário,
   GPU e áudio físicos em Linux e Windows e confiança Apple conforme o canal.

@@ -76,6 +76,10 @@ recusa a instalação mista e preserva os marcadores de save e cache.
 Um segundo Debian amd64, limpo, sem disco gravável e sem rede, confere
 1.242 arquivos, abre a CLI e repete o reparo do launcher truncado.
 [Prova C820](evidence/linux-x86-clean-current-c820.json).
+No C821, a CLI extraída desse TAR.GZ compila a ISO sintética CRT. Em
+Vulkan/Lavapipe 2×, os 24 modos e cinco controles confirmam `SMODE1`
+no estado do guest e no estado do GS. O inventário da instalação
+confere após a execução. [Prova C821](evidence/linux-x86-vulkan-crt-c821.json).
 
 O ZIP Windows x86_64 de `67a9c62` é compilado com MSVC e tem 1.212
 arquivos verificados. Em uma VM Windows Server 2022 limpa e offline, a

@@ -3019,6 +3019,11 @@ stretched output does not satisfy the requirement.
   verifies 1,242 files and reopens the CLI after repairing the truncated
   executable. Save and cache markers retain hashes and modification times.
   [C820](../evidence/linux-x86-clean-current-c820.json).
+  C821 builds the synthetic CRT ISO with the extracted C820 TAR.GZ CLI.
+  The 24 modes and five controls verify `SMODE1` in the guest and GS
+  state on Vulkan/Lavapipe at 2×. The inventory verifier passes before
+  and after the run.
+  [C821](../evidence/linux-x86-vulkan-crt-c821.json).
 - [ ] Qualify the Linux x86_64/Vulkan and Windows x86_64/D3D12 packages with
   a physical GPU and audio device. The builders, installation and recovery
   pass in prepared environments with an owned ISO, software graphics and

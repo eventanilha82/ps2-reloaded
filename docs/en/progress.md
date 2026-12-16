@@ -227,6 +227,10 @@ engines and mechanisms with a third retail ISO.
   modification time. Clean Debian verifies 1,242 files, and reapplying
   the TAR.GZ restores the truncated CLI.
   [C820](../evidence/linux-x86-clean-current-c820.json).
+  C821 uses the TAR.GZ launcher to build the synthetic ISO on
+  Vulkan/Lavapipe. All 29 cases confirm `SMODE1` in both register copies.
+  The supervisor reaps all 31 test command groups.
+  [C821](../evidence/linux-x86-vulkan-crt-c821.json).
   The checklist still covers native CI at the final revision,
   remaining CLI options, installation and recovery on user machines,
   physical GPU and audio on Linux and Windows, and Apple trust where the

@@ -79,6 +79,10 @@ the mixed installation and preserves the save and cache markers.
 A second clean Debian amd64 guest, with no writable disk or network,
 verifies 1,242 files, opens the CLI, and repeats the truncated launcher
 repair. [C820 evidence](../evidence/linux-x86-clean-current-c820.json).
+In C821, the extracted CLI builds the synthetic CRT ISO. Vulkan/Lavapipe
+at 2× confirms `SMODE1` in the guest and GS state across 24 modes and five
+controls. The installed inventory passes verification after the run.
+[C821 evidence](../evidence/linux-x86-vulkan-crt-c821.json).
 
 The Windows x86_64 ZIP from `67a9c62` builds with MSVC and has 1,212
 verified files. Its CLI passes first launch, repair of a truncated
