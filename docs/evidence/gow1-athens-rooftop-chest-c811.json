@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "id": "C811",
+  "date": "2026-12-15",
+  "scope": "God of War I SCUS-97399. Reopen both exact C810 rooftop fight states, compare guarding and fighting over 912 relative frames, and test separate approaches with R2 at the health chest. Metal uses headless 2× and the pinned PCSX2 reference uses software rendering.",
+  "parents": [
+    "docs/evidence/gow1-athens-rooftop-fight-c810.json",
+    "docs/evidence/gs-native-crt-smode1-c808.json",
+    "docs/evidence/gow1-athens-balcony-save-c789.json"
+  ],
+  "runners": {
+    "native": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "starting_checkpoints": {
+    "native": {
+      "member": "native/roll-to-chest/end.state",
+      "sha256": "5fd441b44ff2ca07a203ee5acd80104839e5a23d175fee126a9825fecf8e19f2",
+      "bytes": 45367677,
+      "frame": 25614,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "pcsx2": {
+      "member": "pcsx2/roll-to-chest/reference-end.p2s",
+      "sha256": "e2d955159118601de5fa5d56e49213191d46865ee3568b68e11be6ff97eedf20",
+      "bytes": 17845912,
+      "frame": 25926,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+    }
+  },
+  "input_cards": {
+    "native": {
+      "member": "pcsx2/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "author": "pcsx2"
+    },
+    "pcsx2": {
+      "member": "native/save-balcony-card/card.ps2",
+      "bytes": 8650752,
+      "sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "author": "native"
+    }
+  },
+  "original_iso_and_cards_preserved": true,
+  "reopened_c810_in_fresh_processes": true,
+  "completed_replays": {
+    "native": 4,
+    "pcsx2": 4
+  },
+  "matched_plan": "guard-and-cast.json",
+  "route_references": [
+    {
+      "url": "https://www.gamespot.com/articles/god-of-war-walkthrough/1100-6121675/",
+      "use": "Rooftops of Athens describes the Wraith encounter and the stairs after the fight."
+    },
+    {
+      "url": "https://www.supercheats.com/playstation2/walkthroughs/godofwar-walkthrough36.txt",
+      "use": "The chest interaction uses a sustained R2 press while facing the chest."
+    }
+  ],
+  "observations": {
+    "native": {
+      "line-up": {
+        "stop": [
+          25951,
+          127682019361,
+          "frame limit reached"
+        ],
+        "relative_frames": 336,
+        "saved_frame": 25950,
+        "seed_sha256": "5fd441b44ff2ca07a203ee5acd80104839e5a23d175fee126a9825fecf8e19f2",
+        "state_sha256": "cf07d48a3756049851816b54c45afc35a55cae7bad39ed4cc30edfdeea65f86f",
+        "health": 18,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 25872,
+            "member": "native/line-up/frames/frame_25872.ppm",
+            "sha256": "8e37d6328d66e685a7a8e5f449f398f58bec5176a4674f670a9f4a4a715adcfe"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "smode1": "0x0000000740814504"
+      },
+      "guard-and-cast": {
+        "stop": [
+          26527,
+          130516008482,
+          "frame limit reached"
+        ],
+        "relative_frames": 912,
+        "saved_frame": 26526,
+        "seed_sha256": "5fd441b44ff2ca07a203ee5acd80104839e5a23d175fee126a9825fecf8e19f2",
+        "state_sha256": "077fbf1a5f280e2f4e4cc9c4c74ec34441db946cf25089206fc3d096c675cf4f",
+        "health": 19,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 26280,
+            "member": "native/guard-and-cast/frames/frame_26280.ppm",
+            "sha256": "23354d64577b5b5bb777510d27eedc23ede740c6e32c69f223a7a7148e4a1163"
+          },
+          {
+            "frame": 26520,
+            "member": "native/guard-and-cast/frames/frame_26520.ppm",
+            "sha256": "d46934c93de0ef8a6a94182bddf0f45bc9a45423be94a7864a9c8aa897183744"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "smode1": "0x0000000740814504"
+      },
+      "close-interact": {
+        "stop": [
+          26035,
+          128095309447,
+          "frame limit reached"
+        ],
+        "relative_frames": 420,
+        "saved_frame": 26034,
+        "seed_sha256": "5fd441b44ff2ca07a203ee5acd80104839e5a23d175fee126a9825fecf8e19f2",
+        "state_sha256": "b9ea78a14ae0c1fc8d15b19e5090926e325e2bd2afd7ea77193bc5acc8e71ba3",
+        "health": 23,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 25740,
+            "member": "native/close-interact/frames/frame_25740.ppm",
+            "sha256": "69bbf92cab8b43a2596f8bcdb5b2ddf52b175dd8c8f7e540310ffb4ea3533bd9"
+          },
+          {
+            "frame": 25980,
+            "member": "native/close-interact/frames/frame_25980.ppm",
+            "sha256": "ebce60031ac658d9974b6a417c74660566fafd3ac4f84d4955d8612d5ee9d2f3"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "smode1": "0x0000000740814504"
+      },
+      "chest-front": {
+        "stop": [
+          26371,
+          129748469765,
+          "frame limit reached"
+        ],
+        "relative_frames": 336,
+        "saved_frame": 26370,
+        "seed_sha256": "b9ea78a14ae0c1fc8d15b19e5090926e325e2bd2afd7ea77193bc5acc8e71ba3",
+        "state_sha256": "d11c05196e293050c4438c74b8f5d0d323eb91a4ad6724749429dd53141b5757",
+        "health": 17,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 26160,
+            "member": "native/chest-front/frames/frame_26160.ppm",
+            "sha256": "0307cce93cc71d18cddd05711c8d05968b8543760a137323c6c4695ea2981c0f"
+          },
+          {
+            "frame": 26352,
+            "member": "native/chest-front/frames/frame_26352.ppm",
+            "sha256": "b31cc99e60c85eaaa49cb3f8eab2e0dafed720a3f824e280ba5a00100a789f6d"
+          }
+        ],
+        "vu1_interpreted_calls": 0,
+        "smode1": "0x0000000740814504"
+      }
+    },
+    "pcsx2": {
+      "line-up": {
+        "stop": [
+          26262,
+          129211867485,
+          "frame limit reached"
+        ],
+        "relative_frames": 336,
+        "saved_frame": 26262,
+        "seed_sha256": "e2d955159118601de5fa5d56e49213191d46865ee3568b68e11be6ff97eedf20",
+        "state_sha256": "2be06ca1e5b24f42d9be57e29ba1737501dc8f097882619d3bfc2a3dd7082ae2",
+        "health": 39,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 26016,
+            "member": "pcsx2/line-up/frames/God of War_frame26016.png",
+            "sha256": "d672f640a635826ba8aedd5d7ac44e2d258994c183767a3b2b84bf6d9ffa6f0b"
+          }
+        ]
+      },
+      "guard-and-cast": {
+        "stop": [
+          26838,
+          132045856605,
+          "frame limit reached"
+        ],
+        "relative_frames": 912,
+        "saved_frame": 26838,
+        "seed_sha256": "e2d955159118601de5fa5d56e49213191d46865ee3568b68e11be6ff97eedf20",
+        "state_sha256": "a9d7be3b1ff6a89d2f9183f8495adad7251be6a2a7f57402acac3230ce49e9ce",
+        "health": 38,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 26160,
+            "member": "pcsx2/guard-and-cast/frames/God of War_frame26160.png",
+            "sha256": "28dc97129f2d18e06535c00afd00d1df8472c0277efaa70812834e847bd009fb"
+          },
+          {
+            "frame": 26760,
+            "member": "pcsx2/guard-and-cast/frames/God of War_frame26760.png",
+            "sha256": "9faf868e454bf780e42bc5b6cf2993e68c491b91d42262526a23ee3c0ba20989"
+          }
+        ]
+      },
+      "close-interact": {
+        "stop": [
+          26226,
+          129034743165,
+          "frame limit reached"
+        ],
+        "relative_frames": 300,
+        "saved_frame": 26226,
+        "seed_sha256": "e2d955159118601de5fa5d56e49213191d46865ee3568b68e11be6ff97eedf20",
+        "state_sha256": "944f02f1b4503071297c2cb6517e78e7ecaa1d317b7e43eafe49daec8b3225b7",
+        "health": 41,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 26016,
+            "member": "pcsx2/close-interact/frames/God of War_frame26016.png",
+            "sha256": "554d5291d145b71716517eae88ae0cb7c93eceb91de9dea9d89c4abaaab1443d"
+          },
+          {
+            "frame": 26160,
+            "member": "pcsx2/close-interact/frames/God of War_frame26160.png",
+            "sha256": "e93847426ef217b2cad9284e6c0b8665b7c2b3607fecb189368209473a9421f1"
+          }
+        ]
+      },
+      "chest-front": {
+        "stop": [
+          26526,
+          130510779165,
+          "frame limit reached"
+        ],
+        "relative_frames": 300,
+        "saved_frame": 26526,
+        "seed_sha256": "944f02f1b4503071297c2cb6517e78e7ecaa1d317b7e43eafe49daec8b3225b7",
+        "state_sha256": "3909879f1b3eb2855ea5c42a952795f283cdaef34f0b7aaefd44bc82863e375d",
+        "health": 41,
+        "hits": 0,
+        "capture_examples": [
+          {
+            "frame": 26448,
+            "member": "pcsx2/chest-front/frames/God of War_frame26448.png",
+            "sha256": "d9074618d971d86e6824fa255ce648c82d6d05dc6c580783968204467d709477"
+          },
+          {
+            "frame": 26496,
+            "member": "pcsx2/chest-front/frames/God of War_frame26496.png",
+            "sha256": "7e3be2bcdb26e510dc837f98f020fb378935a058cf5e9af9e37e600985720e20"
+          }
+        ]
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/close-interact/end.state",
+      "sha256": "b9ea78a14ae0c1fc8d15b19e5090926e325e2bd2afd7ea77193bc5acc8e71ba3",
+      "bytes": 45795393,
+      "frame": 26034,
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "case": "close-interact"
+    },
+    "pcsx2": {
+      "member": "pcsx2/close-interact/reference-end.p2s",
+      "sha256": "944f02f1b4503071297c2cb6517e78e7ecaa1d317b7e43eafe49daec8b3225b7",
+      "bytes": 17867158,
+      "frame": 26226,
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "case": "close-interact"
+    }
+  },
+  "continuation_health": {
+    "native": 23,
+    "pcsx2": 41
+  },
+  "continuation_choice": "The close-interact states give the native run more health than the subsequent chest-front test and retain the same final health in the reference. The selected captures show the closed chest and active enemies.",
+  "stair_preflight": {
+    "runner_started": false,
+    "cause": "The prelaunch available-space check stopped the trial before starting Metal.",
+    "available_kib_at_followup": 2596000,
+    "log": "preflight/native-stair-line.log",
+    "measurement": "preflight/stair-space-after.txt",
+    "unexecuted_plan": "preflight/native-stair-line.json"
+  },
+  "reproduction": {
+    "archive": {
+      "file": ".work/m5-hydra-phase/2026-12-15/C811-athens-rooftop-chest/C811-athens-rooftop-chest.zip",
+      "sha256": "f360999977dbd3eadcdc071013a8139d37fcc85f3bbe8a090e669287c0f324bc",
+      "bytes": 51291362,
+      "members": 69
+    },
+    "recipe_members": [
+      "method/route.py",
+      "method/seal.py",
+      "method/selection.json",
+      "method/guard-and-cast.json",
+      "method/native-chest-front.json",
+      "method/native-close-interact.json",
+      "method/native-line-up.json",
+      "method/pcsx2-chest-front.json",
+      "method/pcsx2-close-interact.json",
+      "method/pcsx2-line-up.json"
+    ],
+    "cleanup_member": "method/trash.py",
+    "setup": "Extract the recipe by basename into a fresh sibling of C810 and C804. Retain the C810 route helper and replay archive, C804 replay verifier, C808 Metal runner, C789 card archive, the pinned C417 worker and core, and the original ISO read-only. macOS must permit the private sandbox-exec policies to apply.",
+    "commands": [
+      "python3 -B route.py init",
+      "python3 -B route.py native PLAN.json",
+      "python3 -B route.py pcsx2 PLAN.json",
+      "python3 -B seal.py"
+    ],
+    "run_order": "After init, run the per-runtime plans in the order listed in selection.json. Run one replay at a time, then seal.",
+    "receipts": "index.json and the per-trial logs contain the loaded states, stops at the requested frame caps, sampled HUD values, capture hashes and process teardown."
+  },
+  "limits": [
+    "The guarded fight uses matching commands from independent game states. The chest approaches use deliberately different analog directions because the players start from different positions.",
+    "The sampled captures show the chest closed while the fight continues. Opening the chest, restoring health, clearing the barrier, and reaching the next in-game save remain unverified.",
+    "Headless Metal and the software reference qualify these bounded replays. Window, physical audio, performance, and full-campaign acceptance remain separate."
+  ]
+}

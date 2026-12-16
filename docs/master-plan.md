@@ -853,6 +853,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   mostram o combate em andamento. Os estados finais registram vida 27
   no Reloaded e 42 no PCSX2. A vitória e o próximo save seguem abertos.
   [C810](evidence/gow1-athens-rooftop-fight-c810.json).
+  No C811, os dois estados finais do C810 reabrem em processos novos.
+  Após ajustar a aproximação em cada runtime, as capturas mostram Kratos
+  junto ao baú fechado durante a luta. Os estados selecionados para a
+  próxima retomada registram vida 23 no Reloaded e 41 no PCSX2. Os cartões
+  preservam seus hashes. A abertura do baú e a saída continuam em validação.
+  [C811](evidence/gow1-athens-rooftop-chest-c811.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

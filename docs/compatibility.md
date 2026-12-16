@@ -347,9 +347,11 @@ Na sala dos telhados, a mesma entrada dispara a cinemática de apresentação
 do inimigo, devolve o controle e acerta golpes nos dois runtimes. As
 capturas finais do C806 ainda mostram a barreira. No C810, as esquivas
 aproximam Kratos do baú enquanto a luta continua nas amostras. Os estados
-salvos registram valores distintos de vida. A vitória e o próximo save
-continuam pendentes. [Entrada no combate](evidence/gow1-athens-rooftop-encounter-c806.json) ·
-[Aproximação do baú](evidence/gow1-athens-rooftop-fight-c810.json).
+salvos registram valores distintos de vida. No C811, os dois estados do
+C810 reabrem e novas aproximações chegam junto ao baú fechado. A vitória e o
+próximo save continuam pendentes. [Entrada no combate](evidence/gow1-athens-rooftop-encounter-c806.json) ·
+[Aproximação do baú](evidence/gow1-athens-rooftop-fight-c810.json) ·
+[Retomada junto ao baú](evidence/gow1-athens-rooftop-chest-c811.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

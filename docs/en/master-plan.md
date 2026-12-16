@@ -847,6 +847,12 @@ open while independent work may continue.
   closed and the fight still underway. The final states record 27 health
   in Reloaded and 42 in PCSX2. Clearing the fight and reaching the next save
   remain open. [C810](../evidence/gow1-athens-rooftop-fight-c810.json).
+  In C811, both of C810's final states reopen in fresh processes. With
+  a separate approach on each runtime, the captures show Kratos beside
+  the closed chest during combat. The selected continuation states record
+  23 health in Reloaded and 41 in PCSX2. The cards retain their hashes.
+  Opening the chest and leaving the room remain under validation.
+  [C811](../evidence/gow1-athens-rooftop-chest-c811.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
