@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "id": "C893",
+  "date": "2026-12-20",
+  "scope": "Linux x86_64 package C891. Cold GoW builds and cached headless runs in a prepared Debian amd64 VM.",
+  "parents": [
+    {
+      "file": ".work/m7-closeout/2026-12-20/C891-linux-current-delivery/C891-linux-delivery-package-proof.zip",
+      "sha256": "6485c33c2a7377d7792c2e05e02fbe1293595c434c620a6e2fc051318d388a59",
+      "bytes": 134794,
+      "members": 153
+    },
+    "docs/evidence/linux-x86-aligned-retail-c839.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C891/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "48b8f4f0939ff4c748731c02bbc51ea956e37b46b8e31dcb4cda772264d9265b",
+    "bytes": 32186364,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1298,
+    "revision": "9160551711c15a5ad68aa9e01b8539171ef20669"
+  },
+  "inventory_verified_before_and_after": true,
+  "original_iso_and_card_stamps_preserved": true,
+  "matched_c839_runtime_counters": true,
+  "guest": {
+    "offline_retail_execution": true,
+    "read_only_inputs": true,
+    "shutdown": true,
+    "closed_game_command_groups": 8,
+    "serial_sha256": "6affb132af192c34b09060429cc4be49b56346838b9ffbf72bdf72c1785ea336"
+  },
+  "execution": {
+    "backend": "vulkan",
+    "device": "Lavapipe",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "spu2_option_omitted": true,
+    "mixer_observed": "web-recomp",
+    "staged_mfifo_sources_sha256": {
+      "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+      "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+      "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872",
+      "hw.cpp": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+    },
+    "closed_command_groups": 8,
+    "games": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "99c13f471df4174c55eb80b6e57df04e561154ec7829454d750209707417aa98",
+        "origin_sha256": "28071d68b922f267154d9da3bf4647510fc7d89bcd9a1525f57625a6814dfaa8",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "99dd6ab33f8d045ed49e3d7a8efa0455bdc482e426ac806356f32a7235869a9e"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "d73c2854bc6c31a3378d765e9f946d1be93d120479d808501e64c1d767a8f16f"
+          }
+        ]
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "ce9d865038a763e2d385d030674c964934aa0146caf7f61da21cb8b91a48798c",
+        "origin_sha256": "3d508caa49701094888a036c5ffbcf95544e25bf3ea688a1f089cf5616d82ac7",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "65bec076b485e532ef3f2d6020a45c7438a4f8ba68654eb64fc8a50f1d2d98c2"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "33fb10984215cd41cd813e7d834465aa79b55e8c9dc210444a550b0e7149fea4"
+          }
+        ]
+      }
+    },
+    "audio_output": "SDL dummy"
+  },
+  "scratch": {
+    "effective_peak_bytes": 4416688128,
+    "effective_budget_bytes": 6442450944,
+    "effective_bytes_before_retirement": 4416688128,
+    "available_before_retirement_bytes": 123202797568,
+    "read_only_apfs_clone_bytes_excluded": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C893-linux-current-retail/C893-linux-delivery-retail-proof.zip",
+    "sha256": "6bddf0111aec3e4651d937fb76432caa6cd426b1a1ab29ae3948d8e9800b756b",
+    "bytes": 54212,
+    "members": 57
+  },
+  "limits": "Bounded boots in Vulkan/Lavapipe and SDL dummy. Physical devices, Windows current ZIP and release CI retain their own gates.",
+  "reproduction": [
+    "Verify the exact C891 TAR.GZ, the C891 producer proof and the C839 proof. In a fresh case named C891-linux-current-delivery, restore run.py, revision.json and retained.json from the C891 proof and keep a copy of the retained C891 qualified.json. Use C891's documented Debian inputs. Run python3 -B <C891-case>/run.py prepare and then python3 -B <C891-case>/run.py native. The native phase reads retained.json and tests the retained TAR.GZ on the newly prepared disk.",
+    "Restore only qualify.py and seal.py from this proof to an empty C893 case in the same date directory as the fresh C891 case. Retain the pinned C820 workbench and Debian boot inputs, the C822 run.py and seal.py with their C795/C606 helpers, and the original test cards and read-only ISOs identified by the C839 recipe.",
+    "From the checkout, run python3 -B <case>/qualify.py stage, then python3 -B <case>/qualify.py exercise and python3 -B <case>/seal.py. The replay reuses the C891 disk and measures effective use against its 6 GiB budget and 18 GiB free-space floor.",
+    "Retire the shared C891 scratch with scripts/validation_scratch.py retire after all guest phases using it have shut down and their proofs have been verified. The recorded retired disk reflects the final state after C895 and can be restored for inspection."
+  ]
+}

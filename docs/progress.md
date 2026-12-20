@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes gravam e carregam entre si *Treasure Room* em GoW I e retomam o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização, com os GoWs reabrindo em 1× e 2× sem janela. Em `d929ba5`, os pacotes ARM64 e Linux passam em atualização, reparo, compilação e reabertura dos dois jogos nessas escalas. Ambos passam pela matriz sintética de opções e pelo ciclo incremental da CLI. | Qualificar o ZIP Windows da revisão de entrega. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
+| M7 | Os pacotes macOS e Linux de `9160551` passam em extração, reparo, atualização e nos testes sintéticos de opções da CLI e AOT incremental. Suas CLIs compilam os dois GoWs a partir das ISOs e reabrem cada cache em 1× e 2×. O ZIP Windows `274537b` reabre os dois jogos em Direct3D 12/WARP. | Qualificar o ZIP Windows da revisão de entrega. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -316,6 +316,14 @@ motores e mecanismos com uma terceira ISO comercial.
   O TAR.GZ Linux x86_64 de `9160551` passa na migração desde `67a9c62`,
   no reparo em Debian amd64 novo e nas 29 sondas sintéticas de
   Vulkan/Lavapipe. [C891](evidence/linux-x86-current-delivery-c891.json).
+  No mesmo Debian offline, a CLI do TAR.GZ recompila os dois GoWs. As
+  quatro reaberturas em 1× e 2× completam 600 quadros cada e repetem os
+  ciclos e contadores GS do C839. A instalação, os caches e os cartões de
+  teste foram preservados. [C893](evidence/linux-x86-current-retail-c893.json).
+  O C895 confere as opções da CLI do mesmo TAR.GZ e o encerramento do grupo
+  do runner com `--timeout 3`. O build incremental é cancelado e retomado
+  com chamadas VU1 interpretadas em 1 → 0 → 0 e RAM, ciclos e cartão
+  preservados. [C895](evidence/linux-x86-current-cli-c895.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da

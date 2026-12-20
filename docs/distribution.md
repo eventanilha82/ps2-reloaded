@@ -12,9 +12,9 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | ZIP `274537b` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | ZIP `9160551` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | ZIP `274537b` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | TAR.GZ `274537b` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | TAR.GZ `9160551` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
@@ -1114,6 +1114,20 @@ Um Debian amd64 novo, sem disco persistente e sem rede, confere 1.298 arquivos
 e reabre a CLI após reparar o launcher truncado. A extração preparada
 em Debian sob Rosetta passa 29 casos sintéticos em Vulkan/Lavapipe.
 [C891](evidence/linux-x86-current-delivery-c891.json).
+
+O C893 recompila GoW I e II pela CLI do mesmo TAR.GZ no Debian offline.
+As quatro reaberturas pelo cache completam 600 quadros em 1× e 2×, com
+Vulkan/Lavapipe e áudio SDL dummy. Ciclos e contadores do GS coincidem
+com o C839. Os oito grupos de processos encerram normalmente e os
+cartões, os caches e o inventário da instalação são preservados.
+[C893](evidence/linux-x86-current-retail-c893.json).
+
+O C895 testa as opções da CLI e o AOT incremental no mesmo disco Debian.
+A CLI encerra o grupo do runner com `--timeout 3`. O build interrompido é
+retomado e reduz as chamadas VU1 interpretadas de uma para zero, com iguais
+RAM e ciclos nas execuções qualificadas. Os 31 grupos de processos dos
+dois testes encerram. O cartão e o inventário passam na conferência final.
+[C895](evidence/linux-x86-current-cli-c895.json).
 
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e

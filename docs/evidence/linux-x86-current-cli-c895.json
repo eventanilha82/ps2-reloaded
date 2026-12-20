@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "id": "C895",
+  "date": "2026-12-20",
+  "scope": "Packaged CLI options and incremental AOT on C891 in offline Debian amd64 under Rosetta, reusing the stopped C893 disk.",
+  "parents": [
+    "docs/evidence/linux-x86-current-delivery-c891.json",
+    {
+      "file": ".work/m7-closeout/2026-12-20/C893-linux-current-retail/C893-linux-delivery-retail-proof.zip",
+      "sha256": "6bddf0111aec3e4651d937fb76432caa6cd426b1a1ab29ae3948d8e9800b756b",
+      "bytes": 54212,
+      "members": 57
+    }
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C891/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "48b8f4f0939ff4c748731c02bbc51ea956e37b46b8e31dcb4cda772264d9265b",
+    "bytes": 32186364,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1298,
+    "revision": "9160551711c15a5ad68aa9e01b8539171ef20669"
+  },
+  "inventory_unchanged": true,
+  "cli": {
+    "script_sha256": "8b6bd3d9da522c0562b7d3014aaae4140bee9290f1c4746e90ca73e33ae990bb",
+    "actual_runs": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "discovery_round_limit": {
+      "ceiling_1_actual_rounds": 1,
+      "ceiling_3_actual_rounds": 2,
+      "limited_observed_frames": 0,
+      "limited_observed_halt": "missing code at 0x00110000 (ra 0x00100014)",
+      "complete_observed_frames": 2,
+      "complete_observed_halt": "frame limit reached",
+      "limited_final_VU_interpreted_calls": 1,
+      "complete_final_VU_interpreted_calls": 0,
+      "final_FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "final_VU": 37,
+      "final_boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "limited_final_cycles": 40402403,
+      "both_cached_artifacts_preserved": true,
+      "whole_state_or_timing_equivalence_qualified": false
+    },
+    "invalid_discovery_bounds_refused_without_state": [
+      "zero-discovery-frames",
+      "zero-rounds",
+      "too-many-rounds"
+    ],
+    "invalid_bounds_refused_before_launch": [
+      "headless-without-frames",
+      "zero-frames",
+      "zero-timeout"
+    ],
+    "project_environment_and_explicit_precedence": true,
+    "inspection_did_not_create_state": true,
+    "timeout_seconds": 3,
+    "observed_native_group_exited": true,
+    "unchanged_cache_files": 5,
+    "process_groups_closed": 15,
+    "timeout_observed_wall_seconds": 3.795655
+  },
+  "incremental": {
+    "script_sha256": "8913a18280ae5627b24a524a7cee23cf1546510dbff71c6932256d8bf36eb145",
+    "default_mixer": "web-recomp",
+    "vu1_interpreted_calls": [
+      1,
+      0,
+      0
+    ],
+    "receipt_formats": [
+      2,
+      3,
+      3
+    ],
+    "actual_build_cancelled_and_retried": true,
+    "whole_ram_and_cycles_equal": true,
+    "memory_card_preserved": true,
+    "process_groups_closed": 16
+  },
+  "guest": {
+    "headless": true,
+    "offline": true,
+    "software_graphics": "Vulkan/Lavapipe",
+    "audio": "SDL dummy",
+    "closed": true,
+    "read_only_inputs": true,
+    "reused_C893_disk_inode": true,
+    "effective_peak_bytes": 4666437632
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C895-linux-current-cli/C895-linux-current-cli-proof.zip",
+    "sha256": "29bbdfe010b0ce44204a14acf726f05a300d3e9887a5407cb00860b553b03792",
+    "bytes": 37267,
+    "members": 54
+  },
+  "limits": "Synthetic profiles and software graphics in a prepared guest. Physical hardware, real audio and Windows release validation remain open.",
+  "reproduction": [
+    "Verify the exact C891 TAR.GZ and the sealed C893 and C868 proofs. Follow the C893 reproduction recipe to prepare a new C891 Debian disk with the retained TAR.GZ and seal the C893 retail replay. Keep the recorded C891 and C893 case names and restore qualify.py and seal.py from this proof to a fresh sibling in that date directory.",
+    "Run python3 -B <case>/qualify.py stage and then python3 -B <case>/qualify.py exercise. Give VFKit local virtualization access for the offline guest. The first restricted host invocation stopped before boot, and the successful invocation reused its staged inputs and the same disk inode.",
+    "Run python3 -B <case>/seal.py and verify the proof. Use scripts/validation_scratch.py retire with C891-linux-current-delivery/scratch.json and this proof after all guest phases have stopped. The retired disk records the final post-test state for inspection."
+  ]
+}

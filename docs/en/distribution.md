@@ -12,9 +12,9 @@ game executables, cards or developer caches.
 
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | `274537b` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | `9160551` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | `274537b` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | `274537b` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | `9160551` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap
@@ -1114,6 +1114,19 @@ A fresh Debian amd64 guest with no persistent disk or network verifies
 1,298 files and reopens the CLI after repairing the truncated launcher.
 The prepared Debian extraction under Rosetta passes 29 synthetic cases
 on Vulkan/Lavapipe. [C891](../evidence/linux-x86-current-delivery-c891.json).
+
+C893 recompiles GoW I and II with the CLI from that TAR.GZ in the offline
+Debian guest. The four cached boots complete 600 frames at 1× and 2× with
+Vulkan/Lavapipe and SDL dummy audio. Cycles and GS counters match C839.
+All eight command groups exit normally, and the test cards, caches and
+installation inventory are preserved. [C893](../evidence/linux-x86-current-retail-c893.json).
+
+C895 tests the CLI options and incremental AOT on the same Debian disk.
+The CLI shuts down the runner group after `--timeout 3`. The interrupted
+build resumes and reduces interpreted VU1 calls from one to zero, with
+matching RAM and cycles across the qualified runs. All 31 process groups
+from the two tests exit. The card and inventory pass the final check.
+[C895](../evidence/linux-x86-current-cli-c895.json).
 
 The macOS candidate is signed ad hoc for local tests. A channel that requires
 notarization needs Developer ID signing, Apple approval and verification of

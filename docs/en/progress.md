@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes write and cross-load *Treasure Room* in GoW I and resume the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `274537b` packages pass extraction, repair and upgrade, and both GoWs reopen at 1× and 2× headlessly. At `d929ba5`, the ARM64 and Linux packages pass upgrade, repair, and both game builds and boots at those scales. Both pass the synthetic CLI option matrix and incremental lifecycle. | Qualify the Windows ZIP of the delivery revision. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
+| M7 | The `9160551` macOS and Linux packages pass extraction, repair and upgrade, plus synthetic CLI option and incremental AOT checks. Their CLIs compile both GoWs from the ISOs and reopen each cache at 1× and 2×. The `274537b` Windows ZIP reopens both games in Direct3D 12/WARP. | Qualify the Windows ZIP of the delivery revision. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -318,6 +318,14 @@ engines and mechanisms with a third retail ISO.
   The Linux x86_64 TAR.GZ at `9160551` passes the upgrade from `67a9c62`,
   repair in a fresh Debian amd64 guest and 29 synthetic Vulkan/Lavapipe
   probes. [C891](../evidence/linux-x86-current-delivery-c891.json).
+  The TAR.GZ CLI recompiles both GoWs in the same offline Debian guest.
+  All four cached boots at 1× and 2× complete 600 frames and match the
+  C839 cycles and GS counters. The installation, caches and test cards
+  were preserved. [C893](../evidence/linux-x86-current-retail-c893.json).
+  C895 checks the CLI switches of the same TAR.GZ and the runner group
+  shutdown after `--timeout 3`. The incremental build is interrupted and
+  retried with VU1 interpreted calls at 1 → 0 → 0 and RAM, cycles, and the
+  test card preserved. [C895](../evidence/linux-x86-current-cli-c895.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts
