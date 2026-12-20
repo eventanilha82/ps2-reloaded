@@ -32,6 +32,12 @@ compara uma rodada AOT com duas e observa o encerramento do runner e de seu
 grupo após o prazo de 3 s. O cache e a ISO sintética permanecem íntegros.
 [C851](evidence/macos-metal-aligned-cli-c851.json).
 
+Os pacotes de `d929ba5` repetem a abertura e a recuperação da CLI em
+macOS ARM64 e Debian amd64. A CLI Metal compila GoW I e II e reabre os
+perfis em 1× e 2×. A CLI Linux recompila a ISO sintética de CRT. O replay
+em Vulkan/Lavapipe confere 29 casos.
+[Metal](evidence/macos-arm64-delivery-package-c861.json) · [Vulkan](evidence/linux-x86-delivery-package-c864.json).
+
 No Windows x86_64, a CLI extraída de `67a9c62` passa em `build-gs auto --iso`,
 `verify --native-gs` e `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 com uma ISO sintética. Omitir `--spu2` seleciona `web-recomp`. O teste usa

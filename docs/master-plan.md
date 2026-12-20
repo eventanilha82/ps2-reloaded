@@ -3182,6 +3182,11 @@ esticar a saída não atende ao critério.
   ALSA virtual. Os boots completam 900 quadros e preservam cartões
   e cache. O runtime registra underruns na fila de áudio da VM.
   [C849](evidence/linux-x86-aligned-window-alsa-c849.json).
+  O TAR.GZ de `d929ba5` repete atualização, extração limpa e reparo no
+  Debian amd64. O pacote contém 1.272 arquivos verificados. Uma extração
+  no guest preparado confere os 29 casos CRT de `SMODE1` nos registros do
+  guest e do GS, com Vulkan/Lavapipe e áudio dummy.
+  [C864](evidence/linux-x86-delivery-package-c864.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

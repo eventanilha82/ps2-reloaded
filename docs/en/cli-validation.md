@@ -31,6 +31,12 @@ compares one AOT round with two and observes the runner and its process
 group exit after the 3 s limit. The cached profile and synthetic ISO stay intact.
 [C851](../evidence/macos-metal-aligned-cli-c851.json).
 
+The `d929ba5` packages repeat CLI startup and repair on macOS ARM64 and
+Debian amd64. The Metal CLI builds GoW I and II and reopens both profiles
+at 1× and 2×. The Linux CLI builds the synthetic CRT ISO. The
+Vulkan/Lavapipe replay verifies 29 cases.
+[Metal](../evidence/macos-arm64-delivery-package-c861.json) · [Vulkan](../evidence/linux-x86-delivery-package-c864.json).
+
 On Windows x86_64, the extracted `67a9c62` CLI passes `build-gs auto --iso`,
 `verify --native-gs` and `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses

@@ -1075,6 +1075,12 @@ Metal boots at 1× and 2× match the C838 cycles, GS and VU1 counters. The
 cards and caches remain intact. The replay is headless with dummy audio.
 [C861](../evidence/macos-arm64-delivery-package-c861.json).
 
+The `d929ba5` Linux x86_64 TAR.GZ passes upgrade from `67a9c62`. An offline
+clean Debian amd64 guest with no persistent disk verifies 1,272 files and
+reopens the CLI after repairing the truncated executable. A separate
+Debian guest under Rosetta reproduces 29 synthetic CRT cases on
+Vulkan/Lavapipe. [C864](../evidence/linux-x86-delivery-package-c864.json).
+
 The macOS candidate is signed ad hoc for local tests. A channel that requires
 notarization needs Developer ID signing, Apple approval and verification of
 the notarized package. The identity remains unavailable on this host.

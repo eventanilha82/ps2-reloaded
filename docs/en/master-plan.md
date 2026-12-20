@@ -3144,6 +3144,11 @@ stretched output does not satisfy the requirement.
   ALSA sink. The boots complete 900 frames and preserve the cards and
   cache. The runtime reports audio queue underruns in the VM.
   [C849](../evidence/linux-x86-aligned-window-alsa-c849.json).
+  The `d929ba5` TAR.GZ repeats upgrade, clean extraction and repair in
+  Debian amd64. The package has 1,272 verified files. An extraction in the
+  prepared guest checks all 29 CRT `SMODE1` cases in the guest and the GS
+  on Vulkan/Lavapipe with dummy audio.
+  [C864](../evidence/linux-x86-delivery-package-c864.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "C864",
+  "date": "2026-12-20",
+  "scope": "Local Linux x86_64 candidate at d929ba5. Offline Debian amd64 build, upgrade and diskless clean recovery, with a separate Vulkan/Lavapipe synthetic execution in the prepared guest.",
+  "source": {
+    "revision": "d929ba5379654c7c976caf7a638d0d1aefec9c3e",
+    "tree": "3dc708e3b141013b4d6d9b45eaf1dc2b6356ecf6",
+    "files": 1171,
+    "manifest_sha256": "af72dc5533016fad240814de047edee549084c060a6a4672b1641641a46dab57"
+  },
+  "package": {
+    "file": "dist/ci/linux-x86_64/d929ba5379654c7c976caf7a638d0d1aefec9c3e-local-C864/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "90d477c7e002e7028c9add1a69521f5de2a9da1670ad29e4209f954b72557c45",
+    "bytes": 32135542,
+    "target": "x86_64-unknown-linux-gnu",
+    "inventory_files": 1272,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772"
+  },
+  "installation": {
+    "architecture": "Debian 12.15 amd64 under Rosetta",
+    "clean_guest_diskless_and_offline": true,
+    "unprepared_diagnostic_observed": true,
+    "truncated_launcher_refused_and_repaired": true,
+    "clean_launcher_reopened": true,
+    "upgrade_from": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "mixed_installation_refused": true,
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened_after_upgrade": true,
+    "persistent_markers_preserved_by_hash_and_mtime": 2,
+    "guest_processes_reaped": 4
+  },
+  "native": {
+    "cases": 29,
+    "frames_per_case": 4,
+    "verified_guest_and_GS_SMODE1": true,
+    "runner_sha256": "2ede7a172b303248fe4e8d556fd75fa43a244ac9fb94a0bf8b101d5e40653e99",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "inventory_verified_before_and_after": true,
+    "closed_cli_and_runner_commands": 31,
+    "graphics": "Vulkan/Lavapipe",
+    "audio": "SDL dummy"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C864-linux-delivery-package/C864-linux-delivery-package-proof.zip",
+    "sha256": "36ec2dbcef8f78b7c9510b54a08696d1c2785a543b3642b78515f05cc7d783ae",
+    "bytes": 136202,
+    "members": 153
+  },
+  "reproduction": [
+    "Retain the C820 workbench.py, qualification.py, native-phase.py and crt-vulkan.py recipes, the C831 align.py recipe, and the pinned VM boot assets and dependencies used by C820.",
+    "Restore run.py, seal.py and revision.json from the proof into a C864 sibling. On the prepared Mac, run python3 -B <case>/run.py prepare, qualify and native in order, followed by python3 -B <case>/seal.py. The recipe reserves a single sparse guest disk, uses network during preparation only, and leaves the original package untouched on replay."
+  ],
+  "limits": [
+    "The exact package was tested in virtual guests with software Vulkan and dummy audio. The reference games on this revision, physical x86_64 hardware, and the delivery CI remain separate gates."
+  ]
+}

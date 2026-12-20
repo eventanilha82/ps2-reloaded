@@ -1075,6 +1075,12 @@ boots de 1.500 quadros em Metal 1× e 2× repetem os ciclos, contadores do GS
 e da VU1 do C838, com os cartões e caches preservados. A medição usa
 áudio dummy e execução sem janela. [C861](evidence/macos-arm64-delivery-package-c861.json).
 
+O TAR.GZ Linux x86_64 de `d929ba5` passa em atualização desde `67a9c62`.
+Um Debian amd64 limpo, sem rede e sem disco persistente, confere os 1.272
+arquivos e reabre a CLI após reparar o executável truncado. Uma sessão
+separada em Debian sob Rosetta reproduz 29 casos sintéticos CRT em
+Vulkan/Lavapipe. [C864](evidence/linux-x86-delivery-package-c864.json).
+
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e
 validação do pacote notarizado. A identidade segue indisponível neste host.

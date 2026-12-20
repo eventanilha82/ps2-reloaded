@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the hall barrier in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `274537b` packages pass extraction, repair and upgrade, and both GoWs reopen at 1× and 2× headlessly. The `d929ba5` ARM64 ZIP repeats extraction, repair and execution of both games. Linux X11 and virtual ALSA pass functional tests. | Complete CI, CLI coverage and installation/recovery on the delivery revision, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
+| M7 | All three `274537b` packages pass extraction, repair and upgrade, and both GoWs reopen at 1× and 2× headlessly. At `d929ba5`, the ARM64 ZIP repeats extraction, repair and both game builds and boots. The Linux TAR.GZ passes upgrade and repair and verifies 29 synthetic Vulkan/Lavapipe cases. | Test both GoWs on this Linux TAR.GZ and qualify the `d929ba5` Windows ZIP. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -295,6 +295,10 @@ engines and mechanisms with a third retail ISO.
   ALSA sink. Both complete 900 frames with cards intact. The VM test
   reports runtime audio queue underruns.
   [C849](../evidence/linux-x86-aligned-window-alsa-c849.json).
+  C864 builds the `d929ba5` Linux TAR.GZ and upgrades from `67a9c62`.
+  A clean Debian amd64 guest verifies 1,272 files and reopens the CLI
+  after repair. A prepared extraction passes 29 synthetic CRT cases on
+  Vulkan/Lavapipe. [C864](../evidence/linux-x86-delivery-package-c864.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts
