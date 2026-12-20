@@ -13,7 +13,7 @@ game executables, cards or developer caches.
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | `9160551` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | `274537b` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | `9160551` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | `9160551` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
@@ -1127,6 +1127,15 @@ build resumes and reduces interpreted VU1 calls from one to zero, with
 matching RAM and cycles across the qualified runs. All 31 process groups
 from the two tests exit. The card and inventory pass the final check.
 [C895](../evidence/linux-x86-current-cli-c895.json).
+
+C889 builds the `9160551` Windows x86_64 ZIP with MSVC in an offline VM.
+The PE32+ AMD64 CLI opens in a clean Windows Server 2022 x64 guest
+without elevation or build tools and with no detected VC x64 redistributable.
+The test verifies 1,305 files, repairs the truncated launcher and rejects
+a mixed installation. Restoring the original `274537b` manifest lets the
+previous installation verify and reopen its CLI. The managed upgrade
+preserves the test markers and reopens the new CLI.
+[C889](../evidence/windows-x86-current-delivery-c889.json).
 
 The macOS candidate is signed ad hoc for local tests. A channel that requires
 notarization needs Developer ID signing, Apple approval and verification of

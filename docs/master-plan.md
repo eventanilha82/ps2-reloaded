@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Mac e Linux de `9160551` passam em extração, abertura, reparo e atualização. As duas CLIs compilam GoW I e II e reabrem os caches em 1× e 2× sem janela. O ZIP Windows de `274537b` reabre os dois GoWs em D3D12/WARP. Windows da revisão atual, CI final, aceites físicos x86_64 e confiança Apple conforme o canal seguem abertos. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três pacotes de `9160551` passam em extração, abertura, reparo e atualização. As CLIs Mac e Linux compilam GoW I e II e reabrem os caches em 1× e 2× sem janela. Execução do ZIP Windows atual em D3D12/WARP, CI final, aceites físicos x86_64 e confiança Apple conforme o canal seguem abertos. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3303,6 +3303,11 @@ esticar a saída não atende ao critério.
   retomada do build incremental do mesmo TAR.GZ. A VU1 passa de uma
   chamada interpretada para zero. RAM, ciclos, cartão e inventário
   conferem. [C895](evidence/linux-x86-current-cli-c895.json).
+  O C889 produz o ZIP Windows x86_64 de `9160551` offline com MSVC. Na
+  VM limpa, a CLI abre sem elevação. A verificação confere 1.305 arquivos,
+  repara o launcher truncado e passa na atualização desde `274537b`,
+  com dois marcadores de cache e save preservados.
+  [C889](evidence/windows-x86-current-delivery-c889.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "C889",
+  "date": "2026-12-20",
+  "scope": "Windows x86_64 delivery ZIP built offline with MSVC, with clean offline CLI open, repair and managed upgrade.",
+  "source": {
+    "source_commit": "9160551711c15a5ad68aa9e01b8539171ef20669",
+    "source_tree": "c536f014f9b3c5ab26798e01d4143a7b0f643aef",
+    "source_files": 1197
+  },
+  "package": {
+    "file": "dist/ci/windows-x86_64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C889/ps2-reloaded-windows-x86_64-1797809740770247900.zip",
+    "sha256": "de791c21cc6d2b48df208c909192a13cc1c6d1760753cd85f924facb3ec79dff",
+    "bytes": 58410857,
+    "inventory_files": 1305,
+    "launcher": {
+      "format": "PE32+ AMD64",
+      "bytes": 4902400,
+      "sha256": "61c8c95c8b6e05bdbeb721404d4be15332daf8b2028486d527334543ec584d42",
+      "inventory_count": 1305
+    }
+  },
+  "producer": {
+    "msvc_installer_SHA256": "83fd908a87523ed6430a7ab69473ff075ee55f04b69d7c6ee0cee1b9a30aa2f0",
+    "installer_exit": 0,
+    "clang": "clang version 19.1.5",
+    "cmake": "cmake version 3.31.6-msvc6",
+    "ninja": "1.12.1",
+    "offline": true,
+    "source_media_manifest_SHA256": "496e71272af51df6a6c538a30c6a3bf23c00e4685b859e28042c5863dbe86ed8",
+    "guest_exited_normally": true,
+    "protected_backing_disks_unchanged": true,
+    "cli_opened_after_repair": true,
+    "persisted_save_and_cache_markers": 2,
+    "commands_reaped": 21,
+    "serial_sha256": "4a536225b364008d47c0b97da918fa296db40eccb73dfb4e28c0be44b285af0d"
+  },
+  "consumer": {
+    "environment": {
+      "elevated": false,
+      "online_adapters": 0,
+      "path": "Windows-only",
+      "prepared_checkout_present": false,
+      "build": "20348",
+      "cpu_architecture": 9,
+      "new_install_root": true,
+      "build_tools_present": false,
+      "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+      "developer_tools_on_path": 0,
+      "msvc_redist": false
+    },
+    "devices": {
+      "d3d12_dll_present": true,
+      "audio": [],
+      "video": [
+        {
+          "Name": "Microsoft Basic Display Adapter",
+          "Status": "OK"
+        }
+      ]
+    },
+    "test": {
+      "extraction_opened_cli": true,
+      "retained_sha_size_and_mtime": 2,
+      "reopened": true,
+      "launcher_sha256": "61c8c95c8b6e05bdbeb721404d4be15332daf8b2028486d527334543ec584d42",
+      "inventory_count": 1305,
+      "corrupt_bytes": 128
+    },
+    "upgrade": {
+      "predecessor_reopened_after_rollback": true,
+      "from_version": "ps2-reloaded 0.1.0",
+      "to_revision": "9160551711c15a5ad68aa9e01b8539171ef20669",
+      "from_archive_sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+      "to_launcher_sha256": "61c8c95c8b6e05bdbeb721404d4be15332daf8b2028486d527334543ec584d42",
+      "from_files": 1255,
+      "to_files": 1305,
+      "mixed_rejected_member": "bin/ps2-reloaded.exe",
+      "changed": 21,
+      "from_launcher_sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+      "retained_sha_size_and_mtime": 2,
+      "to_version": "ps2-reloaded 0.1.0",
+      "from_revision": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+      "to_archive_sha256": "de791c21cc6d2b48df208c909192a13cc1c6d1760753cd85f924facb3ec79dff",
+      "candidate_reopened": true,
+      "retired": 0,
+      "added": 50
+    },
+    "optical_media_read_only": true,
+    "guest_exited_normally": true,
+    "protected_backing_disk_unchanged": true,
+    "serial_sha256": "d6c56d2ca10c163f85a92b732826f5e869832d7f65c53c519bd9f663863d47cb"
+  },
+  "proofs": {
+    "producer": {
+      "path": ".work/m7-closeout/2026-12-20/C889-windows-delivery/C889-windows-builder-proof.zip",
+      "sha256": "312d61ea058d3a2719dec1f0df9242f74c4e9f932c72fa60013ac67dcfed7403",
+      "bytes": 97533,
+      "files": 25
+    },
+    "consumer": {
+      "path": ".work/m7-closeout/2026-12-20/C889-windows-delivery/C889-windows-clean-consumer-proof.zip",
+      "sha256": "230f15d5e6f0dfe38ea225e42ffcfdc3e1e101edf0824de4cd63749b92491195",
+      "bytes": 19005,
+      "files": 14
+    }
+  },
+  "reproduction": [
+    "Verify the retained ZIP and both local proofs by SHA-256. The C889 private recipe records the pinned Windows evaluation ISO, UTM/QEMU, signed Microsoft bootstrap, and the exact source tree and offline tools. Before rebuilding the production media in an isolated clone, place HEAD and the local main at 9160551711c15a5ad68aa9e01b8539171ef20669. The stage-package.py script checks that both refs agree with offline-host-inputs.json and that the checkout is clean.",
+    "Follow the C889 RECEITA.md production and clean consumer steps. For a consumer-only replay, use a fresh stopped Windows foundation, the retained ZIP and receipt in candidate/, the C889 package-inputs.json and package-qualified.json, and the verified predecessor ZIP from 274537b. Compare the receipts for extraction, truncation, mixed-install rejection, manifest restoration and managed upgrade.",
+    "Preserve the local proof ZIPs and candidate; shut down the guest before moving its disposable media or overlay to the macOS Trash."
+  ],
+  "limits": "Clean, offline CLI and installation lifecycle in a Windows Server 2022 x64 VM. Direct3D 12 runtime, retail boot, physical graphics and audio, and release CI have separate acceptance."
+}

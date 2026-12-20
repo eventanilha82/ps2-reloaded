@@ -13,7 +13,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | ZIP `9160551` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | ZIP `274537b` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | ZIP `9160551` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | TAR.GZ `9160551` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
@@ -1128,6 +1128,15 @@ retomado e reduz as chamadas VU1 interpretadas de uma para zero, com iguais
 RAM e ciclos nas execuções qualificadas. Os 31 grupos de processos dos
 dois testes encerram. O cartão e o inventário passam na conferência final.
 [C895](evidence/linux-x86-current-cli-c895.json).
+
+O C889 compila o ZIP Windows x86_64 de `9160551` com MSVC, em uma VM
+sem rede. Em Windows Server 2022 x64 limpo, a CLI PE32+ AMD64 abre sem
+elevação, sem ferramentas de build e sem redistribuível VC x64 detectado.
+O teste confere 1.305 arquivos, repara o launcher truncado e recusa a
+instalação mista. Restaurar o manifesto original de `274537b` permite
+revalidar a instalação anterior e reabrir a CLI. A atualização gerenciada
+preserva os marcadores de teste e reabre a nova CLI.
+[C889](evidence/windows-x86-current-delivery-c889.json).
 
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e
