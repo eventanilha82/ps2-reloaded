@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "id": "C881",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Repeat the lower route on the second pillar in Reloaded and test the jump to the broken bridge in both runtimes.",
+  "parents": {
+    "second_pillar_rim": "docs/evidence/gow1-athens-second-pillar-rim-c880.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": {
+    "lower_route": "Reloaded repeats the PCSX2 lower route from C880 and reaches the same side of the second pillar facing the bridge. Frames 49296, 49374 and 49452 show the route.",
+    "pcsx2": "After climbing, a lateral double jump with Cross at offsets 136 and 158 reaches the broken bridge. Frames 49800, 49840 and 49880 show takeoff, approach and grip. A new replay climbs the lip. Frame 50271 shows Kratos standing on the bridge and the replay stops at 50302.",
+    "native": "With the same sequence from its bridge-facing checkpoint, Reloaded leaves the vines and falls. A projectile is visible near the in-air position at frame 49680. Delaying the lateral input and both Cross presses by 34 frames leaves Kratos attached to the pillar."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 49183,
+        "sha256": "86014e8a815551b560580602d7fee5b99e14e54fb7941d3aa3fbad104490fa75",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "lower-edge": [
+          49504,
+          243565605725,
+          "frame limit reached"
+        ],
+        "bridge-jump": [
+          49864,
+          245336848922,
+          "frame limit reached"
+        ],
+        "bridge-delay": [
+          49864,
+          245336848924,
+          "frame limit reached"
+        ]
+      },
+      "health_by_checkpoint": {
+        "start": 24,
+        "lower-edge": 24,
+        "bridge-jump": 18,
+        "bridge-delay": 12
+      },
+      "continuation": {
+        "frame": 49503,
+        "sha256": "404c12dbab9115903f30dd49e6d8da31f6648ea318ad0ce1d60d2db5e891a143",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 45059178,
+        "member": "native/lower-edge/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 49642,
+        "sha256": "9e662614a7909deabfc982467a9da70aff3e0f7a0130d1b36de9487eaceb34ec",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "bridge-jump": [
+          50002,
+          246015516285,
+          "frame limit reached"
+        ],
+        "bridge-mantle": [
+          50302,
+          247491552285,
+          "frame limit reached"
+        ]
+      },
+      "health_by_checkpoint": {
+        "start": 40,
+        "bridge-jump": 36,
+        "bridge-mantle": 36
+      },
+      "continuation": {
+        "frame": 50302,
+        "sha256": "66e08540768c4d6d05bb47be1e0b77ea2b836c8e76d4808ecb26181b502f6a78",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 17895572,
+        "member": "pcsx2/bridge-mantle/reference-end.p2s"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C881-athens-bridge-approach/C881-athens-bridge-approach-proof.zip",
+    "sha256": "977d2624549c9342e5e2326684d7ac97562db5907a6a915ddbb4051c23d380d7",
+    "bytes": 57570602,
+    "members": 58
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 417017856
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C881-athens-bridge-approach/run.py",
+    "prerequisites": "Keep the C880 proof and qualified.json, the replay helpers through C869 and the C823 route helper, the C789 and C417 archives, and the pinned native runner and read-only ISO named in the proof.",
+    "commands": [
+      "Extract the method script, selection and plans by basename into a fresh sibling.",
+      "Reserve the temporary directory with python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c881-mac.",
+      "Run prepare. Execute lower-edge.json, native-bridge-jump.json and native-bridge-delay.json with native --plan. Execute bridge-jump.json and bridge-mantle.json with pcsx2 --plan. Run seal."
+    ],
+    "input_plan_sha256": {
+      "bridge-jump.json": "46e91505826f0d7857f9425eb514ec4f08dbf423a7fad7a19e143d4c0ed8430f",
+      "bridge-mantle.json": "3a8ee43e82e17749314fbf3560a1cb21e23465d77728f2ebbf272828a16a8edf",
+      "lower-edge.json": "3374d82758f1e3ed769b0a320a9e6f97972fe51ca7d5414b3419d4a39920b0d9",
+      "native-bridge-delay.json": "741b3cd66b4d1f7ef52183ff249ed43ece90152c917b544e0dc29bb450b980d1",
+      "native-bridge-jump.json": "b50e36e911436db2f5a36bd014065cf9de24970cf53d57aad12299cf199c03d3"
+    }
+  },
+  "limits": "The approach commands and route are paired. The bridge crossing succeeds in PCSX2 in this case. Native bridge crossing, the next in-game save and full campaign acceptance remain open."
+}

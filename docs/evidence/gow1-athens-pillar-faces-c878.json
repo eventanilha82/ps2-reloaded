@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "id": "C878",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Traverse the first Athens pillar from the upper vines and compare takeoff toward the next pillar in headless Reloaded Metal 2× and pinned PCSX2 software.",
+  "parents": {
+    "upper_vines": "docs/evidence/gow1-athens-upper-vines-c877.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": {
+    "right_face": "The same 142-frame full-right input moves Kratos around the first pillar in both runtimes. The ledge with the red chest and the separate vine-covered pillar are visible at frames 47982 in Reloaded and 48114 in PCSX2. Both continuations retain the first pillar grip.",
+    "reference_down_left": "The separate down-and-left trial remains on the first pillar without reaching the ledge.",
+    "next_pillar": "The shared takeoff with an initial backward input ends in a fall in both runtimes. Reloaded frames 48280 and 48320 and PCSX2 frames 48400 and 48440 show departure and descent. A projectile is visible next to Kratos in the Reloaded air sample.",
+    "native_variants": "An added forward input in the air still ends in a fall. Ascent before the later takeoff leaves Kratos attached to the first pillar at the end of the other variant."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 47893,
+        "sha256": "4953fe1eb4c01c41000d2bc971ef6ba9c448120ebcc4db281031950395054aa0",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "right": [
+          48164,
+          236972644923,
+          "frame limit reached"
+        ],
+        "next-pillar": [
+          48524,
+          238743888121,
+          "frame limit reached"
+        ],
+        "next-forward": [
+          48524,
+          238743888123,
+          "frame limit reached"
+        ],
+        "next-high": [
+          48560,
+          238921012445,
+          "frame limit reached"
+        ]
+      },
+      "continuation": {
+        "frame": 48163,
+        "sha256": "4acf4dab65d2c9edec7c74bf2f8a17ab78c49b2a685bd9211c1b17488bfddb50",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 45435148,
+        "member": "native/right/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 48032,
+        "sha256": "db7bc0ed3b0d4b5cec84b63aee87d2652170a26fec367268283ae06cd7fa1e4d",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "down-left": [
+          48302,
+          237651312285,
+          "frame limit reached"
+        ],
+        "right": [
+          48302,
+          237651312285,
+          "frame limit reached"
+        ],
+        "next-pillar": [
+          48662,
+          239422555485,
+          "frame limit reached"
+        ]
+      },
+      "continuation": {
+        "frame": 48302,
+        "sha256": "95f2eeb158c98e0aede747642c5121f06fead2cb8c0f5db5620715691f02dd5c",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 18285474,
+        "member": "pcsx2/right/reference-end.p2s"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C878-athens-pillar-faces/C878-athens-pillar-faces-proof.zip",
+    "sha256": "0fbb3eb490a304f0a6f22c7051ea39a83769bb6d22a2647a297e2730f930ce42",
+    "bytes": 65771247,
+    "members": 77
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 543600640
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C878-athens-pillar-faces/run.py",
+    "prerequisites": "Keep the C877 proof, qualified.json and replay helpers through C869, the C823 route helper, the C789 and C417 archives, and the pinned native runner and read-only ISO named in the proof.",
+    "commands": [
+      "Extract the method script, selection and plans by basename into a fresh sibling.",
+      "Reserve the temporary directory with python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c878-mac.",
+      "Run prepare, then replay right.json for each runtime. Run down-left.json in PCSX2 and native-next-pillar.json in both runtimes. Run next-pillar-forward.json and next-pillar-high.json in Reloaded. Run seal."
+    ],
+    "input_plan_sha256": {
+      "down-left.json": "d9a9d9a7b6b111b62b55bd226751fee6a8e9a897cd15f3c189b580680e56cca3",
+      "native-next-pillar.json": "300735973f9aee037367b2b43f6dab4c4bd2c7e7fc562eaf845897450098799a",
+      "next-pillar-forward.json": "11a475473248b2cb3c02af1b6bbf6670ef161513b32c71f4ed0d2525ad7801ad",
+      "next-pillar-high.json": "ad0ae696a0ea0137d2d0c36cd71edc1029cfa5aaba0ed73758e08189edd207da",
+      "right.json": "962b5bbd63630335ab65290cd0dd464c49b3937d0c4f11c8901726219300f7aa"
+    }
+  },
+  "limits": "These replays qualify visual progression around the first pillar and a shared failed takeoff. Timing and state equivalence, transfer to the next pillar, the next in-game save and full campaign acceptance remain open."
+}

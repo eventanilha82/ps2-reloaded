@@ -365,13 +365,19 @@ andamento. Os checkpoints registram vida 82 no Reloaded e 100 no PCSX2.
 Dos checkpoints do combate, o Reloaded sai do canto junto à barreira
 e chega à base da escada de madeira. A sequência de subida leva Kratos
 aos degraus no PCSX2. No Reloaded, a mesma sequência começa em outra
-posição e Kratos volta à base depois do salto. A vitória e o próximo
-save continuam pendentes.
+posição e Kratos volta à base depois do salto.
 [Escada na sala dos telhados](evidence/gow1-athens-wraith-grabs-c814.json).
 Na retomada seguinte, o Reloaded contorna a base e sobe a escada. Os
 dois runtimes chegam ao patamar superior de madeira e avançam até a
 abertura junto à tocha. Os dois pontos de retomada foram preservados.
 [Patamar superior](evidence/gow1-athens-stair-landing-c815.json).
+Os dois runtimes atravessam entre os pilares, sobem na ponte e entram na
+sala de gravação. O PCSX2 grava *Treasure Room* numa cópia do cartão, e
+o Reloaded reabre essa gravação pelo menu num processo novo. A gravação
+pelo Reloaded e o carregamento inverso seguem em validação.
+[Travessia](evidence/gow1-athens-second-pillar-c879.json) ·
+[Ponte e estrada](evidence/gow1-athens-east-road-c882.json) ·
+[Save e retomada](evidence/gow1-athens-treasure-room-save-c884.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

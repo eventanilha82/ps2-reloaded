@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "id": "C880",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Compare movement on the second Athens pillar in headless Reloaded Metal 2× and pinned PCSX2 software.",
+  "parents": {
+    "second_pillar": "docs/evidence/gow1-athens-second-pillar-c879.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": {
+    "upper_route": "The shared attempt to climb and turn right stays on the arrival face while archers fire. The separate Reloaded leftward input also stays on that face.",
+    "lower_route": "The shared down-and-right sequence moves both runtimes to the lower patch on the arrival side. In the next PCSX2 replay, continuing down before turning right takes Kratos around the column and exposes the broken bridge. Frames 49413, 49491 and 49569 show the route. The continued lower route is the PCSX2 checkpoint; Reloaded keeps the earlier checkpoint on the lower patch."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 48883,
+        "sha256": "db3634d682e094819d1df5a8357648a6259ceed21b6aee59e174775fbd707e14",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "upper-right": [
+          49334,
+          242729185324,
+          "frame limit reached"
+        ],
+        "left": [
+          49184,
+          241991167325,
+          "frame limit reached"
+        ],
+        "lower-right": [
+          49184,
+          241991167324,
+          "frame limit reached"
+        ]
+      },
+      "health_by_checkpoint": {
+        "start": 32,
+        "upper-right": 18,
+        "left": 22,
+        "lower-right": 24
+      },
+      "continuation": {
+        "frame": 49183,
+        "sha256": "86014e8a815551b560580602d7fee5b99e14e54fb7941d3aa3fbad104490fa75",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 45437022,
+        "member": "native/lower-right/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 49022,
+        "sha256": "20e895a4cf781f0275a0cfa81999badeac9d615ab44b1b035e62dfe2b282de53",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "upper-right": [
+          49472,
+          243407852685,
+          "frame limit reached"
+        ],
+        "lower-right": [
+          49322,
+          242669834685,
+          "frame limit reached"
+        ],
+        "lower-edge": [
+          49642,
+          244244273085,
+          "frame limit reached"
+        ]
+      },
+      "health_by_checkpoint": {
+        "start": 46,
+        "upper-right": 34,
+        "lower-right": 40,
+        "lower-edge": 40
+      },
+      "continuation": {
+        "frame": 49642,
+        "sha256": "9e662614a7909deabfc982467a9da70aff3e0f7a0130d1b36de9487eaceb34ec",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 18238982,
+        "member": "pcsx2/lower-edge/reference-end.p2s"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C880-athens-second-pillar/C880-athens-second-pillar-proof.zip",
+    "sha256": "ed13d653d4d85272b4b3db3618156d9a49ee9b1b69b8cf8b1a5e718950089ced",
+    "bytes": 60953696,
+    "members": 65
+  },
+  "scratch": {
+    "budget_bytes": 536870912,
+    "allocated_bytes_moved": 473829376
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C880-athens-second-pillar/run.py",
+    "prerequisites": "Keep the C879 proof and qualified.json, the replay helpers through C869 and the C823 route helper, the C789 and C417 archives, and the pinned native runner and read-only ISO named in the proof.",
+    "commands": [
+      "Extract the method script, selection and plans by basename into a fresh sibling.",
+      "Reserve the temporary directory with python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 512 --reserve-mib 18432 --prefix ps2-c880-mac.",
+      "Run prepare. Run upper-right.json and lower-right.json in both runtimes with --plan, and left.json in Reloaded. Finish the PCSX2 branch with continue-lower-right.json. Run seal."
+    ],
+    "input_plan_sha256": {
+      "continue-lower-right.json": "f05f9bd80f8a405b334c485c378e0a544ff031d2e778c48dc4415afc27ad982e",
+      "left.json": "08dfbc4246612c8d3e73b1f4ac6ff5b3a081a743657734decf38ed70e24dc871",
+      "lower-right.json": "31d73b2b185770b93020277a761032a4991c006155bb6aad8d3993f116bb709d",
+      "upper-right.json": "7c60774845c6fcec4c1672f11e43066292e49534d2e72b3f830e06583c1a5c81"
+    }
+  },
+  "limits": "Checkpoints are at different positions. The continued lower route in Reloaded, the bridge jump, the next in-game save and full campaign acceptance remain open."
+}

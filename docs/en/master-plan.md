@@ -956,6 +956,35 @@ open while independent work may continue.
   checkpoints preserve the memory cards. The balcony and the next save
   remain open.
   [C877](../evidence/gow1-athens-upper-vines-c877.json).
+  In C878, the same input takes both runtimes around the right side of
+  the first pillar. The jump with a backward lead-in ends in a fall in
+  both. [C878](../evidence/gow1-athens-pillar-faces-c878.json).
+  In C879, both reach the edge side-on. Holding right through a double
+  jump with 22 frames between Cross presses takes both to the vines on
+  the second pillar. The checkpoints preserve both memory cards.
+  [C879](../evidence/gow1-athens-second-pillar-c879.json).
+  In C880, the climb and upper traverse leave both runtimes on the arrival
+  face. The lower vines take PCSX2 around to the side that faces the bridge.
+  [C880](../evidence/gow1-athens-second-pillar-rim-c880.json).
+  In C881, Reloaded repeats the lower route to the same side. PCSX2
+  crosses the gap, grabs the lip and climbs onto the bridge. The initial
+  jump in Reloaded ends in a fall and the delayed trial stays on the
+  vines. The checkpoints preserve the memory cards.
+  [C881](../evidence/gow1-athens-broken-bridge-c881.json).
+  In C882, Reloaded climbs for less time, moves the jump inputs 59 frames
+  earlier, grabs the lip and climbs onto the bridge. PCSX2 follows the road
+  and enters the save-point building. Both memory cards remain intact.
+  Reloaded records 24 interpreted VU1 calls on the bridge and road.
+  [C882](../evidence/gow1-athens-east-road-c882.json).
+  In C883, Reloaded enters the same room. In PCSX2, breaking the barrels
+  gives access to the save point. R2 opens the confirmation and Cross
+  opens the selection for memory card 1. The card keeps its input hash.
+  [C883](../evidence/gow1-athens-rooftops-altar-c883.json).
+  In C884, PCSX2 writes the first slot on a memory-card copy. A new
+  Reloaded process loads *Treasure Room* through the menu and returns to
+  the same save point. The copy retains its hash after loading.
+  A Reloaded write and the reverse load remain open.
+  [C884](../evidence/gow1-athens-treasure-room-save-c884.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

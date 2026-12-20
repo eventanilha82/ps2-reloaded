@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "C882",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Verify the native crossing to the broken bridge and continue on the Athens road toward the save room.",
+  "parents": {
+    "bridge_approach": "docs/evidence/gow1-athens-broken-bridge-c881.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": {
+    "native_bridge": "Shortening the ascent and moving the rightward double jump 59 frames earlier than the first C881 attempt reaches the bridge lip. Frames 49632, 49664 and 49696 show approach and the held lip. The next replay climbs over it and reaches the fence on the road at frame 50317. The native road replay records 24 interpreted VU1 calls.",
+    "pcsx2_room": "After walking to the fence, PCSX2 passes the chest and enters the building. Frame 50976 shows the lit doorway and frame 51120 shows Kratos inside. The R2 probe from this position leaves gameplay on screen, and the memory card remains unchanged."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 49503,
+        "sha256": "404c12dbab9115903f30dd49e6d8da31f6648ea318ad0ce1d60d2db5e891a143",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "early-bridge": [
+          49804,
+          245041641724,
+          "frame limit reached"
+        ],
+        "road-up": [
+          50404,
+          247993713726,
+          "frame limit reached"
+        ]
+      },
+      "health_by_checkpoint": {
+        "start": 24,
+        "early-bridge": 24,
+        "road-up": 24
+      },
+      "continuation": {
+        "frame": 50403,
+        "sha256": "9ec83fbe8cc801925b7807976f67040f81f7efff421b3fd18861746778d85c0d",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 44633738,
+        "member": "native/road-up/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 50302,
+        "sha256": "66e08540768c4d6d05bb47be1e0b77ea2b836c8e76d4808ecb26181b502f6a78",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "road": [
+          50602,
+          248967588285,
+          "frame limit reached"
+        ],
+        "doorway": [
+          50932,
+          250591227885,
+          "frame limit reached"
+        ],
+        "save-room": [
+          51252,
+          252165666285,
+          "frame limit reached"
+        ]
+      },
+      "health_by_checkpoint": {
+        "start": 36,
+        "road": 36,
+        "doorway": 36,
+        "save-room": 36
+      },
+      "continuation": {
+        "frame": 51252,
+        "sha256": "8bcd1c4e4bb5e9dd5d5812dbdcf817bef20cce8223961f50f1efe67d1b199d25",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 17539614,
+        "member": "pcsx2/save-room/reference-end.p2s"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 24,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C882-athens-east-road/C882-athens-east-road-proof.zip",
+    "sha256": "4bb892524be8bdf31bedc2f63482b310b104366763b6c62559a88ab1545b8ad3",
+    "bytes": 55069424,
+    "members": 61
+  },
+  "scratch": {
+    "budget_bytes": 452984832,
+    "allocated_bytes_moved": 394399744
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C882-athens-east-road/run.py",
+    "prerequisites": "Keep the C881 proof and qualified.json, the helpers through C869 and the C823 route helper, the C789 and C417 archives, and the pinned native runner and read-only ISO named in the proof.",
+    "commands": [
+      "Extract the method script, selection and plans by basename into a fresh sibling.",
+      "Reserve the temporary directory with python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 432 --reserve-mib 18432 --prefix ps2-c882-mac.",
+      "Run prepare. Execute early-bridge-jump.json and native-road.json with native --plan. Execute road.json, doorway.json and save-room.json with pcsx2 --plan. Run seal."
+    ],
+    "input_plan_sha256": {
+      "doorway.json": "c12a520843b86408ccc7a37eb41ce9043bbf0ac0fc2005ffb182f4853e8e1528",
+      "early-bridge-jump.json": "f4f7bbfc0d971cc1920917c1be173937f83965522f61d4c48613adff6d5e529c",
+      "native-road.json": "bf2e7a56f5e634c43d12545ea4822a2e5ec43121068e96deb0dec5c296f0a47c",
+      "road.json": "ad1f9842c2027cd8b3f97a82b6dcb1ee4ce8ec939f2473b4c6f9d2d19d8c5d88",
+      "save-room.json": "f63ec26f5890594995ccb0a2d79757b18002dcd120b23bd467ff3567a062b480"
+    }
+  },
+  "limits": "The replays reach the road in both runtimes with independent approaches to the bridge. The retained PCSX2 checkpoint is just inside the save room, and the Reloaded checkpoint is before the entrance. Save writing, cross-loading and full campaign acceptance remain open."
+}

@@ -963,6 +963,35 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os dois checkpoints na parte alta preservam os cartões. A sacada e o
   próximo save seguem em validação.
   [C877](evidence/gow1-athens-upper-vines-c877.json).
+  No C878, o mesmo comando contorna o primeiro pilar pela direita nos dois
+  runtimes. O salto com início para trás termina em queda nos dois.
+  [C878](evidence/gow1-athens-pillar-faces-c878.json).
+  No C879, os dois chegam de perfil à borda. O salto duplo mantendo o
+  analógico à direita leva ambos à trepadeira do segundo pilar, com
+  22 quadros entre os comandos de Cruz. A retomada preserva os cartões.
+  [C879](evidence/gow1-athens-second-pillar-c879.json).
+  No C880, a subida e o contorno por cima mantêm os dois na face de
+  chegada. A rota pela trepadeira mais baixa leva o PCSX2 ao lado que dá
+  para a ponte. [C880](evidence/gow1-athens-second-pillar-rim-c880.json).
+  No C881, o Reloaded repete a rota baixa e chega ao mesmo lado. O
+  PCSX2 atravessa o vão, se agarra à borda e sobe na ponte. No Reloaded,
+  o salto inicial termina em queda e o ensaio com atraso preserva a
+  trepadeira. Os checkpoints mantêm os cartões.
+  [C881](evidence/gow1-athens-broken-bridge-c881.json).
+  No C882, o Reloaded encurta a subida, antecipa os comandos do salto em
+  59 quadros, alcança a borda e sobe na ponte. O PCSX2 segue pela estrada e
+  entra no edifício do ponto de gravação. Os cartões permanecem intactos.
+  O percurso do Reloaded sobre a ponte registra 24 chamadas VU1 interpretadas.
+  [C882](evidence/gow1-athens-east-road-c882.json).
+  No C883, o Reloaded entra na mesma sala. No PCSX2, quebrar os barris
+  libera o acesso ao ponto de gravação, R2 abre a confirmação e Cruz abre
+  a seleção do cartão 1. O cartão conserva o hash de entrada.
+  [C883](evidence/gow1-athens-rooftops-altar-c883.json).
+  No C884, o PCSX2 grava no primeiro slot de uma cópia do cartão. Um
+  processo novo do Reloaded carrega *Treasure Room* pelo menu e volta ao
+  mesmo ponto de gravação. A cópia mantém o hash depois da leitura.
+  A gravação pelo Reloaded e a leitura inversa permanecem abertas.
+  [C884](evidence/gow1-athens-treasure-room-save-c884.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
