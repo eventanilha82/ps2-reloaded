@@ -906,6 +906,9 @@ open while independent work may continue.
   and the Reloaded checkpoint is retained for the next replay. Clearing
   the exit and reaching the next save remain open.
   [C857](../evidence/gow1-athens-hall-gate-c857.json).
+  In C859, an alternate shared route takes both runtimes out of the alcove
+  and into the hall by the barrier. The fight continues. Both checkpoints
+  and cards are preserved. [C859](../evidence/gow1-athens-niche-exit-c859.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

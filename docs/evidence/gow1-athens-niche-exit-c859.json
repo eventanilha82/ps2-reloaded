@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "C859",
+  "date": "2026-12-20",
+  "scope": "GoW I lower hall, an alternate walking route from the same C853 checkpoints on Metal and PCSX2.",
+  "prerequisite": "docs/evidence/gow1-athens-side-alcove-c853.json",
+  "previous_route": "docs/evidence/gow1-athens-hall-gate-c857.json",
+  "input": {
+    "frames_per_runtime": 420,
+    "input_plan_sha256": "34d04924dfcc0ede1b6655944a5c2bc60a329fc3ab240c3004d1f0d4bd0f77ab",
+    "same_relative_input_schedule": true
+  },
+  "native": {
+    "stop": [32505, 159928485845, "frame limit reached"],
+    "checkpoint_frame": 32504,
+    "checkpoint_member": "native/niche-exit-walk/end.state",
+    "checkpoint_sha256": "fc71772c6cada94e8b22ffd7d208305a953805a8eb3713824e26618f82421e0c",
+    "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+    "health": 49,
+    "vu1_interpreted_calls": 0
+  },
+  "pcsx2": {
+    "stop": [32208, 158466901005, "frame limit reached"],
+    "checkpoint_frame": 32208,
+    "checkpoint_member": "pcsx2/niche-exit-walk/reference-end.p2s",
+    "checkpoint_sha256": "bc428129721aefd8875972b21a2fe20c514312910f072a49cf31038dee8bdd67",
+    "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+    "health": 92
+  },
+  "observation": "Both runtimes move out of the alcove to the hall in front of the red barrier. The last captures show the closed barrier, nearby green chest, and active enemies. Both cards keep their original hashes.",
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C859-athens-niche-exit/C859-athens-niche-exit-proof.zip",
+    "sha256": "7188c4988d26f61674c2b529da2b71abd86840b7d3369f804a5c3ff085d9cf98",
+    "bytes": 44055752,
+    "members": 24
+  },
+  "reproduction": [
+    "Use the C853 and C789 proofs, C853 qualified.json and run.py, C823 harness and runners listed for C857. Restore method/run.py, method/native.json, method/pcsx2.json and method/selection.json from the C859 proof into a fresh sibling case.",
+    "From the project root reserve <case>/scratch.json with scripts/validation_scratch.py reserve and --budget-mib 512 --reserve-mib 18432 --prefix ps2-c859-mac. Run the case script with prepare, native, pcsx2 and seal."
+  ],
+  "limits": [
+    "The starting states differ. This run verifies walking reachability in both runtimes. Clearing the fight, opening the barrier, and reaching the next save remain open."
+  ]
+}

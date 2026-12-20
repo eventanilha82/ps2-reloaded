@@ -912,6 +912,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   são preservados, e o estado do Reloaded fica guardado para a retomada.
   Liberar a saída e chegar ao próximo save seguem pendentes.
   [C857](evidence/gow1-athens-hall-gate-c857.json).
+  No C859, uma rota comum alternativa sai do nicho e chega ao salão diante
+  da barreira nos dois runtimes. O combate continua. Os dois checkpoints
+  e os cartões ficam preservados. [C859](evidence/gow1-athens-niche-exit-c859.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
