@@ -2279,6 +2279,11 @@ and full campaigns explicit.
   identifier. The windowed run requires a visible window and presentation
   callbacks. Transitions and listening remain open.
   [C858](../evidence/macos-metal-window-observer-c858.json).
+  C863 checks the six window changes against CoreAudio callbacks and
+  displayed frames. The replay confirms the four C825 sessions, retains
+  the first cold run's underrun and reports incomplete coverage for C855.
+  The delivery-revision trial and listening remain open.
+  [C863](../evidence/macos-transition-coverage-c863.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

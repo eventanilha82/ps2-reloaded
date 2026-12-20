@@ -2303,6 +2303,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   corrigido. O ensaio em janela exige uma janela observada e callbacks de
   apresentação. Transições e escuta seguem em validação.
   [C858](evidence/macos-metal-window-observer-c858.json).
+  O C863 cruza as seis mudanças de janela com os callbacks CoreAudio e os
+  quadros exibidos. A reanálise confere as quatro rodadas C825, conserva
+  a falta da primeira rodada fria e registra cobertura incompleta no C855.
+  Faltam o ensaio e a escuta na revisão de entrega.
+  [C863](evidence/macos-transition-coverage-c863.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

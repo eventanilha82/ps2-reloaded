@@ -116,6 +116,10 @@ motores e mecanismos com uma terceira ISO comercial.
   A próxima medição exige apresentação confirmada e escuta.
   [C856](evidence/gow2-lahkesis-vu-aot-c856.json) ·
   [C858](evidence/macos-metal-window-observer-c858.json).
+  O C863 confere cada mudança de janela contra quadros exibidos e os
+  callbacks CoreAudio. As quatro rodadas C825 passam na cobertura, com
+  uma falta de áudio na primeira rodada fria. O C855 continua sem
+  evidência de janela. [C863](evidence/macos-transition-coverage-c863.json).
   [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
   [Abertura de GoW II](evidence/gow2-native-crt-c809.json) ·
   [UHD](evidence/metal-package-presentation.json) ·

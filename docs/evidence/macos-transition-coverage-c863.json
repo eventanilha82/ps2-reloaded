@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "C863",
+  "date": "2026-12-20",
+  "scope": "Offline validation of the evidence required for macOS window transitions. No new application session or listening test was run.",
+  "inputs": [
+    "docs/evidence/gow2-metal-pipeline-coreaudio-c825.json",
+    "docs/evidence/macos-metal-window-observer-c858.json"
+  ],
+  "required_observations": [
+    "The samples confirm a focus loss and return, entry and exit from fullscreen, and minimize and restore.",
+    "The CoreAudio timestamps bracket every confirmed transition. A positive presented-time callback follows focus return, fullscreen entry and exit, and restore before the next confirmed transition."
+  ],
+  "replayed": {
+    "cold-1": {"qualified_transitions": 6, "presentations": 1383, "audio_callbacks": 1318, "underruns": 1},
+    "cold-2": {"qualified_transitions": 6, "presentations": 1368, "audio_callbacks": 1314, "underruns": 0},
+    "warm-1": {"qualified_transitions": 6, "presentations": 1363, "audio_callbacks": 1314, "underruns": 0},
+    "warm-2": {"qualified_transitions": 6, "presentations": 1385, "audio_callbacks": 1314, "underruns": 0}
+  },
+  "incomplete_controls": {
+    "C855_empty_window_and_display_traces": true,
+    "fixed_window_only": true,
+    "restore_without_display_callback": true,
+    "audio_trace_ends_early": true
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-20/C863-macos-transition-coverage/C863-macos-transition-coverage-proof.zip",
+    "sha256": "93fea7ba86e0eaccce60b6698febb0df56f6f8189ede3588d37307c07e90675b",
+    "bytes": 5296,
+    "members": 3
+  },
+  "reproduction": [
+    "Keep the C825 and C855 proofs, the C537 trace reader, and the C847 callback parser. Extract qualify.py and replay.py by basename into a fresh sibling of the C863 case. Run python3 -B <case>/replay.py.",
+    "For a new C858-style session, run python3 -B <case>/qualify.py <live-case>/window-changes.json <live-scratch>/present.bin <live-case>/stderr before retiring scratch. Retain the result, audio counters, explicit stop, input hashes, and separate listening result."
+  ],
+  "limits": [
+    "A complete trace can contain underruns. The cold-1 shortage remains visible in the focus-loss interval.",
+    "Window state is sampled. Reported display delays start at the observed confirmation. The acceptance run and listening on the delivery package remain open."
+  ]
+}

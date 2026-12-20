@@ -278,6 +278,15 @@ frames 597.27 ms after the first callback. That callback occurs during an
 earlier. The cause and listening acceptance remain open.
 [C819](../evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
 
+C863 checks coverage for each transition on the shared clock. CoreAudio
+callbacks bracket all six observed window changes. Focus return, entering
+and leaving fullscreen, and restore also require a displayed frame after
+confirmation. Reanalyzing the four C825 sessions confirms all six events
+in each session and preserves the first cold run's focus-loss underrun.
+The fixed-window, missing restore frame, truncated audio, and empty C855
+window traces leave coverage incomplete. Listening on the delivery revision
+remains open. [C863](../evidence/macos-transition-coverage-c863.json).
+
 C20 publishes window availability from AppKit. During fullscreen transitions,
 minimization, occlusion or closing, GS submits its work without acquiring
 a new presentation image. This avoids `nextDrawable` waits in that state;

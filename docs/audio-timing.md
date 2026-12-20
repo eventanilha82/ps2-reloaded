@@ -283,6 +283,16 @@ ocorre durante uma chamada de 82,86 ms a `post_present`. O produtor havia
 entregado o último lote 67,78 ms antes. A causa e o aceite por escuta
 seguem abertos. [C819](evidence/gow2-crt-coreaudio-callback-timeline-c819.json).
 
+O C863 usa o relógio comum para conferir a cobertura de cada transição.
+As seis mudanças de janela precisam de callbacks CoreAudio antes e depois.
+O retorno de foco, a entrada e saída da tela cheia e a restauração também
+exigem um quadro exibido após a confirmação da mudança. A reanálise das
+quatro sessões C825 confirma as seis mudanças em cada uma e conserva a
+falta na perda de foco da primeira rodada fria. Janela fixa, restauração
+sem quadro, traço de áudio incompleto e a coleta vazia do C855 ficam sem
+aceite de cobertura. A escuta na revisão de entrega continua pendente.
+[C863](evidence/macos-transition-coverage-c863.json).
+
 C20 publica a disponibilidade da janela a partir do AppKit. Durante a
 transição de fullscreen, minimização, oclusão ou fechamento, o GS submete
 seu trabalho sem adquirir uma nova imagem de apresentação. Isso evita

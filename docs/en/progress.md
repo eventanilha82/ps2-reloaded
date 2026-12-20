@@ -116,6 +116,10 @@ engines and mechanisms with a third retail ISO.
   The next windowed measurement requires confirmed presentation and listening.
   [C856](../evidence/gow2-lahkesis-vu-aot-c856.json) ·
   [C858](../evidence/macos-metal-window-observer-c858.json).
+  C863 checks each window change against displayed frames and CoreAudio
+  callbacks. All four C825 runs have complete coverage, with one
+  underrun in the first cold run. C855 still has no window evidence.
+  [C863](../evidence/macos-transition-coverage-c863.json).
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·
