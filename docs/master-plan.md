@@ -915,6 +915,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C859, uma rota comum alternativa sai do nicho e chega ao salão diante
   da barreira nos dois runtimes. O combate continua. Os dois checkpoints
   e os cartões ficam preservados. [C859](evidence/gow1-athens-niche-exit-c859.json).
+  No C865, o Reloaded abre o baú verde e recupera a vida de 41 para 100.
+  O PCSX2 chega perto do baú com inimigos ativos e termina com vida 74.
+  Os dois estados ficam preservados. A abertura na referência, a barreira
+  e o próximo save seguem pendentes. [C865](evidence/gow1-athens-green-chest-c865.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

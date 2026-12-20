@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "C865",
+  "date": "2026-12-20",
+  "scope": "GoW I, green chest near the red barrier in the lower Athens hall. Runtime-specific positioning from previously verified combat states, with 420 replayed frames per runtime.",
+  "prerequisite": "docs/evidence/gow1-athens-niche-exit-c859.json",
+  "native": {
+    "input_plan_sha256": "9876df123f3cbb415f787b8c22bc1c7772d8c10d8e98c2f05513dce7350cabe6",
+    "seed_frame": 34184,
+    "seed_sha256": "bc516b0ac4ab04abb78d93a44ff186d3a387a97e798eef3bb457de64a47bca6d",
+    "explicit_stop": [34605, 170260737845, "frame limit reached"],
+    "health_before_and_after": [41, 100],
+    "observation": "The final image shows green health orbs around the opened chest. The red barrier is still visible.",
+    "observed_frame": 34560,
+    "checkpoint_member": "native/green-chest/end.state",
+    "checkpoint_sha256": "8592eaac7228c27fe68faa9e5c049f53ec0580e92838dd4ba0ef7c280ffbde75",
+    "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+  },
+  "pcsx2": {
+    "input_plan_sha256": "06ab8371d729f428548370a10e63411390783bdb9fb182301a34970db4258a91",
+    "seed_frame": 33888,
+    "seed_sha256": "3165a1ea0c7b32d16c457dfb87cf2ad9cb53f186e83bdbc8692eadba03d5f1c5",
+    "explicit_stop": [34308, 168799153005, "frame limit reached"],
+    "health_before_and_after": [84, 74],
+    "observation": "The final capture shows Kratos near the closed chest with active enemies.",
+    "observed_frame": 34290,
+    "checkpoint_member": "pcsx2/green-chest/reference-end.p2s",
+    "checkpoint_sha256": "a989c98595c86e85c8c3e63b433b23745ec4d2eae9beee47e3fd442bf701e785",
+    "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C865-athens-green-chest/C865-athens-green-chest-proof.zip",
+    "sha256": "487fb65b6a6206afcec9558158324415ccab33050157a9a1a0d32d4aa56b9362",
+    "bytes": 44391950,
+    "members": 24
+  },
+  "inputs": {
+    "source": ".work/m5-hydra-phase/2026-12-20/C860-athens-hall-battle/C860-athens-hall-battle-proof.zip",
+    "source_sha256": "1d9c7831af4e4ceeb8f6dc5911561add98954744aab6defd48be83b1eb4d28e1",
+    "restorable_deltas": ".work/m5-hydra-phase/2026-12-20/C865-athens-green-chest/C865-athens-green-chest-seeds.zip",
+    "restorable_deltas_sha256": "2a1872d5821a8089b175a8a1c01d0e8fc95ad441b2361afd3db93bd1900cb956",
+    "restorable_deltas_bytes": 14157642,
+    "both_reconstructions_match_C860_checkpoint_hashes": true
+  },
+  "reproduction": [
+    "Retain the C789, C859 and C860 proofs, qualified.json in the C859 and C860 case directories, and the C823/C860 replay harnesses. Copy the C865 seed archive to a fresh sibling case by basename. Restore seeds.py and run.py from it. Extract method/native.json, method/pcsx2.json and method/selection.json from the C865 proof by basename.",
+    "From the project root reserve <case>/scratch.json with scripts/validation_scratch.py reserve and --budget-mib 512 --reserve-mib 18432 --prefix ps2-c865-mac. Run the case script with prepare, native, pcsx2 and seal. Preparation verifies the C860 states restored by zstd against their recorded hashes."
+  ],
+  "limits": [
+    "The starting states and motion differ. This qualifies the observed opening and recovery in Reloaded. The reference opening, barrier, next save and campaign remain open."
+  ]
+}

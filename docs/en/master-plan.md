@@ -909,6 +909,10 @@ open while independent work may continue.
   In C859, an alternate shared route takes both runtimes out of the alcove
   and into the hall by the barrier. The fight continues. Both checkpoints
   and cards are preserved. [C859](../evidence/gow1-athens-niche-exit-c859.json).
+  In C865, Reloaded opens the green chest and recovers from 41 to 100 health.
+  PCSX2 reaches the chest with active enemies and ends at 74 health. Both
+  states are retained. Opening the chest in the reference, the barrier,
+  and the next save remain open. [C865](../evidence/gow1-athens-green-chest-c865.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
