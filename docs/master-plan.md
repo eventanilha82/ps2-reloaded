@@ -2084,6 +2084,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   seguinte do C802. As 31.746 chamadas interpretadas dos dois trechos
   caem a zero. Estado, ciclos, contadores do GS, capturas, PCM e cartão
   coincidem em Metal 2× sem janela. [C803](evidence/gow1-athens-rooftop-profile-c803.json).
+  No C887/C888, a CLI acrescenta duas entradas VU1 ao perfil local de
+  GoW I. As 24 chamadas interpretadas da estrada caem a zero em Metal 2×
+  sem janela. O salto de controle mantém zero. Estado integral, ciclos,
+  contadores do GS, capturas, PCM e cartão coincidem nos dois replays.
+  [C888](evidence/gow1-athens-east-road-vu-aot-c888.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

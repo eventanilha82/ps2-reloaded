@@ -2061,6 +2061,11 @@ and full campaigns explicit.
   subsequent climb from C802. Interpreted calls across the two segments
   fall from 31,746 to zero. State, cycles, GS counters, captures, PCM,
   and card match in headless Metal 2×. [C803](../evidence/gow1-athens-rooftop-profile-c803.json).
+  In C887/C888, the CLI adds two VU1 entries to the local GoW I profile.
+  The road goes from 24 interpreted calls to zero in headless Metal 2×.
+  The control jump stays at zero. Whole state, cycles, GS counters,
+  captures, PCM and memory card match in both replays.
+  [C888](../evidence/gow1-athens-east-road-vu-aot-c888.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

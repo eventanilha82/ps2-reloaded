@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "id": "C888",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Extend VU1 AOT for the Athens bridge and road in headless macOS ARM64 GS/Metal 2\u00d7 using the PCSX2 SPU2 backend and dummy host audio.",
+  "parents": {
+    "bridge_seed": "docs/evidence/gow1-athens-broken-bridge-c881.json",
+    "original_replays": "docs/evidence/gow1-athens-east-road-c882.json",
+    "compile_base": "docs/evidence/gow1-athens-balcony-vu-aot-c788.json",
+    "older_program_variants": "docs/evidence/gow1-athens-tunnel-vu-aot-c800.json",
+    "runtime_baseline": "docs/evidence/gs-native-crt-smode1-c808.json"
+  },
+  "recording": {
+    "id": "C887",
+    "proof": {
+      "file": ".work/m6-native-window/2026-12-20/C887-athens-road-vu-record/C887-athens-road-vu-record-proof.zip",
+      "sha256": "5b87cfa83fe49aba4ba7ad529be5d7603282e4162bbb4b21121c3ac98af3eb6a",
+      "bytes": 27869791,
+      "members": 19
+    },
+    "road_seed": {
+      "member": "inputs/road-seed.state",
+      "sha256": "81d2d92f787264dd73503e5289e920a58da25cb75ac542f7f55cf8841346699f",
+      "bytes": 45247883
+    },
+    "observed_interpreted_calls": 24
+  },
+  "compile_base_origin_sha256": "af14f981904a3fb61f69370889f6cc3c79c31eb37a062d1e50b41d0e6a17d0db",
+  "baseline_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+    "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+    "inventory_files": 24
+  },
+  "candidate_runner": {
+    "directory": ".work/m6-native-window/2026-12-20/C888-athens-road-vu-aot/retained-runners/8fa280e7bf7153d840120934fc011e2db1b1e445c4c70cb2fbaec9377016aec8",
+    "runner_sha256": "8230f6eb80c56bb43395d3281784189ace229669ca8a8c7d761a4efc3a1c5ecd",
+    "origin_sha256": "8fa280e7bf7153d840120934fc011e2db1b1e445c4c70cb2fbaec9377016aec8",
+    "inventory_files": 24
+  },
+  "launcher_sha256": "23043bcd8cc3b6efc1fa2bcec04dd145356546289edc1e5f5a439fad54d7d2e2",
+  "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "VU1": {
+    "compiler_sha256": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db",
+    "programs": {
+      "425F5719211C8521_3230.bin": {
+        "road_sha256": "992d575f43c22aafe362b67202ff8965edc281987da4f171ffcfffb14d58cd9d",
+        "tunnel_sha256": "519c612ff82eecc06ad4a59c99f935edbd549594101b608a0b1865d441fc17f8",
+        "generated_files": {
+          "vu1_000.cpp": "e90484535e0f3e336cd488de803774e1a517bc3285958f0d2e7f8807d29f706e",
+          "vu1_table.cpp": "0a83dc6b4de2f09446fff6e4f72a06552db31afe6187917b74a679f84df6af92"
+        }
+      },
+      "E60D224E32403033_3218.bin": {
+        "road_sha256": "992d575f43c22aafe362b67202ff8965edc281987da4f171ffcfffb14d58cd9d",
+        "tunnel_sha256": "519c612ff82eecc06ad4a59c99f935edbd549594101b608a0b1865d441fc17f8",
+        "generated_files": {
+          "vu1_000.cpp": "62a6bc9976927e18f65b2898b24fb4c31b55a8575de9efd0974aed3a0a0ce126",
+          "vu1_table.cpp": "c03bfbade6a620dda9d7bca70fd72b2ff8dcdbd350471ad709449d98ab3bd94a"
+        }
+      }
+    },
+    "changed_generated_files": [
+      "vu1_009.cpp",
+      "vu1_010.cpp",
+      "vu1_011.cpp",
+      "vu1_012.cpp",
+      "vu1_013.cpp",
+      "vu1_014.cpp",
+      "vu1_015.cpp",
+      "vu1_016.cpp",
+      "vu1_017.cpp",
+      "vu1_018.cpp",
+      "vu1_019.cpp",
+      "vu1_020.cpp",
+      "vu1_021.cpp",
+      "vu1_022.cpp",
+      "vu1_023.cpp",
+      "vu1_024.cpp",
+      "vu1_025.cpp",
+      "vu1_026.cpp",
+      "vu1_027.cpp",
+      "vu1_028.cpp",
+      "vu1_029.cpp",
+      "vu1_030.cpp",
+      "vu1_031.cpp",
+      "vu1_032.cpp",
+      "vu1_033.cpp",
+      "vu1_034.cpp",
+      "vu1_035.cpp",
+      "vu1_036.cpp",
+      "vu1_037.cpp",
+      "vu1_table.cpp"
+    ],
+    "previous_entries": 513,
+    "current_entries": 515
+  },
+  "observations": {
+    "recording": "Both C887 replays reproduce the archived C882 snapshots, stop frames and EE cycle counts with capture hashes unchanged. The road records two missing entry names for its 24 interpreted calls. For both names, the current recording and the historical C800 recording produce identical compiler outputs.",
+    "build": "The C788 continuation has the same discovery and generated inventories, generator revision and tools as C808. The standard compile-vu command uses the two current recordings with the pinned GS source bundle. The candidate retains the C808 CRT source hash and snapshot formats.",
+    "comparison": "The early bridge control stays at zero interpreted calls. The road goes from 24 to zero. Full end-state snapshots, stop frames and EE cycles, GS counts, all sampled images, PCM and memory card hashes match for both replays."
+  },
+  "replays": {
+    "early-bridge": {
+      "before": 0,
+      "after": 0,
+      "stop": [
+        49804,
+        245041641724,
+        "frame limit reached"
+      ],
+      "seed_sha256": "404c12dbab9115903f30dd49e6d8da31f6648ea318ad0ce1d60d2db5e891a143",
+      "snapshot_sha256": "81d2d92f787264dd73503e5289e920a58da25cb75ac542f7f55cf8841346699f",
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "captures": 10,
+      "GS": [
+        "49804",
+        "10013358384",
+        "1555928495",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 241063,
+        "peak_s16": 32766,
+        "pcm_sha256": "612b308f1723f80149b929fce364cb08713c88e9c45e72f89100a8d21d71e638"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "road-up": {
+      "before": 24,
+      "after": 0,
+      "stop": [
+        50404,
+        247993713726,
+        "frame limit reached"
+      ],
+      "seed_sha256": "81d2d92f787264dd73503e5289e920a58da25cb75ac542f7f55cf8841346699f",
+      "snapshot_sha256": "9ec83fbe8cc801925b7807976f67040f81f7efff421b3fd18861746778d85c0d",
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "captures": 9,
+      "GS": [
+        "50404",
+        "10151669798",
+        "1578319650",
+        "0"
+      ],
+      "PCM": {
+        "sample_frames": 481288,
+        "peak_s16": 32766,
+        "pcm_sha256": "def67c611ce8f0ec2783a45562c4d94dbef1f618d5747e0c6252a19fa7f98a9b"
+      },
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "continuation_inputs": 679,
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-20/C888-athens-road-vu-aot/C888-athens-road-vu-aot-proof.zip",
+    "sha256": "4fc18cf8b367c442be5d8092104ef5c42a24717898663ea16a303f87c879afe2",
+    "bytes": 23661248,
+    "members": 713
+  },
+  "scratch": {
+    "recording": {
+      "budget_bytes": 402653184,
+      "allocated_bytes_moved": 216219648
+    },
+    "build_and_compare": {
+      "budget_bytes": 1342177280,
+      "allocated_bytes_moved": 619941888
+    }
+  },
+  "reproduction": {
+    "recording_directory": ".work/m6-native-window/2026-12-20/C887-athens-road-vu-record",
+    "candidate_directory": ".work/m6-native-window/2026-12-20/C888-athens-road-vu-aot",
+    "prerequisites": "Keep the C881 and C882 replay proofs, C789 cards, the C788 continuation ZIP and its retained runner directory, the C800 proof, the C808 retained runner, the pinned CLI and GS source archive, and the original read-only ISO. Keep .work/native-tools/adapted/vurecomp with the recorded VU1.compiler_sha256 for the recording comparison. Restore any missing workspace-local Python sources from both helper manifests. C888 consumes the verified C887 at its canonical recorded path. Keep its qualified.json beside the ZIP and restore source.json from method/ if it is missing. The comparison reads both source.json and cases.json from method/ inside the C887 proof.",
+    "commands": [
+      "To repeat the recording independently, extract method/record.py from the C887 evidence ZIP into a fresh sibling of C887.",
+      "Run python3 -B scripts/validation_scratch.py reserve <new-recording>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c887-vu.",
+      "Run python3 -B <new-recording>/record.py from the checkout root. Keep the canonical C887 receipt and proof in place for the candidate build.",
+      "To repeat the build, extract build.py, compare.py and seal.py from method/ in the C888 proof by basename into a fresh sibling of C888.",
+      "Run python3 -B scripts/validation_scratch.py reserve <new-candidate>/scratch.json --budget-mib 1280 --reserve-mib 18432 --prefix ps2-c888-vu.",
+      "Run python3 -B on build.py, compare.py and seal.py in the fresh sibling in that order from the checkout root. The sealed continuation retains the verified profile and materialized header bytes."
+    ],
+    "helpers": {
+      "file": ".work/m6-native-window/2026-12-20/C888-athens-road-vu-aot/C887-C888-replay-helpers.zip",
+      "sha256": "dc34ff38dcb5f1d72c8d9ab6a29be692663c0b48c0cf02228056258fbea5440f",
+      "bytes": 50419,
+      "members": 15,
+      "shared_dependencies": 172,
+      "shared_inventory": "C885/C886 replay helpers from gow1-athens-treasure-room-reciprocal-c886.json",
+      "scope": "Includes C800 and the C780, C769, C763 and C750 helper chain, C808 commercial.py and the C631 process supervisor."
+    }
+  },
+  "limits": "This qualifies the two recorded gameplay intervals and the local profile candidate. Sustained performance, rendering fidelity and the wider campaigns retain their separate acceptance requirements."
+}
