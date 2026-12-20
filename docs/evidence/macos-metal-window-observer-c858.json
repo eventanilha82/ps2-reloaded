@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "C858",
+  "date": "2026-12-20",
+  "scope": "Window observer identity-filter preflight on macOS ARM64. The earlier run is audited separately from the synthetic preflight.",
+  "previous_run": {
+    "id": "C855",
+    "proof": ".work/m6-native-window/2026-12-16/C855-lahkesis-live-phases/C855-metal-coreaudio-proof.zip",
+    "proof_sha256": "45bf81ea478c73f9c59baa481e7e8b09eafde545da2848b2e680b804a76706fe",
+    "bundle_identifier": "org.ps2reloaded.validation.c855.game",
+    "observed_window_states": 0,
+    "recorded_drawable_acquisitions": 0,
+    "recorded_presentations": 0,
+    "coreaudio_callbacks": 2816,
+    "underruns": 0
+  },
+  "preflight": {
+    "probe_sha256": "51ab3cd3b65af49597cefb312aa98b72dd857f1c12dc46edcf64f8b54ad92095",
+    "probe_source_sha256": "2d40f337c3e1ca4d9a9abc225825a6151f7e5506ed6a2960cdca03ca089b1e7e",
+    "corrected_bundle_identifier": "org.ps2reloaded.validation.c534.c858.game",
+    "synthetic_filter": {"previous": false, "corrected": true, "unrelated": false, "missing": false},
+    "game_or_window_launched": false
+  },
+  "prepared_app": {
+    "checkpoint_frame": 5331,
+    "ad_hoc_signature_verified": true,
+    "dylibs_hashes_verified": 8,
+    "signed_runner_sha256": "c4a12504324edd222b28a42b90dde99c73be12392d66654f671c2f5dd54eb2c2",
+    "proof": ".work/m6-native-window/2026-12-20/C858-window-observer-preflight/C858-window-bundle-preflight.zip",
+    "proof_sha256": "315c5edbaaa3b45fbd9b45e00cb11d47ebeca4dfdf981a71c0de2684c2ad848f"
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-20/C858-window-observer-preflight/C858-observer-preflight-proof.zip",
+    "sha256": "f76c0bc3a41e303a8e563f6da7038de119ab3d60eeee9818b048a33d7827f860",
+    "bytes": 6688,
+    "members": 4
+  },
+  "reproduction": [
+    "Retain the C855 proof and C534 probe source and binary. Restore preflight.py and run.py into a sibling of the C858 case.",
+    "From the project root, run python3 scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 16 --reserve-mib 16384 --prefix ps2-c858-probe. Run python3 <case>/preflight.py to compile and test the probe's existing filter against four synthetic identifiers.",
+    "To prepare the diagnostic app, retain the C847 candidate and its standby receipt, and the C818 harness with the C809 runner, libraries and resources. Reserve <case>/live-scratch.json with --budget-mib 384 --reserve-mib 16384 --prefix ps2-c858-live. Run python3 <case>/run.py prepare and verify the local ad hoc signature and bundle identifier. This step leaves the game closed."
+  ],
+  "limits": [
+    "C855 measured CoreAudio callback supply. Its trace files provide no evidence of presentation or window transitions.",
+    "C858 verifies the bundle identifier filter without AppKit window registration. The prepared live method requires an observed window and positive drawable callbacks. Live transitions and listening remain open."
+  ]
+}

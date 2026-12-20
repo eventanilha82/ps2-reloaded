@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "C857",
+  "date": "2026-12-20",
+  "scope": "GoW I lower hall in Athens, one shared input sequence from the paired C853 checkpoints on Metal and PCSX2.",
+  "prerequisite": "docs/evidence/gow1-athens-side-alcove-c853.json",
+  "input": {
+    "frames_per_runtime": 1260,
+    "input_plan_sha256": "d5a0717dbfcb8638d582f4e37b6ed9654e24453f7e6345a9181edba845cdc94c"
+  },
+  "results": {
+    "native": {
+      "explicit_stop": [33345, 164061386644, "frame limit reached"],
+      "retained_checkpoint_frame": 33344,
+      "retained_checkpoint_member": "native/lower-hall-gate/end.state",
+      "retained_checkpoint_sha256": "72bb2750ac0c0ff2d629d3f4e22e37e49ba1dde6983c713935060af2e7a11bfa",
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "vu1_interpreted_calls": 0,
+      "observed": "The last capture, at frame 33320, shows Kratos beside the green chest with the red barrier still active."
+    },
+    "pcsx2": {
+      "explicit_stop": [33048, 162599801805, "frame limit reached"],
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "observed": "The last capture, at frame 33040, shows Kratos at the original alcove with enemies still visible. Reference replay can restart from C853."
+    },
+    "exit_cleared": false,
+    "new_in_game_save": false
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C857-athens-hall-gate/C857-athens-hall-gate-proof.zip",
+    "sha256": "797af015a684efe972e45c0c832477b7f1676c9a1aaf0ca9c3046b7b9ed62df6",
+    "bytes": 26656499,
+    "members": 23
+  },
+  "reproduction": [
+    "Retain the C853 and C789 proofs, qualified.json and run.py in the original C853 case, the C823 harness and the pinned runners. Restore method/run.py, method/native.json, method/pcsx2.json and method/selection.json from the C857 proof by basename into a fresh sibling case.",
+    "From the project root run python3 scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 512 --reserve-mib 18432 --prefix ps2-c857-mac. Run the case script with prepare, native, pcsx2 and seal in that order."
+  ],
+  "limits": [
+    "The starting states differ. This input sequence leaves the exit unresolved and does not establish combat, timing or state equivalence."
+  ]
+}

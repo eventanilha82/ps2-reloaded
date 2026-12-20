@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "C856",
+  "date": "2026-12-20",
+  "scope": "GoW II, Lahkesis, macOS ARM64, headless GS/Metal at 2× with dummy audio output and separately captured PCM.",
+  "baseline": "docs/evidence/gow2-native-crt-c809.json",
+  "build": {
+    "cli_sha256": "23043bcd8cc3b6efc1fa2bcec04dd145356546289edc1e5f5a439fad54d7d2e2",
+    "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "runtime_revision": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_revision": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "baseline_discovery_files_preserved": 457,
+    "added_vu1_entry_recordings": 9,
+    "unique_recording_contents": 2,
+    "baseline_runner_sha256": "9c63f31ca68ba45f7f8b23811db374999b38e1a0f944cdc22c27ddbb288c3bd9",
+    "expanded_runner_sha256": "93f4b052125db344f7bb00c115e2e8619f1dfda4e3924658d674ad4459a38c6e"
+  },
+  "replay": {
+    "checkpoint_sha256": "f2a3e14c103c1723054336c4415179c22123a1c656c689108a6c3803524b9356",
+    "start_frame": 5331,
+    "frames_replayed": 3600,
+    "explicit_stop": [8931, 43941576962, "frame limit reached"],
+    "vu1_interpreted_calls": {"baseline": 201, "expanded": 0},
+    "matched_gs": {"frames": 8931, "qwords": 2019025730, "primitives": 208552878, "host_errors": 0},
+    "matched_card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+    "matched_state": {"bytes": 42542905, "sha256": "99152cd95dc8dcf56bb447fea409a3b7bddfbbc74509fc4bf0305a93286beccb"},
+    "matched_pcm": {"bytes": 11531520, "sha256": "891298984fc675100bc3f8727d95761027043c7a3589632e99ab2cdef9c532d5"},
+    "matched_images": {
+      "6000": "5bde6ad8a7cd14db04ae2d17ad2490a437de43bec46fa961402c050790ce8ad8",
+      "7200": "b9bc00680bfa6bc780c9a8450e4bdec8038ce21482b4b034580965a8ce6ece71",
+      "8400": "faa5b7675aed95f4e7cb5bd6c2a0b1aea074b5c3b952b85afae8e78f88703c67"
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-20/C856-lahkesis-vu-aot/C856-lahkesis-vu-proof.zip",
+    "sha256": "5fe385fd923148593171332adb31c7e027d8e61021ac9732e5d8ba822f5d5ead",
+    "bytes": 5912071,
+    "members": 30,
+    "delta_member": "expanded.zstdelta",
+    "delta_sha256": "fe99fe926c70b72a30726c19a38ffc63bc25c24ddb677169c8aefb6f84e3ab59",
+    "delta_restored_and_hash_verified": true
+  },
+  "reproduction": [
+    "Restore result.json, stderr and command.json from the C855 proof to the original C855 case directory. Retain the C818 checkpoint, test card and input harness, C809 runner and refresh recipe, and C726 pinned source stage. Use the same read-only ISO.",
+    "Restore replay.py and extend.py from the proof to a fresh sibling of the C856 case. From the project root run python3 scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 3072 --reserve-mib 16384 --prefix ps2-c856-metal.",
+    "Run python3 <case>/replay.py capture, python3 <case>/extend.py extend, and python3 <case>/extend.py compare. The middle command rebuilds the C809 baseline and uses the installed CLI compile-vu with --native-gs, then verifies the expanded profile.",
+    "To restore the tested candidate instead of rebuilding, use zstd -qd --patch-from=<verified C809 ps2run> expanded.zstdelta -o ps2run and verify the expanded runner hash. Use the baseline profile's libraries and resources."
+  ],
+  "limits": [
+    "This qualifies replay parity for the selected scene and checkpoint. No display cadence, window transitions, physical-audio listening, or full-campaign performance was measured."
+  ]
+}

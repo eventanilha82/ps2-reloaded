@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 16/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 20/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -109,6 +109,13 @@ motores e mecanismos com uma terceira ISO comercial.
   instrumentado repete 240 quadros em 2× sem janela, com os mesmos ciclos,
   contadores do GS e cartão. A coleta com CoreAudio segue aberta.
   [C847](evidence/gow2-metal-phase-instrumentation-c847.json).
+  Em Lahkesis, o C856 recompila nove entradas VU1 e reduz de 201 a zero as
+  chamadas interpretadas em 3.600 quadros em Metal 2× sem janela. Estado,
+  PCM, imagens, ciclos, GS e cartão coincidem. A coleta de janela do C855
+  ficou vazia. O C858 confirma o identificador aceito pelo filtro da sonda.
+  A próxima medição exige apresentação confirmada e escuta.
+  [C856](evidence/gow2-lahkesis-vu-aot-c856.json) ·
+  [C858](evidence/macos-metal-window-observer-c858.json).
   [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
   [Abertura de GoW II](evidence/gow2-native-crt-c809.json) ·
   [UHD](evidence/metal-package-presentation.json) ·
@@ -547,6 +554,7 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW I — Combate nos telhados | Os dois runtimes executam a mesma sequência de 760 quadros a partir dos checkpoints do C827. A vida termina em 26 no Reloaded e 84 no PCSX2. As amostras mostram a luta em andamento. [C840](evidence/gow1-athens-rooftop-combat-c840.json) |
 | GoW I — Descida dos telhados | A partir do patamar da tocha, três sequências compartilhadas levam os dois runtimes ao piso inferior. Os checkpoints mantêm vida 63 e 97, respectivamente, durante a luta, com os cartões intactos. [C844/C845](evidence/gow1-athens-rooftop-descent-c845.json) |
 | GoW I — Nicho de Atenas | A mesma entrada rompe as tábuas e expõe o baú nos dois runtimes. Inimigos continuam ativos. Os cartões permanecem intactos e os checkpoints ficam guardados. [C853](evidence/gow1-athens-side-alcove-c853.json) |
+| GoW I — Barreira de Atenas | A sequência seguinte leva o Reloaded ao baú verde com a barreira ainda ativa. O PCSX2 permanece no nicho. Os cartões ficam intactos. [C857](evidence/gow1-athens-hall-gate-c857.json) |
 | GoW I — VU1 recompilada no túnel | A compilação incremental de 14 entradas reduz 43.549 chamadas interpretadas a zero em cinco replays Metal 2×. Os seis pares preservam estado, ciclos, GS, capturas, PCM e cartão. Na abertura da segunda grade, a mediana de CPU cai de 4,85 s para 4,31 s sem janela ou captura. [C800](evidence/gow1-athens-tunnel-vu-aot-c800.json) |
 | GoW I — VU1 no segundo salto dos telhados | O mesmo runner do túnel reduz a zero as 31.746 chamadas interpretadas no salto e na subida seguinte. Os dois pares em Metal 2× preservam estado, ciclos, GS, capturas, PCM e cartão. [C803](evidence/gow1-athens-rooftop-profile-c803.json) |
 | GoW I — Save da Fortaleza no PCSX2 | O reinício volta ao treino com 100 de vida e com o Olhar da Medusa. O PCSX2 conclui o treino pela própria rota, atravessa a porta e grava *Fortress of Athens* no slot 4 de uma cópia. Cancelar conserva o cartão de controle. Ambos carregam a gravação pelo menu em processos novos e voltam ao altar. [C544](evidence/gow1-athens-fortress-terrace.json) |

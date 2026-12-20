@@ -901,6 +901,11 @@ open while independent work may continue.
   alcove beside the torch on both runtimes. The chest is exposed while
   enemies remain active. Both new checkpoints preserve their memory cards.
   [C853](../evidence/gow1-athens-side-alcove-c853.json).
+  In C857, the shared input sequence takes Reloaded to the green chest
+  by the active barrier. PCSX2 stays at the alcove. Both cards are preserved,
+  and the Reloaded checkpoint is retained for the next replay. Clearing
+  the exit and reaching the next save remain open.
+  [C857](../evidence/gow1-athens-hall-gate-c857.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -1962,6 +1967,10 @@ and full campaigns explicit.
   captures disabled, median CPU time while opening the second gate drops
   from 4.85 s to 4.31 s. Windowed performance remains open.
   [C797](../evidence/gow1-athens-tunnel-passage-c797.json) · [C800](../evidence/gow1-athens-tunnel-vu-aot-c800.json).
+  In Lahkesis, C856 recompiles nine VU1 entries with `compile-vu --native-gs`.
+  The 3,600-frame headless Metal 2× replay goes from 201 interpreted calls
+  to zero. Cycles, GS counters, whole state, card, PCM, and three captures
+  match. Windowed cadence remains open. [C856](../evidence/gow2-lahkesis-vu-aot-c856.json).
   On the rooftops, C799 records 10,767 interpreted calls in the jump
   across the gap using the C788 profile. The checkpoint after dismissing
   the tutorial supports replay with the expanded profile.
@@ -2261,6 +2270,12 @@ and full campaigns explicit.
   control reproduces the same cycles and GS counters over 240 headless
   frames. Window transitions with real audio remain open.
   [C847](../evidence/gow2-metal-phase-instrumentation-c847.json).
+  C855 records 2,816 CoreAudio callbacks with zero underruns. The observer
+  rejects the test app's identifier and the drawable traces are empty.
+  The C858 preflight verifies that the filter accepts the corrected
+  identifier. The windowed run requires a visible window and presentation
+  callbacks. Transitions and listening remain open.
+  [C858](../evidence/macos-metal-window-observer-c858.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

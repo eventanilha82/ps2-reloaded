@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated December 16, 2026. Technical pages record decisions and mechanisms.
+Updated December 20, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -109,6 +109,13 @@ engines and mechanisms with a third retail ISO.
   instrumented runner replays 240 frames at 2× headlessly with identical
   cycles, GS counters, and memory card. CoreAudio capture remains open.
   [C847](../evidence/gow2-metal-phase-instrumentation-c847.json).
+  In Lahkesis, C856 recompiles nine VU1 entries and reduces interpreted
+  calls from 201 to zero over 3,600 headless Metal 2× frames. State, PCM,
+  images, cycles, GS counters, and card match. C855 collected no window
+  samples. C858 verifies the identifier accepted by the observer filter.
+  The next windowed measurement requires confirmed presentation and listening.
+  [C856](../evidence/gow2-lahkesis-vu-aot-c856.json) ·
+  [C858](../evidence/macos-metal-window-observer-c858.json).
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·
@@ -549,6 +556,7 @@ engines and mechanisms with a third retail ISO.
 | GoW I — Rooftop combat | Both runtimes replay the same 760-frame sequence from their C827 checkpoints. Health ends at 26 in Reloaded and 84 in PCSX2. The samples show the fight in progress. [C840](../evidence/gow1-athens-rooftop-combat-c840.json) |
 | GoW I — Rooftop descent | From the landing by the torch, three shared sequences take both runtimes to the lower floor. The checkpoints retain 63 and 97 health, respectively, during the fight, with the cards intact. [C844/C845](../evidence/gow1-athens-rooftop-descent-c845.json) |
 | GoW I — Athens alcove | The same input breaks the wooden boards and exposes the chest on both runtimes. Enemies remain active. Both cards stay intact and the checkpoints are retained. [C853](../evidence/gow1-athens-side-alcove-c853.json) |
+| GoW I — Athens barrier | The next shared sequence takes Reloaded to the green chest with the barrier still active. PCSX2 remains at the alcove. Both cards stay intact. [C857](../evidence/gow1-athens-hall-gate-c857.json) |
 | GoW I — Recompiled VU1 in the tunnel | Compiling 14 additional entries reduces 43,549 interpreted calls to zero across five Metal 2× replays. All six pairs preserve state, cycles, GS counters, captures, PCM, and card. While opening the second gate, median CPU time drops from 4.85 s to 4.31 s in headless runs with captures disabled. [C800](../evidence/gow1-athens-tunnel-vu-aot-c800.json) |
 | GoW I — VU1 in the second rooftop jump | The tunnel runner reduces 31,746 interpreted calls to zero in the jump and subsequent climb. Both Metal 2× pairs preserve state, cycles, GS counters, captures, PCM, and card. [C803](../evidence/gow1-athens-rooftop-profile-c803.json) |
 | GoW I — PCSX2 Fortress save | Restarting returns to training with 100 health and Medusa’s Gaze. PCSX2 clears the training on its own route, crosses the doorway and writes *Fortress of Athens* to slot 4 on a card copy. Declining the overwrite preserves the control card. Both load the save from the menu in fresh processes and return to the altar. [C544](../evidence/gow1-athens-fortress-terrace.json) |

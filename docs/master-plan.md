@@ -907,6 +907,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   tocha nas duas execuções. O baú fica exposto e os inimigos continuam
   ativos. Os novos checkpoints preservam os cartões.
   [C853](evidence/gow1-athens-side-alcove-c853.json).
+  No C857, a sequência compartilhada leva o Reloaded ao baú verde, perto
+  da barreira ainda ativa. O PCSX2 permanece no nicho. Os dois cartões
+  são preservados, e o estado do Reloaded fica guardado para a retomada.
+  Liberar a saída e chegar ao próximo save seguem pendentes.
+  [C857](evidence/gow1-athens-hall-gate-c857.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -1984,6 +1989,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   a mediana de CPU na abertura da segunda grade cai de 4,85 s para 4,31 s.
   O desempenho em janela segue aberto.
   [C797](evidence/gow1-athens-tunnel-passage-c797.json) · [C800](evidence/gow1-athens-tunnel-vu-aot-c800.json).
+  Em Lahkesis, o C856 recompila nove entradas da VU1 pelo `compile-vu --native-gs`.
+  De 201 chamadas interpretadas, o replay de 3.600 quadros em Metal 2× passa
+  a zero. Ciclos, GS, estado integral, cartão, PCM e três capturas coincidem.
+  A cadência em janela segue em validação. [C856](evidence/gow2-lahkesis-vu-aot-c856.json).
   Nos telhados, o C799 registra 10.767 chamadas interpretadas no salto
   que cruza o vão, usando o perfil C788. O checkpoint após confirmar o
   tutorial permite repetir o trecho com o perfil ampliado.
@@ -2285,6 +2294,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   runtime. O controle em 2× repete os mesmos ciclos e contadores do GS ao
   longo de 240 quadros sem janela. As transições com áudio real seguem
   abertas. [C847](evidence/gow2-metal-phase-instrumentation-c847.json).
+  O C855 registra 2.816 callbacks CoreAudio sem falta de amostras. A sonda
+  rejeita o identificador do aplicativo de teste e a coleta de drawables
+  fica vazia. Em C858, o teste isolado confirma o filtro com o identificador
+  corrigido. O ensaio em janela exige uma janela observada e callbacks de
+  apresentação. Transições e escuta seguem em validação.
+  [C858](evidence/macos-metal-window-observer-c858.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais
