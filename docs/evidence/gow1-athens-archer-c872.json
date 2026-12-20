@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "C872",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399. Reach the archer on the Athens stairs from separate lower-hall states in headless Reloaded Metal 2× and the pinned PCSX2 software reference.",
+  "parents": {
+    "lower_hall": "docs/evidence/gow1-athens-lower-exit-c871.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "common_stair_input_frames": 610,
+  "observations": {
+    "chest": "Two Reloaded approaches put Kratos near the green chest. The chest stays closed and health remains at 57. The last capture shows an archer shooting from above.",
+    "stairs": "The successful PCSX2 stair route is repeated in Reloaded with the same 610 relative input frames. Both captures show Kratos reach the archer.",
+    "reference_door": "After the archer fight, PCSX2 shows the exit camera sequence. The picture embedded in the saved state at frame 43788 shows the main doorway clear of the red barrier."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 41564,
+        "sha256": "c79063ab582d3250508744c24236cbcaf8335f7b1dec7becf973507a4543eae5",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "relative_frames": 1868,
+      "stops": {
+        "chest": [
+          41925,
+          206276016243,
+          "frame limit reached"
+        ],
+        "recharge": [
+          42213,
+          207693010806,
+          "frame limit reached"
+        ],
+        "climb": [
+          42823,
+          210694284001,
+          "frame limit reached"
+        ],
+        "round-stair": [
+          43433,
+          213695557204,
+          "frame limit reached"
+        ]
+      },
+      "health_at_stop": {
+        "chest": 57,
+        "recharge": 57,
+        "climb": 55,
+        "round-stair": 53
+      },
+      "continuation": {
+        "frame": 43432,
+        "sha256": "0b734ea872aca17e141cf2c078ecb4a8f63ea78e68c7ebafbc976b41f10b1f7c",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 44212383,
+        "member": "native/round-stair/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 41268,
+        "sha256": "9378ca40f6828e0dd5069f57c5490748ec5c7662012bb9fdc667e62c18a00469",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "relative_frames": 2520,
+      "stops": {
+        "approach": [
+          42018,
+          206733278205,
+          "frame limit reached"
+        ],
+        "stair": [
+          42568,
+          209439344205,
+          "frame limit reached"
+        ],
+        "climb": [
+          43178,
+          212440617405,
+          "frame limit reached"
+        ],
+        "close-archer": [
+          43788,
+          215441890605,
+          "frame limit reached"
+        ]
+      },
+      "health_at_stop": {
+        "approach": 70,
+        "stair": 70,
+        "climb": 68,
+        "close-archer": 68
+      },
+      "continuation": {
+        "frame": 43788,
+        "sha256": "b368e35644f1c7aec6ee5c0920e97f236c255abf573e4e6d8ce61661e603eca1",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 17449734,
+        "member": "pcsx2/close-archer/reference-end.p2s"
+      }
+    }
+  },
+  "pcsx2_door_capture": {
+    "state_member": "pcsx2/close-archer/reference-end.p2s",
+    "image_member": "Screenshot.png",
+    "sha256": "88c914a62994e2b101a8fa824f64487c1c13761d2f36feaed804ea93bd15ad44",
+    "frame": 43788
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C872-athens-last-archers/C872-athens-last-archers-proof.zip",
+    "sha256": "899bc0ad21a64efe2ac60ac30850cc58c553947a729c30e2822c98e7ab0d608e",
+    "bytes": 56554292,
+    "members": 81
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "last_allocated_bytes": 557584384,
+    "verified_duplicate_input_bytes_moved": 35360768
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C872-athens-last-archers/run.py",
+    "prerequisites": "Keep C871 run.py and qualified.json, the C870, C869 and C823 helper files they import, and the C872 proof. Restore the pinned C871, C789 and C417 archives, the native runner and the read-only game input named by method/source.json.",
+    "commands": [
+      "Create an empty sibling case. Extract method/run.py, method/selection.json, method/retire-input-copies.py and the plans listed in selection.json by basename.",
+      "From the checkout root, run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c872-mac.",
+      "Run prepare. Replay the plans in selection.json for both runtimes using --plan. After the first three legs on each side, run retire-input-copies.py before the final pair. Run seal after the final pair stops."
+    ],
+    "input_plan_sha256": {
+      "native-chest.json": "7e032ead705d40d9d6bb188040b04226be00cf8800734e05d29951a2ade34748",
+      "native-climb.json": "51286b9a8f1e57824961fbf48ab40e4ddb340e13e2acc42a9729e447720ad1be",
+      "native-recharge.json": "15be6e519c6e47591b303f9303d938f85b0bdcf958506ec9f5fa808ed20851a2",
+      "native-round-stair.json": "e14b7baf26e3ae7ebd4426f5efb7f1f3d0f64251ef546edc5ea090036d6c46f1",
+      "pcsx2-approach.json": "c6ee50affa81a0d80a793a93b1b2fabd22c2d07492d29e46e1d13198346bbb3f",
+      "pcsx2-climb.json": "2e28d56982fa38c41370bb0f0fb0675134d187c76032bcd12cb926f19b4431fd",
+      "pcsx2-close-archer.json": "a26c2a99534b70e12b866ada05049cbfc9d9ccaa238fe627052dc59be62443c2",
+      "pcsx2-stair.json": "74edc1bf8409778015aa09b4b9c8cda434661dd65304e239407c2a361967ed3d"
+    }
+  },
+  "limits": "The runtimes start from different game states and the successful stair route is shared only relative to its own checkpoint on each side. The PCSX2 result covers the open doorway in the camera sequence. Actual traversal, corresponding barrier removal in Reloaded, next save and campaign acceptance remain open."
+}

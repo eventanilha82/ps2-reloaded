@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "id": "C874",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399. Approach the exterior Athens bridge, then land on the first stone platform in headless Reloaded Metal 2× and in the pinned PCSX2 software reference.",
+  "parents": {
+    "exterior": "docs/evidence/gow1-athens-barrier-crossing-c873.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": {
+    "bridge": "Both runtimes reach the exterior bridge with positioning adjusted to their own checkpoints. The exterior chest stays closed during the native attempt.",
+    "jump": "Relative to the jump input, forward movement and both jump presses have the same timing. Reloaded frame 47040 and PCSX2 frame 46872 show the jump. Reloaded frames 47088 and 47232 and PCSX2 frames 46908 and 47088 show the landing and the character on the far stone platform."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 45708,
+        "sha256": "fd7618c881066fa30ad6cc3bd3b39e45a9681392a92d0a5a9f539791776475db",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "relative_frames": 1555,
+      "stops": {
+        "approach": [
+          46069,
+          226664993524,
+          "frame limit reached"
+        ],
+        "bridge": [
+          46399,
+          228288633123,
+          "frame limit reached"
+        ],
+        "align": [
+          46854,
+          230527287727,
+          "frame limit reached"
+        ],
+        "gap": [
+          47264,
+          232544536926,
+          "frame limit reached"
+        ]
+      },
+      "health_at_stop": 48,
+      "continuation": {
+        "frame": 47263,
+        "sha256": "6b2382124595b1a6076f34ba3c1e02dc9bb87266947b221c2423b644c314f1cd",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 45481006,
+        "member": "native/gap/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 45802,
+        "sha256": "15e527d4e3861ff20dac1cf236800f4af5446b986202d7ae10297b140b69c166",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "relative_frames": 1300,
+      "stops": {
+        "approach": [
+          46162,
+          227122255485,
+          "frame limit reached"
+        ],
+        "bridge": [
+          46492,
+          228745895085,
+          "frame limit reached"
+        ],
+        "align": [
+          46816,
+          230340013965,
+          "frame limit reached"
+        ],
+        "gap": [
+          47102,
+          231747168285,
+          "frame limit reached"
+        ]
+      },
+      "health_at_stop": 68,
+      "continuation": {
+        "frame": 47102,
+        "sha256": "2d0963149dd44d796c1c2fdad1af0e695fa47dd01daf527afe97fa380ea02c3a",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 18046513,
+        "member": "pcsx2/gap/reference-end.p2s"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C874-athens-vine-approach/C874-athens-vine-approach-proof.zip",
+    "sha256": "2978f20cf54617f1e6613c65df3f8da4c7015dcc589748c9df6383763bae23fd",
+    "bytes": 60859809,
+    "members": 81
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "last_allocated_bytes": 555966464,
+    "verified_duplicate_input_bytes_moved": 35827712
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C874-athens-vine-approach/run.py",
+    "prerequisites": "Keep C873 run.py and qualified.json, the C872 through C869 replay helpers and C823 route.py that they import, and the C874 proof. Restore the pinned C873, C789 and C417 archives, native runner and read-only game input named by method/source.json.",
+    "commands": [
+      "Create an empty sibling case. Extract method/run.py, method/selection.json, method/retire-input-copies.py and the listed plans by basename.",
+      "From the checkout root, run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c874-mac.",
+      "Run prepare. Replay the plans in selection.json for both runtimes using --plan. After the first three legs on each side, run retire-input-copies.py before the final pair. Run seal when the pair stops."
+    ],
+    "input_plan_sha256": {
+      "native-align.json": "f3722eaa5bc50755093097ddb97b4f3cfe0044fa4e9684be7f1ca8f33bcc79cd",
+      "native-approach.json": "10b0d9501068d231d55116dd0ec3f5dedf2a52bfee86ab6d76819a29e13dd2aa",
+      "native-bridge.json": "1b3c6fecd13020d9ade9140dae11aa80e06e6ed4500b36d48df6f440f473cf74",
+      "native-gap.json": "af57bb5f91c61cedf95e33124f6c3277823b06f7a48c1b8d4a13bae7bddaa434",
+      "pcsx2-align.json": "3c9b28d1f2629856fd0b68949b1f5f1a43ba924e8929969e709de737a8c0e2b5",
+      "pcsx2-approach.json": "1e1e5c5d8a4dd2f28565f095cc131a9e0d1545cad8fd91018d60a45a5dbda668",
+      "pcsx2-bridge.json": "0455851f7ef411159a3d7f4c1306ff6d2268215ee025a8c4d5e9d4f8cc7241a6",
+      "pcsx2-gap.json": "f755b81bde072abef2f4368d11a66af2d8e3c28744d5b07ddcfc392ee4dfbe97"
+    }
+  },
+  "limits": "The runtimes have individual positions, clocks and capture phases. This proves a landing beyond the first bridge gap. Crossing the overgrown columns and reaching the next save remain open."
+}

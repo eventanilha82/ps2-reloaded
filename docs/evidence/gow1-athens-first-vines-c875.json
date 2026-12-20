@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "C875",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399. Jump from the stone platform beyond the Athens bridge to the vine-covered pillar, in headless Reloaded Metal 2× and pinned PCSX2 software.",
+  "parents": {
+    "bridge": "docs/evidence/gow1-athens-first-bridge-gap-c874.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "relative_frames_per_attempt": 420,
+  "changed_inputs": {
+    "forward_duration_frames": [
+      82,
+      134
+    ],
+    "pcsx2_lateral_variant_duration_frames": [
+      24,
+      8
+    ]
+  },
+  "observations": {
+    "first_attempt": "Both runtimes fall from their respective starting positions and the last captures show the game death menu.",
+    "longer_forward_hold": "With 52 additional frames of forward input, Reloaded attaches to the vines and remains there in the last capture at frame 47634. PCSX2 still falls using the longer input.",
+    "pcsx2_lateral_variant": "Shortening the initial left input by 16 frames also ends at the death menu. The prior, safe PCSX2 checkpoint on the stone platform remains the continuation."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 47263,
+        "sha256": "6b2382124595b1a6076f34ba3c1e02dc9bb87266947b221c2423b644c314f1cd",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "vine": [
+          47684,
+          234610987322,
+          "frame limit reached"
+        ],
+        "vine-press": [
+          47684,
+          234610987323,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 47102,
+        "sha256": "2d0963149dd44d796c1c2fdad1af0e695fa47dd01daf527afe97fa380ea02c3a",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "vine": [
+          47522,
+          233813618685,
+          "frame limit reached"
+        ],
+        "vine-press": [
+          47522,
+          233813618685,
+          "frame limit reached"
+        ],
+        "vine-nudge": [
+          47522,
+          233813618685,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "continuation": {
+    "native": {
+      "case": "C875",
+      "frame": 47683,
+      "sha256": "dedfa0521e3f1969549e5110eb6d9154372cc35d414d17ecdfd97d4d4feb2952",
+      "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+      "bytes": 44729974,
+      "member": "native/vine-press/end.state"
+    },
+    "pcsx2": {
+      "case": "C874",
+      "frame": 47102,
+      "sha256": "2d0963149dd44d796c1c2fdad1af0e695fa47dd01daf527afe97fa380ea02c3a",
+      "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+      "bytes": 18046513,
+      "member": "pcsx2/gap/reference-end.p2s"
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C875-athens-first-vines/C875-athens-first-vines-proof.zip",
+    "sha256": "8cdb7acdc01a16b0f3f4c86947452133cec2e54dea9f0bf90227fd15c65f5943",
+    "bytes": 31621896,
+    "members": 55
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "last_allocated_bytes": 342417408,
+    "verified_duplicate_input_bytes_moved": 36093952
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C875-athens-first-vines/run.py",
+    "prerequisites": "Keep C874 run.py and qualified.json, the C873 through C869 helpers and C823 route.py that they import, and the C875 proof. Restore the pinned C874, C789 and C417 archives, the native runner and the read-only game input named by method/source.json.",
+    "commands": [
+      "Create an empty sibling case. Extract method/run.py, method/selection.json, method/retire-input-copies.py and the listed plans by basename.",
+      "From the checkout root, run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c875-mac.",
+      "Run prepare. Replay vine.json and vine-press.json for both runtimes using --plan. Run retire-input-copies.py after these sessions stop, then replay pcsx2-vine-right.json on PCSX2 and run seal."
+    ],
+    "input_plan_sha256": {
+      "vine.json": "3a24e837a4ea358d28a32a6190e01a34d2d2d37a46d4e1ed0746920d4c494e09",
+      "vine-press.json": "54a23793e4f0d887df4dd282eb86aa4f44b7f5d71e14cf0874e0556d937903ee",
+      "pcsx2-vine-right.json": "684c989df6db33b170bb49159deae7ff7f535805fec7c8d2f27175e5848dd7de"
+    }
+  },
+  "limits": "The two starting positions, clocks, camera and input phases remain individual. These trials qualify a new held-vine checkpoint in Reloaded and preserve the platform checkpoint in PCSX2. The reference vine jump and the next in-game save remain open."
+}

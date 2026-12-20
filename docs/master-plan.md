@@ -934,6 +934,25 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   barreira aparece antes da última investida, e a última captura mostra
   combate ao pé da escada. A abertura e o próximo save seguem pendentes.
   [C871](evidence/gow1-athens-lower-exit-c871.json).
+  No C872, a mesma sequência de 610 quadros leva os dois runtimes ao
+  arqueiro na escada. Em uma retomada posterior, o PCSX2 salva o quadro
+  43.788 com a imagem da porta principal livre da barreira. O checkpoint
+  do Reloaded preserva o combate na escada. A travessia e o próximo save
+  seguem em validação.
+  [C872](evidence/gow1-athens-archer-c872.json).
+  No C873, o Reloaded repete os 610 quadros de combate que abriram a
+  barreira no PCSX2 e também registra a porta livre. Com aproximações
+  ajustadas, os dois atravessam o vão em gameplay e chegam à passagem
+  externa. Os cartões e os checkpoints foram preservados. O próximo save
+  segue pendente. [C873](evidence/gow1-athens-barrier-crossing-c873.json).
+  No C874, os dois chegam à ponte externa, aplicam a mesma cadência de
+  salto duplo e pousam na plataforma de pedra do outro lado do primeiro
+  vão. Os checkpoints preservam os cartões. [C874](evidence/gow1-athens-first-bridge-gap-c874.json).
+  No C875, manter o avanço por mais 52 quadros leva o Reloaded a se
+  agarrar à trepadeira do primeiro pilar. Nos replays do PCSX2, o salto
+  termina em queda. A próxima retomada tem um checkpoint na trepadeira
+  no Reloaded e outro na plataforma de pedra no PCSX2. O próximo save
+  segue pendente. [C875](evidence/gow1-athens-first-vines-c875.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -928,6 +928,24 @@ open while independent work may continue.
   barrier before the final approach and combat at the foot of the stairs
   in the last capture. Clearing the exit and reaching the next save remain
   open. [C871](../evidence/gow1-athens-lower-exit-c871.json).
+  In C872, the same 610-frame input sequence takes both runtimes to the
+  archer on the stairs. In a later replay, the PCSX2 state at frame 43,788
+  shows the main doorway clear of the barrier. The Reloaded checkpoint
+  preserves combat on the stairs. Crossing the doorway and reaching the
+  next save remain open. [C872](../evidence/gow1-athens-archer-c872.json).
+  In C873, Reloaded repeats the 610-frame combat input that released
+  the barrier in PCSX2 and also shows the doorway clear. With individually
+  adjusted approaches, both cross the doorway in gameplay and reach the
+  exterior path. Both checkpoints and memory cards are preserved. The next
+  save remains open. [C873](../evidence/gow1-athens-barrier-crossing-c873.json).
+  In C874, both runtimes reach the exterior bridge, use the same double-jump
+  timing and land on the stone platform beyond the first gap. The checkpoints
+  preserve the memory cards. [C874](../evidence/gow1-athens-first-bridge-gap-c874.json).
+  In C875, holding forward for 52 additional frames lets Reloaded attach
+  to the vines on the first pillar. The PCSX2 replays end in a fall. The
+  continuation uses a checkpoint on the vines in Reloaded and the stone
+  platform checkpoint in PCSX2. The next save remains open.
+  [C875](../evidence/gow1-athens-first-vines-c875.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
