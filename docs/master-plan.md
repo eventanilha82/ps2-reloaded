@@ -3254,6 +3254,13 @@ esticar a saída não atende ao critério.
   ciclos, cache e cartão. A matriz de opções e o ciclo incremental com
   cancelamento e retomada passam na CLI do ZIP.
   [C867](evidence/macos-arm64-delivery-consumer-c867.json).
+  O C890 gera o ZIP ARM64 de `9160551` com o mesmo launcher de `d929ba5`.
+  A extração isolada, o reparo e os quatro boots de GoW I/II em Metal
+  1× e 2× passam no Mac preparado, com áudio dummy. O C892 migra o cache
+  sintético desde `d929ba5` e repete as opções da CLI, o encerramento do
+  grupo com `--timeout 3` e o ciclo incremental com cancelamento real.
+  [C890](evidence/macos-arm64-current-delivery-c890.json) ·
+  [C892](evidence/macos-arm64-current-consumer-c892.json).
   O C831 gera o TAR.GZ Linux x86_64 de `274537b` em Debian sob Rosetta.
   A atualização de `67a9c62` recusa a instalação mista, restaura o
   antecessor e preserva os marcadores de save e cache. Um Debian amd64

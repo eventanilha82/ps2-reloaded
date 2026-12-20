@@ -306,6 +306,13 @@ motores e mecanismos com uma terceira ISO comercial.
   passam nos testes sintéticos de opções da CLI, timeout e cancelamento
   com retomada do build incremental.
   [C867](evidence/macos-arm64-delivery-consumer-c867.json) · [C868](evidence/linux-x86-delivery-cli-c868.json).
+  O ZIP macOS ARM64 de `9160551` compila as duas ISOs e repete os quatro
+  boots Metal de 1.500 quadros do C838. A migração desde `d929ba5` preserva
+  sete arquivos de cache e save do teste sintético. A CLI extraída passa
+  nas opções, encerra o grupo de processos com `--timeout 3` e retoma
+  o build incremental após cancelamento.
+  [C890](evidence/macos-arm64-current-delivery-c890.json) ·
+  [C892](evidence/macos-arm64-current-consumer-c892.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da

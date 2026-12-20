@@ -1081,6 +1081,16 @@ CLI reopens the synthetic cache with matching cycles and preserves seven
 files, including the memory card. The same installation passes its option
 and incremental update checks. [C867](../evidence/macos-arm64-delivery-consumer-c867.json).
 
+The macOS ARM64 ZIP at `9160551` builds and reopens both GoW profiles
+in Metal 1× and 2× from an isolated extraction on the prepared Mac.
+The launcher matches the one in the `d929ba5` ZIP byte for byte and its ad
+hoc signature passes strict verification. The upgrade from `d929ba5` to `9160551`
+rejects a mixed manifest and preserves the synthetic fixture's card and
+cache when reopened. The extracted CLI drains the native process group
+with `--timeout 3` and retries the incremental build after an actual cancellation.
+[C890](../evidence/macos-arm64-current-delivery-c890.json) ·
+[C892](../evidence/macos-arm64-current-consumer-c892.json).
+
 The `d929ba5` Linux x86_64 TAR.GZ passes upgrade from `67a9c62`. An offline
 clean Debian amd64 guest with no persistent disk verifies 1,272 files and
 reopens the CLI after repairing the truncated executable. A separate

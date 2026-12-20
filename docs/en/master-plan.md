@@ -3215,6 +3215,13 @@ stretched output does not satisfy the requirement.
   preserves cycles, cache and card. The ZIP's CLI passes the option
   matrix and incremental cancellation-and-retry cycle.
   [C867](../evidence/macos-arm64-delivery-consumer-c867.json).
+  C890 builds the `9160551` ARM64 ZIP with the same launcher as `d929ba5`.
+  Isolated extraction, repair and all four GoW I/II Metal 1× and 2× boots
+  pass on the prepared Mac with dummy audio. C892 upgrades the synthetic
+  cache from `d929ba5` and repeats the CLI option checks, process group
+  termination with `--timeout 3` and the incremental cycle with an actual cancellation.
+  [C890](../evidence/macos-arm64-current-delivery-c890.json) ·
+  [C892](../evidence/macos-arm64-current-consumer-c892.json).
   C831 builds the Linux x86_64 `274537b` TAR.GZ on Debian under Rosetta.
   The upgrade from `67a9c62` rejects a mixed installation, restores the
   predecessor and preserves the save and cache markers. A clean offline

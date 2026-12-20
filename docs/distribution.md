@@ -1081,6 +1081,16 @@ o cache sintético com os mesmos ciclos e preserva sete arquivos, incluindo
 o cartão de memória. A mesma instalação passa pelos testes de opções e
 atualização incremental. [C867](evidence/macos-arm64-delivery-consumer-c867.json).
 
+O ZIP macOS ARM64 de `9160551` gera e reabre os perfis de GoW I e II
+em Metal 1× e 2× a partir de extração isolada no Mac preparado.
+O binário do launcher coincide com o de `d929ba5` e a assinatura ad hoc
+passa na verificação estrita. Na atualização de `d929ba5` para `9160551`, o
+manifesto misto é recusado e a reabertura conserva o cartão e o cache do
+teste sintético. A CLI extraída encerra o grupo nativo com `--timeout 3`
+e retoma o build incremental depois de um cancelamento real.
+[C890](evidence/macos-arm64-current-delivery-c890.json) ·
+[C892](evidence/macos-arm64-current-consumer-c892.json).
+
 O TAR.GZ Linux x86_64 de `d929ba5` passa em atualização desde `67a9c62`.
 Um Debian amd64 limpo, sem rede e sem disco persistente, confere os 1.272
 arquivos e reabre a CLI após reparar o executável truncado. Uma sessão

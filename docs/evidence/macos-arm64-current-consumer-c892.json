@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "C892",
+  "date": "2026-12-20",
+  "scope": "Prepared macOS ARM64. Managed upgrade from verified C861 to C890, followed by the packaged CLI option and native incremental checks.",
+  "parents": [
+    "docs/evidence/macos-arm64-delivery-package-c861.json",
+    "docs/evidence/macos-arm64-current-delivery-c890.json",
+    "docs/evidence/macos-metal-aligned-cli-c851.json"
+  ],
+  "candidate": {
+    "revision": "9160551711c15a5ad68aa9e01b8539171ef20669",
+    "archive_sha256": "34819575c5ad886d619605498a7e2051a0aa49dad277bfdb099a370645e62668",
+    "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf"
+  },
+  "managed_upgrade": {
+    "predecessor_revision": "d929ba5379654c7c976caf7a638d0d1aefec9c3e",
+    "changed_managed_files": 13,
+    "added_managed_files": 26,
+    "mixed_manifest_rejected": true,
+    "cached_boot_frames": 8,
+    "cycles_before_and_after": [
+      47185922,
+      47185922
+    ],
+    "preserved_cached_and_persistent_files": 7,
+    "sha256_and_mtime_preserved": true,
+    "network_denied": true
+  },
+  "options": {
+    "script_sha256": "8b6bd3d9da522c0562b7d3014aaae4140bee9290f1c4746e90ca73e33ae990bb",
+    "runs": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "expected_negative_cases": [
+      "headless-without-frames",
+      "native-timeout",
+      "too-many-rounds",
+      "zero-discovery-frames",
+      "zero-frames",
+      "zero-rounds",
+      "zero-timeout"
+    ],
+    "native_process_observed_and_group_drained": true,
+    "outer_process_observer": true,
+    "requested_timeout_seconds": 3,
+    "observed_cli_wall_seconds": 3.664133833022788
+  },
+  "incremental": {
+    "VU_interpreted_calls": [
+      1,
+      0,
+      0
+    ],
+    "actual_build_cancelled": true,
+    "spu2": "pcsx2",
+    "selection_formats": [
+      2,
+      3,
+      3
+    ],
+    "whole_owned_ram_and_cycles_equal": true,
+    "mounted_card_sha256_and_mtime_preserved": true,
+    "outer_process_observer": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C892-macos-current-consumer/C892-macos-current-consumer-proof.zip",
+    "sha256": "1299f6526bf12b6003f6d184067faa63adace138a9a69f5dbe0f81f8d5543d1e",
+    "bytes": 61588,
+    "members": 96
+  },
+  "scratch": {
+    "budget_bytes": 2684354560,
+    "allocated_bytes_moved": 1761566720
+  },
+  "reproduction": [
+    "Keep the C861 and C890 ZIPs, the C890 consumer helper and offline seed list, the C704 fixture helper, and pinned upstream materials. Restore qualify.py, seal.py and package-input.json from this proof into a fresh sibling.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2560 --reserve-mib 18432 --prefix ps2-c892-mac. Place the pinned wgpu ARM64 bootstrap ZIP in that scratch directory.",
+    "Run python3 -B on qualify.py with upgrade, options and incremental, in that order, then run seal.py. The macOS process needs permission to apply the upgrade sandbox and to observe the native child for the deadline and interrupt checks."
+  ],
+  "limits": "The update proof uses a synthetic cached state. The option and incremental phases run on the outer host for process observation, with the installed prerequisites and offline dependency settings. Distribution trust, user-machine acceptance and physical AV remain separate."
+}

@@ -308,6 +308,13 @@ engines and mechanisms with a third retail ISO.
   the TAR.GZ pass synthetic CLI option, timeout and incremental
   cancellation-and-retry checks.
   [C867](../evidence/macos-arm64-delivery-consumer-c867.json) · [C868](../evidence/linux-x86-delivery-cli-c868.json).
+  The `9160551` macOS ARM64 ZIP builds both ISOs and repeats C838's four
+  1,500-frame Metal boots. The upgrade from `d929ba5` preserves seven
+  cache and save files from the synthetic fixture. The extracted CLI passes
+  the option matrix, drains the process group with `--timeout 3` and
+  retries the incremental build after cancellation.
+  [C890](../evidence/macos-arm64-current-delivery-c890.json) ·
+  [C892](../evidence/macos-arm64-current-consumer-c892.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts

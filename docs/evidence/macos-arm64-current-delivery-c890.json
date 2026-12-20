@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "C890",
+  "date": "2026-12-20",
+  "scope": "Build and consume the exact 9160551 ARM64 ZIP on a prepared macOS host, with network disabled for the public consumer checks.",
+  "source": {
+    "commit": "9160551711c15a5ad68aa9e01b8539171ef20669",
+    "tree": "c536f014f9b3c5ab26798e01d4143a7b0f643aef",
+    "tracked_files": 1197,
+    "dirty": false,
+    "verified_native_inputs": "docs/evidence/macos-arm64-delivery-package-c861.json",
+    "non_documentation_changes_since_input_package": [
+      "scripts/cli_options_smoke.py"
+    ]
+  },
+  "package": {
+    "file": "dist/ci/macos-arm64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C890/ps2-reloaded-macos-arm64-1797804189438280000.zip",
+    "sha256": "34819575c5ad886d619605498a7e2051a0aa49dad277bfdb099a370645e62668",
+    "bytes": 50385526,
+    "inventory_files": 5324,
+    "manifest_sha256": "0c2008bce176104492a2c4b0eac6511b52ec194241fec9df241b3fc32bd92369",
+    "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+    "target": "aarch64-apple-darwin",
+    "launcher_signature": "ad-hoc-local",
+    "launcher_sha256_equal_to_c861": true,
+    "notarized": false
+  },
+  "consumer": {
+    "fresh_extract": true,
+    "project_and_builder_checkout_denied": true,
+    "network_denied": true,
+    "architecture_and_strict_launcher_signature_verified": true,
+    "partial_install_refused_and_repaired": true,
+    "synthetic_retained_files": 7,
+    "synthetic_vu1_cases": 5,
+    "processes_completed_with_expected_status": 34,
+    "intentional_refusals": [
+      "checkout-denied",
+      "doctor-before",
+      "producer-denied",
+      "recovery-partial-refused"
+    ],
+    "source_unpack_scratch_absent": true
+  },
+  "reference_games": {
+    "baseline": "docs/evidence/macos-metal-aligned-retail-c838.json",
+    "audio": "SDL dummy",
+    "headless": true,
+    "matches_baseline_by_title_and_scale": true,
+    "games": {
+      "gow1": {
+        "source_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "runner_sha256": "80baf77362713a766740983929816f165d31a2836c9a6f283b194e93cd2a285d",
+        "origin_sha256": "7da2ef7fb028837b20557168fbfb3975932cede7e1fec14936581fb7f077fb04",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "retained_aot_and_card_sha256_and_mtime": true,
+        "cached_boots": [
+          {
+            "scale": 1,
+            "stop": [
+              1500,
+              7383114367,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              191590993,
+              14265909,
+              0
+            ],
+            "interpreted_VU1_calls": 0
+          },
+          {
+            "scale": 2,
+            "stop": [
+              1500,
+              7383114367,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              191590993,
+              14707134,
+              0
+            ],
+            "interpreted_VU1_calls": 0
+          }
+        ]
+      },
+      "gow2": {
+        "source_iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "runner_sha256": "6162f6a58996f81daa0d807e053d07809d65fa417d23b001821868a8e6033d65",
+        "origin_sha256": "111856857218f15fd473fc74dafe5e47dda159477b8a6cab63680ea8af276734",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "retained_aot_and_card_sha256_and_mtime": true,
+        "cached_boots": [
+          {
+            "scale": 1,
+            "stop": [
+              1500,
+              7383114363,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              290150480,
+              4852223,
+              0
+            ],
+            "interpreted_VU1_calls": 0
+          },
+          {
+            "scale": 2,
+            "stop": [
+              1500,
+              7383114363,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              290150480,
+              4867770,
+              0
+            ],
+            "interpreted_VU1_calls": 0
+          }
+        ]
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C890-macos-current-delivery/C890-macos-delivery-package-proof.zip",
+    "sha256": "6f47b379c7aa9442649641855762172f116d37139c73c1ff89978868581f936e",
+    "bytes": 74382,
+    "members": 125
+  },
+  "scratch": {
+    "budget_bytes": 2684354560,
+    "allocated_bytes_moved": 2309206016
+  },
+  "reproduction": [
+    "Keep C861 as the verified source of Metal inputs. Restore produce.py, consume.py, retail.py, seal.py and revision.json from the proof into a fresh sibling.",
+    "Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2560 --reserve-mib 18432 --prefix ps2-c890-mac.",
+    "Place the pinned wgpu-native ARM64 ZIP, the locally available repository pins and the three pinned EE source files at the paths used by consume.py. Retain the C704 exercise helper, Cargo cache and read-only game inputs.",
+    "Run produce.py, consume.py, retail.py gow1, retail.py gow2 and seal.py in order."
+  ],
+  "limits": "Prepared Mac, headless Metal and dummy audio. This proof covers extraction and repair, plus bounded retail boots. Managed version upgrades, Apple distribution trust, physical audio and rendering cadence have separate acceptance."
+}
