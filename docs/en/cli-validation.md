@@ -39,6 +39,16 @@ with fresh state, verifies the profiles and reopens them at 1× and 2× for
 600 frames per run.
 [Metal](../evidence/macos-arm64-delivery-package-c861.json) · [Vulkan](../evidence/linux-x86-delivery-package-c864.json) · [GoWs on Linux](../evidence/linux-x86-delivery-retail-c866.json).
 
+Both `d929ba5` packages also pass the CLI matrix with the synthetic ISO.
+Four cases stop at 1, 5, 8 and 8 frames at 1×, 1×, 3× and 8×. The 3 s
+timeout ends the observed runner and its group. The incremental cycle
+cancels a started build, retries it and refreshes the runtime. RAM, cycles
+and the memory card verify across boots in each environment. Metal uses
+`pcsx2` and Vulkan/Lavapipe uses the default `web-recomp`. An additional
+check with the corrected script and the ZIP's same launcher records
+expected and observed exit codes of 1 for six invalid limits and one timeout.
+[Metal](../evidence/macos-arm64-delivery-consumer-c867.json) · [Vulkan](../evidence/linux-x86-delivery-cli-c868.json).
+
 On Windows x86_64, the extracted `67a9c62` CLI passes `build-gs auto --iso`,
 `verify --native-gs` and `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses

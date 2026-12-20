@@ -1075,6 +1075,12 @@ Metal boots at 1× and 2× match the C838 cycles, GS and VU1 counters. The
 cards and caches remain intact. The replay is headless with dummy audio.
 [C861](../evidence/macos-arm64-delivery-package-c861.json).
 
+C867 migrates a prepared installation from `274537b` to `d929ba5`.
+Verification rejects the mixed manifest. After the ZIP is applied, the
+CLI reopens the synthetic cache with matching cycles and preserves seven
+files, including the memory card. The same installation passes its option
+and incremental update checks. [C867](../evidence/macos-arm64-delivery-consumer-c867.json).
+
 The `d929ba5` Linux x86_64 TAR.GZ passes upgrade from `67a9c62`. An offline
 clean Debian amd64 guest with no persistent disk verifies 1,272 files and
 reopens the CLI after repairing the truncated executable. A separate
@@ -1086,6 +1092,11 @@ Debian amd64 guest. Four headless boots at 1× and 2× complete 600 frames
 per run on Vulkan/Lavapipe with dummy audio. The inventory, memory cards
 and caches verify after execution.
 [C866](../evidence/linux-x86-delivery-retail-c866.json).
+
+C868 checks the CLI options and incremental cycle of the same TAR.GZ in
+an APFS clone of the Debian VM. The inventory verifies after the tests,
+and the guest shuts down before the disposable disk is retired.
+[C868](../evidence/linux-x86-delivery-cli-c868.json).
 
 The macOS candidate is signed ad hoc for local tests. A channel that requires
 notarization needs Developer ID signing, Apple approval and verification of

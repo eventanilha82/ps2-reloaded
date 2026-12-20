@@ -3168,6 +3168,11 @@ esticar a saída não atende ao critério.
   recompila os dois GoWs das ISOs. As quatro reaberturas sem janela em
   1× e 2× repetem os ciclos e contadores do C838 em 1.500 quadros.
   [C861](evidence/macos-arm64-delivery-package-c861.json).
+  O C867 migra a instalação preparada de `274537b` para esse ZIP. O
+  manifesto misto é recusado e a reabertura após a atualização conserva
+  ciclos, cache e cartão. A matriz de opções e o ciclo incremental com
+  cancelamento e retomada passam na CLI do ZIP.
+  [C867](evidence/macos-arm64-delivery-consumer-c867.json).
   O C831 gera o TAR.GZ Linux x86_64 de `274537b` em Debian sob Rosetta.
   A atualização de `67a9c62` recusa a instalação mista, restaura o
   antecessor e preserva os marcadores de save e cache. Um Debian amd64
@@ -3192,6 +3197,10 @@ esticar a saída não atende ao critério.
   ciclos, contadores do GS e zero chamadas VU1 interpretadas. Os oito
   grupos de processos encerram e o inventário e os cartões conferem.
   [C866](evidence/linux-x86-delivery-retail-c866.json).
+  A CLI do TAR.GZ também passa nos controles de opções, timeout e
+  cancelamento com retomada do ciclo incremental. O inventário se mantém
+  íntegro na VM Debian com Vulkan/Lavapipe e áudio dummy.
+  [C868](evidence/linux-x86-delivery-cli-c868.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

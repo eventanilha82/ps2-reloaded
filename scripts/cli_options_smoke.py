@@ -140,12 +140,13 @@ def main():
         failure = None
         started = time.monotonic()
         try:
-            output = bounded(argv, work, {**environment, **(extra or {})}, label, seconds, cwd=work)
+            output = bounded(argv, work, {**environment, **(extra or {})}, label, seconds,
+                             cwd=work, expected_exit=expected)
         except RuntimeError as error:
             failure = error
             output = (work / (label + '.stdout')).read_text()
         process = json.loads((work / (label + '-process.json')).read_text())
-        if (process['exit'] != expected or process['reaped'] is not True or
+        if (process['exit'] != expected or process['expected_exit'] != expected or process['reaped'] is not True or
                 process['group_absent'] is not True or process['forced_kill'] is not False):
             raise RuntimeError('Unexpected CLI status or process ownership: ' + label) from failure
         processes.append({'name': label, 'expected_exit': expected, **process})

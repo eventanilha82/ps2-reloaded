@@ -40,6 +40,16 @@ em estado novo, verifica os perfis e reabre em 1× e 2×, com 600 quadros
 por execução.
 [Metal](evidence/macos-arm64-delivery-package-c861.json) · [Vulkan](evidence/linux-x86-delivery-package-c864.json) · [GoWs no Linux](evidence/linux-x86-delivery-retail-c866.json).
 
+Os dois pacotes de `d929ba5` também passam na matriz da CLI com a ISO
+sintética. Os quatro casos param em 1, 5, 8 e 8 quadros nas escalas 1×, 1×,
+3× e 8×. O timeout de 3 s encerra o runner observado e seu grupo. O ciclo
+incremental cancela um build iniciado, repete a operação e atualiza o runtime.
+Cada ambiente preserva RAM, ciclos e cartão nas reaberturas. O Metal usa
+`pcsx2` e o Vulkan/Lavapipe usa o padrão `web-recomp`. Em um controle
+adicional com o script corrigido e o mesmo launcher do ZIP, seis recusas
+de limites e um timeout têm código esperado e observado iguais a 1.
+[Metal](evidence/macos-arm64-delivery-consumer-c867.json) · [Vulkan](evidence/linux-x86-delivery-cli-c868.json).
+
 No Windows x86_64, a CLI extraída de `67a9c62` passa em `build-gs auto --iso`,
 `verify --native-gs` e `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 com uma ISO sintética. Omitir `--spu2` seleciona `web-recomp`. O teste usa

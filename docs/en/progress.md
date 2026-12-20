@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the hall barrier in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `274537b` packages pass extraction, repair and upgrade, and both GoWs reopen at 1× and 2× headlessly. At `d929ba5`, the ARM64 and Linux packages repeat extraction, repair, and both game builds and boots at those scales. The Linux TAR.GZ also verifies 29 synthetic Vulkan/Lavapipe cases. | Qualify the Windows ZIP of the delivery revision. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
+| M7 | All three `274537b` packages pass extraction, repair and upgrade, and both GoWs reopen at 1× and 2× headlessly. At `d929ba5`, the ARM64 and Linux packages pass upgrade, repair, and both game builds and boots at those scales. Both pass the synthetic CLI option matrix and incremental lifecycle. | Qualify the Windows ZIP of the delivery revision. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -303,6 +303,11 @@ engines and mechanisms with a third retail ISO.
   Debian VM. The four 600-frame boots at 1× and 2× match C839 cycles and
   counters, with the memory cards preserved. The test disk was retired
   after the proof was sealed. [C866](../evidence/linux-x86-delivery-retail-c866.json).
+  C867 qualifies migration of a prepared ARM64 installation to the
+  `d929ba5` ZIP, preserving the memory card and cache. The same ZIP and
+  the TAR.GZ pass synthetic CLI option, timeout and incremental
+  cancellation-and-retry checks.
+  [C867](../evidence/macos-arm64-delivery-consumer-c867.json) · [C868](../evidence/linux-x86-delivery-cli-c868.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts

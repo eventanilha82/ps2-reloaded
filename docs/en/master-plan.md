@@ -3130,6 +3130,11 @@ stretched output does not satisfy the requirement.
   preserving seven cache and persistent files. The CLI rebuilds both GoWs
   from their ISOs. Four headless boots at 1× and 2× match the C838 cycles
   and counters over 1,500 frames. [C861](../evidence/macos-arm64-delivery-package-c861.json).
+  C867 migrates a prepared installation from `274537b` to that ZIP.
+  Verification rejects the mixed manifest, and the post-upgrade boot
+  preserves cycles, cache and card. The ZIP's CLI passes the option
+  matrix and incremental cancellation-and-retry cycle.
+  [C867](../evidence/macos-arm64-delivery-consumer-c867.json).
   C831 builds the Linux x86_64 `274537b` TAR.GZ on Debian under Rosetta.
   The upgrade from `67a9c62` rejects a mixed installation, restores the
   predecessor and preserves the save and cache markers. A clean offline
@@ -3154,6 +3159,10 @@ stretched output does not satisfy the requirement.
   zero interpreted VU1 calls. All eight process groups exit, and the
   inventory and memory cards verify.
   [C866](../evidence/linux-x86-delivery-retail-c866.json).
+  The TAR.GZ CLI also passes option, timeout and incremental
+  cancellation-and-retry checks. The inventory stays intact in the
+  Debian VM with Vulkan/Lavapipe and dummy audio.
+  [C868](../evidence/linux-x86-delivery-cli-c868.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

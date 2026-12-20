@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram à barreira do salão em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização, com os GoWs reabrindo em 1× e 2× sem janela. Em `d929ba5`, os pacotes ARM64 e Linux repetem extração, reparo, compilação e reabertura dos dois jogos nessas escalas. O TAR.GZ Linux também confere 29 casos sintéticos em Vulkan/Lavapipe. | Qualificar o ZIP Windows da revisão de entrega. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
+| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização, com os GoWs reabrindo em 1× e 2× sem janela. Em `d929ba5`, os pacotes ARM64 e Linux passam em atualização, reparo, compilação e reabertura dos dois jogos nessas escalas. Ambos passam pela matriz sintética de opções e pelo ciclo incremental da CLI. | Qualificar o ZIP Windows da revisão de entrega. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -301,6 +301,11 @@ motores e mecanismos com uma terceira ISO comercial.
   Debian offline. Os quatro boots de 600 quadros em 1× e 2× repetem os
   ciclos e contadores do C839, com cartões preservados. O disco de teste
   foi retirado após guardar a prova. [C866](evidence/linux-x86-delivery-retail-c866.json).
+  O C867 qualifica a migração da instalação ARM64 preparada para o ZIP de
+  `d929ba5`, com o cartão e o cache preservados. O mesmo ZIP e o TAR.GZ
+  passam nos testes sintéticos de opções da CLI, timeout e cancelamento
+  com retomada do build incremental.
+  [C867](evidence/macos-arm64-delivery-consumer-c867.json) · [C868](evidence/linux-x86-delivery-cli-c868.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da

@@ -1075,6 +1075,12 @@ boots de 1.500 quadros em Metal 1× e 2× repetem os ciclos, contadores do GS
 e da VU1 do C838, com os cartões e caches preservados. A medição usa
 áudio dummy e execução sem janela. [C861](evidence/macos-arm64-delivery-package-c861.json).
 
+O C867 atualiza a instalação preparada de `274537b` para `d929ba5`. A
+verificação recusa o manifesto misto. Após aplicar o ZIP, a CLI reabre
+o cache sintético com os mesmos ciclos e preserva sete arquivos, incluindo
+o cartão de memória. A mesma instalação passa pelos testes de opções e
+atualização incremental. [C867](evidence/macos-arm64-delivery-consumer-c867.json).
+
 O TAR.GZ Linux x86_64 de `d929ba5` passa em atualização desde `67a9c62`.
 Um Debian amd64 limpo, sem rede e sem disco persistente, confere os 1.272
 arquivos e reabre a CLI após reparar o executável truncado. Uma sessão
@@ -1086,6 +1092,11 @@ offline. Os quatro boots sem janela em 1× e 2× completam 600 quadros por
 execução com Vulkan/Lavapipe e áudio dummy. O inventário, os cartões e o
 cache dos dois jogos passam após a execução.
 [C866](evidence/linux-x86-delivery-retail-c866.json).
+
+O C868 verifica as opções e o ciclo incremental da CLI do mesmo TAR.GZ
+em uma cópia APFS da VM Debian. O inventário continua íntegro após os
+testes e a VM encerra antes da retirada do disco descartável.
+[C868](evidence/linux-x86-delivery-cli-c868.json).
 
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e

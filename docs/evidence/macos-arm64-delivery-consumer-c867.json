@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "id": "C867",
+  "date": "2026-12-20",
+  "scope": "Prepared ARM64 Mac. In-place migration of a synthetic profile and packaged Metal option and incremental tests.",
+  "parents": [
+    "docs/evidence/macos-metal-aligned-package-c830.json",
+    "docs/evidence/macos-arm64-delivery-package-c861.json",
+    "docs/evidence/macos-metal-aligned-cli-c851.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/macos-arm64/d929ba5379654c7c976caf7a638d0d1aefec9c3e-local-C861/ps2-reloaded-macos-arm64-1797790702945113000.zip",
+    "sha256": "8bdd78d172e8cb8ab7ab7cbc9b18dcc9c529e521ee381896754d77a602d39a6f",
+    "bytes": 50309630,
+    "inventory_files": 5298,
+    "manifest_sha256": "9b28bbbc8bbce3440281e22d5a1cdbe3161b0599d8e02221d9146849a5032046",
+    "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "revision": "d929ba5379654c7c976caf7a638d0d1aefec9c3e"
+  },
+  "migration": {
+    "from_source": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+    "to_source": "d929ba5379654c7c976caf7a638d0d1aefec9c3e",
+    "platform": "macos-aarch64",
+    "from_launcher_SHA256": "29ed64f9f202cf5c8834fe591efc765d1aad6ecaa81afdbafd6e42ad8c519e03",
+    "to_launcher_SHA256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+    "mixed_manifest_rejected": true,
+    "changed_managed_files": 18,
+    "added_managed_files": 24,
+    "retired_managed_files": 0,
+    "cached_boot_frames": 8,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 47185922,
+        "log_SHA256": "1c916cf5b041f2d6c38c8b43ded9b51811d61de72efd09c910a735e5815aa61a"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 47185922,
+        "log_SHA256": "1c916cf5b041f2d6c38c8b43ded9b51811d61de72efd09c910a735e5815aa61a"
+      }
+    ]
+  },
+  "cli": {
+    "script_sha256": "1b3790ced0f6f28d4ff28c662a0b2779aff65ddaff6a5f749ddd7ccdadc8679a",
+    "actual_runs": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "discovery_round_limit": {
+      "ceiling_1_actual_rounds": 1,
+      "ceiling_3_actual_rounds": 2,
+      "limited_observed_frames": 0,
+      "limited_observed_halt": "missing code at 0x00110000 (ra 0x00100014)",
+      "complete_observed_frames": 2,
+      "complete_observed_halt": "frame limit reached",
+      "limited_final_VU_interpreted_calls": 1,
+      "complete_final_VU_interpreted_calls": 0,
+      "final_FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "final_VU": 37,
+      "final_boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "limited_final_cycles": 40402403,
+      "both_cached_artifacts_preserved": true,
+      "whole_state_or_timing_equivalence_qualified": false
+    },
+    "invalid_discovery_bounds_refused_without_state": [
+      "zero-discovery-frames",
+      "zero-rounds",
+      "too-many-rounds"
+    ],
+    "invalid_bounds_refused_before_launch": [
+      "headless-without-frames",
+      "zero-frames",
+      "zero-timeout"
+    ],
+    "project_environment_and_explicit_precedence": true,
+    "inspection_did_not_create_state": true,
+    "timeout_seconds": 3,
+    "observed_native_group_exited": true,
+    "unchanged_cache_files": 5,
+    "host_observation_retry": true,
+    "embedded_script_receipt_note": "The packaged script recorded expected_exit=0 for six invalid-limit controls and the timeout. Each observed exit was 1 and matched the control specified by the packaged test. The separate C867 checkout control verifies the correction to the recorded expectation."
+  },
+  "incremental": {
+    "script_sha256": "8913a18280ae5627b24a524a7cee23cf1546510dbff71c6932256d8bf36eb145",
+    "mixer": "pcsx2",
+    "vu1_interpreted_calls": [
+      1,
+      0,
+      0
+    ],
+    "receipt_formats": [
+      2,
+      3,
+      3
+    ],
+    "actual_build_cancelled_and_retried": true,
+    "whole_ram_and_cycles_equal": true,
+    "memory_card_preserved": true,
+    "process_groups_closed": 16,
+    "host_observation_retry": true
+  },
+  "checkout_receipt_control": {
+    "script_sha256": "8b6bd3d9da522c0562b7d3014aaae4140bee9290f1c4746e90ca73e33ae990bb",
+    "packaged_launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+    "negative_cases": [
+      "headless-without-frames",
+      "native-timeout",
+      "too-many-rounds",
+      "zero-discovery-frames",
+      "zero-frames",
+      "zero-rounds",
+      "zero-timeout"
+    ],
+    "process_records": 15
+  },
+  "migration_checkout_denied_and_network_disabled": true,
+  "scratch_peak_bytes": 2235179008,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C867-macos-delivery-consumer/C867-macos-delivery-consumer-proof.zip",
+    "sha256": "0583cbad34ea4c5f34da6370aa9fee0980e62a3e8de5ddfce284cc073c4d2348",
+    "bytes": 73899,
+    "members": 113
+  },
+  "limits": [
+    "Synthetic migration and option lifecycle on a prepared host with ad hoc signing, headless presentation and SDL dummy audio.",
+    "The host observation retries use no-fetch settings without sandbox-exec.",
+    "User-machine, physical audio and public distribution gates remain separate."
+  ],
+  "disposable_install_retired_after_validation": true,
+  "reproduction": [
+    "Verify the C830 and C861 ZIPs. Keep the C861 consumer recipe and seed receipt, the pinned repository inputs and FPU files, and the C704 fixture recipe referenced by C861.",
+    "Extract qualify.py and seal.py from this proof into a new empty sibling of C867. Reserve a disposable Mac directory with scripts/validation_scratch.py reserve, prefix ps2-c867-mac., budget 3840 MiB and reserve 18432 MiB. Place the verified wgpu-native ZIP pinned in third_party/pins.toml in that directory.",
+    "Run qualify.py upgrade, options and incremental in order. If the sandbox blocks process observation or cancellation, preserve the failed run and use options-retry or incremental-retry respectively. The retry prerequisites are checked against their saved receipts.",
+    "With the corrected checkout script matching checkout_receipt_control.script_sha256, run qualify.py receipts and seal.py. Retire the disposable installation using scripts/validation_scratch.py retire with the new case scratch receipt and proof."
+  ]
+}

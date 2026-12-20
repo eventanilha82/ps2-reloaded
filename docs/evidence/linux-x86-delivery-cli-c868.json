@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "id": "C868",
+  "date": "2026-12-20",
+  "scope": "Packaged CLI options and incremental AOT on C864 in offline Debian amd64 under Rosetta.",
+  "parents": [
+    "docs/evidence/linux-x86-delivery-package-c864.json",
+    "docs/evidence/linux-x86-delivery-retail-c866.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/d929ba5379654c7c976caf7a638d0d1aefec9c3e-local-C864/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "90d477c7e002e7028c9add1a69521f5de2a9da1670ad29e4209f954b72557c45",
+    "bytes": 32135542,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1272,
+    "revision": "d929ba5379654c7c976caf7a638d0d1aefec9c3e"
+  },
+  "inventory_unchanged": true,
+  "cli": {
+    "script_sha256": "1b3790ced0f6f28d4ff28c662a0b2779aff65ddaff6a5f749ddd7ccdadc8679a",
+    "actual_runs": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "discovery_round_limit": {
+      "ceiling_1_actual_rounds": 1,
+      "ceiling_3_actual_rounds": 2,
+      "limited_observed_frames": 0,
+      "limited_observed_halt": "missing code at 0x00110000 (ra 0x00100014)",
+      "complete_observed_frames": 2,
+      "complete_observed_halt": "frame limit reached",
+      "limited_final_VU_interpreted_calls": 1,
+      "complete_final_VU_interpreted_calls": 0,
+      "final_FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "final_VU": 37,
+      "final_boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "limited_final_cycles": 40402403,
+      "both_cached_artifacts_preserved": true,
+      "whole_state_or_timing_equivalence_qualified": false
+    },
+    "invalid_discovery_bounds_refused_without_state": [
+      "zero-discovery-frames",
+      "zero-rounds",
+      "too-many-rounds"
+    ],
+    "invalid_bounds_refused_before_launch": [
+      "headless-without-frames",
+      "zero-frames",
+      "zero-timeout"
+    ],
+    "project_environment_and_explicit_precedence": true,
+    "inspection_did_not_create_state": true,
+    "timeout_seconds": 3,
+    "observed_native_group_exited": true,
+    "unchanged_cache_files": 5,
+    "process_groups_closed": 15,
+    "embedded_script_receipt_note": "The packaged script recorded expected_exit=0 for six invalid-limit controls and the timeout. Each observed exit was 1 and matched the control specified by the packaged test. The separate C867 checkout control verifies the correction to the recorded expectation."
+  },
+  "incremental": {
+    "script_sha256": "8913a18280ae5627b24a524a7cee23cf1546510dbff71c6932256d8bf36eb145",
+    "default_mixer": "web-recomp",
+    "vu1_interpreted_calls": [
+      1,
+      0,
+      0
+    ],
+    "receipt_formats": [
+      2,
+      3,
+      3
+    ],
+    "actual_build_cancelled_and_retried": true,
+    "whole_ram_and_cycles_equal": true,
+    "memory_card_preserved": true,
+    "process_groups_closed": 16
+  },
+  "guest": {
+    "headless": true,
+    "offline": true,
+    "software_graphics": "Vulkan/Lavapipe",
+    "audio": "SDL dummy",
+    "closed": true,
+    "read_only_inputs": true,
+    "parent_disk_verified_after": true,
+    "inherited_allocated_bytes": 2942435328,
+    "peak_charge_including_shared_disk_bytes": 3464171520,
+    "disposable_clone_retired_after_validation": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C868-linux-delivery-cli/C868-linux-delivery-cli-proof.zip",
+    "sha256": "a272770a570bbecf5a3b6554b4ea21f55cca5b2d5e53f2d131debc912058a68b",
+    "bytes": 34261,
+    "members": 45
+  },
+  "limits": "Synthetic profiles and software graphics in a prepared guest. Physical hardware, real audio and Windows release validation remain open.",
+  "reproduction": [
+    "Verify the C864 TAR.GZ and the sealed C866 proof. Keep the pinned C820 boot harness and the recorded C866 guest init. Keep native/result.json in the C864 case, or restore it there from the C864 proof. A stopped C866 disk is needed. If it was retired and removed, reproduce and seal C866 in a new sibling first.",
+    "Extract only run.py, guest.py and seal.py from this proof into a new empty sibling of C868. Run run.py stage, with --parent-case pointing to the sealed sibling when reproducing C866 from scratch. Stage uses APFS clonefile and verifies the inherited disk against the original.",
+    "Run run.py exercise and seal.py in order. Retire the new case scratch with scripts/validation_scratch.py retire and the new proof."
+  ]
+}
