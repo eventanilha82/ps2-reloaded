@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "C861",
+  "date": "2026-12-20",
+  "scope": "Local ARM64 Metal candidate at the reviewed d929ba5 revision. Produce the ZIP, extract it offline, build and repair a synthetic profile, and build and reopen both retail games.",
+  "source": {
+    "commit": "d929ba5379654c7c976caf7a638d0d1aefec9c3e",
+    "tree": "3dc708e3b141013b4d6d9b45eaf1dc2b6356ecf6",
+    "tracked_files": 1171,
+    "dirty": false,
+    "verified_native_inputs": "docs/evidence/macos-metal-aligned-package-c830.json"
+  },
+  "package": {
+    "file": "dist/ci/macos-arm64/d929ba5379654c7c976caf7a638d0d1aefec9c3e-local-C861/ps2-reloaded-macos-arm64-1797790702945113000.zip",
+    "sha256": "8bdd78d172e8cb8ab7ab7cbc9b18dcc9c529e521ee381896754d77a602d39a6f",
+    "bytes": 50309630,
+    "inventory_files": 5298,
+    "manifest_sha256": "9b28bbbc8bbce3440281e22d5a1cdbe3161b0599d8e02221d9146849a5032046",
+    "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "consumer": {
+    "host": "prepared macOS ARM64",
+    "fresh_extraction": true,
+    "network_denied": true,
+    "source_and_producer_checkouts_denied": true,
+    "partial_install_refused": true,
+    "repair_reopened_cached_fixture": true,
+    "fixture_persistent_and_cached_files_preserved": 7,
+    "fixture_mailbox_bytes": 1504,
+    "fixture_mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "fixture_explicit_stop": [8, 47185922, "frame limit reached"],
+    "closed_process_receipts": 34,
+    "source_unpack_scratch_absent": true
+  },
+  "retail": {
+    "baseline": "docs/evidence/macos-metal-aligned-retail-c838.json",
+    "cold_builds_from_read_only_ISOs": 2,
+    "scales": [1, 2],
+    "frames_per_cached_boot": 1500,
+    "headless": true,
+    "audio": "SDL dummy",
+    "all_stops_cycles_GS_and_VU1_match_baseline": true,
+    "GS_host_errors_per_run": 0,
+    "VU1_interpreted_calls_per_run": 0,
+    "cards_and_profile_files_preserved_by_hash_and_mtime": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C861-macos-delivery-package/C861-macos-delivery-package-proof.zip",
+    "sha256": "9f49527bc42e8cc5c4e5cd297aa9f7e2b3306b28f914b4be706fdc60a5203819",
+    "bytes": 75680,
+    "members": 125
+  },
+  "reproduction": [
+    "Retain the d929ba5 commit, the C830 ZIP, the source pins, the Cargo cache and the C704 exercise script. Restore produce.py, consume.py, retail.py, seal.py and revision.json into a fresh sibling of the C861 case.",
+    "From the repository root run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2560 --reserve-mib 18432 --prefix ps2-c861-mac. Stage the wgpu-native-macos-aarch64 archive pinned in third_party/pins.toml as the offline bootstrap seed.",
+    "Run python3 -B <case>/produce.py, python3 -B <case>/consume.py, python3 -B <case>/retail.py gow1, python3 -B <case>/retail.py gow2, and python3 -B <case>/seal.py in order. The two retail builds use the original read-only ISOs and test cards pinned by C704."
+  ],
+  "limits": [
+    "The package is locally signed ad hoc. CI on d929ba5 and distribution trust remain separate gates.",
+    "The retail runs establish offline compilation and cached execution on this prepared Mac. They use dummy audio and headless presentation. The update path from an earlier revision, listening, window transitions, and performance retain their own acceptance."
+  ]
+}

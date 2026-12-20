@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram à barreira do salão em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização. Metal, Vulkan/Lavapipe e D3D12/WARP recompilam e reabrem os dois GoWs em 1× e 2× sem janela. No Linux, X11 e ALSA virtual passam no teste funcional. | Na revisão de entrega, completar CI, cobertura da CLI, instalação e recuperação, aceites físicos em Linux/Windows e confiança Apple conforme o canal. |
+| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização, com os GoWs reabrindo em 1× e 2× sem janela. O ZIP ARM64 de `d929ba5` repete extração, reparo e execução dos dois jogos. No Linux, X11 e ALSA virtual passam no teste funcional. | Completar CI, cobertura da CLI e instalação/recuperação da revisão de entrega, aceites físicos em Linux/Windows e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -277,7 +277,11 @@ motores e mecanismos com uma terceira ISO comercial.
   A CLI reabre o cache sintético com os mesmos ciclos e conserva o
   cartão, cinco arquivos AOT e um marcador.
   [C841](evidence/macos-metal-aligned-upgrade-c841.json).
-  O C831 gera o TAR.GZ Linux x86_64 da mesma revisão. A atualização preserva
+  O C861 repete a extração offline, o reparo e a recompilação dos dois
+  GoWs no ZIP Metal ARM64 de `d929ba5`. As quatro reaberturas em 1× e 2×
+  reproduzem os ciclos e os contadores do GS e da VU1, com cartões
+  preservados. [C861](evidence/macos-arm64-delivery-package-c861.json).
+  O C831 gera o TAR.GZ Linux x86_64 de `274537b`. A atualização preserva
   os marcadores de save e cache. Um Debian amd64 limpo, offline e sem disco
   persistente confere 1.248 arquivos e repete o reparo da CLI.
   [C831](evidence/linux-x86-aligned-package-c831.json).

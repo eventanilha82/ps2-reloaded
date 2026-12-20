@@ -1069,6 +1069,12 @@ instalação limpa e distribuição confiável permanecem abertas.
 
 ## Critérios de entrega
 
+O ZIP ARM64 de `d929ba5` passa em extração offline, recompilação e reparo
+em um Mac preparado. GoW I e II compilam de ISOs em leitura. Os quatro
+boots de 1.500 quadros em Metal 1× e 2× repetem os ciclos, contadores do GS
+e da VU1 do C838, com os cartões e caches preservados. A medição usa
+áudio dummy e execução sem janela. [C861](evidence/macos-arm64-delivery-package-c861.json).
+
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e
 validação do pacote notarizado. A identidade segue indisponível neste host.

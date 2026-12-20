@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes reached the hall barrier in GoW I and resumed the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `274537b` packages pass extraction, repair, and upgrade. Metal, Vulkan/Lavapipe, and D3D12/WARP recompile and reopen both GoWs at 1× and 2× headlessly. Linux X11 and virtual ALSA pass functional tests. | On the delivery revision, complete CI, CLI coverage, installation and recovery, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
+| M7 | All three `274537b` packages pass extraction, repair and upgrade, and both GoWs reopen at 1× and 2× headlessly. The `d929ba5` ARM64 ZIP repeats extraction, repair and execution of both games. Linux X11 and virtual ALSA pass functional tests. | Complete CI, CLI coverage and installation/recovery on the delivery revision, physical Linux/Windows acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -279,7 +279,11 @@ engines and mechanisms with a third retail ISO.
   The CLI reopens the synthetic cache with the same cycles and preserves
   the card, five AOT files, and a marker.
   [C841](../evidence/macos-metal-aligned-upgrade-c841.json).
-  C831 builds the Linux x86_64 TAR.GZ from the same revision. The update
+  C861 repeats offline extraction, repair and both GoW rebuilds on the
+  `d929ba5` ARM64 Metal ZIP. The four cached boots at 1× and 2× match
+  the cycles and GS and VU1 counters, preserving both cards.
+  [C861](../evidence/macos-arm64-delivery-package-c861.json).
+  C831 builds the Linux x86_64 TAR.GZ from `274537b`. The update
   preserves the save and cache markers. A clean offline Debian amd64 guest
   with no persistent disk verifies 1,248 files and repeats CLI repair.
   [C831](../evidence/linux-x86-aligned-package-c831.json).

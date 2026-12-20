@@ -3122,6 +3122,10 @@ stretched output does not satisfy the requirement.
   Verification rejects the mixed manifest. The synthetic cache reopens
   before and after with the same cycles, preserving the card, marker, and
   five AOT files. [C841](../evidence/macos-metal-aligned-upgrade-c841.json).
+  In C861, the `d929ba5` ARM64 ZIP passes offline extraction and repair,
+  preserving seven cache and persistent files. The CLI rebuilds both GoWs
+  from their ISOs. Four headless boots at 1× and 2× match the C838 cycles
+  and counters over 1,500 frames. [C861](../evidence/macos-arm64-delivery-package-c861.json).
   C831 builds the Linux x86_64 `274537b` TAR.GZ on Debian under Rosetta.
   The upgrade from `67a9c62` rejects a mixed installation, restores the
   predecessor and preserves the save and cache markers. A clean offline

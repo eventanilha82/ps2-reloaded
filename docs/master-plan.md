@@ -3159,6 +3159,11 @@ esticar a saída não atende ao critério.
   verificação recusa o manifesto misto. O cache sintético reabre antes
   e depois com os mesmos ciclos, com cartão, marcador e cinco arquivos
   AOT preservados. [C841](evidence/macos-metal-aligned-upgrade-c841.json).
+  No C861, o ZIP ARM64 de `d929ba5` passa em extração offline e reparo,
+  com sete arquivos de cache e dados persistentes preservados. A CLI
+  recompila os dois GoWs das ISOs. As quatro reaberturas sem janela em
+  1× e 2× repetem os ciclos e contadores do C838 em 1.500 quadros.
+  [C861](evidence/macos-arm64-delivery-package-c861.json).
   O C831 gera o TAR.GZ Linux x86_64 de `274537b` em Debian sob Rosetta.
   A atualização de `67a9c62` recusa a instalação mista, restaura o
   antecessor e preserva os marcadores de save e cache. Um Debian amd64
