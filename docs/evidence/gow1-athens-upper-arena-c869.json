@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "id": "C869",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399, upper Athens arena in headless Metal 2× and the pinned PCSX2 software reference.",
+  "parents": {
+    "lower_stairs": "docs/evidence/gow1-athens-green-chest-c865.json",
+    "upper_entry": "docs/evidence/gow1-athens-stair-landing-c815.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "shared_relative_input_frames": 3228,
+  "upper_branch_input_frames": 2940,
+  "observations": {
+    "lower_stairs": "The same approach from the C865 lower checkpoints ends at the foot of the staircase in both runtimes.",
+    "upper_entry": "The same diagonal double jump from the independent C815 torch checkpoints lands in the upper arena. Wraiths and a Cyclops are visible in both runtimes.",
+    "native_combat": "Frames 33060 and 33180 show the Cyclops falling and dissipating as orbs reach Kratos. Health rises from 67 to 77 in the last trial.",
+    "reference_combat": "Frames 32580 and 32760 show the Cyclops active. Enemies are still visible at frame 32880. A Cyclops defeat was not confirmed in the reference."
+  },
+  "runs": {
+    "native": {
+      "lower_start": {
+        "frame": 34604,
+        "sha256": "8592eaac7228c27fe68faa9e5c049f53ec0580e92838dd4ba0ef7c280ffbde75",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "upper_start": {
+        "frame": 30242,
+        "sha256": "fec4a0312f503fbd28f059f4ee4eb941ad287cd0fbfe6757324ca22d05fad9e1",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "stairs-probe": [
+          34893,
+          171677732406,
+          "frame limit reached"
+        ],
+        "upper-diagonal": [
+          30663,
+          150865624806,
+          "frame limit reached"
+        ],
+        "upper-fight": [
+          31623,
+          155588940001,
+          "frame limit reached"
+        ],
+        "press-cyclops": [
+          32823,
+          161493084005,
+          "frame limit reached"
+        ],
+        "close-grab": [
+          33183,
+          163264327206,
+          "frame limit reached"
+        ]
+      },
+      "health_at_stop": {
+        "stairs-probe": 100,
+        "upper-diagonal": 73,
+        "upper-fight": 71,
+        "press-cyclops": 67,
+        "close-grab": 77
+      },
+      "continuation": {
+        "frame": 33182,
+        "sha256": "9e0daa10bca8f53ab2bf43d8e5f5bbfc435ac2a9893eb9c453127348d518616c",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "member": "native/close-grab/end.state",
+        "bytes": 45293026
+      }
+    },
+    "pcsx2": {
+      "lower_start": {
+        "frame": 34308,
+        "sha256": "a989c98595c86e85c8c3e63b433b23745ec4d2eae9beee47e3fd442bf701e785",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "upper_start": {
+        "frame": 29946,
+        "sha256": "98d960586a30f89be9e1281612b07e5d2d40b05a2d3d13c1e12e12676733b99e",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "stairs-probe": [
+          34596,
+          170216147565,
+          "frame limit reached"
+        ],
+        "upper-diagonal": [
+          30366,
+          149404039965,
+          "frame limit reached"
+        ],
+        "upper-fight": [
+          31326,
+          154127355165,
+          "frame limit reached"
+        ],
+        "press-cyclops": [
+          32526,
+          160031499165,
+          "frame limit reached"
+        ],
+        "close-grab": [
+          32886,
+          161802742365,
+          "frame limit reached"
+        ]
+      },
+      "health_at_stop": {
+        "stairs-probe": 73,
+        "upper-diagonal": 96,
+        "upper-fight": 90,
+        "press-cyclops": 92,
+        "close-grab": 86
+      },
+      "continuation": {
+        "frame": 32886,
+        "sha256": "b389bc36ea510981c417af46343eacd55d16534c43b07767575872fdaf9f0530",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "member": "pcsx2/close-grab/reference-end.p2s",
+        "bytes": 17258049
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C869-athens-upper-stairs/C869-athens-upper-stairs-proof.zip",
+    "sha256": "b65e376a09e7b0f9dbd07fed2bbb7534f38593c2bffe6b26cff41ba858616715",
+    "bytes": 62925703,
+    "members": 92
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C869-athens-upper-stairs/run.py",
+    "prerequisites": "Keep C865 run.py and qualified.json, C823 route.py and their helper files. Restore the pinned C865, C815, C789 and C417 proof archives, the native runner and the read-only game input named by method/source.json.",
+    "commands": [
+      "Create an empty sibling directory next to C869-athens-upper-stairs. Extract method/run.py, the six input plans and method/selection.json into it by basename.",
+      "From the repository root, run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 768 --reserve-mib 18432 --prefix ps2-c869-mac.",
+      "Run prepare, then native and pcsx2 for the lower-hall approach.",
+      "Run prepare-upper and replay upper.json, fight.json, press-cyclops.json and close-grab.json in that order for both runtimes using --plan.",
+      "Run seal after both runtimes stop. The proof contains the plans, raw stop and process receipts, representative captures and the selected continuation states."
+    ],
+    "input_plan_sha256": {
+      "native.json": "366997f2ffcf2fcc5740f5f4e0aab9f05d11705be5b2ceca89545681a106a59d",
+      "pcsx2.json": "366997f2ffcf2fcc5740f5f4e0aab9f05d11705be5b2ceca89545681a106a59d",
+      "upper.json": "eeb59c907bbe1c5ebb18c24678421baa45f3456c69919cbd16c979726ad26aae",
+      "fight.json": "4460599a1f3cdb1d3a2f9c480c1a42280ec634f7854af0331c6e2b1eb5f9ef87",
+      "press-cyclops.json": "255ce70e080acce2b7579ad34cf1f3a9df5ad529e0e27cca8661821cae547f1c",
+      "close-grab.json": "317b3aff1a05a0c09402d349561c68803f7d4c28fdad2f1bcf3a599aef69db82"
+    }
+  },
+  "limits": "The starts have different clocks, health and enemy positions. The replays establish reachability and bounded combat. Barrier clearance, the next save and full campaign acceptance remain open."
+}

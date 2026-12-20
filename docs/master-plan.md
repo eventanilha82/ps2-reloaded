@@ -919,6 +919,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O PCSX2 chega perto do baú com inimigos ativos e termina com vida 74.
   Os dois estados ficam preservados. A abertura na referência, a barreira
   e o próximo save seguem pendentes. [C865](evidence/gow1-athens-green-chest-c865.json).
+  No C869, o mesmo salto diagonal a partir dos checkpoints do C815 leva
+  Kratos do patamar junto à tocha à arena superior nos dois runtimes.
+  As capturas mostram o Ciclope cair no Reloaded. O PCSX2 ainda mostra
+  inimigos ativos e a derrota do Ciclope segue sem confirmação na referência.
+  Os checkpoints e os cartões foram preservados. A liberação da saída e o
+  próximo save seguem pendentes. [C869](evidence/gow1-athens-upper-arena-c869.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

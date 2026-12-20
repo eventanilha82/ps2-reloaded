@@ -913,6 +913,12 @@ open while independent work may continue.
   PCSX2 reaches the chest with active enemies and ends at 74 health. Both
   states are retained. Opening the chest in the reference, the barrier,
   and the next save remain open. [C865](../evidence/gow1-athens-green-chest-c865.json).
+  In C869, the same diagonal jump from the C815 checkpoints takes
+  Kratos from the torch landing to the upper arena in both runtimes.
+  The captures show the Cyclops fall in Reloaded. Enemies remain active in
+  PCSX2 and the Cyclops defeat remains unconfirmed in the reference.
+  Both checkpoints and memory cards are preserved. Clearing the exit and
+  reaching the next save remain open. [C869](../evidence/gow1-athens-upper-arena-c869.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
