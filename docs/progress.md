@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes chegaram à barreira do salão em GoW I e retomaram o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização, com os GoWs reabrindo em 1× e 2× sem janela. Em `d929ba5`, o ZIP ARM64 repete extração, reparo, compilação e execução dos dois jogos. O TAR.GZ Linux passa em atualização e reparo e confere 29 casos sintéticos em Vulkan/Lavapipe. | Testar os dois GoWs nesse TAR.GZ Linux e qualificar o ZIP Windows de `d929ba5`. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
+| M7 | Os três pacotes de `274537b` passam em extração, reparo e atualização, com os GoWs reabrindo em 1× e 2× sem janela. Em `d929ba5`, os pacotes ARM64 e Linux repetem extração, reparo, compilação e reabertura dos dois jogos nessas escalas. O TAR.GZ Linux também confere 29 casos sintéticos em Vulkan/Lavapipe. | Qualificar o ZIP Windows da revisão de entrega. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -297,6 +297,10 @@ motores e mecanismos com uma terceira ISO comercial.
   `67a9c62`. O Debian amd64 limpo confere 1.272 arquivos e reabre a CLI
   após reparo. Uma extração preparada passa os 29 casos sintéticos de
   CRT em Vulkan/Lavapipe. [C864](evidence/linux-x86-delivery-package-c864.json).
+  O C866 usa o mesmo TAR.GZ para compilar os dois GoWs das ISOs em uma VM
+  Debian offline. Os quatro boots de 600 quadros em 1× e 2× repetem os
+  ciclos e contadores do C839, com cartões preservados. O disco de teste
+  foi retirado após guardar a prova. [C866](evidence/linux-x86-delivery-retail-c866.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da

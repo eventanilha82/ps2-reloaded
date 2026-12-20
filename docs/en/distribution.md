@@ -1081,6 +1081,12 @@ reopens the CLI after repairing the truncated executable. A separate
 Debian guest under Rosetta reproduces 29 synthetic CRT cases on
 Vulkan/Lavapipe. [C864](../evidence/linux-x86-delivery-package-c864.json).
 
+C866 builds GoW I and II from ISOs with the same TAR.GZ in an offline
+Debian amd64 guest. Four headless boots at 1× and 2× complete 600 frames
+per run on Vulkan/Lavapipe with dummy audio. The inventory, memory cards
+and caches verify after execution.
+[C866](../evidence/linux-x86-delivery-retail-c866.json).
+
 The macOS candidate is signed ad hoc for local tests. A channel that requires
 notarization needs Developer ID signing, Apple approval and verification of
 the notarized package. The identity remains unavailable on this host.

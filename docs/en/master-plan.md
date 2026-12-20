@@ -3149,6 +3149,11 @@ stretched output does not satisfy the requirement.
   prepared guest checks all 29 CRT `SMODE1` cases in the guest and the GS
   on Vulkan/Lavapipe with dummy audio.
   [C864](../evidence/linux-x86-delivery-package-c864.json).
+  The same TAR.GZ CLI builds both GoWs in an offline Debian VM. Four
+  600-frame boots at 1× and 2× match the C839 cycles, GS counters and
+  zero interpreted VU1 calls. All eight process groups exit, and the
+  inventory and memory cards verify.
+  [C866](../evidence/linux-x86-delivery-retail-c866.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

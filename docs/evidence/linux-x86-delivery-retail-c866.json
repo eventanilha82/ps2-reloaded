@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "id": "C866",
+  "date": "2026-12-20",
+  "scope": "Linux x86_64 package C864. Cold GoW builds and cached headless runs in a prepared Debian amd64 VM.",
+  "parents": [
+    "docs/evidence/linux-x86-delivery-package-c864.json",
+    "docs/evidence/linux-x86-aligned-retail-c839.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/d929ba5379654c7c976caf7a638d0d1aefec9c3e-local-C864/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "90d477c7e002e7028c9add1a69521f5de2a9da1670ad29e4209f954b72557c45",
+    "bytes": 32135542,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1272,
+    "revision": "d929ba5379654c7c976caf7a638d0d1aefec9c3e"
+  },
+  "inventory_verified_before_and_after": true,
+  "original_iso_and_card_stamps_preserved": true,
+  "matched_c839_runtime_counters": true,
+  "guest": {
+    "offline_retail_execution": true,
+    "read_only_inputs": true,
+    "shutdown": true,
+    "closed_game_command_groups": 8,
+    "serial_sha256": "5c0c24f3bdeae5334bee10a27519cffcee4ce3fca8123d9ca26bc03bb84d2d99"
+  },
+  "execution": {
+    "backend": "vulkan",
+    "device": "Lavapipe",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "spu2_option_omitted": true,
+    "mixer_observed": "web-recomp",
+    "staged_mfifo_sources_sha256": {
+      "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+      "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+      "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872",
+      "hw.cpp": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+    },
+    "closed_command_groups": 8,
+    "games": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "ebd4b52baf74238f166d306e604fc246630cc5a2048d18ff46c371fda2242545",
+        "origin_sha256": "427d2eb53afa8bad81a16b2f26efdee3993cdf36a4f80b6a1a96256dc5e0a464",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "1cc6f7665829697574be353ff9429a378f51e9b229424f22c10aac77de8307a6"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "39556e7a4c769a2f064ea8ac217e8243ee0b411b4c4711cddaa15b321ccb3847"
+          }
+        ]
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "a6c8e843f672340a667e410fdf08084cd861aae6d91be7f249b50b576c065937",
+        "origin_sha256": "a7f06142bcbe6f5c818786c5394da71b4699dbfc3c45fee40978ace67be54470",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "a35b47eac83d9ac5468d0fb5577d6a5152652a18bd2884a5f8bfd17af039ff0d"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "d2c93183b51ff8c891def5398739cc87b73447576669b3fcfb520e80697bfeb3"
+          }
+        ]
+      }
+    },
+    "audio_output": "SDL dummy"
+  },
+  "scratch": {
+    "effective_peak_bytes": 3072077824,
+    "effective_budget_bytes": 6442450944,
+    "effective_bytes_before_retirement": 3072077824,
+    "available_before_retirement_bytes": 181043200000,
+    "read_only_apfs_clone_bytes_excluded": true,
+    "retired_after_validation": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C866-linux-delivery-retail/C866-linux-delivery-retail-proof.zip",
+    "sha256": "6c1652209618173a196c0ccd94a942de130a451ba57c96cfdad1ece163ca33c7",
+    "bytes": 96917,
+    "members": 64
+  },
+  "limits": "Bounded boots in Vulkan/Lavapipe and SDL dummy. Physical devices, Windows current ZIP and release CI retain their own gates.",
+  "reproduction": [
+    "Verify the C864 TAR.GZ and C839 proof. Retain the C864 native/result.json and native/init.sh, the C820 workbench and its pinned Debian inputs, and the C822 retail run and seal scripts with their C795 and C606 helpers. Use the verified read-only game ISOs and original test cards identified by the C839 recipe.",
+    "Create a new empty case directory alongside C866. Extract only qualify.py and seal.py from this proof into the new directory. Run qualify.py prepare, stage and exercise with Python 3 in that order.",
+    "Run seal.py from the new case to corroborate both cached scales and verify guest shutdown. Use scripts/validation_scratch.py retire with the new case's scratch.json and sealed proof."
+  ]
+}

@@ -35,8 +35,10 @@ grupo após o prazo de 3 s. O cache e a ISO sintética permanecem íntegros.
 Os pacotes de `d929ba5` repetem a abertura e a recuperação da CLI em
 macOS ARM64 e Debian amd64. A CLI Metal compila GoW I e II e reabre os
 perfis em 1× e 2×. A CLI Linux recompila a ISO sintética de CRT. O replay
-em Vulkan/Lavapipe confere 29 casos.
-[Metal](evidence/macos-arm64-delivery-package-c861.json) · [Vulkan](evidence/linux-x86-delivery-package-c864.json).
+em Vulkan/Lavapipe confere 29 casos. A mesma CLI Linux compila os dois GoWs
+em estado novo, verifica os perfis e reabre em 1× e 2×, com 600 quadros
+por execução.
+[Metal](evidence/macos-arm64-delivery-package-c861.json) · [Vulkan](evidence/linux-x86-delivery-package-c864.json) · [GoWs no Linux](evidence/linux-x86-delivery-retail-c866.json).
 
 No Windows x86_64, a CLI extraída de `67a9c62` passa em `build-gs auto --iso`,
 `verify --native-gs` e `run --native-gs --headless --scale 1 --frames 8 --timeout 180`

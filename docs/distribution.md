@@ -1081,6 +1081,12 @@ arquivos e reabre a CLI após reparar o executável truncado. Uma sessão
 separada em Debian sob Rosetta reproduz 29 casos sintéticos CRT em
 Vulkan/Lavapipe. [C864](evidence/linux-x86-delivery-package-c864.json).
 
+O C866 recompila GoW I e II das ISOs pelo mesmo TAR.GZ em Debian amd64
+offline. Os quatro boots sem janela em 1× e 2× completam 600 quadros por
+execução com Vulkan/Lavapipe e áudio dummy. O inventário, os cartões e o
+cache dos dois jogos passam após a execução.
+[C866](evidence/linux-x86-delivery-retail-c866.json).
+
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e
 validação do pacote notarizado. A identidade segue indisponível neste host.

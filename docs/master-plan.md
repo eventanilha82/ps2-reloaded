@@ -3187,6 +3187,11 @@ esticar a saída não atende ao critério.
   no guest preparado confere os 29 casos CRT de `SMODE1` nos registros do
   guest e do GS, com Vulkan/Lavapipe e áudio dummy.
   [C864](evidence/linux-x86-delivery-package-c864.json).
+  A CLI do mesmo TAR.GZ compila os dois GoWs em uma VM Debian offline.
+  As quatro reaberturas de 600 quadros em 1× e 2× coincidem com o C839 em
+  ciclos, contadores do GS e zero chamadas VU1 interpretadas. Os oito
+  grupos de processos encerram e o inventário e os cartões conferem.
+  [C866](evidence/linux-x86-delivery-retail-c866.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do
