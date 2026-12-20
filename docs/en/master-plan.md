@@ -946,6 +946,16 @@ open while independent work may continue.
   continuation uses a checkpoint on the vines in Reloaded and the stone
   platform checkpoint in PCSX2. The next save remains open.
   [C875](../evidence/gow1-athens-first-vines-c875.json).
+  In C876, PCSX2 advances to the edge and reaches the upper vines with a
+  double jump. Reloaded retains its position on the lower patch.
+  [C876](../evidence/gow1-athens-pillar-grip-c876.json).
+  In C877, Reloaded starts from the C874 platform, adjusts its approach
+  left and reaches the same upper patch with 24 frames between the two
+  Cross presses at the platform edge, as in PCSX2. One balcony attempt in
+  PCSX2 returns to the vines and another ends in a fall. Both upper
+  checkpoints preserve the memory cards. The balcony and the next save
+  remain open.
+  [C877](../evidence/gow1-athens-upper-vines-c877.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

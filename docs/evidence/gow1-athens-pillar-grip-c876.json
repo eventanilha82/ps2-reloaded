@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "id": "C876",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Examine the first vine-covered pillar beyond the exterior Athens bridge with headless Reloaded Metal 2× and pinned PCSX2 software.",
+  "parents": {
+    "native_pillar": "docs/evidence/gow1-athens-first-vines-c875.json",
+    "pcsx2_stone_platform": "docs/evidence/gow1-athens-first-bridge-gap-c874.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": {
+    "native": "Forward input and a separate forward-plus-Cross attempt leave Kratos holding the lower patch of vines at frames 47940 and 48240.",
+    "pcsx2": "The approach without jumping ends at the edge of the stone platform. A second replay takes off from that checkpoint with a diagonal lead-in and two Cross presses 24 frames apart. Frames 47430, 47475 and 47520 show the jump, contact and grip on the upper patch. Kratos is still holding the upper patch at frame 47700."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 47683,
+        "sha256": "dedfa0521e3f1969549e5110eb6d9154372cc35d414d17ecdfd97d4d4feb2952",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "ascent": [
+          47984,
+          236087023324,
+          "frame limit reached"
+        ],
+        "upper-vines": [
+          48254,
+          237415455724,
+          "frame limit reached"
+        ]
+      },
+      "continuation": {
+        "frame": 48253,
+        "sha256": "35c96175028c21040ef2e27685ec0550e1cdf96f96fe73a704845e223f5a0d51",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 45240255,
+        "member": "native/upper-vines/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 47102,
+        "sha256": "2d0963149dd44d796c1c2fdad1af0e695fa47dd01daf527afe97fa380ea02c3a",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "edge": [
+          47372,
+          233075600685,
+          "frame limit reached"
+        ],
+        "edge-jump": [
+          47732,
+          234846843885,
+          "frame limit reached"
+        ]
+      },
+      "continuation": {
+        "frame": 47732,
+        "sha256": "0757c93758a4ff80e2da29228a44646e322b6c6c1e098802c76aaddf8e584592",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 17910619,
+        "member": "pcsx2/edge-jump/reference-end.p2s"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C876-athens-vine-alignment/C876-athens-vine-alignment-proof.zip",
+    "sha256": "900c2de6f7665ad587ade69adc502ca9021620f06c98a019f5efd4a6d72b2bcd",
+    "bytes": 53577628,
+    "members": 50
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 324239360
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C876-athens-vine-alignment/run.py",
+    "prerequisites": "Keep C875 through C869 helpers and C823 route.py in their recorded locations. Keep both donor proofs and their qualified.json files, the C789 and C417 archives, and the pinned native runner and read-only ISO named in the proof.",
+    "commands": [
+      "Extract the method scripts, selection and input plans by basename into a fresh sibling.",
+      "Run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c876-mac. from the checkout root.",
+      "Run prepare. Execute native-ascent.json then native-upper-vines.json with native --plan, and pcsx2-edge.json then pcsx2-edge-jump.json with pcsx2 --plan. Run seal."
+    ],
+    "input_plan_sha256": {
+      "native-ascent.json": "90476d700d523c31c4208709aa5bd49f37090df4962da98839415917d8567496",
+      "native-upper-vines.json": "11ab7f89667c0d101a70bba06a064ffc27b8429d7a6cd96cae92120f265a57c8",
+      "pcsx2-edge-jump.json": "c70e87c9e8ca74a4b97fa06c74a4d60a1037690a534afc020a9b89adf0b420c2",
+      "pcsx2-edge.json": "665afe450ca3a0fd17d173c499e07db15299e2fea1e88f14f122ce5483f51305"
+    }
+  },
+  "limits": "The runtime inputs, positions and clocks differ. The proof establishes a stable grip on the same pillar, on distinct vine patches. The next in-game save and campaign acceptance remain open."
+}

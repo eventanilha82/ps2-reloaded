@@ -953,6 +953,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   termina em queda. A próxima retomada tem um checkpoint na trepadeira
   no Reloaded e outro na plataforma de pedra no PCSX2. O próximo save
   segue pendente. [C875](evidence/gow1-athens-first-vines-c875.json).
+  No C876, o PCSX2 avança até a borda e alcança a parte alta da
+  trepadeira com um salto duplo. O Reloaded preserva a posição na parte
+  baixa. [C876](evidence/gow1-athens-pillar-grip-c876.json).
+  No C877, o Reloaded parte da plataforma do C874, ajusta a aproximação
+  para a esquerda e alcança a mesma parte alta com 24 quadros entre os dois
+  comandos de Cruz no salto da borda, como no PCSX2. Na referência, uma
+  tentativa de ir à sacada retorna à trepadeira e outra termina em queda.
+  Os dois checkpoints na parte alta preservam os cartões. A sacada e o
+  próximo save seguem em validação.
+  [C877](evidence/gow1-athens-upper-vines-c877.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

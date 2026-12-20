@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "C877",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Reach the upper vine patch in headless Reloaded Metal 2× and probe the jump toward the adjacent balcony in pinned PCSX2 software.",
+  "parents": {
+    "native_stone_platform": "docs/evidence/gow1-athens-first-bridge-gap-c874.json",
+    "pcsx2_upper_vines": "docs/evidence/gow1-athens-pillar-grip-c876.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": {
+    "native": "The same inputs as the C876 PCSX2 edge approach put Reloaded on the right side of the platform edge. An 18-frame left approach adjustment, followed by the diagonal lead-in and two Cross presses 24 frames apart, reaches the upper vines. Frames 47610, 47655 and 47700 show the jump, contact and grip. Frame 47880 still shows the upper grip.",
+    "pcsx2": "After traversing the upper vines, the reference remains attached at frame 47987. A diagonal balcony attempt returns to the vine face. An attempt with a fully backward initial input leaves the column and falls. Frames 48120 and 48360 show the death sequence. The earlier upper-vine checkpoint is retained."
+  },
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 47263,
+        "sha256": "6b2382124595b1a6076f34ba3c1e02dc9bb87266947b221c2423b644c314f1cd",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "edge-approach": [
+          47534,
+          233872969322,
+          "frame limit reached"
+        ],
+        "edge-jump": [
+          47894,
+          235644212522,
+          "frame limit reached"
+        ]
+      },
+      "continuation": {
+        "frame": 47893,
+        "sha256": "4953fe1eb4c01c41000d2bc971ef6ba9c448120ebcc4db281031950395054aa0",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 45340610,
+        "member": "native/edge-jump/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 47732,
+        "sha256": "0757c93758a4ff80e2da29228a44646e322b6c6c1e098802c76aaddf8e584592",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64"
+      },
+      "stops": {
+        "vine-left": [
+          48032,
+          236322879885,
+          "frame limit reached"
+        ],
+        "ledge-jump": [
+          48392,
+          238094123085,
+          "frame limit reached"
+        ],
+        "ledge-back": [
+          48392,
+          238094123085,
+          "frame limit reached"
+        ]
+      },
+      "continuation": {
+        "frame": 48032,
+        "sha256": "db7bc0ed3b0d4b5cec84b63aee87d2652170a26fec367268283ae06cd7fa1e4d",
+        "card_sha256": "19a1f0937d08d39b0eee1f40c6e28683aee4871ece8abac06d68470e84779d64",
+        "bytes": 18288354,
+        "member": "pcsx2/vine-left/reference-end.p2s"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C877-athens-pillar-path/C877-athens-pillar-path-proof.zip",
+    "sha256": "4a27a3e41f3dbc70e4d863fad0bc66965f4ff503aa815d0a2ac4208734b0ea38",
+    "bytes": 56960875,
+    "members": 60
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 381284352
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C877-athens-pillar-path/run.py",
+    "prerequisites": "Keep C876 through C869 helpers and C823 route.py in their recorded locations. Keep both donor proofs and their qualified.json files, the C789 and C417 archives, and the pinned native runner and read-only ISO named in the proof.",
+    "commands": [
+      "Extract the method script, selection and input plans by basename into a fresh sibling.",
+      "Run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c877-mac. from the checkout root.",
+      "Run prepare. Execute native-edge-approach.json and native-edge-jump.json with native --plan. Execute pcsx2-vine-left.json, pcsx2-ledge-jump.json and pcsx2-ledge-back-jump.json with pcsx2 --plan. Run seal."
+    ],
+    "input_plan_sha256": {
+      "native-edge-approach.json": "2e83e6350491b4c662669b69df63615666e22d4240f380c3a69e110111e4cc12",
+      "native-edge-jump.json": "8e1df42e1289c4d9338aa326ce836e324241466783ab4d63ac28260840c1ed83",
+      "pcsx2-ledge-back-jump.json": "472a0b9b4d825077757eda703c6f2844da4437d859006ec6bfbafe5a14fd5f93",
+      "pcsx2-ledge-jump.json": "20a27cb57e1dc2702f2ecd1af776bf2d0cc0e0a5402d9e7b7439808318ebb0c4",
+      "pcsx2-vine-left.json": "2ccbbe0bea544b0cd6ab7def4e6d68336391630655013f9985eaddced4ed7ad7"
+    }
+  },
+  "limits": "The two runtimes reach the same upper vine patch with 24 frames between Cross presses and distinct approach inputs. Timing and state equivalence, the balcony, the next in-game save and the full campaign remain open."
+}
