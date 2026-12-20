@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três candidatos de `274537b` passam em extração, abertura, reparo e atualização. Os dois GoWs recompilam e reabrem em Metal, Vulkan/Lavapipe e D3D12/WARP. CI final, aceites físicos x86_64 e confiança Apple conforme o canal seguem abertos. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Mac e Linux de `9160551` passam em extração, abertura, reparo e atualização. O ZIP Windows de `274537b` reabre os dois GoWs em D3D12/WARP. Windows da revisão atual, CI final, aceites físicos x86_64 e confiança Apple conforme o canal seguem abertos. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3289,6 +3289,11 @@ esticar a saída não atende ao critério.
   cancelamento com retomada do ciclo incremental. O inventário se mantém
   íntegro na VM Debian com Vulkan/Lavapipe e áudio dummy.
   [C868](evidence/linux-x86-delivery-cli-c868.json).
+  O C891 gera o TAR.GZ Linux x86_64 de `9160551` em Debian sob Rosetta.
+  A migração desde `67a9c62` preserva os marcadores, e uma sessão sem
+  rede em Debian novo confere 1.298 arquivos, repara e reabre a CLI.
+  O pacote também passa os 29 casos CRT sintéticos em Vulkan/Lavapipe
+  no guest preparado, com áudio dummy. [C891](evidence/linux-x86-current-delivery-c891.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

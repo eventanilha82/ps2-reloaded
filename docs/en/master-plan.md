@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `274537b` candidates pass extraction, startup, repair, and upgrade. Both GoWs recompile and reopen in Metal, Vulkan/Lavapipe, and D3D12/WARP. Final CI, physical x86_64 acceptance, and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | The `9160551` Mac and Linux candidates pass extraction, startup, repair and upgrade. The `274537b` Windows ZIP reopens both GoWs in D3D12/WARP. The current Windows revision, final CI, physical x86_64 acceptance and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3250,6 +3250,11 @@ stretched output does not satisfy the requirement.
   cancellation-and-retry checks. The inventory stays intact in the
   Debian VM with Vulkan/Lavapipe and dummy audio.
   [C868](../evidence/linux-x86-delivery-cli-c868.json).
+  C891 builds the `9160551` Linux x86_64 TAR.GZ in Debian under Rosetta.
+  The upgrade from `67a9c62` preserves the markers. A fresh offline
+  Debian guest verifies 1,298 files, repairs the launcher and reopens the CLI.
+  The package also passes 29 synthetic CRT cases on Vulkan/Lavapipe in the
+  prepared guest with dummy audio. [C891](../evidence/linux-x86-current-delivery-c891.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

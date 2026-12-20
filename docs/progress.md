@@ -313,6 +313,9 @@ motores e mecanismos com uma terceira ISO comercial.
   o build incremental após cancelamento.
   [C890](evidence/macos-arm64-current-delivery-c890.json) ·
   [C892](evidence/macos-arm64-current-consumer-c892.json).
+  O TAR.GZ Linux x86_64 de `9160551` passa na migração desde `67a9c62`,
+  no reparo em Debian amd64 novo e nas 29 sondas sintéticas de
+  Vulkan/Lavapipe. [C891](evidence/linux-x86-current-delivery-c891.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da

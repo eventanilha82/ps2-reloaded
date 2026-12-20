@@ -1108,6 +1108,13 @@ em uma cópia APFS da VM Debian. O inventário continua íntegro após os
 testes e a VM encerra antes da retirada do disco descartável.
 [C868](evidence/linux-x86-delivery-cli-c868.json).
 
+O C891 produz o TAR.GZ Linux x86_64 de `9160551`. A migração desde
+`67a9c62` recusa a instalação mista e preserva dois marcadores de teste.
+Um Debian amd64 novo, sem disco persistente e sem rede, confere 1.298 arquivos
+e reabre a CLI após reparar o launcher truncado. A extração preparada
+em Debian sob Rosetta passa 29 casos sintéticos em Vulkan/Lavapipe.
+[C891](evidence/linux-x86-current-delivery-c891.json).
+
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e
 validação do pacote notarizado. A identidade segue indisponível neste host.

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "C891",
+  "date": "2026-12-20",
+  "scope": "Linux x86_64 candidate at 9160551 from Debian amd64 under Rosetta; verify clean installation, managed upgrade, repair, and the bounded synthetic Vulkan suite.",
+  "source": {
+    "source_commit": "9160551711c15a5ad68aa9e01b8539171ef20669",
+    "source_tree": "c536f014f9b3c5ab26798e01d4143a7b0f643aef",
+    "source_files": 1197
+  },
+  "package": {
+    "file": "dist/ci/linux-x86_64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C891/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "48b8f4f0939ff4c748731c02bbc51ea956e37b46b8e31dcb4cda772264d9265b",
+    "bytes": 32186364,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1298,
+    "target": "x86_64-unknown-linux-gnu",
+    "launcher_sha256_equal_to_c864": true,
+    "launcher_format": "ELF64 x86-64"
+  },
+  "managed_upgrade": {
+    "from_source": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "to_source": "9160551711c15a5ad68aa9e01b8539171ef20669",
+    "from_archive_SHA256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "mixed_refused_member": "CHANGELOG.en.md",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "changed": 24,
+    "added": 93,
+    "retired": 0,
+    "preserved_markers": 2
+  },
+  "clean_consumer": {
+    "distribution": "12.15 amd64",
+    "diskless": true,
+    "network_device_present": false,
+    "launcher_replaced_after_truncation_bytes": 128,
+    "integrity_refused_truncated_launcher": true,
+    "repaired_and_reopened": true,
+    "preserved_markers": 2,
+    "serial_sha256": "64eea740658233b7c3a659645797b0108e0aada77a1eabafd5c0317c8c838004"
+  },
+  "synthetic_execution": {
+    "backend": "Vulkan",
+    "adapter": "Lavapipe",
+    "audio": "SDL dummy",
+    "case_count": 29,
+    "closed_native_commands": 31,
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "runner_sha256": "2ede7a172b303248fe4e8d556fd75fa43a244ac9fb94a0bf8b101d5e40653e99",
+    "matrix": "docs/evidence/gs-native-crt-smode1-c808.json",
+    "display_modes": 24,
+    "register_retention_cases": 3,
+    "manual_values": 2,
+    "scale": 2,
+    "frames_per_case": 4,
+    "C864_stop_and_snapshot_hashes_match": true,
+    "individual_case_receipts": "native/result.json inside the proof ZIP",
+    "staged_hw_cpp_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+  },
+  "guest_processes": {
+    "prepare": {
+      "network": true,
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "build": {
+      "network": false,
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "clean": {
+      "network": false,
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "native": {
+      "network": false,
+      "exit": 0,
+      "process_group_absent": true
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C891-linux-current-delivery/C891-linux-delivery-package-proof.zip",
+    "sha256": "6485c33c2a7377d7792c2e05e02fbe1293595c434c620a6e2fc051318d388a59",
+    "bytes": 134794,
+    "members": 153
+  },
+  "reproduction": [
+    "Restore run.py, seal.py and revision.json from the proof into a fresh sibling. Keep the C820 workbench.py, qualification.py, native-phase.py and crt-vulkan.py and the C831 align.py helper.",
+    "Keep the C591 rootfs and boot helper, C593 kernel and preparation recipes, C595 Cargo cache and Rust archives, C705 build-run/init.sh, C756 upgrade recipe, C786 bootstrap/source receipt and predecessor TAR.GZ, and the C808 probe.py and its pinned inputs at their recorded paths.",
+    "Run python3 -B <case>/run.py prepare, qualify and native in that order. The guest disk is logically 8 GiB. The wrapper allows 6 GiB of allocated scratch and reserves 18 GiB of host space.",
+    "Run python3 -B <case>/seal.py to verify the complete installed archive and retain the VM and process receipts."
+  ],
+  "limits": "The exact TAR.GZ is verified in Debian amd64 under Rosetta. Synthetic Vulkan execution uses a software adapter and test audio. This proof covers the managed upgrade and clean CLI first-open and repair. Hardware AV, retail execution and native CI are separate gates."
+}

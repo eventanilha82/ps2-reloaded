@@ -315,6 +315,9 @@ engines and mechanisms with a third retail ISO.
   retries the incremental build after cancellation.
   [C890](../evidence/macos-arm64-current-delivery-c890.json) ·
   [C892](../evidence/macos-arm64-current-consumer-c892.json).
+  The Linux x86_64 TAR.GZ at `9160551` passes the upgrade from `67a9c62`,
+  repair in a fresh Debian amd64 guest and 29 synthetic Vulkan/Lavapipe
+  probes. [C891](../evidence/linux-x86-current-delivery-c891.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts

@@ -1108,6 +1108,13 @@ an APFS clone of the Debian VM. The inventory verifies after the tests,
 and the guest shuts down before the disposable disk is retired.
 [C868](../evidence/linux-x86-delivery-cli-c868.json).
 
+C891 builds the Linux x86_64 TAR.GZ from `9160551`. The upgrade from
+`67a9c62` rejects a mixed installation and preserves two test markers.
+A fresh Debian amd64 guest with no persistent disk or network verifies
+1,298 files and reopens the CLI after repairing the truncated launcher.
+The prepared Debian extraction under Rosetta passes 29 synthetic cases
+on Vulkan/Lavapipe. [C891](../evidence/linux-x86-current-delivery-c891.json).
+
 The macOS candidate is signed ad hoc for local tests. A channel that requires
 notarization needs Developer ID signing, Apple approval and verification of
 the notarized package. The identity remains unavailable on this host.
