@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "id": "C886",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Save Treasure Room in Reloaded Metal 2× and open the authored card in a new pinned PCSX2 process.",
+  "parents": {
+    "reload_approach": "docs/evidence/gow1-athens-native-save-approach-c885.json",
+    "reference_slot_proof": "docs/evidence/gow1-athens-rooftops-altar-c883.json",
+    "opposite_direction": "docs/evidence/gow1-athens-treasure-room-save-c884.json",
+    "test_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "persistent_slot": {
+    "memory_card": 1,
+    "entry": 1,
+    "previous_title": "Athens Town Square",
+    "loaded_title": "Treasure Room",
+    "write_target": "An independent existing test-card copy. The first entry changes only on the copy."
+  },
+  "observations": {
+    "slots": "From the C885 checkpoint, a 22-frame forward input approaches the beam. R2 opens the save confirmation and Cross opens the slots. Frame 51874 shows Athens Town Square selected in the first entry, with the input card hash unchanged.",
+    "write": "Reloaded replaces that entry on a private copy. Frame 52128 shows the write in progress and frame 52200 shows Save Complete. The new card is distinct from its input and from the card authored by PCSX2 in C884.",
+    "cold_load": "A new PCSX2 process loads the authored card through the game menu. Frame 1350 highlights Treasure Room, frame 1800 shows Load Complete, and frame 2550 shows gameplay beside the gold beam. The load starts at frame zero without an input snapshot and leaves the card hash intact."
+  },
+  "input_approach": {
+    "frame": 51583,
+    "sha256": "8dc8f8b15526fbd373b1b671b4e0cd0f1aa44e601d287ca8ce30cd4bbf37b5a2",
+    "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+  },
+  "prewrite_menu": {
+    "frame": 51893,
+    "sha256": "7fdeca9bc21a5f75766bd327d559e9f190856f7133f838b699670072b06bbdb8",
+    "stop": [
+      51894,
+      255324692526,
+      "frame limit reached"
+    ],
+    "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+    "captures": [
+      {
+        "member": "native/native-slots/frames/frame_51615.ppm",
+        "sha256": "5ced38042c674fd9309e7d1f124110dc5365d5536db733fa6ce1a7176f9c7b3d"
+      },
+      {
+        "member": "native/native-slots/frames/frame_51689.ppm",
+        "sha256": "88de4a12107004dccef4350a45b3c0620896b98e17a7023999643e7430188c53"
+      },
+      {
+        "member": "native/native-slots/frames/frame_51763.ppm",
+        "sha256": "17b18e7ea4e8065a4170a81af1c5ce7467c4754404df306b3dafb34f7f53049e"
+      },
+      {
+        "member": "native/native-slots/frames/frame_51874.ppm",
+        "sha256": "f301ab85d1de4fb8633cb749bf1fcaae23081a30eb3a27ea251caba8ac3d7aa5"
+      }
+    ]
+  },
+  "card": {
+    "member": "native/written/card.ps2",
+    "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+    "bytes": 8650752,
+    "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+  },
+  "write": {
+    "checkpoint": {
+      "member": "native/written/end.state",
+      "sha256": "17fa48e0eb7fff53345b5be90087c5d5b4ad692aec04a4fc285c112edcfc20a9",
+      "bytes": 42267279,
+      "frame": 52573,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87"
+    },
+    "stop": [
+      52574,
+      258670374125,
+      "frame limit reached"
+    ],
+    "captures": [
+      {
+        "member": "native/written/frames/frame_51912.ppm",
+        "sha256": "0f567dc8de49f82baa8db7989c48f5f450a3d7e53c172f9bb36d0864c1bd63c1"
+      },
+      {
+        "member": "native/written/frames/frame_51984.ppm",
+        "sha256": "0ae62c696b1f740e38d402697b62f5fdea81bb039c73ca949d60973a4151cf15"
+      },
+      {
+        "member": "native/written/frames/frame_52056.ppm",
+        "sha256": "dfb17a7bf5ffd78759cf8489e2c8fcae685cfe031d96df9b9e66605ebeeac565"
+      },
+      {
+        "member": "native/written/frames/frame_52128.ppm",
+        "sha256": "1124fd4ec630cdfaf55c1113c9c94e58121a13b30e8f6bc1c229cc78b7d76935"
+      },
+      {
+        "member": "native/written/frames/frame_52200.ppm",
+        "sha256": "eb48161c4f576b6a1f36a171501c77b562f486ef8f6ee1cac55d42f075506c1d"
+      }
+    ]
+  },
+  "cold_load": {
+    "checkpoint": {
+      "member": "pcsx2/cold-load/reference-end.p2s",
+      "sha256": "4436c2d3be9b5f6062223288b33f9f6e8fce0a76a294db06efaecf1e531a6c10",
+      "bytes": 16095010,
+      "frame": 2700,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87"
+    },
+    "stop": [
+      2700,
+      13283999391,
+      "frame limit reached"
+    ],
+    "captures": [
+      {
+        "member": "pcsx2/cold-load/frames/God of War_frame01350.png",
+        "sha256": "207e3f03fefe2dda3334df6ba06defcf360b525aa7957914458f625c3a5bfc22"
+      },
+      {
+        "member": "pcsx2/cold-load/frames/God of War_frame01800.png",
+        "sha256": "b2afaf0c55f03a8912ed3d937ddc5499e0ae4b045bf053a4bb76e1052e59a5de"
+      },
+      {
+        "member": "pcsx2/cold-load/frames/God of War_frame02550.png",
+        "sha256": "a14e2b1087eeb06cd9ff0e1333c44e17a84392af31cebdbb201bec67b1159d9b"
+      }
+    ]
+  },
+  "original_inputs_preserved": true,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C886-athens-reciprocal-save-proof.zip",
+    "sha256": "e7120636775b7e55e3f9ac82e0631f9948db42af8a9c1bd2a14e3003d51e305a",
+    "bytes": 37389553,
+    "members": 32
+  },
+  "scratch": {
+    "budget_bytes": 461373440,
+    "allocated_bytes_moved": 264663040
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/run.py",
+    "prerequisites": "Keep the C885 and C883 proofs and qualified.json files, the C789 and C417 archives, and the pinned native runner, PCSX2 reference and read-only ISO named in the proof.",
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405,
+      "members": 177,
+      "scope": "Workspace-local Python sources with per-file hashes in manifest.json, including the C869 and C865 chain, C823 route, C415 save.py and route.py, C404 play.py and their transitively loaded helpers."
+    },
+    "commands": [
+      "Restore any missing helpers to the workspace-relative paths in manifest.json. Extract run.py, seal.py, slots.json, card-plan.json and selection.json from method/ by basename into a fresh sibling.",
+      "Run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 440 --reserve-mib 18432 --prefix ps2-c886-mac.",
+      "Run python3 -B <new-case>/run.py with prepare, slots, write and load in that order.",
+      "Run python3 -B <new-case>/seal.py."
+    ],
+    "plans_sha256": {
+      "slots.json": "c6575aa937239c672fe2902c67618344ee105cfa933c09c43b4025825103e79b",
+      "card-plan.json": "69068371c0028b52520aa76d34ed2f44c5da69caef0c3d2fe39dfed25050aa59"
+    }
+  },
+  "limits": "Together with C884, this evidence covers saving and cross-loading in both directions at Treasure Room. The wider campaign, timing equivalence and audio or render performance acceptance remain open."
+}

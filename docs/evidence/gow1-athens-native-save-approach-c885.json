@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "C885",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Approach the Treasure Room save beam in headless Reloaded Metal 2× using the earlier independent test card.",
+  "parents": {
+    "room_entry": "docs/evidence/gow1-athens-rooftops-altar-c883.json",
+    "crossed_memory_cards": "docs/evidence/gow1-athens-balcony-save-c789.json"
+  },
+  "native_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "observations": "Breaking the barrels gives access to the beam. The R2 indicator appears in the approach at frame 51216 and in the shorter trial at frame 51212. The scheduled R2 presses at the later positions leave gameplay on screen. The selected state remains beside the beam with the same input card hash.",
+  "runs": {
+    "native": {
+      "start": {
+        "frame": 51053,
+        "sha256": "2c9ad49975e217c6d1ccf9562a5636ce654edc4c5f49e8bf6e6c11823507901c",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+      },
+      "stops": {
+        "approach": [
+          51634,
+          254045461322,
+          "frame limit reached"
+        ],
+        "slots": [
+          51584,
+          253799455325,
+          "frame limit reached"
+        ]
+      },
+      "continuation": {
+        "frame": 51583,
+        "sha256": "8dc8f8b15526fbd373b1b671b4e0cd0f1aa44e601d287ca8ce30cd4bbf37b5a2",
+        "card_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596",
+        "bytes": 44981437,
+        "member": "native/slots/end.state"
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "native_vu1_interpreted_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C885-athens-native-save-slots/C885-athens-native-save-slots-proof.zip",
+    "sha256": "b5adfe0d1f961cdefb24c9aa89ea097a4e8541f2bdcf471e492179750184f144",
+    "bytes": 34737280,
+    "members": 28
+  },
+  "scratch": {
+    "budget_bytes": 335544320,
+    "allocated_bytes_moved": 236728320
+  },
+  "reproduction": {
+    "method": ".work/m5-hydra-phase/2026-12-20/C885-athens-native-save-slots/run.py",
+    "prerequisites": "Keep the C883 proof and qualified.json, the C789 and C417 archives, and the pinned native runner and read-only ISO named in the proof.",
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405,
+      "members": 177,
+      "scope": "Workspace-local Python sources with per-file hashes in manifest.json, including C869, C865 and their transitively loaded helpers and the C823 route and its imports."
+    },
+    "commands": [
+      "Restore any missing helpers to the workspace-relative paths in manifest.json. Extract run.py, selection.json, approach.json and slots.json from method/ by basename into a fresh sibling.",
+      "Run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 320 --reserve-mib 18432 --prefix ps2-c885-mac.",
+      "Run python3 -B <new-case>/run.py prepare.",
+      "Run python3 -B <new-case>/run.py native --plan <new-case>/approach.json, then repeat the native command with <new-case>/slots.json.",
+      "Run python3 -B <new-case>/run.py seal."
+    ],
+    "input_plan_sha256": {
+      "approach.json": "d649e182d183b4d49c3f40c07e3b2f50a358bf2bb194e53fe888700bba6e0336",
+      "slots.json": "529a1e4c1f5c180cff4786bf3974fefb80e0234cb82256c6fdfd9a16f97dcfbe"
+    }
+  },
+  "limits": "The retained state provides the next native attempt at the save point. Opening the slot menu and writing the card from this approach remain open."
+}

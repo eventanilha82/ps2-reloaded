@@ -982,9 +982,12 @@ open while independent work may continue.
   [C883](../evidence/gow1-athens-rooftops-altar-c883.json).
   In C884, PCSX2 writes the first slot on a memory-card copy. A new
   Reloaded process loads *Treasure Room* through the menu and returns to
-  the same save point. The copy retains its hash after loading.
-  A Reloaded write and the reverse load remain open.
-  [C884](../evidence/gow1-athens-treasure-room-save-c884.json).
+  the same save point. In C886, Reloaded writes to a second copy and a
+  new PCSX2 process loads it through the menu and returns to the same
+  beam. Both authored cards retain their hashes during loading.
+  [C884](../evidence/gow1-athens-treasure-room-save-c884.json) ·
+  [C885](../evidence/gow1-athens-native-save-approach-c885.json) ·
+  [C886](../evidence/gow1-athens-treasure-room-reciprocal-c886.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

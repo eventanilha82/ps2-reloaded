@@ -372,12 +372,13 @@ dois runtimes chegam ao patamar superior de madeira e avançam até a
 abertura junto à tocha. Os dois pontos de retomada foram preservados.
 [Patamar superior](evidence/gow1-athens-stair-landing-c815.json).
 Os dois runtimes atravessam entre os pilares, sobem na ponte e entram na
-sala de gravação. O PCSX2 grava *Treasure Room* numa cópia do cartão, e
-o Reloaded reabre essa gravação pelo menu num processo novo. A gravação
-pelo Reloaded e o carregamento inverso seguem em validação.
+sala de gravação. Cada runtime grava *Treasure Room* numa cópia própria
+e carrega pelo menu, num processo novo, a gravação do outro. Os dois
+voltam ao mesmo ponto de gravação e preservam os hashes dos cartões.
 [Travessia](evidence/gow1-athens-second-pillar-c879.json) ·
 [Ponte e estrada](evidence/gow1-athens-east-road-c882.json) ·
-[Save e retomada](evidence/gow1-athens-treasure-room-save-c884.json).
+[PCSX2 → Reloaded](evidence/gow1-athens-treasure-room-save-c884.json) ·
+[Reloaded → PCSX2](evidence/gow1-athens-treasure-room-reciprocal-c886.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

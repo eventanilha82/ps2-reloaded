@@ -378,12 +378,13 @@ climbs. Both runtimes reach the upper wooden landing and continue to
 the opening by the torch. Both continuation points are retained.
 [Upper landing](../evidence/gow1-athens-stair-landing-c815.json).
 Both runtimes cross between pillars, climb onto the bridge and enter the
-save room. PCSX2 writes *Treasure Room* to a card copy, which a new
-Reloaded process loads through the menu. A Reloaded write and the reverse
-load remain open.
+save room. Each runtime writes *Treasure Room* to its own card copy and
+loads the other runtime's save through the menu in a fresh process. Both
+return to the same save point and preserve the card hashes.
 [Pillar transfer](../evidence/gow1-athens-second-pillar-c879.json) ·
 [Bridge and road](../evidence/gow1-athens-east-road-c882.json) ·
-[Save and continuation](../evidence/gow1-athens-treasure-room-save-c884.json).
+[PCSX2 → Reloaded](../evidence/gow1-athens-treasure-room-save-c884.json) ·
+[Reloaded → PCSX2](../evidence/gow1-athens-treasure-room-reciprocal-c886.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

@@ -989,9 +989,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C883](evidence/gow1-athens-rooftops-altar-c883.json).
   No C884, o PCSX2 grava no primeiro slot de uma cópia do cartão. Um
   processo novo do Reloaded carrega *Treasure Room* pelo menu e volta ao
-  mesmo ponto de gravação. A cópia mantém o hash depois da leitura.
-  A gravação pelo Reloaded e a leitura inversa permanecem abertas.
-  [C884](evidence/gow1-athens-treasure-room-save-c884.json).
+  mesmo ponto de gravação. No C886, o Reloaded grava numa segunda cópia
+  e um processo novo do PCSX2 reabre o save pelo menu e volta ao mesmo
+  feixe. Os dois cartões gravados mantêm o hash durante a leitura.
+  [C884](evidence/gow1-athens-treasure-room-save-c884.json) ·
+  [C885](evidence/gow1-athens-native-save-approach-c885.json) ·
+  [C886](evidence/gow1-athens-treasure-room-reciprocal-c886.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
