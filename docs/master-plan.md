@@ -925,6 +925,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   inimigos ativos e a derrota do Ciclope segue sem confirmação na referência.
   Os checkpoints e os cartões foram preservados. A liberação da saída e o
   próximo save seguem pendentes. [C869](evidence/gow1-athens-upper-arena-c869.json).
+  No C870, os dois runtimes retomam a luta com a mesma sequência de
+  comandos e voltam da arena superior ao patamar da tocha com o mesmo
+  salto diagonal. A retomada seguinte chega à escada em ambos. Os
+  checkpoints durante a descida preservam os cartões. [C870](evidence/gow1-athens-rooftop-stairs-c870.json).
+  No C871, a mesma descida leva os dois runtimes ao piso inferior, com
+  inimigos ativos. O Reloaded chega à barreira ainda vermelha. No PCSX2, a
+  barreira aparece antes da última investida, e a última captura mostra
+  combate ao pé da escada. A abertura e o próximo save seguem pendentes.
+  [C871](evidence/gow1-athens-lower-exit-c871.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

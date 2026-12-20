@@ -919,6 +919,15 @@ open while independent work may continue.
   PCSX2 and the Cyclops defeat remains unconfirmed in the reference.
   Both checkpoints and memory cards are preserved. Clearing the exit and
   reaching the next save remain open. [C869](../evidence/gow1-athens-upper-arena-c869.json).
+  In C870, both runtimes resume combat with the same input sequence and
+  return from the upper arena to the torch landing with the same
+  diagonal jump. The next leg reaches the stairs in both. The checkpoints
+  on the way down preserve the memory cards. [C870](../evidence/gow1-athens-rooftop-stairs-c870.json).
+  In C871, the same descent takes both runtimes to the lower floor with
+  active enemies. Reloaded reaches the still-red barrier. PCSX2 shows the
+  barrier before the final approach and combat at the foot of the stairs
+  in the last capture. Clearing the exit and reaching the next save remain
+  open. [C871](../evidence/gow1-athens-lower-exit-c871.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
