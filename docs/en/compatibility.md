@@ -388,8 +388,10 @@ return to the same save point and preserve the card hashes.
 
 At *Treasure Room*, both replays use the same card authored by Reloaded.
 Each runtime reaches the ladder, climbs through the hatch and steps onto
-the roof. The checkpoints preserve the test card.
-[Treasure Room ladder](../evidence/gow1-athens-treasure-ladder-c898.json).
+the roof. In fresh runs, both return to the foot of the ladder. The
+checkpoints preserve the test card.
+[Ascent](../evidence/gow1-athens-treasure-ladder-c898.json) ·
+[Descent](../evidence/gow1-athens-treasure-roof-return-c899.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

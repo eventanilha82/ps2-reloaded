@@ -1000,6 +1000,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   se alinha pela direita. Em C898, os dois sobem pela mesma abertura e
   chegam ao telhado. Os checkpoints preservam o cartão de teste.
   [C897/C898](evidence/gow1-athens-treasure-ladder-c898.json).
+  Em C899, os dois atacam no telhado com os mesmos comandos. A vida ao
+  final do ensaio difere. Em replays separados do mesmo ponto de partida,
+  os dois voltam ao pé da escada e mantêm o cartão intacto.
+  [C899](evidence/gow1-athens-treasure-roof-return-c899.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

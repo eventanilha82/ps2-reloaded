@@ -993,6 +993,10 @@ open while independent work may continue.
   and lines up from the right. In C898, both climb through the same hatch
   and reach the roof. The checkpoints preserve the test card.
   [C897/C898](../evidence/gow1-athens-treasure-ladder-c898.json).
+  In C899, both attack on the rooftop with the same inputs. Final health
+  differs. In separate replays from the same starting checkpoints, both
+  return to the foot of the ladder and preserve the card.
+  [C899](../evidence/gow1-athens-treasure-roof-return-c899.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

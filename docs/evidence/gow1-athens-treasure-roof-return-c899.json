@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "id": "C899",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399 rooftop combat and return to the foot of the Treasure Room ladder in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-treasure-ladder-c898.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "volley": "The same 960-frame pad script produces visible blade attacks in both runs. Both remain alive. Enemy positions differ and the final raw HealthMeter_Value is 24 in Reloaded and 20 in PCSX2.",
+    "descend": "Fresh runs from the original C898 rooftop checkpoints use separate alignment inputs. Both descend through the roof hatch and reach the floor at the foot of the same ladder. Each keeps a separate end checkpoint downstairs; the card hash is unchanged."
+  },
+  "combat_samples": {
+    "reloaded": {
+      "stop": [
+        54402,
+        267664353485,
+        "frame limit reached"
+      ],
+      "health_meter_value": 24,
+      "capture": {
+        "member": "native/volley/frames/frame_53808.ppm",
+        "sha256": "a79469a56eb0c9ffb63549521fe1c71b71ad315252c2e1ce0260e9cf91dc6110"
+      }
+    },
+    "pcsx2": {
+      "stop": [
+        5290,
+        26027110191,
+        "frame limit reached"
+      ],
+      "health_meter_value": 20,
+      "capture": {
+        "member": "pcsx2/volley/frames/God of War_frame04674.png",
+        "sha256": "d456bd54bbfb4571e3923be3ebdbcf25657a6054e8406cfc8e035a64c515b1e1"
+      }
+    }
+  },
+  "ground_checkpoints": {
+    "reloaded": {
+      "frame": 53825,
+      "stop": [
+        53826,
+        264830364363,
+        "frame limit reached"
+      ],
+      "seed_sha256": "f0b92a65c279f3b56515ed3bf7dc36242136077862c884d12ec0b34f8af8a4f5",
+      "sha256": "c64d83f098ea3852554f489b1c479af3cfbca59e7bf6a029f5c40ba43c209115",
+      "bytes": 44757442,
+      "state_member": "native/descend/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "ladder": {
+          "member": "native/descend/frames/frame_53472.ppm",
+          "sha256": "9c933385b1b47e7c35549c43acb7b8e0130f8ce864b500bfbc34eb9fa942473a"
+        },
+        "lower_floor": {
+          "member": "native/descend/frames/frame_53568.ppm",
+          "sha256": "84a93c9bdc04900a9d82fc02b7d85367e859511f5616e817439ddd127bc5966d"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 4714,
+      "stop": [
+        4714,
+        23193121071,
+        "frame limit reached"
+      ],
+      "seed_sha256": "2a5567306e0dd8024acaf904c6cbce1b1ed1eecb32185e964a8acff9bab1c47e",
+      "sha256": "87405def481015f1141b70a3f31bdc5bfacfa876d2647b238f8ef75dc1dcb721",
+      "bytes": 16605106,
+      "state_member": "pcsx2/descend/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "ladder": {
+          "member": "pcsx2/descend/frames/God of War_frame04464.png",
+          "sha256": "d38370bed5c0f34ff7ce517758bcd0c79d03f90982ab46b4787c69476112e613"
+        },
+        "lower_floor": {
+          "member": "pcsx2/descend/frames/God of War_frame04704.png",
+          "sha256": "b9d506caa2f2ec3659876ff6092eadaac4a71f4122af1bb1a5bc08586671f532"
+        }
+      }
+    }
+  },
+  "proofs": {
+    "C899": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C899-athens-treasure-roof/C899-athens-treasure-roof-proof.zip",
+      "sha256": "640f2709f52050940e8e690f542cf70f6185f7393e156ed674af0d2d57432606",
+      "bytes": 47701944,
+      "files": 45
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 333844480
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Keep the C898 proof and qualified.json from the parent receipt, the C886 authored card proof, C417 reference materials, pinned native runner and read-only ISO. If qualified.json is absent, restore its results from the C898 ZIP index.json and its proof from proofs.C898 of the parent receipt. Verify and restore missing helpers to the workspace-relative paths and hashes in their manifest.json.",
+    "C899": [
+      "Keep the original C899 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C899-athens-treasure-roof. Extract run.py, inputs.json, selection.json, volley.json, native-descent.json and pcsx2-descent.json from method/ by basename into that directory.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c899-mac. Then run python3 -B <case>/run.py prepare to generate source.json.",
+      "Run run.py native --plan volley.json and run.py pcsx2 --plan volley.json. Repeat with native-descent.json on native and pcsx2-descent.json on pcsx2. Run run.py seal."
+    ]
+  },
+  "limits": "Sampled combat behavior and spatial progression through one ladder. The combat outcome, whole-runtime state and timing, campaign completion and physical AV are still open."
+}
