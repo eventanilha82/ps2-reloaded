@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "id": "C1012",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-lift-descent-c1011.json",
+  "scope": "GoW I SCUS-97399. Headless GS/Metal 2x and PCSX2 software reach the lower Athens lift landing from their own C1011 states.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 18207,
+        "bytes": 42304310,
+        "sha256": "a9e78dd30eba19e371bb1db6b1f4f317e5a64548d80f63089a673ec0aad41790",
+        "member": "native/center-step/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "lower-resume": {
+          "plan": "method/native-lower-resume.json",
+          "seed": "lift-transition",
+          "seed_sha256": "a9e78dd30eba19e371bb1db6b1f4f317e5a64548d80f63089a673ec0aad41790",
+          "stop": [
+            18508,
+            91061566201,
+            "frame limit reached"
+          ],
+          "frame": 18507,
+          "state_sha256": "87886f6ea24e97e237a03b5c923d40c9733dc475ccbefc41894b767958c6f1b6",
+          "health_meter": 31,
+          "captures": [
+            {
+              "member": "native/lower-resume/frames/frame_18300.ppm",
+              "sha256": "c8f9091087645691000521b9411c7c7a5e9d4ded70ff030ef2963f9d8394732b"
+            },
+            {
+              "member": "native/lower-resume/frames/frame_18350.ppm",
+              "sha256": "bea87bfbe73a8e0005c3eb6da30c680f2bd230d9a9ef6201b778f4458058a864"
+            },
+            {
+              "member": "native/lower-resume/frames/frame_18500.ppm",
+              "sha256": "0eaf5e81648a226da5ff804dc9ece641a749cbbc4d040fa5cb88158cdb1ce2fc"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 18507,
+        "bytes": 44262324,
+        "sha256": "87886f6ea24e97e237a03b5c923d40c9733dc475ccbefc41894b767958c6f1b6",
+        "member": "native/lower-resume/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 17715,
+        "bytes": 17591362,
+        "sha256": "b19779b8b42939d73c94477dd156e0491902e98f3f21c66350f5d503493d0a6b",
+        "member": "pcsx2/left-flank-to-door/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "press-switch": {
+          "plan": "method/pcsx2-press-switch.json",
+          "seed": "lift-transition",
+          "seed_sha256": "b19779b8b42939d73c94477dd156e0491902e98f3f21c66350f5d503493d0a6b",
+          "stop": [
+            18195,
+            89521258791,
+            "frame limit reached"
+          ],
+          "frame": 18195,
+          "state_sha256": "789ba9734eaf713f04961b2cbbddcafdaaab6272754dd8a3419c19911c768c98",
+          "health_meter": 12,
+          "captures": [
+            {
+              "member": "pcsx2/press-switch/frames/God of War_frame17760.png",
+              "sha256": "d52469c990db711acef4424a87d4c6836b01f0f7bd5f1999cf7ffad5819f9ee6"
+            },
+            {
+              "member": "pcsx2/press-switch/frames/God of War_frame18160.png",
+              "sha256": "b77cff0aca644967b692e96ee9864bce444f1f9aa3b77f61c1f962364e7fb4c2"
+            }
+          ]
+        },
+        "short-diagonal": {
+          "plan": "method/pcsx2-short-diagonal.json",
+          "seed": "lift-transition",
+          "seed_sha256": "b19779b8b42939d73c94477dd156e0491902e98f3f21c66350f5d503493d0a6b",
+          "stop": [
+            18135,
+            89226051591,
+            "frame limit reached"
+          ],
+          "frame": 18135,
+          "state_sha256": "965063953797eb8ad876e53ec73763d96b87b0de688b8cd3e11e66725b475a8b",
+          "health_meter": 24,
+          "captures": [
+            {
+              "member": "pcsx2/short-diagonal/frames/God of War_frame18130.png",
+              "sha256": "31d8e9e9559fcc3f6fd953109d0518e272054e858438f6350178d46fc9a2becf"
+            }
+          ]
+        },
+        "step-onto-disk": {
+          "plan": "method/pcsx2-step-onto-disk.json",
+          "seed": "short-diagonal",
+          "seed_sha256": "965063953797eb8ad876e53ec73763d96b87b0de688b8cd3e11e66725b475a8b",
+          "stop": [
+            18765,
+            92325727191,
+            "frame limit reached"
+          ],
+          "frame": 18765,
+          "state_sha256": "2936bb50f79318929367a5eb3b66767e5c5a78e09ad3525883bb7154a2e246f9",
+          "health_meter": 24,
+          "captures": [
+            {
+              "member": "pcsx2/step-onto-disk/frames/God of War_frame18270.png",
+              "sha256": "7513e8c6d9102a8b5d9cfd384e1f762544412fb6a5bc8e2de74045c0a0b4380e"
+            },
+            {
+              "member": "pcsx2/step-onto-disk/frames/God of War_frame18340.png",
+              "sha256": "1d97e59a783819efcbab1be751f744f84483d13db20109cf6a2c4a8824f673ab"
+            },
+            {
+              "member": "pcsx2/step-onto-disk/frames/God of War_frame18480.png",
+              "sha256": "5c29ac261e70f2e1698c5c1eb037c39700508ffe7abf274b4eed3e3700800d1f"
+            },
+            {
+              "member": "pcsx2/step-onto-disk/frames/God of War_frame18550.png",
+              "sha256": "8c40efa9a6cfd5302c3ea00b82dc5e022dbdd8951efe167e3a4fc0cdfbc2d6e3"
+            },
+            {
+              "member": "pcsx2/step-onto-disk/frames/God of War_frame18690.png",
+              "sha256": "f4227a68307cb4f96a51c7741a68336c98457b30f67abb7a88d9d625a40320bf"
+            },
+            {
+              "member": "pcsx2/step-onto-disk/frames/God of War_frame18760.png",
+              "sha256": "523df334de18a649b239562261289b90498fa5e3be9540228adc9e8eef291f5c"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 18765,
+        "bytes": 17155577,
+        "sha256": "2936bb50f79318929367a5eb3b66767e5c5a78e09ad3525883bb7154a2e246f9",
+        "member": "pcsx2/step-onto-disk/reference-end.p2s",
+        "ee_ram_sha256": "a41c65f680747bc3def78f4ae1ed861708b3d8fe3caaf9dac0debdbf272ff86e"
+      }
+    }
+  },
+  "observations": [
+    "Reloaded resumes during the fade with neutral inputs for 300 frames. Frame 18300 is still dark; frames 18350 and 18500 show Kratos on the lift at the lower landing.",
+    "The first reference route runs past the lift and takes damage. The shorter diagonal retries from the C1011 state and stops beside the raised disk. From there, stepping onto the disk triggers the descent. Frames 18340 and 18480 show the shaft, 18550 shows the fade, and 18690 and 18760 show the lower landing.",
+    "All four runs stop at the requested frame limits and preserve their cards. The lower checkpoints retain 31 health on Reloaded and 24 on PCSX2."
+  ],
+  "limits": [
+    "The two runtimes reach the same landing with different inputs, initial states and timing. The lower exit and next memory-card save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1012-athens-lower-landing/C1012-athens-lower-landing-proof.zip",
+    "sha256": "41227df458a0c22b9685338691cae77cc0eb967227febfd1e414938c98756ed8",
+    "bytes": 42143540,
+    "files": 49
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 297672704
+  },
+  "reproduction": [
+    "Keep the C1011 case, its sealed proof and qualified.json, the C977 test cards, C417 reference and the native runner. Keep the C871 guard and the helper imports linked from C1011.",
+    "Restore method/run.py, method/selection.json and the four plan files by basename into a fresh sibling case of C1011. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1012-mac.",
+    "Run python3 -B <case>/run.py prepare. Run python3 -B <case>/run.py <side> --plan <case>/<plan> in the order listed for each side in selection.json. Seal the two checkpoints with python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
