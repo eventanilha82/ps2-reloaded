@@ -1220,6 +1220,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com inimigos ativos. Os inputs relativos coincidem e os estados finais
   ficam preservados separadamente, com posições distintas dos inimigos.
   [C981](evidence/gow1-athens-treasury-exit-c981.json).
+  No C983, a defesa inicial e os saltos mais tarde levam os dois runtimes
+  ao segundo telhado. A mesma sequência de ataques quebra a barricada,
+  com cartões e estados finais preservados.
+  [C983](evidence/gow1-athens-next-roof-c983.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

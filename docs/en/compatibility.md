@@ -541,6 +541,11 @@ From those two loads, the same inputs take both runtimes through the
 opening, up the ladder and into rooftop combat. Both test cards and both
 rooftop checkpoints are preserved.
 [Treasure Room exit](../evidence/gow1-athens-treasury-exit-c981.json).
+With the direct jump, Reloaded takes a hit near the edge and falls, and
+PCSX2 lands on the second roof. Guarding first and jumping later takes
+both runtimes to the second roof. The same attacks break the barrier,
+and each runtime retains a checkpoint.
+[Second roof](../evidence/gow1-athens-next-roof-c983.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

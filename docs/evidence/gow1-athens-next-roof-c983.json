@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "id": "C983",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Paired controller replays from the C981 roof checkpoints in Reloaded GS/Metal 2\u00d7 and pinned PCSX2 software.",
+  "parent": "docs/evidence/gow1-athens-treasury-exit-c981.json",
+  "native_profile": {
+    "directory": ".work/m6-native-window/2026-12-20/C953-athens-zeus-vu-aot/retained-runners/f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "inventory_files": 24
+  },
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "schedule": [
+    [
+      "cross-roof",
+      "treasury-roof",
+      252,
+      31,
+      [
+        "43:cross:8",
+        "72:cross:8"
+      ],
+      [
+        "12:lx:20:116",
+        "12:ly:15:116"
+      ]
+    ],
+    [
+      "guard-jump",
+      "treasury-roof",
+      332,
+      39,
+      [
+        "1:l1:80",
+        "125:cross:8",
+        "154:cross:8"
+      ],
+      [
+        "94:lx:20:116",
+        "94:ly:15:116"
+      ]
+    ],
+    [
+      "roof-chest",
+      "guard-jump",
+      287,
+      36,
+      [
+        "175:r2:54"
+      ],
+      [
+        "9:lx:0:80",
+        "97:ly:0:58"
+      ]
+    ],
+    [
+      "clear-barrier",
+      "roof-chest",
+      287,
+      36,
+      [
+        "48:square:8",
+        "67:square:8",
+        "87:triangle:8",
+        "132:square:8",
+        "155:triangle:8",
+        "198:square:8"
+      ],
+      [
+        "10:lx:255:26"
+      ]
+    ]
+  ],
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "member": "native/reach-roof/end.state",
+        "sha256": "cd4f53b7aa38700fff8fac0c1782e3a7bda655b5a5262b0bf58ce612b46bb40f",
+        "bytes": 44493560,
+        "frame": 3773
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stops": {
+        "cross-roof": {
+          "stop": [
+            4026,
+            19808388366,
+            "frame limit reached"
+          ],
+          "saved_frame": 4025
+        },
+        "guard-jump": {
+          "stop": [
+            4106,
+            20201997963,
+            "frame limit reached"
+          ],
+          "saved_frame": 4105
+        },
+        "roof-chest": {
+          "stop": [
+            4393,
+            21614072407,
+            "frame limit reached"
+          ],
+          "saved_frame": 4392
+        },
+        "clear-barrier": {
+          "stop": [
+            4680,
+            23026146844,
+            "frame limit reached"
+          ],
+          "saved_frame": 4679
+        }
+      },
+      "barrier_checkpoint": {
+        "member": "native/clear-barrier/end.state",
+        "sha256": "b85a0011579190dea821ba3301f24f74a8abd45cf3f30c4dd810490ccfb3491e",
+        "bytes": 45091188,
+        "frame": 4679
+      },
+      "health_at_barrier": 84,
+      "representative_captures": {
+        "cross-roof": {
+          "member": "native/cross-roof/frames/frame_03906.ppm",
+          "sha256": "d28ce8044e4cf817d27174d30bf688ed6c779df581a027fb41a253f183cd8422"
+        },
+        "guard-jump": {
+          "member": "native/guard-jump/frames/frame_03978.ppm",
+          "sha256": "5f922a002de66418e51ebd1a3c38483a08438051893000d46ec36ab3afb1cfc3"
+        },
+        "clear-barrier": {
+          "member": "native/clear-barrier/frames/frame_04572.ppm",
+          "sha256": "976ce08adc60b6798f21d426c5dc88d5bfcf09e2726fa5154cb0a760faa58379"
+        },
+        "roof-chest": {
+          "member": "native/roof-chest/frames/frame_04392.ppm",
+          "sha256": "99b45d80d7ce99befcab9ef8ccfb525b71d9fd47f39e71712d2e8ee81c4a2714"
+        },
+        "barrier-before": {
+          "member": "native/clear-barrier/frames/frame_04500.ppm",
+          "sha256": "b4e0bf8134f0027ab33bbcee3a9caf9206a89d3b08079c272a2161dc98ddef16"
+        }
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "member": "pcsx2/reach-roof/reference-end.p2s",
+        "sha256": "a91f1ae11733bf13864c4828f3e9e9b926120ec702b76999def0112191a54786",
+        "bytes": 16738368,
+        "frame": 3773
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stops": {
+        "cross-roof": {
+          "stop": [
+            4025,
+            19803158391,
+            "frame limit reached"
+          ],
+          "saved_frame": 4025
+        },
+        "guard-jump": {
+          "stop": [
+            4105,
+            20196767991,
+            "frame limit reached"
+          ],
+          "saved_frame": 4105
+        },
+        "roof-chest": {
+          "stop": [
+            4392,
+            21608842431,
+            "frame limit reached"
+          ],
+          "saved_frame": 4392
+        },
+        "clear-barrier": {
+          "stop": [
+            4679,
+            23020916871,
+            "frame limit reached"
+          ],
+          "saved_frame": 4679
+        }
+      },
+      "barrier_checkpoint": {
+        "member": "pcsx2/clear-barrier/reference-end.p2s",
+        "sha256": "9fc366146d00d5c3303b3241196e22b7a19d75387a2719fb04b7a4b355ec27e6",
+        "bytes": 16652843,
+        "frame": 4679
+      },
+      "health_at_barrier": 77,
+      "representative_captures": {
+        "cross-roof": {
+          "member": "pcsx2/cross-roof/frames/God of War_frame03906.png",
+          "sha256": "0e8077a832d0b7181f3d76e7f6582c8f194b3af3da67a439da8ffa8a1e5cd4f2"
+        },
+        "guard-jump": {
+          "member": "pcsx2/guard-jump/frames/God of War_frame03978.png",
+          "sha256": "bb909e1c624d59edf0abfc030c9457b2e82a4277c2a36d47df817fe11878f2bc"
+        },
+        "clear-barrier": {
+          "member": "pcsx2/clear-barrier/frames/God of War_frame04572.png",
+          "sha256": "3ac5803baf2f310971f597444f230ae34253107c973ce24f57541fa8001ddc44"
+        },
+        "roof-chest": {
+          "member": "pcsx2/roof-chest/frames/God of War_frame04356.png",
+          "sha256": "5003135daf99569bbf694002f6860af86c636a65f21db4891890e74f610df388"
+        },
+        "barrier-before": {
+          "member": "pcsx2/clear-barrier/frames/God of War_frame04500.png",
+          "sha256": "45e908ea098800921e5fd837ff4874600ea1ab1d64f49341f120d977c2240ea1"
+        }
+      }
+    }
+  },
+  "observations": {
+    "direct_jump": "In the first schedule, the native capture shows a hit near the edge and then a fall into the gap. PCSX2 lands on the neighboring roof.",
+    "adjusted_jump": "A separate replay from each original roof checkpoint adds guard and changes the timing of the approach and jumps. Both runtimes land on the neighboring roof with enemies still active.",
+    "wooden_barrier": "The same movement brings both runners to a closed wooden barrier next to a chest. The same attack schedule breaks the wooden panel in both runs. Both checkpoints are on the second roof after the break."
+  },
+  "scratch": {
+    "allocated_bytes_moved": 578863104,
+    "budget_bytes": 671088640
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C983-athens-next-roof/C983-athens-next-roof-proof.zip",
+    "sha256": "585013dfb3cde5a4923ec28102f82c054f94542ce2a47219e4d6b90e7e786532",
+    "bytes": 55836184,
+    "files": 77
+  },
+  "reproduction": [
+    "Keep the sealed C981 and C977 proofs, C981/qualified.json, the C981/C870/C871 and C823 host scripts, the pinned runners and the read-only disc inputs. The test memory cards are restored from C977.",
+    "Restore run.py, selection.json and the four plans from the method directory in the proof by basename. Use a fresh sibling of the original C981 case. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c983-mac.",
+    "Run python3 -B <case>/run.py prepare. Run native and pcsx2 in order for cross-roof.json, guard-jump.json, roof-chest.json and clear-barrier.json, passing each file with --plan. Seal the selected checkpoints with python3 -B <case>/run.py seal and retire scratch after verifying the proof."
+  ],
+  "limits": [
+    "The adjusted sequence changes both defense and timing. The captured events do not isolate the reason for the different outcomes of the direct jump.",
+    "The proof ends at the broken barrier on the second roof. The following jump, campaign completion and exact EE timing remain open."
+  ]
+}

@@ -537,6 +537,11 @@ A partir dessas duas cargas, os mesmos comandos passam pela abertura,
 sobem a escada e chegam ao combate no telhado. Os dois cartões e os
 checkpoints no telhado foram preservados.
 [Saída de Treasure Room](evidence/gow1-athens-treasury-exit-c981.json).
+No salto direto, o Reloaded sofre um golpe junto à beirada e cai, e o
+PCSX2 aterrissa no segundo telhado. A sequência com defesa inicial e
+saltos mais tarde chega ao segundo telhado nos dois runtimes. Os mesmos
+ataques quebram a barricada e preservam um checkpoint por runtime.
+[Segundo telhado](evidence/gow1-athens-next-roof-c983.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

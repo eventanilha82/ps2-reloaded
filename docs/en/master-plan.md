@@ -1215,6 +1215,10 @@ open while independent work may continue.
   active enemies. Relative inputs match and both final states are retained,
   with different enemy positions.
   [C981](../evidence/gow1-athens-treasury-exit-c981.json).
+  In C983, guarding first and jumping later takes both runtimes to the
+  second roof. The same attacks break the barrier, with cards and final
+  states preserved.
+  [C983](../evidence/gow1-athens-next-roof-c983.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
