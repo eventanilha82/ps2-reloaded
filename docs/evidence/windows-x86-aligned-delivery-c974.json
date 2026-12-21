@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "C974",
+  "date": "2026-12-21",
+  "scope": "Windows x86_64 delivery ZIP built with MSVC in an offline VM, then opened, repaired and upgraded unelevated in a separate clean offline VM.",
+  "source": {
+    "source_commit": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "source_tree": "e55956c2bf8fc72710035577c6f804e30f3a445c",
+    "source_files": 1261
+  },
+  "package": {
+    "file": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/candidate/ps2-reloaded-windows-x86_64-1797840800578156900.zip",
+    "bytes": 58642109,
+    "sha256": "473d2e68a20af17c5e260d4545d7107ae743e7d2b126bd824027fe404cbbcde5",
+    "inventory_files": 1369,
+    "launcher": {
+      "format": "PE32+ AMD64",
+      "bytes": 4902400,
+      "sha256": "58836a439d34efbacc9af2afc7d147baf6a310fd8df98db5f44b0811669f6bfb",
+      "inventory_count": 1369
+    }
+  },
+  "producer": {
+    "offline": true,
+    "source_media_manifest_sha256": "8f7072334cd5dccc3cedf4533877734f39d0d9c3e68f7b00887154d5974f34f8",
+    "build_script_sha256": "8a689cf5f7143b18997307026ecfabcf865c2cdab85191de9a71ee210e9b73ad",
+    "msvc_installer_sha256": "83fd908a87523ed6430a7ab69473ff075ee55f04b69d7c6ee0cee1b9a30aa2f0",
+    "clang": "clang version 19.1.5",
+    "cmake": "cmake version 3.31.6-msvc6",
+    "ninja": "1.12.1",
+    "vcvars_transport": "file",
+    "first_attempt_error": "vcvars64 left output channels open",
+    "first_attempt_serial_sha256": "7319b36b21ae7f7adf070d5199149f6eda9c1296a1b13d037ef8056ce8e2ad18",
+    "guest_exited_normally": true,
+    "protected_backing_disks_unchanged": true,
+    "repair": {
+      "truncated_bytes": 4096,
+      "markers_preserved": 2,
+      "commands_reaped": 21
+    },
+    "serial_sha256": "952384a260e7e80359d735746f9cb49e593ec6d365e1660ae33c5117d7352b9d"
+  },
+  "consumer": {
+    "environment": {
+      "elevated": false,
+      "online_adapters": 0,
+      "path": "Windows-only",
+      "prepared_checkout_present": false,
+      "build": "20348",
+      "cpu_architecture": 9,
+      "new_install_root": true,
+      "build_tools_present": false,
+      "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+      "developer_tools_on_path": 0,
+      "msvc_redist": false
+    },
+    "devices": {
+      "d3d12_dll_present": true,
+      "audio": [],
+      "video": [
+        {
+          "Name": "Microsoft Basic Display Adapter",
+          "Status": "OK"
+        }
+      ]
+    },
+    "test": {
+      "retained_sha_size_and_mtime": 2,
+      "reopened": true,
+      "launcher_sha256": "58836a439d34efbacc9af2afc7d147baf6a310fd8df98db5f44b0811669f6bfb",
+      "inventory_count": 1369,
+      "corrupt_bytes": 128
+    },
+    "upgrade": {
+      "predecessor_reopened_after_rollback": true,
+      "from_version": "ps2-reloaded 0.1.0",
+      "to_revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+      "from_archive_sha256": "c042af4ebe9a9b764f016fa7c760e74cf5b5ed3a03401fb76ff02da0ff2ff38b",
+      "to_launcher_sha256": "58836a439d34efbacc9af2afc7d147baf6a310fd8df98db5f44b0811669f6bfb",
+      "from_files": 1255,
+      "to_files": 1369,
+      "mixed_rejected_member": "bin/ps2-reloaded.exe",
+      "changed": 22,
+      "from_launcher_sha256": "77355587f684d562cf3bd44252c4dd332cd6155cf3f6c62f3f080c3dc66f6762",
+      "retained_sha_size_and_mtime": 2,
+      "to_version": "ps2-reloaded 0.1.0",
+      "from_revision": "274537b2ddbd1a66adcce0cceb60987b1b5fbc11",
+      "to_archive_sha256": "473d2e68a20af17c5e260d4545d7107ae743e7d2b126bd824027fe404cbbcde5",
+      "candidate_reopened": true,
+      "retired": 0,
+      "added": 114
+    },
+    "guest_exited_normally": true,
+    "protected_backing_disk_unchanged": true,
+    "serial_sha256": "e58aedaa611cd249c8627be6421b9f1068bcc3b9823ac21f0c4dc07f5383f8e7"
+  },
+  "proofs": {
+    "producer": {
+      "path": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/C974-windows-builder-proof.zip",
+      "sha256": "78bddc63b7f3e01302ea9f81447afd7bd5a7e937a1bbf356e578fd0c20ad0685",
+      "bytes": 112169,
+      "files": 32
+    },
+    "consumer": {
+      "path": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/C974-windows-clean-consumer-proof.zip",
+      "sha256": "d176550c87098a5a22839966d27ed21a50fa0725baaece2669c7cbacc5c76b03",
+      "bytes": 19703,
+      "files": 14
+    }
+  },
+  "reproduction": {
+    "recipe": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/RECEITA.md",
+    "package_qualification": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/package-qualified.json",
+    "consumer_qualification": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/consumer-qualified.json"
+  },
+  "pending": [
+    "Synthetic Direct3D 12/WARP validation on this ZIP, followed by both GoW ISO builds and cached runs.",
+    "Delivery CI and qualification with a physical GPU and audio device on x86_64."
+  ]
+}

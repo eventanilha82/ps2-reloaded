@@ -13,21 +13,20 @@ game executables, cards or developer caches.
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | `5e4574b` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | `9160551` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | `5e4574b` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | `5e4574b` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-The three `9160551` archives verify across 7,927 inventory members.
-All 1,197 source files in each package match the Git tree. The packages
+The three `5e4574b` archives verify across 8,119 inventory members.
+All 1,261 source files in each package match the Git tree. The packages
 carry the same pinned GS source archive, the declared backend resources
 and the license notices for the Rust target.
-[Inventory for all three candidates](../evidence/native-delivery-archives-9160551.json).
+[Inventory for all three candidates](../evidence/native-delivery-archives-5e4574b.json).
 
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line
 in a Unix Rust test. Native GS records the hash of the whole file. The
 Windows generator also includes that file in its adapter hash. Both hashes
-change and affect build identity. The verified packages carry revision
-`9160551`. The delivery revision requires its own packages and CI.
+change and affect build identity. C955 used the `9160551` packages.
 [Source comparison and receipts](../evidence/native-delivery-source-scope-c955.json).
 
 C960 rebuilds the `5e4574b` macOS ARM64 ZIP and verifies the 5,388 files
@@ -51,6 +50,13 @@ their ISOs. Each game reopens from cache at 1× and 2× and completes 600
 headless frames per run on Vulkan/Lavapipe with SDL dummy. Cycles and GS
 counters match C839, and the test cards and inventory stay intact.
 [C972](../evidence/linux-x86-aligned-retail-c972.json).
+
+C974 builds the `5e4574b` Windows x86_64 ZIP with MSVC in an offline VM.
+A separate clean VM opens the CLI without elevation, verifies 1,369 files,
+repairs the truncated launcher and upgrades an installation of `274537b`.
+Both cache and save markers retain their hash, size, and modification time.
+D3D12/WARP and both GoW runs remain in verification for this ZIP.
+[C974](../evidence/windows-x86-aligned-delivery-c974.json).
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap

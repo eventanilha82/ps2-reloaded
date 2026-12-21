@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | The macOS and Linux packages from `5e4574b` build both GoWs and reopen the caches headlessly at 1× and 2×. The Windows ZIP verified for the same scope uses `9160551`. Remaining work includes aligning that ZIP, completing CI and CLI coverage, qualifying installations, and validating physical GPUs and audio devices on x86_64. Apple trust depends on the release channel. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `5e4574b` packages were built and verified. macOS and Linux run both GoWs headlessly at 1× and 2×. Windows passes CLI startup, repair, and upgrade in a clean VM. Remaining work includes running both games from the current Windows ZIP, final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3516,6 +3516,11 @@ stretched output does not satisfy the requirement.
   cycles and GS counters, and preserve the cards and inventory. The test
   uses Vulkan/Lavapipe and SDL dummy. Physical acceptance remains open.
   [C972](../evidence/linux-x86-aligned-retail-c972.json).
+  C974 aligns the Windows x86_64 ZIP to `5e4574b`. The clean VM opens the
+  CLI, repairs the installation and upgrades from `274537b` with cache and
+  save markers intact. The three package inventories contain 8,119 verified
+  files. [C974](../evidence/windows-x86-aligned-delivery-c974.json) ·
+  [Inventory](../evidence/native-delivery-archives-5e4574b.json).
   C893 recompiles both GoWs with the `9160551` TAR.GZ CLI and repeats all four
   600-frame headless boots at 1× and 2× with Vulkan/Lavapipe and dummy
   audio. Cycles and GS counters match C839. All eight command groups exit

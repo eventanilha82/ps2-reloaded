@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+  "tree": "e55956c2bf8fc72710035577c6f804e30f3a445c",
+  "observed_at_utc": "2026-12-21T08:27:25.257774+00:00",
+  "files_checked": 8119,
+  "platforms": [
+    {
+      "archive": "dist/ci/macos-arm64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C960/ps2-reloaded-macos-arm64-1797831490500961000.zip",
+      "evidence": "docs/evidence/macos-arm64-delivery-package-c960.json",
+      "archive_sha256": "0f432dce234bdf378900aa2f91496aad2a1c22f9ffc2daa50a35ab6a6475e230",
+      "manifest_sha256": "5bb681881bfadcaad0921991b671bff9ca2b4195f1b722be941930736e96df4f",
+      "target": "aarch64-apple-darwin",
+      "backend": "metal",
+      "checkout_source_files": 1261,
+      "package_files": 5388,
+      "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+      "launcher_format": "Mach-O 64-bit ARM64",
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "rust_dependencies_with_notices": 54,
+      "rust_notice_files": 117,
+      "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+      "gs_inventory_members": 101
+    },
+    {
+      "archive": "dist/ci/linux-x86_64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C967/ps2-reloaded-linux-x86_64.tar.gz",
+      "evidence": "docs/evidence/linux-x86-aligned-delivery-c967.json",
+      "archive_sha256": "9a3c90df4f6e17840cf836d5380d3479c7112f1d44557f901dfd53afe2909b30",
+      "manifest_sha256": "0d9389901fdc41923b757b700f8bfb2c88511c22e4a44fba76f0793f0929e781",
+      "target": "x86_64-unknown-linux-gnu",
+      "backend": "vulkan",
+      "checkout_source_files": 1261,
+      "package_files": 1362,
+      "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+      "launcher_format": "ELF64 x86-64",
+      "signing": "unsigned",
+      "notarized": false,
+      "rust_dependencies_with_notices": 50,
+      "rust_notice_files": 97,
+      "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+      "gs_inventory_members": 2
+    },
+    {
+      "archive": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/candidate/ps2-reloaded-windows-x86_64-1797840800578156900.zip",
+      "evidence": "docs/evidence/windows-x86-aligned-delivery-c974.json",
+      "archive_sha256": "473d2e68a20af17c5e260d4545d7107ae743e7d2b126bd824027fe404cbbcde5",
+      "manifest_sha256": "6245c8c2bbd48b4b3dc851b5981119a6468952ad136df676c50878c1fbdfab08",
+      "target": "x86_64-pc-windows-msvc",
+      "backend": "direct3d12",
+      "checkout_source_files": 1261,
+      "package_files": 1369,
+      "launcher_sha256": "58836a439d34efbacc9af2afc7d147baf6a310fd8df98db5f44b0811669f6bfb",
+      "launcher_format": "PE32+ AMD64",
+      "signing": "unsigned",
+      "notarized": false,
+      "rust_dependencies_with_notices": 50,
+      "rust_notice_files": 98,
+      "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+      "gs_inventory_members": 9
+    }
+  ],
+  "common_source_inventory_sha256": "ca162b77247e1572ee28057c16dc58721df6710ad6c70f0e88f31362b9c1f9f0",
+  "scope": "Read-only archive inventory, source identity, executable format and declared notices. No runtime, notarization or physical-device certification.",
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/delivery-archives-5e4574b.json",
+    "sha256": "21015e0b39f7882db4583560196faefde0706abb4616994666824b1fed4a0c5b",
+    "method": ".work/m7-closeout/2026-12-21/verify-aligned-delivery-archives.py",
+    "method_sha256": "231dd808f09973169fb191aee9d8bb4afa5b80da85a934e9da89200e575da13b"
+  },
+  "reproduction": [
+    "Keep the three archives listed here and the Git object for 5e4574b.",
+    "Copy the verified method into an empty date directory under .work/m7-closeout. From the repository root run python3 -B with the new script path.",
+    "Compare archive, manifest, and launcher hashes, recorded member counts and the shared source inventory. Observation timestamps vary."
+  ]
+}

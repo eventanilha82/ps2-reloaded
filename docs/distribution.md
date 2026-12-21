@@ -13,21 +13,20 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | ZIP `5e4574b` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | ZIP `9160551` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | ZIP `5e4574b` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | TAR.GZ `5e4574b` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-A conferência dos três arquivos de `9160551` verificou 7.927 membros de
-inventário. Os 1.197 arquivos de fonte de cada pacote conferem com a
+A conferência dos três pacotes de `5e4574b` verificou 8.119 membros de
+inventário. Os 1.261 arquivos de fonte de cada pacote conferem com a
 árvore Git. Os três incluem o mesmo arquivo fonte do GS fixado, os
 recursos declarados para o backend e os avisos de licença do alvo Rust.
-[Inventário dos três candidatos](evidence/native-delivery-archives-9160551.json).
+[Inventário dos três candidatos](evidence/native-delivery-archives-5e4574b.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste
 Rust para Unix. O GS registra o hash do arquivo inteiro. O gerador Windows
 também inclui esse arquivo no hash de sua adaptação. Os dois hashes mudam
-e afetam a identidade de build. Os pacotes verificados trazem a revisão
-`9160551`. A revisão de entrega exige pacotes e CI próprios.
+e afetam a identidade de build. O ensaio C955 usou os pacotes de `9160551`.
 [Comparação de fontes e recibos](evidence/native-delivery-source-scope-c955.json).
 
 O C960 recompila o ZIP macOS ARM64 de `5e4574b` e confere os 5.388
@@ -51,6 +50,13 @@ Cada jogo reabre pelo cache em 1× e 2× e completa 600 quadros por execução
 sem janela, em Vulkan/Lavapipe com SDL dummy. Os ciclos e os contadores
 do GS repetem a referência C839, com os cartões e o inventário preservados.
 [C972](evidence/linux-x86-aligned-retail-c972.json).
+
+O C974 gera o ZIP Windows x86_64 de `5e4574b` com MSVC em uma VM offline.
+Uma segunda VM limpa abre a CLI sem elevação, confere 1.369 arquivos,
+repara o launcher truncado e atualiza a instalação de `274537b`. Os
+marcadores de cache e save conservam hash, tamanho e horário. A execução
+em D3D12/WARP e os dois GoWs seguem em validação para este ZIP.
+[C974](evidence/windows-x86-aligned-delivery-c974.json).
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap

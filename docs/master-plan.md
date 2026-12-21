@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | macOS e Linux de `5e4574b` compilam os dois GoWs e reabrem os caches em 1× e 2× sem janela. O ZIP Windows verificado nesse escopo usa `9160551`. Faltam alinhar o ZIP, completar a CI e a cobertura da CLI, qualificar as instalações e validar GPU e áudio físicos em x86_64. A confiança Apple depende do canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três pacotes de `5e4574b` foram construídos e conferidos. macOS e Linux passam os dois GoWs em 1× e 2× sem janela. Windows passa abertura, reparo e atualização em VM limpa. Faltam execução dos jogos pelo ZIP Windows atual, CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3553,6 +3553,11 @@ esticar a saída não atende ao critério.
   e contadores GS de C839 e preservam cartões e inventário. O ensaio usa
   Vulkan/Lavapipe e SDL dummy. O aceite físico segue aberto.
   [C972](evidence/linux-x86-aligned-retail-c972.json).
+  O C974 alinha o ZIP Windows x86_64 a `5e4574b`. A VM limpa abre a CLI,
+  repara a extração e confirma a atualização desde `274537b` com cache e
+  save preservados. A conferência dos três pacotes verifica 8.119 arquivos.
+  [C974](evidence/windows-x86-aligned-delivery-c974.json) ·
+  [Inventário](evidence/native-delivery-archives-5e4574b.json).
   O C893 recompila os dois GoWs pela CLI do TAR.GZ `9160551` e repete os quatro
   boots sem janela de 600 quadros em 1× e 2×, com Vulkan/Lavapipe e áudio
   dummy. Ciclos e contadores do GS coincidem com o C839. Os oito grupos
