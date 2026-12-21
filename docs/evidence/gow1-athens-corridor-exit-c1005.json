@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "id": "C1005",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-turn-onset-c1002.json",
+  "scope": "GoW I SCUS-97399. Matching controller schedules from the C1002 flooded-room checkpoints in headless GS/Metal 2x and PCSX2 software.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 14667,
+        "bytes": 43376672,
+        "sha256": "1c94b0a4c3b21e02317918d4034122e76a7d088d9e331843c740173bb6649277",
+        "member": "native/earlier-onset/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "wall-scan": {
+          "stop": [
+            14968,
+            73644341404,
+            "frame limit reached"
+          ],
+          "saved_frame": 14967,
+          "seed_sha256": "1c94b0a4c3b21e02317918d4034122e76a7d088d9e331843c740173bb6649277",
+          "state_sha256": "8103178fe0f0f415e62f0cb5db993182e0406c802a8175af20e6923d67b3377f",
+          "health_meter": 56,
+          "captures": [
+            {
+              "member": "native/wall-scan/frames/frame_14700.ppm",
+              "sha256": "04ffd526547272ef22e1922d887ef37cef0401df5a3f75d3d661785335fa160d"
+            },
+            {
+              "member": "native/wall-scan/frames/frame_14850.ppm",
+              "sha256": "aeb7f534cae7e4b58b045a0944b0530c9966f70246f3fe590118423d2a9ab733"
+            },
+            {
+              "member": "native/wall-scan/frames/frame_14900.ppm",
+              "sha256": "7203a81f8a2b2e539e9359f1c42500902003514488ce7f6ae56f741d3054b08a"
+            },
+            {
+              "member": "native/wall-scan/frames/frame_14950.ppm",
+              "sha256": "64f904c7abd30d9bae3da386f76b81546ed8abe86f9ac031e614a8a2b33de6bb"
+            }
+          ]
+        },
+        "grapple-around": {
+          "stop": [
+            15568,
+            76596413404,
+            "frame limit reached"
+          ],
+          "saved_frame": 15567,
+          "seed_sha256": "8103178fe0f0f415e62f0cb5db993182e0406c802a8175af20e6923d67b3377f",
+          "state_sha256": "fb0d625bb681ec03d3bd9c5b27c88a0aabd495e78ffdd9d5aa9becb1dfd58722",
+          "health_meter": 56,
+          "captures": [
+            {
+              "member": "native/grapple-around/frames/frame_15000.ppm",
+              "sha256": "4498c1973954d6c6dc56ebb7f6e13929d3f16025f503d38dbe24ec75bdd2929c"
+            },
+            {
+              "member": "native/grapple-around/frames/frame_15300.ppm",
+              "sha256": "1792a18afdb73187861acf8c81cb4cfda65160c8550583dc86162971183cc1e1"
+            },
+            {
+              "member": "native/grapple-around/frames/frame_15525.ppm",
+              "sha256": "0887addceb4cc2dcf58c8ec457310503ad328d48b886f607ab0494cc0e42ac66"
+            }
+          ]
+        },
+        "far-walk": {
+          "stop": [
+            16138,
+            79400881807,
+            "frame limit reached"
+          ],
+          "saved_frame": 16137,
+          "seed_sha256": "fb0d625bb681ec03d3bd9c5b27c88a0aabd495e78ffdd9d5aa9becb1dfd58722",
+          "state_sha256": "f20afae7314555bb591f7ec442f8c55f3ec67f6dee7adec92487a12c3779e046",
+          "health_meter": 46,
+          "captures": [
+            {
+              "member": "native/far-walk/frames/frame_15580.ppm",
+              "sha256": "814526f4ec8c197bc6ab03352d7b2b558563fa35678cd23d97f5d7ce502d3bfd"
+            },
+            {
+              "member": "native/far-walk/frames/frame_15675.ppm",
+              "sha256": "28fef4d46380d8941a563621368b3d0d88f2a536d3691ff390abe10ec4e3641b"
+            },
+            {
+              "member": "native/far-walk/frames/frame_15865.ppm",
+              "sha256": "63a42aa3720423187c888614ec33b7eef54a0ec914abd0cb17da9379c20bad88"
+            },
+            {
+              "member": "native/far-walk/frames/frame_16055.ppm",
+              "sha256": "83345e6c8dfea93c76c52f90377ece9d101b965771f27941c6aded94b2ee292b"
+            }
+          ]
+        },
+        "corridor-dodge": {
+          "stop": [
+            16798,
+            82648161001,
+            "frame limit reached"
+          ],
+          "saved_frame": 16797,
+          "seed_sha256": "f20afae7314555bb591f7ec442f8c55f3ec67f6dee7adec92487a12c3779e046",
+          "state_sha256": "622f88da44f3029796ad5c8d5546673746ce2abe2bb289ffac3b62a45422d25a",
+          "health_meter": 37,
+          "captures": [
+            {
+              "member": "native/corridor-dodge/frames/frame_16170.ppm",
+              "sha256": "4f5b66b7ee75458c4f60f4caa14009bc0aba3b0228445264d397812434f7a950"
+            },
+            {
+              "member": "native/corridor-dodge/frames/frame_16390.ppm",
+              "sha256": "6bc45867bfbc202f6cd854b4b96ae832b34de3a9def674f28ec6448693f91459"
+            },
+            {
+              "member": "native/corridor-dodge/frames/frame_16500.ppm",
+              "sha256": "8638abd0af97ced39e69ec2b4d73b35e7fd479e27c0f2f1f03df65c07c1a5a3f"
+            },
+            {
+              "member": "native/corridor-dodge/frames/frame_16720.ppm",
+              "sha256": "53cb24ef5a4cb13ac2ae2ab51b2c4be69c2ea9e7aa666cf003c388909f80999f"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 16797,
+        "bytes": 44774021,
+        "sha256": "622f88da44f3029796ad5c8d5546673746ce2abe2bb289ffac3b62a45422d25a",
+        "member": "native/corridor-dodge/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 13275,
+        "bytes": 16833014,
+        "sha256": "b5211df92e24319e38f943678c20670d2b6d2ddecdd7be4ec4376c7c8fbb925a",
+        "member": "pcsx2/earlier-onset/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "wall-scan": {
+          "stop": [
+            13575,
+            66790304391,
+            "frame limit reached"
+          ],
+          "saved_frame": 13575,
+          "seed_sha256": "b5211df92e24319e38f943678c20670d2b6d2ddecdd7be4ec4376c7c8fbb925a",
+          "state_sha256": "0db4719e7b3fcfd5f959d5a8ba185abe30f97469fdfc1f5c63c29c11432d35d3",
+          "health_meter": 55,
+          "captures": [
+            {
+              "member": "pcsx2/wall-scan/frames/God of War_frame13300.png",
+              "sha256": "c373554bb9891ae56c9f1af55af607d37c0d116ddba5c05b0d67d179b7834a38"
+            },
+            {
+              "member": "pcsx2/wall-scan/frames/God of War_frame13450.png",
+              "sha256": "0b0ca083069ba6991024f16ff09110df10d8744c384b0fa9f8629994647b7b21"
+            },
+            {
+              "member": "pcsx2/wall-scan/frames/God of War_frame13550.png",
+              "sha256": "fa28b3068a05093d45e8003932a2f3d6af99e1384ff51163330c15629a879f3b"
+            }
+          ]
+        },
+        "grapple-around": {
+          "stop": [
+            14175,
+            69742376391,
+            "frame limit reached"
+          ],
+          "saved_frame": 14175,
+          "seed_sha256": "0db4719e7b3fcfd5f959d5a8ba185abe30f97469fdfc1f5c63c29c11432d35d3",
+          "state_sha256": "32328a9429a56431385a66cc7e2db3383446d1c7fbf1f7b1374ccf87e7b6c49e",
+          "health_meter": 55,
+          "captures": [
+            {
+              "member": "pcsx2/grapple-around/frames/God of War_frame13650.png",
+              "sha256": "02936a017408eab32baa165b9006f047566f9a2fee71a3280f92b458a385903f"
+            },
+            {
+              "member": "pcsx2/grapple-around/frames/God of War_frame13800.png",
+              "sha256": "53287ec51affcbe17340a3aa3abfd9bc51c5ddbd03f9a3ead3e67c5af77f608a"
+            },
+            {
+              "member": "pcsx2/grapple-around/frames/God of War_frame13875.png",
+              "sha256": "dc4d7d20ff835fed8b4f79e009a3d44b42444e6bf2b36a5f02e599acb2c5b11b"
+            },
+            {
+              "member": "pcsx2/grapple-around/frames/God of War_frame14100.png",
+              "sha256": "def4f91cad3e9b1581c674f7305b4cb8e0b4288cd381f8268160c7962def8f8f"
+            }
+          ]
+        },
+        "far-walk": {
+          "stop": [
+            14745,
+            72546844791,
+            "frame limit reached"
+          ],
+          "saved_frame": 14745,
+          "seed_sha256": "32328a9429a56431385a66cc7e2db3383446d1c7fbf1f7b1374ccf87e7b6c49e",
+          "state_sha256": "d1f82ce559d517d8b7376c1e1f704056d225f072d805db3ad254aaffbcd79634",
+          "health_meter": 53,
+          "captures": [
+            {
+              "member": "pcsx2/far-walk/frames/God of War_frame14250.png",
+              "sha256": "b6368e5c326c75027ff0d94817f0dff6c3b9ef7fb49253f389f149fd3c17e033"
+            },
+            {
+              "member": "pcsx2/far-walk/frames/God of War_frame14345.png",
+              "sha256": "34c2d06213c301da62707e0cfe6a827b37b236c9b57ef0771ca7f99f812e032c"
+            },
+            {
+              "member": "pcsx2/far-walk/frames/God of War_frame14535.png",
+              "sha256": "e300ca819ba48093b5b3b11c8395872a5acc2634454bec918e319fa8d16d75bc"
+            },
+            {
+              "member": "pcsx2/far-walk/frames/God of War_frame14725.png",
+              "sha256": "6bb55d5887c3831ae859f5c02c30460657b21717fdf6eee0bd0d9c627aa0992a"
+            }
+          ]
+        },
+        "corridor-dodge": {
+          "stop": [
+            15405,
+            75794123991,
+            "frame limit reached"
+          ],
+          "saved_frame": 15405,
+          "seed_sha256": "d1f82ce559d517d8b7376c1e1f704056d225f072d805db3ad254aaffbcd79634",
+          "state_sha256": "6b85105d6004db8e2954df5f7e2a902e5e2e2140b0ef9e2248cc138f4309d057",
+          "health_meter": 45,
+          "captures": [
+            {
+              "member": "pcsx2/corridor-dodge/frames/God of War_frame14850.png",
+              "sha256": "59930e1ea003aa9ce0b738e0ceb890fff03e6b8b09e43049adce92c6364a23f5"
+            },
+            {
+              "member": "pcsx2/corridor-dodge/frames/God of War_frame15180.png",
+              "sha256": "d34e1d2736a19aa009737bafc4fa8ecfef968776b16d42452468f829774f0d8e"
+            },
+            {
+              "member": "pcsx2/corridor-dodge/frames/God of War_frame15290.png",
+              "sha256": "3eb091e9436d966494e75d22d51477202e7d49d249b7c521b2faf60e915ee9cd"
+            },
+            {
+              "member": "pcsx2/corridor-dodge/frames/God of War_frame15400.png",
+              "sha256": "01093cd354632d2d573d0e8426fc56a088d8f3be01231c7fae54f6129dba7346"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 15405,
+        "bytes": 17766451,
+        "sha256": "6b85105d6004db8e2954df5f7e2a902e5e2e2140b0ef9e2248cc138f4309d057",
+        "member": "pcsx2/corridor-dodge/reference-end.p2s",
+        "ee_ram_sha256": "88ac9b674d9af138ed7b212b8517feec6321494193f69c8004526d267f135a42"
+      }
+    }
+  },
+  "observations": [
+    "Wraiths attack in the flooded room in both continuations. The grapple route records attacks and red orb effects in both runtimes.",
+    "Both runtimes leave the water, reach the raised passage in combat, and reach the seated soldier at the blood-marked corner. PCSX2 advances right toward the arch while Reloaded remains engaged at the corner.",
+    "Health starts at 58 in both runtimes and ends at 37 in Reloaded and 45 in PCSX2. All eight stops reach the requested frame limits and preserve the corresponding C1002 test card."
+  ],
+  "limits": [
+    "The two input-identical continuations retain separate trajectories, combat damage and timestamps.",
+    "The arch crossing, elevator, next save and campaign remain open."
+  ],
+  "scratch": {
+    "budget_bytes": 629145600,
+    "allocated_bytes_moved": 560078848
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1005-athens-water-crossing/C1005-athens-water-crossing-proof.zip",
+    "sha256": "3b48c558dbb0896390803e8b25fc6d89c1e12be5c06f03124feea82437d6dc41",
+    "bytes": 54997323,
+    "files": 77
+  },
+  "reproduction": [
+    "Keep the C1002 sealed ZIP, qualified.json and replay chain, the C977 card archive and the pinned C417 reference and GS/Metal runner inputs at their original local paths.",
+    "Extract method/run.py, method/selection.json and the four plan files from the C1005 proof by basename into a fresh sibling case of C1002. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 600 --reserve-mib 18432 --prefix ps2-c1005-mac.",
+    "Run python3 -B <case>/run.py prepare, then both runtime stages native and pcsx2 with --plan <case>/<plan> in the order listed in selection.json. Seal with python3 -B <case>/run.py seal and verify the checkpoints and cards before retiring scratch."
+  ]
+}
