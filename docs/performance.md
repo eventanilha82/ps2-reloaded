@@ -193,6 +193,28 @@ O CoreAudio registrou zero faltas em 28.910 callbacks nas 12 rodadas medidas.
 A confirmação por escuta durante o jogo segue aberta.
 [Matriz, dados brutos e reprodução](evidence/metal-package-presentation.json).
 
+### Runner do ZIP de entrega em 2× e 4× sem janela
+
+O C1035 usa os runners gerados pelo ZIP ARM64 `5e4574b` no Apple M4
+com Metal e áudio SDL dummy. O pacote recusou os checkpoints v47
+anteriores no quadro zero. Cada jogo gerou um checkpoint v46 pelo menu
+original em cada escala antes da medição.
+
+| Trecho | Escala interna | Quadros executados por segundo | Tempo de comandos Metal por quadro | Chamadas VU1 interpretadas |
+|---|---:|---:|---:|---:|
+| Hydra | 2× | 74,31 | 1,507 ms | 774.098 |
+| Hydra | 4× | 72,16 | 4,296 ms | 774.098 |
+| Rhodes | 2× | 37,35 | 2,783 ms | 2.298.998 |
+| Rhodes | 4× | 35,75 | 7,776 ms | 2.298.998 |
+
+A Hydra completa 5.460 quadros e Rhodes completa 2.640 por rodada. Entre
+2× e 4×, cada jogo mantém os ciclos do EE, contadores do GS, RAM final do
+EE/IOP/SPU2 e PCM. A taxa inclui a carga do estado, os dumps e a saída do
+runner. A rodada da Hydra em 2× usa os horários do recibo do processo. O
+tempo Metal vem dos comandos concluídos, medidos de forma assíncrona. A
+cadência exibida, a escuta e a saída 4K desta revisão seguem abertas.
+[Dados e reprodução](evidence/metal-delivery-offscreen-c1035.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,

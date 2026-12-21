@@ -190,6 +190,28 @@ recorded zero underruns across 28,910 callbacks in the 12 measured runs. In-game
 listening remains open.
 [Matrix, raw data and reproduction](../evidence/metal-package-presentation.json).
 
+### Delivery ZIP runner offscreen at 2× and 4×
+
+C1035 uses the runners built by the `5e4574b` ARM64 ZIP on an Apple M4
+with Metal and SDL dummy audio. The package rejected the older v47
+checkpoints at frame zero. Each game generated a v46 checkpoint through
+its own menu at each scale before measurement.
+
+| Segment | Internal scale | Guest frames per wall second | Metal command time per guest frame | Interpreted VU1 calls |
+|---|---:|---:|---:|---:|
+| Hydra | 2× | 74.31 | 1.507 ms | 774,098 |
+| Hydra | 4× | 72.16 | 4.296 ms | 774,098 |
+| Rhodes | 2× | 37.35 | 2.783 ms | 2,298,998 |
+| Rhodes | 4× | 35.75 | 7.776 ms | 2,298,998 |
+
+Each trial runs 5,460 Hydra frames or 2,640 Rhodes frames. The two scales
+preserve EE cycles, GS counters, final EE/IOP/SPU2 memory, and PCM for
+each game. The wall rate includes state load, dumps and runner shutdown.
+The Hydra 2× trial uses the process receipt timestamps. Metal time comes
+from asynchronously completed commands. Displayed cadence, listening and
+4K output for this revision remain open.
+[Data and reproduction](../evidence/metal-delivery-offscreen-c1035.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

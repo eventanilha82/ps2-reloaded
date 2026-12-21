@@ -2343,6 +2343,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   o estado inteiro, PCM, ciclos, cartão e 89 capturas. [C210](evidence/gow2-typhon-vu-aot.json).
 - [ ] Ampliar cobertura VU durante progressão e medir o custo no caminho final;
   o aceite observado de AOT não encerra fidelidade, campanhas ou desempenho.
+  No ZIP `5e4574b`, o C1035 retoma Hydra e Rhodes em Metal 2× e 4× sem
+  janela. Ciclos, contadores do GS, RAM e PCM coincidem entre escalas.
+  Rhodes processa 37,35 e 35,75 quadros/s, com 2.298.998 chamadas VU1
+  interpretadas em cada escala. A medição em janela e a comparação com
+  cobertura VU ampliada seguem abertas. [C1035](evidence/metal-delivery-offscreen-c1035.json).
   No C762, a luta junto à placa de Atenas registra 76 chamadas VU1
   interpretadas em Metal 2×. Uma repetição grava um programa VU1
   e conserva o estado final, os ciclos, 17 capturas e o cartão.

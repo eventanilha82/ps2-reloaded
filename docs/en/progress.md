@@ -87,7 +87,11 @@ engines and mechanisms with a third retail ISO.
   GoW I Hydra replay sustains about 60 presentations/s at 2× and at 4× with
   4K output on the instrumented runner. Listening through package window
   transitions, performance in the default flow, and full fidelity and DSP
-  acceptance remain open.
+  acceptance remain open. C1035 measures the `5e4574b` ZIP in offscreen
+  Metal. With the package-built runners, Rhodes processes 37.35 guest
+  frames/s at 2× and 35.75 at 4×, with the same 2,298,998 interpreted VU1
+  calls. Cycles, memory and PCM match between scales in both GoWs.
+  [C1035](../evidence/metal-delivery-offscreen-c1035.json).
   The updated Metal runner in C808 programs `SMODE1` during `SetGsCrt`.
   The game's call removes the band in the headless capture of the GoW I
   Athens cinematic. In C809, the GoW II boot at 2× preserves all four

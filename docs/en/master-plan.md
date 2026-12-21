@@ -2320,6 +2320,11 @@ and full campaigns explicit.
   state, PCM, cycles, card, and 89 captures. [C210](../evidence/gow2-typhon-vu-aot.json).
 - [ ] Extend VU coverage during progression and measure final-path cost; observed
   AOT acceptance does not close fidelity, campaigns or performance.
+  C1035 resumes Hydra and Rhodes offscreen in Metal at 2× and 4× with
+  the `5e4574b` ZIP. Cycles, GS counters, memory and PCM match across
+  scales. Rhodes processes 37.35 and 35.75 guest frames/s with 2,298,998
+  interpreted VU1 calls at each scale. Windowed measurement and comparison
+  with expanded VU coverage remain open. [C1035](../evidence/metal-delivery-offscreen-c1035.json).
   In C762, the fight by the Athens switch logs 76 interpreted VU1 calls
   in Metal 2×. Repeating it records one VU1 program and preserves final
   state, cycles, 17 captures and the card.

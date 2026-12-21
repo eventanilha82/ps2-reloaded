@@ -87,7 +87,11 @@ motores e mecanismos com uma terceira ISO comercial.
   O replay da Hydra em GoW I sustenta aproximadamente 60 apresentações/s
   em 2× e em 4× com saída 4K no runner instrumentado. Faltam escuta nas
   transições do pacote, desempenho no fluxo padrão e o aceite completo
-  de fidelidade e DSP.
+  de fidelidade e DSP. O C1035 mede o ZIP `5e4574b` em Metal sem janela.
+  Com os runners gerados pelo pacote, Rhodes processa 37,35 quadros/s em
+  2× e 35,75 em 4×, com as mesmas 2.298.998 chamadas VU1 interpretadas.
+  Os dois GoWs preservam ciclos, RAM e PCM entre escalas.
+  [C1035](evidence/metal-delivery-offscreen-c1035.json).
   O runner Metal atualizado no C808 programa `SMODE1` na chamada
   `SetGsCrt`. Em GoW I, a chamada real remove a faixa na captura sem
   janela da cinemática de Atenas. No C809, a abertura de GoW II em 2×
