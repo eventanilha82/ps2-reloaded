@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "id": "C1061",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Complete the right statue descent in the PCSX2 reference with an adjusted input route.",
+  "checkpoint_parent": "docs/evidence/gow1-athens-harpy-hall-altar-c1052.json",
+  "preceding_comparison": "docs/evidence/gow1-athens-harpy-hall-edge-c1060.json",
+  "reference": {
+    "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+    "stages": {
+      "return-to-steps": {
+        "plan": "method/return-to-steps.json",
+        "seed": "altar-corner",
+        "frame_limit": 255,
+        "input_buttons": [
+          "128:cross:12",
+          "152:cross:11",
+          "200:r2:45"
+        ],
+        "input_axes": [
+          "1:ly:208:22",
+          "3:lx:72:20",
+          "23:lx:0:100",
+          "23:ly:140:100",
+          "125:ly:0:118"
+        ],
+        "seed_sha256": "1108ab67fa26afff61b1947713f5b325c5fb0164643002c256f59d39025b8a6c",
+        "stop": [
+          7320,
+          36014954445,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "0e020627e1b77f11caef8861c8d043737738a0bc754591bf45e836260dbd2a44",
+        "health": 12,
+        "captures": [
+          {
+            "member": "pcsx2/return-to-steps/frames/God of War_frame07293.png",
+            "sha256": "63039e1e8553471f2f8a38c8d24b73b5183cda301863faa5d553b5d835a70e03"
+          }
+        ]
+      },
+      "unbroken-pull": {
+        "plan": "method/unbroken-pull.json",
+        "seed": "return-to-steps",
+        "frame_limit": 360,
+        "input_buttons": [
+          "1:r2:12",
+          "28:r2:310"
+        ],
+        "input_axes": [
+          "13:ly:55:14",
+          "36:ly:255:280"
+        ],
+        "seed_sha256": "0e020627e1b77f11caef8861c8d043737738a0bc754591bf45e836260dbd2a44",
+        "stop": [
+          7680,
+          37786197645,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "7eb223c8f493951ae20a1ae45ac18a770505c891f1737faa216f0e98dd7db202",
+        "health": 10,
+        "captures": [
+          {
+            "member": "pcsx2/unbroken-pull/frames/God of War_frame07518.png",
+            "sha256": "0f20bc484a96454b21fd200c7e358550b2025c9cace894fda8f63cd71a32e4fa"
+          },
+          {
+            "member": "pcsx2/unbroken-pull/frames/God of War_frame07560.png",
+            "sha256": "2f9c9e47c525b1311b84f8c4d73c0803a87d5ec263f25cf84c4247352d2858e7"
+          },
+          {
+            "member": "pcsx2/unbroken-pull/frames/God of War_frame07644.png",
+            "sha256": "85af31d1f81184c1b865728e2108515beb44e1e5038ac8f6d6e3f0566e0ae524"
+          }
+        ]
+      },
+      "kick-from-upper-side": {
+        "plan": "method/kick-from-upper-side.json",
+        "seed": "return-to-steps",
+        "frame_limit": 300,
+        "input_buttons": [
+          "1:r2:12",
+          "28:r2:113",
+          "202:r2:82",
+          "221:cross:33"
+        ],
+        "input_axes": [
+          "13:ly:55:14",
+          "36:ly:255:101",
+          "145:lx:255:13",
+          "159:ly:0:19",
+          "180:lx:0:14",
+          "195:ly:255:6"
+        ],
+        "seed_sha256": "0e020627e1b77f11caef8861c8d043737738a0bc754591bf45e836260dbd2a44",
+        "stop": [
+          7620,
+          37490990445,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "a7273957ffb34cf5d03c130de7d42fb5a515dde470e5071d817c4b92bd47ac4c",
+        "health": 12,
+        "captures": [
+          {
+            "member": "pcsx2/kick-from-upper-side/frames/God of War_frame07524.png",
+            "sha256": "e5fc51eeeefb85c9d914c2afb39303e820b93a5cad01a8b9a1a3161152505ff8"
+          },
+          {
+            "member": "pcsx2/kick-from-upper-side/frames/God of War_frame07560.png",
+            "sha256": "f1e0d0352a36a2c40c0285c0605e4003852dcd5ed867341bc830cbb482b7ef7f"
+          },
+          {
+            "member": "pcsx2/kick-from-upper-side/frames/God of War_frame07596.png",
+            "sha256": "9be0690f9424704e5fbe79eaf190ac35fc04cb4d62768f6147be6518f9049f27"
+          }
+        ]
+      },
+      "clear-and-regrip": {
+        "plan": "method/clear-and-regrip.json",
+        "seed": "kick-from-upper-side",
+        "frame_limit": 260,
+        "input_buttons": [
+          "1:square:7",
+          "20:square:7",
+          "41:triangle:7",
+          "74:r2:160"
+        ],
+        "input_axes": [
+          "57:lx:12:12",
+          "91:ly:255:137"
+        ],
+        "seed_sha256": "a7273957ffb34cf5d03c130de7d42fb5a515dde470e5071d817c4b92bd47ac4c",
+        "stop": [
+          7880,
+          38770221645,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "8c31745d29cb2cf4770c79981fb145c6130e18a9666cef2e3e2481a2d7b65db5",
+        "health": 10,
+        "captures": [
+          {
+            "member": "pcsx2/clear-and-regrip/frames/God of War_frame07668.png",
+            "sha256": "a07edaaff935ec13ab80c42656839e8c5a106f00c2c93915da86aa734d777862"
+          },
+          {
+            "member": "pcsx2/clear-and-regrip/frames/God of War_frame07812.png",
+            "sha256": "7ddcd9ebebfd553bf5ee7e99011bed8bf9394b6ea0f2075d47ddbc7cc0211d48"
+          },
+          {
+            "member": "pcsx2/clear-and-regrip/frames/God of War_frame07848.png",
+            "sha256": "9760a2b6be2f73717ccc2cb1d3f494d70c0aa65d7fecd0c499422747e0965e86"
+          }
+        ]
+      },
+      "pull-from-platform-lip": {
+        "plan": "method/pull-from-platform-lip.json",
+        "seed": "clear-and-regrip",
+        "frame_limit": 150,
+        "input_buttons": [
+          "1:r2:133"
+        ],
+        "input_axes": [
+          "9:ly:255:106"
+        ],
+        "seed_sha256": "8c31745d29cb2cf4770c79981fb145c6130e18a9666cef2e3e2481a2d7b65db5",
+        "stop": [
+          8030,
+          39508239645,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "43548fc6f209369feaccbaa901372b7fe693a301665f751a1bf348d5c54ebcf2",
+        "health": 10,
+        "captures": [
+          {
+            "member": "pcsx2/pull-from-platform-lip/frames/God of War_frame07896.png",
+            "sha256": "542a8901229b876d31cfa7141d15c387f456a679f355424398fa5c46bf9a58c1"
+          },
+          {
+            "member": "pcsx2/pull-from-platform-lip/frames/God of War_frame07920.png",
+            "sha256": "fb334736b3ef09daf60936278a999da5d2cf5fca1824b4064f3133b45a5ac111"
+          },
+          {
+            "member": "pcsx2/pull-from-platform-lip/frames/God of War_frame07944.png",
+            "sha256": "36c79028c5918a9857b8bb36dce1a16e0a0162cba9e2905215656c9621383743"
+          },
+          {
+            "member": "pcsx2/pull-from-platform-lip/frames/God of War_frame08016.png",
+            "sha256": "e7e6038b0a1aef3a9c790bc34a6114ba4bf307ebdbe09f7b2197f0b58aa16ea1"
+          }
+        ]
+      }
+    },
+    "start_checkpoint": {
+      "frame": 7065,
+      "bytes": 15668720,
+      "sha256": "1108ab67fa26afff61b1947713f5b325c5fb0164643002c256f59d39025b8a6c",
+      "member": "pcsx2/altar-steps/reference-end.p2s",
+      "ee_ram_sha256": "5184833f27484478c9ad4d0e1795ef72475cc4575c526c9079789d4204e1e6c9"
+    },
+    "continuation_checkpoint": {
+      "frame": 8030,
+      "bytes": 15631363,
+      "sha256": "43548fc6f209369feaccbaa901372b7fe693a301665f751a1bf348d5c54ebcf2",
+      "member": "pcsx2/pull-from-platform-lip/reference-end.p2s",
+      "ee_ram_sha256": "01101205de813b3829303b3d30d67854b0c7a56d05009a23cd695b54a6381a6e"
+    }
+  },
+  "approach_replay_against_C1053": {
+    "matching_stop": [
+      7320,
+      36014954445,
+      "frame limit reached"
+    ],
+    "matching_capture": {
+      "member": "pcsx2/return-to-steps/frames/God of War_frame07293.png",
+      "sha256": "63039e1e8553471f2f8a38c8d24b73b5183cda301863faa5d553b5d835a70e03"
+    },
+    "matching_EE_RAM_sha256": "89fbb1ab96ebd6ce617d5b55ae3aa95725d0fd2f4ffa61e3105165065bcbaf36",
+    "matching_uncompressed_members": 13,
+    "snapshot_sha256": {
+      "C1053": "84cdf54cec76e84fd99ae4de995ea3efdaa6406753ea65ef578432ca63dd2673",
+      "C1061": "0e020627e1b77f11caef8861c8d043737738a0bc754591bf45e836260dbd2a44"
+    },
+    "different_uncompressed_members": {
+      "PCSX2 Internal Structures.dat": {
+        "C1053": "f5535918ffad3ac1868a6968040c08e054b6f54fb81df69f05a51251b8ef9000",
+        "C1061": "4490991b7d601519e7914bdf01d8e6f1ce6b6cfa6e7c03e2bbb13ce92ebdcf3d"
+      },
+      "SPU2.bin": {
+        "C1053": "d6aa15ba93560bcc249ce431644d7f21b48ad9b29a1990b88f86761f551de063",
+        "C1061": "052dfd9dc7549fffacc506d49b2650422e9ba4ace7b0a4d2a6989286dfc06f20"
+      },
+      "GS.bin": {
+        "C1053": "9ff1f8344f9cc42ab70e64d6aa51590dd3b9fac3cdaea9c8b84313f917e579c2",
+        "C1061": "f84401c91e766c62bbc465962ad742602fd8142c9c394c60be1b0f4901f811ee"
+      }
+    }
+  },
+  "observations": [
+    "The first approach matches the C1053 PCSX2 stop, sampled frame and EE RAM. Three uncompressed snapshot members differ. Maintaining the first grip leaves the statue on the platform in the first trial.",
+    "Leaving space around the statue and returning with short attacks positions it at the rim in the frame 7848 capture.",
+    "The next R2 and backward movement take the right statue below the rim with Kratos in frame 7920. Frame 8016 shows it below the upper platform. The other statue remains above the rim.",
+    "The retained reference state is frame 8030 with health 10 and the copied C1049 card unchanged."
+  ],
+  "remaining": [
+    "Placement at the opening, the second statue, and completion of the Harpy Hall."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1061-athens-unbroken-statue-grip/C1061-athens-unbroken-statue-grip-proof.zip",
+    "sha256": "f53c16a1d8200adb603d03a7a01d8e4dcb883d623aa8a335cc8906dbab870382",
+    "bytes": 22515475,
+    "files": 58
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 324542464
+  },
+  "reproduction": [
+    "Keep the C1052 proof and qualified index, the C1049 test card proof and index, the C1052/C1051/C1050 replay imports and C871 guard, the C417 reference and the pinned native profile used by preparation.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename in a fresh sibling of the C1052 case. Reserve its scratch.json with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1061-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py pcsx2 --plan <case>/<plan> in selection order. Seal with python3 -B <case>/run.py seal before retiring scratch.",
+    "To compare the original approaches, verify profile/reference-end.p2s in the C309-ref-return-to-steps folders inside the retired C1053 and C1061 reference scratch trees. Their retirement receipts identify the folders and the reported hashes identify the snapshot files."
+  ]
+}

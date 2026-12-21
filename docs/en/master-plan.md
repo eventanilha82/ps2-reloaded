@@ -1348,9 +1348,12 @@ open while independent work may continue.
   statue stays on the platform, including in three retries with different
   R2 press windows. The EE counter advances by 885,621,600 cycles in
   each 180-frame replay from its own checkpoint.
-  Moving the statues to the openings is still pending.
+  In C1061, PCSX2 resumes the earlier approach and uses a different
+  sequence to bring the right-hand statue below the edge. The state at
+  frame 8,030 preserves the card. Moving the statues to the openings is
+  still pending.
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
-  [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json).
+  [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
