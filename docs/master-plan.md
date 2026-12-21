@@ -1358,9 +1358,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   em cada replay de 180 quadros, a partir de seu próprio checkpoint.
   No C1061, o PCSX2 retoma a aproximação anterior e usa outra sequência
   para levar a estátua direita abaixo da borda. O estado do quadro 8.030
-  conserva o cartão. Levar as estátuas até as aberturas segue pendente.
+  conserva o cartão. No C1062, os dois voltam aos degraus da estátua
+  direita por roteiros próprios. O Reloaded mostra R2 no quadro 7.992,
+  e o PCSX2 chega ao lado esquerdo da estátua com dois saltos. Levar as
+  estátuas até as aberturas segue pendente.
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
-  [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json).
+  [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

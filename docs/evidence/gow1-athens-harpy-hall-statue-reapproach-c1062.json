@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "id": "C1062",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Re-approach the right statue on the lower steps from each runtime’s verified descent.",
+  "runtimes": {
+    "native": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-edge-c1060.json",
+      "start_checkpoint": {
+        "frame": 7720,
+        "bytes": 45049880,
+        "sha256": "937006d30a62c3d36f40b551023d814194a5255abfadbf15d7a7618ce8ee0f87",
+        "member": "native/pull-to-edge/end.state",
+        "version": 47
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stages": {
+        "native-approach": {
+          "plan": "method/native-approach.json",
+          "seed": "after-descent",
+          "frame_limit": 165,
+          "input_buttons": [
+            "36:r2:115"
+          ],
+          "input_axes": [
+            "21:lx:0:10",
+            "55:ly:255:84"
+          ],
+          "seed_sha256": "937006d30a62c3d36f40b551023d814194a5255abfadbf15d7a7618ce8ee0f87",
+          "stop": [
+            7886,
+            38800051563,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "c84871c728cbb066417101ecdf166b526691ccf776ab8b0d506bc689dcad389f",
+          "health": 20,
+          "captures": [
+            {
+              "member": "native/native-approach/frames/frame_07770.ppm",
+              "sha256": "5168bad23f8b48060f53c6245d2d1fb1c6d76c8ba7389f557736416a75ce156d"
+            },
+            {
+              "member": "native/native-approach/frames/frame_07860.ppm",
+              "sha256": "8213d7a4207ec1f32cbb300a9cbd363400ba4da3931845d05f298496f5ad44e1"
+            }
+          ]
+        },
+        "native-return-to-stairs": {
+          "plan": "method/native-return-to-stairs.json",
+          "seed": "native-approach",
+          "frame_limit": 130,
+          "input_buttons": [],
+          "input_axes": [
+            "1:ly:0:76"
+          ],
+          "seed_sha256": "c84871c728cbb066417101ecdf166b526691ccf776ab8b0d506bc689dcad389f",
+          "stop": [
+            8016,
+            39439667163,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "8748f0739d6229afe1bcdf017b57e29421a3aaf4b32244a1df212d17533d3f7f",
+          "health": 20,
+          "captures": [
+            {
+              "member": "native/native-return-to-stairs/frames/frame_07944.ppm",
+              "sha256": "719c6fe2ce2e6a905ebb4f0651b76902a5e5f26ee08ccf1d22574fbff69b6483"
+            },
+            {
+              "member": "native/native-return-to-stairs/frames/frame_07992.ppm",
+              "sha256": "3fa378fde01a4dbff8d4b6313d3f01390d0df81bd2a9dfdd4aa8760d5fce82e9"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 8015,
+        "bytes": 44948090,
+        "sha256": "8748f0739d6229afe1bcdf017b57e29421a3aaf4b32244a1df212d17533d3f7f",
+        "member": "native/native-return-to-stairs/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-reference-drop-c1061.json",
+      "start_checkpoint": {
+        "frame": 8030,
+        "bytes": 15631363,
+        "sha256": "43548fc6f209369feaccbaa901372b7fe693a301665f751a1bf348d5c54ebcf2",
+        "member": "pcsx2/pull-from-platform-lip/reference-end.p2s",
+        "ee_ram_sha256": "01101205de813b3829303b3d30d67854b0c7a56d05009a23cd695b54a6381a6e"
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "stages": {
+        "reference-approach": {
+          "plan": "method/reference-approach.json",
+          "seed": "after-descent",
+          "frame_limit": 165,
+          "input_buttons": [
+            "38:r2:112"
+          ],
+          "input_axes": [
+            "1:ly:0:29",
+            "58:ly:255:84"
+          ],
+          "seed_sha256": "43548fc6f209369feaccbaa901372b7fe693a301665f751a1bf348d5c54ebcf2",
+          "stop": [
+            8195,
+            40320059445,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "c21c94ee0b33701d8426b3a7d1e710352a1453d3989383881337a3f86dff766a",
+          "health": 10,
+          "captures": [
+            {
+              "member": "pcsx2/reference-approach/frames/God of War_frame08070.png",
+              "sha256": "c1e5cda6175ddfa90ba95d25cffe0ee9da07e79f850cb023479c923cb62f0a6a"
+            },
+            {
+              "member": "pcsx2/reference-approach/frames/God of War_frame08190.png",
+              "sha256": "66ac32bf4d0b402fa69c30a16eaac49fc3994dc26eec5a85be74a16949377af5"
+            }
+          ]
+        },
+        "ref-return-to-stairs": {
+          "plan": "method/reference-return-to-stairs.json",
+          "seed": "reference-approach",
+          "frame_limit": 144,
+          "input_buttons": [],
+          "input_axes": [
+            "1:ly:0:91"
+          ],
+          "seed_sha256": "c21c94ee0b33701d8426b3a7d1e710352a1453d3989383881337a3f86dff766a",
+          "stop": [
+            8339,
+            41028556725,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "ffe4229838d3f7b719829d6dfef6aea6c8346a4fb5a79bb7e8498e8bbfcfd332",
+          "health": 9,
+          "captures": [
+            {
+              "member": "pcsx2/ref-return-to-stairs/frames/God of War_frame08208.png",
+              "sha256": "5e249bed5bd044d0fd8dad48e14e88fce8feba39b9ae502017c51e37442e6e7c"
+            },
+            {
+              "member": "pcsx2/ref-return-to-stairs/frames/God of War_frame08280.png",
+              "sha256": "6eb5f6ea52bd80789d143d7a14ab06f474e1a08eb9339ddafe9d971f2ef7d525"
+            },
+            {
+              "member": "pcsx2/ref-return-to-stairs/frames/God of War_frame08328.png",
+              "sha256": "af7cd7c6ace9659f5fce6808e8adfef49034c55f5e6af0d42e28ff3be47336a8"
+            }
+          ]
+        },
+        "ref-jump-to-steps": {
+          "plan": "method/ref-jump-to-steps.json",
+          "seed": "ref-return-to-stairs",
+          "frame_limit": 144,
+          "input_buttons": [
+            "22:cross:10",
+            "38:cross:10"
+          ],
+          "input_axes": [
+            "12:ly:0:92"
+          ],
+          "seed_sha256": "ffe4229838d3f7b719829d6dfef6aea6c8346a4fb5a79bb7e8498e8bbfcfd332",
+          "stop": [
+            8483,
+            41737054005,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "d10e75a6b25edc3aab6d16f83618589017d0915dcb75af33e17ce2a61400baf7",
+          "health": 9,
+          "captures": [
+            {
+              "member": "pcsx2/ref-jump-to-steps/frames/God of War_frame08376.png",
+              "sha256": "1f65d947cbacd6efc0b04898cac1aec312629f2a27729266c8998c678422efba"
+            },
+            {
+              "member": "pcsx2/ref-jump-to-steps/frames/God of War_frame08400.png",
+              "sha256": "3e270b61d53b034747b7000994a77e3e9a33497926265a1bb51848871a93298f"
+            },
+            {
+              "member": "pcsx2/ref-jump-to-steps/frames/God of War_frame08448.png",
+              "sha256": "b8845ef254aeb002924fb6838537ac95edb7108b30228aff5cc011ca2358a45f"
+            },
+            {
+              "member": "pcsx2/ref-jump-to-steps/frames/God of War_frame08472.png",
+              "sha256": "8f305e4fb486fb0f0f9448a04b182dbdd58c7a34fed8aee2628cbcfe7a273211"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 8483,
+        "bytes": 15468029,
+        "sha256": "d10e75a6b25edc3aab6d16f83618589017d0915dcb75af33e17ce2a61400baf7",
+        "member": "pcsx2/ref-jump-to-steps/reference-end.p2s",
+        "ee_ram_sha256": "ca03c341e0472cd60015bca39e8c257f29a6fee5899ed097b27f81674864bb05"
+      }
+    }
+  },
+  "observations": [
+    "The first approaches leave Kratos on the floor in Reloaded and in the pool in PCSX2. The right statue remains by the lower steps.",
+    "Forward movement on the stairs reaches the right statue in Reloaded. Frame 7992 shows the R2 prompt, and the frame 8015 checkpoint retains health 20.",
+    "In PCSX2, the hit on the first return leaves Kratos on the floor. Two jumps on the next approach bring him beside the left side of the lowered right statue in frame 8472. The frame 8483 checkpoint retains health 9.",
+    "The two mounted C1049 test cards retain their original hashes."
+  ],
+  "remaining": [
+    "Move the two statues to the openings and complete the Harpy Hall."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1062-athens-right-statue-approach/C1062-athens-right-statue-approach-proof.zip",
+    "sha256": "8de4fac452fd3523d2158993a8c5a11f8a0876ab8035767c3c3a93b98d79356c",
+    "bytes": 48316938,
+    "files": 57
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 374599680
+  },
+  "reproduction": [
+    "Keep the C1060 and C1061 proofs and qualified indexes, the C1049 card proof and index, the C1051/C1050 replay imports and C871 guard, the C417 reference and the pinned native profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename in a fresh sibling of the C1060 and C1061 cases. Reserve its scratch.json with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1062-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order. Seal with python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
