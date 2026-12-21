@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "id": "C1009",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Retail controller replays from C1005 in headless GS/Metal 2x and PCSX2 software. The Medusa sequence and final sweep use matching inputs. The two center-cast plans adjust movement for each position.",
+  "parent": "docs/evidence/gow1-athens-corridor-exit-c1005.json",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 16797,
+        "bytes": 44774021,
+        "sha256": "622f88da44f3029796ad5c8d5546673746ce2abe2bb289ffac3b62a45422d25a",
+        "member": "native/corridor-dodge/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "save-magic": {
+          "stop": [
+            16942,
+            83356658281,
+            "frame limit reached"
+          ],
+          "saved_frame": 16941,
+          "seed_sha256": "622f88da44f3029796ad5c8d5546673746ce2abe2bb289ffac3b62a45422d25a",
+          "state_sha256": "dae7cdd97fe5f5c64f58e3c8ffc8d02a03dbb180503d4ef12135f7968ed57e88",
+          "elapsed_ee_cycles": 708497280,
+          "health_meter": 37,
+          "captures": [
+            {
+              "member": "native/save-magic/frames/frame_16812.ppm",
+              "sha256": "b3036bee1c79a3e54e4281082e0fcf1a6d5b9a8b5bc74114d8e0ef95b5520346"
+            },
+            {
+              "member": "native/save-magic/frames/frame_16884.ppm",
+              "sha256": "fa0021f7373dd0bdf4ad532a8ef640a5e088dfec1e6379763e56e9621fe6e8d8"
+            },
+            {
+              "member": "native/save-magic/frames/frame_16920.ppm",
+              "sha256": "5147c12a172ebc8fcdcb737e3cbfcf286a2340d475a0939d3227d7b964307ae8"
+            }
+          ]
+        },
+        "gather-gaze": {
+          "stop": [
+            17362,
+            85423108681,
+            "frame limit reached"
+          ],
+          "saved_frame": 17361,
+          "seed_sha256": "dae7cdd97fe5f5c64f58e3c8ffc8d02a03dbb180503d4ef12135f7968ed57e88",
+          "state_sha256": "a8253e5bb1a18ebb000f51a9859680b65e8e1306e01240ac09548d2d844bfba7",
+          "elapsed_ee_cycles": 2066450400,
+          "health_meter": 36,
+          "captures": [
+            {
+              "member": "native/gather-gaze/frames/frame_17010.ppm",
+              "sha256": "64d09549901c12052f53f1099648a0a4f2dface07f1b3f2ace74d7d3768048e7"
+            },
+            {
+              "member": "native/gather-gaze/frames/frame_17150.ppm",
+              "sha256": "72a2aa847e8bbdc9ce66ed03ee7a87af414d33d9784d84d26a073e033c1fc872"
+            },
+            {
+              "member": "native/gather-gaze/frames/frame_17220.ppm",
+              "sha256": "112fc5dd2b26312c16c8f6a1e308217ba999df7a55f3136f0b3f9bbddcdde835"
+            },
+            {
+              "member": "native/gather-gaze/frames/frame_17360.ppm",
+              "sha256": "3f6d61c690747351cdf16166328d99c6487c26d8f94ab2faf01d03d627f0a3bc"
+            }
+          ]
+        },
+        "center-cast": {
+          "stop": [
+            17902,
+            88079973483,
+            "frame limit reached"
+          ],
+          "saved_frame": 17901,
+          "seed_sha256": "a8253e5bb1a18ebb000f51a9859680b65e8e1306e01240ac09548d2d844bfba7",
+          "state_sha256": "b8954e544f5d1be410aa74ea5168b955e2af3bf71951993a6680d3b7cebab3bc",
+          "elapsed_ee_cycles": 2656864802,
+          "health_meter": 29,
+          "captures": [
+            {
+              "member": "native/center-cast/frames/frame_17370.ppm",
+              "sha256": "d0938166b3d2fe76e5e21b36a6f8122b9946eedbf7c2ab97229ab1204e946e5b"
+            },
+            {
+              "member": "native/center-cast/frames/frame_17550.ppm",
+              "sha256": "28677c6c0c1c18e885ffc16492fcd09e5f3a73bfae03918e5fe20ed510f4d62d"
+            },
+            {
+              "member": "native/center-cast/frames/frame_17640.ppm",
+              "sha256": "f00f075251932349c0a370ad6eafd47893170e3d27c10d55df2fb45ca197925f"
+            },
+            {
+              "member": "native/center-cast/frames/frame_17820.ppm",
+              "sha256": "b44fb5c149e2263f436cdeb79e0f90d08b4ce5fb98f2d526aa433696fcdb50e0"
+            }
+          ]
+        },
+        "sweep-then-plate": {
+          "stop": [
+            18622,
+            91622459887,
+            "frame limit reached"
+          ],
+          "saved_frame": 18621,
+          "seed_sha256": "b8954e544f5d1be410aa74ea5168b955e2af3bf71951993a6680d3b7cebab3bc",
+          "state_sha256": "5b9c3cf25e74ce4844f0abecd3130f2dcf250a6d877e43d7a7327a7ffa9a67ae",
+          "elapsed_ee_cycles": 3542486404,
+          "health_meter": 28,
+          "captures": [
+            {
+              "member": "native/sweep-then-plate/frames/frame_18000.ppm",
+              "sha256": "a6e0a2a33b9345c784619fe5b59f34c43a8f95639ab77017d4a7eb4973791bc7"
+            },
+            {
+              "member": "native/sweep-then-plate/frames/frame_18240.ppm",
+              "sha256": "563abc59dcca29cdddddc7390043535fee38c4bcfc4963cf0ecd42e0209a9833"
+            },
+            {
+              "member": "native/sweep-then-plate/frames/frame_18360.ppm",
+              "sha256": "be1d8c1943990cbd8a21574aa55cfb5427f7d52bad3a4fad50c372908f955c1b"
+            },
+            {
+              "member": "native/sweep-then-plate/frames/frame_18600.ppm",
+              "sha256": "e1a67e0a30eb854d61d06e946392e4f786e0c878447598f17cb9fde6e7b60d91"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 17901,
+        "bytes": 44296734,
+        "sha256": "b8954e544f5d1be410aa74ea5168b955e2af3bf71951993a6680d3b7cebab3bc",
+        "member": "native/center-cast/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 15405,
+        "bytes": 17766451,
+        "sha256": "6b85105d6004db8e2954df5f7e2a902e5e2e2140b0ef9e2248cc138f4309d057",
+        "member": "pcsx2/corridor-dodge/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "save-magic": {
+          "stop": [
+            15549,
+            76502621271,
+            "frame limit reached"
+          ],
+          "saved_frame": 15549,
+          "seed_sha256": "6b85105d6004db8e2954df5f7e2a902e5e2e2140b0ef9e2248cc138f4309d057",
+          "state_sha256": "1c5fcbdc043e82553470fde0b3ee1dfbc9c80f5aa243588e53f262a0279e3849",
+          "elapsed_ee_cycles": 708497280,
+          "health_meter": 45,
+          "captures": [
+            {
+              "member": "pcsx2/save-magic/frames/God of War_frame15408.png",
+              "sha256": "532c068e3e7fbfe9503c20e0646fea02db2cdae243e83932bb448e8dd3fa10c3"
+            },
+            {
+              "member": "pcsx2/save-magic/frames/God of War_frame15480.png",
+              "sha256": "cc8a22d06de32ce172b0dff55a38b56dcc90ac70149bed2fe4fb99a145e91993"
+            },
+            {
+              "member": "pcsx2/save-magic/frames/God of War_frame15516.png",
+              "sha256": "021bf951bca285e4bff86a656a70626e7ec8b4d9bf06a828477fa009ad7c4766"
+            }
+          ]
+        },
+        "gather-gaze": {
+          "stop": [
+            15969,
+            78569071671,
+            "frame limit reached"
+          ],
+          "saved_frame": 15969,
+          "seed_sha256": "1c5fcbdc043e82553470fde0b3ee1dfbc9c80f5aa243588e53f262a0279e3849",
+          "state_sha256": "252d4348f78d3f21e1dbaed3e29ec9c30b0e80d6b8998b117d1b9c32c3f030e3",
+          "elapsed_ee_cycles": 2066450400,
+          "health_meter": 38,
+          "captures": [
+            {
+              "member": "pcsx2/gather-gaze/frames/God of War_frame15610.png",
+              "sha256": "bc95aecc8eea013e1b91ad708b2f2995406692188befc466bb5468dd7fd5042e"
+            },
+            {
+              "member": "pcsx2/gather-gaze/frames/God of War_frame15750.png",
+              "sha256": "5b3f36f850ddf47093b813e6cc08f3a4e40ace54c1d1c202bc329e6875356ebe"
+            },
+            {
+              "member": "pcsx2/gather-gaze/frames/God of War_frame15820.png",
+              "sha256": "1fbf4387857a70c4ef999bb57cf3a942e9f6add904e201e66b3c97484aa3c9ac"
+            },
+            {
+              "member": "pcsx2/gather-gaze/frames/God of War_frame15960.png",
+              "sha256": "1c73a39992d7d1f562b5e7985ef83e009306a2469ec0edd1d75df8e0273ff91e"
+            }
+          ]
+        },
+        "center-cast": {
+          "stop": [
+            16509,
+            81225936471,
+            "frame limit reached"
+          ],
+          "saved_frame": 16509,
+          "seed_sha256": "252d4348f78d3f21e1dbaed3e29ec9c30b0e80d6b8998b117d1b9c32c3f030e3",
+          "state_sha256": "016b6e4226aa6ba57025dc06a025e2f1d5a1e3cc60d125c52e6677b0db8ed2bc",
+          "elapsed_ee_cycles": 2656864800,
+          "health_meter": 35,
+          "captures": [
+            {
+              "member": "pcsx2/center-cast/frames/God of War_frame16020.png",
+              "sha256": "368baff0628ab0d5925309173d794ed206f9797b6ca469d7e71ef5c57655fcea"
+            },
+            {
+              "member": "pcsx2/center-cast/frames/God of War_frame16290.png",
+              "sha256": "e4618b17f9c721fe279d000a08bc2df5676a7957709522fd72da6db476c06909"
+            },
+            {
+              "member": "pcsx2/center-cast/frames/God of War_frame16380.png",
+              "sha256": "e9a99a8c0acabfe75d0ed4ef772ebe790617af63fa8d946cc9abf7231636f302"
+            },
+            {
+              "member": "pcsx2/center-cast/frames/God of War_frame16470.png",
+              "sha256": "070888bd4436b4e55aa4bec452e6423579041eb29a026259f8c3851903617516"
+            }
+          ]
+        },
+        "sweep-then-plate": {
+          "stop": [
+            17229,
+            84768422871,
+            "frame limit reached"
+          ],
+          "saved_frame": 17229,
+          "seed_sha256": "016b6e4226aa6ba57025dc06a025e2f1d5a1e3cc60d125c52e6677b0db8ed2bc",
+          "state_sha256": "f0c447c12abbdf09f50b48aa619faf8001b476ca9638eb0761aa263aa69e984c",
+          "elapsed_ee_cycles": 3542486400,
+          "health_meter": 5,
+          "captures": [
+            {
+              "member": "pcsx2/sweep-then-plate/frames/God of War_frame16560.png",
+              "sha256": "8a9de3412af997f7e9f9ada4f4b8cb6bc45c21dd19b4d23f0916e5c016558003"
+            },
+            {
+              "member": "pcsx2/sweep-then-plate/frames/God of War_frame16920.png",
+              "sha256": "3aca3cae503670f0dd5e22d507a88ec5834dcabdcf83fd096975d31dd364f1c5"
+            },
+            {
+              "member": "pcsx2/sweep-then-plate/frames/God of War_frame17160.png",
+              "sha256": "0c74b57b1b4ccb7808cc5f0442127cea0ce778534ec6ad0c3cff992517ab28d8"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 16509,
+        "bytes": 17538836,
+        "sha256": "016b6e4226aa6ba57025dc06a025e2f1d5a1e3cc60d125c52e6677b0db8ed2bc",
+        "member": "pcsx2/center-cast/reference-end.p2s",
+        "ee_ram_sha256": "e6e31dfffc44fd9688750e4ba677fa3d23c012801dae431c2aee368506738249"
+      }
+    }
+  },
+  "observations": [
+    "Both runtimes enter with magic retained. The same Medusa inputs petrify wraiths and the captures show the +15 Crushed reward in each runtime. The 420-frame Medusa segment advances 2,066,450,400 EE cycles in both.",
+    "The next stage shows Poseidon\u2019s Rage in both runtimes. The checkpoints retained for continuation have health 29 in Reloaded and 35 in PCSX2.",
+    "In the subsequent sweep, Reloaded returns near the entry while PCSX2 remains by the statues with active wraiths. Health ends at 28 and 5 respectively. All eight runs reach their frame limits and preserve the C1005 test cards."
+  ],
+  "limits": [
+    "The two game histories retain different positions and damage. Equal elapsed cycles cover the observed 420-frame segment.",
+    "The paired elevator descent, next card save and campaign remain open."
+  ],
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 552218624
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1009-athens-wraith-control/C1009-athens-wraith-control-proof.zip",
+    "sha256": "a0bf26fe9f3a6078a8fe8a802f994743d16092f17fdf33d84f48381a790c8937",
+    "bytes": 57060722,
+    "files": 77
+  },
+  "reproduction": [
+    "Preserve the C1005 replay driver and its imports, ZIP, qualified.json, C977 cards, C417 reference and local pinned Metal runner. Keep the C871 guard and its C870/C823 imports at the original paths.",
+    "Extract method/run.py, method/selection.json and the five plan files by basename into a fresh sibling case of C1005. Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1009-mac.",
+    "Run python3 -B <case>/run.py prepare. For each side and each plan in selection.json, run python3 -B <case>/run.py <side> --plan <case>/<plan>. Seal with python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
