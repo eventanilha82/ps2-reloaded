@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três pacotes de `9160551` passam em extração, abertura, reparo e atualização. As três CLIs compilam GoW I e II e reabrem os caches em 1× e 2× sem janela, com GPU por software nas VMs x86_64. Faltam a CI final, o aceite em máquinas de usuário e a confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | macOS e Linux de `5e4574b` compilam os dois GoWs e reabrem os caches em 1× e 2× sem janela. O ZIP Windows verificado nesse escopo usa `9160551`. Faltam alinhar o ZIP, completar a CI e a cobertura da CLI, qualificar as instalações e validar GPU e áudio físicos em x86_64. A confiança Apple depende do canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `9160551` packages pass extraction, startup, repair and upgrade. All three CLIs compile GoW I and II and reopen the caches headlessly at 1× and 2×, with software graphics in the x86_64 VMs. Final CI, acceptance on user machines and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | The macOS and Linux packages from `5e4574b` build both GoWs and reopen the caches headlessly at 1× and 2×. The Windows ZIP verified for the same scope uses `9160551`. Remaining work includes aligning that ZIP, completing CI and CLI coverage, qualifying installations, and validating physical GPUs and audio devices on x86_64. Apple trust depends on the release channel. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
