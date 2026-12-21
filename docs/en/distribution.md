@@ -10,6 +10,13 @@ game executables, cards or developer caches.
 
 ## Planned release flow
 
+Pushing to `main` triggers general CI and macOS packaging. The Windows
+workflow also runs when the batch changes paths covered by its filter.
+Linux and Windows can build candidates with native GS as the default
+profile through a manual run. Each run keeps its artifacts under the commit
+SHA. Release acceptance requires a verified delivery revision and the M6
+and M7 criteria. [GitHub runs](https://github.com/eventanilha82/ps2-reloaded/actions).
+
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | `5e4574b` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |

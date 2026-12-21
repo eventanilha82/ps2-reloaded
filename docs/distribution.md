@@ -10,6 +10,13 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 ## Fluxo de release planejado
 
+Um push à `main` aciona a CI geral e o empacotamento macOS. O workflow
+Windows também roda quando o lote altera os caminhos que ele acompanha.
+Linux e Windows permitem acionar candidatos com GS nativo como perfil
+padrão. As execuções guardam os artefatos pelo SHA do commit. O aceite da
+release exige a revisão de entrega verificada e os critérios de M6 e M7.
+[Execuções no GitHub](https://github.com/eventanilha82/ps2-reloaded/actions).
+
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | ZIP `5e4574b` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
