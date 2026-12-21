@@ -1416,6 +1416,12 @@ open while independent work may continue.
   pedestal holds its position as Kratos walks away. Reloaded still stops
   39.84 units short on Z. Sealing the opening and clearing the hall remain open.
   [C1085](../evidence/gow1-athens-harpy-hall-statue-depth-c1085.json).
+  In C1086, two grips from the pool side move the Reloaded statue from
+  Z −1723.29 to −1767.92. Each right-hand statue holds its position while
+  the same 633-frame input sequence takes both runtimes across the pool
+  and up the steps to the left-hand statue platform. Placing the second
+  statue and clearing the hall remain open.
+  [C1086](../evidence/gow1-athens-harpy-hall-centered-push-c1086.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
