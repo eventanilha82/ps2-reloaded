@@ -1156,6 +1156,21 @@ open while independent work may continue.
   [C949](../evidence/gow1-athens-zeus-mural-c949.json) ·
   [C950](../evidence/gow1-athens-zeus-scene-c950.json) ·
   [C951](../evidence/gow1-athens-zeus-fury-award-c951.json).
+  In C954, the end of the cutscene opens the doorway and returns control
+  in both runtimes. Holding the stick through the camera change makes both
+  cross and return. In C956, shortening the vertical input from 83 to 47
+  frames leaves both outside. The aim tutorial appears in both and remains
+  in the continuation states.
+  [C954](../evidence/gow1-athens-zeus-door-control-c954.json) ·
+  [C956](../evidence/gow1-athens-zeus-aim-tutorial-c956.json).
+  In C957, L2 alone and L2 with Square produce six matching captures in
+  each runtime while the tutorial is open. In C958, after confirming with
+  Cross, L2 starts aiming. Adding Square produces a visible bolt and
+  shortens the blue meter in both. The continuation states retain the
+  post-cast state with the hit counter at zero. The bridge encounter
+  remains open.
+  [C957](../evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
+  [C958](../evidence/gow1-athens-zeus-first-cast-c958.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

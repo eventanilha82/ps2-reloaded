@@ -1162,6 +1162,20 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C949](evidence/gow1-athens-zeus-mural-c949.json) ·
   [C950](evidence/gow1-athens-zeus-scene-c950.json) ·
   [C951](evidence/gow1-athens-zeus-fury-award-c951.json).
+  No C954, o fim da cena abre a passagem e devolve o controle nos dois
+  runtimes. Com o analógico mantido durante a mudança de câmera, ambos
+  atravessam a porta e voltam. No C956, encurtar o comando vertical de
+  83 para 47 quadros mantém os dois do lado de fora. O tutorial de mira
+  aparece em ambos e fica preservado nos estados de retomada.
+  [C954](evidence/gow1-athens-zeus-door-control-c954.json) ·
+  [C956](evidence/gow1-athens-zeus-aim-tutorial-c956.json).
+  No C957, com o tutorial aberto, L2 sozinho e L2 com Quadrado produzem
+  seis capturas iguais em cada runtime. No C958, após confirmar com X,
+  L2 inicia a mira e acrescentar Quadrado produz um raio visível e reduz
+  a barra azul nos dois. Os checkpoints preservam o estado após o disparo
+  com o contador de golpes em zero. O combate na ponte continua aberto.
+  [C957](evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
+  [C958](evidence/gow1-athens-zeus-first-cast-c958.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

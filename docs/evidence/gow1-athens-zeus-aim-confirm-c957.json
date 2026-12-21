@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "id": "C957",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Compare L2 alone with L2 and Square from the same open aim tutorial in each runtime.",
+  "parent": "docs/evidence/gow1-athens-zeus-aim-tutorial-c956.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observation": "Both arms in each runtime retain the tutorial with the Cross confirmation visible. Six sampled images per runtime match between arms. The final state hashes differ. The Reloaded intervals differ by one EE cycle, and the PCSX2 intervals have the same stop cycle.",
+  "comparisons": {
+    "reloaded": {
+      "shared_seed_sha256": "f61c96c9ada8e0068cd36a19e9f66e92375e41d63d441305e297b89b6b0f8bc8",
+      "same_sampled_frames": 6,
+      "end_state_sha256": {
+        "aim-only": "3ee1078ae48b2e13a4e8f625166c1d6342ff7938a95300984111eb39254dabc2",
+        "test-fire": "fd876f4c896859b23a0f2864f7aae67ad7b2635aee04456bed9e550ff8fabb7b"
+      },
+      "stop": {
+        "aim-only": [
+          95447,
+          469610678884,
+          "frame limit reached"
+        ],
+        "test-fire": [
+          95447,
+          469610678885,
+          "frame limit reached"
+        ]
+      },
+      "ee_cycle_delta": 1
+    },
+    "pcsx2": {
+      "shared_seed_sha256": "5d7b24c60d75f18fb2b7865443e76fb7c0a9a931df4c92eb4671050a14389745",
+      "same_sampled_frames": 6,
+      "end_state_sha256": {
+        "aim-only": "5d84d46cceb76ff99da8c81441995e7158e4f03c29b62b3b503fe17508d887ac",
+        "test-fire": "ae8fee5a01d5498626be831023ee1ee353a61e47b8249d2c4968563484aa1a3a"
+      },
+      "stop": {
+        "aim-only": [
+          46079,
+          226713885525,
+          "frame limit reached"
+        ],
+        "test-fire": [
+          46079,
+          226713885525,
+          "frame limit reached"
+        ]
+      },
+      "ee_cycle_delta": 0
+    }
+  },
+  "confirmation_checkpoints": {
+    "reloaded": {
+      "frame": 95446,
+      "stop": [
+        95447,
+        469610678884,
+        "frame limit reached"
+      ],
+      "seed_sha256": "f61c96c9ada8e0068cd36a19e9f66e92375e41d63d441305e297b89b6b0f8bc8",
+      "sha256": "3ee1078ae48b2e13a4e8f625166c1d6342ff7938a95300984111eb39254dabc2",
+      "bytes": 45295062,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/aim-only/frames/frame_95304.ppm",
+          "sha256": "23b50ed2a7aef83b705e585a6c55bb41138097fa5c39b5ae19d26208ddf57030"
+        },
+        {
+          "member": "native/aim-only/frames/frame_95328.ppm",
+          "sha256": "3063c3e581a25023040f6d5cbc907b6d7d6a381535c00596806a3abd8577c5e0"
+        },
+        {
+          "member": "native/aim-only/frames/frame_95376.ppm",
+          "sha256": "fe6daa2aed0384b3455ae509e5f84fb97c1b9214e5884635ad61b722ec94eb60"
+        },
+        {
+          "member": "native/aim-only/frames/frame_95400.ppm",
+          "sha256": "c6632fa731798be602824f75d7d508dd400e642883c30739d72a9ba73dd776d1"
+        },
+        {
+          "member": "native/aim-only/frames/frame_95424.ppm",
+          "sha256": "1e810f15f2e02863fa405541243fa77f8ddbaa8abc90c60716cef3000f760660"
+        }
+      ],
+      "state_member": "native/aim-only/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 46079,
+      "stop": [
+        46079,
+        226713885525,
+        "frame limit reached"
+      ],
+      "seed_sha256": "5d7b24c60d75f18fb2b7865443e76fb7c0a9a931df4c92eb4671050a14389745",
+      "sha256": "5d84d46cceb76ff99da8c81441995e7158e4f03c29b62b3b503fe17508d887ac",
+      "bytes": 16750086,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/aim-only/frames/God of War_frame45936.png",
+          "sha256": "241ec1ae7e2d4b4d744dbe507a848459dd3520d6bd100cdb6556d327f5eab866"
+        },
+        {
+          "member": "pcsx2/aim-only/frames/God of War_frame45960.png",
+          "sha256": "1a22295bd13ef2ccf05195b7edd4fd8802f821eaa59268549bb8231f64e82ceb"
+        },
+        {
+          "member": "pcsx2/aim-only/frames/God of War_frame46008.png",
+          "sha256": "de71f0f272da468cfd7df62770958e1e1c3a97684ce9158eeee331a78c33251f"
+        },
+        {
+          "member": "pcsx2/aim-only/frames/God of War_frame46032.png",
+          "sha256": "0864e12c387a3e39f3e377f77ae25a52b6ef87384183855808eef7c2302829d8"
+        },
+        {
+          "member": "pcsx2/aim-only/frames/God of War_frame46056.png",
+          "sha256": "08a95124870a539163455312a665cda8ff24b894b02dc1fd683a767036561941"
+        }
+      ],
+      "state_member": "pcsx2/aim-only/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C957": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C957-athens-zeus-bolt/C957-athens-zeus-bolt-proof.zip",
+      "sha256": "03be157e9c5bde835646cda64bbff91a6b1ec0d2b72a9d4d7615154195f2e69e",
+      "bytes": 53077351,
+      "files": 48
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 318509056
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C956 proof and qualified.json, the C886 card proof and the two pinned runners.",
+    "steps": [
+      "From the project root, create a fresh sibling <case> named C957-athens-zeus-bolt-replay-<id> under .work/m5-hydra-phase/2026-12-20, with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json, aim-only.json and test-fire.json by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c957-mac.",
+      "python3 -B <case>/run.py prepare",
+      "For each side native and pcsx2, run python3 -B <case>/run.py <side> --plan <case>/aim-only.json and after that the test-fire.json plan from the same seed.",
+      "Run python3 -B <case>/run.py seal, verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C957-athens-zeus-bolt-proof.zip."
+    ]
+  },
+  "limits": "This control covers the open tutorial. The retained states expose the confirmation icon before the active test of firing."
+}

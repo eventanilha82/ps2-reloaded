@@ -499,11 +499,20 @@ and preserve continuation states inside the passage.
 Both continue along the corridor, reach the reflective floor, open the
 mural inscription, and trigger the Zeus cutscene. Both acquire Zeus's Fury
 and reach the tutorial. The checkpoints retain 80 health in Reloaded and
-90 in PCSX2. The first attack on the bridge remains in validation.
+90 in PCSX2.
 [Corridor](../evidence/gow1-athens-inner-corridors-c948.json) ·
 [Mural](../evidence/gow1-athens-zeus-mural-c949.json) ·
 [Cutscene](../evidence/gow1-athens-zeus-scene-c950.json) ·
 [Magic and tutorial](../evidence/gow1-athens-zeus-fury-award-c951.json).
+After the cutscene, shortening the vertical input through the camera change
+lets both cross the doorway and reach the aim tutorial outside.
+[End of cutscene and control](../evidence/gow1-athens-zeus-door-control-c954.json) ·
+[Crossing and aim](../evidence/gow1-athens-zeus-aim-tutorial-c956.json).
+After confirming the tutorial with Cross, both aim with L2 and fire with
+Square. The bolt appears and the blue meter shortens in both replays.
+The checkpoints are after the cast, with the hit counter at zero.
+[Tutorial control](../evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
+[Cast and magic meter](../evidence/gow1-athens-zeus-first-cast-c958.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

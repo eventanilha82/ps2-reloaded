@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "id": "C958",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Compare the first confirmed use of Zeus's Fury outside the doorway in macOS ARM64 GS/Metal 2\u00d7 and the PCSX2 reference.",
+  "parent": "docs/evidence/gow1-athens-zeus-aim-confirm-c957.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "relative_frames": 175,
+    "sample_every_frames": 24,
+    "common_presses": [
+      "9:cross:7",
+      "34:l2:104"
+    ],
+    "cast_additional_presses": [
+      "65:square:7",
+      "107:square:7"
+    ]
+  },
+  "observations": {
+    "confirm-and-aim": "Cross dismisses the tutorial in both runtimes. Holding L2 shows the aiming pose and electricity near Kratos. The blue meter stays at its initial visual width.",
+    "confirm-and-cast": "Adding Square shows a bolt away from Kratos in both runtimes. The blue meter ends visibly shorter in both. The final hit counter stays at zero.",
+    "measurement": "The blue bar measurement counts the longest horizontal run inside a fixed, proportional HUD crop for each runner. Compare widths within each image resolution across the control and cast. The 32 sample hashes and exact crop settings are in the proof."
+  },
+  "comparisons": {
+    "reloaded": {
+      "shared_seed_sha256": "3ee1078ae48b2e13a4e8f625166c1d6342ff7938a95300984111eb39254dabc2",
+      "control_end_state_sha256": "4d5985ead20205265b5deb8ffbc9a06df4935c57be20bbc5ef1d97028012bae9",
+      "control_stop": [
+        95622,
+        470471699885,
+        "frame limit reached"
+      ],
+      "cast_stop": [
+        95622,
+        470471699883,
+        "frame limit reached"
+      ],
+      "displayed_blue_meter_widths_pixels": {
+        "confirm-and-aim": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          101,
+          101,
+          101
+        ],
+        "confirm-and-cast": [
+          101,
+          101,
+          101,
+          101,
+          101,
+          92,
+          88,
+          88
+        ]
+      },
+      "same_sampled_captures": 3,
+      "vu1_interpreted_calls": {
+        "confirm-and-aim": 0,
+        "confirm-and-cast": 0
+      }
+    },
+    "pcsx2": {
+      "shared_seed_sha256": "5d84d46cceb76ff99da8c81441995e7158e4f03c29b62b3b503fe17508d887ac",
+      "control_end_state_sha256": "d1e2159ad8e6c2d8ed40aacc943ffd58949fed7e202982216f2829ea1c9f335e",
+      "control_stop": [
+        46254,
+        227574906525,
+        "frame limit reached"
+      ],
+      "cast_stop": [
+        46254,
+        227574906525,
+        "frame limit reached"
+      ],
+      "displayed_blue_meter_widths_pixels": {
+        "confirm-and-aim": [
+          59,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "confirm-and-cast": [
+          59,
+          59,
+          59,
+          59,
+          59,
+          54,
+          52,
+          52
+        ]
+      },
+      "same_sampled_captures": 3
+    }
+  },
+  "cast_checkpoints": {
+    "reloaded": {
+      "frame": 95621,
+      "stop": [
+        95622,
+        470471699883,
+        "frame limit reached"
+      ],
+      "seed_sha256": "3ee1078ae48b2e13a4e8f625166c1d6342ff7938a95300984111eb39254dabc2",
+      "sha256": "0ced3d2c1fbaf3a44775e28a5bf787375c54c5e6968fd7ce59c40af736261d7d",
+      "bytes": 45345972,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/confirm-and-cast/frames/frame_95448.ppm",
+          "sha256": "c7bb628db4b9ed87e186576fb7c5d33437528f2c474629102160b1da294db92e"
+        },
+        {
+          "member": "native/confirm-and-cast/frames/frame_95472.ppm",
+          "sha256": "a197ccc50fe422a435ead84b555b59c3c51a3d9ba2678c301dbd01cb6fc12fb0"
+        },
+        {
+          "member": "native/confirm-and-cast/frames/frame_95496.ppm",
+          "sha256": "1fa59f1f963d451ba805ff79c19577f5d9e6d89b04adf786caf4a89f20aec00c"
+        },
+        {
+          "member": "native/confirm-and-cast/frames/frame_95520.ppm",
+          "sha256": "b684eadeabf642351905710ec8e39e432350eec0ab14a8da3c8c74a2b19ad67e"
+        },
+        {
+          "member": "native/confirm-and-cast/frames/frame_95544.ppm",
+          "sha256": "57fc6017051bad9e2ad5eedc3a3f05404af355170179169417fc7ada53a52443"
+        },
+        {
+          "member": "native/confirm-and-cast/frames/frame_95568.ppm",
+          "sha256": "fe153440a05cae57c7faac163d10e7bd5b57615411b041d8477d5017dff2a9a2"
+        },
+        {
+          "member": "native/confirm-and-cast/frames/frame_95592.ppm",
+          "sha256": "babb182a430de0c9fb506e64aad36b90e1077b8ac7055878cde732becf4f9638"
+        },
+        {
+          "member": "native/confirm-and-cast/frames/frame_95616.ppm",
+          "sha256": "9dd1bdc1920b91cf5224b5045df63b9bec9e43ee179d4d54415a3721c5d16f0a"
+        }
+      ],
+      "state_member": "native/confirm-and-cast/end.state",
+      "health_meter_value": 80,
+      "hit_counter": 0,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 46254,
+      "stop": [
+        46254,
+        227574906525,
+        "frame limit reached"
+      ],
+      "seed_sha256": "5d84d46cceb76ff99da8c81441995e7158e4f03c29b62b3b503fe17508d887ac",
+      "sha256": "7c2d5b489e15998538a6d7dcab7866ab2971f0e32160e875f22a665004d7ed27",
+      "bytes": 16820973,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46080.png",
+          "sha256": "770917f7c8cdc13933d278adad6ea75a51624c7b7f9260fdad17bec5daec0f86"
+        },
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46104.png",
+          "sha256": "2ce8bae17b46f22c908601b35fdc2f2e9ea38bef67a0da996ccdfa19f3043ce1"
+        },
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46128.png",
+          "sha256": "628e8438398f0440a88d7436995e99ad89c9f146419e7155b1dfcb598a9e8398"
+        },
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46152.png",
+          "sha256": "2318dbbcb53956ac69693648b3385bad2f9b24ae01fc4a8c21ad3a0d5d73de22"
+        },
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46176.png",
+          "sha256": "8267002e5db8f584c25c8053c6763e023886f6f2ef37fbae78aeb1712c0276de"
+        },
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46200.png",
+          "sha256": "e473c26fb0795bac2d085faf292cb3f83ae47e51c536a67ac3e9828a8437beed"
+        },
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46224.png",
+          "sha256": "b0f6bc1d814f9ac4fe638ef5f4a4b2af3c0330e0b4c350f75c568c3c87f787b3"
+        },
+        {
+          "member": "pcsx2/confirm-and-cast/frames/God of War_frame46248.png",
+          "sha256": "8ed824f6249cb2ca71c71719c007976a2d2f3f4972fb6c943b7641a3bfd37d98"
+        }
+      ],
+      "state_member": "pcsx2/confirm-and-cast/reference-end.p2s",
+      "health_meter_value": 90,
+      "hit_counter": 0
+    }
+  },
+  "proofs": {
+    "C958": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C958-athens-zeus-fire/C958-athens-zeus-fire-proof.zip",
+      "sha256": "94383e5b1531d6f354ba9835e6b4dbe4dbaeb7757d541c261fa01f6b179c6937",
+      "bytes": 63385680,
+      "files": 62
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 334204928
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C957 proof and qualified.json, the C886 card proof, the exact native and reference runners, and ImageMagick on PATH for the HUD measurement.",
+    "steps": [
+      "From the project root, create a fresh sibling <case> named C958-athens-zeus-fire-replay-<id> under .work/m5-hydra-phase/2026-12-20, with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json, measure_magic.py and both plan JSON files by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c958-mac.",
+      "python3 -B <case>/run.py prepare",
+      "For each side native and pcsx2, run python3 -B <case>/run.py <side> --plan <case>/confirm-and-aim.json and then the confirm-and-cast.json plan from the same seed.",
+      "Run python3 -B <case>/measure_magic.py and python3 -B <case>/run.py seal. Verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C958-athens-zeus-fire-proof.zip."
+    ]
+  },
+  "limits": "The proof covers firing and the HUD response outside the doorway. The bridge encounter, damage to enemies and campaign remain in validation."
+}

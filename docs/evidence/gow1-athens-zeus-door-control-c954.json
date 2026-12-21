@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "id": "C954",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Compare the end of the Zeus encounter, return of player control and first doorway traversal in Metal 2\u00d7 and the PCSX2 reference.",
+  "parent": "docs/evidence/gow1-athens-zeus-fury-award-c951.json",
+  "native_profile_evidence": "docs/evidence/gow1-athens-zeus-vu-aot-c953.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "leave-tutorial": "Cross dismisses the tutorial in both runtimes. Both remain in the Zeus cutscene after the short stick input.",
+    "wait-for-control": "With no inputs, Zeus fades, the doorway lowers, and the gameplay camera and HUD return. Both retained states reach the open doorway at rest.",
+    "cross-open-door": "The same held stick commands cross the threshold and change the camera in both runs. With the direction still held there is a return through the door. Both final captures show Kratos on the original side.",
+    "storage_recovery": "The headroom check stops the third reference leg before launch. Moving the two already verified, identical reference input copies to Trash restores the required margin while retaining their donor states."
+  },
+  "control_checkpoints": {
+    "reloaded": {
+      "frame": 94918,
+      "stop": [
+        94919,
+        467012855522,
+        "frame limit reached"
+      ],
+      "seed_sha256": "4e2cd22df243625ea8318b83b9ecf4958f26eda9e9384b458bbf678ab2c9cab7",
+      "sha256": "179384621bac189f354909f0d071253dabbf642f604ee3bc1ccbc72b827b375c",
+      "bytes": 45195304,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/wait-for-control/frames/frame_94276.ppm",
+          "sha256": "3ac6a3f3cce9cd8e0e60ffa643fa4fecffb65232c541a61fd9f61aa256769978"
+        },
+        {
+          "member": "native/wait-for-control/frames/frame_94498.ppm",
+          "sha256": "d33804700564d0789750030adbb3e4dce2a7e00ecd4a2c0a25470a5b4912bc5b"
+        },
+        {
+          "member": "native/wait-for-control/frames/frame_94572.ppm",
+          "sha256": "117a8d2d9083c73ff6c5b2b2f82932d9ae054f590bcb19a9b040f0d9a4368c5c"
+        },
+        {
+          "member": "native/wait-for-control/frames/frame_94646.ppm",
+          "sha256": "7b8f889ea3ae00c7fe3992c87db761ff544e332839fbd390d1f41f495ab29d57"
+        },
+        {
+          "member": "native/wait-for-control/frames/frame_94720.ppm",
+          "sha256": "def94d877e8d2af3385cc43d8274ddd13816d373fc5d9992ff310a8e916eef3e"
+        },
+        {
+          "member": "native/wait-for-control/frames/frame_94794.ppm",
+          "sha256": "38ddbb4e6790589e8ca65cc28f16283a33eac30d93f58beb42e6e1dd133416fa"
+        },
+        {
+          "member": "native/wait-for-control/frames/frame_94868.ppm",
+          "sha256": "ad7f8db6ad644f4facadbe10180d9dde091ee61689f528bb0a2bb232905df96c"
+        }
+      ],
+      "state_member": "native/wait-for-control/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 45551,
+      "stop": [
+        45551,
+        224116062165,
+        "frame limit reached"
+      ],
+      "seed_sha256": "2902ee5c6c715b5eaa046ce1f7ff25afdf4aa88849d8980bc7bf15e337676377",
+      "sha256": "7fce25d14c32b1df528345c48d77a2182a8a6ac5937ce17d5ac5be39e42c1cc3",
+      "bytes": 16821162,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/wait-for-control/frames/God of War_frame44918.png",
+          "sha256": "f788b9b5e05f44dbbac1b9b9acc53ec3ed5e1f1177ff071da66dbc541e5b6991"
+        },
+        {
+          "member": "pcsx2/wait-for-control/frames/God of War_frame45140.png",
+          "sha256": "8a6a469b085ee595042ce2ff24b36bf05a9d8fd1a0f8a2a92a725b5f85e26bcb"
+        },
+        {
+          "member": "pcsx2/wait-for-control/frames/God of War_frame45214.png",
+          "sha256": "7c9a5dd809847e7cee6c459634213fcf9c33dcb720935a5141524e3ad95c0971"
+        },
+        {
+          "member": "pcsx2/wait-for-control/frames/God of War_frame45288.png",
+          "sha256": "535124e1a9358f311fc00b120919dd279a6e842d83af2b28304496365a4448cb"
+        },
+        {
+          "member": "pcsx2/wait-for-control/frames/God of War_frame45362.png",
+          "sha256": "2fe7a47093546944993c413bf8c2efbe6d1b48c4cd9a6fa36570ad91c7bca0fb"
+        },
+        {
+          "member": "pcsx2/wait-for-control/frames/God of War_frame45436.png",
+          "sha256": "3eed2f65194c16f8c85ee94343a8280b8615c457443376adef286e41b3569c00"
+        },
+        {
+          "member": "pcsx2/wait-for-control/frames/God of War_frame45510.png",
+          "sha256": "c6680636ce02c0315cd6e8e849241c6a023290da526d22367df0f04abd4837f5"
+        }
+      ],
+      "state_member": "pcsx2/wait-for-control/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "leave-tutorial": {
+        "frame": 94268,
+        "stop": [
+          94269,
+          463814777526,
+          "frame limit reached"
+        ],
+        "seed_sha256": "b445acb3f22846e143663887733a814796b491f2784a90a0fd88a1c812a46030",
+        "sha256": "4e2cd22df243625ea8318b83b9ecf4958f26eda9e9384b458bbf678ab2c9cab7",
+        "bytes": 45827157,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/leave-tutorial/frames/frame_94024.ppm",
+            "sha256": "9140431e030294028262566f6d394f6fe964a1fda730d41f656a2f63c10cdf55"
+          },
+          {
+            "member": "native/leave-tutorial/frames/frame_94136.ppm",
+            "sha256": "837f21f971e5c18ba4fe0a3d966f3454f1ce29a979ca983640763a70c2915f8c"
+          },
+          {
+            "member": "native/leave-tutorial/frames/frame_94248.ppm",
+            "sha256": "6ac3e1eac1ecb5fcaa57085dabb5a371d52ff42b482b94c94b4b02efef2979a7"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      },
+      "cross-open-door": {
+        "frame": 95184,
+        "stop": [
+          95185,
+          468321607444,
+          "frame limit reached"
+        ],
+        "seed_sha256": "179384621bac189f354909f0d071253dabbf642f604ee3bc1ccbc72b827b375c",
+        "sha256": "a1ea269f652a452e06ff3940d23e6da959650779c659b7b1b4da92797b5dcfe6",
+        "bytes": 45178131,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/cross-open-door/frames/frame_94932.ppm",
+            "sha256": "911602f9aff20fdd91bc328c64586c68ac4de104a68e809264197dc631f198e4"
+          },
+          {
+            "member": "native/cross-open-door/frames/frame_94959.ppm",
+            "sha256": "0c0d608d2046a4f1d344733334ccff39c37e1bb117d4893c2be3251db44586f7"
+          },
+          {
+            "member": "native/cross-open-door/frames/frame_94986.ppm",
+            "sha256": "bee783a0e42bc30f459251f569e61ec883643439f2e20686ff0434743895fba2"
+          },
+          {
+            "member": "native/cross-open-door/frames/frame_95013.ppm",
+            "sha256": "fe6705be3da553c3bb84eb525b5f3747f12d6e2b05424619d391e38579b12945"
+          },
+          {
+            "member": "native/cross-open-door/frames/frame_95067.ppm",
+            "sha256": "14f4b70f2e7e14a6b16abe038cbb8505943d77cafedd939226b7a0646892f7c8"
+          },
+          {
+            "member": "native/cross-open-door/frames/frame_95175.ppm",
+            "sha256": "053739bcc53f5906408b7a08e9d3280ed2730b1787f8be46651dd9a2b3ec8b29"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "leave-tutorial": {
+        "frame": 44901,
+        "stop": [
+          44901,
+          220917984165,
+          "frame limit reached"
+        ],
+        "seed_sha256": "5f74177029db47d4d8650f644d7317f88e6c8ad20d700c27756650cdb9caf46e",
+        "sha256": "2902ee5c6c715b5eaa046ce1f7ff25afdf4aa88849d8980bc7bf15e337676377",
+        "bytes": 17170412,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/leave-tutorial/frames/God of War_frame44660.png",
+            "sha256": "8db5e71dd98e3544ae504e7cd8c8bee5ea182a2caf5ba839d9d9f1e6f3ab955d"
+          },
+          {
+            "member": "pcsx2/leave-tutorial/frames/God of War_frame44772.png",
+            "sha256": "269758c35ce9a9d66715e1630f6350110abe659f9e853ce8e2c64755fb9cf855"
+          },
+          {
+            "member": "pcsx2/leave-tutorial/frames/God of War_frame44884.png",
+            "sha256": "a653da538ddfd0f7743b0c21f77c37944c499cb326124356c7c0a72f9efcfa30"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 90
+      },
+      "cross-open-door": {
+        "frame": 45817,
+        "stop": [
+          45817,
+          225424814085,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7fce25d14c32b1df528345c48d77a2182a8a6ac5937ce17d5ac5be39e42c1cc3",
+        "sha256": "5895b976e67c800a5f3e84f7a7a33e4727ac7dfa6f07ed7561645f4ad8d9c9f9",
+        "bytes": 17196904,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/cross-open-door/frames/God of War_frame45576.png",
+            "sha256": "0e4d47211dd682a6a09c1af3ac90cb621a3e075fc83d5869843f924d26981f5f"
+          },
+          {
+            "member": "pcsx2/cross-open-door/frames/God of War_frame45603.png",
+            "sha256": "f48daf69b2233f9ada1fa0f30a18d292780fce498314a2948a2ade65faf3e46b"
+          },
+          {
+            "member": "pcsx2/cross-open-door/frames/God of War_frame45630.png",
+            "sha256": "ec51b01e577833645a80fdf0e6fce468d3d4362c11609352ddb88422c0b60b61"
+          },
+          {
+            "member": "pcsx2/cross-open-door/frames/God of War_frame45657.png",
+            "sha256": "84bf5967cf33e321279e9ae22f51aab8ce9b2fa1b5a3f1dd9c387940e12d9119"
+          },
+          {
+            "member": "pcsx2/cross-open-door/frames/God of War_frame45684.png",
+            "sha256": "f58d18163ec6dbd2b419bebf0d055c37e15e148e07fc5fa814db3d8e0854f984"
+          },
+          {
+            "member": "pcsx2/cross-open-door/frames/God of War_frame45792.png",
+            "sha256": "cdf48a27dfb4270966a7bd0b995573e9f026fb1e64d93c555a2132915f472bfa"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 90
+      }
+    }
+  },
+  "proofs": {
+    "C954": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C954-athens-zeus-bridge-approach/C954-athens-zeus-bridge-approach-proof.zip",
+      "sha256": "d3256f2e9ef844aadaa2871e73f76c5d7a70996763b4e16d45cb31e8837a18af",
+      "bytes": 63326210,
+      "files": 72
+    }
+  },
+  "scratch": {
+    "budget_bytes": 503316480,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 454942720,
+    "duplicate_input_bytes_moved": 33882112
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C951 archive and receipts, C953 candidate, exact PCSX2 pins and C886 card proof. Restore missing helpers by the original paths and hashes.",
+    "steps": [
+      "From the project root, create a fresh sibling <case> named C954-athens-zeus-bridge-approach-replay-<id> under .work/m5-hydra-phase/2026-12-20, with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json, retire-input-copies.py and the three plan files by basename. The retirement script produces the receipt for the new case.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 480 --reserve-mib 18432 --prefix ps2-c954-mac.",
+      "python3 -B <case>/run.py prepare",
+      "For native and pcsx2, run python3 -B <case>/run.py <side> --plan <case>/approach.json, then repeat both sides with wait-for-control.json.",
+      "Run cross-open-door.json on native, run python3 -B <case>/retire-input-copies.py, and run cross-open-door.json on pcsx2.",
+      "Run python3 -B <case>/run.py seal, verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C954-athens-zeus-bridge-approach-proof.zip."
+    ]
+  },
+  "limits": "The checkpoints are at the open doorway after control returns. Progress on the far side and the first use of Zeus's Fury in combat remain open."
+}

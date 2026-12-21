@@ -495,11 +495,20 @@ e preservam estados de retomada na passagem de dentro.
 Os dois avançam pelo corredor, alcançam a sala de piso refletivo, abrem a
 inscrição do mural e acionam a cena de Zeus. Ambos recebem a Fúria de Zeus
 e chegam ao tutorial. Os checkpoints preservam 80 de vida no Reloaded e
-90 no PCSX2. O primeiro ataque na ponte segue em validação.
+90 no PCSX2.
 [Corredor](evidence/gow1-athens-inner-corridors-c948.json) ·
 [Mural](evidence/gow1-athens-zeus-mural-c949.json) ·
 [Cena](evidence/gow1-athens-zeus-scene-c950.json) ·
 [Magia e tutorial](evidence/gow1-athens-zeus-fury-award-c951.json).
+Após a cena, os dois atravessam a porta com o comando vertical encurtado
+durante a mudança de câmera. Ambos chegam ao tutorial de mira no exterior.
+[Fim da cena e controle](evidence/gow1-athens-zeus-door-control-c954.json) ·
+[Travessia e mira](evidence/gow1-athens-zeus-aim-tutorial-c956.json).
+Após confirmar o tutorial com X, os dois executam a mira com L2 e disparam
+com Quadrado. O raio aparece e a barra azul encurta nos dois replays.
+Os checkpoints ficam depois do disparo, com o contador de golpes em zero.
+[Controle do tutorial](evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
+[Disparo e barra de magia](evidence/gow1-athens-zeus-first-cast-c958.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).
