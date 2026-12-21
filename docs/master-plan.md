@@ -3530,9 +3530,13 @@ esticar a saída não atende ao critério.
   O C967 alinha o TAR.GZ Linux ao ZIP macOS de `5e4574b`. O pacote confere
   1.362 arquivos, atualiza de `67a9c62`, recupera a CLI em Debian limpo
   sem rede e repete os 29 estados CRT de C891 em Vulkan/Lavapipe.
-  Os GoWs no TAR.GZ atualizado e o aceite físico seguem abertos.
   [C967](evidence/linux-x86-aligned-delivery-c967.json).
-  O C893 recompila os dois GoWs pela CLI desse TAR.GZ e repete os quatro
+  O C972 recompila os dois GoWs das ISOs pelo TAR.GZ atualizado. Os quatro
+  boots pelo cache em 1× e 2× completam 600 quadros cada, repetem ciclos
+  e contadores GS de C839 e preservam cartões e inventário. O ensaio usa
+  Vulkan/Lavapipe e SDL dummy. O aceite físico segue aberto.
+  [C972](evidence/linux-x86-aligned-retail-c972.json).
+  O C893 recompila os dois GoWs pela CLI do TAR.GZ `9160551` e repete os quatro
   boots sem janela de 600 quadros em 1× e 2×, com Vulkan/Lavapipe e áudio
   dummy. Ciclos e contadores do GS coincidem com o C839. Os oito grupos
   encerram normalmente, com cartões e caches de teste preservados.

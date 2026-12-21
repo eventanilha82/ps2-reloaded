@@ -43,8 +43,14 @@ C967 builds the Linux x86_64 TAR.GZ from the same `5e4574b` revision.
 Debian amd64 under Rosetta verifies 1,362 files, repairs the CLI in a
 clean offline installation, and upgrades from `67a9c62` with the markers
 intact. All 29 synthetic CRT cases match the C891 stops, registers, and
-states on Vulkan/Lavapipe with test audio. GoW runs on this revision are open.
+states on Vulkan/Lavapipe with test audio.
 [C967](../evidence/linux-x86-aligned-delivery-c967.json).
+
+C972 extracts that TAR.GZ in offline Debian and builds GoW I and II from
+their ISOs. Each game reopens from cache at 1× and 2× and completes 600
+headless frames per run on Vulkan/Lavapipe with SDL dummy. Cycles and GS
+counters match C839, and the test cards and inventory stay intact.
+[C972](../evidence/linux-x86-aligned-retail-c972.json).
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap

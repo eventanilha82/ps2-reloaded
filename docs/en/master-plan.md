@@ -3493,9 +3493,13 @@ stretched output does not satisfy the requirement.
   C967 aligns the Linux TAR.GZ with the `5e4574b` macOS ZIP. The package
   verifies 1,362 files, upgrades from `67a9c62`, repairs the CLI in clean
   offline Debian and repeats all 29 C891 CRT states on Vulkan/Lavapipe.
-  The GoW runs on the updated TAR.GZ and physical acceptance are open.
   [C967](../evidence/linux-x86-aligned-delivery-c967.json).
-  C893 recompiles both GoWs with that TAR.GZ CLI and repeats all four
+  C972 recompiles both GoWs from their ISOs with the updated TAR.GZ.
+  All four cached boots at 1× and 2× complete 600 frames each, match C839
+  cycles and GS counters, and preserve the cards and inventory. The test
+  uses Vulkan/Lavapipe and SDL dummy. Physical acceptance remains open.
+  [C972](../evidence/linux-x86-aligned-retail-c972.json).
+  C893 recompiles both GoWs with the `9160551` TAR.GZ CLI and repeats all four
   600-frame headless boots at 1× and 2× with Vulkan/Lavapipe and dummy
   audio. Cycles and GS counters match C839. All eight command groups exit
   normally, with the test cards and caches preserved.

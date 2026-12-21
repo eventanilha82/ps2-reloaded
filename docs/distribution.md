@@ -44,8 +44,13 @@ O Debian amd64 sob Rosetta confere 1.362 arquivos, recupera a CLI em uma
 instalação limpa sem rede e atualiza a instalação de `67a9c62` com os
 marcadores preservados. Os 29 casos CRT sintéticos repetem as paradas,
 registros e estados do C891 em Vulkan/Lavapipe com áudio de teste.
-A execução dos GoWs nessa revisão segue em validação.
 [C967](evidence/linux-x86-aligned-delivery-c967.json).
+
+O C972 extrai esse TAR.GZ em Debian offline e compila GoW I e II das ISOs.
+Cada jogo reabre pelo cache em 1× e 2× e completa 600 quadros por execução
+sem janela, em Vulkan/Lavapipe com SDL dummy. Os ciclos e os contadores
+do GS repetem a referência C839, com os cartões e o inventário preservados.
+[C972](evidence/linux-x86-aligned-retail-c972.json).
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap

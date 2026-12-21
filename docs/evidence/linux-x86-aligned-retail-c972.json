@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "id": "C972",
+  "date": "2026-12-21",
+  "scope": "Linux x86_64 package C967. Cold GoW builds and cached headless runs in a prepared Debian amd64 VM.",
+  "parents": [
+    {
+      "file": ".work/m7-closeout/2026-12-20/C967-linux-aligned-delivery/C967-linux-delivery-package-proof.zip",
+      "sha256": "7fa55e6a3b8c6c153c39958026550885c3f659a2b17fe1d2ff18fd181bb1252d",
+      "bytes": 134106,
+      "members": 150
+    },
+    "docs/evidence/linux-x86-aligned-retail-c839.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C967/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "9a3c90df4f6e17840cf836d5380d3479c7112f1d44557f901dfd53afe2909b30",
+    "bytes": 32337737,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1362,
+    "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788"
+  },
+  "inventory_verified_before_and_after": true,
+  "original_iso_and_card_stamps_preserved": true,
+  "matched_c839_runtime_counters": true,
+  "guest": {
+    "offline_retail_execution": true,
+    "read_only_inputs": true,
+    "shutdown": true,
+    "closed_game_command_groups": 8,
+    "serial_sha256": "623165db91551d7938b27cfaa1fa362f7f017e3478b6b91e07658791721b1378"
+  },
+  "execution": {
+    "backend": "vulkan",
+    "device": "Lavapipe",
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "spu2_option_omitted": true,
+    "mixer_observed": "web-recomp",
+    "staged_mfifo_sources_sha256": {
+      "vif.cpp": "dbf3e90833c85da41a817305bdd2f8f2070715d79baf37f420e1ce677a4c0b27",
+      "vif.hpp": "e28ef5fc0ace67527d4756060e15e92009d84527711644ed058a3957c6980613",
+      "dmac.hpp": "68ac9a6c925da847b53715c923fc9215a15e684ebc16504661ac181dc89679ea",
+      "dmac.cpp": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872",
+      "hw.cpp": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+    },
+    "closed_command_groups": 8,
+    "games": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "2ab7bf7a2eea687fd55a4bb06243ee1ba357f37b3914eec2e2c99e0d498dbf24",
+        "origin_sha256": "909e4780a713cd2eb51bc2d2cdac6239dadfde293ad0c2fc149e30f1d0599007",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "c77259427990ad033f5d91a53463fb0d05a425cec931a1d90ad44d142205429e"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "5fe1216fdb8c53a183cbd61823c2180af1e338a1a6e765b9d1d7099ca0d2c9e0"
+          }
+        ]
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "aad37b2318c9c487866048283d67bed1a594c63cc5687db3d342f7c36e6f5f83",
+        "origin_sha256": "64f02d2e45803c34839eceac5b62326b6b463ad1d02dc3e4415472805400482f",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "cached_files_preserved": 5,
+        "same_cycles_across_scales": true,
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "e8f889d30ddd3315d786d0e5eb1dfeeaf0651c6e3897a17852b6d8f0f02d5c43"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "ea0213e3d7ab418e56c685b401e186c2447b3758c0cafb23e6f9317291a0cc01"
+          }
+        ]
+      }
+    },
+    "audio_output": "SDL dummy"
+  },
+  "scratch": {
+    "effective_peak_bytes": 3832770560,
+    "effective_budget_bytes": 6442450944,
+    "effective_bytes_before_retirement": 3832770560,
+    "available_before_retirement_bytes": 138952114176,
+    "read_only_apfs_clone_bytes_excluded": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C972-linux-aligned-retail/C972-linux-delivery-retail-proof.zip",
+    "sha256": "d9b92c00f0438788b6b4945cce4d81b45e0dfe9b63b186427d1aa227f78e2adf",
+    "bytes": 55718,
+    "members": 58
+  },
+  "limits": "Bounded boots in Vulkan/Lavapipe and SDL dummy. Physical devices, Windows current ZIP and release CI retain their own gates.",
+  "reproduction": [
+    "Keep the C967 TAR.GZ and its sealed build and consumer records, the C839 proof with the offline retail recipe, the C820 workbench and the C822 media and verifier helpers. Verify package and proof hashes before reuse.",
+    "Restore qualify.py, reuse.py and seal.py from the proof into a fresh sibling of the recorded C967 case. Use both original read-only ISOs and isolated test card inputs identified by the frozen receipts.",
+    "Run python3 -B <case>/reuse.py to reserve bounded scratch and clone the stopped C967 guest. This replay binds the recorded C967 case, its retirement receipt and the guest inode. Replacing the retired guest requires qualifying a new parent and updating that binding.",
+    "Run python3 -B <case>/qualify.py stage and then python3 -B <case>/qualify.py exercise with local VFKit access. The guest receives the staged files read-only and executes offline.",
+    "Run python3 -B <case>/seal.py and verify the proof ZIP. Retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C972-linux-delivery-retail-proof.zip after the guest stops."
+  ]
+}
