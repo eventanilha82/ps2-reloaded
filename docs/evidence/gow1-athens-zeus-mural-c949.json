@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "id": "C949",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Reach the reflective chamber and read the Zeus mural in Reloaded and PCSX2.",
+  "parent": "docs/evidence/gow1-athens-inner-corridors-c948.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "native-enter-blue-room": "Reloaded walks past the statues at the threshold and reaches the reflective floor beneath the murals.",
+    "ref-enter-blue-room": "PCSX2 rounds the inner bend, passes the torch-lit threshold and reaches the same floor and murals.",
+    "room-far-side": "From the center of the room, the same forward and R2 sequence opens the inscription for the central painting in both runtimes. Both final frames retain the text describing Zeus hurling thunderbolts and the Cross confirmation icon."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "native-enter-blue-room": {
+        "frame": 88300,
+        "stop": [
+          88301,
+          434451501363,
+          "frame limit reached"
+        ],
+        "seed_sha256": "435a95b1157480b66e1713e9747f8655194ea7bcc1bffbb33f2b162be4f824cf",
+        "sha256": "726138d460954e3d6444c7fd7b95f2d3f7a123a39f0212c58d22ba18dc17eeee",
+        "bytes": 45157890,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/native-enter-blue-room/frames/frame_86920.ppm",
+            "sha256": "ff3a3cfc0b4e314e0575988b4c80372775d7d17e7bf300024a527c20e50e85db"
+          },
+          {
+            "member": "native/native-enter-blue-room/frames/frame_87084.ppm",
+            "sha256": "5603f5f158c3d9001ff78b7e5b13f6a5037b99ac2d9decc49cc0a294e54a0164"
+          },
+          {
+            "member": "native/native-enter-blue-room/frames/frame_87576.ppm",
+            "sha256": "00c2b65ccc894a738612dffc406273f754f26453a9fc77412c1a1564e24e231c"
+          },
+          {
+            "member": "native/native-enter-blue-room/frames/frame_88232.ppm",
+            "sha256": "b684509e6f3a5006eff0800d035155e983b06c6abd1c10fb8cabef4daafd2d7c"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "ref-enter-blue-room": {
+        "frame": 38933,
+        "stop": [
+          38933,
+          191554707351,
+          "frame limit reached"
+        ],
+        "seed_sha256": "8acb7707eff11626e4c75e2f5e0cfeb790e5144053066e0bf2685ff110d59b22",
+        "sha256": "66a8cfc0c7c68608472e87571841d3330887117dcef44697878fe8406177e075",
+        "bytes": 17596050,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/ref-enter-blue-room/frames/God of War_frame37430.png",
+            "sha256": "d829b064e4f85ab76d6923d43983da59483edb9040bbc1b747524136c90b58a9"
+          },
+          {
+            "member": "pcsx2/ref-enter-blue-room/frames/God of War_frame37620.png",
+            "sha256": "aeddea403963aa2f382146c012c12b7c604146dbb647fdb569492e0be0ed5c00"
+          },
+          {
+            "member": "pcsx2/ref-enter-blue-room/frames/God of War_frame38190.png",
+            "sha256": "cc0be754d17cd309dbf20c854f4a720882edf24afec17b5a4e783fdab8c0bff9"
+          },
+          {
+            "member": "pcsx2/ref-enter-blue-room/frames/God of War_frame38760.png",
+            "sha256": "7359a666dd5b4b8fd18304afbc531c2a17686b3c63a760d31fb090f4b0fed7b1"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "mural_dialog_checkpoints": {
+    "reloaded": {
+      "frame": 90092,
+      "stop": [
+        90093,
+        443268356406,
+        "frame limit reached"
+      ],
+      "seed_sha256": "726138d460954e3d6444c7fd7b95f2d3f7a123a39f0212c58d22ba18dc17eeee",
+      "sha256": "673ea8dc44d9405ceb56b068f7b0a7a605bf3b5a38db8051fdc7f5ace1bfbcee",
+      "bytes": 45284258,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/room-far-side/frames/frame_88305.ppm",
+          "sha256": "7d5bf90e03873ee3fe0cacc132a32ce0ee3e8b96e00cf7f2c171d7765e72f282"
+        },
+        {
+          "member": "native/room-far-side/frames/frame_88508.ppm",
+          "sha256": "cc0aba93933b180b55a8ec7c98e9460f9d7dc080acf18dc90cf8e3a57297a67c"
+        },
+        {
+          "member": "native/room-far-side/frames/frame_88711.ppm",
+          "sha256": "a80cb01b5f1089964bdf1ec87b4e1c7e6b2676aaa9b1a06c206de692e1c22df4"
+        },
+        {
+          "member": "native/room-far-side/frames/frame_89117.ppm",
+          "sha256": "8b98df2a481e87b41aeb4563277d0efb61aca45f7941b2bf7c38267edb3520e7"
+        },
+        {
+          "member": "native/room-far-side/frames/frame_89929.ppm",
+          "sha256": "e459653f9fae7958c0faf4f1ba824a80ac1ad7c93f887121ae5efe1ee57070e6"
+        }
+      ],
+      "state_member": "native/room-far-side/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 40725,
+      "stop": [
+        40725,
+        200371562391,
+        "frame limit reached"
+      ],
+      "seed_sha256": "66a8cfc0c7c68608472e87571841d3330887117dcef44697878fe8406177e075",
+      "sha256": "13c4ba2b62367e88067c2765d8119102f51babd9eb99b894837b93c19b15a5f1",
+      "bytes": 17453170,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/room-far-side/frames/God of War_frame38976.png",
+          "sha256": "9ebd29e468535b474efda3a3075be8ac5e2be39020c02569931a0597b6b29366"
+        },
+        {
+          "member": "pcsx2/room-far-side/frames/God of War_frame39179.png",
+          "sha256": "fb80eb471327e1245a0834801959d1aa3301265ef07d81138346327d0f8a20b8"
+        },
+        {
+          "member": "pcsx2/room-far-side/frames/God of War_frame39382.png",
+          "sha256": "91bb72808b7bfd394f3a9b346ec4e6ed7179d267629dc51a426104640006cf2f"
+        },
+        {
+          "member": "pcsx2/room-far-side/frames/God of War_frame39788.png",
+          "sha256": "a1208d00dadc7a78d6c840971d548be4fcf06a9125b407c0ecd8a5fbd8210c7f"
+        },
+        {
+          "member": "pcsx2/room-far-side/frames/God of War_frame40600.png",
+          "sha256": "a0340f857887321d359bcf6ef43cc46bee2ab232583f908238a501391d4fdd84"
+        }
+      ],
+      "state_member": "pcsx2/room-far-side/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C949": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C949-athens-blue-chamber/C949-athens-blue-chamber-proof.zip",
+      "sha256": "02a3dcdfdf5a5f2ec8082627496b20a45a62438dd02d847056a2c5d4e18a89e1",
+      "bytes": 52785517,
+      "files": 48
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 338567168
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C949-athens-blue-chamber. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c949-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/native-enter-blue-room.json",
+      "python3 -B <case>/run.py native --plan <case>/native-room-far-side.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/ref-enter-blue-room.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/ref-room-far-side.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C949-athens-blue-chamber-proof.zip"
+    ]
+  },
+  "limits": "The sealed states retain the mural dialog. Progress to the blue flame and the magic award remains open."
+}

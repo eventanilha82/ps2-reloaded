@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "id": "C953",
+  "date": "2026-12-21",
+  "scope": "Extend and qualify the local GoW I SCUS-97399 VU1 AOT profile in three macOS ARM64 Metal 2× replays, with PCSX2 SPU2 and dummy host audio.",
+  "parents": {
+    "recording": "docs/evidence/gow1-athens-zeus-vu-record-c952.json",
+    "compile_base": "docs/evidence/gow1-athens-east-road-vu-aot-c888.json",
+    "runtime_baseline": "docs/evidence/gs-native-crt-smode1-c808.json"
+  },
+  "baseline_runner": {
+    "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+    "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+    "inventory_files": 24
+  },
+  "compile_base_runner": {
+    "directory": ".work/m6-native-window/2026-12-20/C888-athens-road-vu-aot/retained-runners/8fa280e7bf7153d840120934fc011e2db1b1e445c4c70cb2fbaec9377016aec8",
+    "runner_sha256": "8230f6eb80c56bb43395d3281784189ace229669ca8a8c7d761a4efc3a1c5ecd",
+    "origin_sha256": "8fa280e7bf7153d840120934fc011e2db1b1e445c4c70cb2fbaec9377016aec8",
+    "inventory_files": 24
+  },
+  "candidate_runner": {
+    "directory": ".work/m6-native-window/2026-12-20/C953-athens-zeus-vu-aot/retained-runners/f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "inventory_files": 24
+  },
+  "launcher_sha256": "23043bcd8cc3b6efc1fa2bcec04dd145356546289edc1e5f5a439fad54d7d2e2",
+  "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "vu1": {
+    "compiler_sha256": "def9a0dcad9cb7f6c58573c963dca7f27e7349dee3cc6592344434818675a0db",
+    "previous_entries": 515,
+    "current_entries": 534,
+    "added_entries": {
+      "05CF99E973CB93B6_3568.bin": "baed438ba0a966915c0a49dec3ff289f94a2676764522cb0ec80f42aa1a28f8f",
+      "121061452AB53805_2B90.bin": "255a20ffd55fd7ee58d4e85b3ee4b3bdea8294f61bc6d417910f0bfda13d04b2",
+      "1C3B518067183731_32A8.bin": "7daa87a1b75ee5771a5f0cd06b2c4ba880050da462141cb0871bbbd56a20f913",
+      "2472F16BF03BA555_38D0.bin": "7083263306b566a52b2d70cc6356d0dc5777e6ac27a03fd59ef8e1bdfee0d094",
+      "25A7154E54FB1F5E_2C08.bin": "523ec8399f457864c57d71a29ab4ee1d6cae414db98dcd54ff9cde29173ec49d",
+      "398130E92BE80615_38B8.bin": "7083263306b566a52b2d70cc6356d0dc5777e6ac27a03fd59ef8e1bdfee0d094",
+      "3D6958D7BCB35CFB_2EC8.bin": "63b261a66e05db4872b34ea9783922ff320c2c3bf5e7cc0538bbe2a11b0a46ea",
+      "4B8F45CA05744DFA_3948.bin": "7efc2e29e9d2d87748ce41a6dd36ae628b10ae55132ca6dca34ba6ce2e11ee81",
+      "4F5FB1FCE179F625_2EE0.bin": "63b261a66e05db4872b34ea9783922ff320c2c3bf5e7cc0538bbe2a11b0a46ea",
+      "54DD7FB9025EE39D_28B8.bin": "3618002fa3e7077a0e96264523d93f4d70be3ad23ca36d7ff439c9aa0253c034",
+      "784F7719CFFC5FA9_2840.bin": "f9066a973893b05786110e86e120f5d7a93f52d70ea01fed32058385ecad2164",
+      "9C39FC5F8B5BCD4C_2B78.bin": "255a20ffd55fd7ee58d4e85b3ee4b3bdea8294f61bc6d417910f0bfda13d04b2",
+      "A08090AD2B006B7D_3580.bin": "baed438ba0a966915c0a49dec3ff289f94a2676764522cb0ec80f42aa1a28f8f",
+      "B148C37A1AAA5FE9_2828.bin": "f9066a973893b05786110e86e120f5d7a93f52d70ea01fed32058385ecad2164",
+      "BF842FA10A612445_3C08.bin": "967773e6c07af07d7be7a380b4372c84cd50b470ac77cfd5099b5d0f79be5e13",
+      "DE11CBC5CD576D95_3C98.bin": "750cb2fceb21acbbd2bc6ee613a095e5100c3fbde1e8b21bc4297e413dd1ad8c",
+      "E780BA9DAE7A6B99_3C20.bin": "967773e6c07af07d7be7a380b4372c84cd50b470ac77cfd5099b5d0f79be5e13",
+      "F36D38E516A47EE6_2F58.bin": "da7e19b905bb389336ba495ac7d4ccb2d10a9e53cc5c7b0919f516c54be92a64",
+      "F4616FB86EE28707_35F8.bin": "3789e4d378313e80b5073372e252ed7e6797245e20eec4ef71514d1ce57eeba1"
+    },
+    "keys_compared_with_different_recordings": 14,
+    "changed_generated_files": [
+      "vu1_000.cpp",
+      "vu1_001.cpp",
+      "vu1_002.cpp",
+      "vu1_003.cpp",
+      "vu1_004.cpp",
+      "vu1_005.cpp",
+      "vu1_006.cpp",
+      "vu1_007.cpp",
+      "vu1_008.cpp",
+      "vu1_009.cpp",
+      "vu1_010.cpp",
+      "vu1_011.cpp",
+      "vu1_012.cpp",
+      "vu1_013.cpp",
+      "vu1_014.cpp",
+      "vu1_015.cpp",
+      "vu1_016.cpp",
+      "vu1_017.cpp",
+      "vu1_018.cpp",
+      "vu1_019.cpp",
+      "vu1_020.cpp",
+      "vu1_021.cpp",
+      "vu1_022.cpp",
+      "vu1_023.cpp",
+      "vu1_024.cpp",
+      "vu1_025.cpp",
+      "vu1_026.cpp",
+      "vu1_027.cpp",
+      "vu1_028.cpp",
+      "vu1_029.cpp",
+      "vu1_030.cpp",
+      "vu1_031.cpp",
+      "vu1_032.cpp",
+      "vu1_033.cpp",
+      "vu1_034.cpp",
+      "vu1_035.cpp",
+      "vu1_036.cpp",
+      "vu1_037.cpp",
+      "vu1_038.cpp",
+      "vu1_039.cpp",
+      "vu1_table.cpp"
+    ],
+    "observations": "For each repeated key with different raw recordings, the pinned compiler produced identical generated files. The incremental build adds 19 entries and changes only VU1-generated units. The CRT staging hash, generator, tools, ELF and snapshot formats stay fixed."
+  },
+  "replays": {
+    "leave-mural": {
+      "interpreted_calls": {
+        "before": 32,
+        "road_profile": 32,
+        "after": 0
+      },
+      "stop": [
+        90566,
+        445595573163,
+        "frame limit reached"
+      ],
+      "seed_sha256": "673ea8dc44d9405ceb56b068f7b0a7a605bf3b5a38db8051fdc7f5ace1bfbcee",
+      "state_sha256": "d63c2855738e4639b64f6e6617a713e137546458556992e13c67d0de739e5d31",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "gs": [
+        "90566",
+        "15495533133",
+        "2418680351",
+        "0"
+      ],
+      "captures": 8,
+      "pcm": {
+        "sample_frames": 379593,
+        "peak_s16": 32766,
+        "pcm_sha256": "c2a7d97887def6ce0fed107327a30fce9867ba9c62306fc63b13efbece28bc8b"
+      },
+      "identical_to_baseline": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "wait-for-award": {
+      "interpreted_calls": {
+        "before": 19536,
+        "road_profile": 16728,
+        "after": 0
+      },
+      "stop": [
+        93605,
+        460547817843,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c1a8569575fa48f1faec8ebddba438d462ec055788ef9bf565d97774b81f9b5d",
+      "state_sha256": "07fce972d2dea7f355506abd7ee4ee74494b8f6efa808a73048e3c0d27e49ee1",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "gs": [
+        "93605",
+        "15776282781",
+        "2448400645",
+        "0"
+      ],
+      "captures": 9,
+      "pcm": {
+        "sample_frames": 852874,
+        "peak_s16": 32766,
+        "pcm_sha256": "56e7d339109626557c4e90cdced6c8e47bda8c1f19dc62c354834d2480d01cf9"
+      },
+      "identical_to_baseline": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "confirm-zeus-fury": {
+      "interpreted_calls": {
+        "before": 9576,
+        "road_profile": 8184,
+        "after": 0
+      },
+      "stop": [
+        94003,
+        462506025605,
+        "frame limit reached"
+      ],
+      "seed_sha256": "07fce972d2dea7f355506abd7ee4ee74494b8f6efa808a73048e3c0d27e49ee1",
+      "state_sha256": "b445acb3f22846e143663887733a814796b491f2784a90a0fd88a1c812a46030",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "gs": [
+        "94003",
+        "15857682820",
+        "2460326693",
+        "0"
+      ],
+      "captures": 9,
+      "pcm": {
+        "sample_frames": 319529,
+        "peak_s16": 30636,
+        "pcm_sha256": "4ee67e2dcd5506771c487288e94d1104287f0f803dadbd6c163da5519dfd4ee4"
+      },
+      "identical_to_baseline": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    }
+  },
+  "original_inputs_preserved": true,
+  "execution_recovery": "The comparison wrapper stopped when it tried to overwrite an exclusive receipt after the second replay. The two reaped processes, effective command lines, stops, states, GS counters, sampled images, PCM and card were checked from their original output. The third replay loads the verified second checkpoint. The accepted result uses one build and three runner processes.",
+  "continuation_inputs": 700,
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-20/C953-athens-zeus-vu-aot/C953-athens-zeus-vu-aot-proof.zip",
+    "sha256": "256b3032927459c5b51990b0f34c25be9a1b00b4f115717bcf3ed313b4bee62b",
+    "bytes": 27879756,
+    "members": 738
+  },
+  "scratch": {
+    "budget_bytes": 1610612736,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 722460672
+  },
+  "reproduction": [
+    "From the project root, create a fresh sibling of the retained C953 case under .work/m6-native-window/2026-12-20. Restore method/run.py and method/replay.sb from the proof by basename. Keep the pinned inputs, the C888 runner and the canonical C952 directory with record.py, qualified.json and its sealed proof at their recorded paths.",
+    "Run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 1536 --reserve-mib 18432 --prefix ps2-c953-vu. Run python3 -B <new-case>/run.py. The driver verifies the parent profile, performs the incremental compile-vu with the pinned GS source bundle and verifies the candidate.",
+    "Keep the original scratch and command receipts, including compile-zeus.stdout, for a recovery of the two finished runner processes described in this case. The fresh run takes the normal path and generates its own receipts.",
+    "Check the comparison, runner hashes and archive in the new qualified.json. Run python3 -B scripts/validation_scratch.py retire <new-case>/scratch.json <new-case>/C953-athens-zeus-vu-aot-proof.zip after the runner processes exit."
+  ],
+  "limits": [
+    "Scope ends at the first Zeus's Fury tutorial. The private profile covers the selected GoW I edition and intervals.",
+    "The paired comparison measures native state equivalence and interpreted calls. Interactive audio, window transitions, FPS and general title coverage require separate tests."
+  ]
+}

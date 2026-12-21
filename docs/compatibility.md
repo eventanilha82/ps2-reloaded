@@ -492,6 +492,14 @@ O PCSX2 alinha a balista e abre a mesma porta. Os dois atravessam o arco
 e preservam estados de retomada na passagem de dentro.
 [Abertura nas duas execuções](evidence/gow1-athens-ballista-door-both-runtimes-c946.json) ·
 [Travessia](evidence/gow1-athens-paired-arch-crossing-c947.json).
+Os dois avançam pelo corredor, alcançam a sala de piso refletivo, abrem a
+inscrição do mural e acionam a cena de Zeus. Ambos recebem a Fúria de Zeus
+e chegam ao tutorial. Os checkpoints preservam 80 de vida no Reloaded e
+90 no PCSX2. O primeiro ataque na ponte segue em validação.
+[Corredor](evidence/gow1-athens-inner-corridors-c948.json) ·
+[Mural](evidence/gow1-athens-zeus-mural-c949.json) ·
+[Cena](evidence/gow1-athens-zeus-scene-c950.json) ·
+[Magia e tutorial](evidence/gow1-athens-zeus-fury-award-c951.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

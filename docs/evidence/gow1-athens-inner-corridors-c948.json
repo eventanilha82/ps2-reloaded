@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "id": "C948",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Continue through the inner hall beyond the reinforced Athens doorway.",
+  "parent": "docs/evidence/gow1-athens-paired-arch-crossing-c947.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "native-find-god-door": "Reloaded walks past the torch pair and reaches the wall where the inner hall turns.",
+    "native-round-inner-bend": "Reloaded turns through the raised opening and reaches the threshold facing a blue-lit chamber.",
+    "reference-right-hall": "PCSX2 turns right from the passage after the arch and reaches the farther pair of torches.",
+    "reference-hall-end": "The reference continues past the torches and stops at the wall beside the inner turn."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "native-find-god-door": {
+        "frame": 86316,
+        "stop": [
+          86317,
+          424689983285,
+          "frame limit reached"
+        ],
+        "seed_sha256": "3c283581c841f59ce36b866ec8d7fa1ac1bc8facb1d7cc24b6b2184a0e08006e",
+        "sha256": "61c94e81eedf7eccaf28f89022fa88fd01561bd76222650b472e2da0a9bb2147",
+        "bytes": 43726785,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/native-find-god-door/frames/frame_85702.ppm",
+            "sha256": "b139a083839aabc72a45630c1dd44a263b42c6a2f8b131a3851242b16f49d981"
+          },
+          {
+            "member": "native/native-find-god-door/frames/frame_85775.ppm",
+            "sha256": "95e0a651b2b8522557b3a0a0793efaba11494966c96368aaf08cd3d8569838b5"
+          },
+          {
+            "member": "native/native-find-god-door/frames/frame_85848.ppm",
+            "sha256": "8d473f98f1f66fb1cfff9c172bf48472ec2ee53e8dbc819781eead2996454711"
+          },
+          {
+            "member": "native/native-find-god-door/frames/frame_85994.ppm",
+            "sha256": "a42845962ccded7be2cdf8a1985a9c6a8827f04a80260fb506ab07c12dc6dc5e"
+          },
+          {
+            "member": "native/native-find-god-door/frames/frame_86286.ppm",
+            "sha256": "148a40e81690db70574fb24ec8bd03fd094cf3d878126f4945329f78d8d8f523"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "reference-right-hall": {
+        "frame": 36855,
+        "stop": [
+          36855,
+          181330697991,
+          "frame limit reached"
+        ],
+        "seed_sha256": "6a2c3fd6e8a09307e5d4643d9fedfdb4a57a7d771e2668df7daf39439e945644",
+        "sha256": "d7260ac6af5eb17c1a8cd94a5d9725e81a298e79a2cfb833d80e1f74955bc724",
+        "bytes": 17440506,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/reference-right-hall/frames/God of War_frame36312.png",
+            "sha256": "357b1b8740eec67831a49dc3f7ce31efa7050ced7d16d847d6e783f65d4a4ef8"
+          },
+          {
+            "member": "pcsx2/reference-right-hall/frames/God of War_frame36380.png",
+            "sha256": "e5dd53175d1a37dadfa5c4acfe06a7fd26a3b5cecc88f36fcfe07db55d5d3b07"
+          },
+          {
+            "member": "pcsx2/reference-right-hall/frames/God of War_frame36584.png",
+            "sha256": "a802ed8a33d62d20b0f7a9855bda310c68ef2fb1b64527f94be5718e2e8a5136"
+          },
+          {
+            "member": "pcsx2/reference-right-hall/frames/God of War_frame36788.png",
+            "sha256": "123c39945112848eeecc8232556bb39bdac9d92276072c4629da0d2f9dbd4049"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "inner_hall_checkpoints": {
+    "reloaded": {
+      "frame": 86840,
+      "stop": [
+        86841,
+        427268126164,
+        "frame limit reached"
+      ],
+      "seed_sha256": "61c94e81eedf7eccaf28f89022fa88fd01561bd76222650b472e2da0a9bb2147",
+      "sha256": "435a95b1157480b66e1713e9747f8655194ea7bcc1bffbb33f2b162be4f824cf",
+      "bytes": 44891400,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/native-round-inner-bend/frames/frame_86340.ppm",
+          "sha256": "3c0c1438082ac24bcb0f3006af5e7758c3d93030734cf90859f486444cd435c3"
+        },
+        {
+          "member": "native/native-round-inner-bend/frames/frame_86460.ppm",
+          "sha256": "7c95c216aea69f1dd7c956737f2a5d5cf866c0ccca042f98befc80d14c2da2b4"
+        },
+        {
+          "member": "native/native-round-inner-bend/frames/frame_86520.ppm",
+          "sha256": "e1144e4963ccaf9868d2d6a90d44498230f89d9413e625e3dc6067009e332654"
+        },
+        {
+          "member": "native/native-round-inner-bend/frames/frame_86580.ppm",
+          "sha256": "28a49b323e5b308602003950619e3cab4cc18c867b90608d82bebc3e01581e69"
+        },
+        {
+          "member": "native/native-round-inner-bend/frames/frame_86820.ppm",
+          "sha256": "31da03c64e54080bd094ab8a1ba76037c9dd1ee816366b5416f0bd76d307a904"
+        }
+      ],
+      "state_member": "native/native-round-inner-bend/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 37243,
+      "stop": [
+        37243,
+        183239704551,
+        "frame limit reached"
+      ],
+      "seed_sha256": "d7260ac6af5eb17c1a8cd94a5d9725e81a298e79a2cfb833d80e1f74955bc724",
+      "sha256": "8acb7707eff11626e4c75e2f5e0cfeb790e5144053066e0bf2685ff110d59b22",
+      "bytes": 17264128,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/reference-hall-end/frames/God of War_frame36892.png",
+          "sha256": "8c29398fbadbaea9ba1e9d6de637399ea62ea2d9a54f587b3e0a9362b2aa3168"
+        },
+        {
+          "member": "pcsx2/reference-hall-end/frames/God of War_frame37076.png",
+          "sha256": "fe6c63478a9d38a87a11d1c7092e1a25b16dee9550b9f5e73bba3e5405861340"
+        },
+        {
+          "member": "pcsx2/reference-hall-end/frames/God of War_frame37122.png",
+          "sha256": "5deb27c70c70d810f66a3735f5673dc88c19e93724e8045ff16e85c8f39c720d"
+        },
+        {
+          "member": "pcsx2/reference-hall-end/frames/God of War_frame37214.png",
+          "sha256": "f98997672afdf78972b52346065fbb379ee27bf2ac835f49f79200ee3a61c8cb"
+        }
+      ],
+      "state_member": "pcsx2/reference-hall-end/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C948": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C948-athens-inner-corridors/C948-athens-inner-corridors-proof.zip",
+      "sha256": "bd0a1c676a6de77e0b191a2f22c85a1b70968d6d761582d2316db67ca583b261",
+      "bytes": 48661073,
+      "files": 48
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 333713408
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C948-athens-inner-corridors. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c948-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/native-find-god-door.json",
+      "python3 -B <case>/run.py native --plan <case>/native-round-inner-bend.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/reference-right-hall.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/reference-hall-end.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C948-athens-inner-corridors-proof.zip"
+    ]
+  },
+  "limits": "The two inputs resume from different positions after the arch. The checkpoints are on opposite sides of the next bend."
+}

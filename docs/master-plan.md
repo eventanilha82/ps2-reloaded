@@ -1151,6 +1151,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O Reloaded prossegue pelo corredor iluminado. Os dois estados de
   retomada ficam depois da porta.
   [C947](evidence/gow1-athens-paired-arch-crossing-c947.json).
+  No C948, o PCSX2 alcança a extremidade do corredor iluminado e o
+  Reloaded contorna a curva interna até avistar a sala azul.
+  [C948](evidence/gow1-athens-inner-corridors-c948.json).
+  No C949, os dois chegam à sala e abrem a inscrição do mural central com R2.
+  No C950, os mesmos comandos fecham a inscrição e acionam a cena de Zeus.
+  No C951, os dois recebem a Fúria de Zeus e chegam ao tutorial após
+  confirmar com X. Os estados de retomada ficam no tutorial, com 80 de vida
+  no Reloaded e 90 no PCSX2.
+  [C949](evidence/gow1-athens-zeus-mural-c949.json) ·
+  [C950](evidence/gow1-athens-zeus-scene-c950.json) ·
+  [C951](evidence/gow1-athens-zeus-fury-award-c951.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
@@ -2245,6 +2256,18 @@ a homologação parcial e a campanha completa como critérios explícitos.
   sem janela. O salto de controle mantém zero. Estado integral, ciclos,
   contadores do GS, capturas, PCM e cartão coincidem nos dois replays.
   [C888](evidence/gow1-athens-east-road-vu-aot-c888.json).
+  Na sala de Zeus, o C952 registra 21 entradas VU1 em três replays
+  de GoW I em Metal 2× sem janela. O perfil C888 já cobre duas delas.
+  Em relação à base C808, as contagens de chamadas interpretadas vão de
+  32, 19.536 e 9.576 para 32, 16.728 e 8.184 no C888. Os estados,
+  ciclos, contadores do GS, capturas amostradas, PCM e cartão coincidem.
+  [C952](evidence/gow1-athens-zeus-vu-record-c952.json).
+  O C953 usa `compile-vu --native-gs` para ampliar o perfil local de
+  515 para 534 entradas. As 29.144 chamadas interpretadas da base C808
+  caem a zero nos três replays. Os estados integrais, ciclos, contadores
+  do GS, 26 capturas amostradas, PCM e cartão coincidem com a base.
+  O desempenho sustentado e o áudio em janela permanecem em validação.
+  [C953](evidence/gow1-athens-zeus-vu-aot-c953.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

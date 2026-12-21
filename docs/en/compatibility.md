@@ -496,6 +496,14 @@ PCSX2 aligns the ballista and opens the same door. Both cross the arch
 and preserve continuation states inside the passage.
 [Door opening in both runs](../evidence/gow1-athens-ballista-door-both-runtimes-c946.json) ·
 [Crossing](../evidence/gow1-athens-paired-arch-crossing-c947.json).
+Both continue along the corridor, reach the reflective floor, open the
+mural inscription, and trigger the Zeus cutscene. Both acquire Zeus's Fury
+and reach the tutorial. The checkpoints retain 80 health in Reloaded and
+90 in PCSX2. The first attack on the bridge remains in validation.
+[Corridor](../evidence/gow1-athens-inner-corridors-c948.json) ·
+[Mural](../evidence/gow1-athens-zeus-mural-c949.json) ·
+[Cutscene](../evidence/gow1-athens-zeus-scene-c950.json) ·
+[Magic and tutorial](../evidence/gow1-athens-zeus-fury-award-c951.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

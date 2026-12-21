@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "id": "C952",
+  "date": "2026-12-21",
+  "scope": "Record interpreted VU1 programs in three GoW I SCUS-97399 replays. Compare the retained C808 CRT baseline and C888 road profile at macOS ARM64 GS/Metal 2×, with PCSX2 SPU2 and dummy host audio.",
+  "parents": {
+    "C886": "docs/evidence/gow1-athens-treasure-room-reciprocal-c886.json",
+    "C888": "docs/evidence/gow1-athens-east-road-vu-aot-c888.json",
+    "C949": "docs/evidence/gow1-athens-zeus-mural-c949.json",
+    "C950": "docs/evidence/gow1-athens-zeus-scene-c950.json",
+    "C951": "docs/evidence/gow1-athens-zeus-fury-award-c951.json"
+  },
+  "profiles": {
+    "stock": {
+      "directory": ".work/m6-native-window/2026-12-15/C808-native-crt/retained-runners/3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+      "origin_sha256": "3f72b8eac2228a49d4acf0604a8db6d67f7b0461333929f1a59c4fcde01655e2",
+      "inventory_files": 24
+    },
+    "road-profile": {
+      "directory": ".work/m6-native-window/2026-12-20/C888-athens-road-vu-aot/retained-runners/8fa280e7bf7153d840120934fc011e2db1b1e445c4c70cb2fbaec9377016aec8",
+      "runner_sha256": "8230f6eb80c56bb43395d3281784189ace229669ca8a8c7d761a4efc3a1c5ecd",
+      "origin_sha256": "8fa280e7bf7153d840120934fc011e2db1b1e445c4c70cb2fbaec9377016aec8",
+      "inventory_files": 24
+    }
+  },
+  "game_card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+  "original_inputs_preserved": true,
+  "cases": {
+    "leave-mural": {
+      "source": "C949",
+      "previous_replay": null,
+      "input": {
+        "start_frame": 90092,
+        "saved_frame": 90565,
+        "every": 55,
+        "presses": [
+          "8:cross:7"
+        ],
+        "axes": [
+          "28:ly:255:21",
+          "65:lx:255:110"
+        ]
+      },
+      "seed_sha256": "673ea8dc44d9405ceb56b068f7b0a7a605bf3b5a38db8051fdc7f5ace1bfbcee",
+      "end_state_sha256": "d63c2855738e4639b64f6e6617a713e137546458556992e13c67d0de739e5d31",
+      "stop": [
+        90566,
+        445595573163,
+        "frame limit reached"
+      ],
+      "captures": 8,
+      "pcm": {
+        "sample_frames": 379593,
+        "peak_s16": 32766,
+        "pcm_sha256": "c2a7d97887def6ce0fed107327a30fce9867ba9c62306fc63b13efbece28bc8b"
+      },
+      "vu1_interpreted_calls": {
+        "baseline": 32,
+        "road_profile": 32
+      },
+      "recorded_programs": {
+        "1C3B518067183731_32A8.bin": {
+          "bytes": 16384,
+          "sha256": "7daa87a1b75ee5771a5f0cd06b2c4ba880050da462141cb0871bbbd56a20f913"
+        },
+        "25A7154E54FB1F5E_2C08.bin": {
+          "bytes": 16384,
+          "sha256": "523ec8399f457864c57d71a29ab4ee1d6cae414db98dcd54ff9cde29173ec49d"
+        },
+        "4B8F45CA05744DFA_3948.bin": {
+          "bytes": 16384,
+          "sha256": "7efc2e29e9d2d87748ce41a6dd36ae628b10ae55132ca6dca34ba6ce2e11ee81"
+        },
+        "54DD7FB9025EE39D_28B8.bin": {
+          "bytes": 16384,
+          "sha256": "3618002fa3e7077a0e96264523d93f4d70be3ad23ca36d7ff439c9aa0253c034"
+        },
+        "DE11CBC5CD576D95_3C98.bin": {
+          "bytes": 16384,
+          "sha256": "750cb2fceb21acbbd2bc6ee613a095e5100c3fbde1e8b21bc4297e413dd1ad8c"
+        },
+        "F36D38E516A47EE6_2F58.bin": {
+          "bytes": 16384,
+          "sha256": "da7e19b905bb389336ba495ac7d4ccb2d10a9e53cc5c7b0919f516c54be92a64"
+        },
+        "F4616FB86EE28707_35F8.bin": {
+          "bytes": 16384,
+          "sha256": "3789e4d378313e80b5073372e252ed7e6797245e20eec4ef71514d1ce57eeba1"
+        }
+      },
+      "covered_by_road_profile": [],
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "wait-for-award": {
+      "source": "C950",
+      "previous_replay": null,
+      "input": {
+        "start_frame": 92540,
+        "saved_frame": 93604,
+        "every": 121,
+        "presses": [],
+        "axes": []
+      },
+      "seed_sha256": "c1a8569575fa48f1faec8ebddba438d462ec055788ef9bf565d97774b81f9b5d",
+      "end_state_sha256": "07fce972d2dea7f355506abd7ee4ee74494b8f6efa808a73048e3c0d27e49ee1",
+      "stop": [
+        93605,
+        460547817843,
+        "frame limit reached"
+      ],
+      "captures": 9,
+      "pcm": {
+        "sample_frames": 852874,
+        "peak_s16": 32766,
+        "pcm_sha256": "56e7d339109626557c4e90cdced6c8e47bda8c1f19dc62c354834d2480d01cf9"
+      },
+      "vu1_interpreted_calls": {
+        "baseline": 19536,
+        "road_profile": 16728
+      },
+      "recorded_programs": {
+        "05CF99E973CB93B6_3568.bin": {
+          "bytes": 16384,
+          "sha256": "baed438ba0a966915c0a49dec3ff289f94a2676764522cb0ec80f42aa1a28f8f"
+        },
+        "121061452AB53805_2B90.bin": {
+          "bytes": 16384,
+          "sha256": "255a20ffd55fd7ee58d4e85b3ee4b3bdea8294f61bc6d417910f0bfda13d04b2"
+        },
+        "2472F16BF03BA555_38D0.bin": {
+          "bytes": 16384,
+          "sha256": "7083263306b566a52b2d70cc6356d0dc5777e6ac27a03fd59ef8e1bdfee0d094"
+        },
+        "398130E92BE80615_38B8.bin": {
+          "bytes": 16384,
+          "sha256": "7083263306b566a52b2d70cc6356d0dc5777e6ac27a03fd59ef8e1bdfee0d094"
+        },
+        "3D6958D7BCB35CFB_2EC8.bin": {
+          "bytes": 16384,
+          "sha256": "63b261a66e05db4872b34ea9783922ff320c2c3bf5e7cc0538bbe2a11b0a46ea"
+        },
+        "425F5719211C8521_3230.bin": {
+          "bytes": 16384,
+          "sha256": "16ece4fd25b0481a37d8258169579d4512a26abb0d864b7d9e15f5f91bc5a782"
+        },
+        "4F5FB1FCE179F625_2EE0.bin": {
+          "bytes": 16384,
+          "sha256": "63b261a66e05db4872b34ea9783922ff320c2c3bf5e7cc0538bbe2a11b0a46ea"
+        },
+        "784F7719CFFC5FA9_2840.bin": {
+          "bytes": 16384,
+          "sha256": "f9066a973893b05786110e86e120f5d7a93f52d70ea01fed32058385ecad2164"
+        },
+        "9C39FC5F8B5BCD4C_2B78.bin": {
+          "bytes": 16384,
+          "sha256": "255a20ffd55fd7ee58d4e85b3ee4b3bdea8294f61bc6d417910f0bfda13d04b2"
+        },
+        "A08090AD2B006B7D_3580.bin": {
+          "bytes": 16384,
+          "sha256": "baed438ba0a966915c0a49dec3ff289f94a2676764522cb0ec80f42aa1a28f8f"
+        },
+        "B148C37A1AAA5FE9_2828.bin": {
+          "bytes": 16384,
+          "sha256": "f9066a973893b05786110e86e120f5d7a93f52d70ea01fed32058385ecad2164"
+        },
+        "BF842FA10A612445_3C08.bin": {
+          "bytes": 16384,
+          "sha256": "967773e6c07af07d7be7a380b4372c84cd50b470ac77cfd5099b5d0f79be5e13"
+        },
+        "E60D224E32403033_3218.bin": {
+          "bytes": 16384,
+          "sha256": "16ece4fd25b0481a37d8258169579d4512a26abb0d864b7d9e15f5f91bc5a782"
+        },
+        "E780BA9DAE7A6B99_3C20.bin": {
+          "bytes": 16384,
+          "sha256": "967773e6c07af07d7be7a380b4372c84cd50b470ac77cfd5099b5d0f79be5e13"
+        }
+      },
+      "covered_by_road_profile": [
+        "425F5719211C8521_3230.bin",
+        "E60D224E32403033_3218.bin"
+      ],
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    },
+    "confirm-zeus-fury": {
+      "source": "C951",
+      "previous_replay": "wait-for-award",
+      "input": {
+        "start_frame": 93604,
+        "saved_frame": 94002,
+        "every": 46,
+        "presses": [
+          "8:cross:7"
+        ],
+        "axes": [
+          "48:ly:255:30"
+        ]
+      },
+      "seed_sha256": "07fce972d2dea7f355506abd7ee4ee74494b8f6efa808a73048e3c0d27e49ee1",
+      "end_state_sha256": "b445acb3f22846e143663887733a814796b491f2784a90a0fd88a1c812a46030",
+      "stop": [
+        94003,
+        462506025605,
+        "frame limit reached"
+      ],
+      "captures": 9,
+      "pcm": {
+        "sample_frames": 319529,
+        "peak_s16": 30636,
+        "pcm_sha256": "4ee67e2dcd5506771c487288e94d1104287f0f803dadbd6c163da5519dfd4ee4"
+      },
+      "vu1_interpreted_calls": {
+        "baseline": 9576,
+        "road_profile": 8184
+      },
+      "recorded_programs": {
+        "05CF99E973CB93B6_3568.bin": {
+          "bytes": 16384,
+          "sha256": "fc1546904b88d7480d1775a63d1ef4a7e90f6123535334fefb3d86d65ac5a4e5"
+        },
+        "121061452AB53805_2B90.bin": {
+          "bytes": 16384,
+          "sha256": "7d8cecf528b64e781465ab06a07fb6ec37280b0a38667100358ef9a1ac76f8d8"
+        },
+        "2472F16BF03BA555_38D0.bin": {
+          "bytes": 16384,
+          "sha256": "ee0c41adc9dfc55e390c889f18d0720433f0964eca3f6805dcca233153897b1e"
+        },
+        "398130E92BE80615_38B8.bin": {
+          "bytes": 16384,
+          "sha256": "ee0c41adc9dfc55e390c889f18d0720433f0964eca3f6805dcca233153897b1e"
+        },
+        "3D6958D7BCB35CFB_2EC8.bin": {
+          "bytes": 16384,
+          "sha256": "2944a369123bd5a038abb0b97fb33fce6c06b06e837b0908d181b91fa6bc3017"
+        },
+        "425F5719211C8521_3230.bin": {
+          "bytes": 16384,
+          "sha256": "da1a7771d63dda5a730d07e5893a5105988606cd9c38cb089281d2ebdb4bc53c"
+        },
+        "4F5FB1FCE179F625_2EE0.bin": {
+          "bytes": 16384,
+          "sha256": "2944a369123bd5a038abb0b97fb33fce6c06b06e837b0908d181b91fa6bc3017"
+        },
+        "784F7719CFFC5FA9_2840.bin": {
+          "bytes": 16384,
+          "sha256": "5472b22cd6fbb64833b3f2b805159998f1efc95032b9a78241c26be6454b2e69"
+        },
+        "9C39FC5F8B5BCD4C_2B78.bin": {
+          "bytes": 16384,
+          "sha256": "7d8cecf528b64e781465ab06a07fb6ec37280b0a38667100358ef9a1ac76f8d8"
+        },
+        "A08090AD2B006B7D_3580.bin": {
+          "bytes": 16384,
+          "sha256": "fc1546904b88d7480d1775a63d1ef4a7e90f6123535334fefb3d86d65ac5a4e5"
+        },
+        "B148C37A1AAA5FE9_2828.bin": {
+          "bytes": 16384,
+          "sha256": "5472b22cd6fbb64833b3f2b805159998f1efc95032b9a78241c26be6454b2e69"
+        },
+        "BF842FA10A612445_3C08.bin": {
+          "bytes": 16384,
+          "sha256": "8f9adbd83ce9deef03e214236f902e9ff1ce49d98deac595781c679182cf9c9a"
+        },
+        "E60D224E32403033_3218.bin": {
+          "bytes": 16384,
+          "sha256": "da1a7771d63dda5a730d07e5893a5105988606cd9c38cb089281d2ebdb4bc53c"
+        },
+        "E780BA9DAE7A6B99_3C20.bin": {
+          "bytes": 16384,
+          "sha256": "8f9adbd83ce9deef03e214236f902e9ff1ce49d98deac595781c679182cf9c9a"
+        }
+      },
+      "covered_by_road_profile": [
+        "425F5719211C8521_3230.bin",
+        "E60D224E32403033_3218.bin"
+      ],
+      "identical": {
+        "stop": true,
+        "state_sha256": true,
+        "seed_sha256": true,
+        "card_sha256": true,
+        "gs": true,
+        "images": true,
+        "pcm": true
+      }
+    }
+  },
+  "unique_recorded_programs": 21,
+  "already_compiled_programs": 2,
+  "missing_from_road_profile": 19,
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-20/C952-athens-zeus-vu-record/C952-athens-zeus-vu-record-proof.zip",
+    "sha256": "c5a48da7117922cf8ad47d703d67c60d448b81c2aa410b2f3159c4a544f61b3a",
+    "bytes": 21537576,
+    "members": 69
+  },
+  "scratch": {
+    "budget_bytes": 805306368,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 579661824
+  },
+  "reproduction": [
+    "From the project root, create a fresh sibling of the retained C952 case under .work/m6-native-window/2026-12-20. Restore method/record.py and method/replay.sb from the proof into that new directory by basename. Keep the pinned parent proofs and runners in their recorded locations.",
+    "Run python3 -B scripts/validation_scratch.py reserve <new-case>/scratch.json --budget-mib 768 --reserve-mib 18432 --prefix ps2-c952-vu. Run python3 -B <new-case>/record.py. The baseline replays must match the archived stop frames, EE cycles, full states and sampled captures.",
+    "Validate all members and the SHA-256 in the new qualified.json. Run python3 -B scripts/validation_scratch.py retire <new-case>/scratch.json <new-case>/C952-athens-zeus-vu-record-proof.zip after the runner processes exit."
+  ],
+  "limits": [
+    "Comparison covers two local Reloaded runners over three fixed intervals. C949–C951 record the corresponding PCSX2 gameplay results.",
+    "Compiled coverage, physical audio, window transitions, and sustained performance for the delivery path require separate evidence."
+  ]
+}

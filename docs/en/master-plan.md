@@ -1145,6 +1145,17 @@ open while independent work may continue.
   Reloaded continues through the torch-lit corridor. Both continuation
   states are beyond the door.
   [C947](../evidence/gow1-athens-paired-arch-crossing-c947.json).
+  In C948, PCSX2 reaches the end of the torch-lit corridor and
+  Reloaded goes around the inner bend until the blue chamber is visible.
+  [C948](../evidence/gow1-athens-inner-corridors-c948.json).
+  In C949, both reach the room and open the central mural inscription
+  with R2. In C950, the same controls dismiss it and trigger the Zeus
+  cutscene. In C951, both acquire Zeus's Fury and confirm with Cross
+  to reach the tutorial. The continuation states retain 80 health in
+  Reloaded and 90 in PCSX2.
+  [C949](../evidence/gow1-athens-zeus-mural-c949.json) ·
+  [C950](../evidence/gow1-athens-zeus-scene-c950.json) ·
+  [C951](../evidence/gow1-athens-zeus-fury-award-c951.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
@@ -2223,6 +2234,18 @@ and full campaigns explicit.
   The control jump stays at zero. Whole state, cycles, GS counters,
   captures, PCM and memory card match in both replays.
   [C888](../evidence/gow1-athens-east-road-vu-aot-c888.json).
+  In the Zeus room, C952 records 21 VU1 entries across three GoW I replays
+  in headless Metal 2×. The C888 profile already covers two. Interpreted
+  calls go from 32, 19,536 and 9,576 in the C808 baseline to 32, 16,728
+  and 8,184 in C888. States, cycles, GS counters, sampled captures, PCM
+  and the memory card match.
+  [C952](../evidence/gow1-athens-zeus-vu-record-c952.json).
+  C953 uses `compile-vu --native-gs` to extend the local profile from
+  515 to 534 entries. The 29,144 interpreted calls in the C808 baseline
+  fall to zero across all three replays. Whole states, cycles, GS counters,
+  26 sampled captures, PCM and the memory card match the baseline.
+  Sustained performance and windowed audio remain in validation.
+  [C953](../evidence/gow1-athens-zeus-vu-aot-c953.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,

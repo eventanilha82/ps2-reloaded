@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "id": "C951",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Verify the Zeus's Fury award and its first tutorial in Reloaded and PCSX2.",
+  "parent": "docs/evidence/gow1-athens-zeus-scene-c950.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "wait-for-award": "Both runs continue the encounter with no input. The lightning sequence gives way to the Zeus's Fury acquisition screen with Cross to continue. Reloaded reports 19,536 interpreted VU1 calls over this interval.",
+    "confirm-zeus-fury": "The same Cross press advances both runs to the tutorial describing magic selection and L2 activation. The final states retain this tutorial. Reloaded reports 9,576 interpreted VU1 calls over this interval."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "wait-for-award": {
+        "frame": 93604,
+        "stop": [
+          93605,
+          460547817843,
+          "frame limit reached"
+        ],
+        "seed_sha256": "c1a8569575fa48f1faec8ebddba438d462ec055788ef9bf565d97774b81f9b5d",
+        "sha256": "07fce972d2dea7f355506abd7ee4ee74494b8f6efa808a73048e3c0d27e49ee1",
+        "bytes": 43905298,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/wait-for-award/frames/frame_92565.ppm",
+            "sha256": "43f74e7d2ce1ba1e2088565849f779c412dfd9ce2a29f1a8b556bdecf3a272ef"
+          },
+          {
+            "member": "native/wait-for-award/frames/frame_92807.ppm",
+            "sha256": "c802d8d65907d7263dd8edd234a2c3d8db7cce5cb7506b65841cab7b8bcbbe8f"
+          },
+          {
+            "member": "native/wait-for-award/frames/frame_92928.ppm",
+            "sha256": "9814a5af6b6954ac734dc5a54ff1dcc77338bb6725a3587e227a8479fc6f9488"
+          },
+          {
+            "member": "native/wait-for-award/frames/frame_93049.ppm",
+            "sha256": "bf736de925c496944d7ebc546eb83cb08bdaa2215a183baf46011f854bf59275"
+          },
+          {
+            "member": "native/wait-for-award/frames/frame_93533.ppm",
+            "sha256": "4340c2142a7519c5a01f0007a31c57389563f813a767e7baa5a18f41e160830e"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 19536
+      }
+    },
+    "pcsx2": {
+      "wait-for-award": {
+        "frame": 44237,
+        "stop": [
+          44237,
+          217651024485,
+          "frame limit reached"
+        ],
+        "seed_sha256": "2fae3ba6c077b8d93ca3e9c02c4dde896c1fd02150e24cade3457c60a92d25c3",
+        "sha256": "abd66eb37d6e59eb5af73f876de42bf6414f5849f73e6b5f9b309664f4400d5e",
+        "bytes": 16159839,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/wait-for-award/frames/God of War_frame43197.png",
+            "sha256": "003cb43be1db1d7fc21b4b64e213c2731049b40ebad49cc17de83e1b55bd439f"
+          },
+          {
+            "member": "pcsx2/wait-for-award/frames/God of War_frame43439.png",
+            "sha256": "3ba5b15535edb5101939dce3c805cf0ab7209f6b47f24c41d5bc3025405cf9bc"
+          },
+          {
+            "member": "pcsx2/wait-for-award/frames/God of War_frame43560.png",
+            "sha256": "7db2a7125cbc9bfb0a5ed4000ab4d50271d70c8cc30a6cf6728fea31420223e9"
+          },
+          {
+            "member": "pcsx2/wait-for-award/frames/God of War_frame43681.png",
+            "sha256": "eb8ab2e08b61fe1a2d95925c30b8f392f396553dc5b8a9385eef4011ba09723f"
+          },
+          {
+            "member": "pcsx2/wait-for-award/frames/God of War_frame44165.png",
+            "sha256": "54191c471256fe7913b5bfa0ceb8ddbcd0d5423899da731666193623bcd12cd2"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "award_tutorial_checkpoints": {
+    "reloaded": {
+      "frame": 94002,
+      "stop": [
+        94003,
+        462506025605,
+        "frame limit reached"
+      ],
+      "seed_sha256": "07fce972d2dea7f355506abd7ee4ee74494b8f6efa808a73048e3c0d27e49ee1",
+      "sha256": "b445acb3f22846e143663887733a814796b491f2784a90a0fd88a1c812a46030",
+      "bytes": 45670543,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/confirm-zeus-fury/frames/frame_93610.ppm",
+          "sha256": "4a562a3214abc9f8fa4e6c8f9c66922af2bf7aec584cc3686d6035a456c887bd"
+        },
+        {
+          "member": "native/confirm-zeus-fury/frames/frame_93656.ppm",
+          "sha256": "721ee86806f5e71fcd66f33061dd11979a6bab8bb2915518f0f51eccb7f93cec"
+        },
+        {
+          "member": "native/confirm-zeus-fury/frames/frame_93748.ppm",
+          "sha256": "f01f7529e2f8f74e13e11a80c5ef55c1ab19f522c27f5cfd5d2a52911c0a0d76"
+        },
+        {
+          "member": "native/confirm-zeus-fury/frames/frame_93794.ppm",
+          "sha256": "6b71450a063a45b909b0cc4d6c9b203d61eb6c67a2659e1391fa88268d82d9dd"
+        },
+        {
+          "member": "native/confirm-zeus-fury/frames/frame_93978.ppm",
+          "sha256": "9556f220e4e654364fb4367a0187b288c0adae8e4b5a9b33ea9c96fba0c814e6"
+        }
+      ],
+      "state_member": "native/confirm-zeus-fury/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 9576
+    },
+    "pcsx2": {
+      "frame": 44635,
+      "stop": [
+        44635,
+        219609232245,
+        "frame limit reached"
+      ],
+      "seed_sha256": "abd66eb37d6e59eb5af73f876de42bf6414f5849f73e6b5f9b309664f4400d5e",
+      "sha256": "5f74177029db47d4d8650f644d7317f88e6c8ad20d700c27756650cdb9caf46e",
+      "bytes": 16711245,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/confirm-zeus-fury/frames/God of War_frame44252.png",
+          "sha256": "cf9f8c72397da0b89b02efa7175033fb670572a796d2637b9f1b8b2419f5c15b"
+        },
+        {
+          "member": "pcsx2/confirm-zeus-fury/frames/God of War_frame44298.png",
+          "sha256": "0e6702283d35749bf7e542729fdf0dd80ad057a74cce8753d85b5ed33b64b757"
+        },
+        {
+          "member": "pcsx2/confirm-zeus-fury/frames/God of War_frame44390.png",
+          "sha256": "50116cc6c2255a22a8ac9e38e59a6d9180f529927989eec801fc34569ae1745b"
+        },
+        {
+          "member": "pcsx2/confirm-zeus-fury/frames/God of War_frame44436.png",
+          "sha256": "e5f127f6818af297b7a2d1cafde7c09b9b8ae6c41fb42ff86a7062585e249f1a"
+        },
+        {
+          "member": "pcsx2/confirm-zeus-fury/frames/God of War_frame44620.png",
+          "sha256": "abf4a7a99e74cd395797975c6ea165b0da31600593030c072805078ebfb0f63c"
+        }
+      ],
+      "state_member": "pcsx2/confirm-zeus-fury/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C951": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C951-athens-zeus-award/C951-athens-zeus-award-proof.zip",
+      "sha256": "7c3ff2519ffabee22fc354a6ef10a00ca34fe68ca7c171f5a5e19cccce3c0942",
+      "bytes": 50964392,
+      "files": 48
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 333541376
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C951-athens-zeus-award. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c951-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/wait-for-award.json",
+      "python3 -B <case>/run.py native --plan <case>/confirm-zeus-fury.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/wait-for-award.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/confirm-zeus-fury.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C951-athens-zeus-award-proof.zip"
+    ]
+  },
+  "limits": "The power award and tutorial are confirmed. The continuations retain the tutorial before the first attack on the bridge."
+}

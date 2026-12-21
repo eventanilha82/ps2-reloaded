@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "id": "C950",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Leave the Zeus inscription and trigger the encounter at the blue flame in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-zeus-mural-c949.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "leave-mural": "The same Cross press closes the inscription and the same stick controls take both runtimes to the chest beside the blue flame. Reloaded reports 32 interpreted VU1 calls in this interval.",
+    "enter-blue-flame": "The Reloaded follow-up enters the blue flame. Captures show Zeus in the blue doorway and Kratos holding lightning during the encounter. This interval reports zero interpreted VU1 calls.",
+    "ref-approach-zeus": "The same stick controls start the corresponding Zeus and lightning sequence in PCSX2.",
+    "execution": "The initial parallel launch was interrupted. The Reloaded leg reached its frame limit and produced the complete receipt. The sealed PCSX2 leg is an isolated rerun with its own frame-limit receipt."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "leave-mural": {
+        "frame": 90565,
+        "stop": [
+          90566,
+          445595573163,
+          "frame limit reached"
+        ],
+        "seed_sha256": "673ea8dc44d9405ceb56b068f7b0a7a605bf3b5a38db8051fdc7f5ace1bfbcee",
+        "sha256": "d63c2855738e4639b64f6e6617a713e137546458556992e13c67d0de739e5d31",
+        "bytes": 45668990,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/leave-mural/frames/frame_90145.ppm",
+            "sha256": "902ed1db90883736d1dc38636c4cfa3ad30e38b527565d642049ca85639eb1dd"
+          },
+          {
+            "member": "native/leave-mural/frames/frame_90255.ppm",
+            "sha256": "57b0e036b23b66fdb32df174acfe1e20097429659972adbb02000c76ccecd488"
+          },
+          {
+            "member": "native/leave-mural/frames/frame_90365.ppm",
+            "sha256": "920bb9b1ed7354602a1049a1647b4cb785a3975ea9df5ba32f2a9df2498431b7"
+          },
+          {
+            "member": "native/leave-mural/frames/frame_90530.ppm",
+            "sha256": "c1feb662a7f419b1427df3a9a4ae52a480a7588c61b59cb13deb250fec501342"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 32
+      }
+    },
+    "pcsx2": {
+      "leave-mural": {
+        "frame": 41198,
+        "stop": [
+          41198,
+          202698779151,
+          "frame limit reached"
+        ],
+        "seed_sha256": "13c4ba2b62367e88067c2765d8119102f51babd9eb99b894837b93c19b15a5f1",
+        "sha256": "fb405dd8d5ec7eaa0f34c8399ab015665e1f90ac50f8209faa8a2addbaa0d337",
+        "bytes": 17782827,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/leave-mural/frames/God of War_frame40755.png",
+            "sha256": "312b259893e0237a21292c66c8ba39ce0d12d8fa86867306b21ab2cd1ab1c41a"
+          },
+          {
+            "member": "pcsx2/leave-mural/frames/God of War_frame40865.png",
+            "sha256": "22361c4528805530b6f2ea1634d2b53493c5861aa352e2e4ffe62b2a71c45a14"
+          },
+          {
+            "member": "pcsx2/leave-mural/frames/God of War_frame40975.png",
+            "sha256": "c46fd676aca349d765452583fe4076947fa7a0dfb75377e96d28e2c68a4bbb42"
+          },
+          {
+            "member": "pcsx2/leave-mural/frames/God of War_frame41195.png",
+            "sha256": "a62186cea950b31e799799fb280ae928b1372d49195994a1c458dd552ecea676"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "zeus_scene_checkpoints": {
+    "reloaded": {
+      "frame": 92540,
+      "stop": [
+        92541,
+        455312810320,
+        "frame limit reached"
+      ],
+      "seed_sha256": "d63c2855738e4639b64f6e6617a713e137546458556992e13c67d0de739e5d31",
+      "sha256": "c1a8569575fa48f1faec8ebddba438d462ec055788ef9bf565d97774b81f9b5d",
+      "bytes": 44134210,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/enter-blue-flame/frames/frame_90675.ppm",
+          "sha256": "af04f9f0ff57f4abab517e8a5bb45236f291d65618db5d166dda17afa2b0b07b"
+        },
+        {
+          "member": "native/enter-blue-flame/frames/frame_90900.ppm",
+          "sha256": "b63ea709991fb8ef15f45c57484c62407649dda3412a87d69f3b299e43781da9"
+        },
+        {
+          "member": "native/enter-blue-flame/frames/frame_91575.ppm",
+          "sha256": "d49652f086c102be1390aeedaec172a92d4edfabace7707801c313352dd707a2"
+        },
+        {
+          "member": "native/enter-blue-flame/frames/frame_92025.ppm",
+          "sha256": "b6b05f481d6bb1e1ff5b8ac215b9f414ac0e3e447d405f524f617b53d6fd081a"
+        },
+        {
+          "member": "native/enter-blue-flame/frames/frame_92475.ppm",
+          "sha256": "2ad214b54aed0491a1ca6f763aeec53f1b454e0c869ec45e7fec95966f6bfba3"
+        }
+      ],
+      "state_member": "native/enter-blue-flame/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 43173,
+      "stop": [
+        43173,
+        212416016812,
+        "frame limit reached"
+      ],
+      "seed_sha256": "fb405dd8d5ec7eaa0f34c8399ab015665e1f90ac50f8209faa8a2addbaa0d337",
+      "sha256": "2fae3ba6c077b8d93ca3e9c02c4dde896c1fd02150e24cade3457c60a92d25c3",
+      "bytes": 16891794,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/ref-approach-zeus/frames/God of War_frame41400.png",
+          "sha256": "ba86cd9e267277c54c43161cce5c8433aa6e553ea61965562bac498f4fc2b27f"
+        },
+        {
+          "member": "pcsx2/ref-approach-zeus/frames/God of War_frame41625.png",
+          "sha256": "a5c57a391a24acd034d527217f5eb7f354368ebc3b0455cb473e449f29b0ae4f"
+        },
+        {
+          "member": "pcsx2/ref-approach-zeus/frames/God of War_frame42300.png",
+          "sha256": "178feb61dfb1c82b1d9c38340bc6b89efb7f0e3b940925953aa57e53095e1076"
+        },
+        {
+          "member": "pcsx2/ref-approach-zeus/frames/God of War_frame42750.png",
+          "sha256": "69816d6ec9f1630b6e523e615a26e724bc894574200efb9ad2d1ce3be249f85a"
+        },
+        {
+          "member": "pcsx2/ref-approach-zeus/frames/God of War_frame42975.png",
+          "sha256": "f71a3959951dae281f7b4a0990ac685f1948bd80d7b818b819226778def0c8a3"
+        }
+      ],
+      "state_member": "pcsx2/ref-approach-zeus/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C950": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C950-athens-mural-exit/C950-athens-mural-exit-proof.zip",
+      "sha256": "9e606eb81d0aaddb2e7eb68ddc970aecda5b76c92703fe2a222e7ad4fc7c5f5c",
+      "bytes": 53685633,
+      "files": 47
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 393785344
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C950-athens-mural-exit. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c950-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/leave-mural.json",
+      "python3 -B <case>/run.py native --plan <case>/native-enter-blue-flame.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/leave-mural.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/ref-enter-blue-flame.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C950-athens-mural-exit-proof.zip"
+    ]
+  },
+  "limits": "Both checkpoints are in the encounter. The power award and return to player control remain to be confirmed."
+}
