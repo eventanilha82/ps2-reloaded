@@ -1248,6 +1248,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C993, a ponte baixa, os dois atravessam e entram no salão dos dois
   baús com o mesmo ajuste lateral e salto duplo. Os cartões e checkpoints
   ficam preservados. [C993](evidence/gow1-athens-drawbridge-crossing-c993.json).
+  No C994, os dois chegam ao corredor seguinte. O PCSX2 registra ataques
+  e perda de vida. O Reloaded chega à água sem inimigos nas capturas e
+  com vida constante. A ativação do encontro permanece em investigação.
+  [C994](evidence/gow1-athens-corridor-encounter-c994.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

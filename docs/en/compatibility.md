@@ -573,6 +573,10 @@ The bridge then finishes lowering in both runtimes. Forward movement
 crosses it to the lever and ends at the entrance. The lateral adjustment
 and double jump take both into the two-chest hall, with both cards intact.
 [Crossing](../evidence/gow1-athens-drawbridge-crossing-c993.json).
+The same inputs take both into the next corridor. Enemies attack in
+PCSX2. Reloaded reaches the water with unchanged health and no enemies
+in the sampled images. Encounter parity remains open.
+[Corridor](../evidence/gow1-athens-corridor-encounter-c994.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

@@ -1242,6 +1242,10 @@ open while independent work may continue.
   In C993, the bridge lowers, both cross and both enter the two-chest
   hall with the same lateral adjustment and double jump. Both cards and
   checkpoints are preserved. [C993](../evidence/gow1-athens-drawbridge-crossing-c993.json).
+  In C994, both reach the next corridor. PCSX2 shows attacks and health
+  loss. Reloaded reaches the water with unchanged health and no enemies
+  in the sampled images. Encounter activation remains under investigation.
+  [C994](../evidence/gow1-athens-corridor-encounter-c994.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
