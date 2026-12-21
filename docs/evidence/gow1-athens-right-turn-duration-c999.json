@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "id": "C999",
+  "date": "2026-12-21",
+  "baseline": "docs/evidence/gow1-athens-corridor-continuous-c995.json",
+  "scope": "GoW I SCUS-97399. Change only the duration of the first rightward stick hold in C995, on the original C993 hall checkpoints. Headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "intervention": {
+    "axis": "left-stick X",
+    "relative_start_frame": 361,
+    "value": 255,
+    "baseline_duration_frames": 277,
+    "candidate_duration_frames": 90,
+    "total_frames": 1512,
+    "baseline_plan_sha256": "33783e8e7d614145501866be8551a133f4a20854cb9cd6436fa931e7c9a205d2",
+    "baseline_proof": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C995-athens-continuous-corridor/C995-athens-continuous-corridor-proof.zip",
+      "sha256": "4d121878aa7306ea3c81e76ad56101f4daf452cdfab389355b9fadd08a69c0ab",
+      "bytes": 23863741,
+      "files": 31
+    }
+  },
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 13155,
+        "bytes": 44260055,
+        "sha256": "0bbd98ccf148f7df87000e0ce6ce55145b93d8ff33c8dd081321feaa24bce758",
+        "member": "native/door-center/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stop": [
+        14668,
+        72168305403,
+        "frame limit reached"
+      ],
+      "stop_matches_baseline": true,
+      "health_meter": {
+        "baseline": 58,
+        "short_right_hold": 58
+      },
+      "same_runtime_capture_equality": {
+        "frame_13272.ppm": true,
+        "frame_13608.ppm": true,
+        "frame_13776.ppm": false,
+        "frame_13944.ppm": false,
+        "frame_14112.ppm": false,
+        "frame_14448.ppm": false,
+        "frame_14616.ppm": false
+      },
+      "continuation_checkpoint": {
+        "frame": 14667,
+        "bytes": 43595714,
+        "sha256": "11356730f911ac08b8bc328ee96f05334a8817672ce322de59c7631cd90d475c",
+        "member": "native/short-original-turn/end.state"
+      },
+      "representative_captures": [
+        {
+          "member": "native/short-original-turn/frames/frame_13272.ppm",
+          "sha256": "4d429046d380583bb43e7890094ec95206e00258154e126ed0db88ef7cec05fd"
+        },
+        {
+          "member": "native/short-original-turn/frames/frame_13608.ppm",
+          "sha256": "85e0f2128d38d1da529ee35e10b59472918c408df4544a2bdddbb82bf745f2ca"
+        },
+        {
+          "member": "native/short-original-turn/frames/frame_13776.ppm",
+          "sha256": "ddc73b490e2644bc1624a64626320be8e693772c34b4ebf886eddf3472b4a465"
+        },
+        {
+          "member": "native/short-original-turn/frames/frame_13944.ppm",
+          "sha256": "26240cccf4226d20ef9b76b5f138d76c297213cdb43e380a7d93c7de6bba1797"
+        },
+        {
+          "member": "native/short-original-turn/frames/frame_14112.ppm",
+          "sha256": "511979a044de5f39befec8c951f186ad487bd180b3f23273ef9454262b377326"
+        },
+        {
+          "member": "native/short-original-turn/frames/frame_14448.ppm",
+          "sha256": "2f7180c0f9503ae5bb868eaf01925750d8deaed8f7b8cdbbdaaf6a556b3d5037"
+        },
+        {
+          "member": "native/short-original-turn/frames/frame_14616.ppm",
+          "sha256": "536d5bc87310627d957e6c523b3110824ffe5bfffa5bf121a6d5017e3e80f447"
+        }
+      ]
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 11763,
+        "bytes": 17084430,
+        "sha256": "fa8a9827ee25a169341f744aa334f4ce3dba5c156436bf91fa4a142f5becab52",
+        "member": "pcsx2/door-center/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stop": [
+        13275,
+        65314268391,
+        "frame limit reached"
+      ],
+      "stop_matches_baseline": true,
+      "health_meter": {
+        "baseline": 64,
+        "short_right_hold": 63
+      },
+      "same_runtime_capture_equality": {
+        "God of War_frame11928.png": true,
+        "God of War_frame12432.png": false,
+        "God of War_frame12600.png": false,
+        "God of War_frame12768.png": false,
+        "God of War_frame13104.png": false,
+        "God of War_frame13272.png": false
+      },
+      "continuation_checkpoint": {
+        "frame": 13275,
+        "bytes": 17118406,
+        "sha256": "d4dfc7caab471014f3e867c5fc35962e04222be13d67ac58e3b1af221a49f2dd",
+        "member": "pcsx2/short-original-turn/reference-end.p2s"
+      },
+      "representative_captures": [
+        {
+          "member": "pcsx2/short-original-turn/frames/God of War_frame11928.png",
+          "sha256": "2fb345d5ac38cba24fd6b55376dbc580f90144ccca0e58ca25323f57d54f6cab"
+        },
+        {
+          "member": "pcsx2/short-original-turn/frames/God of War_frame12432.png",
+          "sha256": "684a62d34826ac505d24e4f6537803ecfa4045cf310b7e9d53e9a1a949add45a"
+        },
+        {
+          "member": "pcsx2/short-original-turn/frames/God of War_frame12600.png",
+          "sha256": "dfd36d8f270e731f827d6baa960ab12585b1e60b67aecebe71d60d463409c7ad"
+        },
+        {
+          "member": "pcsx2/short-original-turn/frames/God of War_frame12768.png",
+          "sha256": "76357af696ac5e9d47abd98b4a27ccc2e5f14038cf447e23d2e380f471f86323"
+        },
+        {
+          "member": "pcsx2/short-original-turn/frames/God of War_frame13104.png",
+          "sha256": "e6e5958c828f0ecc73fb40edbfd7be05d794453a4d1c1ba8402c0a675aaf6fa1"
+        },
+        {
+          "member": "pcsx2/short-original-turn/frames/God of War_frame13272.png",
+          "sha256": "60231013b06fed07164a888c087dbde9e94a804b165ad38572373aaaadb90cc0"
+        }
+      ]
+    }
+  },
+  "observations": [
+    "Both runs preserve the C995 seed and card hashes, reproduce their own C995 terminal frame and cycles, and change their final state hashes.",
+    "In Reloaded, frame 13608 matches the C995 capture. By frame 13776, Kratos stands inward from the torch wall, where the long hold had taken him. The shorter hold still takes him to the water with 58 health and the sampled corridor stays empty.",
+    "PCSX2 shows enemies attacking at frame 12432 and pursuing near the end. Final health is 63 with the shorter hold, compared with 64 in C995."
+  ],
+  "limits": [
+    "Shortening the rightward hold alone preserves the sampled encounter difference. The onset of the turn, the other movement inputs, and the encounter trigger itself retain separate validation.",
+    "The replay stops at the requested frame limit. It leaves encounter completion and the next memory-card save open."
+  ],
+  "scratch": {
+    "budget_bytes": 335544320,
+    "allocated_bytes_moved": 222736384
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C999-athens-right-turn-duration/C999-athens-right-turn-duration-proof.zip",
+    "sha256": "eb8613c9f346d3abb9703445782d00d33a32ccc389f3fa82b805596239efcce7",
+    "bytes": 42816678,
+    "files": 32
+  },
+  "reproduction": [
+    "Retain the C995, C993 and C977 proofs and C993 qualified.json. Use the same pinned runners and inputs. Keep C993-athens-bridge-crossing/run.py and its C992 imports, C871-athens-lower-exit/run.py and its C870 imports, and 2026-12-15/C823-athens-torch-opening/route.py with its original imports in their existing locations.",
+    "In a fresh case beside C993, extract method/run.py, method/derive-plan.py and method/selection.json from the C999 proof by basename into the case root. The prepare step creates source.json for the new scratch path.",
+    "Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 320 --reserve-mib 18432 --prefix ps2-c999-mac. Keep the final dot in the prefix.",
+    "Run python3 -B <case>/derive-plan.py and then python3 -B <case>/run.py prepare. Run the native and pcsx2 stages with permission to apply the per-run macOS sandbox. Seal with python3 -B <case>/run.py seal and verify both snapshots before retiring scratch."
+  ]
+}

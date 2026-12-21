@@ -590,6 +590,14 @@ levam os dois à sala alagada. A perseguição na água aparece no PCSX2.
 Na sequência lateral, o Reloaded volta à entrada do corredor e o PCSX2
 permanece na água. O fim do encontro e o próximo save continuam abertos.
 [Sala alagada](evidence/gow1-athens-water-room-c998.json).
+Um controle reduz de 277 para 90 quadros a primeira curva à direita
+da rota C995. A posição muda, e a diferença do encontro permanece nas
+capturas. O Reloaded chega à água. O PCSX2 continua sob ataque no corredor.
+[Duração da curva](evidence/gow1-athens-right-turn-duration-c999.json).
+Acrescentar 214 quadros de avanço após a curva curta leva o Reloaded
+ao braseiro pela parede esquerda e depois à água. O PCSX2 mostra ataques
+no corredor. A vida final é 58 nos dois, com estados de combate distintos.
+[Avanço após a curva](evidence/gow1-athens-post-turn-advance-c1001.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

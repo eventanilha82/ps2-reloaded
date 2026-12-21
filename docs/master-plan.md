@@ -1272,6 +1272,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ficam intactos. A diferença de dano e perseguição, o fim do encontro e
   a próxima gravação continuam abertos.
   [C998](evidence/gow1-athens-water-room-c998.json).
+  No C999, reduzir apenas a duração da curva à direita de 277 para 90
+  quadros na rota C995 muda o estado final dos dois runtimes. As paradas
+  e os ciclos de cada runtime coincidem com C995. O Reloaded chega à água
+  e o PCSX2 termina sob ataque. [C999](evidence/gow1-athens-right-turn-duration-c999.json).
+  No C1001, um avanço de 214 quadros após a curva curta mantém a diferença.
+  A vida final coincide em 58. O Reloaded chega à água e o PCSX2 mostra
+  perseguição no corredor. A parada do Reloaded difere em um ciclo de EE
+  do C999. A condição de ativação segue aberta.
+  [C1001](evidence/gow1-athens-post-turn-advance-c1001.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

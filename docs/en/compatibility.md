@@ -594,6 +594,14 @@ take both runtimes into the flooded room. PCSX2 shows pursuit in the
 water. In the lateral sequence Reloaded returns to the corridor entrance
 and PCSX2 stays in the water. Encounter completion and the next save remain open.
 [Flooded room](../evidence/gow1-athens-water-room-c998.json).
+A control reduces the first rightward hold on the C995 route from 277 to
+90 frames. The position changes, and the captures still show the encounter
+difference. Reloaded reaches the water. PCSX2 remains under attack in the corridor.
+[Turn duration](../evidence/gow1-athens-right-turn-duration-c999.json).
+Adding 214 frames of forward input after the short turn takes Reloaded
+along the left wall to the brazier and then to the water. PCSX2 shows
+attacks in the corridor. Both end at 58 health with different combat states.
+[Advance after the turn](../evidence/gow1-athens-post-turn-advance-c1001.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

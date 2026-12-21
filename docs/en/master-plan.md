@@ -1266,6 +1266,15 @@ open while independent work may continue.
   cards remain intact. The differences in damage and pursuit, encounter
   completion, and the next save remain open.
   [C998](../evidence/gow1-athens-water-room-c998.json).
+  In C999, reducing only the rightward hold duration from 277 to 90 frames
+  on the C995 route changes each runtime's final state. Stops and cycles
+  match C995 within each runtime. Reloaded reaches the water and PCSX2
+  ends under attack. [C999](../evidence/gow1-athens-right-turn-duration-c999.json).
+  C1001 adds 214 frames of forward input after the short turn and retains
+  the encounter difference. Both end at 58 health. Reloaded reaches the
+  water and PCSX2 shows pursuit in the corridor. Reloaded stops one EE cycle
+  later than in C999. The activation condition remains open.
+  [C1001](../evidence/gow1-athens-post-turn-advance-c1001.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
