@@ -466,6 +466,8 @@ Use o build verificado nas repetições e limite capturas e estados ao trecho
 em análise. Encerre o teste com os comandos, hashes, resultados e pontos de
 retomada necessários. Faça a triagem de `.work` e do TMPDIR antes do próximo
 lote. A meta local de 13 GB cobre o workspace inteiro.
+Os testes sintéticos de staging GS removem seu diretório quando passam e
+preservam os arquivos de diagnóstico em caso de falha.
 
 Confira receipts ativos, processos, worktrees e alterações locais antes de
 retirar algo. Preserve saves, ferramentas instaladas, builds aquecidos e

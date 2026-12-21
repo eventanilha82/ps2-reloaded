@@ -1346,6 +1346,7 @@ mod hardware_tests {
         for (name, bytes) in upstream {
             assert_eq!(fs::read(source.join(name))?, bytes);
         }
+        fs::remove_dir_all(stage)?;
         Ok(())
     }
     #[test]
