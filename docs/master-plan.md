@@ -3390,6 +3390,12 @@ esticar a saída não atende ao critério.
   incremental e preserva RAM, ciclos, cartão e inventário. O convidado
   Debian está offline e usa Vulkan/Lavapipe e SDL dummy.
   [C980](evidence/linux-x86-aligned-cli-c980.json).
+  O C1000 atualiza `9160551` para o ZIP Metal `5e4574b` no Mac preparado.
+  A atualização offline recusa o manifesto misto e preserva sete arquivos
+  de cache e persistência. A CLI da instalação atual confirma projeto,
+  frames e escalas, descoberta, seis recusas e encerramento com `--timeout 3`.
+  O build incremental com `pcsx2` retoma após `SIGINT` e preserva RAM,
+  ciclos e cartão. [C1000](evidence/macos-arm64-aligned-cli-c1000.json).
   Em `67a9c62`, extrações novas do ZIP ARM64 e do TAR.GZ x86_64 repetem
   o gate de opções com a ISO própria em Metal e Vulkan/Lavapipe. Os dois
   casos de descoberta, as escalas até 8× e o timeout têm recibos da CLI

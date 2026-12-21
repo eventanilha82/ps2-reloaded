@@ -204,6 +204,13 @@ reduz as chamadas VU1 de uma para zero e preserva RAM, ciclos e cartão.
 O inventário fica íntegro em Vulkan/Lavapipe com SDL dummy.
 [C980](evidence/linux-x86-aligned-cli-c980.json).
 
+O ZIP ARM64 `5e4574b` repete as paradas de 1/5/8/8 quadros em 1×/1×/3×/8×
+e confirma a precedência de `--project`, os limites de descoberta e as seis
+recusas de parâmetros. Em `--timeout 3`, a CLI volta em 3,71 s com o runner
+e seu grupo encerrados. A atualização incremental com `--spu2 pcsx2` retoma
+após `SIGINT`. As chamadas VU1 interpretadas passam de uma para zero com
+RAM, ciclos e cartão preservados. [C1000](evidence/macos-arm64-aligned-cli-c1000.json).
+
 O C601 repete o gate com a CLI extraída do TAR.GZ C595 em Debian amd64
 offline via Rosetta. Os quatro controles param em 1/5/8/8 quadros e
 confirmam escalas 1×/1×/3×/8×. O timeout de 3 s observa o runner em

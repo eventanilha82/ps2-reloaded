@@ -200,6 +200,14 @@ reduces VU1 interpreted calls from one to zero and preserves RAM, cycles
 and the test card. Inventory verification passes with Vulkan/Lavapipe
 and SDL dummy. [C980](../evidence/linux-x86-aligned-cli-c980.json).
 
+The `5e4574b` ARM64 ZIP repeats the 1/5/8/8-frame stops at 1×/1×/3×/8×
+and confirms `--project` precedence, discovery limits, and six invalid
+parameter refusals. With `--timeout 3`, the CLI returns in 3.71 s after
+both the runner and its process group exit. The incremental update with
+`--spu2 pcsx2` resumes after `SIGINT`. Interpreted VU1 calls drop from one
+to zero with RAM, cycles, and the card preserved.
+[C1000](../evidence/macos-arm64-aligned-cli-c1000.json).
+
 C601 repeats the gate with the CLI extracted from the C595 TAR.GZ on
 offline Debian amd64 via Rosetta. The four controls stop at 1/5/8/8 frames
 and confirm 1×/1×/3×/8× scales. The three-second timeout observes the

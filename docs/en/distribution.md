@@ -37,6 +37,12 @@ with test audio. EE cycles and GS counters match C838. The three builds
 record the source hash identified in C955. The test uses a prepared Mac
 and ad hoc signing.
 [C960 package and validation](../evidence/macos-arm64-delivery-package-c960.json).
+In C1000, an offline upgrade from `9160551` to the same ZIP rejects a
+mixed-manifest installation and preserves seven cache and state files by
+SHA-256 and modification time. The synthetic profile reopens at
+47,185,922 cycles before and after the upgrade. The current CLI passes
+the timeout and incremental build controls on Metal.
+[C1000](../evidence/macos-arm64-aligned-cli-c1000.json).
 
 C967 builds the Linux x86_64 TAR.GZ from the same `5e4574b` revision.
 Debian amd64 under Rosetta verifies 1,362 files, repairs the CLI in a

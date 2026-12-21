@@ -3353,6 +3353,13 @@ stretched output does not satisfy the requirement.
   incremental build and preserves RAM, cycles, card and inventory. The
   offline Debian guest uses Vulkan/Lavapipe and SDL dummy.
   [C980](../evidence/linux-x86-aligned-cli-c980.json).
+  C1000 upgrades `9160551` to the `5e4574b` Metal ZIP on the prepared Mac.
+  The offline upgrade rejects the mixed manifest and preserves seven
+  cache and state files. The upgraded CLI confirms project selection,
+  frame limits and scales, discovery, six refusals, and `--timeout 3`
+  process exit. The incremental build with `pcsx2` resumes after `SIGINT`
+  and preserves RAM, cycles, and the card.
+  [C1000](../evidence/macos-arm64-aligned-cli-c1000.json).
   At `67a9c62`, fresh extractions of the ARM64 ZIP and x86_64 TAR.GZ repeat
   the option gate with the owned ISO on Metal and Vulkan/Lavapipe. The
   two discovery cases, scales up to 8× and timeout have receipts from the

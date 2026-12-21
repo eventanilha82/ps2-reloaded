@@ -37,6 +37,11 @@ sem janela e com áudio de teste. Os ciclos e contadores do GS conferem
 com o C838. Os três builds registram o hash de fonte previsto pelo C955.
 O teste usa um Mac preparado e assinatura ad hoc.
 [Pacote e validação C960](evidence/macos-arm64-delivery-package-c960.json).
+No C1000, a atualização offline de `9160551` para o mesmo ZIP recusa a
+instalação com manifesto misto e preserva sete arquivos de cache e
+persistência por SHA-256 e horário de modificação. O perfil sintético
+reabre com 47.185.922 ciclos antes e depois. A CLI atual passa os controles
+de prazo e atualização incremental em Metal. [C1000](evidence/macos-arm64-aligned-cli-c1000.json).
 
 O C967 gera o TAR.GZ Linux x86_64 da mesma revisão `5e4574b`.
 O Debian amd64 sob Rosetta confere 1.362 arquivos, recupera a CLI em uma
