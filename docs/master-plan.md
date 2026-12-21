@@ -1417,6 +1417,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   profundidade. As posições retidas diferem em 2,66 unidades no eixo X
   e 1,54 no eixo Z. A abertura permanece visível nos dois runtimes.
   [C1084](evidence/gow1-athens-harpy-hall-statue-position-c1084.json).
+  No C1085, a aproximação pelo lado da piscina leva o escudo a ocultar a
+  maior parte da abertura direita no PCSX2, com uma fresta escura na borda.
+  O pedestal fica imóvel quando Kratos se afasta. O Reloaded ainda para
+  39,84 unidades antes no eixo Z. A vedação e a saída seguem abertas.
+  [C1085](evidence/gow1-athens-harpy-hall-statue-depth-c1085.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

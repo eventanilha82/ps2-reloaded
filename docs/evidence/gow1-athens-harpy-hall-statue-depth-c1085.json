@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "id": "C1085",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Test statue depth at the right Harpy Hall opening with unmodified gameplay inputs.",
+  "runtimes": {
+    "native": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-statue-position-c1084.json",
+      "start": {
+        "frame": 14052,
+        "sha256": "a250f4669d7f582c6f1c5fde94a4a996c36eb443736f00f470062c247845b18c",
+        "health": 82,
+        "magic": 34,
+        "statue_xyz": [
+          -3063.27392578125,
+          735.9999389648438,
+          -1720.15087890625
+        ]
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "trials": {
+        "native-into-slot": {
+          "frame": 14305,
+          "sha256": "102d9e89532156334087410f84eeb10dd24d0b670590e8e046588c7d1a222a6f",
+          "health": 82,
+          "magic": 34,
+          "plan": "method/native-into-slot.json",
+          "frames": 253,
+          "seed_sha256": "a250f4669d7f582c6f1c5fde94a4a996c36eb443736f00f470062c247845b18c",
+          "stop": [
+            14306,
+            70387221963,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1244790356,
+          "captures": [
+            {
+              "member": "native/native-into-slot/frames/frame_14065.ppm",
+              "sha256": "55d5794009425d5d9417fd6d238bcf41d98a49dced38667848f5c1dd1135f792"
+            },
+            {
+              "member": "native/native-into-slot/frames/frame_14123.ppm",
+              "sha256": "3eb106be342bf38c7ce2f634d8a98086d1b36f95be783d59996c455f65120293"
+            },
+            {
+              "member": "native/native-into-slot/frames/frame_14181.ppm",
+              "sha256": "9f1290fe0d6ddfd69901aef3515be4adc4da58f90f6bf85bc45a18a9976730d9"
+            },
+            {
+              "member": "native/native-into-slot/frames/frame_14297.ppm",
+              "sha256": "c7f4cb090ae7cc123e642b9441592a5e4f3dde3346ca5d4a130b5487ccd6a692"
+            }
+          ],
+          "statue_xyz": [
+            -3059.246337890625,
+            735.9999389648438,
+            -1723.2908935546875
+          ]
+        },
+        "native-match-steering": {
+          "frame": 14544,
+          "sha256": "75ea814bd0b29994a5de57259751593e280103564dbbbf6bc24c02d2fbf81d53",
+          "health": 82,
+          "magic": 34,
+          "plan": "method/native-match-steering.json",
+          "frames": 239,
+          "seed_sha256": "102d9e89532156334087410f84eeb10dd24d0b670590e8e046588c7d1a222a6f",
+          "stop": [
+            14545,
+            71563130642,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1175908685,
+          "captures": [
+            {
+              "member": "native/native-match-steering/frames/frame_14325.ppm",
+              "sha256": "eb1cf5442d3f4d156ac6b0448d1ddab6e695dffeca28d004a543c225bc2dd788"
+            },
+            {
+              "member": "native/native-match-steering/frames/frame_14425.ppm",
+              "sha256": "f14f535f96fdbdaf9fef36a432285cb4fe0c76291e102561307cbde8bc8e3920"
+            },
+            {
+              "member": "native/native-match-steering/frames/frame_14525.ppm",
+              "sha256": "c52108d120fa3153e1b727779a8d44c0543e53e709d3fd319ac3f42407ec9c00"
+            }
+          ],
+          "statue_xyz": [
+            -3059.24658203125,
+            735.9999389648438,
+            -1723.2908935546875
+          ]
+        },
+        "native-offset-push": {
+          "frame": 14574,
+          "sha256": "b1fbb2b62d670e75bb17e7972341b299f194696043faeea9d8d221578bcf2660",
+          "health": 82,
+          "magic": 34,
+          "plan": "method/native-offset-before-push.json",
+          "frames": 269,
+          "seed_sha256": "102d9e89532156334087410f84eeb10dd24d0b670590e8e046588c7d1a222a6f",
+          "stop": [
+            14575,
+            71710734244,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1323512285,
+          "captures": [
+            {
+              "member": "native/native-offset-push/frames/frame_14310.ppm",
+              "sha256": "f52f28102ab4eba28b42c476953a494a8f85dc4f2c08302a3eb2bc90b34b820a"
+            },
+            {
+              "member": "native/native-offset-push/frames/frame_14445.ppm",
+              "sha256": "03392381869d99e49236432ef14ae68598cd5ee4e6bf5f5677528afbe1fec93b"
+            },
+            {
+              "member": "native/native-offset-push/frames/frame_14526.ppm",
+              "sha256": "9ee40999397cddac80f6e42fc624a6e24f148c174ffcdee650309280627db165"
+            },
+            {
+              "member": "native/native-offset-push/frames/frame_14553.ppm",
+              "sha256": "342911346e62d3630f3755eca1b2b57fabc37ab55c7b22c4c27ed291eadeb313"
+            }
+          ],
+          "statue_xyz": [
+            -3059.246337890625,
+            735.9999389648438,
+            -1723.2908935546875
+          ]
+        },
+        "native-regrip-front": {
+          "frame": 14586,
+          "sha256": "6df6d0b873c89a273ccf9e9e25d519238e670778f075d99a827609ed5aee18ed",
+          "health": 80,
+          "magic": 34,
+          "plan": "method/native-regrip-front.json",
+          "frames": 281,
+          "seed_sha256": "102d9e89532156334087410f84eeb10dd24d0b670590e8e046588c7d1a222a6f",
+          "stop": [
+            14587,
+            71769775686,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1382553719,
+          "captures": [
+            {
+              "member": "native/native-regrip-front/frames/frame_14310.ppm",
+              "sha256": "36d02bd835abf6be374700f5c0a937bf46515a5287a33da72e6ff3058474c05a"
+            },
+            {
+              "member": "native/native-regrip-front/frames/frame_14370.ppm",
+              "sha256": "4a3f9ec428d219ea465dd9a06f932f29eb00f79c2a5f62bb01bc6051927e6f87"
+            },
+            {
+              "member": "native/native-regrip-front/frames/frame_14460.ppm",
+              "sha256": "b72fc6ca92d0cc38b5cdae012752cc831406e4af30686d9cd5402ee028612017"
+            },
+            {
+              "member": "native/native-regrip-front/frames/frame_14580.ppm",
+              "sha256": "ffa93771385508b6587875c41c89676c05f4e2c845bbd1c782e361dc0a819e38"
+            }
+          ],
+          "statue_xyz": [
+            -3059.246337890625,
+            735.9999389648438,
+            -1723.2908935546875
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 14305,
+        "bytes": 46218306,
+        "sha256": "102d9e89532156334087410f84eeb10dd24d0b670590e8e046588c7d1a222a6f",
+        "state_member": "native/native-into-slot/end.state",
+        "health": 82,
+        "magic": 34,
+        "statue_xyz": [
+          -3059.246337890625,
+          735.9999389648438,
+          -1723.2908935546875
+        ]
+      }
+    },
+    "pcsx2": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-statue-position-c1084.json",
+      "start": {
+        "frame": 11909,
+        "sha256": "83255920d1b634dd43042455f6f805102e06a488d581df848bb381a3d8cb17ab",
+        "health": 98,
+        "magic": 19,
+        "statue_xyz": [
+          -3060.611572265625,
+          735.9999389648438,
+          -1721.6865234375
+        ]
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "trials": {
+        "ref-push-from-front": {
+          "frame": 12223,
+          "sha256": "2cdf8670e2676bafa343ec0856fea1264a38c55150ba7ebc7657f9ab229a4392",
+          "health": 98,
+          "magic": 19,
+          "plan": "method/ref-push-from-front.json",
+          "frames": 314,
+          "seed_sha256": "83255920d1b634dd43042455f6f805102e06a488d581df848bb381a3d8cb17ab",
+          "stop": [
+            12223,
+            60138302805,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1544917680,
+          "captures": [
+            {
+              "member": "pcsx2/ref-push-from-front/frames/God of War_frame11916.png",
+              "sha256": "17745cd27d161e0dab2988b8dcf7364be735e39703e616d41a7a6f331dc888da"
+            },
+            {
+              "member": "pcsx2/ref-push-from-front/frames/God of War_frame11988.png",
+              "sha256": "f41ca1889b350fe397ffc51c0fb3090909582699a64830e7980e39380ea31d71"
+            },
+            {
+              "member": "pcsx2/ref-push-from-front/frames/God of War_frame12060.png",
+              "sha256": "c89f616c51465df5a3f060bbe9324548c5ea22f95c15a4ddf3499e9d681e73aa"
+            },
+            {
+              "member": "pcsx2/ref-push-from-front/frames/God of War_frame12132.png",
+              "sha256": "19cd169d82c05efca095b140b86ad7ff70268e336191835f1333c7c13db04262"
+            },
+            {
+              "member": "pcsx2/ref-push-from-front/frames/God of War_frame12204.png",
+              "sha256": "f1af29be011f8d45403224fc1677e16ba6defb5a5d9f807b82ab00f6d253972d"
+            }
+          ],
+          "statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ]
+        },
+        "ref-check-seated": {
+          "frame": 12420,
+          "sha256": "d3fb52df391858b3ae0f34131d3e14a737ee6064f04a9fa9e8ff398be92dc84e",
+          "health": 98,
+          "magic": 19,
+          "plan": "method/ref-check-seated.json",
+          "frames": 197,
+          "seed_sha256": "2cdf8670e2676bafa343ec0856fea1264a38c55150ba7ebc7657f9ab229a4392",
+          "stop": [
+            12420,
+            61107566445,
+            "frame limit reached"
+          ],
+          "ee_cycles": 969263640,
+          "captures": [
+            {
+              "member": "pcsx2/ref-check-seated/frames/God of War_frame12236.png",
+              "sha256": "ce22722af41cf4e259b88fc15949c6cc05539611860f271195877063ab73bb6b"
+            },
+            {
+              "member": "pcsx2/ref-check-seated/frames/God of War_frame12264.png",
+              "sha256": "20ccf67db702977a967f091d5e82f576d6080047a177c6b5097f425deb9f3bb2"
+            },
+            {
+              "member": "pcsx2/ref-check-seated/frames/God of War_frame12320.png",
+              "sha256": "a0930cde1683cd8f9c38029f2eecfe7308a641155c8d23ba0d94380627452022"
+            },
+            {
+              "member": "pcsx2/ref-check-seated/frames/God of War_frame12404.png",
+              "sha256": "713a5ace9b6483be69ce814b6528caa40db798d0c0bd5f8260de9ee39a503387"
+            }
+          ],
+          "statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 12420,
+        "bytes": 15701394,
+        "sha256": "d3fb52df391858b3ae0f34131d3e14a737ee6064f04a9fa9e8ff398be92dc84e",
+        "state_member": "pcsx2/ref-check-seated/reference-end.p2s",
+        "health": 98,
+        "magic": 19,
+        "statue_xyz": [
+          -3053.573486328125,
+          735.9999389648438,
+          -1763.1324462890625
+        ]
+      }
+    }
+  },
+  "position_method": "Read the finite XYZ components of the same EE floor vector in both pinned runtimes. C1084 calibrated the reader with the walking control and captures. This reader is scoped to these saves and the pinned game edition.",
+  "observations": [
+    "In PCSX2, Kratos circles to the pool side before gripping and pushing the pedestal. Depth advances from Z -1721.69 to -1763.13. The shield obscures most of the opening by frame 12204, with a narrow dark strip visible at the edge. The pedestal XYZ stays fixed as Kratos walks away in frames 12236 and 12264.",
+    "Reloaded's first push advances from Z -1720.15 to -1723.29. Three follow-up inputs keep that depth. In the last attempt Kratos heads toward the adjacent column with the aperture still exposed. The retained Reloaded checkpoint is at the pedestal after the first push, with 82 health.",
+    "The checkpoints are 39.84 game units apart on Z. Both still show harpies in the room and each isolated memory card preserves its source hash. The attempts start with different gameplay states and use different inputs before the push."
+  ],
+  "remaining": [
+    "Reproduce the pool-side grip and depth in Reloaded, and verify when the right entrance stops spawning harpies. Then place the left statue and clear the hall in both runtimes.",
+    "The visual result in PCSX2 does not establish the harpy spawn state or timing parity."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1085-athens-right-opening-seat/C1085-athens-right-opening-seat-proof.zip",
+    "sha256": "1768d59cdfc8273a97d3ffb6cbe90016ccc0f0be2088ab1bf0ef974c66c1561e",
+    "bytes": 63088048,
+    "files": 67
+  },
+  "scratch": {
+    "budget_bytes": 671088640,
+    "allocated_bytes_moved": 512475136
+  },
+  "reproduction": [
+    "Use C1084 proof and qualified index, C1049 cards, C417 reference, pinned native runner, the C1081 and C1078 record.py helpers, and the local imports of both the runner and HUD reader.",
+    "Restore archived scripts, selection, observations and listed plans in a fresh sibling. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c1085-mac.",
+    "Run prepare, then each side and plan in selection order. Run record.py inspect, seal the proof and retire scratch. Run record.py record with the output JSON absent in a disposable project copy."
+  ]
+}
