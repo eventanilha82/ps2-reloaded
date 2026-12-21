@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "id": "C1044",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-bridge-c1043.json",
+  "scope": "GoW I SCUS-97399. Resume the courtyard cinematic and compare the opening harpy fight with identical relative controls.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 6497,
+        "bytes": 43318426,
+        "sha256": "a371780e4660cfe3408a302779c47cd9db4de6fd34b15e72fc057ce016b644dd",
+        "member": "native/courtyard-entry/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "opening-guard": {
+          "plan": "method/hold-through-intro.json",
+          "seed": "courtyard-cinematic",
+          "input_axes": [],
+          "input_buttons": [
+            "1:l1:676"
+          ],
+          "frame_limit": 680,
+          "seed_sha256": "a371780e4660cfe3408a302779c47cd9db4de6fd34b15e72fc057ce016b644dd",
+          "stop": [
+            7178,
+            35316606606,
+            "frame limit reached"
+          ],
+          "frame": 7177,
+          "state_sha256": "8a3b0287069b6b83c788a613a7731b3051d83a7c9595259cfc082a9c40c98773",
+          "ee_cycle_delta": 3345681394,
+          "captures": [
+            {
+              "member": "native/opening-guard/frames/frame_06545.ppm",
+              "sha256": "8a6219b794fa639d411dff3d6d45d11f3f08625c5982981f0c51b7ed18cf413c"
+            },
+            {
+              "member": "native/opening-guard/frames/frame_06885.ppm",
+              "sha256": "24b62246ea8df74798d2151164f184982fb93720ab9673bc7556ef03f0369a71"
+            },
+            {
+              "member": "native/opening-guard/frames/frame_07140.ppm",
+              "sha256": "18fedb754bde31553c60b882d7852057ac9764fa7d7e581d573952fb86c4d291"
+            }
+          ]
+        },
+        "harpies-contact": {
+          "plan": "method/meet-harpies.json",
+          "seed": "opening-guard",
+          "input_axes": [
+            "534:rx:243:8",
+            "534:ry:32:8"
+          ],
+          "input_buttons": [
+            "1:l1:142",
+            "144:right:10",
+            "182:l2:12",
+            "198:circle:6",
+            "208:circle:6",
+            "218:circle:6",
+            "228:circle:6",
+            "238:circle:6",
+            "257:l1:37",
+            "300:right:10",
+            "312:square:7",
+            "330:square:7",
+            "350:triangle:7",
+            "375:circle:8",
+            "410:l2:14",
+            "427:circle:6",
+            "437:circle:6",
+            "447:circle:6",
+            "457:circle:6",
+            "467:circle:6",
+            "485:l1:41",
+            "554:square:8",
+            "574:square:8",
+            "597:triangle:8",
+            "615:l1:14"
+          ],
+          "frame_limit": 630,
+          "seed_sha256": "8a3b0287069b6b83c788a613a7731b3051d83a7c9595259cfc082a9c40c98773",
+          "stop": [
+            7808,
+            38416282204,
+            "frame limit reached"
+          ],
+          "frame": 7807,
+          "state_sha256": "818a67e8da5e41994d5abecc28368e2566ccab5c308831eadbf938a719564a3b",
+          "ee_cycle_delta": 3099675598,
+          "captures": [
+            {
+              "member": "native/harpies-contact/frames/frame_07630.ppm",
+              "sha256": "f747a7cedac1ab7d7aa725cccda692d052cc57c49e8cf384057ef468875e1f06"
+            },
+            {
+              "member": "native/harpies-contact/frames/frame_07770.ppm",
+              "sha256": "79770cc4c05f721b069a76874451ae99a338a60f68a7683d85c0d4be21ce67c7"
+            }
+          ]
+        },
+        "harpies-wave": {
+          "plan": "method/fight-harpies.json",
+          "seed": "harpies-contact",
+          "input_axes": [
+            "1:rx:30:9",
+            "1:ry:28:9",
+            "235:rx:242:8",
+            "235:ry:28:8",
+            "508:rx:27:8",
+            "508:ry:230:8",
+            "700:rx:240:9",
+            "700:ry:220:9"
+          ],
+          "input_buttons": [
+            "14:right:9",
+            "47:l2:12",
+            "65:circle:6",
+            "75:circle:6",
+            "85:circle:6",
+            "95:circle:6",
+            "105:circle:6",
+            "121:l1:33",
+            "156:square:7",
+            "175:square:7",
+            "197:triangle:8",
+            "223:circle:8",
+            "252:l1:39",
+            "309:l2:13",
+            "326:circle:6",
+            "336:circle:6",
+            "346:circle:6",
+            "356:circle:6",
+            "366:circle:6",
+            "388:l1:33",
+            "424:square:8",
+            "446:square:8",
+            "467:triangle:8",
+            "490:circle:8",
+            "525:l1:35",
+            "579:l2:12",
+            "596:circle:6",
+            "606:circle:6",
+            "616:circle:6",
+            "626:circle:6",
+            "636:circle:6",
+            "650:l1:32",
+            "722:square:7",
+            "742:square:7",
+            "761:triangle:8",
+            "785:circle:9",
+            "801:l1:52",
+            "861:square:7",
+            "880:square:7",
+            "902:triangle:8",
+            "919:circle:10"
+          ],
+          "frame_limit": 940,
+          "seed_sha256": "818a67e8da5e41994d5abecc28368e2566ccab5c308831eadbf938a719564a3b",
+          "stop": [
+            8748,
+            43041195002,
+            "frame limit reached"
+          ],
+          "frame": 8747,
+          "state_sha256": "53aea04a930459dab015e513c26d32695809f0048920aca37b58243f2613770b",
+          "ee_cycle_delta": 4624912798,
+          "captures": [
+            {
+              "member": "native/harpies-wave/frames/frame_07920.ppm",
+              "sha256": "3fe38a8b90230e464088fff74c0089de36381a5a77c30b9ddf75f08c67130d37"
+            },
+            {
+              "member": "native/harpies-wave/frames/frame_08030.ppm",
+              "sha256": "8b37f5db8d6e03750c0e688d666a4a6295d0fb3238cfae0cd0a8ff973fada83b"
+            },
+            {
+              "member": "native/harpies-wave/frames/frame_08140.ppm",
+              "sha256": "fc3101a82f396a47a30688c3df27e9a8b2934cb930a80e3a62e52b5001684772"
+            },
+            {
+              "member": "native/harpies-wave/frames/frame_08690.ppm",
+              "sha256": "ed6ef283622e04c91c91bd7d23c79ccd9c327ed3bf2a8714788d2cc57f6f4d41"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 8747,
+        "bytes": 45474485,
+        "sha256": "53aea04a930459dab015e513c26d32695809f0048920aca37b58243f2613770b",
+        "member": "native/harpies-wave/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 6497,
+        "bytes": 14861476,
+        "sha256": "938ac527e76dd706cdbb4029bf52a08d6433aad5635702622abaac9a14956931",
+        "member": "pcsx2/courtyard-entry/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "opening-guard": {
+          "plan": "method/hold-through-intro.json",
+          "seed": "courtyard-cinematic",
+          "input_axes": [],
+          "input_buttons": [
+            "1:l1:676"
+          ],
+          "frame_limit": 680,
+          "seed_sha256": "938ac527e76dd706cdbb4029bf52a08d6433aad5635702622abaac9a14956931",
+          "stop": [
+            7177,
+            35311377293,
+            "frame limit reached"
+          ],
+          "frame": 7177,
+          "state_sha256": "ec8e9592a4b90d1ff85a55e047b78e6a662f7d67b686e94405053f18f8739777",
+          "ee_cycle_delta": 3345681598,
+          "captures": [
+            {
+              "member": "pcsx2/opening-guard/frames/God of War_frame06545.png",
+              "sha256": "d6217e984c3f982456f9abd1342a70136f6f6dc2a2331aa77dc9c4890db91f5a"
+            },
+            {
+              "member": "pcsx2/opening-guard/frames/God of War_frame06800.png",
+              "sha256": "8639b05814a1202570c52aa31e3c73cfc517c96fcef69341360c6d97db9908d1"
+            },
+            {
+              "member": "pcsx2/opening-guard/frames/God of War_frame07140.png",
+              "sha256": "490b55a5dcf99cd85e9cf81364610b1f4a258a57ac81d9ca85f3a20cc5427840"
+            }
+          ]
+        },
+        "harpies-contact": {
+          "plan": "method/meet-harpies.json",
+          "seed": "opening-guard",
+          "input_axes": [
+            "534:rx:243:8",
+            "534:ry:32:8"
+          ],
+          "input_buttons": [
+            "1:l1:142",
+            "144:right:10",
+            "182:l2:12",
+            "198:circle:6",
+            "208:circle:6",
+            "218:circle:6",
+            "228:circle:6",
+            "238:circle:6",
+            "257:l1:37",
+            "300:right:10",
+            "312:square:7",
+            "330:square:7",
+            "350:triangle:7",
+            "375:circle:8",
+            "410:l2:14",
+            "427:circle:6",
+            "437:circle:6",
+            "447:circle:6",
+            "457:circle:6",
+            "467:circle:6",
+            "485:l1:41",
+            "554:square:8",
+            "574:square:8",
+            "597:triangle:8",
+            "615:l1:14"
+          ],
+          "frame_limit": 630,
+          "seed_sha256": "ec8e9592a4b90d1ff85a55e047b78e6a662f7d67b686e94405053f18f8739777",
+          "stop": [
+            7807,
+            38411052885,
+            "frame limit reached"
+          ],
+          "frame": 7807,
+          "state_sha256": "8fc9c46f134a410e68b540c866a17c8ff0f9905238cddbb0e09f3f9365f77b65",
+          "ee_cycle_delta": 3099675592,
+          "captures": [
+            {
+              "member": "pcsx2/harpies-contact/frames/God of War_frame07630.png",
+              "sha256": "89cbbc1c263c5d9fa7eed45cdf8287f178b4a786812df295fd517357ba2f7917"
+            },
+            {
+              "member": "pcsx2/harpies-contact/frames/God of War_frame07770.png",
+              "sha256": "d3db6785877d4b2a1aefcabe12a0726f0609e91acc9b67e7d32f497468fb14fb"
+            }
+          ]
+        },
+        "harpies-wave": {
+          "plan": "method/fight-harpies.json",
+          "seed": "harpies-contact",
+          "input_axes": [
+            "1:rx:30:9",
+            "1:ry:28:9",
+            "235:rx:242:8",
+            "235:ry:28:8",
+            "508:rx:27:8",
+            "508:ry:230:8",
+            "700:rx:240:9",
+            "700:ry:220:9"
+          ],
+          "input_buttons": [
+            "14:right:9",
+            "47:l2:12",
+            "65:circle:6",
+            "75:circle:6",
+            "85:circle:6",
+            "95:circle:6",
+            "105:circle:6",
+            "121:l1:33",
+            "156:square:7",
+            "175:square:7",
+            "197:triangle:8",
+            "223:circle:8",
+            "252:l1:39",
+            "309:l2:13",
+            "326:circle:6",
+            "336:circle:6",
+            "346:circle:6",
+            "356:circle:6",
+            "366:circle:6",
+            "388:l1:33",
+            "424:square:8",
+            "446:square:8",
+            "467:triangle:8",
+            "490:circle:8",
+            "525:l1:35",
+            "579:l2:12",
+            "596:circle:6",
+            "606:circle:6",
+            "616:circle:6",
+            "626:circle:6",
+            "636:circle:6",
+            "650:l1:32",
+            "722:square:7",
+            "742:square:7",
+            "761:triangle:8",
+            "785:circle:9",
+            "801:l1:52",
+            "861:square:7",
+            "880:square:7",
+            "902:triangle:8",
+            "919:circle:10"
+          ],
+          "frame_limit": 940,
+          "seed_sha256": "8fc9c46f134a410e68b540c866a17c8ff0f9905238cddbb0e09f3f9365f77b65",
+          "stop": [
+            8747,
+            43035965685,
+            "frame limit reached"
+          ],
+          "frame": 8747,
+          "state_sha256": "e0461eb08d95d1946a6c983e44f694aecbf0788ae2e8ac1901f8001e265685c8",
+          "ee_cycle_delta": 4624912800,
+          "captures": [
+            {
+              "member": "pcsx2/harpies-wave/frames/God of War_frame07920.png",
+              "sha256": "f7a641c340d09b3f3d528b224a0e11dc19febf89405792ea172baa79c467af89"
+            },
+            {
+              "member": "pcsx2/harpies-wave/frames/God of War_frame08140.png",
+              "sha256": "1b3f70b6987a6012191651f5393ae38674584572319dd578cc1850f66907a3ef"
+            },
+            {
+              "member": "pcsx2/harpies-wave/frames/God of War_frame08690.png",
+              "sha256": "e64a307ea16c689a1391216da9dec0c003718b3ec2a547bf1d8751d1fb2c3b82"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 8747,
+        "bytes": 14719055,
+        "sha256": "e0461eb08d95d1946a6c983e44f694aecbf0788ae2e8ac1901f8001e265685c8",
+        "member": "pcsx2/harpies-wave/reference-end.p2s",
+        "ee_ram_sha256": "3715e76b447aa259681b4bf75c644a594d7f89dddea5257b2b6c7a5a189dbd7c"
+      }
+    }
+  },
+  "observations": [
+    "Both restore their C1043 cinematic state, return to gameplay, and swing the blades with harpies and arena barriers visible.",
+    "The pinned game HUD descriptors report level 1 in both. At frame 7807 the magic values are 19 in Reloaded and 85 in PCSX2, with health at 21 and 28.",
+    "In the final leg, PCSX2 samples at frames 7920 and 8140 show lightning around Kratos. The magic reading at the final checkpoint is 19 in both. Health is 17 in Reloaded and 38 in PCSX2, and the fight is still active."
+  ],
+  "limits": [
+    "The same controls start with different health and magic values and different combat phase. The replay establishes both continuations and records the resource difference. It leaves matched-resource casting, arena completion and the next in-game save open.",
+    "The checkpoints are runner states from headless validation. Both original crossed test card hashes remain intact."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "opening-guard": -204,
+    "harpies-contact": 6,
+    "harpies-wave": -2
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1044-athens-temple-courtyard/C1044-athens-temple-courtyard-proof.zip",
+    "sha256": "e862d7a0b48d622b17d1bc708f77ff9c610973a5bd1671f7e5e0d757caa5814a",
+    "bytes": 50750386,
+    "files": 65
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 453947392
+  },
+  "reproduction": [
+    "Keep the C1043 bridge proof and qualified index, the C1031 crossed card proof and index, the pinned native profile and C417 reference, the C1043/C1042 replay imports and C871 guard, and the helper .work/m7-closeout/2026-12-01/C320-hydra-guest-hud.py and its imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1043-athens-temple-bridge. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1044-mac.",
+    "Also restore method/read-meter.py from the proof.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/read-meter.py from the checkout, then python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "ee_cycle_delta_method": "For each runtime, subtract the reported cycle counter at the start from the one at the stop. The paired difference subtracts the PCSX2 change from the Reloaded change.",
+  "meter_receipt": {
+    "read": "Both descriptors were validated against the pinned ELF and the registered guest HUD object.",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "fields": {
+      "MagicMeter_Value": [
+        2836600,
+        1793604,
+        24,
+        1
+      ],
+      "MagicMeter_Level": [
+        2836936,
+        1794192,
+        88,
+        1
+      ]
+    },
+    "runtimes": {
+      "native": {
+        "courtyard-cinematic": {
+          "frame": 6497,
+          "state_sha256": "a371780e4660cfe3408a302779c47cd9db4de6fd34b15e72fc057ce016b644dd",
+          "health": 21,
+          "MagicMeter_Value": 19,
+          "MagicMeter_Level": 1
+        },
+        "opening-guard": {
+          "frame": 7177,
+          "state_sha256": "8a3b0287069b6b83c788a613a7731b3051d83a7c9595259cfc082a9c40c98773",
+          "health": 21,
+          "MagicMeter_Value": 19,
+          "MagicMeter_Level": 1
+        },
+        "harpies-contact": {
+          "frame": 7807,
+          "state_sha256": "818a67e8da5e41994d5abecc28368e2566ccab5c308831eadbf938a719564a3b",
+          "health": 21,
+          "MagicMeter_Value": 19,
+          "MagicMeter_Level": 1
+        },
+        "harpies-wave": {
+          "frame": 8747,
+          "state_sha256": "53aea04a930459dab015e513c26d32695809f0048920aca37b58243f2613770b",
+          "health": 17,
+          "MagicMeter_Value": 19,
+          "MagicMeter_Level": 1
+        }
+      },
+      "pcsx2": {
+        "courtyard-cinematic": {
+          "frame": 6497,
+          "state_sha256": "938ac527e76dd706cdbb4029bf52a08d6433aad5635702622abaac9a14956931",
+          "health": 28,
+          "MagicMeter_Value": 85,
+          "MagicMeter_Level": 1
+        },
+        "opening-guard": {
+          "frame": 7177,
+          "state_sha256": "ec8e9592a4b90d1ff85a55e047b78e6a662f7d67b686e94405053f18f8739777",
+          "health": 28,
+          "MagicMeter_Value": 85,
+          "MagicMeter_Level": 1
+        },
+        "harpies-contact": {
+          "frame": 7807,
+          "state_sha256": "8fc9c46f134a410e68b540c866a17c8ff0f9905238cddbb0e09f3f9365f77b65",
+          "health": 28,
+          "MagicMeter_Value": 85,
+          "MagicMeter_Level": 1
+        },
+        "harpies-wave": {
+          "frame": 8747,
+          "state_sha256": "e0461eb08d95d1946a6c983e44f694aecbf0788ae2e8ac1901f8001e265685c8",
+          "health": 38,
+          "MagicMeter_Value": 19,
+          "MagicMeter_Level": 1
+        }
+      }
+    }
+  }
+}

@@ -624,6 +624,23 @@ Resuming onto the platform displays the temple title in both runtimes.
 [Staircase](../evidence/gow1-athens-temple-approach-c1040.json) ·
 [Platform](../evidence/gow1-athens-temple-entrance-c1041.json).
 
+From the checkpoints beside the chest, both cross the bridge, pass the
+statues, and trigger the courtyard cinematic. The cards stay intact,
+with 21 health in Reloaded and 28 in PCSX2.
+[Bridge and courtyard](../evidence/gow1-athens-temple-bridge-c1043.json).
+
+The courtyard checkpoints reopen in both runtimes and the harpy fight
+begins. The HUD records starting magic of 19 in Reloaded and 85 in
+PCSX2. Both finish the last replay with 19 magic, health at 17 and 38,
+and enemies still active.
+[Courtyard fight](../evidence/gow1-athens-temple-courtyard-c1044.json).
+
+Starting with equal magic reserves, both encounter the Gorgon.
+The sequence reproduces petrification, death and a return to combat
+through the menu. Alternating the stick after the sampled petrified
+frame also ends in death. The pre-gaze states are preserved.
+[Petrification and restart](../evidence/gow1-athens-temple-gorgon-c1045.json).
+
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

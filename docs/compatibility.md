@@ -620,6 +620,23 @@ A retomada até a plataforma exibe o letreiro do templo nos dois runtimes.
 [Escadaria](evidence/gow1-athens-temple-approach-c1040.json) ·
 [Plataforma](evidence/gow1-athens-temple-entrance-c1041.json).
 
+A partir dos checkpoints junto ao baú, ambos cruzam a ponte, passam pelas
+estátuas e iniciam a cinemática do pátio. Os cartões ficam íntegros, com
+a vida em 21 no Reloaded e 28 no PCSX2.
+[Ponte e pátio](evidence/gow1-athens-temple-bridge-c1043.json).
+
+Os checkpoints do pátio reabrem nos dois runtimes e a luta com as harpias
+começa. O HUD registra reservas iniciais de magia de 19 no Reloaded e
+85 no PCSX2. O último replay termina com reserva 19 em ambos, vida em
+17 e 38 e inimigos ainda ativos.
+[Combate no pátio](evidence/gow1-athens-temple-courtyard-c1044.json).
+
+Com a mesma reserva inicial de magia, os dois enfrentam a Górgona.
+A sequência reproduz a petrificação, a morte e o retorno à luta pelo
+menu. A alternância do analógico após a amostra da petrificação também
+termina em morte. Os estados anteriores ao raio ficam preservados.
+[Petrificação e retorno](evidence/gow1-athens-temple-gorgon-c1045.json).
+
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

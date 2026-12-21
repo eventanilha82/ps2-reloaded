@@ -1311,6 +1311,20 @@ open while independent work may continue.
   C1041 confirms the temple title and checkpoints beside the green chest.
   The R2 approach trials preserve health at 21/28 and leave the chest
   closed. [C1041](../evidence/gow1-athens-temple-entrance-c1041.json).
+  In C1043, each aligns with the bridge separately, then follows the
+  same inputs to the courtyard. The sampled frames show different
+  cinematic phases. Both states at frame 6,497 retain health and the
+  cards. [C1043](../evidence/gow1-athens-temple-bridge-c1043.json).
+  In C1044, both resume the cinematic and respond to controls in the
+  harpy fight. The same sequence starts with magic reserves of 19 and
+  85. The PCSX2 samples show the lightning effect. The fight remains
+  active at frame 8,747, with magic at 19 in both.
+  [C1044](../evidence/gow1-athens-temple-courtyard-c1044.json).
+  In C1045, both encounter the Gorgon with equal starting magic. The
+  sequence reproduces petrification, death and a return to combat
+  through the menu. Each late stick-alternation trial matches its own
+  baseline petrified frame and also shows death. Frame-9,827 checkpoints
+  retain the battle before the gaze. [C1045](../evidence/gow1-athens-temple-gorgon-c1045.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

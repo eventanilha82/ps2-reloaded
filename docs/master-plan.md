@@ -1318,6 +1318,21 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O C1041 confirma o letreiro do templo e a retomada junto ao baú
   verde. As tentativas de aproximação com R2 mantêm a vida em 21/28
   e o baú fechado. [C1041](evidence/gow1-athens-temple-entrance-c1041.json).
+  No C1043, os dois alinham a entrada da ponte separadamente e seguem
+  com as mesmas entradas até o pátio. A cinemática aparece em fases
+  diferentes nos quadros amostrados. Os dois estados no quadro 6.497
+  preservam a vida e os cartões. [C1043](evidence/gow1-athens-temple-bridge-c1043.json).
+  No C1044, ambos retomam a cinemática e respondem aos comandos no
+  combate com as harpias. A mesma sequência parte de reservas de magia
+  de 19 e 85. Nas amostras, o PCSX2 exibe o efeito de relâmpagos. O
+  combate segue ativo no quadro 8.747, com magia em 19 nos dois.
+  [C1044](evidence/gow1-athens-temple-courtyard-c1044.json).
+  No C1045, os dois enfrentam a Górgona com a mesma reserva inicial
+  de magia. A sequência reproduz petrificação, morte e retorno à luta
+  pelo menu. Os ensaios de alternância tardia partem de imagens da
+  petrificação idênticas às do controle em cada runtime e também
+  exibem a morte. Os checkpoints no quadro 9.827 preservam o combate
+  antes do raio. [C1045](evidence/gow1-athens-temple-gorgon-c1045.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

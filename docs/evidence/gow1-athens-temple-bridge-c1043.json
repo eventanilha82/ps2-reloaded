@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "id": "C1043",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-entrance-c1041.json",
+  "scope": "GoW I SCUS-97399. Cross the Temple of the Oracle bridge from the C1041 chest-side checkpoints and retain states during the courtyard cinematic.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 5332,
+        "bytes": 45001695,
+        "sha256": "2f5cc4b5b231b4b269e5c5932bbceb39230725e3fbe6698f4dc4b46fafd46064",
+        "member": "native/open-chest/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "bridge-entry": {
+          "plan": "method/walk-to-bridge-native.json",
+          "seed": "beside-chest",
+          "input_axes": [
+            "1:lx:16:22",
+            "1:ly:16:22",
+            "23:lx:248:118",
+            "23:ly:30:118"
+          ],
+          "input_buttons": [],
+          "frame_limit": 145,
+          "seed_sha256": "2f5cc4b5b231b4b269e5c5932bbceb39230725e3fbe6698f4dc4b46fafd46064",
+          "stop": [
+            5478,
+            26952402604,
+            "frame limit reached"
+          ],
+          "frame": 5477,
+          "state_sha256": "e8920bc5987bf45f038b40e259484ef5bc751031b5c9b29a645d81de1c88a271",
+          "ee_cycle_delta": 713417403,
+          "captures": [
+            {
+              "member": "native/bridge-entry/frames/frame_05472.ppm",
+              "sha256": "fe771aad322c27c207db12498351e96fa52ef6308f8550c0a90ea0337705547a"
+            }
+          ]
+        },
+        "bridge-crossing": {
+          "plan": "method/cross-bridge.json",
+          "seed": "bridge-entry",
+          "input_axes": [
+            "1:lx:248:405",
+            "1:ly:30:405"
+          ],
+          "input_buttons": [],
+          "frame_limit": 420,
+          "seed_sha256": "e8920bc5987bf45f038b40e259484ef5bc751031b5c9b29a645d81de1c88a271",
+          "stop": [
+            5898,
+            29018853002,
+            "frame limit reached"
+          ],
+          "frame": 5897,
+          "state_sha256": "58b3a72a6245cce1c081496b6770a4f8047c0b4c5394327ea62d2350bf0e73fe",
+          "ee_cycle_delta": 2066450398,
+          "captures": [
+            {
+              "member": "native/bridge-crossing/frames/frame_05880.ppm",
+              "sha256": "648be42d2a7531a9c7bb32bcb50370e3e156272d30aee4015b29da7fb767124b"
+            }
+          ]
+        },
+        "courtyard-entry": {
+          "plan": "method/enter-courtyard.json",
+          "seed": "bridge-crossing",
+          "input_axes": [
+            "1:lx:248:380",
+            "1:ly:30:380"
+          ],
+          "input_buttons": [],
+          "frame_limit": 600,
+          "seed_sha256": "58b3a72a6245cce1c081496b6770a4f8047c0b4c5394327ea62d2350bf0e73fe",
+          "stop": [
+            6498,
+            31970925212,
+            "frame limit reached"
+          ],
+          "frame": 6497,
+          "state_sha256": "a371780e4660cfe3408a302779c47cd9db4de6fd34b15e72fc057ce016b644dd",
+          "ee_cycle_delta": 2952072210,
+          "captures": [
+            {
+              "member": "native/courtyard-entry/frames/frame_06075.ppm",
+              "sha256": "7e7a9a578b8c2b957ef1d4c8942f9c7c68f6665e09d23d28441b7831df693463"
+            },
+            {
+              "member": "native/courtyard-entry/frames/frame_06300.ppm",
+              "sha256": "c8d4642565f7c302070902ef982b7122b90e8f482bd278dc9d4046c4425fab0d"
+            },
+            {
+              "member": "native/courtyard-entry/frames/frame_06450.ppm",
+              "sha256": "72429aaabfbfbcd052e396080be561e45f364a5bb72b4b8a4a56d4db9ed99d2d"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 6497,
+        "bytes": 43318426,
+        "sha256": "a371780e4660cfe3408a302779c47cd9db4de6fd34b15e72fc057ce016b644dd",
+        "member": "native/courtyard-entry/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 5332,
+        "bytes": 15054369,
+        "sha256": "df91092f1e063af5365fd3b72466a607d4fdff45424570a5f6c23fe212f8115f",
+        "member": "pcsx2/open-chest/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "bridge-entry": {
+          "plan": "method/walk-to-bridge-pcsx2.json",
+          "seed": "beside-chest",
+          "input_axes": [
+            "1:lx:88:11",
+            "1:ly:0:11",
+            "12:lx:248:129",
+            "12:ly:30:129"
+          ],
+          "input_buttons": [],
+          "frame_limit": 145,
+          "seed_sha256": "df91092f1e063af5365fd3b72466a607d4fdff45424570a5f6c23fe212f8115f",
+          "stop": [
+            5477,
+            26947172631,
+            "frame limit reached"
+          ],
+          "frame": 5477,
+          "state_sha256": "bc01cf675863f27fd9746716e349c3633e601c9c29245fb2b6c1f3668b18c20b",
+          "ee_cycle_delta": 713417400,
+          "captures": [
+            {
+              "member": "pcsx2/bridge-entry/frames/God of War_frame05472.png",
+              "sha256": "6012d28ecf59568c9b0ae7235783d062c05d36476dfbc3fa0ad6c3cbd29e1fc4"
+            }
+          ]
+        },
+        "bridge-crossing": {
+          "plan": "method/cross-bridge.json",
+          "seed": "bridge-entry",
+          "input_axes": [
+            "1:lx:248:405",
+            "1:ly:30:405"
+          ],
+          "input_buttons": [],
+          "frame_limit": 420,
+          "seed_sha256": "bc01cf675863f27fd9746716e349c3633e601c9c29245fb2b6c1f3668b18c20b",
+          "stop": [
+            5897,
+            29013623031,
+            "frame limit reached"
+          ],
+          "frame": 5897,
+          "state_sha256": "2b984900078ccd4f90fd8b5189ad100a0271a51ef4e53e9884134a94e1753c91",
+          "ee_cycle_delta": 2066450400,
+          "captures": [
+            {
+              "member": "pcsx2/bridge-crossing/frames/God of War_frame05880.png",
+              "sha256": "e12d366529c9db555fd956d4c020512230de52fcd6face02ef776045dd22777c"
+            }
+          ]
+        },
+        "courtyard-entry": {
+          "plan": "method/enter-courtyard.json",
+          "seed": "bridge-crossing",
+          "input_axes": [
+            "1:lx:248:380",
+            "1:ly:30:380"
+          ],
+          "input_buttons": [],
+          "frame_limit": 600,
+          "seed_sha256": "2b984900078ccd4f90fd8b5189ad100a0271a51ef4e53e9884134a94e1753c91",
+          "stop": [
+            6497,
+            31965695695,
+            "frame limit reached"
+          ],
+          "frame": 6497,
+          "state_sha256": "938ac527e76dd706cdbb4029bf52a08d6433aad5635702622abaac9a14956931",
+          "ee_cycle_delta": 2952072664,
+          "captures": [
+            {
+              "member": "pcsx2/courtyard-entry/frames/God of War_frame06000.png",
+              "sha256": "6dee89ca5740bb40fa11a568cdaf38828eca6c2cc2dde155b7c967ebaafe93e2"
+            },
+            {
+              "member": "pcsx2/courtyard-entry/frames/God of War_frame06300.png",
+              "sha256": "86d0410dea31add0bfa939e9f7f792781d3683b0f943a8cc2bdba2e82648fb91"
+            },
+            {
+              "member": "pcsx2/courtyard-entry/frames/God of War_frame06450.png",
+              "sha256": "91148cd5b926a064e533cfbf24489ead629a31afd331b787eec6576ca34e9470"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 6497,
+        "bytes": 14861476,
+        "sha256": "938ac527e76dd706cdbb4029bf52a08d6433aad5635702622abaac9a14956931",
+        "member": "pcsx2/courtyard-entry/reference-end.p2s",
+        "ee_ram_sha256": "8763d331c710ee65dcfcd804dc32134ec16650796f64d63755c3a01846459fad"
+      }
+    }
+  },
+  "observations": [
+    "Different steering places both runtimes on the bridge at frame 5477, after passing the unopened green chest.",
+    "With the same following inputs, both pass the torch-bearing statues and reach the courtyard. The selected gameplay samples show Kratos there at frame 6000 in PCSX2 and frame 6075 in Reloaded.",
+    "Both play the courtyard cinematic and retain checkpoints at frame 6497. Health stays at 21 in Reloaded and 28 in PCSX2 throughout the three legs. Both crossed card hashes remain intact."
+  ],
+  "limits": [
+    "The two checkpoints start in different positions at the green chest and use different steering for the first leg. Both later legs use the same relative input. The cinematic appears at different raw frames.",
+    "The proof covers the bridge and the cinematic in isolated headless replays. The courtyard battle and the next in-game save remain open."
+  ],
+  "relative_inputs_equal": false,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "bridge-entry": 3,
+    "bridge-crossing": -2,
+    "courtyard-entry": -454
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1043-athens-temple-bridge/C1043-athens-temple-bridge-proof.zip",
+    "sha256": "9ffe92510ac4d78ef2b716413b9a440816155e8c64ebe6d741878f8649541a68",
+    "bytes": 45590360,
+    "files": 60
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 443482112
+  },
+  "reproduction": [
+    "Keep the C1041 sealed proof and qualified index, the C1031 crossed card proof and its index, the pinned native profile and C417 reference, and C1042/run.py with its prior replay imports. Keep the C871 space guard and C870/C823 replay and sealing helpers in their original layout.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1041-athens-temple-health. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1043-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "relative_inputs_equal_by_stage": {
+    "bridge-entry": false,
+    "bridge-crossing": true,
+    "courtyard-entry": true
+  },
+  "health_meter": {
+    "native": {
+      "bridge-entry": 21,
+      "bridge-crossing": 21,
+      "courtyard-entry": 21
+    },
+    "pcsx2": {
+      "bridge-entry": 28,
+      "bridge-crossing": 28,
+      "courtyard-entry": 28
+    }
+  },
+  "ee_cycle_delta_method": "For each runtime, subtract the reported cycle counter at the start from the one at the stop. The paired difference subtracts the PCSX2 change from the Reloaded change."
+}
