@@ -750,6 +750,15 @@ and persistence files per game and repeats the cycles and counters in
 four headless reopens at 1× and 2×.
 [C1056](../evidence/linux-retail-default-cache-c1056.json).
 
+C1057 aligns the Windows x86_64 Direct3D 12 ZIP to the same revision.
+On clean, offline Windows Server 2022 x64, the test verifies all 1,453
+files and reopens the CLI after repairing the truncated executable. The
+upgrade from `5e4574b` rejects a mixed manifest, restores the previous
+manifest and reopens the earlier installation before applying the new ZIP.
+The test preserves the save and cache markers. The synthetic ISO lifecycle
+in WARP has its own check.
+[C1057](../evidence/windows-native-default-package-c1057.json).
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,

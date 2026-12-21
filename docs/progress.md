@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Em GoW I, Reloaded e PCSX2 vencem a luta do pátio, carregam o save um do outro em *Temple of the Oracle* e movem a estátua da direita no salão das harpias. Em GoW II, o Reloaded reabre na onda dos minotauros e o PCSX2 reabre no duelo no piso. DualShock 4 físico validado em GoW II. [C1049](evidence/gow1-athens-temple-save-roundtrip-c1049.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json) · [C1004](evidence/gow2-theseus-resume-c1004.json) | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. O componente gerado pelo ZIP atual passa nos testes de Flush, leitura de pixels da GPU, alfa de destino com framebuffer fetch e continuação após retomada em 1× e 4×. Transições medidas com CoreAudio e clocks do SPU2 original conferidos nos dois GoWs. [C982](evidence/spu2-treasury-pegasus-clock-c982.json) · [C1003](evidence/metal-delivery-component-gates-c1003.json) | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes `5e4574b` têm inventários verificados e compilam os dois GoWs a partir das ISOs. O cache reabre sem janela em 1× e 2× no Mac com Metal, no Linux com Lavapipe e no Windows com WARP. O ZIP Windows também passa abertura, reparo, atualização e encerramento da VM de teste. [Inventários](evidence/native-delivery-archives-5e4574b.json) · [Mac](evidence/macos-arm64-delivery-package-c960.json) · [Linux](evidence/linux-x86-aligned-retail-c972.json) · [Windows](evidence/windows-x86-aligned-retail-c984.json) | Completar CI, cobertura da CLI, instalações, GPU e áudio físicos em x86_64 e confiança Apple conforme o canal. |
+| M7 | Os três candidatos com GS nativo como padrão são da revisão `677d06f`. A CLI padrão passa com ISO sintética no Mac e no Linux. O ZIP Windows passa abertura, reparo e atualização em VM limpa. Os pacotes `5e4574b` compilam os dois GoWs e reabrem os caches nos três alvos. [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Windows](evidence/windows-native-default-package-c1057.json) · [Inventários anteriores](evidence/native-delivery-archives-5e4574b.json) | Executar o fluxo padrão Windows em WARP e completar CI, cobertura da CLI, instalações, GPU e áudio físicos em x86_64 e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -153,8 +153,12 @@ motores e mecanismos com uma terceira ISO comercial.
   O C1055 passa o mesmo fluxo no TAR.GZ Linux x86_64 de `677d06f`, em
   Debian sob Rosetta com Vulkan/Lavapipe. O teste em X11 virtual também
   passa. O C1056 reabre os caches dos dois GoWs em 1× e 2× e conserva os
-  cartões. A CLI do candidato ainda precisa da prova equivalente em Windows.
-  [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches dos GoWs](evidence/linux-retail-default-cache-c1056.json).
+  cartões. O C1057 produz o ZIP Windows x86_64 da mesma revisão e verifica
+  os 1.453 arquivos. Em VM limpa e offline, a CLI abre após reparo e após
+  atualização de `5e4574b`. O teste recusa uma instalação com manifesto
+  misto e conserva dois marcadores de persistência. Falta repetir o ciclo
+  da ISO sintética no Windows com WARP.
+  [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches dos GoWs](evidence/linux-retail-default-cache-c1056.json) · [Windows](evidence/windows-native-default-package-c1057.json).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO

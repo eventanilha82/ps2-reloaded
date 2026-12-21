@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "C1057",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Windows x86_64 native-default candidate produced offline under QEMU TCG. Package creation, clean Windows launch and repair, and update recovery from 5e4574b.",
+  "package": {
+    "file": "dist/ci/windows-x86_64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1057/ps2-reloaded-windows-x86_64-1797871092197450900.zip",
+    "sha256": "402fb64924e574e4574019de6f5e09b7231c0ac4bc2edf61d979e159251a11e1",
+    "bytes": 58967195,
+    "launcher_sha256": "b27456978c6bfea846caf9558fb4911cd9465b56d670a644593b10ee6c9a14d9",
+    "launcher_format": "PE32+ AMD64",
+    "inventory_files": 1453,
+    "manifest_sha256": "4508c99ad7cc08e0896fb1f41677c0f3eda6c87aa1deebdbdf2728daa8ee6b00",
+    "target": "x86_64-pc-windows-msvc",
+    "source_tree": "85a13a6c544419e78aab29a9803391f9ab9208d2",
+    "source_files_matched_git": 1345,
+    "default_backend": "direct3d12",
+    "signing": "unsigned"
+  },
+  "producer": {
+    "os_build": "20348",
+    "network": "none",
+    "architecture": "AMD64",
+    "archive_packager_flag": "--default-native-gs",
+    "read_only_backing_disks": 2,
+    "rust": "1.100.0",
+    "source_tree_clean_after_package_build": true,
+    "exit": 0,
+    "stop_reason": "guest shut down",
+    "serial_sha256": "7b4881736c8dd4b42ad51c58dfebacb8fb5d9b8f93f2d9e6cae632512ec6ba27",
+    "inventory_rejected_truncated_launcher_bytes": 4096,
+    "reapplied_archive_and_preserved_markers_sha256_and_mtime": 2,
+    "version": "ps2-reloaded 0.1.0"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/C1057-windows-builder-proof.zip",
+    "sha256": "444d5d55f1e55108774ca8a2ac8c1ee805b265dfcbbf87ccc338252487a6ffb6",
+    "bytes": 98337,
+    "sealed_files": 20
+  },
+  "retention": {
+    "scratch_budget_bytes": 12884901888,
+    "free_space_reserve_bytes": 21474836480,
+    "scratch_bytes_at_producer_stop": 2247835648,
+    "producer_intermediates_moved_to_trash": 4,
+    "producer_intermediates_moved_allocated_bytes": 785678336,
+    "receipt": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/producer-inputs.retired.json",
+    "clean_intermediates_moved_to_trash": 3,
+    "clean_intermediates_moved_allocated_bytes": 789037056,
+    "clean_receipt": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/clean-inputs.retired.json"
+  },
+  "pending": [
+    "Run the ordinary extracted-package ISO lifecycle with Direct3D 12/WARP.",
+    "Run native CI on the reviewed delivery revision and qualify physical x86_64 GPU and sound."
+  ],
+  "reproduction": [
+    "Use a disposable checkout with the C1057 dist destination absent. Keep the retained C1057 ZIP and the previous C974 candidate outside the reproduction output.",
+    "Restore the case scripts from the proofs. Keep the C974 receipts, its verified UTM media, Windows and MSVC backing disks, offline package inputs and producer helpers at the recipe locations. The recipe also uses C680 qemu-run.c, the C768/C784 FAT and ZIP helpers, and the C755 clean-consumer helper. Build the foundation with the C974 recipe when restoring it from pinned media.",
+    "Run python3 -B <case>/stage.py with enough scratch space. It stages the clean commit, pins the Windows input inventory and makes the offline package build medium.",
+    "Run python3 -B <case>/vm.py boot. Verify QMP attachments, use the local guest account and open the reviewed RUN.CMD. Wait for COMPLETE and guest shutdown.",
+    "Run python3 -B <case>/collect.py to validate the archive and seal the builder evidence. Retain the package with its candidate receipt.",
+    "Restore consumer.py and phase.py from the clean proof and run python3 -B <case>/consumer.py stage with the two verified candidate archives.",
+    "Run python3 -B <case>/phase.py clean boot and verify attachments. Open the reviewed RUN.CMD as the local unelevated guest account, wait for PASSED and shut down the guest. Run python3 -B <case>/consumer.py collect."
+  ],
+  "clean_consumer": {
+    "windows": "Microsoft Windows Server 2022 Standard Evaluation",
+    "build": "20348",
+    "network": "none",
+    "compiler_tools_installed": false,
+    "msvc_redistributable_installed": false,
+    "elevated": false,
+    "inventory_files": 1453,
+    "repaired_truncated_launcher_bytes": 128,
+    "repair_preserved_markers_sha256_size_and_mtime": 2,
+    "upgrade_from": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "upgrade_changed_added_retired": {
+      "changed": 36,
+      "added": 84,
+      "retired": 0
+    },
+    "mixed_installation_rejected": "bin/ps2-reloaded.exe",
+    "predecessor_reopened_after_restoring_its_manifest": true,
+    "candidate_reopened_after_upgrade": true,
+    "upgrade_preserved_markers_sha256_size_and_mtime": 2,
+    "exit": 0,
+    "stop_reason": "guest shut down",
+    "serial_sha256": "3bb1ec8d9cc1d2f5bd6c37e8142d5c02f5b9f408e24c1efd98929710f7b053ff",
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/C1057-windows-clean-proof.zip",
+      "sha256": "771df2edee49d5d200bed613ed70c4164701f9b4ecf72a222b9ceca901b1cf7a",
+      "bytes": 17265,
+      "sealed_files": 14
+    }
+  },
+  "local_checks": {
+    "command": "scripts/check.sh",
+    "rust_tests": 74,
+    "python_tests": 141
+  }
+}

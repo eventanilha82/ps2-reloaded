@@ -749,6 +749,15 @@ seis arquivos de cache e persistência por jogo e repete os ciclos e
 contadores em quatro reaberturas sem janela, em 1× e 2×.
 [C1056](evidence/linux-retail-default-cache-c1056.json).
 
+O ZIP Windows x86_64 C1057 alinha o candidato Direct3D 12 à mesma revisão.
+Em Windows Server 2022 x64 limpo e offline, o teste verifica os 1.453
+arquivos e reabre a CLI após reparo do executável truncado. A atualização de
+`5e4574b` recusa o manifesto misto, restaura o manifesto anterior e reabre
+a instalação antiga antes de aplicar o novo ZIP. O teste preserva os
+marcadores de save e cache. O ciclo da ISO sintética em WARP mantém
+validação própria.
+[C1057](evidence/windows-native-default-package-c1057.json).
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a

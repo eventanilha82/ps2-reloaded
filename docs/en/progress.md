@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. In GoW I, Reloaded and PCSX2 win the courtyard fight, load each other’s *Temple of the Oracle* save and move the right-hand statue in the Harpy Hall. In GoW II, Reloaded resumes the minotaur wave and PCSX2 resumes the ground duel. Physical DualShock 4 passed in GoW II. [C1049](../evidence/gow1-athens-temple-save-roundtrip-c1049.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json) · [C1004](../evidence/gow2-theseus-resume-c1004.json) | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The component built by the current ZIP passes Flush, GPU pixel readback, destination alpha with framebuffer fetch, and continuation after restore at 1× and 4×. Window transitions were measured with CoreAudio and original SPU2 clocks were verified in both GoWs. [C982](../evidence/spu2-treasury-pegasus-clock-c982.json) · [C1003](../evidence/metal-delivery-component-gates-c1003.json) | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | The three `5e4574b` packages have verified inventories and build both GoWs from the ISOs. Headless cached runs at 1× and 2× pass on Mac with Metal, on Linux with Lavapipe, and on Windows with WARP. The Windows ZIP also passes launch, repair, upgrade, and test VM shutdown. [Inventories](../evidence/native-delivery-archives-5e4574b.json) · [Mac](../evidence/macos-arm64-delivery-package-c960.json) · [Linux](../evidence/linux-x86-aligned-retail-c972.json) · [Windows](../evidence/windows-x86-aligned-retail-c984.json) | Complete CI, CLI coverage, installation, physical GPU and audio qualification on x86_64, and Apple trust for the release channel. |
+| M7 | All three native-default candidates come from `677d06f`. The ordinary CLI passes with a synthetic ISO on Mac and Linux. The Windows ZIP passes launch, repair and upgrade in a clean VM. The `5e4574b` packages build both GoWs and reopen the caches on all three targets. [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Windows](../evidence/windows-native-default-package-c1057.json) · [Earlier inventories](../evidence/native-delivery-archives-5e4574b.json) | Run the ordinary Windows flow in WARP and complete CI, CLI coverage, installation, physical GPU and audio qualification on x86_64, and Apple trust for the release channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -154,8 +154,12 @@ engines and mechanisms with a third retail ISO.
   card. C1055 passes the same flow with the Linux x86_64 TAR.GZ of
   `677d06f` on Debian under Rosetta with Vulkan/Lavapipe. A virtual X11
   run also passes. C1056 reopens both GoW caches at 1× and 2× and preserves
-  the cards. The equivalent Windows candidate test remains open.
-  [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [GoW caches](../evidence/linux-retail-default-cache-c1056.json).
+  the cards. C1057 produces the Windows x86_64 ZIP from the same revision and
+  verifies all 1,453 files. In a clean offline VM, the CLI opens after repair
+  and after upgrading from `5e4574b`. The test rejects an installation with a
+  mixed manifest and preserves two persistence markers. The Windows
+  synthetic ISO lifecycle with WARP remains open.
+  [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [GoW caches](../evidence/linux-retail-default-cache-c1056.json) · [Windows](../evidence/windows-native-default-package-c1057.json).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,

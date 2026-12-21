@@ -2791,9 +2791,10 @@ and full campaigns explicit.
   The packager can select this flow in an acceptance candidate. The CLI uses
   the same profile for building, verification, execution, and updates.
   The ARM64 and Linux x86_64 candidates pass an owned ISO with Metal and
-  Vulkan/Lavapipe. The gate also requires the Windows candidate and the
-  fidelity and performance acceptance checks.
-  [Package selection](distribution.md#candidate-with-native-gs-as-the-default) · [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json).
+  Vulkan/Lavapipe. The Windows ZIP from the same revision passes launch
+  and repair. The gate also requires WARP execution and the fidelity and
+  performance acceptance checks.
+  [Package selection](distribution.md#candidate-with-native-gs-as-the-default) · [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Windows](../evidence/windows-native-default-package-c1057.json).
 - [x] Opt-in GS EE→GS history separates DBP/DBW/DPSM destinations.
   IMAGE/HWREG regression with 94 checks and both-game 2× replays checked;
   broader physical coverage retains separate acceptance; C66 checks strict
@@ -3236,6 +3237,9 @@ stretched output does not satisfy the requirement.
 
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
+  The three local native-default candidates use `677d06f`. Installation,
+  runtime and distribution results are recorded for each target.
+  [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed
   manifest and retains the memory card, marker and AOT files. Linux and
@@ -3251,6 +3255,9 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
+  C1057 passes launch, repair and upgrade from `5e4574b` in a clean,
+  offline Windows x86_64 VM and preserves the persistence markers.
+  [C1057](../evidence/windows-native-default-package-c1057.json).
   C578 verifies the inventories and licenses of all three fresh
   extractions on the Mac. The verifier rejects a truncated notice and
   accepts the restored copy with its persistent marker. [C578](../evidence/native-package-inventory-c578.json).

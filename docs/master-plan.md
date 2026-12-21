@@ -2818,9 +2818,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O empacotador pode selecionar esse fluxo em um candidato para homologação.
   A CLI usa o mesmo perfil em build, verificação, execução e atualização.
   Os candidatos ARM64 e Linux x86_64 passam com ISO sintética em Metal
-  e Vulkan/Lavapipe. O gate também exige o candidato Windows e os aceites
-  de fidelidade e desempenho.
-  [Seleção no pacote](distribution.md#candidato-com-gs-nativo-como-padrão) · [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json).
+  e Vulkan/Lavapipe. O ZIP Windows da mesma revisão passa abertura e reparo.
+  O gate ainda exige execução em WARP e aceites de fidelidade e desempenho.
+  [Seleção no pacote](distribution.md#candidato-com-gs-nativo-como-padrão) · [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Windows](evidence/windows-native-default-package-c1057.json).
 - [x] Histórico EE→GS separa destinos por DBP/DBW/DPSM no GS opt-in.
   Regressão IMAGE/HWREG com 94 checks e replays 2× dos dois jogos conferidos;
   cobertura física ampliada mantém aceite próprio; C66 confere o gate
@@ -3273,6 +3273,9 @@ esticar a saída não atende ao critério.
 
 - [ ] Levar o backend aceito e suas fontes/recursos GPU fixados ao fluxo de
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
+  Os três candidatos locais com GS nativo como padrão usam `677d06f`. A
+  instalação, a execução e a distribuição têm evidências por alvo.
+  [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto
   misto e preserva cartão, marcador e arquivos AOT. Linux e Windows usam
@@ -3288,6 +3291,9 @@ esticar a saída não atende ao critério.
 - [ ] Qualificar a instalação limpa e a recuperação de atualização em
   máquinas de usuário. Os ensaios atuais cobrem o reparo manual e a
   migração do cache. [Atualização dos GoWs](evidence/macos-2a10dd4-upgrade.json).
+  O C1057 passa abertura, reparo e atualização a partir de `5e4574b` em VM
+  Windows x86_64 limpa e offline, com os marcadores conservados.
+  [C1057](evidence/windows-native-default-package-c1057.json).
   O C578 reabre as três extrações no Mac e verifica o inventário e as
   licenças de cada pacote. O verificador recusa um aviso truncado e aceita
   a cópia restaurada com o marcador persistente. [C578](evidence/native-package-inventory-c578.json).

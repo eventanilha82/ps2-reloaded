@@ -128,6 +128,11 @@ repeat the cycles and RAM hashes observed on Mac. An additional run opens
 the same profile through virtual X11.
 [C1055](../evidence/linux-native-default-cli-c1055.json).
 
+The C1057 Windows x86_64 ZIP from the same revision selects Direct3D 12
+by default in the manifest. The extracted CLI passes `--version` and
+`--help` and reopens after repair. Execution through the ordinary WARP
+flow remains open. [C1057](../evidence/windows-native-default-package-c1057.json).
+
 ## Discovery and AOT coverage
 
 `--frames` and `--rounds` bound exploration. The origin records the observed

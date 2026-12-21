@@ -129,6 +129,11 @@ Os comandos comuns conservam o cartão, e as três aberturas em 1× repetem
 os ciclos e os hashes de RAM observados no Mac. O teste adicional abre o
 mesmo perfil em X11 virtual. [C1055](evidence/linux-native-default-cli-c1055.json).
 
+O ZIP Windows x86_64 C1057 da mesma revisão ativa Direct3D 12 como padrão
+no manifesto. A CLI extraída abre com `--version` e `--help` e volta a abrir
+após o reparo. A execução pelo fluxo padrão em WARP segue aberta.
+[C1057](evidence/windows-native-default-package-c1057.json).
+
 ## Descoberta e cobertura AOT
 
 `--frames` e `--rounds` limitam a exploração. A origem registra a parada
