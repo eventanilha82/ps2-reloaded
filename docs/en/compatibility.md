@@ -477,8 +477,25 @@ The lever stays at rest in the samples from that approach.
 [Lever approach](../evidence/gow1-athens-loaded-disc-lever-approach-c935.json).
 The entrance-side approach activates the lever in both runtimes. The
 ballista changes orientation on the plate and the ladder descends.
-Opening the reinforced door remains in validation.
 [First turn with the ballista](../evidence/gow1-athens-first-loaded-turn-c937.json).
+Both runtimes park the ballista in the hall and return to the lever.
+Activating it turns the empty plate back and retracts the ladder.
+[Ballista removal](../evidence/gow1-athens-ballista-off-disc-c939.json) ·
+[Plate return](../evidence/gow1-athens-empty-disc-with-cart-parked-c940.json).
+Both runs activate the lever again with the ballista by the plate.
+In Reloaded, the bolt now points along the hall. In PCSX2, it remains
+transverse with this placement.
+[Ballista reload](../evidence/gow1-athens-ballista-reloaded-c941.json) ·
+[Second turn](../evidence/gow1-athens-second-loaded-turn-c942.json).
+Reloaded aligns the ballista and opens the reinforced door with a shot.
+In PCSX2, the adjusted placement and front-side approach turn
+the ballista to face along the hall.
+[Door and placement](../evidence/gow1-athens-reloaded-door-and-reference-seat-c944.json) ·
+[Turn after reseating](../evidence/gow1-athens-reference-turn-after-reseat-c945.json).
+PCSX2 aligns the ballista and opens the same door. Both cross the arch
+and preserve continuation states inside the passage.
+[Door opening in both runs](../evidence/gow1-athens-ballista-door-both-runtimes-c946.json) ·
+[Crossing](../evidence/gow1-athens-paired-arch-crossing-c947.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

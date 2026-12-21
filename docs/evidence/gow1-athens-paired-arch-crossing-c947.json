@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "C947",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Cross the reinforced Athens doorway in PCSX2 and continue through the interior in Reloaded.",
+  "parent": "docs/evidence/gow1-athens-ballista-door-both-runtimes-c946.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "reference-cross-arch": "The reference walks past the ballista, reaches the open doorway and climbs the steps. The retained frames show Kratos going through the arch and then inside by the torch.",
+    "native-follow-lit-hall": "Reloaded follows the torch-lit corridor from its earlier checkpoint beyond the arch, then stops at the next pair of torches. Both continuation states are beyond the opened door."
+  },
+  "intermediate_replays": {
+    "reloaded": {},
+    "pcsx2": {}
+  },
+  "beyond_door_checkpoints": {
+    "reloaded": {
+      "frame": 85688,
+      "stop": [
+        85689,
+        421600147926,
+        "frame limit reached"
+      ],
+      "seed_sha256": "b9ee5839fec8f2cfa794ec309fa3536277b73623366214cd24749fdbc66edf1f",
+      "sha256": "3c283581c841f59ce36b866ec8d7fa1ac1bc8facb1d7cc24b6b2184a0e08006e",
+      "bytes": 44307259,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/native-follow-lit-hall/frames/frame_84840.ppm",
+          "sha256": "e5a48489bcb593d50a71f44bd18468a3ad644e10242238138eb8abdabe8e0e07"
+        },
+        {
+          "member": "native/native-follow-lit-hall/frames/frame_84941.ppm",
+          "sha256": "342d9229accadd5920e9eb758fc2de8104a94396748116f6ff8e72f18aee926c"
+        },
+        {
+          "member": "native/native-follow-lit-hall/frames/frame_85042.ppm",
+          "sha256": "41e0a61ccc29907dc2d8647e88c1eeed1ee843d8ab3cf0c826b3cbb17a169686"
+        },
+        {
+          "member": "native/native-follow-lit-hall/frames/frame_85244.ppm",
+          "sha256": "729c8bfcce0dd51f495ed26c1b77e40c2b091ef775dbef10fe946b7385b2d349"
+        },
+        {
+          "member": "native/native-follow-lit-hall/frames/frame_85648.ppm",
+          "sha256": "f580da6830a18e5f40e9c8e3b8f49a2b59b596a35d52e674a9c82c3756ab37aa"
+        }
+      ],
+      "state_member": "native/native-follow-lit-hall/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 36257,
+      "stop": [
+        36257,
+        178388466231,
+        "frame limit reached"
+      ],
+      "seed_sha256": "8587b82528cc9b1bf9b5dcb3d19c8a2e5abc8b60ee07166d4bb51857355ca904",
+      "sha256": "6a2c3fd6e8a09307e5d4643d9fedfdb4a57a7d771e2668df7daf39439e945644",
+      "bytes": 17130594,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/reference-cross-arch/frames/God of War_frame35200.png",
+          "sha256": "8d0364f43cd7e1837f4ddd1950197d82283faf8a48c4b3611a1cb1a2896e5878"
+        },
+        {
+          "member": "pcsx2/reference-cross-arch/frames/God of War_frame35328.png",
+          "sha256": "719aafc0e26c757920afeda8c7b5483f59c1eab881ff4a630fcf5b4b40f22099"
+        },
+        {
+          "member": "pcsx2/reference-cross-arch/frames/God of War_frame35712.png",
+          "sha256": "ae4cba0eca58c3b52245c3298908ac7fe6e7e40249c2b3c4b0080565e26e7319"
+        },
+        {
+          "member": "pcsx2/reference-cross-arch/frames/God of War_frame35840.png",
+          "sha256": "448a6d588d41364ac0c1901e49aec437d28e3b539f101c1113720a5878b1a1ca"
+        },
+        {
+          "member": "pcsx2/reference-cross-arch/frames/God of War_frame35968.png",
+          "sha256": "88012800bd4fe600a15efa64c01146947f74b3e0f94f54084fe8f96ef7edae73"
+        },
+        {
+          "member": "pcsx2/reference-cross-arch/frames/God of War_frame36224.png",
+          "sha256": "b80ee975e53df354aad816c90d81db3f80ec5d228aeb4e13f9968dd408c823de"
+        }
+      ],
+      "state_member": "pcsx2/reference-cross-arch/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C947": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C947-athens-paired-arch-crossing/C947-athens-paired-arch-crossing-proof.zip",
+      "sha256": "39fe8b9ebb138cad0563c93a49703d3c7d4f3801cd89ffd199911bc730062f4d",
+      "bytes": 43175431,
+      "files": 30
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 207138816
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C947-athens-paired-arch-crossing. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c947-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/native-follow-lit-hall.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/reference-cross-arch.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C947-athens-paired-arch-crossing-proof.zip"
+    ]
+  },
+  "limits": "This closes the opening and crossing of the reinforced doorway in both runtimes. The checkpoints preserve different positions within the interior, before the next campaign objective."
+}

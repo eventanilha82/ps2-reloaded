@@ -1111,9 +1111,40 @@ open while independent work may continue.
   After C936's lateral adjustments, the approach from the entrance
   activates the lever in C937. The plate turns with the ballista and the
   ladder descends in both runtimes. The checkpoints resume after the first
-  loaded turn. Alignment for opening the reinforced door remains in validation.
+  loaded turn.
   [C936](../evidence/gow1-athens-loaded-lever-alignment-c936.json) ·
   [C937](../evidence/gow1-athens-first-loaded-turn-c937.json).
+  C938 preserves the approach to the turned ballista. In C939, R2 at the
+  first prompt lets both runtimes park it in the hall, with a visible gap
+  between the base and the plate. C940 turns the empty plate back and
+  retracts the ladder in both runtimes.
+  [C938](../evidence/gow1-athens-turned-ballista-approach-c938.json) ·
+  [C939](../evidence/gow1-athens-ballista-off-disc-c939.json) ·
+  [C940](../evidence/gow1-athens-empty-disc-with-cart-parked-c940.json).
+  C941 moves the ballista toward the center of the plate with the
+  orientation from the first turn. In C942, the plate turns and the
+  ladder descends in both runtimes. In Reloaded, the ballista now
+  points along the hall. In PCSX2, it stays transverse with this placement.
+  [C941](../evidence/gow1-athens-ballista-reloaded-c941.json) ·
+  [C942](../evidence/gow1-athens-second-loaded-turn-c942.json).
+  C943 captures the transverse bolt in PCSX2 with the door in view
+  and aligns the Reloaded ballista in the hall.
+  [C943](../evidence/gow1-athens-ballista-alignment-probe-c943.json).
+  In C944, the Reloaded shot opens the reinforced door and reveals the
+  stairs. The PCSX2 control returns to C941 and moves the base farther
+  onto the plate. That checkpoint is preserved for another lever operation.
+  [C944](../evidence/gow1-athens-reloaded-door-and-reference-seat-c944.json).
+  In C945, the front-side lever approach from the adjusted placement
+  turns the ballista with the plate in PCSX2. The hall frames confirm
+  the bolt's direction. Reloaded reaches the foot of the open door's stairs.
+  [C945](../evidence/gow1-athens-reference-turn-after-reseat-c945.json).
+  In C946, PCSX2 aligns the ballista and opens the same door with a shot.
+  Reloaded crosses the arch and reaches the torch-lit corridor to the right.
+  [C946](../evidence/gow1-athens-ballista-door-both-runtimes-c946.json).
+  In C947, PCSX2 crosses the open arch into the inner passage.
+  Reloaded continues through the torch-lit corridor. Both continuation
+  states are beyond the door.
+  [C947](../evidence/gow1-athens-paired-arch-crossing-c947.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "id": "C945",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Confirm the second loaded turn after reseating the ballista in PCSX2 and approach the open arch in Reloaded.",
+  "parent": "docs/evidence/gow1-athens-reloaded-door-and-reference-seat-c944.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "round-left-and-advance": "Reloaded passes the ballista on the left and approaches the stairs beneath the open arch.",
+    "enter-open-arch": "The follow-up moves closer to the left jamb and stops by the stair edge. The doorway remains open. The final checkpoint is at the foot of the stairs.",
+    "ref-center-pull": "After the extra seating step retained in C944, Kratos approaches the lever from the center and uses R2. The cutscene shows the plate carrying the ballista and the ladder descending.",
+    "verify-ref-angle": "Walking out after the cutscene gives a view of the bolt directed along the hall. The PCSX2 continuation retains the earlier lever checkpoint so the approach can be timed for moving the ballista."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "round-left-and-advance": {
+        "frame": 82600,
+        "stop": [
+          82601,
+          406406817365,
+          "frame limit reached"
+        ],
+        "seed_sha256": "5bf41ce82112006abecdad4a402d0ac85f502cad505c208f538f6d5cbcb84821",
+        "sha256": "e6d95396507b71479aa877182c07c3383ac618e2f0ac5958b5591fd25d9f91a4",
+        "bytes": 44650144,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/round-left-and-advance/frames/frame_81867.ppm",
+            "sha256": "9674c8cb06d2c6776228dd468cccfd16442b5f9024959ff988c8ead9e9999aef"
+          },
+          {
+            "member": "native/round-left-and-advance/frames/frame_81954.ppm",
+            "sha256": "76b93dd94474d1e84fca10c6907d2fd5e48274005269ea858dedb13cc85de846"
+          },
+          {
+            "member": "native/round-left-and-advance/frames/frame_82128.ppm",
+            "sha256": "09c3a96a69c8d3c9adf512a1ae4f5303b89148e306d82a3bfba47a3a902532f7"
+          },
+          {
+            "member": "native/round-left-and-advance/frames/frame_82215.ppm",
+            "sha256": "bea0d1d0bfe64f9db24ade7b1f0c10105f1dc1acf5a936f976c72ac73f0e9c6a"
+          },
+          {
+            "member": "native/round-left-and-advance/frames/frame_82563.ppm",
+            "sha256": "5899cca95b58e098ed8a50425bd109f9651a1a9d5acb9a43ab36e9c5bae2294f"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "verify-ref-angle": {
+        "frame": 34015,
+        "stop": [
+          34015,
+          167357557191,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7170d7392f4eecd0ea3987152709ca7df4744eb7adcd3f7dc613977288b73858",
+        "sha256": "8f9af4584e1b21ea549f1ae5be9158599f8c85e01a4478a0563a61be0b3cdf4a",
+        "bytes": 17470452,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/verify-ref-angle/frames/God of War_frame33728.png",
+            "sha256": "f83602afa2116d947817e87934c3f304d5bd45d1ca66cac120507634b5ee9002"
+          },
+          {
+            "member": "pcsx2/verify-ref-angle/frames/God of War_frame33830.png",
+            "sha256": "1e71c40bc39266d343ec548e7d0d09d25d146ed34662407da4e26c02761521d6"
+          },
+          {
+            "member": "pcsx2/verify-ref-angle/frames/God of War_frame33864.png",
+            "sha256": "8ebc3d907e03d4d9aa5f1b6dbffdc21273f24353822211a350f70ead4b8fa3a8"
+          },
+          {
+            "member": "pcsx2/verify-ref-angle/frames/God of War_frame34000.png",
+            "sha256": "db0e90cd73f789b38ee27835c159974e387a9582180bf65c5ffcb7ccbf10c06e"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "reloaded": {
+      "frame": 83415,
+      "stop": [
+        83416,
+        410416715162,
+        "frame limit reached"
+      ],
+      "seed_sha256": "e6d95396507b71479aa877182c07c3383ac618e2f0ac5958b5591fd25d9f91a4",
+      "sha256": "2c4bceffa40f96f67374ceb04212981cfc3a932c593af524bba343dccb2c6248",
+      "bytes": 44650519,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/enter-open-arch/frames/frame_82626.ppm",
+          "sha256": "dc31cacba6af887e60e339317c7f232e34594afc5dc2fb6505704b206d764193"
+        },
+        {
+          "member": "native/enter-open-arch/frames/frame_83002.ppm",
+          "sha256": "c3d8708d2af402568066cb86fe35f4ff7c163593de0ddefd2a14f85aef36b490"
+        },
+        {
+          "member": "native/enter-open-arch/frames/frame_83378.ppm",
+          "sha256": "77f7702f086d8c9275af345b9fc2df87af3a4afc6a9a021a317025bb74b8dcfa"
+        }
+      ],
+      "state_member": "native/enter-open-arch/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 33726,
+      "stop": [
+        33726,
+        165935642511,
+        "frame limit reached"
+      ],
+      "seed_sha256": "9136b81e5e1e5e55f45d47cd0a6c3597870bbdb0d42b81969937c3426fd082f8",
+      "sha256": "7170d7392f4eecd0ea3987152709ca7df4744eb7adcd3f7dc613977288b73858",
+      "bytes": 16881761,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/ref-center-pull/frames/God of War_frame33136.png",
+          "sha256": "b09465331184615d1a03c6d241097a5b111160342cb0b264bc6c333667a6772f"
+        },
+        {
+          "member": "pcsx2/ref-center-pull/frames/God of War_frame33288.png",
+          "sha256": "00205cc03cdaa27ece8a5741af97f8f861fcfb3160a5e0f0d1711a7366503f27"
+        },
+        {
+          "member": "pcsx2/ref-center-pull/frames/God of War_frame33364.png",
+          "sha256": "b587cbabaeefbec08df1de6e850a02af7254a633cb195a9d0dc437c075f60a46"
+        },
+        {
+          "member": "pcsx2/ref-center-pull/frames/God of War_frame33440.png",
+          "sha256": "9d1f84eed7bff317e6c73e24e15fda59657722dee551b3936d32dbedd55e7a18"
+        },
+        {
+          "member": "pcsx2/ref-center-pull/frames/God of War_frame33668.png",
+          "sha256": "92a2edb393d1bcaad0bea3521eba62aab3d4160c8ea08bd58c6bdb5f11b1284e"
+        }
+      ],
+      "state_member": "pcsx2/ref-center-pull/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C945": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C945-athens-crossing-and-lever-control/C945-athens-crossing-and-lever-control-proof.zip",
+      "sha256": "86c440ff84855a19c85ce129bf2b6a54ef6b6a8c83d7a597fee8a19684c268cf",
+      "bytes": 48350623,
+      "files": 47
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 335675392
+  },
+  "reproduction": {
+    "checkpoint_provenance": "Both direct seeds are from C944. The inherited checkpoint_parents in the private method records the earlier C943 and C941 branches that C944 resumed.",
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C945-athens-crossing-and-lever-control. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c945-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/round-left-and-advance.json",
+      "python3 -B <case>/run.py native --plan <case>/enter-open-arch.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/reference-center-and-pull.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/verify-ref-angle.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C945-athens-crossing-and-lever-control-proof.zip"
+    ]
+  },
+  "limits": "The corrected PCSX2 attempt confirms the second loaded turn. The PCSX2 door shot and progress beyond the Reloaded arch remain to be tested."
+}

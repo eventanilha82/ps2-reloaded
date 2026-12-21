@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "id": "C938",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Leave the lever after the first loaded turn and reach the turned ballista in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-first-loaded-turn-c937.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "approach-turned-cart": "The same stick input leaves the lever room and reaches the wall side of the ballista. The bolt points across the hall in both runs. The continuation checkpoints retain this approach.",
+    "push-into-hall": "The first follow-up sequence shows the R2 prompt during approach and again during movement. Kratos runs into the main hall on foot in both sets of captures, while the ballista remains at the plate. The saved continuation returns to the earlier wall-side position."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "push-into-hall": {
+        "frame": 77333,
+        "stop": [
+          77334,
+          380492545322,
+          "frame limit reached"
+        ],
+        "seed_sha256": "00282d2d86d23dea07d80e4e5d37827cb614c470fe530930520240f1c889f463",
+        "sha256": "cec5d14456f186e4e758eea699e374c9d2d640233e06897c655b12107710de7d",
+        "bytes": 45046638,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/push-into-hall/frames/frame_76944.ppm",
+            "sha256": "fec2996ee4494bda30a6d005869153c4b6f8994f5a90d7e957fb37e20e9459a5"
+          },
+          {
+            "member": "native/push-into-hall/frames/frame_77040.ppm",
+            "sha256": "5e0c162992183cda6874be4b0f6cfab816eac4124cd0ad60e0729ee03016e8e7"
+          },
+          {
+            "member": "native/push-into-hall/frames/frame_77136.ppm",
+            "sha256": "b489957505131900b26f8e67e866ff5795691c3b4d176170c635ea0454a01c5c"
+          },
+          {
+            "member": "native/push-into-hall/frames/frame_77328.ppm",
+            "sha256": "bfe1aa61f92d952a1b3ef9c75a46502e93615ecd5bc1406133589de75492b1b5"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "push-into-hall": {
+        "frame": 30536,
+        "stop": [
+          30536,
+          150240459711,
+          "frame limit reached"
+        ],
+        "seed_sha256": "4f79519dd3ad93b18a8c94a27f1e7ba998ae8b5b7fbe6edcc548d6e8942b4a0e",
+        "sha256": "5f1b57bddd3cc046aceb023406b6750797d8194e040d506aabddaf3bb705f2bd",
+        "bytes": 17600951,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/push-into-hall/frames/God of War_frame30144.png",
+            "sha256": "550e38deebe72e58dc62ee902946ac592a5357734aa0938e9034e43c347fa011"
+          },
+          {
+            "member": "pcsx2/push-into-hall/frames/God of War_frame30240.png",
+            "sha256": "d8fbd4cebeeab76af2416b0b28a4e1e90730b205d11ddc572410b10af3551b2c"
+          },
+          {
+            "member": "pcsx2/push-into-hall/frames/God of War_frame30336.png",
+            "sha256": "1f31362e151bc6c66e65269e1ed5b11d6bc8b3f7143082378729811b2527ed67"
+          },
+          {
+            "member": "pcsx2/push-into-hall/frames/God of War_frame30528.png",
+            "sha256": "6166679c5f0610675f45aef4d42b2ff3842134398efc95a47c2c2005afe96446"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "cart_side_checkpoints": {
+    "reloaded": {
+      "frame": 76924,
+      "stop": [
+        76925,
+        378480216247,
+        "frame limit reached"
+      ],
+      "seed_sha256": "7f48658883653df23508ca8a4c30a2f7c249ba8838ce18a44f34bec7e3dfee9f",
+      "sha256": "00282d2d86d23dea07d80e4e5d37827cb614c470fe530930520240f1c889f463",
+      "bytes": 45429497,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/approach-turned-cart/frames/frame_76676.ppm",
+          "sha256": "d5f27c31789c61d7585ac218dc652da8094e4a9403588ae77558075afe5465b6"
+        },
+        {
+          "member": "native/approach-turned-cart/frames/frame_76763.ppm",
+          "sha256": "9839e6328a2f22faa0217ad9202df603710361ee62d0cecd56e331a3efadacdb"
+        },
+        {
+          "member": "native/approach-turned-cart/frames/frame_76792.ppm",
+          "sha256": "fc70fdc85dfd8b5b6d74392863da8353e2db65de2396fb56c61464184b8fae90"
+        },
+        {
+          "member": "native/approach-turned-cart/frames/frame_76908.ppm",
+          "sha256": "3fc7d9f6439c76d444520a95b2f59486e256728978dabd7e3523d39bc8235f9f"
+        }
+      ],
+      "state_member": "native/approach-turned-cart/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 30127,
+      "stop": [
+        30127,
+        148228130631,
+        "frame limit reached"
+      ],
+      "seed_sha256": "7939b0ff3780b52a9d1003af52c1a26639011eee8ffe7a038e9fad35110b6325",
+      "sha256": "4f79519dd3ad93b18a8c94a27f1e7ba998ae8b5b7fbe6edcc548d6e8942b4a0e",
+      "bytes": 17323489,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/approach-turned-cart/frames/God of War_frame29899.png",
+          "sha256": "4bcd06b475f7319b49a751c7ae612b98c1cef76a6adcf454a5609a883888564a"
+        },
+        {
+          "member": "pcsx2/approach-turned-cart/frames/God of War_frame29957.png",
+          "sha256": "a814620399934e4c45b06540862f9a5a8348c5c225863ebea91d89ecb99d8cef"
+        },
+        {
+          "member": "pcsx2/approach-turned-cart/frames/God of War_frame30015.png",
+          "sha256": "74ee801508adff3759ce5461e8d11a8a0fc47f1b3593f5af785bdbd32117f8f7"
+        },
+        {
+          "member": "pcsx2/approach-turned-cart/frames/God of War_frame30102.png",
+          "sha256": "83b103d226b1bd7ce77d826dec7a521c03ec0e9765eee769e2d0c54f2d4e00c9"
+        }
+      ],
+      "state_member": "pcsx2/approach-turned-cart/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C938": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C938-athens-unload-turntable/C938-athens-unload-turntable-proof.zip",
+      "sha256": "698143689f0ba504d194530d3a70ed0c647179fad6811ecbe557d04c581795f0",
+      "bytes": 50377257,
+      "files": 44
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 336601088
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C938-athens-unload-turntable. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c938-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/approach-turned-cart.json",
+      "python3 -B <case>/run.py native --plan <case>/push-into-hall.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/approach-turned-cart.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/push-into-hall.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C938-athens-unload-turntable-proof.zip"
+    ]
+  },
+  "limits": "The post-turn cart orientation and the position near the plate are visible. Moving the ballista off the plate requires a successful grip."
+}

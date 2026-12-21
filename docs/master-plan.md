@@ -1118,9 +1118,39 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Após os ajustes laterais do C936, a aproximação pelo lado da entrada
   aciona a alavanca no C937. A placa gira com a balista e a escada desce
   nos dois runtimes. Os checkpoints retomam após o primeiro giro carregado.
-  O alinhamento para abrir a porta reforçada segue em validação.
   [C936](evidence/gow1-athens-loaded-lever-alignment-c936.json) ·
   [C937](evidence/gow1-athens-first-loaded-turn-c937.json).
+  O C938 preserva a aproximação à balista virada. No C939, o R2 no primeiro
+  aviso permite estacioná-la no corredor, com espaço visível entre a base
+  e o disco. O C940 gira a placa vazia de volta e recolhe a escada nos dois
+  runtimes.
+  [C938](evidence/gow1-athens-turned-ballista-approach-c938.json) ·
+  [C939](evidence/gow1-athens-ballista-off-disc-c939.json) ·
+  [C940](evidence/gow1-athens-empty-disc-with-cart-parked-c940.json).
+  O C941 aproxima a balista do centro da placa com a orientação do
+  primeiro giro. No C942, a placa gira e a escada desce nos dois runtimes.
+  No Reloaded, a balista passa a apontar ao longo do corredor. No PCSX2,
+  ela permanece transversal com esse posicionamento.
+  [C941](evidence/gow1-athens-ballista-reloaded-c941.json) ·
+  [C942](evidence/gow1-athens-second-loaded-turn-c942.json).
+  O C943 registra o projétil transversal no PCSX2 com a porta ao fundo
+  e alinha a balista do Reloaded no corredor.
+  [C943](evidence/gow1-athens-ballista-alignment-probe-c943.json).
+  No C944, o disparo do Reloaded abre a porta reforçada e revela a escada.
+  O controle no PCSX2 recua ao C941 e avança a base da balista sobre o
+  disco. Esse checkpoint fica preservado para repetir o acionamento.
+  [C944](evidence/gow1-athens-reloaded-door-and-reference-seat-c944.json).
+  No C945, o acionamento frontal a partir da base reposicionada faz a
+  balista virar com a placa no PCSX2. Os quadros no corredor confirmam
+  a direção do projétil. O Reloaded chega ao pé da escada da porta aberta.
+  [C945](evidence/gow1-athens-reference-turn-after-reseat-c945.json).
+  No C946, o PCSX2 alinha a balista e abre a mesma porta com um disparo.
+  O Reloaded atravessa o arco e chega ao corredor iluminado à direita.
+  [C946](evidence/gow1-athens-ballista-door-both-runtimes-c946.json).
+  No C947, o PCSX2 atravessa o arco aberto e chega à passagem interna.
+  O Reloaded prossegue pelo corredor iluminado. Os dois estados de
+  retomada ficam depois da porta.
+  [C947](evidence/gow1-athens-paired-arch-crossing-c947.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "id": "C940",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Reset the empty plate after parking the once-turned ballista away from it in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-ballista-off-disc-c939.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "back-to-rim": "The same inputs leave the parked ballista behind and reach the open doorway next to the clear ring. The ring and the approach to the mechanism are visible in both sets of captures.",
+    "return-empty-plate": "The same short approach and R2 sequence activate the lever. The cutscene shows the empty plate turning back and the ladder retracting. Both checkpoints resume at the lever. Health stays at 80 in Reloaded and 90 in PCSX2."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "back-to-rim": {
+        "frame": 78036,
+        "stop": [
+          78037,
+          383951389681,
+          "frame limit reached"
+        ],
+        "seed_sha256": "2979bf5f5670f423e71f5db954c6505131c20a3f52a36294137b640cb6b86d93",
+        "sha256": "3627e14797f6e0f57f19b147b32182ed395458daba1733d56ac6dfb4172411bd",
+        "bytes": 44757675,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/back-to-rim/frames/frame_77814.ppm",
+            "sha256": "2f6f19656d70856116c52183090ed1df0307ca4fbfb7997fe57b245f1504b310"
+          },
+          {
+            "member": "native/back-to-rim/frames/frame_77922.ppm",
+            "sha256": "9c89c03b9267461d5f991f856bd75efaaaedfa3d9b821a868786f6ff9ddf3cf6"
+          },
+          {
+            "member": "native/back-to-rim/frames/frame_78030.ppm",
+            "sha256": "5690045b864792f011cfaf93bd59c55a3db5ebf2a1a221d9ec58d43fe61e27a8"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "back-to-rim": {
+        "frame": 31239,
+        "stop": [
+          31239,
+          153699304071,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7ceddf580e023be896d752f44e97fdc43e4365cc99ce3c82d146a89702c0bd2d",
+        "sha256": "c2325b7569414dfb6dd29b8715ca42afc97fa3d20b3a729a122956fb89b2df09",
+        "bytes": 17145349,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/back-to-rim/frames/God of War_frame31023.png",
+            "sha256": "774f929f6aa177c31d84848739f6a0162e1e0b7901ba15e4a2a51dbcfa6847f2"
+          },
+          {
+            "member": "pcsx2/back-to-rim/frames/God of War_frame31131.png",
+            "sha256": "17f25a0e92a907bca25d26c5c5f144a285f0dbd5d50f8a44b461df2a7ff67638"
+          },
+          {
+            "member": "pcsx2/back-to-rim/frames/God of War_frame31212.png",
+            "sha256": "815cc949004bc4522f640a677eed0d0ebfd029aeeb04cfd6a625e24514da7f5d"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "empty_reset_checkpoints": {
+    "reloaded": {
+      "frame": 78638,
+      "stop": [
+        78639,
+        386913301922,
+        "frame limit reached"
+      ],
+      "seed_sha256": "3627e14797f6e0f57f19b147b32182ed395458daba1733d56ac6dfb4172411bd",
+      "sha256": "0975cc80d09aead9d16c0c0762f024a8deabca5a3b7d2b89d165774bee243f5f",
+      "bytes": 44218543,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/return-empty-plate/frames/frame_78039.ppm",
+          "sha256": "2a24f16ecb0ee6b8a8b33dfc1a8acf69bcd78b464a4b84863ca63acbd9d50c43"
+        },
+        {
+          "member": "native/return-empty-plate/frames/frame_78177.ppm",
+          "sha256": "a9f6aead28088e5e764e85875c428c02658b65c7df8e2fbd414ee48d4be1affd"
+        },
+        {
+          "member": "native/return-empty-plate/frames/frame_78246.ppm",
+          "sha256": "149b186c2ef9e1a571dcf403820f59cb8ed86162ae6b906a752b1bfd1d3dfa92"
+        },
+        {
+          "member": "native/return-empty-plate/frames/frame_78315.ppm",
+          "sha256": "05d9a0cb94c11c8b81ab01355bd4c13315c4e1a408a25bee6a5ad62d5bbe0c9c"
+        },
+        {
+          "member": "native/return-empty-plate/frames/frame_78384.ppm",
+          "sha256": "d148f949edd4f626b0e23ef019037b737f4d25afbc7a5c487428641d88f02cc4"
+        },
+        {
+          "member": "native/return-empty-plate/frames/frame_78591.ppm",
+          "sha256": "24e327d9f0a9a090f392b06b171c1d150ec2c1dd3283a51c0e1a2d9a5bb58957"
+        }
+      ],
+      "state_member": "native/return-empty-plate/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 31841,
+      "stop": [
+        31841,
+        156661216311,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c2325b7569414dfb6dd29b8715ca42afc97fa3d20b3a729a122956fb89b2df09",
+      "sha256": "533bc190d72fa9b760ab03ef3c8c45040b326dbd571a81bce9109dd9106a81e6",
+      "bytes": 16871502,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/return-empty-plate/frames/God of War_frame31257.png",
+          "sha256": "0a1540ef6792f3d6b89cf727f095914a34efe068438d52522cdf4a6054a01121"
+        },
+        {
+          "member": "pcsx2/return-empty-plate/frames/God of War_frame31395.png",
+          "sha256": "a4c38ecdcd353f99cd66c4e3ff1f56b5e4f3bbf1dd704ddedec9c793231cf21d"
+        },
+        {
+          "member": "pcsx2/return-empty-plate/frames/God of War_frame31464.png",
+          "sha256": "e3f2dba14185553684fb3a8b0cff532ad4ce6ad99425217811da7c0cb6ac6bd3"
+        },
+        {
+          "member": "pcsx2/return-empty-plate/frames/God of War_frame31533.png",
+          "sha256": "b14c5fa2e50c5f30d1402e8d5e3fd23d09207283c80df27b185d40e0ad5bdaf5"
+        },
+        {
+          "member": "pcsx2/return-empty-plate/frames/God of War_frame31602.png",
+          "sha256": "f9cbe771a2901244caa8a20ece94933dff79694c317eecd69b253e2305fbcfd0"
+        },
+        {
+          "member": "pcsx2/return-empty-plate/frames/God of War_frame31809.png",
+          "sha256": "bd9519cf8b979510ee3f8d452c26a7cb43de1ffaa1e86bdee0200c0ec9118fa0"
+        }
+      ],
+      "state_member": "pcsx2/return-empty-plate/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C940": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C940-athens-return-to-empty-disc/C940-athens-return-to-empty-disc-proof.zip",
+      "sha256": "4a372e3aade796ae1c575e3c276428a3afb42fc0caa3533cb5c563cfe8cc41e3",
+      "bytes": 48130409,
+      "files": 46
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 335421440
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C940-athens-return-to-empty-disc. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c940-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/back-to-rim.json",
+      "python3 -B <case>/run.py native --plan <case>/return-empty-plate.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/back-to-rim.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/return-empty-plate.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C940-athens-return-to-empty-disc-proof.zip"
+    ]
+  },
+  "limits": "This case covers the empty return turn after the cart was parked. Loading it a second time and opening the reinforced door remain unverified."
+}

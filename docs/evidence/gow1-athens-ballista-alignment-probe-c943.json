@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "C943",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Compare the ballista orientation after the second lever operation and align the Reloaded cart with the hall.",
+  "parent": "docs/evidence/gow1-athens-second-loaded-turn-c942.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "grip-on-the-side": "The same inputs bring both players back to the cart. In Reloaded the held R2 moves the cart into the hall, with the bolt facing the far door. In PCSX2 the avatar walks across the hall and the bolt is visible pointing across its path. The issue is observed at these placements.",
+    "center-and-step-back": "Reloaded moves the cart farther from the ring and walks around the rear. The final view shows the cart aimed along the corridor. This additional alignment is specific to Reloaded because the PCSX2 cart is still transverse."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "grip-on-the-side": {
+        "frame": 80777,
+        "stop": [
+          80778,
+          397437438605,
+          "frame limit reached"
+        ],
+        "seed_sha256": "a85857972170ddc0e55148a6fffdd5755c8a009f99f1611ecb015db688b8b354",
+        "sha256": "12731035ecd9cbdf6994965cca69cee93ae83c45f59f4e0a2051a78cce5b2df2",
+        "bytes": 45498009,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/grip-on-the-side/frames/frame_80299.ppm",
+            "sha256": "d00ffc855af1e5a6173e52d7690b2adba1c5a7abb667f90bb386a055b9871cda"
+          },
+          {
+            "member": "native/grip-on-the-side/frames/frame_80417.ppm",
+            "sha256": "712c4fb860f9c9c7990d7dfa91272381902e3611cc8e5149189fcf85eb10c815"
+          },
+          {
+            "member": "native/grip-on-the-side/frames/frame_80535.ppm",
+            "sha256": "4bccbe838e994b6e028caeaa10afe6e33ff440f23ed941fe5921e64a91c612ca"
+          },
+          {
+            "member": "native/grip-on-the-side/frames/frame_80771.ppm",
+            "sha256": "d92ca6a7e134a28793e3f0d142f0891363bfbae2b7dca00560cd3c44c289c470"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {}
+  },
+  "alignment_checkpoints": {
+    "reloaded": {
+      "frame": 81213,
+      "stop": [
+        81214,
+        399582610927,
+        "frame limit reached"
+      ],
+      "seed_sha256": "12731035ecd9cbdf6994965cca69cee93ae83c45f59f4e0a2051a78cce5b2df2",
+      "sha256": "1ca0bd814c925901401f41c0f75a9c8716f9425c4773b902f19cfe5d03a01dc0",
+      "bytes": 44986371,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/center-and-step-back/frames/frame_80800.ppm",
+          "sha256": "2e0a0d8efe376fc4f9c7209d78d02ab6bb7f06e0d4df084ae6c98778c25e2c1f"
+        },
+        {
+          "member": "native/center-and-step-back/frames/frame_81000.ppm",
+          "sha256": "6fee7faff47b9ec1a4e7314e2504c8ccf3928f02a365ae526aa983cbdab8cc9e"
+        },
+        {
+          "member": "native/center-and-step-back/frames/frame_81050.ppm",
+          "sha256": "a4976f1dcb325f38d1777d805594bdb19385cd7f444172db8c5aa67226336671"
+        },
+        {
+          "member": "native/center-and-step-back/frames/frame_81200.ppm",
+          "sha256": "da6841740ada1e44bf094cfa8ef5d5f8181953326a46a1d4e1f3a65328ce69d2"
+        }
+      ],
+      "state_member": "native/center-and-step-back/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 33980,
+      "stop": [
+        33980,
+        167185352991,
+        "frame limit reached"
+      ],
+      "seed_sha256": "31b9eeaad02ccb70eab1fac425e1f55b92809f09bf18e5a102b2701a3be4904d",
+      "sha256": "86296e9963437bc1769d0a32c52b24b0f74f81c361cc9096d25a0dd62daeb5b9",
+      "bytes": 17366783,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/grip-on-the-side/frames/God of War_frame33512.png",
+          "sha256": "5ce49654a31826b1a05690a8817d3f84d716b18df476bd2b6f276e1bf380b4ba"
+        },
+        {
+          "member": "pcsx2/grip-on-the-side/frames/God of War_frame33571.png",
+          "sha256": "cef3613d9f2707c7a10a1435baf7c735f90fd128a53a8d6d1d02bd006b309fd2"
+        },
+        {
+          "member": "pcsx2/grip-on-the-side/frames/God of War_frame33630.png",
+          "sha256": "41a428f5f39b07db954fca2bb1da8331e0968d67363645bd59e48108011c453e"
+        },
+        {
+          "member": "pcsx2/grip-on-the-side/frames/God of War_frame33689.png",
+          "sha256": "ac493717383087a9e5bcf0017b60dc501eb94a2835e384481dd405efa01d79ce"
+        },
+        {
+          "member": "pcsx2/grip-on-the-side/frames/God of War_frame33748.png",
+          "sha256": "2d6e5b92a1d762f23cd7a66219a2a078c656f0a869c5a62b63f0038a74f24668"
+        },
+        {
+          "member": "pcsx2/grip-on-the-side/frames/God of War_frame33925.png",
+          "sha256": "222b3888dbf0b20bda8170a8b1853e99111ef1f0ee5a8739648ebbee2e856f3b"
+        }
+      ],
+      "state_member": "pcsx2/grip-on-the-side/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C943": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C943-athens-square-up-ballista/C943-athens-square-up-ballista-proof.zip",
+      "sha256": "8f30ddbb706e78f2fbd905cc2da4341923a75bf9f8569505b0f35e4053fc35cd",
+      "bytes": 49390640,
+      "files": 37
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 285794304
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C943-athens-square-up-ballista. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c943-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/grip-on-the-side.json",
+      "python3 -B <case>/run.py native --plan <case>/center-and-step-back.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/grip-on-the-side.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C943-athens-square-up-ballista-proof.zip"
+    ]
+  },
+  "limits": "This establishes different cart orientations after the two original lever operations. The next reference control starts from the pre-turn C941 checkpoint and adjusts placement. Door opening remains to be validated."
+}

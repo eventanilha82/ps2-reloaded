@@ -472,9 +472,26 @@ Os dois avançam a balista sobre o anel e voltam à alavanca. A alavanca
 permanece em repouso nas amostras dessa aproximação.
 [Volta à alavanca](evidence/gow1-athens-loaded-disc-lever-approach-c935.json).
 A aproximação pelo lado da entrada aciona a alavanca nos dois runtimes.
-A balista muda de orientação sobre a placa e a escada desce. A abertura
-da porta reforçada segue em validação.
+A balista muda de orientação sobre a placa e a escada desce.
 [Primeiro giro com a balista](evidence/gow1-athens-first-loaded-turn-c937.json).
+Os dois runtimes estacionam a balista no corredor e voltam à alavanca.
+O acionamento gira a placa vazia de volta e recolhe a escada.
+[Retirada da balista](evidence/gow1-athens-ballista-off-disc-c939.json) ·
+[Retorno da placa](evidence/gow1-athens-empty-disc-with-cart-parked-c940.json).
+Os dois acionam a alavanca pela segunda vez com a balista junto à placa.
+No Reloaded, o projétil passa a apontar ao longo do corredor. No PCSX2,
+mantém a orientação transversal com esse posicionamento.
+[Segunda colocação](evidence/gow1-athens-ballista-reloaded-c941.json) ·
+[Segundo giro](evidence/gow1-athens-second-loaded-turn-c942.json).
+O Reloaded alinha a balista e abre a porta reforçada com um disparo.
+No PCSX2, o novo encaixe da base e a aproximação frontal permitem girar
+a balista na direção do corredor.
+[Porta e posicionamento](evidence/gow1-athens-reloaded-door-and-reference-seat-c944.json) ·
+[Giro com a base reposicionada](evidence/gow1-athens-reference-turn-after-reseat-c945.json).
+O PCSX2 alinha a balista e abre a mesma porta. Os dois atravessam o arco
+e preservam estados de retomada na passagem de dentro.
+[Abertura nas duas execuções](evidence/gow1-athens-ballista-door-both-runtimes-c946.json) ·
+[Travessia](evidence/gow1-athens-paired-arch-crossing-c947.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

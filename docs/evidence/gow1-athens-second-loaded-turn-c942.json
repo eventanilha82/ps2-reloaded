@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "id": "C942",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Compare the second lever operation after bringing the ballista back to the plate.",
+  "parent": "docs/evidence/gow1-athens-ballista-reloaded-c941.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "second-lever-approach": "The same analog approach and R2 sequence activate the lever in each run. The plate turns and the ladder descends in both. The Reloaded captures show the ballista turning with the plate. The PCSX2 view shows the plate turning next to the ballista. Both retained checkpoints are at the lever after the cutscene.",
+    "line-up-in-hall": "The movement returns to the ballista after the cutscene. The Reloaded bolt points down the hall, and the PCSX2 bolt points across it. The final poses beside the cart differ. The continuation retains the earlier checkpoints at the lever."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "line-up-in-hall": {
+        "frame": 80759,
+        "stop": [
+          80760,
+          397348876445,
+          "frame limit reached"
+        ],
+        "seed_sha256": "a85857972170ddc0e55148a6fffdd5755c8a009f99f1611ecb015db688b8b354",
+        "sha256": "22e067df60bb4783aea2cd2706f780ed0d38d59edcfbac1e4192bbf21d4d625c",
+        "bytes": 45370377,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/line-up-in-hall/frames/frame_80304.ppm",
+            "sha256": "33f143965f564b72fb8a3979de5710c01fa83ed232a7926b771ac99ab76915ed"
+          },
+          {
+            "member": "native/line-up-in-hall/frames/frame_80416.ppm",
+            "sha256": "172c4a6cdb13abcc97f7b1906d80831e529cb20cae2b81f1562d501db96c1b25"
+          },
+          {
+            "member": "native/line-up-in-hall/frames/frame_80528.ppm",
+            "sha256": "c4ce5adf4d1535a3a855540ad47ee796d676ffbfb599d838f7c49921ee93bd0a"
+          },
+          {
+            "member": "native/line-up-in-hall/frames/frame_80752.ppm",
+            "sha256": "29f3fd99b520c536289764f79a85f9448660be2a13f38c383fe49776dad6d690"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "line-up-in-hall": {
+        "frame": 33962,
+        "stop": [
+          33962,
+          167096790831,
+          "frame limit reached"
+        ],
+        "seed_sha256": "31b9eeaad02ccb70eab1fac425e1f55b92809f09bf18e5a102b2701a3be4904d",
+        "sha256": "21b8970b308850206c7aade299a96b8a21a41c069f953136e7c6c6b3353f704b",
+        "bytes": 17252816,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/line-up-in-hall/frames/God of War_frame33488.png",
+            "sha256": "9f9a5d2c432be4460098ec427e784369b2da4215c36785a415826f5f9b8e7b1f"
+          },
+          {
+            "member": "pcsx2/line-up-in-hall/frames/God of War_frame33600.png",
+            "sha256": "23a0ebef7a03ee9751e4087cc16220f498712b31da075e065536fdeaa8c250e8"
+          },
+          {
+            "member": "pcsx2/line-up-in-hall/frames/God of War_frame33712.png",
+            "sha256": "1ded9716ba7e0c1eedab89d169182393f5797226629f95568e009bc1c6ffc022"
+          },
+          {
+            "member": "pcsx2/line-up-in-hall/frames/God of War_frame33824.png",
+            "sha256": "f38f267e32deeb5aba7e55be9603d5bbd4876d86fa4a837df647c26ecce5df71"
+          },
+          {
+            "member": "pcsx2/line-up-in-hall/frames/God of War_frame33936.png",
+            "sha256": "a8226ca7de5efe846bf44e4ae79fc2b547c569f4672d082d4704d6d836d81ee8"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "second_loaded_turn_checkpoints": {
+    "reloaded": {
+      "frame": 80264,
+      "stop": [
+        80265,
+        394913417046,
+        "frame limit reached"
+      ],
+      "seed_sha256": "98bd5a0acce2a60d0450bc631b056ed7185f8a216447b5493c3eb9bec0e43813",
+      "sha256": "a85857972170ddc0e55148a6fffdd5755c8a009f99f1611ecb015db688b8b354",
+      "bytes": 44253467,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/second-lever-approach/frames/frame_79618.ppm",
+          "sha256": "f1491d2ce8810fbfbc86cd296a684aafc27ea5d6a887a30a4ad7a5b676176081"
+        },
+        {
+          "member": "native/second-lever-approach/frames/frame_79772.ppm",
+          "sha256": "cfcb6644e6bb0e41230ea99449593082b7a578a255ca909b7b4ecedb71182bef"
+        },
+        {
+          "member": "native/second-lever-approach/frames/frame_79849.ppm",
+          "sha256": "4b99123159d0e821562f3271a96371ccc0d588c926ecd508c10fdef21521f11b"
+        },
+        {
+          "member": "native/second-lever-approach/frames/frame_79926.ppm",
+          "sha256": "72eb5a83ad21848266a0bdcb9ca29f9ec01ac5eae61e4bedb9a51e0ed2a1f98a"
+        },
+        {
+          "member": "native/second-lever-approach/frames/frame_80234.ppm",
+          "sha256": "cc359419718624b7b0eda24624b9ef0667d34b750b1058864db854d5ef7b4c77"
+        }
+      ],
+      "state_member": "native/second-lever-approach/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 33467,
+      "stop": [
+        33467,
+        164661331431,
+        "frame limit reached"
+      ],
+      "seed_sha256": "a10f377ca95ed06bd6586e0bc2790075c7b3a4f781bcff589a685636145f06e3",
+      "sha256": "31b9eeaad02ccb70eab1fac425e1f55b92809f09bf18e5a102b2701a3be4904d",
+      "bytes": 16891904,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/second-lever-approach/frames/God of War_frame32802.png",
+          "sha256": "6a9a7dd18c1f0b900a7491c6d61b3c66ae6d7fa23d6ee9788040339eba3524d2"
+        },
+        {
+          "member": "pcsx2/second-lever-approach/frames/God of War_frame33033.png",
+          "sha256": "53bdc7d8dccaad2a21baf6f7ed72d84b405abed3fe0da8c45ef0bfe56d4369e2"
+        },
+        {
+          "member": "pcsx2/second-lever-approach/frames/God of War_frame33110.png",
+          "sha256": "c0d4969989f476eaf9b97700055e96c503a8a8e119ba45b4ca3445ee5b3d26e1"
+        },
+        {
+          "member": "pcsx2/second-lever-approach/frames/God of War_frame33187.png",
+          "sha256": "6547fed574ad54c13b1dc07da03f2a4e56ca106bdcfee3ba954f1c6a2ae55eec"
+        },
+        {
+          "member": "pcsx2/second-lever-approach/frames/God of War_frame33418.png",
+          "sha256": "5e7f9576b87e2ae8a8b987b49f08f1bf11301aa4f49f3d33c644ed4db89a5522"
+        }
+      ],
+      "state_member": "pcsx2/second-lever-approach/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C942": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C942-athens-second-loaded-turn/C942-athens-second-loaded-turn-proof.zip",
+      "sha256": "69f14e3a2410ce78d6294bf0ddef2b33a51012552334ebdc07ac4a5ae1e1b548",
+      "bytes": 49583311,
+      "files": 47
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 336343040
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C942-athens-second-loaded-turn. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c942-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/second-lever-approach.json",
+      "python3 -B <case>/run.py native --plan <case>/line-up-in-hall.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/second-lever-approach.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/line-up-in-hall.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C942-athens-second-loaded-turn-proof.zip"
+    ]
+  },
+  "limits": "The second loaded turn is confirmed in Reloaded. The PCSX2 ballista retains its transverse orientation with this placement. A more central placement provides a separate control for the reference."
+}

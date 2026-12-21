@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "id": "C939",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Remove the once-turned ballista from the plate in headless Reloaded GS/Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-turned-ballista-approach-c938.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "grip-at-first-prompt": "Both replays hold R2 earlier in the same approach and move the ballista toward the near end of the main hall. The bolt keeps its transverse direction.",
+    "park-in-hall": "A new R2 hold and continued movement take the cart farther along the same line. The final views leave the disc behind the cart, with a visible floor gap between the disc and the base. The cart orientation stays the same in both runtimes."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "grip-at-first-prompt": {
+        "frame": 77359,
+        "stop": [
+          77360,
+          380620468444,
+          "frame limit reached"
+        ],
+        "seed_sha256": "00282d2d86d23dea07d80e4e5d37827cb614c470fe530930520240f1c889f463",
+        "sha256": "09939439197e2684fb2a772f1787c5dd1b278ceccaf71273b429eaaf4c75189e",
+        "bytes": 45157557,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/grip-at-first-prompt/frames/frame_76930.ppm",
+            "sha256": "08fdda6170055b1b99008b4e688f53927eb7cda0c86a134209d6189e31ab3b4b"
+          },
+          {
+            "member": "native/grip-at-first-prompt/frames/frame_77126.ppm",
+            "sha256": "1b3734695d5b370a167d1fd4936cddd6e1433ae37cb4bb1c0dad9cbbd45aaf73"
+          },
+          {
+            "member": "native/grip-at-first-prompt/frames/frame_77322.ppm",
+            "sha256": "ffc9f93e15b8ef47c88bdb2f8cc6b3c75ac16a80d5d5310eb8107f4b87f0458c"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "grip-at-first-prompt": {
+        "frame": 30562,
+        "stop": [
+          30562,
+          150368382831,
+          "frame limit reached"
+        ],
+        "seed_sha256": "4f79519dd3ad93b18a8c94a27f1e7ba998ae8b5b7fbe6edcc548d6e8942b4a0e",
+        "sha256": "c12a25e5540fde6c4d5e8ca0e090ab8d28b9ea39b55e2e9f603a68eaa557d50f",
+        "bytes": 17294642,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/grip-at-first-prompt/frames/God of War_frame30135.png",
+            "sha256": "093f27e333b97ebf4c50346449d01caee8ecaf94081b991299cdd5951043a4b8"
+          },
+          {
+            "member": "pcsx2/grip-at-first-prompt/frames/God of War_frame30331.png",
+            "sha256": "a78fca0a101a9aa07cd53a4caf36ca4cfae0e7350d5e52954c828f5a6fc943a0"
+          },
+          {
+            "member": "pcsx2/grip-at-first-prompt/frames/God of War_frame30527.png",
+            "sha256": "7de938aa6bf550e873a05722860a87f6fce22856812c2437c7a4500196ddc6ea"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "off_plate_checkpoints": {
+    "reloaded": {
+      "frame": 77801,
+      "stop": [
+        77802,
+        382795161487,
+        "frame limit reached"
+      ],
+      "seed_sha256": "09939439197e2684fb2a772f1787c5dd1b278ceccaf71273b429eaaf4c75189e",
+      "sha256": "2979bf5f5670f423e71f5db954c6505131c20a3f52a36294137b640cb6b86d93",
+      "bytes": 45292234,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/park-in-hall/frames/frame_77400.ppm",
+          "sha256": "4f8fc2ac01406783abe7c80a92ff230dd11d46a96f456ad3453de0bed2424405"
+        },
+        {
+          "member": "native/park-in-hall/frames/frame_77550.ppm",
+          "sha256": "65f268bf3ce500ededf05bdc7df17224e9104301db0d16934048e1277fb198b0"
+        },
+        {
+          "member": "native/park-in-hall/frames/frame_77600.ppm",
+          "sha256": "64c2f1d077252789db40d490fd838dd0df2db8a9e1380e561afa2750004e4fbc"
+        },
+        {
+          "member": "native/park-in-hall/frames/frame_77800.ppm",
+          "sha256": "1bab9c1eec3c08f02f85e8b4d135ca9e0f3a39b0df8e55e820737e3080a00c85"
+        }
+      ],
+      "state_member": "native/park-in-hall/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 31004,
+      "stop": [
+        31004,
+        152543075871,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c12a25e5540fde6c4d5e8ca0e090ab8d28b9ea39b55e2e9f603a68eaa557d50f",
+      "sha256": "7ceddf580e023be896d752f44e97fdc43e4365cc99ce3c82d146a89702c0bd2d",
+      "bytes": 17318787,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/park-in-hall/frames/God of War_frame30600.png",
+          "sha256": "4f831de1857ec906ab297591bcb74120f3e2cbcb9a145a229e988649bffc99ac"
+        },
+        {
+          "member": "pcsx2/park-in-hall/frames/God of War_frame30750.png",
+          "sha256": "b13ce09a28559d4029dd9b8c8cc1a4de8e9f029c2333aa7721b75db1dc29e9f2"
+        },
+        {
+          "member": "pcsx2/park-in-hall/frames/God of War_frame30800.png",
+          "sha256": "4e96e70a36d1b94a255ada7b501962a7c0d293f1025a504d4b0d21976cd12e85"
+        },
+        {
+          "member": "pcsx2/park-in-hall/frames/God of War_frame31000.png",
+          "sha256": "6835955bfa63651905b0fd646aedccca99300dd28ab0c968cd0af59bb9f887d0"
+        }
+      ],
+      "state_member": "pcsx2/park-in-hall/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C939": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C939-athens-off-disc/C939-athens-off-disc-proof.zip",
+      "sha256": "f692241955640bd28b25347acdab6756fb178ba9a61a8898ee9e86a9c9a29204",
+      "bytes": 49422931,
+      "files": 42
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 338968576
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Use the repository root as the working directory and set <case> to .work/m5-hydra-phase/2026-12-20/C939-athens-off-disc. In a fresh private case directory restore only run.py, inputs.json, selection.json and the referenced plan JSON files from method/ by basename. Keep the original proof outside <case>.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c939-mac.",
+      "python3 -B <case>/run.py prepare",
+      "python3 -B <case>/run.py native --plan <case>/grip-at-first-prompt.json",
+      "python3 -B <case>/run.py native --plan <case>/park-in-hall.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/grip-at-first-prompt.json",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/park-in-hall.json",
+      "python3 -B <case>/run.py seal",
+      "After reviewing the new proof, retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C939-athens-off-disc-proof.zip"
+    ]
+  },
+  "limits": "The plate is visibly clear at the end of these replays. Operating the lever while the ballista is parked is the next separate control."
+}
