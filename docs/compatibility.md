@@ -562,6 +562,9 @@ Os dois abrem o baú azul e recuperam magia. Os mesmos comandos levam à
 rampa e ao indicador R2 diante da ponte. As retomadas ficam junto à
 coluna quebrada, com a interação e a travessia pendentes.
 [Ponte levadiça](evidence/gow1-athens-drawbridge-approach-c991.json).
+Na retomada, R2 aciona a cena do guarda. Após o diálogo, os dois usam a
+Fúria de Zeus com os mesmos comandos. A porta abre e a descida da ponte
+começa. A travessia segue aberta. [Guarda](evidence/gow1-athens-drawbridge-guard-c992.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

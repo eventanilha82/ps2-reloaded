@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "id": "C992",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-drawbridge-approach-c991.json",
+  "scope": "GoW I SCUS-97399. Activation of the drawbridge guard scene and Zeus\u2019s Fury in headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "plan_order": [
+    "return-marker.json",
+    "marker-press.json",
+    "dialogue-end.json",
+    "zeus-cast.json"
+  ],
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 9699,
+        "bytes": 44722915,
+        "sha256": "6278209b2a4dba61e31ace421e5adfae16411784a03083d88a0980d4297ed2d5",
+        "member": "native/drawbridge-step/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stops": {
+        "return-marker": {
+          "stop": [
+            10180,
+            50086806841,
+            "frame limit reached"
+          ],
+          "saved_frame": 10179,
+          "seed_sha256": "6278209b2a4dba61e31ace421e5adfae16411784a03083d88a0980d4297ed2d5",
+          "health_meter": 58
+        },
+        "marker-press": {
+          "stop": [
+            10612,
+            52212298681,
+            "frame limit reached"
+          ],
+          "saved_frame": 10611,
+          "seed_sha256": "548d646cc4b72163f8793232697a1344ea950f2ef55304c8bb0e8b51b99b1996",
+          "health_meter": 58
+        },
+        "dialogue-end": {
+          "stop": [
+            11260,
+            55400536442,
+            "frame limit reached"
+          ],
+          "saved_frame": 11259,
+          "seed_sha256": "16f91384b98c0878df1fb80921b9aa6a736721642b0f73aa75479750da8971fa",
+          "health_meter": 58
+        },
+        "zeus-cast": {
+          "stop": [
+            11908,
+            58588774206,
+            "frame limit reached"
+          ],
+          "saved_frame": 11907,
+          "seed_sha256": "ef68a4da172dc5e016cd9edfb8dc7e236b290b428e9b1cb4532eb0e8c61a2c38",
+          "health_meter": 58
+        }
+      },
+      "bridge_sequence_checkpoint": {
+        "frame": 11907,
+        "bytes": 44179188,
+        "sha256": "edff68b541371505f50961bbfb0a27068ba8f1ac826b2f46f4166d38365dab4f",
+        "member": "native/zeus-cast/end.state"
+      },
+      "representative_captures": {
+        "return-marker": [
+          {
+            "member": "native/return-marker/frames/frame_09720.ppm",
+            "sha256": "85f476bb63b71b68d806bef2dfce16c82741298a66551e5e5977068d04c55bcc"
+          },
+          {
+            "member": "native/return-marker/frames/frame_10152.ppm",
+            "sha256": "1201f220f0263b2be0b0b85ca0579748be76f5d84b82661594197fee81f9db3c"
+          }
+        ],
+        "marker-press": [
+          {
+            "member": "native/marker-press/frames/frame_10224.ppm",
+            "sha256": "37de1f91ad76937f1916905eccbbd968fd8dc65fa8d94edc31c5a210c5f152ca"
+          },
+          {
+            "member": "native/marker-press/frames/frame_10320.ppm",
+            "sha256": "c34ff4fb57b1e302b6a49abf56ebfbd580fe838d8cd56eeb0b321447bf86359f"
+          },
+          {
+            "member": "native/marker-press/frames/frame_10560.ppm",
+            "sha256": "0a4de660eb87ec39abe8fb12c01b2187cdaace63333cd5bbe1ff9e4b30897253"
+          },
+          {
+            "member": "native/marker-press/frames/frame_10608.ppm",
+            "sha256": "a94af48137f072efb1a95cc2668b6ceba6559b85b0b5efb223e44bdc975d5682"
+          }
+        ],
+        "dialogue-end": [
+          {
+            "member": "native/dialogue-end/frames/frame_10728.ppm",
+            "sha256": "6a51324b60fc1e78bc477ea097ad1a204013cef9a0432e989a855884c2c8f8d2"
+          },
+          {
+            "member": "native/dialogue-end/frames/frame_10944.ppm",
+            "sha256": "b7c6250c1487bc699ce090df278bf53ea9908b929983154c0d53a9b4ffeeb7f6"
+          },
+          {
+            "member": "native/dialogue-end/frames/frame_11232.ppm",
+            "sha256": "0f65d3981390ded3de1f2ef4912f3b1128aa78a4bf040cc13492a743cfde3099"
+          }
+        ],
+        "zeus-cast": [
+          {
+            "member": "native/zeus-cast/frames/frame_11376.ppm",
+            "sha256": "d722be518bb079a4ba17c7045acbc7fc532d231cfe04f8d786333c56d399e910"
+          },
+          {
+            "member": "native/zeus-cast/frames/frame_11448.ppm",
+            "sha256": "af455739d546c1f758d0ba968e313c3707ae4f0f76bab51a08f40c559b4f6870"
+          },
+          {
+            "member": "native/zeus-cast/frames/frame_11520.ppm",
+            "sha256": "736716ffad846d935bba40731e1322b48621f0ba551f809561377c95e388e0bb"
+          },
+          {
+            "member": "native/zeus-cast/frames/frame_11664.ppm",
+            "sha256": "ae310dd3a896cdd5ad8327b1db80ef71f4ddc62ecc07419efea8db6fbf50b3b8"
+          },
+          {
+            "member": "native/zeus-cast/frames/frame_11880.ppm",
+            "sha256": "be59edfca107f5414f7a1005dba9f193b125f993c3ece53e6e9acbb45e253fb0"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 8307,
+        "bytes": 16893808,
+        "sha256": "ea176945e8cf96aa963fd786e56d280747b484e09527bd8c516198dc1a0d2e2d",
+        "member": "pcsx2/drawbridge-step/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stops": {
+        "return-marker": {
+          "stop": [
+            8787,
+            43232769831,
+            "frame limit reached"
+          ],
+          "saved_frame": 8787,
+          "seed_sha256": "ea176945e8cf96aa963fd786e56d280747b484e09527bd8c516198dc1a0d2e2d",
+          "health_meter": 68
+        },
+        "marker-press": {
+          "stop": [
+            9219,
+            45358261671,
+            "frame limit reached"
+          ],
+          "saved_frame": 9219,
+          "seed_sha256": "fdfbad9fbf138c4f8d49a8e6fca3b881d106a5412e42fac4ad82e7791fe00825",
+          "health_meter": 68
+        },
+        "dialogue-end": {
+          "stop": [
+            9867,
+            48546499431,
+            "frame limit reached"
+          ],
+          "saved_frame": 9867,
+          "seed_sha256": "e0fa60a68ef835e267476bb11fbe7e834b5549b4c43d0d7c3dbd90d1779ec1f6",
+          "health_meter": 68
+        },
+        "zeus-cast": {
+          "stop": [
+            10515,
+            51734737191,
+            "frame limit reached"
+          ],
+          "saved_frame": 10515,
+          "seed_sha256": "fe417ca89d5a690add130ff16c6598470eec8394dea24e980f8d0229daa73d66",
+          "health_meter": 68
+        }
+      },
+      "bridge_sequence_checkpoint": {
+        "frame": 10515,
+        "bytes": 16741845,
+        "sha256": "a8665760a25d9ded65d98e2541765ed66067a081c5f3768531760b6a019e2ece",
+        "member": "pcsx2/zeus-cast/reference-end.p2s"
+      },
+      "representative_captures": {
+        "return-marker": [
+          {
+            "member": "pcsx2/return-marker/frames/God of War_frame08370.png",
+            "sha256": "b743b92859b83fa7e4011ac53ae6d69809397f84d5b898d8b3957a87101b8c79"
+          },
+          {
+            "member": "pcsx2/return-marker/frames/God of War_frame08748.png",
+            "sha256": "c342bdcaace58df22978f76e333518be436f3a08eb963d932a014d65720d10cd"
+          }
+        ],
+        "marker-press": [
+          {
+            "member": "pcsx2/marker-press/frames/God of War_frame08880.png",
+            "sha256": "9432a25066f29250dffdb481ab1a605dd1b801fe7b09cd4bf3df32730115b43d"
+          },
+          {
+            "member": "pcsx2/marker-press/frames/God of War_frame09168.png",
+            "sha256": "1fe5c298e2e71b8cba88c47f20ff14be2d54fdf813e555691cc74936d7e0e97f"
+          },
+          {
+            "member": "pcsx2/marker-press/frames/God of War_frame09216.png",
+            "sha256": "f367d755ff0644c197117b53ca89c88932d3472c017e2ba9da8d597374997d29"
+          }
+        ],
+        "dialogue-end": [
+          {
+            "member": "pcsx2/dialogue-end/frames/God of War_frame09288.png",
+            "sha256": "43b420a7d1a4f38f034ee6ddc06bb61a194b1cc60e047bc9d8e7d82dc442ec3d"
+          },
+          {
+            "member": "pcsx2/dialogue-end/frames/God of War_frame09576.png",
+            "sha256": "4775c8d6d49b329bbf8381c2b3dc2151a8301c4dd546f6fad2c3fafc59b4d8dc"
+          },
+          {
+            "member": "pcsx2/dialogue-end/frames/God of War_frame09864.png",
+            "sha256": "e1f3813bd2acdab7e74710790eea0fb71e9b46ea063c92bb245244cc561b747e"
+          }
+        ],
+        "zeus-cast": [
+          {
+            "member": "pcsx2/zeus-cast/frames/God of War_frame10008.png",
+            "sha256": "8900a4aa6049b3b57de9843b15c9730b8164df99c773a460cf4944a4d9df9efd"
+          },
+          {
+            "member": "pcsx2/zeus-cast/frames/God of War_frame10080.png",
+            "sha256": "428f06623eb3d1a6e6236d9af598fd59b65e3043ef113c925f48a054c9e3ce98"
+          },
+          {
+            "member": "pcsx2/zeus-cast/frames/God of War_frame10152.png",
+            "sha256": "0ffe11113e6f175a0ff95ff199b707cb4f118454056a3c793e48c549088018f1"
+          },
+          {
+            "member": "pcsx2/zeus-cast/frames/God of War_frame10224.png",
+            "sha256": "685412931620466ba55ebdf2072a71a5849c4377d6caff438b34dc6caf75c079"
+          },
+          {
+            "member": "pcsx2/zeus-cast/frames/God of War_frame10512.png",
+            "sha256": "5a092e712b69c4004d78303fac89c57b230bfc689c90f7b57e7b92ead40f46ff"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "The first shared schedule leaves Kratos centered on the near side of the gap. A second short advance with R2 brings up the scene with the guard holding the lever, visible at Reloaded frame 10560 and PCSX2 frame 9168.",
+    "Both progress through the scene under neutral input. The shared follow-up selects Zeus\u2019s Fury with Down, aims with L2 and casts with Square. Both show a lightning strike on the far side and the doorway open.",
+    "The guard is gone from the lever in the next close-up. The runs stop during the bridge sequence, with the mechanism visible at Reloaded frame 11880 and PCSX2 frame 10512. Both test cards keep their input hashes."
+  ],
+  "limits": [
+    "The bridge crossing, the next area and a new memory card save remain open. Both retained states are partway through the bridge sequence.",
+    "The comparison establishes the observed interaction and the strike-triggered transition. Campaign, cross-runtime state and timing parity have separate acceptance."
+  ],
+  "scratch": {
+    "budget_bytes": 671088640,
+    "allocated_bytes_moved": 593870848
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C992-athens-guard/C992-athens-guard-proof.zip",
+    "sha256": "dd3bd74946b359868ce660f5577a3d00516ed3ab576f5179cc22d5e5100860ed",
+    "bytes": 63123418,
+    "files": 84
+  },
+  "reproduction": [
+    "Keep C991-athens-drawbridge/qualified.json, its sealed archive, the C977 save archive and the local runners, read-only inputs and dependency chain used by C991. Restore method/run.py, method/selection.json and the four plan files from the C992 proof by basename into a new sibling of C991.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c992-mac. Then run python3 -B <case>/run.py prepare.",
+    "For each runtime run the plans in method/selection.json order using python3 -B <case>/run.py <side> --plan <case>/<plan>. Allow each runner to provide its own process isolation. Seal with python3 -B <case>/run.py seal and verify both selected states and card hashes before retiring scratch."
+  ]
+}

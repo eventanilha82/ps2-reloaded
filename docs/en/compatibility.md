@@ -566,6 +566,9 @@ Both open the blue chest and refill their magic. The same inputs take
 them up the ramp to the R2 prompt at the bridge. The checkpoints are by
 the broken column, with interaction and crossing still pending.
 [Drawbridge](../evidence/gow1-athens-drawbridge-approach-c991.json).
+On resume, R2 triggers the guard scene. After the dialogue, both cast
+Zeus’s Fury using the same inputs. The door opens and the bridge starts
+lowering. The crossing remains open. [Guard](../evidence/gow1-athens-drawbridge-guard-c992.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

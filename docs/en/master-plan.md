@@ -1236,6 +1236,9 @@ open while independent work may continue.
   In C991, both open the blue chest, refill magic and ascend the ramp
   to the bridge's R2 prompt. Dialogue, the crossing and the next save
   remain open. [C991](../evidence/gow1-athens-drawbridge-approach-c991.json).
+  In C992, R2 triggers the guard scene and Zeus’s Fury opens the door
+  and starts lowering the bridge in both runtimes. The checkpoints sit
+  during that sequence, before the crossing. [C992](../evidence/gow1-athens-drawbridge-guard-c992.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
