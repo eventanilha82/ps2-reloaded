@@ -380,6 +380,11 @@ voltam ao mesmo ponto de gravação e preservam os hashes dos cartões.
 [PCSX2 → Reloaded](evidence/gow1-athens-treasure-room-save-c884.json) ·
 [Reloaded → PCSX2](evidence/gow1-athens-treasure-room-reciprocal-c886.json).
 
+Em *Treasure Room*, os dois replays usam o mesmo cartão gravado pelo
+Reloaded. Cada runtime alcança a escada, sobe pela abertura e chega ao
+telhado. Os checkpoints preservam o cartão de teste.
+[Escada de Treasure Room](evidence/gow1-athens-treasure-ladder-c898.json).
+
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
 de analógico encerra a petrificação em testes com retomadas.

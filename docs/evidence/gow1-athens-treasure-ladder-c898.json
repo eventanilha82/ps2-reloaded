@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "id": "C898",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399 from Treasure Room to the roof in Reloaded headless Metal 2× and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-treasure-room-reciprocal-c886.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "C897": "The Reloaded checkpoint displays Save Complete. Movement alone leaves the menu open. Cross returns to play, and breaking the vases opens the approach to the ladder. In PCSX2, the direct approach stops among the vases.",
+    "C898": "Reloaded continues up the ladder. PCSX2 backs away, goes around the vases to the right, then moves left to the foot of the ladder. A final rightward adjustment and Cross lead into the climb. Both step out through the same roof hatch and retain separate checkpoints on the roof."
+  },
+  "intermediate_checkpoints": {
+    "reloaded": {
+      "frame": 53081,
+      "stop": [
+        53082,
+        261169795086,
+        "frame limit reached"
+      ],
+      "sha256": "4b2ef61745850942f4e98f812af3e7164ad07683ce99e20a5160d3893a60227a",
+      "bytes": 45258645,
+      "state_member": "native/clear-gap/end.state"
+    },
+    "pcsx2": {
+      "frame": 2940,
+      "stop": [
+        2940,
+        14464828191,
+        "frame limit reached"
+      ],
+      "sha256": "298615e504a4d7f99861dcc8eaad88886d72bcd481af8f39dc9ed1f5b9b97775",
+      "bytes": 16184711,
+      "state_member": "pcsx2/exit-left/reference-end.p2s"
+    }
+  },
+  "rooftop_checkpoints": {
+    "reloaded": {
+      "frame": 53441,
+      "stop": [
+        53442,
+        262941038283,
+        "frame limit reached"
+      ],
+      "sha256": "f0b92a65c279f3b56515ed3bf7dc36242136077862c884d12ec0b34f8af8a4f5",
+      "bytes": 44585182,
+      "state_member": "native/climb/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "ladder": {
+          "member": "native/climb/frames/frame_53328.ppm",
+          "sha256": "3941622f477fd348fd23922f12be36a774f94741503d905ff7c1488881a8fb13"
+        },
+        "roof": {
+          "member": "native/climb/frames/frame_53376.ppm",
+          "sha256": "ed0126cc6ade7069a418a4ac1e6b495118da9b2291309246be1d88375392b99c"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 4330,
+      "stop": [
+        4330,
+        21303794991,
+        "frame limit reached"
+      ],
+      "sha256": "2a5567306e0dd8024acaf904c6cbce1b1ed1eecb32185e964a8acff9bab1c47e",
+      "bytes": 16359544,
+      "state_member": "pcsx2/climb/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "ladder": {
+          "member": "pcsx2/climb/frames/God of War_frame04212.png",
+          "sha256": "3da600486704d935d924cdfbdd6fb29d4aca4cac9abdc3d30279f48848b84d66"
+        },
+        "roof": {
+          "member": "pcsx2/climb/frames/God of War_frame04264.png",
+          "sha256": "b12208e0d8f7b582f7ece76693aa115b3c75075a968052591e953aa1be048d25"
+        }
+      }
+    }
+  },
+  "proofs": {
+    "C897": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C897-athens-treasure-room/C897-athens-treasure-room-proof.zip",
+      "sha256": "d4d129bc08928e9e742120273aa7c6bc90b3b4661c3f7dc9edbbe9d91b44277e",
+      "bytes": 46938284,
+      "files": 58
+    },
+    "C898": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C898-athens-treasure-ladder/C898-athens-treasure-ladder-proof.zip",
+      "sha256": "8ce6fce7e50ea18b4951f2de6998eda123faacfaae12706d0941a7c95e71a5b2",
+      "bytes": 44844328,
+      "files": 46
+    }
+  },
+  "scratch": {
+    "C897": {
+      "budget_bytes": 469762048,
+      "allocated_bytes_moved": 441360384
+    },
+    "C898": {
+      "budget_bytes": 402653184,
+      "allocated_bytes_moved": 299511808
+    },
+    "identical_unused_card_moved_bytes": 8650752
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Keep the C886 proof and its sibling qualified.json, the C417 reference materials, the pinned native runner and the read-only ISO. When restoring C886 qualified.json, use index.json as results and the documented file, SHA-256 and bytes as proof, with files taken from members. Restore the helpers, method/run.py, method/selection.json and the JSON plans into their recorded case directories. Reserve fresh scratch and let prepare regenerate source.json. The previous scratch and source records stay in the proof ZIPs.",
+    "C897": [
+      "Reserve 448 MiB with the ps2-c897-mac. prefix and an 18432 MiB host floor using scripts/validation_scratch.py.",
+      "Run run.py prepare. Run native and pcsx2 on exit-left.json. Then run native on leave-save-screen.json and gap-native.json, and pcsx2 on approach-gap-pcsx2.json and gap-pcsx2.json. Pass each plan with --plan. Run run.py seal."
+    ],
+    "C898": [
+      "Keep the C897 proof and the qualified.json generated by its seal. Reserve 384 MiB with the ps2-c898-mac. prefix and the same host floor. Run run.py prepare, then native on native-up.json.",
+      "Run pcsx2 on pcsx2-right-side.json, pcsx2-align-ladder.json and pcsx2-climb.json in that order. Run run.py seal."
+    ]
+  },
+  "limits": "Spatial progression and memory-card preservation at this section. Whole-runtime timing, campaign coverage and physical audio or display performance have their own acceptance criteria."
+}

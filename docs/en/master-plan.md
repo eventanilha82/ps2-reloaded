@@ -988,6 +988,11 @@ open while independent work may continue.
   [C884](../evidence/gow1-athens-treasure-room-save-c884.json) ·
   [C885](../evidence/gow1-athens-native-save-approach-c885.json) ·
   [C886](../evidence/gow1-athens-treasure-room-reciprocal-c886.json).
+  With that card, Reloaded dismisses the save confirmation with Cross
+  and breaks the vases to reach the ladder. PCSX2 goes around the vases
+  and lines up from the right. In C898, both climb through the same hatch
+  and reach the roof. The checkpoints preserve the test card.
+  [C897/C898](../evidence/gow1-athens-treasure-ladder-c898.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

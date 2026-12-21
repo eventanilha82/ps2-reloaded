@@ -995,6 +995,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C884](evidence/gow1-athens-treasure-room-save-c884.json) ·
   [C885](evidence/gow1-athens-native-save-approach-c885.json) ·
   [C886](evidence/gow1-athens-treasure-room-reciprocal-c886.json).
+  A partir desse cartão, o Reloaded fecha a confirmação de save com Cruz
+  e quebra os vasos para alcançar a escada. O PCSX2 contorna os vasos e
+  se alinha pela direita. Em C898, os dois sobem pela mesma abertura e
+  chegam ao telhado. Os checkpoints preservam o cartão de teste.
+  [C897/C898](evidence/gow1-athens-treasure-ladder-c898.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

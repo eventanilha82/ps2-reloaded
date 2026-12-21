@@ -386,6 +386,11 @@ return to the same save point and preserve the card hashes.
 [PCSX2 → Reloaded](../evidence/gow1-athens-treasure-room-save-c884.json) ·
 [Reloaded → PCSX2](../evidence/gow1-athens-treasure-room-reciprocal-c886.json).
 
+At *Treasure Room*, both replays use the same card authored by Reloaded.
+Each runtime reaches the ladder, climbs through the hatch and steps onto
+the roof. The checkpoints preserve the test card.
+[Treasure Room ladder](../evidence/gow1-athens-treasure-ladder-c898.json).
+
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
 ends petrification in the resumed tests.
