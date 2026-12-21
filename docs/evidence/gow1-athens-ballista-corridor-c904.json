@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "C904",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Bring the first ballista through the corridor entrance and kick it down the incline in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-ballista-transport-c903.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "through-door": "The same left adjustment and forward push while holding R2 take the ballista across the illuminated doorway in both runs. Both display the Kick tutorial with R2 and Cross.",
+    "charge-kick": "The same R2 hold and 96-frame Cross charge make Kratos kick the cart down the incline. Both walk after it and stop by the inner right wall with the cart ahead and to the left."
+  },
+  "corridor_stops": {
+    "reloaded": {
+      "stop": [
+        57436,
+        282591997567,
+        "frame limit reached"
+      ],
+      "tutorial": {
+        "member": "native/through-door/frames/frame_57154.ppm",
+        "sha256": "e70bbf1aedbb9031e6ad4ab493d3d5f0c5536dec18c4ae124e643c36d8e95347"
+      }
+    },
+    "pcsx2": {
+      "stop": [
+        8690,
+        42755518191,
+        "frame limit reached"
+      ],
+      "tutorial": {
+        "member": "pcsx2/through-door/frames/God of War_frame08610.png",
+        "sha256": "251d77c060e135b8865a40bf9b6f5ef179f92ee68417994174fd1098d6d9cf24"
+      }
+    }
+  },
+  "ramp_checkpoints": {
+    "reloaded": {
+      "frame": 57819,
+      "stop": [
+        57820,
+        284481323643,
+        "frame limit reached"
+      ],
+      "seed_sha256": "8989e17040bd7cd52205db694f445eaefb26c5ecd35c41ff30b0cb43c8ea95c0",
+      "sha256": "5995e20a0056096aae571fac52f30dc40ab7b1639961f454206779a5a403f61d",
+      "bytes": 44392323,
+      "state_member": "native/charge-kick/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "charge": {
+          "member": "native/charge-kick/frames/frame_57552.ppm",
+          "sha256": "ee7b1c6b32b2eb501aa8b1c880188139b6d37642659e919e2d154be29f7137ce"
+        },
+        "sliding_cart": {
+          "member": "native/charge-kick/frames/frame_57600.ppm",
+          "sha256": "c7b85b68b8be2a658761dd479ed81a87fb2e7dc62cd81ab3b9fd536f88e739f2"
+        },
+        "ramp": {
+          "member": "native/charge-kick/frames/frame_57792.ppm",
+          "sha256": "a0fbc13d6a0eda425c3df11f5756691ff0723dbcaca3ccad3cf207aa6c267c84"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 9074,
+      "stop": [
+        9074,
+        44644844271,
+        "frame limit reached"
+      ],
+      "seed_sha256": "15cea613627dc5c7ae97eabb1a66de19bbeecb4869d1b1ea2da255b3acc326ea",
+      "sha256": "99f2d3a09715f0e28d44af1085ddec5d82a7edb949136b911e41b746822d2c66",
+      "bytes": 17123158,
+      "state_member": "pcsx2/charge-kick/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "charge": {
+          "member": "pcsx2/charge-kick/frames/God of War_frame08784.png",
+          "sha256": "f1dd15daa46ad71ce3e026338965e7633026e42d01d4d8b84bfa595ffd3883d8"
+        },
+        "sliding_cart": {
+          "member": "pcsx2/charge-kick/frames/God of War_frame08880.png",
+          "sha256": "f27ca0d6be04aa7dec1f78aea5896be0edf29e9649ad209c3fb4022e86e585c9"
+        },
+        "ramp": {
+          "member": "pcsx2/charge-kick/frames/God of War_frame09072.png",
+          "sha256": "f8bf5c44e9ecc6f7e9129276360b67cf7c4321a47675782a74b5c319cd871c0a"
+        }
+      }
+    }
+  },
+  "proofs": {
+    "C904": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C904-athens-ballista-corridor/C904-athens-ballista-corridor-proof.zip",
+      "sha256": "9bf524751a11d7714d366ca3fc37de1fa8f5c4500bdea2a5b8294fe0a3abec0b",
+      "bytes": 49129050,
+      "files": 47
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 332701696
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore the pinned inputs, helper manifest and C886 card proof as in C903. Keep its proof and qualified.json in the case directory required by inputs.json. If needed, restore qualified.json using results from the ZIP index.json and proof from proofs.C903 in the parent receipt.",
+    "C904": [
+      "Keep the original C904 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C904-athens-ballista-corridor. Extract run.py, inputs.json, selection.json, through-door.json and charge-kick.json from method/ by basename.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c904-mac. Then run python3 -B <case>/run.py prepare.",
+      "Run native and pcsx2 on through-door.json and then charge-kick.json, each with --plan. Run seal after both sets finish."
+    ]
+  },
+  "limits": "Corridor entry, the tutorial prompt and the charged kick. The turn beyond the ramp, ballista rotation, campaign and physical AV acceptance remain open."
+}

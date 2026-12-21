@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "id": "C903",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Move the first ballista from the courtyard to the corridor entrance in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-ballista-grip-c902.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "push-forward": "From the C902 checkpoints, the same R2 hold and forward stick input move the ballista across the courtyard. Both finish with the cart closer to the doorway and the R2 prompt visible again.",
+    "align-doorway": "Both move the cart left while holding R2 and then push it toward the lit doorway. The checkpoints keep the cart at the entrance. The descent inside the corridor still lies ahead."
+  },
+  "push_stops": {
+    "reloaded": {
+      "stop": [
+        56180,
+        276412326845,
+        "frame limit reached"
+      ],
+      "capture": {
+        "member": "native/push-forward/frames/frame_56160.ppm",
+        "sha256": "19327b33ccff41f9b58217352f22dfd9c4b78cd7690a91ddc0ac48accbf75f31"
+      }
+    },
+    "pcsx2": {
+      "stop": [
+        7434,
+        36575847471,
+        "frame limit reached"
+      ],
+      "capture": {
+        "member": "pcsx2/push-forward/frames/God of War_frame07400.png",
+        "sha256": "a7a6dd441d30810ddaac68c211c7b8bf0422d196d3ed12a7d68bd9ad4966871d"
+      }
+    }
+  },
+  "doorway_checkpoints": {
+    "reloaded": {
+      "frame": 56715,
+      "stop": [
+        56716,
+        279049511164,
+        "frame limit reached"
+      ],
+      "seed_sha256": "1667c02f04de4a1cca66291d4b782e3dde3f68c0e2098ead4004d3832b111155",
+      "sha256": "79bd9fd7f19ee0d1905930345e99656046c253e899ae06566d7bc6965724358a",
+      "bytes": 44507333,
+      "state_member": "native/align-doorway/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "approach": {
+          "member": "native/align-doorway/frames/frame_56640.ppm",
+          "sha256": "2d001347b3aa58afece7b6544e55c58589f89cf44f1455fed6d7de5a38c5c706"
+        },
+        "released": {
+          "member": "native/align-doorway/frames/frame_56704.ppm",
+          "sha256": "27fee21ff35bbb5d6028284703d2e888f4ba1f9fe899bd299afb27a8248773e1"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 7970,
+      "stop": [
+        7970,
+        39213031791,
+        "frame limit reached"
+      ],
+      "seed_sha256": "e84cf6b3ca26b32b8e269418c0e9f552d5e462c6aebb024bd8e122a3b57ef43d",
+      "sha256": "4a27f2165a65de7e8d8c503a4260e65478124f9ee81a68145260bc4a5fd55bfa",
+      "bytes": 16903166,
+      "state_member": "pcsx2/align-doorway/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "approach": {
+          "member": "pcsx2/align-doorway/frames/God of War_frame07872.png",
+          "sha256": "c8ef05e32701cf4eea9fcc011f596468bb3a122b33d9f05c049600fc9e5158bd"
+        },
+        "released": {
+          "member": "pcsx2/align-doorway/frames/God of War_frame07936.png",
+          "sha256": "adea13fd9964f11f87cf456cb1a44e8f5f25df661d11fb3edb76c61550a48f19"
+        }
+      }
+    }
+  },
+  "proofs": {
+    "C903": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C903-athens-ballista-transport/C903-athens-ballista-transport-proof.zip",
+      "sha256": "39a4abe19575dbfbe7e77f5233bb981dd06d10d8b21648d0851ce964690b0d12",
+      "bytes": 47182252,
+      "files": 45
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 334196736
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore the pinned inputs, helper manifest and C886 card proof as in C902. Keep its proof and qualified.json in the case directory required by inputs.json. If needed, restore qualified.json using results from the ZIP index.json and proof from proofs.C902 in the parent receipt.",
+    "C903": [
+      "Keep the original C903 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C903-athens-ballista-transport. Extract run.py, inputs.json, selection.json, push-forward.json and align-doorway.json from method/ by basename.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c903-mac. Then run python3 -B <case>/run.py prepare.",
+      "Run native and pcsx2 on push-forward.json and then align-doorway.json, each with --plan. Run seal after both sets finish."
+    ]
+  },
+  "limits": "Observed cart movement to the doorway and card preservation. Passage through the corridor and the remaining puzzle need their own replay."
+}

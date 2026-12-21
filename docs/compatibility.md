@@ -395,6 +395,12 @@ a ponte dos arqueiros. O PCSX2 continua até o pátio, com o cartão intacto.
 O Reloaded também chega ao pátio. Os dois runtimes seguram e soltam a
 primeira balista com a mesma sequência de R2 e preservam os cartões.
 [Interação com a balista](evidence/gow1-athens-ballista-grip-c902.json).
+Os dois também empurram a balista pelo pátio até a entrada do corredor
+com os mesmos comandos.
+[Transporte da balista](evidence/gow1-athens-ballista-transport-c903.json).
+A balista passa pela porta nos dois runtimes. O tutorial aparece e a
+sequência de R2 e Cruz faz a balista descer a rampa.
+[Chute na rampa](evidence/gow1-athens-ballista-corridor-c904.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

@@ -1014,8 +1014,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C901](evidence/gow1-athens-archers-bridge-c901.json).
   Em C902, o Reloaded chega ao mesmo pátio. A mesma sequência de R2 faz
   os dois segurarem e soltarem a balista. O checkpoint de cada runtime
-  fica junto ao objeto. Falta medir o deslocamento e completar o puzzle.
+  fica junto ao objeto.
   [C902](evidence/gow1-athens-ballista-grip-c902.json).
+  Em C903, as mesmas sequências de R2 e analógico levam a balista pelo
+  pátio até a entrada do corredor. Os checkpoints mantêm o cartão.
+  [C903](evidence/gow1-athens-ballista-transport-c903.json).
+  Em C904, a passagem pela porta aciona o tutorial do chute. Com R2 e
+  Cruz, os dois mandam a balista rampa abaixo e preservam checkpoints ao lado dela.
+  Falta completar a passagem e girar a balista na plataforma.
+  [C904](evidence/gow1-athens-ballista-corridor-c904.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

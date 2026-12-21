@@ -1007,8 +1007,15 @@ open while independent work may continue.
   [C901](../evidence/gow1-athens-archers-bridge-c901.json).
   In C902, Reloaded reaches the same courtyard. Both use the same R2
   sequence to grip and release the ballista. Both checkpoints remain next
-  to the cart. Its movement and the rest of the puzzle remain open.
+  to the cart.
   [C902](../evidence/gow1-athens-ballista-grip-c902.json).
+  In C903, both use matching R2 and analog-stick sequences to move the
+  ballista across the courtyard to the corridor entrance. The checkpoints
+  preserve the memory card. [C903](../evidence/gow1-athens-ballista-transport-c903.json).
+  In C904, crossing the doorway triggers the kick tutorial. With R2 and
+  Cross, both send the cart down the ramp and end beside it. The passage
+  beyond the ramp and the rotation on the platform remain open.
+  [C904](../evidence/gow1-athens-ballista-corridor-c904.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -401,6 +401,12 @@ archers’ bridge. PCSX2 continues to the courtyard with the card intact.
 Reloaded also reaches the courtyard. Both runtimes grip and release the
 first ballista with the same R2 sequence and preserve the memory cards.
 [Ballista interaction](../evidence/gow1-athens-ballista-grip-c902.json).
+Both also push the ballista across the courtyard to the corridor entrance
+with the same inputs.
+[Ballista transport](../evidence/gow1-athens-ballista-transport-c903.json).
+The cart goes through the doorway in both runtimes. The tutorial appears
+and the R2 and Cross sequence sends the ballista down the ramp.
+[Ramp kick](../evidence/gow1-athens-ballista-corridor-c904.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input
