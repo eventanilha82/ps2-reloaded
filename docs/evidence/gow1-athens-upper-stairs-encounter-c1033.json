@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "id": "C1033",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-return-to-town-square-save-c1031.json",
+  "scope": "GoW I SCUS-97399. Resume the two fresh Return to Town Square loads, climb the stairs and enter the fight at the upper bend.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 2700,
+        "bytes": 46083920,
+        "sha256": "2bc004bb05eb700310e451b29c96fb15519cbd4fe78d5754273e12087971db7b",
+        "member": "pcsx2/load-native/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "up-the-stairs": {
+          "plan": "method/up-the-stairs.json",
+          "seed": "return-to-town-square",
+          "input_axes": [
+            "1:ly:0:390"
+          ],
+          "input_buttons": [],
+          "frame_limit": 648,
+          "seed_sha256": "2bc004bb05eb700310e451b29c96fb15519cbd4fe78d5754273e12087971db7b",
+          "stop": [
+            3349,
+            16477467124,
+            "frame limit reached"
+          ],
+          "frame": 3348,
+          "state_sha256": "dffdf529e3bc0058750645a7aedc37b15ca5f4cf9af27d4054cd76c2dbc42282",
+          "ee_cycle_delta": 3188237758,
+          "captures": [
+            {
+              "member": "native/up-the-stairs/frames/frame_02880.ppm",
+              "sha256": "78bd0636ee147d18e8b52d945967b515229e82dcf50c6e1b8286e28eae8fa378"
+            },
+            {
+              "member": "native/up-the-stairs/frames/frame_03312.ppm",
+              "sha256": "f9926c87db0ae2c1e401b04738c274b75c77ad1f7a8f1579298acbdcb6490256"
+            }
+          ]
+        },
+        "upper-bend": {
+          "plan": "method/upper-bend.json",
+          "seed": "up-the-stairs",
+          "input_axes": [
+            "1:lx:185:80",
+            "1:ly:0:530"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "dffdf529e3bc0058750645a7aedc37b15ca5f4cf9af27d4054cd76c2dbc42282",
+          "stop": [
+            4069,
+            20019953521,
+            "frame limit reached"
+          ],
+          "frame": 4068,
+          "state_sha256": "0ab60a9b7a0ce91155eb1001d34a28fe583770084cba532fb6446d6eb515db0b",
+          "ee_cycle_delta": 3542486397,
+          "captures": [
+            {
+              "member": "native/upper-bend/frames/frame_03690.ppm",
+              "sha256": "6c2bc97339ef0b9e6357aadfd0e569690455bb334d40dd9bda236d482f2ea11a"
+            },
+            {
+              "member": "native/upper-bend/frames/frame_04050.ppm",
+              "sha256": "00fc6621259cbf259363578567d3e81170ff2e81a169824faf0275ef639c0108"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 3348,
+        "bytes": 44161323,
+        "sha256": "dffdf529e3bc0058750645a7aedc37b15ca5f4cf9af27d4054cd76c2dbc42282",
+        "member": "native/up-the-stairs/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 2700,
+        "bytes": 14138592,
+        "sha256": "9604cc8a45027e9519f5c8b7af5ba14b150ed7bf3a4bdce5eb28810559e5e79e",
+        "member": "native/load-pcsx2/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "up-the-stairs": {
+          "plan": "method/up-the-stairs.json",
+          "seed": "return-to-town-square",
+          "input_axes": [
+            "1:ly:0:390"
+          ],
+          "input_buttons": [],
+          "frame_limit": 648,
+          "seed_sha256": "9604cc8a45027e9519f5c8b7af5ba14b150ed7bf3a4bdce5eb28810559e5e79e",
+          "stop": [
+            3348,
+            16472237151,
+            "frame limit reached"
+          ],
+          "frame": 3348,
+          "state_sha256": "76544b253554165711e1b22b6768782d74241faf04f967c485b01d3dc4c204c6",
+          "ee_cycle_delta": 3188237760,
+          "captures": [
+            {
+              "member": "pcsx2/up-the-stairs/frames/God of War_frame02880.png",
+              "sha256": "0161872398056cb8f147b3451b9b3c9b72c2d21e24926327d730f7449e88c2d6"
+            },
+            {
+              "member": "pcsx2/up-the-stairs/frames/God of War_frame03312.png",
+              "sha256": "e4f1c1bc4cf82387ed91d55c7249f9fc4800d04a9aa8ec715be1f79867a0ef64"
+            }
+          ]
+        },
+        "upper-bend": {
+          "plan": "method/upper-bend.json",
+          "seed": "up-the-stairs",
+          "input_axes": [
+            "1:lx:185:80",
+            "1:ly:0:530"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "76544b253554165711e1b22b6768782d74241faf04f967c485b01d3dc4c204c6",
+          "stop": [
+            4068,
+            20014723551,
+            "frame limit reached"
+          ],
+          "frame": 4068,
+          "state_sha256": "301d28cf5b8bd968e34b6830c811040b13345908e9044e7cded667b1846506ae",
+          "ee_cycle_delta": 3542486400,
+          "captures": [
+            {
+              "member": "pcsx2/upper-bend/frames/God of War_frame03690.png",
+              "sha256": "66b2aec3d127513af8b9991758d427a60e46acae54123feceac15937981185ee"
+            },
+            {
+              "member": "pcsx2/upper-bend/frames/God of War_frame04050.png",
+              "sha256": "db44fce2786e609cb863e2b3acb5a9b6f4dfcdaed36598e895501bc2c8b33f92"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 3348,
+        "bytes": 13682428,
+        "sha256": "76544b253554165711e1b22b6768782d74241faf04f967c485b01d3dc4c204c6",
+        "member": "pcsx2/up-the-stairs/reference-end.p2s",
+        "ee_ram_sha256": "64e869768cc55f387922b25d434c3f5556489a4db5647e0ac48fc1e806a7d549"
+      }
+    }
+  },
+  "observations": [
+    "The first input sequence takes both runtimes up the staircase and stops before the encounter. Those checkpoints are retained.",
+    "The second sequence takes both past the bend onto the elevated path. Soldiers attack in both runtimes. The test cards retain their respective C1031 hashes."
+  ],
+  "limits": [
+    "The checkpoints come from separate C1031 card authors. The health readings differ before the encounter and at the end of the second replay. The fight remains in progress."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "up-the-stairs": -2,
+    "upper-bend": -3
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1033-athens-platform-exit/C1033-athens-platform-exit-proof.zip",
+    "sha256": "b022e327e5190c3e5820fcb1ddffacb6af9720c01982920a143cc903ca62fb9d",
+    "bytes": 39687254,
+    "files": 43
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 322473984
+  },
+  "reproduction": [
+    "Keep C1031-athens-platform-save-roundtrip/qualified.json and its sealed ZIP with both authored card copies and their opposite-runtime load states. Keep C1030-athens-save-platform/run.py and its imports, the C871 guard and C870/C823 imports, the C417 reference and the pinned native profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1031-athens-platform-save-roundtrip. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1033-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "health_meter": {
+    "native": {
+      "up-the-stairs": 24,
+      "upper-bend": 8
+    },
+    "pcsx2": {
+      "up-the-stairs": 31,
+      "upper-bend": 17
+    }
+  }
+}
