@@ -1453,14 +1453,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C1091, a diagonal a partir de Z −1358,87 leva o pedestal do
   PCSX2 ao ponto onde o Reloaded parou, a 0,00055 unidade. As posições
   dos pedestais coincidem na entrada e na saída de cada replay de 1.320
-  quadros de combate. As harpias seguem visíveis e a saída do salão
-  permanece em validação.
+  quadros de combate. As harpias continuam visíveis nesses ensaios.
   [C1091](evidence/gow1-athens-harpy-hall-left-contact-c1091.json).
   No C1092, os dois sobem pelos degraus curvos e chegam à plataforma
   em Y 792. Em outro trajeto, alcançam a grade junto à entrada. O
-  Reloaded para ao lado do puxador e o PCSX2 junto ao baú. A abertura
-  da grade e a passagem pela escada seguem em validação.
+  Reloaded para ao lado do puxador e o PCSX2 junto ao baú. A grade
+  permanece abaixada nas capturas desse ensaio.
   [C1092](evidence/gow1-athens-harpy-hall-gate-c1092.json).
+  No C1093, os dois levantam a grade com R2 e passam para a escada.
+  No fim da subida, ambos têm os caibros à vista, em Y 992 no Reloaded
+  e Y 983,85 no PCSX2. A travessia dos caibros e o comportamento de
+  surgimento das harpias seguem em validação.
+  [C1093](evidence/gow1-athens-harpy-hall-gate-lift-c1093.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
