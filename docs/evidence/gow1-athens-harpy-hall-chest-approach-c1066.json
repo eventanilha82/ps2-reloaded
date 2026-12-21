@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "id": "C1066",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Attempt to reach the chest platform and continue around the right statue.",
+  "parents": {
+    "native": "docs/evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json",
+    "pcsx2": ".work/m5-hydra-phase/2026-12-20/C1065-athens-right-statue-guard/outcome.json",
+    "pcsx2_proof": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C1065-athens-right-statue-guard/C1065-athens-right-statue-guard-proof.zip",
+      "sha256": "c5cda99e58337534c121ca439a218a52d2f2876e66aee963daa597adda619750",
+      "bytes": 48523147,
+      "files": 49
+    }
+  },
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 8015,
+        "bytes": 44948090,
+        "sha256": "8748f0739d6229afe1bcdf017b57e29421a3aaf4b32244a1df212d17533d3f7f",
+        "member": "native/native-return-to-stairs/end.state",
+        "version": 47
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stages": {
+        "native-side-approach": {
+          "plan": "method/native-side-approach.json",
+          "seed": "by-right-statue",
+          "seed_sha256": "8748f0739d6229afe1bcdf017b57e29421a3aaf4b32244a1df212d17533d3f7f",
+          "frame_limit": 240,
+          "input_buttons": [
+            "7:cross:3",
+            "23:cross:3",
+            "57:r2:94",
+            "157:l1:36",
+            "198:r2:38"
+          ],
+          "input_axes": [
+            "2:lx:243:25",
+            "20:ly:16:32",
+            "66:ly:255:76",
+            "204:ly:255:26"
+          ],
+          "stop": [
+            8256,
+            40620495966,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "895031abdfce4176a016ebef0a93af9b9a975901339a4872601ec9d1bc21a330",
+          "health": 15,
+          "captures": [
+            {
+              "member": "native/native-side-approach/frames/frame_08070.ppm",
+              "sha256": "d32799a00fc6c0ec216f9a4cce8d3b2eed1437bad13131348aeaec8fcdfabe6b"
+            },
+            {
+              "member": "native/native-side-approach/frames/frame_08250.ppm",
+              "sha256": "cd95f225aad35616c2582bf877a5f066520fc1229e63e7b4449cb62da9fb08a7"
+            }
+          ]
+        },
+        "native-upper-ledge": {
+          "plan": "method/native-upper-ledge.json",
+          "seed": "by-right-statue",
+          "seed_sha256": "8748f0739d6229afe1bcdf017b57e29421a3aaf4b32244a1df212d17533d3f7f",
+          "frame_limit": 180,
+          "input_buttons": [
+            "7:cross:3",
+            "23:cross:3",
+            "93:l1:19",
+            "116:r2:63"
+          ],
+          "input_axes": [
+            "2:lx:243:25",
+            "20:ly:16:32",
+            "57:lx:5:43",
+            "60:ly:48:22",
+            "112:ly:21:22"
+          ],
+          "stop": [
+            8196,
+            40325288763,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "3dc37c73e7ef47386feee8f205407c791ff823c7ad3d368f85e57f8fcf7add82",
+          "health": 15,
+          "captures": [
+            {
+              "member": "native/native-upper-ledge/frames/frame_08112.ppm",
+              "sha256": "cc516b03adbd7a11b7c9e167b6965fab05d4f37c667cf28f63fa0d54e5fc08f5"
+            },
+            {
+              "member": "native/native-upper-ledge/frames/frame_08184.ppm",
+              "sha256": "3d97b717c80b43a37817fdda9254f320cebc7bc1c36095349e225109313da08c"
+            }
+          ]
+        },
+        "native-chest-reach": {
+          "plan": "method/native-chest-reach.json",
+          "seed": "native-upper-ledge",
+          "seed_sha256": "3dc37c73e7ef47386feee8f205407c791ff823c7ad3d368f85e57f8fcf7add82",
+          "frame_limit": 144,
+          "input_buttons": [
+            "42:r2:74",
+            "118:l1:24"
+          ],
+          "input_axes": [
+            "7:lx:0:28",
+            "14:ly:72:19"
+          ],
+          "stop": [
+            8340,
+            41033786043,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "509a696a07bfa82baf2ad098b59b4c6034eef43a3977fdcf6a41e591aa4786f1",
+          "health": 14,
+          "captures": [
+            {
+              "member": "native/native-chest-reach/frames/frame_08232.ppm",
+              "sha256": "b3a8fa58df390bdbe090bc3107b659cf412741d55a23051563ae009a8096165b"
+            },
+            {
+              "member": "native/native-chest-reach/frames/frame_08304.ppm",
+              "sha256": "2aab1c9eff061abb4556fda794d1bda82c0a3cebaf762efa443f86047ecaecee"
+            },
+            {
+              "member": "native/native-chest-reach/frames/frame_08328.ppm",
+              "sha256": "912c44a29f81cbfaf63473f336aaa31b9bf5df4614aa7445ea78ccc4a43fffdd"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 8339,
+        "bytes": 44639145,
+        "sha256": "509a696a07bfa82baf2ad098b59b4c6034eef43a3977fdcf6a41e591aa4786f1",
+        "member": "native/native-chest-reach/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 8979,
+        "bytes": 15386375,
+        "sha256": "7a2cdc2eda737cd29f9c7984acb0b466e0bd353a3a5ae235bdd08e70f0a5f9db",
+        "member": "pcsx2/ref-early-kick/reference-end.p2s"
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "stages": {
+        "ref-back-and-out": {
+          "plan": "method/ref-back-and-out.json",
+          "seed": "by-right-statue",
+          "seed_sha256": "7a2cdc2eda737cd29f9c7984acb0b466e0bd353a3a5ae235bdd08e70f0a5f9db",
+          "frame_limit": 240,
+          "input_buttons": [
+            "1:r2:88",
+            "91:l1:30",
+            "128:r2:74",
+            "205:l1:30"
+          ],
+          "input_axes": [
+            "10:ly:0:62",
+            "133:lx:40:41",
+            "143:ly:248:47"
+          ],
+          "stop": [
+            9219,
+            45358262325,
+            "frame limit reached"
+          ],
+          "snapshot_sha256": "22e8a9ea1243c7c5d90ca9c6fb9f1c9a3fd52ce89cf83934f1ac103905cd7fb1",
+          "health": 6,
+          "captures": [
+            {
+              "member": "pcsx2/ref-back-and-out/frames/God of War_frame09030.png",
+              "sha256": "30ab8a6e2ef8f64746a1adb686ddfa591c707e7b39ee67c69d4e9a5eb693414e"
+            },
+            {
+              "member": "pcsx2/ref-back-and-out/frames/God of War_frame09150.png",
+              "sha256": "2de0a2e30ddc2d15d09f753b373b25863cbc77e77ba09f682126f2c8d3ed85a4"
+            },
+            {
+              "member": "pcsx2/ref-back-and-out/frames/God of War_frame09210.png",
+              "sha256": "0009caa10ddeee4595552585f833e826b05516258d05360c72497c96f1200950"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 9219,
+        "bytes": 15407077,
+        "sha256": "22e8a9ea1243c7c5d90ca9c6fb9f1c9a3fd52ce89cf83934f1ac103905cd7fb1",
+        "member": "pcsx2/ref-back-and-out/reference-end.p2s",
+        "ee_ram_sha256": "b1f48966696f91b541aae3a3acac0531704ada671fa8304aaf8247500fc24785"
+      }
+    }
+  },
+  "observations": [
+    "The first Reloaded route jumps to the right ledge, then returns to the floor. The revised route stays on the ledge at frame 8184.",
+    "Continuing from frame 8195 brings Kratos to the chest approach at frame 8232 and up to the back wall at frame 8304. The health meter is 14 at the retained frame 8339.",
+    "The PCSX2 direction trial ends near the front of the statue on the lower steps at frame 9219. The health meter remains at 6.",
+    "Both retained checkpoints preserve their mounted test cards. The runtimes start from separate snapshots and use different inputs."
+  ],
+  "remaining": [
+    "Confirm opening the chest. Move both statues to the openings and complete Harpy Hall."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1066-athens-statue-release/C1066-athens-statue-release-proof.zip",
+    "sha256": "cde2686be46c4c59c733b76843fe793e1e01506091514eebd2f7270f858cf3bd",
+    "bytes": 49307005,
+    "files": 45
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 355815424
+  },
+  "reproduction": [
+    "Keep the C1062 and C1065 proofs and qualified indexes, C1065 outcome, the C1049 card proof and index, the C1051/C1050 replay imports and C871 guard, the C417 reference and the pinned native profile. Restore method/run.py from the C1065 proof as C1065-athens-right-statue-guard/run.py.",
+    "Restore method/run.py, method/selection.json and the listed input plans by basename in a fresh sibling of C1062 and C1065. Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1066-mac.",
+    "Run python3 -B <case>/run.py prepare and the selected plans with python3 -B <case>/run.py <side> --plan <case>/<plan> in each side’s selection order. Seal with python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

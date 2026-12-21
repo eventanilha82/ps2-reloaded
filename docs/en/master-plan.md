@@ -1353,9 +1353,13 @@ open while independent work may continue.
   frame 8,030 preserves the card. In C1062, both runtimes return to the
   right-hand statue's lower steps using their own routes. Reloaded displays
   R2 at frame 7,992, and PCSX2 uses two jumps to reach the statue's left
-  side. Moving the statues to the openings is still pending.
+  side. In C1066, Reloaded climbs the side ledge and reaches the wall
+  behind the statues, with a checkpoint at frame 8,339. PCSX2 retains a
+  checkpoint near the front of the right-hand statue on the steps at
+  frame 9,219. Opening the chest, blocking both openings, and completing
+  the hall remain open.
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
-  [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json).
+  [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
