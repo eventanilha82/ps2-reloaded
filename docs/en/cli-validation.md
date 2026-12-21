@@ -101,7 +101,7 @@ the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux and Windows confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Clean-host installation and game combinations. |
 | `-h`/`--help`, `-V`/`--version` | Aliases in the shared CLI suite; ten snapshots and actual extracted package CLI execution. | Preserve the surface when adding modes/options. |
 | `inspect ISO` | Generic/known identity, ELF, hashes, read-only input and malformed-metadata refusals. | Identity feeds the per-edition compatibility matrix. |
-| `build ISO --frames N --rounds N` | The macOS `5e4574b` ZIP builds a synthetic ISO through the ordinary flow with a limit of two frames per round and a cap of two rounds. C1016 verifies reopening after `refresh-runtime` and `compile-vu`. [C1016](../evidence/macos-arm64-ordinary-cli-c1016.json) | Ordinary Linux and Windows lifecycle and broader game coverage. |
+| `build ISO --frames N --rounds N` | The macOS `5e4574b` ZIP builds a synthetic ISO through the ordinary flow with a limit of two frames per round and a cap of two rounds. C1016 verifies reopening after `refresh-runtime` and `compile-vu`. The Linux TAR.GZ refuses the ordinary build because wgpu-native is absent. [C1016](../evidence/macos-arm64-ordinary-cli-c1016.json) · [C1032](../evidence/linux-x86-cli-routes-c1032.json) | Native adoption in the default command, an equivalent Windows check, and broader game coverage. |
 | `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Owned discovery/AOT/registration on all three hosts. `auto` needs no title registration. Mac and Linux compare one round with convergence in two under a ceiling of three. Invalid bounds are refused before creating state. | Broaden commercial game coverage in direct mode. |
 | `build-gs GAME ARCHIVE` | Mac AOT import with header binding, preserved ordinary build and separate artifact. | Import is not implemented on other hosts. |
 | `build-gs --dependency-archives DIR` | The Windows ZIP CLI prepares GS/SDL from pinned sources. Missing inputs are refused before staging. The other hosts refuse the option. | Clean-host installation and game coverage. |
@@ -204,6 +204,13 @@ The incremental update with a synthetic ISO resumes after cancellation,
 reduces VU1 interpreted calls from one to zero and preserves RAM, cycles
 and the test card. Inventory verification passes with Vulkan/Lavapipe
 and SDL dummy. [C980](../evidence/linux-x86-aligned-cli-c980.json).
+
+C1032 checks both commands with the same CLI and owned ISO. `build ISO`
+stops at the missing wgpu-native static library and preserves the ISO and
+selected artifacts. `run GAME --native-gs` reopens the C980 build on
+Vulkan/Lavapipe, stops at the eight-frame limit and verifies the boot,
+four FIFO words and VU1 result of the program.
+[C1032](../evidence/linux-x86-cli-routes-c1032.json).
 
 The `5e4574b` ARM64 ZIP repeats the 1/5/8/8-frame stops at 1×/1×/3×/8×
 and confirms `--project` precedence, discovery limits, and six invalid

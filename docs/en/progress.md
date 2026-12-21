@@ -134,7 +134,11 @@ engines and mechanisms with a third retail ISO.
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
 - **M7 in progress.** CI passed for published revision `9fcb76b` on all
-  three targets. Linux and Windows pass first launch and repair in clean
+  three targets. On the `5e4574b` Linux package, the ordinary build stops
+  at the missing wgpu-native library. The `build-gs --iso` flow is verified,
+  and the same owned ISO reopens from the Vulkan cache.
+  [C1032](../evidence/linux-x86-cli-routes-c1032.json).
+  Linux and Windows pass first launch and repair in clean
   VMs and upgrades between revisions in CI. The `cf6e5a4` Metal ZIP
   passes extraction, CLI startup and repair with the same native inputs as
   the `7b1b50f` ZIP. The `7b1b50f` ZIP passes APFS extraction, repair, and

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "C1032",
+  "date": "2026-12-21",
+  "scope": "Observe the ordinary build dependency and the native cached launch with the same installed C967 Linux package and owned ISO in offline Debian amd64 under Rosetta.",
+  "parents": [
+    "docs/evidence/linux-x86-aligned-delivery-c967.json",
+    "docs/evidence/linux-x86-aligned-cli-c980.json"
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C967/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "9a3c90df4f6e17840cf836d5380d3479c7112f1d44557f901dfd53afe2909b30",
+    "bytes": 32337737,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1362,
+    "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788"
+  },
+  "inventory_verified_before_and_after": 1362,
+  "ordinary_build": {
+    "exit": 1,
+    "missing_dependency": ".tools/wgpu-native/lib/libwgpu_native.a",
+    "bootstrap_sources_only": true,
+    "error": "Error: wgpu-native is missing. Run scripts/bootstrap.sh",
+    "published_receipt_or_runner_or_card": false,
+    "command": "build ISO --frames 2 --rounds 2"
+  },
+  "native_control": {
+    "cached_origin": "1d497d08430d6a06ca957375f139c703305e78e2dc6b40235e50966f3c5f92a6",
+    "host": "linux",
+    "architecture": "x86_64",
+    "frames": 8,
+    "cycles": 40402403,
+    "stop": "frame limit reached",
+    "backend": "Vulkan/Lavapipe",
+    "audio": "SDL dummy",
+    "scale": 1,
+    "boot": {
+      "argc": 1,
+      "argv0": "cdrom0:\\SMOK_000.00;1",
+      "done": 1112493908
+    },
+    "FIFO": [
+      2153067281,
+      2153067281,
+      2153067281,
+      2153067281
+    ],
+    "VU": 37,
+    "interpreted_VU_calls": 0,
+    "command": "run GAME --native-gs --headless --frames 8 --timeout 30 --scale 1"
+  },
+  "unchanged_by_hash_and_mtime": {
+    "iso": {
+      "sha256": "74d9e4091443f393b1fe7cf0ec69947e30fc1d81082e4a0fee77e08573ae14e5",
+      "mtime_ns": 1797836943317000001
+    },
+    "launcher": {
+      "sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+      "mtime_ns": 1797833448286000000
+    },
+    "receipt": {
+      "sha256": "5dab39db88e33962011b41d70d5b4f4b2584ec239c4a8ab8f703129f2d31909d",
+      "mtime_ns": 1797837044458000049
+    },
+    "runner": {
+      "sha256": "68cc662654b39338c56b020d79c6d273f25084601d860ef8deb03817bdd1f2b1",
+      "mtime_ns": 1797837043779000049
+    },
+    "elf": {
+      "sha256": "ce15b59d55cc0a507227ad03e454ad2747a0efd2781c2e0b3feb706e28d09443",
+      "mtime_ns": 1797837043780000049
+    },
+    "origin": {
+      "sha256": "1d497d08430d6a06ca957375f139c703305e78e2dc6b40235e50966f3c5f92a6",
+      "mtime_ns": 1797837043780000049
+    }
+  },
+  "guest": {
+    "method": "APFS clone of stopped C980 disk",
+    "parent_disk_unchanged": true,
+    "network": false,
+    "shutdown_and_reaped": true,
+    "markers": [
+      "PS2_VM_C1032_COMPLETE=1",
+      "PS2_VM_C1032_ROUTE_COMPARISON=1",
+      "PS2_VM_EXIT=0",
+      "PS2_VM_OFFLINE=1"
+    ],
+    "guest_processes_verified": 6,
+    "cli_processes_verified": 4
+  },
+  "scratch": {
+    "budget_bytes": 5368709120,
+    "allocated_bytes_moved": 4194713600,
+    "peak_sampled_allocated_bytes": 4194828288
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1032-linux-cli-route/C1032-linux-cli-route-proof.zip",
+    "sha256": "70902b4dadd886813bb1f27bcdb05a240bf9ffbe78d24bb80ae328b5812a82b3",
+    "bytes": 25315,
+    "members": 38
+  },
+  "reproduction": [
+    "Keep the C967 TAR.GZ, the retired C980 guest.raw, C980-linux-aligned-cli-proof.zip, qualified.json and scratch.retired.json. Keep C980/cli-vm/command.json, C980/cli-vm/vfkit-process.json and C980/cli-vm/output/{native-build.stdout,option-result.json}.",
+    "Keep C972/qualified.json, C972/vm/init.sh and the verified C972 VM recipe with its C820/C822/C593 dependencies. If the retired disk is gone, requalify C980 and bind the new stopped disk and receipts before rerunning.",
+    "Restore qualify.py, probe.py and seal.py from the proof into a new sibling work directory under .work/m7-closeout/2026-12-21. Run python3 -B <case>/qualify.py from the repo root, then python3 -B <case>/seal.py.",
+    "Compare the exit and stderr of the ordinary build, inspect the verified native run stop and literal boot/FIFO/VU outputs, and check that the VM shutdown receipt and inventory match the recorded scopes."
+  ],
+  "limits": [
+    "The ordinary command reaches a missing wgpu-native dependency. The tested Linux bootstrap selects source-only preparation for that dependency. This run does not install a second renderer.",
+    "The Vulkan control reopens the existing C980 artifact. Initial native build and incremental update are covered by C980. This test does not certify a new installation, physical GPU or audio, or the Windows ordinary path."
+  ]
+}

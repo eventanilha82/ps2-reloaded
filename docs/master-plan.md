@@ -3422,6 +3422,11 @@ esticar a saída não atende ao critério.
   incremental e preserva RAM, ciclos, cartão e inventário. O convidado
   Debian está offline e usa Vulkan/Lavapipe e SDL dummy.
   [C980](evidence/linux-x86-aligned-cli-c980.json).
+  No mesmo pacote, o C1032 confirma a recusa de `build ISO` ordinário
+  pela ausência de wgpu-native. O controle com `run --native-gs` reabre
+  a mesma ISO sintética pelo cache C980 e confere os resultados literais
+  de boot, FIFO e VU1. O fluxo padrão segue pendente de adoção do GS nativo.
+  [C1032](evidence/linux-x86-cli-routes-c1032.json).
   O C1000 atualiza `9160551` para o ZIP Metal `5e4574b` no Mac preparado.
   A atualização offline recusa o manifesto misto e preserva sete arquivos
   de cache e persistência. A CLI da instalação atual confirma projeto,

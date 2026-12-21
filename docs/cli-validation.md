@@ -104,7 +104,7 @@ código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux e Windows confirmam seleção por ambiente fora da pasta do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Instalação em máquina limpa e combinações com jogos. |
 | `-h`/`--help`, `-V`/`--version` | Aliases na suíte CLI compartilhada; dez snapshots e execução da CLI extraída dos pacotes. | Preservar a superfície ao acrescentar modos/opções. |
 | `inspect ISO` | Identidade genérica/conhecida, ELF, hashes, entrada somente leitura e recusas de metadados inválidos. | A identidade alimenta a matriz de compatibilidade por edição. |
-| `build ISO --frames N --rounds N` | O ZIP macOS `5e4574b` compila uma ISO sintética pelo fluxo ordinário com limite de dois quadros por rodada e teto de duas rodadas. O C1016 confere a retomada após `refresh-runtime` e `compile-vu`. [C1016](evidence/macos-arm64-ordinary-cli-c1016.json) | Ciclo ordinário em Linux e Windows e cobertura ampliada de jogos. |
+| `build ISO --frames N --rounds N` | O ZIP macOS `5e4574b` compila uma ISO sintética pelo fluxo ordinário com limite de dois quadros por rodada e teto de duas rodadas. O C1016 confere a retomada após `refresh-runtime` e `compile-vu`. O TAR.GZ Linux recusa o build ordinário pela ausência de wgpu-native. [C1016](evidence/macos-arm64-ordinary-cli-c1016.json) · [C1032](evidence/linux-x86-cli-routes-c1032.json) | Adoção do fluxo nativo no comando padrão, prova equivalente no Windows e cobertura ampliada de jogos. |
 | `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Descoberta/AOT/registro próprios nos três hosts. `auto` dispensa cadastro do título. Mac e Linux comparam uma rodada à convergência em duas, sob teto três. Limites inválidos recusados antes de criar estado. | Ampliar a cobertura de jogos comerciais no modo direto. |
 | `build-gs GAME ARCHIVE` | Importação de AOT Mac com vínculo de headers, preservação do build ordinário e artefato separado. | Importação em outros hosts não é implementada. |
 | `build-gs --dependency-archives DIR` | A CLI do ZIP Windows prepara GS/SDL pelas fontes fixadas. A ausência recusa antes do staging. Os demais hosts recusam a opção. | Instalação em máquina limpa e cobertura de jogos. |
@@ -208,6 +208,13 @@ A atualização incremental com ISO sintética retoma após cancelamento,
 reduz as chamadas VU1 de uma para zero e preserva RAM, ciclos e cartão.
 O inventário fica íntegro em Vulkan/Lavapipe com SDL dummy.
 [C980](evidence/linux-x86-aligned-cli-c980.json).
+
+No C1032, a mesma CLI e a mesma ISO sintética confirmam a diferença entre
+os comandos. `build ISO` para na biblioteca estática wgpu-native ausente
+e deixa a ISO e os artefatos selecionados íntegros. `run GAME --native-gs`
+reabre o build C980 em Vulkan/Lavapipe, para no limite de oito quadros e
+confere o boot, as quatro palavras FIFO e o resultado VU1 do programa.
+[C1032](evidence/linux-x86-cli-routes-c1032.json).
 
 O ZIP ARM64 `5e4574b` repete as paradas de 1/5/8/8 quadros em 1×/1×/3×/8×
 e confirma a precedência de `--project`, os limites de descoberta e as seis

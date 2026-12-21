@@ -481,6 +481,9 @@ O pacote Metal mantém seu
 Use o valor de `build.game_id` retornado por `build-gs` no lugar de
 `GAME_ID` para verificar o perfil e abrir o jogo em uma janela a 2×.
 No Linux, execute na pasta extraída, com as ferramentas nativas instaladas.
+O `build ISO` ordinário exige a biblioteca estática wgpu-native, que o
+bootstrap Linux desse pacote não instala. Use o fluxo GS abaixo com o
+arquivo de fontes fornecido. [C1032](evidence/linux-x86-cli-routes-c1032.json).
 
 ```sh
 python3 scripts/package_framework.py --verify .

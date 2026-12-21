@@ -133,7 +133,10 @@ motores e mecanismos com uma terceira ISO comercial.
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
 - **M7 em andamento.** A CI da revisão publicada `9fcb76b` passou nos
-  três alvos. Linux e Windows passam na primeira abertura e no reparo em
+  três alvos. No pacote Linux `5e4574b`, o build ordinário para na ausência
+  de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO
+  sintética reabre pelo cache Vulkan. [C1032](evidence/linux-x86-cli-routes-c1032.json).
+  Linux e Windows passam na primeira abertura e no reparo em
   VMs limpas e na atualização entre revisões na CI. O ZIP Metal de
   `cf6e5a4` passa na extração, na abertura da CLI e no reparo com os
   mesmos insumos nativos do ZIP `7b1b50f`. O ZIP de `7b1b50f` passa na

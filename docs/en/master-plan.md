@@ -3384,6 +3384,11 @@ stretched output does not satisfy the requirement.
   incremental build and preserves RAM, cycles, card and inventory. The
   offline Debian guest uses Vulkan/Lavapipe and SDL dummy.
   [C980](../evidence/linux-x86-aligned-cli-c980.json).
+  C1032 confirms that ordinary `build ISO` fails on the same package
+  because wgpu-native is missing. The `run --native-gs` control reopens
+  the same owned ISO from the C980 cache and verifies the literal boot,
+  FIFO and VU1 results. The default flow still awaits native GS adoption.
+  [C1032](../evidence/linux-x86-cli-routes-c1032.json).
   C1000 upgrades `9160551` to the `5e4574b` Metal ZIP on the prepared Mac.
   The offline upgrade rejects the mixed manifest and preserves seven
   cache and state files. The upgraded CLI confirms project selection,

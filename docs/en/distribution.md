@@ -483,6 +483,9 @@ its [separate flow](#packaged-gsmetal-inputs).
 Use the `build.game_id` returned by `build-gs` in place of `GAME_ID` to
 verify the profile and open the game in a window at 2×.
 On Linux, run these commands from the extraction with native tools installed.
+The ordinary `build ISO` command requires the wgpu-native static library,
+which the Linux bootstrap for this package does not install. Use the GS
+flow below with the bundled source archive. [C1032](../evidence/linux-x86-cli-routes-c1032.json).
 
 ```sh
 python3 scripts/package_framework.py --verify .
