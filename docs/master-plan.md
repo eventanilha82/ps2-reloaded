@@ -1295,10 +1295,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C1015](evidence/gow1-athens-curved-passage-c1015.json).
   C1017 e C1018 chegam à ponte e repetem a cena do Oráculo. Com as mesmas
   entradas, o Reloaded avança 456 ciclos de EE a menos no trecho de 1.440
-  quadros com a cena e 197 a menos nos 540 quadros neutros. Ambos preservam os cartões e
-  retomam a vista da ponte, com a travessia e o próximo save em aberto.
+  quadros com a cena e 197 a menos nos 540 quadros neutros. Ambos preservam
+  os cartões e retomam a vista da ponte.
   [C1017](evidence/gow1-athens-bridge-entrance-c1017.json) ·
   [C1018](evidence/gow1-athens-oracle-scene-c1018.json).
+  No C1030, os dois sobem da trave para a plataforma acima da praça de
+  Atenas e abrem a lista de saves com a mesma sequência de comandos.
+  No C1031, cada um grava *Return to Town Square* em sua cópia do cartão
+  e carrega pelo menu a gravação do outro em um processo novo. Os dois
+  voltam ao ponto de save, com os cartões de origem intactos.
+  [C1030](evidence/gow1-athens-save-platform-c1030.json) ·
+  [C1031](evidence/gow1-athens-return-to-town-square-save-c1031.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

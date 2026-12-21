@@ -603,6 +603,12 @@ quadros e se sobrepõe por 35 quadros ao avanço inicial. Os dois chegam à
 água. O PCSX2 mostra ataques e perseguição antes da chegada.
 [Início da curva](evidence/gow1-athens-turn-onset-c1002.json).
 
+Após a cena do Oráculo, Reloaded e PCSX2 cruzam a trave, chegam à plataforma
+e gravam *Return to Town Square* em cópias separadas do cartão. Cada um
+carrega pelo menu a gravação feita pelo outro e volta ao ponto de save.
+[Plataforma](evidence/gow1-athens-save-platform-c1030.json) ·
+[Save e carga cruzada](evidence/gow1-athens-return-to-town-square-save-c1031.json).
+
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

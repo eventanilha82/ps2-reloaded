@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "id": "C1030",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-platform-recovery-paired-c1029.json",
+  "scope": "GoW I SCUS-97399. Step onto the save platform above Athens Town Square and open the file list on Memory Card Slot 1.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 27463,
+        "bytes": 46299697,
+        "sha256": "24bc2998f948c0db78141a46e841a2f4d4946e3b41ce26faef935030725baa78",
+        "member": "native/recover-near-landing/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "step-toward-platform": {
+          "plan": "method/step-toward-platform.json",
+          "seed": "recovered-beam",
+          "input_axes": [
+            "1:lx:65:110",
+            "1:ly:48:110"
+          ],
+          "input_buttons": [],
+          "frame_limit": 288,
+          "seed_sha256": "24bc2998f948c0db78141a46e841a2f4d4946e3b41ce26faef935030725baa78",
+          "stop": [
+            27752,
+            136543155482,
+            "frame limit reached"
+          ],
+          "frame": 27751,
+          "state_sha256": "6dfa2644eb3dc3e19e10fbada8aaf430d4409767bc2fb9ccd56a01624f4c4456",
+          "ee_cycle_delta": 1416994557,
+          "captures": [
+            {
+              "member": "native/step-toward-platform/frames/frame_27540.ppm",
+              "sha256": "1e437531005349178255091a6992a6072c736f3bdaa7db10ebc86ad8f55ee5dc"
+            },
+            {
+              "member": "native/step-toward-platform/frames/frame_27720.ppm",
+              "sha256": "29bdc19b1148f581dfe200f09e5f1c3bb72a0a6517f91fa9247fad9a1635f5c1"
+            }
+          ]
+        },
+        "at-save-slots": {
+          "plan": "method/slot-list.json",
+          "seed": "step-toward-platform",
+          "input_axes": [
+            "1:lx:205:45",
+            "1:ly:55:45"
+          ],
+          "input_buttons": [
+            "85:r2:14",
+            "185:cross:10"
+          ],
+          "frame_limit": 324,
+          "seed_sha256": "6dfa2644eb3dc3e19e10fbada8aaf430d4409767bc2fb9ccd56a01624f4c4456",
+          "stop": [
+            28076,
+            138137274442,
+            "frame limit reached"
+          ],
+          "frame": 28075,
+          "state_sha256": "aa1920840b34d60d3202cba1cca8dd1959e2394b1618fecc274e4aa9b8440b02",
+          "ee_cycle_delta": 1594118960,
+          "captures": [
+            {
+              "member": "native/at-save-slots/frames/frame_27864.ppm",
+              "sha256": "3cdbcc855a2f171a8af6d871a7c56b95d92825865f99fa6ef25be848bbbabc5a"
+            },
+            {
+              "member": "native/at-save-slots/frames/frame_28044.ppm",
+              "sha256": "6800692697f4f99323846d461378d303c82588ee6117d6677976ccdd07aed88e"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 28075,
+        "bytes": 43100353,
+        "sha256": "aa1920840b34d60d3202cba1cca8dd1959e2394b1618fecc274e4aa9b8440b02",
+        "member": "native/at-save-slots/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 27625,
+        "bytes": 17203036,
+        "sha256": "1c9053523c2fee72d204fa8cd32ebe281a7d6ee81b629374da001be700e2feac",
+        "member": "pcsx2/recover-at-96/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "step-toward-platform": {
+          "plan": "method/step-toward-platform.json",
+          "seed": "recovered-beam",
+          "input_axes": [
+            "1:lx:65:110",
+            "1:ly:48:110"
+          ],
+          "input_buttons": [],
+          "frame_limit": 288,
+          "seed_sha256": "1c9053523c2fee72d204fa8cd32ebe281a7d6ee81b629374da001be700e2feac",
+          "stop": [
+            27913,
+            137334985605,
+            "frame limit reached"
+          ],
+          "frame": 27913,
+          "state_sha256": "09e7c139d2a63e58db411206d3846721fbe5bba266d4326d9d8006a409f1efc1",
+          "ee_cycle_delta": 1416994560,
+          "captures": [
+            {
+              "member": "pcsx2/step-toward-platform/frames/God of War_frame27720.png",
+              "sha256": "60c1707f56b469fcb91bce8fc855fd9af48050ba34d13b86684dca2754bfd5a9"
+            },
+            {
+              "member": "pcsx2/step-toward-platform/frames/God of War_frame27900.png",
+              "sha256": "e74503c0148b903569dc2118793cd600313868fceb9b0389c8986c8a69820a83"
+            }
+          ]
+        },
+        "at-save-slots": {
+          "plan": "method/slot-list.json",
+          "seed": "step-toward-platform",
+          "input_axes": [
+            "1:lx:205:45",
+            "1:ly:55:45"
+          ],
+          "input_buttons": [
+            "85:r2:14",
+            "185:cross:10"
+          ],
+          "frame_limit": 324,
+          "seed_sha256": "09e7c139d2a63e58db411206d3846721fbe5bba266d4326d9d8006a409f1efc1",
+          "stop": [
+            28237,
+            138929104490,
+            "frame limit reached"
+          ],
+          "frame": 28237,
+          "state_sha256": "418e339dc4d1efa48556489889c1f22fd2bda9b237aac013f49241eee7f63f3b",
+          "ee_cycle_delta": 1594118885,
+          "captures": [
+            {
+              "member": "pcsx2/at-save-slots/frames/God of War_frame28044.png",
+              "sha256": "b6a9b0cc778996b997b24833ad58308d8b73a79417dcaa673e8131993efeab1f"
+            },
+            {
+              "member": "pcsx2/at-save-slots/frames/God of War_frame28224.png",
+              "sha256": "bcef116a633168b325141576b2f1692c44e33da2020970c9222285f6ca1aaed7"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 28237,
+        "bytes": 16156141,
+        "sha256": "418e339dc4d1efa48556489889c1f22fd2bda9b237aac013f49241eee7f63f3b",
+        "member": "pcsx2/at-save-slots/reference-end.p2s",
+        "ee_ram_sha256": "f315fdbc28b6184389451692d0879787d44207fad0931d8c22ddbace18b5e141"
+      }
+    }
+  },
+  "observations": [
+    "From the recovered beam checkpoints, the same diagonal input brings Kratos onto the broad platform beside the glowing save point in both runtimes.",
+    "The same second sequence approaches the light, uses R2 to show the save dialog and presses Cross to reach the file list. Both highlight the first existing Treasure Room file."
+  ],
+  "limits": [
+    "The two replays use their own starting checkpoints. The retained checkpoint is still in the file list and neither test card has been changed."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "step-toward-platform": -3,
+    "at-save-slots": 75
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1030-athens-save-platform/C1030-athens-save-platform-proof.zip",
+    "sha256": "acb8f72486b61e673627ac59240630469e1b6e661b3f93fc5987722f70c0d688",
+    "bytes": 44686304,
+    "files": 43
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 335073280
+  },
+  "reproduction": [
+    "Keep C1029-athens-final-beam-recovery/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1029-athens-final-beam-recovery. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1030-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

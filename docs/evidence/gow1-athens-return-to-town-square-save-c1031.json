@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "id": "C1031",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Save at Return to Town Square above Athens, exchange the two authored cards, and load each one from the title menu in a fresh process of the other runtime.",
+  "parent": "docs/evidence/gow1-athens-save-platform-c1030.json",
+  "source_card_proof": "docs/evidence/gow1-athens-post-archer-save-c977.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "write": {
+      "frames": 680,
+      "every": 72,
+      "presses": [
+        "24:cross:10",
+        "108:up:6",
+        "155:cross:10"
+      ]
+    },
+    "load": {
+      "native": {
+        "frames": 2700,
+        "every": 150,
+        "presses": [
+          "300:start:6",
+          "600:down:6",
+          "900:cross:12",
+          "1600:cross:12",
+          "1900:cross:12"
+        ]
+      },
+      "pcsx2": {
+        "frames": 2700,
+        "every": 150,
+        "presses": [
+          "600:down:6",
+          "900:cross:12",
+          "1600:cross:12",
+          "1900:cross:12"
+        ]
+      }
+    }
+  },
+  "persistent_slot": {
+    "title": "Return to Town Square",
+    "memory_card_slot": 1,
+    "file_selection": 1,
+    "previous_title_in_both_copies": "Treasure Room",
+    "elapsed_seen_loading_reloaded_card_in_pcsx2": "1:53:53",
+    "elapsed_seen_loading_pcsx2_card_in_reloaded": "1:53:39"
+  },
+  "observations": {
+    "reloaded_to_pcsx2": "Reloaded shows Save Complete on its card copy. PCSX2 starts at frame zero, selects Return to Town Square, shows Load Complete and returns to the platform with the R2 prompt visible.",
+    "pcsx2_to_reloaded": "PCSX2 shows Save Complete on its separate card copy. Reloaded starts at frame zero, selects Return to Town Square, shows Load Complete and returns to the platform with the R2 prompt visible."
+  },
+  "directions": {
+    "native": {
+      "card": {
+        "member": "native/card.ps2",
+        "sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+        "bytes": 8650752,
+        "input_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6"
+      },
+      "write": {
+        "stop": [
+          28756,
+          141482955965,
+          "frame limit reached"
+        ],
+        "frame": 28755,
+        "state_sha256": "a8708621fcea8140ac5f6671c8f7ee5fe8a5f611d515d84bda440f94a7e8d480",
+        "card_before_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+        "card_after_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+        "seed_sha256": "aa1920840b34d60d3202cba1cca8dd1959e2394b1618fecc274e4aa9b8440b02",
+        "state_bytes": 42394579,
+        "captures": [
+          {
+            "member": "native/write-native/frames/frame_28296.ppm",
+            "sha256": "5a5d8d629b55f773b3ca5f2e1088e5a1b4bed8e902dfeaa2718e70d60ba12606"
+          },
+          {
+            "member": "native/write-native/frames/frame_28512.ppm",
+            "sha256": "f0aee799451a8ef72484abf728a76e4bbe2f49d9c76500f1920948d44064bff5"
+          }
+        ]
+      },
+      "load": {
+        "stop": [
+          2700,
+          13283999391,
+          "frame limit reached"
+        ],
+        "frame": 2700,
+        "state_sha256": "9604cc8a45027e9519f5c8b7af5ba14b150ed7bf3a4bdce5eb28810559e5e79e",
+        "card_before_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+        "card_after_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+        "state_bytes": 14138592,
+        "state_member": "native/load-pcsx2/reference-end.p2s",
+        "captures": [
+          {
+            "member": "native/load-pcsx2/frames/God of War_frame01350.png",
+            "sha256": "7fd67ea8e50c076a41a1b785929654f4ffde612d4e212e78b9b87e0e207caf35"
+          },
+          {
+            "member": "native/load-pcsx2/frames/God of War_frame01800.png",
+            "sha256": "a571d16187a5031ac1040eeeb9023f6d2ca75aef1cd2825d1e4ccb755ab2102e"
+          },
+          {
+            "member": "native/load-pcsx2/frames/God of War_frame02550.png",
+            "sha256": "3f8298ee168b0feb97f671043b2151b954193bbfdbcdbb3aebbdda52e6ff8e49"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "card": {
+        "member": "pcsx2/card.ps2",
+        "sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+        "bytes": 8650752,
+        "input_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69"
+      },
+      "write": {
+        "stop": [
+          28917,
+          142274786085,
+          "frame limit reached"
+        ],
+        "frame": 28917,
+        "state_sha256": "b72a4915f66af5724fb2b8760d72f95ca8ce7a780733d72856c051e4960a2805",
+        "card_before_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+        "card_after_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+        "seed_sha256": "418e339dc4d1efa48556489889c1f22fd2bda9b237aac013f49241eee7f63f3b",
+        "state_bytes": 15821325,
+        "captures": [
+          {
+            "member": "pcsx2/write-pcsx2/frames/God of War_frame28584.png",
+            "sha256": "cbc794652f2b833485e1ac2c05ccbf0aaea3d40a29e06d014a5ca7cdb4f6b188"
+          }
+        ]
+      },
+      "load": {
+        "stop": [
+          2701,
+          13289229366,
+          "frame limit reached"
+        ],
+        "frame": 2700,
+        "state_sha256": "2bc004bb05eb700310e451b29c96fb15519cbd4fe78d5754273e12087971db7b",
+        "card_before_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+        "card_after_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+        "state_bytes": 46083920,
+        "state_member": "pcsx2/load-native/end.state",
+        "captures": [
+          {
+            "member": "pcsx2/load-native/frames/frame_01350.ppm",
+            "sha256": "b68cf09645793cf953b6e5af44d5b4c08c8b61bdb567c2dea0db8989c1d744cb"
+          },
+          {
+            "member": "pcsx2/load-native/frames/frame_01800.ppm",
+            "sha256": "d99f7716a90951dd18057527d5995f9650f9b274fd4cd7c1cac1b84588ade9ad"
+          },
+          {
+            "member": "pcsx2/load-native/frames/frame_02550.ppm",
+            "sha256": "99cf55f5b56f70db000f53fa5d9f1cca282b45e61256221fd03bcd0407430b5a"
+          }
+        ]
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1031-athens-platform-save-roundtrip/C1031-athens-platform-save-roundtrip-proof.zip",
+    "sha256": "305a3c60016088f9a029f6dbac27d99dc40249f5aee0a1db83bc2d378987bb24",
+    "bytes": 37741536,
+    "files": 31
+  },
+  "scratch": {
+    "budget_bytes": 536870912,
+    "allocated_bytes_moved": 339107840
+  },
+  "reproduction": [
+    "Keep the sealed C1030 ZIP, C1030-athens-save-platform/run.py and its imports, C1030-athens-save-platform/qualified.json, the C977 source card copies, the same GoW I input and the two pinned runners.",
+    "Keep the C871 guard and its C870/C823 imports, and .work/m5-hydra-phase/2026-12-04/C415-hydra-crossing/save.py with its imports.",
+    "Restore run.py, persist.py, seal.py, card-plan.json and selection.json by basename from method/ in the proof to the root of a fresh sibling of C1030-athens-save-platform. The prepare step writes new source.json and scratch.json is created by reserve.",
+    "From the workspace root run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 512 --reserve-mib 18432 --prefix ps2-c1031-mac. Then run python3 -B <case>/run.py prepare.",
+    "Run python3 -B <case>/persist.py native write and the same command with pcsx2 write. Once both complete, run persist.py native load and persist.py pcsx2 load. Run python3 -B <case>/seal.py before retiring scratch.",
+    "Verify Save Complete, the Return to Town Square entry, Load Complete and the R2 prompt in each direction. The selected file changes from Treasure Room to Return to Town Square only in the two written copies. The recorded card and snapshot hashes bind this run."
+  ],
+  "limits": [
+    "The first file is overwritten only on the two isolated card copies. Both loads consume copied cards from the other runtime and preserve their bytes.",
+    "The title and resumed position establish this save transition. Campaign completion, audiovisual acceptance, performance and timing equivalence remain separate."
+  ]
+}

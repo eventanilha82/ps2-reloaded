@@ -1288,10 +1288,17 @@ open while independent work may continue.
   [C1015](../evidence/gow1-athens-curved-passage-c1015.json).
   C1017 and C1018 reach the bridge and replay the Oracle scene. With the
   same inputs, Reloaded advances 456 fewer EE cycles over the 1,440-frame
-  section with the scene and 197 fewer over 540 neutral frames. Both preserve the cards
-  and return to the bridge view. Crossing and the next save remain open.
+  section with the scene and 197 fewer over 540 neutral frames. Both preserve
+  the cards and return to the bridge view.
   [C1017](../evidence/gow1-athens-bridge-entrance-c1017.json) ·
   [C1018](../evidence/gow1-athens-oracle-scene-c1018.json).
+  In C1030, both step from the beam onto the platform above Athens Town
+  Square and open the save list with the same input sequence. In C1031,
+  each saves at *Return to Town Square* on its own card copy and loads
+  the other runtime's save from the menu in a fresh process. Both return
+  to the save point with the source cards intact.
+  [C1030](../evidence/gow1-athens-save-platform-c1030.json) ·
+  [C1031](../evidence/gow1-athens-return-to-town-square-save-c1031.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -607,6 +607,12 @@ overlaps the initial forward hold by 35 frames. Both reach the water.
 PCSX2 shows attacks and pursuit on the way there.
 [Turn onset](../evidence/gow1-athens-turn-onset-c1002.json).
 
+After the Oracle scene, Reloaded and PCSX2 cross the beam, reach the
+platform, and save at *Return to Town Square* on separate card copies.
+Each loads the other runtime's save from the menu and returns to the save point.
+[Platform](../evidence/gow1-athens-save-platform-c1030.json) ·
+[Save and cross-load](../evidence/gow1-athens-return-to-town-square-save-c1031.json).
+
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).
