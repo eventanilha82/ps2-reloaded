@@ -1406,6 +1406,11 @@ open while independent work may continue.
   orbs raises health from 3 to 100, with the statue already on the floor
   and the card preserved.
   [C1083](../evidence/gow1-athens-harpy-hall-opening-check-c1083.json).
+  In C1084, PCSX2 descends from the recess with 98 health and brings
+  the statue to the right opening. Reloaded adjusts the alignment and
+  pushes closer to the wall. The retained positions differ by 2.66
+  units on X and 1.54 on Z. The opening remains visible in both runtimes.
+  [C1084](../evidence/gow1-athens-harpy-hall-statue-position-c1084.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
