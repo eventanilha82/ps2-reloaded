@@ -1395,6 +1395,11 @@ open while independent work may continue.
   on the steps after the harpy hits. The cards keep their hashes.
   Placement and the exit still require validation.
   [C1081](../evidence/gow1-athens-harpy-hall-step-kick-c1081.json).
+  In C1082, PCSX2 reaches the rear of the right-hand statue on the
+  steps and kicks it down a second time. Frame 9,436 shows the pedestal
+  on the main floor. In Reloaded, the shield reaches the front of the
+  right opening. The seal still requires validation.
+  [C1082](../evidence/gow1-athens-harpy-hall-right-opening-c1082.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
