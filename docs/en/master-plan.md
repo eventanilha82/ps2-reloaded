@@ -3480,6 +3480,11 @@ stretched output does not satisfy the requirement.
   Debian guest verifies 1,298 files, repairs the launcher and reopens the CLI.
   The package also passes 29 synthetic CRT cases on Vulkan/Lavapipe in the
   prepared guest with dummy audio. [C891](../evidence/linux-x86-current-delivery-c891.json).
+  C967 aligns the Linux TAR.GZ with the `5e4574b` macOS ZIP. The package
+  verifies 1,362 files, upgrades from `67a9c62`, repairs the CLI in clean
+  offline Debian and repeats all 29 C891 CRT states on Vulkan/Lavapipe.
+  The GoW runs on the updated TAR.GZ and physical acceptance are open.
+  [C967](../evidence/linux-x86-aligned-delivery-c967.json).
   C893 recompiles both GoWs with that TAR.GZ CLI and repeats all four
   600-frame headless boots at 1× and 2× with Vulkan/Lavapipe and dummy
   audio. Cycles and GS counters match C839. All eight command groups exit

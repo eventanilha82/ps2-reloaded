@@ -14,7 +14,7 @@ game executables, cards or developer caches.
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | `5e4574b` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | `9160551` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | `9160551` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | `5e4574b` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 The three `9160551` archives verify across 7,927 inventory members.
 All 1,197 source files in each package match the Git tree. The packages
@@ -38,6 +38,13 @@ with test audio. EE cycles and GS counters match C838. The three builds
 record the source hash identified in C955. The test uses a prepared Mac
 and ad hoc signing.
 [C960 package and validation](../evidence/macos-arm64-delivery-package-c960.json).
+
+C967 builds the Linux x86_64 TAR.GZ from the same `5e4574b` revision.
+Debian amd64 under Rosetta verifies 1,362 files, repairs the CLI in a
+clean offline installation, and upgrades from `67a9c62` with the markers
+intact. All 29 synthetic CRT cases match the C891 stops, registers, and
+states on Vulkan/Lavapipe with test audio. GoW runs on this revision are open.
+[C967](../evidence/linux-x86-aligned-delivery-c967.json).
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap

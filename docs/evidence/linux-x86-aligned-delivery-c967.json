@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "C967",
+  "date": "2026-12-21",
+  "scope": "Linux x86_64 TAR.GZ aligned with the C960 macOS ZIP at 5e4574b. Verify the archive, managed upgrade, clean offline repair, and synthetic CRT on Vulkan.",
+  "source": {
+    "source_commit": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "source_tree": "e55956c2bf8fc72710035577c6f804e30f3a445c",
+    "source_files": 1261
+  },
+  "aligned_macos_package": "docs/evidence/macos-arm64-delivery-package-c960.json",
+  "package": {
+    "file": "dist/ci/linux-x86_64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C967/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "9a3c90df4f6e17840cf836d5380d3479c7112f1d44557f901dfd53afe2909b30",
+    "bytes": 32337737,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1362,
+    "source_files_equal_to_git_archive": 1261,
+    "target": "x86_64-unknown-linux-gnu",
+    "launcher_format": "ELF64 x86-64",
+    "launcher_sha256_equal_to_c891": true
+  },
+  "managed_upgrade": {
+    "from_source": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "to_source": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "from_archive_SHA256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "mixed_refused_member": "CHANGELOG.en.md",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "changed": 25,
+    "added": 157,
+    "retired": 0,
+    "preserved_markers": 2
+  },
+  "clean_consumer": {
+    "distribution": "12.15 amd64",
+    "diskless": true,
+    "network_device_present": false,
+    "launcher_replaced_after_truncation_bytes": 128,
+    "integrity_refused_truncated_launcher": true,
+    "repaired_and_reopened": true,
+    "preserved_markers": 2,
+    "serial_sha256": "dd23d06a7494096f10f505b1f459422db0113844558f3991c66a9b10f88093a0"
+  },
+  "synthetic_execution": {
+    "backend": "Vulkan",
+    "adapter": "Lavapipe",
+    "audio": "SDL dummy",
+    "case_count": 29,
+    "closed_native_commands": 31,
+    "icd_manifest_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "runner_sha256": "2ede7a172b303248fe4e8d556fd75fa43a244ac9fb94a0bf8b101d5e40653e99",
+    "matrix": "docs/evidence/gs-native-crt-smode1-c808.json",
+    "comparison": "docs/evidence/linux-x86-current-delivery-c891.json",
+    "scale": 2,
+    "frames_per_case": 4,
+    "stops_registers_and_snapshots_match_c891": true,
+    "individual_case_receipts": "native/result.json in the proof ZIP",
+    "staged_hw_cpp_sha256": "e026b6d6ac7c3d2272fdce4f9dbe658294a32df57721b1420bec961093c0459c"
+  },
+  "guest_processes": {
+    "prepare": {
+      "network": true,
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "build": {
+      "network": false,
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "clean": {
+      "network": false,
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "native": {
+      "network": false,
+      "exit": 0,
+      "process_group_absent": true
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C967-linux-aligned-delivery/C967-linux-delivery-package-proof.zip",
+    "sha256": "7fa55e6a3b8c6c153c39958026550885c3f659a2b17fe1d2ff18fd181bb1252d",
+    "bytes": 134106,
+    "members": 150
+  },
+  "scratch": {
+    "budget_bytes": 6442450944,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 2984669184
+  },
+  "reproduction": [
+    "Restore run.py, seal.py and revision.json from the proof into a fresh sibling of C967-linux-aligned-delivery. Keep the C820 workbench.py, qualification.py, native-phase.py and crt-vulkan.py and the C831 align.py helper.",
+    "Keep the C591 rootfs and boot helper, C593 kernel and preparation recipes, C595 Cargo cache and Rust archives, C705 build-run/init.sh, C756 upgrade recipe, C786 bootstrap/source receipt and predecessor TAR.GZ, and the C808 probe.py and its pinned inputs at their recorded paths.",
+    "Keep guest.sh and command.json from .work/m7-closeout/2026-12-14/C677-hosted-linux-clean for the clean consumer and repair test.",
+    "Run python3 -B <case>/run.py prepare, qualify and native in order. The guest disk is logically 8 GiB. The wrapper allows 6 GiB of allocated scratch and reserves 18 GiB of host space.",
+    "Run python3 -B <case>/seal.py to verify archive and source hashes and retain the VM and process receipts.",
+    "Verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C967-linux-delivery-package-proof.zip."
+  ],
+  "limits": "The exact TAR.GZ passes in Debian amd64 under Rosetta. Vulkan uses software graphics and SDL dummy. This revision has synthetic coverage. Retail gameplay, physical GPU and audio, and hosted CI remain separate gates."
+}

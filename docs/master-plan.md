@@ -3517,6 +3517,11 @@ esticar a saída não atende ao critério.
   rede em Debian novo confere 1.298 arquivos, repara e reabre a CLI.
   O pacote também passa os 29 casos CRT sintéticos em Vulkan/Lavapipe
   no guest preparado, com áudio dummy. [C891](evidence/linux-x86-current-delivery-c891.json).
+  O C967 alinha o TAR.GZ Linux ao ZIP macOS de `5e4574b`. O pacote confere
+  1.362 arquivos, atualiza de `67a9c62`, recupera a CLI em Debian limpo
+  sem rede e repete os 29 estados CRT de C891 em Vulkan/Lavapipe.
+  Os GoWs no TAR.GZ atualizado e o aceite físico seguem abertos.
+  [C967](evidence/linux-x86-aligned-delivery-c967.json).
   O C893 recompila os dois GoWs pela CLI desse TAR.GZ e repete os quatro
   boots sem janela de 600 quadros em 1× e 2×, com Vulkan/Lavapipe e áudio
   dummy. Ciclos e contadores do GS coincidem com o C839. Os oito grupos
