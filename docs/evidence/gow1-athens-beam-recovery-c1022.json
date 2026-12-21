@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C1022",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-walkway-fall-c1020.json",
+  "scope": "GoW I SCUS-97399. Both runtimes use the ordinary Cross input while Kratos is holding the edge above Athens Town Square.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 25707,
+        "bytes": 46603057,
+        "sha256": "8a72596739eac0b93007f5786fc6d83acc99fa387b1c077792ba5aac0950614b",
+        "member": "native/along-walkway/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "pull-up": {
+          "plan": "method/recover-the-beam.json",
+          "input_axes": [
+            "1:ly:255:7",
+            "9:lx:0:77"
+          ],
+          "input_buttons": [
+            "94:cross:8"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "8a72596739eac0b93007f5786fc6d83acc99fa387b1c077792ba5aac0950614b",
+          "stop": [
+            26140,
+            128611922045,
+            "frame limit reached"
+          ],
+          "frame": 26139,
+          "state_sha256": "8222b08094a3700fd02ea20d800414682c90fe37e991b676885a7b1583db000e",
+          "ee_cycle_delta": 2125491840,
+          "captures": [
+            {
+              "member": "native/pull-up/frames/frame_25776.ppm",
+              "sha256": "7bbca58083f1d47e95cb135db8806c8f7f0a23ad99f941d380640d04ddf8b8ad"
+            },
+            {
+              "member": "native/pull-up/frames/frame_25872.ppm",
+              "sha256": "88a5f324d171fba33f30dbaf1730c2d4d5b1999a9a2e445745ae71cc9aef269b"
+            },
+            {
+              "member": "native/pull-up/frames/frame_26112.ppm",
+              "sha256": "51ddddfd06fcb60f0cab1b8a67dd848b72fc9aef59c2d4affb7647bd5b4d5830"
+            }
+          ]
+        },
+        "slow-crossing": {
+          "plan": "method/slow-crossing.json",
+          "input_axes": [
+            "1:lx:65:286"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "8222b08094a3700fd02ea20d800414682c90fe37e991b676885a7b1583db000e",
+          "stop": [
+            26860,
+            132154408444,
+            "frame limit reached"
+          ],
+          "frame": 26859,
+          "state_sha256": "46fddbc1d22bdb17054bcaf3d7a93a87ca541776a5c7a6d30b7079f3c3967970",
+          "ee_cycle_delta": 3542486399,
+          "captures": [
+            {
+              "member": "native/slow-crossing/frames/frame_26240.ppm",
+              "sha256": "da2f5fa892c33f52be9585f9a8de092ca532c6423bb3addeadee601152a14c89"
+            },
+            {
+              "member": "native/slow-crossing/frames/frame_26560.ppm",
+              "sha256": "d8bbb079545500f4e56d3cc5ec6cbbcb7281003cfc9704a13a5dc9bacbb3bd09"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 26139,
+        "bytes": 46708420,
+        "sha256": "8222b08094a3700fd02ea20d800414682c90fe37e991b676885a7b1583db000e",
+        "member": "native/pull-up/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 25965,
+        "bytes": 16835397,
+        "sha256": "397265c38160d0cdfc1b21d4bba2dbd400a6602c79af51becd65115e5a6c74f1",
+        "member": "pcsx2/along-walkway/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "pull-up": {
+          "plan": "method/recover-the-beam.json",
+          "input_axes": [
+            "1:ly:255:7",
+            "9:lx:0:77"
+          ],
+          "input_buttons": [
+            "94:cross:8"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "397265c38160d0cdfc1b21d4bba2dbd400a6602c79af51becd65115e5a6c74f1",
+          "stop": [
+            26397,
+            129876083685,
+            "frame limit reached"
+          ],
+          "frame": 26397,
+          "state_sha256": "bffa42ebcfb4f78e9372a4fa38ad1a13536cc5e44893c4f387ab82f03f800bcb",
+          "ee_cycle_delta": 2125491840,
+          "captures": [
+            {
+              "member": "pcsx2/pull-up/frames/God of War_frame26016.png",
+              "sha256": "0fb1dbedcae8ccc0a354581e84aa0288265102d40b40d502fc9b9ddb65aabc8a"
+            },
+            {
+              "member": "pcsx2/pull-up/frames/God of War_frame26112.png",
+              "sha256": "c7603e2b61e2869772edc6bd216374506472f724387f77a86ff1adb02f2cdd46"
+            },
+            {
+              "member": "pcsx2/pull-up/frames/God of War_frame26352.png",
+              "sha256": "5b0f457df61dad4f2d14ef0f3f0af0b79ecbbf5753792ece34e6f7317c904d70"
+            }
+          ]
+        },
+        "slow-crossing": {
+          "plan": "method/slow-crossing.json",
+          "input_axes": [
+            "1:lx:65:286"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "bffa42ebcfb4f78e9372a4fa38ad1a13536cc5e44893c4f387ab82f03f800bcb",
+          "stop": [
+            27117,
+            133418570085,
+            "frame limit reached"
+          ],
+          "frame": 27117,
+          "state_sha256": "176dd85ad981117e575a9719da3f27ba40e93f404760c5d8802fa5e24e5721fe",
+          "ee_cycle_delta": 3542486400,
+          "captures": [
+            {
+              "member": "pcsx2/slow-crossing/frames/God of War_frame26480.png",
+              "sha256": "ceaad06afc4a434f477bf2d07a59c38b295a87683dcd4f6f5e61bb961713961d"
+            },
+            {
+              "member": "pcsx2/slow-crossing/frames/God of War_frame26800.png",
+              "sha256": "bfaa3f6a49e281041c7b373e47dba298e0a300399c869a54197f515dacd02951"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 26397,
+        "bytes": 16845617,
+        "sha256": "bffa42ebcfb4f78e9372a4fa38ad1a13536cc5e44893c4f387ab82f03f800bcb",
+        "member": "pcsx2/pull-up/reference-end.p2s",
+        "ee_ram_sha256": "420fc7b89ac34ced169523db0296b5fe8fcc009c70db11f0177d5e9121b58d77"
+      }
+    }
+  },
+  "observations": [
+    "The edge approach produces a one-handed grip. A Cross press starting on relative frame 94 pulls Kratos back onto the stone in both runtimes. Both checkpoints preserve the recovered position at the edge.",
+    "A slower horizontal input from the recovered position still leads to another fall in both runtimes. All four runs preserve their test cards."
+  ],
+  "limits": [
+    "The recovery command is validated. The complete traversal and the next memory-card save remain open."
+  ],
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "pull-up": 0,
+    "slow-crossing": -1
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1022-athens-beam-recovery/C1022-athens-beam-recovery-proof.zip",
+    "sha256": "01cb9f143fd8193d80d4c454c1353a1cb0702062f54af2205b33412f895a90b1",
+    "bytes": 60127935,
+    "files": 47
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 342695936
+  },
+  "reproduction": [
+    "Keep C1020-athens-town-square-walkway/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1020-athens-town-square-walkway. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1022-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

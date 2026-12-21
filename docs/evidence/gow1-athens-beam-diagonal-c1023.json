@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "id": "C1023",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-beam-recovery-c1022.json",
+  "scope": "GoW I SCUS-97399. Both runtimes start from the recovered edge and move diagonally along the narrow Athens beam.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 26139,
+        "bytes": 46708420,
+        "sha256": "8222b08094a3700fd02ea20d800414682c90fe37e991b676885a7b1583db000e",
+        "member": "native/pull-up/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "balance-diagonal": {
+          "plan": "method/balance-diagonal.json",
+          "seed": "after-pull-up",
+          "input_axes": [
+            "1:lx:65:284",
+            "1:ly:92:284"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "8222b08094a3700fd02ea20d800414682c90fe37e991b676885a7b1583db000e",
+          "stop": [
+            26860,
+            132154408442,
+            "frame limit reached"
+          ],
+          "frame": 26859,
+          "state_sha256": "439315395824d36ced5c85dd49f34496696f17ae9c80d170c24301cc07be426b",
+          "ee_cycle_delta": 3542486397,
+          "captures": [
+            {
+              "member": "native/balance-diagonal/frames/frame_26400.ppm",
+              "sha256": "91190458713fdf7134674efefc83bedc84eade1fe99d688e2fd9831e286575a8"
+            },
+            {
+              "member": "native/balance-diagonal/frames/frame_26480.ppm",
+              "sha256": "84679a96db21baa396e7fba652cf1a2c3fee10d11134039169f42038e3279e00"
+            },
+            {
+              "member": "native/balance-diagonal/frames/frame_26560.ppm",
+              "sha256": "1997487bbc14b6a9c440fec1a4aa70fc24b5b3c73039e6eb8ac9a35f1eacd0a8"
+            }
+          ]
+        },
+        "beam-midpoint": {
+          "plan": "method/beam-midpoint.json",
+          "seed": "after-pull-up",
+          "input_axes": [
+            "1:lx:65:223",
+            "1:ly:92:223"
+          ],
+          "input_buttons": [],
+          "frame_limit": 224,
+          "seed_sha256": "8222b08094a3700fd02ea20d800414682c90fe37e991b676885a7b1583db000e",
+          "stop": [
+            26364,
+            129714028921,
+            "frame limit reached"
+          ],
+          "frame": 26363,
+          "state_sha256": "eb0ca78864b274492705a48d073d0313fac5c93d9ce3837bc59ff152289ce626",
+          "ee_cycle_delta": 1102106876,
+          "captures": [
+            {
+              "member": "native/beam-midpoint/frames/frame_26152.ppm",
+              "sha256": "e650074f86e4bbc19b72bf578b7a03c9934307b7f7f6f962fa9ad3f7abddad44"
+            },
+            {
+              "member": "native/beam-midpoint/frames/frame_26348.ppm",
+              "sha256": "834cbbdaf2c19c875cba844b263bc2fbb3b13e5b2a65051e46c98b21c95b836e"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 26363,
+        "bytes": 46635245,
+        "sha256": "eb0ca78864b274492705a48d073d0313fac5c93d9ce3837bc59ff152289ce626",
+        "member": "native/beam-midpoint/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 26397,
+        "bytes": 16845617,
+        "sha256": "bffa42ebcfb4f78e9372a4fa38ad1a13536cc5e44893c4f387ab82f03f800bcb",
+        "member": "pcsx2/pull-up/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "balance-diagonal": {
+          "plan": "method/balance-diagonal.json",
+          "seed": "after-pull-up",
+          "input_axes": [
+            "1:lx:65:284",
+            "1:ly:92:284"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "bffa42ebcfb4f78e9372a4fa38ad1a13536cc5e44893c4f387ab82f03f800bcb",
+          "stop": [
+            27117,
+            133418570085,
+            "frame limit reached"
+          ],
+          "frame": 27117,
+          "state_sha256": "a4e4cff45be4391dfbd416dc477b07fc98596c3b25a4a2e15540d4664497d4b2",
+          "ee_cycle_delta": 3542486400,
+          "captures": [
+            {
+              "member": "pcsx2/balance-diagonal/frames/God of War_frame26640.png",
+              "sha256": "588b729226c3c23d4cfd1ef213903efef7dfaa8870b0440fa650de91b978b905"
+            },
+            {
+              "member": "pcsx2/balance-diagonal/frames/God of War_frame26720.png",
+              "sha256": "75ab782d2e394806df80aa9baeb783d2fde5fbf62147d3567cfde951891ec2d8"
+            },
+            {
+              "member": "pcsx2/balance-diagonal/frames/God of War_frame26800.png",
+              "sha256": "2c821b46343d05a09b37cf3faf940e4c9576a4ebc8d636bd1c1c2425392196cb"
+            }
+          ]
+        },
+        "beam-midpoint": {
+          "plan": "method/beam-midpoint.json",
+          "seed": "after-pull-up",
+          "input_axes": [
+            "1:lx:65:223",
+            "1:ly:92:223"
+          ],
+          "input_buttons": [],
+          "frame_limit": 224,
+          "seed_sha256": "bffa42ebcfb4f78e9372a4fa38ad1a13536cc5e44893c4f387ab82f03f800bcb",
+          "stop": [
+            26621,
+            130978190565,
+            "frame limit reached"
+          ],
+          "frame": 26621,
+          "state_sha256": "9797f93bc20a16340f9db3ad0251e709d9cb858d95c1a3e304b84f6748c26e20",
+          "ee_cycle_delta": 1102106880,
+          "captures": [
+            {
+              "member": "pcsx2/beam-midpoint/frames/God of War_frame26404.png",
+              "sha256": "31bfe1dd1c39145fb05429334d163bb1df9506b86bfcdb48244a8180023fc935"
+            },
+            {
+              "member": "pcsx2/beam-midpoint/frames/God of War_frame26600.png",
+              "sha256": "a389e6dc7e4d5fa9f5b7fb7b0e150510b0cf34c0b2df7e08772533293ab2202d"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 26621,
+        "bytes": 16866055,
+        "sha256": "9797f93bc20a16340f9db3ad0251e709d9cb858d95c1a3e304b84f6748c26e20",
+        "member": "pcsx2/beam-midpoint/reference-end.p2s",
+        "ee_ram_sha256": "8303e31fec020364fb78d4a8e13ebdae2bf8e62f2a0b60392e08bf71e9053526"
+      }
+    }
+  },
+  "observations": [
+    "A sustained diagonal covers more of the beam before another fall. The short replay repeats the same initial direction from the original recovery state and stops while Kratos is still on top of the beam in both runtimes.",
+    "The continuation retains the two short-replay states and the input cards stay unchanged."
+  ],
+  "limits": [
+    "The position on the beam is preserved. The end of the crossing and the next memory-card save are still open."
+  ],
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "balance-diagonal": -3,
+    "beam-midpoint": -4
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1023-athens-beam-diagonal/C1023-athens-beam-diagonal-proof.zip",
+    "sha256": "24b089b4dbc0c9980dab2dd3cba5dba174f4a8f3d330058684b1c3f5bd6b7fe0",
+    "bytes": 55749387,
+    "files": 43
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 340164608
+  },
+  "reproduction": [
+    "Keep C1022-athens-beam-recovery/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1022-athens-beam-recovery. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1023-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
