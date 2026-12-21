@@ -1060,6 +1060,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   rotação nos dois runtimes. O C916 aproxima o carrinho da placa pela
   faixa esquerda. Os checkpoints finais param antes do disco, que
   continua visível vazio. [C915/C916](evidence/gow1-athens-ballista-chamber-c916.json).
+  No C917, o ajuste lateral e o avanço colocam a base da balista sobre
+  o disco nos dois runtimes. A balista permanece sobre a placa depois
+  de soltá-la. Acionar a alavanca e girar a placa seguem em validação.
+  [C917](evidence/gow1-athens-ballista-on-plate-c917.json).
+  Nos quadros de C918/C919, a abertura com a balista sobre a placa
+  permanece sem confirmação. C920 recomeça na maçaneta com a placa
+  vazia, reproduz a Fúria de Poseidon e conserva o combate em andamento.
+  [C918–C920](evidence/gow1-athens-helmet-wave-c920.json).
+  No C921, o baú verde da Sala do Tesouro recupera a vida de 24 para 100
+  nos dois runtimes. Os checkpoints permitem refazer o acesso à sala
+  de rotação com vida cheia e com os cartões de teste preservados.
+  [C921](evidence/gow1-athens-treasure-refill-c921.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -416,12 +416,23 @@ através do batente. Ambos guardam posições pelo lado interno da entrada.
 A vista interna confirma a balista na sala de rotação nos dois runtimes.
 Os novos checkpoints ficam junto à parede esquerda, antes da placa.
 [Balista na sala](evidence/gow1-athens-ballista-chamber-c916.json).
+O mesmo ajuste lateral e avanço põem a base da balista sobre a placa
+nos dois runtimes. A base permanece no disco após soltar o carrinho.
+[Balista sobre a placa](evidence/gow1-athens-ballista-on-plate-c917.json).
 Os dois runtimes recuam antes da investida e a luta segue ativa.
 Em replays separados a partir dos puxadores, ambos saltam para
 dentro da sala lateral e exibem o aviso de R2 com a vida inicial preservada.
 O acionamento da alavanca e o giro da plataforma continuam em validação.
 [Sala lateral](evidence/gow1-athens-helmet-side-room-c908.json) ·
 [Interação na sala](evidence/gow1-athens-helmet-lever-probes-c910.json).
+As capturas com a balista sobre a placa não mostram a abertura. Em uma
+retomada da maçaneta com a placa vazia, os dois runtimes abrem a porta,
+mostram a Fúria de Poseidon e terminam com a luta ativa e os cartões
+de teste preservados.
+[Combate junto à placa](evidence/gow1-athens-helmet-wave-c920.json).
+Na Sala do Tesouro, os dois runtimes abrem o baú na fase verde e guardam
+checkpoints com 100 de vida para a próxima tentativa.
+[Recuperação de vida](evidence/gow1-athens-treasure-refill-c921.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

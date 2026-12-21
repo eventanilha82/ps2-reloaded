@@ -421,12 +421,23 @@ threshold. Both retain checkpoints on the chamber side of the entrance.
 The interior view confirms the ballista in the rotation chamber in both
 runtimes. New checkpoints stop by the left wall, short of the plate.
 [Ballista inside the chamber](../evidence/gow1-athens-ballista-chamber-c916.json).
+The same lateral and forward inputs put the ballista base on the plate in
+both runtimes. It stays on the disk after the cart is released.
+[Ballista on the plate](../evidence/gow1-athens-ballista-on-plate-c917.json).
 Both runtimes retreat before the enemy charge and end with combat still
 active. In separate replays from the handles, both jump into the side
 chamber and show the R2 prompt with their starting health preserved.
 Lever actuation and platform rotation remain under validation.
 [Side chamber](../evidence/gow1-athens-helmet-side-room-c908.json) ·
 [Chamber interaction](../evidence/gow1-athens-helmet-lever-probes-c910.json).
+The samples with the ballista on the plate do not show the door opening.
+In a separate resume at the handle with the plate empty, both runtimes
+open the door, show Poseidon's Rage, and finish in active combat with
+their test cards intact.
+[Combat by the plate](../evidence/gow1-athens-helmet-wave-c920.json).
+At the Treasure Room entrance, both runtimes open the chest while it is
+green and retain checkpoints with 100 health for the next attempt.
+[Health refill](../evidence/gow1-athens-treasure-refill-c921.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

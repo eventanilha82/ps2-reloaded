@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated December 20, 2026. Technical pages record decisions and mechanisms.
+Updated December 21, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -14,7 +14,7 @@ engines and mechanisms with a third retail ISO.
 
 | Milestone | Verified | Remaining acceptance |
 |---|---|---|
-| M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Reloaded and PCSX2 bring the ballista into the rotation chamber in GoW I and stop short of the plate. In GoW II, both resume the Theseus fight on the floor. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
+| M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Reloaded and PCSX2 place the ballista on the rotation plate in GoW I. In GoW II, both resume the Theseus fight on the floor. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
 | M7 | All three `9160551` packages pass extraction, repair and upgrade. All three CLIs compile both GoWs from the ISOs and reopen each cache headlessly at 1× and 2×. Mac uses Metal and the x86_64 VMs use software graphics and SDL dummy audio. | Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
 
@@ -637,6 +637,9 @@ engines and mechanisms with a third retail ISO.
 | GoW I — Ballista on the landing | Both back the cart away and center it in front of the opening. The checkpoints retain the positions on the landing and preserve the cards. [C913](../evidence/gow1-athens-ballista-central-landing-c913.json) |
 | GoW I — Ballista through the doorway | A short pull back and sustained rightward input move the ballista across the threshold in both runtimes. The checkpoints stay on the chamber side of the entrance. [C914](../evidence/gow1-athens-ballista-doorway-c914.json) |
 | GoW I — Ballista in the rotation chamber | The interior views show the ballista inside in both runtimes. The new checkpoints stop along the left side, short of the rotation plate. [C915/C916](../evidence/gow1-athens-ballista-chamber-c916.json) |
+| GoW I — Ballista on the plate | The lateral adjustment and forward input place the base over the disk in both runtimes. The base stays on the plate after releasing the cart and walking around it. Rotation is still under validation. [C917](../evidence/gow1-athens-ballista-on-plate-c917.json) |
+| GoW I — Combat by the plate | The samples with the ballista on the plate do not show the door opening. In a separate replay from the handle with the plate empty, both runtimes open the door and use Poseidon's Rage. New checkpoints preserve the active fight and the cards. [C918–C920](../evidence/gow1-athens-helmet-wave-c920.json) |
+| GoW I — Treasure Room health refill | Both runtimes open the alternating chest while it is green and recover from 24 to 100 health. The checkpoints retain full health and preserve the cards. [C921](../evidence/gow1-athens-treasure-refill-c921.json) |
 | GoW I — VU1 on the Athens road | Two additional entries eliminate all 24 interpreted calls on the route. The control jump stays at zero. Both headless Metal 2× replays preserve the whole state, cycles, GS counters, captures, PCM and memory card. [C888](../evidence/gow1-athens-east-road-vu-aot-c888.json) |
 | GoW I — Recompiled VU1 in the tunnel | Compiling 14 additional entries reduces 43,549 interpreted calls to zero across five Metal 2× replays. All six pairs preserve state, cycles, GS counters, captures, PCM, and card. While opening the second gate, median CPU time drops from 4.85 s to 4.31 s in headless runs with captures disabled. [C800](../evidence/gow1-athens-tunnel-vu-aot-c800.json) |
 | GoW I — VU1 in the second rooftop jump | The tunnel runner reduces 31,746 interpreted calls to zero in the jump and subsequent climb. Both Metal 2× pairs preserve state, cycles, GS counters, captures, PCM, and card. [C803](../evidence/gow1-athens-rooftop-profile-c803.json) |

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "C921",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Open the alternating chest at the Treasure Room entrance while green and recover full health in headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-treasure-room-entrance-c900.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "reloaded": "Reloaded approaches the chest beside the entrance and opens it while green. Green orbs appear and health reaches 100.",
+    "pcsx2": "PCSX2 starts inside and passes through the entrance. Three short adjustments bring Kratos to the chest. The final approach opens it and health reaches 100."
+  },
+  "refill_checkpoints": {
+    "reloaded": {
+      "stop": [
+        54921,
+        270217895764,
+        "frame limit reached"
+      ],
+      "frame": 54920,
+      "seed_sha256": "04a1ec526b21a1c26f8d429d8e1d8ed6ab1b39bc85a8f4827aec3d8b07bbc588",
+      "sha256": "11f0e4ad62142e3c8f123e4199f4f115144329e77976c41d8cdbf5f64e014c8b",
+      "bytes": 45304161,
+      "state_member": "native/refill-chest/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "vu1_interpreted_calls": 0,
+      "health_before": 24,
+      "health_meter_value": 100,
+      "captures": [
+        {
+          "member": "native/refill-chest/frames/frame_54500.ppm",
+          "sha256": "665e80e6bdf74412ef379ac79ff57c0baa733efebbee57391cb55d04fd1a66a0"
+        },
+        {
+          "member": "native/refill-chest/frames/frame_54700.ppm",
+          "sha256": "46b9a7e49ae10f132254ec9719af0787b60ae6cd3bc56b96135ac186eafdb639"
+        },
+        {
+          "member": "native/refill-chest/frames/frame_54750.ppm",
+          "sha256": "17067953ac0250d917f39dae50d44682e2c4404835a79e7f4997da4ad12f9f00"
+        },
+        {
+          "member": "native/refill-chest/frames/frame_54800.ppm",
+          "sha256": "97599356ef0d757fddb9ab8f7021be5f95091cdb7a15bb912b42774734889a7c"
+        },
+        {
+          "member": "native/refill-chest/frames/frame_54900.ppm",
+          "sha256": "f3b9e9fc802546da5071e6662990db330f5c0321aea8d5056d345e913af2dc6d"
+        }
+      ]
+    },
+    "pcsx2": {
+      "stop": [
+        7340,
+        36113356191,
+        "frame limit reached"
+      ],
+      "frame": 7340,
+      "seed_sha256": "7bc39a26fa83930a2280b109d66355f34c9d5f24562ad09e0a45f21455408c30",
+      "sha256": "9ea49efcc59e0051c81becc5f15c2ea01cb53f24f479db25e1ef9240d3dae427",
+      "bytes": 16653363,
+      "state_member": "pcsx2/center-and-refill/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_before": 24,
+      "health_meter_value": 100,
+      "captures": [
+        {
+          "member": "pcsx2/center-and-refill/frames/God of War_frame06960.png",
+          "sha256": "1ab9c1261a9c5d428d85ecb4b2ca7953878b5bbe2a7baaf82b5cc30a1383b53e"
+        },
+        {
+          "member": "pcsx2/center-and-refill/frames/God of War_frame07152.png",
+          "sha256": "404c2f463d3e58c1fbc2800be429295c67e607baae20a16031e9820dd5781789"
+        },
+        {
+          "member": "pcsx2/center-and-refill/frames/God of War_frame07200.png",
+          "sha256": "7f4edeff33a4afde42f9a4aa23180b1255086248378fb3a2e48a2cf62ae30ea7"
+        },
+        {
+          "member": "pcsx2/center-and-refill/frames/God of War_frame07296.png",
+          "sha256": "5c8a6a95fd2b2a43418e72742d519ec7111c0bf294a1764d1d3e34f6e0f286e5"
+        }
+      ]
+    }
+  },
+  "plans": {
+    "reloaded": {
+      "refill-chest": {
+        "stop": [
+          54921,
+          270217895764,
+          "frame limit reached"
+        ],
+        "seed_sha256": "04a1ec526b21a1c26f8d429d8e1d8ed6ab1b39bc85a8f4827aec3d8b07bbc588",
+        "health_at_stop": 100
+      }
+    },
+    "pcsx2": {
+      "refill-chest": {
+        "stop": [
+          6144,
+          30228892671,
+          "frame limit reached"
+        ],
+        "seed_sha256": "3ef5b25379b7392102d6349c2a0cb7a2282be818570760f51984f1dea90b1564",
+        "health_at_stop": 24
+      },
+      "align-and-refill": {
+        "stop": [
+          6574,
+          32344544271,
+          "frame limit reached"
+        ],
+        "seed_sha256": "800bcba18c9963aab672799f10758d9af50ebbccf1a2fd9a2da028af68cf278e",
+        "health_at_stop": 24
+      },
+      "touch-and-refill": {
+        "stop": [
+          6958,
+          34233870351,
+          "frame limit reached"
+        ],
+        "seed_sha256": "1102bfbabae59f41761890b6868435e5046cb8b4a0f37e1fcce765a0fc6c5072",
+        "health_at_stop": 24
+      },
+      "center-and-refill": {
+        "stop": [
+          7340,
+          36113356191,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7bc39a26fa83930a2280b109d66355f34c9d5f24562ad09e0a45f21455408c30",
+        "health_at_stop": 100
+      }
+    }
+  },
+  "proofs": {
+    "C921": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C921-athens-treasure-refill/C921-athens-treasure-refill-proof.zip",
+      "sha256": "161115094aeedc2df324a39c2abcd2ec32ead8b93754677d0f58ccc46cbef0ed",
+      "bytes": 48698356,
+      "files": 57
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 355442688
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C900 proof and qualified.json, the pinned runners and the C886 card proof. Restore missing replay helpers using the paths and hashes in the helper archive's manifest.json.",
+    "steps": [
+      "Restore the methods and plans from method/ by basename into a fresh case named C921-athens-treasure-refill. Keep the existing proof outside the fresh directory.",
+      "Reserve scratch with validation_scratch.py using a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c921-mac. Run run.py prepare.",
+      "Run native with native-chest.json. Run pcsx2 with reference-chest.json, reference-chest-adjust.json, reference-chest-touch.json and reference-chest-center.json in that order.",
+      "Run seal with the supplied selection. The two checkpoints with full health are refill-chest in Reloaded and center-and-refill in PCSX2."
+    ]
+  },
+  "limits": "The chest opens and restores health after separate setup inputs. The continuation to the chamber and the full encounter remain open."
+}

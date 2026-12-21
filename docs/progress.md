@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 20/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 21/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -14,7 +14,7 @@ motores e mecanismos com uma terceira ISO comercial.
 
 | Marco | Já verificado | O que falta para o aceite |
 |---|---|---|
-| M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Reloaded e PCSX2 levam a balista para a sala de rotação em GoW I e param antes da placa. Em GoW II, retomam o duelo com Teseu no piso. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
+| M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Reloaded e PCSX2 colocam a balista sobre a placa de rotação em GoW I. Em GoW II, retomam o duelo com Teseu no piso. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
 | M7 | Os três pacotes de `9160551` passam em extração, reparo e atualização. As três CLIs compilam os dois GoWs das ISOs e reabrem cada cache em 1× e 2× sem janela. O Mac usa Metal e as VMs x86_64 usam GPU por software e áudio SDL dummy. | Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
 
@@ -635,6 +635,9 @@ motores e mecanismos com uma terceira ISO comercial.
 | GoW I — Balista no patamar | Os dois recuam e centralizam o carrinho diante da abertura. Os checkpoints mantêm as posições no patamar e preservam os cartões. [C913](evidence/gow1-athens-ballista-central-landing-c913.json) |
 | GoW I — Travessia da balista | Um recuo curto e um deslocamento prolongado à direita levam a balista pelo batente nos dois runtimes. Os checkpoints ficam pelo lado interno da entrada. [C914](evidence/gow1-athens-ballista-doorway-c914.json) |
 | GoW I — Balista na sala de rotação | As vistas internas mostram a balista na sala em ambos. Os novos checkpoints ficam na faixa esquerda, antes da placa de rotação. [C915/C916](evidence/gow1-athens-ballista-chamber-c916.json) |
+| GoW I — Balista sobre a placa | O ajuste lateral e o avanço colocam a base sobre o disco nos dois runtimes. Ao soltar o carrinho e contorná-lo, a base permanece na placa. A rotação segue em validação. [C917](evidence/gow1-athens-ballista-on-plate-c917.json) |
+| GoW I — Combate junto à placa | As amostras com a balista posicionada não mostram a abertura. Em outro replay, os dois runtimes partem da maçaneta com a placa vazia, abrem a porta e usam a Fúria de Poseidon. Os novos checkpoints preservam a luta em andamento e os cartões. [C918–C920](evidence/gow1-athens-helmet-wave-c920.json) |
+| GoW I — Recuperação de vida na Sala do Tesouro | Os dois runtimes abrem o baú alternante na fase verde e recuperam a vida de 24 para 100. Os checkpoints guardam a vida cheia com os cartões preservados. [C921](evidence/gow1-athens-treasure-refill-c921.json) |
 | GoW I — VU1 na estrada de Atenas | Duas entradas adicionais zeram as 24 chamadas interpretadas do trajeto. O salto de controle continua com zero. Ambos os replays em Metal 2× sem janela preservam estado integral, ciclos, contadores do GS, capturas, PCM e cartão. [C888](evidence/gow1-athens-east-road-vu-aot-c888.json) |
 | GoW I — VU1 recompilada no túnel | A compilação incremental de 14 entradas reduz 43.549 chamadas interpretadas a zero em cinco replays Metal 2×. Os seis pares preservam estado, ciclos, GS, capturas, PCM e cartão. Na abertura da segunda grade, a mediana de CPU cai de 4,85 s para 4,31 s sem janela ou captura. [C800](evidence/gow1-athens-tunnel-vu-aot-c800.json) |
 | GoW I — VU1 no segundo salto dos telhados | O mesmo runner do túnel reduz a zero as 31.746 chamadas interpretadas no salto e na subida seguinte. Os dois pares em Metal 2× preservam estado, ciclos, GS, capturas, PCM e cartão. [C803](evidence/gow1-athens-rooftop-profile-c803.json) |

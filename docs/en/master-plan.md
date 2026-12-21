@@ -1053,6 +1053,18 @@ open while independent work may continue.
   chamber in both runtimes. C916 approaches the plate along the left
   side. The final checkpoints stop short of the plate, which remains
   visibly clear. [C915/C916](../evidence/gow1-athens-ballista-chamber-c916.json).
+  In C917, a lateral adjustment and forward movement place the ballista
+  base over the disk in both runtimes. The ballista stays on the plate
+  after release. Lever actuation and rotation are still under validation.
+  [C917](../evidence/gow1-athens-ballista-on-plate-c917.json).
+  The C918/C919 samples with the ballista on the plate leave the door opening
+  unconfirmed. C920 restarts at the handle with the plate empty, reproduces
+  Poseidon's Rage and retains checkpoints with combat in progress.
+  [C918–C920](../evidence/gow1-athens-helmet-wave-c920.json).
+  In C921, the green Treasure Room chest restores health from 24 to 100
+  in both runtimes. The checkpoints support replaying the route to the
+  rotation chamber with full health and the test cards intact.
+  [C921](../evidence/gow1-athens-treasure-refill-c921.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

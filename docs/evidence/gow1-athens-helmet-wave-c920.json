@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "id": "C918-C920",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Approach the side door with the ballista on the plate, then replay combat from the original door-handle checkpoints in headless Metal 2\u00d7 and pinned PCSX2.",
+  "parents": {
+    "ballista_on_plate": "docs/evidence/gow1-athens-ballista-on-plate-c917.json",
+    "door_handles": "docs/evidence/gow1-athens-helmet-door-lift-c906.json"
+  },
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "C918": "Both circle the loaded ballista and try repeated R2 from the far side. The sampled views show the cart near the handle and do not show the door opening.",
+    "C919": "Both approaches from the front stop by the wall torch. The sampled views show the door closed. The C917 states remain the continuation for the loaded plate.",
+    "C920": "Both resume from the C906 door handles with the plate empty, open the side door and fight in the aisle. The second plan shows the blue Poseidon\u2019s Rage effect in both runtimes. Enemies are still active at the two checkpoints."
+  },
+  "door_probes": {
+    "C918": {
+      "reloaded": {
+        "open-and-retreat": {
+          "stop": [
+            63416,
+            312014315162,
+            "frame limit reached"
+          ],
+          "seed_sha256": "e893aff5f1984b16159a1805d852c5d67114cbea0876dc5fb1139a2f074c27da",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "native/open-and-retreat/frames/frame_63272.ppm",
+            "sha256": "4cd888f1aa12af4bfc9938d6080cce94f7bab6c5179555c1105e9d85fe98c615"
+          }
+        },
+        "reach-far-handle": {
+          "stop": [
+            63426,
+            312063516365,
+            "frame limit reached"
+          ],
+          "seed_sha256": "e893aff5f1984b16159a1805d852c5d67114cbea0876dc5fb1139a2f074c27da",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "native/reach-far-handle/frames/frame_63168.ppm",
+            "sha256": "e9ec808f4a0e6d0638b598bdc28ab21505ebbbc107952745c82ef15f1016d123"
+          }
+        }
+      },
+      "pcsx2": {
+        "open-and-retreat": {
+          "stop": [
+            14670,
+            72177835791,
+            "frame limit reached"
+          ],
+          "seed_sha256": "ed92388207ef0992ee1b0d9a1a5a2053ed542fc0449167b355e36bf49b051acf",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "pcsx2/open-and-retreat/frames/God of War_frame14520.png",
+            "sha256": "ec382543d42ae03ed92046b09f24215084dda3f1217e1c38f5549560f1801820"
+          }
+        },
+        "reach-far-handle": {
+          "stop": [
+            14680,
+            72227036991,
+            "frame limit reached"
+          ],
+          "seed_sha256": "ed92388207ef0992ee1b0d9a1a5a2053ed542fc0449167b355e36bf49b051acf",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "pcsx2/reach-far-handle/frames/God of War_frame14400.png",
+            "sha256": "13d44ea0837b685a9d5eb4c1162f918abed658b4721a2fb44f970cd84a23cba8"
+          }
+        }
+      }
+    },
+    "C919": {
+      "reloaded": {
+        "front-approach": {
+          "stop": [
+            63254,
+            311217255725,
+            "frame limit reached"
+          ],
+          "seed_sha256": "e893aff5f1984b16159a1805d852c5d67114cbea0876dc5fb1139a2f074c27da",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "native/front-approach/frames/frame_63210.ppm",
+            "sha256": "4facfac9ade086ad703ee011fda8309e6dfd020e82e98f9406d36e7e84a37ee9"
+          }
+        },
+        "front-handle": {
+          "stop": [
+            63372,
+            311797829887,
+            "frame limit reached"
+          ],
+          "seed_sha256": "e893aff5f1984b16159a1805d852c5d67114cbea0876dc5fb1139a2f074c27da",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "native/front-handle/frames/frame_63304.ppm",
+            "sha256": "eb29f4610c7c9d04ad405d1da34d1ce2aed724fef7d3573e6874bb7873f1d344"
+          }
+        }
+      },
+      "pcsx2": {
+        "front-approach": {
+          "stop": [
+            14508,
+            71380776351,
+            "frame limit reached"
+          ],
+          "seed_sha256": "ed92388207ef0992ee1b0d9a1a5a2053ed542fc0449167b355e36bf49b051acf",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "pcsx2/front-approach/frames/God of War_frame14490.png",
+            "sha256": "f775a4db7493caf4f7431e89abdf1da30032d2b2b0e5798dcfc88dbb9a99d284"
+          }
+        },
+        "front-handle": {
+          "stop": [
+            14626,
+            71961350511,
+            "frame limit reached"
+          ],
+          "seed_sha256": "ed92388207ef0992ee1b0d9a1a5a2053ed542fc0449167b355e36bf49b051acf",
+          "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+          "capture": {
+            "member": "pcsx2/front-handle/frames/God of War_frame14596.png",
+            "sha256": "48c731edebaddcb870ff21fa01de8be8f0d6f2aa7893f7eb9d8509b683772214"
+          }
+        }
+      }
+    }
+  },
+  "cast_by_the_plate": {
+    "reloaded": {
+      "frame": 60607,
+      "stop": [
+        60608,
+        298198618203,
+        "frame limit reached"
+      ],
+      "seed_sha256": "dd45537d97d2d921d6a5ce2b6c9105f50a47b4b1cb893af721dcbeb5579917e5",
+      "sha256": "6f9f25d2930cfc6b8293bbf900f200652fbd1d23c93a6108a09ca74b2075623d",
+      "bytes": 45378752,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "vu1_interpreted_calls": 0,
+      "health_meter_value": 16,
+      "captures": [
+        {
+          "member": "native/cast-by-the-plate/frames/frame_59348.ppm",
+          "sha256": "44249fe912503c5b58e498b1dfb8ea4d7873fccc75063827b3c7af948ee632c1"
+        },
+        {
+          "member": "native/cast-by-the-plate/frames/frame_59940.ppm",
+          "sha256": "a7ff11d31b72fa438bfc295d9f41c4f4c278638bfe82eccfc9c36e14be9230a4"
+        },
+        {
+          "member": "native/cast-by-the-plate/frames/frame_60236.ppm",
+          "sha256": "5fa97b5a08a61e9b7e4f855b87d5c80bbf762180813ce76402aa241ebb95180c"
+        },
+        {
+          "member": "native/cast-by-the-plate/frames/frame_60532.ppm",
+          "sha256": "0bb2afb04ab908140e40036d97f7394e016f8ffd0ffb05a4f9571a07f6037fb2"
+        }
+      ]
+    },
+    "pcsx2": {
+      "frame": 11610,
+      "stop": [
+        11610,
+        57122268591,
+        "frame limit reached"
+      ],
+      "seed_sha256": "4e43f35b5f1bdc296e9f692546a110097bd1690af4e037d7c3f779d8ed649b50",
+      "sha256": "1f500a845b3534195db84e11e98fcc5618f9d47a05ae9e2ee2a70a34fb0427ac",
+      "bytes": 17387560,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_meter_value": 20,
+      "captures": [
+        {
+          "member": "pcsx2/cast-by-the-plate/frames/God of War_frame10360.png",
+          "sha256": "1ad8c0f39244e570340052ef2e61dc722c6d1331eaa55f4261516986368ca6ad"
+        },
+        {
+          "member": "pcsx2/cast-by-the-plate/frames/God of War_frame10952.png",
+          "sha256": "698e405832409bfca6c1c44075cb455cb323df96bb582eaef444075527d5b5a7"
+        },
+        {
+          "member": "pcsx2/cast-by-the-plate/frames/God of War_frame11248.png",
+          "sha256": "f312288281cb2634130a19f49b8b480adb83e53fdc4fb532362df51b307735ad"
+        },
+        {
+          "member": "pcsx2/cast-by-the-plate/frames/God of War_frame11544.png",
+          "sha256": "689e13f90f7c57fc2886eacec20c714dac1554d318b2b0367a2d4c250df57564"
+        }
+      ]
+    }
+  },
+  "combat_checkpoints": {
+    "reloaded": {
+      "frame": 62057,
+      "stop": [
+        62058,
+        305332792204,
+        "frame limit reached"
+      ],
+      "seed_sha256": "6f9f25d2930cfc6b8293bbf900f200652fbd1d23c93a6108a09ca74b2075623d",
+      "sha256": "c4f330f3287e1e0bea1f11d91e016d0fc15e600563db88fdd33db234fb32dccb",
+      "bytes": 45297207,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "state_member": "native/press-the-wave/end.state",
+      "vu1_interpreted_calls": 0,
+      "health_meter_value": 8,
+      "captures": [
+        {
+          "member": "native/press-the-wave/frames/frame_60648.ppm",
+          "sha256": "141c7eba87ff67314eb915b0b0120f4993d72f318aabbad4da21c48f2290163b"
+        },
+        {
+          "member": "native/press-the-wave/frames/frame_61152.ppm",
+          "sha256": "84001847c8d81143aaf9a7597d1df5784bf4c61051173f13de6fb065aea47386"
+        },
+        {
+          "member": "native/press-the-wave/frames/frame_61320.ppm",
+          "sha256": "dbfdcd41ce0917204f8d8f65740ca9e226c23323322de7778be77e0df83dd855"
+        },
+        {
+          "member": "native/press-the-wave/frames/frame_61992.ppm",
+          "sha256": "04dd669836ec1f6a4f77ad2b0615d561f725740721e7e937d35d25217bbc2f46"
+        }
+      ]
+    },
+    "pcsx2": {
+      "frame": 13060,
+      "stop": [
+        13060,
+        64256442591,
+        "frame limit reached"
+      ],
+      "seed_sha256": "1f500a845b3534195db84e11e98fcc5618f9d47a05ae9e2ee2a70a34fb0427ac",
+      "sha256": "2f47840c37a641b0fc5323e9e9cdbe5c8d3ea95b8bd76a599ee7305821d88980",
+      "bytes": 17355532,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "state_member": "pcsx2/press-the-wave/reference-end.p2s",
+      "health_meter_value": 24,
+      "captures": [
+        {
+          "member": "pcsx2/press-the-wave/frames/God of War_frame11760.png",
+          "sha256": "564837fce95afcc700da689e631212b1b7cc84868eece81746f5b2230acc74c9"
+        },
+        {
+          "member": "pcsx2/press-the-wave/frames/God of War_frame12096.png",
+          "sha256": "94a0d7c379944c3f067a6d1fb5d10a88e4e2dccd1556143c0d92eff114ce5e82"
+        },
+        {
+          "member": "pcsx2/press-the-wave/frames/God of War_frame12264.png",
+          "sha256": "0b5498f396ca37437b3fa3fb1dcc77c5f862f7c103fffe1cb18a3f506b9cee62"
+        },
+        {
+          "member": "pcsx2/press-the-wave/frames/God of War_frame12432.png",
+          "sha256": "ec4162f44ae144bea0e92453f4aa19972ce1515ece25fdf58aee9eec45e98c4c"
+        },
+        {
+          "member": "pcsx2/press-the-wave/frames/God of War_frame12936.png",
+          "sha256": "3f665ce2db70d89769cd62ec24806f6c2b16e705b5d6cf15b85cd6e648a8e773"
+        }
+      ]
+    }
+  },
+  "proofs": {
+    "C918": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C918-athens-loaded-plate-helmet-door/C918-athens-loaded-plate-helmet-door-probe.zip",
+      "sha256": "5806860963d2fa5d5650a828e451edeedc282dc5ce04924b833c41bbf4e7194f",
+      "files": 26,
+      "bytes": 8385862
+    },
+    "C919": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C919-athens-loaded-plate-front-approach/C919-athens-loaded-plate-front-approach-probe.zip",
+      "sha256": "d22a0c51d3d8305d5769fa452cc1f315b91153e3dd4619da5b025015cfd28efd",
+      "bytes": 9116918,
+      "files": 24
+    },
+    "C920": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C920-athens-helmet-wave-poseidon/C920-athens-helmet-wave-poseidon-proof.zip",
+      "sha256": "78c495a9951914c906ab50dcaa2b9d175008565f9715354d79e5aa48bce0abf0",
+      "bytes": 51956533,
+      "files": 45
+    }
+  },
+  "scratch": {
+    "budget_per_case_bytes": 469762048,
+    "allocated_bytes_moved": {
+      "C918": 335568896,
+      "C919": 332152832,
+      "C920": 338649088
+    }
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Use the two C917 plate and C906 door checkpoints with their proof ZIPs and qualified.json files at the recorded paths. Keep the pinned runners and C886 card.",
+    "steps": [
+      "Extract the methods and plans by basename into fresh folders with the names of the proof directories. Keep the original archives outside those folders.",
+      "Reserve each scratch directory with validation_scratch.py using a 448 MiB budget, an 18 GiB reserve and the recorded prefix. Run run.py prepare in each case.",
+      "For C918, run native and pcsx2 with open-and-retreat.json then reach-far-handle.json and use run.py seal with the supplied selection. The compact probe retains the method, selected views and receipts from that full archive.",
+      "For C919, run native and pcsx2 with front-approach.json then front-handle.json. Run seal-probe.py from method/ by basename to retain the sampled views and receipts without redundant end states.",
+      "For C920 repeat native and pcsx2 with cast-by-the-plate.json then press-the-wave.json, and seal with the supplied selection. Only the final pair of combat states is kept."
+    ]
+  },
+  "limits": "The loaded plate and active combat were observed on separate branches. Victory, lever actuation, rotation and campaign acceptance remain open."
+}
