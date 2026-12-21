@@ -22,6 +22,14 @@ inventário. Os 1.197 arquivos de fonte de cada pacote conferem com a
 recursos declarados para o backend e os avisos de licença do alvo Rust.
 [Inventário dos três candidatos](evidence/native-delivery-archives-9160551.json).
 
+O C955 reconfere os três candidatos e compara suas fontes com a main até
+`82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste
+Rust para Unix. O GS registra o hash do arquivo inteiro. O gerador Windows
+também inclui esse arquivo no hash de sua adaptação. Os dois hashes mudam
+e afetam a identidade de build. Os pacotes verificados trazem a revisão
+`9160551`. A revisão de entrega exige pacotes e CI próprios.
+[Comparação de fontes e recibos](evidence/native-delivery-source-scope-c955.json).
+
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
 de dependências, compila GoW I e II a partir das ISOs e gera um cache

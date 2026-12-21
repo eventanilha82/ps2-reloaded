@@ -3495,6 +3495,13 @@ esticar a saída não atende ao critério.
   conferem com C829/C852, sem erros do GS ou chamadas VU1 interpretadas.
   Os cartões de teste são preservados e o convidado encerra normalmente.
   [C894](evidence/windows-x86-current-retail-c894.json).
+  O C955 reconfere 7.927 membros dos três pacotes de `9160551` e compara
+  as fontes com a main `82ac8a7`. A única mudança fora da documentação
+  limpa uma fixture num teste Rust em Unix. O arquivo entra inteiro no
+  inventário de insumos do GS nativo e no hash do adaptador dos geradores
+  Windows. Os dois hashes mudam. A CI da revisão de entrega e os aceites
+  por plataforma continuam abertos.
+  [C955](evidence/native-delivery-source-scope-c955.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

@@ -3457,6 +3457,13 @@ stretched output does not satisfy the requirement.
   C829/C852, with zero GS errors and VU1 interpreted calls. The test
   cards are preserved and the guest shuts down normally.
   [C894](../evidence/windows-x86-current-retail-c894.json).
+  C955 rechecks 7,927 members across the three `9160551` packages and
+  compares their sources with main at `82ac8a7`. The single change outside
+  documentation removes a fixture directory in a Unix Rust test. The whole
+  file contributes to the native GS input inventory and the Windows
+  generator adapter hash. Both hashes change. CI on the delivery revision
+  and the platform acceptance criteria remain open.
+  [C955](../evidence/native-delivery-source-scope-c955.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

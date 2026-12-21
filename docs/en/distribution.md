@@ -22,6 +22,14 @@ carry the same pinned GS source archive, the declared backend resources
 and the license notices for the Rust target.
 [Inventory for all three candidates](../evidence/native-delivery-archives-9160551.json).
 
+C955 rechecks all three candidates and compares their sources with main
+through `82ac8a7`. The changes cover documentation and one cleanup line
+in a Unix Rust test. Native GS records the hash of the whole file. The
+Windows generator also includes that file in its adapter hash. Both hashes
+change and affect build identity. The verified packages carry revision
+`9160551`. The delivery revision requires its own packages and CI.
+[Source comparison and receipts](../evidence/native-delivery-source-scope-c955.json).
+
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap
 and builds GoW I and II from the ISOs with a new cache for each game.

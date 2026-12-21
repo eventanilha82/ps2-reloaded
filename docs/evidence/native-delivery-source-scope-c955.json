@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "C955",
+  "date": "2026-12-21",
+  "scope": "Verify the three retained M7 archives and quantify the changes to release build identity inputs between the archive revision and the inspected main revision.",
+  "parent": "docs/evidence/native-delivery-archives-9160551.json",
+  "archive_revision": "9160551711c15a5ad68aa9e01b8539171ef20669",
+  "inspected_main": "82ac8a7c990edf5745d0b61b590f2113961af772",
+  "trees": {
+    "9160551711c15a5ad68aa9e01b8539171ef20669": "c536f014f9b3c5ab26798e01d4143a7b0f643aef",
+    "82ac8a7c990edf5745d0b61b590f2113961af772": "253e35c2799464fdc900d1b85bb63f35c2075ebd"
+  },
+  "observed_at_utc": "2026-12-21T05:23:24.403651+00:00",
+  "archive_manifest_files_checked": 7927,
+  "archives": [
+    {
+      "archive": "dist/ci/macos-arm64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C890/ps2-reloaded-macos-arm64-1797804189438280000.zip",
+      "archive_sha256": "34819575c5ad886d619605498a7e2051a0aa49dad277bfdb099a370645e62668",
+      "backend": "metal",
+      "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+      "manifest_sha256": "0c2008bce176104492a2c4b0eac6511b52ec194241fec9df241b3fc32bd92369",
+      "package_files": 5324,
+      "target": "aarch64-apple-darwin"
+    },
+    {
+      "archive": "dist/ci/linux-x86_64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C891/ps2-reloaded-linux-x86_64.tar.gz",
+      "archive_sha256": "48b8f4f0939ff4c748731c02bbc51ea956e37b46b8e31dcb4cda772264d9265b",
+      "backend": "vulkan",
+      "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+      "manifest_sha256": "9bb1408ca2e4d1b8095b1c407f92d63e820aff4e8b03590ac00db7c3bda5409e",
+      "package_files": 1298,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "archive": "dist/ci/windows-x86_64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C889/ps2-reloaded-windows-x86_64-1797809740770247900.zip",
+      "archive_sha256": "de791c21cc6d2b48df208c909192a13cc1c6d1760753cd85f924facb3ec79dff",
+      "backend": "direct3d12",
+      "launcher_sha256": "61c8c95c8b6e05bdbeb721404d4be15332daf8b2028486d527334543ec584d42",
+      "manifest_sha256": "a477b67d5a617d43c34f59b081880f63f28ea78c1143b130d433302ce612beb2",
+      "package_files": 1305,
+      "target": "x86_64-pc-windows-msvc"
+    }
+  ],
+  "changed_documentation_paths": 73,
+  "single_non_documentation_change": {
+    "path": "crates/runtime-bridge/src/source_patch.rs",
+    "commit": "88b8dc4",
+    "configuration": "all(test, unix)",
+    "effect": "Remove a test fixture directory after successful assertions."
+  },
+  "source_comparison_excluding_documentation_and_unix_test_module": {
+    "paths": 466,
+    "sha256": "24529a38f5d6a200a8bf3502c893103219711d6b18aacd63b1de15f1fc774219"
+  },
+  "observed_changed_build_identity_inputs": {
+    "9160551711c15a5ad68aa9e01b8539171ef20669": {
+      "gs_runner_source_patch_sha256": "ea22b813563dcf41e9ffe36552a2f9317cae162612583dc4edeaeaae3c25efb0",
+      "windows_generator_adapter_sha256": "a351a627a9e81e5503cd3809394d478ea6a34ed74386c38a005d2058f2cdb578"
+    },
+    "82ac8a7c990edf5745d0b61b590f2113961af772": {
+      "gs_runner_source_patch_sha256": "2166dc302e0452a19de65f6275813611a68d5ad9f343b76833c0f057d44d2aaf",
+      "windows_generator_adapter_sha256": "2de06e8c446c205f6bfa8e5d4eb0b3ace0da6a29a588383a2ee5d9871505632d"
+    }
+  },
+  "unchanged_build_paths": [
+    ".github/workflows",
+    "scripts",
+    "third_party",
+    "native",
+    "Cargo.lock",
+    "Cargo.toml"
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C955-delivery-source-scope/observed.json",
+    "sha256": "702b22e52d74892ff336154205f69e5605f6499d5c576e278455518e2345aa0a",
+    "bytes": 3226
+  },
+  "method": {
+    "file": ".work/m7-closeout/2026-12-21/C955-delivery-source-scope/compare.py",
+    "sha256": "e3578a6ac755603bfcbeb3578d611942c79cd020eb24dfda730d3e0d38e9ccd6",
+    "bytes": 6262
+  },
+  "reproduction": [
+    "Keep both Git commits, the prior delivery archive verifier and the three packages at their recorded paths.",
+    "From the project root, create a fresh case directory under .work/m7-closeout/2026-12-21 and copy the verified compare.py into it.",
+    "Run python3 -B <new-case>/compare.py. It streams the archive members, compares the Git trees, checks the raw source hash used in the runner input map, and recomputes the Windows adapter hash from its four embedded source files."
+  ],
+  "limits": [
+    "The packages and prior runtime receipts identify 9160551. The change in source_patch.rs is confined to the Unix Rust test module. Its complete bytes contribute to the native GS runner input map and the Windows generator adapter identity.",
+    "The hashes of both build identity inputs differ between the two revisions. The delivery revision requires its own package provenance and cache acceptance.",
+    "Native CI on the delivery revision, installation acceptance, physical x86_64 GPU/audio and Apple trust retain separate acceptance criteria."
+  ]
+}
