@@ -1251,6 +1251,10 @@ open while independent work may continue.
   combat and ends at 64 health, compared with 55 in the segmented run.
   Activation from before the hall entry remains open.
   [C995](../evidence/gow1-athens-corridor-continuous-c995.json).
+  C996 joins 2,760 frames from bridge lowering. With a single restore at
+  the bridge, Reloaded repeats the water-room snapshot. PCSX2 shows the
+  attacks and ends at 63 health. The cause remains open.
+  [C996](../evidence/gow1-athens-bridge-to-corridor-c996.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

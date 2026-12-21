@@ -1257,6 +1257,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   continua com vida final 64, ante 55 no ensaio por etapas. O estado de
   ativação vindo de antes da entrada segue aberto.
   [C995](evidence/gow1-athens-corridor-continuous-c995.json).
+  O C996 junta 2.760 quadros desde a descida da ponte. Com uma única
+  retomada na ponte, o Reloaded repete o snapshot na água. O PCSX2
+  registra os ataques e termina com 63 de vida. A causa permanece aberta.
+  [C996](evidence/gow1-athens-bridge-to-corridor-c996.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

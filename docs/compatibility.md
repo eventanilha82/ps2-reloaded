@@ -577,6 +577,10 @@ O C995 repete os comandos em uma execução contínua de 1.512 quadros.
 No Reloaded, o estado final e três capturas em comum coincidem com o
 ensaio por etapas. O PCSX2 continua no combate e termina com 64 de vida.
 [Execução contínua](evidence/gow1-athens-corridor-continuous-c995.json).
+O C996 começa durante a descida da ponte e segue por 2.760 quadros em
+um processo por runtime. O Reloaded repete o snapshot na água. O PCSX2
+mantém os ataques e termina com 63 de vida. A causa continua aberta.
+[Desde a ponte](evidence/gow1-athens-bridge-to-corridor-c996.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

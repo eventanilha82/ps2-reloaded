@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "id": "C996",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-corridor-continuous-c995.json",
+  "anchor": "docs/evidence/gow1-athens-drawbridge-guard-c992.json",
+  "segmented_comparison": "docs/evidence/gow1-athens-corridor-encounter-c994.json",
+  "scope": "GoW I SCUS-97399. One 2,760-frame run in each runtime from the C992 drawbridge sequence through the post-bridge corridor. It combines every C993 and C994 input with the original relative timing.",
+  "schedule": {
+    "proofs": {
+      "C993": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C993-athens-bridge-crossing/C993-athens-bridge-crossing-proof.zip",
+        "sha256": "08e0819c6fc87ce020f3db6d3bf0b306c76c99a9b11cee78dcd97c0cb1ceb2c8",
+        "bytes": 62260712,
+        "files": 82
+      },
+      "C994": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C994-athens-post-bridge-hall/C994-athens-post-bridge-hall-proof.zip",
+        "sha256": "139684fe24dc089a46b77be0f95fb97916d2abf9011a7f39b1f68f467d914dc4",
+        "bytes": 52755418,
+        "files": 83
+      }
+    },
+    "parts": [
+      {
+        "source": "C993",
+        "plan": "return-control.json",
+        "sha256": "1428f2cf8ae7bc50e27e57bfdab695b87b9d454fe74e6f30f4054ccd648465c7",
+        "offset": 0,
+        "frames": 504
+      },
+      {
+        "source": "C993",
+        "plan": "cross-bridge.json",
+        "sha256": "f0fb5b65cb9a7294774737c879dfd782c5604c8a1f029710771057d2008bd118",
+        "offset": 504,
+        "frames": 288
+      },
+      {
+        "source": "C993",
+        "plan": "through-door.json",
+        "sha256": "553e54be4b6f593812709301763009fa23f43bbb8de2519392e2edb7335ae601",
+        "offset": 792,
+        "frames": 216
+      },
+      {
+        "source": "C993",
+        "plan": "door-center.json",
+        "sha256": "715c2b97d2f8ef50800d62cae3d69f491b96253e36c23d7006c980c7b22b540b",
+        "offset": 1008,
+        "frames": 240
+      },
+      {
+        "source": "C994",
+        "plan": "hall-forward.json",
+        "sha256": "78e00f1edaa9a1a003b075c1bd8db8c00459f8900f5361d2e8caca0a57cdbcc9",
+        "offset": 1248,
+        "frames": 360
+      },
+      {
+        "source": "C994",
+        "plan": "hall-right.json",
+        "sha256": "4af10b0794348d8268aa64a1cfdab3e59200eef3af73bad83284d83a1fb79b4a",
+        "offset": 1608,
+        "frames": 384
+      },
+      {
+        "source": "C994",
+        "plan": "center-hall.json",
+        "sha256": "cd7c63944dc3bbb99f579433cb2fee3fd5783d3676373ca17fa0490ccd54dad0",
+        "offset": 1992,
+        "frames": 384
+      },
+      {
+        "source": "C994",
+        "plan": "center-realign.json",
+        "sha256": "a2a168e27da72f13999420825963374ece81e5ef5127972f4b8d33d0a2e62c7e",
+        "offset": 2376,
+        "frames": 384
+      }
+    ]
+  },
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 11907,
+        "bytes": 44179188,
+        "sha256": "edff68b541371505f50961bbfb0a27068ba8f1ac826b2f46f4166d38365dab4f",
+        "member": "native/zeus-cast/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stop": [
+        14668,
+        72168305403,
+        "frame limit reached"
+      ],
+      "health_meter": 58,
+      "continuation_checkpoint": {
+        "frame": 14667,
+        "bytes": 43463354,
+        "sha256": "59a301143ba0b684bd71a724a95402f89282f9b1999f76b06475376fc34af710",
+        "member": "native/center-realign/end.state",
+        "proof": ".work/m5-hydra-phase/2026-12-20/C994-athens-post-bridge-hall/C994-athens-post-bridge-hall-proof.zip"
+      },
+      "segmented_comparison": {
+        "snapshot_sha256": "59a301143ba0b684bd71a724a95402f89282f9b1999f76b06475376fc34af710",
+        "snapshot_member": "native/center-realign/end.state",
+        "snapshot_matches": true,
+        "health_meter": 58,
+        "shared_captures": {
+          "frame_13728.ppm": true,
+          "frame_14352.ppm": true
+        }
+      },
+      "representative_captures": [
+        {
+          "member": "native/bridge-to-corridor/frames/frame_12168.ppm",
+          "sha256": "6b630910ec593e81ad9b4260ebea8f72aa030d3ae334c0f597e77521e6a9d7fa"
+        },
+        {
+          "member": "native/bridge-to-corridor/frames/frame_12480.ppm",
+          "sha256": "5cf1d45a465ea43ff5a2955a024e4882383432add03b15fd2a80e47cae20dc29"
+        },
+        {
+          "member": "native/bridge-to-corridor/frames/frame_13104.ppm",
+          "sha256": "13fb0099ef8f0588d0d1b9906eb040d711c2fd8325d1c39d58e44d3c305ad7d9"
+        },
+        {
+          "member": "native/bridge-to-corridor/frames/frame_13728.ppm",
+          "sha256": "fe6e0b0cf79382dfa72275a6a792fd4dd6b286a24f1daf8b3f48633f4a1428d6"
+        },
+        {
+          "member": "native/bridge-to-corridor/frames/frame_14352.ppm",
+          "sha256": "8ee9643d2a022928c73215a745fb7463a9022c0a24e3d2ddf77d20d6000850f1"
+        },
+        {
+          "member": "native/bridge-to-corridor/frames/frame_14664.ppm",
+          "sha256": "a4530c072beeef13f67acf681dee7050bf82a45fdd881af2846226ffed506428"
+        }
+      ]
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 10515,
+        "bytes": 16741845,
+        "sha256": "a8665760a25d9ded65d98e2541765ed66067a081c5f3768531760b6a019e2ece",
+        "member": "pcsx2/zeus-cast/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stop": [
+        13275,
+        65314268391,
+        "frame limit reached"
+      ],
+      "health_meter": 63,
+      "continuation_checkpoint": {
+        "frame": 13275,
+        "bytes": 17086354,
+        "sha256": "aff7050de62d800635ebd29b5e7d1f87e38326a534df0149250c6b451dc8053c",
+        "member": "pcsx2/bridge-to-corridor/reference-end.p2s",
+        "proof": ".work/m5-hydra-phase/2026-12-20/C996-athens-bridge-to-corridor/C996-athens-bridge-to-corridor-proof.zip"
+      },
+      "segmented_comparison": {
+        "snapshot_sha256": "9017097b0631a2b07c3c931863ff61a66470a72483f405cc6c218a5fa56ca7db",
+        "snapshot_member": "pcsx2/center-realign/reference-end.p2s",
+        "snapshot_matches": false,
+        "health_meter": 55,
+        "shared_captures": {
+          "God of War_frame12480.png": false,
+          "God of War_frame13104.png": false
+        }
+      },
+      "representative_captures": [
+        {
+          "member": "pcsx2/bridge-to-corridor/frames/God of War_frame10920.png",
+          "sha256": "0c8d2bb7d9d63679c88ff795e2dc30aa0697b81c6c1cc465f7ccef8a95f9e043"
+        },
+        {
+          "member": "pcsx2/bridge-to-corridor/frames/God of War_frame11232.png",
+          "sha256": "e4dfd7278acdee9ae4542bfd93e99ffaf3f7bb8cac7f6d6f3aba1f943fe16222"
+        },
+        {
+          "member": "pcsx2/bridge-to-corridor/frames/God of War_frame11856.png",
+          "sha256": "3e93dd88ccab1abca8b0f846b80d3a2a7caaeed9d9d55b941bbcabca6cbded86"
+        },
+        {
+          "member": "pcsx2/bridge-to-corridor/frames/God of War_frame12480.png",
+          "sha256": "c0cedad4fb168447991a00aac907f3c8a337ed07f17a771045769a03288430ed"
+        },
+        {
+          "member": "pcsx2/bridge-to-corridor/frames/God of War_frame13104.png",
+          "sha256": "312b75ed732ab5b2d31e97af7352c93840a544ce5d1e2676355d4fb691492238"
+        }
+      ]
+    }
+  },
+  "observations": [
+    "Both resume during the bridge sequence and pass from the lowered bridge to the two-chest hall and corridor in a single process.",
+    "Reloaded reaches the shallow water at 58 health with no enemies in the sampled corridor images. Its final state is byte-for-byte identical to C994 and C995. Its two shared C994 captures match.",
+    "Enemies attack in PCSX2. The final health is 63, with a different snapshot and two different shared capture hashes relative to C994. Each runtime matches its C994 terminal frame, cycles, explicit stop reason and card hash."
+  ],
+  "limits": [
+    "The discrepancy reproduces in a single process from the earlier C992 bridge sequence, the sole restore in this test.",
+    "The cause of the encounter difference, the remaining state and timing comparisons and a new memory card save remain open."
+  ],
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 205340672
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C996-athens-bridge-to-corridor/C996-athens-bridge-to-corridor-proof.zip",
+    "sha256": "ff61203880bc1396bdd4a3acb36ffb72b42c78d8a6ced15abb38faaba6dec2d2",
+    "bytes": 23984313,
+    "files": 32
+  },
+  "reproduction": [
+    "Keep C992-athens-guard/qualified.json, the C992/C993/C994 sealed archives, the C977 save archive, and the pinned runtime dependency chain. Restore method/run.py, method/run-long.py, method/seal-replay.py, method/bridge-to-corridor.json, method/segmented-source.json and method/selection.json from the proof by basename into a fresh sibling of C992.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c996-mac. Run python3 -B <case>/run.py prepare.",
+    "Run python3 -B <case>/run-long.py <side> once per runtime and then python3 -B <case>/seal-replay.py. Verify both card hashes, the reused native snapshot and the new PCSX2 snapshot before retiring scratch."
+  ]
+}
