@@ -55,7 +55,10 @@ C974 builds the `5e4574b` Windows x86_64 ZIP with MSVC in an offline VM.
 A separate clean VM opens the CLI without elevation, verifies 1,369 files,
 repairs the truncated launcher and upgrades an installation of `274537b`.
 Both cache and save markers retain their hash, size, and modification time.
-D3D12/WARP and both GoW runs remain in verification for this ZIP.
+In a prepared VM, the same ZIP builds and runs the VU1 fixture on
+Direct3D 12/WARP. The cached run stops at the eight-frame limit at 1×,
+matches all 1,504 mailbox bytes and records zero interpreted VU1 calls.
+The test uses dummy audio. Both GoW runs remain in verification for this ZIP.
 [C974](../evidence/windows-x86-aligned-delivery-c974.json).
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update

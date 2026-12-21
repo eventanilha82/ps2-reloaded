@@ -3541,8 +3541,11 @@ stretched output does not satisfy the requirement.
   [C972](../evidence/linux-x86-aligned-retail-c972.json).
   C974 aligns the Windows x86_64 ZIP to `5e4574b`. The clean VM opens the
   CLI, repairs the installation and upgrades from `274537b` with cache and
-  save markers intact. The three package inventories contain 8,119 verified
-  files. [C974](../evidence/windows-x86-aligned-delivery-c974.json) ·
+  save markers intact. The same ZIP passes five VU1 cases in the synthetic
+  Direct3D 12/WARP test. The cached run stops at the eight-frame limit with
+  1,504 verified mailbox bytes and zero interpreted VU1 calls. Both GoW
+  runs from the ZIP have separate acceptance. The three package inventories
+  contain 8,119 verified files. [C974](../evidence/windows-x86-aligned-delivery-c974.json) ·
   [Inventory](../evidence/native-delivery-archives-5e4574b.json).
   C893 recompiles both GoWs with the `9160551` TAR.GZ CLI and repeats all four
   600-frame headless boots at 1× and 2× with Vulkan/Lavapipe and dummy

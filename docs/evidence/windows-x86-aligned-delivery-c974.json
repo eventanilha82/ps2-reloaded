@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "C974",
   "date": "2026-12-21",
-  "scope": "Windows x86_64 delivery ZIP built with MSVC in an offline VM, then opened, repaired and upgraded unelevated in a separate clean offline VM.",
+  "scope": "Windows x86_64 delivery ZIP built with MSVC in an offline VM, opened, repaired and upgraded unelevated in a clean offline VM, and used for the synthetic VU1 test in a prepared Direct3D 12/WARP VM.",
   "source": {
     "source_commit": "5e4574b5f548323f7a08ca56b12494b95f42d788",
     "source_tree": "e55956c2bf8fc72710035577c6f804e30f3a445c",
@@ -94,6 +94,31 @@
     "protected_backing_disk_unchanged": true,
     "serial_sha256": "e58aedaa611cd249c8627be6421b9f1068bcc3b9823ac21f0c4dc07f5383f8e7"
   },
+  "warp": {
+    "offline": true,
+    "backend": "direct3d12",
+    "software_adapter_flags": 2,
+    "audio_driver": "dummy",
+    "mixer": "web-recomp",
+    "internal_scale": 1,
+    "matching_native_inputs": 165,
+    "fixture_elf_sha256": "36e2782e27e518b88fd9017b95f17ae5ef352d09d15f7bc34d8fc2aeabbf2559",
+    "cases": 5,
+    "discovered_vu_programs": 7,
+    "interpreted_vu1_calls": 0,
+    "cached_run_frames": 8,
+    "guest_cycles": 47185922,
+    "stop_reason": "frame limit reached",
+    "mailbox_bytes": 1504,
+    "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "mailbox_reference": "docs/evidence/vu1-mac-status-c699.json",
+    "launcher_sha256": "58836a439d34efbacc9af2afc7d147baf6a310fd8df98db5f44b0811669f6bfb",
+    "runner_sha256": "b98e75611765b88a535722009873cce06e15e5aa6825ff76323f91b549710860",
+    "result_sha256": "c0dfd142db3800341b8a92bb5cacaf58d139286b2559b8cc29d86819023ffef0",
+    "serial_sha256": "47feec2ce47b2ab68f555eaaabfc6abbe3428c4c19d16f3647f2620f17adace8",
+    "guest_exited_normally": true,
+    "protected_backing_disks_unchanged": true
+  },
   "proofs": {
     "producer": {
       "path": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/C974-windows-builder-proof.zip",
@@ -106,15 +131,22 @@
       "sha256": "d176550c87098a5a22839966d27ed21a50fa0725baaece2669c7cbacc5c76b03",
       "bytes": 19703,
       "files": 14
+    },
+    "warp": {
+      "path": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/C974-windows-warp-proof.zip",
+      "sha256": "98585a6c3108ad26bf3ef68e2f0c39a0ac7a23729061d9fb1855b1f04e28d406",
+      "bytes": 46430,
+      "files": 27
     }
   },
   "reproduction": {
     "recipe": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/RECEITA.md",
     "package_qualification": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/package-qualified.json",
-    "consumer_qualification": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/consumer-qualified.json"
+    "consumer_qualification": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/consumer-qualified.json",
+    "warp_qualification": ".work/m7-closeout/2026-12-20/C974-windows-aligned-delivery/warp-qualified.json"
   },
   "pending": [
-    "Synthetic Direct3D 12/WARP validation on this ZIP, followed by both GoW ISO builds and cached runs.",
+    "Both GoW ISO builds and cached runs from this ZIP.",
     "Delivery CI and qualification with a physical GPU and audio device on x86_64."
   ]
 }

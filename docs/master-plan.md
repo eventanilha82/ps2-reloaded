@@ -3579,7 +3579,11 @@ esticar a saída não atende ao critério.
   [C972](evidence/linux-x86-aligned-retail-c972.json).
   O C974 alinha o ZIP Windows x86_64 a `5e4574b`. A VM limpa abre a CLI,
   repara a extração e confirma a atualização desde `274537b` com cache e
-  save preservados. A conferência dos três pacotes verifica 8.119 arquivos.
+  save preservados. Com o mesmo ZIP, o teste sintético Direct3D 12/WARP
+  passa cinco casos de VU1. O cache para no limite de oito quadros, com
+  1.504 bytes de mailbox conferidos e zero chamadas VU1 interpretadas.
+  A execução dos dois GoWs pelo ZIP mantém aceite próprio. A conferência
+  dos três pacotes verifica 8.119 arquivos.
   [C974](evidence/windows-x86-aligned-delivery-c974.json) ·
   [Inventário](evidence/native-delivery-archives-5e4574b.json).
   O C893 recompila os dois GoWs pela CLI do TAR.GZ `9160551` e repete os quatro

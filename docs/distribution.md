@@ -54,8 +54,11 @@ do GS repetem a referência C839, com os cartões e o inventário preservados.
 O C974 gera o ZIP Windows x86_64 de `5e4574b` com MSVC em uma VM offline.
 Uma segunda VM limpa abre a CLI sem elevação, confere 1.369 arquivos,
 repara o launcher truncado e atualiza a instalação de `274537b`. Os
-marcadores de cache e save conservam hash, tamanho e horário. A execução
-em D3D12/WARP e os dois GoWs seguem em validação para este ZIP.
+marcadores de cache e save conservam hash, tamanho e horário. Em uma VM
+preparada, o mesmo ZIP compila e executa a fixture VU1 em Direct3D 12/WARP.
+A reabertura do cache para no limite de oito quadros em 1×, confere os
+1.504 bytes do mailbox e registra zero chamadas VU1 interpretadas. O
+ensaio usa áudio dummy. Os dois GoWs seguem em validação para este ZIP.
 [C974](evidence/windows-x86-aligned-delivery-c974.json).
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
