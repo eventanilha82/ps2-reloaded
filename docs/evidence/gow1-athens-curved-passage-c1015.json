@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "C1015",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-lower-corridor-c1013.json",
+  "scope": "GoW I SCUS-97399. Both runtimes enter the curved side passage beneath Athens using the same relative controller inputs.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 19467,
+        "bytes": 44520780,
+        "sha256": "2601ba585dd2e96001407bbaa44de5aeb82d9ed9090fb439d9075c18dd6f2325",
+        "member": "native/follow-hall/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "align-with-arch": {
+          "plan": "method/align-with-arch.json",
+          "input_axes": [
+            "1:ly:0:62",
+            "63:lx:0:125"
+          ],
+          "frame_limit": 510,
+          "seed_sha256": "2601ba585dd2e96001407bbaa44de5aeb82d9ed9090fb439d9075c18dd6f2325",
+          "stop": [
+            19978,
+            98294142601,
+            "frame limit reached"
+          ],
+          "frame": 19977,
+          "state_sha256": "d0970c8663e990739a3a9d59e54f40b69b022e24b9e42b0f52cda9bce923deec",
+          "ee_cycle_delta": 2509261200,
+          "captures": [
+            {
+              "member": "native/align-with-arch/frames/frame_19620.ppm",
+              "sha256": "5fafc76d2a020e74c5979da850a405a0eb1ae1f7f03870d73cbf0ced7613d66a"
+            },
+            {
+              "member": "native/align-with-arch/frames/frame_19920.ppm",
+              "sha256": "1f3e9faa15dd74050c14784026abd463d488755564fcd4f0e3d0ca20f089e706"
+            }
+          ]
+        },
+        "upper-arch": {
+          "plan": "method/upper-arch.json",
+          "input_axes": [
+            "1:ly:0:50",
+            "36:lx:0:70"
+          ],
+          "frame_limit": 630,
+          "seed_sha256": "d0970c8663e990739a3a9d59e54f40b69b022e24b9e42b0f52cda9bce923deec",
+          "stop": [
+            20608,
+            101393818205,
+            "frame limit reached"
+          ],
+          "frame": 20607,
+          "state_sha256": "244f8617a0636718ea3a45c57e11c59ee0c5dfaeca2bfbc7c481b8c1c6044a02",
+          "ee_cycle_delta": 3099675604,
+          "captures": [
+            {
+              "member": "native/upper-arch/frames/frame_20020.ppm",
+              "sha256": "1fb15e73f880888b7260ed54d9277cbc8f94157a68123551f9f7f5f724655b5c"
+            },
+            {
+              "member": "native/upper-arch/frames/frame_20580.ppm",
+              "sha256": "676d4b42837664c720cf525151ea06d40f38a5df6dc529ed5d0fa83a179d9f31"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 20607,
+        "bytes": 44516180,
+        "sha256": "244f8617a0636718ea3a45c57e11c59ee0c5dfaeca2bfbc7c481b8c1c6044a02",
+        "member": "native/upper-arch/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 19725,
+        "bytes": 16975312,
+        "sha256": "82974c3b61b4c0ec4af5aa491b34ff06029684204660410cb7d8acb4f231420a",
+        "member": "pcsx2/follow-hall/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "align-with-arch": {
+          "plan": "method/align-with-arch.json",
+          "input_axes": [
+            "1:ly:0:62",
+            "63:lx:0:125"
+          ],
+          "frame_limit": 510,
+          "seed_sha256": "82974c3b61b4c0ec4af5aa491b34ff06029684204660410cb7d8acb4f231420a",
+          "stop": [
+            20235,
+            99558303591,
+            "frame limit reached"
+          ],
+          "frame": 20235,
+          "state_sha256": "b7c52659bee6305e22d4ae657037475694802e52a40cfccb10b641ffbcb23c28",
+          "ee_cycle_delta": 2509261200,
+          "captures": [
+            {
+              "member": "pcsx2/align-with-arch/frames/God of War_frame19860.png",
+              "sha256": "0723bba7b527555123f1902009c8e91c65e4ae0bfcb0f4a82175d4f9637ee2a1"
+            },
+            {
+              "member": "pcsx2/align-with-arch/frames/God of War_frame20220.png",
+              "sha256": "35cc4116233a241e8f9c14ac348fc914786c1da46bb588949fda85ede5294ccc"
+            }
+          ]
+        },
+        "upper-arch": {
+          "plan": "method/upper-arch.json",
+          "input_axes": [
+            "1:ly:0:50",
+            "36:lx:0:70"
+          ],
+          "frame_limit": 630,
+          "seed_sha256": "b7c52659bee6305e22d4ae657037475694802e52a40cfccb10b641ffbcb23c28",
+          "stop": [
+            20865,
+            102657979191,
+            "frame limit reached"
+          ],
+          "frame": 20865,
+          "state_sha256": "703d18f11c85cee8e48abd584c00abdae909a9201907b2f601a7b059b48d1028",
+          "ee_cycle_delta": 3099675600,
+          "captures": [
+            {
+              "member": "pcsx2/upper-arch/frames/God of War_frame20300.png",
+              "sha256": "f31d457d9b034bc724f107b2255b46c34255cafeda83721e555a021c7e74af45"
+            },
+            {
+              "member": "pcsx2/upper-arch/frames/God of War_frame20860.png",
+              "sha256": "467a0cf4ffe73406b907f9920231ef78dea0d3f5e01390298f5ebf38625d38a4"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 20865,
+        "bytes": 17016400,
+        "sha256": "703d18f11c85cee8e48abd584c00abdae909a9201907b2f601a7b059b48d1028",
+        "member": "pcsx2/upper-arch/reference-end.p2s",
+        "ee_ram_sha256": "cb108b336efb0d77daedb48b01a0c3cd0d2b755a7367f09c5c03d5405df4842e"
+      }
+    }
+  },
+  "observations": [
+    "The first input places Kratos at the edge of the side arch. The second passes the pillar and reaches the curved passage lit by a wall torch.",
+    "The 510-frame approach has equal relative EE cycles. Over the 630-frame turn through the arch, Reloaded uses four more EE cycles. Every run stops at its frame limit and preserves its card."
+  ],
+  "limits": [
+    "Both checkpoints remain within the curved passage. The bridge and the next memory-card save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1015-athens-oracle-approach/C1015-athens-oracle-approach-proof.zip",
+    "sha256": "7ec6af795c8fd87d509f59aa575fbbb5b0104b0a1faae0235ad3c7170816d980",
+    "bytes": 43465668,
+    "files": 41
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 329539584
+  },
+  "reproduction": [
+    "Keep C1013-athens-lower-corridor/run.py, its imports, the sealed C1013 ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py and its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and both plans by basename into a fresh sibling case of C1013. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1015-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

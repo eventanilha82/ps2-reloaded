@@ -1281,6 +1281,11 @@ open while independent work may continue.
   pursuit in the corridor. Reloaded stops three EE cycles later than C1001.
   Encounter activation remains open.
   [C1002](../evidence/gow1-athens-turn-onset-c1002.json).
+  In C1013 and C1015, both follow the same inputs below the lift and reach
+  the curved passage. The first 960-frame section has equal EE cycle
+  counts. The turn through the arch differs by four cycles over 630 frames.
+  [C1013](../evidence/gow1-athens-lower-corridor-c1013.json) ·
+  [C1015](../evidence/gow1-athens-curved-passage-c1015.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

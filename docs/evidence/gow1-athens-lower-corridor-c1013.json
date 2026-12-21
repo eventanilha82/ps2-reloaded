@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "id": "C1013",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-lower-landing-c1012.json",
+  "scope": "GoW I SCUS-97399. Both runtimes leave the lower Athens lift with the same relative controller inputs.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 18507,
+        "bytes": 44262324,
+        "sha256": "87886f6ea24e97e237a03b5c923d40c9733dc475ccbefc41894b767958c6f1b6",
+        "member": "native/lower-resume/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "walk-out": {
+          "plan": "method/walk-out.json",
+          "input_axes": [
+            "1:ly:255:87"
+          ],
+          "frame_limit": 360,
+          "seed_sha256": "87886f6ea24e97e237a03b5c923d40c9733dc475ccbefc41894b767958c6f1b6",
+          "stop": [
+            18868,
+            92832809401,
+            "frame limit reached"
+          ],
+          "frame": 18867,
+          "state_sha256": "64bd32b4d9cbd88c65f1a5403a260a6511ba408aa66420f0ec87fbca7e3b997d",
+          "ee_cycle_delta": 1771243200,
+          "captures": [
+            {
+              "member": "native/walk-out/frames/frame_18540.ppm",
+              "sha256": "ba71a75ccb234792c6d4bf8bb8fdb66af0e7452dad44ff387197bf6f3dcfd00a"
+            },
+            {
+              "member": "native/walk-out/frames/frame_18600.ppm",
+              "sha256": "8bba4420a43fe44bef527b23bb42c4d490fcf94177ee21dd6c4cb851024b7bbf"
+            },
+            {
+              "member": "native/walk-out/frames/frame_18840.ppm",
+              "sha256": "39b5d823990b9491ee3a5cf669366ddf9b1313a6cd6fd15d6ee1da3613b5100c"
+            }
+          ]
+        },
+        "follow-hall": {
+          "plan": "method/follow-hall.json",
+          "input_axes": [
+            "1:ly:255:125"
+          ],
+          "frame_limit": 600,
+          "seed_sha256": "64bd32b4d9cbd88c65f1a5403a260a6511ba408aa66420f0ec87fbca7e3b997d",
+          "stop": [
+            19468,
+            95784881401,
+            "frame limit reached"
+          ],
+          "frame": 19467,
+          "state_sha256": "2601ba585dd2e96001407bbaa44de5aeb82d9ed9090fb439d9075c18dd6f2325",
+          "ee_cycle_delta": 2952072000,
+          "captures": [
+            {
+              "member": "native/follow-hall/frames/frame_19000.ppm",
+              "sha256": "c527cfc442ee6b67513267bb47bc1470c1b36bfd35d790d9b83d2e168616f737"
+            },
+            {
+              "member": "native/follow-hall/frames/frame_19400.ppm",
+              "sha256": "cb5bb61d5f721515840843827b8a61b138e6cc5519809be5c387d19bca6151a5"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 19467,
+        "bytes": 44520780,
+        "sha256": "2601ba585dd2e96001407bbaa44de5aeb82d9ed9090fb439d9075c18dd6f2325",
+        "member": "native/follow-hall/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 18765,
+        "bytes": 17155577,
+        "sha256": "2936bb50f79318929367a5eb3b66767e5c5a78e09ad3525883bb7154a2e246f9",
+        "member": "pcsx2/step-onto-disk/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "walk-out": {
+          "plan": "method/walk-out.json",
+          "input_axes": [
+            "1:ly:255:87"
+          ],
+          "frame_limit": 360,
+          "seed_sha256": "2936bb50f79318929367a5eb3b66767e5c5a78e09ad3525883bb7154a2e246f9",
+          "stop": [
+            19125,
+            94096970391,
+            "frame limit reached"
+          ],
+          "frame": 19125,
+          "state_sha256": "7b4168ddcb2fc305fd2156fff1a7c04ff2838c40fb3af35a0289f068cd02dd17",
+          "ee_cycle_delta": 1771243200,
+          "captures": [
+            {
+              "member": "pcsx2/walk-out/frames/God of War_frame18780.png",
+              "sha256": "86fbb8bc450bd48d1a623f166dcb63a38c3721d5e0feab19220f92a17ef1ce6b"
+            },
+            {
+              "member": "pcsx2/walk-out/frames/God of War_frame18840.png",
+              "sha256": "5d4d96fbbbfbd020a9c5bfe7b90ad8ecf9f30ed2817410db7fdbafb99772d6e8"
+            },
+            {
+              "member": "pcsx2/walk-out/frames/God of War_frame19080.png",
+              "sha256": "4b51752ab88bbd8a27f70948f5146ef9db731c351ddd9eae43bdd190f4e92675"
+            }
+          ]
+        },
+        "follow-hall": {
+          "plan": "method/follow-hall.json",
+          "input_axes": [
+            "1:ly:255:125"
+          ],
+          "frame_limit": 600,
+          "seed_sha256": "7b4168ddcb2fc305fd2156fff1a7c04ff2838c40fb3af35a0289f068cd02dd17",
+          "stop": [
+            19725,
+            97049042391,
+            "frame limit reached"
+          ],
+          "frame": 19725,
+          "state_sha256": "82974c3b61b4c0ec4af5aa491b34ff06029684204660410cb7d8acb4f231420a",
+          "ee_cycle_delta": 2952072000,
+          "captures": [
+            {
+              "member": "pcsx2/follow-hall/frames/God of War_frame19300.png",
+              "sha256": "66d0342c16095a13fca8c35a3e8ab621ca744ed42059c7072533cab9a9e03d44"
+            },
+            {
+              "member": "pcsx2/follow-hall/frames/God of War_frame19700.png",
+              "sha256": "3539f4d519089ed439caf50036127757fd95ff15c8f3f3e447509507f57eca59"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 19725,
+        "bytes": 16975312,
+        "sha256": "82974c3b61b4c0ec4af5aa491b34ff06029684204660410cb7d8acb4f231420a",
+        "member": "pcsx2/follow-hall/reference-end.p2s",
+        "ee_ram_sha256": "6ba28cd48d2a0d6a276e4909cd937d62cc808185abd32f9069bdc495a6ede5de"
+      }
+    }
+  },
+  "observations": [
+    "Both games walk out of the lift and reach the lamp-lit stone corridor. The second input moves Kratos farther into the corridor, where the final captures show him standing still.",
+    "The two input segments use equal EE cycle deltas on both runtimes: 1,771,243,200 for 360 frames and 2,952,072,000 for 600 frames. Both test cards stay unchanged."
+  ],
+  "limits": [
+    "The preserved routes stop inside the corridor. The Oracle bridge and the next memory-card save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1013-athens-lower-corridor/C1013-athens-lower-corridor-proof.zip",
+    "sha256": "9e782e943e697b0a20a9ddf6517312fb530b939f0cba0db119c7a64c6766a0fc",
+    "bytes": 46503537,
+    "files": 43
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 316936192
+  },
+  "reproduction": [
+    "Keep C1012-athens-lower-landing/run.py, its imports, the sealed C1012 ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py and its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and both plans by basename into a fresh sibling case of C1012. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1013-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

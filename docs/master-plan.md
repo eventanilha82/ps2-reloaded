@@ -1287,6 +1287,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   PCSX2 mantêm a perseguição no corredor. O Reloaded para três ciclos de
   EE depois do C1001. A ativação do encontro segue aberta.
   [C1002](evidence/gow1-athens-turn-onset-c1002.json).
+  Nos C1013 e C1015, os dois percorrem o trecho inferior do elevador com
+  as mesmas entradas e chegam ao corredor curvo. Os 960 quadros do
+  primeiro trecho mantêm a mesma contagem de ciclos de EE. A manobra
+  pelo arco expõe uma diferença de quatro ciclos em 630 quadros.
+  [C1013](evidence/gow1-athens-lower-corridor-c1013.json) ·
+  [C1015](evidence/gow1-athens-curved-passage-c1015.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
