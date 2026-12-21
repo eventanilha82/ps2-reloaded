@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "id": "C982",
+  "date": "2026-12-21",
+  "scope": "macOS ARM64 read-only analysis of retained GoW I and II game states captured with the opt-in original SPU2 component. Boot, renderer and physical output are outside the run.",
+  "parents": [
+    "docs/evidence/spu2-retail-clock-state-c581.json",
+    "docs/evidence/gow1-athens-post-archer-save-c977.json",
+    "docs/evidence/gow1-athens-treasury-exit-c981.json",
+    "docs/evidence/gow2-pegasus-floor-approach.json",
+    "docs/evidence/gow2-pegasus-floor-hit.json",
+    "docs/evidence/gow2-pegasus-rage-chord.json"
+  ],
+  "reader": {
+    "sha256": "11cbf6017acef28df23faf5e5acf0aec60caa301698f1e84c6eaefade56f2b53",
+    "same_binary_as_c581": true,
+    "groups_closed": 8
+  },
+  "clock_ratio": {
+    "EE_cycles_per_IOP_cycle": 8,
+    "IOP_cycles_per_stereo_sample": 768
+  },
+  "snapshots": {
+    "treasury": {
+      "archive": "C977",
+      "member": "pcsx2/load-native/end.state",
+      "sha256": "78f237262dd35ebd6e38ad8c7f68009ef5b55a6fe06572d1b8028c2ab5ffe130",
+      "frame": 2700,
+      "component_sha256": "fd817ff5de919fcd2e4f3d959b88380298bda787163a3b0a8ed32d87763095b6",
+      "component_bytes": 2179963,
+      "round_trip_identical": true,
+      "mixed_samples": 2162159,
+      "last_sample_IOP_clock": 1660538112,
+      "EE_phase_cycles": 4349,
+      "IOP_phase_cycles": 0,
+      "pending_PCM_frames": 15
+    },
+    "roof": {
+      "archive": "C981",
+      "member": "native/reach-roof/end.state",
+      "sha256": "cd4f53b7aa38700fff8fac0c1782e3a7bda655b5a5262b0bf58ce612b46bb40f",
+      "frame": 3773,
+      "component_sha256": "67bb0e9b531cde7b2252f0f546258ad1be5f4ce7a7baeb26c139493e89c49b7c",
+      "component_bytes": 2180584,
+      "round_trip_identical": true,
+      "mixed_samples": 3021418,
+      "last_sample_IOP_clock": 2320449024,
+      "EE_phase_cycles": 5814,
+      "IOP_phase_cycles": 0,
+      "pending_PCM_frames": 10
+    },
+    "floor": {
+      "archive": "C569",
+      "member": "runs/floor/end.state",
+      "sha256": "9bcd4362d14a124fcd938c4b2977eb5569bc072f950ae4e08bdd09f51fec547e",
+      "frame": 18143,
+      "component_sha256": "645b5fab06aac7154b9764fb18d1341b911749ce8e3c26cd2620229a35c296b2",
+      "component_bytes": 2179618,
+      "round_trip_identical": true,
+      "mixed_samples": 14528926,
+      "last_sample_IOP_clock": 11158215168,
+      "EE_phase_cycles": 1057,
+      "IOP_phase_cycles": 0,
+      "pending_PCM_frames": 30
+    },
+    "ground": {
+      "archive": "C570",
+      "member": "raw/ground/end.state",
+      "sha256": "d21ccd26eb711aff37ded3ea5792ba201b25d7b01d3a98a1918747393e7fb6c8",
+      "frame": 18352,
+      "component_sha256": "366eab75e835e79696aa0d1019f743fadb5d0cde1f7e367682dd037c1b54db43",
+      "component_bytes": 2179894,
+      "round_trip_identical": true,
+      "mixed_samples": 14696293,
+      "last_sample_IOP_clock": 11286753024,
+      "EE_phase_cycles": 3290,
+      "IOP_phase_cycles": 0,
+      "pending_PCM_frames": 5
+    },
+    "cross": {
+      "archive": "C570",
+      "member": "raw/cross/end.state",
+      "sha256": "f47a59efd3edbf408d6db7b3f6985f833ffda2dc0f3940be38970cfb67593a4e",
+      "frame": 18352,
+      "component_sha256": "3e4b10dfb2b146e9da0208f3038ffa55e5c21c25a02aa3e957a4e3f1a64bb691",
+      "component_bytes": 2180515,
+      "round_trip_identical": true,
+      "mixed_samples": 14696293,
+      "last_sample_IOP_clock": 11286753024,
+      "EE_phase_cycles": 3291,
+      "IOP_phase_cycles": 0,
+      "pending_PCM_frames": 5
+    },
+    "control": {
+      "archive": "C582",
+      "member": "raw/control/end.state",
+      "sha256": "833ab2fd3380535963c2a365c15cc3a554777e47c1bfb0ffc9fc5f749367a6ed",
+      "frame": 18523,
+      "component_sha256": "bb49874ee88fdd7863eaf22dd21b0fbf17af2853ea3e322c659e3a7681de139d",
+      "component_bytes": 2181412,
+      "round_trip_identical": true,
+      "mixed_samples": 14833230,
+      "last_sample_IOP_clock": 11391920640,
+      "EE_phase_cycles": 2884,
+      "IOP_phase_cycles": 0,
+      "pending_PCM_frames": 14
+    },
+    "rage_chord": {
+      "archive": "C582",
+      "member": "raw/rage_chord/end.state",
+      "sha256": "90fbfe51ac858d59fdefe0e621f705e49486e6c6192a6e8c5b3440efb27a49aa",
+      "frame": 18523,
+      "component_sha256": "eb03b056ee2719dadca8cfb6597a9cd5e40ad741a184359cf123d9c2aed93c7f",
+      "component_bytes": 2181481,
+      "round_trip_identical": true,
+      "mixed_samples": 14833230,
+      "last_sample_IOP_clock": 11391920640,
+      "EE_phase_cycles": 2886,
+      "IOP_phase_cycles": 0,
+      "pending_PCM_frames": 14
+    }
+  },
+  "intervals": {
+    "treasury-roof": {
+      "guest_frames": 1073,
+      "mixed_samples": 859259,
+      "DSP_IOP_cycles": 659910912,
+      "synced_EE_cycles": 5279288761,
+      "EE_minus_DSP_cycles": 1465,
+      "sample_clock_exact": true
+    },
+    "floor-ground": {
+      "guest_frames": 209,
+      "mixed_samples": 167367,
+      "DSP_IOP_cycles": 128537856,
+      "synced_EE_cycles": 1028305081,
+      "EE_minus_DSP_cycles": 2233,
+      "sample_clock_exact": true
+    },
+    "floor-cross": {
+      "guest_frames": 209,
+      "mixed_samples": 167367,
+      "DSP_IOP_cycles": 128537856,
+      "synced_EE_cycles": 1028305082,
+      "EE_minus_DSP_cycles": 2234,
+      "sample_clock_exact": true
+    },
+    "cross-control": {
+      "guest_frames": 171,
+      "mixed_samples": 136937,
+      "DSP_IOP_cycles": 105167616,
+      "synced_EE_cycles": 841340521,
+      "EE_minus_DSP_cycles": -407,
+      "sample_clock_exact": true
+    },
+    "cross-rage_chord": {
+      "guest_frames": 171,
+      "mixed_samples": 136937,
+      "DSP_IOP_cycles": 105167616,
+      "synced_EE_cycles": 841340523,
+      "EE_minus_DSP_cycles": -405,
+      "sample_clock_exact": true
+    }
+  },
+  "maximum_snapshot_EE_phase_cycles": 5814,
+  "PCM_comparison": {
+    "format": "48000 Hz, two channels, signed 16-bit little-endian PCM",
+    "positions_are_zero_based": true,
+    "sample_alignment": "raw sample order from each paired replay with the same seed",
+    "pairs": {
+      "C570": {
+        "streams": {
+          "ground": {
+            "stereo_frames": 168198,
+            "pcm_sha256": "33398845add9ee809c69559daa3fe2d508caef716de49f32c8704d952b207c29"
+          },
+          "cross": {
+            "stereo_frames": 168198,
+            "pcm_sha256": "39171013afeeee18f82d703c69c9338ba3fa4e9294d5a70c473c9ac918cfabbb"
+          }
+        },
+        "first_different_stereo_frame": 46843,
+        "different_stereo_frames_in_overlap": 121349
+      },
+      "C582": {
+        "streams": {
+          "control": {
+            "stereo_frames": 137743,
+            "pcm_sha256": "d2251072862748c436270f592ff3f69cb7b7b8ed5040be3d4e9f5fbaf8d43b5a"
+          },
+          "rage_chord": {
+            "stereo_frames": 137743,
+            "pcm_sha256": "8b62c231b4676c3163d294e442db343de073f9a1380db7a411f81391fb1d9590"
+          }
+        },
+        "first_different_stereo_frame": 11407,
+        "different_stereo_frames_in_overlap": 126116
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-spu2-core1/2026-12-21/C982-spu2-treasury-pegasus/C982-spu2-treasury-pegasus-proof.zip",
+    "sha256": "82a1c69cc9905280b16181c0a3db2d716cfbff60c62fea4c1d719cfc4ef41b71",
+    "bytes": 17453,
+    "files": 27
+  },
+  "scratch": {
+    "allocated_bytes_moved": 15396864,
+    "budget_bytes": 201326592
+  },
+  "reproduction": [
+    "Keep the listed evidence and its sealed source archives. The C581 observer and compile process record, C580 builder receipt, and pinned SPU2 inputs and native archives are reused at their recorded paths. Exact observer inputs are recorded in verified/result.json in the proof.",
+    "Restore run.py from the proof into a fresh sibling of this case. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 192 --reserve-mib 18432 --prefix ps2-c982-spu2. Run python3 -B <case>/run.py.",
+    "Verify the proof archive and retire scratch with scripts/validation_scratch.py retire <case>/scratch.json <case>/C982-spu2-treasury-pegasus-proof.zip. The source game states and WAV files remain in their parent archives."
+  ],
+  "limits": [
+    "This verifies opt-in SPU2 state serialization and emulated clock ratios on the five intervals. AutoDMA is inactive in the seven snapshots.",
+    "The comparative PCM is the captured output of two control changes in GoW II. Independent waveform fidelity, physical audio, display synchronization and default mixer adoption remain open."
+  ]
+}

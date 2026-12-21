@@ -125,6 +125,15 @@ sincronizado ao IOP fica abaixo de uma amostra. A prova mede os clocks
 emulados. A escuta e o sincronismo na saída do Mac seguem pendentes.
 [C581](evidence/spu2-retail-clock-state-c581.json).
 
+O C982 amplia a leitura do SPU2 original para sete checkpoints e cinco
+intervalos de *Treasure Room* e da mão do Titã. O leitor resserializa a
+seção SPU2 dos sete checkpoints byte a byte. O DSP avança a 768 ciclos
+IOP por amostra.
+A maior defasagem entre EE e DSP nos checkpoints é de 5.814 ciclos EE,
+abaixo dos 6.144 de uma amostra. Os dois pares de PCM de GoW II têm a
+mesma contagem de quadros estéreo e conteúdo diferente conforme o input.
+[C982](evidence/spu2-treasury-pegasus-clock-c982.json).
+
 O fluxo padrão continua com o SPU2 anterior e o diagnóstico acima continua
 reprovado. A candidata recusa DMA que cruza o fim do backing contíguo IOP;
 espelhamento, demais formas MMIO/DMA e domínios DSP precisam de cobertura.

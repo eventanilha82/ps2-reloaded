@@ -2789,6 +2789,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   nos jogos, avaliar interpolação e envelope e conferir escuta e AV sync
   na saída física. [C580](evidence/spu2-autodma-c580.json) ·
   [C581](evidence/spu2-retail-clock-state-c581.json).
+  O C982 verifica a serialização da seção SPU2 de sete checkpoints e a
+  fase dos clocks em cinco intervalos dos dois jogos com o SPU2 original
+  opt-in. Os pares de GoW II conservam a contagem de PCM sob inputs distintos.
+  [C982](evidence/spu2-treasury-pegasus-clock-c982.json).
 - [x] Corrigir a amostragem pontual de triângulos em 3× no PS2 Web Recomp.
   Identidade UV/STQ e perspectiva STQ com e sem AA1 passam em 2–8× no M4.
   O controle original e a perspectiva também passam em 1×.

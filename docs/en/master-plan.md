@@ -2760,6 +2760,10 @@ and full campaigns explicit.
   over two intervals. Broader game coverage, interpolation and envelopes,
   listening and A/V sync at the physical output still need validation.
   [C580](../evidence/spu2-autodma-c580.json) · [C581](../evidence/spu2-retail-clock-state-c581.json).
+  C982 verifies SPU2 section serialization at seven checkpoints and clock
+  phase over five intervals in both games with the opt-in original SPU2.
+  Both GoW II pairs preserve the PCM count with different inputs.
+  [C982](../evidence/spu2-treasury-pegasus-clock-c982.json).
 - [x] Fix 3× triangle point sampling in PS2 Web Recomp. UV/STQ identity and
   perspective STQ with and without AA1 pass at 2–8× on the M4. The original
   identity control and the perspective test also pass at 1×.

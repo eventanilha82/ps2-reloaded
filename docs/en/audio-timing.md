@@ -121,6 +121,15 @@ four points, the last DSP tick is within one sample of the EE clock synced
 to the IOP. These measurements cover the emulated clocks. Listening and
 sync at the Mac output remain pending. [C581](../evidence/spu2-retail-clock-state-c581.json).
 
+C982 extends the original SPU2 check to seven checkpoints and five
+intervals from *Treasure Room* and the Titan's hand. The SPU2 section of
+each checkpoint reserializes byte for byte, and each interval advances at
+768 IOP cycles per sample.
+The greatest EE-to-DSP phase difference at a checkpoint is 5,814 EE cycles,
+below the 6,144 cycles of one sample. Both GoW II PCM pairs preserve the
+stereo frame count and differ in content when the input changes.
+[C982](../evidence/spu2-treasury-pegasus-clock-c982.json).
+
 The default path retains the previous SPU2, which still fails the diagnostic above.
 The candidate refuses DMA crossing the contiguous IOP backing end; mirrored
 mapping, other MMIO/DMA forms and DSP domains need broader coverage. Adoption
