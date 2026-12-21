@@ -728,6 +728,14 @@ update it, use `--legacy-gs` for the update and import it again with
 without `--default-native-gs` and source checkouts retain their previous
 selection. Release adoption depends on M6 and M7 acceptance.
 
+The ARM64 ZIP `677d06f` passes extraction, offline bootstrap, and repair
+with ad hoc local signing. On an owned ISO, `build`, `verify`, `run`,
+`compile-vu`, and `refresh-runtime` use the Metal profile. Reopens run
+headless at 1× with test audio. The verifier rejects a truncated launcher.
+Reapplying the ZIP restores the executable and preserves seven cache and
+persistence files by SHA-256 and mtime.
+[C1054](../evidence/macos-native-default-cli-c1054.json).
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,

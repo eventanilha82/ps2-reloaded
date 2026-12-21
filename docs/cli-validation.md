@@ -116,6 +116,14 @@ código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86
 | `doctor` | Estados reais dos mesmos caches nos três hosts; leitura sem preparo ou alteração de estado. | Readiness ampliada de distribuição e instalação limpa. |
 | `prepare-runtime-sources` (bootstrap, oculto) | Obtenção/verificação da fonte numérica fixada pelo comando público nos fluxos de preparo. | Instalação limpa e cobertura da preparação no pacote final. |
 
+No ZIP ARM64 `677d06f`, os comandos comuns usam os insumos GS incluídos.
+O C1054 registra uma ISO sintética com `build`, reabre com `run`, grava o
+programa VU1 interpretado e atualiza com `compile-vu` e `refresh-runtime`.
+O SIGINT preserva o perfil selecionado e a repetição reduz as chamadas VU1
+interpretadas de uma a zero. RAM, ciclos e cartão coincidem nas três
+reaberturas. `verify` usa o recibo nativo e `--legacy-gs` continua exigindo
+um recibo Web Recomp. [C1054](evidence/macos-native-default-cli-c1054.json).
+
 ## Descoberta e cobertura AOT
 
 `--frames` e `--rounds` limitam a exploração. A origem registra a parada

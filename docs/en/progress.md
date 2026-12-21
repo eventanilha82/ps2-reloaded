@@ -147,8 +147,14 @@ engines and mechanisms with a third retail ISO.
   [Pipeline profile and CoreAudio](../evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
-- **M7 in progress.** CI passed for published revision `9fcb76b` on all
-  three targets. On the `5e4574b` Linux package, the ordinary build stops
+- **M7 in progress.** C1054 verifies the ordinary CLI from the ARM64 ZIP
+  `677d06f` with GS/Metal as the default. The offline extraction builds
+  the own ISO, verifies and reopens it, cancels and retries VU compilation,
+  and refreshes the runtime. Reapplying the ZIP preserves the cache and
+  card. The same flow in x86_64 candidates remains open.
+  [C1054](../evidence/macos-native-default-cli-c1054.json).
+  CI passed for published revision `9fcb76b` on all three targets. On the
+  `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,
   and the same owned ISO reopens from the Vulkan cache.
   [C1032](../evidence/linux-x86-cli-routes-c1032.json).

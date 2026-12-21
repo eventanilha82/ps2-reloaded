@@ -113,6 +113,15 @@ the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-
 | `doctor` | Real states of the same caches on all three hosts; read-only inspection without preparation. | Broader distribution readiness and clean installation. |
 | `prepare-runtime-sources` (hidden bootstrap) | Public acquisition/verification of pinned numeric sources in preparation flows. | Clean installation and final-package preparation coverage. |
 
+In the ARM64 ZIP `677d06f`, the ordinary commands use the bundled GS
+inputs. C1054 registers an owned ISO with `build`, reopens it with `run`,
+records the interpreted VU1 program, and updates it through `compile-vu`
+and `refresh-runtime`. SIGINT preserves the selected profile and retrying
+reduces interpreted VU1 calls from one to zero. RAM, cycles and the card
+match across the three runs. `verify` uses the native receipt and
+`--legacy-gs` still requires a Web Recomp receipt.
+[C1054](../evidence/macos-native-default-cli-c1054.json).
+
 ## Discovery and AOT coverage
 
 `--frames` and `--rounds` bound exploration. The origin records the observed

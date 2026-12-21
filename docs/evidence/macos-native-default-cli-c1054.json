@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "id": "C1054",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Mac ARM64 native-default package from a clean source revision. Synthetic direct-ISO CLI, GS/Metal and incremental lifecycle in a fresh extraction on a prepared Mac.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1054/ps2-reloaded-macos-arm64-1797867896087962000.zip",
+    "sha256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+    "bytes": 50937330,
+    "target": "aarch64-apple-darwin",
+    "files": 5472,
+    "source_tree": "85a13a6c544419e78aab29a9803391f9ab9208d2",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "launcher_sha256": "c94e5a2fe82f3e7fc0233df395f9301d8e01ae9683418d6af335c25f2546d753",
+    "manifest_sha256": "049f0e982a4c62d12a23ace75d0bf74f4a2a7a53180c6fcc336e5c357cb83557",
+    "input_package_SHA256": "0f432dce234bdf378900aa2f91496aad2a1c22f9ffc2daa50a35ab6a6475e230"
+  },
+  "execution": {
+    "package_native_default": true,
+    "offline": true,
+    "producer_checkout_read_denied": true,
+    "wgpu_native_prepared": false,
+    "backend": "metal",
+    "SPU2": "web-recomp",
+    "headless": true,
+    "scale": 1,
+    "audio": "SDL dummy",
+    "clean_source": true,
+    "game_id": "ps2-smok-000-00-ce15b59d55cc0a50",
+    "own_ISO_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "processes_reaped": 16,
+    "mounted_card_preserved": true,
+    "whole_RAM_and_cycles_equal": true,
+    "ordinary_Web_Recomp_receipt_created": false,
+    "legacy_override_refused_missing_legacy_receipt": true,
+    "native_selections": [
+      {
+        "origin_SHA256": "27aa37dff771d9145d8878883792183adc4ad13670259b0a5ded6a0ee29f28df",
+        "format": 2,
+        "runner_SHA256": "a1eccb507eacc3ecdceab3d86a5094ca482670a6bcb3b1d9107f5d4673addfcf",
+        "generated_units": 6
+      },
+      {
+        "origin_SHA256": "260d1b81bd4102ad25a5dc55d1fa001208eebafc5de8fa416e11bdb4ee2bf14c",
+        "format": 3,
+        "runner_SHA256": "69bad7e24dc2b3063af4f2ca1cdf1cdc71a88c89363254bb579dff9d00c10eb7",
+        "generated_units": 8
+      },
+      {
+        "origin_SHA256": "4d987a91be999395fa10dcf2e06b5b08e2a4219f4a8fe9c87ff5b9a5029ad467",
+        "format": 3,
+        "runner_SHA256": "69bad7e24dc2b3063af4f2ca1cdf1cdc71a88c89363254bb579dff9d00c10eb7",
+        "generated_units": 8
+      }
+    ],
+    "observations": [
+      {
+        "name": "before-update-record-VU",
+        "frames": 8,
+        "cycles": 40402403,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "RAM_bytes": 37748736,
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 1
+      },
+      {
+        "name": "after-compile-VU",
+        "frames": 8,
+        "cycles": 40402403,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "RAM_bytes": 37748736,
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "after-refresh-runtime",
+        "frames": 8,
+        "cycles": 40402403,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "RAM_bytes": 37748736,
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "cancel_after_prepare_preserved_profile": true,
+    "cancellation_observer_outside_CLI_sandbox": true,
+    "refused_controls": [
+      "empty-VU-refused",
+      "invalid-PC-refused",
+      "legacy-update-requires-legacy-build",
+      "windows-only-archives-refused",
+      "changed-generated-refused",
+      "conflicting-recording-refused",
+      "changed-AOT-refused"
+    ]
+  },
+  "observations": [
+    "The package requests native GS by default. The installed bootstrap prepares the pinned inputs without wgpu-native.",
+    "The initial in-sandbox observer could not launch the setuid ps. In the qualifying repeat the observer ran on the host and each CLI command ran under the original no-network, no-checkout policy.",
+    "Build, verify, run, compile-vu and refresh-runtime use ordinary CLI syntax. The results retain one ELF-based memory card identity and three linked origins.",
+    "The original VU call is interpreted once. Native VU compilation and the subsequent runtime refresh reduce interpretation to zero while whole RAM, clocks and literal FIFO/VU values match.",
+    "Installed verification rejects a truncated launcher. Reapplying the identical ZIP restores the launcher and preserves the ordinary-command native boot, card and prior cache."
+  ],
+  "repair": {
+    "same_archive_reapplied": true,
+    "partial_launcher_bytes": 2535608,
+    "cached_boot_frames": 8,
+    "actual_partial_install_rejected": true,
+    "preserved_cached_and_persistent_files": 7,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 40402403,
+        "log_SHA256": "a26e0c7ec5ba073773e54aef9376afef936c47d7c0766a2baca09cb8ddcbcf0e"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 40402403,
+        "log_SHA256": "5f7f570334e10affcd87dc53740eadeb49ce94cc5d8910d77f207fe423238209"
+      }
+    ]
+  },
+  "limits": [
+    "The signature is ad hoc. Developer ID or notarization and clean user-host installation retain their own criteria.",
+    "This proof uses an owned program and headless Metal 1× with SDL dummy audio. Retail AV quality, sustained FPS, x86_64 native-default packages and distribution acceptance remain open."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1054-native-default-cli/C1054-macos-native-default-proof.zip",
+    "sha256": "033c9c02d4bd6224271b418411495c7a64f53f039754b38dab79f2c1a66dbc7a",
+    "bytes": 94866,
+    "members": 88
+  },
+  "scratch": {
+    "allocated_bytes_moved": 1493581824,
+    "budget_bytes": 2684354560
+  },
+  "reproduction": [
+    "Keep the exact C1054 ZIP at the recorded archive path, the pinned source checkouts and the FPU input cache. Restore the Python files in method/ and record/producer.json by basename into a fresh case under .work/m7-closeout/2026-12-21.",
+    "Reserve host storage with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2560 --reserve-mib 18432 --prefix ps2-c1054-mac.",
+    "Run python3 -B <case>/qualify.py prepare-consumer to verify the recorded ZIP, extract it and prepare its tools with the no-network, no-checkout policy.",
+    "Run python3 -B <case>/retry.py. The host-side observer watches the existing own ISO lifecycle while each ordinary CLI command runs under the same no-network, no-checkout policy.",
+    "Run python3 -B <case>/repair.py to reapply the candidate to the same disposable installation and re-open its final cached profile.",
+    "Run python3 -B <case>/seal.py seal. Retire only the disposable scratch with scripts/validation_scratch.py retire <case>/scratch.json <case>/C1054-macos-native-default-proof.zip.",
+    "To rebuild separately, use a disposable clean main at the recorded revision, the verified C960 ZIP at its original project-relative path, the pinned source/Cargo inputs and an empty candidate destination in dist. Restore the method files without producer.json, reserve fresh scratch and run python3 -B <case>/qualify.py produce."
+  ]
+}

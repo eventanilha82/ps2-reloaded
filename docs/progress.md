@@ -146,8 +146,14 @@ motores e mecanismos com uma terceira ISO comercial.
   [Perfil de pipelines e CoreAudio](evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
-- **M7 em andamento.** A CI da revisão publicada `9fcb76b` passou nos
-  três alvos. No pacote Linux `5e4574b`, o build ordinário para na ausência
+- **M7 em andamento.** O C1054 valida o fluxo comum do ZIP ARM64
+  `677d06f` com GS/Metal como padrão. A extração offline compila a ISO
+  sintética, verifica, reabre, cancela e retoma a compilação VU e atualiza
+  o runtime. O reparo reaplica o ZIP e preserva o cache e o cartão.
+  O mesmo fluxo nos candidatos x86_64 continua pendente.
+  [C1054](evidence/macos-native-default-cli-c1054.json).
+  A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
+  Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO
   sintética reabre pelo cache Vulkan. [C1032](evidence/linux-x86-cli-routes-c1032.json).
   Em uma extração nova e offline do ZIP ARM64 `5e4574b`, o C1038 compila

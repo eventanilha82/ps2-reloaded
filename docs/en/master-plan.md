@@ -2790,7 +2790,8 @@ and full campaigns explicit.
   origin, cache and state verification; preserve previous runners until acceptance.
   The packager can select this flow in an acceptance candidate. The CLI uses
   the same profile for building, verification, execution, and updates.
-  [Package selection](distribution.md#candidate-with-native-gs-as-the-default).
+  The first ARM64 candidate passes an owned ISO in headless Metal 1×.
+  [Package selection](distribution.md#candidate-with-native-gs-as-the-default) · [C1054](../evidence/macos-native-default-cli-c1054.json).
 - [x] Opt-in GS EE→GS history separates DBP/DBW/DPSM destinations.
   IMAGE/HWREG regression with 94 checks and both-game 2× replays checked;
   broader physical coverage retains separate acceptance; C66 checks strict
