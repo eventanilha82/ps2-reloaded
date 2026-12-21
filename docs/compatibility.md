@@ -14,6 +14,11 @@ Mac com Metal e em VMs com Vulkan/Lavapipe no Linux e D3D12/WARP no
 Windows. Cada resultado vale para a edição, o alvo e o cenário registrados.
 [Distribuição](distribution.md).
 
+No TAR.GZ Linux `677d06f`, `verify` e `run` reabrem os perfis dos dois
+GoWs registrados pelo pacote `5e4574b`. Cada jogo completa 600 quadros em
+1× e 2× pelo cache, conserva o cartão e repete os ciclos e contadores do
+ensaio anterior em Vulkan/Lavapipe. [C1056](evidence/linux-retail-default-cache-c1056.json).
+
 | Critério | GoW I — SCUS_973.99 | GoW II — SCUS_974.81 |
 |---|---|---|
 | Build | Compilado | Compilado |

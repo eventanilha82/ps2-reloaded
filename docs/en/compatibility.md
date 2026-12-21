@@ -13,6 +13,11 @@ and reopen both GoWs headlessly at 1× and 2× on Mac with Metal and in VMs
 with Vulkan/Lavapipe on Linux and D3D12/WARP on Windows. Results apply to
 the recorded edition, target, and scenario. [Distribution](distribution.md).
 
+In the Linux TAR.GZ `677d06f`, `verify` and `run` reopen both GoW profiles
+registered by the `5e4574b` package. Each game completes 600 frames at 1× and
+2× from cache, preserves its card, and repeats the previous Vulkan/Lavapipe
+cycles and counters. [C1056](../evidence/linux-retail-default-cache-c1056.json).
+
 | Criterion | GoW I — SCUS_973.99 | GoW II — SCUS_974.81 |
 |---|---|---|
 | Build | Compiled | Compiled |

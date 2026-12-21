@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "id": "C1056",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Reopen the two registered C972 retail native profiles through ordinary verify/run from the new C1055 Linux package. Offline Debian amd64 under Rosetta, Vulkan/Lavapipe and SDL dummy.",
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1055/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "c79fa92ef85ec3f178a8ae2c54a94f6422c8fbe66f5ac4b3a1ce21a687f76c57",
+    "bytes": 32578057,
+    "launcher_sha256": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd",
+    "inventory_files": 1446,
+    "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e"
+  },
+  "parent": {
+    "file": ".work/m7-closeout/2026-12-20/C972-linux-aligned-retail/C972-linux-delivery-retail-proof.zip",
+    "sha256": "d9b92c00f0438788b6b4945cce4d81b45e0dfe9b63b186427d1aa227f78e2adf",
+    "bytes": 55718,
+    "members": 58
+  },
+  "guest": {
+    "offline": true,
+    "read_only_media": true,
+    "closed_command_groups": 6,
+    "original_guest_media_and_installation_preserved": true,
+    "shutdown": true
+  },
+  "execution": {
+    "ICD_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "graphics": "Vulkan/Lavapipe",
+    "audio": "SDL dummy",
+    "previous_revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "matched_prior_runtime_counters": true,
+    "rebuilt": false,
+    "games": {
+      "gow1": {
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_sha256": "2ab7bf7a2eea687fd55a4bb06243ee1ba357f37b3914eec2e2c99e0d498dbf24",
+        "origin_sha256": "909e4780a713cd2eb51bc2d2cdac6239dadfde293ad0c2fc149e30f1d0599007",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4703202,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "13d79f4d378aa9882cd1e59bdffc5417e117390508b064ad36ef748911e0eb2d"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006365,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 63331839,
+            "gs_primitives": 4845924,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "2f96b8163cfa2493e880d21e9d85b129f2d969a1b0a916722cb50744249fdcab"
+          }
+        ],
+        "cache_and_card_files_preserved": 6
+      },
+      "gow2": {
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_sha256": "aad37b2318c9c487866048283d67bed1a594c63cc5687db3d342f7c36e6f5f83",
+        "origin_sha256": "64f02d2e45803c34839eceac5b62326b6b463ad1d02dc3e4415472805400482f",
+        "card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "runs": [
+          {
+            "scale": 1,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1370966,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "69f68b337839fe2af1f5a12de7135e198e9ea3b8e8922fbf68d7a391308036d2"
+          },
+          {
+            "scale": 2,
+            "frames": 600,
+            "cycles": 2955006362,
+            "stop": "frame limit reached",
+            "gs_frames": 600,
+            "gs_qwords": 81177650,
+            "gs_primitives": 1378322,
+            "gs_errors": 0,
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "8dabb11c9a2a8574ebfc023fdfe2916613b23a9af0c2e5550a405b448bd70266"
+          }
+        ],
+        "cache_and_card_files_preserved": 6
+      }
+    }
+  },
+  "limits": [
+    "These are warm boots of existing direct-ISO profiles. Cold retail recompilation in the new archive, campaign progression, physical A/V and final distribution acceptance retain their own criteria."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1056-linux-retail-default-cache/C1056-linux-retail-default-cache-proof.zip",
+    "sha256": "f715672664b933370d4b30e7cd9778fa392ba43891b888778d4176a8aef0c160",
+    "bytes": 35033,
+    "members": 38
+  },
+  "scratch": {
+    "allocated_bytes_moved_including_apfs_shared_media": 20899553280,
+    "budget_bytes_excluding_two_shared_media_clones": 6442450944,
+    "peak_effective_bytes_excluding_two_shared_media_clones": 3843256320,
+    "shared_read_only_media_bytes": 17056464896
+  },
+  "reproduction": [
+    "Exact replay uses the original stopped C972 raw guest and its two verified read-only APFS media clones at the recorded retirement path, plus the C972 qualified.json, proof and retirement and shutdown records.",
+    "If the original guest or its recorded profiles are unavailable, qualify a new parent run and record its guest, runner, origin and card identities in a new comparison proof.",
+    "Keep the exact C1055 archive and retained.json, its build.py and the imports listed in the C1055 reproduction recipe. C1056 uses C967 native/init.sh with the same C593 kernel and pinned VM boot inputs.",
+    "Restore method/warm.py, method/warm_guest.py and method/seal.py by basename into a fresh sibling case of C1055. Run python3 -B <case>/warm.py to reserve space and execute the offline guest with an owned clone of the stopped disk.",
+    "Run python3 -B <case>/seal.py seal, verify the proof and use scripts/validation_scratch.py retire <case>/scratch.json <case>/C1056-linux-retail-default-cache-proof.zip."
+  ]
+}

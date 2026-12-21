@@ -740,8 +740,14 @@ amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de
 save e cache. Em outro ensaio, com ferramentas preparadas no Debian sob
 Rosetta, os comandos comuns compilam, verificam e executam a ISO sintética
 com Vulkan/Lavapipe. O SIGINT preserva o perfil e a retomada recompila a
-VU gravada. O pacote reparado reabre pelo cache e apresenta quadros em
+VU gravada. O pacote reparado reabre pelo cache e roda em uma janela
 X11 virtual. [C1055](evidence/linux-native-default-cli-c1055.json).
+
+O C1056 usa uma extração do mesmo TAR.GZ para verificar e reabrir os
+caches de GoW I e GoW II criados pelo pacote `5e4574b`. A CLI mantém
+seis arquivos de cache e persistência por jogo e repete os ciclos e
+contadores em quatro reaberturas sem janela, em 1× e 2×.
+[C1056](evidence/linux-retail-default-cache-c1056.json).
 
 ## Candidato local macOS
 

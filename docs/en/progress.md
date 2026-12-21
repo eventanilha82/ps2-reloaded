@@ -153,8 +153,9 @@ engines and mechanisms with a third retail ISO.
   and refreshes the runtime. Reapplying the ZIP preserves the cache and
   card. C1055 passes the same flow with the Linux x86_64 TAR.GZ of
   `677d06f` on Debian under Rosetta with Vulkan/Lavapipe. A virtual X11
-  run also passes. The equivalent Windows candidate test remains open.
-  [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json).
+  run also passes. C1056 reopens both GoW caches at 1× and 2× and preserves
+  the cards. The equivalent Windows candidate test remains open.
+  [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [GoW caches](../evidence/linux-retail-default-cache-c1056.json).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,
