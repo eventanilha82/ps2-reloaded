@@ -521,6 +521,15 @@ mostra a abertura da barreira e volta à ponte nos dois runtimes. Os
 checkpoints ficam antes de cruzar a porta liberada.
 [Comparação de acertos](evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
 [Barreira aberta](evidence/gow1-athens-archer-gate-cleared-c965.json).
+De volta ao pátio, os dois atravessam os escombros. O PCSX2 entra na sala
+de Zeus na primeira sequência. O Reloaded entra depois de alinhar o
+analógico com o centro da porta. A passagem liberada fica à direita da sala.
+[Retorno pelo pátio](evidence/gow1-athens-archer-bridge-return-c966.json) ·
+[Travessia](evidence/gow1-athens-courtyard-door-c968.json).
+Os dois runners alcançam a porta da cena pela direita do pátio. Na
+continuação, ambos cruzam a soleira e guardam checkpoints do lado de dentro.
+[Porta liberada](evidence/gow1-athens-cleared-gate-c970.json) ·
+[Corredor](evidence/gow1-athens-cleared-passage-c971.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

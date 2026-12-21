@@ -1188,6 +1188,19 @@ open while independent work may continue.
   [C963](../evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
   [C964](../evidence/gow1-athens-archer-transition-c964.json) ·
   [C965](../evidence/gow1-athens-archer-gate-cleared-c965.json).
+  In C966, both return through the courtyard, jump over the rubble, and
+  reach the Zeus room doorway with the blue floor. PCSX2 enters. In C968,
+  Reloaded aligns stick input with the center of the doorway and enters
+  the same room. PCSX2 resumes inside it. The input cards stay intact.
+  The passage shown opening in the cutscene is to the right of the Zeus room.
+  [C962](../evidence/gow1-athens-zeus-archer-bridge-c962.json) ·
+  [C966](../evidence/gow1-athens-archer-bridge-return-c966.json) ·
+  [C968](../evidence/gow1-athens-courtyard-door-c968.json).
+  In C970, both reach the doorway shown in the cutscene, with the pots on
+  the left and the column on the right. In C971, both cross the threshold
+  and advance through the inner corridor. The next in-game save is open.
+  [C970](../evidence/gow1-athens-cleared-gate-c970.json) ·
+  [C971](../evidence/gow1-athens-cleared-passage-c971.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

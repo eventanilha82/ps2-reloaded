@@ -1193,6 +1193,19 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C963](evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
   [C964](evidence/gow1-athens-archer-transition-c964.json) ·
   [C965](evidence/gow1-athens-archer-gate-cleared-c965.json).
+  No C966, os dois retornam pelo pátio, saltam os escombros e chegam à
+  porta da sala de Zeus, com o piso azul. O PCSX2 entra. No C968, o
+  Reloaded alinha o analógico com o centro da porta e entra na mesma
+  sala. O PCSX2 retoma dentro dela. Os cartões de entrada ficam intactos.
+  A passagem liberada na cena fica à direita da sala de Zeus.
+  [C962](evidence/gow1-athens-zeus-archer-bridge-c962.json) ·
+  [C966](evidence/gow1-athens-archer-bridge-return-c966.json) ·
+  [C968](evidence/gow1-athens-courtyard-door-c968.json).
+  No C970, os dois chegam à porta mostrada na cena, com os vasos à
+  esquerda e a coluna à direita. No C971, os dois cruzam a soleira e
+  avançam pelo corredor interno. O próximo save segue em aberto.
+  [C970](evidence/gow1-athens-cleared-gate-c970.json) ·
+  [C971](evidence/gow1-athens-cleared-passage-c971.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

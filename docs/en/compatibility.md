@@ -525,6 +525,15 @@ and returns to the bridge in both runtimes. The checkpoints precede
 traversal through the open doorway.
 [Hit comparison](../evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
 [Open doorway](../evidence/gow1-athens-archer-gate-cleared-c965.json).
+Back in the courtyard, both cross the rubble. PCSX2 enters the Zeus room
+on the first schedule. Reloaded enters after aligning stick input with
+the center of the doorway. The passage opened in the cutscene is to its right.
+[Courtyard return](../evidence/gow1-athens-archer-bridge-return-c966.json) ·
+[Doorway traversal](../evidence/gow1-athens-courtyard-door-c968.json).
+Both runners reach the doorway shown in the cutscene via the right side
+of the courtyard. Both then cross the threshold and keep checkpoints inside.
+[Cleared gate](../evidence/gow1-athens-cleared-gate-c970.json) ·
+[Corridor](../evidence/gow1-athens-cleared-passage-c971.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

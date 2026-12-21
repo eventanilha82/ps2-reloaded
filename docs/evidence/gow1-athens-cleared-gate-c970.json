@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "id": "C970",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Follow the courtyard branch to the doorway shown in the archer cutscene and approach the cleared threshold in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-archer-bridge-return-c966.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "reloaded": {
+      "native-to-side": {
+        "anchor": "near-zeus-room",
+        "relative_frames": 303,
+        "sample_every_frames": 36,
+        "presses": [],
+        "axes": [
+          "9:ly:255:65",
+          "82:lx:255:155"
+        ]
+      },
+      "through-cleared-gate": {
+        "anchor": "native-to-side",
+        "relative_frames": 249,
+        "sample_every_frames": 29,
+        "presses": [],
+        "axes": [
+          "9:lx:0:25",
+          "40:ly:0:115"
+        ]
+      }
+    },
+    "pcsx2": {
+      "ref-to-side": {
+        "anchor": "near-zeus-room",
+        "relative_frames": 339,
+        "sample_every_frames": 39,
+        "presses": [],
+        "axes": [
+          "9:ly:0:137",
+          "162:lx:255:113"
+        ]
+      },
+      "through-cleared-gate": {
+        "anchor": "ref-to-side",
+        "relative_frames": 249,
+        "sample_every_frames": 29,
+        "presses": [],
+        "axes": [
+          "9:lx:0:25",
+          "40:ly:0:115"
+        ]
+      }
+    }
+  },
+  "route_identification": {
+    "barrier_before": "docs/evidence/gow1-athens-zeus-archer-bridge-c962.json",
+    "barrier_after": "docs/evidence/gow1-athens-archer-gate-cleared-c965.json",
+    "side_room": "docs/evidence/gow1-athens-courtyard-door-c968.json",
+    "side_room_control": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C969-athens-interior/C969-route-identification-proof.zip",
+      "sha256": "1d290bb9ede60f9c470e8d609c4906a32990ba7ef6aa176e6d450c4ddbd263b0"
+    },
+    "landmarks": "The cleared doorway has two wall sconces, pots at its left, and a large column to its right. It sits to the right of the Zeus room door with blue floor and interior statues."
+  },
+  "observations": {
+    "reloaded": "Kratos moves along the courtyard past the Zeus door. The matching open doorway comes into view. The shared continuation approaches the opening and stops beside the right edge of the threshold.",
+    "pcsx2": "Kratos exits the Zeus room and follows the same side of the courtyard to the matching open doorway. The shared continuation ends at its center line, outside the threshold."
+  },
+  "gate_checkpoints": {
+    "reloaded": {
+      "sha256": "f5f0a661966310591c3d25d793e20276021fa15f4934a12704d214aec9009541",
+      "frame": 98933,
+      "stop": [
+        98934,
+        486767137325,
+        "frame limit reached"
+      ],
+      "seed_sha256": "91ab8694e3a3b86b4ccc91d4cc35db9315a8551189ce4a5d8a93915f58068303",
+      "capture_count": 9,
+      "vu_interpreted_calls": 0,
+      "state_member": "native/through-cleared-gate/end.state",
+      "bytes": 44975773,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/through-cleared-gate/frames/frame_98687.ppm",
+          "sha256": "b0834d844ff96ac8ea2c630a64dd93b6949d4353e1280f6a8b21551fdec6df25"
+        },
+        {
+          "member": "native/through-cleared-gate/frames/frame_98803.ppm",
+          "sha256": "d0f90b013734577af28f967afd256e79d30af88b06acbfa4454c3660d75b604e"
+        },
+        {
+          "member": "native/through-cleared-gate/frames/frame_98832.ppm",
+          "sha256": "6d43cf71f600068aa9234098e0652bb29971f07f59548a01e262fced8896f64f"
+        },
+        {
+          "member": "native/through-cleared-gate/frames/frame_98890.ppm",
+          "sha256": "322e237969b9fb55adde55d98e47a24ae9205c0ebe9fa48751058e79afd9048d"
+        },
+        {
+          "member": "native/through-cleared-gate/frames/frame_98919.ppm",
+          "sha256": "26a988e2186fa5c256c268f55caf05262741971346a4f432e155c0692a8b4d47"
+        }
+      ],
+      "health_meter_value": 80
+    },
+    "pcsx2": {
+      "sha256": "8202ea28083b142c6a19cf0bf7b6a8a47c6e3f0748dd2da937f45392172911bf",
+      "frame": 49602,
+      "stop": [
+        49602,
+        244047468285,
+        "frame limit reached"
+      ],
+      "seed_sha256": "5b29555875ffd27b7a69ccdc32eea38cd39c95bcb33215f2fdc5ed95f3b8b3f8",
+      "capture_count": 9,
+      "state_member": "pcsx2/through-cleared-gate/reference-end.p2s",
+      "bytes": 17088737,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/through-cleared-gate/frames/God of War_frame49358.png",
+          "sha256": "addd87bf9bef4bf861e45026c344e8b59dc5bc2ab61f5d9138d4e114ef238072"
+        },
+        {
+          "member": "pcsx2/through-cleared-gate/frames/God of War_frame49474.png",
+          "sha256": "d20ccd01f25b312ea42909c3aad76bcf099a5e712b89618d7e2d446fe9c21074"
+        },
+        {
+          "member": "pcsx2/through-cleared-gate/frames/God of War_frame49503.png",
+          "sha256": "67aa575eb5a9a6dffefe95a77de74e36fe1f56d116e5f309b2c4c13d3a07ad85"
+        },
+        {
+          "member": "pcsx2/through-cleared-gate/frames/God of War_frame49561.png",
+          "sha256": "5f702f6b9650df7f491b369a426935637221a6df02c6bd7418d02e15a64df03b"
+        },
+        {
+          "member": "pcsx2/through-cleared-gate/frames/God of War_frame49590.png",
+          "sha256": "2bc23df9d871ceeac7a7ab97a1487357733ff22a7248216849a2fbce2c863df6"
+        }
+      ],
+      "health_meter_value": 86
+    }
+  },
+  "proofs": {
+    "C970": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C970-athens-open-barrier/C970-athens-open-barrier-proof.zip",
+      "sha256": "37cdabff04f63939888b81b74ba3b8874d69a12448d625b6562ec528ac5ee1bc",
+      "bytes": 50530938,
+      "files": 52
+    }
+  },
+  "scratch": {
+    "budget_bytes": 444596224,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 334839808
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C966 proof and qualified.json, C886 card proof, pinned runners and the helper archive.",
+    "steps": [
+      "From the repository root, create a sibling <case> named C970-athens-open-barrier-replay-<id> below .work/m5-hydra-phase/2026-12-20 with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json and four plan files by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 424 --reserve-mib 18432 --prefix ps2-c970-mac.",
+      "python3 -B <case>/run.py prepare",
+      "Run native-to-side.json and native-through-gate.json with native in that order. Run ref-to-side.json and ref-through-gate.json with pcsx2 in that order.",
+      "python3 -B <case>/run.py seal",
+      "Verify the resulting proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C970-athens-open-barrier-proof.zip."
+    ]
+  },
+  "limits": "The final stops are at the entry of the cleared passage. Traversal, the next save and timing equivalence require their own evidence."
+}

@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "id": "C966",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Return from the bridge after the rooftop archer encounter and test the doorway from the courtyard.",
+  "parent": "docs/evidence/gow1-athens-archer-gate-cleared-c965.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "return-yard": {
+      "anchor": "archer-bridge-cleared",
+      "relative_frames": 325,
+      "sample_every_frames": 38,
+      "presses": [
+        "67:cross:6",
+        "91:cross:6"
+      ],
+      "axes": [
+        "9:ly:0:140"
+      ]
+    },
+    "through-rubble": {
+      "anchor": "return-yard",
+      "relative_frames": 249,
+      "sample_every_frames": 29,
+      "presses": [
+        "11:cross:6",
+        "31:cross:6",
+        "73:cross:6",
+        "93:cross:6"
+      ],
+      "axes": [
+        "9:ly:0:191"
+      ]
+    },
+    "through-open-door": {
+      "anchor": "through-rubble",
+      "relative_frames": 249,
+      "sample_every_frames": 29,
+      "presses": [],
+      "axes": [
+        "9:ly:255:11",
+        "23:lx:255:58",
+        "86:ly:0:108"
+      ]
+    }
+  },
+  "observations": {
+    "return-yard": "Both runners return from the archer bridge and stop before the rubble. The Zeus room doorway is visible ahead.",
+    "through-rubble": "A second set of Cross pulses clears the rubble in both runs. Both end beside the statue to the left of the lit passage.",
+    "through-open-door": {
+      "reloaded": "The directional sequence moves toward the left column. The final sample and checkpoint are still in the courtyard by the statue.",
+      "pcsx2": "The same sequence crosses the lit threshold. The camera turns and the final samples show the room with the blue fixture to the left."
+    }
+  },
+  "courtyard_checkpoints": {
+    "reloaded": {
+      "sha256": "c10f8c56f5bf15c66f4efbcbd21cd73425959f6f01e0e0a28c4e2daf7b50e255",
+      "frame": 98381,
+      "stop": [
+        98382,
+        484051231085,
+        "frame limit reached"
+      ],
+      "seed_sha256": "5af0d226d8ca8debf15c02bd004f7589bf0eb2c023cca3fbf4c17d468097beda",
+      "capture_count": 9,
+      "vu_interpreted_calls": 0,
+      "state_member": "native/through-open-door/end.state",
+      "bytes": 44280802,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/through-open-door/frames/frame_98136.ppm",
+          "sha256": "024c9f06603cc99c8b6480c77cb8c9406adea9fb3023ea1d8403a426b245fa8c"
+        },
+        {
+          "member": "native/through-open-door/frames/frame_98194.ppm",
+          "sha256": "20709964385d50057d6cde86f39b57a7b6425342622ed0a5da875eb5df21ab36"
+        },
+        {
+          "member": "native/through-open-door/frames/frame_98223.ppm",
+          "sha256": "7a66e79cfeb5603f0e4c29c2949563cdc5117ad137f76677a7e6cc970030a37a"
+        },
+        {
+          "member": "native/through-open-door/frames/frame_98252.ppm",
+          "sha256": "e64bbb248a115cee5cab5c4ea54d0d988889b7f26e6ed261cc5c62776eb18c49"
+        },
+        {
+          "member": "native/through-open-door/frames/frame_98368.ppm",
+          "sha256": "e85d123ef4c37c5be9f7e2f0ce11bdb10ac1616196321d315ae79008f79b1148"
+        }
+      ],
+      "health_meter_value": 80
+    },
+    "pcsx2": {
+      "sha256": "6b8189506b351ae92db5eb3eab9eea42b7798c46d6d7f4b3c473f911cff2e1c5",
+      "frame": 49014,
+      "stop": [
+        49014,
+        241154437725,
+        "frame limit reached"
+      ],
+      "seed_sha256": "fbd659589af0a18e1cfebd736187cd3414855c39e78ae5d5d56fe393d3181ba4",
+      "capture_count": 9,
+      "state_member": "pcsx2/through-open-door/reference-end.p2s",
+      "bytes": 17233664,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/through-open-door/frames/God of War_frame48778.png",
+          "sha256": "e291c98b5e4aaecafe42c82fb702a71ad402d44318cd682ffa2f31041c9cc30f"
+        },
+        {
+          "member": "pcsx2/through-open-door/frames/God of War_frame48836.png",
+          "sha256": "83e2929b4d6824bafe1c64f6eae2c0347a31848e3a92f114d24179ad6d285bad"
+        },
+        {
+          "member": "pcsx2/through-open-door/frames/God of War_frame48894.png",
+          "sha256": "4a6dc9db860ff4d29e3a6861c15c9b2e3c1c64c829e46b3b48de36cf09baf850"
+        },
+        {
+          "member": "pcsx2/through-open-door/frames/God of War_frame48952.png",
+          "sha256": "093da5c3de720e8af301b2f1ef3f59e00563dd428c788196c05bdd80d73e6fee"
+        },
+        {
+          "member": "pcsx2/through-open-door/frames/God of War_frame49010.png",
+          "sha256": "f854583dd1b8090e8c9f29856d2c29b0bb1d4a97be979f26bfd4628c35a3d62f"
+        }
+      ],
+      "health_meter_value": 86
+    }
+  },
+  "proofs": {
+    "C966": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C966-athens-bridge-return/C966-athens-bridge-return-proof.zip",
+      "sha256": "7e62248bd173328a56aa9f1201923ae2ac106c2d53e6b2a9cacba0c16b03d80f",
+      "bytes": 53967965,
+      "files": 67
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 424390656,
+    "duplicate_input_bytes_moved": 34074624
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C965 proof and qualified.json, C886 card proof, pinned runners and the helper archive.",
+    "steps": [
+      "From the repository root, create a sibling <case> named C966-athens-bridge-return-replay-<id> below .work/m5-hydra-phase/2026-12-20 with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json, the three plans and retire-input-copies.py by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c966-mac.",
+      "python3 -B <case>/run.py prepare",
+      "For each plan run python3 -B <case>/run.py <side> --plan <case>/<plan> for native and pcsx2. After through-rubble.json, run python3 -B <case>/retire-input-copies.py before through-open-door.json.",
+      "python3 -B <case>/run.py seal",
+      "Verify the resulting proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C966-athens-bridge-return-proof.zip."
+    ]
+  },
+  "limits": "The shared input sequence reaches opposite sides of the Zeus room doorway. The checkpoints preserve that distinction. The passage shown opening in C965 is to the right of the Zeus room, as seen on the outer-side route in C962. The next in-game save remains untested."
+}

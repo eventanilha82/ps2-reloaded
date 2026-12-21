@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "id": "C968",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Return to the Zeus room in Reloaded and verify an inside-room checkpoint resume in PCSX2 after the rooftop archer encounter.",
+  "parent": "docs/evidence/gow1-athens-archer-bridge-return-c966.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "reloaded": {
+      "native-door": {
+        "anchor": "near-lit-door",
+        "relative_frames": 269,
+        "sample_every_frames": 31,
+        "presses": [],
+        "axes": [
+          "9:ly:255:34",
+          "46:lx:255:72",
+          "124:ly:0:92"
+        ]
+      },
+      "center-door": {
+        "anchor": "native-door",
+        "relative_frames": 221,
+        "sample_every_frames": 26,
+        "presses": [],
+        "axes": [
+          "9:ly:255:10",
+          "22:lx:0:18",
+          "43:ly:0:71"
+        ]
+      }
+    },
+    "pcsx2": {
+      "hold-room-long": {
+        "anchor": "near-lit-door",
+        "relative_frames": 170,
+        "sample_every_frames": 30,
+        "presses": [],
+        "axes": []
+      }
+    }
+  },
+  "observations": {
+    "reloaded": "The first input schedule reaches the right column and stops outside. A short movement left aligns Kratos with the center. The next forward movement crosses the inlaid threshold, rotates the camera to the interior and ends beside the same blue fixture.",
+    "pcsx2": "The C966 state reopens inside the room. The neutral input control holds Kratos next to the inlaid threshold. Its final capture shows the matching interior and blue fixture."
+  },
+  "inside_room_checkpoints": {
+    "reloaded": {
+      "sha256": "7e79c213d42880e720bc2627f140c1e2a845426070a1aaa915b8b2a2ce436125",
+      "frame": 98871,
+      "stop": [
+        98872,
+        486462089884,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c6973aac40fddcd58f9ea6f1de15cd4082a463bf9d68516f3b5f86c9b6f94c0a",
+      "capture_count": 8,
+      "vu_interpreted_calls": 0,
+      "state_member": "native/center-door/end.state",
+      "bytes": 45266730,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/center-door/frames/frame_98670.ppm",
+          "sha256": "aa61d250276c1f9daa4503035a88a2c0cd0feb78bc04588b858d02afe0e5cc70"
+        },
+        {
+          "member": "native/center-door/frames/frame_98722.ppm",
+          "sha256": "977e158e3e3441d42ae32c61a74899ef276669c3cb56566853804f529444d12c"
+        },
+        {
+          "member": "native/center-door/frames/frame_98748.ppm",
+          "sha256": "d228beddf22ad093841a020d8d8a3f65bd80cb22557bc5335292b2552cfa1a8f"
+        },
+        {
+          "member": "native/center-door/frames/frame_98774.ppm",
+          "sha256": "b6afa608984f1650a97a4ae8eb6492a2431cd75ac899ddd7d35682456cf1138f"
+        },
+        {
+          "member": "native/center-door/frames/frame_98800.ppm",
+          "sha256": "94a03d5b6b9139318b86ca7caa64be8d68c4db06775e6a9660bb8cd5bba7fec4"
+        },
+        {
+          "member": "native/center-door/frames/frame_98852.ppm",
+          "sha256": "a2eb34509e57a7bb646d99525a045a43adba85b85220fca0c68c9aac68f6f4c5"
+        }
+      ],
+      "health_meter_value": 80
+    },
+    "pcsx2": {
+      "sha256": "da0d739876df0bacca50c6dd1f080d3f083320670f8bed183f573b5e95cd3e65",
+      "frame": 49184,
+      "stop": [
+        49184,
+        241990858125,
+        "frame limit reached"
+      ],
+      "seed_sha256": "6b8189506b351ae92db5eb3eab9eea42b7798c46d6d7f4b3c473f911cff2e1c5",
+      "capture_count": 6,
+      "state_member": "pcsx2/hold-room-long/reference-end.p2s",
+      "bytes": 17254057,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/hold-room-long/frames/God of War_frame49020.png",
+          "sha256": "b88b603ec6854c1d55c411dea93b22bf331c88fe450759fffd8bc97748111894"
+        },
+        {
+          "member": "pcsx2/hold-room-long/frames/God of War_frame49110.png",
+          "sha256": "953e1f4e923fdb0422995c915ad345d1bd77eee1cfb997d7a75b3ecdd3bf29d3"
+        },
+        {
+          "member": "pcsx2/hold-room-long/frames/God of War_frame49170.png",
+          "sha256": "eeeff93d84cd579ec409a77783214a514a9d9135d58753a8855fccfee2958183"
+        }
+      ],
+      "health_meter_value": 86
+    }
+  },
+  "proofs": {
+    "C968": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C968-athens-courtyard-door/C968-athens-courtyard-door-proof.zip",
+      "sha256": "921ba0ed233262d7e9d911a6c5f18c991ba07f31bcdb8996b7a0391154ae578d",
+      "bytes": 51488948,
+      "files": 38
+    }
+  },
+  "scratch": {
+    "budget_bytes": 369098752,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 332525568
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C966 proof and qualified.json, C886 card proof, pinned runners and the helper archive.",
+    "steps": [
+      "From the repository root, create a sibling <case> named C968-athens-courtyard-door-replay-<id> below .work/m5-hydra-phase/2026-12-20 with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json and the three plans by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 352 --reserve-mib 18432 --prefix ps2-c968-mac.",
+      "python3 -B <case>/run.py prepare",
+      "Run python3 -B <case>/run.py native --plan <case>/native-door.json, then the same command with center-door.json.",
+      "python3 -B <case>/run.py pcsx2 --plan <case>/hold-room-long.json",
+      "python3 -B <case>/run.py seal",
+      "Verify the resulting proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C968-athens-courtyard-door-proof.zip."
+    ]
+  },
+  "limits": "Both checkpoints are inside the Zeus room. The passage cleared by the archer encounter is to the right of this room. The runner-specific schedules establish traversal and a reference resume. Timing equivalence and the next in-game save remain unqualified."
+}
