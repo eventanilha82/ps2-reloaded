@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "id": "C1058",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Ordinary CLI of the extracted C1054 Mac ARM64 ZIP, using isolated copies of two C960 GoW native caches. Positive Web Recomp override using the synthetic C1016 cache.",
+  "package": {
+    "file": "dist/ci/macos-arm64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1054/ps2-reloaded-macos-arm64-1797867896087962000.zip",
+    "sha256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+    "launcher_sha256": "c94e5a2fe82f3e7fc0233df395f9301d8e01ae9683418d6af335c25f2546d753",
+    "manifest_sha256": "049f0e982a4c62d12a23ace75d0bf74f4a2a7a53180c6fcc336e5c357cb83557",
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local"
+  },
+  "conditions": {
+    "offline": true,
+    "producer_checkout_and_archived_inputs_denied_to_cli": true,
+    "headless": true,
+    "audio": "SDL dummy",
+    "retail_backend": "metal",
+    "retail_spu2": "web-recomp",
+    "retail_cache_receipts_rebound_path_fields": [
+      "runner",
+      "elf",
+      "save_dir",
+      "build_log"
+    ],
+    "legacy_cache_receipt_rebound_path_fields": [
+      "source",
+      "runner",
+      "elf",
+      "save_dir",
+      "build_log"
+    ],
+    "retail_ISO_SHA256_preserved": true,
+    "preserved_original_cache_and_save_stamps": 16
+  },
+  "retail_controls": {
+    "gow1": {
+      "prior_package_revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_SHA256": "27543106ebff43be5ae7fa996d0fa1dfc1e5f4bda984650567819f9d97abaf1e",
+      "origin_SHA256": "b8b8a18ea94122b610e4b3ddd010e4e10c928f3934ab8a58a09f6726059bfc82",
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "resolved_receipt_SHA256": "cd5c7cfc493000c5b219146116aecbb46a8a4e4e8774b3d047c490d857e5951b",
+      "artifacts_and_save_preserved": 6,
+      "reopens": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14265909,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_SHA256": "c50bad15ab40cc2ff92c7a12ab7fd07181b5d644b0a349d1ea32976d2098aac8"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114367,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            191590993,
+            14707134,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_SHA256": "cc17585bbbb3f3abc3143a41250baa49e19da216ccb8dbc86d57d029e6ccc0cb"
+        }
+      ]
+    },
+    "gow2": {
+      "prior_package_revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_SHA256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+      "origin_SHA256": "7d370e38dc01d3601026b8fa4f4710256b0e66c9a7bb2b3980a937ea94719e33",
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "resolved_receipt_SHA256": "f852c735f05ce03059390f1c113ff61947ad34c5d595ac42629de43ed11e865d",
+      "artifacts_and_save_preserved": 6,
+      "reopens": [
+        {
+          "scale": 1,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4852223,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_SHA256": "927782c252e6724f47306077cca05e9c226cdf003e692d5b79b23a93e7778457"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            1500,
+            7383114363,
+            "frame limit reached"
+          ],
+          "GS": [
+            1500,
+            290150480,
+            4867770,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "log_SHA256": "ad542d254600340fb7c4f30ee35a56ad10d723d12303693bbdd0a0885a3ab70c"
+        }
+      ]
+    }
+  },
+  "legacy_override": {
+    "reference": "C1016",
+    "ISO_SHA256": "c0aa92cf2d726dacd2d4a187f43cd280d158a04a806e6fa0480296a8e2b222c7",
+    "runner_SHA256": "0c5511599cb52889243626b6ca0ca666773eac63bd94d9d1c037e8a574f312ae",
+    "stop": [
+      0,
+      322,
+      "Exit"
+    ],
+    "EE_peeks": [
+      "[peek] 00102000: 0000000C 00000000 00000000 FFFFFFFF",
+      "[peek] 00102010: 40400000 00000000 00000000 00000000",
+      "[peek] 00102020: 01234567 89ABCDEF 13579BDF 2468ACE0",
+      "[peek] 00102030: 01234567 89ABCDEF 13579BDF 2468ACE0"
+    ],
+    "log_SHA256": "0888325017784e13ecaa6f009395ff145e49046b3e8c5761642ea4557d9e75b8",
+    "ordinary_receipt_and_save_preserved": true,
+    "ordinary_verify_refused_legacy_only_state": true,
+    "GS": "off"
+  },
+  "retention": {
+    "scratch_budget_bytes": 805306368,
+    "allocated_bytes_moved_to_trash": 316805120,
+    "receipt": ".work/m7-closeout/2026-12-21/C1058-macos-retail-default-cache/scratch.retired.json"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1058-macos-retail-default-cache/C1058-macos-retail-default-cache-proof.zip",
+    "sha256": "84dd5a932ad96047d422363a20db0fddda9a2d7d1db77d07e707fe19f7bc312f",
+    "bytes": 33366,
+    "entries": 55
+  },
+  "reproduction": [
+    "For the recorded replay, keep the verified C1054 ZIP, the C960 and C1016 proof archives, and their original retired scratch directories. Keep the canonical C960 origin-bindings.json and per-game build/result files, plus the C1016 ordinary-cache.json and ordinary-reopen.log. The driver checks the retired directory identities.",
+    "If those retired directories are unavailable, rerun the C960 and C1016 evidence recipes in disposable cases, bind the driver copy to the new verified receipts and directories, and record the resulting hashes as a new run.",
+    "Restore reopen.py from the C1058 proof in a fresh sibling of C1054. Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 768 --reserve-mib 20480 --prefix ps2-c1058-mac.",
+    "Run python3 -B <case>/reopen.py on ARM64 macOS with permission to apply sandbox-exec to the subprocesses. It stages copies, rebases private receipt paths, verifies the packaged launcher, and checks the terminal runtime records against C960 and C1016.",
+    "Verify the sealed proof and run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C1058-macos-retail-default-cache-proof.zip."
+  ],
+  "separate_acceptance": [
+    "Sustained gameplay and physical audio/window transitions",
+    "Physical x86_64 GPU and audio",
+    "Native CI and Apple trust for the release channel"
+  ]
+}

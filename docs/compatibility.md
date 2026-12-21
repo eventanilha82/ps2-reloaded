@@ -14,6 +14,11 @@ Mac com Metal e em VMs com Vulkan/Lavapipe no Linux e D3D12/WARP no
 Windows. Cada resultado vale para a edição, o alvo e o cenário registrados.
 [Distribuição](distribution.md).
 
+No ZIP macOS `677d06f`, a CLI padrão reabre os perfis dos dois GoWs
+criados pelo pacote `5e4574b`. Os quatro boots em 1× e 2× completam
+1.500 quadros cada em GS/Metal, conservam os cartões e repetem os
+ciclos e contadores de referência. [C1058](evidence/macos-retail-default-cache-c1058.json).
+
 No TAR.GZ Linux `677d06f`, `verify` e `run` reabrem os perfis dos dois
 GoWs registrados pelo pacote `5e4574b`. Cada jogo completa 600 quadros em
 1× e 2× pelo cache, conserva o cartão e repete os ciclos e contadores do

@@ -13,6 +13,11 @@ and reopen both GoWs headlessly at 1× and 2× on Mac with Metal and in VMs
 with Vulkan/Lavapipe on Linux and D3D12/WARP on Windows. Results apply to
 the recorded edition, target, and scenario. [Distribution](distribution.md).
 
+In the macOS ZIP `677d06f`, the ordinary CLI reopens both GoW profiles
+created by the `5e4574b` package. All four 1× and 2× boots complete 1,500
+frames in GS/Metal, preserve the cards and repeat the reference cycles and
+counters. [C1058](../evidence/macos-retail-default-cache-c1058.json).
+
 In the Linux TAR.GZ `677d06f`, `verify` and `run` reopen both GoW profiles
 registered by the `5e4574b` package. Each game completes 600 frames at 1× and
 2× from cache, preserves its card, and repeats the previous Vulkan/Lavapipe

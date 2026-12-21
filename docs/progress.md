@@ -153,12 +153,13 @@ motores e mecanismos com uma terceira ISO comercial.
   O C1055 passa o mesmo fluxo no TAR.GZ Linux x86_64 de `677d06f`, em
   Debian sob Rosetta com Vulkan/Lavapipe. O teste em X11 virtual também
   passa. O C1056 reabre os caches dos dois GoWs em 1× e 2× e conserva os
-  cartões. O C1057 produz o ZIP Windows x86_64 da mesma revisão e verifica
-  os 1.453 arquivos. Em VM limpa e offline, a CLI abre após reparo e após
-  atualização de `5e4574b`. O teste recusa uma instalação com manifesto
-  misto e conserva dois marcadores de persistência. Falta repetir o ciclo
-  da ISO sintética no Windows com WARP.
-  [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches dos GoWs](evidence/linux-retail-default-cache-c1056.json) · [Windows](evidence/windows-native-default-package-c1057.json).
+  cartões. No Mac, o C1058 reabre os dois caches em GS/Metal e exercita
+  `--legacy-gs` com uma ISO sintética. O C1057 produz o ZIP Windows x86_64
+  da mesma revisão e verifica os 1.453 arquivos. Em VM limpa e offline,
+  a CLI abre após reparo e após atualização de `5e4574b`. O teste recusa
+  uma instalação com manifesto misto e conserva dois marcadores de
+  persistência. Falta repetir o ciclo da ISO sintética no Windows com WARP.
+  [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches no Linux](evidence/linux-retail-default-cache-c1056.json) · [Caches no Mac](evidence/macos-retail-default-cache-c1058.json) · [Windows](evidence/windows-native-default-package-c1057.json).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO

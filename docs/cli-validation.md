@@ -112,7 +112,8 @@ código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86
 | `run GAME --native-gs --headless --frames N --timeout S --scale N` | Os três pacotes conferem limites de 1/5/8 quadros e escala padrão 1×. Mac/Linux exercitam 1×/3×/8× e o prazo de 3 s em grupos POSIX. Windows exercita 1×/2×/3× e o prazo de 5 s com Job nos dois mixers. Os testes confirmam precedência sob ambiente conflitante e recusas antes de lançar. | Janela/áudio/FPS reais e escalas/cenas dos jogos comerciais. |
 | `run GAME` | Caminho ordinário preservado; escala pelo manifest, integridade e staging têm provas próprias. | Aceite final após adoção do GS nativo e cobertura por plataforma. |
 | `verify GAME [--native-gs]` | Hashes, arquitetura e recursos/bibliotecas do artefato; controles de corrupção nos três hosts. | Manter a verificação alinhada às próximas origens de build. |
-| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Sem seletor, mantêm o receipt ordinário. Com `--native-gs --source-archive`, atualizam em estágio separado. No Windows, passe também `--dependency-archives DIR`. Os três pacotes conferem VU 1→0→0, RAM/ciclos e cancelamento/retry em ISO própria. O ZIP Windows usa `pcsx2` nessa prova. Os GoWs também têm continuações curtas em Metal. | Cobertura ampliada de jogos e distribuição. [ISO própria](evidence/native-package-incremental.json) · [Windows](evidence/windows-x86-package-8fa50bb.json) · [GoW I](evidence/gow1-native-iso-lifecycle.json) · [GoW II](evidence/gow2-native-iso-lifecycle.json) |
+| `--legacy-gs` | No ZIP Mac com GS nativo como padrão, seleciona o recibo Web Recomp em `verify` e `run` e repete quatro leituras EE em ISO sintética. Sem o seletor, `verify` exige o recibo nativo. [C1058](evidence/macos-retail-default-cache-c1058.json) | Cobertura ampliada com ISOs comerciais. |
+| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Sem seletor, seguem o perfil padrão do pacote. Com `--native-gs --source-archive`, atualizam em estágio separado. No Windows, passe também `--dependency-archives DIR` para a seleção explícita. Os três pacotes conferem VU 1→0→0, RAM/ciclos e cancelamento/retry em ISO própria. O ZIP Windows usa `pcsx2` nessa prova. Os GoWs também têm continuações curtas em Metal. | Cobertura ampliada de jogos e distribuição. [ISO própria](evidence/native-package-incremental.json) · [Windows](evidence/windows-x86-package-8fa50bb.json) · [GoW I](evidence/gow1-native-iso-lifecycle.json) · [GoW II](evidence/gow2-native-iso-lifecycle.json) |
 | `doctor` | Estados reais dos mesmos caches nos três hosts; leitura sem preparo ou alteração de estado. | Readiness ampliada de distribuição e instalação limpa. |
 | `prepare-runtime-sources` (bootstrap, oculto) | Obtenção/verificação da fonte numérica fixada pelo comando público nos fluxos de preparo. | Instalação limpa e cobertura da preparação no pacote final. |
 
@@ -123,6 +124,12 @@ O SIGINT preserva o perfil selecionado e a repetição reduz as chamadas VU1
 interpretadas de uma a zero. RAM, ciclos e cartão coincidem nas três
 reaberturas. `verify` usa o recibo nativo e `--legacy-gs` continua exigindo
 um recibo Web Recomp. [C1054](evidence/macos-native-default-cli-c1054.json).
+
+Com o mesmo ZIP, o C1058 verifica e executa os caches dos dois GoWs pelo
+fluxo padrão em GS/Metal. Em ISO sintética, a seleção explícita
+`--legacy-gs` reabre um build Web Recomp existente, preserva seu marcador
+de save e alcança `Exit` com os valores EE de referência.
+[C1058](evidence/macos-retail-default-cache-c1058.json).
 
 O TAR.GZ Linux x86_64 da mesma revisão repete o ciclo com Vulkan/Lavapipe.
 Os comandos comuns conservam o cartão, e as três aberturas em 1× repetem

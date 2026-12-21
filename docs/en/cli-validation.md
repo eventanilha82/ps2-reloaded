@@ -109,7 +109,8 @@ the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-
 | `run GAME --native-gs --headless --frames N --timeout S --scale N` | All three packages check frame limits of 1/5/8 and the default 1× scale. Mac/Linux exercise 1×/3×/8× and a 3 s deadline with POSIX groups. Windows exercises 1×/2×/3× and a 5 s deadline with a Job under both mixers. The tests confirm precedence under a conflicting environment and refusals before launch. | Physical window/audio/FPS and retail game scales/scenes. |
 | `run GAME` | Ordinary path retained; manifest scale, integrity and launch staging have separate proofs. | Final acceptance after native GS adoption and per-platform coverage. |
 | `verify GAME [--native-gs]` | Artifact hashes, architecture and GPU resources/libraries; corruption controls on all three hosts. | Keep verification aligned with future build origins. |
-| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Without a selector, retain the ordinary receipt. With `--native-gs --source-archive`, update in a separate stage. On Windows, also pass `--dependency-archives DIR`. All three packages check VU 1→0→0, RAM/cycles and cancellation/retry with an owned ISO. The Windows ZIP uses `pcsx2` for this test. Both GoWs also have short Metal continuations. | Broader game coverage and distribution. [Owned ISO](../evidence/native-package-incremental.json) · [Windows](../evidence/windows-x86-package-8fa50bb.json) · [GoW I](../evidence/gow1-native-iso-lifecycle.json) · [GoW II](../evidence/gow2-native-iso-lifecycle.json) |
+| `--legacy-gs` | In the native-default Mac ZIP, `verify` and `run` select the Web Recomp receipt and repeat four EE reads with a synthetic ISO. Without the override, `verify` requires the native receipt. [C1058](../evidence/macos-retail-default-cache-c1058.json) | Broader retail ISO coverage. |
+| `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Without a selector, follow the package default profile. With `--native-gs --source-archive`, update in a separate stage. On Windows, also pass `--dependency-archives DIR` for the explicit selection. All three packages check VU 1→0→0, RAM/cycles and cancellation/retry with an owned ISO. The Windows ZIP uses `pcsx2` for this test. Both GoWs also have short Metal continuations. | Broader game coverage and distribution. [Owned ISO](../evidence/native-package-incremental.json) · [Windows](../evidence/windows-x86-package-8fa50bb.json) · [GoW I](../evidence/gow1-native-iso-lifecycle.json) · [GoW II](../evidence/gow2-native-iso-lifecycle.json) |
 | `doctor` | Real states of the same caches on all three hosts; read-only inspection without preparation. | Broader distribution readiness and clean installation. |
 | `prepare-runtime-sources` (hidden bootstrap) | Public acquisition/verification of pinned numeric sources in preparation flows. | Clean installation and final-package preparation coverage. |
 
@@ -121,6 +122,11 @@ reduces interpreted VU1 calls from one to zero. RAM, cycles and the card
 match across the three runs. `verify` uses the native receipt and
 `--legacy-gs` still requires a Web Recomp receipt.
 [C1054](../evidence/macos-native-default-cli-c1054.json).
+
+With the same ZIP, C1058 verifies and runs both GoW caches through the
+ordinary GS/Metal flow. With a synthetic ISO, `--legacy-gs` reopens an
+existing Web Recomp build, preserves its save marker and reaches `Exit`
+with the reference EE values. [C1058](../evidence/macos-retail-default-cache-c1058.json).
 
 The Linux x86_64 TAR.GZ from the same revision repeats the lifecycle with
 Vulkan/Lavapipe. Ordinary commands preserve the card, and the three 1× runs
