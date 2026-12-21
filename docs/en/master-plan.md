@@ -1001,6 +1001,14 @@ open while independent work may continue.
   outside through the entrance used in C882. PCSX2 stops inside beside
   the vases. The checkpoints preserve the card.
   [C900](../evidence/gow1-athens-treasure-room-entrance-c900.json).
+  In C901, PCSX2 breaks the vases and leaves through the same door. Both
+  reach the bridge crest under fire. Reloaded keeps a checkpoint on the
+  bridge, and PCSX2 continues to the courtyard. Card hashes are unchanged.
+  [C901](../evidence/gow1-athens-archers-bridge-c901.json).
+  In C902, Reloaded reaches the same courtyard. Both use the same R2
+  sequence to grip and release the ballista. Both checkpoints remain next
+  to the cart. Its movement and the rest of the puzzle remain open.
+  [C902](../evidence/gow1-athens-ballista-grip-c902.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

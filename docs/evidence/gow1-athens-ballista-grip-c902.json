@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "id": "C902",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399. Cross the archers\u2019 bridge and test the first ballista grip in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-archers-bridge-c901.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "courtyard": "Reloaded crosses the crest and reaches the paved courtyard. PCSX2 starts on the far side of the bridge from C901.",
+    "left-side": "Both runners approach the first ballista beside the columns.",
+    "ballista-grab": "Both display the R2 prompt before the same pad script holds the button. Kratos grips the ballista on both runs. The R2 prompt reappears after release. The final checkpoints are beside the ballista."
+  },
+  "stops": {
+    "reloaded": {
+      "courtyard": [
+        55344,
+        272299106521,
+        "frame limit reached"
+      ],
+      "left-side": [
+        55632,
+        273716101086,
+        "frame limit reached"
+      ],
+      "ballista-grab": [
+        55880,
+        274936290845,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "left-side": [
+        6886,
+        33879621711,
+        "frame limit reached"
+      ],
+      "ballista-grab": [
+        7134,
+        35099811471,
+        "frame limit reached"
+      ]
+    }
+  },
+  "ballista_checkpoints": {
+    "reloaded": {
+      "frame": 55879,
+      "stop": [
+        55880,
+        274936290845,
+        "frame limit reached"
+      ],
+      "seed_sha256": "6ebeae6ed7bf120b78d10195b7d5290a8b3b83878819527574f803a315918105",
+      "sha256": "2f5a534c8d616777be9275d533dcb492233d8345cfcefb17c83ffcb15c4721e6",
+      "bytes": 44595245,
+      "state_member": "native/ballista-grab/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "prompt": {
+          "member": "native/ballista-grab/frames/frame_55676.ppm",
+          "sha256": "577a82b174cea2c53ac0227d979df0b593bb9c33d1f2779c1076ec98b433349b"
+        },
+        "grip": {
+          "member": "native/ballista-grab/frames/frame_55738.ppm",
+          "sha256": "2c76c32c1ec6879c5fe391270c8886288b1e8b69169028fb017fd90c3a2ee487"
+        },
+        "release": {
+          "member": "native/ballista-grab/frames/frame_55862.ppm",
+          "sha256": "3725d7d4b85963088937241db101f7544b80dd8b3cbc8a9d2c70cde0f367aa0a"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 7134,
+      "stop": [
+        7134,
+        35099811471,
+        "frame limit reached"
+      ],
+      "seed_sha256": "41fd126ebbc2b3380ac2736397cc5f70517eeadcf1eed68bc80fd4f79e4266d0",
+      "sha256": "26839c263a43cbeb2492a60c5742480e4f257d5acbc74173f42a891d93431ed0",
+      "bytes": 16901221,
+      "state_member": "pcsx2/ballista-grab/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "prompt": {
+          "member": "pcsx2/ballista-grab/frames/God of War_frame06944.png",
+          "sha256": "3c740db8a7962d2db21f3057e881dcf54ab38bb4944325dcba31b35e9dcdd52a"
+        },
+        "grip": {
+          "member": "pcsx2/ballista-grab/frames/God of War_frame07037.png",
+          "sha256": "6378cef2849d637599b5b2366f3dbc9994e11ee71545e942251538cabd570db8"
+        },
+        "release": {
+          "member": "pcsx2/ballista-grab/frames/God of War_frame07130.png",
+          "sha256": "7ab44b195b306e9d4a2131255f5bf203048f3cf48c60d9ccc94c5afa4dec1d2b"
+        }
+      }
+    }
+  },
+  "proofs": {
+    "C902": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C902-athens-archers-courtyard/C902-athens-archers-courtyard-proof.zip",
+      "sha256": "77979193ec70330a571d68606ac5937467c6b41e13ab063afad76bb89bfd86e8",
+      "bytes": 51608699,
+      "files": 54
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 407261184
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore the pinned inputs, helpers and C886 authored card proof as in C901. Keep the C901 proof and qualified.json in the case directory required by inputs.json. If needed, restore qualified.json with results from its ZIP index.json and proof from proofs.C901 of the parent receipt.",
+    "C902": [
+      "Keep the original C902 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C902-athens-archers-courtyard. Extract run.py, inputs.json, selection.json, native-cross.json, native-ballista.json, pcsx2-ballista.json and pcsx2-ballista-grab.json from method/ by basename.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c902-mac. Then run python3 -B <case>/run.py prepare.",
+      "Run native with native-cross.json and native-ballista.json, and pcsx2 with pcsx2-ballista.json. Run native and pcsx2 with the shared pcsx2-ballista-grab.json. Pass the plans with --plan and run seal after the pad tests."
+    ]
+  },
+  "limits": "Spatial progression and the first R2 grab and release. Cart displacement and completion of the ballista puzzle remain to be measured, as do whole-campaign and physical AV acceptance."
+}

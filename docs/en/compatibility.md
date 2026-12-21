@@ -395,6 +395,12 @@ checkpoints preserve the test card.
 On the way back across the floor, Reloaded crosses the entrance and stops
 outside. PCSX2 stops beside the vases inside the room.
 [Treasure Room entrance](../evidence/gow1-athens-treasure-room-entrance-c900.json).
+PCSX2 then breaks the vases and also exits. Both runtimes climb the
+archers’ bridge. PCSX2 continues to the courtyard with the card intact.
+[Archers’ bridge](../evidence/gow1-athens-archers-bridge-c901.json).
+Reloaded also reaches the courtyard. Both runtimes grip and release the
+first ballista with the same R2 sequence and preserve the memory cards.
+[Ballista interaction](../evidence/gow1-athens-ballista-grip-c902.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

@@ -389,6 +389,12 @@ preservam o cartão de teste.
 Na volta pelo piso, o Reloaded cruza a porta de entrada e para do lado de
 fora. O PCSX2 para junto aos vasos dentro da sala.
 [Entrada de Treasure Room](evidence/gow1-athens-treasure-room-entrance-c900.json).
+Em seguida, o PCSX2 quebra os vasos e também sai. Os dois runtimes sobem
+a ponte dos arqueiros. O PCSX2 continua até o pátio, com o cartão intacto.
+[Ponte dos arqueiros](evidence/gow1-athens-archers-bridge-c901.json).
+O Reloaded também chega ao pátio. Os dois runtimes seguram e soltam a
+primeira balista com a mesma sequência de R2 e preservam os cartões.
+[Interação com a balista](evidence/gow1-athens-ballista-grip-c902.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

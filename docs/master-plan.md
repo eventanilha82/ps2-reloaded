@@ -1008,6 +1008,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   volta para fora pela porta que serviu de entrada no C882. O PCSX2 para
   junto aos vasos, do lado de dentro. Os checkpoints preservam o cartão.
   [C900](evidence/gow1-athens-treasure-room-entrance-c900.json).
+  Em C901, o PCSX2 quebra os vasos e sai pela mesma porta. Ambos alcançam
+  o alto da ponte sob disparos. O Reloaded mantém o checkpoint na ponte e
+  o PCSX2 segue para o pátio. Os cartões mantêm o hash.
+  [C901](evidence/gow1-athens-archers-bridge-c901.json).
+  Em C902, o Reloaded chega ao mesmo pátio. A mesma sequência de R2 faz
+  os dois segurarem e soltarem a balista. O checkpoint de cada runtime
+  fica junto ao objeto. Falta medir o deslocamento e completar o puzzle.
+  [C902](evidence/gow1-athens-ballista-grip-c902.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
