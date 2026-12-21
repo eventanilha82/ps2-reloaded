@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "id": "C934",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Bring the original ballista to the edge of the reset plate in headless Reloaded GS/Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-ballista-return-c933.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "clear-pillar": "In both runtimes a lateral step and a forward pull bring the cart alongside the torch and open lever-room doorway. The disc remains visible farther along the wall.",
+    "seat-cart": "The second shared adjustment moves the cart up to the disc. Its frame overlaps part of the ring in both final views. The replay has not yet exercised the plate with the cart in this position."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "clear-pillar": {
+        "frame": 73245,
+        "stop": [
+          73246,
+          360379094764,
+          "frame limit reached"
+        ],
+        "seed_sha256": "972ea4900d1baa0e930f335d99a03b0f8f9210e548723fc24b4ac96592ac5b08",
+        "sha256": "b7cbdfeb88b1f76ee8029c539c0851fa20c6058fe17afd4a68fd3452b28f6293",
+        "bytes": 45507200,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/clear-pillar/frames/frame_72656.ppm",
+            "sha256": "ab3d3f995bade0e32f0919bb3aa2cb0ce6a4606e4187c145939e60080b32e30b"
+          },
+          {
+            "member": "native/clear-pillar/frames/frame_72732.ppm",
+            "sha256": "1c57cc07c76e3b7bb7e8fff1b3f801bb54af9c5c9fd5e4c8e6d5226241ec93f6"
+          },
+          {
+            "member": "native/clear-pillar/frames/frame_72960.ppm",
+            "sha256": "b7d96fb0b9bcffef6d3d128737e15fcff10075e9f4f443b591f1c65e1bbe1b57"
+          },
+          {
+            "member": "native/clear-pillar/frames/frame_73188.ppm",
+            "sha256": "20a69141a694e3dd2fc3ecaacbfd1d3eb431b3a3e8d8ecd9605b97bf1914692a"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "clear-pillar": {
+        "frame": 26448,
+        "stop": [
+          26448,
+          130127009151,
+          "frame limit reached"
+        ],
+        "seed_sha256": "e628fe6b364066514211c1a0fe905982fcc59e1fc8ece09e4bdeb42b2fd54fab",
+        "sha256": "4dcf696c5d3a0ebaaf35fd845c5ecf78c8f4421845d7a0c0c61be97f823f4775",
+        "bytes": 17298237,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/clear-pillar/frames/God of War_frame25840.png",
+            "sha256": "022df4090148e0f2ae6ce3e76c71c1d872022fcfbd6a50eb35341f8bd9d31cac"
+          },
+          {
+            "member": "pcsx2/clear-pillar/frames/God of War_frame25916.png",
+            "sha256": "798a6db16eb7ff581bfdd1ffe7e34304fdb6dc5c8f7da18304624020ad7b06cc"
+          },
+          {
+            "member": "pcsx2/clear-pillar/frames/God of War_frame26144.png",
+            "sha256": "494d8ae2977ca9161c41713bf330ccda3041b968ec5101174f07b7486d113594"
+          },
+          {
+            "member": "pcsx2/clear-pillar/frames/God of War_frame26372.png",
+            "sha256": "5dcd78421f18947007bb9ae10edec70321c7a92bd7068100d03323ec6845ab63"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "near_plate_checkpoints": {
+    "reloaded": {
+      "frame": 73725,
+      "stop": [
+        73726,
+        362740752361,
+        "frame limit reached"
+      ],
+      "seed_sha256": "b7cbdfeb88b1f76ee8029c539c0851fa20c6058fe17afd4a68fd3452b28f6293",
+      "sha256": "b5bf399964efb835b396fa4abb65410aea3d76fa95bc65af24396fbffc1d33b9",
+      "bytes": 45412294,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/seat-cart/frames/frame_73260.ppm",
+          "sha256": "b4cf46108a7235c0d39695e4ce4f352143b1650ac9146966a20aed99b42a6c00"
+        },
+        {
+          "member": "native/seat-cart/frames/frame_73480.ppm",
+          "sha256": "950316336f48dd4da63020f8e4da1feed050beaafe26aabcf963ed5adb42be25"
+        },
+        {
+          "member": "native/seat-cart/frames/frame_73590.ppm",
+          "sha256": "7a317411dbc21e905a6ebba290678c1f649d947a871c191907837d8af9de9e0f"
+        },
+        {
+          "member": "native/seat-cart/frames/frame_73700.ppm",
+          "sha256": "ca8109032ab685b4cb912997c422a863ea93baa61579ec19fccda5f3d4cd842c"
+        }
+      ],
+      "state_member": "native/seat-cart/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 26928,
+      "stop": [
+        26928,
+        132488666751,
+        "frame limit reached"
+      ],
+      "seed_sha256": "4dcf696c5d3a0ebaaf35fd845c5ecf78c8f4421845d7a0c0c61be97f823f4775",
+      "sha256": "6c21c97273e4774d20afb8a61a71998a9444e1a816668049d0cf60aa63847d9b",
+      "bytes": 17285131,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/seat-cart/frames/God of War_frame26455.png",
+          "sha256": "400a01074b632a4fee8567b0bca48bbae8c8e07361abe69d2a04ccf7672023a3"
+        },
+        {
+          "member": "pcsx2/seat-cart/frames/God of War_frame26675.png",
+          "sha256": "78c024ff196afe574fc2e5fe98fe31f9b6029b2be9771246613b485c034f3a12"
+        },
+        {
+          "member": "pcsx2/seat-cart/frames/God of War_frame26785.png",
+          "sha256": "043a457ab723abf8ae3223310748e9f37dc2031222c1986d307421b8cac52262"
+        },
+        {
+          "member": "pcsx2/seat-cart/frames/God of War_frame26895.png",
+          "sha256": "a738e90a23f446e9f335c1ac1ae76db24e6590baa90242138f03b5a412d1a4fe"
+        }
+      ],
+      "state_member": "pcsx2/seat-cart/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C934": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C934-athens-ballista-on-reset-disc/C934-athens-ballista-on-reset-disc-proof.zip",
+      "sha256": "a4652e17f04f4b0081c3731b4de8f27c49a36bd72cd9ff8f81f73ed3699bce03",
+      "bytes": 51751463,
+      "files": 44
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 336490496
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c934-mac. Then run run.py prepare.",
+      "Run native and pcsx2 with the supplied clear-pillar.json, then each side with --plan seat-cart.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "Screen overlap alone does not establish that the ballista will follow the next turntable operation."
+}

@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "id": "C932",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Return from the reset Athens turntable lever to the original ballista in headless Reloaded GS/Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-turntable-reset-c931.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "leave-lever": "The same stick sequence leaves the open lever room, passes the reset plate and reaches the middle of the main hall in both runtimes.",
+    "reach-ramp": "The same second sequence goes around the entrance corner and returns to the ballista. Both final captures show the R2 prompt next to the cart. Health remains 80 in Reloaded and 90 in PCSX2."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "leave-lever": {
+        "frame": 70128,
+        "stop": [
+          70129,
+          345043080721,
+          "frame limit reached"
+        ],
+        "seed_sha256": "febe4ca3e09868f5b17bbf47c8570cb10844067e3d120cc6e4df8014e93b4fa9",
+        "sha256": "22e05d3bbd7758efbf5e47c91418c2abd4587ab319dfd6b742c9764c800d580a",
+        "bytes": 44892476,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/leave-lever/frames/frame_69750.ppm",
+            "sha256": "e2ed71475d26a1d1edfc9fcf0e423813638acef219d6854bca614ec7816bd580"
+          },
+          {
+            "member": "native/leave-lever/frames/frame_69950.ppm",
+            "sha256": "2c3e118e8770bd820fb0154f1c175acd08447263da0b045bd8252a58ca271924"
+          },
+          {
+            "member": "native/leave-lever/frames/frame_70100.ppm",
+            "sha256": "f5d85a0e46864e78148eeaf1d0c3ac328c96aefff2fb707b9ae70ebaa05e0fc4"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "leave-lever": {
+        "frame": 23331,
+        "stop": [
+          23331,
+          114790995111,
+          "frame limit reached"
+        ],
+        "seed_sha256": "cee14e8263c0b7428c24b6e21627d7db681f34e0f6337d1977178e7e7ae83e6a",
+        "sha256": "32b0d856504d142744a99f176ef348281cd35392e59ec2040c330bec04abaff7",
+        "bytes": 17505347,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/leave-lever/frames/God of War_frame22950.png",
+            "sha256": "61710a36b1a423c8dd6666b3f635001484a02edd98429aeee7ef16321ff79871"
+          },
+          {
+            "member": "pcsx2/leave-lever/frames/God of War_frame23150.png",
+            "sha256": "f66042f557202d5eca3006e724adc641afbcd17e952d169a03e680c20aaab847"
+          },
+          {
+            "member": "pcsx2/leave-lever/frames/God of War_frame23300.png",
+            "sha256": "fc971c45b1e7b7ed203c29e051daf0dd18b928c604365b5b42b3cd99369b416c"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "ramp_checkpoints": {
+    "reloaded": {
+      "frame": 70590,
+      "stop": [
+        70591,
+        347316176161,
+        "frame limit reached"
+      ],
+      "seed_sha256": "22e05d3bbd7758efbf5e47c91418c2abd4587ab319dfd6b742c9764c800d580a",
+      "sha256": "2b61d3a2a970ff6adb3cd1b801e1113d5bfca93e5b90bcbd6c36a3b668edcd64",
+      "bytes": 45231440,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/reach-ramp/frames/frame_70146.ppm",
+          "sha256": "3abf6b17d2e6ddd0484ec93cd294b819ffed25ae6c3943aee69dd7fb85d9ac27"
+        },
+        {
+          "member": "native/reach-ramp/frames/frame_70308.ppm",
+          "sha256": "59337a56f5f66fb315492aa1ca5508de063cf83e3cb81d6e94d2023c97716279"
+        },
+        {
+          "member": "native/reach-ramp/frames/frame_70362.ppm",
+          "sha256": "0ed8cb03d14543cedc568861e378788905aedc84f01cc4572959f16588682ae9"
+        },
+        {
+          "member": "native/reach-ramp/frames/frame_70470.ppm",
+          "sha256": "b6dccf2d824356c65afd0178b8a5e20f24cb0a91df20156217751e6b6a25261e"
+        },
+        {
+          "member": "native/reach-ramp/frames/frame_70578.ppm",
+          "sha256": "7e4d9aca942c25a6b0d30d4120389f9506c080881ee68af6f8581f38f68bb65f"
+        }
+      ],
+      "state_member": "native/reach-ramp/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 23793,
+      "stop": [
+        23793,
+        117064090551,
+        "frame limit reached"
+      ],
+      "seed_sha256": "32b0d856504d142744a99f176ef348281cd35392e59ec2040c330bec04abaff7",
+      "sha256": "30abe0b667de3a093ba593acfd4d87e054d13dbfdc26eb9c4920b6b7bb21405c",
+      "bytes": 17222516,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/reach-ramp/frames/God of War_frame23382.png",
+          "sha256": "f01958babce633d737481b82c7274dbb9f077b3616003c457069a29f1f662c77"
+        },
+        {
+          "member": "pcsx2/reach-ramp/frames/God of War_frame23490.png",
+          "sha256": "b3f1bb25c0b7cabc868a03fc2417cfe0389f9cf026720ae3be17b090fdefe069"
+        },
+        {
+          "member": "pcsx2/reach-ramp/frames/God of War_frame23598.png",
+          "sha256": "82e588e5b700eeb1ddec8349bcd8edeed72267507f97e55998fdb0fc917e8ab6"
+        },
+        {
+          "member": "pcsx2/reach-ramp/frames/God of War_frame23652.png",
+          "sha256": "0f653a29cdf8abab9f5717111765556ffc61fc7796458343152c75951891304d"
+        },
+        {
+          "member": "pcsx2/reach-ramp/frames/God of War_frame23760.png",
+          "sha256": "e8b438da60f92276904b797218d356cd8d4eebb0d504ea8b811ac0c6f7cada68"
+        }
+      ],
+      "state_member": "pcsx2/reach-ramp/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C932": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C932-athens-return-to-ramp/C932-athens-return-to-ramp-proof.zip",
+      "sha256": "6a504a0eb0e36a28d61f4d59708322c61117bd12902b9c43001989c4cedc8b2d",
+      "bytes": 48412897,
+      "files": 44
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 332996608
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c932-mac. Then run run.py prepare.",
+      "Run native and pcsx2 with the supplied leave-lever.json, then each side with --plan reach-ramp.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The R2 prompt identifies the start of the cart interaction. This case does not operate the cart or the plate again, or qualify campaign completion."
+}

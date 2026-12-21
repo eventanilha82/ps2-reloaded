@@ -467,6 +467,18 @@ and lower the ladder. Both runtimes preserve the lowered ladder in their
 checkpoints. [Reference turn](../evidence/gow1-athens-turntable-reference-c930.json).
 The second activation turns the empty plate back and retracts the ladder
 in both runs. [Plate return](../evidence/gow1-athens-turntable-reset-c931.json).
+Both runtimes then recover the ballista from the corridor and bring it
+to the edge of the plate with the same inputs.
+[Corridor return](../evidence/gow1-athens-return-to-ramp-c932.json) ·
+[Transport](../evidence/gow1-athens-ballista-return-c933.json) ·
+[Plate approach](../evidence/gow1-athens-ballista-near-reset-disc-c934.json).
+Both move the ballista farther onto the ring and return to the lever.
+The lever stays at rest in the samples from that approach.
+[Lever approach](../evidence/gow1-athens-loaded-disc-lever-approach-c935.json).
+The entrance-side approach activates the lever in both runtimes. The
+ballista changes orientation on the plate and the ladder descends.
+Opening the reinforced door remains in validation.
+[First turn with the ballista](../evidence/gow1-athens-first-loaded-turn-c937.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

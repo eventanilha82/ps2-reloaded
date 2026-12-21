@@ -463,6 +463,18 @@ nos checkpoints. [Giro na referência](evidence/gow1-athens-turntable-reference-
 O segundo acionamento faz o disco vazio girar de volta e a escada se
 recolher nas duas execuções.
 [Retorno do disco](evidence/gow1-athens-turntable-reset-c931.json).
+Após o retorno, os dois runtimes recuperam a balista do corredor e a
+trazem até a borda do disco com a mesma sequência.
+[Retorno ao corredor](evidence/gow1-athens-return-to-ramp-c932.json) ·
+[Transporte](evidence/gow1-athens-ballista-return-c933.json) ·
+[Aproximação](evidence/gow1-athens-ballista-near-reset-disc-c934.json).
+Os dois avançam a balista sobre o anel e voltam à alavanca. A alavanca
+permanece em repouso nas amostras dessa aproximação.
+[Volta à alavanca](evidence/gow1-athens-loaded-disc-lever-approach-c935.json).
+A aproximação pelo lado da entrada aciona a alavanca nos dois runtimes.
+A balista muda de orientação sobre a placa e a escada desce. A abertura
+da porta reforçada segue em validação.
+[Primeiro giro com a balista](evidence/gow1-athens-first-loaded-turn-c937.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

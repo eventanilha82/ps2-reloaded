@@ -1105,8 +1105,22 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   vazia e baixa a escada. Os dois runtimes guardam pontos de retomada
   com a escada baixada. [C930](evidence/gow1-athens-turntable-reference-c930.json).
   Com um segundo R2, o C931 reproduz o giro de volta da placa vazia e
-  o recolhimento da escada. O próximo teste da sala combina a alavanca
-  com a balista sobre a placa. [C931](evidence/gow1-athens-turntable-reset-c931.json).
+  o recolhimento da escada. [C931](evidence/gow1-athens-turntable-reset-c931.json).
+  Com os mesmos comandos, os dois runtimes voltam à balista no corredor,
+  atravessam o batente com ela e a trazem até a borda da placa. A vida
+  permanece em 80 no Reloaded e 90 no PCSX2.
+  [C932](evidence/gow1-athens-return-to-ramp-c932.json) ·
+  [C933](evidence/gow1-athens-ballista-return-c933.json) ·
+  [C934](evidence/gow1-athens-ballista-near-reset-disc-c934.json).
+  O C935 avança a balista sobre o anel e preserva Kratos ao lado da
+  alavanca nos dois runtimes. As amostras mantêm a alavanca em repouso.
+  [C935](evidence/gow1-athens-loaded-disc-lever-approach-c935.json).
+  Após os ajustes laterais do C936, a aproximação pelo lado da entrada
+  aciona a alavanca no C937. A placa gira com a balista e a escada desce
+  nos dois runtimes. Os checkpoints retomam após o primeiro giro carregado.
+  O alinhamento para abrir a porta reforçada segue em validação.
+  [C936](evidence/gow1-athens-loaded-lever-alignment-c936.json) ·
+  [C937](evidence/gow1-athens-first-loaded-turn-c937.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "id": "C937",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Qualify the first turn of the Athens plate with the ballista on it in headless Reloaded GS/Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-loaded-lever-alignment-c936.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "circle-the-base": "Both replays follow the same approach around the lever base and stop on the entrance side, between the tracks.",
+    "engage-lever": "The same short stick taps and R2 sequence reach the prompt and activate the lever. The cutscene captures show the cart changing orientation together with the plate, followed by the ladder descending. Both checkpoints return to the gameplay camera with the ladder down and the R2 prompt. Health is 80 in Reloaded and 90 in PCSX2."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "circle-the-base": {
+        "frame": 76095,
+        "stop": [
+          76096,
+          374401436763,
+          "frame limit reached"
+        ],
+        "seed_sha256": "cae47ed42798af31a741e025d488f8b9e90e8c6020b48d0796d2a7769419d153",
+        "sha256": "f794578b34448e9183e2f0949ac5bbec63abae9d45dd2dd1058cacd94ad55146",
+        "bytes": 44178202,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/circle-the-base/frames/frame_75912.ppm",
+            "sha256": "12e522492f5d489fcf7ee2cfb3c14571b29abf7880f28ad1fd707ff40d7fcf2f"
+          },
+          {
+            "member": "native/circle-the-base/frames/frame_75984.ppm",
+            "sha256": "34241b812b57bf1a1c1fdaa0e79f95a07738efd72b933b8a2f11f65d8499adef"
+          },
+          {
+            "member": "native/circle-the-base/frames/frame_76008.ppm",
+            "sha256": "8f21d8e33f695b9b51c1ba35ac100d1e3e881d75f9222a4190f810137ee538ef"
+          },
+          {
+            "member": "native/circle-the-base/frames/frame_76080.ppm",
+            "sha256": "96d943b37f68b4d64bec111d10c487e54f2b9957f02693011d1b47f7cc63a474"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "circle-the-base": {
+        "frame": 29298,
+        "stop": [
+          29298,
+          144149351151,
+          "frame limit reached"
+        ],
+        "seed_sha256": "d8a6fbd54e68f7b21c6265cf4d31ca2206bb07b0917b116a42d2a756d76cc960",
+        "sha256": "73da3b320b3fef80cf69bd9a3d936ea656b6c2e677e5f05cd48c764a4eb73c72",
+        "bytes": 17237192,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/circle-the-base/frames/God of War_frame29136.png",
+            "sha256": "af50e10227d3216c3993f7b0a0124cef2e90a71fbb6c41dc4f11c55f22d912b7"
+          },
+          {
+            "member": "pcsx2/circle-the-base/frames/God of War_frame29208.png",
+            "sha256": "8f14849de5f58a09bf65ac66be8cebdeefbac6d9626bafe11cb39cd53bdbd2ce"
+          },
+          {
+            "member": "pcsx2/circle-the-base/frames/God of War_frame29280.png",
+            "sha256": "5340ac8c4bcf886d5c82fe0577ec33af29aa18e8a3d54c81aff806927327f068"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "first_loaded_turn_checkpoints": {
+    "reloaded": {
+      "frame": 76673,
+      "stop": [
+        76674,
+        377245266121,
+        "frame limit reached"
+      ],
+      "seed_sha256": "f794578b34448e9183e2f0949ac5bbec63abae9d45dd2dd1058cacd94ad55146",
+      "sha256": "7f48658883653df23508ca8a4c30a2f7c249ba8838ce18a44f34bec7e3dfee9f",
+      "bytes": 44233809,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/engage-lever/frames/frame_76115.ppm",
+          "sha256": "d922f737fe6d592176d1b177e6ad395d09102fb91ee044d5b594ba3857d79a4e"
+        },
+        {
+          "member": "native/engage-lever/frames/frame_76180.ppm",
+          "sha256": "63dd6b6ed1864a60cf2ff4ead8d3d3ac4e2b888f86562e4359db7ba32af9e2b4"
+        },
+        {
+          "member": "native/engage-lever/frames/frame_76245.ppm",
+          "sha256": "c63f2d27f374592042c968354dbcaa011e982d2d946be4525164ab803e052500"
+        },
+        {
+          "member": "native/engage-lever/frames/frame_76310.ppm",
+          "sha256": "96f6aa59feba38d0eff37edaa6f1b2598386727da019bb76a016c704530b62b0"
+        },
+        {
+          "member": "native/engage-lever/frames/frame_76375.ppm",
+          "sha256": "f7c91b25e4571f9815ab33de287f857a6dbf59c32a126e0d0260958bc92ee9a8"
+        },
+        {
+          "member": "native/engage-lever/frames/frame_76635.ppm",
+          "sha256": "75879e62c85a0cf1e62d31a804b8cffa092032f155d47ba3ed75024a5ab48de1"
+        }
+      ],
+      "state_member": "native/engage-lever/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 29876,
+      "stop": [
+        29876,
+        146993180511,
+        "frame limit reached"
+      ],
+      "seed_sha256": "73da3b320b3fef80cf69bd9a3d936ea656b6c2e677e5f05cd48c764a4eb73c72",
+      "sha256": "7939b0ff3780b52a9d1003af52c1a26639011eee8ffe7a038e9fad35110b6325",
+      "bytes": 16868120,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/engage-lever/frames/God of War_frame29315.png",
+          "sha256": "01790bd4e9bafe683a0b1190c3c3facb72d367f7a43fbc9b42c28a7a70e9bc3f"
+        },
+        {
+          "member": "pcsx2/engage-lever/frames/God of War_frame29380.png",
+          "sha256": "c09dfb75bdcda2eea35d7c02bbb008b02364a1a8b9449952886b4e79455a2564"
+        },
+        {
+          "member": "pcsx2/engage-lever/frames/God of War_frame29445.png",
+          "sha256": "d319e7b443172586b7d2642f2a0364a3db397956cc077f5e4ff289695c95576a"
+        },
+        {
+          "member": "pcsx2/engage-lever/frames/God of War_frame29510.png",
+          "sha256": "a4e727c5c8f2b2c3353570e9713ba73d9e1a77beee4d0f7a6238446fbea8829a"
+        },
+        {
+          "member": "pcsx2/engage-lever/frames/God of War_frame29575.png",
+          "sha256": "98bcf1779b84a99ada4b23dab56216cd977cd9f0b7b14db912a353a772ceb495"
+        },
+        {
+          "member": "pcsx2/engage-lever/frames/God of War_frame29835.png",
+          "sha256": "3aa31686e2344be1be3cec22372c0a5122a77282cac1f1870f2cbc69de4cdf20"
+        }
+      ],
+      "state_member": "pcsx2/engage-lever/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C937": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C937-athens-loaded-lever-front/C937-athens-loaded-lever-front-proof.zip",
+      "sha256": "e26b698e1a02277d197a85cfa27e83696d1f8230ef1bf80440fd268fa3a149f9",
+      "bytes": 47684529,
+      "files": 47
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 329654272
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c937-mac. Then run run.py prepare.",
+      "Run native and pcsx2 with the supplied circle-the-base.json, then each side with --plan engage-lever.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The proof covers the first loaded turn and ends at the lever. Taking the cart off the plate, completing the alignment and opening the reinforced door remain open."
+}

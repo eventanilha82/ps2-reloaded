@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "id": "C935",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Move the ballista farther onto the reset plate and reenter the lever room in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-ballista-near-reset-disc-c934.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "center-cart": "Both runtimes hold R2 and move the ballista farther along the wall. The final views show its base over the ring in front of the open doorway.",
+    "approach-operate": "Both runs leave the cart and enter the compartment along the same approach. Kratos stops left of the lever. The samples after the two R2 pulses still show him beside the stationary lever. A loaded rotation remains unverified."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "center-cart": {
+        "frame": 74020,
+        "stop": [
+          74021,
+          364192187761,
+          "frame limit reached"
+        ],
+        "seed_sha256": "b5bf399964efb835b396fa4abb65410aea3d76fa95bc65af24396fbffc1d33b9",
+        "sha256": "6305f30e47fa570ff6b58f9bc2749ef7e494c2caad13172ca30f2db31c0795f0",
+        "bytes": 45049440,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/center-cart/frames/frame_73728.ppm",
+            "sha256": "35c385718297575a30ba6ad73b9b6c3a04302d4346bc2905d969962e793a02e3"
+          },
+          {
+            "member": "native/center-cart/frames/frame_73872.ppm",
+            "sha256": "173a790f698b5f08363dd4b6af0f047fc92b87891b9631e3c371f0762d5b837b"
+          },
+          {
+            "member": "native/center-cart/frames/frame_73944.ppm",
+            "sha256": "b91f8edef8c44a529e4caed750e0b0a2e0f6034bd058435801410ac72feddc66"
+          },
+          {
+            "member": "native/center-cart/frames/frame_74016.ppm",
+            "sha256": "3f64b39991a4956245344b49977515fcc9b6c34362d2d546adc308a3c03aa421"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "center-cart": {
+        "frame": 27223,
+        "stop": [
+          27223,
+          133940102151,
+          "frame limit reached"
+        ],
+        "seed_sha256": "6c21c97273e4774d20afb8a61a71998a9444e1a816668049d0cf60aa63847d9b",
+        "sha256": "5d931d4ff7f4cc0ad03f50faa211d60623d962660cd50558aaf2a3d02ee752ce",
+        "bytes": 17201308,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/center-cart/frames/God of War_frame26964.png",
+            "sha256": "5db6aef468fa90b1b7d61a73605cb935c985c5fb6f2430b8e7e1a311d65a6c54"
+          },
+          {
+            "member": "pcsx2/center-cart/frames/God of War_frame27108.png",
+            "sha256": "00d35fd78a03c36cb3c2cef44b0437d04759c4b1dc562e324dc799f964f60dad"
+          },
+          {
+            "member": "pcsx2/center-cart/frames/God of War_frame27216.png",
+            "sha256": "8ccc76a5667072dd58e6798e95ab9a41cf6428caa5070f00275b475123696af4"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "beside_lever_checkpoints": {
+    "reloaded": {
+      "frame": 74691,
+      "stop": [
+        74692,
+        367493588285,
+        "frame limit reached"
+      ],
+      "seed_sha256": "6305f30e47fa570ff6b58f9bc2749ef7e494c2caad13172ca30f2db31c0795f0",
+      "sha256": "e65b8dea8d3ab004748fcb91c4503c9cfd07e7c251ccc4f38d9efd1f3eb80b06",
+      "bytes": 44064525,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/approach-operate/frames/frame_74074.ppm",
+          "sha256": "fb978f2a48fbe5a8cfeeb7c6d2958a0001bc8b39c4c348015eeb779ee40b22dc"
+        },
+        {
+          "member": "native/approach-operate/frames/frame_74151.ppm",
+          "sha256": "001c9d6ce05b2aacb7c95e42a3d02e6fea4a78ccadff82a55336b0091e2ccdbc"
+        },
+        {
+          "member": "native/approach-operate/frames/frame_74382.ppm",
+          "sha256": "f89f64c5c8472b921d0777e4f14f83c7a0e80ee8351fc9f12dc85bda87ad20bc"
+        },
+        {
+          "member": "native/approach-operate/frames/frame_74690.ppm",
+          "sha256": "cef59a058990033b85e285c51484d936fa8ea84a8eee7707d5a509ad22ffc5f1"
+        }
+      ],
+      "state_member": "native/approach-operate/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 27894,
+      "stop": [
+        27894,
+        137241502671,
+        "frame limit reached"
+      ],
+      "seed_sha256": "5d931d4ff7f4cc0ad03f50faa211d60623d962660cd50558aaf2a3d02ee752ce",
+      "sha256": "7d1130eb7ea9aa8b6eef393cf4ecef50965d04fb58d7335e3e4f2d815c6a5a65",
+      "bytes": 16890402,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/approach-operate/frames/God of War_frame27258.png",
+          "sha256": "72a60fd477f5458f1a74b6695afa929c681f5956cd406c9a115f56cdae4d8258"
+        },
+        {
+          "member": "pcsx2/approach-operate/frames/God of War_frame27335.png",
+          "sha256": "f8d6a49208905f02774e95e87ea1a276b53662b049368b3bb3885ea6d72d1957"
+        },
+        {
+          "member": "pcsx2/approach-operate/frames/God of War_frame27566.png",
+          "sha256": "9404a20e4c2baab5f55359412db581dfe3824e3fe77ea5976392868f6e9f7926"
+        },
+        {
+          "member": "pcsx2/approach-operate/frames/God of War_frame27874.png",
+          "sha256": "72d3a25012808f34b344c36b1ee7b48960e3c83abc5695664ad65f69aafdbe47"
+        }
+      ],
+      "state_member": "pcsx2/approach-operate/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C935": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C935-athens-disc-loading/C935-athens-disc-loading-proof.zip",
+      "sha256": "33caff524c2a88731de6c934dd608901b740bb3faf0e4a1c5f26cbf221685205",
+      "bytes": 46813690,
+      "files": 43
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 335835136
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c935-mac. Then run run.py prepare.",
+      "Run native and pcsx2 with the supplied center-cart.json, then each side with --plan approach-operate.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The final checkpoints are beside the lever. A successful loaded rotation requires another adjustment and an observed change in ballista orientation."
+}

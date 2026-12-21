@@ -1098,8 +1098,22 @@ open while independent work may continue.
   plate and lowers the ladder. Both runtimes retain checkpoints with the
   ladder lowered. [C930](../evidence/gow1-athens-turntable-reference-c930.json).
   With a second R2 press, C931 reproduces the empty plate turning back and
-  the ladder retracting. The next chamber test combines the lever and the
-  ballista on the plate. [C931](../evidence/gow1-athens-turntable-reset-c931.json).
+  the ladder retracting. [C931](../evidence/gow1-athens-turntable-reset-c931.json).
+  With the same inputs, both runtimes return to the ballista in the
+  corridor, move it through the doorway and reach the edge of the plate.
+  Health stays at 80 in Reloaded and 90 in PCSX2.
+  [C932](../evidence/gow1-athens-return-to-ramp-c932.json) ·
+  [C933](../evidence/gow1-athens-ballista-return-c933.json) ·
+  [C934](../evidence/gow1-athens-ballista-near-reset-disc-c934.json).
+  C935 moves the ballista farther onto the ring and preserves Kratos
+  beside the lever in both runtimes. The lever stays at rest in the samples.
+  [C935](../evidence/gow1-athens-loaded-disc-lever-approach-c935.json).
+  After C936's lateral adjustments, the approach from the entrance
+  activates the lever in C937. The plate turns with the ballista and the
+  ladder descends in both runtimes. The checkpoints resume after the first
+  loaded turn. Alignment for opening the reinforced door remains in validation.
+  [C936](../evidence/gow1-athens-loaded-lever-alignment-c936.json) ·
+  [C937](../evidence/gow1-athens-first-loaded-turn-c937.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
