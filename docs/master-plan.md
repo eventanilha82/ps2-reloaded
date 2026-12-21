@@ -3316,6 +3316,11 @@ esticar a saída não atende ao critério.
   incluindo limites de descoberta, escalas até 8× e prazo com o processo
   observado. A janela X11 virtual também passa com áudio dummy.
   [C601](evidence/linux-x86-current-cli-c601.json).
+  O C980 confirma as opções da CLI e `--timeout 3` no TAR.GZ Linux
+  `5e4574b`. O teste com ISO sintética interrompe e retoma o build
+  incremental e preserva RAM, ciclos, cartão e inventário. O convidado
+  Debian está offline e usa Vulkan/Lavapipe e SDL dummy.
+  [C980](evidence/linux-x86-aligned-cli-c980.json).
   Em `67a9c62`, extrações novas do ZIP ARM64 e do TAR.GZ x86_64 repetem
   o gate de opções com a ISO própria em Metal e Vulkan/Lavapipe. Os dois
   casos de descoberta, as escalas até 8× e o timeout têm recibos da CLI

@@ -196,6 +196,14 @@ O TAR.GZ Linux de `3983c6a` passou com a ISO própria.
 [Integração e escopo](evidence/linux-package-cli-options-gate.json) ·
 [Resultado da CI](evidence/linux-x86-package-3983c6a.json).
 
+O TAR.GZ `5e4574b` repete em Debian offline as paradas de 1/5/8/8 quadros,
+as escalas 1×/1×/3×/8× e o controle `--timeout 3`. O retorno da CLI foi
+observado após 3,85 s, com o grupo do runner encerrado.
+A atualização incremental com ISO sintética retoma após cancelamento,
+reduz as chamadas VU1 de uma para zero e preserva RAM, ciclos e cartão.
+O inventário fica íntegro em Vulkan/Lavapipe com SDL dummy.
+[C980](evidence/linux-x86-aligned-cli-c980.json).
+
 O C601 repete o gate com a CLI extraída do TAR.GZ C595 em Debian amd64
 offline via Rosetta. Os quatro controles param em 1/5/8/8 quadros e
 confirmam escalas 1×/1×/3×/8×. O timeout de 3 s observa o runner em

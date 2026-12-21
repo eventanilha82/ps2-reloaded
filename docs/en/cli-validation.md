@@ -192,6 +192,14 @@ at `3983c6a` passed with the owned ISO.
 [Integration and scope](../evidence/linux-package-cli-options-gate.json) ·
 [CI result](../evidence/linux-x86-package-3983c6a.json).
 
+The `5e4574b` TAR.GZ repeats the 1/5/8/8-frame stops, 1×/1×/3×/8× scales
+and `--timeout 3` control in offline Debian. The CLI returned after 3.85 s
+with the runner group reaped.
+The incremental update with a synthetic ISO resumes after cancellation,
+reduces VU1 interpreted calls from one to zero and preserves RAM, cycles
+and the test card. Inventory verification passes with Vulkan/Lavapipe
+and SDL dummy. [C980](../evidence/linux-x86-aligned-cli-c980.json).
+
 C601 repeats the gate with the CLI extracted from the C595 TAR.GZ on
 offline Debian amd64 via Rosetta. The four controls stop at 1/5/8/8 frames
 and confirm 1×/1×/3×/8× scales. The three-second timeout observes the

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C980",
+  "date": "2026-12-21",
+  "scope": "Packaged CLI options and incremental AOT on C967 in offline Debian amd64 under Rosetta, using an APFS clone of the stopped C972 disk.",
+  "parents": [
+    "docs/evidence/linux-x86-aligned-delivery-c967.json",
+    {
+      "file": ".work/m7-closeout/2026-12-20/C972-linux-aligned-retail/C972-linux-delivery-retail-proof.zip",
+      "sha256": "d9b92c00f0438788b6b4945cce4d81b45e0dfe9b63b186427d1aa227f78e2adf",
+      "bytes": 55718,
+      "members": 58
+    }
+  ],
+  "candidate": {
+    "file": "dist/ci/linux-x86_64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C967/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "9a3c90df4f6e17840cf836d5380d3479c7112f1d44557f901dfd53afe2909b30",
+    "bytes": 32337737,
+    "launcher_sha256": "f7a0791948af981935447677bb60da68869547b9c3b7fa74acc48ec7897ab772",
+    "inventory_files": 1362,
+    "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788"
+  },
+  "inventory_unchanged": true,
+  "cli": {
+    "script_sha256": "8b6bd3d9da522c0562b7d3014aaae4140bee9290f1c4746e90ca73e33ae990bb",
+    "actual_runs": [
+      {
+        "name": "default-scale",
+        "frames": 1,
+        "cycles": 5898242,
+        "scale": 1,
+        "ambient_scale": "8",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-1x",
+        "frames": 5,
+        "cycles": 25614905,
+        "scale": 1,
+        "ambient_scale": "3",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-3x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 3,
+        "ambient_scale": "2",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "explicit-8x",
+        "frames": 8,
+        "cycles": 40402403,
+        "scale": 8,
+        "ambient_scale": "1",
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "discovery_round_limit": {
+      "ceiling_1_actual_rounds": 1,
+      "ceiling_3_actual_rounds": 2,
+      "limited_observed_frames": 0,
+      "limited_observed_halt": "missing code at 0x00110000 (ra 0x00100014)",
+      "complete_observed_frames": 2,
+      "complete_observed_halt": "frame limit reached",
+      "limited_final_VU_interpreted_calls": 1,
+      "complete_final_VU_interpreted_calls": 0,
+      "final_FIFO": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "final_VU": 37,
+      "final_boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "limited_final_cycles": 40402403,
+      "both_cached_artifacts_preserved": true,
+      "whole_state_or_timing_equivalence_qualified": false
+    },
+    "invalid_discovery_bounds_refused_without_state": [
+      "zero-discovery-frames",
+      "zero-rounds",
+      "too-many-rounds"
+    ],
+    "invalid_bounds_refused_before_launch": [
+      "headless-without-frames",
+      "zero-frames",
+      "zero-timeout"
+    ],
+    "project_environment_and_explicit_precedence": true,
+    "inspection_did_not_create_state": true,
+    "timeout_requested_seconds": 3,
+    "timeout_observed_wall_seconds": 3.8475900019999756,
+    "observed_native_group_exited": true,
+    "unchanged_cache_files": 5,
+    "process_groups_closed": 15
+  },
+  "incremental": {
+    "script_sha256": "8913a18280ae5627b24a524a7cee23cf1546510dbff71c6932256d8bf36eb145",
+    "default_mixer": "web-recomp",
+    "vu1_interpreted_calls": [
+      1,
+      0,
+      0
+    ],
+    "receipt_formats": [
+      2,
+      3,
+      3
+    ],
+    "actual_build_cancelled_and_retried": true,
+    "whole_ram_and_cycles_equal": true,
+    "memory_card_preserved": true,
+    "process_groups_closed": 16
+  },
+  "guest": {
+    "headless": true,
+    "offline": true,
+    "software_graphics": "Vulkan/Lavapipe",
+    "audio": "SDL dummy",
+    "closed": true,
+    "read_only_inputs": true,
+    "verified_c972_disk_clone": true,
+    "effective_peak_bytes": 4194844672
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C980-linux-aligned-cli/C980-linux-aligned-cli-proof.zip",
+    "sha256": "f9625f9e51d0f40257229784e1fe9289dadc204d8bda575b3b95864e9ffd2e15",
+    "bytes": 33296,
+    "members": 45
+  },
+  "limits": "Synthetic profiles and software graphics in a prepared guest. Physical hardware, real audio and Windows release validation remain open.",
+  "reproduction": [
+    "Keep the exact C967 TAR.GZ and C967/native/result.json, the C972 proof and stopped guest, the C868 proof, the C851 option and fixture receipt, and the shared C820 workbench and C822 helpers at their recorded paths.",
+    "Keep C972/qualify.py, C972/qualified.json, C972/scratch.retired.json, and init.sh, command.json and vfkit-process.json from C972/vm. These records bind the parent process, guest disk and read-only mount recipe.",
+    "Restore base.py, qualify.py and seal.py from the proof into a fresh sibling of the recorded C972 case. Staging verifies the parent disk identity and clones it into bounded scratch. A replacement parent requires qualification and an updated binding.",
+    "Run python3 -B <case>/qualify.py stage and python3 -B <case>/qualify.py exercise with local VFKit access. The prepared guest receives the fixture driver on a read-only share and tests the extracted package offline.",
+    "Run python3 -B <case>/seal.py, verify the proof ZIP and retire scratch with python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C980-linux-aligned-cli-proof.zip."
+  ]
+}
