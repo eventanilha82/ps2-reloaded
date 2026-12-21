@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "id": "C925",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Reopen the side door and replay two segments of the rotation chamber encounter from the high-health branch.",
+  "parent": "docs/evidence/gow1-athens-refilled-chamber-c924.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "opening": "Reloaded approaches from the center aisle. PCSX2 begins at the handle. Both open the side door and reach active combat. The first stops record 80 health in Reloaded and 86 in PCSX2.",
+    "continue-wave": "Both reload their previous states and execute the same combat sequence. The captures show Poseidon's Rage and enemies still active. Final health is 76 in Reloaded and 89 in PCSX2."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "from-aisle": {
+        "frame": 61231,
+        "stop": [
+          61232,
+          301268773084,
+          "frame limit reached"
+        ],
+        "seed_sha256": "81907b93b63f75b46b610caca7df356458836e702006e9d6b5542faa0395498e",
+        "sha256": "398bb0aac81114486cd622ea206ddde8898aeff55e2fb5b416211751988aae2c",
+        "bytes": 45529100,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/from-aisle/frames/frame_59136.ppm",
+            "sha256": "4eb7dddf5d2d2b17f6e8e679b1ab4ded429d6cfdd634d39f652f46a8252c38c7"
+          },
+          {
+            "member": "native/from-aisle/frames/frame_59904.ppm",
+            "sha256": "689c2fd47a3c3074cb40f6ddc37ce9a84c237ffe7c06c3db2cc3d04313e6b954"
+          },
+          {
+            "member": "native/from-aisle/frames/frame_60160.ppm",
+            "sha256": "a85015e41b2409ede247db72b29f49646c2969893cba9743c0f9621126645701"
+          },
+          {
+            "member": "native/from-aisle/frames/frame_60672.ppm",
+            "sha256": "3a71db1dda2b1d37404a763dabf713cf4894954fee971aa33c4e17e8a115d058"
+          },
+          {
+            "member": "native/from-aisle/frames/frame_61184.ppm",
+            "sha256": "a899871591676ae321e8d568ea9f9dc936239417ddbbd6ce951530fe6ba6adc2"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "from-handle": {
+        "frame": 13236,
+        "stop": [
+          13236,
+          65122383711,
+          "frame limit reached"
+        ],
+        "seed_sha256": "3c042407c0595787c3bbbb9c1aa0e3bce8329b9c6a8cb3cc271bf1e9e4d54ed7",
+        "sha256": "a70d74ac275b6b2a4f37dd3ba4447622129f3325e169bfc5cdd817e38f2b6e16",
+        "bytes": 17324524,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/from-handle/frames/God of War_frame11424.png",
+            "sha256": "c6788fb8c8721c6e488c48bab1ff96b346a1f7048249611b50141dbd78d905ee"
+          },
+          {
+            "member": "pcsx2/from-handle/frames/God of War_frame12096.png",
+            "sha256": "9cada3bd214131311c040db3fe6822dd40e7686ef7bf30127089c1246e169be5"
+          },
+          {
+            "member": "pcsx2/from-handle/frames/God of War_frame12320.png",
+            "sha256": "b556a6f8044627205b19dcf89400b9d87dbfc5707116ca99c86a427001165a0a"
+          },
+          {
+            "member": "pcsx2/from-handle/frames/God of War_frame12544.png",
+            "sha256": "f5ae2b6c3aeddd2d884d50b5ba41d9d547171f37c9a1397d564ff54c8affa8e9"
+          },
+          {
+            "member": "pcsx2/from-handle/frames/God of War_frame13216.png",
+            "sha256": "b9501b5ac823afa821bd3fbfc455a8bdb20b752fa9aa3c170ac6a4619ae11181"
+          }
+        ],
+        "health_meter_value": 86
+      }
+    }
+  },
+  "combat_checkpoints": {
+    "reloaded": {
+      "frame": 63441,
+      "stop": [
+        63442,
+        312142238281,
+        "frame limit reached"
+      ],
+      "seed_sha256": "398bb0aac81114486cd622ea206ddde8898aeff55e2fb5b416211751988aae2c",
+      "sha256": "78a502df13191bbb900485bdecb64539b3ab23e32ed4237eeb36b2002e2ae3f8",
+      "bytes": 44745762,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/continue-wave/frames/frame_61250.ppm",
+          "sha256": "e981f2128eb93b780fb9232c75bd8c3b1511a87f7412ddc1ed15249ab6a3c81c"
+        },
+        {
+          "member": "native/continue-wave/frames/frame_62000.ppm",
+          "sha256": "3761160de810e5f2c7bce782fbeafa16d8669a16a6c3219b6c1f24f65d80a5c4"
+        },
+        {
+          "member": "native/continue-wave/frames/frame_62250.ppm",
+          "sha256": "cdfc58e189ce83e707e30e929c3b3b18bbf445087fac2fce629f4bdda9e6eb11"
+        },
+        {
+          "member": "native/continue-wave/frames/frame_62750.ppm",
+          "sha256": "5c62bb5eb1a8f4a28e52acffbf86cb58adfa2656431d7d5108c3745318a42b49"
+        },
+        {
+          "member": "native/continue-wave/frames/frame_63250.ppm",
+          "sha256": "7c93fd9218511dad4eb459a6bcfdbd84343527684c3c2b71f9e5e152ad9f1850"
+        }
+      ],
+      "state_member": "native/continue-wave/end.state",
+      "health_meter_value": 76,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 15446,
+      "stop": [
+        15446,
+        75995848911,
+        "frame limit reached"
+      ],
+      "seed_sha256": "a70d74ac275b6b2a4f37dd3ba4447622129f3325e169bfc5cdd817e38f2b6e16",
+      "sha256": "7863f65483de848375b12fde58da3ef7f0b1e7bf0458e3383e6ca90ed6c45051",
+      "bytes": 17291059,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/continue-wave/frames/God of War_frame13250.png",
+          "sha256": "ce114dedc8067f2c56518c43beda56efbaf39e0a3ae5f7864fa8d34af2b47d72"
+        },
+        {
+          "member": "pcsx2/continue-wave/frames/God of War_frame14250.png",
+          "sha256": "9e3b1fd1d47b77a6f01b305d7711aab42a24308240e4a1a64c7a8bdd2fe41123"
+        },
+        {
+          "member": "pcsx2/continue-wave/frames/God of War_frame14750.png",
+          "sha256": "fd335d4116cd783c6aa6b7c37c6907a1f7a6d0545b20254526f4f7c7cd659bf4"
+        },
+        {
+          "member": "pcsx2/continue-wave/frames/God of War_frame15250.png",
+          "sha256": "6e3d6455717ebaf348ce99ebb5f8a7a0f8d24573577f546a860b3e0c45214c0b"
+        }
+      ],
+      "state_member": "pcsx2/continue-wave/reference-end.p2s",
+      "health_meter_value": 89
+    }
+  },
+  "proofs": {
+    "C925": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C925-athens-refilled-helmet-encounter/C925-athens-refilled-helmet-encounter-proof.zip",
+      "sha256": "67967a822567f1e2b7f021c23cba622a5ba8cb86586f269d58c671bd5e95aece",
+      "bytes": 53377991,
+      "files": 49
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 338358272
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix 'ps2-c925-mac.' Then run python3 -B <case>/run.py prepare.",
+      "Run native with from-aisle.json then native-continue-wave.json. Run pcsx2 with from-handle.json then reference-continue-wave.json. The combat continuation uses the same inputs in both runtimes.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The last checkpoints preserve ongoing combat. The encounter victory, lever activation, turntable rotation and wider campaign remain open."
+}

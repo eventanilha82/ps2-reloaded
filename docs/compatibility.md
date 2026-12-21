@@ -433,6 +433,18 @@ de teste preservados.
 Na Sala do Tesouro, os dois runtimes abrem o baú na fase verde e guardam
 checkpoints com 100 de vida para a próxima tentativa.
 [Recuperação de vida](evidence/gow1-athens-treasure-refill-c921.json).
+Os replays desses pontos cruzam a ponte dos arqueiros e chegam à primeira
+balista com vida 100 no Reloaded e 98 no PCSX2.
+[Retorno ao pátio](evidence/gow1-athens-refilled-bridge-c922.json).
+Os dois runtimes mantêm esses valores ao empurrar a balista pelo batente,
+exibir a instrução de chute e lançar o carrinho pela rampa.
+[Balista no corredor](evidence/gow1-athens-refilled-ramp-c923.json).
+No retorno à sala de rotação, ambos mantêm a vida e os cartões. Os pontos
+de retomada ficam no corredor central no Reloaded e junto à maçaneta no
+PCSX2. [Entrada na sala](evidence/gow1-athens-refilled-chamber-c924.json).
+Os dois abrem a porta, mostram a Fúria de Poseidon e mantêm a luta ativa
+após a retomada. Os estados finais guardam vida 76 no Reloaded e 89 no
+PCSX2. [Retomada do combate](evidence/gow1-athens-refilled-combat-c925.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

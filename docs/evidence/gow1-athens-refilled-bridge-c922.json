@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "id": "C922",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Replay the route from the full-health Treasure Room checkpoints through the archers\u2019 bridge to the first ballista courtyard.",
+  "parent": "docs/evidence/gow1-athens-treasure-refill-c921.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "road-to-bridge": "The same inputs take both runtimes past the archers and up to the courtyard colonnade. Reloaded is still at 100 health and PCSX2 is at 98.",
+    "along-colonnade": "Both approach the first ballista. The new checkpoints retain their health and cards."
+  },
+  "bridge_observations": {
+    "reloaded": {
+      "frame": 55494,
+      "stop": [
+        55495,
+        273042044642,
+        "frame limit reached"
+      ],
+      "seed_sha256": "11f0e4ad62142e3c8f123e4199f4f115144329e77976c41d8cdbf5f64e014c8b",
+      "sha256": "aefe79b40be958073c1ef7437cc83f09606aecbe2679a713e46dc9b5b59e8107",
+      "bytes": 45001701,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/road-to-bridge/frames/frame_54944.ppm",
+          "sha256": "f5af85bc901bc360976bdb50613fd9f4650fe0f582c24d98c94f713b565db4cf"
+        },
+        {
+          "member": "native/road-to-bridge/frames/frame_55148.ppm",
+          "sha256": "fb077ed1591e965b6aebab09c8ffec048eb210fbcebf51bcf218d420cead4ed7"
+        },
+        {
+          "member": "native/road-to-bridge/frames/frame_55216.ppm",
+          "sha256": "4bba901690b5c0db37b35a7380e27c75cb9be0fc95de584dc5b603dda1743085"
+        },
+        {
+          "member": "native/road-to-bridge/frames/frame_55352.ppm",
+          "sha256": "846c5994fd9d20bfac5a1d4662623ab2d490771f4379df9a9ef6c06b8cfd3ea4"
+        },
+        {
+          "member": "native/road-to-bridge/frames/frame_55488.ppm",
+          "sha256": "aab4968ed6bd6f82c8d41ac1ebe051e13d6a28e046e05cbe8bf2e074373cdff3"
+        }
+      ],
+      "health_meter_value": 100,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 7914,
+      "stop": [
+        7914,
+        38937505071,
+        "frame limit reached"
+      ],
+      "seed_sha256": "9ea49efcc59e0051c81becc5f15c2ea01cb53f24f479db25e1ef9240d3dae427",
+      "sha256": "6a11a6c8ee2d2548cdc8fdf351d8ff5942ba80746359a2a0bcdc277e85762b67",
+      "bytes": 17058403,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/road-to-bridge/frames/God of War_frame07344.png",
+          "sha256": "5e806b985bb4bf6290de8337a9392474ded1682d2ad61ecbfc29c627f9041a9f"
+        },
+        {
+          "member": "pcsx2/road-to-bridge/frames/God of War_frame07548.png",
+          "sha256": "93e492921f5bdde9bf46ccb6f2548f7030ae9f04ef66753ff882e617f583e791"
+        },
+        {
+          "member": "pcsx2/road-to-bridge/frames/God of War_frame07616.png",
+          "sha256": "89b685e7f022145097d44c5778811f88b4aaf7568cd25a83186b1fd52fd428c8"
+        },
+        {
+          "member": "pcsx2/road-to-bridge/frames/God of War_frame07752.png",
+          "sha256": "bf899a14a448369cabec90777ccc50d640f798784f831243095520ee8feade9e"
+        },
+        {
+          "member": "pcsx2/road-to-bridge/frames/God of War_frame07888.png",
+          "sha256": "85b22bbbf5be506ecc9c7d8670e334023002e99e47d4b77277f2e58a8b76c117"
+        }
+      ],
+      "health_meter_value": 98
+    }
+  },
+  "courtyard_checkpoints": {
+    "reloaded": {
+      "frame": 55868,
+      "stop": [
+        55869,
+        274882169526,
+        "frame limit reached"
+      ],
+      "seed_sha256": "aefe79b40be958073c1ef7437cc83f09606aecbe2679a713e46dc9b5b59e8107",
+      "sha256": "3c12e44c994386ac34029834c365237a4a6181f794901ed4763954df0debdf33",
+      "bytes": 44196734,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/along-colonnade/frames/frame_55522.ppm",
+          "sha256": "f872e2185cfeaffe216369a274b246c3db40a3911bef61ec703f903ec5e82e06"
+        },
+        {
+          "member": "native/along-colonnade/frames/frame_55614.ppm",
+          "sha256": "780a6c5dfcee7033f60355504fe97fdaee80eac3d3c23d1716be74818035cd8f"
+        },
+        {
+          "member": "native/along-colonnade/frames/frame_55660.ppm",
+          "sha256": "2053655421b1c55315ac097a7148b4b5e7a99f0932f84a9493120e5c86bda906"
+        },
+        {
+          "member": "native/along-colonnade/frames/frame_55706.ppm",
+          "sha256": "657551bb7ce4c1ce161d52357a2138936d025c55db5ff060c94fdf495a076164"
+        },
+        {
+          "member": "native/along-colonnade/frames/frame_55844.ppm",
+          "sha256": "02cc828fbaa5032a8c7d8e4c68b770f723d132fca3c078a095f8b7ccf3f1efa2"
+        }
+      ],
+      "state_member": "native/along-colonnade/end.state",
+      "health_meter_value": 100,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 8288,
+      "stop": [
+        8288,
+        40777629951,
+        "frame limit reached"
+      ],
+      "seed_sha256": "6a11a6c8ee2d2548cdc8fdf351d8ff5942ba80746359a2a0bcdc277e85762b67",
+      "sha256": "90d4f1d15ceb66a22e23c9e7816f4245259aec46984fb802cb8ab253517d4d06",
+      "bytes": 16826857,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/along-colonnade/frames/God of War_frame07958.png",
+          "sha256": "d560acb9a342c95b0721aa76722d2202692c6d66a98f7f36cb76a182c7ded35d"
+        },
+        {
+          "member": "pcsx2/along-colonnade/frames/God of War_frame08050.png",
+          "sha256": "28c326b49e3352adc6a5ba4de5864c7e40e51330bc9612c8680f2380c25c0813"
+        },
+        {
+          "member": "pcsx2/along-colonnade/frames/God of War_frame08096.png",
+          "sha256": "51de024fd164885c904fb96f53491e84420de0081a71f805028ca4567bac7617"
+        },
+        {
+          "member": "pcsx2/along-colonnade/frames/God of War_frame08142.png",
+          "sha256": "49076a950858b1b7d2d4fa03ee84478527d317bd201d11848c6769a9d6d6d6c8"
+        },
+        {
+          "member": "pcsx2/along-colonnade/frames/God of War_frame08280.png",
+          "sha256": "7d4662285e5b13d9941181a87b0fa8b613db07c15e9364bb2050fdc09aebc6a3"
+        }
+      ],
+      "state_member": "pcsx2/along-colonnade/reference-end.p2s",
+      "health_meter_value": 98
+    }
+  },
+  "proofs": {
+    "C922": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C922-athens-refilled-bridge-route/C922-athens-refilled-bridge-route-proof.zip",
+      "sha256": "26ebd503aad88d58546f34c8ecc4a115b3cb60c34ff47b321cb026238de0c20f",
+      "bytes": 49157428,
+      "files": 48
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 331296768
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Keep the C921 ZIP and qualified.json, pinned runners and the original C886 test card proof. Restore replay helpers from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch using validation_scratch.py with a 448 MiB budget, an 18 GiB reserve and prefix ps2-c922-mac. Run run.py prepare.",
+      "Run native and pcsx2 with road-to-bridge.json then along-colonnade.json. Seal with the supplied selection and retain the final colonnade checkpoints."
+    ]
+  },
+  "limits": "This run establishes the route and preserved progress with high health. It does not qualify timing equivalence, the encounter in the rotation chamber or the wider campaign."
+}

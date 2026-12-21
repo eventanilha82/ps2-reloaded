@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "id": "C923",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Transport and kick the first ballista through the corridor while continuing from the high-health courtyard checkpoints.",
+  "parent": "docs/evidence/gow1-athens-refilled-bridge-c922.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "grip-and-return": "Both grip the first ballista and bring it to the lit threshold under the same controller script.",
+    "ramp-kick": "Both push the ballista into the corridor, display the Kick instruction, and kick the cart down the incline. The ending views show Kratos by the right wall with the cart ahead. Reloaded preserves 100 health and PCSX2 98."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "grip-and-return": {
+        "frame": 56952,
+        "stop": [
+          56953,
+          280215579603,
+          "frame limit reached"
+        ],
+        "seed_sha256": "3c12e44c994386ac34029834c365237a4a6181f794901ed4763954df0debdf33",
+        "sha256": "c7baa80315f4399c26986a325bedec3070fc6ce66f85cff6d5c749826fdc374b",
+        "bytes": 44501800,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/grip-and-return/frames/frame_55936.ppm",
+            "sha256": "e8570712a82175a559de61ab3885143c9a09f19e489c471f784c27eebca05324"
+          },
+          {
+            "member": "native/grip-and-return/frames/frame_56192.ppm",
+            "sha256": "6552d6413fb3bf5ac1242410b82465bf63321157e4807bb7572c53c012cf10e9"
+          },
+          {
+            "member": "native/grip-and-return/frames/frame_56448.ppm",
+            "sha256": "82a338ba5bb445949b804110886a9e07dccc113953ec7cf0009f3df0d4de4456"
+          },
+          {
+            "member": "native/grip-and-return/frames/frame_56576.ppm",
+            "sha256": "dcd1fbe6090918c5bda3908e6b3f293b800cc88b25906fcfd8f6c72f1269e0e3"
+          },
+          {
+            "member": "native/grip-and-return/frames/frame_56832.ppm",
+            "sha256": "07abafad02ff37952fbf541fa963d1dcec879fa42ace28e79993118a69bf68c3"
+          }
+        ],
+        "health_meter_value": 100,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "grip-and-return": {
+        "frame": 9372,
+        "stop": [
+          9372,
+          46111040031,
+          "frame limit reached"
+        ],
+        "seed_sha256": "90d4f1d15ceb66a22e23c9e7816f4245259aec46984fb802cb8ab253517d4d06",
+        "sha256": "0566973370cd94955a4af6ff241f40973858607a06dfb466ab955f1cdb285481",
+        "bytes": 16823558,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/grip-and-return/frames/God of War_frame08320.png",
+            "sha256": "62da6d49c12efb13d9b61ec508de5bfd726afa40b6acc79428e4d4e6c03eceaf"
+          },
+          {
+            "member": "pcsx2/grip-and-return/frames/God of War_frame08704.png",
+            "sha256": "7a3c3e043290d7d64ba9b664e2167685b6c500acf10cd972dc68bdd754ac6e95"
+          },
+          {
+            "member": "pcsx2/grip-and-return/frames/God of War_frame08832.png",
+            "sha256": "f3250c57253fa6df14f46f65bf8d94ea49f396a04f6d96e5650231ba11023d52"
+          },
+          {
+            "member": "pcsx2/grip-and-return/frames/God of War_frame09088.png",
+            "sha256": "52654283edb7953a9f4fe5224eec8c867f767ebb8cd387be3e8457e393d87b43"
+          },
+          {
+            "member": "pcsx2/grip-and-return/frames/God of War_frame09344.png",
+            "sha256": "8fc5300d73a4e40e29a4821311745fda8a81eba5562bf48dc6ac5561cd146e5e"
+          }
+        ],
+        "health_meter_value": 98
+      }
+    }
+  },
+  "ramp_checkpoints": {
+    "reloaded": {
+      "frame": 58056,
+      "stop": [
+        58057,
+        285647392084,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c7baa80315f4399c26986a325bedec3070fc6ce66f85cff6d5c749826fdc374b",
+      "sha256": "dbeff20c88dbf0c62fd5d4c42098e8e6e3e8c13b65082980a875fb6a85d4fd77",
+      "bytes": 44383343,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/ramp-kick/frames/frame_56960.ppm",
+          "sha256": "4f93f284ff054577154e86f7651172c1301ea58d60e8dd320b7c7afba55c5eaf"
+        },
+        {
+          "member": "native/ramp-kick/frames/frame_57472.ppm",
+          "sha256": "bb57df665fe61354d9af7a9c3319c1e52bb889cabf1acb19c96e40c3384a279c"
+        },
+        {
+          "member": "native/ramp-kick/frames/frame_57600.ppm",
+          "sha256": "b1dbe9f340aa63eac1e5fae2cd4bb96675975408184bf47ec527144df878cbea"
+        },
+        {
+          "member": "native/ramp-kick/frames/frame_57984.ppm",
+          "sha256": "8e17bc3bc6f5e4976e3fbd23802a85607742989061c7aac7c27a748ec9213756"
+        }
+      ],
+      "state_member": "native/ramp-kick/end.state",
+      "health_meter_value": 100,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 10476,
+      "stop": [
+        10476,
+        51542852511,
+        "frame limit reached"
+      ],
+      "seed_sha256": "0566973370cd94955a4af6ff241f40973858607a06dfb466ab955f1cdb285481",
+      "sha256": "d93813d22b88a81f0227c11700599408bc581948db49f32973a8587b42d632b2",
+      "bytes": 17195226,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/ramp-kick/frames/God of War_frame09472.png",
+          "sha256": "c3400eb034e146f83b190ce8400772caf226b4e415e9696adc339a063d78c02c"
+        },
+        {
+          "member": "pcsx2/ramp-kick/frames/God of War_frame09856.png",
+          "sha256": "8745752e4acbf767e0831cd3e9cde1cc34f5d7f2a3775951e760e6f070240a09"
+        },
+        {
+          "member": "pcsx2/ramp-kick/frames/God of War_frame09984.png",
+          "sha256": "2056b72ae41d95a86240534baf372d71d547bd29c2be1e88e442fc963d773f8f"
+        },
+        {
+          "member": "pcsx2/ramp-kick/frames/God of War_frame10368.png",
+          "sha256": "ab63d6a18fdfbe591a15265bede055c1e64137c80d3df7db836e0bc9f64f1259"
+        }
+      ],
+      "state_member": "pcsx2/ramp-kick/reference-end.p2s",
+      "health_meter_value": 98
+    }
+  },
+  "proofs": {
+    "C923": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C923-athens-refilled-ballista-corridor/C923-athens-refilled-ballista-corridor-proof.zip",
+      "sha256": "25a4fc4b0310c99d660c29fd810f1bad94d77c4a6b77f9f948cf2088ece8cc72",
+      "bytes": 48489269,
+      "files": 46
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 330174464
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix 'ps2-c923-mac.' Then run python3 -B <case>/run.py prepare.",
+      "Run native and pcsx2 with grip-and-return.json then ramp-kick.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The high-health route, tutorial and kick are observed. The side chamber, its encounter and platform rotation are separate continuation criteria."
+}

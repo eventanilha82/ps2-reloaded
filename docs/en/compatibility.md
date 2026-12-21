@@ -438,6 +438,18 @@ their test cards intact.
 At the Treasure Room entrance, both runtimes open the chest while it is
 green and retain checkpoints with 100 health for the next attempt.
 [Health refill](../evidence/gow1-athens-treasure-refill-c921.json).
+Replays from those checkpoints cross the archers' bridge and reach the
+first ballista with 100 health in Reloaded and 98 in PCSX2.
+[Return to the courtyard](../evidence/gow1-athens-refilled-bridge-c922.json).
+Both retain those health values while pushing the ballista through the
+doorway, displaying the Kick instruction, and sending it down the ramp.
+[Ballista in the corridor](../evidence/gow1-athens-refilled-ramp-c923.json).
+Both retain their health and cards on returning to the rotation chamber.
+Reloaded stops in the center aisle and PCSX2 by the handle.
+[Chamber entry](../evidence/gow1-athens-refilled-chamber-c924.json).
+Both open the door, show Poseidon's Rage, and remain in combat after
+resuming. The final states retain 76 health in Reloaded and 89 in PCSX2.
+[Combat continuation](../evidence/gow1-athens-refilled-combat-c925.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

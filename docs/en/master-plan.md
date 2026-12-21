@@ -1065,6 +1065,19 @@ open while independent work may continue.
   in both runtimes. The checkpoints support replaying the route to the
   rotation chamber with full health and the test cards intact.
   [C921](../evidence/gow1-athens-treasure-refill-c921.json).
+  C922 crosses the archers' bridge with the same inputs and retains a
+  checkpoint by the first ballista, with 100 health in Reloaded and 98 in
+  PCSX2. [C922](../evidence/gow1-athens-refilled-bridge-c922.json).
+  C923 reproduces the transport, the Kick instruction and the ballista's
+  descent down the ramp while preserving those health values.
+  [C923](../evidence/gow1-athens-refilled-ramp-c923.json).
+  C924 preserves health through entry into the rotation chamber. Reloaded
+  retains a checkpoint in the center aisle and PCSX2 at the handle. The
+  plate is empty in both. [C924](../evidence/gow1-athens-refilled-chamber-c924.json).
+  C925 opens the door and resumes the fight from intermediate states. The
+  final pair retains 76 health in Reloaded and 89 in PCSX2 with enemies
+  active. Victory and rotation remain under validation.
+  [C925](../evidence/gow1-athens-refilled-combat-c925.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

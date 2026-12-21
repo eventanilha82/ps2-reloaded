@@ -1072,6 +1072,19 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   nos dois runtimes. Os checkpoints permitem refazer o acesso à sala
   de rotação com vida cheia e com os cartões de teste preservados.
   [C921](evidence/gow1-athens-treasure-refill-c921.json).
+  O C922 atravessa a ponte dos arqueiros com os mesmos comandos e
+  guarda a retomada junto à primeira balista, com vida 100 no Reloaded
+  e 98 no PCSX2. [C922](evidence/gow1-athens-refilled-bridge-c922.json).
+  O C923 reproduz o transporte, a instrução de chute e a descida da
+  balista pela rampa, preservando esses valores de vida.
+  [C923](evidence/gow1-athens-refilled-ramp-c923.json).
+  O C924 conserva a vida ao entrar na sala de rotação. Os checkpoints
+  ficam no corredor central no Reloaded e na maçaneta no PCSX2, com a
+  placa vazia nos dois. [C924](evidence/gow1-athens-refilled-chamber-c924.json).
+  O C925 abre a porta e retoma o combate a partir de estados intermediários.
+  O último par conserva vida 76 no Reloaded e 89 no PCSX2, com inimigos
+  ativos. Vitória e giro continuam em validação.
+  [C925](evidence/gow1-athens-refilled-combat-c925.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
