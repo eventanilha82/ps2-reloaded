@@ -2394,6 +2394,10 @@ and full campaigns explicit.
   The registered runner resumes Rhodes offscreen from 1× to 4× with zero
   interpreted VU1 calls and matching cycles, GIF traffic, memory and PCM.
   [C1038](../evidence/macos-rhodes-native-package-c1038.json).
+  C1069 uses the ordinary CLI from the `677d06f` ARM64 ZIP to reopen
+  both GoWs at 2×, 3× and 4×. For each game, the three headless
+  1,500-frame boots retain identical cycles, GS counters, RAM and PCM.
+  [C1069](../evidence/macos-retail-default-scales-c1069.json).
   In C762, the fight by the Athens switch logs 76 interpreted VU1 calls
   in Metal 2×. Repeating it records one VU1 program and preserves final
   state, cycles, 17 captures and the card.

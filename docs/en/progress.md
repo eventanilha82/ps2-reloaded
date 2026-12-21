@@ -102,6 +102,10 @@ engines and mechanisms with a third retail ISO.
   from the extracted ZIP. All four offscreen replays at 1× to 4× eliminate
   VU1 interpretation and preserve cycles, GIF traffic, final RAM and PCM.
   [C1038](../evidence/macos-rhodes-native-package-c1038.json).
+  C1069 reopens both GoW caches with the ordinary CLI from the
+  `677d06f` ZIP. For each game, the headless boots at 2×, 3× and 4×
+  match at 1,500 frames, with equal cycles, GS counters, RAM and PCM and
+  zero interpreted VU1 calls. [C1069](../evidence/macos-retail-default-scales-c1069.json).
   The updated Metal runner in C808 programs `SMODE1` during `SetGsCrt`.
   The game's call removes the band in the headless capture of the GoW I
   Athens cinematic. In C809, the GoW II boot at 2× preserves all four

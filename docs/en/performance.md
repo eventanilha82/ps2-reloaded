@@ -249,6 +249,14 @@ controls at 2× and 4×. Displayed cadence, listening and UHD output remain
 open for this runner.
 [Measurements from the extracted ZIP](../evidence/macos-rhodes-native-package-c1038.json).
 
+C1069 verifies effective internal scales of 2×, 3× and 4× through the
+ordinary CLI in the `677d06f` ARM64 ZIP, using both GoW caches. Each
+headless run stops at 1,500 frames. Within each game, cycles, all GS
+counters, 36 MiB of memory and PCM match across the three scales, with
+zero interpreted VU1 calls. Displayed cadence, 4K output and listening
+on CoreAudio have separate acceptance.
+[C1069](../evidence/macos-retail-default-scales-c1069.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

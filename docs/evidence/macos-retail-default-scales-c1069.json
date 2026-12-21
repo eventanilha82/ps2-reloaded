@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "C1069",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Standard CLI in a fresh extraction of the C1054 macOS ARM64 ZIP. Compare first 1,500 guest frames from existing native GoW I and GoW II caches at 2×, 3× and 4×.",
+  "package": {
+    "file": "dist/ci/macos-arm64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1054/ps2-reloaded-macos-arm64-1797867896087962000.zip",
+    "sha256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+    "launcher_sha256": "c94e5a2fe82f3e7fc0233df395f9301d8e01ae9683418d6af335c25f2546d753",
+    "manifest_sha256": "049f0e982a4c62d12a23ace75d0bf74f4a2a7a53180c6fcc336e5c357cb83557",
+    "target": "aarch64-apple-darwin",
+    "signing": "ad-hoc-local"
+  },
+  "baseline": "docs/evidence/macos-retail-default-cache-c1058.json",
+  "conditions": {
+    "backend": "GS/Metal",
+    "spu2": "web-recomp",
+    "audio_device": "SDL dummy",
+    "headless": true,
+    "offline": true,
+    "inputs": "Verified C960 retail profiles copied and rebased to scratch.",
+    "memory_bytes": 37748736,
+    "memory_layout": [
+      "EE 32 MiB",
+      "IOP 2 MiB",
+      "SPU2 2 MiB"
+    ],
+    "audio_format": "16-bit stereo PCM at 48000 Hz"
+  },
+  "games": {
+    "gow1": {
+      "source_ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "runner_SHA256": "27543106ebff43be5ae7fa996d0fa1dfc1e5f4bda984650567819f9d97abaf1e",
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "preserved_files": 11,
+      "outputs_equal_across_scales": {
+        "stop": [
+          1500,
+          7383114367,
+          "frame limit reached"
+        ],
+        "GS": [
+          1500,
+          191590993,
+          14707134,
+          0
+        ],
+        "vu1_interpreted_calls": 0,
+        "RAM_SHA256": "542f11fac4e74818a1aaf235cf8c1e648d20ebde59e8d3e29c6cfb184c917b06",
+        "PCM_WAV_SHA256": "3a52b7730ccaaf4b3a37d8ba4dab82027b27f65455d8ac7ff59b9108b8da2b1f",
+        "sample_frames": 1196736
+      },
+      "runs": [
+        {
+          "scale": 2,
+          "runtime_log_SHA256": "9a5ee471bb275782ab6544a73317f480517667b92029a1f41bb3a123981e9f20"
+        },
+        {
+          "scale": 3,
+          "runtime_log_SHA256": "ea3366ef728533c246c751a881f86f9644737f6bd3bfc487f074a4193e0cfecf"
+        },
+        {
+          "scale": 4,
+          "runtime_log_SHA256": "efe931a0989a8ae0e4e6e78dcc4a22bd41f18518fb13f4eba28857cbcd569deb"
+        }
+      ]
+    },
+    "gow2": {
+      "source_ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "runner_SHA256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "preserved_files": 11,
+      "outputs_equal_across_scales": {
+        "stop": [
+          1500,
+          7383114363,
+          "frame limit reached"
+        ],
+        "GS": [
+          1500,
+          290150480,
+          4867770,
+          0
+        ],
+        "vu1_interpreted_calls": 0,
+        "RAM_SHA256": "02cfdda0dcbfdd213199aa39ac731506ec50763a617792bf8d7a32c169b37f35",
+        "PCM_WAV_SHA256": "68fbf33efcc48f733b65bf5df65845d8b05337a96caa1118ac018190d8257f6d",
+        "sample_frames": 1197568
+      },
+      "runs": [
+        {
+          "scale": 2,
+          "runtime_log_SHA256": "e19411f56960d8221fb6453c5c90cd5e611c691534812642ac984b61e9a53b29"
+        },
+        {
+          "scale": 3,
+          "runtime_log_SHA256": "7b886b79947a61684c1f5a6248e7726a1c2a90409d149ad73e91e75472692f40"
+        },
+        {
+          "scale": 4,
+          "runtime_log_SHA256": "8370e411b33831dbf2177f25cc8455bf84c11045518476df6d31dbddd725010a"
+        }
+      ]
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1069-macos-retail-default-scales/C1069-macos-retail-default-scales-proof.zip",
+    "bytes": 31003,
+    "entries": 47,
+    "sha256": "692f1256fb3888f86f2745323f52f5f971edb8f2bf99803ed231690056c8574f"
+  },
+  "retention": {
+    "allocated_bytes_moved": 543862784,
+    "receipt": ".work/m7-closeout/2026-12-21/C1069-macos-retail-default-scales/scratch.retired.json"
+  },
+  "limits": [
+    "The six headless reopens use the existing native caches and end at their guest frame limit.",
+    "The test checks effective internal scale and equality of counters, memory and PCM within each game. Presentation timing, 4K output, physical CoreAudio and listening on playback have separate acceptance."
+  ],
+  "reproduction": [
+    "Keep the C1054 candidate ZIP, C1058 reopen.py and evidence, the C960 proof and retired scratch, and the original read-only game inputs. C1058 documents how to regenerate the earlier inputs if needed.",
+    "Restore scales.py from the proof in a fresh sibling of C1058. Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 768 --reserve-mib 20480 --prefix ps2-c1069-mac.",
+    "Run python3 -B <case>/scales.py on ARM64 macOS with sandbox-exec available. Verify the ZIP, raw dump hashes and exit receipts before retiring scratch."
+  ]
+}

@@ -2418,6 +2418,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O runner registrado retoma Rhodes de 1× a 4× sem janela, com zero
   chamadas VU1 interpretadas, ciclos, tráfego GIF, RAM e PCM preservados.
   [C1038](evidence/macos-rhodes-native-package-c1038.json).
+  O C1069 usa a CLI padrão do ZIP ARM64 `677d06f` para reabrir os dois
+  GoWs em 2×, 3× e 4×. Para cada jogo, os três boots sem janela de 1.500
+  quadros mantêm ciclos, contadores do GS, RAM e PCM idênticos.
+  [C1069](evidence/macos-retail-default-scales-c1069.json).
   No C762, a luta junto à placa de Atenas registra 76 chamadas VU1
   interpretadas em Metal 2×. Uma repetição grava um programa VU1
   e conserva o estado final, os ciclos, 17 capturas e o cartão.

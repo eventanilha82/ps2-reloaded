@@ -102,6 +102,10 @@ motores e mecanismos com uma terceira ISO comercial.
   ZIP extraído. Em 1× a 4×, os quatro replays sem janela zeram a
   interpretação da VU1 e conservam ciclos, tráfego GIF, RAM final e PCM.
   [C1038](evidence/macos-rhodes-native-package-c1038.json).
+  O C1069 reabre os caches dos dois GoWs com a CLI padrão do ZIP
+  `677d06f`. Os seis boots em 2×, 3× e 4× conservam, por jogo, os 1.500
+  quadros, ciclos, contadores do GS, RAM e PCM, com zero interpretação VU1.
+  [C1069](evidence/macos-retail-default-scales-c1069.json).
   O runner Metal atualizado no C808 programa `SMODE1` na chamada
   `SetGsCrt`. Em GoW I, a chamada real remove a faixa na captura sem
   janela da cinemática de Atenas. No C809, a abertura de GoW II em 2×

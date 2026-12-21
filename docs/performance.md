@@ -252,6 +252,14 @@ coincidem nas comparações de mesma escala em 2× e 4×. A cadência exibida,
 a escuta e a saída UHD desse runner permanecem abertas.
 [Medições no ZIP extraído](evidence/macos-rhodes-native-package-c1038.json).
 
+O C1069 verifica as escalas efetivas de 2×, 3× e 4× no fluxo padrão do
+ZIP ARM64 `677d06f`, a partir dos caches dos dois GoWs. Cada abertura
+termina no limite de 1.500 quadros sem janela. Para cada jogo, os ciclos,
+todos os contadores do GS, os 36 MiB de memória e o PCM coincidem nas três
+escalas, com zero chamadas VU1 interpretadas. A cadência exibida, a saída
+4K e a escuta em CoreAudio têm aceites próprios.
+[C1069](evidence/macos-retail-default-scales-c1069.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,
