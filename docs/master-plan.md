@@ -1444,6 +1444,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   o alinhamento lateral até X −3138,57 e Z −1334,77. A abertura ainda
   aparece na captura e as duas estátuas ficam no piso.
   [C1089](evidence/gow1-athens-harpy-hall-left-statue-floor-route-c1089.json).
+  No C1090, o Reloaded recupera a pegada pelo lado oposto da peça e
+  o PCSX2 testa os dois sentidos de alinhamento lateral. O comando
+  diagonal final desloca as peças no eixo Z em 22,53 e 51,12 unidades,
+  respectivamente, a partir de poses distintas. A interrupção de novos
+  surgimentos de harpias e a saída do salão seguem abertas.
+  [C1090](evidence/gow1-athens-harpy-hall-left-opening-c1090.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
