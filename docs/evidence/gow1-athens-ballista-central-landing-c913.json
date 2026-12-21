@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "id": "C913",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Reposition the ballista at the entrance to the rotation chamber in headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-ballista-corner-c912.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "back-out-and-adjust": "The same held R2 and backward, leftward and forward inputs move the cart away from the right wall and bring it to the center of the landing. Its final position is outside the chamber near the two barrels in both sets of captures.",
+    "clear-doorway-barrel": "From the landing checkpoints both runs enter the chamber on foot and show attacks near the entry pillar. The samples do not establish that the barrel broke or that the cart crossed the doorway."
+  },
+  "landing_checkpoints": {
+    "reloaded": {
+      "frame": 59925,
+      "stop": [
+        59926,
+        294843096362,
+        "frame limit reached"
+      ],
+      "seed_sha256": "5596a9b025c46052ee2af808404c2338dc989ddf02dd7f042a4731de267faee0",
+      "sha256": "cda13e668e8c33f892753bbd0262e2fe70c98235e027727bfb57b513174563f4",
+      "bytes": 44610475,
+      "state_member": "native/back-out-and-adjust/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_meter_value": 20,
+      "captures": [
+        {
+          "member": "native/back-out-and-adjust/frames/frame_59136.ppm",
+          "sha256": "285770b0665440ee9e24296dec9d67960221e80dfa39ae598c5c923a76cf381e"
+        },
+        {
+          "member": "native/back-out-and-adjust/frames/frame_59664.ppm",
+          "sha256": "286e97ee4696ebaff7fc9eb124299566ecb73bf5185dc45dcf1b104f611f6863"
+        },
+        {
+          "member": "native/back-out-and-adjust/frames/frame_59796.ppm",
+          "sha256": "ef040db13d54fe8277196b26410d3a406bebf269fe31d09f7f14e63eb1ad3dca"
+        }
+      ],
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 11180,
+      "stop": [
+        11180,
+        55006616991,
+        "frame limit reached"
+      ],
+      "seed_sha256": "26cb57678a98a699155784827a1b0d8a5eee0d537c54986cea828ddd0860e6e5",
+      "sha256": "286438225ee250101c2d8937645c40110276ceb1bc384a5b766018542f5eb4b3",
+      "bytes": 16840673,
+      "state_member": "pcsx2/back-out-and-adjust/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_meter_value": 24,
+      "captures": [
+        {
+          "member": "pcsx2/back-out-and-adjust/frames/God of War_frame10428.png",
+          "sha256": "69c8f75c795a4c6faf696058fa4a24e61979aa162eadcc9ede0995801d306d0a"
+        },
+        {
+          "member": "pcsx2/back-out-and-adjust/frames/God of War_frame10956.png",
+          "sha256": "4981842e8adc2c13912581313a94b49c519708a11731a024f8589897191c5a2a"
+        },
+        {
+          "member": "pcsx2/back-out-and-adjust/frames/God of War_frame11088.png",
+          "sha256": "236acb153033392dddfdfabfd597e71e0867f6ad7049bf99fa31fa070947f32a"
+        }
+      ]
+    }
+  },
+  "doorway_attack_stops": {
+    "reloaded": {
+      "stop": [
+        60236,
+        296368333563,
+        "frame limit reached"
+      ],
+      "seed_sha256": "cda13e668e8c33f892753bbd0262e2fe70c98235e027727bfb57b513174563f4",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_meter_value": 20,
+      "captures": [
+        {
+          "member": "native/clear-doorway-barrel/frames/frame_60125.ppm",
+          "sha256": "dbe88bc2ea2866fd67fc1d2b85d9081970023dec87fa9ab8a4f1bcde1ff92680"
+        },
+        {
+          "member": "native/clear-doorway-barrel/frames/frame_60236.ppm",
+          "sha256": "c53a7d8705c611107f4033f5ac7423b691a9996de6b2e62796e74e093c118dd8"
+        }
+      ],
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "stop": [
+        11490,
+        56531854191,
+        "frame limit reached"
+      ],
+      "seed_sha256": "286438225ee250101c2d8937645c40110276ceb1bc384a5b766018542f5eb4b3",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_meter_value": 24,
+      "captures": [
+        {
+          "member": "pcsx2/clear-doorway-barrel/frames/God of War_frame11359.png",
+          "sha256": "65e1decab6b059bc220359b0aa06d40305d61417c3b138842d16978b50210771"
+        },
+        {
+          "member": "pcsx2/clear-doorway-barrel/frames/God of War_frame11470.png",
+          "sha256": "e469adc24e60b781d0553e8165705e6c1b2dce876dc61c6c6265d7d535d6dd13"
+        }
+      ]
+    }
+  },
+  "proofs": {
+    "C913": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C913-athens-ballista-clear-corner/C913-athens-ballista-clear-corner-proof.zip",
+      "sha256": "c92f0a83f59b7d048796e66615c9daba91955b69b5b116e7f83753141eb1c0c7",
+      "bytes": 49371607,
+      "files": 45
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 333398016
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore missing helpers by path and hash in manifest.json. Keep the C886 card proof and the C912 proof and qualified.json at the paths selected by inputs.json.",
+    "case": [
+      "Use a fresh .work/m5-hydra-phase/2026-12-20/C913-athens-ballista-clear-corner directory with no source.json or output ZIP. Keep the original ZIP outside the fresh case and extract run.py, inputs.json, selection.json and both plans from method/ by basename.",
+      "Reserve 448 MiB with an 18 GiB reserve and prefix ps2-c913-mac. Run prepare, then native and pcsx2 with back-out-and-adjust.json and clear-doorway-barrel.json in that order. Run seal and verify the proof before retiring scratch.",
+      "The continuation states are from back-out-and-adjust.json. The doorway attack is a separate replay from those states."
+    ]
+  },
+  "limits": "The cart is centered on the landing before the crossing. The crossing, plate placement, lever actuation and combat victory remain open."
+}

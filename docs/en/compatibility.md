@@ -408,8 +408,19 @@ The cart goes through the doorway in both runtimes. The tutorial appears
 and the R2 and Cross sequence sends the ballista down the ramp.
 [Ramp kick](../evidence/gow1-athens-ballista-corridor-c904.json).
 Both then walk through the right-hand opening to the rotation chamber.
-Moving the ballista into the chamber remains open.
 [Rotation chamber](../evidence/gow1-athens-rotation-chamber-c905.json).
+From the corridor entrance, both hold R2 and push the ballista down the
+ramp. The turn attempt ends against the wall, still in the corridor.
+[Transport to the corner](../evidence/gow1-athens-ballista-corner-c912.json).
+The same backing and alignment inputs center the cart in front of the
+opening in both runtimes. The cart is still on the corridor side.
+[Landing alignment](../evidence/gow1-athens-ballista-central-landing-c913.json).
+A short pull back and a longer lateral input move the cart across the
+threshold. Both retain checkpoints on the chamber side of the entrance.
+[Doorway crossing](../evidence/gow1-athens-ballista-doorway-c914.json).
+The interior view confirms the ballista in the rotation chamber in both
+runtimes. New checkpoints stop by the left wall, short of the plate.
+[Ballista inside the chamber](../evidence/gow1-athens-ballista-chamber-c916.json).
 Both runtimes retreat before the enemy charge and end with combat still
 active. In separate replays from the handles, both jump into the side
 chamber and show the R2 prompt with their starting health preserved.

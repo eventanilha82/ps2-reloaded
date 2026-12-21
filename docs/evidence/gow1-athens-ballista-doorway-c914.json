@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "id": "C914",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Offset the ballista from the far wall and move it across the rotation chamber entrance in headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-ballista-central-landing-c913.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "offset-from-wall": "Both runs back the cart away from the far wall and push it laterally to the doorway. The final captures show the cart at the threshold.",
+    "extend-through-door": "From the same C913 states, the longer run extends the R2 hold from 543 to 930 frames and the right input from 308 to 680 frames, then adds a 91-frame forward input. The later samples in both runtimes show the player and cart farther across the doorway on the chamber side, still near the entrance."
+  },
+  "offset_stops": {
+    "reloaded": {
+      "stop": [
+        60496,
+        297647564767,
+        "frame limit reached"
+      ],
+      "seed_sha256": "cda13e668e8c33f892753bbd0262e2fe70c98235e027727bfb57b513174563f4",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/offset-from-wall/frames/frame_60300.ppm",
+          "sha256": "9e493875dd4f9421ae2de6e2117916b9ddca959981db929bea5674153a0245f5"
+        },
+        {
+          "member": "native/offset-from-wall/frames/frame_60434.ppm",
+          "sha256": "3a2413de8364ed4d468a10d5ae258cb69560a15acb2c918225997c4c8b5abdad"
+        }
+      ],
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "stop": [
+        11750,
+        57811085391,
+        "frame limit reached"
+      ],
+      "seed_sha256": "286438225ee250101c2d8937645c40110276ceb1bc384a5b766018542f5eb4b3",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/offset-from-wall/frames/God of War_frame11591.png",
+          "sha256": "291ec6842e44b811769a244f9dd2e1d2f55afea932c079d865ace112f52d6097"
+        },
+        {
+          "member": "pcsx2/offset-from-wall/frames/God of War_frame11725.png",
+          "sha256": "211147aee1667f739094c98b0743a7fcc40e2deefa47bee64256d826f410904a"
+        }
+      ]
+    }
+  },
+  "doorway_checkpoints": {
+    "reloaded": {
+      "frame": 60885,
+      "stop": [
+        60886,
+        299566411561,
+        "frame limit reached"
+      ],
+      "seed_sha256": "cda13e668e8c33f892753bbd0262e2fe70c98235e027727bfb57b513174563f4",
+      "sha256": "49a0cd310f3fd2db579a6b71d2fbdcb7556ad9edde0a4354fa435d75c3a8eae4",
+      "bytes": 45686099,
+      "state_member": "native/extend-through-door/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_meter_value": 20,
+      "captures": [
+        {
+          "member": "native/extend-through-door/frames/frame_60610.ppm",
+          "sha256": "6a184972db2c39a69fd085cd472269ca0b346a97fe67669886f6087473a8c147"
+        },
+        {
+          "member": "native/extend-through-door/frames/frame_60830.ppm",
+          "sha256": "81789e6f379b29fc44fd86b830ac19772b39251e497f9401ac3bcf3f33425517"
+        }
+      ],
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 12140,
+      "stop": [
+        12140,
+        59729932191,
+        "frame limit reached"
+      ],
+      "seed_sha256": "286438225ee250101c2d8937645c40110276ceb1bc384a5b766018542f5eb4b3",
+      "sha256": "b2c2b87c24605d159ca489e6545b780dd776d2797ea5797ecb4db51032b5e5ac",
+      "bytes": 17233404,
+      "state_member": "pcsx2/extend-through-door/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "health_meter_value": 24,
+      "captures": [
+        {
+          "member": "pcsx2/extend-through-door/frames/God of War_frame11880.png",
+          "sha256": "bdcce7571b390720711343f6b2543b8a0f4a55e8c2e5c2083e9ffe5efa393c28"
+        },
+        {
+          "member": "pcsx2/extend-through-door/frames/God of War_frame12100.png",
+          "sha256": "62312a9147d092fe41500f95cdf0fde7dfc7a434f0ce92d418702d8ff08b48ba"
+        }
+      ]
+    }
+  },
+  "proofs": {
+    "C914": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C914-athens-ballista-doorway-offset/C914-athens-ballista-doorway-offset-proof.zip",
+      "sha256": "0950323def50146118053fb26d23aaadb67e9c8e497228310d864083867b8e83",
+      "bytes": 52909711,
+      "files": 46
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 334327808
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Use the pinned runners and C886 card. Restore helpers from manifest.json and keep the C913 proof and qualified.json at the paths selected by inputs.json.",
+    "case": [
+      "Use a fresh .work/m5-hydra-phase/2026-12-20/C914-athens-ballista-doorway-offset directory with no source.json or output ZIP. Keep the original proof outside the fresh directory. Extract run.py, inputs.json, selection.json and both plans from method/ by basename.",
+      "Reserve 448 MiB with an 18 GiB floor and prefix ps2-c914-mac. Run prepare, then native and pcsx2 with offset-from-wall.json and extend-through-door.json. Verify and seal before retiring scratch.",
+      "Use the extend-through-door checkpoints to resume by the entrance."
+    ]
+  },
+  "limits": "The paired captures establish transportation across the threshold. The precise final position relative to the rotation plate, lever actuation, rotation and campaign progression remain open."
+}

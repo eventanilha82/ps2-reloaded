@@ -1024,8 +1024,8 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C904](evidence/gow1-athens-ballista-corridor-c904.json).
   Em C905, o PCSX2 passa pela abertura à direita e chega à porta lateral
   sobre a plataforma. O Reloaded passa pelo barril, cruza a mesma
-  abertura e alcança o corredor central da sala. O transporte da balista
-  até a plataforma e a rotação seguem abertos.
+  abertura e alcança o corredor central da sala. Nessa rodada, o
+  carrinho fica no corredor.
   [C905](evidence/gow1-athens-rotation-chamber-c905.json).
   Em C906, 20 toques de R2 a cada sete quadros erguem parcialmente a porta
   lateral nos dois runtimes. A porta desce quando a sequência termina.
@@ -1045,6 +1045,21 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   de combate do C909 mostra a tela escurecer em vermelho no Reloaded,
   enquanto o PCSX2 segue lutando. O acionamento da alavanca e a rotação
   continuam abertos. [C909/C910](evidence/gow1-athens-helmet-lever-probes-c910.json).
+  No C912, os dois retomam da entrada do corredor e levam a balista
+  à curva da rampa mantendo R2 pressionado. O mesmo ajuste à esquerda,
+  avanço e tentativa de virar à direita terminam junto à parede do
+  corredor. [C911/C912](evidence/gow1-athens-ballista-corner-c912.json).
+  No C913, os mesmos comandos de recuo e alinhamento tiram a balista da
+  parede e a centralizam no patamar diante da abertura nos dois runtimes.
+  O replay de ataque mostra Kratos entrando a pé, com o carrinho ainda
+  do lado do corredor. [C913](evidence/gow1-athens-ballista-central-landing-c913.json).
+  No C914, os dois recuam novamente e deslocam a balista lateralmente
+  pelo batente. As capturas com o comando prolongado mostram o carrinho
+  pelo lado da sala, junto à entrada. [C914](evidence/gow1-athens-ballista-doorway-c914.json).
+  No C915, as capturas internas mostram a balista dentro da sala de
+  rotação nos dois runtimes. O C916 aproxima o carrinho da placa pela
+  faixa esquerda. Os checkpoints finais param antes do disco, que
+  continua visível vazio. [C915/C916](evidence/gow1-athens-ballista-chamber-c916.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

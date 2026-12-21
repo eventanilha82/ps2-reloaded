@@ -403,8 +403,19 @@ A balista passa pela porta nos dois runtimes. O tutorial aparece e a
 sequência de R2 e Cruz faz a balista descer a rampa.
 [Chute na rampa](evidence/gow1-athens-ballista-corridor-c904.json).
 Depois, os dois chegam a pé à sala de rotação pela abertura à direita.
-O transporte da balista para a sala segue aberto.
 [Sala de rotação](evidence/gow1-athens-rotation-chamber-c905.json).
+Retomando na entrada do corredor, os dois descem a rampa com a balista
+mantendo R2 pressionado. A tentativa de curva termina junto à parede,
+ainda no corredor. [Transporte até a curva](evidence/gow1-athens-ballista-corner-c912.json).
+Os mesmos comandos de recuo e alinhamento centralizam a balista diante
+da abertura nos dois runtimes. A balista ainda está do lado do corredor.
+[Alinhamento no patamar](evidence/gow1-athens-ballista-central-landing-c913.json).
+Um recuo curto e um deslocamento lateral mais longo levam o carrinho
+através do batente. Ambos guardam posições pelo lado interno da entrada.
+[Travessia do batente](evidence/gow1-athens-ballista-doorway-c914.json).
+A vista interna confirma a balista na sala de rotação nos dois runtimes.
+Os novos checkpoints ficam junto à parede esquerda, antes da placa.
+[Balista na sala](evidence/gow1-athens-ballista-chamber-c916.json).
 Os dois runtimes recuam antes da investida e a luta segue ativa.
 Em replays separados a partir dos puxadores, ambos saltam para
 dentro da sala lateral e exibem o aviso de R2 com a vida inicial preservada.

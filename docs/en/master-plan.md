@@ -1017,8 +1017,8 @@ open while independent work may continue.
   [C904](../evidence/gow1-athens-ballista-corridor-c904.json).
   In C905, PCSX2 walks through the right-hand opening to the side door
   and stands on the platform. Reloaded passes the barrel, crosses the
-  same opening, and reaches the center aisle. Moving the cart to the
-  platform and rotating it remain open.
+  same opening, and reaches the center aisle. The cart stays in the
+  corridor in these runs.
   [C905](../evidence/gow1-athens-rotation-chamber-c905.json).
   In C906, twenty R2 presses seven frames apart partly raise the side door
   in both runtimes. The door lowers after the sequence ends.
@@ -1038,6 +1038,21 @@ open while independent work may continue.
   separate C909 fight shows the screen fading red in Reloaded, while
   PCSX2 is still fighting. Lever actuation and rotation remain open.
   [C909/C910](../evidence/gow1-athens-helmet-lever-probes-c910.json).
+  In C912, both resume from the corridor entrance and hold R2 to push the
+  ballista down the ramp to the corner. The same left adjustment, forward
+  push, and right-turn attempt end against the corridor wall.
+  [C911/C912](../evidence/gow1-athens-ballista-corner-c912.json).
+  In C913, the same backing and alignment inputs move the ballista away
+  from the wall and center it on the landing in both runtimes. The attack
+  replay shows Kratos entering on foot while the cart stays in the corridor.
+  [C913](../evidence/gow1-athens-ballista-central-landing-c913.json).
+  In C914, both pull away from the far wall again and move the ballista
+  sideways through the doorway. The longer input shows the cart on the
+  chamber side near the entrance. [C914](../evidence/gow1-athens-ballista-doorway-c914.json).
+  In C915, interior captures show the ballista inside the rotation
+  chamber in both runtimes. C916 approaches the plate along the left
+  side. The final checkpoints stop short of the plate, which remains
+  visibly clear. [C915/C916](../evidence/gow1-athens-ballista-chamber-c916.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
