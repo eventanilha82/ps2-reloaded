@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "id": "C1060",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-harpy-hall-statue-c1053.json",
+  "scope": "GoW I SCUS-97399. Compare the right statue at the platform edge with harpies active.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 7540,
+        "bytes": 44945724,
+        "sha256": "929a8653664b09cb3abf2358aecf48d35892e65cd85ffa3a82deab33136e00a2",
+        "member": "native/pull-right-statue/end.state"
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stages": {
+        "pull-to-edge": {
+          "plan": "method/pull-to-edge.json",
+          "seed": "raised-statue",
+          "input_axes": [
+            "9:ly:255:138"
+          ],
+          "input_buttons": [
+            "1:r2:166"
+          ],
+          "frame_limit": 180,
+          "seed_sha256": "929a8653664b09cb3abf2358aecf48d35892e65cd85ffa3a82deab33136e00a2",
+          "stop": [
+            7721,
+            37988231763,
+            "frame limit reached"
+          ],
+          "frame": 7720,
+          "state_sha256": "937006d30a62c3d36f40b551023d814194a5255abfadbf15d7a7618ce8ee0f87",
+          "ee_cycle_delta": 885621600,
+          "captures": [
+            {
+              "member": "native/pull-to-edge/frames/frame_07560.ppm",
+              "sha256": "7d128c5ad462320bcb30a26fb414bc853bb0701f849abfbbf2201b07aa7dba3d"
+            },
+            {
+              "member": "native/pull-to-edge/frames/frame_07680.ppm",
+              "sha256": "0eea278f95c60c12fcb5d04f3865037b711564b1bbe789264601ed957816bacc"
+            },
+            {
+              "member": "native/pull-to-edge/frames/frame_07710.ppm",
+              "sha256": "2a79679d9ffa4de4edf05e5f96434298154728c74642926f70ac0dabc70c3fb9"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 7720,
+        "bytes": 45049880,
+        "sha256": "937006d30a62c3d36f40b551023d814194a5255abfadbf15d7a7618ce8ee0f87",
+        "member": "native/pull-to-edge/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 7540,
+        "bytes": 15392673,
+        "sha256": "1e756f4164e2e22bbe5f5ca54ce5f94e8e983fb2417ede8e9cbf72bc0aa17de0",
+        "member": "pcsx2/pull-right-statue/reference-end.p2s"
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "stages": {
+        "pull-to-edge": {
+          "plan": "method/pull-to-edge.json",
+          "seed": "raised-statue",
+          "input_axes": [
+            "9:ly:255:138"
+          ],
+          "input_buttons": [
+            "1:r2:166"
+          ],
+          "frame_limit": 180,
+          "seed_sha256": "1e756f4164e2e22bbe5f5ca54ce5f94e8e983fb2417ede8e9cbf72bc0aa17de0",
+          "stop": [
+            7720,
+            37983002445,
+            "frame limit reached"
+          ],
+          "frame": 7720,
+          "state_sha256": "e9a27f3f9114a6a93efa7b95e4ed6f4113102856a9e96c10f46339c50fff9dca",
+          "ee_cycle_delta": 885621600,
+          "captures": [
+            {
+              "member": "pcsx2/pull-to-edge/frames/God of War_frame07560.png",
+              "sha256": "d5a3123caaa609e79d1823c007835d3b8e7406da95e97b3a47beab3c74d99e50"
+            },
+            {
+              "member": "pcsx2/pull-to-edge/frames/God of War_frame07590.png",
+              "sha256": "7eba1618ab59dac4d088ff8144f62c5305bc916ea9005a64eb479e99d26be68c"
+            },
+            {
+              "member": "pcsx2/pull-to-edge/frames/God of War_frame07710.png",
+              "sha256": "10122ffc38fde7dc5638834616bd21ecdd31a1c62ba0f92852449df0b2389d53"
+            }
+          ]
+        },
+        "guard-then-pull": {
+          "plan": "method/guard-then-pull.json",
+          "seed": "raised-statue",
+          "input_axes": [
+            "57:ly:255:140"
+          ],
+          "input_buttons": [
+            "1:l1:34",
+            "39:r2:177"
+          ],
+          "frame_limit": 230,
+          "seed_sha256": "1e756f4164e2e22bbe5f5ca54ce5f94e8e983fb2417ede8e9cbf72bc0aa17de0",
+          "stop": [
+            7770,
+            38229008445,
+            "frame limit reached"
+          ],
+          "frame": 7770,
+          "state_sha256": "87055ca3caf4df6f8c8202f918cf82cc20c6b4d27ba543c6aa42d05622084163",
+          "ee_cycle_delta": 1131627600,
+          "captures": [
+            {
+              "member": "pcsx2/guard-then-pull/frames/God of War_frame07595.png",
+              "sha256": "91a25065a34ced232406f0a08ab5c51571646a9b08fc698c25060b3b2ec4bc78"
+            },
+            {
+              "member": "pcsx2/guard-then-pull/frames/God of War_frame07665.png",
+              "sha256": "95af8bb2703c1862cc1b618065e718140a64e092f0e500119346d60be81d73c8"
+            },
+            {
+              "member": "pcsx2/guard-then-pull/frames/God of War_frame07735.png",
+              "sha256": "a93b07b32cc4acf33335b37ef67c07dd842d2c2d6d6ddcaa9292dd737f95af89"
+            }
+          ]
+        },
+        "regrab-between-pulls": {
+          "plan": "method/regrab-between-pulls.json",
+          "seed": "raised-statue",
+          "input_axes": [
+            "57:ly:255:55",
+            "183:ly:255:109"
+          ],
+          "input_buttons": [
+            "1:l1:34",
+            "39:r2:86",
+            "130:l1:28",
+            "164:r2:151"
+          ],
+          "frame_limit": 330,
+          "seed_sha256": "1e756f4164e2e22bbe5f5ca54ce5f94e8e983fb2417ede8e9cbf72bc0aa17de0",
+          "stop": [
+            7870,
+            38721020445,
+            "frame limit reached"
+          ],
+          "frame": 7870,
+          "state_sha256": "446cf4a836c0dd8ce1d737ec946caf57b7b88517ecc969a40fc86ba1bcc4733c",
+          "ee_cycle_delta": 1623639600,
+          "captures": [
+            {
+              "member": "pcsx2/regrab-between-pulls/frames/God of War_frame07650.png",
+              "sha256": "568a7e4671a232fec2c23b29ab8f78063424044921d4d3d99e34f30ddf179160"
+            },
+            {
+              "member": "pcsx2/regrab-between-pulls/frames/God of War_frame07695.png",
+              "sha256": "367e37e0348acd34110877afa893f86b69fadaa2438231bc633f476599ed0716"
+            },
+            {
+              "member": "pcsx2/regrab-between-pulls/frames/God of War_frame07830.png",
+              "sha256": "6baf9a45fd389e523d1a2f652f8f79851bcf0eb07f66d3137a1307fd6f139fea"
+            }
+          ]
+        },
+        "settle-then-regrab": {
+          "plan": "method/settle-then-regrab.json",
+          "seed": "raised-statue",
+          "input_axes": [
+            "57:ly:255:55",
+            "235:ly:255:92"
+          ],
+          "input_buttons": [
+            "1:l1:34",
+            "39:r2:80",
+            "130:l1:70",
+            "213:r2:123"
+          ],
+          "frame_limit": 350,
+          "seed_sha256": "1e756f4164e2e22bbe5f5ca54ce5f94e8e983fb2417ede8e9cbf72bc0aa17de0",
+          "stop": [
+            7890,
+            38819422845,
+            "frame limit reached"
+          ],
+          "frame": 7890,
+          "state_sha256": "d725308c4ab1e281badbabddfb062df7b11671f3b9ebdcea3b942c212007ffc9",
+          "ee_cycle_delta": 1722042000,
+          "captures": [
+            {
+              "member": "pcsx2/settle-then-regrab/frames/God of War_frame07644.png",
+              "sha256": "f539b6f803c29c6c2c1c81479ef0e966ebd955cbe31899e4c58fd3f597efc66a"
+            },
+            {
+              "member": "pcsx2/settle-then-regrab/frames/God of War_frame07770.png",
+              "sha256": "230c54c2a46d8848c2bb8c6c14e0271058b5e9ea51b8636662e3154d8ddcd5bb"
+            },
+            {
+              "member": "pcsx2/settle-then-regrab/frames/God of War_frame07854.png",
+              "sha256": "56d876464fbc3d47c201364c75a080319201ecde86ebec36104f2e2454530e13"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 7720,
+        "bytes": 15431592,
+        "sha256": "e9a27f3f9114a6a93efa7b95e4ed6f4113102856a9e96c10f46339c50fff9dca",
+        "member": "pcsx2/pull-to-edge/reference-end.p2s",
+        "ee_ram_sha256": "e13aae6152b191cd12fc4f6efedf8a1d4a45cbe62e6fd6daaa2c3fe22c832859"
+      }
+    }
+  },
+  "observations": [
+    "The shared 180-frame input holds R2 and pulls back. In Reloaded, frame 7710 shows the statue below the platform edge together with Kratos. In PCSX2, Kratos descends while the statue remains on the platform.",
+    "Both runs advance the published EE stop counter by 885621600 cycles from their own starting counters and save frame 7720. The starting checkpoints have 20 and 10 health.",
+    "The three PCSX2 retries use defense and different R2 press windows from its same starting checkpoint. The statue remains on the platform in their final captures. Health is 10, 10 and 9 respectively.",
+    "The two mounted C1049 test cards and their original inputs retain their hashes."
+  ],
+  "limits": [
+    "The observations cover the drop attempt during combat from two independently resumed states. Landing and placing the statues and stopping the harpy spawns remain open."
+  ],
+  "relative_inputs_equal": false,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "pull-to-edge": 0
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1060-athens-harpy-hall-drop/C1060-athens-harpy-hall-drop-proof.zip",
+    "sha256": "2087ee5bb1873506549d923392f4cd22b90bf45232f843d5195595314fa0a2de",
+    "bytes": 44460615,
+    "files": 56
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 357982208
+  },
+  "reproduction": [
+    "Keep the C1053 proof and qualified index, the crossed C1049 card proof and index, the C1053/C1052/C1051/C1050 replay imports and C871 guard, the C417 reference and the native profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1053-athens-harpy-hall-platform. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1060-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "shared_input_stages": [
+    "pull-to-edge"
+  ],
+  "ee_cycle_delta_method": "Subtract the starting published EE stop counter from the ending counter within each runtime."
+}

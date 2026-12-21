@@ -1351,8 +1351,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ficam junto à parede lateral. No C1052, os dois passam pelo centro da
   piscina e cruzam os degraus abaixo das estátuas. No C1053, eles sobem
   à plataforma e puxam a estátua da direita para a frente. Os cartões
-  ficam íntegros. Levar as estátuas até as aberturas segue pendente.
+  ficam íntegros. No C1060, os mesmos 180 quadros de comandos levam
+  Kratos e a estátua direita abaixo da borda no Reloaded. No PCSX2,
+  Kratos desce e a estátua fica na plataforma, inclusive nos três
+  ensaios de retomada do R2. O contador EE avança 885.621.600 ciclos
+  em cada replay de 180 quadros, a partir de seu próprio checkpoint.
+  Levar as estátuas até as aberturas segue pendente.
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
+  [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
