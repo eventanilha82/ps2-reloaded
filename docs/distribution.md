@@ -42,6 +42,13 @@ instalação com manifesto misto e preserva sete arquivos de cache e
 persistência por SHA-256 e horário de modificação. O perfil sintético
 reabre com 47.185.922 ciclos antes e depois. A CLI atual passa os controles
 de prazo e atualização incremental em Metal. [C1000](evidence/macos-arm64-aligned-cli-c1000.json).
+O C1016 extrai o mesmo ZIP e testa a CLI ordinária offline com uma ISO
+sintética. `build`, `verify`, `run`, `refresh-runtime` e `compile-vu`
+passam no fluxo sem janela, com GS desligado e áudio de teste. Após a
+recompilação incremental, um processo novo verifica os valores esperados
+na RAM do EE. Cache, executável e marcador de save preservam hash e mtime
+durante a reabertura. A fixture VU foi compilada em uma etapa separada após
+a interrupção do smoke do pacote. [C1016](evidence/macos-arm64-ordinary-cli-c1016.json).
 
 O C967 gera o TAR.GZ Linux x86_64 da mesma revisão `5e4574b`.
 O Debian amd64 sob Rosetta confere 1.362 arquivos, recupera a CLI em uma

@@ -43,6 +43,13 @@ SHA-256 and modification time. The synthetic profile reopens at
 47,185,922 cycles before and after the upgrade. The current CLI passes
 the timeout and incremental build controls on Metal.
 [C1000](../evidence/macos-arm64-aligned-cli-c1000.json).
+In C1016, a fresh extraction of the same ZIP exercises the ordinary CLI
+offline with a synthetic ISO. `build`, `verify`, `run`, `refresh-runtime`
+and `compile-vu` pass headless with GS disabled and test audio. A new
+process verifies the expected EE RAM values after the incremental build.
+The cache, executable and save marker retain their hashes and modification
+times during reopening. The VU fixture was compiled separately after the
+bundled smoke stopped. [C1016](../evidence/macos-arm64-ordinary-cli-c1016.json).
 
 C967 builds the Linux x86_64 TAR.GZ from the same `5e4574b` revision.
 Debian amd64 under Rosetta verifies 1,362 files, repairs the CLI in a

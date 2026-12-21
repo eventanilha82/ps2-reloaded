@@ -104,7 +104,7 @@ código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux e Windows confirmam seleção por ambiente fora da pasta do projeto, precedência explícita e estado isolado com a CLI extraída. Os três hosts exercitam caminhos Unicode. O padrão de estado tem fixture de processo. | Instalação em máquina limpa e combinações com jogos. |
 | `-h`/`--help`, `-V`/`--version` | Aliases na suíte CLI compartilhada; dez snapshots e execução da CLI extraída dos pacotes. | Preservar a superfície ao acrescentar modos/opções. |
 | `inspect ISO` | Identidade genérica/conhecida, ELF, hashes, entrada somente leitura e recusas de metadados inválidos. | A identidade alimenta a matriz de compatibilidade por edição. |
-| `build ISO --frames N --rounds N` | Fluxo ordinário PS2 Web no smoke Mac, incluindo AOT e ciclo incremental; limites inválidos recusados. | Requalificação atual ampliada e ciclo ordinário Linux/Windows. |
+| `build ISO --frames N --rounds N` | O ZIP macOS `5e4574b` compila uma ISO sintética pelo fluxo ordinário com limite de dois quadros por rodada e teto de duas rodadas. O C1016 confere a retomada após `refresh-runtime` e `compile-vu`. [C1016](evidence/macos-arm64-ordinary-cli-c1016.json) | Ciclo ordinário em Linux e Windows e cobertura ampliada de jogos. |
 | `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Descoberta/AOT/registro próprios nos três hosts. `auto` dispensa cadastro do título. Mac e Linux comparam uma rodada à convergência em duas, sob teto três. Limites inválidos recusados antes de criar estado. | Ampliar a cobertura de jogos comerciais no modo direto. |
 | `build-gs GAME ARCHIVE` | Importação de AOT Mac com vínculo de headers, preservação do build ordinário e artefato separado. | Importação em outros hosts não é implementada. |
 | `build-gs --dependency-archives DIR` | A CLI do ZIP Windows prepara GS/SDL pelas fontes fixadas. A ausência recusa antes do staging. Os demais hosts recusam a opção. | Instalação em máquina limpa e cobertura de jogos. |
@@ -257,9 +257,10 @@ arquivos do cache mantêm SHA-256 e mtime nos dois mixers.
 
 O C602 roda `cargo check --workspace --all-targets` para
 `x86_64-pc-windows-msvc` com o Rust oficial 1.100.0 no Mac ARM64. A CLI e o
-exemplo de consumo passam a análise do alvo Windows. O teste nativo do ZIP
-atual ainda precisa executar o controle de omissão de `--spu2` em D3D12.
-[C602](evidence/windows-msvc-cross-check-c602.json).
+exemplo de consumo passam a análise do alvo Windows. O C984 omite `--spu2`
+no ZIP `5e4574b` e registra `web-recomp` nos dois GoWs em D3D12/WARP.
+[C602](evidence/windows-msvc-cross-check-c602.json) ·
+[C984](evidence/windows-x86-aligned-retail-c984.json).
 
 [Opções de execução](evidence/cli-options.json) · [Ciclo incremental](evidence/native-incremental.json) ·
 [Testes CLI](../tests/test_cli.py) · [Staging](evidence/launch-staging.json) ·

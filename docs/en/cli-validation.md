@@ -101,7 +101,7 @@ the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-
 | `--project`, `PS2RECOMP_PROJECT`, `--state-dir` | Mac, Linux and Windows confirm environment selection outside the project directory, explicit precedence and isolated state with the extracted CLI. All three hosts exercise Unicode paths. Default state has a process fixture. | Clean-host installation and game combinations. |
 | `-h`/`--help`, `-V`/`--version` | Aliases in the shared CLI suite; ten snapshots and actual extracted package CLI execution. | Preserve the surface when adding modes/options. |
 | `inspect ISO` | Generic/known identity, ELF, hashes, read-only input and malformed-metadata refusals. | Identity feeds the per-edition compatibility matrix. |
-| `build ISO --frames N --rounds N` | Ordinary PS2 Web flow in the Mac smoke, including AOT and incremental lifecycle; invalid bounds refused. | Broader current requalification and ordinary Linux/Windows lifecycle. |
+| `build ISO --frames N --rounds N` | The macOS `5e4574b` ZIP builds a synthetic ISO through the ordinary flow with a limit of two frames per round and a cap of two rounds. C1016 verifies reopening after `refresh-runtime` and `compile-vu`. [C1016](../evidence/macos-arm64-ordinary-cli-c1016.json) | Ordinary Linux and Windows lifecycle and broader game coverage. |
 | `build-gs GAME ARCHIVE --iso ISO --frames N --rounds N` | Owned discovery/AOT/registration on all three hosts. `auto` needs no title registration. Mac and Linux compare one round with convergence in two under a ceiling of three. Invalid bounds are refused before creating state. | Broaden commercial game coverage in direct mode. |
 | `build-gs GAME ARCHIVE` | Mac AOT import with header binding, preserved ordinary build and separate artifact. | Import is not implemented on other hosts. |
 | `build-gs --dependency-archives DIR` | The Windows ZIP CLI prepares GS/SDL from pinned sources. Missing inputs are refused before staging. The other hosts refuse the option. | Clean-host installation and game coverage. |
@@ -254,9 +254,10 @@ files retain their SHA-256 and mtime with both mixers.
 
 C602 runs `cargo check --workspace --all-targets` for
 `x86_64-pc-windows-msvc` with the official Rust 1.100.0 toolchain on Mac ARM64.
-The CLI and consumer example pass the Windows target check. The current Windows
-ZIP still needs the native D3D12 test that omits `--spu2`.
-[C602](../evidence/windows-msvc-cross-check-c602.json).
+The CLI and consumer example pass the Windows target check. C984 omits `--spu2`
+from the `5e4574b` ZIP commands and records `web-recomp` in both GoWs on D3D12/WARP.
+[C602](../evidence/windows-msvc-cross-check-c602.json) ·
+[C984](../evidence/windows-x86-aligned-retail-c984.json).
 
 [Run options](../evidence/cli-options.json) · [Incremental lifecycle](../evidence/native-incremental.json) ·
 [CLI tests](../../tests/test_cli.py) · [Staging](../evidence/launch-staging.json) ·

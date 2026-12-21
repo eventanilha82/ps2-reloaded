@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "C1016",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/macos-arm64-delivery-package-c960.json",
+  "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+  "scope": "Ordinary macOS ARM64 package CLI on a prepared host, from a fresh extraction with local pinned dependencies, an isolated HOME and network disabled.",
+  "package": {
+    "file": "dist/ci/macos-arm64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C960/ps2-reloaded-macos-arm64-1797831490500961000.zip",
+    "sha256": "0f432dce234bdf378900aa2f91496aad2a1c22f9ffc2daa50a35ab6a6475e230",
+    "inventory_files": 5388,
+    "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf"
+  },
+  "fixture": {
+    "kind": "original synthetic MIPS ELF in ISO9660",
+    "iso_sha256": "c0aa92cf2d726dacd2d4a187f43cd280d158a04a806e6fa0480296a8e2b222c7",
+    "vu_recording_sha256": "9feeb06ce750a37c50287a62fcd704628d59c66244c43f1ab92e2e82b0b71cd3",
+    "gs": "off",
+    "sdl_audio": "dummy"
+  },
+  "checks": [
+    "Verify the package inventory and strict ad hoc launcher signature. The sandbox denies reading the developer checkout.",
+    "The packaged smoke passes a limit of two frames per round and a cap of two discovery rounds to ordinary build. It verifies and opens the fixture, refreshes a stale staged shader, and verifies and reopens the restored runner after a corruption control.",
+    "The packaged smoke exits while building its helper fixture. The same synthetic source is compiled in a separate offline step. The packaged compile-vu builds one VU1 program, refuses a malformed recording and leaves the valid receipt available for verify and run.",
+    "A new headless runner reaches the synthetic guest Exit. Three EE memory signatures match the fixture expectations. The ordinary build receipt, executable and save marker retain their hashes and modification times across the verified reopen."
+  ],
+  "processes": {
+    "checkout-denied": {
+      "exit": 1,
+      "member": "logs/checkout-denied-process.json"
+    },
+    "extract": {
+      "exit": 0,
+      "member": "logs/extract-process.json"
+    },
+    "signature": {
+      "exit": 0,
+      "member": "logs/signature-process.json"
+    },
+    "bootstrap": {
+      "exit": 0,
+      "member": "logs/bootstrap-process.json"
+    },
+    "ordinary-smoke": {
+      "exit": 1,
+      "member": "logs/ordinary-smoke-process.json"
+    },
+    "vu-fixture-record": {
+      "exit": 0,
+      "member": "logs/vu-fixture-record-process.json"
+    },
+    "ordinary-compile-vu": {
+      "exit": 0,
+      "member": "logs/ordinary-compile-vu-process.json"
+    },
+    "ordinary-invalid-vu": {
+      "exit": 1,
+      "member": "logs/ordinary-invalid-vu-process.json"
+    },
+    "ordinary-verify": {
+      "exit": 0,
+      "member": "logs/ordinary-verify-process.json"
+    },
+    "ordinary-reopen": {
+      "exit": 0,
+      "member": "logs/ordinary-reopen-process.json"
+    }
+  },
+  "result": {
+    "packaged_smoke_sha256": "646e50a4471bd0a292eab4708f8636dbd7b4470c8598e43ecbd6927b444468b8",
+    "runner_sha256": "0c5511599cb52889243626b6ca0ca666773eac63bd94d9d1c037e8a574f312ae",
+    "cache_sha256": "27664de8b90e3b3c67737015d9f724a609ce95e601e10931b37089216c891e59",
+    "save_marker_sha256": "b48ed1895bff942135dda568a78b320ec96206710a83c3f2b9ce654d4ca45f4d",
+    "runtime_stop": "[ee] stopped after 0 frames, 322 cycles: Exit",
+    "reopen_expectations": [
+      "[ee] halted: Exit",
+      "[peek] 00102000: 0000000C 00000000 00000000 FFFFFFFF",
+      "[peek] 00102010: 40400000 00000000 00000000 00000000",
+      "[peek] 00102030: 01234567 89ABCDEF 13579BDF 2468ACE0"
+    ],
+    "preserved_across_reopen": [
+      "build.json",
+      "runner",
+      "save marker"
+    ]
+  },
+  "limits": [
+    "This covers the ordinary CLI and the synthetic guest with GS disabled and dummy audio. Native AOT import, physical audio/GPU, a separate user machine and native CI stay under their own acceptance criteria.",
+    "The original packaged smoke exits at the fixture compiler step. Its earlier controls and the completed follow-on CLI commands have separate process receipts."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1016-macos-ordinary-cli/C1016-macos-ordinary-cli-proof.zip",
+    "sha256": "0b0fba556382d0ad03f680cf243e7a68d3eca23014ecac0a581e6e3c0cce94ee",
+    "bytes": 35370,
+    "files": 51
+  },
+  "scratch": {
+    "budget_bytes": 2415919104,
+    "allocated_bytes_moved": 891039744
+  },
+  "replay_driver": {
+    "file": ".work/m7-closeout/2026-12-21/C1016-macos-ordinary-cli/replay_qualify.py",
+    "sha256": "26ffb4db2ea0aef7b5a203693c00ecaff2a439c6a85652036b39e18d68eefc8f",
+    "scope": "Replay variant that checks a preseeded wgpu ZIP in the new scratch directory before consulting the previously retired temp directory. The ZIP of evidence retains the executed qualify.py."
+  },
+  "reproduction": [
+    "Keep the C960 package, consume.py, consumer.json, bootstrap-seed.json and scratch.retired.json; C1000 qualify.py and package-input.json; and the pinned source repositories and EE inputs.",
+    "Copy replay_qualify.py as qualify.py and restore prepare-vu-fixture.sh into a fresh sibling of C960-macos-delivery. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2304 --reserve-mib 18432 --prefix ps2-c1016-mac.",
+    "Copy the wgpu ZIP named in C960 bootstrap-seed.json to the new scratch root. If its retired copy was removed, obtain the same file from the pinned URL and check the SHA-256 in that receipt before using it.",
+    "Run python3 -B <case>/qualify.py run. If the packaged smoke stops at make_vu.cpp as recorded, run /bin/sh <case>/prepare-vu-fixture.sh and python3 -B <case>/qualify.py resume against the same extraction.",
+    "Run python3 -B <case>/qualify.py seal, verify the proof and retire scratch."
+  ]
+}
