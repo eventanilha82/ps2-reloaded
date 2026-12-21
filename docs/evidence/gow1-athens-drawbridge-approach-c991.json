@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "id": "C991",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-opposite-roof-c990.json",
+  "scope": "GoW I SCUS-97399. Blue-chest magic refill, ascent of the stone ramp and approach to the drawbridge in headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "plan_order": [
+    "blue-chest.json",
+    "open-blue.json",
+    "stairs.json",
+    "drawbridge-step.json"
+  ],
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 8783,
+        "bytes": 44667476,
+        "sha256": "7b726bb39a5932a4ceb0d7de39314bb43081c2344cd8939bbb57f46977ed707a",
+        "member": "native/roof-advance/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stops": {
+        "blue-chest": {
+          "stop": [
+            8976,
+            44162982367,
+            "frame limit reached"
+          ],
+          "saved_frame": 8975,
+          "seed_sha256": "7b726bb39a5932a4ceb0d7de39314bb43081c2344cd8939bbb57f46977ed707a",
+          "health_meter": 58
+        },
+        "open-blue": {
+          "stop": [
+            9132,
+            44930521084,
+            "frame limit reached"
+          ],
+          "saved_frame": 9131,
+          "seed_sha256": "46d744a966ad322798dac4040b967ee084cf5693d9704d3f5b7c91f7d440f627",
+          "health_meter": 58
+        },
+        "stairs": {
+          "stop": [
+            9444,
+            46465598523,
+            "frame limit reached"
+          ],
+          "saved_frame": 9443,
+          "seed_sha256": "69ddfd68aa32ce99da9fbf0432c415cae871cf3e15b06c126c8cfaaf94b19d4c",
+          "health_meter": 58
+        },
+        "drawbridge-step": {
+          "stop": [
+            9700,
+            47725149245,
+            "frame limit reached"
+          ],
+          "saved_frame": 9699,
+          "seed_sha256": "c41cc1f559cfaba35f3c411fe948df85a213842f777fb14d29a5385039d64400",
+          "health_meter": 58
+        }
+      },
+      "drawbridge_checkpoint": {
+        "frame": 9699,
+        "bytes": 44722915,
+        "sha256": "6278209b2a4dba61e31ace421e5adfae16411784a03083d88a0980d4297ed2d5",
+        "member": "native/drawbridge-step/end.state"
+      },
+      "representative_captures": {
+        "blue-chest": [
+          {
+            "member": "native/blue-chest/frames/frame_08880.ppm",
+            "sha256": "8e0823411783453428f0239928195ea1a2392a203246618a86db4449ac3c843b"
+          },
+          {
+            "member": "native/blue-chest/frames/frame_08928.ppm",
+            "sha256": "6e9fffdedcde3c72e4db8c6713732b9d78eb196688db88330a9e1f3269f875bb"
+          }
+        ],
+        "open-blue": [
+          {
+            "member": "native/open-blue/frames/frame_09048.ppm",
+            "sha256": "2f47dea6b97c76f1bc49aa94a3b216cacf49aa6a87fb8d0fc4b48ed9ea5b1c57"
+          },
+          {
+            "member": "native/open-blue/frames/frame_09126.ppm",
+            "sha256": "cd49df84ee1c17fb5cfaeb14d4d0cf49266edfc03154679f598c23719b09a6f7"
+          }
+        ],
+        "stairs": [
+          {
+            "member": "native/stairs/frames/frame_09243.ppm",
+            "sha256": "a530f3e71eb2589e8ba39086588020a26d9c221b7d132933a547e74411f84b4e"
+          },
+          {
+            "member": "native/stairs/frames/frame_09321.ppm",
+            "sha256": "ea36c0fc5f45fbb50b59bb4a6fabc7c64fd30e182f30b9393ec3bfa30e878221"
+          },
+          {
+            "member": "native/stairs/frames/frame_09438.ppm",
+            "sha256": "87edd1e455cbc2f118ed6ed0f2703c20a73dba2f8726c2318dc1db7ce7e5a6e8"
+          }
+        ],
+        "drawbridge-step": [
+          {
+            "member": "native/drawbridge-step/frames/frame_09536.ppm",
+            "sha256": "dbeb721c27dd0c3471910c19072cd18db563b67a5613c046592e92589c4dadb4"
+          },
+          {
+            "member": "native/drawbridge-step/frames/frame_09632.ppm",
+            "sha256": "55145db6ff4b055a6b5ec6d04fa1cfc28c296e7a38aaab01a82327be287c72a7"
+          },
+          {
+            "member": "native/drawbridge-step/frames/frame_09696.ppm",
+            "sha256": "05dd3666b1e82f0699acfcc296fd966b6d72909baa7099013204a6d2f07d2134"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 7391,
+        "bytes": 16598292,
+        "sha256": "573de6eed4875539afa84b47d09d21ff05319e3e876e997450a325984a374af9",
+        "member": "pcsx2/roof-advance/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stops": {
+        "blue-chest": {
+          "stop": [
+            7583,
+            37308945351,
+            "frame limit reached"
+          ],
+          "saved_frame": 7583,
+          "seed_sha256": "573de6eed4875539afa84b47d09d21ff05319e3e876e997450a325984a374af9",
+          "health_meter": 68
+        },
+        "open-blue": {
+          "stop": [
+            7739,
+            38076484071,
+            "frame limit reached"
+          ],
+          "saved_frame": 7739,
+          "seed_sha256": "6c5b9ca0b1588491900b5b766fd0eef6541112b0f91ed507e4b6f386bdb83052",
+          "health_meter": 68
+        },
+        "stairs": {
+          "stop": [
+            8051,
+            39611561511,
+            "frame limit reached"
+          ],
+          "saved_frame": 8051,
+          "seed_sha256": "9d61419f7dd0eb4ad6a7aff14c7cf079be700dcc86da75509ee258baabdb6fbf",
+          "health_meter": 68
+        },
+        "drawbridge-step": {
+          "stop": [
+            8307,
+            40871112231,
+            "frame limit reached"
+          ],
+          "saved_frame": 8307,
+          "seed_sha256": "89a26ff8133cf36ffd5a7e0be5444bd114b57064b574cce7a59e5a303a91f0d0",
+          "health_meter": 68
+        }
+      },
+      "drawbridge_checkpoint": {
+        "frame": 8307,
+        "bytes": 16893808,
+        "sha256": "ea176945e8cf96aa963fd786e56d280747b484e09527bd8c516198dc1a0d2e2d",
+        "member": "pcsx2/drawbridge-step/reference-end.p2s"
+      },
+      "representative_captures": {
+        "blue-chest": [
+          {
+            "member": "pcsx2/blue-chest/frames/God of War_frame07488.png",
+            "sha256": "d4a66272579c3487249eecd5259b5f610504d6a6e0264438005f02a2f5bba27e"
+          },
+          {
+            "member": "pcsx2/blue-chest/frames/God of War_frame07536.png",
+            "sha256": "ffbbba662da9f62348390f52896ee5c108a9e6866f16df9a10ad64e176ca6483"
+          }
+        ],
+        "open-blue": [
+          {
+            "member": "pcsx2/open-blue/frames/God of War_frame07618.png",
+            "sha256": "4faadee67e8f7040258de68215851c4f620c2a0dde2f9eb3a7e0bd4315b9c560"
+          },
+          {
+            "member": "pcsx2/open-blue/frames/God of War_frame07722.png",
+            "sha256": "d1d4f961d366da223d2e63cc6a582b11059092c36de4607f2e569eca23e6680b"
+          }
+        ],
+        "stairs": [
+          {
+            "member": "pcsx2/stairs/frames/God of War_frame07839.png",
+            "sha256": "7b24d31d5b5e052ccae6bf0e4c1afafce67912004ff0d62baa02e67e629b88c7"
+          },
+          {
+            "member": "pcsx2/stairs/frames/God of War_frame07917.png",
+            "sha256": "c9db0d9add49a11a33787ca7fca5de2c53331282fb1634838ac0214d6e38c7fc"
+          },
+          {
+            "member": "pcsx2/stairs/frames/God of War_frame08034.png",
+            "sha256": "6df0e5b79add0d196f9639810350015bf45955f11c9c38ea1e5234a2c71cf8be"
+          }
+        ],
+        "drawbridge-step": [
+          {
+            "member": "pcsx2/drawbridge-step/frames/God of War_frame08160.png",
+            "sha256": "9580a4eb9ba753b57ae1cbfe2d89528f6f6ac079b61763ed005d736ac1d3f3fb"
+          },
+          {
+            "member": "pcsx2/drawbridge-step/frames/God of War_frame08224.png",
+            "sha256": "c0607c54a093f0945903be137bb684ca94ccf36244ea8c2ef858a89a9e977ca8"
+          },
+          {
+            "member": "pcsx2/drawbridge-step/frames/God of War_frame08288.png",
+            "sha256": "fcb8d276c2dbe28f022c1df3b1f680c79245d11645cb21cc2550bd2bd8eae102"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "Both reach and interact with the blue chest. A hold of R2 on resume releases blue orbs, visible at Reloaded frame 9126 and PCSX2 frame 7722.",
+    "During the next run the open chest and the refilled blue magic meter are visible at frames 9243 and 7839. The same inputs take both runtimes up the stone ramp.",
+    "Both reach the bridge approach. The R2 prompt is visible during the approach at Reloaded frame 9536 and PCSX2 frame 8160. The selected states end beside the broken column beyond the prompt. The gap remains open and the guard stays on the opposite side."
+  ],
+  "limits": [
+    "The later R2 inputs did not trigger the bridge interaction in the observed runs. The dialogue, opening and crossing the bridge and the next memory card save are pending.",
+    "The replays establish the chest, visible magic refill and ramp movement in each runtime. Cross-runtime state and timing parity remain open."
+  ],
+  "scratch": {
+    "budget_bytes": 671088640,
+    "allocated_bytes_moved": 574722048
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C991-athens-drawbridge/C991-athens-drawbridge-proof.zip",
+    "sha256": "9ad33d6a4d3765f174fe8dca65a4d4f428c59f33a25c12b5bd77f110fd8f6246",
+    "bytes": 59074663,
+    "files": 81
+  },
+  "reproduction": [
+    "Keep C990-athens-roof-vines/qualified.json, its sealed archive, the C977 save archive, and the local runners, read-only inputs and dependency chain used by C990. Restore method/run.py, method/selection.json and the four plan files from the C991 proof by basename into a fresh sibling of C990.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c991-mac. Then run python3 -B <case>/run.py prepare.",
+    "For each runtime run the four plans in the order in method/selection.json with python3 -B <case>/run.py <side> --plan <case>/<plan>. Allow each runner to use its own local process isolation. Seal with python3 -B <case>/run.py seal and verify the two selected states and card hashes before retiring scratch."
+  ]
+}

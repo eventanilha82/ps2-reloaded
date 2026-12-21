@@ -562,6 +562,10 @@ A double jump with two Cross presses 30 frames apart takes both to the
 ledge on the vine wall. On resume, forward movement and Cross take them
 onto the opposite roof. Both head toward the blue chest and staircase.
 [Opposite roof](../evidence/gow1-athens-opposite-roof-c990.json).
+Both open the blue chest and refill their magic. The same inputs take
+them up the ramp to the R2 prompt at the bridge. The checkpoints are by
+the broken column, with interaction and crossing still pending.
+[Drawbridge](../evidence/gow1-athens-drawbridge-approach-c991.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

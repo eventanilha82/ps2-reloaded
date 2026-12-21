@@ -558,6 +558,10 @@ O salto duplo com dois comandos de Cruz separados por 30 quadros leva
 os dois à borda na parede de trepadeiras. Na retomada, avanço e Cruz
 levam ao telhado oposto. Os dois seguem em direção ao baú azul e à escada.
 [Telhado oposto](evidence/gow1-athens-opposite-roof-c990.json).
+Os dois abrem o baú azul e recuperam magia. Os mesmos comandos levam à
+rampa e ao indicador R2 diante da ponte. As retomadas ficam junto à
+coluna quebrada, com a interação e a travessia pendentes.
+[Ponte levadiça](evidence/gow1-athens-drawbridge-approach-c991.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

@@ -1233,6 +1233,9 @@ open while independent work may continue.
   In C990, the same inputs take both to the ledge on the vine wall
   and, on resume, onto the opposite roof. The checkpoints are on the
   way to the blue chest and staircase. [C990](../evidence/gow1-athens-opposite-roof-c990.json).
+  In C991, both open the blue chest, refill magic and ascend the ramp
+  to the bridge's R2 prompt. Dialogue, the crossing and the next save
+  remain open. [C991](../evidence/gow1-athens-drawbridge-approach-c991.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -1239,6 +1239,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C990, os mesmos comandos levam os dois à borda na parede de
   trepadeiras e, na retomada, ao telhado oposto. Os checkpoints ficam
   no caminho do baú azul e da escada. [C990](evidence/gow1-athens-opposite-roof-c990.json).
+  No C991, abrem o baú azul, recuperam magia e sobem a rampa até o
+  indicador R2 da ponte. O diálogo, a travessia e a próxima gravação
+  continuam abertos. [C991](evidence/gow1-athens-drawbridge-approach-c991.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
