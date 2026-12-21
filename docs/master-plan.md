@@ -1228,6 +1228,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   terceiro telhado e deixam o Reloaded pendurado na borda. Com o comando
   seguinte de subida, ambos ficam no telhado com o Minotauro ativo e
   preservam os dois estados e cartões. [C987](evidence/gow1-athens-third-roof-c987.json).
+  No C988, os dois petrificam e quebram a estátua de um Minotauro. O
+  Reloaded chega ao resultado com um disparo mais longo e ajustes na
+  aproximação antes dos golpes. Os dois cartões se mantêm intactos.
+  [C988](evidence/gow1-athens-minotaur-shatter-c988.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

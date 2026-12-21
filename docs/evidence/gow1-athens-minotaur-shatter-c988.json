@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "id": "C988",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-third-roof-c987.json",
+  "scope": "GoW I SCUS-97399. Medusa\u2019s Gaze, the Minotaur on the third Athens roof and follow-up attacks on the separate C987 states in GS/Metal 2\u00d7 and PCSX2 software.",
+  "native_profile": {
+    "directory": ".work/m6-native-window/2026-12-20/C953-athens-zeus-vu-aot/retained-runners/f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "inventory_files": 24
+  },
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 5159,
+        "bytes": 44833133,
+        "sha256": "b36a17ffb7e71fc4d0ea806bc6b991e40912b735881d271ec73473c17a8b32e7",
+        "member": "native/pull-up/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "plans": {
+        "native-combat.json": [
+          "combat",
+          "third-roof",
+          720,
+          120,
+          [
+            "0:l1:12",
+            "52:square:7",
+            "69:square:7",
+            "87:triangle:8",
+            "108:l1:27",
+            "138:circle:7",
+            "162:square:7",
+            "179:square:7",
+            "197:triangle:8",
+            "218:l1:27",
+            "248:circle:7",
+            "272:square:7",
+            "289:square:7",
+            "307:triangle:8",
+            "328:l1:27",
+            "358:circle:7",
+            "382:square:7",
+            "399:square:7",
+            "417:triangle:8",
+            "438:l1:27",
+            "468:circle:7",
+            "492:square:7",
+            "509:square:7",
+            "527:triangle:8",
+            "548:l1:27",
+            "578:circle:7",
+            "602:square:7",
+            "619:square:7",
+            "637:triangle:8",
+            "658:l1:27",
+            "688:circle:7"
+          ],
+          [
+            "16:lx:18:25",
+            "16:ly:64:29"
+          ]
+        ],
+        "gaze.json": [
+          "gaze",
+          "combat",
+          528,
+          66,
+          [
+            "1:left:9",
+            "1:l1:28",
+            "33:l2:126",
+            "43:square:104",
+            "166:triangle:8",
+            "188:square:8",
+            "205:square:8",
+            "224:triangle:8",
+            "252:l1:48",
+            "308:l2:102",
+            "318:square:83",
+            "418:triangle:8",
+            "449:square:8",
+            "469:square:8",
+            "490:triangle:8"
+          ],
+          []
+        ],
+        "prolonged-gaze.json": [
+          "prolonged-gaze",
+          "combat",
+          528,
+          60,
+          [
+            "1:left:9",
+            "1:l1:25",
+            "29:l2:181",
+            "37:square:169",
+            "213:triangle:8",
+            "233:square:8",
+            "252:square:8",
+            "273:triangle:8",
+            "303:l1:37",
+            "342:square:8",
+            "360:square:8",
+            "380:triangle:8",
+            "409:l1:32",
+            "445:square:8",
+            "465:square:8",
+            "486:triangle:8"
+          ],
+          []
+        ],
+        "native-shatter.json": [
+          "shatter",
+          "combat",
+          480,
+          60,
+          [
+            "1:left:9",
+            "1:l1:25",
+            "29:l2:181",
+            "37:square:169",
+            "242:square:8",
+            "260:square:8",
+            "279:triangle:8",
+            "305:l1:31",
+            "344:square:8",
+            "365:square:8",
+            "388:triangle:8",
+            "410:l1:35"
+          ],
+          [
+            "211:lx:3:30",
+            "211:ly:221:30"
+          ]
+        ]
+      },
+      "stops": {
+        "combat": {
+          "stop": [
+            5880,
+            28930290843,
+            "frame limit reached"
+          ],
+          "saved_frame": 5879,
+          "health_meter": 81
+        },
+        "gaze": {
+          "stop": [
+            6408,
+            31528114207,
+            "frame limit reached"
+          ],
+          "saved_frame": 6407,
+          "health_meter": 73
+        },
+        "prolonged-gaze": {
+          "stop": [
+            6408,
+            31528114202,
+            "frame limit reached"
+          ],
+          "saved_frame": 6407,
+          "health_meter": 76
+        },
+        "shatter": {
+          "stop": [
+            6360,
+            31291948442,
+            "frame limit reached"
+          ],
+          "saved_frame": 6359,
+          "health_meter": 75
+        }
+      },
+      "after_shatter": {
+        "frame": 6359,
+        "bytes": 45028075,
+        "sha256": "55611271304e40bcbba036ca09fb5363380ca19471fea6c8dff33c55c68f7071",
+        "member": "native/shatter/end.state"
+      },
+      "representative_captures": {
+        "gaze": [
+          {
+            "member": "native/gaze/frames/frame_06006.ppm",
+            "sha256": "04cb3f001700203f03eba8f3ee413089973b23bf43d71f78836898d5b337ff7a"
+          },
+          {
+            "member": "native/gaze/frames/frame_06138.ppm",
+            "sha256": "7e06129b295bfa3c21f3f4c81b4c01193e97506422dfaefa3375997d9ab6e13b"
+          },
+          {
+            "member": "native/gaze/frames/frame_06402.ppm",
+            "sha256": "89c2fd3f097967e4a5d90e756fc6c7e04ed89a01b4b463e7fe85474c1251450b"
+          }
+        ],
+        "prolonged-gaze": [
+          {
+            "member": "native/prolonged-gaze/frames/frame_06060.ppm",
+            "sha256": "24a70ce0aec2e26735161a235c40b06c0949a291017b08ca291003976b4a3882"
+          },
+          {
+            "member": "native/prolonged-gaze/frames/frame_06300.ppm",
+            "sha256": "200c05619773f6a22ee0e7f63de94ecfc52acfe2f215165d806eff6231cbc2de"
+          }
+        ],
+        "shatter": [
+          {
+            "member": "native/shatter/frames/frame_06120.ppm",
+            "sha256": "ef0cfd8798d824fa0d8a234ff3df512bb0d71003b2fb39f7db6b8208a8a85afa"
+          },
+          {
+            "member": "native/shatter/frames/frame_06300.ppm",
+            "sha256": "f342e369615879c36de0de5b0b1db74f8d090bfb5b762ac7b450be33aca7c88f"
+          },
+          {
+            "member": "native/shatter/frames/frame_06360.ppm",
+            "sha256": "c2fc6fee574f4a3e9012da990fca31328299e5a4a6003b79f1a4c8eed3a759f4"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 5159,
+        "bytes": 16634753,
+        "sha256": "e5e57103a518b964a6cbe9ed2d1b37ddac371ef2a95370e1a5514ae3019e7bab",
+        "member": "pcsx2/pull-up/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "plans": {
+        "pcsx2-combat.json": [
+          "combat",
+          "third-roof",
+          720,
+          120,
+          [
+            "0:l1:12",
+            "52:square:7",
+            "69:square:7",
+            "87:triangle:8",
+            "108:l1:27",
+            "138:circle:7",
+            "162:square:7",
+            "179:square:7",
+            "197:triangle:8",
+            "218:l1:27",
+            "248:circle:7",
+            "272:square:7",
+            "289:square:7",
+            "307:triangle:8",
+            "328:l1:27",
+            "358:circle:7",
+            "382:square:7",
+            "399:square:7",
+            "417:triangle:8",
+            "438:l1:27",
+            "468:circle:7",
+            "492:square:7",
+            "509:square:7",
+            "527:triangle:8",
+            "548:l1:27",
+            "578:circle:7",
+            "602:square:7",
+            "619:square:7",
+            "637:triangle:8",
+            "658:l1:27",
+            "688:circle:7"
+          ],
+          [
+            "16:lx:219:25",
+            "16:ly:52:35"
+          ]
+        ],
+        "gaze.json": [
+          "gaze",
+          "combat",
+          528,
+          66,
+          [
+            "1:left:9",
+            "1:l1:28",
+            "33:l2:126",
+            "43:square:104",
+            "166:triangle:8",
+            "188:square:8",
+            "205:square:8",
+            "224:triangle:8",
+            "252:l1:48",
+            "308:l2:102",
+            "318:square:83",
+            "418:triangle:8",
+            "449:square:8",
+            "469:square:8",
+            "490:triangle:8"
+          ],
+          []
+        ]
+      },
+      "stops": {
+        "combat": {
+          "stop": [
+            5879,
+            28925060871,
+            "frame limit reached"
+          ],
+          "saved_frame": 5879,
+          "health_meter": 70
+        },
+        "gaze": {
+          "stop": [
+            6407,
+            31522884231,
+            "frame limit reached"
+          ],
+          "saved_frame": 6407,
+          "health_meter": 70
+        }
+      },
+      "after_shatter": {
+        "frame": 6407,
+        "bytes": 16933719,
+        "sha256": "9cb666fff98903fd07a903dc9a4d7f392a23d06962231402bb06766601985370",
+        "member": "pcsx2/gaze/reference-end.p2s"
+      },
+      "representative_captures": {
+        "gaze": [
+          {
+            "member": "pcsx2/gaze/frames/God of War_frame06072.png",
+            "sha256": "b5428ec5fe8d02c0246f632dfa43ce4a49c985671ee5cd781e77074e78295860"
+          },
+          {
+            "member": "pcsx2/gaze/frames/God of War_frame06138.png",
+            "sha256": "a693d7606aa6322ca4eefb0219833d72683763d85250c79d950fa3dc609d00a8"
+          },
+          {
+            "member": "pcsx2/gaze/frames/God of War_frame06402.png",
+            "sha256": "783f1b8ba701fe71bdddfffb774bca61bd9b5f607aa68ec1e7591c64a05cec00"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "After each approach and the same normal attack sequence, the Minotaur is still present.",
+    "With the same first magic and attack schedule, PCSX2 petrifies and shatters the Minotaur, showing +15 Crushed at frame 6138. In Reloaded the spell reaches the enemy, which resumes the fight.",
+    "The longer-cast replay shows the Minotaur petrified in Reloaded. After changing position in the alternate replay, the blades shatter it and show +15 Crushed at frame 6300. Another Minotaur remains active at frame 6360."
+  ],
+  "limits": [
+    "Controller routes, recovery frames and enemy positions differ. The tests establish the observed petrification and shatter effect in each runtime.",
+    "Clearing the full roof encounter and reaching the next save remain open."
+  ],
+  "scratch": {
+    "allocated_bytes_moved": 483303424,
+    "budget_bytes": 671088640
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C988-athens-minotaur-combat/C988-athens-minotaur-combat-proof.zip",
+    "sha256": "c79e41712c92f6b082b0964b0d07e7c74d5b2f82a3477a27d7e6f4a788434d52",
+    "bytes": 57764179,
+    "files": 63
+  },
+  "reproduction": [
+    "Keep the sealed C987 and C977 archives, C987-athens-third-roof/qualified.json, and the C987 dependency chain, runner pins and read-only inputs. Restore run.py, selection.json and the five plan files from the proof method/ directory by basename into a new sibling of C987.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c988-mac. Run python3 -B <case>/run.py prepare.",
+    "For each side run the plans in order listed in method/selection.json, using python3 -B <case>/run.py <side> --plan <case>/<plan>. Seal with python3 -B <case>/run.py seal. Verify the two final checkpoints and cards before retiring scratch."
+  ]
+}

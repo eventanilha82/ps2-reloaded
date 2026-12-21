@@ -1223,6 +1223,9 @@ open while independent work may continue.
   roof and leave Reloaded hanging from the ledge. After the next climb
   input, both are on the roof with the Minotaur active, and both states
   and cards are preserved. [C987](../evidence/gow1-athens-third-roof-c987.json).
+  In C988, both petrify and shatter a Minotaur. Reloaded reaches that
+  outcome with a longer spell cast and an adjusted approach before the
+  strikes. Both cards remain intact. [C988](../evidence/gow1-athens-minotaur-shatter-c988.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

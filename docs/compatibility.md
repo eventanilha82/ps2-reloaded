@@ -546,6 +546,10 @@ No terceiro telhado, o PCSX2 pousa e o Reloaded se agarra à borda na
 mesma sequência de salto. O comando seguinte permite a subida e ambos
 guardam checkpoints com o Minotauro ativo e os cartões intactos.
 [Terceiro telhado](evidence/gow1-athens-third-roof-c987.json).
+Os dois runtimes exibem `+15 Crushed!` ao estilhaçar um Minotauro
+petrificado. O Reloaded chega a esse ponto em um roteiro com o disparo
+mais longo e ajuste de posição. O encontro no telhado continua em
+validação. [Petrificação](evidence/gow1-athens-minotaur-shatter-c988.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

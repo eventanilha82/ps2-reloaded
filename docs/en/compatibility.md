@@ -550,6 +550,10 @@ On the same third-roof jump, PCSX2 lands and Reloaded grabs the ledge.
 The next input completes the climb, and both preserve checkpoints with
 the Minotaur active and their cards intact.
 [Third roof](../evidence/gow1-athens-third-roof-c987.json).
+Both runtimes show `+15 Crushed!` after shattering a petrified Minotaur.
+Reloaded reaches this point on a replay with a longer spell cast and
+an adjusted position. The rooftop encounter is still in validation.
+[Petrification](../evidence/gow1-athens-minotaur-shatter-c988.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
