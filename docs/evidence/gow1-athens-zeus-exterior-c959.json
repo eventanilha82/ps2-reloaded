@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "id": "C959",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Continue from the first Zeus's Fury cast into the descending torch-lit corridor in Metal 2\u00d7 and the PCSX2 reference.",
+  "parent": "docs/evidence/gow1-athens-zeus-first-cast-c958.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "leave-the-landing": "Both move away from the doorway and stop at the rubble on the near side of the courtyard.",
+    "left-side": "Both move along the colonnade, and the camera reveals the same open doorway with two torches.",
+    "torch-door": "Both cross the doorway and stop at the top of the descending corridor. The retained states preserve 80 health in Reloaded and 90 in PCSX2.",
+    "scratch": "Two byte-identical PCSX2 seed copies were retired before the third pair. The original working seeds, surveyed states and replay receipts were retained through sealing."
+  },
+  "corridor_checkpoints": {
+    "reloaded": {
+      "frame": 96379,
+      "stop": [
+        96380,
+        474201150843,
+        "frame limit reached"
+      ],
+      "seed_sha256": "62c47c45ffc61a3af8f58b1dd0f13818bfdba4fbfd44b0ed726d35d99609d049",
+      "sha256": "a887d8498bd040f5d038d86c5b2d28b2bfc7671710856784ae648a8562089eda",
+      "bytes": 44552852,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/torch-door/frames/frame_96131.ppm",
+          "sha256": "6795c26c9068e66e406d2cc13ba20ff619fc78e9c36c53a99d7a9dba0aa06c06"
+        },
+        {
+          "member": "native/torch-door/frames/frame_96224.ppm",
+          "sha256": "c4911adf35a3cc942f0ee3dd6dd3c01e806f55b076babf0bb4ee6a3c9eb93cb4"
+        },
+        {
+          "member": "native/torch-door/frames/frame_96255.ppm",
+          "sha256": "7d0f62b60afa40f3608b1fb3a234b03e86e46e04eca9458438bd194c85d549dc"
+        },
+        {
+          "member": "native/torch-door/frames/frame_96286.ppm",
+          "sha256": "bfda0ff159868908317870955880c2a1a313aec82e7399a1cff73f2c63d93294"
+        },
+        {
+          "member": "native/torch-door/frames/frame_96379.ppm",
+          "sha256": "fbb265ab3e7719356eecdd76fce8dcc7b47c1c49646608775eba6a60ffb816d0"
+        }
+      ],
+      "state_member": "native/torch-door/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 47012,
+      "stop": [
+        47012,
+        231304357485,
+        "frame limit reached"
+      ],
+      "seed_sha256": "db4843bc315a8b7c1df74bca3f9923c4d728591f6da6577c1228c45b64cd43bd",
+      "sha256": "1375ac0dbdfdd330988acec5741e857faf0ba56fa60af3da7ad0373829cfe54b",
+      "bytes": 16966269,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/torch-door/frames/God of War_frame46779.png",
+          "sha256": "6c31dac92b24eadf9f71017811fa89db441daf1f9ee0b096404a4b6bff746bfd"
+        },
+        {
+          "member": "pcsx2/torch-door/frames/God of War_frame46872.png",
+          "sha256": "83ab18979df3a4f24795018d3a4b568b659264084adda5a46650e5f7ba4dc6b9"
+        },
+        {
+          "member": "pcsx2/torch-door/frames/God of War_frame46903.png",
+          "sha256": "8cc4fb08746d9b6e2dfb067f277c7ee959219bda44bdcbba988b178fbee353c1"
+        },
+        {
+          "member": "pcsx2/torch-door/frames/God of War_frame46934.png",
+          "sha256": "422504d02321f9de6901fa9a67b37a42103d6034feec150eaa96734892b3a9e6"
+        },
+        {
+          "member": "pcsx2/torch-door/frames/God of War_frame46996.png",
+          "sha256": "7e104a4b7d6d457d27efbd988e649ca605c92ec1c8c5077c66cb1f4fc5b3972a"
+        }
+      ],
+      "state_member": "pcsx2/torch-door/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "leave-the-landing": {
+        "frame": 95875,
+        "stop": [
+          95876,
+          471721410366,
+          "frame limit reached"
+        ],
+        "seed_sha256": "0ced3d2c1fbaf3a44775e28a5bf787375c54c5e6968fd7ce59c40af736261d7d",
+        "sha256": "7b64ad2603438b08c51813a30609bae5f934c0502cf2a8acbe2240497382a122",
+        "bytes": 44868099,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/leave-the-landing/frames/frame_95640.ppm",
+            "sha256": "4d9772c476500cc00c5aada71109f733646103dfe0d0ff70cc3e65c4eb1c09a4"
+          },
+          {
+            "member": "native/leave-the-landing/frames/frame_95730.ppm",
+            "sha256": "6e7771c4e4dae70bfa8b67058e9300edaada20c3bae560d9fbc0d4bcc87b8b2f"
+          },
+          {
+            "member": "native/leave-the-landing/frames/frame_95760.ppm",
+            "sha256": "f9ebcd357fea7cccb8bdbb788927729ef89ff26ca07f3c029f334ed6c959bbc4"
+          },
+          {
+            "member": "native/leave-the-landing/frames/frame_95850.ppm",
+            "sha256": "8e39ec733ea992db6eeaafc8da25d99aa3dd70995a8736ffc9d8e0660b02d36a"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      },
+      "left-side": {
+        "frame": 96127,
+        "stop": [
+          96128,
+          472961280606,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7b64ad2603438b08c51813a30609bae5f934c0502cf2a8acbe2240497382a122",
+        "sha256": "62c47c45ffc61a3af8f58b1dd0f13818bfdba4fbfd44b0ed726d35d99609d049",
+        "bytes": 44380971,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/left-side/frames/frame_95880.ppm",
+            "sha256": "60a9089bb9cae2a842cbc9d4077465201f519fe6e841af182bcd614e1fcaaeeb"
+          },
+          {
+            "member": "native/left-side/frames/frame_95910.ppm",
+            "sha256": "99fb5420feb4931d9d2fe2a8f29570e60639247250dde447e231e36244239f7e"
+          },
+          {
+            "member": "native/left-side/frames/frame_95970.ppm",
+            "sha256": "e25d4f5e02ea2a126633ec84d801ce96606ae2ffa388b0e914ef1d90f57fbeb2"
+          },
+          {
+            "member": "native/left-side/frames/frame_96000.ppm",
+            "sha256": "7bfb762917c7492397b74182a55c4d764a44f2b2e876c7525d36e5f07a8590a5"
+          },
+          {
+            "member": "native/left-side/frames/frame_96030.ppm",
+            "sha256": "514a315353cb183aa194ccfe6f99077ef3492c2a1932024107b21c7e74a76fff"
+          },
+          {
+            "member": "native/left-side/frames/frame_96120.ppm",
+            "sha256": "bb61a52639fa6b07640a06d7c1978705804839f1185c15b6619c382be3424bcf"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "leave-the-landing": {
+        "frame": 46508,
+        "stop": [
+          46508,
+          228824617005,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7c2d5b489e15998538a6d7dcab7866ab2971f0e32160e875f22a665004d7ed27",
+        "sha256": "5d23f934261d1223297b6b6a2d632c6535e3c7d703b6806e6d476051078912d5",
+        "bytes": 16966697,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/leave-the-landing/frames/God of War_frame46260.png",
+            "sha256": "ca377aac6190624760598453ff3307e8efba2209543d020f0f8cd55fe5217c21"
+          },
+          {
+            "member": "pcsx2/leave-the-landing/frames/God of War_frame46380.png",
+            "sha256": "70991bcbc23be17132a998f5430e6b730da086c941bb77fe453697a37d68524e"
+          },
+          {
+            "member": "pcsx2/leave-the-landing/frames/God of War_frame46500.png",
+            "sha256": "2c1dde26cbd3d312189e236617c737c0b65975b4c4a5efe15a5c88c0acc819ac"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 90
+      },
+      "left-side": {
+        "frame": 46760,
+        "stop": [
+          46760,
+          230064487245,
+          "frame limit reached"
+        ],
+        "seed_sha256": "5d23f934261d1223297b6b6a2d632c6535e3c7d703b6806e6d476051078912d5",
+        "sha256": "db4843bc315a8b7c1df74bca3f9923c4d728591f6da6577c1228c45b64cd43bd",
+        "bytes": 16844262,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/left-side/frames/God of War_frame46530.png",
+            "sha256": "9f4f6399fe912cc7822017e972cecad1365b96969a2aeb3f473c5f79be90e8c1"
+          },
+          {
+            "member": "pcsx2/left-side/frames/God of War_frame46650.png",
+            "sha256": "dad632d17536ae8295874d24c174144afc5bd51acaf158040bd8d968f6738cc2"
+          },
+          {
+            "member": "pcsx2/left-side/frames/God of War_frame46680.png",
+            "sha256": "323ae51952aeef7f72b9b4da2785f6bf48e79d75e2ca53b002ee8bc9c67398bc"
+          },
+          {
+            "member": "pcsx2/left-side/frames/God of War_frame46740.png",
+            "sha256": "f6e48cf93a33ddea8e5630892bd9920844a5f5f0710729864baf6afc92cad78e"
+          }
+        ],
+        "state_member": null,
+        "health_meter_value": 90
+      }
+    }
+  },
+  "proofs": {
+    "C959": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C959-athens-zeus-exterior/C959-athens-zeus-exterior-proof.zip",
+      "sha256": "df3d6ac0e1407f7c46ec838bea52ad1e65876a63b8290e63253a0173d5b73fe2",
+      "bytes": 54568684,
+      "files": 67
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 436748288,
+    "duplicate_input_bytes_moved": 33792000
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C958 proof and qualified.json, the C886 card proof, the two pinned runners and the helper archive.",
+    "steps": [
+      "From the repository root, create a fresh sibling <case> named C959-athens-zeus-exterior-replay-<id> below .work/m5-hydra-phase/2026-12-20, with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json, retire-input-copies.py and the three plan files by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c959-mac.",
+      "python3 -B <case>/run.py prepare",
+      "Run python3 -B <case>/run.py <side> --plan <case>/leave-the-landing.json on native and pcsx2. Repeat both with left-side.json.",
+      "Run python3 -B <case>/retire-input-copies.py. Run torch-door.json on both sides.",
+      "Run python3 -B <case>/run.py seal, verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C959-athens-zeus-exterior-proof.zip."
+    ]
+  },
+  "limits": "The checkpoints are at the head of the descending corridor. Combat and damage to the rooftop archers require continuation."
+}

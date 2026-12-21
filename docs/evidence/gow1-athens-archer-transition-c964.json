@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "id": "C964",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Continue firing from each post-hit bridge checkpoint and compare the encounter camera transition.",
+  "parent": "docs/evidence/gow1-athens-rooftop-archer-hits-c963.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "reloaded": "The next bolts hit the remaining rooftop targets. The view pulls away from the bridge, pans through the courtyard and shows the red barrier flare.",
+    "pcsx2": "The continuation shows more hits and rooftop impacts. The camera pulls back from the bridge. Its last sampled frame is earlier in the transition than the Reloaded view of the barrier.",
+    "scope_of_comparison": "The same relative input starts from two previously observed post-hit states. Their earlier hit counters and health readings differ."
+  },
+  "transition_checkpoints": {
+    "reloaded": {
+      "frame": 97048,
+      "stop": [
+        97049,
+        477492711127,
+        "frame limit reached"
+      ],
+      "seed_sha256": "25d2b4efc87338ab0469cdbc97ab31bd380fa7cab6284024212e675f4ed8a06b",
+      "sha256": "05dba2c5984b872bd9f500ad13824885fca3b8ead65b7842e560c197169a24ae",
+      "bytes": 44859349,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/continue-casting/frames/frame_96606.ppm",
+          "sha256": "702a58c2aa9e8de0456b06cc593a8d59ff7c38e2f78eace5546962e440130cf9"
+        },
+        {
+          "member": "native/continue-casting/frames/frame_96714.ppm",
+          "sha256": "af8951a264bdc17807c801343d343034c462f08405f8d136b27a78a9f6629738"
+        },
+        {
+          "member": "native/continue-casting/frames/frame_96822.ppm",
+          "sha256": "0a8f12c237896a561a974fddb3cebff686723070d67f1f1ffc3c77a5979e7ff2"
+        },
+        {
+          "member": "native/continue-casting/frames/frame_96930.ppm",
+          "sha256": "2383d7bcc7e893d62b0992f164cb83b1228ca06efb181b31b9d34cdb8b851067"
+        },
+        {
+          "member": "native/continue-casting/frames/frame_96984.ppm",
+          "sha256": "51b0289a80161aa5627aeafca5285b6db5c84f9c147262c178bf2586f933a8de"
+        },
+        {
+          "member": "native/continue-casting/frames/frame_97038.ppm",
+          "sha256": "665c270b6eeefbd577dbaef49f2a6b9904c0b19f304af3993946d4d085ffe3cd"
+        }
+      ],
+      "state_member": "native/continue-casting/end.state",
+      "health_meter_value": 80,
+      "hit_counter": 0,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 47681,
+      "stop": [
+        47681,
+        234595917765,
+        "frame limit reached"
+      ],
+      "seed_sha256": "42c4c9d8e92be4c788357fa2e3f1989c8a580e0ea743540cd98aef0bae4f4377",
+      "sha256": "89f922249556555dce10a7787a38167c91dcd0ca91eeb7f3c9ac444e3c9660fc",
+      "bytes": 17077913,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/continue-casting/frames/God of War_frame47250.png",
+          "sha256": "86936a4c4c57e159154bd3bc2d24a6008d8a6bad9208637e5091a51b0c2e8fe6"
+        },
+        {
+          "member": "pcsx2/continue-casting/frames/God of War_frame47466.png",
+          "sha256": "42770fcb6abb78cf542a24d20ed5472c9f8032ecdf313be5d9b166b8cf241c2b"
+        },
+        {
+          "member": "pcsx2/continue-casting/frames/God of War_frame47520.png",
+          "sha256": "f795421a82b40cc7b06e8e3a7c7baef6c2b9707940ced48a18beb9e9790a5259"
+        },
+        {
+          "member": "pcsx2/continue-casting/frames/God of War_frame47574.png",
+          "sha256": "aa3a8f6122cd067d288dfc599754d8ca813ae0243edc7b071a6c1a9597cea1ac"
+        },
+        {
+          "member": "pcsx2/continue-casting/frames/God of War_frame47628.png",
+          "sha256": "f5b04ac9ace1a2e2501214c3ba41dc65a07b7d3b481df1c8bb971ce284c682a4"
+        }
+      ],
+      "state_member": "pcsx2/continue-casting/reference-end.p2s",
+      "health_meter_value": 86,
+      "hit_counter": 0
+    }
+  },
+  "proofs": {
+    "C964": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C964-athens-rooftop-followup/C964-athens-rooftop-followup-proof.zip",
+      "sha256": "17e60313e44c9585abf531623f7711530304df984c18800be9ff01e9662e05e0",
+      "bytes": 44604794,
+      "files": 29
+    }
+  },
+  "scratch": {
+    "budget_bytes": 301989888,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 211623936
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C963 proof and qualified.json, the exact pinned runners, the C886 card proof and helper archive.",
+    "steps": [
+      "From the repository root, use a fresh sibling <case> named C964-athens-rooftop-followup-replay-<id> below .work/m5-hydra-phase/2026-12-20, with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json and continue-casting.json by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 288 --reserve-mib 18432 --prefix ps2-c964-mac.",
+      "python3 -B <case>/run.py prepare",
+      "Run python3 -B <case>/run.py <side> --plan <case>/continue-casting.json for native and pcsx2.",
+      "Run python3 -B <case>/run.py seal, verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C964-athens-rooftop-followup-proof.zip."
+    ]
+  },
+  "limits": "This case confirms the camera transition in both runs. The barrier and restored control still require the continuation."
+}

@@ -509,6 +509,18 @@ com Quadrado. O raio aparece e a barra azul encurta nos dois replays.
 Os checkpoints ficam depois do disparo, com o contador de golpes em zero.
 [Controle do tutorial](evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
 [Disparo e barra de magia](evidence/gow1-athens-zeus-first-cast-c958.json).
+No pátio, os dois runtimes registram a volta à sala da balista pela
+passagem lateral. Ao pular os escombros pela frente, ambos chegam à ponte
+com o tutorial de combate e os arqueiros à vista.
+[Pátio e corredor](evidence/gow1-athens-zeus-exterior-c959.json) ·
+[Volta à sala](evidence/gow1-athens-ballista-hall-return-c961.json) ·
+[Entrada da ponte](evidence/gow1-athens-zeus-archer-bridge-c962.json).
+As duas execuções acertam os arqueiros. Na primeira série, o contador
+termina em seis no Reloaded e dois no PCSX2. Com mais disparos, a cena
+mostra a abertura da barreira e volta à ponte nos dois runtimes. Os
+checkpoints ficam antes de cruzar a porta liberada.
+[Comparação de acertos](evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
+[Barreira aberta](evidence/gow1-athens-archer-gate-cleared-c965.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

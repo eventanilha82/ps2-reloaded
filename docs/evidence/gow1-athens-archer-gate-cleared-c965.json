@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "C965",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Verify that the courtyard barrier clears after the rooftop archer encounter in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-archer-transition-c964.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "relative_frames": 510,
+    "sample_every_frames": 59,
+    "presses": [],
+    "axes": []
+  },
+  "observations": {
+    "reloaded": "The continuation shows the passage between the two torches clear of the barrier. The camera returns to Kratos on the bridge with the gameplay HUD. Health remains 80 during the wait.",
+    "pcsx2": "The continuation shows the remaining red particles and then the same clear passage. The camera returns to Kratos on the bridge with the gameplay HUD. Health remains 86 during the wait."
+  },
+  "post_encounter_checkpoints": {
+    "reloaded": {
+      "frame": 97558,
+      "stop": [
+        97559,
+        480001972325,
+        "frame limit reached"
+      ],
+      "seed_sha256": "05dba2c5984b872bd9f500ad13824885fca3b8ead65b7842e560c197169a24ae",
+      "sha256": "e14eb4f0dff52712dd4e8bdf4da96c2881f776ed8a38856022d2c34922b2b3f3",
+      "bytes": 44667563,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/watch-the-gate/frames/frame_97055.ppm",
+          "sha256": "460e626d0db2ce215c212c4f23a5db5c5021c5b4d4933fd8e67df0673c565dbf"
+        },
+        {
+          "member": "native/watch-the-gate/frames/frame_97114.ppm",
+          "sha256": "12afe4b44f3e4efc212509b625c6c9bca944d11b512c03d914df971de9714607"
+        },
+        {
+          "member": "native/watch-the-gate/frames/frame_97173.ppm",
+          "sha256": "2ec51f765ee1874ad731d40b9e5504c9dbb2b5f2a21018f14a9aa529bf1d2156"
+        },
+        {
+          "member": "native/watch-the-gate/frames/frame_97291.ppm",
+          "sha256": "968c7c8894c2df005feaf6ad0fb7144e89d74bd5fe9585a62cc9f78c1e542f97"
+        },
+        {
+          "member": "native/watch-the-gate/frames/frame_97527.ppm",
+          "sha256": "07a158153b49fac29c57808d8a48ccada91d410130975a972f2fc072bb440e33"
+        }
+      ],
+      "state_member": "native/watch-the-gate/end.state",
+      "health_meter_value": 80,
+      "hit_counter": 0,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 48191,
+      "stop": [
+        48191,
+        237105178965,
+        "frame limit reached"
+      ],
+      "seed_sha256": "89f922249556555dce10a7787a38167c91dcd0ca91eeb7f3c9ac444e3c9660fc",
+      "sha256": "5a69efb0fc6c00d17a2851b30d7938a3c70d74b1d47fae02607480337e8aadca",
+      "bytes": 16933056,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/watch-the-gate/frames/God of War_frame47731.png",
+          "sha256": "d9258afbd8e2e1e453c7ae67ed09509c8c7f8af31f38032f331ba1ed79d3e4f3"
+        },
+        {
+          "member": "pcsx2/watch-the-gate/frames/God of War_frame47790.png",
+          "sha256": "4e988cfbf7a4b92bedad0249217ed82132cec0e10bc6da4c0c95e6832ee4b31a"
+        },
+        {
+          "member": "pcsx2/watch-the-gate/frames/God of War_frame47849.png",
+          "sha256": "0dd273176997240e164449bdaf845c023f6260e6801fb0468de8dececddd90d9"
+        },
+        {
+          "member": "pcsx2/watch-the-gate/frames/God of War_frame47908.png",
+          "sha256": "a83c2c342a53ed510276ea45d01633ea01710ce343f819b6a1e52b399c412d09"
+        },
+        {
+          "member": "pcsx2/watch-the-gate/frames/God of War_frame47967.png",
+          "sha256": "2c5ed66b01150da7ebcb79f3af3d81332ea6ed7170e08827e7b86276318d29c1"
+        },
+        {
+          "member": "pcsx2/watch-the-gate/frames/God of War_frame48144.png",
+          "sha256": "0c396ceae54143341d4ae27217e04d8072b9893dd498e353a560ad733281e9e6"
+        }
+      ],
+      "state_member": "pcsx2/watch-the-gate/reference-end.p2s",
+      "health_meter_value": 86,
+      "hit_counter": 0
+    }
+  },
+  "proofs": {
+    "C965": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C965-athens-archer-gate/C965-athens-archer-gate-proof.zip",
+      "sha256": "f89a8d6da0ee11ea74262d4e0f9ea9eaff875aed1421e61547ecaad88baf97b0",
+      "bytes": 43364736,
+      "files": 29
+    }
+  },
+  "scratch": {
+    "budget_bytes": 301989888,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 211623936
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C964 proof and qualified.json, C886 card proof, pinned runners and the helper archive.",
+    "steps": [
+      "From the repository root, use a fresh sibling <case> named C965-athens-archer-gate-replay-<id> below .work/m5-hydra-phase/2026-12-20, with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json and watch-the-gate.json by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 288 --reserve-mib 18432 --prefix ps2-c965-mac.",
+      "python3 -B <case>/run.py prepare",
+      "Run python3 -B <case>/run.py <side> --plan <case>/watch-the-gate.json for native and pcsx2.",
+      "Run python3 -B <case>/run.py seal, verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C965-athens-archer-gate-proof.zip."
+    ]
+  },
+  "limits": "The archers encounter reaches the barrier opening in both runtimes. The comparison retains the earlier combat timing, hit-counter and health differences. The newly opened door and the next save point are beyond the retained bridge checkpoints."
+}

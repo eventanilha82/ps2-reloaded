@@ -513,6 +513,18 @@ Square. The bolt appears and the blue meter shortens in both replays.
 The checkpoints are after the cast, with the hit counter at zero.
 [Tutorial control](../evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
 [Cast and magic meter](../evidence/gow1-athens-zeus-first-cast-c958.json).
+Both runtimes record the return from the courtyard to the ballista hall
+through the side passage. Jumping the rubble ahead brings both to the
+bridge with the combat prompt and rooftop archers visible.
+[Courtyard and corridor](../evidence/gow1-athens-zeus-exterior-c959.json) ·
+[Return to the hall](../evidence/gow1-athens-ballista-hall-return-c961.json) ·
+[Bridge entrance](../evidence/gow1-athens-zeus-archer-bridge-c962.json).
+Both runs hit the archers. The first series ends at six hits in Reloaded
+and two in PCSX2. With further casts, the cutscene shows the barrier open
+and returns to the bridge in both runtimes. The checkpoints precede
+traversal through the open doorway.
+[Hit comparison](../evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
+[Open doorway](../evidence/gow1-athens-archer-gate-cleared-c965.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

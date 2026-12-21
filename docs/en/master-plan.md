@@ -1171,6 +1171,23 @@ open while independent work may continue.
   remains open.
   [C957](../evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
   [C958](../evidence/gow1-athens-zeus-first-cast-c958.json).
+  In C959, both leave the courtyard through the lit doorway and reach the
+  descending corridor. In C961, that route returns to the ballista hall.
+  In C962, exploring the other side of the courtyard reveals the red
+  barrier. Both jump over the rubble ahead and reach the bridge with
+  the rooftop archers and combat prompt visible.
+  [C959](../evidence/gow1-athens-zeus-exterior-c959.json) ·
+  [C961](../evidence/gow1-athens-ballista-hall-return-c961.json) ·
+  [C962](../evidence/gow1-athens-zeus-archer-bridge-c962.json).
+  In C963, the aim-only controls keep the hit counter at zero. The same
+  firing schedule ends at six hits in Reloaded and two in PCSX2. Reloaded
+  health stays at 80, while PCSX2 goes from 90 to 88. The C964
+  continuation triggers the camera transition in both. In C965, both
+  show the barrier gone and return to the bridge with the HUD. The
+  checkpoints precede traversal through the open doorway.
+  [C963](../evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
+  [C964](../evidence/gow1-athens-archer-transition-c964.json) ·
+  [C965](../evidence/gow1-athens-archer-gate-cleared-c965.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

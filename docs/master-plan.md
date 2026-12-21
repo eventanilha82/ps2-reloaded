@@ -1176,6 +1176,23 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com o contador de golpes em zero. O combate na ponte continua aberto.
   [C957](evidence/gow1-athens-zeus-aim-confirm-c957.json) ·
   [C958](evidence/gow1-athens-zeus-first-cast-c958.json).
+  No C959, os dois saem do pátio pela porta iluminada e chegam ao
+  corredor descendente. No C961, essa rota volta à sala da balista.
+  No C962, a exploração do outro lado do pátio encontra a barreira
+  vermelha. Os dois pulam os escombros pela frente e chegam à ponte,
+  com os arqueiros à vista e a instrução de combate na tela.
+  [C959](evidence/gow1-athens-zeus-exterior-c959.json) ·
+  [C961](evidence/gow1-athens-ballista-hall-return-c961.json) ·
+  [C962](evidence/gow1-athens-zeus-archer-bridge-c962.json).
+  No C963, os controles de mira mantêm o contador em zero. Com a mesma
+  sequência de disparos, o contador termina em seis no Reloaded e dois
+  no PCSX2. A vida fica em 80 no Reloaded e passa de 90 para 88 no
+  PCSX2. A continuação C964 aciona a transição de câmera nos dois.
+  No C965, os dois veem a barreira desaparecer e retornam à ponte com
+  o HUD. Os estados de retomada ficam antes da passagem pela porta aberta.
+  [C963](evidence/gow1-athens-rooftop-archer-hits-c963.json) ·
+  [C964](evidence/gow1-athens-archer-transition-c964.json) ·
+  [C965](evidence/gow1-athens-archer-gate-cleared-c965.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
