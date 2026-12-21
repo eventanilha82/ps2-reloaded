@@ -25,6 +25,11 @@ reabre os perfis em 1× e 2×, com `--headless --frames 300 --timeout 1200`
 e D3D12/WARP. Os dez comandos terminam sem processos remanescentes.
 [C894](evidence/windows-x86-current-retail-c894.json).
 
+O C984 repete `inspect`, `build-gs auto --iso` e `verify --native-gs`
+para GoW II no ZIP Windows `5e4574b`. A CLI reabre o cache em 1× e 2×
+com `--headless --frames 300 --timeout 1200`. Os cinco recibos confirmam
+encerramento dos processos. [C984 GoW II](evidence/windows-x86-aligned-gow2-c984.json).
+
 Em `9fcb76b`, a CLI extraída dos pacotes x86_64 passa em ISO sintética
 na CI, incluindo atualização incremental e recuperação. A primeira
 abertura e o reparo do pacote passam em VMs limpas e offline com Debian

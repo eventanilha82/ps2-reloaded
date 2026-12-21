@@ -3596,10 +3596,16 @@ stretched output does not satisfy the requirement.
   CLI, repairs the installation and upgrades from `274537b` with cache and
   save markers intact. The same ZIP passes five VU1 cases in the synthetic
   Direct3D 12/WARP test. The cached run stops at the eight-frame limit with
-  1,504 verified mailbox bytes and zero interpreted VU1 calls. Both GoW
-  runs from the ZIP have separate acceptance. The three package inventories
-  contain 8,119 verified files. [C974](../evidence/windows-x86-aligned-delivery-c974.json) ·
+  1,504 verified mailbox bytes and zero interpreted VU1 calls. The three
+  package inventories contain 8,119 verified files.
+  [C974](../evidence/windows-x86-aligned-delivery-c974.json) ·
   [Inventory](../evidence/native-delivery-archives-5e4574b.json).
+  In C984, the same ZIP registers a fresh GoW II state, builds 127 AOT
+  units, and reopens at 1× and 2× with WARP and SDL dummy. Each boot
+  completes 300 frames and preserves the card and cache. The proof-disk
+  read matches the receipt emitted by the VM. GoW I and VM shutdown
+  remain part of the final paired receipt.
+  [C984 GoW II](../evidence/windows-x86-aligned-gow2-c984.json).
   C893 recompiles both GoWs with the `9160551` TAR.GZ CLI and repeats all four
   600-frame headless boots at 1× and 2× with Vulkan/Lavapipe and dummy
   audio. Cycles and GS counters match C839. All eight command groups exit

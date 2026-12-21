@@ -66,6 +66,11 @@ reopens both profiles at 1× and 2× with `--headless --frames 300 --timeout 120
 and D3D12/WARP. All ten commands exit with no remaining processes.
 [C894](../evidence/windows-x86-current-retail-c894.json).
 
+C984 repeats `inspect`, `build-gs auto --iso`, and `verify --native-gs`
+for GoW II on the `5e4574b` Windows ZIP. The CLI reopens the cache
+at 1× and 2× with `--headless --frames 300 --timeout 1200`. All five
+receipts confirm process cleanup. [C984 GoW II](../evidence/windows-x86-aligned-gow2-c984.json).
+
 On Windows x86_64, the extracted `67a9c62` CLI passes `build-gs auto --iso`,
 `verify --native-gs` and `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses

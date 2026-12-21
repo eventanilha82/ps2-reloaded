@@ -3634,10 +3634,15 @@ esticar a saída não atende ao critério.
   save preservados. Com o mesmo ZIP, o teste sintético Direct3D 12/WARP
   passa cinco casos de VU1. O cache para no limite de oito quadros, com
   1.504 bytes de mailbox conferidos e zero chamadas VU1 interpretadas.
-  A execução dos dois GoWs pelo ZIP mantém aceite próprio. A conferência
-  dos três pacotes verifica 8.119 arquivos.
+  A conferência dos três pacotes verifica 8.119 arquivos.
   [C974](evidence/windows-x86-aligned-delivery-c974.json) ·
   [Inventário](evidence/native-delivery-archives-5e4574b.json).
+  No C984, o mesmo ZIP registra GoW II em estado novo, compila 127 unidades
+  AOT e reabre em 1× e 2× com WARP e SDL dummy. Cada boot completa 300
+  quadros, com o cartão e os arquivos de cache preservados. A leitura
+  do disco de prova confere com o recibo emitido pela VM. O resultado de
+  GoW I e o encerramento conjunto ficam para o recibo final.
+  [C984 GoW II](evidence/windows-x86-aligned-gow2-c984.json).
   O C893 recompila os dois GoWs pela CLI do TAR.GZ `9160551` e repete os quatro
   boots sem janela de 600 quadros em 1× e 2×, com Vulkan/Lavapipe e áudio
   dummy. Ciclos e contadores do GS coincidem com o C839. Os oito grupos

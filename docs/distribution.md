@@ -63,8 +63,14 @@ marcadores de cache e save conservam hash, tamanho e horário. Em uma VM
 preparada, o mesmo ZIP compila e executa a fixture VU1 em Direct3D 12/WARP.
 A reabertura do cache para no limite de oito quadros em 1×, confere os
 1.504 bytes do mailbox e registra zero chamadas VU1 interpretadas. O
-ensaio usa áudio dummy. Os dois GoWs seguem em validação para este ZIP.
+ensaio usa áudio dummy.
 [C974](evidence/windows-x86-aligned-delivery-c974.json).
+
+No C984, o mesmo ZIP registra GoW II a partir da ISO em leitura e reabre o
+cache em 1× e 2× com Direct3D 12/WARP e SDL dummy. Os dois boots sem janela
+completam 300 quadros com os mesmos ciclos, zero erros do GS e zero chamadas
+VU1 interpretadas. A leitura independente confere o resultado de GoW II
+enquanto GoW I executa na VM. [C984 GoW II](evidence/windows-x86-aligned-gow2-c984.json).
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
