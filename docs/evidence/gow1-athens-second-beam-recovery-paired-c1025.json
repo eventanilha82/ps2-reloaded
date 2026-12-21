@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "C1025",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-beam-diagonal-c1023.json",
+  "scope": "GoW I SCUS-97399. Reproduce the second pull-up in Reloaded and recover in PCSX2 by ending movement and pressing Cross earlier from the same reference seed as C1024.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 26363,
+        "bytes": 46635245,
+        "sha256": "eb0ca78864b274492705a48d073d0313fac5c93d9ce3837bc59ff152289ce626",
+        "member": "native/beam-midpoint/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "second-pull-up": {
+          "plan": "method/native-recovery.json",
+          "seed": "mid-beam",
+          "input_axes": [
+            "1:lx:65:156",
+            "1:ly:76:156"
+          ],
+          "input_buttons": [
+            "157:cross:8"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "eb0ca78864b274492705a48d073d0313fac5c93d9ce3837bc59ff152289ce626",
+          "stop": [
+            26796,
+            131839520762,
+            "frame limit reached"
+          ],
+          "frame": 26795,
+          "state_sha256": "858a0d93662b6e261a7a0551f9fb06f21c9d1f5d0ee9ab522cfd9641b2ad77ca",
+          "ee_cycle_delta": 2125491841,
+          "captures": [
+            {
+              "member": "native/second-pull-up/frames/frame_26496.ppm",
+              "sha256": "7867190491229eddd3616d10c71558fd46e95153cd3ab35c6a890c7e6c200763"
+            },
+            {
+              "member": "native/second-pull-up/frames/frame_26544.ppm",
+              "sha256": "a834a334591fc61f03c64a7ca85bb079b8b9a5a002469b8c42da143e2325f28a"
+            },
+            {
+              "member": "native/second-pull-up/frames/frame_26784.ppm",
+              "sha256": "ddebd3d5a59c85b4e350d32d73ba6b049f855e232438027673af916aa338c022"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 26795,
+        "bytes": 46626461,
+        "sha256": "858a0d93662b6e261a7a0551f9fb06f21c9d1f5d0ee9ab522cfd9641b2ad77ca",
+        "member": "native/second-pull-up/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 26621,
+        "bytes": 16866055,
+        "sha256": "9797f93bc20a16340f9db3ad0251e709d9cb858d95c1a3e304b84f6748c26e20",
+        "member": "pcsx2/beam-midpoint/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "second-pull-up": {
+          "plan": "method/reference-early-recovery.json",
+          "seed": "mid-beam",
+          "input_axes": [
+            "1:lx:65:119",
+            "1:ly:76:119"
+          ],
+          "input_buttons": [
+            "120:cross:8"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "9797f93bc20a16340f9db3ad0251e709d9cb858d95c1a3e304b84f6748c26e20",
+          "stop": [
+            27053,
+            133103682405,
+            "frame limit reached"
+          ],
+          "frame": 27053,
+          "state_sha256": "796be00f88dcd227eee214522e2b82659bc3711b36eceeb8ab7a2c286e2696a9",
+          "ee_cycle_delta": 2125491840,
+          "captures": [
+            {
+              "member": "pcsx2/second-pull-up/frames/God of War_frame26736.png",
+              "sha256": "33e3b8ff5842148efd5d8557169099e5183a71b1391f9aa4f4f16fcb77bee817"
+            },
+            {
+              "member": "pcsx2/second-pull-up/frames/God of War_frame26832.png",
+              "sha256": "1df1eb57297c359b80e5a75f73e99b0f78fc371f89e0248cdf9bd896cf73a90d"
+            },
+            {
+              "member": "pcsx2/second-pull-up/frames/God of War_frame27024.png",
+              "sha256": "1b00133142c35d322045c40bf418832a219bf3b471e73ec5aa84a16456cae30b"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27053,
+        "bytes": 17199080,
+        "sha256": "796be00f88dcd227eee214522e2b82659bc3711b36eceeb8ab7a2c286e2696a9",
+        "member": "pcsx2/second-pull-up/reference-end.p2s",
+        "ee_ram_sha256": "6c3e3c8b5045dddd6e9265300f170e4671d0a1ec17c9dffd8b7140568762ce41"
+      }
+    }
+  },
+  "observations": [
+    "Reloaded repeats its C1024 final state byte for byte with the Cross press at relative frame 157.",
+    "Using the same C1024 reference seed, PCSX2 ends directional input earlier and receives Cross at relative frame 120. It pulls up and remains on the beam instead of ending on the plaza floor. Both retained states are after recovery on the higher crossing.",
+    "Both runs stop at the requested frame limits and preserve the input cards."
+  ],
+  "limits": [
+    "The two successful input schedules differ. The replay changes both the stick hold and the button onset in PCSX2. The complete crossing and the next card save remain open."
+  ],
+  "relative_inputs_equal": false,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "second-pull-up": 1
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1025-athens-second-recovery/C1025-athens-second-recovery-proof.zip",
+    "sha256": "e2629794e044a4871ce77230bb6db360ca6bbc5ce324bc4492d0ef3c5bc774f7",
+    "bytes": 49653651,
+    "files": 27
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 212361216
+  },
+  "reproduction": [
+    "Keep C1023-athens-beam-diagonal/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1023-athens-beam-diagonal. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1025-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "comparison": "docs/evidence/gow1-athens-second-beam-recovery-c1024.json"
+}

@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "id": "C1024",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-beam-diagonal-c1023.json",
+  "scope": "GoW I SCUS-97399. Compare the second balance attempt and the same timed Cross input from the C1023 states on the Athens beam.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 26363,
+        "bytes": 46635245,
+        "sha256": "eb0ca78864b274492705a48d073d0313fac5c93d9ce3837bc59ff152289ce626",
+        "member": "native/beam-midpoint/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "second-diagonal": {
+          "plan": "method/second-diagonal.json",
+          "seed": "mid-beam",
+          "input_axes": [
+            "1:lx:65:224",
+            "1:ly:76:224"
+          ],
+          "input_buttons": [],
+          "frame_limit": 540,
+          "seed_sha256": "eb0ca78864b274492705a48d073d0313fac5c93d9ce3837bc59ff152289ce626",
+          "stop": [
+            26904,
+            132370893725,
+            "frame limit reached"
+          ],
+          "frame": 26903,
+          "state_sha256": "51f1836082e60ec46c4b841008826ecf5233d5cdce79c916a9a19cd8a7000e78",
+          "ee_cycle_delta": 2656864804,
+          "captures": [
+            {
+              "member": "native/second-diagonal/frames/frame_26460.ppm",
+              "sha256": "c969cfe0a03a7bb2cca77368061e2b96f21105407f427983922d1de9ba8424e0"
+            },
+            {
+              "member": "native/second-diagonal/frames/frame_26520.ppm",
+              "sha256": "dbaf76e2f2c804d5354505bd1f0ea5ba2fd5480b4559accd8eb8794c6dff29f7"
+            }
+          ]
+        },
+        "second-pull-up": {
+          "plan": "method/second-pull-up.json",
+          "seed": "mid-beam",
+          "input_axes": [
+            "1:lx:65:156",
+            "1:ly:76:156"
+          ],
+          "input_buttons": [
+            "157:cross:8"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "eb0ca78864b274492705a48d073d0313fac5c93d9ce3837bc59ff152289ce626",
+          "stop": [
+            26796,
+            131839520762,
+            "frame limit reached"
+          ],
+          "frame": 26795,
+          "state_sha256": "858a0d93662b6e261a7a0551f9fb06f21c9d1f5d0ee9ab522cfd9641b2ad77ca",
+          "ee_cycle_delta": 2125491841,
+          "captures": [
+            {
+              "member": "native/second-pull-up/frames/frame_26496.ppm",
+              "sha256": "7867190491229eddd3616d10c71558fd46e95153cd3ab35c6a890c7e6c200763"
+            },
+            {
+              "member": "native/second-pull-up/frames/frame_26544.ppm",
+              "sha256": "a834a334591fc61f03c64a7ca85bb079b8b9a5a002469b8c42da143e2325f28a"
+            },
+            {
+              "member": "native/second-pull-up/frames/frame_26784.ppm",
+              "sha256": "ddebd3d5a59c85b4e350d32d73ba6b049f855e232438027673af916aa338c022"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 26795,
+        "bytes": 46626461,
+        "sha256": "858a0d93662b6e261a7a0551f9fb06f21c9d1f5d0ee9ab522cfd9641b2ad77ca",
+        "member": "native/second-pull-up/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 26621,
+        "bytes": 16866055,
+        "sha256": "9797f93bc20a16340f9db3ad0251e709d9cb858d95c1a3e304b84f6748c26e20",
+        "member": "pcsx2/beam-midpoint/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "second-diagonal": {
+          "plan": "method/second-diagonal.json",
+          "seed": "mid-beam",
+          "input_axes": [
+            "1:lx:65:224",
+            "1:ly:76:224"
+          ],
+          "input_buttons": [],
+          "frame_limit": 540,
+          "seed_sha256": "9797f93bc20a16340f9db3ad0251e709d9cb858d95c1a3e304b84f6748c26e20",
+          "stop": [
+            27161,
+            133635055365,
+            "frame limit reached"
+          ],
+          "frame": 27161,
+          "state_sha256": "f31d1ff1e1aa72a95e0f2d3325d42c779a5dd8915193885cbf1198066601cebf",
+          "ee_cycle_delta": 2656864800,
+          "captures": [
+            {
+              "member": "pcsx2/second-diagonal/frames/God of War_frame26700.png",
+              "sha256": "94db6e9da393c2170f4e81a5e38766cc508508ce65ef91ea226394b7c3c3e8f4"
+            },
+            {
+              "member": "pcsx2/second-diagonal/frames/God of War_frame26760.png",
+              "sha256": "3319681b4d84c365c325a6f8ce03db2624c00d08365a541aa0948eb63ff52878"
+            }
+          ]
+        },
+        "second-pull-up": {
+          "plan": "method/second-pull-up.json",
+          "seed": "mid-beam",
+          "input_axes": [
+            "1:lx:65:156",
+            "1:ly:76:156"
+          ],
+          "input_buttons": [
+            "157:cross:8"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "9797f93bc20a16340f9db3ad0251e709d9cb858d95c1a3e304b84f6748c26e20",
+          "stop": [
+            27053,
+            133103682405,
+            "frame limit reached"
+          ],
+          "frame": 27053,
+          "state_sha256": "2080cb43df1d74221e8a9e11daeb8a83667024f09c2e2c688dcb6f92e677522d",
+          "ee_cycle_delta": 2125491840,
+          "captures": [
+            {
+              "member": "pcsx2/second-pull-up/frames/God of War_frame26736.png",
+              "sha256": "33e3b8ff5842148efd5d8557169099e5183a71b1391f9aa4f4f16fcb77bee817"
+            },
+            {
+              "member": "pcsx2/second-pull-up/frames/God of War_frame26784.png",
+              "sha256": "735654518ea8bdc81b2ad0646c31ae5949c8331c55557b7b067dd021a039ec6d"
+            },
+            {
+              "member": "pcsx2/second-pull-up/frames/God of War_frame27024.png",
+              "sha256": "07919098bf5631fcd888a191ff9c007f06b18b381423bfb718aee51a8967874c"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27053,
+        "bytes": 17574177,
+        "sha256": "2080cb43df1d74221e8a9e11daeb8a83667024f09c2e2c688dcb6f92e677522d",
+        "member": "pcsx2/second-pull-up/reference-end.p2s",
+        "ee_ram_sha256": "ebeedeea2394220cf70b01a94bc05166e0e7206c13a1adaba894ff7991cd3141"
+      }
+    }
+  },
+  "observations": [
+    "The longer diagonal without Cross ends in the plaza in both runtimes.",
+    "In the second route, the reference capture at relative frame 115 already shows the grip. A Cross press beginning at relative frame 157 gets Kratos back on the beam in Reloaded. In PCSX2 the next capture, at relative frame 163, shows a fall, and the final state is on the plaza floor.",
+    "All four stops reach their frame limits and both test cards stay unchanged."
+  ],
+  "limits": [
+    "The final states differ after the same controller schedule. The sampled grip and fall do not establish the precise reference release frame. The full crossing and next card save remain open."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "second-diagonal": 4,
+    "second-pull-up": 1
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1024-athens-midbeam-balance/C1024-athens-midbeam-balance-proof.zip",
+    "sha256": "91d27d464854ee16ff9ab03bf205e48ac4fc301b6bfd9fafe4a3b8f8080c48fd",
+    "bytes": 60932840,
+    "files": 47
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 343855104
+  },
+  "reproduction": [
+    "Keep C1023-athens-beam-diagonal/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1023-athens-beam-diagonal. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1024-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
