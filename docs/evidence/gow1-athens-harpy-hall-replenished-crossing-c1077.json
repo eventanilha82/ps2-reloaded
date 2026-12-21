@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "id": "C1077",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Compare the route from the opened chest through the right-hand opening approach to the statue platform of Harpy Hall.",
+  "parent": "docs/evidence/gow1-athens-harpy-hall-chest-collection-c1073.json",
+  "runtimes": {
+    "native": {
+      "start": {
+        "frame": 5870,
+        "sha256": "eb921a8aa05fdaed9c79d9fea24b2bc23ae889eb7884eaac61ed1ede2e4f0196",
+        "health": 100,
+        "magic": 19
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "trials": {
+        "walk-along-wall": {
+          "plan": "method/walk-along-wall.json",
+          "seed_sha256": "eb921a8aa05fdaed9c79d9fea24b2bc23ae889eb7884eaac61ed1ede2e4f0196",
+          "frames": 360,
+          "checkpoint_frame": 6230,
+          "ee_cycles": 1771243198,
+          "stop": [
+            6231,
+            30657252964,
+            "frame limit reached"
+          ],
+          "health": 100,
+          "state_sha256": "844a6d533861cb6a94aaa586d670c51299d40119813ab959824e7c17b4071bbc",
+          "captures": [
+            {
+              "member": "native/walk-along-wall/frames/frame_05895.ppm",
+              "sha256": "7a996826d8155810ceb07d67b07e653e7f852ac2d0496501e377eb7340a2056d"
+            },
+            {
+              "member": "native/walk-along-wall/frames/frame_06030.ppm",
+              "sha256": "c9d3b8208c397e0a87e304692fd490b480baed5b8b701a74a0b28dfe58eebd2d"
+            },
+            {
+              "member": "native/walk-along-wall/frames/frame_06075.ppm",
+              "sha256": "51bafcadaaf7ba370090092cb33a1e9baffaf8a771d8b36b05ec48ba91006ccc"
+            },
+            {
+              "member": "native/walk-along-wall/frames/frame_06210.ppm",
+              "sha256": "ffcb2b6891e4f15cf0ea1b3faa7f87470158aafb9526335962d397280f6cdf27"
+            }
+          ]
+        },
+        "along-right-bank": {
+          "plan": "method/along-right-bank.json",
+          "seed_sha256": "844a6d533861cb6a94aaa586d670c51299d40119813ab959824e7c17b4071bbc",
+          "frames": 280,
+          "checkpoint_frame": 6510,
+          "ee_cycles": 1377633597,
+          "stop": [
+            6511,
+            32034886567,
+            "frame limit reached"
+          ],
+          "health": 100,
+          "state_sha256": "419010e2f4b7fc83987afbfd08a1687b87af9d812f7afc92678274ff14eb5b79",
+          "captures": [
+            {
+              "member": "native/along-right-bank/frames/frame_06240.ppm",
+              "sha256": "2d754080b49740ea14063d84579fcb7fa0fe9b91c2f617d352de5e9394ad4b6a"
+            },
+            {
+              "member": "native/along-right-bank/frames/frame_06360.ppm",
+              "sha256": "6f0a11a6d399d4ba494c46bda5c66d377f2cce056a39c11f42ec33a5b73306ff"
+            },
+            {
+              "member": "native/along-right-bank/frames/frame_06480.ppm",
+              "sha256": "9e198ea4f635a5a900e42aae4795e5d60a2231a2c00ab5100866c071b32e16df"
+            }
+          ]
+        },
+        "opening-to-altar": {
+          "plan": "method/opening-to-altar.json",
+          "seed_sha256": "419010e2f4b7fc83987afbfd08a1687b87af9d812f7afc92678274ff14eb5b79",
+          "frames": 236,
+          "checkpoint_frame": 6746,
+          "ee_cycles": 1161148325,
+          "stop": [
+            6747,
+            33196034885,
+            "frame limit reached"
+          ],
+          "health": 100,
+          "state_sha256": "ca72857a094be4d3058735643a80473e873bff019d7e53bfd0ccddc0773332f9",
+          "captures": [
+            {
+              "member": "native/opening-to-altar/frames/frame_06516.ppm",
+              "sha256": "291a04938c2837753983f551f125a4e52afc1ecd7e2b5b39ff8dc499d79b8bb9"
+            },
+            {
+              "member": "native/opening-to-altar/frames/frame_06624.ppm",
+              "sha256": "3655775cd31fca72cb8b7369b80ff24387806582f7bc8c04a707cb1790e25cc5"
+            },
+            {
+              "member": "native/opening-to-altar/frames/frame_06732.ppm",
+              "sha256": "935484a4725ba3eee614d1b746ff9ec6a0c49c7d599218c31cd52a9b4150b7d5"
+            }
+          ]
+        },
+        "reach-altar-steps": {
+          "plan": "method/reach-altar-steps.json",
+          "seed_sha256": "ca72857a094be4d3058735643a80473e873bff019d7e53bfd0ccddc0773332f9",
+          "frames": 210,
+          "checkpoint_frame": 6956,
+          "ee_cycles": 1033225194,
+          "stop": [
+            6957,
+            34229260085,
+            "frame limit reached"
+          ],
+          "health": 98,
+          "state_sha256": "142755a8e6652d3da1175c6a2f7d3e9bca10a6977b603dfdae381083e4a053fa",
+          "captures": [
+            {
+              "member": "native/reach-altar-steps/frames/frame_06750.ppm",
+              "sha256": "964f32c4ae2336f3ac56596f96570c22b1370e06c4d97b779477d22ba405b768"
+            },
+            {
+              "member": "native/reach-altar-steps/frames/frame_06840.ppm",
+              "sha256": "2dd56217a8bd9f2c790451e20d64cec9aaff0b0813737335b67d379b51351c60"
+            },
+            {
+              "member": "native/reach-altar-steps/frames/frame_06930.ppm",
+              "sha256": "4795bc0d03f7a699453eeeb5cbf8d19576084778e77d966b02e1d578ad23b34b"
+            }
+          ]
+        },
+        "climb-altar": {
+          "plan": "method/climb-altar.json",
+          "seed_sha256": "142755a8e6652d3da1175c6a2f7d3e9bca10a6977b603dfdae381083e4a053fa",
+          "frames": 180,
+          "checkpoint_frame": 7136,
+          "ee_cycles": 885621600,
+          "stop": [
+            7137,
+            35114881683,
+            "frame limit reached"
+          ],
+          "health": 98,
+          "state_sha256": "a6718cd15a41dd8357f92db18e0ab3ba2dd187ebf5ca3fe36827b5fbc8e1733b",
+          "captures": [
+            {
+              "member": "native/climb-altar/frames/frame_06960.ppm",
+              "sha256": "85c48daad971d2f2dfd2c2b41f8323fcffba13baa5ff93ad7977dc8009b21f46"
+            },
+            {
+              "member": "native/climb-altar/frames/frame_07032.ppm",
+              "sha256": "75235ef5033f72ec63600a558838443bda5634e3816a995db7e6115439380b21"
+            },
+            {
+              "member": "native/climb-altar/frames/frame_07056.ppm",
+              "sha256": "80139c71ae16585b6fad89fc7c02649356444d05f56441ae505c70675a4da865"
+            },
+            {
+              "member": "native/climb-altar/frames/frame_07128.ppm",
+              "sha256": "80cb856129ea37631929c5703ead5a22230b647eaa1f433d3c3497a175f63033"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 7136,
+        "bytes": 44809577,
+        "sha256": "a6718cd15a41dd8357f92db18e0ab3ba2dd187ebf5ca3fe36827b5fbc8e1733b",
+        "state_member": "native/climb-altar/end.state",
+        "health": 98,
+        "magic": 19
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 6026,
+        "sha256": "ba2893f67cf68fd8ae04053c9dc93c0324249cfe2883e40aab82c0489d07c248",
+        "health": 22,
+        "magic": 100
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "trials": {
+        "walk-along-wall": {
+          "plan": "method/walk-along-wall.json",
+          "seed_sha256": "ba2893f67cf68fd8ae04053c9dc93c0324249cfe2883e40aab82c0489d07c248",
+          "frames": 360,
+          "checkpoint_frame": 6386,
+          "ee_cycles": 1771243200,
+          "stop": [
+            6386,
+            31419562365,
+            "frame limit reached"
+          ],
+          "health": 22,
+          "state_sha256": "d35b8b89741866d41311ff3d75a93ece9ffdc5a5002f0b0023cef3c0b7e4f651",
+          "captures": [
+            {
+              "member": "pcsx2/walk-along-wall/frames/God of War_frame06030.png",
+              "sha256": "e18d48e5ba5e1c5f29649916bad42f354d05157119e74e8603192d6e259f1fd2"
+            },
+            {
+              "member": "pcsx2/walk-along-wall/frames/God of War_frame06210.png",
+              "sha256": "7b34b820fc10d46239cf5287527d3cc92a27f91f372d090d8bcb0ec474e99e07"
+            },
+            {
+              "member": "pcsx2/walk-along-wall/frames/God of War_frame06345.png",
+              "sha256": "4775bc391fcc5e77a5104a440196827c21e1ec64790ee79b6b549e2a71200d7a"
+            }
+          ]
+        },
+        "along-right-bank": {
+          "plan": "method/along-right-bank.json",
+          "seed_sha256": "d35b8b89741866d41311ff3d75a93ece9ffdc5a5002f0b0023cef3c0b7e4f651",
+          "frames": 280,
+          "checkpoint_frame": 6666,
+          "ee_cycles": 1377633600,
+          "stop": [
+            6666,
+            32797195965,
+            "frame limit reached"
+          ],
+          "health": 22,
+          "state_sha256": "eae0c4c7f0c2df739382afc6b0d29f7a9640c460d16178f4df2b59c1591501d4",
+          "captures": [
+            {
+              "member": "pcsx2/along-right-bank/frames/God of War_frame06400.png",
+              "sha256": "24b9c66d0a19846ba46365b4e27cff33f3d50de863bb132cbbcd8ee2d1cf1b82"
+            },
+            {
+              "member": "pcsx2/along-right-bank/frames/God of War_frame06520.png",
+              "sha256": "3880396ecc9f51cc283ad72c65ec2f011c93b9d91c17aaec8a0371f9398f7c9d"
+            },
+            {
+              "member": "pcsx2/along-right-bank/frames/God of War_frame06640.png",
+              "sha256": "d3e32f9469db5dd0d30fe3438bfa048b856adaa189d12de93574f14210c99056"
+            }
+          ]
+        },
+        "opening-to-altar": {
+          "plan": "method/opening-to-altar.json",
+          "seed_sha256": "eae0c4c7f0c2df739382afc6b0d29f7a9640c460d16178f4df2b59c1591501d4",
+          "frames": 236,
+          "checkpoint_frame": 6902,
+          "ee_cycles": 1161148320,
+          "stop": [
+            6902,
+            33958344285,
+            "frame limit reached"
+          ],
+          "health": 22,
+          "state_sha256": "5a1a1da7ddd53d1e27f060ee40dc6bf16c5033e9c830a18f16384ece443c1ede",
+          "captures": [
+            {
+              "member": "pcsx2/opening-to-altar/frames/God of War_frame06696.png",
+              "sha256": "59ac3b443bc9c739db13681b63f16ce5f8adc989cb369b78b4ee064298bb0a4f"
+            },
+            {
+              "member": "pcsx2/opening-to-altar/frames/God of War_frame06804.png",
+              "sha256": "d1dedb3d172f367932a5a223bf6dc1090fc3a029e322dd9b7f6d3089f9498254"
+            },
+            {
+              "member": "pcsx2/opening-to-altar/frames/God of War_frame06876.png",
+              "sha256": "7a1e596d9705f73a5d4b56e41ae5fffc47e2464bdd3412a4370bc5e0f407e789"
+            }
+          ]
+        },
+        "reach-altar-steps": {
+          "plan": "method/reach-altar-steps.json",
+          "seed_sha256": "5a1a1da7ddd53d1e27f060ee40dc6bf16c5033e9c830a18f16384ece443c1ede",
+          "frames": 210,
+          "checkpoint_frame": 7112,
+          "ee_cycles": 1033225200,
+          "stop": [
+            7112,
+            34991569485,
+            "frame limit reached"
+          ],
+          "health": 22,
+          "state_sha256": "c23c63dd387ed804fbc608240c1de5fd0c2410e128b15635922bd336f0e47e8a",
+          "captures": [
+            {
+              "member": "pcsx2/reach-altar-steps/frames/God of War_frame06930.png",
+              "sha256": "c09bc290ffb7209252685868032df96d2205d263fa7ccded4efbed8c48423eaf"
+            },
+            {
+              "member": "pcsx2/reach-altar-steps/frames/God of War_frame07020.png",
+              "sha256": "1e93419b6f6215921738a9e504c5d9d10e000384ee6ff94dad0292e6df6690c2"
+            },
+            {
+              "member": "pcsx2/reach-altar-steps/frames/God of War_frame07110.png",
+              "sha256": "d4506972986b9a1322819dcbf231b84a198c4e55e3b02c78f6f6f50226fba706"
+            }
+          ]
+        },
+        "climb-altar": {
+          "plan": "method/climb-altar.json",
+          "seed_sha256": "c23c63dd387ed804fbc608240c1de5fd0c2410e128b15635922bd336f0e47e8a",
+          "frames": 180,
+          "checkpoint_frame": 7292,
+          "ee_cycles": 885621600,
+          "stop": [
+            7292,
+            35877191085,
+            "frame limit reached"
+          ],
+          "health": 22,
+          "state_sha256": "3024525d24a3c7be3aaaaf8b9a2e53c473b5e0c037ecd35cba70e92d062c55d8",
+          "captures": [
+            {
+              "member": "pcsx2/climb-altar/frames/God of War_frame07128.png",
+              "sha256": "22ac00ae913904e2a96b5366500923cbae517dd316425c2fe1e78e1fcd75adfb"
+            },
+            {
+              "member": "pcsx2/climb-altar/frames/God of War_frame07176.png",
+              "sha256": "f9bf14c1057e5ba348182dc9c3daf055dd88bc3f3fdcdc8fcfc927261deab89c"
+            },
+            {
+              "member": "pcsx2/climb-altar/frames/God of War_frame07200.png",
+              "sha256": "18819877650ba9065a8e3584e78b26df59b125bfb8abb40931e2edb3e0216d01"
+            },
+            {
+              "member": "pcsx2/climb-altar/frames/God of War_frame07272.png",
+              "sha256": "2b0675c2976a6fef6bb1a35605741b5d88d6ebcd059200415d9ad9a74f888e72"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 7292,
+        "bytes": 15243180,
+        "sha256": "3024525d24a3c7be3aaaaf8b9a2e53c473b5e0c037ecd35cba70e92d062c55d8",
+        "state_member": "pcsx2/climb-altar/reference-end.p2s",
+        "health": 22,
+        "magic": 100
+      }
+    }
+  },
+  "observations": [
+    "The same inputs lead both runtimes across the pool and to the right-hand opening.",
+    "The third replay moves away from the opening and ends by the left bank below the altar in both runtimes.",
+    "Health remains at 100 in Reloaded and 22 in PCSX2 across the first three replays. Both mounted test cards keep their original SHA-256.",
+    "Both runtimes reach the circular steps and use the same double jump to climb to the statue platform. Reloaded stops to the right and PCSX2 stops between the two statues."
+  ],
+  "remaining": [
+    "Place both statues in the openings and complete the hall in both runtimes."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1077-athens-harpy-hall-replenished/C1077-athens-harpy-hall-replenished-proof.zip",
+    "sha256": "4fcc2cf64dbc3e36c048cf4196c570f51f487f37d6f74b471602e361d5b9fff3",
+    "bytes": 59969752,
+    "files": 91
+  },
+  "scratch": {
+    "budget_bytes": 738197504,
+    "allocated_bytes_moved": 696545280
+  },
+  "reproduction": [
+    "Keep the C1073 proof and qualified index, and the C1049 card proof. Keep the C1065/C1051/C1050 replay imports, C871 guard, C417 reference and the pinned native profile.",
+    "Restore method/run.py, method/record.py, method/selection.json and the listed plans by basename into a fresh sibling. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 704 --reserve-mib 18432 --prefix ps2-c1077-mac.",
+    "Run python3 -B <case>/run.py prepare and the selected plans with python3 -B <case>/run.py <side> --plan <case>/<plan> in the order from the selection. Seal and verify the archive before retiring scratch."
+  ]
+}
