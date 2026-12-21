@@ -50,9 +50,11 @@ engines and mechanisms with a third retail ISO.
   wave and reopens during the fight. In PCSX2, the defeat menu restarts
   the ground duel with restored health. In C720, both runtimes restore
   health after confirming the restart with Cross and land attacks on
-  Theseus on the ground under the same controller sequence. Both
-  checkpoints reopen with their cards intact. The rooftop phase in
-  PCSX2 and victory in both runtimes remain open.
+  Theseus on the ground under the same controller sequence. In C1004,
+  fresh processes resume new checkpoints for 120 frames with the test
+  card intact. Reloaded stays in the first minotaur wave and PCSX2 stays
+  in the ground duel. The rooftop phase in PCSX2 and victory in both
+  runtimes remain open.
   Full campaigns, extended sessions, and remaining state and timing
   differences are still open.
   [Controller](../evidence/macos-dualshock4-physical.json) ·
@@ -77,6 +79,7 @@ engines and mechanisms with a third retail ISO.
   [Rooftop transition](../evidence/gow2-theseus-roof-c718.json) ·
   [Minotaurs and duel restart](../evidence/gow2-theseus-minotaurs-c719.json) ·
   [Restart comparison with matched inputs](../evidence/gow2-theseus-matched-retry-c720.json) ·
+  [Checkpoint resumes](../evidence/gow2-theseus-resume-c1004.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "C1004",
+  "date": "2026-12-21",
+  "scope": "GoW II SCUS-97481, sequential controller-only attempts from the C985 snapshots on Reloaded GS/Metal and PCSX2.",
+  "start": {
+    "previous_proof": ".work/m5-campaign/2026-12-15/C985-theseus-roof-and-floor/C985-theseus-roof-and-floor-proof.zip",
+    "previous_proof_sha256": "5a7ced5a63e667524c308d7415fb4e5165b4c00c93d5ef5441dabcd1c09b4e7e",
+    "reloaded": {
+      "frame": 141657,
+      "sha256": "b47492e39b012eea4e19e6a1b005f2a5ef87f25d0a890cf6309565943e3ff1c5",
+      "version": 46,
+      "bytes": 47155577
+    },
+    "reloaded_runner": {
+      "file": ".work/m6-native-window/2026-12-14/C699-vu-handoff/retail/state/native-gs/artifacts/8309c221d79421423f0f7295104e848b5ed0131b9c269e947cf0b48ddeaa9e74/ps2run",
+      "sha256": "ceeed7ea1a29681063d5df9db06eb02547a85ebdbc7664b118fc1bc10264cc51"
+    },
+    "pcsx2": {
+      "frame": 143445,
+      "sha256": "2044c53b5aced54da7fe95c7bb915d6b28cb0bf7b469fe50469ef3ebbecda13c",
+      "bytes": 18475221,
+      "ee_ram_sha256": "53cff8b0342faf5dede0525118f56f0a435f9b9bc76b96074ee60890c6025d34"
+    },
+    "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307"
+  },
+  "card_sha256": "463c0b8f022996bbfb60f015d9d5f8dba80c9cafeff4215f674495dba8876307",
+  "stops": {
+    "reloaded/timed-pressure": [
+      142137,
+      699331081681,
+      "frame limit reached"
+    ],
+    "reloaded/bow-follow-through": [
+      142616,
+      701687819167,
+      "frame limit reached"
+    ],
+    "reloaded/phase-push": [
+      143095,
+      704044556646,
+      "frame limit reached"
+    ],
+    "reloaded/retry-angle": [
+      142736,
+      702278233563,
+      "frame limit reached"
+    ],
+    "reloaded/resume-control": [
+      142855,
+      702863727847,
+      "frame limit reached"
+    ],
+    "pcsx2/timed-pressure": [
+      143925,
+      708127923099,
+      "frame limit reached"
+    ],
+    "pcsx2/bow-follow-through": [
+      144405,
+      710489580699,
+      "frame limit reached"
+    ],
+    "pcsx2/phase-push": [
+      145365,
+      715212895899,
+      "frame limit reached"
+    ],
+    "pcsx2/retry-angle": [
+      145965,
+      718164967899,
+      "frame limit reached"
+    ],
+    "pcsx2/resume-control": [
+      146085,
+      718755382299,
+      "frame limit reached"
+    ]
+  },
+  "output_checkpoints": {
+    "reloaded": {
+      "source_sha256": "b47492e39b012eea4e19e6a1b005f2a5ef87f25d0a890cf6309565943e3ff1c5",
+      "target": {
+        "frame": 142854,
+        "sha256": "5349562deb11eaa0bbdab0fe4e7055739eeef50385818f002f92f679fbce0fb1",
+        "version": 46
+      },
+      "bytes": 46963076,
+      "delta_sha256": "6f104c6cf9845b5c171a94b28b73ba44e4ffaac81b2d8c9e018160cf777a4021"
+    },
+    "pcsx2": {
+      "frame": 146085,
+      "sha256": "6fbc0dd7087d53fc9fda01b40696b2e55c91beb5cb4d19fa165015a75c30fd88",
+      "bytes": 18717885,
+      "ee_ram_sha256": "ee64a0373633a88a7159026480b9c75398654488eef0da0d23e6d1dc58e3c7ad"
+    }
+  },
+  "final_previews": {
+    "reloaded": "reloaded/resume-control/frames/frame_142840.jpg",
+    "pcsx2": "pcsx2/resume-control/frames/God of War II_frame146080.jpg"
+  },
+  "observations": {
+    "reloaded": "The fresh process resumes the roof phase with both minotaurs still present.",
+    "pcsx2": "The fresh process resumes the floor phase after additional hits."
+  },
+  "proof": {
+    "file": ".work/m5-campaign/2026-12-15/C1004-theseus-pressure/C1004-theseus-pressure-proof.zip",
+    "sha256": "9cc47555828e8d50f9164b42d079aafdf3d41224fae98081029ef37ad318a734",
+    "bytes": 29850892,
+    "verified_members": 120
+  },
+  "reproduction": {
+    "local_inputs": "Keep the C985 and C719 case directories, their verified proof ZIPs and the earlier replay chain at the original paths. Restore missing C985 or C719 session.py files from replay.py in their own verified ZIPs. The chain supplies the test card and uses the pinned Reloaded runner, PCSX2 reference and read-only GoW II disc mirror.",
+    "setup": "Copy replay.py from this proof as session.py in a new case directory beside C1004-theseus-pressure. Run on the original macOS test host with the RAM-disk and zstd tooling used by the replay harness.",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B <new-case-directory>/session.py",
+    "inputs": "Read plans.json in order. For each mode/label entry, send one JSON line with trials set to [[mode, plan]]. Seal all five labels for each runtime with resume-control as the final label, then send done.",
+    "proof_members": [
+      "replay.py",
+      "start.json",
+      "plans.json",
+      "checkpoints.json",
+      "SHA256.json"
+    ]
+  },
+  "limits": "Both 120-frame resumes preserve the test card. The paths start in different combat phases and follow different inputs. The roof phase in PCSX2 and victory in both runtimes remain open."
+}
