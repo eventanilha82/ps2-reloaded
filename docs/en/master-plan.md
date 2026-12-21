@@ -1371,6 +1371,12 @@ open while independent work may continue.
   platform in both runtimes. Reloaded retains frame 7,136 with 98 health.
   PCSX2 retains frame 7,292 with 22 health and 100 magic. The test cards
   keep their hashes. [C1077](../evidence/gow1-athens-harpy-hall-replenished-crossing-c1077.json).
+  In C1078, both runtimes pull the right-hand statue forward on the platform.
+  The continuous pulls end with Kratos on the floor and the statue
+  above the steps. PCSX2 casts the spell and drops from 100 to 67 magic.
+  Reloaded retains 19 magic, and the R2 cue returns during the scripted
+  hold. The retained checkpoints are beside the statue.
+  [C1078](../evidence/gow1-athens-harpy-hall-right-statue-pull-c1078.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

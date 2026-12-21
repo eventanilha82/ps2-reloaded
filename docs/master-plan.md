@@ -1379,6 +1379,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   runtimes. O Reloaded guarda o quadro 7.136, com 98 de vida. O PCSX2
   guarda o quadro 7.292, com 22 de vida e 100 de magia. Os cartões de
   teste conservam os hashes. [C1077](evidence/gow1-athens-harpy-hall-replenished-crossing-c1077.json).
+  No C1078, os dois puxam a estátua direita para a frente na plataforma. As
+  puxadas contínuas terminam com Kratos no piso e a peça acima dos
+  degraus. O PCSX2 lança a magia e passa de 100 a 67. O Reloaded mantém
+  19 e o aviso R2 reaparece durante a pressão contínua. Os checkpoints
+  retidos ficam junto à peça. [C1078](evidence/gow1-athens-harpy-hall-right-statue-pull-c1078.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
