@@ -1141,7 +1141,10 @@ elevação, sem ferramentas de build e sem redistribuível VC x64 detectado.
 O teste confere 1.305 arquivos, repara o launcher truncado e recusa a
 instalação mista. Restaurar o manifesto original de `274537b` permite
 revalidar a instalação anterior e reabrir a CLI. A atualização gerenciada
-preserva os marcadores de teste e reabre a nova CLI.
+preserva os marcadores de teste e reabre a nova CLI. Em outra VM offline,
+o mesmo launcher compila a fixture VU1 e reabre o cache em D3D12/WARP.
+Passam cinco casos e os 1.504 bytes do mailbox conferem. A retomada dura
+oito quadros sem janela, com áudio dummy e zero chamadas VU1 interpretadas.
 [C889](evidence/windows-x86-current-delivery-c889.json).
 
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que

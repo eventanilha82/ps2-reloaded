@@ -12,10 +12,12 @@ matriz sintética de opções e o ciclo incremental. O prazo de 3 s encerra
 o grupo observado do runner. O build cancelado é retomado e as execuções
 passam de uma chamada VU1 interpretada para zero, com RAM, ciclos e cartão
 preservados. A CLI Windows abre numa VM limpa offline, com reparo e
-atualização verificados.
+atualização verificados. Em uma VM preparada, o mesmo launcher Windows
+compila e verifica a fixture VU1 e reabre o cache com D3D12/WARP, com
+zero chamadas interpretadas em oito quadros.
 [Metal](evidence/macos-arm64-current-consumer-c892.json) ·
 [Vulkan](evidence/linux-x86-current-cli-c895.json) ·
-[Instalação Windows](evidence/windows-x86-current-delivery-c889.json).
+[Instalação e WARP](evidence/windows-x86-current-delivery-c889.json).
 
 Em `9fcb76b`, a CLI extraída dos pacotes x86_64 passa em ISO sintética
 na CI, incluindo atualização incremental e recuperação. A primeira

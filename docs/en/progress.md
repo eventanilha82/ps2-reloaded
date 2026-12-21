@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Both runtimes write and cross-load *Treasure Room* in GoW I and resume the Theseus fight on the floor in GoW II. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `9160551` packages pass extraction, repair and upgrade. The macOS and Linux CLIs compile both GoWs from the ISOs, reopen each cache at 1× and 2×, and pass synthetic option and incremental AOT checks. The Windows CLI opens in a clean guest without elevation. | Qualify runtime execution of the current Windows ZIP in Direct3D 12/WARP. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
+| M7 | All three `9160551` packages pass extraction, repair and upgrade. The macOS and Linux CLIs compile both GoWs from the ISOs, reopen each cache at 1× and 2×, and pass synthetic option and incremental AOT checks. The Windows ZIP opens in a clean guest without elevation and passes the D3D12/WARP fixture. | Qualify both GoWs on the current Windows ZIP. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -329,7 +329,9 @@ engines and mechanisms with a third retail ISO.
   The `9160551` Windows ZIP passes extraction, startup without elevation
   and repair in a clean offline Windows Server 2022 x64 guest. The upgrade
   from `274537b` rejects a mixed installation, restores the previous CLI
-  and reopens the new CLI with the test markers preserved.
+  and reopens the new CLI with the test markers preserved. The same
+  launcher passes five synthetic VU1 cases on D3D12/WARP and reopens the
+  cache with zero interpreted calls.
   [C889](../evidence/windows-x86-current-delivery-c889.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported

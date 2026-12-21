@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `9160551` candidates pass extraction, startup, repair and upgrade. The Mac and Linux CLIs compile GoW I and II and reopen the caches headlessly at 1× and 2×. Runtime execution of the current Windows ZIP in D3D12/WARP, final CI, physical x86_64 acceptance and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `9160551` candidates pass extraction, startup, repair and upgrade. The Mac and Linux CLIs compile GoW I and II and reopen the caches headlessly at 1× and 2×. The Windows ZIP passes the D3D12/WARP fixture. Both GoWs on the current Windows ZIP, final CI, physical x86_64 acceptance and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3267,7 +3267,9 @@ stretched output does not satisfy the requirement.
   C889 builds the `9160551` Windows x86_64 ZIP offline with MSVC. The CLI
   opens without elevation in a clean guest. The test verifies 1,305
   files, repairs the truncated launcher and upgrades from `274537b`
-  with both test markers for cache and save preserved.
+  with both test markers for cache and save preserved. The same launcher
+  passes five VU1 cases on D3D12/WARP in a separate offline guest. Cache
+  reuse completes eight headless frames with zero interpreted VU1 calls.
   [C889](../evidence/windows-x86-current-delivery-c889.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
@@ -3275,9 +3277,9 @@ stretched output does not satisfy the requirement.
   mailbox bytes match, with dummy audio and zero interpreted VU1 calls.
   [C834](../evidence/windows-x86-prepared-warp-c834.json).
   C837 qualifies cold extraction with the corrected MSVC module. The
-  pinned tree passes and the temporary directory is removed. The correction
-  still needs the delivery package. [C837](../evidence/windows-gs-source-extraction-c837.json).
-  C829 uses the same ZIP to recompile GoW I and II from read-only ISOs.
+  pinned tree passes and the temporary directory is removed. C889 exercises
+  the fixture with the correction in the delivery ZIP. [C837](../evidence/windows-gs-source-extraction-c837.json).
+  C829 uses the `274537b` ZIP to recompile GoW I and II from read-only ISOs.
   GoW I completes 300 frames at 1×. GoW II completes 300 frames at both 1×
   and 2×, with matching guest cycles and its memory card preserved. All
   three boots use WARP and dummy audio with zero GS errors or interpreted

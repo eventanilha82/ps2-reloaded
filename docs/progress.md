@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Os dois runtimes gravam e carregam entre si *Treasure Room* em GoW I e retomam o duelo com Teseu no piso em GoW II. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `9160551` passam em extração, reparo e atualização. As CLIs macOS e Linux compilam os dois GoWs das ISOs, reabrem cada cache em 1× e 2× e passam nos testes sintéticos de opções e AOT incremental. A CLI Windows abre em VM limpa sem elevação. | Qualificar a execução do ZIP Windows atual em Direct3D 12/WARP. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
+| M7 | Os três pacotes de `9160551` passam em extração, reparo e atualização. As CLIs macOS e Linux compilam os dois GoWs das ISOs, reabrem cada cache em 1× e 2× e passam nos testes sintéticos de opções e AOT incremental. O ZIP Windows abre em VM limpa sem elevação e passa a fixture D3D12/WARP. | Qualificar os dois GoWs no ZIP Windows atual. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -327,7 +327,9 @@ motores e mecanismos com uma terceira ISO comercial.
   O ZIP Windows de `9160551` passa em extração, abertura sem elevação e
   reparo em Windows Server 2022 x64 limpo e offline. A atualização desde
   `274537b` recusa a instalação mista, restaura a CLI anterior e reabre
-  a nova CLI com os marcadores de teste preservados.
+  a nova CLI com os marcadores de teste preservados. A prova sintética
+  do mesmo launcher passa cinco casos de VU1 em D3D12/WARP e reabre o
+  cache sem chamadas interpretadas.
   [C889](evidence/windows-x86-current-delivery-c889.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora

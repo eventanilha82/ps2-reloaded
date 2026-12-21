@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três pacotes de `9160551` passam em extração, abertura, reparo e atualização. As CLIs Mac e Linux compilam GoW I e II e reabrem os caches em 1× e 2× sem janela. Execução do ZIP Windows atual em D3D12/WARP, CI final, aceites físicos x86_64 e confiança Apple conforme o canal seguem abertos. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três pacotes de `9160551` passam em extração, abertura, reparo e atualização. As CLIs Mac e Linux compilam GoW I e II e reabrem os caches em 1× e 2× sem janela. O ZIP Windows passa a fixture D3D12/WARP. Faltam os dois GoWs no ZIP Windows atual, a CI final, os aceites físicos x86_64 e a confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3306,7 +3306,9 @@ esticar a saída não atende ao critério.
   O C889 produz o ZIP Windows x86_64 de `9160551` offline com MSVC. Na
   VM limpa, a CLI abre sem elevação. A verificação confere 1.305 arquivos,
   repara o launcher truncado e passa na atualização desde `274537b`,
-  com dois marcadores de cache e save preservados.
+  com dois marcadores de cache e save preservados. Em outro convidado
+  offline, o mesmo launcher passa cinco casos de VU1 em D3D12/WARP. A
+  retomada completa oito quadros sem janela e zero chamadas interpretadas.
   [C889](evidence/windows-x86-current-delivery-c889.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
@@ -3314,9 +3316,9 @@ esticar a saída não atende ao critério.
   mailbox conferem, com áudio dummy e sem chamadas VU1 interpretadas.
   [C834](evidence/windows-x86-prepared-warp-c834.json).
   O C837 qualifica a extração fria do módulo corrigido em MSVC. A árvore
-  fixada passa e a pasta temporária é retirada. Falta empacotar a correção
-  na revisão de entrega. [C837](evidence/windows-gs-source-extraction-c837.json).
-  O C829 usa o mesmo ZIP para recompilar GoW I e II de ISOs somente leitura.
+  fixada passa e a pasta temporária é retirada. O C889 exercita a fixture
+  com a correção no ZIP de entrega. [C837](evidence/windows-gs-source-extraction-c837.json).
+  O C829 usa o ZIP `274537b` para recompilar GoW I e II de ISOs somente leitura.
   GoW I completa 300 quadros em 1×. GoW II completa 300 quadros em 1× e 2×,
   com os mesmos ciclos e cartão preservado. Os três boots usam WARP e áudio
   dummy, com zero erros do GS e zero chamadas VU1 interpretadas. A sonda de

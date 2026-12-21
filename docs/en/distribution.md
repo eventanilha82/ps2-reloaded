@@ -1140,7 +1140,11 @@ without elevation or build tools and with no detected VC x64 redistributable.
 The test verifies 1,305 files, repairs the truncated launcher and rejects
 a mixed installation. Restoring the original `274537b` manifest lets the
 previous installation verify and reopen its CLI. The managed upgrade
-preserves the test markers and reopens the new CLI.
+preserves the test markers and reopens the new CLI. In a separate offline
+VM, the same launcher builds the VU1 fixture and reopens the cache on
+D3D12/WARP. All five cases pass and the 1,504 mailbox bytes match. The
+cached run completes eight headless frames with dummy audio and zero
+interpreted VU1 calls.
 [C889](../evidence/windows-x86-current-delivery-c889.json).
 
 The macOS candidate is signed ad hoc for local tests. A channel that requires

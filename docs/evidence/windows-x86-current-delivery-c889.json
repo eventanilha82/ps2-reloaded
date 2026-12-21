@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "C889",
   "date": "2026-12-20",
-  "scope": "Windows x86_64 delivery ZIP built offline with MSVC, with clean offline CLI open, repair and managed upgrade.",
+  "scope": "Windows x86_64 delivery ZIP built offline with MSVC, with clean offline CLI open, repair, managed upgrade and a synthetic Direct3D 12/WARP run.",
   "source": {
     "source_commit": "9160551711c15a5ad68aa9e01b8539171ef20669",
     "source_tree": "c536f014f9b3c5ab26798e01d4143a7b0f643aef",
@@ -91,6 +91,25 @@
     "protected_backing_disk_unchanged": true,
     "serial_sha256": "d6c56d2ca10c163f85a92b732826f5e869832d7f65c53c519bd9f663863d47cb"
   },
+  "warp": {
+    "online_adapters": 0,
+    "launcher_sha256": "61c8c95c8b6e05bdbeb721404d4be15332daf8b2028486d527334543ec584d42",
+    "backend": "direct3d12",
+    "software_adapter_flags": 2,
+    "mixer": "web-recomp",
+    "fixture_cases": 5,
+    "discovered_vu_programs": 7,
+    "cached_run_frames": 8,
+    "cached_run_cycles": 47185922,
+    "interpreted_vu1_calls": 0,
+    "mailbox_bytes": 1504,
+    "mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "fixture_result_sha256": "7ea58ab02513e5913db9bdcc4743fb9347f69a45d3919c3aeca48a1166b66465",
+    "windows_dependency_receipt_sha256": "6611b09b1b74077a8ab4dfdf74032a5a57068f4985712c48d6a158c369b669e4",
+    "serial_sha256": "8efd24f8425b50ad0091719735f6fcb583ff1e092881c906cbf32803da1a8eb2",
+    "guest_exited_normally": true,
+    "protected_backing_disks_unchanged": true
+  },
   "proofs": {
     "producer": {
       "path": ".work/m7-closeout/2026-12-20/C889-windows-delivery/C889-windows-builder-proof.zip",
@@ -103,12 +122,19 @@
       "sha256": "230f15d5e6f0dfe38ea225e42ffcfdc3e1e101edf0824de4cd63749b92491195",
       "bytes": 19005,
       "files": 14
+    },
+    "warp": {
+      "path": ".work/m7-closeout/2026-12-20/C889-windows-delivery/C889-windows-warp-proof.zip",
+      "sha256": "70a2725c0e63ae35802de5fbfd3f75cc6967b0da25104767e5f57fbfb3573bbb",
+      "bytes": 46135,
+      "files": 27
     }
   },
   "reproduction": [
-    "Verify the retained ZIP and both local proofs by SHA-256. The C889 private recipe records the pinned Windows evaluation ISO, UTM/QEMU, signed Microsoft bootstrap, and the exact source tree and offline tools. Before rebuilding the production media in an isolated clone, place HEAD and the local main at 9160551711c15a5ad68aa9e01b8539171ef20669. The stage-package.py script checks that both refs agree with offline-host-inputs.json and that the checkout is clean.",
+    "Verify the retained ZIP and the local proofs by SHA-256. The C889 private recipe records the pinned Windows evaluation ISO, UTM/QEMU, signed Microsoft bootstrap, and the exact source tree and offline tools. Before rebuilding the production media in an isolated clone, place HEAD and the local main at 9160551711c15a5ad68aa9e01b8539171ef20669. The stage-package.py script checks that both refs agree with offline-host-inputs.json and that the checkout is clean.",
     "Follow the C889 RECEITA.md production and clean consumer steps. For a consumer-only replay, use a fresh stopped Windows foundation, the retained ZIP and receipt in candidate/, the C889 package-inputs.json and package-qualified.json, and the verified predecessor ZIP from 274537b. Compare the receipts for extraction, truncation, mixed-install rejection, manifest restoration and managed upgrade.",
+    "Run the WARP phase of the same recipe in a disposable child of the stopped producer disk and collect it with collect-warp.py after shutdown. Compare the exact launcher, the five synthetic cases, the discovered VU programs, the cached run and the mailbox against the sealed guest result.",
     "Preserve the local proof ZIPs and candidate; shut down the guest before moving its disposable media or overlay to the macOS Trash."
   ],
-  "limits": "Clean, offline CLI and installation lifecycle in a Windows Server 2022 x64 VM. Direct3D 12 runtime, retail boot, physical graphics and audio, and release CI have separate acceptance."
+  "limits": "Clean CLI installation lifecycle and headless synthetic Direct3D 12/WARP in offline Windows Server 2022 x64 VMs. Retail boot on this revision, physical graphics and audio, and release CI have separate acceptance."
 }

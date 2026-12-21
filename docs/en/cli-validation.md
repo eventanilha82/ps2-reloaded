@@ -53,10 +53,12 @@ At `9160551`, the extracted macOS and Linux CLIs repeat the synthetic
 option matrix and incremental cycle. The 3 s timeout reaps the observed
 runner group. Retrying the cancelled build takes interpreted VU1 calls
 from one to zero while preserving RAM, cycles and the card. The Windows
-CLI opens in a clean offline VM, with repair and upgrade verified.
+CLI opens in a clean offline VM, with repair and upgrade verified. In a
+prepared VM, the same Windows launcher builds and verifies the VU1 fixture
+and reopens the D3D12/WARP cache, with zero interpreted calls over eight frames.
 [Metal](../evidence/macos-arm64-current-consumer-c892.json) ·
 [Vulkan](../evidence/linux-x86-current-cli-c895.json) ·
-[Windows installation](../evidence/windows-x86-current-delivery-c889.json).
+[Windows installation and WARP](../evidence/windows-x86-current-delivery-c889.json).
 
 On Windows x86_64, the extracted `67a9c62` CLI passes `build-gs auto --iso`,
 `verify --native-gs` and `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
