@@ -1245,6 +1245,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No C992, R2 aciona a cena do guarda e o disparo da Fúria de Zeus
   abre a porta e inicia a descida da ponte nos dois runtimes. As retomadas
   ficam durante essa cena, antes da travessia. [C992](evidence/gow1-athens-drawbridge-guard-c992.json).
+  No C993, a ponte baixa, os dois atravessam e entram no salão dos dois
+  baús com o mesmo ajuste lateral e salto duplo. Os cartões e checkpoints
+  ficam preservados. [C993](evidence/gow1-athens-drawbridge-crossing-c993.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

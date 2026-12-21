@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "id": "C993",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-drawbridge-guard-c992.json",
+  "scope": "GoW I SCUS-97399. Drawbridge lowering, crossing and entry to the two-chest hall in headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "plan_order": [
+    "return-control.json",
+    "cross-bridge.json",
+    "through-door.json",
+    "door-center.json"
+  ],
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 11907,
+        "bytes": 44179188,
+        "sha256": "edff68b541371505f50961bbfb0a27068ba8f1ac826b2f46f4166d38365dab4f",
+        "member": "native/zeus-cast/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stops": {
+        "return-control": {
+          "stop": [
+            12412,
+            61068514682,
+            "frame limit reached"
+          ],
+          "saved_frame": 12411,
+          "seed_sha256": "edff68b541371505f50961bbfb0a27068ba8f1ac826b2f46f4166d38365dab4f",
+          "health_meter": 58
+        },
+        "cross-bridge": {
+          "stop": [
+            12700,
+            62485509241,
+            "frame limit reached"
+          ],
+          "saved_frame": 12699,
+          "seed_sha256": "c3344e9d4e9e04aca2f5c72beb6c2c4e057acb5cc9022e037056135ba6547ca2",
+          "health_meter": 58
+        },
+        "through-door": {
+          "stop": [
+            12916,
+            63548255166,
+            "frame limit reached"
+          ],
+          "saved_frame": 12915,
+          "seed_sha256": "38aafac4471d01128e4104094f78a10c467bbff2704d3af66e6f7b160ed31783",
+          "health_meter": 58
+        },
+        "door-center": {
+          "stop": [
+            13156,
+            64729083965,
+            "frame limit reached"
+          ],
+          "saved_frame": 13155,
+          "seed_sha256": "f1db44635883376cbbdd0e75a7c48e439d38950baf0228e562c55a557d72ebae",
+          "health_meter": 58
+        }
+      },
+      "hall_checkpoint": {
+        "frame": 13155,
+        "bytes": 44260055,
+        "sha256": "0bbd98ccf148f7df87000e0ce6ce55145b93d8ff33c8dd081321feaa24bce758",
+        "member": "native/door-center/end.state"
+      },
+      "representative_captures": {
+        "return-control": [
+          {
+            "member": "native/return-control/frames/frame_11952.ppm",
+            "sha256": "d3f5721e76954951489bede0adf3628f1438852e5f0b6acec5cc38d7c6c79fc9"
+          },
+          {
+            "member": "native/return-control/frames/frame_12096.ppm",
+            "sha256": "0f9af5b338c473910f99e2d055bd4c27e892ad237b5531fb58e34cd4b43f750b"
+          },
+          {
+            "member": "native/return-control/frames/frame_12384.ppm",
+            "sha256": "6c0593a1af84e9dfd3351928ee7c1f26dbf7cde39a7cd454b71ca6a57f89d906"
+          }
+        ],
+        "cross-bridge": [
+          {
+            "member": "native/cross-bridge/frames/frame_12456.ppm",
+            "sha256": "7dd51c7bb15772e6e025a7d5cb985ff00585464f219b09b58b5e961b70aa4c4f"
+          },
+          {
+            "member": "native/cross-bridge/frames/frame_12528.ppm",
+            "sha256": "b77ae60a3330b62d7ee51ed82a3f27cc577e0c948907eaa28112c19743a0addb"
+          },
+          {
+            "member": "native/cross-bridge/frames/frame_12672.ppm",
+            "sha256": "041b209b51ca813dfc65b4acde4a64569b877ecff37b568b5fca308638c7e056"
+          }
+        ],
+        "through-door": [
+          {
+            "member": "native/through-door/frames/frame_12798.ppm",
+            "sha256": "471e7c89ec7afdfa8543e63a3dd7ac0ad93bcdb3ef11783482666637042bb060"
+          },
+          {
+            "member": "native/through-door/frames/frame_12906.ppm",
+            "sha256": "da0c61d5d4199deda205d31225240de56fd53aa3473bb8714f9282037c312b23"
+          }
+        ],
+        "door-center": [
+          {
+            "member": "native/door-center/frames/frame_12960.ppm",
+            "sha256": "2c517a59bb3ff2d0fe012671ffc7f859f5024f3cf6fa2112add451338ca43f1b"
+          },
+          {
+            "member": "native/door-center/frames/frame_13020.ppm",
+            "sha256": "af0c48bbe764b4eff6290061e4bf8996735ab8cf83e4a432f7f04bf820f7bbcd"
+          },
+          {
+            "member": "native/door-center/frames/frame_13140.ppm",
+            "sha256": "2edd30516e1acb487c8856aed3bd1ee844822a56905edbf328abd28627839520"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 10515,
+        "bytes": 16741845,
+        "sha256": "a8665760a25d9ded65d98e2541765ed66067a081c5f3768531760b6a019e2ece",
+        "member": "pcsx2/zeus-cast/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stops": {
+        "return-control": {
+          "stop": [
+            11019,
+            54214477671,
+            "frame limit reached"
+          ],
+          "saved_frame": 11019,
+          "seed_sha256": "a8665760a25d9ded65d98e2541765ed66067a081c5f3768531760b6a019e2ece",
+          "health_meter": 68
+        },
+        "cross-bridge": {
+          "stop": [
+            11307,
+            55631472231,
+            "frame limit reached"
+          ],
+          "saved_frame": 11307,
+          "seed_sha256": "8df6778e178ef0a7c0cb0687bb4acb4f90bb521ee00114156861c8adeb0fe3e9",
+          "health_meter": 68
+        },
+        "through-door": {
+          "stop": [
+            11523,
+            56694218151,
+            "frame limit reached"
+          ],
+          "saved_frame": 11523,
+          "seed_sha256": "db3835cd9ee3178b75ce37dd96a230905df93b9865de7d8e1ac3a0d070e0ccfc",
+          "health_meter": 68
+        },
+        "door-center": {
+          "stop": [
+            11763,
+            57875046951,
+            "frame limit reached"
+          ],
+          "saved_frame": 11763,
+          "seed_sha256": "523f56d383594c87c12402ee55d3cf7e0799dd71dc7bd99e64ead06444b31333",
+          "health_meter": 68
+        }
+      },
+      "hall_checkpoint": {
+        "frame": 11763,
+        "bytes": 17084430,
+        "sha256": "fa8a9827ee25a169341f744aa334f4ce3dba5c156436bf91fa4a142f5becab52",
+        "member": "pcsx2/door-center/reference-end.p2s"
+      },
+      "representative_captures": {
+        "return-control": [
+          {
+            "member": "pcsx2/return-control/frames/God of War_frame10584.png",
+            "sha256": "99543eb35cc35c54790cd2b2bb8431d77587a3d767dc554e73fff3345ec9a65b"
+          },
+          {
+            "member": "pcsx2/return-control/frames/God of War_frame10728.png",
+            "sha256": "6ba1abc35cd05d6348a98088d06ea64aaf1611566b7823de70c77052e328df23"
+          },
+          {
+            "member": "pcsx2/return-control/frames/God of War_frame11016.png",
+            "sha256": "8d60e5b23cf6af9621129ffed83e7a06b4835605e1ddab6801bae40ae79119a2"
+          }
+        ],
+        "cross-bridge": [
+          {
+            "member": "pcsx2/cross-bridge/frames/God of War_frame11052.png",
+            "sha256": "901c154942a1b59ae0800f30e889b2129095231f8545ad7f131827840b06681e"
+          },
+          {
+            "member": "pcsx2/cross-bridge/frames/God of War_frame11124.png",
+            "sha256": "50c4e9f62c2f9a33c0596f0b8826607191ac5d01a909fb84eeab2effaeeed2a6"
+          },
+          {
+            "member": "pcsx2/cross-bridge/frames/God of War_frame11304.png",
+            "sha256": "4a23ade66dbcf6bf4bd181e69de7c18e5c5511f11434030707cfa1cf28da8210"
+          }
+        ],
+        "through-door": [
+          {
+            "member": "pcsx2/through-door/frames/God of War_frame11394.png",
+            "sha256": "1d16c2f3b75c1c3bc825f1d55e9e9e6fec72b24fa3c75d6d48c0f7934b8ded80"
+          },
+          {
+            "member": "pcsx2/through-door/frames/God of War_frame11502.png",
+            "sha256": "47df516b2141fa48bfb3cf529791646569c6deb13f2f1bb23823e43af9bd702d"
+          }
+        ],
+        "door-center": [
+          {
+            "member": "pcsx2/door-center/frames/God of War_frame11580.png",
+            "sha256": "ad3bc40e913c44a649aef2a32690350bd72033a9c1dc4312e4602e714c17f555"
+          },
+          {
+            "member": "pcsx2/door-center/frames/God of War_frame11640.png",
+            "sha256": "39d734f2fe109c350649716e85cfda797a394731088760ed9eb284276aaf18a4"
+          },
+          {
+            "member": "pcsx2/door-center/frames/God of War_frame11760.png",
+            "sha256": "3ec63041e68f0623809c3b47421b805fedb8cd628a9529149e69acd5c439762e"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "Both resume during the bridge sequence. The drawbridge settles in place under neutral input and Kratos is still on the near side when the gameplay camera returns.",
+    "The shared forward input takes both runtimes across the bridge to the lever platform. Further forward input ends outside the doorway beside the lever in both runs.",
+    "From those states the same diagonal approach and two Cross presses take both through the doorway. The final images show Kratos between the two chests inside the hall at Reloaded frame 13140 and PCSX2 frame 11760. Both cards retain their input hashes."
+  ],
+  "limits": [
+    "The chests, the next combat area, the next memory card save and the campaigns remain open. The retained states end inside the first hall.",
+    "The shared controller inputs establish the observed crossing and entry. Cross-runtime state and timing parity remain open."
+  ],
+  "scratch": {
+    "budget_bytes": 671088640,
+    "allocated_bytes_moved": 578605056
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C993-athens-bridge-crossing/C993-athens-bridge-crossing-proof.zip",
+    "sha256": "08e0819c6fc87ce020f3db6d3bf0b306c76c99a9b11cee78dcd97c0cb1ceb2c8",
+    "bytes": 62260712,
+    "files": 82
+  },
+  "reproduction": [
+    "Keep C992-athens-guard/qualified.json, its sealed archive, the C977 save archive and the local runners, read-only inputs and dependency chain used by C992. Restore method/run.py, method/selection.json and the four plan files from the C993 proof by basename into a fresh sibling of C992.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c993-mac. Then run python3 -B <case>/run.py prepare.",
+    "Run the plans for each runtime in method/selection.json order with python3 -B <case>/run.py <side> --plan <case>/<plan>. Each runner uses its own local process isolation. Seal with python3 -B <case>/run.py seal and verify both selected states and card hashes before retiring scratch."
+  ]
+}

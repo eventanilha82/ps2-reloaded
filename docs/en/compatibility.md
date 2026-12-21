@@ -569,6 +569,10 @@ the broken column, with interaction and crossing still pending.
 On resume, R2 triggers the guard scene. After the dialogue, both cast
 Zeus’s Fury using the same inputs. The door opens and the bridge starts
 lowering. The crossing remains open. [Guard](../evidence/gow1-athens-drawbridge-guard-c992.json).
+The bridge then finishes lowering in both runtimes. Forward movement
+crosses it to the lever and ends at the entrance. The lateral adjustment
+and double jump take both into the two-chest hall, with both cards intact.
+[Crossing](../evidence/gow1-athens-drawbridge-crossing-c993.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
