@@ -158,7 +158,9 @@ motores e mecanismos com uma terceira ISO comercial.
   da mesma revisão e verifica os 1.453 arquivos. Em VM limpa e offline,
   a CLI abre após reparo e após atualização de `5e4574b`. O teste recusa
   uma instalação com manifesto misto e conserva dois marcadores de
-  persistência. Falta repetir o ciclo da ISO sintética no Windows com WARP.
+  persistência. A VM WARP prepara o Direct3D 12 e inspeciona a ISO sintética.
+  O primeiro build atinge o limite de 900 s sob QEMU TCG. O ciclo completo
+  segue pendente.
   [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches no Linux](evidence/linux-retail-default-cache-c1056.json) · [Caches no Mac](evidence/macos-retail-default-cache-c1058.json) · [Windows](evidence/windows-native-default-package-c1057.json).
   O C1059 repete o reparo do ZIP ARM64 com `verify` e `run` padrão e
   conserva sete arquivos de cache e persistência. O ensaio de pacote

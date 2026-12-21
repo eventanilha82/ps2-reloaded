@@ -764,8 +764,9 @@ Em Windows Server 2022 x64 limpo e offline, o teste verifica os 1.453
 arquivos e reabre a CLI após reparo do executável truncado. A atualização de
 `5e4574b` recusa o manifesto misto, restaura o manifesto anterior e reabre
 a instalação antiga antes de aplicar o novo ZIP. O teste preserva os
-marcadores de save e cache. O ciclo da ISO sintética em WARP mantém
-validação própria.
+marcadores de save e cache. Na VM offline com QEMU TCG, o ensaio WARP
+prepara o Direct3D 12 e inspeciona a ISO sintética. O primeiro build
+da CLI atinge o limite interno de 900 s. O ciclo completo segue pendente.
 [C1057](evidence/windows-native-default-package-c1057.json).
 
 ## Candidato local macOS

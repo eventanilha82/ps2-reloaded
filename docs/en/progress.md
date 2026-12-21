@@ -159,7 +159,9 @@ engines and mechanisms with a third retail ISO.
   from the same revision and verifies all 1,453 files. In a clean offline
   VM, the CLI opens after repair and after upgrading from `5e4574b`. The
   test rejects an installation with a mixed manifest and preserves two
-  persistence markers. The Windows synthetic ISO lifecycle with WARP remains open.
+  persistence markers. The WARP guest prepares Direct3D 12 and inspects
+  the synthetic ISO. The first build reaches the 900 s deadline under
+  QEMU TCG. The full lifecycle remains open.
   [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Linux caches](../evidence/linux-retail-default-cache-c1056.json) · [Mac caches](../evidence/macos-retail-default-cache-c1058.json) · [Windows](../evidence/windows-native-default-package-c1057.json).
   C1059 repeats ARM64 ZIP repair with ordinary `verify` and `run` and
   preserves seven cache and persistence files. The package test can select

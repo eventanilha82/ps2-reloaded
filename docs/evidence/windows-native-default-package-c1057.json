@@ -61,7 +61,8 @@
     "Run python3 -B <case>/vm.py boot. Verify QMP attachments, use the local guest account and open the reviewed RUN.CMD. Wait for COMPLETE and guest shutdown.",
     "Run python3 -B <case>/collect.py to validate the archive and seal the builder evidence. Retain the package with its candidate receipt.",
     "Restore consumer.py and phase.py from the clean proof and run python3 -B <case>/consumer.py stage with the two verified candidate archives.",
-    "Run python3 -B <case>/phase.py clean boot and verify attachments. Open the reviewed RUN.CMD as the local unelevated guest account, wait for PASSED and shut down the guest. Run python3 -B <case>/consumer.py collect."
+    "Run python3 -B <case>/phase.py clean boot and verify attachments. Open the reviewed RUN.CMD as the local unelevated guest account, wait for PASSED and shut down the guest. Run python3 -B <case>/consumer.py collect.",
+    "To reproduce the cold WARP attempt, run warp.py stage and phase.py warp boot, verify the QEMU attachments, then open the reviewed RUN.CMD elevated in the offline test guest. After shutdown, collect HOSTLOG.ZIP as warp/failed-hostlog.zip and record the step, packaged deadline and new receipt hashes. The sealed seal-cold-deadline.py verifies the logs from the original attempt."
   ],
   "clean_consumer": {
     "windows": "Microsoft Windows Server 2022 Standard Evaluation",
@@ -90,6 +91,25 @@
       "file": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/C1057-windows-clean-proof.zip",
       "sha256": "771df2edee49d5d200bed613ed70c4164701f9b4ecf72a222b9ceca901b1cf7a",
       "bytes": 17265,
+      "sealed_files": 14
+    }
+  },
+  "cold_warp_attempt": {
+    "network": "none",
+    "emulation": "QEMU TCG",
+    "prepared_backend": "direct3d12",
+    "iso_inspect_exit": 0,
+    "stopped_step": "initial-one-round-build",
+    "step_deadline_seconds": 900,
+    "outer_wrapper_exit": 1,
+    "outer_wrapper_timed_out": false,
+    "qemu_exit": 0,
+    "qemu_stop_reason": "guest shut down",
+    "guest_serial_sha256": "fe76afeb56f4dbd75f4302a49a1c2977d3e21e9def265cb4fd0b9596ab2a7915",
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/C1057-windows-warp-cold-deadline-proof.zip",
+      "sha256": "51a1bd1196c26313d01e1d959f64be764a9c18919b450c2fab8f4724be6bd958",
+      "bytes": 27630,
       "sealed_files": 14
     }
   },
