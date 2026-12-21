@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "id": "C1041",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-approach-c1040.json",
+  "scope": "GoW I SCUS-97399. Enter the Temple of the Oracle approach, verify its title and test the green chest from the paired stair checkpoints.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 4792,
+        "bytes": 44416864,
+        "sha256": "06377e6ca7f671af50e301f699ea81d6dfdda61183d7e562f988ad35501c0e23",
+        "member": "native/second-stair/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "green-chest": {
+          "plan": "method/green-chest.json",
+          "seed": "temple-approach",
+          "input_axes": [
+            "1:ly:0:55",
+            "1:lx:179:33"
+          ],
+          "input_buttons": [
+            "1:r2:7",
+            "52:r2:28",
+            "91:r2:81"
+          ],
+          "frame_limit": 210,
+          "seed_sha256": "06377e6ca7f671af50e301f699ea81d6dfdda61183d7e562f988ad35501c0e23",
+          "stop": [
+            5003,
+            24615345602,
+            "frame limit reached"
+          ],
+          "frame": 5002,
+          "state_sha256": "c53ab2aa02e5f80ef65965760c4c852defbfd2f2e624910e25bbc9a5a132bfb8",
+          "ee_cycle_delta": 1033225199,
+          "captures": [
+            {
+              "member": "native/green-chest/frames/frame_04890.ppm",
+              "sha256": "aa694743ec2938d3da7e4c99dcb29cc86e2ae54879d0a2958ec33900021a772a"
+            },
+            {
+              "member": "native/green-chest/frames/frame_04980.ppm",
+              "sha256": "e7e359fbeb16c080f49dba97af284c5a98774b07b9b946ca8fd6b0e26c6a86a1"
+            }
+          ]
+        },
+        "chest-front": {
+          "plan": "method/chest-front.json",
+          "seed": "green-chest",
+          "input_axes": [
+            "1:lx:255:18",
+            "1:ly:255:18"
+          ],
+          "input_buttons": [
+            "22:r2:95"
+          ],
+          "frame_limit": 180,
+          "seed_sha256": "c53ab2aa02e5f80ef65965760c4c852defbfd2f2e624910e25bbc9a5a132bfb8",
+          "stop": [
+            5183,
+            25500967205,
+            "frame limit reached"
+          ],
+          "frame": 5182,
+          "state_sha256": "d75cdcf099d03527014e3b4166e6dd6d50c384df77fd9bffb2d69ae778096039",
+          "ee_cycle_delta": 885621603,
+          "captures": [
+            {
+              "member": "native/chest-front/frames/frame_05040.ppm",
+              "sha256": "934cd51265f51213073f5afb1ec3162b8aa4ad609fa26ff5a07507cb4e6b6f72"
+            },
+            {
+              "member": "native/chest-front/frames/frame_05160.ppm",
+              "sha256": "a3b2deee2f407421c3314108a1bc2e36c0dd82ecd9cdc44ac47f24c3637f8ba1"
+            }
+          ]
+        },
+        "open-chest": {
+          "plan": "method/open-native.json",
+          "seed": "chest-front",
+          "input_axes": [
+            "1:lx:220:14",
+            "1:ly:0:15"
+          ],
+          "input_buttons": [
+            "20:r2:88"
+          ],
+          "frame_limit": 150,
+          "seed_sha256": "d75cdcf099d03527014e3b4166e6dd6d50c384df77fd9bffb2d69ae778096039",
+          "stop": [
+            5333,
+            26238985201,
+            "frame limit reached"
+          ],
+          "frame": 5332,
+          "state_sha256": "2f5cc4b5b231b4b269e5c5932bbceb39230725e3fbe6698f4dc4b46fafd46064",
+          "ee_cycle_delta": 738017996,
+          "captures": [
+            {
+              "member": "native/open-chest/frames/frame_05220.ppm",
+              "sha256": "cc99ed92c27fb72592b68e74ea50bfb8e39c21b61de4cdbc413b081c7af988b8"
+            },
+            {
+              "member": "native/open-chest/frames/frame_05310.ppm",
+              "sha256": "fcf9de61f842409f33f64daea58bce821661dc1b7a2806b4201e85c8e6928884"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 5332,
+        "bytes": 45001695,
+        "sha256": "2f5cc4b5b231b4b269e5c5932bbceb39230725e3fbe6698f4dc4b46fafd46064",
+        "member": "native/open-chest/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 4792,
+        "bytes": 14991301,
+        "sha256": "5d3e52e230d0624c9f404dc0735ed6779604d52e60b4ee6827cbf61513d81a03",
+        "member": "pcsx2/second-stair/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "green-chest": {
+          "plan": "method/green-chest.json",
+          "seed": "temple-approach",
+          "input_axes": [
+            "1:ly:0:55",
+            "1:lx:179:33"
+          ],
+          "input_buttons": [
+            "1:r2:7",
+            "52:r2:28",
+            "91:r2:81"
+          ],
+          "frame_limit": 210,
+          "seed_sha256": "5d3e52e230d0624c9f404dc0735ed6779604d52e60b4ee6827cbf61513d81a03",
+          "stop": [
+            5002,
+            24610115631,
+            "frame limit reached"
+          ],
+          "frame": 5002,
+          "state_sha256": "be198fcdc700300999e4d60a1d8643f7d697eb94e93cb063908bfcd053a4ac85",
+          "ee_cycle_delta": 1033225200,
+          "captures": [
+            {
+              "member": "pcsx2/green-chest/frames/God of War_frame04890.png",
+              "sha256": "2e6e557881a86de0a4d46dc1284bad187e4eae050deff08a9a71d3ac117a0fed"
+            },
+            {
+              "member": "pcsx2/green-chest/frames/God of War_frame04980.png",
+              "sha256": "3f0de6da38c284624951fba43228a686ce0dd1520294e606b9bafc79d6f0aac1"
+            }
+          ]
+        },
+        "chest-front": {
+          "plan": "method/chest-front.json",
+          "seed": "green-chest",
+          "input_axes": [
+            "1:lx:255:18",
+            "1:ly:255:18"
+          ],
+          "input_buttons": [
+            "22:r2:95"
+          ],
+          "frame_limit": 180,
+          "seed_sha256": "be198fcdc700300999e4d60a1d8643f7d697eb94e93cb063908bfcd053a4ac85",
+          "stop": [
+            5182,
+            25495737231,
+            "frame limit reached"
+          ],
+          "frame": 5182,
+          "state_sha256": "02309aea4d82734f597b6b24a144d873670801467c71e8218e671da0560a4b7d",
+          "ee_cycle_delta": 885621600,
+          "captures": [
+            {
+              "member": "pcsx2/chest-front/frames/God of War_frame05040.png",
+              "sha256": "c84658903808d537d29baf5e6d9e1cd1199e152a64cd878bfda632e2abef3bbb"
+            },
+            {
+              "member": "pcsx2/chest-front/frames/God of War_frame05160.png",
+              "sha256": "d8f0db67f9119bfa23840e5df10815fedd89eba0d720b0780f751d665a529d62"
+            }
+          ]
+        },
+        "open-chest": {
+          "plan": "method/open-pcsx2.json",
+          "seed": "chest-front",
+          "input_axes": [
+            "1:lx:255:12",
+            "1:ly:255:12"
+          ],
+          "input_buttons": [
+            "20:r2:88"
+          ],
+          "frame_limit": 150,
+          "seed_sha256": "02309aea4d82734f597b6b24a144d873670801467c71e8218e671da0560a4b7d",
+          "stop": [
+            5332,
+            26233755231,
+            "frame limit reached"
+          ],
+          "frame": 5332,
+          "state_sha256": "df91092f1e063af5365fd3b72466a607d4fdff45424570a5f6c23fe212f8115f",
+          "ee_cycle_delta": 738018000,
+          "captures": [
+            {
+              "member": "pcsx2/open-chest/frames/God of War_frame05220.png",
+              "sha256": "b78bca962db27b8f1ab728b4d3d8a4fcf955d1b657c815441776d5017273c89d"
+            },
+            {
+              "member": "pcsx2/open-chest/frames/God of War_frame05310.png",
+              "sha256": "4a96558effaa5dab16a76c8b1aa0c74eb0d07593e3b4f4e1709bd11ff95c59eb"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 5332,
+        "bytes": 15054369,
+        "sha256": "df91092f1e063af5365fd3b72466a607d4fdff45424570a5f6c23fe212f8115f",
+        "member": "pcsx2/open-chest/reference-end.p2s",
+        "ee_ram_sha256": "aa677b5a5ff0baf976f66ce6baa6dd2e4809f898c3cbad6dc7fd87c90b757e74"
+      }
+    }
+  },
+  "observations": [
+    "The first run shows the Temple of the Oracle title in both runtimes by frame 4800 and reaches the chest platform.",
+    "The follow-up trials approach the green chest and hold R2. The last trial adjusts alignment per runtime and ends with the chest still shut in both.",
+    "The end checkpoints stay beside the green chest with 21 health in Reloaded and 28 in PCSX2. The input cards retain their original hashes."
+  ],
+  "limits": [
+    "These R2 attempts establish positions at the chest platform. They leave the green chest closed, the health unchanged, and the courtyard and next save outside the test. The last approach uses different steering for each runtime."
+  ],
+  "relative_inputs_equal": false,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "green-chest": -1,
+    "chest-front": 3,
+    "open-chest": -4
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1041-athens-temple-health/C1041-athens-temple-health-proof.zip",
+    "sha256": "8f8eb1504640e4602794a6fd81b05c18bcd5e6bcfb775b56cd5b95751da53c5e",
+    "bytes": 48203657,
+    "files": 60
+  },
+  "scratch": {
+    "budget_bytes": 536870912,
+    "allocated_bytes_moved": 430575616
+  },
+  "reproduction": [
+    "Keep C1040-athens-temple-approach/run.py, qualified.json and its sealed proof, the authored C1031 card proof and qualified.json, the inherited C1039/C1033/C1030/C870/C823 replay helpers and C871 guard in their original layout, the C417 reference and the pinned native runtime profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1040-athens-temple-approach. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 512 --reserve-mib 18432 --prefix ps2-c1041-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "health_meter": {
+    "native": {
+      "green-chest": 21,
+      "chest-front": 21,
+      "open-chest": 21
+    },
+    "pcsx2": {
+      "green-chest": 28,
+      "chest-front": 28,
+      "open-chest": 28
+    }
+  },
+  "ee_cycle_delta_method": "Subtract each leg’s starting reported stop counter from the ending counter. The paired difference subtracts the PCSX2 change from the Reloaded change.",
+  "additional_alignment": {
+    "id": "C1042",
+    "input_buttons": [
+      "53:r2:100"
+    ],
+    "frame_limit": 180,
+    "observation": "A later hold after the title clears leaves the green chest closed and health unchanged in both.",
+    "runtimes": {
+      "native": {
+        "frame": 5512,
+        "stop": [
+          5513,
+          27124606802,
+          "frame limit reached"
+        ],
+        "input_axes": [
+          "1:lx:0:16",
+          "1:ly:0:16"
+        ],
+        "health_meter": 21,
+        "captures": [
+          {
+            "member": "native/front-hold/frames/frame_05340.ppm",
+            "sha256": "2ceaa7f8f3f43e58c92c3d4e8905c0fa944416ace00c3aed80762ff0bcad6b62"
+          },
+          {
+            "member": "native/front-hold/frames/frame_05430.ppm",
+            "sha256": "42489f7e6155818ca2819971a3fc700a6b68632a91fc52b340587e1c5c3d214d"
+          },
+          {
+            "member": "native/front-hold/frames/frame_05490.ppm",
+            "sha256": "2effcc3a6d8bcf4220f402d1c7e10e2744230c9bdbe7cbcd16353aef6ae5e6a2"
+          }
+        ]
+      },
+      "pcsx2": {
+        "frame": 5512,
+        "stop": [
+          5512,
+          27119376831,
+          "frame limit reached"
+        ],
+        "input_axes": [
+          "1:ly:255:24",
+          "25:lx:255:17",
+          "42:ly:0:7",
+          "42:lx:212:8"
+        ],
+        "health_meter": 28,
+        "captures": [
+          {
+            "member": "pcsx2/front-hold/frames/God of War_frame05340.png",
+            "sha256": "1a7624c5d449caadf30a41146dc09ad619a76f33f1aeb16679435cd7b5586ee2"
+          },
+          {
+            "member": "pcsx2/front-hold/frames/God of War_frame05430.png",
+            "sha256": "e7d5118ffaf2d6c35668f6a30ecbea129304c7a7cf5d5fefad502ba486699870"
+          },
+          {
+            "member": "pcsx2/front-hold/frames/God of War_frame05490.png",
+            "sha256": "d545ab6c1f0af0b0c2c0e214698ed9254f0ea204b43bb2dbd957fe6bd9a15091"
+          }
+        ]
+      }
+    },
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C1042-athens-chest-alignment/C1042-athens-chest-alignment-proof.zip",
+      "sha256": "dcaa736fc4729271a670bc2e96d8c4e6bf509a9bfe59b635949387b66c86964c",
+      "bytes": 4066256,
+      "files": 22
+    },
+    "scratch": {
+      "budget_bytes": 402653184,
+      "allocated_bytes_moved": 194822144
+    },
+    "reproduction": "Restore run.py, seal.py and front-native.json/front-pcsx2.json from the C1042 proof. Keep the C1041 proof and its qualified index, use a new 384 MiB scratch reservation with prefix ps2-c1042-mac., prepare, run each side with its plan, then seal. C1041 holds the continuation checkpoints."
+  }
+}

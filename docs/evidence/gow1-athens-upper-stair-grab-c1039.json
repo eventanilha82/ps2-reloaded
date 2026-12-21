@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "id": "C1039",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-upper-stairs-encounter-c1033.json",
+  "scope": "GoW I SCUS-97399. Continue the cross-loaded Return to Town Square checkpoints into the same soldier grab and test three left-stick inputs.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 3348,
+        "bytes": 44161323,
+        "sha256": "dffdf529e3bc0058750645a7aedc37b15ca5f4cf9af27d4054cd76c2dbc42282",
+        "member": "native/up-the-stairs/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "grab-entry": {
+          "plan": "method/grab-entry.json",
+          "seed": "upper-stair",
+          "input_axes": [
+            "1:lx:185:80",
+            "1:ly:0:342"
+          ],
+          "input_buttons": [],
+          "frame_limit": 343,
+          "seed_sha256": "dffdf529e3bc0058750645a7aedc37b15ca5f4cf9af27d4054cd76c2dbc42282",
+          "stop": [
+            3692,
+            18165068284,
+            "frame limit reached"
+          ],
+          "frame": 3691,
+          "state_sha256": "4ef263e35a4e5df10a6c98cef4ffd7d9f2ab3c4efa5dbe55993de20112bb47bd",
+          "ee_cycle_delta": 1687601160,
+          "captures": [
+            {
+              "member": "native/grab-entry/frames/frame_03690.ppm",
+              "sha256": "6c2bc97339ef0b9e6357aadfd0e569690455bb334d40dd9bda236d482f2ea11a"
+            }
+          ]
+        },
+        "release-neutral": {
+          "plan": "method/release-neutral.json",
+          "seed": "grab-entry",
+          "input_axes": [],
+          "input_buttons": [],
+          "frame_limit": 171,
+          "seed_sha256": "4ef263e35a4e5df10a6c98cef4ffd7d9f2ab3c4efa5dbe55993de20112bb47bd",
+          "stop": [
+            3863,
+            19006408804,
+            "frame limit reached"
+          ],
+          "frame": 3862,
+          "state_sha256": "b59c1bb6c5b8e2536050dcd59a3ca4b31d4a5016e87b94c569a7b6e52c151e1e",
+          "ee_cycle_delta": 841340520,
+          "captures": [
+            {
+              "member": "native/release-neutral/frames/frame_03750.ppm",
+              "sha256": "d8b2e2c3bfa65a5089553cebd4ba4c8134de04f262822a85d357ba1985a48723"
+            },
+            {
+              "member": "native/release-neutral/frames/frame_03840.ppm",
+              "sha256": "6027f1eb8fa10c87bc54eba1885afcfa4b7be89af9e15307690223d458b76e0f"
+            }
+          ]
+        },
+        "release-clockwise": {
+          "plan": "method/release-clockwise.json",
+          "seed": "grab-entry",
+          "input_axes": [
+            "1:lx:255:4",
+            "1:ly:128:4",
+            "5:lx:218:4",
+            "5:ly:218:4",
+            "9:lx:128:4",
+            "9:ly:255:4",
+            "13:lx:37:4",
+            "13:ly:218:4",
+            "17:lx:0:4",
+            "17:ly:128:4",
+            "21:lx:37:4",
+            "21:ly:37:4",
+            "25:lx:128:4",
+            "25:ly:0:4",
+            "29:lx:218:4",
+            "29:ly:37:4",
+            "33:lx:255:4",
+            "33:ly:128:4",
+            "37:lx:218:4",
+            "37:ly:218:4",
+            "41:lx:128:4",
+            "41:ly:255:4",
+            "45:lx:37:4",
+            "45:ly:218:4",
+            "49:lx:0:4",
+            "49:ly:128:4",
+            "53:lx:37:4",
+            "53:ly:37:4",
+            "57:lx:128:4",
+            "57:ly:0:4",
+            "61:lx:218:4",
+            "61:ly:37:4",
+            "65:lx:255:4",
+            "65:ly:128:4",
+            "69:lx:218:4",
+            "69:ly:218:4",
+            "73:lx:128:4",
+            "73:ly:255:4",
+            "77:lx:37:4",
+            "77:ly:218:4",
+            "81:lx:0:4",
+            "81:ly:128:4",
+            "85:lx:37:4",
+            "85:ly:37:4",
+            "89:lx:128:4",
+            "89:ly:0:4",
+            "93:lx:218:4",
+            "93:ly:37:4",
+            "97:lx:255:4",
+            "97:ly:128:4",
+            "101:lx:218:4",
+            "101:ly:218:4",
+            "105:lx:128:4",
+            "105:ly:255:4",
+            "109:lx:37:4",
+            "109:ly:218:4",
+            "113:lx:0:4",
+            "113:ly:128:4",
+            "117:lx:37:4",
+            "117:ly:37:4",
+            "121:lx:128:4",
+            "121:ly:0:4",
+            "125:lx:218:4",
+            "125:ly:37:4"
+          ],
+          "input_buttons": [],
+          "frame_limit": 171,
+          "seed_sha256": "4ef263e35a4e5df10a6c98cef4ffd7d9f2ab3c4efa5dbe55993de20112bb47bd",
+          "stop": [
+            3863,
+            19006408802,
+            "frame limit reached"
+          ],
+          "frame": 3862,
+          "state_sha256": "c8bae370019aafc44527790c937a441af6f56c05675a23449c172204fc6406b2",
+          "ee_cycle_delta": 841340518,
+          "captures": [
+            {
+              "member": "native/release-clockwise/frames/frame_03750.ppm",
+              "sha256": "b25f2faa753a3a5324a69e926440234402d4d33693ba2a4cd79d21c430c2c50b"
+            },
+            {
+              "member": "native/release-clockwise/frames/frame_03840.ppm",
+              "sha256": "aa16a1875ffba909fb3bfa14cbe17c2e3d49a6208633cc91e468ddc33a443520"
+            }
+          ]
+        },
+        "release-alternating": {
+          "plan": "method/release-alternating.json",
+          "seed": "grab-entry",
+          "input_axes": [
+            "1:lx:0:3",
+            "4:lx:255:3",
+            "7:lx:0:3",
+            "10:lx:255:3",
+            "13:lx:0:3",
+            "16:lx:255:3",
+            "19:lx:0:3",
+            "22:lx:255:3",
+            "25:lx:0:3",
+            "28:lx:255:3",
+            "31:lx:0:3",
+            "34:lx:255:3",
+            "37:lx:0:3",
+            "40:lx:255:3",
+            "43:lx:0:3",
+            "46:lx:255:3",
+            "49:lx:0:3",
+            "52:lx:255:3",
+            "55:lx:0:3",
+            "58:lx:255:3",
+            "61:lx:0:3",
+            "64:lx:255:3",
+            "67:lx:0:3",
+            "70:lx:255:3",
+            "73:lx:0:3",
+            "76:lx:255:3",
+            "79:lx:0:3",
+            "82:lx:255:3",
+            "85:lx:0:3",
+            "88:lx:255:3",
+            "91:lx:0:3",
+            "94:lx:255:3",
+            "97:lx:0:3",
+            "100:lx:255:3",
+            "103:lx:0:3",
+            "106:lx:255:3",
+            "109:lx:0:3",
+            "112:lx:255:3",
+            "115:lx:0:3",
+            "118:lx:255:3"
+          ],
+          "input_buttons": [],
+          "frame_limit": 171,
+          "seed_sha256": "4ef263e35a4e5df10a6c98cef4ffd7d9f2ab3c4efa5dbe55993de20112bb47bd",
+          "stop": [
+            3863,
+            19006408802,
+            "frame limit reached"
+          ],
+          "frame": 3862,
+          "state_sha256": "3233e68df56f7667af9b595de2da8ef291b6114fdcf5e18b700c430970b322a1",
+          "ee_cycle_delta": 841340518,
+          "captures": [
+            {
+              "member": "native/release-alternating/frames/frame_03750.ppm",
+              "sha256": "af3f7340fe6d3938399208142846436145a0ca4b564dc026d6eab73c9075ddcc"
+            },
+            {
+              "member": "native/release-alternating/frames/frame_03840.ppm",
+              "sha256": "2ea5f59f58128457b3a9039bcb59734691c941d9648400a4d2fe65a04b5c81bc"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 3862,
+        "bytes": 45129262,
+        "sha256": "3233e68df56f7667af9b595de2da8ef291b6114fdcf5e18b700c430970b322a1",
+        "member": "native/release-alternating/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 3348,
+        "bytes": 13682428,
+        "sha256": "76544b253554165711e1b22b6768782d74241faf04f967c485b01d3dc4c204c6",
+        "member": "pcsx2/up-the-stairs/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "grab-entry": {
+          "plan": "method/grab-entry.json",
+          "seed": "upper-stair",
+          "input_axes": [
+            "1:lx:185:80",
+            "1:ly:0:342"
+          ],
+          "input_buttons": [],
+          "frame_limit": 343,
+          "seed_sha256": "76544b253554165711e1b22b6768782d74241faf04f967c485b01d3dc4c204c6",
+          "stop": [
+            3691,
+            18159838311,
+            "frame limit reached"
+          ],
+          "frame": 3691,
+          "state_sha256": "277744b0348712dcce616d11350f055a160068f4a6e1fbd897dc4cf419b50a3c",
+          "ee_cycle_delta": 1687601160,
+          "captures": [
+            {
+              "member": "pcsx2/grab-entry/frames/God of War_frame03690.png",
+              "sha256": "66b2aec3d127513af8b9991758d427a60e46acae54123feceac15937981185ee"
+            }
+          ]
+        },
+        "release-neutral": {
+          "plan": "method/release-neutral.json",
+          "seed": "grab-entry",
+          "input_axes": [],
+          "input_buttons": [],
+          "frame_limit": 171,
+          "seed_sha256": "277744b0348712dcce616d11350f055a160068f4a6e1fbd897dc4cf419b50a3c",
+          "stop": [
+            3862,
+            19001178831,
+            "frame limit reached"
+          ],
+          "frame": 3862,
+          "state_sha256": "78e4dfffc597b2b6022f1fe9b6c37f382ec5a94e942d10d798432aa2209c86c0",
+          "ee_cycle_delta": 841340520,
+          "captures": [
+            {
+              "member": "pcsx2/release-neutral/frames/God of War_frame03750.png",
+              "sha256": "7c4e7745669649cb8cfa5a483fa693fe53e6aec7574d2a34d9e3ab2673fdb264"
+            },
+            {
+              "member": "pcsx2/release-neutral/frames/God of War_frame03840.png",
+              "sha256": "ed2b85ae9ffbe27b5821f08eecd9398a3a0c2ee0b297fa73c8583a61c58d2a86"
+            }
+          ]
+        },
+        "release-clockwise": {
+          "plan": "method/release-clockwise.json",
+          "seed": "grab-entry",
+          "input_axes": [
+            "1:lx:255:4",
+            "1:ly:128:4",
+            "5:lx:218:4",
+            "5:ly:218:4",
+            "9:lx:128:4",
+            "9:ly:255:4",
+            "13:lx:37:4",
+            "13:ly:218:4",
+            "17:lx:0:4",
+            "17:ly:128:4",
+            "21:lx:37:4",
+            "21:ly:37:4",
+            "25:lx:128:4",
+            "25:ly:0:4",
+            "29:lx:218:4",
+            "29:ly:37:4",
+            "33:lx:255:4",
+            "33:ly:128:4",
+            "37:lx:218:4",
+            "37:ly:218:4",
+            "41:lx:128:4",
+            "41:ly:255:4",
+            "45:lx:37:4",
+            "45:ly:218:4",
+            "49:lx:0:4",
+            "49:ly:128:4",
+            "53:lx:37:4",
+            "53:ly:37:4",
+            "57:lx:128:4",
+            "57:ly:0:4",
+            "61:lx:218:4",
+            "61:ly:37:4",
+            "65:lx:255:4",
+            "65:ly:128:4",
+            "69:lx:218:4",
+            "69:ly:218:4",
+            "73:lx:128:4",
+            "73:ly:255:4",
+            "77:lx:37:4",
+            "77:ly:218:4",
+            "81:lx:0:4",
+            "81:ly:128:4",
+            "85:lx:37:4",
+            "85:ly:37:4",
+            "89:lx:128:4",
+            "89:ly:0:4",
+            "93:lx:218:4",
+            "93:ly:37:4",
+            "97:lx:255:4",
+            "97:ly:128:4",
+            "101:lx:218:4",
+            "101:ly:218:4",
+            "105:lx:128:4",
+            "105:ly:255:4",
+            "109:lx:37:4",
+            "109:ly:218:4",
+            "113:lx:0:4",
+            "113:ly:128:4",
+            "117:lx:37:4",
+            "117:ly:37:4",
+            "121:lx:128:4",
+            "121:ly:0:4",
+            "125:lx:218:4",
+            "125:ly:37:4"
+          ],
+          "input_buttons": [],
+          "frame_limit": 171,
+          "seed_sha256": "277744b0348712dcce616d11350f055a160068f4a6e1fbd897dc4cf419b50a3c",
+          "stop": [
+            3862,
+            19001178831,
+            "frame limit reached"
+          ],
+          "frame": 3862,
+          "state_sha256": "bae691cc3888ff6a47a71c066d423be812878fb6d0667072d445aa035fbd889f",
+          "ee_cycle_delta": 841340520,
+          "captures": [
+            {
+              "member": "pcsx2/release-clockwise/frames/God of War_frame03750.png",
+              "sha256": "78df394d6d5aecd5e672a504b9622c21f7535e4289666f44a4820ef27c544a17"
+            },
+            {
+              "member": "pcsx2/release-clockwise/frames/God of War_frame03840.png",
+              "sha256": "701073ab3ba83cba5a35b32a41c4fabbd6db5cf5f34df570cb48961324dbb29f"
+            }
+          ]
+        },
+        "release-alternating": {
+          "plan": "method/release-alternating.json",
+          "seed": "grab-entry",
+          "input_axes": [
+            "1:lx:0:3",
+            "4:lx:255:3",
+            "7:lx:0:3",
+            "10:lx:255:3",
+            "13:lx:0:3",
+            "16:lx:255:3",
+            "19:lx:0:3",
+            "22:lx:255:3",
+            "25:lx:0:3",
+            "28:lx:255:3",
+            "31:lx:0:3",
+            "34:lx:255:3",
+            "37:lx:0:3",
+            "40:lx:255:3",
+            "43:lx:0:3",
+            "46:lx:255:3",
+            "49:lx:0:3",
+            "52:lx:255:3",
+            "55:lx:0:3",
+            "58:lx:255:3",
+            "61:lx:0:3",
+            "64:lx:255:3",
+            "67:lx:0:3",
+            "70:lx:255:3",
+            "73:lx:0:3",
+            "76:lx:255:3",
+            "79:lx:0:3",
+            "82:lx:255:3",
+            "85:lx:0:3",
+            "88:lx:255:3",
+            "91:lx:0:3",
+            "94:lx:255:3",
+            "97:lx:0:3",
+            "100:lx:255:3",
+            "103:lx:0:3",
+            "106:lx:255:3",
+            "109:lx:0:3",
+            "112:lx:255:3",
+            "115:lx:0:3",
+            "118:lx:255:3"
+          ],
+          "input_buttons": [],
+          "frame_limit": 171,
+          "seed_sha256": "277744b0348712dcce616d11350f055a160068f4a6e1fbd897dc4cf419b50a3c",
+          "stop": [
+            3862,
+            19001178831,
+            "frame limit reached"
+          ],
+          "frame": 3862,
+          "state_sha256": "b15b139af0ad95c9c081c55fecbaf9b656185361bf4787b77137c9c7aecc7402",
+          "ee_cycle_delta": 841340520,
+          "captures": [
+            {
+              "member": "pcsx2/release-alternating/frames/God of War_frame03750.png",
+              "sha256": "3e1f728dac5717aeeed0fa15ec6ccc40de612e1dbaf5366861612299ac2d23be"
+            },
+            {
+              "member": "pcsx2/release-alternating/frames/God of War_frame03840.png",
+              "sha256": "39dfa275a107ff56828afda855fe2e94ac659d906e5c0b5d400a959147923097"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 3862,
+        "bytes": 14162053,
+        "sha256": "b15b139af0ad95c9c081c55fecbaf9b656185361bf4787b77137c9c7aecc7402",
+        "member": "pcsx2/release-alternating/reference-end.p2s",
+        "ee_ram_sha256": "6292da32fc55530369f6b06c3977efb92096e37540e75de3b8cf44e6d35e39e7"
+      }
+    }
+  },
+  "observations": [
+    "Both runtimes reproduce the C1033 capture at guest frame 3690 and save during the grab at frame 3691.",
+    "The neutral and clockwise trials show the stick prompt and end with Kratos knocked down. The back-and-forth horizontal sequence releases the grab in both runtimes by the capture at frame 3750.",
+    "The fight continues after escape. The successful trials reach frame 3862 with 22 health in Reloaded and 30 in PCSX2. The neutral and clockwise trials end at 14 and 21. The original and test cards are preserved."
+  ],
+  "limits": [
+    "The two checkpoints carry different health and resources from their respective card authors. The experiment shows the response to these inputs in the selected encounter. Wider combat, full RAM equivalence, campaign completion and long-session timing retain separate tests."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "grab-entry": 0,
+    "release-neutral": 0,
+    "release-clockwise": -2,
+    "release-alternating": -2
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1039-athens-upper-passage/C1039-athens-upper-passage-proof.zip",
+    "sha256": "fd376359c6f56c9cbdcd55f1984f25ae29f0932dc20e4b3bdcf573b49745e708",
+    "bytes": 48872860,
+    "files": 75
+  },
+  "scratch": {
+    "budget_bytes": 671088640,
+    "allocated_bytes_moved": 538066944
+  },
+  "reproduction": [
+    "Keep C1033-athens-platform-exit/run.py, qualified.json and its sealed proof. Keep the C1031 authored-card proof and qualified.json. Keep C1030-athens-save-platform/run.py and its imports, C870/C823 replay helpers and the C871 storage guard in the original layout. Keep the C417 reference and the pinned native profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1033-athens-platform-exit. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c1039-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "health_meter": {
+    "native": {
+      "grab-entry": 24,
+      "release-neutral": 14,
+      "release-clockwise": 14,
+      "release-alternating": 22
+    },
+    "pcsx2": {
+      "grab-entry": 31,
+      "release-neutral": 21,
+      "release-clockwise": 21,
+      "release-alternating": 30
+    }
+  },
+  "ee_cycle_delta_method": "For each leg, subtract the starting reported stop counter from the ending counter. The paired difference subtracts the PCSX2 change from the Reloaded change."
+}

@@ -1299,6 +1299,18 @@ open while independent work may continue.
   to the save point with the source cards intact.
   [C1030](../evidence/gow1-athens-save-platform-c1030.json) ·
   [C1031](../evidence/gow1-athens-return-to-town-square-save-c1031.json).
+  In C1039, both resume the same grab on the upper passage. Alternating
+  the left stick horizontally releases Kratos in both. The neutral and
+  circular controls still show the grab at frame 3,750. Health differences
+  at entry and at the stop remain recorded.
+  [C1039](../evidence/gow1-athens-upper-stair-grab-c1039.json).
+  In C1040, holding left past the torch takes both to the second
+  staircase. The same jumps and diagonal ascent take both to the
+  Temple of the Oracle entrance at frame 4,792 with their cards intact.
+  [C1040](../evidence/gow1-athens-temple-approach-c1040.json).
+  C1041 confirms the temple title and checkpoints beside the green chest.
+  The R2 approach trials preserve health at 21/28 and leave the chest
+  closed. [C1041](../evidence/gow1-athens-temple-entrance-c1041.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

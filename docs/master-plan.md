@@ -1306,6 +1306,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   voltam ao ponto de save, com os cartões de origem intactos.
   [C1030](evidence/gow1-athens-save-platform-c1030.json) ·
   [C1031](evidence/gow1-athens-return-to-town-square-save-c1031.json).
+  Em C1039, os dois retomam o mesmo agarrão na passagem acima da escadaria.
+  A alternância horizontal do analógico esquerdo encerra o agarrão em ambos.
+  Na amostra do quadro 3.750, os controles neutro e circular ainda exibem
+  o agarrão. As diferenças de vida na entrada e na saída ficam registradas.
+  [C1039](evidence/gow1-athens-upper-stair-grab-c1039.json).
+  No C1040, prolongar o movimento para a esquerda passa pela tocha e
+  leva ambos à segunda escadaria. Os mesmos saltos e a mesma diagonal
+  de subida levam à entrada do Templo do Oráculo no quadro 4.792,
+  com os cartões intactos. [C1040](evidence/gow1-athens-temple-approach-c1040.json).
+  O C1041 confirma o letreiro do templo e a retomada junto ao baú
+  verde. As tentativas de aproximação com R2 mantêm a vida em 21/28
+  e o baú fechado. [C1041](evidence/gow1-athens-temple-entrance-c1041.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

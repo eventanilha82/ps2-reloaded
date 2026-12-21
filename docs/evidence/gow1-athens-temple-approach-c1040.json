@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "id": "C1040",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-upper-stair-grab-c1039.json",
+  "scope": "GoW I SCUS-97399. Continue the two post-grab checkpoints along the Athens cliffside path to the approach to the Temple of the Oracle.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 3862,
+        "bytes": 45129262,
+        "sha256": "3233e68df56f7667af9b595de2da8ef291b6114fdcf5e18b700c430970b322a1",
+        "member": "native/release-alternating/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "ledge-advance": {
+          "plan": "method/ledge-advance.json",
+          "seed": "after-grab",
+          "input_axes": [
+            "1:lx:255:240",
+            "1:ly:68:240",
+            "1:rx:255:9",
+            "102:rx:255:9",
+            "241:ly:0:180"
+          ],
+          "input_buttons": [
+            "18:cross:7",
+            "39:cross:7",
+            "130:cross:7",
+            "150:cross:7",
+            "249:cross:8",
+            "269:cross:8"
+          ],
+          "frame_limit": 480,
+          "seed_sha256": "3233e68df56f7667af9b595de2da8ef291b6114fdcf5e18b700c430970b322a1",
+          "stop": [
+            4343,
+            21368066401,
+            "frame limit reached"
+          ],
+          "frame": 4342,
+          "state_sha256": "74226a55887e3b4b2799984280ff00c549a7925097943dd6dc906cc5d054df7b",
+          "ee_cycle_delta": 2361657599,
+          "captures": [
+            {
+              "member": "native/ledge-advance/frames/frame_04080.ppm",
+              "sha256": "d1fcf24885d67200ff74fd467edee0037afead5bd06bb9e69b25ece81b2727a0"
+            },
+            {
+              "member": "native/ledge-advance/frames/frame_04200.ppm",
+              "sha256": "0323fa678512e3d74d6fafb1b49ccc625858e823bf2937d85488d1e510185dbf"
+            }
+          ]
+        },
+        "ledge-left": {
+          "plan": "method/ledge-left.json",
+          "seed": "after-grab",
+          "input_axes": [
+            "1:lx:0:240",
+            "1:ly:68:240",
+            "1:rx:0:9",
+            "102:rx:0:9",
+            "241:ly:0:180"
+          ],
+          "input_buttons": [
+            "18:cross:7",
+            "39:cross:7",
+            "130:cross:7",
+            "150:cross:7",
+            "249:cross:8",
+            "269:cross:8"
+          ],
+          "frame_limit": 480,
+          "seed_sha256": "3233e68df56f7667af9b595de2da8ef291b6114fdcf5e18b700c430970b322a1",
+          "stop": [
+            4343,
+            21368066404,
+            "frame limit reached"
+          ],
+          "frame": 4342,
+          "state_sha256": "d0c119685850d7319f4cb56477eb8766598c3b35475cefcd89f31705990db590",
+          "ee_cycle_delta": 2361657602,
+          "captures": [
+            {
+              "member": "native/ledge-left/frames/frame_04200.ppm",
+              "sha256": "b53b082972a6b032d710c4bc7ee5a992f3fb0dbdaae4c68e0f51887c97045318"
+            },
+            {
+              "member": "native/ledge-left/frames/frame_04320.ppm",
+              "sha256": "134e831c030f4c190686b19d9d2e2d2bc10d0ed090fc95e0e1ff1410e9ff897f"
+            }
+          ]
+        },
+        "ledge-continue": {
+          "plan": "method/ledge-continue.json",
+          "seed": "after-grab",
+          "input_axes": [
+            "1:lx:0:240",
+            "1:ly:68:240",
+            "1:rx:0:9",
+            "102:rx:0:9",
+            "241:lx:0:219"
+          ],
+          "input_buttons": [
+            "18:cross:7",
+            "39:cross:7",
+            "130:cross:7",
+            "150:cross:7",
+            "249:cross:8",
+            "269:cross:8"
+          ],
+          "frame_limit": 480,
+          "seed_sha256": "3233e68df56f7667af9b595de2da8ef291b6114fdcf5e18b700c430970b322a1",
+          "stop": [
+            4343,
+            21368066404,
+            "frame limit reached"
+          ],
+          "frame": 4342,
+          "state_sha256": "3526221621a8aa40bfae7aafb5a863796b26bcd47c72deb4e75b7b6f7a06ee8c",
+          "ee_cycle_delta": 2361657602,
+          "captures": [
+            {
+              "member": "native/ledge-continue/frames/frame_04200.ppm",
+              "sha256": "d9c8a1d15a99862ca5a50928c4b5ddce5fcb6885e97395da567a1171e2d51a6b"
+            },
+            {
+              "member": "native/ledge-continue/frames/frame_04320.ppm",
+              "sha256": "c0a39060225dba57698e8cf589830ce8694d430f0b4d8574bf3294f54f9f35eb"
+            }
+          ]
+        },
+        "second-stair": {
+          "plan": "method/second-stair.json",
+          "seed": "ledge-continue",
+          "input_axes": [
+            "1:lx:0:62",
+            "1:ly:0:408"
+          ],
+          "input_buttons": [
+            "96:cross:8",
+            "115:cross:7"
+          ],
+          "frame_limit": 450,
+          "seed_sha256": "3526221621a8aa40bfae7aafb5a863796b26bcd47c72deb4e75b7b6f7a06ee8c",
+          "stop": [
+            4793,
+            23582120403,
+            "frame limit reached"
+          ],
+          "frame": 4792,
+          "state_sha256": "06377e6ca7f671af50e301f699ea81d6dfdda61183d7e562f988ad35501c0e23",
+          "ee_cycle_delta": 2214053999,
+          "captures": [
+            {
+              "member": "native/second-stair/frames/frame_04500.ppm",
+              "sha256": "e8f8c582641f6a6eb6a4f50e0cba83932329bbf9da1343e421edd50f95e46d28"
+            },
+            {
+              "member": "native/second-stair/frames/frame_04725.ppm",
+              "sha256": "5c314f54d017728ea16e8afa0f5ce69f4848a1273495189fb069a1c4802d6cac"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 4792,
+        "bytes": 44416864,
+        "sha256": "06377e6ca7f671af50e301f699ea81d6dfdda61183d7e562f988ad35501c0e23",
+        "member": "native/second-stair/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 3862,
+        "bytes": 14162053,
+        "sha256": "b15b139af0ad95c9c081c55fecbaf9b656185361bf4787b77137c9c7aecc7402",
+        "member": "pcsx2/release-alternating/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "ledge-advance": {
+          "plan": "method/ledge-advance.json",
+          "seed": "after-grab",
+          "input_axes": [
+            "1:lx:255:240",
+            "1:ly:68:240",
+            "1:rx:255:9",
+            "102:rx:255:9",
+            "241:ly:0:180"
+          ],
+          "input_buttons": [
+            "18:cross:7",
+            "39:cross:7",
+            "130:cross:7",
+            "150:cross:7",
+            "249:cross:8",
+            "269:cross:8"
+          ],
+          "frame_limit": 480,
+          "seed_sha256": "b15b139af0ad95c9c081c55fecbaf9b656185361bf4787b77137c9c7aecc7402",
+          "stop": [
+            4342,
+            21362836431,
+            "frame limit reached"
+          ],
+          "frame": 4342,
+          "state_sha256": "9ecc45359d9a281e4db1d520d6377a9add0c6be47abb88abab517beb247d0372",
+          "ee_cycle_delta": 2361657600,
+          "captures": [
+            {
+              "member": "pcsx2/ledge-advance/frames/God of War_frame04080.png",
+              "sha256": "f0af589d82abaffd9783798290cb61305faf0b7057510196d2cccba9aebe3a07"
+            },
+            {
+              "member": "pcsx2/ledge-advance/frames/God of War_frame04200.png",
+              "sha256": "8162334ef032005fb4fd9990edb14807b562d1b801e76bccd5e443a78ff539b7"
+            }
+          ]
+        },
+        "ledge-left": {
+          "plan": "method/ledge-left.json",
+          "seed": "after-grab",
+          "input_axes": [
+            "1:lx:0:240",
+            "1:ly:68:240",
+            "1:rx:0:9",
+            "102:rx:0:9",
+            "241:ly:0:180"
+          ],
+          "input_buttons": [
+            "18:cross:7",
+            "39:cross:7",
+            "130:cross:7",
+            "150:cross:7",
+            "249:cross:8",
+            "269:cross:8"
+          ],
+          "frame_limit": 480,
+          "seed_sha256": "b15b139af0ad95c9c081c55fecbaf9b656185361bf4787b77137c9c7aecc7402",
+          "stop": [
+            4342,
+            21362836431,
+            "frame limit reached"
+          ],
+          "frame": 4342,
+          "state_sha256": "d9a7ef769a60a15b5d66dbf9921ce147ddd752d6acd28988afe175708ea2d9a2",
+          "ee_cycle_delta": 2361657600,
+          "captures": [
+            {
+              "member": "pcsx2/ledge-left/frames/God of War_frame04200.png",
+              "sha256": "64938bf322ea0b3869acead7adf6373a573c670eae75a6bc9569554009b61b92"
+            },
+            {
+              "member": "pcsx2/ledge-left/frames/God of War_frame04320.png",
+              "sha256": "4750fe8df0f06b73c002d8c5fbe97d870dfc41109821730794de58ce11d5641b"
+            }
+          ]
+        },
+        "ledge-continue": {
+          "plan": "method/ledge-continue.json",
+          "seed": "after-grab",
+          "input_axes": [
+            "1:lx:0:240",
+            "1:ly:68:240",
+            "1:rx:0:9",
+            "102:rx:0:9",
+            "241:lx:0:219"
+          ],
+          "input_buttons": [
+            "18:cross:7",
+            "39:cross:7",
+            "130:cross:7",
+            "150:cross:7",
+            "249:cross:8",
+            "269:cross:8"
+          ],
+          "frame_limit": 480,
+          "seed_sha256": "b15b139af0ad95c9c081c55fecbaf9b656185361bf4787b77137c9c7aecc7402",
+          "stop": [
+            4342,
+            21362836431,
+            "frame limit reached"
+          ],
+          "frame": 4342,
+          "state_sha256": "3cf6ecff066895a0a0257266fe03ec25839e7bf1c67f090f5b7959351e5cea13",
+          "ee_cycle_delta": 2361657600,
+          "captures": [
+            {
+              "member": "pcsx2/ledge-continue/frames/God of War_frame04200.png",
+              "sha256": "b2e3ad6f93d6ab732551e19872fbb6240b995c14602a2b2ff56c9ef38a84498d"
+            },
+            {
+              "member": "pcsx2/ledge-continue/frames/God of War_frame04320.png",
+              "sha256": "09b55413c34561db2bf36c65f2ee645d8c844ce487d70bf42d7b3fa09fcc420c"
+            }
+          ]
+        },
+        "second-stair": {
+          "plan": "method/second-stair.json",
+          "seed": "ledge-continue",
+          "input_axes": [
+            "1:lx:0:62",
+            "1:ly:0:408"
+          ],
+          "input_buttons": [
+            "96:cross:8",
+            "115:cross:7"
+          ],
+          "frame_limit": 450,
+          "seed_sha256": "3cf6ecff066895a0a0257266fe03ec25839e7bf1c67f090f5b7959351e5cea13",
+          "stop": [
+            4792,
+            23576890431,
+            "frame limit reached"
+          ],
+          "frame": 4792,
+          "state_sha256": "5d3e52e230d0624c9f404dc0735ed6779604d52e60b4ee6827cbf61513d81a03",
+          "ee_cycle_delta": 2214054000,
+          "captures": [
+            {
+              "member": "pcsx2/second-stair/frames/God of War_frame04500.png",
+              "sha256": "1d83dd15a9dc8827965acaaed39ac9421ed0169883216a737263f8cfe0d0db3d"
+            },
+            {
+              "member": "pcsx2/second-stair/frames/God of War_frame04725.png",
+              "sha256": "8e44084c5989e004b6f0b00cfef6eecdb6e82ac43584999d49e914e4dd78b259"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 4792,
+        "bytes": 14991301,
+        "sha256": "5d3e52e230d0624c9f404dc0735ed6779604d52e60b4ee6827cbf61513d81a03",
+        "member": "pcsx2/second-stair/reference-end.p2s",
+        "ee_ram_sha256": "45408237974228fd654be026da553eec805ba23893944d145928f0bc6aabcdbb"
+      }
+    }
+  },
+  "observations": [
+    "The rightward control returns both runs to the preceding staircase. Mirroring the horizontal movement and dodge brings both to the torch.",
+    "Keeping the horizontal input after the torch brings both to the second staircase. The original leftward variant turns near the torch and ends in combat.",
+    "With the same inputs, both climb the second staircase. The temple approach and green chest are visible in both captures at guest frame 4725. PCSX2 also frames the blue chest. Both replays save at frame 4792, and the test cards remain unchanged."
+  ],
+  "limits": [
+    "The two runtimes enter at 22 and 30 health and stop at 21 and 28. The repro covers the passage and stair traversal through the temple approach. The chests, temple courtyard and next save remain open."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "ledge-advance": -1,
+    "ledge-left": 2,
+    "ledge-continue": 2,
+    "second-stair": -1
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1040-athens-temple-approach/C1040-athens-temple-approach-proof.zip",
+    "sha256": "3a149e9c1ba2000e36636de6b2e5964c2f0f2a1858077dc2d7e7cbd63fc1bdd0",
+    "bytes": 53546180,
+    "files": 81
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 558702592
+  },
+  "reproduction": [
+    "Keep C1039-athens-upper-passage/run.py, qualified.json and its sealed proof, the authored C1031 card proof and qualified.json, the inherited C1033/C1030/C870/C823 replay helpers and C871 guard in their original layout, the C417 reference and the pinned native runtime profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1039-athens-upper-passage. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1040-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "health_meter": {
+    "native": {
+      "ledge-advance": 22,
+      "ledge-left": 22,
+      "ledge-continue": 22,
+      "second-stair": 21
+    },
+    "pcsx2": {
+      "ledge-advance": 28,
+      "ledge-left": 27,
+      "ledge-continue": 28,
+      "second-stair": 28
+    }
+  },
+  "ee_cycle_delta_method": "Subtract each leg’s starting reported stop counter from the ending counter. The paired difference subtracts the PCSX2 change from the Reloaded change."
+}

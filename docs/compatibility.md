@@ -609,6 +609,17 @@ carrega pelo menu a gravação feita pelo outro e volta ao ponto de save.
 [Plataforma](evidence/gow1-athens-save-platform-c1030.json) ·
 [Save e carga cruzada](evidence/gow1-athens-return-to-town-square-save-c1031.json).
 
+Na passagem acima da escadaria, os dois recuperam o controle após o
+agarrão com a mesma alternância horizontal do analógico esquerdo.
+O teste termina com checkpoints em combate e os cartões íntegros.
+[Fuga do agarrão](evidence/gow1-athens-upper-stair-grab-c1039.json).
+
+Com a mesma rota pela tocha e pela segunda escadaria, os dois chegam à
+entrada do Templo do Oráculo. O baú verde está visível nos dois.
+A retomada até a plataforma exibe o letreiro do templo nos dois runtimes.
+[Escadaria](evidence/gow1-athens-temple-approach-c1040.json) ·
+[Plataforma](evidence/gow1-athens-temple-entrance-c1041.json).
+
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

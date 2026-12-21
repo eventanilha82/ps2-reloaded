@@ -613,6 +613,17 @@ Each loads the other runtime's save from the menu and returns to the save point.
 [Platform](../evidence/gow1-athens-save-platform-c1030.json) ·
 [Save and cross-load](../evidence/gow1-athens-return-to-town-square-save-c1031.json).
 
+On the passage above the stairs, both regain control after the grab with
+the same horizontal left-stick alternation. The test retains in-combat
+checkpoints and intact cards.
+[Grab escape](../evidence/gow1-athens-upper-stair-grab-c1039.json).
+
+Both follow the same route past the torch and up the second staircase to
+the Temple of the Oracle entrance. Both captures show the green chest.
+Resuming onto the platform displays the temple title in both runtimes.
+[Staircase](../evidence/gow1-athens-temple-approach-c1040.json) ·
+[Platform](../evidence/gow1-athens-temple-entrance-c1041.json).
+
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).
