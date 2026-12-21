@@ -1356,8 +1356,11 @@ open while independent work may continue.
   side. In C1066, Reloaded climbs the side ledge and reaches the wall
   behind the statues, with a checkpoint at frame 8,339. PCSX2 retains a
   checkpoint near the front of the right-hand statue on the steps at
-  frame 9,219. Opening the chest, blocking both openings, and completing
-  the hall remain open.
+  frame 9,219. At the hall entrance, both open the chest at different
+  phases. In 168-frame continuations, green orbs raise Reloaded health
+  from 23 to 100 and blue orbs raise PCSX2 magic from 19 to 100. Both
+  memory cards remain intact. Moving the statues to the openings and
+  completing the hall remain open. [C1073](../evidence/gow1-athens-harpy-hall-chest-collection-c1073.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

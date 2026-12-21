@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "id": "C1073",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Open the entrance chest and collect its released orbs in Harpy Hall.",
+  "runtimes": {
+    "native": {
+      "source_checkpoint": {
+        "frame": 5270,
+        "state_member": "native/native-chest-wall/end.state",
+        "bytes": 44884835,
+        "sha256": "10b115ac116ff85b80128c6e05e9bec76171cb0fff92f7cd047fb7a8da31fcf5",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "health": 23,
+        "magic": 19
+      },
+      "mounted_card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "orb_color": "green",
+      "opening": {
+        "frame": 5702,
+        "bytes": 44737362,
+        "sha256": "1a85a686e8e47582a6f931679883b0bc7644c5b6bbadc04cb1e774f11599fcbf",
+        "state_member": "native/native-hold/end.state",
+        "stop": [
+          5703,
+          28059429601,
+          "frame limit reached"
+        ],
+        "health": 23,
+        "magic": 19,
+        "buttons": [
+          "21:r2:192"
+        ],
+        "axes": [
+          "1:lx:40:12",
+          "5:ly:61:7"
+        ],
+        "captures": [
+          {
+            "member": "native/native-hold/frames/frame_05496.ppm",
+            "sha256": "8cda9f997cb574b21c90e182f15eea74112fd4965febc7c4139d15425babd080"
+          },
+          {
+            "member": "native/native-hold/frames/frame_05568.ppm",
+            "sha256": "61dd749d1c854b0ad3123a5ad7da6ed756830b6c38ea24cb783a56e7627cac2a"
+          },
+          {
+            "member": "native/native-hold/frames/frame_05592.ppm",
+            "sha256": "dab795f92b07666db40e42dfeac508c11c7f1c9f1922e8ac2db55c0129f036c6"
+          },
+          {
+            "member": "native/native-hold/frames/frame_05640.ppm",
+            "sha256": "b1c3ee7744794affd774c13b7af6f901d7e4266356c4505a81e28b781acf3d2f"
+          },
+          {
+            "member": "native/native-hold/frames/frame_05664.ppm",
+            "sha256": "b4a12a62dfb6ddf57497d232b5b241bf795f66aea206492f697fc8b34ee2fb5c"
+          },
+          {
+            "member": "native/native-hold/frames/frame_05688.ppm",
+            "sha256": "155565a9c4362efc73499abb8bc4e480556e235f1e0a0f2b621e52052b1dabe8"
+          }
+        ]
+      },
+      "collection": {
+        "frame": 5870,
+        "bytes": 44767946,
+        "sha256": "eb921a8aa05fdaed9c79d9fea24b2bc23ae889eb7884eaac61ed1ede2e4f0196",
+        "state_member": "native/collect/end.state",
+        "stop": [
+          5871,
+          28886009767,
+          "frame limit reached"
+        ],
+        "health": 100,
+        "magic": 19,
+        "captures": [
+          {
+            "member": "native/collect/frames/frame_05712.ppm",
+            "sha256": "641b12df757fa7b9d720abc076e044344897f7d16ec9b13d7d4aae97343a7ea5"
+          },
+          {
+            "member": "native/collect/frames/frame_05784.ppm",
+            "sha256": "d729b262512c4da5b7222074ad61525d914923ec69cacd669440faf663a8647f"
+          },
+          {
+            "member": "native/collect/frames/frame_05856.ppm",
+            "sha256": "97c431b3fc7031c013c119c37de79bc64b44ccb9203650de2c53038004b4c404"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "source_checkpoint": {
+        "frame": 5450,
+        "state_member": "pcsx2/ref-chest-final/reference-end.p2s",
+        "bytes": 15334552,
+        "sha256": "5eb6d0f9b2919cd6bbf90c3f5fc491d6e12964362a7f5789e512873be05a5167",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "health": 22,
+        "magic": 19
+      },
+      "mounted_card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "orb_color": "blue",
+      "opening": {
+        "frame": 5858,
+        "bytes": 15297280,
+        "sha256": "fd9919ee96423b1d1ac3edfbd1bc2e7da66cd1ba201eb5e6586485d269549f33",
+        "state_member": "pcsx2/ref-hold/reference-end.p2s",
+        "stop": [
+          5858,
+          28821739005,
+          "frame limit reached"
+        ],
+        "health": 22,
+        "magic": 19,
+        "buttons": [
+          "1:l1:12",
+          "16:r2:196"
+        ],
+        "axes": [],
+        "captures": [
+          {
+            "member": "pcsx2/ref-hold/frames/God of War_frame05664.png",
+            "sha256": "27691145d5732649b8dd117e7e380d30411877f206d92bcbbfa41e568b59f21f"
+          },
+          {
+            "member": "pcsx2/ref-hold/frames/God of War_frame05736.png",
+            "sha256": "ec90649e54e5137098813389b741ffb394ab6f65cfaf2f397a843ea37626a678"
+          },
+          {
+            "member": "pcsx2/ref-hold/frames/God of War_frame05760.png",
+            "sha256": "74125d3cbcccd4975f1c43c47d36664e4285771fceb06f311294e19e9a277f93"
+          },
+          {
+            "member": "pcsx2/ref-hold/frames/God of War_frame05808.png",
+            "sha256": "8c3ed4d433ee3612c5dd463a43202b833bb4943c7350a03541bd704071f83392"
+          },
+          {
+            "member": "pcsx2/ref-hold/frames/God of War_frame05832.png",
+            "sha256": "134f423a3594380e69f1452fa618d28c0fdd831622a05e040818440c532907ad"
+          },
+          {
+            "member": "pcsx2/ref-hold/frames/God of War_frame05856.png",
+            "sha256": "19d7125603c436e7fdf38b95194a85f7cf6077d959137d4044fceb81fa1b6128"
+          }
+        ]
+      },
+      "collection": {
+        "frame": 6026,
+        "bytes": 15269599,
+        "sha256": "ba2893f67cf68fd8ae04053c9dc93c0324249cfe2883e40aab82c0489d07c248",
+        "state_member": "pcsx2/collect/reference-end.p2s",
+        "stop": [
+          6026,
+          29648319165,
+          "frame limit reached"
+        ],
+        "health": 22,
+        "magic": 100,
+        "captures": [
+          {
+            "member": "pcsx2/collect/frames/God of War_frame05880.png",
+            "sha256": "dec9ab3d2de7317ef2af630515b2633325942c8fa745d72dae5c4d0798d3a5f2"
+          },
+          {
+            "member": "pcsx2/collect/frames/God of War_frame05952.png",
+            "sha256": "9925381b46e8dc8064bb254b3bf59ad0706e4d1d6a077d8600656b8a680ab773"
+          },
+          {
+            "member": "pcsx2/collect/frames/God of War_frame06024.png",
+            "sha256": "0d28fc00706c2c3f3c725384886992b772c3db858cbf26cbbc020d682f5e0fea"
+          }
+        ]
+      }
+    }
+  },
+  "collection_input": {
+    "frames": 168,
+    "buttons": [
+      "54:l1:109"
+    ],
+    "axes": []
+  },
+  "observations": [
+    "Reloaded opens the chest and releases green orbs. Health rises from 23 to 100 in the continuation.",
+    "PCSX2 opens the chest and releases blue orbs. Magic rises from 19 to 100 in the continuation.",
+    "The approaches begin from different frames and use different opening inputs. The recorded colors describe the opening phase reached on each route.",
+    "Both runs preserve their mounted C1049 test cards."
+  ],
+  "remaining": [
+    "Move both statues to the openings and complete Harpy Hall."
+  ],
+  "inputs": {
+    "approach_case": "C1071-athens-blue-chest",
+    "approach_proof": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C1071-athens-blue-chest/C1071-athens-blue-chest-proof.zip",
+      "sha256": "26b586d4a22e6146e554f5f4649330148acf1aec4739f1520bd94ccf30cdd1dd",
+      "bytes": 44372379,
+      "files": 51
+    }
+  },
+  "opening_proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1072-athens-chest-interaction/C1072-athens-chest-interaction-proof.zip",
+    "sha256": "eaf0e272c01f8d7edd874b986d004f4cbd07db1af267ccf7d55b63f44a526d18",
+    "bytes": 46135007,
+    "files": 47
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1073-athens-orb-collection/C1073-athens-orb-collection-proof.zip",
+    "sha256": "2828a2d2a5a3e4aadf16bbf6757eb60cbcee04ad7a013343eafc19f0b170b346",
+    "bytes": 37858635,
+    "files": 23
+  },
+  "scratch": {
+    "opening_bytes_moved": 334127104,
+    "collection_bytes_moved": 195903488
+  },
+  "reproduction": [
+    "Keep the C1071 outcome, proof and qualified index and the C1049 card inputs. Restore method/run.py from C1065 as C1065-athens-right-statue-guard/run.py and retain the C1051/C1050 imports, C871 guard, C417 reference and pinned native profile.",
+    "Audit the recorded runs from the two ZIPs and their indexes. For a repeat, restore method/run.py, selection.json and the input plans into empty sibling cases. Keep the canonical C1072-athens-chest-interaction directory with its ZIP, qualified.json and outcome.json for the C1073 prepare action.",
+    "Reserve separate scratch directories with scripts/validation_scratch.py reserve using 384 MiB, an 18432 MiB reserve and the prefixes ps2-c1072-mac. and ps2-c1073-mac. Run prepare, each selected plan by side, and seal.",
+    "To regenerate the published HUD readout, use the private C1073 record.py in a disposable workspace with its output JSON absent. It checks the sealed snapshots using the pinned ELF and C320 descriptor helper."
+  ]
+}
