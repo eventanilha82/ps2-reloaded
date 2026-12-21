@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "id": "C1019",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-oracle-scene-c1018.json",
+  "scope": "GoW I SCUS-97399. Reloaded GS/Metal and PCSX2 software reach the high walkway over Athens Town Square from the post-Oracle checkpoints.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 24597,
+        "bytes": 44836182,
+        "sha256": "74794fa2d32aa5af27f467337dae4caba76ce0039d9530207b474f03ac106eca",
+        "member": "native/let-scene-finish/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "walk-to-beam": {
+          "plan": "method/walk-to-beam.json",
+          "input_axes": [
+            "1:ly:0:64"
+          ],
+          "frame_limit": 318,
+          "seed_sha256": "74794fa2d32aa5af27f467337dae4caba76ce0039d9530207b474f03ac106eca",
+          "stop": [
+            24916,
+            122589695165,
+            "frame limit reached"
+          ],
+          "frame": 24915,
+          "state_sha256": "3b8a4e26c6ad0e40bf66fe828fca7bf9e4a0a4a6c2e6c787d7593a2d311d368d",
+          "ee_cycle_delta": 1564598162,
+          "captures": [
+            {
+              "member": "native/walk-to-beam/frames/frame_24660.ppm",
+              "sha256": "9202969d1663e1ed52a2ea5fc837ee22da1655460d7a4654af9b0b39c31c56e7"
+            },
+            {
+              "member": "native/walk-to-beam/frames/frame_24840.ppm",
+              "sha256": "a9cf698481798134eddeb85d01ffe4d2e2988560d02f478784750bea64d4db2c"
+            }
+          ]
+        },
+        "sidestep-pillar": {
+          "plan": "method/sidestep-pillar.json",
+          "input_axes": [
+            "1:lx:255:15",
+            "16:ly:0:75"
+          ],
+          "frame_limit": 360,
+          "seed_sha256": "3b8a4e26c6ad0e40bf66fe828fca7bf9e4a0a4a6c2e6c787d7593a2d311d368d",
+          "stop": [
+            25276,
+            124360938365,
+            "frame limit reached"
+          ],
+          "frame": 25275,
+          "state_sha256": "39d944fdd17c14a00f94b6d09bf96f240d4aaff968a397e249885ded59c3fddf",
+          "ee_cycle_delta": 1771243200,
+          "captures": [
+            {
+              "member": "native/sidestep-pillar/frames/frame_24930.ppm",
+              "sha256": "083b64532c01faf4d23ba1cd242eaf90b9fe03923ebe14ec9f59e436a5e5c91b"
+            },
+            {
+              "member": "native/sidestep-pillar/frames/frame_24975.ppm",
+              "sha256": "58664bfd38fb9855df2f017b73224f4161ee22616a3a35a18ee958e56ecad016"
+            },
+            {
+              "member": "native/sidestep-pillar/frames/frame_25245.ppm",
+              "sha256": "c7dedf23310643e2bf3cedce47bb6221fda4445d5d59dacfec68685afb0a303f"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 25275,
+        "bytes": 46201521,
+        "sha256": "39d944fdd17c14a00f94b6d09bf96f240d4aaff968a397e249885ded59c3fddf",
+        "member": "native/sidestep-pillar/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 24855,
+        "bytes": 16342047,
+        "sha256": "9683ccfaf1df5b37596c1fdb0adbb4b028b35688804dffae29a0d6467d660455",
+        "member": "pcsx2/let-scene-finish/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "walk-to-beam": {
+          "plan": "method/walk-to-beam.json",
+          "input_axes": [
+            "1:ly:0:64"
+          ],
+          "frame_limit": 318,
+          "seed_sha256": "9683ccfaf1df5b37596c1fdb0adbb4b028b35688804dffae29a0d6467d660455",
+          "stop": [
+            25173,
+            123853856805,
+            "frame limit reached"
+          ],
+          "frame": 25173,
+          "state_sha256": "1069d756a87f6731414139ce0e58330abed6bd24cb1b912e7c03e513293b5808",
+          "ee_cycle_delta": 1564598160,
+          "captures": [
+            {
+              "member": "pcsx2/walk-to-beam/frames/God of War_frame24912.png",
+              "sha256": "db964a8c313c6d5961665c0040f0464581d7fad9590d7bdf12a4c74618cc94c2"
+            },
+            {
+              "member": "pcsx2/walk-to-beam/frames/God of War_frame25164.png",
+              "sha256": "956f55c4ce133d3a56270c1b2f8658c70554b2bd2848ecaef49427e73ee3d04f"
+            }
+          ]
+        },
+        "sidestep-pillar": {
+          "plan": "method/sidestep-pillar.json",
+          "input_axes": [
+            "1:lx:255:15",
+            "16:ly:0:75"
+          ],
+          "frame_limit": 360,
+          "seed_sha256": "1069d756a87f6731414139ce0e58330abed6bd24cb1b912e7c03e513293b5808",
+          "stop": [
+            25533,
+            125625100005,
+            "frame limit reached"
+          ],
+          "frame": 25533,
+          "state_sha256": "b8db5abbcf574db1dfc669ed2acec6e52be47cd1d245176ba3bf3dcef4725c6e",
+          "ee_cycle_delta": 1771243200,
+          "captures": [
+            {
+              "member": "pcsx2/sidestep-pillar/frames/God of War_frame25200.png",
+              "sha256": "91acb90c1c8dc01e7e90fa5d5e3f7bd59ec5b67261de07622aaad2294bb1543a"
+            },
+            {
+              "member": "pcsx2/sidestep-pillar/frames/God of War_frame25245.png",
+              "sha256": "7d44e4e0413cf1e0f52e00f0fd23a50810ddda79bfa21a9211ccea903fed9294"
+            },
+            {
+              "member": "pcsx2/sidestep-pillar/frames/God of War_frame25515.png",
+              "sha256": "954e3ee4b9cb147de296849aea9a8999700845980905152f72e814848107a8d2"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 25533,
+        "bytes": 16668003,
+        "sha256": "b8db5abbcf574db1dfc669ed2acec6e52be47cd1d245176ba3bf3dcef4725c6e",
+        "member": "pcsx2/sidestep-pillar/reference-end.p2s",
+        "ee_ram_sha256": "2aafb35384b42685f84d06c053dbf4aab20ef77ba022d15ba87d67fd69bca8a5"
+      }
+    }
+  },
+  "observations": [
+    "Walking forward brings Kratos alongside the column. A small rightward sidestep and another forward step change the camera to the high walkway. Both final samples show the Athens Town Square banner and Kratos behind the foreground column.",
+    "The two routes use the same inputs. All four frame-limited runs preserve their input cards."
+  ],
+  "limits": [
+    "The elevated walkway entrance is confirmed. The full crossing and the next memory-card save remain open."
+  ],
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "walk-to-beam": 2,
+    "sidestep-pillar": 0
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1019-athens-balance-beam/C1019-athens-balance-beam-proof.zip",
+    "sha256": "489dd9ca57ee1ae3f995330916c0aaab7d0e08e59c556ca7eb2532a56a1c766b",
+    "bytes": 51429937,
+    "files": 44
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 333303808
+  },
+  "reproduction": [
+    "Keep C1018-athens-oracle-scene/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1018-athens-oracle-scene. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1019-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

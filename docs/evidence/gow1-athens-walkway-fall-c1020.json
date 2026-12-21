@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "C1020",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-balance-beam-approach-c1019.json",
+  "scope": "GoW I SCUS-97399. Both runtimes approach the end of the intact Athens Town Square walkway and test the same leftward stick input at the broken crossing.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 25275,
+        "bytes": 46201521,
+        "sha256": "39d944fdd17c14a00f94b6d09bf96f240d4aaff968a397e249885ded59c3fddf",
+        "member": "native/sidestep-pillar/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "along-walkway": {
+          "plan": "method/along-the-walkway.json",
+          "input_axes": [
+            "1:lx:0:97"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "39d944fdd17c14a00f94b6d09bf96f240d4aaff968a397e249885ded59c3fddf",
+          "stop": [
+            25708,
+            126486430205,
+            "frame limit reached"
+          ],
+          "frame": 25707,
+          "state_sha256": "8a72596739eac0b93007f5786fc6d83acc99fa387b1c077792ba5aac0950614b",
+          "ee_cycle_delta": 2125491840,
+          "captures": [
+            {
+              "member": "native/along-walkway/frames/frame_25326.ppm",
+              "sha256": "c29677a68e855a9fcef232e05a0e9ce37a9ff9b8595e26b40cbf9a7b6845c927"
+            },
+            {
+              "member": "native/along-walkway/frames/frame_25704.ppm",
+              "sha256": "3ea3dd039231aa791983e964b78e8b4da55a7074f96ec91e22b08e6e915040f6"
+            }
+          ]
+        },
+        "walk-the-beam": {
+          "plan": "method/walk-the-beam.json",
+          "input_axes": [
+            "1:lx:0:232"
+          ],
+          "frame_limit": 648,
+          "seed_sha256": "8a72596739eac0b93007f5786fc6d83acc99fa387b1c077792ba5aac0950614b",
+          "stop": [
+            26356,
+            129674667967,
+            "frame limit reached"
+          ],
+          "frame": 26355,
+          "state_sha256": "0ea8e7f1681ee32400e51a7562d7e96540f6c85fc01c2a8f07bd8e31d3483fa1",
+          "ee_cycle_delta": 3188237762,
+          "captures": [
+            {
+              "member": "native/walk-the-beam/frames/frame_25776.ppm",
+              "sha256": "02e3c3adffcb372f1bea22890be6a1a6afa9689a2968f95ad3cb11ace7de3740"
+            },
+            {
+              "member": "native/walk-the-beam/frames/frame_25992.ppm",
+              "sha256": "dbd9d2e3cb3e62707da6a005e7fc288742303a18738ba40983e6592a99c49f5b"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 25707,
+        "bytes": 46603057,
+        "sha256": "8a72596739eac0b93007f5786fc6d83acc99fa387b1c077792ba5aac0950614b",
+        "member": "native/along-walkway/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 25533,
+        "bytes": 16668003,
+        "sha256": "b8db5abbcf574db1dfc669ed2acec6e52be47cd1d245176ba3bf3dcef4725c6e",
+        "member": "pcsx2/sidestep-pillar/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "along-walkway": {
+          "plan": "method/along-the-walkway.json",
+          "input_axes": [
+            "1:lx:0:97"
+          ],
+          "frame_limit": 432,
+          "seed_sha256": "b8db5abbcf574db1dfc669ed2acec6e52be47cd1d245176ba3bf3dcef4725c6e",
+          "stop": [
+            25965,
+            127750591845,
+            "frame limit reached"
+          ],
+          "frame": 25965,
+          "state_sha256": "397265c38160d0cdfc1b21d4bba2dbd400a6602c79af51becd65115e5a6c74f1",
+          "ee_cycle_delta": 2125491840,
+          "captures": [
+            {
+              "member": "pcsx2/along-walkway/frames/God of War_frame25650.png",
+              "sha256": "bd2ebbcffd82796fb8e2c60b42c3e51a25a94d295d464c9b3b5551e698947d3c"
+            },
+            {
+              "member": "pcsx2/along-walkway/frames/God of War_frame25920.png",
+              "sha256": "ce52cd60444f201c9ac492e6834161088de69f78fd9ce5b077aead7229b0b637"
+            }
+          ]
+        },
+        "walk-the-beam": {
+          "plan": "method/walk-the-beam.json",
+          "input_axes": [
+            "1:lx:0:232"
+          ],
+          "frame_limit": 648,
+          "seed_sha256": "397265c38160d0cdfc1b21d4bba2dbd400a6602c79af51becd65115e5a6c74f1",
+          "stop": [
+            26613,
+            130938829605,
+            "frame limit reached"
+          ],
+          "frame": 26613,
+          "state_sha256": "f4dc0bf1f374dd1db24000152280d80faf184812e7688205b72130150940cd42",
+          "ee_cycle_delta": 3188237760,
+          "captures": [
+            {
+              "member": "pcsx2/walk-the-beam/frames/God of War_frame26064.png",
+              "sha256": "53bb1da27b47ba1f6420d61d53e9b602a14b2eebbb10dc2eae4acd6a4cdb096f"
+            },
+            {
+              "member": "pcsx2/walk-the-beam/frames/God of War_frame26280.png",
+              "sha256": "1cac10d55a986bcbb57f42128a5fad1f5f349ff99de1678ec7cc01f5b1817519"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 25965,
+        "bytes": 16835397,
+        "sha256": "397265c38160d0cdfc1b21d4bba2dbd400a6602c79af51becd65115e5a6c74f1",
+        "member": "pcsx2/along-walkway/reference-end.p2s",
+        "ee_ram_sha256": "8323a7cd3b9367c3e4c3c51a9466272d30a2806c68c636d8013d208ce52192db"
+      }
+    }
+  },
+  "observations": [
+    "Kratos reaches the point where the broad stone walkway narrows. Holding the same leftward movement again sends both characters down to the square. The archive preserves the checkpoints from the approach, before the fall.",
+    "All four runs use their requested frame boundaries and preserve the input cards."
+  ],
+  "limits": [
+    "The same input reproduces the fall in both runtimes. A successful crossing and the next save remain open."
+  ],
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "along-walkway": 0,
+    "walk-the-beam": 2
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1020-athens-town-square-walkway/C1020-athens-town-square-walkway-proof.zip",
+    "sha256": "ee0ce695ea48495f86135c5eb1e8fe5094965ff43692a6137def78973c288a10",
+    "bytes": 53817365,
+    "files": 42
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 340312064
+  },
+  "reproduction": [
+    "Keep C1019-athens-balance-beam/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1019-athens-balance-beam. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1020-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
