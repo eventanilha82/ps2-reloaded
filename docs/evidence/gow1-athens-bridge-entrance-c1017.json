@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "id": "C1017",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-curved-passage-c1015.json",
+  "scope": "GoW I SCUS-97399. Reloaded GS/Metal and PCSX2 software move from the curved Athens passage to the outer walkway before the damaged bridge.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 20607,
+        "bytes": 44516180,
+        "sha256": "244f8617a0636718ea3a45c57e11c59ee0c5dfaeca2bfbc7c481b8c1c6044a02",
+        "member": "native/upper-arch/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "round-the-bend": {
+          "plan": "method/round-the-bend.json",
+          "input_axes": [
+            "1:ly:0:93",
+            "86:lx:0:98"
+          ],
+          "frame_limit": 810,
+          "seed_sha256": "244f8617a0636718ea3a45c57e11c59ee0c5dfaeca2bfbc7c481b8c1c6044a02",
+          "stop": [
+            21418,
+            105379115407,
+            "frame limit reached"
+          ],
+          "frame": 21417,
+          "state_sha256": "d79d7baface2af89b27cfa93826e19a01d934c313e93aa78205f3aeb6444e334",
+          "ee_cycle_delta": 3985297202,
+          "captures": [
+            {
+              "member": "native/round-the-bend/frames/frame_20700.ppm",
+              "sha256": "01f2573e2fe20b05d27b1fdacf969e6e0d0ae3b65d0303b1fe549dd0822953b0"
+            },
+            {
+              "member": "native/round-the-bend/frames/frame_20790.ppm",
+              "sha256": "08f085b1340f41a9749ea2f89f9bce76820a76f8f44aa4b3f281e52223ac2243"
+            }
+          ]
+        },
+        "through-outer-arch": {
+          "plan": "method/through-outer-arch.json",
+          "input_axes": [
+            "1:lx:255:31",
+            "16:ly:0:139"
+          ],
+          "frame_limit": 1200,
+          "seed_sha256": "d79d7baface2af89b27cfa93826e19a01d934c313e93aa78205f3aeb6444e334",
+          "stop": [
+            22618,
+            111283259402,
+            "frame limit reached"
+          ],
+          "frame": 22617,
+          "state_sha256": "46d902d68e1eb3b506810103e87c855588dddac599938d2cea67e0aed7c0b9ed",
+          "ee_cycle_delta": 5904143995,
+          "captures": [
+            {
+              "member": "native/through-outer-arch/frames/frame_21450.ppm",
+              "sha256": "f6bce250abcef11f800065cd73c5211cc2f7ab9bf89cc1fde0cef41bee792df0"
+            },
+            {
+              "member": "native/through-outer-arch/frames/frame_21600.ppm",
+              "sha256": "bb4c41406938bde6e58ad9f3909895874bab37a1f2cbe3adb630c0a9ae36a1d3"
+            },
+            {
+              "member": "native/through-outer-arch/frames/frame_22500.ppm",
+              "sha256": "1fd77e3450db9c1be5ad115353e687dee949bea20ff7f1e0b1adc275c5a3bef6"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 22617,
+        "bytes": 46000625,
+        "sha256": "46d902d68e1eb3b506810103e87c855588dddac599938d2cea67e0aed7c0b9ed",
+        "member": "native/through-outer-arch/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 20865,
+        "bytes": 17016400,
+        "sha256": "703d18f11c85cee8e48abd584c00abdae909a9201907b2f601a7b059b48d1028",
+        "member": "pcsx2/upper-arch/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "round-the-bend": {
+          "plan": "method/round-the-bend.json",
+          "input_axes": [
+            "1:ly:0:93",
+            "86:lx:0:98"
+          ],
+          "frame_limit": 810,
+          "seed_sha256": "703d18f11c85cee8e48abd584c00abdae909a9201907b2f601a7b059b48d1028",
+          "stop": [
+            21675,
+            106643276391,
+            "frame limit reached"
+          ],
+          "frame": 21675,
+          "state_sha256": "0dcbf492df8fb3a17735c46461051ce78e74375db29060ce195de61c319495ec",
+          "ee_cycle_delta": 3985297200,
+          "captures": [
+            {
+              "member": "pcsx2/round-the-bend/frames/God of War_frame20970.png",
+              "sha256": "beecdd28bb47fcf937d09ad732b8097946e50c94bcaad5cac4141188c86f2208"
+            },
+            {
+              "member": "pcsx2/round-the-bend/frames/God of War_frame21060.png",
+              "sha256": "312974e50dc8f89fd1ede0ff0df9f4ffc502e1e6dc2a3ce95db75ee5a9f5f4f0"
+            }
+          ]
+        },
+        "through-outer-arch": {
+          "plan": "method/through-outer-arch.json",
+          "input_axes": [
+            "1:lx:255:31",
+            "16:ly:0:139"
+          ],
+          "frame_limit": 1200,
+          "seed_sha256": "0dcbf492df8fb3a17735c46461051ce78e74375db29060ce195de61c319495ec",
+          "stop": [
+            22875,
+            112547420391,
+            "frame limit reached"
+          ],
+          "frame": 22875,
+          "state_sha256": "0822bfe9140bb3d94e4fe1b507bb0dd63b51301267aec855013aaa2538d4210c",
+          "ee_cycle_delta": 5904144000,
+          "captures": [
+            {
+              "member": "pcsx2/through-outer-arch/frames/God of War_frame21750.png",
+              "sha256": "e0d66408ecdb17171ec955ad8d375ac5ced099d8bcf2f8d979f38d847ba574cd"
+            },
+            {
+              "member": "pcsx2/through-outer-arch/frames/God of War_frame21900.png",
+              "sha256": "1daf3752a19955641c50b3549e28ea4c59fa8bbe5352cd217aa99f77337e1e15"
+            },
+            {
+              "member": "pcsx2/through-outer-arch/frames/God of War_frame22800.png",
+              "sha256": "578030aed6e39b1b67a655b6e75d727d47e9478a4adc0621ded9fa9327a0a057"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 22875,
+        "bytes": 17857923,
+        "sha256": "0822bfe9140bb3d94e4fe1b507bb0dd63b51301267aec855013aaa2538d4210c",
+        "member": "pcsx2/through-outer-arch/reference-end.p2s",
+        "ee_ram_sha256": "4f71fc62135ddabfe5ae39ae5f1085667e84a9f409049198d22fd80d7250a658"
+      }
+    }
+  },
+  "observations": [
+    "The first shared sequence turns into the hall with the outer arch in view. The second crosses the threshold and stops on the exterior walkway, before the first broken boards.",
+    "The scopes and cycle counts for the two routes are recorded separately. All four runs stop at their requested frame limits and preserve their cards."
+  ],
+  "limits": [
+    "Both checkpoints stop before the damaged bridge. The Oracle scene, crossing and next memory-card save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1017-athens-bridge-entrance/C1017-athens-bridge-entrance-proof.zip",
+    "sha256": "43eff977573e63b6486a6eb6254168d319b5b7c48be376cc92f0ca3513618699",
+    "bytes": 50442191,
+    "files": 45
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 333062144
+  },
+  "reproduction": [
+    "Keep C1015-athens-oracle-approach/run.py and its imports, the sealed C1015 ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and both plans by basename into a fresh sibling case of C1015. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1017-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

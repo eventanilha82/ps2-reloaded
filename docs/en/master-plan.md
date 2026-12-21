@@ -1286,6 +1286,12 @@ open while independent work may continue.
   counts. The turn through the arch differs by four cycles over 630 frames.
   [C1013](../evidence/gow1-athens-lower-corridor-c1013.json) ·
   [C1015](../evidence/gow1-athens-curved-passage-c1015.json).
+  C1017 and C1018 reach the bridge and replay the Oracle scene. With the
+  same inputs, Reloaded advances 456 fewer EE cycles over the 1,440-frame
+  section with the scene and 197 fewer over 540 neutral frames. Both preserve the cards
+  and return to the bridge view. Crossing and the next save remain open.
+  [C1017](../evidence/gow1-athens-bridge-entrance-c1017.json) ·
+  [C1018](../evidence/gow1-athens-oracle-scene-c1018.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

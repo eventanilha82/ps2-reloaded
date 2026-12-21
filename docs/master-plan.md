@@ -1293,6 +1293,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   pelo arco expõe uma diferença de quatro ciclos em 630 quadros.
   [C1013](evidence/gow1-athens-lower-corridor-c1013.json) ·
   [C1015](evidence/gow1-athens-curved-passage-c1015.json).
+  C1017 e C1018 chegam à ponte e repetem a cena do Oráculo. Com as mesmas
+  entradas, o Reloaded avança 456 ciclos de EE a menos no trecho de 1.440
+  quadros com a cena e 197 a menos nos 540 quadros neutros. Ambos preservam os cartões e
+  retomam a vista da ponte, com a travessia e o próximo save em aberto.
+  [C1017](evidence/gow1-athens-bridge-entrance-c1017.json) ·
+  [C1018](evidence/gow1-athens-oracle-scene-c1018.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

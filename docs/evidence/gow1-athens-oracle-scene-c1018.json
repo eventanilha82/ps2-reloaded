@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "C1018",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-bridge-entrance-c1017.json",
+  "scope": "GoW I SCUS-97399. The bridge approach triggers the Oracle scene in Reloaded GS/Metal and PCSX2 software. The next runs return to the bridge view with no inputs.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 22617,
+        "bytes": 46000625,
+        "sha256": "46d902d68e1eb3b506810103e87c855588dddac599938d2cea67e0aed7c0b9ed",
+        "member": "native/through-outer-arch/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "approach-planks": {
+          "plan": "method/approach-planks.json",
+          "input_axes": [
+            "1:lx:0:22",
+            "24:ly:0:90"
+          ],
+          "frame_limit": 1440,
+          "seed_sha256": "46d902d68e1eb3b506810103e87c855588dddac599938d2cea67e0aed7c0b9ed",
+          "stop": [
+            24058,
+            118368232400,
+            "frame limit reached"
+          ],
+          "frame": 24057,
+          "state_sha256": "8f9df9d90709816e09cce1b9065b8edb56b912f7d949e6ec4d8b716adb2ec6b1",
+          "ee_cycle_delta": 7084972998,
+          "captures": [
+            {
+              "member": "native/approach-planks/frames/frame_22880.ppm",
+              "sha256": "74636eeeea4c2e14d67ce355b96dd8a73c44311a4b0b92017a7313a34f32d87f"
+            },
+            {
+              "member": "native/approach-planks/frames/frame_23360.ppm",
+              "sha256": "dce9cafa3c3a5348e34634c26247899c936ef18f64edb8823d55bde5a0055493"
+            },
+            {
+              "member": "native/approach-planks/frames/frame_23840.ppm",
+              "sha256": "15c3285ebbcc019c3f96ba4b2a04d0c2c9437b8721416e0fd59895dae7c783b4"
+            }
+          ]
+        },
+        "let-scene-finish": {
+          "plan": "method/let-scene-finish.json",
+          "input_axes": [],
+          "frame_limit": 540,
+          "seed_sha256": "8f9df9d90709816e09cce1b9065b8edb56b912f7d949e6ec4d8b716adb2ec6b1",
+          "stop": [
+            24598,
+            121025097003,
+            "frame limit reached"
+          ],
+          "frame": 24597,
+          "state_sha256": "74794fa2d32aa5af27f467337dae4caba76ce0039d9530207b474f03ac106eca",
+          "ee_cycle_delta": 2656864603,
+          "captures": [
+            {
+              "member": "native/let-scene-finish/frames/frame_24300.ppm",
+              "sha256": "355a804df8ae8eada3f2b41f1c28c39c62d9eaaae8ff1416c8f5d5b063caa665"
+            },
+            {
+              "member": "native/let-scene-finish/frames/frame_24570.ppm",
+              "sha256": "2c89ff78c6ffc03bbc531292381713c10e7feea72457263cf233dbffa08526b2"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 24597,
+        "bytes": 44836182,
+        "sha256": "74794fa2d32aa5af27f467337dae4caba76ce0039d9530207b474f03ac106eca",
+        "member": "native/let-scene-finish/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 22875,
+        "bytes": 17857923,
+        "sha256": "0822bfe9140bb3d94e4fe1b507bb0dd63b51301267aec855013aaa2538d4210c",
+        "member": "pcsx2/through-outer-arch/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "approach-planks": {
+          "plan": "method/approach-planks.json",
+          "input_axes": [
+            "1:lx:0:22",
+            "24:ly:0:90"
+          ],
+          "frame_limit": 1440,
+          "seed_sha256": "0822bfe9140bb3d94e4fe1b507bb0dd63b51301267aec855013aaa2538d4210c",
+          "stop": [
+            24315,
+            119632393845,
+            "frame limit reached"
+          ],
+          "frame": 24315,
+          "state_sha256": "0fe4b3d5c855c52df254f5d555a816b712243a3244e775f430580ff1a6c3553b",
+          "ee_cycle_delta": 7084973454,
+          "captures": [
+            {
+              "member": "pcsx2/approach-planks/frames/God of War_frame23200.png",
+              "sha256": "042fdd6ff770d45c6012c3ad58519b4ef516907ada6496463489bb1090933743"
+            },
+            {
+              "member": "pcsx2/approach-planks/frames/God of War_frame23680.png",
+              "sha256": "3961570632fdfbe87651333cfbdffab2417b646b9f7b58472f1587d306515ddd"
+            },
+            {
+              "member": "pcsx2/approach-planks/frames/God of War_frame24160.png",
+              "sha256": "0633095ffc71ae977eccac3d21cba6fe1783de51996cc4817ab3c2909ab3a6fe"
+            }
+          ]
+        },
+        "let-scene-finish": {
+          "plan": "method/let-scene-finish.json",
+          "input_axes": [],
+          "frame_limit": 540,
+          "seed_sha256": "0fe4b3d5c855c52df254f5d555a816b712243a3244e775f430580ff1a6c3553b",
+          "stop": [
+            24855,
+            122289258645,
+            "frame limit reached"
+          ],
+          "frame": 24855,
+          "state_sha256": "9683ccfaf1df5b37596c1fdb0adbb4b028b35688804dffae29a0d6467d660455",
+          "ee_cycle_delta": 2656864800,
+          "captures": [
+            {
+              "member": "pcsx2/let-scene-finish/frames/God of War_frame24570.png",
+              "sha256": "2ad2acd88eb0c3535ad3b0148cbf921dfbe371f633cc7a84d847ccbbd75271da"
+            },
+            {
+              "member": "pcsx2/let-scene-finish/frames/God of War_frame24840.png",
+              "sha256": "2e5a564775715b5fc1d1b834fbe4cbdf7e6bdb28eb28aa93e86fd4767128eeae"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 24855,
+        "bytes": 16342047,
+        "sha256": "9683ccfaf1df5b37596c1fdb0adbb4b028b35688804dffae29a0d6467d660455",
+        "member": "pcsx2/let-scene-finish/reference-end.p2s",
+        "ee_ram_sha256": "4bd07bfdd757a430ba78b5ae947e4fc4ea6cfb0d14f594ce3e57f5378c7446d3"
+      }
+    }
+  },
+  "observations": [
+    "Both show the Oracle pursued and carried away by harpies. After the neutral continuation, the camera returns to Kratos before the damaged bridge and the distant save beam is visible in both.",
+    "For the 1,440-frame approach and 540-frame neutral continuation, Reloaded advances 456 and 197 fewer EE cycles respectively. All four runs reach their frame limits and preserve both cards."
+  ],
+  "limits": [
+    "The recorded camera sequence and final location are similar. The test leaves timing divergence, beam traversal and the next memory-card save open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1018-athens-oracle-scene/C1018-athens-oracle-scene-proof.zip",
+    "sha256": "e936c7ada185d4dd09943e42e718bcfe4f3d1e1cba763d85110b96ef7a073316",
+    "bytes": 49166713,
+    "files": 45
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 337256448
+  },
+  "reproduction": [
+    "Keep C1017-athens-bridge-entrance/run.py and its imports, the sealed C1017 ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and both plans by basename into a fresh sibling case of C1017. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1018-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
