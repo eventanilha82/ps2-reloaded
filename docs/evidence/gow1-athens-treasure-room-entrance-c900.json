@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "C900",
+  "date": "2026-12-20",
+  "scope": "God of War I SCUS-97399. Traverse the Treasure Room lower floor and approach the known entrance in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-treasure-roof-return-c899.json",
+  "entrance_reference": "docs/evidence/gow1-athens-east-road-c882.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "clear-foot": "The same pad sequence moves both runners out of the ladder recess and across the floor rail. PCSX2 still displays the larger vases beside the ladder that Reloaded broke in C897.",
+    "across-floor": "Both runners pass through the center of the room and reach the wall opposite the ladder.",
+    "left-arch": "The two runs approach the same entrance previously used in C882, with two wall torches and an alternating chest outside. Reloaded passes through the entrance and stops outside by the chest. PCSX2 stops inside beside the two vases. The road toward the archers has not been replayed from these checkpoints."
+  },
+  "approach_checkpoints": {
+    "reloaded": {
+      "frame": 54485,
+      "stop": [
+        54486,
+        268077643565,
+        "frame limit reached"
+      ],
+      "seed_sha256": "50ce46cd17f2c21418bc741482434d08ff12f92803c6a25197e91a53eaf44539",
+      "sha256": "04a1ec526b21a1c26f8d429d8e1d8ed6ab1b39bc85a8f4827aec3d8b07bbc588",
+      "bytes": 45311233,
+      "state_member": "native/left-arch/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "ladder_recess": {
+          "member": "native/clear-foot/frames/frame_54040.ppm",
+          "sha256": "882232e7209faa0fae186cecc03ad69b61ed370f7799fde4e6b35f1207ec3ebd"
+        },
+        "across_floor": {
+          "member": "native/across-floor/frames/frame_54264.ppm",
+          "sha256": "e162c964e2db20d3ec20526ffab7a703f99605ff11b5711adf64bf05358fbf70"
+        },
+        "entrance": {
+          "member": "native/left-arch/frames/frame_54473.ppm",
+          "sha256": "37e2ddb928b9400b449589a10951a5c5ffbf781093e3763d5480929ce8fe1025"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 5374,
+      "stop": [
+        5374,
+        26440400271,
+        "frame limit reached"
+      ],
+      "seed_sha256": "1cf6582a1c68c54376d7389458fab7f68db7f639183446a16f4f7f83d83e53f3",
+      "sha256": "3ef5b25379b7392102d6349c2a0cb7a2282be818570760f51984f1dea90b1564",
+      "bytes": 16833231,
+      "state_member": "pcsx2/left-arch/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "ladder_recess": {
+          "member": "pcsx2/clear-foot/frames/God of War_frame04928.png",
+          "sha256": "b25bf6ed330de735a891065f45619963f5267185423a2198496ad91a31ca0924"
+        },
+        "across_floor": {
+          "member": "pcsx2/across-floor/frames/God of War_frame05152.png",
+          "sha256": "d73e03fe6718a1a29c19c4701696829bbe3ceed07525a4255731e80a4432920b"
+        },
+        "entrance": {
+          "member": "pcsx2/left-arch/frames/God of War_frame05368.png",
+          "sha256": "dda3e3bc55b6d82275eb438d9f7efbad8884e1b52afedcefc542647bfd1daab6"
+        }
+      }
+    }
+  },
+  "intermediate_stops": {
+    "reloaded": {
+      "clear-foot": [
+        54066,
+        266011193162,
+        "frame limit reached"
+      ],
+      "across-floor": [
+        54290,
+        267113300047,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "clear-foot": [
+        4954,
+        24373949871,
+        "frame limit reached"
+      ],
+      "across-floor": [
+        5178,
+        25476056751,
+        "frame limit reached"
+      ]
+    }
+  },
+  "proofs": {
+    "C900": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C900-athens-treasure-room-floor/C900-athens-treasure-room-floor-proof.zip",
+      "sha256": "4a27997d8933c4987f3a83e715b44adc79cca12ff2f4d10439023ed69708dbfa",
+      "bytes": 51049303,
+      "files": 58
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 440352768
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore the pinned inputs, helpers and C886 authored card proof as in C899. Keep the C899 proof and qualified.json in the case directory required by inputs.json. If needed, rebuild its qualified.json with results from its ZIP index.json and proof from proofs.C899 of the parent receipt.",
+    "C900": [
+      "Keep the original C900 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C900-athens-treasure-room-floor. Restore run.py, inputs.json, selection.json, clear-foot.json, across-floor.json and left-arch.json from method/ by basename.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c900-mac. Then run python3 -B <case>/run.py prepare.",
+      "Run native and pcsx2 with clear-foot.json, across-floor.json and left-arch.json in that order, using --plan. Leave derived preview files outside scratch while the pad tests run. Run run.py seal. The short left-arch trial checks and retains all four captures on each side."
+    ]
+  },
+  "limits": "The two endpoints are on different sides of the entrance. This records movement and preserved memory cards, with no equivalence asserted for state, timing, rendering, audio or campaign coverage."
+}

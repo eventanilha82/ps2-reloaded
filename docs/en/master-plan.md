@@ -997,6 +997,10 @@ open while independent work may continue.
   differs. In separate replays from the same starting checkpoints, both
   return to the foot of the ladder and preserve the card.
   [C899](../evidence/gow1-athens-treasure-roof-return-c899.json).
+  In C900, both cross the room with the same inputs. Reloaded goes back
+  outside through the entrance used in C882. PCSX2 stops inside beside
+  the vases. The checkpoints preserve the card.
+  [C900](../evidence/gow1-athens-treasure-room-entrance-c900.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -386,6 +386,9 @@ telhado. Em novas execuções, ambos voltam ao pé da escada. Os checkpoints
 preservam o cartão de teste.
 [Subida](evidence/gow1-athens-treasure-ladder-c898.json) ·
 [Descida](evidence/gow1-athens-treasure-roof-return-c899.json).
+Na volta pelo piso, o Reloaded cruza a porta de entrada e para do lado de
+fora. O PCSX2 para junto aos vasos dentro da sala.
+[Entrada de Treasure Room](evidence/gow1-athens-treasure-room-entrance-c900.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência
