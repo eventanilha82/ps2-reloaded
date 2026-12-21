@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "id": "C1010",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-corridor-exit-c1005.json",
+  "scope": "GoW I SCUS-97399. Compare two turn schedules per runtime from the C1005 corridor checkpoints with isolated cards in headless GS/Metal 2x and PCSX2 software.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 16797,
+        "bytes": 44774021,
+        "sha256": "622f88da44f3029796ad5c8d5546673746ce2abe2bb289ffac3b62a45422d25a",
+        "member": "native/corridor-dodge/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "line-up": {
+          "stop": [
+            17218,
+            84714611407,
+            "frame limit reached"
+          ],
+          "frame": 17217,
+          "seed_sha256": "622f88da44f3029796ad5c8d5546673746ce2abe2bb289ffac3b62a45422d25a",
+          "captures": [
+            {
+              "member": "native/line-up/frames/frame_16800.ppm",
+              "sha256": "b6680699c70e1e783c1f02367f913af623b5b14c1cac8ee149c86f81816ac0d4"
+            },
+            {
+              "member": "native/line-up/frames/frame_16870.ppm",
+              "sha256": "85a2291471dcc99b8f864c90e42f7bcff7a2a89aa663677d0d89839a28fa5dc1"
+            },
+            {
+              "member": "native/line-up/frames/frame_16940.ppm",
+              "sha256": "bbcaec1c4dcaffbfb76db833841c77693f82b1f2ebb1a4d242e474765943c835"
+            },
+            {
+              "member": "native/line-up/frames/frame_17010.ppm",
+              "sha256": "dd522e0059a3912480cdc4c9c29d19f550d94b0e3e3d71c424dd6e78fda56705"
+            },
+            {
+              "member": "native/line-up/frames/frame_17150.ppm",
+              "sha256": "ab7c851430916f6952638d151e00e0c179dd3c2f08a0f17f84d629c15a2750ed"
+            }
+          ],
+          "health_meter": 32,
+          "state_sha256": "65619b42ab9602c7d4ee83bc8ade1a9f53ae7e9798cb1aa005dbb06054dd5648"
+        },
+        "center-control": {
+          "stop": [
+            17428,
+            85747836606,
+            "frame limit reached"
+          ],
+          "frame": 17427,
+          "seed_sha256": "622f88da44f3029796ad5c8d5546673746ce2abe2bb289ffac3b62a45422d25a",
+          "captures": [
+            {
+              "member": "native/center-control/frames/frame_16830.ppm",
+              "sha256": "bcd573a2e49c92da050b024d70e2198403f5749e3657388aa1b4e121bf74ccf2"
+            },
+            {
+              "member": "native/center-control/frames/frame_16920.ppm",
+              "sha256": "9b73d0b9342b20ef8274f7c218e43664e8434ee51c16bf5ad61903c1b0d950a9"
+            },
+            {
+              "member": "native/center-control/frames/frame_17010.ppm",
+              "sha256": "20eab440af7febd54515767278a3c7a7f49017ee2d77eef58faf51b566977986"
+            },
+            {
+              "member": "native/center-control/frames/frame_17100.ppm",
+              "sha256": "6304cc93aaf74d1ad2b358e593b289cf0aa2ce8e4c4470f9424927d05fd81800"
+            },
+            {
+              "member": "native/center-control/frames/frame_17370.ppm",
+              "sha256": "9d0bf85cd92f5b66a1f22ba9d3f434a2fe7e7b7b838b7c71ca2078c5b5fa51b4"
+            }
+          ],
+          "health_meter": 31,
+          "state_sha256": "1e2ad5ac3ab90a923fdc4ae135094a49fdc8903ce9255ec3bedc79c7b9bb7bbd"
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 17427,
+        "bytes": 44498640,
+        "sha256": "1e2ad5ac3ab90a923fdc4ae135094a49fdc8903ce9255ec3bedc79c7b9bb7bbd",
+        "member": "native/center-control/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 15405,
+        "bytes": 17766451,
+        "sha256": "6b85105d6004db8e2954df5f7e2a902e5e2e2140b0ef9e2248cc138f4309d057",
+        "member": "pcsx2/corridor-dodge/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "line-up": {
+          "stop": [
+            15825,
+            77860574391,
+            "frame limit reached"
+          ],
+          "frame": 15825,
+          "seed_sha256": "6b85105d6004db8e2954df5f7e2a902e5e2e2140b0ef9e2248cc138f4309d057",
+          "captures": [
+            {
+              "member": "pcsx2/line-up/frames/God of War_frame15470.png",
+              "sha256": "a9e51c80a58e161101ac95406905fc9537f3b07fc5a50ef3e2e1802f666b8003"
+            },
+            {
+              "member": "pcsx2/line-up/frames/God of War_frame15540.png",
+              "sha256": "9402a6e70c45ac44e8e53693c284dd03829550553712bdd93f5d0403583877f8"
+            },
+            {
+              "member": "pcsx2/line-up/frames/God of War_frame15680.png",
+              "sha256": "f60bbe845faa52c1a3f0e445f8fb2ce96c783b5a9e3e32375bea9bf08755117f"
+            },
+            {
+              "member": "pcsx2/line-up/frames/God of War_frame15820.png",
+              "sha256": "02b0b5515ed247818d88954b3575df650901ae768f239240bfe4e063be32c112"
+            }
+          ],
+          "health_meter": 45,
+          "state_sha256": "f6cb86e0af267d771adba9c62dfb20324d0f29e3c920c59b7cee5129beec43dd"
+        },
+        "center-control": {
+          "stop": [
+            16035,
+            78893799591,
+            "frame limit reached"
+          ],
+          "frame": 16035,
+          "seed_sha256": "6b85105d6004db8e2954df5f7e2a902e5e2e2140b0ef9e2248cc138f4309d057",
+          "captures": [
+            {
+              "member": "pcsx2/center-control/frames/God of War_frame15480.png",
+              "sha256": "cb7406dd8188d819f6b52320b85558dac9bba9b428c331b5f5af6c4c9883eac6"
+            },
+            {
+              "member": "pcsx2/center-control/frames/God of War_frame15570.png",
+              "sha256": "4ccaa23eb43b50f493d8a888c62f96666910322d7cee1fbb303bcdad94b62e21"
+            },
+            {
+              "member": "pcsx2/center-control/frames/God of War_frame15750.png",
+              "sha256": "a280c8af3fa712c2a46f9b2540152d6e4ba44b9cb0231ef73b6005250f31704c"
+            },
+            {
+              "member": "pcsx2/center-control/frames/God of War_frame16020.png",
+              "sha256": "05e73db3028a096cae2ba28d27eb09c0af0983f0985eb49446ef19de4eccda2d"
+            }
+          ],
+          "health_meter": 42,
+          "state_sha256": "196542c6495a017e6e25ad7a82c9e45bb3f2a56df1a0d741b0ab1c4c273d1234"
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 16035,
+        "bytes": 17582025,
+        "sha256": "196542c6495a017e6e25ad7a82c9e45bb3f2a56df1a0d741b0ab1c4c273d1234",
+        "member": "pcsx2/center-control/reference-end.p2s",
+        "ee_ram_sha256": "99b33ac51f81993aa3272725e3f592cde8a427a756aa465ee4341b3d1c89228d"
+      }
+    }
+  },
+  "observations": [
+    "The earlier turn takes both onto the approach to the lift room. In center-control, Reloaded reaches the outer ring of the circular platform while PCSX2 remains by the statues with enemies active.",
+    "The retained Reloaded and PCSX2 checkpoints have 31 and 42 health respectively. All four runs stop at the requested frame limit and retain the C1005 card hashes."
+  ],
+  "limits": [
+    "The two runtimes use different turn timings and retain different positions. Platform descent and the next save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1010-athens-early-turn/C1010-athens-early-turn-proof.zip",
+    "sha256": "691fb159c894ed0ae269fe2b3408c50039c7757c053dac770f31c86cb4903614",
+    "bytes": 50693999,
+    "files": 47
+  },
+  "scratch": {
+    "budget_bytes": 419430400,
+    "allocated_bytes_moved": 323907584
+  },
+  "reproduction": [
+    "Keep the C1005 driver and its imports, sealed ZIP, qualified.json, the C977 cards and the pinned C417 reference and GS/Metal runner inputs at their original paths. Keep the C871 guard and its C870/C823 imports.",
+    "Extract method/run.py, method/selection.json and the four plans from the proof by basename into a fresh sibling case. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 400 --reserve-mib 18432 --prefix ps2-c1010-mac.",
+    "Run python3 -B <case>/run.py prepare. Run python3 -B <case>/run.py <side> --plan <case>/<plan> for each plan in selection.json, then seal with python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
