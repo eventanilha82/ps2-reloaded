@@ -1275,6 +1275,12 @@ open while independent work may continue.
   water and PCSX2 shows pursuit in the corridor. Reloaded stops one EE cycle
   later than in C999. The activation condition remains open.
   [C1001](../evidence/gow1-athens-post-turn-advance-c1001.json).
+  C1002 starts the first rightward input in the C1001 schedule at frame
+  241, keeps its 90-frame duration and overlaps the initial forward hold
+  by 35 frames. Both reach the water at 58 health. PCSX2 captures still show
+  pursuit in the corridor. Reloaded stops three EE cycles later than C1001.
+  Encounter activation remains open.
+  [C1002](../evidence/gow1-athens-turn-onset-c1002.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

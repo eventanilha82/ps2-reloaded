@@ -602,6 +602,10 @@ Adding 214 frames of forward input after the short turn takes Reloaded
 along the left wall to the brazier and then to the water. PCSX2 shows
 attacks in the corridor. Both end at 58 health with different combat states.
 [Advance after the turn](../evidence/gow1-athens-post-turn-advance-c1001.json).
+Starting the turn at relative frame 241 keeps its 90-frame duration and
+overlaps the initial forward hold by 35 frames. Both reach the water.
+PCSX2 shows attacks and pursuit on the way there.
+[Turn onset](../evidence/gow1-athens-turn-onset-c1002.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

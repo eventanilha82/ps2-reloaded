@@ -1281,6 +1281,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   perseguição no corredor. A parada do Reloaded difere em um ciclo de EE
   do C999. A condição de ativação segue aberta.
   [C1001](evidence/gow1-athens-post-turn-advance-c1001.json).
+  No C1002, antecipar para 241 o início da primeira curva da agenda C1001
+  mantém o comando por 90 quadros e cria uma sobreposição de 35 quadros
+  com o avanço inicial. Os dois chegam à água com vida 58. As capturas do
+  PCSX2 mantêm a perseguição no corredor. O Reloaded para três ciclos de
+  EE depois do C1001. A ativação do encontro segue aberta.
+  [C1002](evidence/gow1-athens-turn-onset-c1002.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

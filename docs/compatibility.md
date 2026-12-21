@@ -598,6 +598,10 @@ Acrescentar 214 quadros de avanço após a curva curta leva o Reloaded
 ao braseiro pela parede esquerda e depois à água. O PCSX2 mostra ataques
 no corredor. A vida final é 58 nos dois, com estados de combate distintos.
 [Avanço após a curva](evidence/gow1-athens-post-turn-advance-c1001.json).
+Antecipar a curva para o quadro relativo 241 mantém a duração de 90
+quadros e se sobrepõe por 35 quadros ao avanço inicial. Os dois chegam à
+água. O PCSX2 mostra ataques e perseguição antes da chegada.
+[Início da curva](evidence/gow1-athens-turn-onset-c1002.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

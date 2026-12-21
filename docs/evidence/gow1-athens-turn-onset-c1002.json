@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "id": "C1002",
+  "date": "2026-12-21",
+  "baseline": "docs/evidence/gow1-athens-post-turn-advance-c1001.json",
+  "scope": "GoW I SCUS-97399. Compare the first rightward input onset with C1001, retaining its C993 hall checkpoints, 90-frame hold and later inputs. Headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "intervention": {
+    "axis": "left-stick X",
+    "baseline_relative_start_frame": 361,
+    "candidate_relative_start_frame": 241,
+    "value": 255,
+    "duration_frames": 90,
+    "scheduled_overlap_with_initial_forward_frames": 35,
+    "total_frames": 1512,
+    "baseline_plan_sha256": "f4d9c00ba62ab532c7005b30a7c36c4536449aa2fa0215aa4d9ad7202913060d",
+    "baseline_proof": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C1001-athens-post-turn-advance/C1001-athens-post-turn-advance-proof.zip",
+      "sha256": "d00ce8435eec11175124a54a738c9bbdd242953a4ab6e15ae67adde1cb96e153",
+      "bytes": 41153948,
+      "files": 31
+    }
+  },
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 13155,
+        "bytes": 44260055,
+        "sha256": "0bbd98ccf148f7df87000e0ce6ce55145b93d8ff33c8dd081321feaa24bce758",
+        "member": "native/door-center/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stop": [
+        14668,
+        72168305407,
+        "frame limit reached"
+      ],
+      "cycles_delta_from_c1001": 3,
+      "health_meter": {
+        "baseline": 58,
+        "earlier_onset": 58
+      },
+      "same_runtime_capture_equality": {
+        "frame_13272.ppm": true,
+        "frame_13608.ppm": false,
+        "frame_13776.ppm": false,
+        "frame_13944.ppm": false,
+        "frame_14112.ppm": false,
+        "frame_14616.ppm": false
+      },
+      "continuation_checkpoint": {
+        "frame": 14667,
+        "bytes": 43376672,
+        "sha256": "1c94b0a4c3b21e02317918d4034122e76a7d088d9e331843c740173bb6649277",
+        "member": "native/earlier-onset/end.state"
+      },
+      "representative_captures": [
+        {
+          "member": "native/earlier-onset/frames/frame_13272.ppm",
+          "sha256": "4d429046d380583bb43e7890094ec95206e00258154e126ed0db88ef7cec05fd"
+        },
+        {
+          "member": "native/earlier-onset/frames/frame_13608.ppm",
+          "sha256": "91e5f5a6a26f62d169c8dca5c071a634e159c1c358cd318f7626a4f4879bea0a"
+        },
+        {
+          "member": "native/earlier-onset/frames/frame_13776.ppm",
+          "sha256": "44a4e244d9406aee8b15a8cd390ab1d3c7d8e8cac0f3677c22e278e9d6876715"
+        },
+        {
+          "member": "native/earlier-onset/frames/frame_13944.ppm",
+          "sha256": "35423a446e960edffffe25ff442bcb2a671d88c9753e9daf66759969860ef3f7"
+        },
+        {
+          "member": "native/earlier-onset/frames/frame_14112.ppm",
+          "sha256": "90be4072aadfc81efade179dc4dbf97eb09969659531d3a8d141dbce61cb1e93"
+        },
+        {
+          "member": "native/earlier-onset/frames/frame_14616.ppm",
+          "sha256": "46a3cfebc61965543d2da08e400596a5699f1310bbefbd0f3aaaf66257811923"
+        }
+      ]
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 11763,
+        "bytes": 17084430,
+        "sha256": "fa8a9827ee25a169341f744aa334f4ce3dba5c156436bf91fa4a142f5becab52",
+        "member": "pcsx2/door-center/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stop": [
+        13275,
+        65314268391,
+        "frame limit reached"
+      ],
+      "cycles_delta_from_c1001": 0,
+      "health_meter": {
+        "baseline": 58,
+        "earlier_onset": 58
+      },
+      "same_runtime_capture_equality": {
+        "God of War_frame11928.png": true,
+        "God of War_frame12432.png": false,
+        "God of War_frame12600.png": false,
+        "God of War_frame12768.png": false,
+        "God of War_frame13104.png": false,
+        "God of War_frame13272.png": false
+      },
+      "continuation_checkpoint": {
+        "frame": 13275,
+        "bytes": 16833014,
+        "sha256": "b5211df92e24319e38f943678c20670d2b6d2ddecdd7be4ec4376c7c8fbb925a",
+        "member": "pcsx2/earlier-onset/reference-end.p2s"
+      },
+      "representative_captures": [
+        {
+          "member": "pcsx2/earlier-onset/frames/God of War_frame11928.png",
+          "sha256": "2fb345d5ac38cba24fd6b55376dbc580f90144ccca0e58ca25323f57d54f6cab"
+        },
+        {
+          "member": "pcsx2/earlier-onset/frames/God of War_frame12432.png",
+          "sha256": "0a318ba12ba946264c6744c174bffbf61eb6f2d95e7885f31b287c5230f16f0b"
+        },
+        {
+          "member": "pcsx2/earlier-onset/frames/God of War_frame12600.png",
+          "sha256": "1af0d9ce7eb1feea86aa58dfb55d15ecd6b4f82cd4346398a27dc48bed52451f"
+        },
+        {
+          "member": "pcsx2/earlier-onset/frames/God of War_frame12768.png",
+          "sha256": "86bad53e867f109b7c55080b415a7626894fbc9e241e392073db4da1450cae65"
+        },
+        {
+          "member": "pcsx2/earlier-onset/frames/God of War_frame13104.png",
+          "sha256": "9159f828e2c6389c0156b513713764dea15992f7e15bf6f2226936fa88df6909"
+        },
+        {
+          "member": "pcsx2/earlier-onset/frames/God of War_frame13272.png",
+          "sha256": "69a765ff448f1bbd1bab7a902fef058f8d0ec4b3e8c52b3eb5fc57f06f75f93d"
+        }
+      ]
+    }
+  },
+  "observations": [
+    "Moving only the first rightward input from relative frame 361 to 241 changes position and final state in both runtimes. Its earlier timing overlaps the original forward hold for 35 scheduled frames.",
+    "Reloaded follows the left wall and enters the water with an empty corridor in the sampled images. PCSX2 shows enemies and pursuit in the corridor, then enters the water near the end of its replay.",
+    "Both finish at 58 health and preserve their cards and frame-limit counts. The Reloaded stop is three EE cycles later than C1001, while PCSX2 repeats its C1001 cycle count."
+  ],
+  "limits": [
+    "The earlier onset under the C1001 schedule still leaves the encounter difference visible. The input sequence in the successful C997 route uses a shorter initial forward hold and advances sooner after the turn. Encounter activation and timing remain under investigation.",
+    "Both runtimes reach the water, with separate paths and terminal states. Encounter completion, the next memory-card save and the full campaigns remain open."
+  ],
+  "scratch": {
+    "budget_bytes": 335544320,
+    "allocated_bytes_moved": 205197312
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1002-athens-turn-onset/C1002-athens-turn-onset-proof.zip",
+    "sha256": "296e0f67f9348926e65739c172307c159417a31ea17cc61bcd00cad4641bf61a",
+    "bytes": 41213959,
+    "files": 31
+  },
+  "reproduction": [
+    "Retain the C1001, C993 and C977 proofs and the C1001 and C993 qualified.json files. Use the same pinned runners and inputs. Keep C993-athens-bridge-crossing/run.py and its C992 imports, C871-athens-lower-exit/run.py and its C870 imports, and 2026-12-15/C823-athens-torch-opening/route.py with its original imports in their existing locations.",
+    "In a fresh case beside C1001, extract method/run.py, method/derive-plan.py and method/selection.json from the C1002 proof by basename into the case root. The prepare step creates source.json for the new scratch path.",
+    "Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 320 --reserve-mib 18432 --prefix ps2-c1002-mac. Keep the final dot in the prefix.",
+    "Run python3 -B <case>/derive-plan.py and then python3 -B <case>/run.py prepare. Run the native and pcsx2 stages with permission to apply the per-run macOS sandbox. Seal with python3 -B <case>/run.py seal and verify both snapshots before retiring scratch."
+  ]
+}
