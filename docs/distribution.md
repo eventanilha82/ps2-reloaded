@@ -735,6 +735,14 @@ O verificador recusa o launcher truncado. Reaplicar o ZIP restaura o
 executável e conserva sete arquivos de cache e persistência por SHA-256
 e data de modificação. [C1054](evidence/macos-native-default-cli-c1054.json).
 
+O TAR.GZ Linux x86_64 de `677d06f` abre e passa no reparo em um Debian
+amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de
+save e cache. Em outro ensaio, com ferramentas preparadas no Debian sob
+Rosetta, os comandos comuns compilam, verificam e executam a ISO sintética
+com Vulkan/Lavapipe. O SIGINT preserva o perfil e a retomada recompila a
+VU gravada. O pacote reparado reabre pelo cache e apresenta quadros em
+X11 virtual. [C1055](evidence/linux-native-default-cli-c1055.json).
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a

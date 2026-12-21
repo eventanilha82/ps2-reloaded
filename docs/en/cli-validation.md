@@ -122,6 +122,12 @@ match across the three runs. `verify` uses the native receipt and
 `--legacy-gs` still requires a Web Recomp receipt.
 [C1054](../evidence/macos-native-default-cli-c1054.json).
 
+The Linux x86_64 TAR.GZ from the same revision repeats the lifecycle with
+Vulkan/Lavapipe. Ordinary commands preserve the card, and the three 1× runs
+repeat the cycles and RAM hashes observed on Mac. An additional run opens
+the same profile through virtual X11.
+[C1055](../evidence/linux-native-default-cli-c1055.json).
+
 ## Discovery and AOT coverage
 
 `--frames` and `--rounds` bound exploration. The origin records the observed

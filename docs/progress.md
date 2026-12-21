@@ -150,8 +150,10 @@ motores e mecanismos com uma terceira ISO comercial.
   `677d06f` com GS/Metal como padrão. A extração offline compila a ISO
   sintética, verifica, reabre, cancela e retoma a compilação VU e atualiza
   o runtime. O reparo reaplica o ZIP e preserva o cache e o cartão.
-  O mesmo fluxo nos candidatos x86_64 continua pendente.
-  [C1054](evidence/macos-native-default-cli-c1054.json).
+  O C1055 passa o mesmo fluxo no TAR.GZ Linux x86_64 de `677d06f`, em
+  Debian sob Rosetta com Vulkan/Lavapipe. O teste em X11 virtual também
+  passa. A CLI do candidato ainda precisa da prova equivalente em Windows.
+  [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO

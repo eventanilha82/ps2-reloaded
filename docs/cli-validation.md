@@ -124,6 +124,11 @@ interpretadas de uma a zero. RAM, ciclos e cartão coincidem nas três
 reaberturas. `verify` usa o recibo nativo e `--legacy-gs` continua exigindo
 um recibo Web Recomp. [C1054](evidence/macos-native-default-cli-c1054.json).
 
+O TAR.GZ Linux x86_64 da mesma revisão repete o ciclo com Vulkan/Lavapipe.
+Os comandos comuns conservam o cartão, e as três aberturas em 1× repetem
+os ciclos e os hashes de RAM observados no Mac. O teste adicional abre o
+mesmo perfil em X11 virtual. [C1055](evidence/linux-native-default-cli-c1055.json).
+
 ## Descoberta e cobertura AOT
 
 `--frames` e `--rounds` limitam a exploração. A origem registra a parada

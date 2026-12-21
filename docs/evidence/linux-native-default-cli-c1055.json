@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "id": "C1055",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Native-default Linux x86_64 release candidate built from the same clean revision as the C1054 macOS ZIP. Offline Debian amd64 guest under Rosetta, Vulkan/Lavapipe and SDL dummy.",
+  "package": {
+    "file": "dist/ci/linux-x86_64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1055/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "c79fa92ef85ec3f178a8ae2c54a94f6422c8fbe66f5ac4b3a1ce21a687f76c57",
+    "bytes": 32578057,
+    "launcher_sha256": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd",
+    "inventory_files": 1446,
+    "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+    "source_tree": "85a13a6c544419e78aab29a9803391f9ab9208d2",
+    "manifest_sha256": "05cac160f10b98c5c7a721477f72f376dc70915b8d4eaf37c52b92b43420402e",
+    "source_files_matched_git": 1345,
+    "target": "x86_64-unknown-linux-gnu",
+    "default_backend": "vulkan",
+    "signing": "unsigned"
+  },
+  "guest": {
+    "original_c967_disk_unchanged": true,
+    "offline": true,
+    "standalone_install_and_repair": {
+      "diskless": true,
+      "checks": {
+        "NO_NETWORK_DEVICE": "1",
+        "KERNEL": "6.12.115-0-virt aarch64",
+        "DEBIAN": "12.15 amd64",
+        "CLEAN_DEVELOPMENT_PATH": "1",
+        "VERIFIED_FILES": "1446",
+        "LAUNCHER_BEFORE": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd",
+        "CLI_VERSION": "ps2-reloaded 0.1.0",
+        "UNPREPARED_DIAGNOSTIC": "1",
+        "SHORT_PAYLOAD_BYTES": "128",
+        "BROKEN_LAUNCHER_REFUSED": "1",
+        "TAMPER_REFUSED": "1",
+        "MARKERS_SHA_AND_MTIME": "2",
+        "LAUNCHER_AFTER": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd",
+        "REPAIR_AND_REOPEN": "1",
+        "EXIT": "0"
+      },
+      "serial_sha256": "24a863d26d048a7397de16e1f23199849af573eb6a81f6515c1539495055b5fd",
+      "rootfs_sha256": "dd051e1b8c92ff101fa3071ab97ea4924885942f15644e01c3dc095764e863e3",
+      "launcher_sha256": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd"
+    },
+    "managed_upgrade": {
+      "from_source": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+      "to_source": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+      "from_archive_SHA256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+      "old_launcher_SHA256": "7b947a4b861f63c4ea73c600316407702bd82e3dbe22ca988c281db9122c6e47",
+      "launcher_SHA256": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd",
+      "old_version": "ps2-reloaded 0.1.0",
+      "version": "ps2-reloaded 0.1.0",
+      "mixed_refused_member": "CHANGELOG.en.md",
+      "predecessor_reopened_after_manifest_restore": true,
+      "candidate_reopened": true,
+      "changed": 48,
+      "added": 241,
+      "retired": 0,
+      "markers": {
+        ".work/c756-synthetic-save/card": [
+          "c36e9ea613ae97afab33fc92aec9624b3c292f2b7883558fd7728f778c50d8f4",
+          47,
+          1797868732791000030
+        ],
+        ".work/c756-synthetic-cache/profile": [
+          "269f6cfcf6313996c3faedadff90be63ccaa251d3e90851f7e75a621ce37ccfc",
+          51,
+          1797868732791000030
+        ]
+      }
+    },
+    "all_vms_stopped": true
+  },
+  "execution": {
+    "backend": "vulkan",
+    "SPU2": "web-recomp",
+    "icd_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "package_native_default": true,
+    "wgpu_native_prepared": false,
+    "synthetic_iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "observations": [
+      {
+        "name": "before-update-record-VU",
+        "frames": 8,
+        "cycles": 40402403,
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 1,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "RAM_bytes": 37748736
+      },
+      {
+        "name": "after-compile-VU",
+        "frames": 8,
+        "cycles": 40402403,
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "RAM_bytes": 37748736
+      },
+      {
+        "name": "after-refresh-runtime",
+        "frames": 8,
+        "cycles": 40402403,
+        "boot": {
+          "argc": 1,
+          "argv0": "cdrom0:\\SMOK_000.00;1",
+          "done": 1112493908
+        },
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "RAM_bytes": 37748736
+      }
+    ],
+    "comparison_with_c1054": {
+      "same_literal_results_and_cycles_as_macOS": true,
+      "full_RAM_sha256_equal": [
+        true,
+        true,
+        true
+      ]
+    },
+    "persistent_card_preserved": true,
+    "cancelled_compilation_preserved_previous_profile": true,
+    "closed_lifecycle_cli_processes": 16,
+    "legacy_override_requires_legacy_profile": true,
+    "repair": {
+      "same_archive_reapplied": true,
+      "partial_launcher_bytes": 1922960,
+      "cached_boot_frames": 8,
+      "actual_partial_install_rejected": true,
+      "preserved_cached_and_persistent_files": 7,
+      "preserved_SHA256_and_mtime": true,
+      "before": [
+        {
+          "backend": "vulkan",
+          "spu2": "web-recomp",
+          "cycles": 40402403,
+          "log_SHA256": "a465e0cbdfd17482db3e4681ae45a9bce10fc82fe272ba42005ffb50d7920f26"
+        }
+      ],
+      "after": [
+        {
+          "backend": "vulkan",
+          "spu2": "web-recomp",
+          "cycles": 40402403,
+          "log_SHA256": "c849c36d09ab06c2649ef18125599b4cef9ef4cbaae6232f5eac6d9849216fda"
+        }
+      ]
+    },
+    "virtual_window": {
+      "backend": "vulkan",
+      "display": "Xvfb",
+      "frames": 8,
+      "cycles": 40402403,
+      "stop": "frame limit reached",
+      "runtime_log_sha256": "36c86aa20c9266314703bc67212328e09782b891aa51def4d98db96a2fbb99e0"
+    }
+  },
+  "limits": [
+    "The clean Debian process test has no development tools. The Vulkan build and runtime use a prepared guest and its pinned tools.",
+    "Vulkan/Lavapipe, Xvfb and SDL dummy cover software graphics, a virtual window and test audio. Physical GPU, audio and performance acceptance and final CI retain their own criteria.",
+    "The lifecycle uses a synthetic ISO. Retail campaign acceptance and the Windows D3D12 equivalent remain open."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1055-linux-native-default/C1055-linux-native-default-proof.zip",
+    "sha256": "7e907e031ce0b834a4b3a32c928cc99a4db6206c9777515a13a25795768cda73",
+    "members": 175,
+    "bytes": 115666,
+    "source_files": 1345
+  },
+  "scratch": {
+    "allocated_bytes_moved": 3895623680,
+    "budget_bytes": 6442450944
+  },
+  "reproduction": [
+    "Keep the C967 stopped guest at its retirement path, its proof and qualified/retirement receipts, and native/init.sh, native/command.json and native/vfkit-process.json. Retain the C593 pinned Image, initramfs and modloop with prepare-proc/command.json, and C591 boot.py, the clean Debian rootfs and its receipt.",
+    "Keep C820 workbench.py and qualification.py, C831 align.py, C972 qualify.py and its imports C822/run.py, C795/run.py and C606/run.py. Retain C705 build-run/init.sh, C677 guest.sh and command.json, and C756 upgrade.py and source-receipt.json in their case directories.",
+    "Keep the C595 Rust/Cargo archives in inputs-current, the C786 predecessor package plus source-receipt.json, guest-build.sh and native.sh, and the C1054 record and ARM64 archive.",
+    "Restore method/build.py, method/native.py, method/guest.py and method/seal.py by basename into a fresh sibling of C1055. Begin with a clean local main containing the recorded revision.",
+    "Run python3 -B <case>/build.py. It checks the free-space reserve, clones only the verified stopped C967 guest and builds the recorded source with native GS enabled as the candidate default. It boots a diskless clean consumer for the first-launch and repair test.",
+    "Run python3 -B <case>/native.py on the prepared disposable clone. The package is extracted again and runs the synthetic default lifecycle, repair and X11 proof without guest networking.",
+    "Run python3 -B <case>/seal.py seal, verify the proof and run scripts/validation_scratch.py retire <case>/scratch.json <case>/C1055-linux-native-default-proof.zip."
+  ]
+}

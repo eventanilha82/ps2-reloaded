@@ -151,8 +151,10 @@ engines and mechanisms with a third retail ISO.
   `677d06f` with GS/Metal as the default. The offline extraction builds
   the own ISO, verifies and reopens it, cancels and retries VU compilation,
   and refreshes the runtime. Reapplying the ZIP preserves the cache and
-  card. The same flow in x86_64 candidates remains open.
-  [C1054](../evidence/macos-native-default-cli-c1054.json).
+  card. C1055 passes the same flow with the Linux x86_64 TAR.GZ of
+  `677d06f` on Debian under Rosetta with Vulkan/Lavapipe. A virtual X11
+  run also passes. The equivalent Windows candidate test remains open.
+  [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,

@@ -736,6 +736,14 @@ Reapplying the ZIP restores the executable and preserves seven cache and
 persistence files by SHA-256 and mtime.
 [C1054](../evidence/macos-native-default-cli-c1054.json).
 
+The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
+in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save
+and cache markers. In a separate test on prepared Debian under Rosetta,
+the ordinary commands build, verify and run the owned ISO with Vulkan/Lavapipe.
+SIGINT preserves the profile and retrying compiles the recorded VU program.
+The repaired package reopens from cache and presents through virtual X11.
+[C1055](../evidence/linux-native-default-cli-c1055.json).
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,
