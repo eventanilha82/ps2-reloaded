@@ -1439,6 +1439,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   chute leva a peça ao mesmo nível, Y 736. A peça direita fica imóvel.
   O encaixe do segundo escudo e a saída do salão seguem abertos.
   [C1088](evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json).
+  No C1089, o Reloaded leva a estátua esquerda a X −3200,33 e Z −1397,65
+  e preserva Kratos junto à peça. O PCSX2 a aproxima da abertura e ajusta
+  o alinhamento lateral até X −3138,57 e Z −1334,77. A abertura ainda
+  aparece na captura e as duas estátuas ficam no piso.
+  [C1089](evidence/gow1-athens-harpy-hall-left-statue-floor-route-c1089.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

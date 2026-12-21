@@ -1,0 +1,682 @@
+{
+  "schema": 1,
+  "id": "C1089",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Follow and move the left pedestal on the main floor of Harpy Hall toward the left opening.",
+  "runtimes": {
+    "native": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json",
+      "start": {
+        "frame": 16310,
+        "sha256": "e391766f8dd4eaf310727e0d474435ff98c1655424f4102a08cf20ccb7832b4d",
+        "health": 79,
+        "magic": 1,
+        "right_statue_xyz": [
+          -3053.556640625,
+          735.9999389648438,
+          -1767.9193115234375
+        ],
+        "left_statue_xyz": [
+          -3299.6689453125,
+          735.9999389648438,
+          -1498.84326171875
+        ],
+        "kratos_xyz": [
+          -3507.25732421875,
+          791.9999389648438,
+          -1501.4244384765625
+        ],
+        "kratos_vector_max_delta": 0.24029044140597666
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "trials": {
+        "native-follow-floor": {
+          "frame": 16460,
+          "sha256": "047b1e2cc374c392e37e57008a215d55a6b23f078d398d7b1a682a13b02087b8",
+          "health": 79,
+          "magic": 1,
+          "plan": "method/native-follow-floor.json",
+          "frames": 150,
+          "seed_sha256": "e391766f8dd4eaf310727e0d474435ff98c1655424f4102a08cf20ccb7832b4d",
+          "stop": [
+            16461,
+            80990080565,
+            "frame limit reached"
+          ],
+          "ee_cycles": 738018001,
+          "captures": [
+            {
+              "member": "native/native-follow-floor/frames/frame_16328.ppm",
+              "sha256": "6e158dceae610015920fb69fe8698203f09ac27244a4251a69e8e8d58bcf1b73"
+            },
+            {
+              "member": "native/native-follow-floor/frames/frame_16406.ppm",
+              "sha256": "d7e6e15cb54d0a63850894c626899d88fbfaacd2f30714eca36681d3602d5ea7"
+            },
+            {
+              "member": "native/native-follow-floor/frames/frame_16458.ppm",
+              "sha256": "4ae1f3067ceffa1f7c7885147eb823cc05e0dbc628f18a4b446eb3d357f479a3"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "left_statue_xyz": [
+            -3270.9345703125,
+            735.9999389648438,
+            -1499.24072265625
+          ],
+          "kratos_xyz": [
+            -3339.031982421875,
+            741.403564453125,
+            -1515.0584716796875
+          ],
+          "kratos_vector_max_delta": 0.003915775129967149
+        },
+        "native-pull-left-bank": {
+          "frame": 16804,
+          "sha256": "e2d1cd79edeea901697a732221da45aa0ad4b79b9e5d729641f8f3b97d093796",
+          "health": 79,
+          "magic": 1,
+          "plan": "method/native-pull-left-bank.json",
+          "frames": 344,
+          "seed_sha256": "047b1e2cc374c392e37e57008a215d55a6b23f078d398d7b1a682a13b02087b8",
+          "stop": [
+            16805,
+            82682601841,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1692521284,
+          "captures": [
+            {
+              "member": "native/native-pull-left-bank/frames/frame_16497.ppm",
+              "sha256": "dedd9bc16644ec73a74b8edf52199de5f0150d235e559b5982e7c360d03ed8e3"
+            },
+            {
+              "member": "native/native-pull-left-bank/frames/frame_16653.ppm",
+              "sha256": "a6ae78bafabd97733f0e94e010a9ff46f343f6107916a344f74ff3ef8e928d0e"
+            },
+            {
+              "member": "native/native-pull-left-bank/frames/frame_16770.ppm",
+              "sha256": "6052f1e462ae1bf1ca1b65f6d6a44f97e07a810fd5f91143dfb3065999e9f778"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "left_statue_xyz": [
+            -3231.999755859375,
+            735.9999389648438,
+            -1425.3209228515625
+          ],
+          "kratos_xyz": [
+            -3257.595947265625,
+            735.9999389648438,
+            -1425.3187255859375
+          ],
+          "kratos_vector_max_delta": 0.0001220703125
+        },
+        "native-left-bank-pull": {
+          "frame": 17234,
+          "sha256": "258aedd298cdcb23672d87c2ddfdafaaa14c0d305b7b5ac2f294435ee123c99b",
+          "health": 77,
+          "magic": 1,
+          "plan": "method/native-left-bank-pull.json",
+          "frames": 430,
+          "seed_sha256": "e2d1cd79edeea901697a732221da45aa0ad4b79b9e5d729641f8f3b97d093796",
+          "stop": [
+            17235,
+            84798253441,
+            "frame limit reached"
+          ],
+          "ee_cycles": 2115651598,
+          "captures": [
+            {
+              "member": "native/native-left-bank-pull/frames/frame_16807.ppm",
+              "sha256": "ce9b8e320add5f8a08090ff9912296895f3f19d3995556ad10cf8e4da008cdc2"
+            },
+            {
+              "member": "native/native-left-bank-pull/frames/frame_16954.ppm",
+              "sha256": "3ff4d01466d0a43656774260c47dbf122c350e2e9bbdc3669500ce5279ecce17"
+            },
+            {
+              "member": "native/native-left-bank-pull/frames/frame_17003.ppm",
+              "sha256": "fc4ad2b210b6ad67ab11e86538bc436c687a5ff9063fe4d09129b3bf700cbde4"
+            },
+            {
+              "member": "native/native-left-bank-pull/frames/frame_17199.ppm",
+              "sha256": "0e7432d38cce6564be8d4699253fdbc55419d7ae98660f383d05d5be1854bad1"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "left_statue_xyz": [
+            -3200.33447265625,
+            735.9999389648438,
+            -1397.6484375
+          ],
+          "kratos_xyz": [
+            -2864.269287109375,
+            735.9999389648438,
+            -1319.4810791015625
+          ],
+          "kratos_vector_max_delta": 0.0
+        },
+        "native-regrip-window": {
+          "frame": 16962,
+          "sha256": "34d6487cf81bf117b724fd02e0169861fd3af9591d3f2a2b51dda9e5698148fc",
+          "health": 77,
+          "magic": 1,
+          "plan": "method/native-regrip-window.json",
+          "frames": 158,
+          "seed_sha256": "e2d1cd79edeea901697a732221da45aa0ad4b79b9e5d729641f8f3b97d093796",
+          "stop": [
+            16963,
+            83459980806,
+            "frame limit reached"
+          ],
+          "ee_cycles": 777378956,
+          "captures": [
+            {
+              "member": "native/native-regrip-window/frames/frame_16822.ppm",
+              "sha256": "614771eed66b96e4b54334768d9b1d22419e39d95102b431217dfce089118d76"
+            },
+            {
+              "member": "native/native-regrip-window/frames/frame_16900.ppm",
+              "sha256": "131629a76df8277b54b2d3731d4fe5ebbfc9fe2c092c576ca7e77e980840bddb"
+            },
+            {
+              "member": "native/native-regrip-window/frames/frame_16952.ppm",
+              "sha256": "1fe243ec2ece5b384be3f87a782e0e2b50eadd06a05f750eceb171ffc53f661d"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "left_statue_xyz": [
+            -3200.33447265625,
+            735.9999389648438,
+            -1397.6484375
+          ],
+          "kratos_xyz": [
+            -3224.654052734375,
+            735.9999389648438,
+            -1408.50927734375
+          ],
+          "kratos_vector_max_delta": 5.094341777582737
+        },
+        "native-guard-and-pull": {
+          "frame": 17316,
+          "sha256": "fc4f9787c6f83eedbad741bc48e0fd716e920e589289235cfbe41ec2459c606e",
+          "health": 77,
+          "magic": 1,
+          "plan": "method/native-guard-and-pull.json",
+          "frames": 354,
+          "seed_sha256": "34d6487cf81bf117b724fd02e0169861fd3af9591d3f2a2b51dda9e5698148fc",
+          "stop": [
+            17317,
+            85201703285,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1741722479,
+          "captures": [
+            {
+              "member": "native/native-guard-and-pull/frames/frame_16974.ppm",
+              "sha256": "0036a3d51905c966dc3303d4dc154f7d525c2f832ab64a7fc4ccb3475264eba7"
+            },
+            {
+              "member": "native/native-guard-and-pull/frames/frame_17056.ppm",
+              "sha256": "d2c49d415b6cad4bbe3461b53b818224c7352909938217efdcdab15e8a1deb14"
+            },
+            {
+              "member": "native/native-guard-and-pull/frames/frame_17138.ppm",
+              "sha256": "7c8a90f46e21cb4c1043f5545e16d443607cba69b8c41890d9e013d0fd35f7ce"
+            },
+            {
+              "member": "native/native-guard-and-pull/frames/frame_17302.ppm",
+              "sha256": "f3d95b7390bcd002787d331984bf908836dfe192b411ac759ea09ef5058ccf0c"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "left_statue_xyz": [
+            -3200.33447265625,
+            735.9999389648438,
+            -1397.6484375
+          ],
+          "kratos_xyz": [
+            -2800.860107421875,
+            735.9999389648438,
+            -1319.9088134765625
+          ],
+          "kratos_vector_max_delta": 0.0002729575167846423
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 16962,
+        "bytes": 44937374,
+        "sha256": "34d6487cf81bf117b724fd02e0169861fd3af9591d3f2a2b51dda9e5698148fc",
+        "state_member": "native/native-regrip-window/end.state",
+        "health": 77,
+        "magic": 1,
+        "right_statue_xyz": [
+          -3053.556640625,
+          735.9999389648438,
+          -1767.9193115234375
+        ],
+        "left_statue_xyz": [
+          -3200.33447265625,
+          735.9999389648438,
+          -1397.6484375
+        ],
+        "kratos_xyz": [
+          -3224.654052734375,
+          735.9999389648438,
+          -1408.50927734375
+        ],
+        "kratos_vector_max_delta": 5.094341777582737
+      }
+    },
+    "pcsx2": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json",
+      "start": {
+        "frame": 14143,
+        "sha256": "701ed31594ca785b9ca505a18bb1f790f116105d74cd8920b8d469e7f1b36d2e",
+        "health": 94,
+        "magic": 19,
+        "right_statue_xyz": [
+          -3053.573486328125,
+          735.9999389648438,
+          -1763.1324462890625
+        ],
+        "left_statue_xyz": [
+          -3317.599853515625,
+          735.9999389648438,
+          -1467.1046142578125
+        ],
+        "kratos_xyz": [
+          -3421.818359375,
+          761.2713623046875,
+          -1483.1568603515625
+        ],
+        "kratos_vector_max_delta": 0.004342084084920022
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "trials": {
+        "ref-follow-floor": {
+          "frame": 14267,
+          "sha256": "cb853a75c47b37ff630a979219799222092b53d15d7548a91f7de10e622738be",
+          "health": 94,
+          "magic": 19,
+          "plan": "method/ref-follow-floor.json",
+          "frames": 124,
+          "seed_sha256": "701ed31594ca785b9ca505a18bb1f790f116105d74cd8920b8d469e7f1b36d2e",
+          "stop": [
+            14267,
+            70195028085,
+            "frame limit reached"
+          ],
+          "ee_cycles": 610094880,
+          "captures": [
+            {
+              "member": "pcsx2/ref-follow-floor/frames/God of War_frame14160.png",
+              "sha256": "e0e88ae85d6f5a287c26275edb83ff2816ec9b06cbb1ad9927b3717b14e06a44"
+            },
+            {
+              "member": "pcsx2/ref-follow-floor/frames/God of War_frame14208.png",
+              "sha256": "5117ce7623c255951521cc09cb8868b4f741aba8b24c547df38b4a1d2c08b87c"
+            },
+            {
+              "member": "pcsx2/ref-follow-floor/frames/God of War_frame14256.png",
+              "sha256": "07e89e707f344754778d8c65d315dbc72e08ceecfba8c7783c2b2096ac70afa2"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "left_statue_xyz": [
+            -3317.599853515625,
+            735.9999389648438,
+            -1467.1046142578125
+          ],
+          "kratos_xyz": [
+            -3351.2998046875,
+            745.7744750976562,
+            -1495.3905029296875
+          ],
+          "kratos_vector_max_delta": 0.007573279965452197
+        },
+        "ref-pull-left-bank": {
+          "frame": 14601,
+          "sha256": "65787fe283e95cf8cc42b002321fe39ae5cda59746ec87abe3bbaaac7bd51bbc",
+          "health": 92,
+          "magic": 19,
+          "plan": "method/ref-pull-left-bank.json",
+          "frames": 334,
+          "seed_sha256": "cb853a75c47b37ff630a979219799222092b53d15d7548a91f7de10e622738be",
+          "stop": [
+            14601,
+            71838348165,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1643320080,
+          "captures": [
+            {
+              "member": "pcsx2/ref-pull-left-bank/frames/God of War_frame14288.png",
+              "sha256": "7c2f83cf1248c8763a3e72a46fc576db85265595d111c51b1e05e2bc529b23e7"
+            },
+            {
+              "member": "pcsx2/ref-pull-left-bank/frames/God of War_frame14326.png",
+              "sha256": "54dcdb448ae9dc92fe3bb9b120fdebd0f087bcf83ab3b75e99673f78e04456dc"
+            },
+            {
+              "member": "pcsx2/ref-pull-left-bank/frames/God of War_frame14440.png",
+              "sha256": "092c36ba5a5a10fb0e486c888f4a4dbda7ed6cff3664169132ea31da71b009f8"
+            },
+            {
+              "member": "pcsx2/ref-pull-left-bank/frames/God of War_frame14592.png",
+              "sha256": "911d13b2c54ee4667b8a5e7b955cb6be0283fabf024922edcf2a1e16c6bc1836"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "left_statue_xyz": [
+            -3317.599853515625,
+            735.9999389648438,
+            -1467.1046142578125
+          ],
+          "kratos_xyz": [
+            -3037.271240234375,
+            735.9999389648438,
+            -1295.2095947265625
+          ],
+          "kratos_vector_max_delta": 0.0002729575167846423
+        },
+        "ref-floor-cue": {
+          "frame": 14310,
+          "sha256": "3ee45cf4d481ae9f5f985c31fbf3d4a2c3a16d3a2a0c1117bf39848b3eca30af",
+          "health": 94,
+          "magic": 19,
+          "plan": "method/ref-floor-cue.json",
+          "frames": 43,
+          "seed_sha256": "cb853a75c47b37ff630a979219799222092b53d15d7548a91f7de10e622738be",
+          "stop": [
+            14310,
+            70406593245,
+            "frame limit reached"
+          ],
+          "ee_cycles": 211565160,
+          "captures": [
+            {
+              "member": "pcsx2/ref-floor-cue/frames/God of War_frame14283.png",
+              "sha256": "fd010c32fa8841fab73737fba793bbedb368631cd67d1d6820608be762783c4a"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "left_statue_xyz": [
+            -3317.599853515625,
+            735.9999389648438,
+            -1467.1046142578125
+          ],
+          "kratos_xyz": [
+            -3341.721435546875,
+            739.344970703125,
+            -1477.039306640625
+          ],
+          "kratos_vector_max_delta": 0.011050734874834343
+        },
+        "ref-grip-after-cue": {
+          "frame": 14577,
+          "sha256": "87ceb9d54212d518116f5487b2d3f08dda58b5fd6c36fb0aa7c857ac0f857b34",
+          "health": 94,
+          "magic": 19,
+          "plan": "method/ref-grip-after-cue.json",
+          "frames": 267,
+          "seed_sha256": "3ee45cf4d481ae9f5f985c31fbf3d4a2c3a16d3a2a0c1117bf39848b3eca30af",
+          "stop": [
+            14577,
+            71720265285,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1313672040,
+          "captures": [
+            {
+              "member": "pcsx2/ref-grip-after-cue/frames/God of War_frame14326.png",
+              "sha256": "e0419fc56f562875b34919fbca82c7804297c442302618021219597f52992301"
+            },
+            {
+              "member": "pcsx2/ref-grip-after-cue/frames/God of War_frame14442.png",
+              "sha256": "3937e1190148b11a1e69cde548943671a1b2274a44a318c91cb1196c6fac4de9"
+            },
+            {
+              "member": "pcsx2/ref-grip-after-cue/frames/God of War_frame14558.png",
+              "sha256": "740cc5670bed6928bd274b4adcdf6b254c192ddd4af026fb4c6c1c7cbfacb255"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "left_statue_xyz": [
+            -3271.061279296875,
+            735.9999389648438,
+            -1411.8087158203125
+          ],
+          "kratos_xyz": [
+            -3296.65478515625,
+            735.9999389648438,
+            -1411.805419921875
+          ],
+          "kratos_vector_max_delta": 0.0002729575167846423
+        },
+        "ref-left-bank-pull": {
+          "frame": 14856,
+          "sha256": "f414648238037235dbe42b650c69c823073c5c9ac35748b48e753cd3bf15e0bc",
+          "health": 94,
+          "magic": 19,
+          "plan": "method/ref-left-bank-pull.json",
+          "frames": 279,
+          "seed_sha256": "87ceb9d54212d518116f5487b2d3f08dda58b5fd6c36fb0aa7c857ac0f857b34",
+          "stop": [
+            14856,
+            73092978765,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1372713480,
+          "captures": [
+            {
+              "member": "pcsx2/ref-left-bank-pull/frames/God of War_frame14601.png",
+              "sha256": "45d57fcdb4ca79baed0e894772595c88aaafe65411a5ee97846ce92141c4771f"
+            },
+            {
+              "member": "pcsx2/ref-left-bank-pull/frames/God of War_frame14725.png",
+              "sha256": "32694dcd686fbc5bd91b3a44055102de7622002e05a31013891e76ed63340171"
+            },
+            {
+              "member": "pcsx2/ref-left-bank-pull/frames/God of War_frame14849.png",
+              "sha256": "6ddafe2fa9b452161f5d4e48a6c249427c4edb8983ba630cbc9a2fbac7b8bd5a"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "left_statue_xyz": [
+            -3188.28076171875,
+            735.9999389648438,
+            -1370.5201416015625
+          ],
+          "kratos_xyz": [
+            -3213.876708984375,
+            735.9999389648438,
+            -1370.51806640625
+          ],
+          "kratos_vector_max_delta": 0.0002729575167846423
+        },
+        "ref-near-left-hole": {
+          "frame": 15158,
+          "sha256": "056638ee720d3525629fe0c493d47981626702582169ec7bbe48ec6b54bc8031",
+          "health": 94,
+          "magic": 19,
+          "plan": "method/ref-near-left-hole.json",
+          "frames": 302,
+          "seed_sha256": "f414648238037235dbe42b650c69c823073c5c9ac35748b48e753cd3bf15e0bc",
+          "stop": [
+            15158,
+            74578855005,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1485876240,
+          "captures": [
+            {
+              "member": "pcsx2/ref-near-left-hole/frames/God of War_frame14858.png",
+              "sha256": "27001efcc6291fd8087ef7d5229158d1fc2ffcb9dafb87e8fc4089ce0931a7a5"
+            },
+            {
+              "member": "pcsx2/ref-near-left-hole/frames/God of War_frame14994.png",
+              "sha256": "ea11170c87dc2b916fb3846a30816eb5ee5c3dbf8eb21ef83329362c2d98d64e"
+            },
+            {
+              "member": "pcsx2/ref-near-left-hole/frames/God of War_frame15130.png",
+              "sha256": "0ea65631c425587ae481eefd25a43edeeae77504f0fcc0b73636c025187448d3"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "left_statue_xyz": [
+            -3105.731689453125,
+            735.9999389648438,
+            -1335.396728515625
+          ],
+          "kratos_xyz": [
+            -3131.32666015625,
+            735.9999389648438,
+            -1335.3941650390625
+          ],
+          "kratos_vector_max_delta": 0.0002729575167846423
+        },
+        "ref-steer-to-hole": {
+          "frame": 15352,
+          "sha256": "a7a10b76843212dd8043fb60e65f5716ebdcb67d7d94dc1dbc4c80a573e2f08d",
+          "health": 94,
+          "magic": 19,
+          "plan": "method/ref-steer-to-hole.json",
+          "frames": 194,
+          "seed_sha256": "056638ee720d3525629fe0c493d47981626702582169ec7bbe48ec6b54bc8031",
+          "stop": [
+            15352,
+            75533358285,
+            "frame limit reached"
+          ],
+          "ee_cycles": 954503280,
+          "captures": [
+            {
+              "member": "pcsx2/ref-steer-to-hole/frames/God of War_frame15168.png",
+              "sha256": "76150c254a76c4c4cad815e96f98d1635268d2d1b594d226582d1db490c1d2ea"
+            },
+            {
+              "member": "pcsx2/ref-steer-to-hole/frames/God of War_frame15264.png",
+              "sha256": "557d87bd6a47d0d1b4a4629525a4a7860f9b38ea48e7625ab62223da513fd03c"
+            },
+            {
+              "member": "pcsx2/ref-steer-to-hole/frames/God of War_frame15336.png",
+              "sha256": "bc2dc608b2f9c3eac7790b2a9c2d0cf57fd4689151d83ec78faee30414c82b04"
+            }
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "left_statue_xyz": [
+            -3138.5654296875,
+            735.9999389648438,
+            -1334.769287109375
+          ],
+          "kratos_xyz": [
+            -3164.161376953125,
+            735.9999389648438,
+            -1334.7672119140625
+          ],
+          "kratos_vector_max_delta": 0.0002729575167846423
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 15352,
+        "bytes": 15456971,
+        "sha256": "a7a10b76843212dd8043fb60e65f5716ebdcb67d7d94dc1dbc4c80a573e2f08d",
+        "state_member": "pcsx2/ref-steer-to-hole/reference-end.p2s",
+        "health": 94,
+        "magic": 19,
+        "right_statue_xyz": [
+          -3053.573486328125,
+          735.9999389648438,
+          -1763.1324462890625
+        ],
+        "left_statue_xyz": [
+          -3138.5654296875,
+          735.9999389648438,
+          -1334.769287109375
+        ],
+        "kratos_xyz": [
+          -3164.161376953125,
+          735.9999389648438,
+          -1334.7672119140625
+        ],
+        "kratos_vector_max_delta": 0.0002729575167846423
+      }
+    }
+  },
+  "position_method": "Use the right statue and player translations verified in C1086. Two copies of a nearby EE translation agree within 0.01 game units and follow the left pedestal in the captures. The player samples retain the largest difference among the three underlying translations at each stop. The readers are scoped to this edition and checkpoint lineage.",
+  "observations": [
+    "Reloaded Kratos follows the statue down from the ledge. The pedestal advances another 28.73 units on X before the first R2 input in this case. The next pull moves it to X -3232.00, Z -1425.32. The second pull advances it to X -3200.33, Z -1397.65. A harpy attack coincides with the player losing the grip and moving away from the pedestal.",
+    "The shortened Reloaded replay keeps the same pedestal position as the longer pull and retains frame 16962 with Kratos beside the piece. The guard and continuation trial leaves the pedestal at that position.",
+    "In PCSX2 the first approach walks to the wall while the pedestal stays on the main floor. A new approach and grip recovers it. Three pulls take the pedestal to X -3105.73, Z -1335.40 near the opening. The next steering input shifts it laterally to X -3138.57, Z -1334.77, with the damaged opening still visible in frame 15336. Frame 15352 retains Kratos beside the pedestal.",
+    "Both left pedestals remain at the main-floor height, Y 736. The right pedestal stays fixed and the source cards keep their hashes."
+  ],
+  "remaining": [
+    "Continue the Reloaded pull from the checkpoint beside the piece and finish aligning and seating both left shields. Verify the resulting harpy spawn behavior and leave the hall.",
+    "The routes use different input schedules and gameplay states. Visible proximity to the opening is a progression observation."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1089-athens-left-floor-route/C1089-athens-left-floor-route-proof.zip",
+    "sha256": "319daddee7bed6d85f621a2dee01979ceb08906951d633a995ab817f32b29178",
+    "bytes": 58981559,
+    "files": 116
+  },
+  "scratch": {
+    "budget_bytes": 838860800,
+    "allocated_bytes_moved": 788275200
+  },
+  "reproduction": [
+    "Use C1088 proof and qualified index, C1049 cards, C417 reference, pinned native runner, the C1081 and C1078 record.py helpers, and the local imports of the runner and HUD reader.",
+    "Restore archived scripts, selection, observations and listed plans in a fresh sibling. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 800 --reserve-mib 18432 --prefix ps2-c1089-mac.",
+    "Run prepare and every side and plan in selection order. Run record.py inspect, seal the proof, retire scratch and run record.py record with the output JSON absent in a disposable project copy."
+  ]
+}
