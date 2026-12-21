@@ -450,6 +450,23 @@ Reloaded stops in the center aisle and PCSX2 by the handle.
 Both open the door, show Poseidon's Rage, and remain in combat after
 resuming. The final states retain 76 health in Reloaded and 89 in PCSX2.
 [Combat continuation](../evidence/gow1-athens-refilled-combat-c925.json).
+After two new matched combat sequences, the final samples show a clear area
+around Kratos. Both cards are preserved.
+[Rotation chamber combat](../evidence/gow1-athens-legionnaire-waves-c926.json).
+Both reach the open doorway after combat. Reloaded enters and displays the
+R2 prompt while passing near the lever.
+[Return to the doorway](../evidence/gow1-athens-post-combat-door-c927.json).
+Both runs reach the interior of the side room. The lever retains its prior
+position in the samples of the R2 probe.
+[Inside the side room](../evidence/gow1-athens-side-room-switch-c928.json).
+R2 on approach turns the empty plate and lowers the ladder in Reloaded.
+In the same test, PCSX2 finishes beside the lever, which stays in its
+initial position in the samples. [First turn](../evidence/gow1-athens-empty-turntable-c929.json).
+The alignment between the tracks in C930 lets PCSX2 turn the empty plate
+and lower the ladder. Both runtimes preserve the lowered ladder in their
+checkpoints. [Reference turn](../evidence/gow1-athens-turntable-reference-c930.json).
+The second activation turns the empty plate back and retracts the ladder
+in both runs. [Plate return](../evidence/gow1-athens-turntable-reset-c931.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

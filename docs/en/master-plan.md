@@ -1078,6 +1078,28 @@ open while independent work may continue.
   final pair retains 76 health in Reloaded and 89 in PCSX2 with enemies
   active. Victory and rotation remain under validation.
   [C925](../evidence/gow1-athens-refilled-combat-c925.json).
+  C926 resumes these states and executes two identical combat sequences in
+  both runtimes. The final samples show a clear area around Kratos, with
+  80 health in Reloaded and 90 in PCSX2.
+  [C926](../evidence/gow1-athens-legionnaire-waves-c926.json).
+  C927 preserves access to the open doorway. Reloaded reaches the lever and
+  shows the R2 prompt on approach. PCSX2 stops by the doorway.
+  [C927](../evidence/gow1-athens-post-combat-door-c927.json).
+  C928 confirms entry to the side room in both runtimes. The lever retains
+  its prior position in the samples of the R2 probe.
+  [C928](../evidence/gow1-athens-side-room-switch-c928.json).
+  In C929, R2 on approach turns the empty plate and lowers the ladder in
+  Reloaded. The lever stays in its initial position in the PCSX2 samples.
+  Both repeated PCSX2 approaches have matching stops, common captures and
+  32 MiB of EE RAM across C927 and C929. The GS, SPU2 and internal
+  structures state members differ.
+  [C929](../evidence/gow1-athens-empty-turntable-c929.json).
+  C930 centers Kratos between the tracks in PCSX2. R2 turns the empty
+  plate and lowers the ladder. Both runtimes retain checkpoints with the
+  ladder lowered. [C930](../evidence/gow1-athens-turntable-reference-c930.json).
+  With a second R2 press, C931 reproduces the empty plate turning back and
+  the ladder retracting. The next chamber test combines the lever and the
+  ballista on the plate. [C931](../evidence/gow1-athens-turntable-reset-c931.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "id": "C929",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Retest the empty rotation plate switch with R2 timed to the approach.",
+  "parent": "docs/evidence/gow1-athens-legionnaire-waves-c926.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "return": "Reloaded reproduces the C927 aisle checkpoint byte for byte. Both reference approaches reach the same stops and reproduce the shared captures and card hashes. Each pair agrees on 13 of 16 state member payloads, including EE RAM. GS.bin, SPU2.bin and PCSX2 Internal Structures.dat differ.",
+    "timed-pull": "Reloaded pulls the lever in the interaction window observed during C927. The camera shows the empty plate turning and the ladder descending. PCSX2 enters the alcove and retains the original lever position in its sampled views."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "return-to-plate": {
+        "frame": 68421,
+        "stop": [
+          68422,
+          336644435883,
+          "frame limit reached"
+        ],
+        "seed_sha256": "6c341c9ac15117d59e5c338751ecf8a546a706b0721875434620d601acef2cbd",
+        "sha256": "52239f51e66963abd64a07b25c1663b4b4a530b35c12d963c79a2474cc0b46d8",
+        "bytes": 45030152,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/return-to-plate/frames/frame_68000.ppm",
+            "sha256": "0e7ce378b3ea4e959ba919a92d012f41e7743c5beea4d670db1f9ac9bd4e2157"
+          },
+          {
+            "member": "native/return-to-plate/frames/frame_68150.ppm",
+            "sha256": "2aca4a5dc9063f7063e09093047cacf8860dc5f2ef7a8594648646dc8ca0d962"
+          },
+          {
+            "member": "native/return-to-plate/frames/frame_68200.ppm",
+            "sha256": "b6b12f26f77df0b8cdd9ae4e0a4429b02c7f5eb25148be4ede565dc78fae0fdd"
+          },
+          {
+            "member": "native/return-to-plate/frames/frame_68350.ppm",
+            "sha256": "bd668ea56f4041f519ca4d4c027f99b5572a1725116174e5515178d6573c110d"
+          },
+          {
+            "member": "native/return-to-plate/frames/frame_68400.ppm",
+            "sha256": "a9417d31f2bb7ca13033d2cadde6c526c7083b8a8ada36f57be18369f088a556"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "locate-plate": {
+        "frame": 20304,
+        "stop": [
+          20304,
+          99897791871,
+          "frame limit reached"
+        ],
+        "seed_sha256": "2c0a9d7c42e2940d605d0faf5884155350f79537644a7fbd9c61c7df806ab2bf",
+        "sha256": "1802cfca340986c1614f25fc812f563b8904d2afbc41508ee4468c48235be567",
+        "bytes": 17382956,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/locate-plate/frames/God of War_frame20016.png",
+            "sha256": "6b952ce594d403f95e868dbf04a6c087e0d0337d54ca6733ac2fb25f333566fd"
+          },
+          {
+            "member": "pcsx2/locate-plate/frames/God of War_frame20088.png",
+            "sha256": "06eee2373e345e1389b067f1b428a87d51a9d5dd81c921526f2ca5e31f866a03"
+          },
+          {
+            "member": "pcsx2/locate-plate/frames/God of War_frame20160.png",
+            "sha256": "0865be85e4afa93a935b92f7bc278efb4112ac969d5e1d81b276b54cd219511e"
+          },
+          {
+            "member": "pcsx2/locate-plate/frames/God of War_frame20268.png",
+            "sha256": "d92eea03a25fa6ed249c097e1712d3dd7178be34db1402dc36cdbf75818ef2cc"
+          }
+        ],
+        "health_meter_value": 90
+      },
+      "enter-door": {
+        "frame": 20736,
+        "stop": [
+          20736,
+          102023283711,
+          "frame limit reached"
+        ],
+        "seed_sha256": "1802cfca340986c1614f25fc812f563b8904d2afbc41508ee4468c48235be567",
+        "sha256": "c756ce8af5b1429ee3e83a8ba9ac25b5938b79aa3d21a22cc6d6f6facf33077c",
+        "bytes": 17679682,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/enter-door/frames/God of War_frame20352.png",
+            "sha256": "18f57a2e97750ad054895ab70568eebf13e262c04db8f5ca6f17912fcaef1236"
+          },
+          {
+            "member": "pcsx2/enter-door/frames/God of War_frame20496.png",
+            "sha256": "bd2509b58e74a02da1fa791f0be31afefa760d72465558e90dcc1e69e4a584ac"
+          },
+          {
+            "member": "pcsx2/enter-door/frames/God of War_frame20544.png",
+            "sha256": "1b3e7a8bcb06ace61b7b530e3d61dcb182d73c7e8d16c85e89bcba4f75afd504"
+          },
+          {
+            "member": "pcsx2/enter-door/frames/God of War_frame20688.png",
+            "sha256": "223b080328e7e16e6c50415af7f316b711923d44282f6d3ac795a61e7f3e5145"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "switch_probe_checkpoints": {
+    "reloaded": {
+      "frame": 68861,
+      "stop": [
+        68862,
+        338809288682,
+        "frame limit reached"
+      ],
+      "seed_sha256": "52239f51e66963abd64a07b25c1663b4b4a530b35c12d963c79a2474cc0b46d8",
+      "sha256": "00a5e25772287edcbdff62d96f09f115e5293c48af0b81cede6743c996dbb213",
+      "bytes": 44266901,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/timed-pull/frames/frame_68445.ppm",
+          "sha256": "2e9a689cb0b07f8653b16b7ded0f1d7451a662aa1eb3ca9fb52a1e3c3920997e"
+        },
+        {
+          "member": "native/timed-pull/frames/frame_68580.ppm",
+          "sha256": "d1b718e8242a4cc295b55d580ea69eec355c2072f355071c70d3c4027975b41e"
+        },
+        {
+          "member": "native/timed-pull/frames/frame_68625.ppm",
+          "sha256": "3df2e40300d6f7919e8883d95c2b7500500b0c4477b670028fe2384e346bbaba"
+        },
+        {
+          "member": "native/timed-pull/frames/frame_68670.ppm",
+          "sha256": "e2cb317973e79554e1e60daa5cf7d07cd52ed0d288aa6d36e5a6cf7767722c7a"
+        },
+        {
+          "member": "native/timed-pull/frames/frame_68715.ppm",
+          "sha256": "2751112faf834cd38399b999e5fda8341684310b61a71da5f3a730e57e43c144"
+        },
+        {
+          "member": "native/timed-pull/frames/frame_68760.ppm",
+          "sha256": "be63e5ce6a036a6dfd79bde1988d499df58dd8ef6b2aeb1493fbd4a3413744e0"
+        },
+        {
+          "member": "native/timed-pull/frames/frame_68850.ppm",
+          "sha256": "0b2bed459fd9e8d1c4691e4f4439e6ba0c1620da5df33ee5c5ff3ec878d9ceed"
+        }
+      ],
+      "state_member": "native/timed-pull/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 21192,
+      "stop": [
+        21192,
+        104266858431,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c756ce8af5b1429ee3e83a8ba9ac25b5938b79aa3d21a22cc6d6f6facf33077c",
+      "sha256": "eb14d25c0ac196bc4dc185fbb663fb2670dd4dd2c84c8f34b237d5fee064eeb4",
+      "bytes": 17151959,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/timed-pull/frames/God of War_frame20748.png",
+          "sha256": "2defba4b3f8bcdb2d8aa68d1e336626d3f0bb3b7afc852c7975271cc6dc4d777"
+        },
+        {
+          "member": "pcsx2/timed-pull/frames/God of War_frame20852.png",
+          "sha256": "f4d98465d856f30b678c3b66d9cd108c7d445814cdd3cc166606e344d0c18823"
+        },
+        {
+          "member": "pcsx2/timed-pull/frames/God of War_frame20904.png",
+          "sha256": "3c10defde3fa6ddbe8946ea14ed252c0d611e41d4ca11bef124954da613baa16"
+        },
+        {
+          "member": "pcsx2/timed-pull/frames/God of War_frame20956.png",
+          "sha256": "00031d507271c9ec493c75662c29e102f63914af180b80dcf9b6ac24f59b39f3"
+        },
+        {
+          "member": "pcsx2/timed-pull/frames/God of War_frame21164.png",
+          "sha256": "1454d3c079e771921ce4b67d36c89bcc44e730b86dbbaf7557483da8761710b6"
+        }
+      ],
+      "state_member": "pcsx2/timed-pull/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C929": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C929-athens-turntable-at-prompt/C929-athens-turntable-at-prompt-proof.zip",
+      "sha256": "96b359214718da10b502264881692b7d0570153e0e409fd8016a51c2c6543c35",
+      "bytes": 52863813,
+      "files": 61
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 389341184
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c929-mac. Then run run.py prepare.",
+      "Run native with native-return.json, then native-r2-at-prompt.json. Run pcsx2 with reference-locate.json, reference-enter.json, then reference-r2-at-prompt.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The native replay establishes activation, an empty plate turn and ladder descent. The differently positioned reference has not reproduced the action in this run. Cart rotation and campaign acceptance remain open.",
+  "repeat_comparison": {
+    "reference_order": [
+      "C927",
+      "C929"
+    ],
+    "native_return_to_plate_state_sha256": "52239f51e66963abd64a07b25c1663b4b4a530b35c12d963c79a2474cc0b46d8",
+    "pcsx2": {
+      "locate-plate": {
+        "container_sha256": [
+          "fed30a92fcae93a08bda7b8508f9e66bafa002e8270ff098cda4e6c203739322",
+          "1802cfca340986c1614f25fc812f563b8904d2afbc41508ee4468c48235be567"
+        ],
+        "stop": [
+          20304,
+          99897791871,
+          "frame limit reached"
+        ],
+        "matching_capture_count": 4,
+        "same_member_payloads": [
+          "PAD.bin",
+          "PCSX2 Savestate Version.id",
+          "Scratchpad.bin",
+          "Screenshot.png",
+          "USB.bin",
+          "eeHwRegs.bin",
+          "eeMemory.bin",
+          "iopHwRegs.bin",
+          "iopMemory.bin",
+          "vu0Memory.bin",
+          "vu0MicroMem.bin",
+          "vu1Memory.bin",
+          "vu1MicroMem.bin"
+        ],
+        "different_member_payloads": {
+          "GS.bin": {
+            "bytes": [
+              4194813,
+              4194813
+            ],
+            "sha256": [
+              "37234c0d1af3433d5f57b75c4397de51e5d589202be76514f84d7b1fcbd0c44b",
+              "43263a173cff60e7eda080c99ff704e2321c09840c21cd685e655ae92f54b45f"
+            ]
+          },
+          "PCSX2 Internal Structures.dat": {
+            "bytes": [
+              129962,
+              129962
+            ],
+            "sha256": [
+              "701e8d0417e161b629a0423ddf7917ec9f78a2083b1f4f8a8571ae6cb6459ca1",
+              "66ae26ebec232819059742ea7e717f48c4dc0d8bc07bdad6b791e0e873751994"
+            ]
+          },
+          "SPU2.bin": {
+            "bytes": [
+              2178992,
+              2178992
+            ],
+            "sha256": [
+              "d1fb278b571f36a33abd19bd01688b899b7d66b4ddf0269026f2709b70bd46c0",
+              "13c3d07c2b52654e89cb62b6614d9c12d3e0355f80857c30c08e1a02b297083a"
+            ]
+          }
+        },
+        "different_member_timestamps": 16,
+        "ee_ram": {
+          "member": "eeMemory.bin",
+          "bytes": 33554432,
+          "sha256": "cf1301d05ba249be328e3288cfb9c680f6df51dfdf2f205b20689bb40427a064"
+        }
+      },
+      "enter-door": {
+        "container_sha256": [
+          "0c4d5b0026748d6638e5614af97f8b095a20b71b1af70cf881c638e099ca8fff",
+          "c756ce8af5b1429ee3e83a8ba9ac25b5938b79aa3d21a22cc6d6f6facf33077c"
+        ],
+        "stop": [
+          20736,
+          102023283711,
+          "frame limit reached"
+        ],
+        "matching_capture_count": 4,
+        "same_member_payloads": [
+          "PAD.bin",
+          "PCSX2 Savestate Version.id",
+          "Scratchpad.bin",
+          "Screenshot.png",
+          "USB.bin",
+          "eeHwRegs.bin",
+          "eeMemory.bin",
+          "iopHwRegs.bin",
+          "iopMemory.bin",
+          "vu0Memory.bin",
+          "vu0MicroMem.bin",
+          "vu1Memory.bin",
+          "vu1MicroMem.bin"
+        ],
+        "different_member_payloads": {
+          "GS.bin": {
+            "bytes": [
+              4194813,
+              4194813
+            ],
+            "sha256": [
+              "4615ad8f1ce2202ad3055dd7cc2192c673163dcba23ea99a375c5f75084cefdd",
+              "5cf9c891cd429f9f059f4e8f901c7b85b78b65d479ebdbdb9b940203bdd67eca"
+            ]
+          },
+          "PCSX2 Internal Structures.dat": {
+            "bytes": [
+              129962,
+              129962
+            ],
+            "sha256": [
+              "a4b6f155f0dbbb3707f368361d0f53ac4ecf68a076ddde8b6ad81efb86021232",
+              "45031c701dc6e5dc5d15fccccf5a9e6b8126036cbc59c608afd4ab930ef98456"
+            ]
+          },
+          "SPU2.bin": {
+            "bytes": [
+              2178992,
+              2178992
+            ],
+            "sha256": [
+              "879676aede74cdb603ce68600567e4eb1a5866adc06fb670868687100a0961db",
+              "3dc136cd22606bd506b1b644a214425757af31b1a9369daccaa2fba7e820d48d"
+            ]
+          }
+        },
+        "different_member_timestamps": 16,
+        "ee_ram": {
+          "member": "eeMemory.bin",
+          "bytes": 33554432,
+          "sha256": "eced57b2313fc7c42978a1f234580db698f206d9be27ac910e4e914179b5fb78"
+        }
+      }
+    },
+    "method": "Read profile/reference-end.p2s from each matching PCSX2 replay under its isolated scratch directory. Verify the recorded archive digest and compare every original ZIP member payload and timestamp before removing scratch."
+  }
+}

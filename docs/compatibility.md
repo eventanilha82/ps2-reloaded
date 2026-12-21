@@ -445,6 +445,24 @@ PCSX2. [Entrada na sala](evidence/gow1-athens-refilled-chamber-c924.json).
 Os dois abrem a porta, mostram a Fúria de Poseidon e mantêm a luta ativa
 após a retomada. Os estados finais guardam vida 76 no Reloaded e 89 no
 PCSX2. [Retomada do combate](evidence/gow1-athens-refilled-combat-c925.json).
+Após duas novas sequências iguais de combate, as amostras finais mostram
+a área em volta de Kratos livre de inimigos. Os dois cartões são preservados.
+[Combate na sala de rotação](evidence/gow1-athens-legionnaire-waves-c926.json).
+Os dois alcançam a porta aberta após o combate. O Reloaded entra e exibe
+o aviso R2 ao passar perto da alavanca.
+[Retorno à porta](evidence/gow1-athens-post-combat-door-c927.json).
+As duas execuções chegam ao interior do compartimento. A alavanca mantém
+a posição anterior nas imagens do ajuste com R2.
+[Interior do compartimento](evidence/gow1-athens-side-room-switch-c928.json).
+O R2 durante a aproximação gira a placa vazia e baixa a escada no
+Reloaded. No mesmo ensaio, o PCSX2 termina ao lado da alavanca, na posição
+inicial nas amostras. [Primeiro giro](evidence/gow1-athens-empty-turntable-c929.json).
+O ajuste entre as correntes no C930 leva o PCSX2 a girar a placa vazia
+e baixar a escada. Os dois runtimes preservam a posição final da escada
+nos checkpoints. [Giro na referência](evidence/gow1-athens-turntable-reference-c930.json).
+O segundo acionamento faz o disco vazio girar de volta e a escada se
+recolher nas duas execuções.
+[Retorno do disco](evidence/gow1-athens-turntable-reset-c931.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

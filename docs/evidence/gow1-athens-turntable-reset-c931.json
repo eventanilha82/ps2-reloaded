@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "C931",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Validate a second lever operation with the empty plate and the ladder already lowered in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-turntable-reference-c930.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "reset-disk": "Both runtimes wait in place from their matched mechanism states and receive one new R2 press. The resulting cutscene shows the empty disc turning back and the ladder retracting. The final views resume at the lever with the ladder out of view."
+  },
+  "intermediate_replays": {
+    "reloaded": {},
+    "pcsx2": {}
+  },
+  "reset_checkpoints": {
+    "reloaded": {
+      "frame": 69733,
+      "stop": [
+        69734,
+        343099633327,
+        "frame limit reached"
+      ],
+      "seed_sha256": "59fe5179080a4fbcc32da56ac9258b2752aff10cd2ea81d69de6b75e545f6711",
+      "sha256": "febe4ca3e09868f5b17bbf47c8570cb10844067e3d120cc6e4df8014e93b4fa9",
+      "bytes": 44188373,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/reset-disk/frames/frame_69235.ppm",
+          "sha256": "e336ea9ea341c4c80709c3de4c2337bf19f5250ef129be04ee484f9fb83aab2b"
+        },
+        {
+          "member": "native/reset-disk/frames/frame_69357.ppm",
+          "sha256": "d5b56ba08c9c6d1c643630635ccf9f8128a6285416d8c843314e3fda48663028"
+        },
+        {
+          "member": "native/reset-disk/frames/frame_69418.ppm",
+          "sha256": "b5c949dfa2d5da304611603146e6a671a93cf54d132fe4c22cbfa127782445ec"
+        },
+        {
+          "member": "native/reset-disk/frames/frame_69479.ppm",
+          "sha256": "e5450ff5c642d831c835b80a5dd17fc078e3413c14d963dba075cbd118055fb8"
+        },
+        {
+          "member": "native/reset-disk/frames/frame_69540.ppm",
+          "sha256": "d7f1f6576e25615a96fa338e61b70f478851dc3bb7b4fd84716ec521596b4c77"
+        },
+        {
+          "member": "native/reset-disk/frames/frame_69601.ppm",
+          "sha256": "2e1b99f5f44cc5173b8db204d7b7495939131852e131660fcf9f996057951b9c"
+        },
+        {
+          "member": "native/reset-disk/frames/frame_69723.ppm",
+          "sha256": "6e2cd57f17b203f56ffdec8c00b40f32d1d0b40bf3fb3986c96da83a9cba8cf9"
+        }
+      ],
+      "state_member": "native/reset-disk/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 22936,
+      "stop": [
+        22936,
+        112847547711,
+        "frame limit reached"
+      ],
+      "seed_sha256": "09f8497b3985095f4a21d80c8198199e8e6512779ab86e73937d76e2c34901a2",
+      "sha256": "cee14e8263c0b7428c24b6e21627d7db681f34e0f6337d1977178e7e7ae83e6a",
+      "bytes": 16964604,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/reset-disk/frames/God of War_frame22448.png",
+          "sha256": "60b9f9c8dfaedf26823c0cb172ac6283e77a27acfe89d9df8f3d82a94528b7e0"
+        },
+        {
+          "member": "pcsx2/reset-disk/frames/God of War_frame22570.png",
+          "sha256": "97716152329c4fefcc76b38cc6cf0e85c91ba781e448e0626a6b81473e423351"
+        },
+        {
+          "member": "pcsx2/reset-disk/frames/God of War_frame22631.png",
+          "sha256": "c884ab1c444235c923efb3ca951633d815cff77e2008962c649e1262b06e1e50"
+        },
+        {
+          "member": "pcsx2/reset-disk/frames/God of War_frame22692.png",
+          "sha256": "fa8e15f286c1f5a619ed385b53b60938011aa12fc99c9071de08e7615a11ff70"
+        },
+        {
+          "member": "pcsx2/reset-disk/frames/God of War_frame22753.png",
+          "sha256": "b21d6616a821629b4a7cd1233b525e5c6bfb6149a846b584c96ae62d64d6c42b"
+        },
+        {
+          "member": "pcsx2/reset-disk/frames/God of War_frame22875.png",
+          "sha256": "2ee7eb1df721f22d67a7060bb97fd4af2fce615df1a666704177b3fa1756f852"
+        }
+      ],
+      "state_member": "pcsx2/reset-disk/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C931": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C931-athens-empty-turntable-reset/C931-athens-empty-turntable-reset-proof.zip",
+      "sha256": "2e831c5a8f247b948a43fc409248f469ac97a90893be32f952b5337e647cacd0",
+      "bytes": 44385033,
+      "files": 31
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 205778944
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c931-mac. Then run run.py prepare.",
+      "Run native and pcsx2 with the single reset-disk.json plan in both runtimes.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The scene qualifies the return motion with the plate empty and the ladder retracted. Cart rotation, the reinforced door and wider campaign acceptance remain open."
+}

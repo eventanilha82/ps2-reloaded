@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "id": "C928",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Reach the lever alcove in both runtimes after the combat continuation and test the empty-plate switch approach.",
+  "parent": "docs/evidence/gow1-athens-post-combat-door-c927.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "approach": "Reloaded advances beside the lever and PCSX2 crosses from the open threshold into the same alcove. Both keep their health values.",
+    "align-and-operate": "Both execute identical final stick changes and an R2 press. The sampled frames keep the lever in view and do not show the turntable animation."
+  },
+  "intermediate_replays": {
+    "reloaded": {
+      "approach-switch": {
+        "frame": 69165,
+        "stop": [
+          69166,
+          340305005166,
+          "frame limit reached"
+        ],
+        "seed_sha256": "7cd2265198511d9885a734fc98bba1649de12238b4bbac16e8e4dabf6059d22d",
+        "sha256": "90420c54a179f28ba57d9f1854fd0b207016e6adfe8bf7f56a1c9d34d50b9383",
+        "bytes": 44116832,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "native/approach-switch/frames/frame_68839.ppm",
+            "sha256": "ab7d71705fcab6efe3d3cff9e017b0168838ecaab2faa29aa414dce7c503c02f"
+          },
+          {
+            "member": "native/approach-switch/frames/frame_68921.ppm",
+            "sha256": "4cd054373d678ea4e8a000f5fc923e613c901dec2a5d32bb8c6f60b2630b19fc"
+          },
+          {
+            "member": "native/approach-switch/frames/frame_69003.ppm",
+            "sha256": "a90a90cdb761da82572d2f32e33d25a1e9fcdf71d946b1f381c4b4014a1712dd"
+          },
+          {
+            "member": "native/approach-switch/frames/frame_69126.ppm",
+            "sha256": "3bfdc97b561998ea05a9d373a551a1185f3348c11800d581aa6c0a3594a89dd5"
+          }
+        ],
+        "health_meter_value": 80,
+        "vu1_interpreted_calls": 0
+      }
+    },
+    "pcsx2": {
+      "cross-threshold": {
+        "frame": 21186,
+        "stop": [
+          21186,
+          104237337711,
+          "frame limit reached"
+        ],
+        "seed_sha256": "0c4d5b0026748d6638e5614af97f8b095a20b71b1af70cf881c638e099ca8fff",
+        "sha256": "25427ffff86c85cdd63d8f6eb9e250a9d47b64b59160089ddc9c6deecf52ee04",
+        "bytes": 17363452,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/cross-threshold/frames/God of War_frame20748.png",
+            "sha256": "2defba4b3f8bcdb2d8aa68d1e336626d3f0bb3b7afc852c7975271cc6dc4d777"
+          },
+          {
+            "member": "pcsx2/cross-threshold/frames/God of War_frame20852.png",
+            "sha256": "f4d98465d856f30b678c3b66d9cd108c7d445814cdd3cc166606e344d0c18823"
+          },
+          {
+            "member": "pcsx2/cross-threshold/frames/God of War_frame20904.png",
+            "sha256": "529f713fe80125ffc58e571993770dd808a4ab768ad4a50b7733facf8901d216"
+          },
+          {
+            "member": "pcsx2/cross-threshold/frames/God of War_frame20956.png",
+            "sha256": "d1f3517a691f00776200a9798e3dc85065c02441e8a81b2bd464fedc2e6488d6"
+          },
+          {
+            "member": "pcsx2/cross-threshold/frames/God of War_frame21164.png",
+            "sha256": "38aa10c90311fbf9183b45518d012e01ee193b34397fbe718fb082c7c03adffe"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "side_room_checkpoints": {
+    "reloaded": {
+      "frame": 69603,
+      "stop": [
+        69604,
+        342460017724,
+        "frame limit reached"
+      ],
+      "seed_sha256": "90420c54a179f28ba57d9f1854fd0b207016e6adfe8bf7f56a1c9d34d50b9383",
+      "sha256": "21441153aff8703b95d8faa546e9e92518111206bfeb3b24d10207ed8b3cd933",
+      "bytes": 44196979,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/align-and-operate/frames/frame_69200.ppm",
+          "sha256": "5f52eb78ae4c08e193d7d826443ed1c0852f1d872e722bdfe4b66831c8e0fab8"
+        },
+        {
+          "member": "native/align-and-operate/frames/frame_69350.ppm",
+          "sha256": "4c95ca2bb9efdc49147b0eee80476ad99a03a717b4e27b857b486c1963ebd0f4"
+        },
+        {
+          "member": "native/align-and-operate/frames/frame_69400.ppm",
+          "sha256": "f9e09b441165ba38d3a0745ba5c02efa8a09b678bbfd0065fe0026d3c657743d"
+        },
+        {
+          "member": "native/align-and-operate/frames/frame_69600.ppm",
+          "sha256": "f4290422436b4355eb2ccb80fefcdbf2d27d09d42f49c72c94ae0364fe59da3e"
+        }
+      ],
+      "state_member": "native/align-and-operate/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 21624,
+      "stop": [
+        21624,
+        106392350271,
+        "frame limit reached"
+      ],
+      "seed_sha256": "25427ffff86c85cdd63d8f6eb9e250a9d47b64b59160089ddc9c6deecf52ee04",
+      "sha256": "06e828961c2e39154318bfcdc67fbc9fb42ed3d00e9e352e64d3934318977c95",
+      "bytes": 17235697,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/align-and-operate/frames/God of War_frame21200.png",
+          "sha256": "6e05110d802be766b3aa2d5f4a90a004cdcd23b0a9d93391bcbc39704394a5d6"
+        },
+        {
+          "member": "pcsx2/align-and-operate/frames/God of War_frame21250.png",
+          "sha256": "1a366d70493c29482a7b1918540533fde7456f229f6a488cedfdd302cce1157a"
+        },
+        {
+          "member": "pcsx2/align-and-operate/frames/God of War_frame21350.png",
+          "sha256": "4e9c72da4ea3d1d91df20b12b1abe65e0a3e9dff8b06a2e2bfcb43d32d773016"
+        },
+        {
+          "member": "pcsx2/align-and-operate/frames/God of War_frame21400.png",
+          "sha256": "7ab998b0c653e1bdf2db73c359604bb9d9a32cfa7d2f31522a75b27fba338814"
+        },
+        {
+          "member": "pcsx2/align-and-operate/frames/God of War_frame21600.png",
+          "sha256": "baa3952b1e31c1e77be3ff4d0e5b9d7d5fb158ba9b8ac715a0fdcf2f216ca0c6"
+        }
+      ],
+      "state_member": "pcsx2/align-and-operate/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C928": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C928-athens-empty-turntable-switch/C928-athens-empty-turntable-switch-proof.zip",
+      "sha256": "026386b5e68c03dff2607c587a551f64a5ab65a130b5677cff61189b3297e8d7",
+      "bytes": 45889896,
+      "files": 48
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 331321344
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c928-mac. Then run run.py prepare.",
+      "Run native with native-approach-switch.json and then native-align-and-operate.json. Run pcsx2 with reference-cross-threshold.json and then reference-align-and-operate.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The checkpoints qualify entry to the lever room after combat. Lever activation, the empty plate turn and the cart puzzle remain open."
+}

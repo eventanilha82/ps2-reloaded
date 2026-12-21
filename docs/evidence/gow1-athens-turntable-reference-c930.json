@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "id": "C930",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Let the native ladder scene finish and activate the empty-plate switch in the independent PCSX2 reference.",
+  "parent": "docs/evidence/gow1-athens-empty-turntable-c929.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "settle": "Reloaded settles at the lever with its ladder lowered and the R2 prompt available again.",
+    "center-switch and reenter-switch-range": "The first two PCSX2 adjustments reach opposite sides of the lever without a sampled turntable scene.",
+    "middle-of-tracks": "The shorter movement crosses into the lever interaction range. R2 in PCSX2 triggers the empty plate turn and ladder descent. The ending view shows Kratos between the floor tracks and the ladder lowered."
+  },
+  "intermediate_replays": {
+    "reloaded": {},
+    "pcsx2": {
+      "center-switch": {
+        "frame": 21612,
+        "stop": [
+          21612,
+          106333308831,
+          "frame limit reached"
+        ],
+        "seed_sha256": "eb14d25c0ac196bc4dc185fbb663fb2670dd4dd2c84c8f34b237d5fee064eeb4",
+        "sha256": "b2d4d8dcdf469c6306f2f1a1135a2bbbcf5bdf5e87fbaa8c921e80ec94af7e48",
+        "bytes": 17018489,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/center-switch/frames/God of War_frame21216.png",
+            "sha256": "68e9e12d6b2303d2c154b179cdc397c48a3f85f6a0adb3a17c7c9d052b1a4f01"
+          },
+          {
+            "member": "pcsx2/center-switch/frames/God of War_frame21360.png",
+            "sha256": "1674f24c1c016bae78d97d1eaba3c0c7b2e456125364f3593d187566f7a65cd2"
+          },
+          {
+            "member": "pcsx2/center-switch/frames/God of War_frame21408.png",
+            "sha256": "cf3f83a48b1f9b98ed8e7e8e171b02e984926d2234ee8ff658b226d0f16a1a8c"
+          },
+          {
+            "member": "pcsx2/center-switch/frames/God of War_frame21600.png",
+            "sha256": "d5166b18ca754422e71f5abc810317aace5eb1e8d7243b211907eb43b3349a74"
+          }
+        ],
+        "health_meter_value": 90
+      },
+      "reenter-switch-range": {
+        "frame": 22032,
+        "stop": [
+          22032,
+          108399759231,
+          "frame limit reached"
+        ],
+        "seed_sha256": "b2d4d8dcdf469c6306f2f1a1135a2bbbcf5bdf5e87fbaa8c921e80ec94af7e48",
+        "sha256": "79406338fe6a361b60f71f409c03d46d6e8e9996ae723ef8f27ce6944e9967b3",
+        "bytes": 16953218,
+        "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+        "captures": [
+          {
+            "member": "pcsx2/reenter-switch-range/frames/God of War_frame21648.png",
+            "sha256": "cfc1a2dc1366f416bf3ff47c0acd851266ed2de923ff5e90cab4cba87f522a8f"
+          },
+          {
+            "member": "pcsx2/reenter-switch-range/frames/God of War_frame21744.png",
+            "sha256": "b2b57690b3274590c248f004ee5a0c5287bcc0fbd9b4ebb57e44ad6ca35baac6"
+          },
+          {
+            "member": "pcsx2/reenter-switch-range/frames/God of War_frame21840.png",
+            "sha256": "03c1757abf6d29e76c4aebf93983dd5bf25b3112fd25776478d701f09e630b1d"
+          },
+          {
+            "member": "pcsx2/reenter-switch-range/frames/God of War_frame21984.png",
+            "sha256": "228bed4b5a2937d36a8ac398eb28e40a0ec03607dfb4153d62cbd1a5441ae6c1"
+          }
+        ],
+        "health_meter_value": 90
+      }
+    }
+  },
+  "switch_checkpoints": {
+    "reloaded": {
+      "frame": 69213,
+      "stop": [
+        69214,
+        340541170927,
+        "frame limit reached"
+      ],
+      "seed_sha256": "00a5e25772287edcbdff62d96f09f115e5293c48af0b81cede6743c996dbb213",
+      "sha256": "59fe5179080a4fbcc32da56ac9258b2752aff10cd2ea81d69de6b75e545f6711",
+      "bytes": 44261045,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/settle/frames/frame_68880.ppm",
+          "sha256": "f48eb76c16dfaa4da4dce3d75d3095187ee157a733c94733af3c0553f9d4ce76"
+        },
+        {
+          "member": "native/settle/frames/frame_69003.ppm",
+          "sha256": "322595aa9702c1d7e03fe39e0435cd4f7077238436aab9ff00dc038ff97ca1a1"
+        },
+        {
+          "member": "native/settle/frames/frame_69044.ppm",
+          "sha256": "92cb5478dedfe716a3130bf686eb672043759e3a65b80f5cbb06ffc64bec1587"
+        },
+        {
+          "member": "native/settle/frames/frame_69085.ppm",
+          "sha256": "2cc1b28690b85d25c5aff0b052467fed9199646c7d44ac54830e1be6dac22826"
+        },
+        {
+          "member": "native/settle/frames/frame_69208.ppm",
+          "sha256": "bfc18855bdc24fa4b4cfa9f102e175a3ba32ddf1b4480780373b5ac0bf707a47"
+        }
+      ],
+      "state_member": "native/settle/end.state",
+      "health_meter_value": 80,
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 22416,
+      "stop": [
+        22416,
+        110289085311,
+        "frame limit reached"
+      ],
+      "seed_sha256": "79406338fe6a361b60f71f409c03d46d6e8e9996ae723ef8f27ce6944e9967b3",
+      "sha256": "09f8497b3985095f4a21d80c8198199e8e6512779ab86e73937d76e2c34901a2",
+      "bytes": 17207759,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22044.png",
+          "sha256": "2ab515bb7852239a4dc1491f1b4f04b155ec804df72bd419bdce5229b66a7abb"
+        },
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22088.png",
+          "sha256": "93bd3d2c2710473c7aa50fd15e9e22db43908f1ab60b1964802fdb62883edc54"
+        },
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22132.png",
+          "sha256": "3610cd1ae4d05008b084a6ed3e56b91da362f7ba03077ec1f478a5319c8e7532"
+        },
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22176.png",
+          "sha256": "6239e20c32b5c27f44a2a055c0bcc6bf05b7676afb0741d045221450b945a0ad"
+        },
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22220.png",
+          "sha256": "429614c94a77fca80d79d4b8e19296c87c8ef80f4fb756c0408b4aa922f27f0e"
+        },
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22264.png",
+          "sha256": "bec46df6ac0b185333f8baadb50741e6c250119756e99dcd7e07f2e38514eec7"
+        },
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22352.png",
+          "sha256": "1dd9295f27f94b5e49b9da6923a82903b0ba7a8a6883ad8e056c2df43e6abf87"
+        },
+        {
+          "member": "pcsx2/middle-of-tracks/frames/God of War_frame22396.png",
+          "sha256": "23005a834ad0819dc70ad0818f69c3238ebe1294035657a7e0e1f9b58dac3598"
+        }
+      ],
+      "state_member": "pcsx2/middle-of-tracks/reference-end.p2s",
+      "health_meter_value": 90
+    }
+  },
+  "proofs": {
+    "C930": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C930-athens-lever-centered/C930-athens-lever-centered-proof.zip",
+      "sha256": "35cdb9398311c203a4ada4027ec97d70f41576c86401e9ba05aff27948be230d",
+      "bytes": 45137975,
+      "files": 52
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 304504832
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the exact pinned runners, the original C886 card proof and the parent archive with qualified.json. Restore missing helpers by their original paths and hashes from the helper archive manifest.",
+    "steps": [
+      "Restore the method files and plans by basename in a fresh case with the same directory name. Keep the original proof outside that directory.",
+      "Reserve scratch with validation_scratch.py, a 448 MiB budget, an 18 GiB reserve and the prefix ps2-c930-mac. Then run run.py prepare.",
+      "Run native with native-settle.json. Run pcsx2 with reference-center-switch.json, then reference-reenter-switch-range.json, then reference-middle-of-tracks.json.",
+      "Run seal using the supplied selection. The archive preserves the selected frames and the two continuation states."
+    ]
+  },
+  "limits": "The paired outcome covers the empty plate and lowered ladder, with separate setup paths. Cart rotation and the remainder of the campaign are open."
+}

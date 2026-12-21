@@ -1085,6 +1085,28 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O último par conserva vida 76 no Reloaded e 89 no PCSX2, com inimigos
   ativos. Vitória e giro continuam em validação.
   [C925](evidence/gow1-athens-refilled-combat-c925.json).
+  O C926 retoma esses estados e executa duas sequências iguais de combate
+  nos dois runtimes. As últimas amostras mostram a área em volta de Kratos
+  livre de inimigos, com vida 80 no Reloaded e 90 no PCSX2.
+  [C926](evidence/gow1-athens-legionnaire-waves-c926.json).
+  O C927 preserva o acesso à porta aberta. O Reloaded chega junto da
+  alavanca com aviso R2 durante a passagem e o PCSX2 fica junto do batente.
+  [C927](evidence/gow1-athens-post-combat-door-c927.json).
+  O C928 confirma a entrada dos dois no compartimento. A alavanca fica na
+  posição anterior nas amostras do ajuste com R2.
+  [C928](evidence/gow1-athens-side-room-switch-c928.json).
+  No C929, o R2 executado durante a aproximação gira a placa vazia e
+  baixa a escada no Reloaded. A alavanca permanece na posição inicial
+  nas amostras do PCSX2. As duas aproximações repetidas no PCSX2 têm
+  paradas, capturas em comum e 32 MiB de RAM EE iguais entre C927 e C929.
+  Os membros GS, SPU2 e de estruturas internas do estado diferem.
+  [C929](evidence/gow1-athens-empty-turntable-c929.json).
+  O C930 centraliza Kratos entre as correntes no PCSX2. O R2 gira a placa
+  vazia e baixa a escada. Os dois runtimes guardam pontos de retomada
+  com a escada baixada. [C930](evidence/gow1-athens-turntable-reference-c930.json).
+  Com um segundo R2, o C931 reproduz o giro de volta da placa vazia e
+  o recolhimento da escada. O próximo teste da sala combina a alavanca
+  com a balista sobre a placa. [C931](evidence/gow1-athens-turntable-reset-c931.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
