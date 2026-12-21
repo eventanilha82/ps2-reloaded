@@ -554,6 +554,10 @@ Both runtimes show `+15 Crushed!` after shattering a petrified Minotaur.
 Reloaded reaches this point on a replay with a longer spell cast and
 an adjusted position. The rooftop encounter is still in validation.
 [Petrification](../evidence/gow1-athens-minotaur-shatter-c988.json).
+Different input sequences break the stone barrier and expose the vine
+wall in both runtimes. The tested jumps from the opening end in falls.
+Both retained checkpoints are before the jump.
+[Stone barrier](../evidence/gow1-athens-stone-barrier-c989.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

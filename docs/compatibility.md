@@ -550,6 +550,10 @@ Os dois runtimes exibem `+15 Crushed!` ao estilhaçar um Minotauro
 petrificado. O Reloaded chega a esse ponto em um roteiro com o disparo
 mais longo e ajuste de posição. O encontro no telhado continua em
 validação. [Petrificação](evidence/gow1-athens-minotaur-shatter-c988.json).
+Roteiros distintos quebram a barreira de pedra e revelam a parede de
+trepadeiras nos dois runtimes. Os saltos testados a partir da abertura
+terminam em queda. Os dois checkpoints preservados ficam antes do salto.
+[Barreira de pedra](evidence/gow1-athens-stone-barrier-c989.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

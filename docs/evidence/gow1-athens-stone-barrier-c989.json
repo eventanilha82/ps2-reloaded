@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "id": "C989",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-minotaur-shatter-c988.json",
+  "scope": "GoW I SCUS-97399. Braced stone barrier on the third Athens roof in GS/Metal 2\u00d7 and PCSX2 software, starting from the separate C988 Minotaur checkpoints.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 6359,
+        "bytes": 45028075,
+        "sha256": "55611271304e40bcbba036ca09fb5363380ca19471fea6c8dff33c55c68f7071",
+        "member": "native/shatter/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "plan_order": [
+        "second-minotaur.json",
+        "native-vines.json",
+        "native-stone-barrier.json",
+        "native-back-to-barrier.json",
+        "native-late-vines.json"
+      ],
+      "stops": {
+        "second-minotaur": {
+          "stop": [
+            7800,
+            38376921247,
+            "frame limit reached"
+          ],
+          "saved_frame": 7799,
+          "seed_sha256": "55611271304e40bcbba036ca09fb5363380ca19471fea6c8dff33c55c68f7071",
+          "health_meter": 64
+        },
+        "native-vines": {
+          "stop": [
+            8160,
+            40148164447,
+            "frame limit reached"
+          ],
+          "saved_frame": 8159,
+          "seed_sha256": "5f0db7c668ad4b2202d482c6e822046cb778aafa5990fdbb32e704c0d82423f8",
+          "health_meter": 63
+        },
+        "stone-barrier": {
+          "stop": [
+            8232,
+            40502413081,
+            "frame limit reached"
+          ],
+          "saved_frame": 8231,
+          "seed_sha256": "5f0db7c668ad4b2202d482c6e822046cb778aafa5990fdbb32e704c0d82423f8",
+          "health_meter": 63
+        },
+        "back-to-barrier": {
+          "stop": [
+            8232,
+            40502413085,
+            "frame limit reached"
+          ],
+          "saved_frame": 8231,
+          "seed_sha256": "5f0db7c668ad4b2202d482c6e822046cb778aafa5990fdbb32e704c0d82423f8",
+          "health_meter": 63
+        },
+        "late-vines": {
+          "stop": [
+            8622,
+            42421259884,
+            "frame limit reached"
+          ],
+          "saved_frame": 8621,
+          "seed_sha256": "dc89f89830b558111d5931aa322e62382352183b569d4ccbad6bc3c54c6bd543",
+          "health_meter": 60
+        }
+      },
+      "barrier_open_checkpoint": {
+        "frame": 8231,
+        "bytes": 45169729,
+        "sha256": "dc89f89830b558111d5931aa322e62382352183b569d4ccbad6bc3c54c6bd543",
+        "member": "native/back-to-barrier/end.state"
+      },
+      "representative_captures": {
+        "second-minotaur": [
+          {
+            "member": "native/second-minotaur/frames/frame_07740.ppm",
+            "sha256": "aa6b56e6f9607dba940a0f8daa2f1175d2dc1e1a94d4d66acb7aa10f041896aa"
+          }
+        ],
+        "back-to-barrier": [
+          {
+            "member": "native/back-to-barrier/frames/frame_07920.ppm",
+            "sha256": "bc4049a94e5a421258e69585a7cf3084e963dcea9f19e3006e1a611d74c15c70"
+          },
+          {
+            "member": "native/back-to-barrier/frames/frame_08112.ppm",
+            "sha256": "9a7b7581bcf068b7be4c5e142941a6a3627d0e3700a1b76d25b10afa97d7b427"
+          },
+          {
+            "member": "native/back-to-barrier/frames/frame_08208.ppm",
+            "sha256": "b45247d3b39281871e3a33557f3af2bcfa13ee1ee06a7e8c2a20ae3ae9a21a9e"
+          }
+        ],
+        "late-vines": [
+          {
+            "member": "native/late-vines/frames/frame_08460.ppm",
+            "sha256": "0825bb85b86ea4b1e556e5396e7d0aa9f04e39493f22b1c6bcefd7fab0a99a00"
+          },
+          {
+            "member": "native/late-vines/frames/frame_08595.ppm",
+            "sha256": "5d7918080cafe4ff559b753965b42298a54f38eac8d5ca5abacef34de943324c"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 6407,
+        "bytes": 16933719,
+        "sha256": "9cb666fff98903fd07a903dc9a4d7f392a23d06962231402bb06766601985370",
+        "member": "pcsx2/gaze/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "plan_order": [
+        "jump-vines.json",
+        "pcsx2-stone-barrier.json",
+        "pcsx2-open-vines.json"
+      ],
+      "stops": {
+        "jump-vines": {
+          "stop": [
+            6743,
+            33176044551,
+            "frame limit reached"
+          ],
+          "saved_frame": 6743,
+          "seed_sha256": "9cb666fff98903fd07a903dc9a4d7f392a23d06962231402bb06766601985370",
+          "health_meter": 70
+        },
+        "stone-barrier": {
+          "stop": [
+            6839,
+            33648376071,
+            "frame limit reached"
+          ],
+          "saved_frame": 6839,
+          "seed_sha256": "9cb666fff98903fd07a903dc9a4d7f392a23d06962231402bb06766601985370",
+          "health_meter": 70
+        },
+        "open-vines": {
+          "stop": [
+            7199,
+            35419619271,
+            "frame limit reached"
+          ],
+          "saved_frame": 7199,
+          "seed_sha256": "7456b115ea85a086f4cee4bfc3f360d70df3fd7e81aa8f8b447da81ddd13379a",
+          "health_meter": 70
+        }
+      },
+      "barrier_open_checkpoint": {
+        "frame": 6839,
+        "bytes": 16883573,
+        "sha256": "7456b115ea85a086f4cee4bfc3f360d70df3fd7e81aa8f8b447da81ddd13379a",
+        "member": "pcsx2/stone-barrier/reference-end.p2s"
+      },
+      "representative_captures": {
+        "stone-barrier": [
+          {
+            "member": "pcsx2/stone-barrier/frames/God of War_frame06528.png",
+            "sha256": "b3bdaa3639e73bb2ebe776a2e27c8eb11b6c6533b32e6858a3688cbd81b01a54"
+          },
+          {
+            "member": "pcsx2/stone-barrier/frames/God of War_frame06624.png",
+            "sha256": "ee6a9febf0c7ca6465f267c7c7abb5ed702eedcd2fd66ed807fb7b3a7c40881f"
+          },
+          {
+            "member": "pcsx2/stone-barrier/frames/God of War_frame06816.png",
+            "sha256": "365bab3bda6ddc6f71eeb1e06cd2bc8bff4360c618819fff55d50766b4b6f87f"
+          }
+        ],
+        "open-vines": [
+          {
+            "member": "pcsx2/open-vines/frames/God of War_frame06885.png",
+            "sha256": "6f6b9098e7a033302197c6436416de7eb181eb8ff2c9f727ff85c56d72f394e8"
+          },
+          {
+            "member": "pcsx2/open-vines/frames/God of War_frame07155.png",
+            "sha256": "2d693eea719322df9850e1cd4a3632f22e08a0b123a3d11c42e7564fa9144ebc"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "In native second-minotaur, another Minotaur remains active at frame 7740 and a low parapet is partly gone. The tall braced barrier is a separate structure.",
+    "In PCSX2 stone-barrier, the barrier stands at frame 6528, fragments fall at 6624 and an open gap exposes the vine wall at 6816. Native back-to-barrier steps inward before approaching. The barrier stands at frames 7920 and 8112 and the gap is open at 8208.",
+    "The selected checkpoints precede the attempted crossing. Native late-vines shows the airborne approach at frame 8460 and the death transition at 8595. PCSX2 open-vines shows the airborne approach at 6885 and the death menu by 7155."
+  ],
+  "limits": [
+    "The inputs and starting positions for the strikes differ by runtime. The observed barrier outcome does not establish frame or state parity.",
+    "The climb, the next roof, a new memory card save and the full encounter remain open."
+  ],
+  "scratch": {
+    "budget_bytes": 671088640,
+    "allocated_bytes_moved": 611880960
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C989-athens-roof-exit/C989-athens-roof-exit-proof.zip",
+    "sha256": "3a948a5a2942add1030de195abf6db94c503ae1defd3e792c1aa1ea16f208396",
+    "bytes": 56363570,
+    "files": 79
+  },
+  "reproduction": [
+    "Keep C988-athens-minotaur-combat/qualified.json, the sealed C988 and C977 archives, and the dependency chain, runners and read-only inputs pinned by C988. Restore method/run.py, method/selection.json and the eight plans from the C989 ZIP by basename into a fresh sibling of C988.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c989-mac. Then run python3 -B <case>/run.py prepare.",
+    "For each runtime follow method/selection.json in order: python3 -B <case>/run.py <side> --plan <case>/<plan>. Seal with python3 -B <case>/run.py seal, verify the archive and both selected checkpoints and cards, then pass the scratch receipt and proof ZIP to scripts/validation_scratch.py retire."
+  ]
+}

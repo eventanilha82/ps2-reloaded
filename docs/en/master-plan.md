@@ -1226,6 +1226,10 @@ open while independent work may continue.
   In C988, both petrify and shatter a Minotaur. Reloaded reaches that
   outcome with a longer spell cast and an adjusted approach before the
   strikes. Both cards remain intact. [C988](../evidence/gow1-athens-minotaur-shatter-c988.json).
+  In C989, both break the stone barrier and expose the vines. The
+  subsequent jumps end in falls. The retained checkpoints are at the
+  opening, with both test cards intact.
+  [C989](../evidence/gow1-athens-stone-barrier-c989.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

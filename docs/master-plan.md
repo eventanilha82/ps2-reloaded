@@ -1232,6 +1232,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Reloaded chega ao resultado com um disparo mais longo e ajustes na
   aproximação antes dos golpes. Os dois cartões se mantêm intactos.
   [C988](evidence/gow1-athens-minotaur-shatter-c988.json).
+  No C989, os dois quebram a barreira de pedra e revelam as trepadeiras.
+  Os saltos seguintes terminam em queda. As retomadas ficam na abertura,
+  com os cartões de teste preservados.
+  [C989](evidence/gow1-athens-stone-barrier-c989.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
