@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "C1028",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-near-save-platform-c1027.json",
+  "scope": "GoW I SCUS-97399. Compare the matched Cross press near the save platform on the Athens Town Square beam.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 27079,
+        "bytes": 46402252,
+        "sha256": "af6002c8f3cde4b5b641d4a7dedfe2dd3b8b684ace5d410bf5373620d3bc45e0",
+        "member": "native/walk-centered/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "recover-near-landing": {
+          "plan": "method/recover-near-landing.json",
+          "seed": "near-landing",
+          "input_axes": [
+            "1:lx:65:71",
+            "1:ly:65:71"
+          ],
+          "input_buttons": [
+            "72:cross:8"
+          ],
+          "frame_limit": 384,
+          "seed_sha256": "af6002c8f3cde4b5b641d4a7dedfe2dd3b8b684ace5d410bf5373620d3bc45e0",
+          "stop": [
+            27464,
+            135126160925,
+            "frame limit reached"
+          ],
+          "frame": 27463,
+          "state_sha256": "24bc2998f948c0db78141a46e841a2f4d4946e3b41ce26faef935030725baa78",
+          "ee_cycle_delta": 1889326084,
+          "captures": [
+            {
+              "member": "native/recover-near-landing/frames/frame_27120.ppm",
+              "sha256": "083efccbd5824fe24b438fb821e8c5b59dc077f96e17f7811171fa661a9c5f63"
+            },
+            {
+              "member": "native/recover-near-landing/frames/frame_27168.ppm",
+              "sha256": "84f3cff71ae0d89b03b74fbd7496e751668f8da3cbab30fd6aa71814dc151e57"
+            },
+            {
+              "member": "native/recover-near-landing/frames/frame_27312.ppm",
+              "sha256": "4cc8f33724c3e5aa100ac4c1ff14f4703ef3fb730b5b06a79099bf99995c21db"
+            },
+            {
+              "member": "native/recover-near-landing/frames/frame_27456.ppm",
+              "sha256": "7b68797cb850d2f145518cb73aa89daa9dfad3f9fc27a1d435cdc1b18633073e"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27463,
+        "bytes": 46299697,
+        "sha256": "24bc2998f948c0db78141a46e841a2f4d4946e3b41ce26faef935030725baa78",
+        "member": "native/recover-near-landing/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 27337,
+        "bytes": 17155806,
+        "sha256": "6536d1fe0c7f6b5256e50e0ec23a82335c918d016a492cebbd3be2453d9fab06",
+        "member": "pcsx2/walk-centered/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "recover-near-landing": {
+          "plan": "method/recover-near-landing.json",
+          "seed": "near-landing",
+          "input_axes": [
+            "1:lx:65:71",
+            "1:ly:65:71"
+          ],
+          "input_buttons": [
+            "72:cross:8"
+          ],
+          "frame_limit": 384,
+          "seed_sha256": "6536d1fe0c7f6b5256e50e0ec23a82335c918d016a492cebbd3be2453d9fab06",
+          "stop": [
+            27721,
+            136390322565,
+            "frame limit reached"
+          ],
+          "frame": 27721,
+          "state_sha256": "3fbe2db8ff12bfa76bf6901927386c3bd012df27d0016df675a2d24d0fc17656",
+          "ee_cycle_delta": 1889326080,
+          "captures": [
+            {
+              "member": "pcsx2/recover-near-landing/frames/God of War_frame27408.png",
+              "sha256": "ad3d308746a0390a36ef7e684fad9dba018fd7b95f4ec6ff63fa06a2adcd7d5b"
+            },
+            {
+              "member": "pcsx2/recover-near-landing/frames/God of War_frame27456.png",
+              "sha256": "71cf56a2c5b9ee7a43badda8c528f274299ca417f706fcfb4466a5f90594f2f5"
+            },
+            {
+              "member": "pcsx2/recover-near-landing/frames/God of War_frame27504.png",
+              "sha256": "68b55d75c4b83939e94fd7e62e38b6a335f8ad1166389f5cdee4c7b808ebf6fb"
+            },
+            {
+              "member": "pcsx2/recover-near-landing/frames/God of War_frame27696.png",
+              "sha256": "0bc30b184e810e6cfe0b9689734c6403345788a443966246f2c7ce809ca1d4eb"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27721,
+        "bytes": 17558781,
+        "sha256": "3fbe2db8ff12bfa76bf6901927386c3bd012df27d0016df675a2d24d0fc17656",
+        "member": "pcsx2/recover-near-landing/reference-end.p2s",
+        "ee_ram_sha256": "0a8624cc38be9223dd657825b76a764c00a9c8e86d6f9e6e726d8e546de9c069"
+      }
+    }
+  },
+  "observations": [
+    "Both runs start from the near-platform checkpoints. Cross starts at relative frame 72 after the diagonal input.",
+    "Reloaded returns to the beam. In PCSX2, the samples still show an edge grip at frame 27456 and then Kratos on the plaza floor. Both test cards stay unchanged."
+  ],
+  "limits": [
+    "The same button schedule gives different outcomes here. The samples do not establish the exact PCSX2 grip interval or the cause of the difference."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "recover-near-landing": 4
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1028-athens-landing-recovery/C1028-athens-landing-recovery-proof.zip",
+    "sha256": "1ebdace51fdf4274d82a6f8347fc3516c79203cd958f960d6a35ab5dc1a3c3a7",
+    "bytes": 47968566,
+    "files": 27
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 369434624
+  },
+  "reproduction": [
+    "Keep C1027-athens-beam-centering/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1027-athens-beam-centering. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1028-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}

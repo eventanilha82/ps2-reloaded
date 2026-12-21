@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "C1029",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-near-save-platform-c1027.json",
+  "scope": "GoW I SCUS-97399. Recover both near-platform beam checkpoints using the ordinary Cross control.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 27079,
+        "bytes": 46402252,
+        "sha256": "af6002c8f3cde4b5b641d4a7dedfe2dd3b8b684ace5d410bf5373620d3bc45e0",
+        "member": "native/walk-centered/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "recover-near-landing": {
+          "plan": "method/native-recovery.json",
+          "seed": "near-landing",
+          "input_axes": [
+            "1:lx:65:71",
+            "1:ly:65:71"
+          ],
+          "input_buttons": [
+            "72:cross:8"
+          ],
+          "frame_limit": 384,
+          "seed_sha256": "af6002c8f3cde4b5b641d4a7dedfe2dd3b8b684ace5d410bf5373620d3bc45e0",
+          "stop": [
+            27464,
+            135126160925,
+            "frame limit reached"
+          ],
+          "frame": 27463,
+          "state_sha256": "24bc2998f948c0db78141a46e841a2f4d4946e3b41ce26faef935030725baa78",
+          "ee_cycle_delta": 1889326084,
+          "captures": [
+            {
+              "member": "native/recover-near-landing/frames/frame_27120.ppm",
+              "sha256": "083efccbd5824fe24b438fb821e8c5b59dc077f96e17f7811171fa661a9c5f63"
+            },
+            {
+              "member": "native/recover-near-landing/frames/frame_27456.ppm",
+              "sha256": "7b68797cb850d2f145518cb73aa89daa9dfad3f9fc27a1d435cdc1b18633073e"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27463,
+        "bytes": 46299697,
+        "sha256": "24bc2998f948c0db78141a46e841a2f4d4946e3b41ce26faef935030725baa78",
+        "member": "native/recover-near-landing/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 27337,
+        "bytes": 17155806,
+        "sha256": "6536d1fe0c7f6b5256e50e0ec23a82335c918d016a492cebbd3be2453d9fab06",
+        "member": "pcsx2/walk-centered/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "recover-at-96": {
+          "plan": "method/reference-intermediate-recovery.json",
+          "seed": "near-landing",
+          "input_axes": [
+            "1:lx:65:71",
+            "1:ly:65:71"
+          ],
+          "input_buttons": [
+            "96:cross:8"
+          ],
+          "frame_limit": 288,
+          "seed_sha256": "6536d1fe0c7f6b5256e50e0ec23a82335c918d016a492cebbd3be2453d9fab06",
+          "stop": [
+            27625,
+            135917991045,
+            "frame limit reached"
+          ],
+          "frame": 27625,
+          "state_sha256": "1c9053523c2fee72d204fa8cd32ebe281a7d6ee81b629374da001be700e2feac",
+          "ee_cycle_delta": 1416994560,
+          "captures": [
+            {
+              "member": "pcsx2/recover-at-96/frames/God of War_frame27456.png",
+              "sha256": "8c8f4dfe357dece4d80fe4e9cea6a68cd9b95983c383513c7c1c70f5fc476925"
+            },
+            {
+              "member": "pcsx2/recover-at-96/frames/God of War_frame27616.png",
+              "sha256": "324f1d092cefed065c783b0f1e0bbef0ce2178b8d257394b9481a51c8730cdcc"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27625,
+        "bytes": 17203036,
+        "sha256": "1c9053523c2fee72d204fa8cd32ebe281a7d6ee81b629374da001be700e2feac",
+        "member": "pcsx2/recover-at-96/reference-end.p2s",
+        "ee_ram_sha256": "2510391f1823402631f8f56c11737720a6a7493c71e1a692c475cd430f497638"
+      }
+    }
+  },
+  "observations": [
+    "Reloaded repeats the C1028 state after pressing Cross at relative frame 72. PCSX2 recovers when Cross starts at relative frame 96, from the same reference state and with the same left-stick schedule as C1028.",
+    "The last retained images show Kratos back on the beam beside the save platform in both runtimes. The retained snapshots are per-runtime and both test cards are preserved."
+  ],
+  "limits": [
+    "The Cross press and frame limits differ between sides. This establishes a way to continue both replays. The timing difference remains unexplained and the platform landing and in-game save remain open."
+  ],
+  "relative_inputs_equal": false,
+  "reloaded_minus_pcsx2_ee_cycles": {},
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1029-athens-final-beam-recovery/C1029-athens-final-beam-recovery-proof.zip",
+    "sha256": "73dfa6ce617024a62d59b507364174f2fb10d4d0660f1956302f70a1eb3c6910",
+    "bytes": 45097331,
+    "files": 25
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 260083712
+  },
+  "reproduction": [
+    "Keep C1027-athens-beam-centering/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1027-athens-beam-centering. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1029-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "comparison": "docs/evidence/gow1-athens-landing-recovery-control-c1028.json"
+}

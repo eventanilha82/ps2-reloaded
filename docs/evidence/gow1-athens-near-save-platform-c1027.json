@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "id": "C1027",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-second-beam-recovery-paired-c1025.json",
+  "scope": "GoW I SCUS-97399. The two runners approach the Athens Town Square save platform with the same diagonal controller input.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 26795,
+        "bytes": 46626461,
+        "sha256": "858a0d93662b6e261a7a0551f9fb06f21c9d1f5d0ee9ab522cfd9641b2ad77ca",
+        "member": "native/second-pull-up/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "walk-centered": {
+          "plan": "method/walk-centered.json",
+          "seed": "beam-after-recovery",
+          "input_axes": [
+            "1:lx:65:281",
+            "1:ly:65:281"
+          ],
+          "input_buttons": [],
+          "frame_limit": 284,
+          "seed_sha256": "858a0d93662b6e261a7a0551f9fb06f21c9d1f5d0ee9ab522cfd9641b2ad77ca",
+          "stop": [
+            27080,
+            133236834841,
+            "frame limit reached"
+          ],
+          "frame": 27079,
+          "state_sha256": "af6002c8f3cde4b5b641d4a7dedfe2dd3b8b684ace5d410bf5373620d3bc45e0",
+          "ee_cycle_delta": 1397314079,
+          "captures": [
+            {
+              "member": "native/walk-centered/frames/frame_26816.ppm",
+              "sha256": "5804742e246a4115e6177f5c7eeaf23b61f91fc6e9472b05a41f5ef1e8f8dd9a"
+            },
+            {
+              "member": "native/walk-centered/frames/frame_26944.ppm",
+              "sha256": "573b94e5cfe1fade2cc2b9abe548bf71305d8364d8e5154dcf8127cd190302bd"
+            },
+            {
+              "member": "native/walk-centered/frames/frame_27072.ppm",
+              "sha256": "65ee978c17c5b2e96669ed7c19a91b4d209f4cc052b443f2b0690648b1b1fa3c"
+            }
+          ]
+        },
+        "finish-beam": {
+          "plan": "method/finish-beam.json",
+          "seed": "walk-centered",
+          "input_axes": [
+            "1:lx:65:216",
+            "1:ly:65:216"
+          ],
+          "input_buttons": [],
+          "frame_limit": 384,
+          "seed_sha256": "af6002c8f3cde4b5b641d4a7dedfe2dd3b8b684ace5d410bf5373620d3bc45e0",
+          "stop": [
+            27464,
+            135126160921,
+            "frame limit reached"
+          ],
+          "frame": 27463,
+          "state_sha256": "68e69b57cdd5a75a7b222aa4b2835ba370e0c7cdeec8e654c50673469057adc8",
+          "ee_cycle_delta": 1889326080,
+          "captures": [
+            {
+              "member": "native/finish-beam/frames/frame_27120.ppm",
+              "sha256": "083efccbd5824fe24b438fb821e8c5b59dc077f96e17f7811171fa661a9c5f63"
+            },
+            {
+              "member": "native/finish-beam/frames/frame_27168.ppm",
+              "sha256": "83c84ebcef4e87587835068488cb1ad99b71573673a73af15252682636258ec9"
+            },
+            {
+              "member": "native/finish-beam/frames/frame_27360.ppm",
+              "sha256": "52314f9dfdf0c8293321b002cd82323587f8bdfc57bb4699f07e3f536fab3582"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27079,
+        "bytes": 46402252,
+        "sha256": "af6002c8f3cde4b5b641d4a7dedfe2dd3b8b684ace5d410bf5373620d3bc45e0",
+        "member": "native/walk-centered/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 27053,
+        "bytes": 17199080,
+        "sha256": "796be00f88dcd227eee214522e2b82659bc3711b36eceeb8ab7a2c286e2696a9",
+        "member": "pcsx2/second-pull-up/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "walk-centered": {
+          "plan": "method/walk-centered.json",
+          "seed": "beam-after-recovery",
+          "input_axes": [
+            "1:lx:65:281",
+            "1:ly:65:281"
+          ],
+          "input_buttons": [],
+          "frame_limit": 284,
+          "seed_sha256": "796be00f88dcd227eee214522e2b82659bc3711b36eceeb8ab7a2c286e2696a9",
+          "stop": [
+            27337,
+            134500996485,
+            "frame limit reached"
+          ],
+          "frame": 27337,
+          "state_sha256": "6536d1fe0c7f6b5256e50e0ec23a82335c918d016a492cebbd3be2453d9fab06",
+          "ee_cycle_delta": 1397314080,
+          "captures": [
+            {
+              "member": "pcsx2/walk-centered/frames/God of War_frame27072.png",
+              "sha256": "5ebadf997f82a92ddd58333560a9a15925e9d1dc2cbd9e675c318d0f2b04b0ab"
+            },
+            {
+              "member": "pcsx2/walk-centered/frames/God of War_frame27200.png",
+              "sha256": "f85c7fdb8f9534feb91f8248e2a67ebb889d75cf1ab486438e28e6c10d8d7a23"
+            },
+            {
+              "member": "pcsx2/walk-centered/frames/God of War_frame27328.png",
+              "sha256": "cddebf95aed0c94f9ffb4d53b27b3d0dfd71d58a265e4b2d8fe8ea2fc5d2cedd"
+            }
+          ]
+        },
+        "finish-beam": {
+          "plan": "method/finish-beam.json",
+          "seed": "walk-centered",
+          "input_axes": [
+            "1:lx:65:216",
+            "1:ly:65:216"
+          ],
+          "input_buttons": [],
+          "frame_limit": 384,
+          "seed_sha256": "6536d1fe0c7f6b5256e50e0ec23a82335c918d016a492cebbd3be2453d9fab06",
+          "stop": [
+            27721,
+            136390322565,
+            "frame limit reached"
+          ],
+          "frame": 27721,
+          "state_sha256": "995d9f3f07be786fb49fb3348f8efd775a21c027f5f35af9a1fbff5d53526d45",
+          "ee_cycle_delta": 1889326080,
+          "captures": [
+            {
+              "member": "pcsx2/finish-beam/frames/God of War_frame27360.png",
+              "sha256": "e88de2615c11820a188a482451b38a0df426d776a064ed0be3782bdb9a078e90"
+            },
+            {
+              "member": "pcsx2/finish-beam/frames/God of War_frame27408.png",
+              "sha256": "ad3d308746a0390a36ef7e684fad9dba018fd7b95f4ec6ff63fa06a2adcd7d5b"
+            },
+            {
+              "member": "pcsx2/finish-beam/frames/God of War_frame27600.png",
+              "sha256": "cfabe13f37db5d75cd1d93f23ce45641d2277937ffd6b8eb58c01b2db86de026"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 27337,
+        "bytes": 17155806,
+        "sha256": "6536d1fe0c7f6b5256e50e0ec23a82335c918d016a492cebbd3be2453d9fab06",
+        "member": "pcsx2/walk-centered/reference-end.p2s",
+        "ee_ram_sha256": "9a03d9bb788bc4a1cfcf838f721c6dc86b953fef5dd40d5203ecd080ab1a948d"
+      }
+    }
+  },
+  "observations": [
+    "The first sequence brings Kratos to the narrow span just before the ledge with the glowing save point. Both retained states are on the beam.",
+    "The continuation with the same stick angle shows the grip and ends in the square. The retained states are from before that longer continuation. Both input cards are preserved."
+  ],
+  "limits": [
+    "The near side of the save platform is visible. The landing, the in-game write and the reciprocal loads remain open."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "walk-centered": -1,
+    "finish-beam": 0
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1027-athens-beam-centering/C1027-athens-beam-centering-proof.zip",
+    "sha256": "5c7329055c865fb0a795fafa7f028a999347708de4b2f1e41c6052d81037fdc7",
+    "bytes": 55664268,
+    "files": 43
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 341594112
+  },
+  "reproduction": [
+    "Keep C1025-athens-second-recovery/run.py and its imports, the sealed parent ZIP and qualified.json, the C977 test cards, the C417 reference and the native profile. Keep C871-athens-lower-exit/run.py with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1025-athens-second-recovery. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1027-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
