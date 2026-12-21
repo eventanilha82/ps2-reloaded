@@ -16,6 +16,12 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 | Windows | x86_64 | Direct3D 12 | ZIP `9160551` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | TAR.GZ `9160551` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
+A conferência dos três arquivos de `9160551` verificou 7.927 membros de
+inventário. Os 1.197 arquivos de fonte de cada pacote conferem com a
+árvore Git. Os três incluem o mesmo arquivo fonte do GS fixado, os
+recursos declarados para o backend e os avisos de licença do alvo Rust.
+[Inventário dos três candidatos](evidence/native-delivery-archives-9160551.json).
+
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
 de dependências, compila GoW I e II a partir das ISOs e gera um cache

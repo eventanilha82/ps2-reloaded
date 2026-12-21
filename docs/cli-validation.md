@@ -7,6 +7,16 @@ A evidência distingue sintaxe, efeito no host, execução PS2 própria e jogos.
 Cada resultado mantém sua revisão e plataforma; a cobertura global da M7
 continua aberta.
 
+No conjunto `9160551`, as CLIs extraídas de macOS e Linux repetem a
+matriz sintética de opções e o ciclo incremental. O prazo de 3 s encerra
+o grupo observado do runner. O build cancelado é retomado e as execuções
+passam de uma chamada VU1 interpretada para zero, com RAM, ciclos e cartão
+preservados. A CLI Windows abre numa VM limpa offline, com reparo e
+atualização verificados.
+[Metal](evidence/macos-arm64-current-consumer-c892.json) ·
+[Vulkan](evidence/linux-x86-current-cli-c895.json) ·
+[Instalação Windows](evidence/windows-x86-current-delivery-c889.json).
+
 Em `9fcb76b`, a CLI extraída dos pacotes x86_64 passa em ISO sintética
 na CI, incluindo atualização incremental e recuperação. A primeira
 abertura e o reparo do pacote passam em VMs limpas e offline com Debian

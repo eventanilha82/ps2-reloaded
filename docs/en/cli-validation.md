@@ -49,6 +49,15 @@ check with the corrected script and the ZIP's same launcher records
 expected and observed exit codes of 1 for six invalid limits and one timeout.
 [Metal](../evidence/macos-arm64-delivery-consumer-c867.json) · [Vulkan](../evidence/linux-x86-delivery-cli-c868.json).
 
+At `9160551`, the extracted macOS and Linux CLIs repeat the synthetic
+option matrix and incremental cycle. The 3 s timeout reaps the observed
+runner group. Retrying the cancelled build takes interpreted VU1 calls
+from one to zero while preserving RAM, cycles and the card. The Windows
+CLI opens in a clean offline VM, with repair and upgrade verified.
+[Metal](../evidence/macos-arm64-current-consumer-c892.json) ·
+[Vulkan](../evidence/linux-x86-current-cli-c895.json) ·
+[Windows installation](../evidence/windows-x86-current-delivery-c889.json).
+
 On Windows x86_64, the extracted `67a9c62` CLI passes `build-gs auto --iso`,
 `verify --native-gs` and `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses

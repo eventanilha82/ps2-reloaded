@@ -16,6 +16,12 @@ game executables, cards or developer caches.
 | Windows | x86_64 | Direct3D 12 | `9160551` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | `9160551` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
+The three `9160551` archives verify across 7,927 inventory members.
+All 1,197 source files in each package match the Git tree. The packages
+carry the same pinned GS source archive, the declared backend resources
+and the license notices for the Rust target.
+[Inventory for all three candidates](../evidence/native-delivery-archives-9160551.json).
+
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap
 and builds GoW I and II from the ISOs with a new cache for each game.
