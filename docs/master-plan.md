@@ -1367,8 +1367,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Na entrada do salão, os dois abrem o baú em fases distintas. Em
   retomadas de 168 quadros, os orbes verdes elevam a vida de 23 a 100
   no Reloaded, e os azuis elevam a magia de 19 a 100 no PCSX2. Os
-  cartões ficam íntegros. Mover as estátuas às aberturas e concluir o
-  salão seguem pendentes. [C1073](evidence/gow1-athens-harpy-hall-chest-collection-c1073.json).
+  cartões ficam íntegros. [C1073](evidence/gow1-athens-harpy-hall-chest-collection-c1073.json).
+  No C1076, os mesmos comandos por 144 quadros levam Kratos na direção
+  da piscina nos dois runtimes e deixam a estátua direita nos degraus.
+  No PCSX2, o aviso R2 volta após um golpe de harpia durante a pressão
+  contínua do botão. O último ensaio mostra a tela de morte. O encaixe
+  das estátuas e a saída do salão seguem pendentes.
+  [C1076](evidence/gow1-athens-harpy-hall-grip-c1076.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
