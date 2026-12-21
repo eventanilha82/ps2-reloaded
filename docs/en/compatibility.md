@@ -656,6 +656,13 @@ card copy. In fresh processes, both load the other runtime’s save
 through the menu and return to the temple light.
 [Save and cross-load](../evidence/gow1-athens-temple-save-roundtrip-c1049.json).
 
+Starting from the cross-loaded saves, matching inputs take both
+through the portico and interior stairs to the Harpy Hall introduction.
+Both resume control, cross the pool and reach the platform during combat.
+Both pull the right-hand statue forward on the platform and preserve the
+cards. Placing the statues remains under validation.
+[Hall entrance](../evidence/gow1-athens-temple-interior-c1050.json) · [Pool crossing](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Altar steps](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Right-hand statue](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
+
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "id": "C1051",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-interior-c1050.json",
+  "scope": "GoW I SCUS-97399. Resume the Harpy Hall introduction and compare movement while the harpies remain active.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 4165,
+        "bytes": 43978733,
+        "sha256": "cdfed14834dd937d942384723fcf43b819c192f3cbd973aa83b1cf69adb18d2e",
+        "member": "native/inner-stairs/end.state"
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stages": {
+        "hall-far-end": {
+          "plan": "method/cross-hall.json",
+          "seed": "hall-intro",
+          "input_axes": [
+            "670:ly:0:690",
+            "670:lx:154:160",
+            "910:ry:0:9",
+            "1110:ry:0:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 1450,
+          "seed_sha256": "cdfed14834dd937d942384723fcf43b819c192f3cbd973aa83b1cf69adb18d2e",
+          "stop": [
+            5616,
+            27631379163,
+            "frame limit reached"
+          ],
+          "frame": 5615,
+          "state_sha256": "87b3c4ed9770641ece916b636ea057865f8d75c6b09077d7b3cf70a945d888d0",
+          "ee_cycle_delta": 7134173945,
+          "captures": [
+            {
+              "member": "native/hall-far-end/frames/frame_04590.ppm",
+              "sha256": "719bbf22b1647505bf13fde5323650ea64110df06c89fde32db3494c9c42805c"
+            },
+            {
+              "member": "native/hall-far-end/frames/frame_04930.ppm",
+              "sha256": "33dd14b30a8560bade224a9cef2a1d7fbe753543db5644e78598fae727f725fb"
+            },
+            {
+              "member": "native/hall-far-end/frames/frame_05610.ppm",
+              "sha256": "57e01c41ebbec0a5f8454978164b03073dc648c91875aba4f429f1aba8b77f7c"
+            }
+          ]
+        },
+        "follow-murals": {
+          "plan": "method/follow-murals.json",
+          "seed": "hall-far-end",
+          "input_axes": [
+            "1:lx:255:455",
+            "1:ly:140:455",
+            "110:rx:255:9",
+            "258:rx:255:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 500,
+          "seed_sha256": "87b3c4ed9770641ece916b636ea057865f8d75c6b09077d7b3cf70a945d888d0",
+          "stop": [
+            6116,
+            30091439161,
+            "frame limit reached"
+          ],
+          "frame": 6115,
+          "state_sha256": "dbfea15731a8e5ab70c3329c385fd8f928e336d436dd893bbb5a9062deb99f0d",
+          "ee_cycle_delta": 2460059998,
+          "captures": [
+            {
+              "member": "native/follow-murals/frames/frame_05760.ppm",
+              "sha256": "7c424f0eb80d04fbe1869a62af4f6ebbb60ffaa708f5ae9b9113daf0fc23a401"
+            },
+            {
+              "member": "native/follow-murals/frames/frame_05880.ppm",
+              "sha256": "971721ad9f3243404b07714245893b7062f2b7e7a2530dec0f86ad7bc985e018"
+            },
+            {
+              "member": "native/follow-murals/frames/frame_06060.ppm",
+              "sha256": "686697b021193ae73fcb6884b4d1c6a1ed2e98715e6ef5dc0cd12f6e3c449ebf"
+            }
+          ]
+        },
+        "toward-altar": {
+          "plan": "method/toward-altar.json",
+          "seed": "follow-murals",
+          "input_axes": [
+            "1:ly:200:28",
+            "29:lx:0:376",
+            "29:ly:129:376",
+            "405:lx:40:80",
+            "405:ly:0:80",
+            "150:rx:0:9",
+            "310:rx:0:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 510,
+          "seed_sha256": "dbfea15731a8e5ab70c3329c385fd8f928e336d436dd893bbb5a9062deb99f0d",
+          "stop": [
+            6626,
+            32600700363,
+            "frame limit reached"
+          ],
+          "frame": 6625,
+          "state_sha256": "6b105eb8ce8b24bae58343b050b1fe5e8e0f66ffbb29784815a0ebd6c8be6530",
+          "ee_cycle_delta": 2509261202,
+          "captures": [
+            {
+              "member": "native/toward-altar/frames/frame_06240.ppm",
+              "sha256": "2e695abd2944f7d441623bb1dfdb4884c619b449c273181f5486aad03c018b36"
+            },
+            {
+              "member": "native/toward-altar/frames/frame_06300.ppm",
+              "sha256": "5864b9cbe905e6d43186a1f17622aaf8930a12068124ef1883fe7cb19c2fd72b"
+            },
+            {
+              "member": "native/toward-altar/frames/frame_06600.ppm",
+              "sha256": "643fcdb7a26a8071ed44f88000700110c169930bbab433525f2e297a1a36df39"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 6115,
+        "bytes": 46339704,
+        "sha256": "dbfea15731a8e5ab70c3329c385fd8f928e336d436dd893bbb5a9062deb99f0d",
+        "member": "native/follow-murals/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 4165,
+        "bytes": 15920726,
+        "sha256": "2f4b3546654dba081e589277c371931d9ebf1c05366d5dca082ef48c936ef2da",
+        "member": "pcsx2/inner-stairs/reference-end.p2s"
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "stages": {
+        "hall-far-end": {
+          "plan": "method/cross-hall.json",
+          "seed": "hall-intro",
+          "input_axes": [
+            "670:ly:0:690",
+            "670:lx:154:160",
+            "910:ry:0:9",
+            "1110:ry:0:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 1450,
+          "seed_sha256": "2f4b3546654dba081e589277c371931d9ebf1c05366d5dca082ef48c936ef2da",
+          "stop": [
+            5615,
+            27626149845,
+            "frame limit reached"
+          ],
+          "frame": 5615,
+          "state_sha256": "262e4795f7ae04e8ba4b30f388d3a58fc9cb794f516cace94257deb8f5304b95",
+          "ee_cycle_delta": 7134173984,
+          "captures": [
+            {
+              "member": "pcsx2/hall-far-end/frames/God of War_frame04590.png",
+              "sha256": "f1dc0fea9fdc3d0934642355d3438fa1a3bf07401c9f1b44e3ad78695b2b850f"
+            },
+            {
+              "member": "pcsx2/hall-far-end/frames/God of War_frame04930.png",
+              "sha256": "4b744f9a0b8998cc828d10dc964268e87dc4aa6b572248beba3a4df061e5196f"
+            },
+            {
+              "member": "pcsx2/hall-far-end/frames/God of War_frame05610.png",
+              "sha256": "0efd08b5f241e8497696b52c57d3b2a31a4f11a4360b1cbf87c8b1165ad0251c"
+            }
+          ]
+        },
+        "follow-murals": {
+          "plan": "method/follow-murals.json",
+          "seed": "hall-far-end",
+          "input_axes": [
+            "1:lx:255:455",
+            "1:ly:140:455",
+            "110:rx:255:9",
+            "258:rx:255:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 500,
+          "seed_sha256": "262e4795f7ae04e8ba4b30f388d3a58fc9cb794f516cace94257deb8f5304b95",
+          "stop": [
+            6115,
+            30086209845,
+            "frame limit reached"
+          ],
+          "frame": 6115,
+          "state_sha256": "4e4a81eb75d910900874a084723b2fc2b2fa6d75ce904a8dd43777c5ae774b92",
+          "ee_cycle_delta": 2460060000,
+          "captures": [
+            {
+              "member": "pcsx2/follow-murals/frames/God of War_frame05760.png",
+              "sha256": "dac6072fc931a01ccd6ee1ac378f07b550f341183abb4ee07c934659e4377368"
+            },
+            {
+              "member": "pcsx2/follow-murals/frames/God of War_frame05880.png",
+              "sha256": "d7cfe4b843a2880a1d633db130bc97a28d3831d238b720df7fea5dd0f498f2ea"
+            },
+            {
+              "member": "pcsx2/follow-murals/frames/God of War_frame06060.png",
+              "sha256": "4f807f9852a13cd8d913bb7d0b18301ec9b48b10f506be8d4625234d002eb3d3"
+            }
+          ]
+        },
+        "toward-altar": {
+          "plan": "method/toward-altar.json",
+          "seed": "follow-murals",
+          "input_axes": [
+            "1:ly:200:28",
+            "29:lx:0:376",
+            "29:ly:129:376",
+            "405:lx:40:80",
+            "405:ly:0:80",
+            "150:rx:0:9",
+            "310:rx:0:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 510,
+          "seed_sha256": "4e4a81eb75d910900874a084723b2fc2b2fa6d75ce904a8dd43777c5ae774b92",
+          "stop": [
+            6625,
+            32595471045,
+            "frame limit reached"
+          ],
+          "frame": 6625,
+          "state_sha256": "27d9672a27fefe261ce8a8af6296de070f851bcaf6cdadec632895b546e2b32d",
+          "ee_cycle_delta": 2509261200,
+          "captures": [
+            {
+              "member": "pcsx2/toward-altar/frames/God of War_frame06240.png",
+              "sha256": "e949cc0c6dc58112ac1a675d2e5486b63948b87b3743b2ea6664204c5d71941b"
+            },
+            {
+              "member": "pcsx2/toward-altar/frames/God of War_frame06300.png",
+              "sha256": "bc35e8f79d93d4584d4d58aab2cafbebab5b0c9ff2ef8f0c84e44d6422173ac8"
+            },
+            {
+              "member": "pcsx2/toward-altar/frames/God of War_frame06600.png",
+              "sha256": "ba7423c37f478dd6de33c39549094b1b4f26c078f98a5fbf3e81618d35bccf65"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 6115,
+        "bytes": 16141875,
+        "sha256": "4e4a81eb75d910900874a084723b2fc2b2fa6d75ce904a8dd43777c5ae774b92",
+        "member": "pcsx2/follow-murals/reference-end.p2s",
+        "ee_ram_sha256": "9a21764d8872c831729ec68d80314d75863a3b13a76c605feac624e1b3c0e2b1"
+      }
+    }
+  },
+  "observations": [
+    "Both finish the introduction, regain control, and reach the mural wall while harpies are visible.",
+    "The next shared route crosses the rectangular pool and reaches the side with the broken wall opening. The reverse trial crosses back toward the opposite mural wall.",
+    "The retained frame-6115 states keep health at 23 in Reloaded and 21 in PCSX2. Both copied C1049 cards retain their hashes."
+  ],
+  "limits": [
+    "The proof covers the introduction and pool crossings. Reaching the statues and stopping the harpies remain open."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "hall-far-end": -39,
+    "follow-murals": -2,
+    "toward-altar": 2
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1051-athens-harpy-hall-statues/C1051-athens-harpy-hall-statues-proof.zip",
+    "sha256": "55871a14ef73794b6247aa6730aac8a292441221b84cd1c25554077280791b64",
+    "bytes": 58440618,
+    "files": 63
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 460910592
+  },
+  "reproduction": [
+    "Keep the C1050 proof and qualified index, the crossed C1049 card proof and index, the C1050/C1033/C1030 replay imports and C871 guard, the C417 reference and the native profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1050-athens-temple-interior. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1051-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "ee_cycle_delta_method": "For each leg, compare the changes in the published stop counters from its starting counter. Subtract the PCSX2 change from the Reloaded change."
+}

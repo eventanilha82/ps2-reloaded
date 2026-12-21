@@ -652,6 +652,13 @@ cópia do cartão. Em processos iniciados do zero, cada um abre pelo
 menu a gravação feita pelo outro e volta à luz do templo.
 [Gravação e carga cruzada](evidence/gow1-athens-temple-save-roundtrip-c1049.json).
 
+A partir das cargas cruzadas, as mesmas entradas levam os dois pelo
+pórtico e pela escadaria interna até a cinemática do salão das harpias.
+Na retomada, ambos cruzam a piscina e chegam à plataforma durante o
+combate. Os dois puxam a estátua da direita para a frente e mantêm
+os cartões íntegros. O encaixe das estátuas segue em validação.
+[Entrada do salão](evidence/gow1-athens-temple-interior-c1050.json) · [Travessia da piscina](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Degraus do altar](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Estátua da direita](evidence/gow1-athens-harpy-hall-statue-c1053.json).
+
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

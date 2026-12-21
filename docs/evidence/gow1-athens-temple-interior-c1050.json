@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "id": "C1050",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-save-roundtrip-c1049.json",
+  "scope": "GoW I SCUS-97399. Continue from the freshly cross-loaded Temple of the Oracle save into the Harpy Hall.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 2700,
+        "bytes": 45476462,
+        "sha256": "38b4cd28370f1a0fe40bb00ed807f5f8184dea447e39bb182aa0147ffcc86a47",
+        "member": "pcsx2/load-native/end.state"
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stages": {
+        "upper-landing": {
+          "plan": "method/upper-landing.json",
+          "seed": "temple-fresh-load",
+          "input_axes": [
+            "1:lx:220:94",
+            "1:ly:16:94",
+            "95:lx:198:101",
+            "95:ly:0:101",
+            "196:ly:0:137"
+          ],
+          "input_buttons": [],
+          "frame_limit": 360,
+          "seed_sha256": "38b4cd28370f1a0fe40bb00ed807f5f8184dea447e39bb182aa0147ffcc86a47",
+          "stop": [
+            3061,
+            15060472566,
+            "frame limit reached"
+          ],
+          "frame": 3060,
+          "state_sha256": "be4dbd4d16801143a49f729c37ec7ce8444af904e02edae08c3ba3baa094fe57",
+          "ee_cycle_delta": 1771243204,
+          "captures": [
+            {
+              "member": "native/upper-landing/frames/frame_02835.ppm",
+              "sha256": "59dee0e62a9a70a4f6b4e79c4b4a1cdf7640054f2ef3785e98035962794f75cd"
+            },
+            {
+              "member": "native/upper-landing/frames/frame_03015.ppm",
+              "sha256": "fb6a114763907ff1100ac303b428ad94cddb978edad9354f823e7f0749e2046f"
+            }
+          ]
+        },
+        "portico": {
+          "plan": "method/portico.json",
+          "seed": "upper-landing",
+          "input_axes": [
+            "1:lx:174:34",
+            "1:ly:247:34",
+            "35:lx:255:197",
+            "35:ly:123:197",
+            "232:lx:183:106",
+            "232:ly:0:106"
+          ],
+          "input_buttons": [],
+          "frame_limit": 385,
+          "seed_sha256": "be4dbd4d16801143a49f729c37ec7ce8444af904e02edae08c3ba3baa094fe57",
+          "stop": [
+            3446,
+            16954718763,
+            "frame limit reached"
+          ],
+          "frame": 3445,
+          "state_sha256": "a049367e73bd9a8a21bc4f37e431eade9f852536d51e408be340d2585b10503d",
+          "ee_cycle_delta": 1894246197,
+          "captures": [
+            {
+              "member": "native/portico/frames/frame_03330.ppm",
+              "sha256": "d218538a3f4d5848f9568d60733cd87f47fb35aeee06a843980e2872c95dc185"
+            },
+            {
+              "member": "native/portico/frames/frame_03420.ppm",
+              "sha256": "3d057f645b71441824289a35fbf3e57dee72bc71408323d8b1c16bfada35ee7b"
+            }
+          ]
+        },
+        "inner-stairs": {
+          "plan": "method/inner-stairs.json",
+          "seed": "portico",
+          "input_axes": [
+            "1:lx:88:22",
+            "1:ly:0:620"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "a049367e73bd9a8a21bc4f37e431eade9f852536d51e408be340d2585b10503d",
+          "stop": [
+            4166,
+            20497205218,
+            "frame limit reached"
+          ],
+          "frame": 4165,
+          "state_sha256": "cdfed14834dd937d942384723fcf43b819c192f3cbd973aa83b1cf69adb18d2e",
+          "ee_cycle_delta": 3542486455,
+          "captures": [
+            {
+              "member": "native/inner-stairs/frames/frame_03960.ppm",
+              "sha256": "707c0bc31787152a56904bd5c42bd56782a44a1598d0238a8c5c3277fbaf7ba7"
+            },
+            {
+              "member": "native/inner-stairs/frames/frame_04050.ppm",
+              "sha256": "3aec48a557e6283f0fe51cf02554327a59823131042becfa7cdafc41c55d9aed"
+            },
+            {
+              "member": "native/inner-stairs/frames/frame_04140.ppm",
+              "sha256": "9c16da83439d838b32fd57e002ec41da9ddbc98ff67272248e3affc2808b8978"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 4165,
+        "bytes": 43978733,
+        "sha256": "cdfed14834dd937d942384723fcf43b819c192f3cbd973aa83b1cf69adb18d2e",
+        "member": "native/inner-stairs/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 2700,
+        "bytes": 13846981,
+        "sha256": "834e93ecdc40acf7900880369acbfdaf8cbd763151305a5d7dac7d13baa7bd62",
+        "member": "native/load-pcsx2/reference-end.p2s"
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "stages": {
+        "upper-landing": {
+          "plan": "method/upper-landing.json",
+          "seed": "temple-fresh-load",
+          "input_axes": [
+            "1:lx:220:94",
+            "1:ly:16:94",
+            "95:lx:198:101",
+            "95:ly:0:101",
+            "196:ly:0:137"
+          ],
+          "input_buttons": [],
+          "frame_limit": 360,
+          "seed_sha256": "834e93ecdc40acf7900880369acbfdaf8cbd763151305a5d7dac7d13baa7bd62",
+          "stop": [
+            3060,
+            15055242591,
+            "frame limit reached"
+          ],
+          "frame": 3060,
+          "state_sha256": "f76cbd11925ab85b77e671c766aaf359796e69238bb7ff6317fba9a37ede2213",
+          "ee_cycle_delta": 1771243200,
+          "captures": [
+            {
+              "member": "pcsx2/upper-landing/frames/God of War_frame02835.png",
+              "sha256": "d37ccfdaadfb06f940c5f060bb1a6cbf3b99eea3c882d44b4266156d584860d9"
+            },
+            {
+              "member": "pcsx2/upper-landing/frames/God of War_frame03015.png",
+              "sha256": "21e713f8e53cda5b8246e72fb4f470ddbcf36ed2379d6a8ca201eca383d75a62"
+            }
+          ]
+        },
+        "portico": {
+          "plan": "method/portico.json",
+          "seed": "upper-landing",
+          "input_axes": [
+            "1:lx:174:34",
+            "1:ly:247:34",
+            "35:lx:255:197",
+            "35:ly:123:197",
+            "232:lx:183:106",
+            "232:ly:0:106"
+          ],
+          "input_buttons": [],
+          "frame_limit": 385,
+          "seed_sha256": "f76cbd11925ab85b77e671c766aaf359796e69238bb7ff6317fba9a37ede2213",
+          "stop": [
+            3445,
+            16949488791,
+            "frame limit reached"
+          ],
+          "frame": 3445,
+          "state_sha256": "fb44edc772a60deb0896130b7f0090d105c35561ab3aa581688b1076ff5bf810",
+          "ee_cycle_delta": 1894246200,
+          "captures": [
+            {
+              "member": "pcsx2/portico/frames/God of War_frame03330.png",
+              "sha256": "c171593aee1c5232e19f8c9cf897f5d2a5628a4cd7c5b0ebac7706090866e38a"
+            },
+            {
+              "member": "pcsx2/portico/frames/God of War_frame03420.png",
+              "sha256": "df237d8dde1cd28f410c1fca2d6bf0f6c784c6d1eda1d5a31be0a12d2271031b"
+            }
+          ]
+        },
+        "inner-stairs": {
+          "plan": "method/inner-stairs.json",
+          "seed": "portico",
+          "input_axes": [
+            "1:lx:88:22",
+            "1:ly:0:620"
+          ],
+          "input_buttons": [],
+          "frame_limit": 720,
+          "seed_sha256": "fb44edc772a60deb0896130b7f0090d105c35561ab3aa581688b1076ff5bf810",
+          "stop": [
+            4165,
+            20491975861,
+            "frame limit reached"
+          ],
+          "frame": 4165,
+          "state_sha256": "2f4b3546654dba081e589277c371931d9ebf1c05366d5dca082ef48c936ef2da",
+          "ee_cycle_delta": 3542487070,
+          "captures": [
+            {
+              "member": "pcsx2/inner-stairs/frames/God of War_frame03960.png",
+              "sha256": "a9d0152a84ae9d81b04e8f9a04f682cd6db12424ba373c94d75be0b663208ee8"
+            },
+            {
+              "member": "pcsx2/inner-stairs/frames/God of War_frame04050.png",
+              "sha256": "572b64709f83ebaea9d3e697622295eac7648818132e0045922da1e68e720911"
+            },
+            {
+              "member": "pcsx2/inner-stairs/frames/God of War_frame04140.png",
+              "sha256": "0e5de794f8c0619bce7c626de0979b051f84bb852e7f850fe562d15c87e45562"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 4165,
+        "bytes": 15920726,
+        "sha256": "2f4b3546654dba081e589277c371931d9ebf1c05366d5dca082ef48c936ef2da",
+        "member": "pcsx2/inner-stairs/reference-end.p2s",
+        "ee_ram_sha256": "833f8e2361f976361f6bcf40cf82372e7c72ada18ecbedd8e8f5935547fed6fd"
+      }
+    }
+  },
+  "observations": [
+    "The same inputs take both through the upper landing and portico and up the interior stairs.",
+    "The matched frame-3960 samples show Kratos at the hall entrance. At frame 4140 both show a broken wall opening in the introductory scene.",
+    "Both continuations stop inside that scene at frame 4165. The two copied and mounted C1049 cards retain their hashes."
+  ],
+  "limits": [
+    "The retained checkpoints are inside the introductory scene. Active combat, the statues and the remaining campaign are separate tests."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "upper-landing": 4,
+    "portico": -3,
+    "inner-stairs": -615
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1050-athens-temple-interior/C1050-athens-temple-interior-proof.zip",
+    "sha256": "12d769ca1de90f8257768fc313a68535212053a1345de1474114159390a1a3fb",
+    "bytes": 51917945,
+    "files": 64
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 438726656
+  },
+  "reproduction": [
+    "Keep the C1049 proof and qualified index, the C1033/C1030/C870/C823 replay helpers and C871 guard, the C417 reference and the pinned native profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1049-athens-temple-save-roundtrip. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1050-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "ee_cycle_delta_method": "For each paired leg, compare its published stop counter against its starting counter and subtract the PCSX2 interval."
+}

@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "id": "C1052",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-harpy-hall-pool-c1051.json",
+  "scope": "GoW I SCUS-97399. Compare the approach from the rectangular pool to the stairs below the shield statues in the Harpy Hall.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 6115,
+        "bytes": 46339704,
+        "sha256": "dbfea15731a8e5ab70c3329c385fd8f928e336d436dd893bbb5a9062deb99f0d",
+        "member": "native/follow-murals/end.state"
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stages": {
+        "center-pool": {
+          "plan": "method/center-pool.json",
+          "seed": "pool-edge",
+          "input_axes": [
+            "1:ly:200:28",
+            "29:lx:0:142",
+            "29:ly:129:142"
+          ],
+          "input_buttons": [],
+          "frame_limit": 210,
+          "seed_sha256": "dbfea15731a8e5ab70c3329c385fd8f928e336d436dd893bbb5a9062deb99f0d",
+          "stop": [
+            6326,
+            31124664361,
+            "frame limit reached"
+          ],
+          "frame": 6325,
+          "state_sha256": "b394f0100da4fdcb7461516365eab6cb72c704735fd70a0e5d8489ffcfab5cfc",
+          "ee_cycle_delta": 1033225200,
+          "captures": [
+            {
+              "member": "native/center-pool/frames/frame_06308.ppm",
+              "sha256": "e8dd55cc6f56471f6fa24f7bbbe5b46831d1538df62139b1897ffd8b7b5c91c5"
+            }
+          ]
+        },
+        "length-of-pool": {
+          "plan": "method/length-of-pool.json",
+          "seed": "center-pool",
+          "input_axes": [
+            "1:ly:0:368",
+            "2:ry:0:9",
+            "151:ry:0:9",
+            "285:ry:0:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 390,
+          "seed_sha256": "b394f0100da4fdcb7461516365eab6cb72c704735fd70a0e5d8489ffcfab5cfc",
+          "stop": [
+            6716,
+            33043511161,
+            "frame limit reached"
+          ],
+          "frame": 6715,
+          "state_sha256": "bb792f17a6c0c19a61e4b3d938aec38034413a210a8d289a6a34e019307a30e1",
+          "ee_cycle_delta": 1918846800,
+          "captures": [
+            {
+              "member": "native/length-of-pool/frames/frame_06660.ppm",
+              "sha256": "0f1eedaf11c6af968fa1e8047238e2a82607f11db9539d8b2243d2416283506e"
+            }
+          ]
+        },
+        "altar-steps": {
+          "plan": "method/altar-steps.json",
+          "seed": "length-of-pool",
+          "input_axes": [
+            "1:ly:255:31",
+            "1:lx:186:31",
+            "32:lx:255:168",
+            "32:ly:140:168",
+            "200:lx:175:104",
+            "200:ly:0:104"
+          ],
+          "input_buttons": [],
+          "frame_limit": 350,
+          "seed_sha256": "bb792f17a6c0c19a61e4b3d938aec38034413a210a8d289a6a34e019307a30e1",
+          "stop": [
+            7066,
+            34765553163,
+            "frame limit reached"
+          ],
+          "frame": 7065,
+          "state_sha256": "c38a02b8411693f44f701b0c07416267d2b35daa100aa93065c343633362ee16",
+          "ee_cycle_delta": 1722042002,
+          "captures": [
+            {
+              "member": "native/altar-steps/frames/frame_06850.ppm",
+              "sha256": "887073a05728870560bda03c66771a87b6e0dd1211579aec3fc474e80663f98f"
+            },
+            {
+              "member": "native/altar-steps/frames/frame_07050.ppm",
+              "sha256": "0854120c5a83c0b1517f5d218d3da4f2fbd0312666d44b652dec8c615b93f853"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 7065,
+        "bytes": 45647591,
+        "sha256": "c38a02b8411693f44f701b0c07416267d2b35daa100aa93065c343633362ee16",
+        "member": "native/altar-steps/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 6115,
+        "bytes": 16141875,
+        "sha256": "4e4a81eb75d910900874a084723b2fc2b2fa6d75ce904a8dd43777c5ae774b92",
+        "member": "pcsx2/follow-murals/reference-end.p2s"
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "stages": {
+        "center-pool": {
+          "plan": "method/center-pool.json",
+          "seed": "pool-edge",
+          "input_axes": [
+            "1:ly:200:28",
+            "29:lx:0:142",
+            "29:ly:129:142"
+          ],
+          "input_buttons": [],
+          "frame_limit": 210,
+          "seed_sha256": "4e4a81eb75d910900874a084723b2fc2b2fa6d75ce904a8dd43777c5ae774b92",
+          "stop": [
+            6325,
+            31119435045,
+            "frame limit reached"
+          ],
+          "frame": 6325,
+          "state_sha256": "1787cd53355b3b53ce1bf2b653c47afe1b78497a8f9cad80fc7dbc4e5dfc4d1a",
+          "ee_cycle_delta": 1033225200,
+          "captures": [
+            {
+              "member": "pcsx2/center-pool/frames/God of War_frame06308.png",
+              "sha256": "c0fcb93ed362c79e7e6d11a3e7a1f6ba9b850e6dbae7ba70012223c66596a72c"
+            }
+          ]
+        },
+        "length-of-pool": {
+          "plan": "method/length-of-pool.json",
+          "seed": "center-pool",
+          "input_axes": [
+            "1:ly:0:368",
+            "2:ry:0:9",
+            "151:ry:0:9",
+            "285:ry:0:9"
+          ],
+          "input_buttons": [],
+          "frame_limit": 390,
+          "seed_sha256": "1787cd53355b3b53ce1bf2b653c47afe1b78497a8f9cad80fc7dbc4e5dfc4d1a",
+          "stop": [
+            6715,
+            33038281845,
+            "frame limit reached"
+          ],
+          "frame": 6715,
+          "state_sha256": "f85c4fef7ff55e16ff2b4c52a0cd58222b50d9aad9e4141528c8d0a5602fba4d",
+          "ee_cycle_delta": 1918846800,
+          "captures": [
+            {
+              "member": "pcsx2/length-of-pool/frames/God of War_frame06660.png",
+              "sha256": "1b46afb28b0eb7e3dceee382dbed3dde6e157da81d26c1e51d7cc9a61bd58855"
+            }
+          ]
+        },
+        "altar-steps": {
+          "plan": "method/altar-steps.json",
+          "seed": "length-of-pool",
+          "input_axes": [
+            "1:ly:255:31",
+            "1:lx:186:31",
+            "32:lx:255:168",
+            "32:ly:140:168",
+            "200:lx:175:104",
+            "200:ly:0:104"
+          ],
+          "input_buttons": [],
+          "frame_limit": 350,
+          "seed_sha256": "f85c4fef7ff55e16ff2b4c52a0cd58222b50d9aad9e4141528c8d0a5602fba4d",
+          "stop": [
+            7065,
+            34760323845,
+            "frame limit reached"
+          ],
+          "frame": 7065,
+          "state_sha256": "1108ab67fa26afff61b1947713f5b325c5fb0164643002c256f59d39025b8a6c",
+          "ee_cycle_delta": 1722042000,
+          "captures": [
+            {
+              "member": "pcsx2/altar-steps/frames/God of War_frame06850.png",
+              "sha256": "3fa5652d3b58678ade4afc28259dd136ddb8404626df9921ac03ac9a56a9ba80"
+            },
+            {
+              "member": "pcsx2/altar-steps/frames/God of War_frame07050.png",
+              "sha256": "7e545fe30b1e635ebb17dc383c309db7475630d0f005738eeef849b0a8d06118"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 7065,
+        "bytes": 15668720,
+        "sha256": "1108ab67fa26afff61b1947713f5b325c5fb0164643002c256f59d39025b8a6c",
+        "member": "pcsx2/altar-steps/reference-end.p2s",
+        "ee_ram_sha256": "5184833f27484478c9ad4d0e1795ef72475cc4575c526c9079789d4204e1e6c9"
+      }
+    }
+  },
+  "observations": [
+    "At frame 6308, both stand near the center of the pool. At frame 6660, both reach the corner at the left side of the altar base.",
+    "At frame 6850, both run across the steps beneath the two shield statues. At frame 7050, both are by the pillar at the other side of the altar with harpies still active.",
+    "The retained frame-7065 states have health 21 in Reloaded and 16 in PCSX2. The copied C1049 memory cards retain their original hashes."
+  ],
+  "limits": [
+    "This comparison covers movement below the raised platform. Reaching the statues, moving them and stopping the harpies remain open."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "center-pool": 0,
+    "length-of-pool": 0,
+    "altar-steps": 2
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1052-athens-harpy-hall-altar/C1052-athens-harpy-hall-altar-proof.zip",
+    "sha256": "1f6181fc1a811153332e04e48ce950f82480669a8285f03a0243b3354e0e575d",
+    "bytes": 50356766,
+    "files": 57
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 433561600
+  },
+  "reproduction": [
+    "Keep the C1051 proof and qualified index, the crossed C1049 card proof and index, the C1051/C1050 replay imports and C871 guard, the C417 reference and the native profile.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1051-athens-harpy-hall-statues. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1052-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "ee_cycle_delta_method": "For each leg, compare the changes in the published stop counters from its starting counter. Subtract the PCSX2 change from the Reloaded change."
+}

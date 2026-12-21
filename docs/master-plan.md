@@ -1345,6 +1345,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Em processos novos, ambos carregam pelo menu a gravação do outro
   e voltam à luz do templo. Os cartões de origem ficam íntegros.
   [C1049](evidence/gow1-athens-temple-save-roundtrip-c1049.json).
+  No C1050, os estados da carga cruzada seguem com as mesmas entradas
+  até a cinemática do salão das harpias. No C1051, os dois voltam ao
+  controle e cruzam a piscina com harpias ativas. Os estados retidos
+  ficam junto à parede lateral. No C1052, os dois passam pelo centro da
+  piscina e cruzam os degraus abaixo das estátuas. No C1053, eles sobem
+  à plataforma e puxam a estátua da direita para a frente. Os cartões
+  ficam íntegros. Levar as estátuas até as aberturas segue pendente.
+  [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1337,6 +1337,14 @@ open while independent work may continue.
   card copy. Both load the other runtime’s save through the menu
   in fresh processes and return to the temple light. Both source
   cards remain intact. [C1049](../evidence/gow1-athens-temple-save-roundtrip-c1049.json).
+  In C1050, both cross-loaded states proceed with matching inputs to
+  the Harpy Hall introduction. In C1051, both regain control and cross
+  the pool with active harpies. The retained states are by the side
+  wall. In C1052, both pass through the pool center and cross the steps
+  below the statues. In C1053, both reach the platform and pull the
+  right-hand statue forward on the platform. The cards stay intact.
+  Moving the statues to the openings is still pending.
+  [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
