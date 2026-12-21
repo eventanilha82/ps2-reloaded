@@ -1333,6 +1333,18 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   petrificação idênticas às do controle em cada runtime e também
   exibem a morte. Os checkpoints no quadro 9.827 preservam o combate
   antes do raio. [C1045](evidence/gow1-athens-temple-gorgon-c1045.json).
+  No C1046, antecipar a alternância em 104 quadros recupera o controle
+  nos dois runtimes. Dois trechos com entradas iguais completam o
+  combate e acionam a cinemática seguinte. Os cartões ficam íntegros.
+  [C1046](evidence/gow1-athens-temple-gaze-timing-c1046.json).
+  No C1047, ambos retomam a cena do coveiro e contornam o muro até
+  a escadaria. No C1048, as mesmas entradas sobem à luz de gravação,
+  acionam R2 e Cruz e abrem a lista de arquivos no cartão de memória.
+  [C1047](evidence/gow1-athens-temple-stair-base-c1047.json) · [C1048](evidence/gow1-athens-temple-save-menu-c1048.json).
+  No C1049, cada runtime grava *Temple of the Oracle* em sua cópia.
+  Em processos novos, ambos carregam pelo menu a gravação do outro
+  e voltam à luz do templo. Os cartões de origem ficam íntegros.
+  [C1049](evidence/gow1-athens-temple-save-roundtrip-c1049.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "id": "C1046",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-gorgon-c1045.json",
+  "scope": "GoW I SCUS-97399. Apply the lateral stick sequence at the earlier Gorgon prompt and continue through the courtyard fight.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 9827,
+        "bytes": 45047015,
+        "sha256": "9749cef0934dd41235329cd733e7e83e794360e74b042c4f695a250b7ba3d08a",
+        "member": "native/melee/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "early-shake": {
+          "plan": "method/early-shake-native.json",
+          "seed": "before-gaze",
+          "frame_limit": 540,
+          "seed_sha256": "9749cef0934dd41235329cd733e7e83e794360e74b042c4f695a250b7ba3d08a",
+          "stop": [
+            10368,
+            51011789402,
+            "frame limit reached"
+          ],
+          "frame": 10367,
+          "state_sha256": "8558f99405406ad61825af994e61dfbf553a93bd1ccf6aae0955e0ef3761dfc3",
+          "ee_cycle_delta": 2656864795,
+          "captures": [
+            {
+              "member": "native/early-shake/frames/frame_10100.ppm",
+              "sha256": "cf5e7895b3f7a4e803b115818359bd46420c7784cca42c6cf70b8dad4ee2a7cb"
+            },
+            {
+              "member": "native/early-shake/frames/frame_10200.ppm",
+              "sha256": "28fdc60720da0fdb8dbc69ae2851132c3c459e8828ce912e3c1d81162ab0d377"
+            },
+            {
+              "member": "native/early-shake/frames/frame_10300.ppm",
+              "sha256": "b62848d7a2ac278fb487f1c35b0b2e8cec2a156cc8a9de64280b2507fdffbd0c"
+            }
+          ],
+          "plan_sha256": "a7468bf48bae9b5b2ab25207b9040e1dbfbb5c26b8b4b11a4d55eaf792d7709b",
+          "input_events": {
+            "buttons": 26,
+            "axes": 45
+          }
+        },
+        "pressure": {
+          "plan": "method/pressure.json",
+          "seed": "early-shake",
+          "frame_limit": 1350,
+          "seed_sha256": "8558f99405406ad61825af994e61dfbf553a93bd1ccf6aae0955e0ef3761dfc3",
+          "stop": [
+            11718,
+            57653951406,
+            "frame limit reached"
+          ],
+          "frame": 11717,
+          "state_sha256": "9ffdcf05f50ff6fff178ecb6c548104663ee5a32bdd751c1ead045bc71820a59",
+          "ee_cycle_delta": 6642162004,
+          "captures": [
+            {
+              "member": "native/pressure/frames/frame_10800.ppm",
+              "sha256": "9e4f0f5998dbac65085a900a388d6c947a8576e3e47e1f04eedfb799246995fa"
+            },
+            {
+              "member": "native/pressure/frames/frame_11700.ppm",
+              "sha256": "1aed51f6b075186ae1b83a1f1af0a56af3640719e502cbccad75763822c14045"
+            }
+          ],
+          "plan_sha256": "91a1cb8c892f0b86fe44c78775ffa31decc6c5b001bc100b5ea2968897ef960b",
+          "input_events": {
+            "buttons": 58,
+            "axes": 292
+          }
+        },
+        "strike-gorgon": {
+          "plan": "method/strike-gorgon.json",
+          "seed": "pressure",
+          "frame_limit": 2160,
+          "seed_sha256": "9ffdcf05f50ff6fff178ecb6c548104663ee5a32bdd751c1ead045bc71820a59",
+          "stop": [
+            13878,
+            68281410697,
+            "frame limit reached"
+          ],
+          "frame": 13877,
+          "state_sha256": "5f810a8fd101075cb49e833aebd57e4943c354fcb374ac9a36762b56998f0ed3",
+          "ee_cycle_delta": 10627459291,
+          "captures": [
+            {
+              "member": "native/strike-gorgon/frames/frame_12240.ppm",
+              "sha256": "40808a086145901891eacbc744fead58384abe75dae0ad250e4d12d9c2d694d3"
+            },
+            {
+              "member": "native/strike-gorgon/frames/frame_13200.ppm",
+              "sha256": "06b22fa2364bf1c3183078a09179e554edae81748b15025a94879c633bcedae6"
+            },
+            {
+              "member": "native/strike-gorgon/frames/frame_13680.ppm",
+              "sha256": "34c858e6b957548aa2901aff2bd762fec605bafcc1f0c37c96be60d128ae77a3"
+            }
+          ],
+          "plan_sha256": "b03a352cade4e6d39469da403fc7d6aab2ed0d40d5999cc80f4586fe30af6fdf",
+          "input_events": {
+            "buttons": 84,
+            "axes": 516
+          }
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 13877,
+        "bytes": 43555325,
+        "sha256": "5f810a8fd101075cb49e833aebd57e4943c354fcb374ac9a36762b56998f0ed3",
+        "member": "native/strike-gorgon/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 9827,
+        "bytes": 15012216,
+        "sha256": "4886750e699928031c25eb8b29e7408fd8541feb5399d99a34f91ead4f56f5fa",
+        "member": "pcsx2/melee/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "early-shake": {
+          "plan": "method/early-shake-pcsx2.json",
+          "seed": "before-gaze",
+          "frame_limit": 840,
+          "seed_sha256": "4886750e699928031c25eb8b29e7408fd8541feb5399d99a34f91ead4f56f5fa",
+          "stop": [
+            10667,
+            52482596085,
+            "frame limit reached"
+          ],
+          "frame": 10667,
+          "state_sha256": "ba8dbd398a5bdf5d537ac1ef18820036deb34a96b437fb3630d470e49ac72aac",
+          "ee_cycle_delta": 4132900800,
+          "captures": [
+            {
+              "member": "pcsx2/early-shake/frames/God of War_frame10300.png",
+              "sha256": "c14d65591800daf909262f9f5b8062862bd803503dd28f700559a271ec92d552"
+            },
+            {
+              "member": "pcsx2/early-shake/frames/God of War_frame10400.png",
+              "sha256": "6ad2b01bac655aff485fa1086e01494c34f189e15fe1da5e8613b8ab398f7f8e"
+            },
+            {
+              "member": "pcsx2/early-shake/frames/God of War_frame10500.png",
+              "sha256": "a7b5e0a255f50dbacf5548b74130792a60618a4682b5d11f028f2bd6602ea343"
+            },
+            {
+              "member": "pcsx2/early-shake/frames/God of War_frame10600.png",
+              "sha256": "8daffd9de47c9f47239527ca398f4fee691db1c5e1d82bc002e0df158e99b1b6"
+            }
+          ],
+          "plan_sha256": "689bdd921a23730814f5c231353634679a0c048e713cd8bd9539ac8a4cdf7ee5",
+          "input_events": {
+            "buttons": 41,
+            "axes": 53
+          }
+        },
+        "pressure": {
+          "plan": "method/pressure.json",
+          "seed": "early-shake",
+          "frame_limit": 1350,
+          "seed_sha256": "ba8dbd398a5bdf5d537ac1ef18820036deb34a96b437fb3630d470e49ac72aac",
+          "stop": [
+            12017,
+            59124758085,
+            "frame limit reached"
+          ],
+          "frame": 12017,
+          "state_sha256": "2054e724738152bb7509c026f16eab4541937cc7566a940193f481b6f3de3ea1",
+          "ee_cycle_delta": 6642162000,
+          "captures": [
+            {
+              "member": "pcsx2/pressure/frames/God of War_frame11100.png",
+              "sha256": "bf1e612363aed9a84ad9e7bdc4b887c8afc9688bdf71efb74333bef9792407aa"
+            },
+            {
+              "member": "pcsx2/pressure/frames/God of War_frame12000.png",
+              "sha256": "be08e0ab42ba6f6f4b73d8599d103e90f125212e6d0d1b03f3db69797ae3e16d"
+            }
+          ],
+          "plan_sha256": "91a1cb8c892f0b86fe44c78775ffa31decc6c5b001bc100b5ea2968897ef960b",
+          "input_events": {
+            "buttons": 58,
+            "axes": 292
+          }
+        },
+        "strike-gorgon": {
+          "plan": "method/strike-gorgon.json",
+          "seed": "pressure",
+          "frame_limit": 2160,
+          "seed_sha256": "2054e724738152bb7509c026f16eab4541937cc7566a940193f481b6f3de3ea1",
+          "stop": [
+            14177,
+            69752217940,
+            "frame limit reached"
+          ],
+          "frame": 14177,
+          "state_sha256": "0ac398928861dcec1777c15fc8cc900ac1ea6059b029a131de460f48010d1b94",
+          "ee_cycle_delta": 10627459855,
+          "captures": [
+            {
+              "member": "pcsx2/strike-gorgon/frames/God of War_frame12240.png",
+              "sha256": "11e25ff117cb2ddb7ea8fc60156120e0b9175ccb73dc82f0773b84f05deb9092"
+            },
+            {
+              "member": "pcsx2/strike-gorgon/frames/God of War_frame12720.png",
+              "sha256": "4bb3acfb218b754f55898337629bdeddd9360cd6c5ac1f89f22baa713f91d41c"
+            },
+            {
+              "member": "pcsx2/strike-gorgon/frames/God of War_frame13440.png",
+              "sha256": "719a80894bfeb5a784464895c37d81bc8d7201256310656030316169d773fc37"
+            },
+            {
+              "member": "pcsx2/strike-gorgon/frames/God of War_frame14160.png",
+              "sha256": "5013887994b68878234087d958a4c46d95693c21133a4a004d7ba1a808713d02"
+            }
+          ],
+          "plan_sha256": "b03a352cade4e6d39469da403fc7d6aab2ed0d40d5999cc80f4586fe30af6fdf",
+          "input_events": {
+            "buttons": 84,
+            "axes": 516
+          }
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 14177,
+        "bytes": 14820807,
+        "sha256": "0ac398928861dcec1777c15fc8cc900ac1ea6059b029a131de460f48010d1b94",
+        "member": "pcsx2/strike-gorgon/reference-end.p2s",
+        "ee_ram_sha256": "b72f065167b24d44b0be38a3601c1f0475c01c49e4be64cb695718f9b37cdf90"
+      }
+    }
+  },
+  "observations": [
+    "The lateral response starts 104 frames earlier than in C1045 and replaces planned LX holds only within its 90-frame window. Both regain control and stop with health at 19 in Reloaded and 34 in PCSX2.",
+    "The next 1350 and 2160 frames use matching relative inputs. Reloaded and PCSX2 reach the post-fight cinematic with their input cards preserved. PCSX2 captures show the gravedigger.",
+    "The continuation states are in the post-fight scene with health at 22 and 23. The next in-game save is outside these trials."
+  ],
+  "limits": [
+    "The two gaze responses align to the local prompt and use different replay lengths. Only the two later equal-length legs are paired for clock deltas.",
+    "The case verifies escape and the combat exit. Pixel and state equivalence through the encounter remain open."
+  ],
+  "relative_inputs_equal": false,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "pressure": 4,
+    "strike-gorgon": -564
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1046-athens-gaze-timing/C1046-athens-gaze-timing-proof.zip",
+    "sha256": "0f5c681ec25f0779b17a98b470262c886f888f8e1e4ee43c90801f5ac51cb89c",
+    "bytes": 53857552,
+    "files": 66
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 444354560
+  },
+  "reproduction": [
+    "Keep the C1045 proof and qualified index, the C1031 crossed card proof and index, the pinned native profile and C417 reference, and the C1045/C1044 replay imports and C871 guard.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1045-athens-courtyard-melee. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1046-mac.",
+    "The archived plans include both early responses. Method plans.py recreates those responses from the parent ZIP.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "timed_escape": {
+    "native": {
+      "prompt_frame": 10100,
+      "early_input_plan_frame": 10101,
+      "late_input_plan_frame": 10205,
+      "recovered_gameplay_sample_frame": 10200,
+      "prompt_image_byte_match": true
+    },
+    "pcsx2": {
+      "prompt_frame": 10400,
+      "early_input_plan_frame": 10401,
+      "late_input_plan_frame": 10505,
+      "recovered_gameplay_sample_frame": 10500,
+      "prompt_image_byte_match": false,
+      "byte_matched_frame_before_prompt": 10300,
+      "different_prompt_pixels": 143,
+      "prompt_pixels": 267456,
+      "max_prompt_rgb8_channel_delta": 10
+    }
+  },
+  "health_meter": {
+    "native": {
+      "early-shake": 19,
+      "pressure": 22,
+      "strike-gorgon": 22
+    },
+    "pcsx2": {
+      "early-shake": 34,
+      "pressure": 23,
+      "strike-gorgon": 23
+    }
+  },
+  "ee_cycle_delta_method": "For each runtime, subtract the prior stop counter from the current stop counter. Subtract the PCSX2 change for the two equal-length, matching-input legs."
+}

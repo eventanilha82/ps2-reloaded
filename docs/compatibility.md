@@ -637,6 +637,21 @@ menu. A alternância do analógico após a amostra da petrificação também
 termina em morte. Os estados anteriores ao raio ficam preservados.
 [Petrificação e retorno](evidence/gow1-athens-temple-gorgon-c1045.json).
 
+Com a alternância horizontal iniciada 104 quadros antes, ambos saem da
+petrificação. As duas sequências seguintes usam as mesmas entradas e
+levam à cinemática após a luta, com os cartões íntegros.
+[Fuga e fim do combate](evidence/gow1-athens-temple-gaze-timing-c1046.json).
+
+Reloaded e PCSX2 retomam a cena do coveiro e voltam ao pátio. A rota
+contorna o muro, sobe a escadaria e chega à luz de gravação. R2 e
+Cruz abrem a lista de arquivos do cartão de memória em ambos.
+[Escadaria](evidence/gow1-athens-temple-stair-base-c1047.json) · [Menu de gravação](evidence/gow1-athens-temple-save-menu-c1048.json).
+
+Cada runtime grava *Temple of the Oracle* no primeiro arquivo de sua
+cópia do cartão. Em processos iniciados do zero, cada um abre pelo
+menu a gravação feita pelo outro e volta à luz do templo.
+[Gravação e carga cruzada](evidence/gow1-athens-temple-save-roundtrip-c1049.json).
+
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

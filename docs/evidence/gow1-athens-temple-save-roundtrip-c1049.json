@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "id": "C1049",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Write Temple of the Oracle to isolated cards and load each authored card from the title menu in a fresh process of the other runtime.",
+  "parent": "docs/evidence/gow1-athens-temple-save-menu-c1048.json",
+  "source_card_proof": "docs/evidence/gow1-athens-return-to-town-square-save-c1031.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "write": {
+      "frames": 680,
+      "every": 72,
+      "presses": [
+        "24:cross:10",
+        "108:up:6",
+        "155:cross:10"
+      ]
+    },
+    "load": {
+      "native": {
+        "frames": 2700,
+        "every": 150,
+        "presses": [
+          "300:start:6",
+          "600:down:6",
+          "900:cross:12",
+          "1600:cross:12",
+          "1900:cross:12"
+        ]
+      },
+      "pcsx2": {
+        "frames": 2700,
+        "every": 150,
+        "presses": [
+          "600:down:6",
+          "900:cross:12",
+          "1600:cross:12",
+          "1900:cross:12"
+        ]
+      }
+    }
+  },
+  "persistent_slot": {
+    "title": "Temple of the Oracle",
+    "memory_card_slot": 1,
+    "file_selection": 1,
+    "previous_title_in_both_copies": "Return to Town Square"
+  },
+  "observations": {
+    "reloaded_to_pcsx2": "Reloaded confirms Save Complete. PCSX2 starts at frame zero, shows Temple of the Oracle and Load Complete, then returns to the Temple save light.",
+    "pcsx2_to_reloaded": "PCSX2 confirms Save Complete. Reloaded starts at frame zero, shows Temple of the Oracle and Load Complete, then returns to the Temple save light."
+  },
+  "directions": {
+    "native": {
+      "card": {
+        "member": "native/card.ps2",
+        "sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "bytes": 8650752,
+        "input_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368"
+      },
+      "write": {
+        "stop": [
+          19157,
+          94254724082,
+          "frame limit reached"
+        ],
+        "frame": 19156,
+        "state_sha256": "5304fab2d0d4b39695f17897556deea5f6162d0681799f1df9081611faa5df0a",
+        "card_before_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+        "card_after_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "seed_sha256": "12b88f5db57840054f5fb5330ea8a6aba02137dc193e75fc16714904c8be57d3",
+        "state_bytes": 42334157,
+        "captures": [
+          {
+            "member": "native/write-native/frames/frame_18504.ppm",
+            "sha256": "cb98d9d5abd5a45f456e9029741c271498a1a41a3d263e996480212215be2902"
+          },
+          {
+            "member": "native/write-native/frames/frame_18792.ppm",
+            "sha256": "eb48161c4f576b6a1f36a171501c77b562f486ef8f6ee1cac55d42f075506c1d"
+          }
+        ]
+      },
+      "load": {
+        "stop": [
+          2700,
+          13283999391,
+          "frame limit reached"
+        ],
+        "frame": 2700,
+        "state_sha256": "834e93ecdc40acf7900880369acbfdaf8cbd763151305a5d7dac7d13baa7bd62",
+        "card_before_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "card_after_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "state_bytes": 13846981,
+        "state_member": "native/load-pcsx2/reference-end.p2s",
+        "captures": [
+          {
+            "member": "native/load-pcsx2/frames/God of War_frame01350.png",
+            "sha256": "5bef38481f460b65107e65352dc70e95f6c147629421c0a8700671965593e0ec"
+          },
+          {
+            "member": "native/load-pcsx2/frames/God of War_frame01800.png",
+            "sha256": "cf7a1950d22b8f6aaffce288c583d2dcd92e0a1611b74e3b377c9e2337ac66f2"
+          },
+          {
+            "member": "native/load-pcsx2/frames/God of War_frame02550.png",
+            "sha256": "4444296342c828953f3a792361332e0aaaa70b7da6cc209960dbbad054fa1c98"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "card": {
+        "member": "pcsx2/card.ps2",
+        "sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "bytes": 8650752,
+        "input_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b"
+      },
+      "write": {
+        "stop": [
+          19456,
+          95725531419,
+          "frame limit reached"
+        ],
+        "frame": 19456,
+        "state_sha256": "a94b08d26b25958b3b1ebcd7bf80bcc7cdc32b320a6a48919e356ebad440d88b",
+        "card_before_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+        "card_after_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "seed_sha256": "9e241b3fb6b07eaa931fd89646e06700ac341355cc96798f035675811f5819e2",
+        "state_bytes": 14287785,
+        "captures": [
+          {
+            "member": "pcsx2/write-pcsx2/frames/God of War_frame18792.png",
+            "sha256": "96f9c2bc456d7a7d60d3323efdaadd8a7cbe55659f2a143d7243234173c52b6b"
+          },
+          {
+            "member": "pcsx2/write-pcsx2/frames/God of War_frame19080.png",
+            "sha256": "4984be1f00e3f376da2703bd8307dead3f7ba98bb70d572798928b1e54997ffe"
+          }
+        ]
+      },
+      "load": {
+        "stop": [
+          2701,
+          13289229362,
+          "frame limit reached"
+        ],
+        "frame": 2700,
+        "state_sha256": "38b4cd28370f1a0fe40bb00ed807f5f8184dea447e39bb182aa0147ffcc86a47",
+        "card_before_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "card_after_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "state_bytes": 45476462,
+        "state_member": "pcsx2/load-native/end.state",
+        "captures": [
+          {
+            "member": "pcsx2/load-native/frames/frame_01350.ppm",
+            "sha256": "c5ffb54f5d3afb75c69d397e592bcc48825e95b829c725c25075959046d11cd8"
+          },
+          {
+            "member": "pcsx2/load-native/frames/frame_01800.ppm",
+            "sha256": "c110dcb753dbb8c44a0e04dd76e374b4e3b3546b67f53e5f85ca845a2ea143bf"
+          },
+          {
+            "member": "pcsx2/load-native/frames/frame_02700.ppm",
+            "sha256": "35f3359a6053ca070a62747c907c47e5a153a4031038962d28846f505ea5ad11"
+          }
+        ]
+      }
+    }
+  },
+  "scope_limit": "The test covers this checkpoint, both save directions and both fresh-process loads. Campaign completion remains open.",
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1049-athens-temple-save-roundtrip/C1049-athens-temple-save-roundtrip-proof.zip",
+    "sha256": "a60435f08dd3e9e9d71662e3ab84db6c725a706b686e3c82528ecad9b54431bd",
+    "bytes": 36517844,
+    "files": 32
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 331350016
+  },
+  "reproduction": [
+    "Keep the C1048 proof and qualified index, the crossed C1031 card proof and index, the C1048/C1047/C1046/C1045/C1044 replay imports, the C871 guard and C415 save helper, the C417 reference and the pinned native profile.",
+    "Restore method/run.py, method/persist.py, method/seal.py, method/card-plan.json and method/selection.json in a fresh sibling case. Reserve the scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1049-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/persist.py <side> write for both sides. Run python3 -B <case>/persist.py <side> load for both sides, then python3 -B <case>/seal.py before retiring scratch."
+  ]
+}

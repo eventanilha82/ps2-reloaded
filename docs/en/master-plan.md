@@ -1325,6 +1325,18 @@ open while independent work may continue.
   through the menu. Each late stick-alternation trial matches its own
   baseline petrified frame and also shows death. Frame-9,827 checkpoints
   retain the battle before the gaze. [C1045](../evidence/gow1-athens-temple-gorgon-c1045.json).
+  In C1046, moving the alternation 104 frames earlier restores control
+  in both runtimes. Two legs with matching inputs complete the fight
+  and trigger the next cinematic, with cards intact.
+  [C1046](../evidence/gow1-athens-temple-gaze-timing-c1046.json).
+  In C1047, both resume the gravedigger scene and go around the wall
+  to the stairs. In C1048, matching inputs reach the save light. R2
+  and Cross open the memory card file list.
+  [C1047](../evidence/gow1-athens-temple-stair-base-c1047.json) · [C1048](../evidence/gow1-athens-temple-save-menu-c1048.json).
+  In C1049, each runtime writes *Temple of the Oracle* on its own
+  card copy. Both load the other runtime’s save through the menu
+  in fresh processes and return to the temple light. Both source
+  cards remain intact. [C1049](../evidence/gow1-athens-temple-save-roundtrip-c1049.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "id": "C1047",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-gaze-timing-c1046.json",
+  "scope": "GoW I SCUS-97399. Resume the gravedigger cinematic and reach the Temple stairs in both runtimes.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 13877,
+        "bytes": 43555325,
+        "sha256": "5f810a8fd101075cb49e833aebd57e4943c354fcb374ac9a36762b56998f0ed3",
+        "member": "native/strike-gorgon/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "cinematic-end": {
+          "plan": "method/finish-scene.json",
+          "seed": "courtyard-cleared",
+          "input_axes": [],
+          "input_buttons": [],
+          "frame_limit": 2050,
+          "seed_sha256": "5f810a8fd101075cb49e833aebd57e4943c354fcb374ac9a36762b56998f0ed3",
+          "stop": [
+            15928,
+            78367656613,
+            "frame limit reached"
+          ],
+          "frame": 15927,
+          "state_sha256": "5c61047a08c8ca544b222f73dafcd1778b6bd3d499a72554d119b8a0753a7e53",
+          "ee_cycle_delta": 10086245916,
+          "captures": [
+            {
+              "member": "native/cinematic-end/frames/frame_14210.ppm",
+              "sha256": "d39dddd8a2535b54d04d99900882b404ca9702f2ef5c838a9387b24afefacfe1"
+            },
+            {
+              "member": "native/cinematic-end/frames/frame_15680.ppm",
+              "sha256": "306801dcbe2497dd3588d397886749727e223f720693e20cc8f9525dc63fb9d9"
+            }
+          ]
+        },
+        "return-control": {
+          "plan": "method/return-control.json",
+          "seed": "cinematic-end",
+          "input_axes": [],
+          "input_buttons": [],
+          "frame_limit": 1750,
+          "seed_sha256": "5c61047a08c8ca544b222f73dafcd1778b6bd3d499a72554d119b8a0753a7e53",
+          "stop": [
+            17678,
+            86977866604,
+            "frame limit reached"
+          ],
+          "frame": 17677,
+          "state_sha256": "37767627e44422939cf515e12d5456463dbd920c12052e5ff5cdaa0fc2d6ef5e",
+          "ee_cycle_delta": 8610209991,
+          "captures": [
+            {
+              "member": "native/return-control/frames/frame_17160.ppm",
+              "sha256": "1eb69009372eee5690a8a91251ef7ab00dc00239619217ea8ff48c3fb4b7401b"
+            },
+            {
+              "member": "native/return-control/frames/frame_17600.ppm",
+              "sha256": "bc8dd10ae46e35505b459f96c026deb364da739bb5bdc1e9b38736c46a7bb555"
+            }
+          ]
+        },
+        "approach-stairs": {
+          "plan": "method/approach-stairs.json",
+          "seed": "return-control",
+          "input_axes": [
+            "1:lx:242:115",
+            "1:ly:118:115",
+            "116:lx:241:97",
+            "116:ly:18:97",
+            "213:lx:194:106",
+            "213:ly:0:106"
+          ],
+          "input_buttons": [],
+          "frame_limit": 360,
+          "seed_sha256": "37767627e44422939cf515e12d5456463dbd920c12052e5ff5cdaa0fc2d6ef5e",
+          "stop": [
+            18038,
+            88749109802,
+            "frame limit reached"
+          ],
+          "frame": 18037,
+          "state_sha256": "73fe0894498de473df67fdf8c8115fac2e4f8770fc85811bc046383565440e0a",
+          "ee_cycle_delta": 1771243198,
+          "captures": [
+            {
+              "member": "native/approach-stairs/frames/frame_18000.ppm",
+              "sha256": "2aa920c57a49b045814d2f6d7c8eb661ee504c5ca8019986ce5dc86cdaee0ec9"
+            }
+          ]
+        },
+        "round-corner": {
+          "plan": "method/round-corner.json",
+          "seed": "return-control",
+          "input_axes": [
+            "1:lx:255:182",
+            "1:ly:173:182"
+          ],
+          "input_buttons": [],
+          "frame_limit": 195,
+          "seed_sha256": "37767627e44422939cf515e12d5456463dbd920c12052e5ff5cdaa0fc2d6ef5e",
+          "stop": [
+            17873,
+            87937290001,
+            "frame limit reached"
+          ],
+          "frame": 17872,
+          "state_sha256": "b2c4d4490a35562ecaa08c5661da820724b9ad6a3b4dd772f01d3d98709a8437",
+          "ee_cycle_delta": 959423397,
+          "captures": [
+            {
+              "member": "native/round-corner/frames/frame_17823.ppm",
+              "sha256": "a65b32d49331896543e2ea0e7b388650746c7134031a8038b4f57d96696e8e7e"
+            },
+            {
+              "member": "native/round-corner/frames/frame_17862.ppm",
+              "sha256": "fdbe53e235b4eea20b3f6a5e58eb6c52a875c7d68460de8f62c1fe9260666a98"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 17872,
+        "bytes": 44714762,
+        "sha256": "b2c4d4490a35562ecaa08c5661da820724b9ad6a3b4dd772f01d3d98709a8437",
+        "member": "native/round-corner/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 14177,
+        "bytes": 14820807,
+        "sha256": "0ac398928861dcec1777c15fc8cc900ac1ea6059b029a131de460f48010d1b94",
+        "member": "pcsx2/strike-gorgon/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "cinematic-end": {
+          "plan": "method/finish-scene.json",
+          "seed": "courtyard-cleared",
+          "input_axes": [],
+          "input_buttons": [],
+          "frame_limit": 2050,
+          "seed_sha256": "0ac398928861dcec1777c15fc8cc900ac1ea6059b029a131de460f48010d1b94",
+          "stop": [
+            16227,
+            79838463946,
+            "frame limit reached"
+          ],
+          "frame": 16227,
+          "state_sha256": "776706d1a9f952cc938c98d7e96f1643ed5a14cabacc31e6a1824226d37db382",
+          "ee_cycle_delta": 10086246006,
+          "captures": [
+            {
+              "member": "pcsx2/cinematic-end/frames/God of War_frame14455.png",
+              "sha256": "021e779b0359fd0ba4cb02b78720307e7ba895ce2d5674cef11e6e4f21999612"
+            },
+            {
+              "member": "pcsx2/cinematic-end/frames/God of War_frame15925.png",
+              "sha256": "6a5f9dc791838ec9ef33ff62aea8753a74dad6719a83098c7185529cc8cacafb"
+            }
+          ]
+        },
+        "return-control": {
+          "plan": "method/return-control.json",
+          "seed": "cinematic-end",
+          "input_axes": [],
+          "input_buttons": [],
+          "frame_limit": 1750,
+          "seed_sha256": "776706d1a9f952cc938c98d7e96f1643ed5a14cabacc31e6a1824226d37db382",
+          "stop": [
+            17977,
+            88448673939,
+            "frame limit reached"
+          ],
+          "frame": 17977,
+          "state_sha256": "803a04eedb79d59e1de8f5106f61b1a715c8684407f5824bca85298c322451c9",
+          "ee_cycle_delta": 8610209993,
+          "captures": [
+            {
+              "member": "pcsx2/return-control/frames/God of War_frame17380.png",
+              "sha256": "88bd7e10ca98f3de9a41a06b649c1397b29dcedd00604c816f321905c6e369fd"
+            },
+            {
+              "member": "pcsx2/return-control/frames/God of War_frame17820.png",
+              "sha256": "eda8585d4605d9ab0183b51f058b9c8544eab081df286613f6c964a5783a36a1"
+            }
+          ]
+        },
+        "approach-stairs": {
+          "plan": "method/approach-stairs.json",
+          "seed": "return-control",
+          "input_axes": [
+            "1:lx:242:115",
+            "1:ly:118:115",
+            "116:lx:241:97",
+            "116:ly:18:97",
+            "213:lx:194:106",
+            "213:ly:0:106"
+          ],
+          "input_buttons": [],
+          "frame_limit": 360,
+          "seed_sha256": "803a04eedb79d59e1de8f5106f61b1a715c8684407f5824bca85298c322451c9",
+          "stop": [
+            18337,
+            90219917139,
+            "frame limit reached"
+          ],
+          "frame": 18337,
+          "state_sha256": "96d993319686f33f8f58e231d324809f9cd4a55d236e525008b333310d497333",
+          "ee_cycle_delta": 1771243200,
+          "captures": [
+            {
+              "member": "pcsx2/approach-stairs/frames/God of War_frame18315.png",
+              "sha256": "1bf3d8bf55299f9f3c99e77427a117613936a1e4c2b96190b003b067ac205aaf"
+            }
+          ]
+        },
+        "round-corner": {
+          "plan": "method/round-corner.json",
+          "seed": "return-control",
+          "input_axes": [
+            "1:lx:255:182",
+            "1:ly:173:182"
+          ],
+          "input_buttons": [],
+          "frame_limit": 195,
+          "seed_sha256": "803a04eedb79d59e1de8f5106f61b1a715c8684407f5824bca85298c322451c9",
+          "stop": [
+            18172,
+            89408097339,
+            "frame limit reached"
+          ],
+          "frame": 18172,
+          "state_sha256": "d2205d258fb581f358c3f4460fe3796ee268038a7d33d8f35c68ce23d9a55f07",
+          "ee_cycle_delta": 959423400,
+          "captures": [
+            {
+              "member": "pcsx2/round-corner/frames/God of War_frame18096.png",
+              "sha256": "48c6f939f6d94bb713b802529f05873403b8ddee4a1f282fdf55ad7ed34233ec"
+            },
+            {
+              "member": "pcsx2/round-corner/frames/God of War_frame18135.png",
+              "sha256": "022cde4d9c3b8b7c1c2ff40e377933d6b4a3f347ef0e8ba3ce03c6b0de1e2151"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 18172,
+        "bytes": 14960682,
+        "sha256": "d2205d258fb581f358c3f4460fe3796ee268038a7d33d8f35c68ce23d9a55f07",
+        "member": "pcsx2/round-corner/reference-end.p2s",
+        "ee_ram_sha256": "b853661c3c274bfea1961a69d48b499807f61fe3d0dfdadd58b7b8988bd5b0bc"
+      }
+    }
+  },
+  "observations": [
+    "Both show the gravedigger scene and return to gameplay beside his grave.",
+    "The first attempt turns into the wall. From the same return-to-control checkpoint, the outward diagonal rounds the wall and reaches the base of the stairs beneath the save light.",
+    "The last paired check retains health at 22 Reloaded and 23 PCSX2 and both input card hashes."
+  ],
+  "limits": [
+    "The retained states are below the save light. The menu and persistent save remain open."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "cinematic-end": -90,
+    "return-control": -2,
+    "approach-stairs": -2,
+    "round-corner": -3
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1047-athens-temple-save-approach/C1047-athens-temple-save-approach-proof.zip",
+    "sha256": "e2abbd6da1510a67220952fbeba3d811ce42941cae59007938185b79c4985a8a",
+    "bytes": 56460609,
+    "files": 79
+  },
+  "scratch": {
+    "budget_bytes": 603979776,
+    "allocated_bytes_moved": 562503680
+  },
+  "reproduction": [
+    "Keep the C1046 proof and qualified index, the C1031 crossed card proof and index, the pinned native profile and C417 reference, and the C1046/C1045/C1044 replay imports and C871 guard.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1046-athens-gaze-timing. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 576 --reserve-mib 18432 --prefix ps2-c1047-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "ee_cycle_delta_method": "For each leg, compare the change in reported stop counters from its own anchor. The corner replay starts again at return-control."
+}

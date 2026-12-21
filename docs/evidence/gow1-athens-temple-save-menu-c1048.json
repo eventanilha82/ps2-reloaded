@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "id": "C1048",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-temple-stair-base-c1047.json",
+  "scope": "GoW I SCUS-97399. Reach the Temple save light and open the file selection menu in both runtimes.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 17872,
+        "bytes": 44714762,
+        "sha256": "b2c4d4490a35562ecaa08c5661da820724b9ad6a3b4dd772f01d3d98709a8437",
+        "member": "native/round-corner/end.state"
+      },
+      "card_sha256": "d93e18252c36ce7679fdaef0c0b971361a31488c28c7486099efdbd154402368",
+      "stages": {
+        "climb-stairs": {
+          "plan": "method/climb.json",
+          "seed": "stairs-base",
+          "input_axes": [
+            "1:lx:35:27",
+            "1:ly:114:27",
+            "28:ly:0:139",
+            "167:lx:0:68",
+            "167:ly:119:68"
+          ],
+          "input_buttons": [],
+          "frame_limit": 280,
+          "seed_sha256": "b2c4d4490a35562ecaa08c5661da820724b9ad6a3b4dd772f01d3d98709a8437",
+          "stop": [
+            18153,
+            89314923601,
+            "frame limit reached"
+          ],
+          "frame": 18152,
+          "state_sha256": "ff247ddebcc022464f55f892cc0e24474d543a047f5ccd0642c0b90632bc5a11",
+          "ee_cycle_delta": 1377633600,
+          "captures": [
+            {
+              "member": "native/climb-stairs/frames/frame_17960.ppm",
+              "sha256": "11cb64c39b89f85f87ae14bb20a97590bafdcbff1e0b78b9814d2381904155f1"
+            },
+            {
+              "member": "native/climb-stairs/frames/frame_18120.ppm",
+              "sha256": "f6757254fdaf3ff32533809250732af322fd1b9e4e3a5d33931c187e2fee646d"
+            }
+          ]
+        },
+        "at-save-slots": {
+          "plan": "method/open-slot-list.json",
+          "seed": "climb-stairs",
+          "input_axes": [],
+          "input_buttons": [
+            "85:r2:14",
+            "185:cross:10"
+          ],
+          "frame_limit": 324,
+          "seed_sha256": "ff247ddebcc022464f55f892cc0e24474d543a047f5ccd0642c0b90632bc5a11",
+          "stop": [
+            18477,
+            90909042487,
+            "frame limit reached"
+          ],
+          "frame": 18476,
+          "state_sha256": "12b88f5db57840054f5fb5330ea8a6aba02137dc193e75fc16714904c8be57d3",
+          "ee_cycle_delta": 1594118886,
+          "captures": [
+            {
+              "member": "native/at-save-slots/frames/frame_18324.ppm",
+              "sha256": "187fa470e4252a3fe4c06d5bcc19fcb6616defa268099af6c411ebfd94112c85"
+            },
+            {
+              "member": "native/at-save-slots/frames/frame_18468.ppm",
+              "sha256": "38a9c6abea0ede491738940897299bd652dc78da788156dd5e27c0c31618c760"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 18476,
+        "bytes": 43069893,
+        "sha256": "12b88f5db57840054f5fb5330ea8a6aba02137dc193e75fc16714904c8be57d3",
+        "member": "native/at-save-slots/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 18172,
+        "bytes": 14960682,
+        "sha256": "d2205d258fb581f358c3f4460fe3796ee268038a7d33d8f35c68ce23d9a55f07",
+        "member": "pcsx2/round-corner/reference-end.p2s"
+      },
+      "card_sha256": "17927dc7ce30667d82ae19f9407eb457329dc604ef0cb8f80be73d7c97e42a6b",
+      "stages": {
+        "climb-stairs": {
+          "plan": "method/climb.json",
+          "seed": "stairs-base",
+          "input_axes": [
+            "1:lx:35:27",
+            "1:ly:114:27",
+            "28:ly:0:139",
+            "167:lx:0:68",
+            "167:ly:119:68"
+          ],
+          "input_buttons": [],
+          "frame_limit": 280,
+          "seed_sha256": "d2205d258fb581f358c3f4460fe3796ee268038a7d33d8f35c68ce23d9a55f07",
+          "stop": [
+            18452,
+            90785730939,
+            "frame limit reached"
+          ],
+          "frame": 18452,
+          "state_sha256": "31aa8005ec6b2b58cd508f96c5e3028004e5710811715e072aed64238fc14f9a",
+          "ee_cycle_delta": 1377633600,
+          "captures": [
+            {
+              "member": "pcsx2/climb-stairs/frames/God of War_frame18280.png",
+              "sha256": "4e9d39d9581a64bdb9712d41021ec29b129121f0d0c95a64c68e5ddcd87c13be"
+            },
+            {
+              "member": "pcsx2/climb-stairs/frames/God of War_frame18440.png",
+              "sha256": "f78fdf71f7895a2308df0191729e57b2654eeff7a1101f0c73e8e72bdce6fa93"
+            }
+          ]
+        },
+        "at-save-slots": {
+          "plan": "method/open-slot-list.json",
+          "seed": "climb-stairs",
+          "input_axes": [],
+          "input_buttons": [
+            "85:r2:14",
+            "185:cross:10"
+          ],
+          "frame_limit": 324,
+          "seed_sha256": "31aa8005ec6b2b58cd508f96c5e3028004e5710811715e072aed64238fc14f9a",
+          "stop": [
+            18776,
+            92379849819,
+            "frame limit reached"
+          ],
+          "frame": 18776,
+          "state_sha256": "9e241b3fb6b07eaa931fd89646e06700ac341355cc96798f035675811f5819e2",
+          "ee_cycle_delta": 1594118880,
+          "captures": [
+            {
+              "member": "pcsx2/at-save-slots/frames/God of War_frame18612.png",
+              "sha256": "a51b569a60e28c17af18e9f108bb5399fb61905ad98e4d8464cbef117dcb29c1"
+            },
+            {
+              "member": "pcsx2/at-save-slots/frames/God of War_frame18756.png",
+              "sha256": "6b986e9a7870cca4071f3f693d231b41b4cc2f6c055eb4e25292dbb5aef9965d"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 18776,
+        "bytes": 14639966,
+        "sha256": "9e241b3fb6b07eaa931fd89646e06700ac341355cc96798f035675811f5819e2",
+        "member": "pcsx2/at-save-slots/reference-end.p2s",
+        "ee_ram_sha256": "1504bef4da3a0efff1ac17657e6a6982c854420ad30741161430183404c001af"
+      }
+    }
+  },
+  "observations": [
+    "The same walk takes both up the stairs and left into the save light. Both show the R2 prompt.",
+    "Both respond to R2 and Cross and reach the file selection list on memory card 1. The first file in both input copies is Return to Town Square.",
+    "The snapshots are at the file list with both input card hashes intact."
+  ],
+  "limits": [
+    "Writes to the copied cards and fresh-process loading are separate tests."
+  ],
+  "relative_inputs_equal": true,
+  "reloaded_minus_pcsx2_ee_cycles": {
+    "climb-stairs": 0,
+    "at-save-slots": 6
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1048-athens-temple-save-menu/C1048-athens-temple-save-menu-proof.zip",
+    "sha256": "5ca506575472414e0473deb5d54dadcd26135070d620f7b198487b0da9091d5a",
+    "bytes": 38775566,
+    "files": 41
+  },
+  "scratch": {
+    "budget_bytes": 536870912,
+    "allocated_bytes_moved": 316514304
+  },
+  "reproduction": [
+    "Keep the C1047 proof and qualified index, the C1031 crossed card proof and index, the pinned native profile and C417 reference, and the C1047/C1046/C1045 replay imports and C871 guard.",
+    "Restore method/run.py, method/selection.json and the listed plans by basename into a fresh sibling of C1047-athens-temple-save-approach. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 512 --reserve-mib 18432 --prefix ps2-c1048-mac.",
+    "Run python3 -B <case>/run.py prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in selection order for each side. Run python3 -B <case>/run.py seal before retiring scratch."
+  ],
+  "ee_cycle_delta_method": "For each leg, compare the change in the published stop counter from each starting state. Subtract the PCSX2 change from the Reloaded change."
+}

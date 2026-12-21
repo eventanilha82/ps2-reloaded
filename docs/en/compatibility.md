@@ -641,6 +641,21 @@ through the menu. Alternating the stick after the sampled petrified
 frame also ends in death. The pre-gaze states are preserved.
 [Petrification and restart](../evidence/gow1-athens-temple-gorgon-c1045.json).
 
+Starting the horizontal alternation 104 frames earlier frees Kratos
+in both runtimes. The two following sequences use matching inputs and
+reach the post-fight cinematic with cards intact.
+[Escape and combat exit](../evidence/gow1-athens-temple-gaze-timing-c1046.json).
+
+Reloaded and PCSX2 resume the gravedigger scene and return to the
+courtyard. Both go around the wall, climb the stairs and reach the
+save light. R2 and Cross open the memory card file list in both.
+[Stairs](../evidence/gow1-athens-temple-stair-base-c1047.json) · [Save menu](../evidence/gow1-athens-temple-save-menu-c1048.json).
+
+Each runtime writes *Temple of the Oracle* to the first file on its
+card copy. In fresh processes, both load the other runtime’s save
+through the menu and return to the temple light.
+[Save and cross-load](../evidence/gow1-athens-temple-save-roundtrip-c1049.json).
+
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).
