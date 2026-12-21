@@ -2425,6 +2425,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   GoWs em 2×, 3× e 4×. Para cada jogo, os três boots sem janela de 1.500
   quadros mantêm ciclos, contadores do GS, RAM e PCM idênticos.
   [C1069](evidence/macos-retail-default-scales-c1069.json).
+  O C1075 aplica 130 entradas VU1 da Hydra com `compile-vu` no fluxo
+  padrão do mesmo ZIP. O controle e o runner atualizado usam o mesmo
+  componente Metal. Os replays em 2× e 4× preservam ciclos, GS, RAM, PCM
+  e cartão, com zero interpretação no runner atualizado. A medição em
+  janela com esses runners segue aberta.
+  [C1075](evidence/gow1-hydra-native-default-vu-aot-c1075.json).
   No C762, a luta junto à placa de Atenas registra 76 chamadas VU1
   interpretadas em Metal 2×. Uma repetição grava um programa VU1
   e conserva o estado final, os ciclos, 17 capturas e o cartão.

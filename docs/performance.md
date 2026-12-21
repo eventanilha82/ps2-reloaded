@@ -260,6 +260,26 @@ escalas, com zero chamadas VU1 interpretadas. A cadência exibida, a saída
 4K e a escuta em CoreAudio têm aceites próprios.
 [C1069](evidence/macos-retail-default-scales-c1069.json).
 
+### Replay da Hydra no ZIP com GS nativo como padrão
+
+O C1075 acrescenta 130 entradas VU1 com `compile-vu` da CLI padrão do ZIP
+ARM64 `677d06f`. Em estado separado, `refresh-runtime` recompila o
+controle com a descoberta original. Os dois runners usam o mesmo
+componente GS/Metal, bibliotecas e recursos Metal. Em cada escala, a
+comparação usa o mesmo checkpoint e os mesmos 5.460 quadros de entrada.
+
+| Escala interna | Controle (quadros PS2/s) | Atualizado (quadros PS2/s) | CPU do processo (controle → atualizado) |
+|---|---:|---:|---:|
+| 2× | 73,56 | 123,90 | 74,39 s → 44,58 s |
+| 4× | 72,69 | 131,63 | 75,95 s → 42,63 s |
+
+As 774.098 chamadas VU1 interpretadas caem a zero nas duas escalas.
+Ciclos EE, contadores do GS, RAM, PCM e cartão coincidem. Cada condição
+tem uma execução. O controle roda primeiro em 2× e por último em 4×.
+O tempo total inclui a gravação dos dumps. A cadência em janela, a saída
+4K e a escuta em CoreAudio continuam abertas para estes runners.
+[C1075](evidence/gow1-hydra-native-default-vu-aot-c1075.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,

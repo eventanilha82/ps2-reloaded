@@ -128,6 +128,12 @@ ordinary GS/Metal flow. With a synthetic ISO, `--legacy-gs` reopens an
 existing Web Recomp build, preserves its save marker and reaches `Exit`
 with the reference EE values. [C1058](../evidence/macos-retail-default-cache-c1058.json).
 
+C1075 repeats `verify` and `run` after updating the GoW I cache with
+`compile-vu` from the same ZIP. In a separate state directory,
+`refresh-runtime` rebuilds the control from the original cache. The CLI
+uses GS/Metal for both profiles, with 300-frame boots preserving the test
+cards. [C1075](../evidence/gow1-hydra-native-default-vu-aot-c1075.json).
+
 The Linux x86_64 TAR.GZ from the same revision repeats the lifecycle with
 Vulkan/Lavapipe. Ordinary commands preserve the card, and the three 1× runs
 repeat the cycles and RAM hashes observed on Mac. An additional run opens

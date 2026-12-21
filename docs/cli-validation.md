@@ -131,6 +131,12 @@ fluxo padrão em GS/Metal. Em ISO sintética, a seleção explícita
 de save e alcança `Exit` com os valores EE de referência.
 [C1058](evidence/macos-retail-default-cache-c1058.json).
 
+O C1075 repete `verify` e `run` após atualizar o cache de GoW I com
+`compile-vu` no mesmo ZIP. Em estado separado, `refresh-runtime` recompila
+o controle a partir do cache original. A CLI usa GS/Metal nos dois
+perfis, com boots de 300 quadros que preservam os cartões de teste.
+[C1075](evidence/gow1-hydra-native-default-vu-aot-c1075.json).
+
 O TAR.GZ Linux x86_64 da mesma revisão repete o ciclo com Vulkan/Lavapipe.
 Os comandos comuns conservam o cartão, e as três aberturas em 1× repetem
 os ciclos e os hashes de RAM observados no Mac. O teste adicional abre o

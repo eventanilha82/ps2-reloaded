@@ -257,6 +257,25 @@ zero interpreted VU1 calls. Displayed cadence, 4K output and listening
 on CoreAudio have separate acceptance.
 [C1069](../evidence/macos-retail-default-scales-c1069.json).
 
+### Hydra replay in the native-default ZIP
+
+C1075 adds 130 VU1 entries with the ordinary `compile-vu` command in
+the `677d06f` ARM64 ZIP. In a separate state directory, `refresh-runtime`
+rebuilds the control with the original discovery data. Both runners use
+the same GS/Metal component, libraries and Metal resources. At each scale,
+the pair uses the same checkpoint and 5,460 frames of input.
+
+| Internal scale | Control (guest frames/s) | Updated (guest frames/s) | Process CPU (control → updated) |
+|---|---:|---:|---:|
+| 2× | 73.56 | 123.90 | 74.39 s → 44.58 s |
+| 4× | 72.69 | 131.63 | 75.95 s → 42.63 s |
+
+The 774,098 interpreted VU1 calls fall to zero at both scales. EE cycles,
+GS counters, RAM, PCM and the card match. Each condition has one run. The
+control runs first at 2× and last at 4×. Wall time includes writing the
+dumps. Windowed cadence, 4K output and CoreAudio listening remain open for
+these runners. [C1075](../evidence/gow1-hydra-native-default-vu-aot-c1075.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

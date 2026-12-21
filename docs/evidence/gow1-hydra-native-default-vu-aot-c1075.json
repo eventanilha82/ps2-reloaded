@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "id": "C1075",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Install the current ARM64 native-default ZIP, add the recorded Hydra VU1 coverage with ordinary compile-vu, and compare an updated runner and refreshed control on the same route.",
+  "package": "docs/evidence/macos-native-default-cli-c1054.json",
+  "package_SHA256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+  "baseline_replay": "docs/evidence/metal-delivery-offscreen-c1035.json",
+  "recording": {
+    "proof_sha256": "ed1aa39fdaa7271a75ac17fd472b7450de8690ad03d18079d128477f2e8661e9",
+    "recorded_new_entries": 130,
+    "test_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+    "state_and_audio_match_original": true
+  },
+  "controls": {
+    "operation": "refresh-runtime",
+    "component_origin_sha256": "693062ce6040497b00c69be0bdd3139591ddbc19c569c79dce1ccf42cc3e881e",
+    "preserved_original_discovery_entries": true,
+    "matching_runtime_libraries_and_metal_resources": true
+  },
+  "default_boots": {
+    "control": {
+      "stop": [
+        300,
+        1478970367,
+        "frame limit reached"
+      ],
+      "GS": [
+        300,
+        20578833,
+        1559904,
+        0
+      ],
+      "runner_sha256": "06cd561ca7078f00c618a48656c746d6bcbbcdb33712003d68213284c0af0958",
+      "runtime_log_sha256": "fc847a243b35ac5413448204ad1888b3660b48482656c1e6be452229761f1037"
+    },
+    "updated": {
+      "stop": [
+        300,
+        1478970367,
+        "frame limit reached"
+      ],
+      "GS": [
+        300,
+        20578833,
+        1559904,
+        0
+      ],
+      "runner_sha256": "124a37ead2c618acf2032d71e20a0f8e7252ecbc12419c0fb42baaaee71c4c99",
+      "runtime_log_sha256": "3cc334cc9af7e3c971ada74c4ccfef29f61fa933e4fdae486393f0513aeda1dd"
+    }
+  },
+  "replays": [
+    {
+      "run": "replay-control-2x",
+      "scale": 2,
+      "runner_sha256": "06cd561ca7078f00c618a48656c746d6bcbbcdb33712003d68213284c0af0958",
+      "seed_sha256": "f88464af4787dfd58f55abb1fc22727fb756a7e690f52b1149b386156c4f134b",
+      "frames": 5460,
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "memory": {
+        "EE": "6aef68b4bbcf453dfeab8f84b2f6f07eafa2166d8827354e9c5a650ebf2d432f",
+        "IOP": "cb70fce4063570f4aaa51a590cc443813692f8205bdeb620211d8cda1c7c10fa",
+        "SPU2": "d106a8592711592360b3b7cc8d49d6075c50680382161036cab1d4b91af5f180"
+      },
+      "PCM": {
+        "frames": 4372384,
+        "sha256": "f074f8cddac701dc16331fed423e828a7aa9f251bf973f0449967dbce03d2831",
+        "wav_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6"
+      },
+      "VU1_interpreted_calls": 774098,
+      "metal_completed_command_ms": 8285.408344,
+      "elapsed_seconds": 74.22271195799112,
+      "process_CPU_seconds": 74.39120199999999,
+      "guest_frames_per_wall_second": 73.56238886946456,
+      "runtime_log_sha256": "ba6033aae47e35674990bec109be11d179977e8c3e3a10c46eefd3d1b48c306f"
+    },
+    {
+      "run": "replay-updated-2x",
+      "scale": 2,
+      "runner_sha256": "124a37ead2c618acf2032d71e20a0f8e7252ecbc12419c0fb42baaaee71c4c99",
+      "seed_sha256": "f88464af4787dfd58f55abb1fc22727fb756a7e690f52b1149b386156c4f134b",
+      "frames": 5460,
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "memory": {
+        "EE": "6aef68b4bbcf453dfeab8f84b2f6f07eafa2166d8827354e9c5a650ebf2d432f",
+        "IOP": "cb70fce4063570f4aaa51a590cc443813692f8205bdeb620211d8cda1c7c10fa",
+        "SPU2": "d106a8592711592360b3b7cc8d49d6075c50680382161036cab1d4b91af5f180"
+      },
+      "PCM": {
+        "frames": 4372384,
+        "sha256": "f074f8cddac701dc16331fed423e828a7aa9f251bf973f0449967dbce03d2831",
+        "wav_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6"
+      },
+      "VU1_interpreted_calls": 0,
+      "metal_completed_command_ms": 11281.414586,
+      "elapsed_seconds": 44.067191916983575,
+      "process_CPU_seconds": 44.577622999999996,
+      "guest_frames_per_wall_second": 123.90170016473652,
+      "runtime_log_sha256": "d8ec54083b7612d2102a3aeca3752d7e5dc5666e00bb7bae0d48e2f5a0f685ad"
+    },
+    {
+      "run": "replay-updated-4x",
+      "scale": 4,
+      "runner_sha256": "124a37ead2c618acf2032d71e20a0f8e7252ecbc12419c0fb42baaaee71c4c99",
+      "seed_sha256": "daffe624ae84c338879a0078e5a25dc492ef6b4c208ed97f1b7f24092ebba1c1",
+      "frames": 5460,
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "memory": {
+        "EE": "6aef68b4bbcf453dfeab8f84b2f6f07eafa2166d8827354e9c5a650ebf2d432f",
+        "IOP": "cb70fce4063570f4aaa51a590cc443813692f8205bdeb620211d8cda1c7c10fa",
+        "SPU2": "d106a8592711592360b3b7cc8d49d6075c50680382161036cab1d4b91af5f180"
+      },
+      "PCM": {
+        "frames": 4372384,
+        "sha256": "f074f8cddac701dc16331fed423e828a7aa9f251bf973f0449967dbce03d2831",
+        "wav_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6"
+      },
+      "VU1_interpreted_calls": 0,
+      "metal_completed_command_ms": 22843.782864,
+      "elapsed_seconds": 41.480121584027074,
+      "process_CPU_seconds": 42.625453,
+      "guest_frames_per_wall_second": 131.62931523572257,
+      "runtime_log_sha256": "7764b6aedde24c6825e920894be612aa03eb72770f4b9ffe947a7cf564f9f7be"
+    },
+    {
+      "run": "replay-control-4x",
+      "scale": 4,
+      "runner_sha256": "06cd561ca7078f00c618a48656c746d6bcbbcdb33712003d68213284c0af0958",
+      "seed_sha256": "daffe624ae84c338879a0078e5a25dc492ef6b4c208ed97f1b7f24092ebba1c1",
+      "frames": 5460,
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "GS": [
+        8580,
+        1053562346,
+        107900229,
+        0
+      ],
+      "memory": {
+        "EE": "6aef68b4bbcf453dfeab8f84b2f6f07eafa2166d8827354e9c5a650ebf2d432f",
+        "IOP": "cb70fce4063570f4aaa51a590cc443813692f8205bdeb620211d8cda1c7c10fa",
+        "SPU2": "d106a8592711592360b3b7cc8d49d6075c50680382161036cab1d4b91af5f180"
+      },
+      "PCM": {
+        "frames": 4372384,
+        "sha256": "f074f8cddac701dc16331fed423e828a7aa9f251bf973f0449967dbce03d2831",
+        "wav_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6"
+      },
+      "VU1_interpreted_calls": 774098,
+      "metal_completed_command_ms": 23290.301593,
+      "elapsed_seconds": 75.11035704100505,
+      "process_CPU_seconds": 75.947252,
+      "guest_frames_per_wall_second": 72.69303748641774,
+      "runtime_log_sha256": "bd2a22a263436cd45b6e17b43033ae2203191870a62922936b1d361360cd0961"
+    }
+  ],
+  "paired_CPU": {
+    "2": {
+      "control_CPU_seconds": 74.39120199999999,
+      "updated_CPU_seconds": 44.577622999999996,
+      "cpu_reduction_percent": 40.076753968836265
+    },
+    "4": {
+      "control_CPU_seconds": 75.947252,
+      "updated_CPU_seconds": 42.625453,
+      "cpu_reduction_percent": 43.87492387479669
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-21/C1075-hydra-native-default-aot/C1075-hydra-native-default-aot-proof.zip",
+    "bytes": 22592558,
+    "sha256": "52bf56ecf6ef669165219631a05771ab5a881f1727f3f739e5a1d3dd02a8dc7c",
+    "members": 100,
+    "retained_4x_seed_sha256": "daffe624ae84c338879a0078e5a25dc492ef6b4c208ed97f1b7f24092ebba1c1"
+  },
+  "retention": {
+    "recording_bytes_moved": 110530560,
+    "consumer_bytes_moved": 2006908928
+  },
+  "limits": [
+    "Direct headless replays load the scale-specific checkpoints and include the RAM and PCM dumps in wall time.",
+    "Each scale has one run per profile. The sequence is control then updated at 2× and updated then control at 4×.",
+    "Displayed frame pacing, 4K output, window transitions and physical audio retain their own acceptance."
+  ],
+  "reproduction": [
+    "Keep the C1054 package and qualify.py, the C1058 reopen.py helper, the C960 delivery inputs and archive, and the C1035 proof with the pinned inputs and 2× Hydra state. Keep original game images read-only.",
+    "Restore record.py from the C1074 private proof to reproduce the VU1 recording. Reserve 384 MiB for that round with the prefix ps2-c1074-mac. and retain its verified proof and result.",
+    "Restore update.py from the C1075 private proof into a fresh sibling under m6-native-window and extract inputs/hydra-4x.state there as hydra-4x.input.state. Reserve 2688 MiB with the prefix ps2-c1075-mac. Run prepare, update, control and boot.",
+    "Run replay --profile control --scale 2, replay --profile updated --scale 2, replay --profile updated --scale 4 and replay --profile control --scale 4, one at a time, then seal and audit the proof before retiring scratch."
+  ]
+}

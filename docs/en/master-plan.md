@@ -2401,6 +2401,12 @@ and full campaigns explicit.
   both GoWs at 2×, 3× and 4×. For each game, the three headless
   1,500-frame boots retain identical cycles, GS counters, RAM and PCM.
   [C1069](../evidence/macos-retail-default-scales-c1069.json).
+  C1075 applies 130 Hydra VU1 entries with the ordinary `compile-vu` flow
+  of the same ZIP. The control and updated runner use the same Metal
+  component. The 2× and 4× replays preserve cycles, GS counters, RAM,
+  PCM and the card, with zero interpreted calls in the updated runner.
+  Windowed measurements using these runners remain open.
+  [C1075](../evidence/gow1-hydra-native-default-vu-aot-c1075.json).
   In C762, the fight by the Athens switch logs 76 interpreted VU1 calls
   in Metal 2×. Repeating it records one VU1 program and preserves final
   state, cycles, 17 captures and the card.

@@ -106,6 +106,11 @@ engines and mechanisms with a third retail ISO.
   `677d06f` ZIP. For each game, the headless boots at 2×, 3× and 4×
   match at 1,500 frames, with equal cycles, GS counters, RAM and PCM and
   zero interpreted VU1 calls. [C1069](../evidence/macos-retail-default-scales-c1069.json).
+  C1075 adds 130 Hydra VU1 entries with `compile-vu` from the same ZIP.
+  The updated runner eliminates 774,098 interpreted calls per scale in
+  the 5,460-frame replays at 2× and 4×. The Metal component, RAM and PCM
+  match the control.
+  [C1075](../evidence/gow1-hydra-native-default-vu-aot-c1075.json).
   The updated Metal runner in C808 programs `SMODE1` during `SetGsCrt`.
   The game's call removes the band in the headless capture of the GoW I
   Athens cinematic. In C809, the GoW II boot at 2× preserves all four
