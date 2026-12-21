@@ -1147,6 +1147,14 @@ cached run completes eight headless frames with dummy audio and zero
 interpreted VU1 calls.
 [C889](../evidence/windows-x86-current-delivery-c889.json).
 
+C894 uses the C889 ZIP CLI to inspect, build and verify GoW I and II in
+fresh profiles in a prepared offline guest. All four cached launches
+complete 300 frames with D3D12/WARP and SDL dummy audio. Each game's
+cycles and GS qwords match across 1× and 2× and agree with C829/C852.
+The test cards and read-only disks are preserved. The guest shuts down
+normally and the recipe can recreate the VM.
+[C894](../evidence/windows-x86-current-retail-c894.json).
+
 The macOS candidate is signed ad hoc for local tests. A channel that requires
 notarization needs Developer ID signing, Apple approval and verification of
 the notarized package. The identity remains unavailable on this host.

@@ -54,18 +54,18 @@ original dos jogos. [Créditos e origem do código](docs/credits.md) ·
 
 ## Estado
 
-No Mac, GoW I chegou aos telhados de Atenas e GoW II ao duelo com Teseu.
+No Mac, GoW I chegou à sala de rotação da balista e GoW II ao duelo com Teseu.
 Há saves carregados nos dois runtimes e controle DualShock 4 validado em
 gameplay. Campanhas completas, timing e transições de áudio ainda têm
 critérios abertos. [Compatibilidade](docs/compatibility.md) ·
 [Checklist M5–M7](docs/progress.md#checklist-de-m5-a-m7).
 
-Os três pacotes locais de `274537b` passaram em extração, reparo e
+Os três pacotes locais de `9160551` passaram em extração, reparo e
 atualização. Cada pacote recompilou e reabriu os dois GoWs em 1× e 2×
 sem janela. No Mac, o renderer usa Metal. No Linux e no Windows, o teste
 em VM usa Vulkan/Lavapipe e Direct3D 12/WARP. A CI da revisão de entrega,
-os dispositivos físicos x86_64 e a confiança Apple conforme o canal
-seguem em validação. [Distribuição](docs/distribution.md).
+o aceite em dispositivos físicos x86_64 e a confiança Apple conforme o
+canal seguem em validação. [Distribuição](docs/distribution.md).
 
 Sessões no Apple Silicon mediram saída UHD de 3840×2160 nos dois títulos.
 A resolução interna tem medições próprias por cena.

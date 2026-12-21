@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. Reloaded and PCSX2 open the rotation-platform door and enter combat in GoW I. In GoW II, both resume the Theseus fight on the floor. Physical DualShock 4 passed in GoW II. | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The Athens CRT capture is corrected. Instrumented runs measured window transitions with CoreAudio. | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three `9160551` packages pass extraction, repair and upgrade. The macOS and Linux CLIs compile both GoWs from the ISOs, reopen each cache at 1× and 2×, and pass synthetic option and incremental AOT checks. The Windows ZIP opens in a clean guest without elevation and passes the D3D12/WARP fixture. | Qualify both GoWs on the current Windows ZIP. Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
+| M7 | All three `9160551` packages pass extraction, repair and upgrade. All three CLIs compile both GoWs from the ISOs and reopen each cache headlessly at 1× and 2×. Mac uses Metal and the x86_64 VMs use software graphics and SDL dummy audio. | Complete CI, CLI coverage, installation and recovery on user machines, physical x86_64 acceptance, and Apple trust for the intended channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -333,6 +333,11 @@ engines and mechanisms with a third retail ISO.
   launcher passes five synthetic VU1 cases on D3D12/WARP and reopens the
   cache with zero interpreted calls.
   [C889](../evidence/windows-x86-current-delivery-c889.json).
+  C894 uses the same Windows ZIP to compile both GoWs and reopen the
+  caches at 1× and 2×. Each of the four runs completes 300 frames in the
+  offline guest. Cycles and GS counters match C829/C852 and the test
+  cards remain intact. The proof uses D3D12/WARP and SDL dummy audio.
+  [C894](../evidence/windows-x86-current-retail-c894.json).
   On Windows, C833 repeats the cold GS archive extraction timeout of the
   `274537b` ZIP. The control extractor is still running at the reported
   75-second mark. Windows extraction now allows 180 seconds and attempts

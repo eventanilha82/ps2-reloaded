@@ -8,10 +8,11 @@ como regressão; cada novo motor amplia a cobertura do runtime compartilhado.
 [Entrada suportada e limites](development.md#identificação-e-build-genéricos).
 
 As validações recentes usam execução AOT de EE/VU e GS/Metal no macOS
-ARM64. A escala interna padrão é 1×. Os pacotes locais também recompilam
-e reabrem GoW I e II em 1× e 2× sem janela em Vulkan/Lavapipe no Linux e
-D3D12/WARP no Windows, ambos em VMs. Cada resultado vale para a edição,
-o alvo e o cenário registrado. [Distribuição](distribution.md).
+ARM64. A escala interna padrão é 1×. A partir dos pacotes locais de
+`9160551`, os dois GoWs recompilam e reabrem em 1× e 2× sem janela no
+Mac com Metal e em VMs com Vulkan/Lavapipe no Linux e D3D12/WARP no
+Windows. Cada resultado vale para a edição, o alvo e o cenário registrados.
+[Distribuição](distribution.md).
 
 | Critério | GoW I — SCUS_973.99 | GoW II — SCUS_974.81 |
 |---|---|---|

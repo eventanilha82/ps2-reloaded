@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `9160551` candidates pass extraction, startup, repair and upgrade. The Mac and Linux CLIs compile GoW I and II and reopen the caches headlessly at 1× and 2×. The Windows ZIP passes the D3D12/WARP fixture. Both GoWs on the current Windows ZIP, final CI, physical x86_64 acceptance and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `9160551` packages pass extraction, startup, repair and upgrade. All three CLIs compile GoW I and II and reopen the caches headlessly at 1× and 2×, with software graphics in the x86_64 VMs. Final CI, acceptance on user machines and Apple trust for the intended channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3311,6 +3311,12 @@ stretched output does not satisfy the requirement.
   passes five VU1 cases on D3D12/WARP in a separate offline guest. Cache
   reuse completes eight headless frames with zero interpreted VU1 calls.
   [C889](../evidence/windows-x86-current-delivery-c889.json).
+  C894 recompiles GoW I and II from the ISOs into fresh profiles with the
+  same ZIP. All four headless cached runs complete 300 frames at 1× and
+  2× with D3D12/WARP and SDL dummy audio. Cycles and GS counters match
+  C829/C852, with zero GS errors and VU1 interpreted calls. The test
+  cards are preserved and the guest shuts down normally.
+  [C894](../evidence/windows-x86-current-retail-c894.json).
   C834 verifies the GS tree extracted by the C833 control and uses the
   `274537b` Windows ZIP's CLI. The VU1 fixture builds and reopens from the
   cache in Direct3D 12/WARP. At the end of eight headless frames, the 1,504

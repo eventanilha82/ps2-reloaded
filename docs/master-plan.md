@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três pacotes de `9160551` passam em extração, abertura, reparo e atualização. As CLIs Mac e Linux compilam GoW I e II e reabrem os caches em 1× e 2× sem janela. O ZIP Windows passa a fixture D3D12/WARP. Faltam os dois GoWs no ZIP Windows atual, a CI final, os aceites físicos x86_64 e a confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três pacotes de `9160551` passam em extração, abertura, reparo e atualização. As três CLIs compilam GoW I e II e reabrem os caches em 1× e 2× sem janela, com GPU por software nas VMs x86_64. Faltam a CI final, o aceite em máquinas de usuário e a confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3350,6 +3350,12 @@ esticar a saída não atende ao critério.
   offline, o mesmo launcher passa cinco casos de VU1 em D3D12/WARP. A
   retomada completa oito quadros sem janela e zero chamadas interpretadas.
   [C889](evidence/windows-x86-current-delivery-c889.json).
+  O C894 recompila GoW I e II a partir das ISOs em perfis novos pelo
+  mesmo ZIP. As quatro reaberturas sem janela completam 300 quadros em
+  1× e 2×, com D3D12/WARP e áudio SDL dummy. Os ciclos e contadores GS
+  conferem com C829/C852, sem erros do GS ou chamadas VU1 interpretadas.
+  Os cartões de teste são preservados e o convidado encerra normalmente.
+  [C894](evidence/windows-x86-current-retail-c894.json).
   O C834 verifica a árvore GS extraída no controle C833 e usa a CLI do
   ZIP Windows `274537b`. A fixture VU1 compila e reabre pelo cache em
   Direct3D 12/WARP. Ao fim de oito quadros sem janela, os 1.504 bytes do

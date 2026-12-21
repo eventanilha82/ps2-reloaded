@@ -1147,6 +1147,14 @@ Passam cinco casos e os 1.504 bytes do mailbox conferem. A retomada dura
 oito quadros sem janela, com áudio dummy e zero chamadas VU1 interpretadas.
 [C889](evidence/windows-x86-current-delivery-c889.json).
 
+O C894 usa a CLI do ZIP C889 para inspecionar, compilar e verificar GoW I
+e II em perfis novos numa VM preparada e offline. As quatro aberturas
+pelo cache completam 300 quadros em D3D12/WARP e SDL dummy. Em cada
+título, 1× e 2× produzem os mesmos ciclos e qwords do GS, de acordo com
+C829/C852. Os cartões de teste e os discos em leitura são preservados.
+O convidado encerra normalmente e a receita permite recriar a VM.
+[C894](evidence/windows-x86-current-retail-c894.json).
+
 O candidato macOS tem assinatura ad hoc para testes locais. Um canal que
 exija notarização precisa de assinatura Developer ID, aceite da Apple e
 validação do pacote notarizado. A identidade segue indisponível neste host.

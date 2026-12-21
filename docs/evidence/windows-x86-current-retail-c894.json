@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "C894",
+  "date": "2026-12-20",
+  "scope": "Windows x86_64 delivery ZIP C889. Cold builds of both GoWs and cached headless runs in a prepared Windows Server 2022 x64 VM.",
+  "package": {
+    "evidence": "docs/evidence/windows-x86-current-delivery-c889.json",
+    "file": "dist/ci/windows-x86_64/9160551711c15a5ad68aa9e01b8539171ef20669-local-C889/ps2-reloaded-windows-x86_64-1797809740770247900.zip",
+    "source_commit": "9160551711c15a5ad68aa9e01b8539171ef20669",
+    "sha256": "de791c21cc6d2b48df208c909192a13cc1c6d1760753cd85f924facb3ec79dff",
+    "launcher_sha256": "61c8c95c8b6e05bdbeb721404d4be15332daf8b2028486d527334543ec584d42",
+    "inventory_files": 1305
+  },
+  "execution": {
+    "backend": "direct3d12",
+    "device": "WARP",
+    "audio": "SDL dummy",
+    "window": "headless",
+    "mixer": "web-recomp",
+    "network": "none",
+    "fresh_game_state_before_build": true,
+    "read_only_host_inputs_and_ancestors_unchanged": true,
+    "guest_shutdown": "guest shut down",
+    "serial_sha256": "d2a823c5638e464fbf3a532ad5865c2c7038d13fb0b20538fe3f2259efc8a50c",
+    "closed_launcher_commands": 10,
+    "matched_runtime_counters": [
+      "C829",
+      "C852"
+    ]
+  },
+  "games": {
+    "gow1": {
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "test_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "direct_aot_units": 125,
+      "discovery_frames": 600,
+      "discovery_cycles": 2955006363,
+      "origin_sha256": "d016c8fd9ba2e57e5527e1e82b39ceda95953a3c59ce1b7f02b69b6578322369",
+      "preserved_cache_and_card_files": 5,
+      "commands": {
+        "inspect": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 48.41
+        },
+        "build": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 1772.23
+        },
+        "verify": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 52.43
+        },
+        "run-1x": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 172.8
+        },
+        "run-2x": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 459.29
+        }
+      },
+      "cached_runs": [
+        {
+          "scale": 1,
+          "frames": 300,
+          "cycles": 1478970367,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:000047f6",
+          "gs_frames": 300,
+          "gs_qwords": 20578833,
+          "gs_primitives": 1514788,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "ca8fb0bb4c679f00549b8cf2f60d62d1b64aefe2a42b5f80785986527ea9fbed"
+        },
+        {
+          "scale": 2,
+          "frames": 300,
+          "cycles": 1478970367,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:000047f6",
+          "gs_frames": 300,
+          "gs_qwords": 20578833,
+          "gs_primitives": 1559904,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "7e554eaf89a5fc4dde5ad58f69d9851231ef9afd1246e42ac0b50925dd0d4a73"
+        }
+      ]
+    },
+    "gow2": {
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "test_card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "direct_aot_units": 127,
+      "discovery_frames": 600,
+      "discovery_cycles": 2955006367,
+      "origin_sha256": "4f793003add627531129f0c1badf7fa9f080a245fa966ab94736465fbb264bf4",
+      "preserved_cache_and_card_files": 5,
+      "commands": {
+        "inspect": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 48.98
+        },
+        "build": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 2182.59
+        },
+        "verify": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 56.73
+        },
+        "run-1x": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 125.49
+        },
+        "run-2x": {
+          "exit": 0,
+          "guest_vm_elapsed_seconds": 297.64
+        }
+      },
+      "cached_runs": [
+        {
+          "scale": 1,
+          "frames": 300,
+          "cycles": 1478970361,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:000047f6",
+          "gs_frames": 300,
+          "gs_qwords": 11853325,
+          "gs_primitives": 210879,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "4981c03f59a9989aa1b185b59936d9603abdb675a6ac381d9f5064f90048c82c"
+        },
+        {
+          "scale": 2,
+          "frames": 300,
+          "cycles": 1478970361,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:000047f6",
+          "gs_frames": 300,
+          "gs_qwords": 11853325,
+          "gs_primitives": 215513,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "ab06a115a224570bf856a8b6d17eab506ad3b16ed0a0f2d4ad99541ecd2f2064"
+        }
+      ]
+    }
+  },
+  "scratch": {
+    "peak_allocated_bytes": 901169152,
+    "budget_bytes": 4294967296,
+    "minimum_free_bytes_observed": 106086400000,
+    "allocated_bytes_moved_to_trash": 29933940736
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C894-windows-current-retail/C894-windows-delivery-retail-proof.zip",
+    "sha256": "07c4e3e80713b139b91131eb6ac16f9fa54634cab9c0d48bbfbe7abf8e56db92",
+    "bytes": 126312,
+    "members": 76
+  },
+  "limits": "Bounded boots in a prepared offline VM with Direct3D 12 software graphics and SDL dummy audio. Interactive AV, physical devices and delivery CI retain their own gates.",
+  "reproduction": [
+    "Follow the retained C889 recipe through its WARP phase to prepare a Windows Server 2022 x64 guest. Verify the exact ZIP and dependency receipts. Place a fresh C894 case alongside C889 under the same date directory and restore the five Python recipes from host/ in the sealed C894 proof.",
+    "Verify and retain the C801, C829 and C852 proofs at the paths in their evidence JSON. Restore recipe/carrier.py and recipe/collect.py as carrier.py and collect.py beside the C801 proof ZIP. Extract C829 members guest/gow1/run-1x-runtime.log and guest/gow2/run-{1,2}x-runtime.log into guest-proof/ beside C829, keeping the game subdirectories. Extract guest/run-2x-runtime.log from C852 into guest-proof/ beside C852.",
+    "Keep .work/m7-closeout/2026-12-14/C704-macos-vu-package/exercise.py and the two original reference ISOs and test cards returned by its pinned_game_inputs function. Keep the C563 origin receipt read by that function. Run prepare-carrier.py, check-preparation.py, stage.py and run.py boot. Confirm the guest attaches the original ISOs and parent layers read-only with networking disabled.",
+    "Start the retail media in the guest as described in the C894 recipe. After both game receipts and normal shutdown, run collect.py to check the cold AOT builds, verifies and all four cached stops.",
+    "Verify the sealed proof before retiring C894 scratch and the C889 VM. The local retirement receipts record both restore locations."
+  ]
+}

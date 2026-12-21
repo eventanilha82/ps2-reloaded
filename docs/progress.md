@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Reloaded e PCSX2 abrem a porta da plataforma de rotação e iniciam o combate em GoW I. Em GoW II, retomam o duelo com Teseu no piso. DualShock 4 físico validado em GoW II. | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. CRT de Atenas corrigido na captura. Transições de janela medidas com CoreAudio em rodadas instrumentadas. | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três pacotes de `9160551` passam em extração, reparo e atualização. As CLIs macOS e Linux compilam os dois GoWs das ISOs, reabrem cada cache em 1× e 2× e passam nos testes sintéticos de opções e AOT incremental. O ZIP Windows abre em VM limpa sem elevação e passa a fixture D3D12/WARP. | Qualificar os dois GoWs no ZIP Windows atual. Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
+| M7 | Os três pacotes de `9160551` passam em extração, reparo e atualização. As três CLIs compilam os dois GoWs das ISOs e reabrem cada cache em 1× e 2× sem janela. O Mac usa Metal e as VMs x86_64 usam GPU por software e áudio SDL dummy. | Completar CI, cobertura da CLI, instalação e recuperação nas máquinas de usuário, aceites físicos x86_64 e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -331,6 +331,11 @@ motores e mecanismos com uma terceira ISO comercial.
   do mesmo launcher passa cinco casos de VU1 em D3D12/WARP e reabre o
   cache sem chamadas interpretadas.
   [C889](evidence/windows-x86-current-delivery-c889.json).
+  O C894 usa o mesmo ZIP Windows para compilar os dois GoWs e reabrir os
+  caches em 1× e 2×. As quatro execuções completam 300 quadros cada no
+  convidado offline. Os ciclos e contadores GS conferem com C829/C852 e
+  os cartões de teste permanecem íntegros. A prova usa D3D12/WARP e SDL
+  dummy. [C894](evidence/windows-x86-current-retail-c894.json).
   No Windows, o C833 repete o timeout de extração do GS a frio do ZIP
   `274537b`. O controle ainda executa na marca de 75 s. O código agora
   dá 180 s à extração no Windows e tenta retirar a área temporária da

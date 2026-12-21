@@ -60,6 +60,12 @@ and reopens the D3D12/WARP cache, with zero interpreted calls over eight frames.
 [Vulkan](../evidence/linux-x86-current-cli-c895.json) ·
 [Windows installation and WARP](../evidence/windows-x86-current-delivery-c889.json).
 
+In C894, the same Windows ZIP passes `inspect`, `build-gs auto --iso`
+and `verify --native-gs` on both ISOs. The `run --native-gs` command
+reopens both profiles at 1× and 2× with `--headless --frames 300 --timeout 1200`
+and D3D12/WARP. All ten commands exit with no remaining processes.
+[C894](../evidence/windows-x86-current-retail-c894.json).
+
 On Windows x86_64, the extracted `67a9c62` CLI passes `build-gs auto --iso`,
 `verify --native-gs` and `run --native-gs --headless --scale 1 --frames 8 --timeout 180`
 with a synthetic ISO. Omitting `--spu2` selects `web-recomp`. The test uses

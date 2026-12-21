@@ -8,10 +8,10 @@ remain regression references; each new engine extends shared-runtime coverage.
 [Supported input and limits](development.md#generic-identification-and-builds).
 
 Recent validation uses EE/VU AOT execution and GS/Metal on ARM64 macOS.
-The default internal scale is 1×. Local packages also recompile and reopen
-GoW I and II at 1× and 2× headlessly through Vulkan/Lavapipe on Linux and
-D3D12/WARP on Windows, both in VMs. Results apply to the recorded edition,
-target, and scenario. [Distribution](distribution.md).
+The default internal scale is 1×. The local `9160551` packages recompile
+and reopen both GoWs headlessly at 1× and 2× on Mac with Metal and in VMs
+with Vulkan/Lavapipe on Linux and D3D12/WARP on Windows. Results apply to
+the recorded edition, target, and scenario. [Distribution](distribution.md).
 
 | Criterion | GoW I — SCUS_973.99 | GoW II — SCUS_974.81 |
 |---|---|---|

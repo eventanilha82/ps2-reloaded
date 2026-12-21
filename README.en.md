@@ -51,13 +51,13 @@ Improvements target shared mechanisms while preserving original game logic.
 
 ## Status
 
-On Mac, GoW I reached the Athens rooftops and GoW II reached the Theseus
-fight. Both runtimes load shared saves, and DualShock 4 passed in gameplay.
+On Mac, GoW I reached the ballista rotation chamber and GoW II reached the
+Theseus fight. Both runtimes load shared saves, and DualShock 4 passed in gameplay.
 Full campaigns, timing, and audio transitions still have open acceptance
 criteria. [Compatibility](docs/en/compatibility.md) ·
 [M5–M7 checklist](docs/en/progress.md#m5-to-m7-checklist).
 
-The three local `274537b` packages passed extraction, repair, and upgrade.
+The three local `9160551` packages passed extraction, repair, and upgrade.
 Each package recompiled and reopened both GoW titles at 1× and 2× headlessly.
 The Mac renderer uses Metal. The Linux and Windows VM tests use
 Vulkan/Lavapipe and Direct3D 12/WARP. Delivery revision CI, physical x86_64

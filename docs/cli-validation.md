@@ -19,6 +19,12 @@ zero chamadas interpretadas em oito quadros.
 [Vulkan](evidence/linux-x86-current-cli-c895.json) ·
 [Instalação e WARP](evidence/windows-x86-current-delivery-c889.json).
 
+No C894, o mesmo ZIP Windows passa em `inspect`, `build-gs auto --iso` e
+`verify --native-gs` com as duas ISOs. O comando `run --native-gs`
+reabre os perfis em 1× e 2×, com `--headless --frames 300 --timeout 1200`
+e D3D12/WARP. Os dez comandos terminam sem processos remanescentes.
+[C894](evidence/windows-x86-current-retail-c894.json).
+
 Em `9fcb76b`, a CLI extraída dos pacotes x86_64 passa em ISO sintética
 na CI, incluindo atualização incremental e recuperação. A primeira
 abertura e o reparo do pacote passam em VMs limpas e offline com Debian
