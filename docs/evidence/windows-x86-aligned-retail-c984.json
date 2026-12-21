@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "id": "C984",
+  "date": "2026-12-21",
+  "scope": "Windows x86_64 ZIP 5e4574b. Build both GoWs from read-only retail ISOs and reopen the caches at 1x and 2x in an offline Windows VM.",
+  "package_evidence": "docs/evidence/windows-x86-aligned-delivery-c974.json",
+  "interim_evidence": "docs/evidence/windows-x86-aligned-gow2-c984.json",
+  "comparison": [
+    "docs/evidence/windows-x86-aligned-retail-c829.json",
+    "docs/evidence/windows-x86-aligned-gow1-scale-c852.json"
+  ],
+  "package": {
+    "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "archive_sha256": "473d2e68a20af17c5e260d4545d7107ae743e7d2b126bd824027fe404cbbcde5",
+    "launcher_sha256": "58836a439d34efbacc9af2afc7d147baf6a310fd8df98db5f44b0811669f6bfb"
+  },
+  "host": {
+    "guest": "Windows Server 2022 x86_64",
+    "cpu_execution": "QEMU TCG",
+    "network": "none",
+    "d3d12_adapter": "WARP",
+    "audio": "SDL dummy",
+    "spu2": "web-recomp",
+    "exit": 0,
+    "shutdown": "guest shut down",
+    "ancestors_unchanged": true,
+    "serial_sha256": "842c3cf838524b2f21a909a0c6d1d43565883d5cba76888c359edc9bb181708f",
+    "guest_verdict_sha256": "eb59d1f3536fa3600a0806990b56919371666c44410f2ad5dde459d905f0ed85"
+  },
+  "games": {
+    "gow1": {
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "state_was_fresh": true,
+      "read_only_guest_iso_unchanged": true,
+      "test_card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "preserved_artifacts": {
+        "ps2run.exe": {
+          "sha256": "e4e310d9a3283103f028f1abd186f49f9b87122d962024d774ded3290665f6c1",
+          "mtime_ns": 1797850492865295000,
+          "bytes": 27111936
+        },
+        "SCUS_973.99": {
+          "sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+          "mtime_ns": 1797848927226308000,
+          "bytes": 1911580
+        },
+        "origin.json": {
+          "sha256": "47f1cddc04d7bfc3648a172400ff57b9ff3191f57930122f259e0d87e0163588",
+          "mtime_ns": 1797850576725522000,
+          "bytes": 77778
+        },
+        "build-gs.json": {
+          "sha256": "947a99618ef145f6f8b0907d18ef551e6c307ce1bdab7fd378a930d2b10cd0a1",
+          "mtime_ns": 1797850619305792000,
+          "bytes": 1349
+        },
+        "card.ps2": {
+          "sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+          "mtime_ns": 1797850640334888000,
+          "bytes": 8650752
+        }
+      },
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 300,
+          "cycles": 1478970367,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:00004803",
+          "gs_frames": 300,
+          "gs_qwords": 20578833,
+          "gs_primitives": 1514788,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "40272c621e0bb2ae83cfcc9bb2ac952027a1675dea301464613aa8c67f7e97db"
+        },
+        {
+          "scale": 2,
+          "frames": 300,
+          "cycles": 1478970367,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:00004803",
+          "gs_frames": 300,
+          "gs_qwords": 20578833,
+          "gs_primitives": 1559904,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "0b90eccfb1b8eb3a4d1aa7617cf1dd7270b270582593704ca0071811c82d206a"
+        }
+      ],
+      "generated_units": 125,
+      "discovery_stops": [
+        [
+          600,
+          2955006363,
+          "frame limit reached"
+        ]
+      ],
+      "result_sha256": "1e5da8e1dc6ffc2653bd3b59d5d08882cdf16eec4f21a4148379d7735056d61f",
+      "command_receipts": {
+        "inspect": {
+          "member": "guest/gow1/inspect-process.json",
+          "sha256": "7a98f44550085e3ae0cbcea2de52e75dfa60b3ba8e48389875037ef4e62f8b13",
+          "elapsed_seconds": 55.1
+        },
+        "build": {
+          "member": "guest/gow1/build-process.json",
+          "sha256": "adaf08dd7969abad1fa58a753c245f2220632aaf64be82d334dbc2a0c1369a1b",
+          "elapsed_seconds": 1882.77
+        },
+        "verify": {
+          "member": "guest/gow1/verify-process.json",
+          "sha256": "e8b2e2ea27c7bc08a780e51c47b795513c5d86c4a62636c7fca15e6a07f817a8",
+          "elapsed_seconds": 51.1
+        },
+        "run-1x": {
+          "member": "guest/gow1/run-1x-process.json",
+          "sha256": "118d91f13e865201c9643337d04869c92c81bfd4659683c32ef9913e5e16049b",
+          "elapsed_seconds": 247.27
+        },
+        "run-2x": {
+          "member": "guest/gow1/run-2x-process.json",
+          "sha256": "46741967993b3802227ed57708cf1cb26279c59d8ffd531733dbefea1dc4d7ae",
+          "elapsed_seconds": 541.22
+        }
+      }
+    },
+    "gow2": {
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "state_was_fresh": true,
+      "read_only_guest_iso_unchanged": true,
+      "test_card_sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "preserved_artifacts": {
+        "ps2run.exe": {
+          "sha256": "b087fb59f0754dd11208462eb38fb9ff0bc1b0ee8c7d401574e1d1ecdda65419",
+          "mtime_ns": 1797847952487318000,
+          "bytes": 29743104
+        },
+        "SCUS_974.81": {
+          "sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+          "mtime_ns": 1797846253943616000,
+          "bytes": 2125688
+        },
+        "origin.json": {
+          "sha256": "0f497735361612da1292a2cd10f8c4ef0315495cb1908d40d3a036dfe5592cb5",
+          "mtime_ns": 1797848050751140000,
+          "bytes": 61830
+        },
+        "build-gs.json": {
+          "sha256": "e9b897996a7020f245b7eff86d5acf58ef67d9eec3318da5ccb88bf1a58ed386",
+          "mtime_ns": 1797848107392234000,
+          "bytes": 1349
+        },
+        "card.ps2": {
+          "sha256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+          "mtime_ns": 1797848130709361000,
+          "bytes": 8650752
+        }
+      },
+      "runs": [
+        {
+          "scale": 1,
+          "frames": 300,
+          "cycles": 1478970361,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:00004803",
+          "gs_frames": 300,
+          "gs_qwords": 11853325,
+          "gs_primitives": 210879,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "158e923cbb1831605c8bd7f9cee34eb1e88d54af33b6fadea2139ba0ada4d5b4"
+        },
+        {
+          "scale": 2,
+          "frames": 300,
+          "cycles": 1478970361,
+          "stop": "frame limit reached",
+          "software_flags": 2,
+          "adapter_device_luid": "00000000:00004803",
+          "gs_frames": 300,
+          "gs_qwords": 11853325,
+          "gs_primitives": 215513,
+          "gs_errors": 0,
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "0a7f4aa49bb8997f17343d7089dd77db29ee0b4db822b17154cf92539dde51ce"
+        }
+      ],
+      "generated_units": 127,
+      "discovery_stops": [
+        [
+          600,
+          2955006367,
+          "frame limit reached"
+        ]
+      ],
+      "result_sha256": "f09ceabef859d036c830d78d4bb63b3fbac622ecd11eeb4f854f3e773cecc182",
+      "command_receipts": {
+        "inspect": {
+          "member": "guest/gow2/inspect-process.json",
+          "sha256": "52652734096730700519fedb28681420cddef1c478852814fbabce07ade151ac",
+          "elapsed_seconds": 80.69
+        },
+        "build": {
+          "member": "guest/gow2/build-process.json",
+          "sha256": "46b19ba54d94ca415c314511f61f7442f18fffcf3eaf82d7ef113c881c1ab1da",
+          "elapsed_seconds": 2434.2
+        },
+        "verify": {
+          "member": "guest/gow2/verify-process.json",
+          "sha256": "06051ef83234e67002c4cf4259994fc4d39783dc079edb82ad5952c9318fbdab",
+          "elapsed_seconds": 53.67
+        },
+        "run-1x": {
+          "member": "guest/gow2/run-1x-process.json",
+          "sha256": "8d22facb30e65ef776c89bc7e4875d6f927c9dc65e05b9e16022ae3481407997",
+          "elapsed_seconds": 116.2
+        },
+        "run-2x": {
+          "member": "guest/gow2/run-2x-process.json",
+          "sha256": "6008a1aa7d59ef01ea30f80d71a99239935d7f571705f39b6152075bb450efee",
+          "elapsed_seconds": 294.23
+        }
+      }
+    }
+  },
+  "scratch": {
+    "peak_bytes": 968388608,
+    "minimum_host_free_bytes": 104362528768,
+    "allocated_bytes_moved": 968388608
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-20/C984-windows-aligned-retail/C984-windows-delivery-retail-proof.zip",
+    "sha256": "92a61addae8c2116b8ffe818eec9dcb7c3810118c1d4a18e379dac44a7485fa0",
+    "bytes": 130586,
+    "files": 76
+  },
+  "observations": [
+    "The package builds 125 AOT units for GoW I and 127 for GoW II. Each discovery reaches 600 frames and each cached run reaches 300 frames.",
+    "Each title preserves cycles and GS qwords between the two scales. GS errors and VU1 interpreter calls remain zero. Both test cards and the four recorded cache artifacts per title retain SHA-256 and mtime.",
+    "The ten CLI command receipts record successful exit with process cleanup. Both guest result digests and the joint verdict match the serial receipts. The guest shut down before the collector read the final disk."
+  ],
+  "limits": [
+    "These are headless runs on a prepared Windows guest. Physical GPU and sound, window behavior, campaigns, native CI of the delivery revision, and the remaining CLI options have separate acceptance."
+  ],
+  "reproduction": [
+    "Keep the pinned C974 ZIP and the prepared C974 chain through WARP in the canonical sibling directory. The C974 RECEITA.md in .work/m7-closeout/2026-12-20/C974-windows-aligned-delivery records how to rebuild that chain in an isolated checkout. Retain the C801 reader and carrier proofs, the C829 media proof and the C704-macos-vu-package/exercise.py helper with its pinned test cards and read-only GoW I and II ISOs at their original paths.",
+    "In a new sibling case of C984, restore host/prepare-carrier.py, host/stage.py, host/run.py, host/collect.py, host/check-preparation.py and host/adaptation.json from the sealed proof by basename.",
+    "Run prepare-carrier.py, then stage.py with python3 -B. Run python3 -B <case>/run.py boot to start the offline guest. Sign in to the test guest and start the staged RUN.CMD with the privileges requested by Windows. The stage initializes a fresh state for each title.",
+    "After the terminal serial verdict and normal shutdown, run python3 -B <case>/collect.py. Audit every member in MANIFEST.json and reconcile the per-title results, guest verdict and CLI command receipts with host/serial.log and host/shutdown.json."
+  ]
+}

@@ -67,11 +67,12 @@ matches all 1,504 mailbox bytes and records zero interpreted VU1 calls.
 The test uses dummy audio.
 [C974](../evidence/windows-x86-aligned-delivery-c974.json).
 
-In C984, the same ZIP registers GoW II from the read-only ISO and reopens
-the cache at 1× and 2× with Direct3D 12/WARP and SDL dummy. Both headless
-boots complete 300 frames with matching cycles, zero GS errors, and zero
-interpreted VU1 calls. An independent read verifies the GoW II result
-while GoW I runs in the VM. [C984 GoW II](../evidence/windows-x86-aligned-gow2-c984.json).
+In C984, the ZIP builds GoW I and II from the read-only ISOs. All four
+headless runs complete 300 frames at 1× and 2× with Direct3D 12/WARP and
+SDL dummy. Each title preserves cycles and GS qword counts across both
+scales, with zero GS errors and zero interpreted VU1 calls. The receipt
+collected after shutdown verifies process cleanup, cards, and cache
+files. [C984](../evidence/windows-x86-aligned-retail-c984.json).
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap

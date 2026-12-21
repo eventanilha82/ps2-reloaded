@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `5e4574b` packages were built and verified. macOS and Linux run both GoWs headlessly at 1× and 2×. Windows passes CLI startup, repair, and upgrade in a clean VM. Remaining work includes running both games from the current Windows ZIP, final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | All three `5e4574b` packages were built and verified and run both GoWs headlessly at 1× and 2×. Windows passes CLI startup, repair, and upgrade in a clean VM and runs both games in a prepared VM with WARP. Final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3600,12 +3600,12 @@ stretched output does not satisfy the requirement.
   package inventories contain 8,119 verified files.
   [C974](../evidence/windows-x86-aligned-delivery-c974.json) ·
   [Inventory](../evidence/native-delivery-archives-5e4574b.json).
-  In C984, the same ZIP registers a fresh GoW II state, builds 127 AOT
-  units, and reopens at 1× and 2× with WARP and SDL dummy. Each boot
-  completes 300 frames and preserves the card and cache. The proof-disk
-  read matches the receipt emitted by the VM. GoW I and VM shutdown
-  remain part of the final paired receipt.
-  [C984 GoW II](../evidence/windows-x86-aligned-gow2-c984.json).
+  In C984, the same ZIP registers fresh GoW I and II states and builds
+  125 and 127 AOT units respectively. All four boots at 1× and 2×
+  complete 300 frames with WARP and SDL dummy. Cards and cache files retain
+  hashes and modification times. The collector verifies ten CLI
+  operations and the paired receipt after VM shutdown.
+  [C984](../evidence/windows-x86-aligned-retail-c984.json).
   C893 recompiles both GoWs with the `9160551` TAR.GZ CLI and repeats all four
   600-frame headless boots at 1× and 2× with Vulkan/Lavapipe and dummy
   audio. Cycles and GS counters match C839. All eight command groups exit

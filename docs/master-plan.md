@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três pacotes de `5e4574b` foram construídos e conferidos. macOS e Linux passam os dois GoWs em 1× e 2× sem janela. Windows passa abertura, reparo e atualização em VM limpa. Faltam execução dos jogos pelo ZIP Windows atual, CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três pacotes de `5e4574b` foram construídos, conferidos e executam os dois GoWs em 1× e 2× sem janela. Windows passa abertura, reparo e atualização em VM limpa e a prova dos jogos em VM preparada com WARP. Faltam CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3637,12 +3637,12 @@ esticar a saída não atende ao critério.
   A conferência dos três pacotes verifica 8.119 arquivos.
   [C974](evidence/windows-x86-aligned-delivery-c974.json) ·
   [Inventário](evidence/native-delivery-archives-5e4574b.json).
-  No C984, o mesmo ZIP registra GoW II em estado novo, compila 127 unidades
-  AOT e reabre em 1× e 2× com WARP e SDL dummy. Cada boot completa 300
-  quadros, com o cartão e os arquivos de cache preservados. A leitura
-  do disco de prova confere com o recibo emitido pela VM. O resultado de
-  GoW I e o encerramento conjunto ficam para o recibo final.
-  [C984 GoW II](evidence/windows-x86-aligned-gow2-c984.json).
+  No C984, o mesmo ZIP registra GoW I e II em estados novos e compila
+  125 e 127 unidades AOT, respectivamente. Os quatro boots em 1× e 2×
+  completam 300 quadros com WARP e SDL dummy. Os cartões e arquivos de
+  cache mantêm hashes e horários. O coletor confirma as dez operações da
+  CLI e o recibo conjunto após o encerramento da VM.
+  [C984](evidence/windows-x86-aligned-retail-c984.json).
   O C893 recompila os dois GoWs pela CLI do TAR.GZ `9160551` e repete os quatro
   boots sem janela de 600 quadros em 1× e 2×, com Vulkan/Lavapipe e áudio
   dummy. Ciclos e contadores do GS coincidem com o C839. Os oito grupos

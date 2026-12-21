@@ -66,11 +66,12 @@ A reabertura do cache para no limite de oito quadros em 1×, confere os
 ensaio usa áudio dummy.
 [C974](evidence/windows-x86-aligned-delivery-c974.json).
 
-No C984, o mesmo ZIP registra GoW II a partir da ISO em leitura e reabre o
-cache em 1× e 2× com Direct3D 12/WARP e SDL dummy. Os dois boots sem janela
-completam 300 quadros com os mesmos ciclos, zero erros do GS e zero chamadas
-VU1 interpretadas. A leitura independente confere o resultado de GoW II
-enquanto GoW I executa na VM. [C984 GoW II](evidence/windows-x86-aligned-gow2-c984.json).
+No C984, o ZIP compila GoW I e II a partir das ISOs em leitura. Os quatro
+boots sem janela completam 300 quadros em 1× e 2× com Direct3D 12/WARP e
+SDL dummy. Por jogo, os ciclos e a contagem de qwords do GS coincidem nas
+duas escalas. Zero erros do GS e zero chamadas VU1 interpretadas foram
+registrados. O recibo após o desligamento confere os estados dos
+processos, os cartões e os arquivos de cache. [C984](evidence/windows-x86-aligned-retail-c984.json).
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap
