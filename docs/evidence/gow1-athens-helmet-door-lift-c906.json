@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "C906",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Align at the side door beside the rotation plate and observe the response to R2 in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-rotation-chamber-c905.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "approach-helmet": "Reloaded crosses the center aisle toward the plate and stops left of the door handle. The forward adjustment in the next replay puts Kratos in front of the handle and shows the R2 prompt.",
+    "open-helmet": "The widely spaced R2 presses in PCSX2 leave Kratos kneeling at the bottom of the door, with the R2 prompt still visible.",
+    "rapid-lift": "Both replays use twenty R2 presses of three frames, spaced seven frames apart as in the earlier Athens gate test. Both lift the door partway and the door lowers when the presses end. The two checkpoints retain the handles in reach."
+  },
+  "setup_stops": {
+    "reloaded": {
+      "stop": [
+        58948,
+        290031219006,
+        "frame limit reached"
+      ],
+      "capture": {
+        "member": "native/approach-helmet/frames/frame_58932.ppm",
+        "sha256": "7e1674480d763370ffccbc6d76ae20d4169731847e65443d20b8c8df04ba75f8"
+      }
+    },
+    "pcsx2": {
+      "stop": [
+        9950,
+        48954869391,
+        "frame limit reached"
+      ],
+      "capture": {
+        "member": "pcsx2/open-helmet/frames/God of War_frame09920.png",
+        "sha256": "4106bf34c02a8d3fd9d3336134e59236fb786b9837684321e9b9eae434e44e1a"
+      }
+    }
+  },
+  "lift_checkpoints": {
+    "reloaded": {
+      "frame": 59291,
+      "stop": [
+        59292,
+        291723740285,
+        "frame limit reached"
+      ],
+      "seed_sha256": "48756e29df13446a8ab660f7da4111afff8db84d55a70ca315e8092b6374248e",
+      "sha256": "dd45537d97d2d921d6a5ce2b6c9105f50a47b4b1cb893af721dcbeb5579917e5",
+      "bytes": 45257761,
+      "state_member": "native/rapid-lift/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "lifted": {
+          "member": "native/rapid-lift/frames/frame_59136.ppm",
+          "sha256": "786a1e5f2ede4e7e20a67f682e7d71d15e8389259037152c736236a745cb1281"
+        },
+        "lowered": {
+          "member": "native/rapid-lift/frames/frame_59262.ppm",
+          "sha256": "015dac46aed7364471f4f5fc0d43a59cf8af37f14f811295a1bf6a2d3420d441"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 10294,
+      "stop": [
+        10294,
+        50647390671,
+        "frame limit reached"
+      ],
+      "seed_sha256": "4bbf8ebb15fbc58801ae20db82bc2685452debc276408f491abdfd01540bad5a",
+      "sha256": "4e43f35b5f1bdc296e9f692546a110097bd1690af4e037d7c3f779d8ed649b50",
+      "bytes": 17082805,
+      "state_member": "pcsx2/rapid-lift/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "lifted": {
+          "member": "pcsx2/rapid-lift/frames/God of War_frame10122.png",
+          "sha256": "80979328e24fc8cd32baabe8d8cf7ac0e9803cf52856fea440e580d2a253cbd5"
+        },
+        "lowered": {
+          "member": "pcsx2/rapid-lift/frames/God of War_frame10290.png",
+          "sha256": "c423cd373884131494a612247b6f68588fdaed13330f08c8478efef78d90c7d1"
+        }
+      }
+    }
+  },
+  "proofs": {
+    "C906": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C906-athens-helmet-door/C906-athens-helmet-door-proof.zip",
+      "sha256": "956ca7f76a7e48905d3d2e2b4f64978a345b11160778eb92e47e09f75b217359",
+      "bytes": 49692831,
+      "files": 45
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 331538432
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore the pinned inputs, helper manifest and C886 card proof as in C905. Keep its proof and qualified.json at the location in inputs.json. If needed, restore qualified.json using results from the ZIP index.json and proof from proofs.C905 in the parent receipt.",
+    "C906": [
+      "Keep the original C906 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C906-athens-helmet-door. Extract run.py, inputs.json, selection.json, native-approach.json, pcsx2-open-door.json, native-rapid-lift.json and pcsx2-rapid-lift.json from method/ by basename.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c906-mac. Then run python3 -B <case>/run.py prepare.",
+      "Run native with native-approach.json then native-rapid-lift.json. Run pcsx2 with pcsx2-open-door.json then pcsx2-rapid-lift.json. Pass each plan with --plan and run seal."
+    ]
+  },
+  "limits": "The gate lift and release are observed at this doorway. Full opening, combat, cart rotation and campaign acceptance remain open."
+}

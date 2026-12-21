@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "id": "C905",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Walk from the ramp to the rotation chamber in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-ballista-corridor-c904.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "to-landing": "The first approach stops Reloaded alongside the cart and the right wall. PCSX2 walks through the right-hand opening and stops on the rotation plate facing the side door, with the R2 prompt visible.",
+    "grip-from-rear": "With the altered approach, Reloaded passes the cart on the left and stops at the barrel at the end of the ramp. PCSX2 enters the same chamber and stops beside the side door.",
+    "walk-to-plate": "From the barrel, rightward movement takes Reloaded through the opening. Reloaded ends in the center aisle of the same chamber, with the plate visible along the left wall during the approach."
+  },
+  "stops": {
+    "reloaded": {
+      "to-landing": {
+        "stop": [
+          58364,
+          287157868922,
+          "frame limit reached"
+        ],
+        "capture": {
+          "member": "native/to-landing/frames/frame_58344.ppm",
+          "sha256": "e7046778c80783e65aa0ebd1967688d85a8a86ca4483fc2fe059ae248d8871c5"
+        }
+      },
+      "grip-from-rear": {
+        "stop": [
+          58364,
+          287157868926,
+          "frame limit reached"
+        ],
+        "capture": {
+          "member": "native/grip-from-rear/frames/frame_58344.ppm",
+          "sha256": "8df917de2227811432e6a3422a7db79cf0f45191bb09f4c44166ee1d0fd8f508"
+        }
+      },
+      "walk-to-plate": {
+        "stop": [
+          58692,
+          288771668287,
+          "frame limit reached"
+        ],
+        "capture": {
+          "member": "native/walk-to-plate/frames/frame_58565.ppm",
+          "sha256": "a35ff2d7e16d901e0c095773690e8b832bc035194c554f6ce7e3f9f9fdfe8239"
+        }
+      }
+    },
+    "pcsx2": {
+      "to-landing": {
+        "stop": [
+          9618,
+          47321389551,
+          "frame limit reached"
+        ],
+        "capture": {
+          "member": "pcsx2/to-landing/frames/God of War_frame09588.png",
+          "sha256": "88f61d327e275097cbcbbe85a91f8a1c0f5cf8ecb63f8c9c5c2920ae183a798f"
+        }
+      },
+      "grip-from-rear": {
+        "stop": [
+          9618,
+          47321389551,
+          "frame limit reached"
+        ],
+        "capture": {
+          "member": "pcsx2/grip-from-rear/frames/God of War_frame09588.png",
+          "sha256": "8fa417757dd5d08a3a97732ef5da08f30d30e8b44399136f43d7fc6564b211e8"
+        }
+      }
+    }
+  },
+  "chamber_checkpoints": {
+    "reloaded": {
+      "frame": 58691,
+      "stop": [
+        58692,
+        288771668287,
+        "frame limit reached"
+      ],
+      "seed_sha256": "bd3b9597fc38be854dfdb8c4ebfc2142dd30636a958c2582ae61d7fc5970b847",
+      "sha256": "b1ad46d79fe01d760b986ca1c0733ad14ddc1c4ae8c9a5375f53dcef5a783b94",
+      "bytes": 44848785,
+      "state_member": "native/walk-to-plate/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "capture": {
+        "member": "native/walk-to-plate/frames/frame_58671.ppm",
+        "sha256": "94fbac485a1151b68dc09e52abd75c8f22a80661cac31f2501180b8fa109ef48"
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 9618,
+      "stop": [
+        9618,
+        47321389551,
+        "frame limit reached"
+      ],
+      "seed_sha256": "99f2d3a09715f0e28d44af1085ddec5d82a7edb949136b911e41b746822d2c66",
+      "sha256": "ce05c135cb48fbb5902f58065c25ee8295fd1f981bcc97401da693c695c6a564",
+      "bytes": 17040969,
+      "state_member": "pcsx2/to-landing/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "capture": {
+        "member": "pcsx2/to-landing/frames/God of War_frame09588.png",
+        "sha256": "88f61d327e275097cbcbbe85a91f8a1c0f5cf8ecb63f8c9c5c2920ae183a798f"
+      }
+    }
+  },
+  "proofs": {
+    "C905": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C905-athens-ballista-landing/C905-athens-ballista-landing-proof.zip",
+      "sha256": "c0758634dba0a693c6c9db684c4ddb00bbd02697633d5745517a79ac6e721179",
+      "bytes": 50832938,
+      "files": 53
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 402567168
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore the pinned inputs, helper manifest and C886 card proof as in C904. Keep its proof and qualified.json at the location in inputs.json. If needed, restore qualified.json using results from the ZIP index.json and proof from proofs.C904 in the parent receipt.",
+    "C905": [
+      "Keep the original C905 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C905-athens-ballista-landing. Extract run.py, inputs.json, selection.json, to-landing.json, grip-from-rear.json and native-cross-landing.json from method/ by basename.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c905-mac. Then run python3 -B <case>/run.py prepare.",
+      "Run native and pcsx2 with to-landing.json and grip-from-rear.json. Then run native with native-cross-landing.json. Pass each plan with --plan and run seal after the pad tests."
+    ]
+  },
+  "limits": "Access to the chamber on foot and card preservation. Transporting the cart into the chamber, operating the platform, and campaign acceptance remain open."
+}

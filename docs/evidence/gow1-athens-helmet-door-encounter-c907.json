@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "id": "C907",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Open the side door beside the rotation plate and replay the first enemy contact in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "parent": "docs/evidence/gow1-athens-helmet-door-lift-c906.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "sustain-lift": "In both runs, eighty R2 presses six frames apart open the door and trigger the first group. The enemies leave the chamber and reach the plate with the player still by the door.",
+    "opening-fight": "Both replay the same stick rotation, attack and block inputs for 980 frames. Reloaded is still fighting at the last sample and its final raw health field is 11. PCSX2 shows the defeat message at frame 11760, and its final raw health field is 2. The initial enemy contacts differ."
+  },
+  "opened_checkpoints": {
+    "reloaded": {
+      "frame": 59961,
+      "stop": [
+        59962,
+        295020220686,
+        "frame limit reached"
+      ],
+      "seed_sha256": "dd45537d97d2d921d6a5ce2b6c9105f50a47b4b1cb893af721dcbeb5579917e5",
+      "sha256": "446703803d8200d9960fc3865405cd0d026c5dd08a84b4817b5ad59c9572e5a6",
+      "bytes": 45556333,
+      "state_member": "native/sustain-lift/end.state",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "door_open": {
+          "member": "native/sustain-lift/frames/frame_59584.ppm",
+          "sha256": "71db41e98809f0d5645ae3e05750e08c8ebe8a1703643218af7406f487bbb3b7"
+        },
+        "enemy_entry": {
+          "member": "native/sustain-lift/frames/frame_59736.ppm",
+          "sha256": "5a54db34d9161a43bae9793f44977aa96c7a8fb9966e267cb893b70674024264"
+        }
+      },
+      "vu1_interpreted_calls": 0
+    },
+    "pcsx2": {
+      "frame": 10964,
+      "stop": [
+        10964,
+        53943871071,
+        "frame limit reached"
+      ],
+      "seed_sha256": "4e43f35b5f1bdc296e9f692546a110097bd1690af4e037d7c3f779d8ed649b50",
+      "sha256": "037194edfc14ffacd46cbdd4d64b3819168cc573c66e75d51c909377ca0e12ce",
+      "bytes": 16908371,
+      "state_member": "pcsx2/sustain-lift/reference-end.p2s",
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": {
+        "door_open": {
+          "member": "pcsx2/sustain-lift/frames/God of War_frame10564.png",
+          "sha256": "a79a220bf8491c25fe0ab9a16e3bd2d8f8d61ebd4497eff987a2afaa79b902dc"
+        },
+        "enemy_entry": {
+          "member": "pcsx2/sustain-lift/frames/God of War_frame10716.png",
+          "sha256": "6abed05e01c945344eda840db4bf4e89dec8a9b87cfd688821f1b53b6a2edbeb"
+        }
+      }
+    }
+  },
+  "fight_samples": {
+    "reloaded": {
+      "stop": [
+        60942,
+        299841938287,
+        "frame limit reached"
+      ],
+      "start_health_meter_value": 20,
+      "stop_health_meter_value": 11,
+      "observed": "combat active",
+      "capture": {
+        "member": "native/opening-fight/frames/frame_60928.ppm",
+        "sha256": "c9cd8dceb7481df075690d7f59d9a2d569c203c8f7b549b1c4c33530d6c1c61c"
+      }
+    },
+    "pcsx2": {
+      "stop": [
+        11944,
+        58765588671,
+        "frame limit reached"
+      ],
+      "start_health_meter_value": 24,
+      "stop_health_meter_value": 2,
+      "observed": "defeat message",
+      "capture": {
+        "member": "pcsx2/opening-fight/frames/God of War_frame11760.png",
+        "sha256": "58d26dc62b7598952852d0fc08b8535f7afeef0b6b9b6e4a4962355bc8443eb0"
+      }
+    }
+  },
+  "proofs": {
+    "C907": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C907-athens-helmet-entrance/C907-athens-helmet-entrance-proof.zip",
+      "sha256": "bb650706147f92a68b1b8a3451ba27aef98b11b32983be9f216e3ff009249e97",
+      "bytes": 54657185,
+      "files": 50
+    }
+  },
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 336728064
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Restore the pinned inputs, helper manifest and C886 card proof as in C906. Keep its proof and qualified.json at the location required by inputs.json. If needed, restore qualified.json using results from the ZIP index.json and proof from proofs.C906 in the parent receipt.",
+    "C907": [
+      "Keep the original C907 proof outside the fresh case directory .work/m5-hydra-phase/2026-12-20/C907-athens-helmet-entrance. Extract run.py, inputs.json, selection.json, sustain-lift.json and opening-fight.json from method/ by basename.",
+      "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c907-mac. Then run python3 -B <case>/run.py prepare.",
+      "Run native and pcsx2 with sustain-lift.json and then opening-fight.json, each with --plan. Run seal. The retained states come from the end of sustain-lift.json."
+    ]
+  },
+  "limits": "The door opening and first enemy group are observed at this encounter. Victory, control of the lever, cart rotation and whole-campaign acceptance remain open."
+}

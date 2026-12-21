@@ -401,6 +401,12 @@ com os mesmos comandos.
 A balista passa pela porta nos dois runtimes. O tutorial aparece e a
 sequência de R2 e Cruz faz a balista descer a rampa.
 [Chute na rampa](evidence/gow1-athens-ballista-corridor-c904.json).
+Depois, os dois chegam a pé à sala de rotação pela abertura à direita.
+O transporte da balista para a sala segue aberto.
+[Sala de rotação](evidence/gow1-athens-rotation-chamber-c905.json).
+Os dois também levantam a porta lateral e acionam a primeira onda. O
+combate permanece em validação, com checkpoints na abertura.
+[Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).
 
 Em GoW II, o slot 6 de Fire of Olympus leva ao primeiro combate na caverna
 de Typhon. Reloaded e PCSX2 atravessam a escalada e o balanço, e a sequência

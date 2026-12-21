@@ -1021,8 +1021,20 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C903](evidence/gow1-athens-ballista-transport-c903.json).
   Em C904, a passagem pela porta aciona o tutorial do chute. Com R2 e
   Cruz, os dois mandam a balista rampa abaixo e preservam checkpoints ao lado dela.
-  Falta completar a passagem e girar a balista na plataforma.
   [C904](evidence/gow1-athens-ballista-corridor-c904.json).
+  Em C905, o PCSX2 passa pela abertura à direita e chega à porta lateral
+  sobre a plataforma. O Reloaded passa pelo barril, cruza a mesma
+  abertura e alcança o corredor central da sala. O transporte da balista
+  até a plataforma e a rotação seguem abertos.
+  [C905](evidence/gow1-athens-rotation-chamber-c905.json).
+  Em C906, 20 toques de R2 a cada sete quadros erguem parcialmente a porta
+  lateral nos dois runtimes. A porta desce quando a sequência termina.
+  [C906](evidence/gow1-athens-helmet-door-lift-c906.json).
+  Em C907, a sequência de 80 toques a cada seis quadros abre a porta e
+  libera a primeira onda nos dois runtimes. O replay de combate mostra
+  a derrota no PCSX2 e o Reloaded ainda em combate. Os checkpoints da
+  abertura preservam o cartão. A vitória e a rotação seguem em validação.
+  [C907](evidence/gow1-athens-helmet-door-encounter-c907.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

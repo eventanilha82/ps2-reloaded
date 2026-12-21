@@ -407,6 +407,12 @@ with the same inputs.
 The cart goes through the doorway in both runtimes. The tutorial appears
 and the R2 and Cross sequence sends the ballista down the ramp.
 [Ramp kick](../evidence/gow1-athens-ballista-corridor-c904.json).
+Both then walk through the right-hand opening to the rotation chamber.
+Moving the ballista into the chamber remains open.
+[Rotation chamber](../evidence/gow1-athens-rotation-chamber-c905.json).
+Both also lift the side door and trigger the first wave. Combat remains
+under validation, with checkpoints at the door opening.
+[Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).
 
 In GoW II, Fire of Olympus slot 6 leads to the first fight in Typhon's
 Cavern. Reloaded and PCSX2 complete the climb and swing. Analog stick input

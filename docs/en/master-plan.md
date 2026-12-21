@@ -1013,9 +1013,21 @@ open while independent work may continue.
   ballista across the courtyard to the corridor entrance. The checkpoints
   preserve the memory card. [C903](../evidence/gow1-athens-ballista-transport-c903.json).
   In C904, crossing the doorway triggers the kick tutorial. With R2 and
-  Cross, both send the cart down the ramp and end beside it. The passage
-  beyond the ramp and the rotation on the platform remain open.
+  Cross, both send the cart down the ramp and end beside it.
   [C904](../evidence/gow1-athens-ballista-corridor-c904.json).
+  In C905, PCSX2 walks through the right-hand opening to the side door
+  and stands on the platform. Reloaded passes the barrel, crosses the
+  same opening, and reaches the center aisle. Moving the cart to the
+  platform and rotating it remain open.
+  [C905](../evidence/gow1-athens-rotation-chamber-c905.json).
+  In C906, twenty R2 presses seven frames apart partly raise the side door
+  in both runtimes. The door lowers after the sequence ends.
+  [C906](../evidence/gow1-athens-helmet-door-lift-c906.json).
+  In C907, eighty presses six frames apart open the door and trigger the
+  first wave in both runtimes. The combat replay shows defeat in PCSX2
+  and an active fight in Reloaded. The opening checkpoints preserve the
+  card. Victory and rotation remain under validation.
+  [C907](../evidence/gow1-athens-helmet-door-encounter-c907.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
