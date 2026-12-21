@@ -668,9 +668,10 @@ Na retomada, ambos cruzam a piscina e chegam à plataforma durante o
 combate. Em roteiros próprios, os dois levam as estátuas ao piso
 principal e mantêm os cartões íntegros. A peça direita permanece junto
 à abertura. A posição do escudo esquerdo coincide nos dois runtimes
-com diferença de 0,00055 unidade. A vedação funcional e a saída
-seguem em validação.
-[Entrada do salão](evidence/gow1-athens-temple-interior-c1050.json) · [Travessia da piscina](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Degraus do altar](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Peça da direita](evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Descida da esquerda](evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alinhamento](evidence/gow1-athens-harpy-hall-left-contact-c1091.json).
+com diferença de 0,00055 unidade. Os dois alcançam a grade junto
+à entrada. A vedação funcional e a passagem pela grade seguem em
+validação.
+[Entrada do salão](evidence/gow1-athens-temple-interior-c1050.json) · [Travessia da piscina](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Degraus do altar](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Peça da direita](evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Descida da esquerda](evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alinhamento](evidence/gow1-athens-harpy-hall-left-contact-c1091.json) · [Grade](evidence/gow1-athens-harpy-hall-gate-c1092.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
