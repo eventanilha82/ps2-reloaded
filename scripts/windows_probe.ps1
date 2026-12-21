@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Use installed tools only. The native CLI is separate from the pending GS/game builder.
 [CmdletBinding()]
-param([string]$UpgradePrevious, [string]$UpgradeCandidate)
+param([string]$UpgradePrevious, [string]$UpgradeCandidate, [switch]$DefaultNativeGS)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows -or -not [Environment]::Is64BitProcess) {
@@ -11,6 +11,7 @@ $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $work = Join-Path $repo ('.work/windows-native/' + [Guid]::NewGuid().ToString('N'))
 $upgradeRequested = $PSBoundParameters.ContainsKey('UpgradePrevious') -or $PSBoundParameters.ContainsKey('UpgradeCandidate')
 if ($upgradeRequested) {
+    if ($DefaultNativeGS) { throw 'Choose the default GS profile when producing the candidate.' }
     if ([string]::IsNullOrWhiteSpace($UpgradePrevious) -or [string]::IsNullOrWhiteSpace($UpgradeCandidate)) {
         throw 'Supply both verified Windows delivery pairs.'
     }
@@ -525,15 +526,19 @@ $packageSupervisor = Join-Path $repo 'target/x86_64-pc-windows-msvc/release/exam
 Assert-NativeAmd64 -Path $packageSupervisor
 $packageDriver = Join-Path $repo 'target/release/examples/windows_iso_proof.exe'
 Assert-NativeAmd64 -Path $packageDriver
-$packageReport = (Invoke-ProbeStep -Name 'Native-framework-package' -Executable $tools['python'].path -Arguments @(
+$packageArguments = @(
     (Join-Path $repo 'scripts/package_smoke.py'), '--retain', '--work', (Join-Path $work 'framework-package'),
     '--supervisor', $packageSupervisor, '--source-archive', $gsArchive,
     '--dependency-archives', $dependencyArchives, '--windows-proof-driver', $packageDriver,
-    '--vcvars', $vcvars) -Seconds 1800) | ConvertFrom-Json
+    '--vcvars', $vcvars)
+if ($DefaultNativeGS) { $packageArguments += '--default-native-gs' }
+$packageReport = (Invoke-ProbeStep -Name 'Native-framework-package' -Executable $tools['python'].path `
+    -Arguments $packageArguments -Seconds 1800) | ConvertFrom-Json
 if ($packageReport.passed -ne $true -or $packageReport.platform -ne 'windows-x86_64' -or
     $packageReport.outside_checkout -ne $true -or $packageReport.actual_extracted_version_help_inspect -ne $true -or
     $packageReport.build_and_run_ISO_from_package_qualified -ne $true -or
     $packageReport.native_GS_inputs_from_package -ne $true -or
+    $packageReport.native_GS_default_profile -ne $DefaultNativeGS.IsPresent -or
     $packageReport.native_installation_recovery.actual_partial_install_rejected -ne $true -or
     $packageReport.native_installation_recovery.preserved_SHA256_and_mtime -ne $true -or
     $packageReport.native_installation_recovery.after.Count -ne 2 -or

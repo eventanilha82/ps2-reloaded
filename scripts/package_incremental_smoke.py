@@ -7,12 +7,18 @@ import sys
 from package_common import digest
 
 
-def consumer_command(project, cli, archive, work, *, spu2_option='pcsx2'):
-    return [sys.executable, str(project / 'scripts/gs_incremental_smoke.py'), '--project', str(project),
-            '--cli', str(cli), '--source-archive', str(archive), '--spu2', spu2_option or 'default', '--work', str(work)]
+def consumer_command(project, cli, archive, work, *, spu2_option='pcsx2', package_default=False):
+    if package_default and spu2_option is not None:
+        raise ValueError('The package-default proof must use the ordinary SPU2 selection')
+    command = [sys.executable, str(project / 'scripts/gs_incremental_smoke.py'), '--project', str(project),
+               '--cli', str(cli), '--source-archive', str(archive), '--spu2', spu2_option or 'default',
+               '--work', str(work)]
+    if package_default:
+        command.append('--package-default')
+    return command
 
 
-def verify_consumer_result(project, cli, archive, work, backend, *, spu2_option='pcsx2'):
+def verify_consumer_result(project, cli, archive, work, backend, *, spu2_option='pcsx2', package_default=False):
     report = work / 'result.json'
     result = json.loads(report.read_text(encoding='utf-8'))
     processes = json.loads((work / 'processes.json').read_text(encoding='utf-8'))
@@ -29,6 +35,7 @@ def verify_consumer_result(project, cli, archive, work, backend, *, spu2_option=
     # Older package scripts were invoked with an explicit PCSX2 option.
     initial_option = result.get('initial_build_spu2_option', 'pcsx2')
     if (result.get('passed') is not True or result['backend'] != backend or
+            result.get('package_native_default', False) is not package_default or
             result['SPU2'] != (spu2_option or 'web-recomp') or initial_option != spu2_option or
             result['host_os'] != sys.platform or result['host_arch'] != platform.machine() or
             result['CLI_SHA256'] != digest(cli) or result['source_archive_SHA256'] != digest(archive) or

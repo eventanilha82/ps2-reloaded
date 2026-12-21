@@ -160,6 +160,10 @@ motores e mecanismos com uma terceira ISO comercial.
   uma instalação com manifesto misto e conserva dois marcadores de
   persistência. Falta repetir o ciclo da ISO sintética no Windows com WARP.
   [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches no Linux](evidence/linux-retail-default-cache-c1056.json) · [Caches no Mac](evidence/macos-retail-default-cache-c1058.json) · [Windows](evidence/windows-native-default-package-c1057.json).
+  O C1059 repete o reparo do ZIP ARM64 com `verify` e `run` padrão e
+  conserva sete arquivos de cache e persistência. O ensaio de pacote
+  pode selecionar esse perfil pelo fluxo manual de CI no Linux e Windows.
+  [C1059](evidence/macos-package-default-recovery-c1059.json).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO

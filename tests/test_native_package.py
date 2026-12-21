@@ -483,8 +483,12 @@ archive_sha256 = "{common.digest(sdl)}"
             other.write_bytes(b'Another owned card')
             receipt = {'build': {'game_id': 'owned'}, 'backend': 'vulkan', 'spu2': 'pcsx2'}
             context = (state, receipt, card, set())
+            metadata = state / 'package.json'
+            metadata.write_text('{}', encoding='utf-8')
+            commands = {}
 
             def run(label, command, cwd, seconds):
+                commands[label] = command
                 if 'verify' in command:
                     return
                 mounted = str(other) if label == 'wrong' else str(card)
@@ -502,6 +506,12 @@ archive_sha256 = "{common.digest(sdl)}"
                     recovery.cached_boot(state, state / 'launcher', context, state, run, label)
             result = recovery.cached_boot(state, state / 'launcher', context, state, run, 'expected')
             self.assertEqual(result['cycles'], 100)
+            self.assertIn('--native-gs', commands['expected-verify'])
+            self.assertIn('--native-gs', commands['expected'])
+            metadata.write_text('{"native_gs":{"default_backend_changed":true}}', encoding='utf-8')
+            self.assertEqual(recovery.cached_boot(state, state / 'launcher', context, state, run, 'default')['cycles'], 100)
+            self.assertNotIn('--native-gs', commands['default-verify'])
+            self.assertNotIn('--native-gs', commands['default'])
 
             if os.name != 'nt':
                 destination = state / 'other-logs'

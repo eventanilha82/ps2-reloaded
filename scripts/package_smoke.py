@@ -57,6 +57,8 @@ def main():
     parser.add_argument('--retain', action='store_true', help='Retain the native archive and producer receipt under dist/ci; requires clean source')
     parser.add_argument('--keep-consumer', action='store_true',
                         help='Keep the temporary consumer installation for follow-up tests')
+    parser.add_argument('--default-native-gs', action='store_true',
+                        help='Produce a native-default candidate and test its ordinary CLI commands')
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--source-archive', type=Path, help='Also prove native ISO/AOT consumption using this original pinned GS archive')
     source.add_argument('--gs-input-package', type=Path, help='Prove native Metal consumption using pinned inputs from an extracted package')
@@ -69,6 +71,8 @@ def main():
     platform = native_platform()
     if args.gs_input_package and platform != 'macos-aarch64':
         parser.error('--gs-input-package requires native macOS ARM64')
+    if args.default_native_gs and not (args.source_archive or args.gs_input_package):
+        parser.error('--default-native-gs requires --source-archive or --gs-input-package')
     native = bool(args.source_archive or args.gs_input_package or args.upgrade)
     windows_inputs = (args.windows_proof_driver, args.vcvars)
     if any(windows_inputs) and (not native or platform != 'windows-x86_64'):
@@ -208,6 +212,8 @@ def exercise(args, work, consumer, platform, native, upgrade):
         elif args.source_archive:
             builder.extend(['--gs-source-archive', str(args.source_archive.absolute()),
                             '--dependency-archives', str(args.dependency_archives.absolute())])
+        if args.default_native_gs:
+            builder.append('--default-native-gs')
         built = json.loads(run('build-candidate', builder, ROOT, seconds=900).splitlines()[-1])
         archive = ROOT / built['archive']
     if digest(archive) != built['sha256'] or built['platform'] != native_platform():
@@ -228,6 +234,9 @@ def exercise(args, work, consumer, platform, native, upgrade):
         raise RuntimeError('The macOS consumer must receive the Metal package')
     if native and (built.get('native_gs_inputs') is not True or not meta.get('native_gs')):
         raise RuntimeError('The native consumer must receive its GS input archives in the package')
+    package_default = meta.get('native_gs', {}).get('default_backend_changed', False)
+    if not upgrade and package_default is not args.default_native_gs:
+        raise RuntimeError('Extracted GS default differs from the requested candidate profile')
     member = meta.get('launcher', 'bin/ps2-reloaded')
     executable = project / member
     launcher_sha = digest(executable)
@@ -374,12 +383,13 @@ def exercise(args, work, consumer, platform, native, upgrade):
         incremental_work = study / 'incremental'
         # A retained predecessor's script may accept only explicit mixer names.
         # Test omission when qualifying a newly produced Linux package.
-        incremental_spu2 = None if platform == 'linux-x86_64' and not upgrade else 'pcsx2'
+        incremental_spu2 = None if package_default or (platform == 'linux-x86_64' and not upgrade) else 'pcsx2'
         run('consumer-native-incremental',
-            consumer_command(project, executable, consumer_archive, incremental_work, spu2_option=incremental_spu2),
+            consumer_command(project, executable, consumer_archive, incremental_work,
+                             spu2_option=incremental_spu2, package_default=package_default),
             project, seconds=1200)
         incremental = verify_consumer_result(project, executable, consumer_archive, incremental_work, expected_backend,
-                                             spu2_option=incremental_spu2)
+                                             spu2_option=incremental_spu2, package_default=package_default)
         native_proof = {'report': native_proof, 'report_SHA256': digest(report_path),
                         'retained_report': (Path('native-reports') / report_path.relative_to(study)).as_posix(),
                         'retained_options_report': (Path('native-reports') /
@@ -421,6 +431,7 @@ def exercise(args, work, consumer, platform, native, upgrade):
               'binary_dependencies': meta.get('binary_dependencies'),
               'build_and_run_ISO_from_package_qualified': native_proof is not None,
               'native_GS_inputs_from_package': bool(native_proof and meta.get('native_gs')),
+              'native_GS_default_profile': package_default,
               'native_ISO_consumer': native_proof,
               'native_incremental': incremental,
               'native_installation_recovery': recovery,

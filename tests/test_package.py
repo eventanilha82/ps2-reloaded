@@ -15,7 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import package_smoke
-from package_incremental_smoke import verify_consumer_result
+from package_incremental_smoke import consumer_command, verify_consumer_result
 
 SPEC = importlib.util.spec_from_file_location('package_macos', ROOT / 'scripts/package_macos.py')
 package = importlib.util.module_from_spec(SPEC)
@@ -23,7 +23,7 @@ SPEC.loader.exec_module(package)
 
 
 class PackageTests(unittest.TestCase):
-    def test_explicit_mixer_accepts_legacy_incremental_report(self):
+    def test_incremental_report_binds_package_profile_and_mixer(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
             script = root / 'scripts/gs_incremental_smoke.py'
@@ -58,6 +58,34 @@ class PackageTests(unittest.TestCase):
             result['initial_build_spu2_option'] = None
             result_path.write_text(json.dumps(result))
             self.assertEqual(verify_consumer_result(*proof_args, spu2_option=None)['report'], result)
+            with self.assertRaisesRegex(RuntimeError, 'Incremental result'):
+                verify_consumer_result(*proof_args, spu2_option=None, package_default=True)
+            result['package_native_default'] = True
+            result_path.write_text(json.dumps(result))
+            with self.assertRaisesRegex(RuntimeError, 'Incremental result'):
+                verify_consumer_result(*proof_args, spu2_option=None)
+            self.assertEqual(verify_consumer_result(*proof_args, spu2_option=None, package_default=True)['report'], result)
+
+    def test_default_incremental_command_uses_the_package_mixer(self):
+        path = Path('owned')
+        command = consumer_command(path, path, path, path, spu2_option=None, package_default=True)
+        self.assertIn('--package-default', command)
+        self.assertEqual(command[command.index('--spu2') + 1], 'default')
+        self.assertNotIn('--package-default', consumer_command(path, path, path, path))
+        with self.assertRaisesRegex(ValueError, 'ordinary SPU2 selection'):
+            consumer_command(path, path, path, path, package_default=True)
+
+    def test_default_package_smoke_requires_native_payload_inputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            work = Path(temporary) / 'work'
+            output = StringIO()
+            with (patch.object(sys, 'argv', ['package_smoke.py', '--work', str(work), '--default-native-gs']),
+                  patch.object(package_smoke, 'native_platform', return_value='macos-aarch64'),
+                  redirect_stderr(output), self.assertRaises(SystemExit) as failure):
+                package_smoke.main()
+            self.assertEqual(failure.exception.code, 2)
+            self.assertIn('--default-native-gs requires --source-archive or --gs-input-package', output.getvalue())
+            self.assertFalse(work.exists())
 
     def test_package_smoke_discards_consumer_and_retains_logs(self):
         with tempfile.TemporaryDirectory() as temporary:

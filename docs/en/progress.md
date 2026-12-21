@@ -161,6 +161,10 @@ engines and mechanisms with a third retail ISO.
   test rejects an installation with a mixed manifest and preserves two
   persistence markers. The Windows synthetic ISO lifecycle with WARP remains open.
   [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Linux caches](../evidence/linux-retail-default-cache-c1056.json) · [Mac caches](../evidence/macos-retail-default-cache-c1058.json) · [Windows](../evidence/windows-native-default-package-c1057.json).
+  C1059 repeats ARM64 ZIP repair with ordinary `verify` and `run` and
+  preserves seven cache and persistence files. The package test can select
+  this profile through the manual Linux and Windows CI flows.
+  [C1059](../evidence/macos-package-default-recovery-c1059.json).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,

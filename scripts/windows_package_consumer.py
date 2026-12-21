@@ -150,10 +150,14 @@ if errorlevel 1 exit /b 1
         receipt = state / 'games' / native['receipt']['game_id'] / 'build-gs.json'
         profiles.append((receipt, list(native['frozen_cache'])))
     incremental_work = study / 'incremental'
+    package_default = native_gs.get('default_backend_changed', False)
+    incremental_spu2 = None if package_default else 'pcsx2'
     run_with_vcvars('consumer-native-incremental',
-                    [*consumer_command(project, executable, source_archive, incremental_work),
+                    [*consumer_command(project, executable, source_archive, incremental_work,
+                                       spu2_option=incremental_spu2, package_default=package_default),
                      '--dependency-archives', dependency_archives, '--supervisor', instruments['supervisor']])
-    incremental = verify_consumer_result(project, executable, source_archive, incremental_work, 'direct3d12')
+    incremental = verify_consumer_result(project, executable, source_archive, incremental_work, 'direct3d12',
+                                         spu2_option=incremental_spu2, package_default=package_default)
     doctor = run('consumer-native-doctor', [*cli, 'doctor'], project)
     if 'Native generators: adapted-verified' not in doctor or diagnostic_state.exists():
         raise RuntimeError('Actual packaged native generators were not verified without state writes')

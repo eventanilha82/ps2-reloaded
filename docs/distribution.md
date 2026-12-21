@@ -711,6 +711,12 @@ fixados do GS. No Mac, use `scripts/package_macos.py` com
 `scripts/package_framework.py` com `--gs-source-archive` e
 `--dependency-archives`.
 
+O ensaio `scripts/package_smoke.py --default-native-gs` testa a atualização
+incremental e o reparo pelo fluxo padrão da CLI. No Mac, passe `--gs-input-package`
+com os insumos Metal de um pacote extraído e verificado. Na CI Linux e
+Windows, selecione `native_default` numa execução manual. O recibo identifica
+o perfil escolhido. A execução do candidato final na CI segue pendente.
+
 Depois da preparação do pacote, `build ISO` descobre o jogo e usa o GS do
 sistema-alvo com os insumos incluídos. `verify GAME`, `run GAME`,
 `compile-vu GAME RECORDINGS` e `refresh-runtime GAME` usam o mesmo perfil
@@ -734,6 +740,10 @@ As reaberturas usam escala interna 1×, sem janela e com áudio de teste.
 O verificador recusa o launcher truncado. Reaplicar o ZIP restaura o
 executável e conserva sete arquivos de cache e persistência por SHA-256
 e data de modificação. [C1054](evidence/macos-native-default-cli-c1054.json).
+O teste de reparo C1059 repete `verify` e `run` com a CLI padrão antes e
+depois da restauração do mesmo ZIP. Os dois replays em Metal com `web-recomp`
+completam oito quadros e 40.402.403 ciclos, com cache e cartão intactos.
+[C1059](evidence/macos-package-default-recovery-c1059.json).
 
 O TAR.GZ Linux x86_64 de `677d06f` abre e passa no reparo em um Debian
 amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de

@@ -712,6 +712,12 @@ macOS, use `scripts/package_macos.py` with `--gs-source-archive` or
 `--gs-input-package`. On Linux and Windows, use `scripts/package_framework.py`
 with `--gs-source-archive` and `--dependency-archives`.
 
+The `scripts/package_smoke.py --default-native-gs` test exercises incremental
+updates and repair through the ordinary CLI. On Mac, pass `--gs-input-package`
+with the Metal inputs from a verified extraction. In Linux and Windows CI,
+select `native_default` on a manual run. The receipt identifies the selected
+profile. Hosted execution of the final candidate is pending.
+
 After package setup, `build ISO` identifies the game and uses the target
 system's GS with the bundled inputs. `verify GAME`, `run GAME`,
 `compile-vu GAME RECORDINGS`, and `refresh-runtime GAME` use the same native
@@ -735,6 +741,10 @@ headless at 1× with test audio. The verifier rejects a truncated launcher.
 Reapplying the ZIP restores the executable and preserves seven cache and
 persistence files by SHA-256 and mtime.
 [C1054](../evidence/macos-native-default-cli-c1054.json).
+C1059 runs ordinary `verify` and `run` before and after reapplying the same
+ZIP in the repair test. Both replays with Metal and `web-recomp` complete
+eight frames and 40,402,403 cycles, with the cache and card intact.
+[C1059](../evidence/macos-package-default-recovery-c1059.json).
 
 The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
 in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save

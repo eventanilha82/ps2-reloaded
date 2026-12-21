@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "C1059",
+  "date": "2026-12-21",
+  "scope": "Recovery with the ordinary CLI in an isolated extraction of the retained native-default ZIP on the prepared ARM64 Mac.",
+  "package_revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "package_sha256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+  "launcher_sha256": "c94e5a2fe82f3e7fc0233df395f9301d8e01ae9683418d6af335c25f2546d753",
+  "recovery_helper_sha256": "c554d3e3d2b6e1abd965d1edcb33ec4f2ebd7eda8afecddf9646eaa7d9f94ea6",
+  "execution": {
+    "offline": true,
+    "source_checkout_read_denied_to_consumer": true,
+    "iso": "C1054 synthetic fixture",
+    "scale": 1,
+    "headless": true,
+    "audio_output": "SDL dummy",
+    "backend": "metal",
+    "SPU2": "web-recomp",
+    "ordinary_verify_and_run_before_and_after": true,
+    "refused_truncated_launcher_bytes": 2535608,
+    "same_archive_reapplied": true,
+    "reopened_frames_per_run": 8,
+    "cycles_per_run": 40402403,
+    "before_log_sha256": "777ea7c8c2e2cd4e95a5cf42cbceaa917d0e21e1e52c697477da0b41b76a60e3",
+    "after_log_sha256": "d064897d15599555379dd328cf26648dabf2dfeb110c3b92453d0b4c004a6740",
+    "isolated_cache_and_persistent_files_preserved_by_hash_mtime": 7,
+    "original_fixture_files_preserved_by_hash_mtime": 8,
+    "installed_inventory_and_strict_ad_hoc_signature_verified": true
+  },
+  "reproduction": [
+    "Verify the retained C1054 package. Keep the C1054 proof, result.json, receipt-2.json, repair.json and retirement receipt beside their original case, with the retired synthetic extraction still available. Keep reopen.py in the sibling C1058 case.",
+    "Create a new empty sibling of the C1059 case under .work/m7-closeout/2026-12-21. Extract only repair.py from the proof into the new case. Reserve a fresh scratch.json there with scripts/validation_scratch.py reserve, --prefix ps2-c1059-mac., --budget-mib 512 and --reserve-mib 20480.",
+    "Run python3 -B with the new repair.py on the ARM64 Mac, allowing sandbox-exec to apply its network and filesystem policy. Check the two CLI boots, the refusal of the partial launcher and the recovered launcher hash. Retire the new scratch using its own sealed proof."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C1059-macos-default-package-recovery/C1059-macos-default-package-recovery-proof.zip",
+    "sha256": "e9b1894b4953b77b45c5b65b56f269f5f2d693416ef8dd879fa135a298a3edf0",
+    "bytes": 17291,
+    "entries": 44
+  },
+  "scratch": {
+    "receipt": ".work/m7-closeout/2026-12-21/C1059-macos-default-package-recovery/scratch.retired.json",
+    "allocated_bytes_moved_to_macos_trash": 182898688,
+    "trash_folder": "PS2-Reloaded-ps2-c1059-mac.if3evnlo"
+  },
+  "remaining": [
+    "Hosted execution of the native-default package test on the delivery revision",
+    "First installation on a separate macOS host, physical audio and window transitions in the delivery build",
+    "Developer ID and notarization for a channel that requires them"
+  ]
+}

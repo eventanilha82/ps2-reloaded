@@ -71,9 +71,11 @@ def cached_boot(project, launcher, context, work, run, label):
         if output.exists() and output.stat().st_nlink != 1:
             raise RuntimeError(f'Cached boot output must not be hardlinked: {name}')
     cli = [str(launcher), '--project', str(project), '--state-dir', str(state)]
-    run(label + '-verify', [*cli, 'verify', game, '--native-gs'], project, seconds=90)
+    metadata = json.loads(package_member(project, 'package.json').read_text(encoding='utf-8'))
+    selection = [] if metadata.get('native_gs', {}).get('default_backend_changed') else ['--native-gs']
+    run(label + '-verify', [*cli, 'verify', game, *selection], project, seconds=90)
     previous = set(logs.glob('*.log'))
-    run(label, [*cli, 'run', game, '--native-gs', '--headless', '--scale', '1', '--frames', '8',
+    run(label, [*cli, 'run', game, *selection, '--headless', '--scale', '1', '--frames', '8',
                 '--timeout', '30'], project, seconds=60)
     added = set(logs.glob('*.log')) - previous
     if len(added) != 1:
