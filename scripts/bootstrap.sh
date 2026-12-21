@@ -64,6 +64,18 @@ if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   echo 'This bootstrap currently pins native graphics artifacts for macOS ARM64.' >&2
   exit 1
 fi
+GPU_PROFILE=web-recomp
+if [ -e package.json ] || [ -L package.json ]; then
+  GPU_PROFILE="$(python3 -B - <<'PYPROFILE'
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / 'scripts'))
+from package_macos import verify
+gs = verify(Path.cwd(), installed=True).get('native_gs', {})
+print('native-gs' if gs.get('default_backend_changed') else 'web-recomp')
+PYPROFILE
+)"
+fi
 python3 scripts/stage_sdl.py --check-root
 mkdir -p .cache .tools .work docs/evidence
 python3 scripts/stage_macos_tools.py
@@ -80,7 +92,11 @@ if [ ! -x .tools/python/bin/cmake ] || [ ! -x .tools/python/bin/ninja ]; then
 fi
 export PATH="$ROOT/.tools/python/bin:$PATH"
 python3 scripts/sign_local_tools.py
-python3 scripts/fetch_upstreams.py
+if [ "$GPU_PROFILE" = native-gs ]; then
+  python3 scripts/fetch_upstreams.py --sources-only
+else
+  python3 scripts/fetch_upstreams.py
+fi
 python3 scripts/stage_sdl.py
 cmake -S .work/sdl2-source -B .work/sdl2-native -G Ninja \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$ROOT/.tools/native" \

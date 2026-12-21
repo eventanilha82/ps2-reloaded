@@ -31,8 +31,8 @@ class CliTests(unittest.TestCase):
                     fixture.chmod(0o600)
         self.scratch.cleanup()
 
-    def run_cli(self, *args):
-        return subprocess.run([str(CLI), "--project", str(ROOT), *map(str, args)], capture_output=True, text=True, encoding="utf-8", timeout=15)
+    def run_cli(self, *args, project=ROOT):
+        return subprocess.run([str(CLI), "--project", str(project), *map(str, args)], capture_output=True, text=True, encoding="utf-8", timeout=15)
 
     def test_help_and_bad_arguments(self):
         result = self.run_cli("--help")
@@ -203,6 +203,36 @@ class CliTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse((state / "builds").exists())
         self.assertFalse((state / "saves").exists())
+
+    def test_native_default_routes_share_the_native_receipt_without_fallback(self):
+        project = self.work / "package"
+        (project / "games").mkdir(parents=True)
+        metadata = project / "package.json"
+        metadata.write_text(json.dumps({"native_gs": {"default_backend_changed": True}}))
+        state = self.work / "state"
+        for action in [
+            ("run", "--headless", "--frames", "1"), ("verify",),
+            ("refresh-runtime",), ("compile-vu", self.work / "missing-recordings"),
+        ]:
+            name, *arguments = action
+            args = ("--state-dir", state, name, "missing-fixture", *arguments)
+            native = self.run_cli(*args, project=project)
+            self.assertEqual(native.returncode, 1)
+            self.assertIn("No registered native GS build", native.stderr)
+            legacy = self.run_cli(*args, "--legacy-gs", project=project)
+            self.assertEqual(legacy.returncode, 1)
+            self.assertIn("No build for missing-fixture", legacy.stderr)
+        conflict = self.run_cli("--state-dir", state, "verify", "missing-fixture",
+                                "--legacy-gs", "--native-gs", project=project)
+        self.assertIn("Cannot select both native and legacy GS", conflict.stderr)
+        self.assertFalse((state / "builds").exists())
+        self.assertFalse((state / "saves").exists())
+        metadata.write_text(json.dumps({"native_gs": {"default_backend_changed": "true"}}))
+        invalid = self.run_cli("--state-dir", state, "verify", "missing-fixture", project=project)
+        self.assertIn("Invalid package.json", invalid.stderr)
+        metadata.write_text(json.dumps({"native_gs": {"default_backend_changed": False}}))
+        unchanged = self.run_cli("--state-dir", state, "verify", "missing-fixture", project=project)
+        self.assertIn("No build for missing-fixture", unchanged.stderr)
 
     def test_malformed_iso_inputs_are_bounded_and_fail_with_a_reason(self):
         iso = make_iso(self.work / "broken.iso")

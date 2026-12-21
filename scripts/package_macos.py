@@ -33,11 +33,17 @@ def verify(directory, *, installed=False):
     if 'native_gs' in metadata:
         if not {'third_party/pins.toml', 'native/gs_wgpu/source.json'} <= expected.keys():
             raise ValueError('Native GS package is missing its source inventory')
-        bundled = metadata['native_gs'].get('build_headers_libraries_bundled', False)
-        native = native_gs_metadata(root, bundled=bundled)
+        gs = metadata['native_gs']
+        if not isinstance(gs, dict):
+            raise ValueError('Native GS package identity differs from pinned inputs')
+        bundled = gs.get('build_headers_libraries_bundled', False)
+        default = gs.get('default_backend_changed')
+        if type(default) is not bool or (default and bundled is not True):
+            raise ValueError('Native GS default requires bundled build headers and libraries')
+        native = native_gs_metadata(root, bundled=bundled, default_native_gs=default)
         if bundled:
             macos_gs_dependencies.inputs(root, require_packaged=True)
-        if metadata['native_gs'] != native or any(
+        if gs != native or any(
                 expected.get(name, {}).get('sha256') != checksum
                 for name, checksum in native['files'].items()):
             raise ValueError('Native GS package identity differs from pinned inputs')
@@ -59,7 +65,7 @@ def verify(directory, *, installed=False):
     return metadata
 
 
-def native_gs_metadata(root, *, bundled=False):
+def native_gs_metadata(root, *, bundled=False, default_native_gs=False):
     """Describe only the pinned, open-source GS archive and matching shaders."""
     pins = tomllib.loads((root / 'third_party/pins.toml').read_text())
     metal = pins['gs_metal']
@@ -85,11 +91,11 @@ def native_gs_metadata(root, *, bundled=False):
             'source_commit': source['commit'], 'source_url': source['source_url'],
             'license': source['license'], 'source_archive': archive,
             'metal_resource_directory': str(directory), 'files': files,
-            'build_headers_libraries_bundled': bundled, 'default_backend_changed': False}
+            'build_headers_libraries_bundled': bundled, 'default_backend_changed': default_native_gs}
 
 
-def native_gs_inputs(root, archive, *, dependencies=False):
-    metadata = native_gs_metadata(root, bundled=dependencies)
+def native_gs_inputs(root, archive, *, dependencies=False, default_native_gs=False):
+    metadata = native_gs_metadata(root, bundled=dependencies, default_native_gs=default_native_gs)
     pins = tomllib.loads((root / 'third_party/pins.toml').read_text())
     metal = pins['gs_metal']
     packaged = private_path(root, metal['package_resources_dir'])
@@ -123,12 +129,13 @@ def copy_native_gs_inputs(rows, output):
             raise ValueError(f'Native GS input changed during packaging: {name}')
 
 
-def inputs_from_package(root, source):
+def inputs_from_package(root, source, *, default_native_gs=False):
     """Reuse verified payloads under the producer's current pins."""
     source = source.resolve()
     metadata = verify(source, installed=True)
-    native = native_gs_metadata(root, bundled=True)
-    if metadata.get('native_gs') != native:
+    prior = metadata.get('native_gs', {})
+    native = native_gs_metadata(root, bundled=True, default_native_gs=default_native_gs)
+    if prior != dict(native, default_backend_changed=prior.get('default_backend_changed')):
         raise ValueError('Input package GS sources and dependencies differ from current pins')
     if metadata.get('macos_build_tools') != stage_macos_tools.metadata(root):
         raise ValueError('Input package build tools differ from current pins')
@@ -143,18 +150,20 @@ def validate_output_paths(root):
     private_path(root, '.work/.task-created', directory=False)
 
 
-def build(gs_source_archive=None, *, gs_input_package=None):
+def build(gs_source_archive=None, *, gs_input_package=None, default_native_gs=False):
     if sys.platform != 'darwin' or platform.machine() != 'arm64':
         raise ValueError('This package requires an actual macOS ARM64 host')
     validate_output_paths(ROOT)
     if gs_input_package:
         if gs_source_archive:
             raise ValueError('Choose one source of macOS GS inputs')
-        native, tools = inputs_from_package(ROOT, gs_input_package)
+        native, tools = inputs_from_package(ROOT, gs_input_package, default_native_gs=default_native_gs)
     elif gs_source_archive:
-        native = native_gs_inputs(ROOT, gs_source_archive, dependencies=True)
+        native = native_gs_inputs(ROOT, gs_source_archive, dependencies=True, default_native_gs=default_native_gs)
         tools = stage_macos_tools.package_inputs(ROOT)
     else:
+        if default_native_gs:
+            raise ValueError('--default-native-gs requires bundled GS inputs')
         native, tools = None, None
     names, errors = check(ROOT)
     if errors:
@@ -232,13 +241,18 @@ def main():
                       help='Include pinned GS sources, Metal shaders, development headers and runtime libraries')
     mode.add_argument('--gs-input-package', type=Path,
                       help='Use pinned GS and build tool inputs from an extracted Metal package')
+    parser.add_argument('--default-native-gs', action='store_true',
+                        help='Build a candidate whose ordinary CLI selects the bundled native GS')
     args = parser.parse_args()
     if args.verify or args.verify_installed:
+        if args.default_native_gs:
+            parser.error('--default-native-gs applies only when building')
         metadata = verify(args.verify or args.verify_installed, installed=bool(args.verify_installed))
         scope = 'Installed payload' if args.verify_installed else 'Package'
         print(f'{scope} integrity passed: {len(metadata["files"])} files; {metadata["signing"]}; notarized=false')
     else:
-        build(args.gs_source_archive, gs_input_package=args.gs_input_package)
+        build(args.gs_source_archive, gs_input_package=args.gs_input_package,
+              default_native_gs=args.default_native_gs)
 
 
 if __name__ == '__main__':

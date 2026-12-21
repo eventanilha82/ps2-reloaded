@@ -211,6 +211,10 @@ the separate cache does not replace the normal runner/receipt.
 [Build and write boundaries](development.md#experimental-gs-runner-build).
 
 The CLI exposes `build-gs` and `run/verify --native-gs` for this opt-in path.
+For normal-flow acceptance, the packager can select native GS in the
+candidate manifest. This mode uses the bundled inputs for builds and updates.
+Verification and execution read the same receipt. `--legacy-gs` selects the
+Web Recomp receipt on request.
 `gs_runtime.rs` registers artifacts by hash and publishes the receipt after
 copying/verifying executable, ELF, origin and shaders. The host receives the
 verified directory through `PS2_GS_RESOURCES`; the launched process does not

@@ -483,9 +483,10 @@ its [separate flow](#packaged-gsmetal-inputs).
 Use the `build.game_id` returned by `build-gs` in place of `GAME_ID` to
 verify the profile and open the game in a window at 2×.
 On Linux, run these commands from the extraction with native tools installed.
-The ordinary `build ISO` command requires the wgpu-native static library,
-which the Linux bootstrap for this package does not install. Use the GS
-flow below with the bundled source archive. [C1032](../evidence/linux-x86-cli-routes-c1032.json).
+In packages with the previous selection, `build ISO` requires the
+wgpu-native static library. The Linux bootstrap prepares the inputs for
+`build-gs` below. The [candidate with native GS as the default](#candidate-with-native-gs-as-the-default)
+uses those inputs for `build ISO`. [C1032](../evidence/linux-x86-cli-routes-c1032.json).
 
 ```sh
 python3 scripts/package_framework.py --verify .
@@ -703,6 +704,29 @@ the marker. All four runs confirm the same WARP adapter used during setup.
 The VM migrations use an owned ISO and dummy audio. User-host installation,
 the two GoW games, and physical GPU and audio retain separate acceptance.
 [Delivery criteria](#delivery-criteria).
+
+### Candidate with native GS as the default
+
+Add `--default-native-gs` when packaging with the pinned GS inputs. On
+macOS, use `scripts/package_macos.py` with `--gs-source-archive` or
+`--gs-input-package`. On Linux and Windows, use `scripts/package_framework.py`
+with `--gs-source-archive` and `--dependency-archives`.
+
+After package setup, `build ISO` identifies the game and uses the target
+system's GS with the bundled inputs. `verify GAME`, `run GAME`,
+`compile-vu GAME RECORDINGS`, and `refresh-runtime GAME` use the same native
+profile. The game ID is returned in `build.game_id`. `doctor` reports the
+selected profile. On macOS, this candidate's bootstrap prepares the sources
+without downloading wgpu-native.
+
+`--legacy-gs` selects the previous Web Recomp profile. To rebuild it on
+macOS, also prepare the pinned library with `python3 scripts/fetch_upstreams.py`.
+The legacy profile retains its own receipt and uses the same ELF-based card
+identity. An artifact imported from Web Recomp can still be reopened. To
+update it, use `--legacy-gs` for the update and import it again with
+`build-gs`, or build the ISO directly in the candidate. Packages built
+without `--default-native-gs` and source checkouts retain their previous
+selection. Release adoption depends on M6 and M7 acceptance.
 
 ## Local macOS candidate
 

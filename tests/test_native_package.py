@@ -205,6 +205,17 @@ archive_sha256 = "{common.digest(sdl)}"
 
                     write_inventory()
                     self.assertEqual(package.verify(root)['native_gs'], spec)
+                    candidate, candidate_inputs = package.native_gs_inputs(
+                        root, target, gs, fixtures, default_native_gs=True)
+                    self.assertEqual(candidate, dict(spec, default_backend_changed=True))
+                    self.assertEqual(candidate_inputs, inputs)
+                    meta['native_gs'] = candidate
+                    write_inventory()
+                    self.assertEqual(package.verify(root)['native_gs'], candidate)
+                    candidate['default_backend_changed'] = 1
+                    write_inventory()
+                    with self.assertRaisesRegex(ValueError, 'identity differs from pinned archives'):
+                        package.verify(root)
                     del meta['native_gs']
                     write_inventory()
                     with self.assertRaisesRegex(ValueError, 'identity differs from pinned archives'):

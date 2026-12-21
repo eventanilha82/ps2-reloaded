@@ -336,6 +336,11 @@ package_resources_dir = "share/gs-metal/own-v1"
             self.assertFalse(native['build_headers_libraries_bundled'])
             self.assertTrue(all(package.digest(Path(name)) == checksum
                                 for name, checksum in original.items()))
+            metadata['native_gs']['default_backend_changed'] = True
+            (output / 'package.json').write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError, 'requires bundled build headers and libraries'):
+                package.verify(output)
+            metadata['native_gs']['default_backend_changed'] = False
             metadata['native_gs']['source_commit'] = 'different-revision'
             (output / 'package.json').write_text(json.dumps(metadata))
             with self.assertRaisesRegex(ValueError, 'GS package identity'):
@@ -461,6 +466,13 @@ tree_sha256 = "{package.stage_macos_tools.identity(tool_rows)}"
                              set(actual_native['files']) | {tools_prefix + '/' + name for name in tools})
             self.assertTrue(all(path.is_relative_to(source.resolve()) for path, _, _ in (*native_rows, *actual_tools)))
             self.assertEqual(state.read_bytes(), b'own card')
+            (candidate, _), _ = package.inputs_from_package(current, source, default_native_gs=True)
+            self.assertEqual(candidate, dict(actual_native, default_backend_changed=True))
+            metadata['native_gs'] = candidate
+            (source / 'package.json').write_text(json.dumps(metadata))
+            self.assertEqual(package.verify(source, installed=True)['native_gs'], candidate)
+            (reverted, _), _ = package.inputs_from_package(current, source)
+            self.assertEqual(reverted, actual_native)
             original = pinned.read_text()
             pinned.write_text(original.replace('cmake_version = "1.2.3"', 'cmake_version = "1.2.4"'))
             with self.assertRaisesRegex(ValueError, 'build tools differ from current pins'):

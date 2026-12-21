@@ -88,6 +88,8 @@ def main():
     parser.add_argument('--supervisor', type=Path, help='Native Windows build-Job adapter')
     parser.add_argument('--spu2', choices=['pcsx2', 'web-recomp', 'default'], default='pcsx2',
                         help="'default' omits the option from the launcher's build-gs invocation")
+    parser.add_argument('--package-default', action='store_true',
+                        help='Exercise ordinary commands with the native profile of an extracted candidate')
     parser.add_argument('--work', type=Path, required=True, help='Fresh owned output directory')
     args = parser.parse_args()
     spu2_option = None if args.spu2 == 'default' else args.spu2
@@ -103,6 +105,14 @@ def main():
     backend = targets[sys.platform]
     project, cli, archive = args.project.resolve(), args.cli.resolve(), args.source_archive.resolve()
     sys.path[:0] = [str(project / 'scripts'), str(project / 'tests')]
+    if args.package_default:
+        from package_framework import verify
+        gs = verify(project, installed=True).get('native_gs', {})
+        expected_cli = project / ('bin/ps2-reloaded.exe' if windows else 'bin/ps2-reloaded')
+        if (project != ROOT or cli != expected_cli or not gs.get('default_backend_changed') or
+                gs.get('backend') != backend or spu2_option is not None or
+                archive != project / gs['source_archive']):
+            parser.error('--package-default requires the extracted native-default package and --spu2 default')
     from ee_reference_smoke import bounded
     from gs_smoke import interrupted
     from synthetic import make_iso
@@ -135,6 +145,7 @@ def main():
             raise ValueError('A unique installed Lavapipe ICD is required')
         environment['VK_ICD_FILENAMES'] = str(icds[0])
     command = [str(cli), '--project', str(project), '--state-dir', str(state)]
+    select_profile = [] if args.package_default else ['--native-gs']
     processes, observations, selections, protected = [], [], [], {}
 
     def call(label, argv, *, expected=0, extra=None, seconds=900, cancel_stage=None):
@@ -204,7 +215,7 @@ def main():
         extra = {'PS2_DUMP': str(dump)}
         if record is not None:
             extra['PS2_VU_RECORD'] = str(record)
-        output, _ = call(label, [*command, 'run', game, '--native-gs', '--headless',
+        output, _ = call(label, [*command, 'run', game, *select_profile, '--headless',
             '--frames', '8', '--timeout', '30', '--scale', '1'], extra=extra, seconds=45)
         [log_name] = re.findall(r'^Process exited\. Log: (.+)$', output, re.M)
         log = Path(log_name)
@@ -250,8 +261,9 @@ def main():
     receipt = state / 'games' / game / 'build-gs.json'
     dependency_flags = ['--dependency-archives', str(args.dependency_archives.resolve())] if windows else []
     spu2_flags = ['--spu2', spu2_option] if spu2_option is not None else []
-    output, _ = call('initial-one-round-build', [*command, 'build-gs', 'auto', str(archive),
-        '--iso', str(iso), '--frames', '2', '--rounds', '1', *spu2_flags, *dependency_flags])
+    initial_build = ['build', str(iso)] if args.package_default else [
+        'build-gs', 'auto', str(archive), '--iso', str(iso), *spu2_flags, *dependency_flags]
+    output, _ = call('initial-one-round-build', [*command, *initial_build, '--frames', '2', '--rounds', '1'])
     first = json_result(output)
     saves = Path(first['build']['save_dir']).resolve()
     if saves != state / 'saves' / game / first['build']['elf_sha256']:
@@ -274,7 +286,7 @@ def main():
     if len(recorded) != 1 or any(p.stat().st_size != 16384 for p in recordings.glob('*.bin')):
         raise RuntimeError('Owned run did not record its actual VU program')
     core_flags = ['--native-gs', '--source-archive', str(archive)]
-    flags = [*core_flags, *dependency_flags]
+    flags = [] if args.package_default else [*core_flags, *dependency_flags]
     negative = []
 
     def refused(label, argv, reason, *, before_stage=True):
@@ -294,14 +306,17 @@ def main():
     invalid.mkdir()
     (invalid / '0123456789abcdef_4000.bin').write_bytes(bytes(16384))
     refused('invalid-PC-refused', [*command, 'compile-vu', game, str(invalid), *flags], 'Invalid VU recording')
-    refused('ordinary-update-remains-explicit', [*command, 'refresh-runtime', game], 'No build')
+    if args.package_default:
+        refused('legacy-update-requires-legacy-build', [*command, 'refresh-runtime', game, '--legacy-gs'], 'No build')
+    else:
+        refused('ordinary-update-remains-explicit', [*command, 'refresh-runtime', game], 'No build')
     if windows:
         refused('windows-update-dependencies-required', [*command, 'compile-vu', game, str(recordings), *core_flags],
                 'require --dependency-archives')
         refused('windows-refresh-dependencies-required', [*command, 'refresh-runtime', game, *core_flags],
                 'require --dependency-archives')
     else:
-        refused('windows-only-archives-refused', [*command, 'refresh-runtime', game, *flags,
+        refused('windows-only-archives-refused', [*command, 'refresh-runtime', game, *core_flags,
                 '--dependency-archives', str(work)], '--dependency-archives applies only to native Windows')
     first_stage = Path(first['build']['build_log']).parent
     generated = first_stage / 'generated' / game / next(n for n in initial['aot_source']['generated_files'] if n.endswith('.cpp'))
@@ -370,7 +385,7 @@ def main():
             step['initial_discovery'] != initial['aot_source'] or step['recording_inputs']):
         raise RuntimeError('Refresh lost direct lineage or invented a new discovery/input')
     run_literal('after-refresh-runtime', 0)
-    call('final-public-verify', [*command, 'verify', game, '--native-gs'], seconds=30)
+    call('final-public-verify', [*command, 'verify', game, *select_profile], seconds=30)
     preserve()
     if recorded != {p.name: (sha(p), p.stat().st_mtime_ns) for p in recordings.glob('*.bin')}:
         raise RuntimeError('Original recorded VU input changed')
@@ -378,6 +393,7 @@ def main():
         raise RuntimeError('Packaged GS source archive changed')
     result = {'format': 1, 'passed': True, 'host_os': sys.platform, 'host_arch': platform.machine(),
               'backend': refreshed['backend'], 'SPU2': expected_spu2, 'initial_build_spu2_option': spu2_option,
+              'package_native_default': args.package_default,
               'CLI_SHA256': sha(cli),
               'script_SHA256': sha(Path(__file__)), 'source_archive_SHA256': archive_stamp[0],
               'own_ISO_SHA256': OWN_ISO, 'game_id': game, 'state': str(state),

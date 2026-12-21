@@ -16,5 +16,6 @@ Commands:
 Options:
       --project <PROJECT>      [env: PS2RECOMP_PROJECT=] [default: .]
       --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
+      --legacy-gs              Use the previous Web Recomp graphics profile even in a native-default package
   -h, --help                   Print help
   -V, --version                Print version

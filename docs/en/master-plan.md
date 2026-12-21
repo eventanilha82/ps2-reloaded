@@ -2788,6 +2788,9 @@ and full campaigns explicit.
   1×/2×/4× and refusal controls. [Contract](development.md#experimental-gs-runner-build).
 - [ ] Promote the accepted backend into the default CLI build/run flow with
   origin, cache and state verification; preserve previous runners until acceptance.
+  The packager can select this flow in an acceptance candidate. The CLI uses
+  the same profile for building, verification, execution, and updates.
+  [Package selection](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Opt-in GS EE→GS history separates DBP/DBW/DPSM destinations.
   IMAGE/HWREG regression with 94 checks and both-game 2× replays checked;
   broader physical coverage retains separate acceptance; C66 checks strict

@@ -2815,6 +2815,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   1×/2×/4× e controles de recusa. [Contrato](development.md#build-experimental-do-runner-gs).
 - [ ] Promover o backend aceito ao fluxo padrão de build/run da CLI, com
   origem, cache e estado verificados; preservar os runners anteriores até o aceite.
+  O empacotador pode selecionar esse fluxo em um candidato para homologação.
+  A CLI usa o mesmo perfil em build, verificação, execução e atualização.
+  [Seleção no pacote](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Histórico EE→GS separa destinos por DBP/DBW/DPSM no GS opt-in.
   Regressão IMAGE/HWREG com 94 checks e replays 2× dos dois jogos conferidos;
   cobertura física ampliada mantém aceite próprio; C66 confere o gate

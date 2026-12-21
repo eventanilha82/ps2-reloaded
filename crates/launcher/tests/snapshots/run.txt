@@ -11,6 +11,7 @@ Options:
       --headless               
       --state-dir <STATE_DIR>  Private builds, logs and saves (default: <project>/.work/ps2recomp)
       --frames <FRAMES>        
+      --legacy-gs              Use the previous Web Recomp graphics profile even in a native-default package
       --timeout <TIMEOUT>      
       --scale <SCALE>          Internal GS scale (1..8); defaults to the game manifest
   -h, --help                   Print help

@@ -17,6 +17,8 @@ Options:
           Private builds, logs and saves (default: <project>/.work/ps2recomp)
       --frames <FRAMES>
           Discovery frame limit per round in direct ISO mode
+      --legacy-gs
+          Use the previous Web Recomp graphics profile even in a native-default package
       --rounds <ROUNDS>
           Maximum discovery rounds in direct ISO mode
       --spu2 <SPU2>

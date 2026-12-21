@@ -481,9 +481,10 @@ O pacote Metal mantém seu
 Use o valor de `build.game_id` retornado por `build-gs` no lugar de
 `GAME_ID` para verificar o perfil e abrir o jogo em uma janela a 2×.
 No Linux, execute na pasta extraída, com as ferramentas nativas instaladas.
-O `build ISO` ordinário exige a biblioteca estática wgpu-native, que o
-bootstrap Linux desse pacote não instala. Use o fluxo GS abaixo com o
-arquivo de fontes fornecido. [C1032](evidence/linux-x86-cli-routes-c1032.json).
+Nos pacotes com a seleção anterior, `build ISO` exige a biblioteca estática
+wgpu-native. O bootstrap Linux prepara os insumos do fluxo `build-gs` abaixo.
+O [candidato com GS nativo como padrão](#candidato-com-gs-nativo-como-padrão)
+usa esses insumos em `build ISO`. [C1032](evidence/linux-x86-cli-routes-c1032.json).
 
 ```sh
 python3 scripts/package_framework.py --verify .
@@ -701,6 +702,30 @@ WARP da preparação. [Migração Windows](evidence/windows-x86-package-upgrade-
 As migrações nas VMs usam ISO própria e áudio dummy. Instalação em máquina
 de usuário, execução dos GoWs e validação de GPU e áudio físicos têm
 aceite próprio. [Critérios de entrega](#critérios-de-entrega).
+
+### Candidato com GS nativo como padrão
+
+Acrescente `--default-native-gs` ao comando de empacotamento com os insumos
+fixados do GS. No Mac, use `scripts/package_macos.py` com
+`--gs-source-archive` ou `--gs-input-package`. Em Linux e Windows, use
+`scripts/package_framework.py` com `--gs-source-archive` e
+`--dependency-archives`.
+
+Depois da preparação do pacote, `build ISO` descobre o jogo e usa o GS do
+sistema-alvo com os insumos incluídos. `verify GAME`, `run GAME`,
+`compile-vu GAME RECORDINGS` e `refresh-runtime GAME` usam o mesmo perfil
+nativo. O identificador do jogo aparece em `build.game_id`. O comando
+`doctor` mostra o perfil selecionado. No Mac, o bootstrap desse candidato
+prepara as fontes sem baixar wgpu-native.
+
+`--legacy-gs` seleciona o perfil Web Recomp anterior. Para recompilá-lo no
+Mac, prepare também a biblioteca fixada com `python3 scripts/fetch_upstreams.py`.
+O perfil legado conserva o próprio recibo e continua usando o cartão por
+identidade de ELF. Um artefato importado do Web Recomp pode ser reaberto.
+Para atualizá-lo, use `--legacy-gs` na atualização e importe de novo com
+`build-gs`, ou faça o build direto da ISO no candidato. Pacotes gerados sem
+`--default-native-gs` e checkouts mantêm a seleção anterior. A adoção de
+release depende dos aceites de M6 e M7.
 
 ## Candidato local macOS
 

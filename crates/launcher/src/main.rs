@@ -1,7 +1,10 @@
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, ensure};
 use clap::{Parser, Subcommand};
 use runtime_bridge::ContextPaths;
-use std::path::PathBuf;
+use serde_json::Value;
+use std::fs;
+use std::io::{ErrorKind, Read};
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
@@ -17,6 +20,9 @@ struct Cli {
     /// Private builds, logs and saves (default: <project>/.work/ps2recomp).
     #[arg(long, global = true)]
     state_dir: Option<PathBuf>,
+    /// Use the previous Web Recomp graphics profile even in a native-default package.
+    #[arg(long, global = true)]
+    legacy_gs: bool,
     #[command(subcommand)]
     command: Action,
 }
@@ -110,6 +116,90 @@ enum Action {
     PrepareRuntimeSources,
 }
 
+fn use_native_gs(ctx: &ContextPaths, native: bool, legacy: bool) -> Result<bool> {
+    ensure!(
+        !native || !legacy,
+        "Cannot select both native and legacy GS"
+    );
+    if native || legacy {
+        return Ok(native);
+    }
+    let path = ctx.project.join("package.json");
+    let info = match fs::symlink_metadata(&path) {
+        Ok(info) => info,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(false),
+        Err(error) => return Err(error).context("Cannot inspect package.json"),
+    };
+    const MAX_METADATA: u64 = 16 * 1024 * 1024;
+    ensure!(info.is_file(), "package.json must be a regular file");
+    let mut data = Vec::new();
+    fs::File::open(path)?
+        .take(MAX_METADATA + 1)
+        .read_to_end(&mut data)?;
+    ensure!(
+        data.len() as u64 <= MAX_METADATA,
+        "package.json is too large"
+    );
+    let package: Value = serde_json::from_slice(&data).context("Invalid package.json")?;
+    let package = package.as_object().context("Invalid package.json")?;
+    let Some(gs) = package.get("native_gs") else {
+        return Ok(false);
+    };
+    let gs = gs.as_object().context("Invalid package.json native_gs")?;
+    match gs.get("default_backend_changed") {
+        None => Ok(false),
+        Some(default) => default
+            .as_bool()
+            .context("Invalid package.json native_gs.default_backend_changed"),
+    }
+}
+
+fn packaged_gs_inputs(ctx: &ContextPaths) -> (PathBuf, Option<PathBuf>) {
+    let sources = ctx.project.join("share/gs-source");
+    (
+        sources.join("pcsx2-source.tar.gz"),
+        cfg!(windows).then(|| sources.join("dependencies")),
+    )
+}
+
+fn update(
+    ctx: &ContextPaths,
+    game: &str,
+    native: NativeUpdate,
+    legacy: bool,
+    recordings: Option<&Path>,
+    cancel: &AtomicBool,
+) -> Result<()> {
+    if use_native_gs(ctx, native.native_gs, legacy)? {
+        let (archive, dependencies) = if native.native_gs {
+            (
+                native
+                    .source_archive
+                    .context("Native update requires --source-archive")?,
+                native.dependency_archives,
+            )
+        } else {
+            packaged_gs_inputs(ctx)
+        };
+        let receipt = runtime_bridge::gs_runner::update_iso_and_register(
+            ctx,
+            &archive,
+            game,
+            dependencies.as_deref(),
+            recordings,
+            cancel,
+        )?;
+        println!("{}", serde_json::to_string_pretty(&receipt)?);
+    } else {
+        let receipt = match recordings {
+            Some(recordings) => runtime_bridge::compile_vu(ctx, game, recordings, cancel)?,
+            None => runtime_bridge::refresh_runtime(ctx, game, cancel)?,
+        };
+        println!("{}", serde_json::to_string_pretty(&receipt)?);
+    }
+    Ok(())
+}
+
 fn execute(cli: Cli) -> Result<()> {
     let ctx = ContextPaths::new(&cli.project, cli.state_dir.as_deref())?;
     let cancel = Arc::new(AtomicBool::new(false));
@@ -130,17 +220,35 @@ fn execute(cli: Cli) -> Result<()> {
             frames,
             rounds,
         } => {
-            let manifests = game_manifest::load_all(&ctx.project)?;
-            let inspection = runtime_bridge::inspect(&ctx, &iso, &manifests)?;
-            let manifest = game_manifest::Manifest::for_disc(
-                &manifests,
-                &inspection.disc.boot_id,
-                &inspection.disc.elf_sha256,
-            )?;
-            let frames = frames.unwrap_or(manifest.runtime.exploration_frames);
-            let receipt =
-                runtime_bridge::build(&ctx, &manifest, &inspection, frames, rounds, &cancel)?;
-            println!("{}", serde_json::to_string_pretty(&receipt)?);
+            if use_native_gs(&ctx, false, cli.legacy_gs)? {
+                let (archive, dependencies) = packaged_gs_inputs(&ctx);
+                let receipt = runtime_bridge::gs_runner::build_iso_and_register(
+                    &ctx,
+                    &archive,
+                    "auto",
+                    &runtime_bridge::gs_runner::IsoBuildOptions {
+                        iso: &iso,
+                        dependency_archives: dependencies.as_deref(),
+                        frames,
+                        rounds,
+                        spu2: runtime_bridge::spu2::Backend::default(),
+                    },
+                    &cancel,
+                )?;
+                println!("{}", serde_json::to_string_pretty(&receipt)?);
+            } else {
+                let manifests = game_manifest::load_all(&ctx.project)?;
+                let inspection = runtime_bridge::inspect(&ctx, &iso, &manifests)?;
+                let manifest = game_manifest::Manifest::for_disc(
+                    &manifests,
+                    &inspection.disc.boot_id,
+                    &inspection.disc.elf_sha256,
+                )?;
+                let frames = frames.unwrap_or(manifest.runtime.exploration_frames);
+                let receipt =
+                    runtime_bridge::build(&ctx, &manifest, &inspection, frames, rounds, &cancel)?;
+                println!("{}", serde_json::to_string_pretty(&receipt)?);
+            }
         }
         Action::BuildGs {
             game,
@@ -151,6 +259,7 @@ fn execute(cli: Cli) -> Result<()> {
             frames,
             rounds,
         } => {
+            ensure!(!cli.legacy_gs, "build-gs selects native GS");
             let audio = runtime_bridge::spu2::Backend::parse(&spu2)?;
             let selected = if let Some(iso) = iso {
                 runtime_bridge::gs_runner::build_iso_and_register(
@@ -178,7 +287,7 @@ fn execute(cli: Cli) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&selected)?);
         }
         Action::Verify { game, native_gs } => {
-            let receipt = if native_gs {
+            let receipt = if use_native_gs(&ctx, native_gs, cli.legacy_gs)? {
                 runtime_bridge::gs_runtime::verify_game(&ctx, &game)?.build
             } else {
                 let receipt = ctx.read_receipt(&game)?;
@@ -194,45 +303,16 @@ fn execute(cli: Cli) -> Result<()> {
             game,
             recordings,
             native,
-        } => {
-            if native.native_gs {
-                let archive = native
-                    .source_archive
-                    .as_deref()
-                    .context("Native update requires --source-archive")?;
-                let receipt = runtime_bridge::gs_runner::update_iso_and_register(
-                    &ctx,
-                    archive,
-                    &game,
-                    native.dependency_archives.as_deref(),
-                    Some(&recordings),
-                    &cancel,
-                )?;
-                println!("{}", serde_json::to_string_pretty(&receipt)?);
-            } else {
-                let receipt = runtime_bridge::compile_vu(&ctx, &game, &recordings, &cancel)?;
-                println!("{}", serde_json::to_string_pretty(&receipt)?);
-            }
-        }
+        } => update(
+            &ctx,
+            &game,
+            native,
+            cli.legacy_gs,
+            Some(&recordings),
+            &cancel,
+        )?,
         Action::RefreshRuntime { game, native } => {
-            if native.native_gs {
-                let archive = native
-                    .source_archive
-                    .as_deref()
-                    .context("Native update requires --source-archive")?;
-                let receipt = runtime_bridge::gs_runner::update_iso_and_register(
-                    &ctx,
-                    archive,
-                    &game,
-                    native.dependency_archives.as_deref(),
-                    None,
-                    &cancel,
-                )?;
-                println!("{}", serde_json::to_string_pretty(&receipt)?);
-            } else {
-                let receipt = runtime_bridge::refresh_runtime(&ctx, &game, &cancel)?;
-                println!("{}", serde_json::to_string_pretty(&receipt)?);
-            }
+            update(&ctx, &game, native, cli.legacy_gs, None, &cancel)?;
         }
         Action::Run {
             game,
@@ -247,7 +327,7 @@ fn execute(cli: Cli) -> Result<()> {
                 frames,
                 seconds: timeout,
                 scale,
-                native_gs,
+                native_gs: use_native_gs(&ctx, native_gs, cli.legacy_gs)?,
             };
             let log = runtime_bridge::run_game(&ctx, &game, &options, &cancel)?;
             println!("Process exited. Log: {}", log.display());
@@ -256,6 +336,14 @@ fn execute(cli: Cli) -> Result<()> {
             let pinned = runtime_bridge::check_runtime_revision(&ctx);
             println!("{} / {}", std::env::consts::OS, std::env::consts::ARCH);
             println!("REA SDK: {}", runtime_bridge::SDK_REV);
+            println!(
+                "CLI graphics profile: {}",
+                if use_native_gs(&ctx, false, cli.legacy_gs)? {
+                    "native GS"
+                } else {
+                    "Web Recomp"
+                }
+            );
             println!(
                 "Native runtime: {}",
                 if pinned.is_ok() {

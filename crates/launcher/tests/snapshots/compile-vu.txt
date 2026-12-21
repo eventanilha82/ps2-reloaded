@@ -17,5 +17,7 @@ Options:
           Private builds, logs and saves (default: <project>/.work/ps2recomp)
       --dependency-archives <DEPENDENCY_ARCHIVES>
           Verified Windows GS/SDL source archives; required on native Windows
+      --legacy-gs
+          Use the previous Web Recomp graphics profile even in a native-default package
   -h, --help
           Print help
