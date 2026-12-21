@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "id": "C1003",
+  "date": "2026-12-21",
+  "scope": "Headless synthetic GS fixtures on the Mac GPU. The verified Metal test executables, native dylibs and shaders come from the component used by the extracted C960 package in C1000.",
+  "package_validation": "docs/evidence/macos-arm64-aligned-cli-c1000.json",
+  "coherence_baseline": "docs/evidence/gs-target-coherence.json",
+  "package": {
+    "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "archive_sha256": "0f432dce234bdf378900aa2f91496aad2a1c22f9ffc2daa50a35ab6a6475e230",
+    "runner_sha256": "587a642c396c29d9fc22c8bfb0996a3950360bf92343d1d70b69dfb8e764b6f6",
+    "runner_origin_sha256": "64ed0f76f792ec6c4ca379754f413ffc292b637ed1a8236dc3395169f3a16567",
+    "component_origin_sha256": "5d2d7c26bccb67b6744ab303621096b740e36ac6428b7f5ff7709a72755c51c6",
+    "pcsx2_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "component_static_archive_sha256": {
+      "adapter/libps2_reloaded_gs_aot.a": "9851f5a7ceb531135a22c839104b49392c93f68e0c43f404dbf66e886ada55ab",
+      "cpuinfo/libcpuinfo.a": "52914475fafd4fd9e8d77fba8b8a73cf8904ef29cfc32b8d26d46f4a82f06b77",
+      "fmt/libfmt.a": "40526066dcc637155f40cb982c2870e599b32fb2b6621a9ee620e559f1be34ae",
+      "libps2_reloaded_gs_core.a": "b5c058b273358bd04042e500673a381b68bc6d15e1b07b71a4e0860d215dd1a7",
+      "lzma/libpcsx2-lzma.a": "7469f913da44d1851f65309f39d1215d52c35550993408173b564013fedbdf85",
+      "vixl/libvixl.a": "c8d1e3f8ab82f724fb55cd138728eb0f5a5e7f3123af6f49060dc3961d3ac1bd"
+    },
+    "component_inputs": {
+      "inputs/bin/ps2_reloaded_gs_native_checks": "0fc30299e49131f5fda9d7ce16b541dae36b264bf2f1a26fa101cc16c6625f04",
+      "inputs/bin/ps2_reloaded_gs_state_checks": "c8ee927a4909b1309b0d1904a55ed413b3836e078cbb2802d1bfe95700c06f94",
+      "inputs/resources/Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+      "inputs/resources/Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+      "inputs/resources/default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a",
+      "inputs/libraries/libbrotlicommon.1.dylib": "96ebce99c0c51aac6beaab5366c74454e17e04500eaef5548d9e761515ead8f8",
+      "inputs/libraries/libbrotlidec.1.dylib": "8ce8d21f8af817c8aec78db674dac454b08af5eb73301fa5d182b6e6e2dc1b2c",
+      "inputs/libraries/libfreetype.6.dylib": "eab85831c03523fa9f7d831aa1343e9f92255cf1facddba3aacfc5b33db0557f",
+      "inputs/libraries/libjpeg.8.dylib": "46bb770712a5c75f4a6c36d6313025e929010e67dbdc415206e02140598de5d3",
+      "inputs/libraries/libpng16.16.dylib": "435d8a5e3e312353e374f3096f54e94659f629136bc3f1c9b6268cc24934ac24",
+      "inputs/libraries/libsharpyuv.0.dylib": "099b4a26c790e59b1253dc5b076b7fef6d255434a369d1e6445e772a9d5d91ff",
+      "inputs/libraries/libwebp.7.dylib": "41e51a61e7c027a7fa2cc7216674ef4e2ae7f77269d9dbfe3570325fa30d314f",
+      "inputs/libraries/libzstd.1.dylib": "2436b4f523699171a7d1d4de96c74adde852de66629fd3ad2ea994f716fc6c69",
+      "inputs/component-origin.json": "5d2d7c26bccb67b6744ab303621096b740e36ac6428b7f5ff7709a72755c51c6",
+      "inputs/runner-origin.json": "64ed0f76f792ec6c4ca379754f413ffc292b637ed1a8236dc3395169f3a16567"
+    }
+  },
+  "strict_flush": {
+    "flags": [
+      "--strict-flush-invariance"
+    ],
+    "cases": 18525,
+    "checks": 2207283598,
+    "failures": 0,
+    "host_errors": 0,
+    "exit": 0,
+    "point_readback_traces": 576,
+    "native_readback_traces": 768,
+    "whole_stdout_sha256": "85d98fc7229778be0ce6f65fc04fc8f3777f07e009b057f8c8d78cf11703d862"
+  },
+  "extended_rta_history": {
+    "flags": [
+      "--strict-flush-invariance",
+      "--strict-upscaled-rta-history"
+    ],
+    "cases": 18781,
+    "checks": 2207808014,
+    "failures": 95876,
+    "host_errors": 0,
+    "exit": 1,
+    "history_groups": [
+      {
+        "backend": "session",
+        "scale": 1,
+        "cases": 32,
+        "errors": 0
+      },
+      {
+        "backend": "Metal",
+        "scale": 1,
+        "cases": 32,
+        "errors": 0
+      },
+      {
+        "backend": "session",
+        "scale": 2,
+        "cases": 32,
+        "errors": 0
+      },
+      {
+        "backend": "Metal",
+        "scale": 2,
+        "cases": 32,
+        "errors": 53780
+      },
+      {
+        "backend": "session",
+        "scale": 4,
+        "cases": 32,
+        "errors": 0
+      },
+      {
+        "backend": "Metal",
+        "scale": 4,
+        "cases": 32,
+        "errors": 42096
+      }
+    ],
+    "whole_stdout_sha256": "6244f60bda3eb316b850100815542f102053411d6e5001dae9679f6869723ce8",
+    "raw_metal_history_matches_c66_diagnostic": true
+  },
+  "native_state": {
+    "transfer_alignment": {
+      "passed": true,
+      "cases": 96,
+      "paths": 3,
+      "offsets": 16,
+      "split": true,
+      "checks": 291
+    },
+    "destination_alpha": {
+      "passed": true,
+      "backend": "metal",
+      "cases": 24,
+      "pixels_per_case": 4096,
+      "fetch_enabled_cases": 24,
+      "fetch_disabled_cases": 0
+    },
+    "fresh_process_cases": [
+      {
+        "scale": 1,
+        "saved_state_bytes": 5980595,
+        "saved_state_sha256": "92f55d2e191cd1b13779d83b2537ce92b0ac892949b21784eb368a16447f9fba",
+        "whole_continuation_bytes": 4425205,
+        "whole_continuation_sha256": "0f489d6fc39b7f8ea1913ce1b4561a5e5d94926e6f1da5e3eb527a594e5d1621",
+        "target_hash": "71bc09676e381cd9",
+        "continuation_hash": "a6fea4aad2ab2614",
+        "fresh_process": true,
+        "whole_continuation_equal": true
+      },
+      {
+        "scale": 4,
+        "saved_state_bytes": 32754864,
+        "saved_state_sha256": "dff443d525b201066da96f29d99b44468562eac9fc4b8c72fb9f8234be5e097b",
+        "whole_continuation_bytes": 7868446,
+        "whole_continuation_sha256": "149d0668c9837cdd7e35dec371781dca4c57c68d06f275ef00cffcfc41466da1",
+        "target_hash": "9ab8937426f4cd3e",
+        "continuation_hash": "d904eb25e208383b",
+        "fresh_process": true,
+        "whole_continuation_equal": true
+      }
+    ]
+  },
+  "validated_processes": 8,
+  "scratch": {
+    "budget_bytes": 268435456,
+    "allocated_bytes_moved": 55021568
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-21/C1003-delivery-metal-component/C1003-delivery-metal-component-proof.zip",
+    "sha256": "a642ab00fe68e7efeb9c82705025284aa50467c013802fbd6e3515c5faf3cf24",
+    "bytes": 3956831,
+    "members": 46
+  },
+  "observations": [
+    "The strict Flush fixture finishes 18,525 cases with zero differences, including 576 point-center and 768 native-format readback traces.",
+    "The extended alpha-history fixture retains the expected nonzero exit. All 95,876 mismatches occur with raw Metal Freeze at 2\u00d7 and 4\u00d7. The AOT session has zero mismatches in all 96 extended history cases. The six groups repeat the C66 diagnostic exactly.",
+    "The native-state fixture tests alignment across three transfer paths and 24 framebuffer-fetch-enabled destination-alpha cases. At 1\u00d7 and 4\u00d7, a new process reproduces the physical targets and the byte-identical continuation envelope."
+  ],
+  "limits": [
+    "These fixtures exercise defined synthetic inputs on Metal. Other scenes, interlacing, the fetch-disabled destination-alpha path, physical window and audio transitions, and sustained performance remain separate acceptance.",
+    "The retained ZIP contains binaries, dylibs, shaders, logs and raw-state hashes. The test regenerates the large temporary state payloads."
+  ],
+  "reproduction": [
+    "Restore method/component.py, method/seal.py and method/inputs.json by basename into a fresh case beside C1003. Use the same checkout scripts and the C66 reference record. Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 256 --reserve-mib 18432 --prefix ps2-c1003-mac. Keep the final dot in the prefix.",
+    "Extract inputs/ from the proof into the reserved directory, preserving its subdirectories. Give the two inputs/bin executables mode 0555 and create logs/ and tmp/ in scratch. Restore method/owned.sb as owned.sb in scratch, with the actual project and user directories in its write-deny paths.",
+    "Run /usr/bin/sandbox-exec -f <scratch>/owned.sb python3 -B <case>/component.py run. Run python3 -B <case>/seal.py to retain the replay, including both suite exits and all eight process receipts."
+  ]
+}

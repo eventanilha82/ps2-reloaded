@@ -177,6 +177,13 @@ nativo; o diagnóstico RTA ampliado da referência Metal bruta conserva
 2×; isso não fecha fidelidade geral ou timing.
 [Dados, controles e limites](evidence/gs-primitive-state.json).
 
+O componente do ZIP `5e4574b` repete a invariância de Flush e as leituras
+de VRAM na GPU do Mac. Os estados sintéticos em 1× e 4× restauram os
+targets e produzem a mesma continuação byte a byte em processos novos.
+O teste RTA ampliado registra as 95.876 diferenças no `Freeze` bruto em
+2× e 4× e igualdade nos 96 casos da sessão AOT.
+[C1003](evidence/metal-delivery-component-gates-c1003.json).
+
 O controle de `Freeze` sem `Flush` isola essa fronteira de desenho, mas não
 restaura um lote pendente. A sessão também faz Flush antes de chamar Freeze.
 Evitar ambos exigiria um contrato adicional para índices, ambientes, ordem

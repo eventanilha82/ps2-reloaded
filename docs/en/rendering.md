@@ -171,6 +171,13 @@ upscaled RTA diagnostic retains 95,876 differences. Both GoW replays preserve
 images/state/PCM at 2×; this does not close general fidelity or timing.
 [Data, controls and limits](../evidence/gs-primitive-state.json).
 
+The component built by the `5e4574b` ZIP repeats strict Flush invariance
+and VRAM readback on the Mac GPU. The 1× and 4× synthetic states restore
+the targets and produce byte-identical continuation in fresh processes.
+The extended RTA test records 95,876 differences in raw `Freeze` at 2×
+and 4× and equality in all 96 AOT session cases.
+[C1003](../evidence/metal-delivery-component-gates-c1003.json).
+
 The `Freeze`-without-`Flush` control isolates this draw boundary but does not
 restore a pending batch. The session also Flushes before calling Freeze.
 Avoiding both would require an additional contract for indices, environments,

@@ -2769,6 +2769,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   primitivas pendentes. C66 confere invariância de Flush no conjunto próprio;
   entrelaçamento e cenas prolongadas continuam abertos.
   [Targets](evidence/gs-metal-target-state.json) · [Primitivas](evidence/gs-primitive-state.json).
+  O C1003 repete o teste estrito de Flush no componente Metal gerado pelo
+  ZIP `5e4574b`. Os 18.525 casos incluem leitura de pixels em oito formatos.
+  O teste confirma 24 casos de alfa de destino com framebuffer fetch e
+  continuação byte a byte após a retomada em 1× e 4×. No histórico RTA
+  ampliado, a sessão AOT mantém zero diferenças e o Freeze bruto repete as
+  95.876 diferenças conhecidas em 2× e 4×.
+  [C1003](evidence/metal-delivery-component-gates-c1003.json).
   No C806, repetir a cinemática de Atenas com o valor de `SMODE1` da
   referência numa cópia do checkpoint muda a captura de 1280×960 para
   1280×896 e elimina a faixa inferior na amostra. Os dois ensaios nativos

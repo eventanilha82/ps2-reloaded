@@ -2744,6 +2744,13 @@ and full campaigns explicit.
   C66 checks Flush invariance in the own suite; interlacing and extended
   scenes remain open.
   [Targets](../evidence/gs-metal-target-state.json) · [Primitives](../evidence/gs-primitive-state.json).
+  C1003 repeats strict Flush with the Metal component built by the
+  `5e4574b` ZIP. The 18,525 cases include GPU pixel readback in eight formats.
+  The test confirms 24 destination-alpha cases with framebuffer fetch and
+  byte-identical continuation after restore at 1× and 4×. In extended RTA
+  history, the AOT session retains zero differences and raw Freeze repeats
+  the 95,876 known differences at 2× and 4×.
+  [C1003](../evidence/metal-delivery-component-gates-c1003.json).
   In C806, replaying the Athens cinematic with the reference `SMODE1` value
   in a checkpoint copy changes the capture from 1280×960 to 1280×896 and
   removes the lower band in the sample. Both native runs stop at the same
