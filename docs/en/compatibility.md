@@ -577,6 +577,10 @@ The same inputs take both into the next corridor. Enemies attack in
 PCSX2. Reloaded reaches the water with unchanged health and no enemies
 in the sampled images. Encounter parity remains open.
 [Corridor](../evidence/gow1-athens-corridor-encounter-c994.json).
+C995 repeats the inputs in one 1,512-frame run. Reloaded matches the
+segmented run's final state and three shared captures. PCSX2 still
+shows combat and ends at 64 health.
+[Continuous replay](../evidence/gow1-athens-corridor-continuous-c995.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

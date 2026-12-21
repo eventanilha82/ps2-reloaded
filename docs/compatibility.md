@@ -573,6 +573,10 @@ Os mesmos comandos levam os dois ao corredor seguinte. Os inimigos
 atacam no PCSX2. O Reloaded chega à água com vida constante e sem
 inimigos nas capturas. A equivalência do encontro continua aberta.
 [Corredor](evidence/gow1-athens-corridor-encounter-c994.json).
+O C995 repete os comandos em uma execução contínua de 1.512 quadros.
+No Reloaded, o estado final e três capturas em comum coincidem com o
+ensaio por etapas. O PCSX2 continua no combate e termina com 64 de vida.
+[Execução contínua](evidence/gow1-athens-corridor-continuous-c995.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

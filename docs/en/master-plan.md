@@ -1246,6 +1246,11 @@ open while independent work may continue.
   loss. Reloaded reaches the water with unchanged health and no enemies
   in the sampled images. Encounter activation remains under investigation.
   [C994](../evidence/gow1-athens-corridor-encounter-c994.json).
+  C995 combines all 1,512 frames from the same hall checkpoints.
+  Reloaded repeats the snapshot and three captures. PCSX2 still shows
+  combat and ends at 64 health, compared with 55 in the segmented run.
+  Activation from before the hall entry remains open.
+  [C995](../evidence/gow1-athens-corridor-continuous-c995.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

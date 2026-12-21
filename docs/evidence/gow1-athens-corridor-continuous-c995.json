@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "id": "C995",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-corridor-encounter-c994.json",
+  "anchor": "docs/evidence/gow1-athens-drawbridge-crossing-c993.json",
+  "scope": "GoW I SCUS-97399. One continuous post-bridge corridor replay per runtime from the C993 hall checkpoints, with all 1,512 frames of the segmented C994 input schedule.",
+  "schedule": {
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C994-athens-post-bridge-hall/C994-athens-post-bridge-hall-proof.zip",
+      "sha256": "139684fe24dc089a46b77be0f95fb97916d2abf9011a7f39b1f68f467d914dc4",
+      "bytes": 52755418,
+      "files": 83
+    },
+    "parts": [
+      {
+        "plan": "hall-forward.json",
+        "sha256": "78e00f1edaa9a1a003b075c1bd8db8c00459f8900f5361d2e8caca0a57cdbcc9",
+        "offset": 0,
+        "frames": 360
+      },
+      {
+        "plan": "hall-right.json",
+        "sha256": "4af10b0794348d8268aa64a1cfdab3e59200eef3af73bad83284d83a1fb79b4a",
+        "offset": 360,
+        "frames": 384
+      },
+      {
+        "plan": "center-hall.json",
+        "sha256": "cd7c63944dc3bbb99f579433cb2fee3fd5783d3676373ca17fa0490ccd54dad0",
+        "offset": 744,
+        "frames": 384
+      },
+      {
+        "plan": "center-realign.json",
+        "sha256": "a2a168e27da72f13999420825963374ece81e5ef5127972f4b8d33d0a2e62c7e",
+        "offset": 1128,
+        "frames": 384
+      }
+    ]
+  },
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 13155,
+        "bytes": 44260055,
+        "sha256": "0bbd98ccf148f7df87000e0ce6ce55145b93d8ff33c8dd081321feaa24bce758",
+        "member": "native/door-center/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stop": [
+        14668,
+        72168305403,
+        "frame limit reached"
+      ],
+      "health_meter": 58,
+      "continuation_checkpoint": {
+        "frame": 14667,
+        "bytes": 43463354,
+        "sha256": "59a301143ba0b684bd71a724a95402f89282f9b1999f76b06475376fc34af710",
+        "member": "native/center-realign/end.state",
+        "proof": ".work/m5-hydra-phase/2026-12-20/C994-athens-post-bridge-hall/C994-athens-post-bridge-hall-proof.zip"
+      },
+      "segmented_comparison": {
+        "snapshot_sha256": "59a301143ba0b684bd71a724a95402f89282f9b1999f76b06475376fc34af710",
+        "snapshot_member": "native/center-realign/end.state",
+        "snapshot_matches": true,
+        "health_meter": 58,
+        "shared_captures": {
+          "frame_13776.ppm": true,
+          "frame_14112.ppm": true,
+          "frame_14448.ppm": true
+        }
+      },
+      "representative_captures": [
+        {
+          "member": "native/hall-continuous/frames/frame_13608.ppm",
+          "sha256": "85e0f2128d38d1da529ee35e10b59472918c408df4544a2bdddbb82bf745f2ca"
+        },
+        {
+          "member": "native/hall-continuous/frames/frame_13776.ppm",
+          "sha256": "660212fe8ddf94778b4001a0fd07264f6a22214297c3ee06cd7fc9f316313fb1"
+        },
+        {
+          "member": "native/hall-continuous/frames/frame_14112.ppm",
+          "sha256": "0cfc3099c33f071e61ffe06c0f7393902113491748f206fc29dfc4e04a4290ba"
+        },
+        {
+          "member": "native/hall-continuous/frames/frame_14448.ppm",
+          "sha256": "8951928832e8f3f35cbf2fa8f1f8ca30c67d53bc4a43d304f1a3a6c4da242c32"
+        },
+        {
+          "member": "native/hall-continuous/frames/frame_14616.ppm",
+          "sha256": "3f974e432ff034d5d7ad3985808208449f8130a91436460ca0adff29b79c99de"
+        }
+      ]
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 11763,
+        "bytes": 17084430,
+        "sha256": "fa8a9827ee25a169341f744aa334f4ce3dba5c156436bf91fa4a142f5becab52",
+        "member": "pcsx2/door-center/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stop": [
+        13275,
+        65314268391,
+        "frame limit reached"
+      ],
+      "health_meter": 64,
+      "continuation_checkpoint": {
+        "frame": 13275,
+        "bytes": 17139038,
+        "sha256": "f3d8f743edd979ceaf416510405a520a8d3d02759e8d0b555bc9dc5c39d182eb",
+        "member": "pcsx2/hall-continuous/reference-end.p2s",
+        "proof": ".work/m5-hydra-phase/2026-12-20/C995-athens-continuous-corridor/C995-athens-continuous-corridor-proof.zip"
+      },
+      "segmented_comparison": {
+        "snapshot_sha256": "9017097b0631a2b07c3c931863ff61a66470a72483f405cc6c218a5fa56ca7db",
+        "snapshot_member": "pcsx2/center-realign/reference-end.p2s",
+        "snapshot_matches": false,
+        "health_meter": 55,
+        "shared_captures": {
+          "God of War_frame12432.png": false,
+          "God of War_frame12768.png": false,
+          "God of War_frame13104.png": false
+        }
+      },
+      "representative_captures": [
+        {
+          "member": "pcsx2/hall-continuous/frames/God of War_frame12432.png",
+          "sha256": "d1656fb58babf3d612362aee7051c65bcb317099debb4664727868e1a2958bda"
+        },
+        {
+          "member": "pcsx2/hall-continuous/frames/God of War_frame12768.png",
+          "sha256": "c9a1e4cc2bba4c73b51648289a7d576838d51c9c531cb3098526121951aa9099"
+        },
+        {
+          "member": "pcsx2/hall-continuous/frames/God of War_frame13104.png",
+          "sha256": "3a82da779c753a9f6a4824972281a1ac049a717520af3c76d001ed492d44bdcb"
+        },
+        {
+          "member": "pcsx2/hall-continuous/frames/God of War_frame13272.png",
+          "sha256": "d283c8f35b75bf29f3841547703e57e0de9c0d4b24dc3ba9e36e6b38121d9433"
+        }
+      ]
+    }
+  },
+  "observations": [
+    "Reloaded reaches the shallow water with 58 health and no enemies in the sampled images. Its end snapshot matches the segmented run byte for byte. All three shared capture hashes, the frame, EE cycles and explicit stop reason match.",
+    "In PCSX2, enemies attack during the continuous replay. The end health is 64 in the continuous run and 55 in C994, with different state hashes and three different shared capture hashes. The frame, cycles and stop reason match.",
+    "Both runs preserve their input card. The continuous path reproduces the encounter difference from the C993 hall checkpoints without the three intermediate resumes."
+  ],
+  "limits": [
+    "The test begins after the bridge doorway, with each runtime loading its own C993 hall checkpoint. A replay entering from before that doorway and the underlying encounter state still need validation."
+  ],
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 205725696
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C995-athens-continuous-corridor/C995-athens-continuous-corridor-proof.zip",
+    "sha256": "4d121878aa7306ea3c81e76ad56101f4daf452cdfab389355b9fadd08a69c0ab",
+    "bytes": 23863741,
+    "files": 31
+  },
+  "reproduction": [
+    "Keep the C993 and C994 sealed archives, C993-athens-bridge-crossing/qualified.json, the C977 save archive and the same pinned local runtime dependency chain. Restore method/run.py, method/seal-replay.py, method/hall-continuous.json, method/segmented-source.json and method/selection.json from the proof by basename into a new sibling of C993.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c995-mac. Run python3 -B <case>/run.py prepare.",
+    "Run python3 -B <case>/run.py <side> --plan <case>/hall-continuous.json once per runtime. Run python3 -B <case>/seal-replay.py and verify both card hashes, the reused native snapshot and the new PCSX2 snapshot before retiring the scratch directory."
+  ]
+}

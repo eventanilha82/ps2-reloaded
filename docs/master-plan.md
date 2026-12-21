@@ -1252,6 +1252,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   e perda de vida. O Reloaded chega à água sem inimigos nas capturas e
   com vida constante. A ativação do encontro permanece em investigação.
   [C994](evidence/gow1-athens-corridor-encounter-c994.json).
+  O C995 junta os 1.512 quadros, a partir dos mesmos estados no salão.
+  O Reloaded repete o snapshot e três capturas. No PCSX2, o combate
+  continua com vida final 64, ante 55 no ensaio por etapas. O estado de
+  ativação vindo de antes da entrada segue aberto.
+  [C995](evidence/gow1-athens-corridor-continuous-c995.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,
