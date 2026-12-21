@@ -1400,6 +1400,12 @@ open while independent work may continue.
   on the main floor. In Reloaded, the shield reaches the front of the
   right opening. The seal still requires validation.
   [C1082](../evidence/gow1-athens-harpy-hall-right-opening-c1082.json).
+  In C1083, the approach from the opposite side of the statue shows part
+  of the right opening exposed in Reloaded. In PCSX2, Kratos returns to
+  the recess and opens the chest during its green phase. Collecting the
+  orbs raises health from 3 to 100, with the statue already on the floor
+  and the card preserved.
+  [C1083](../evidence/gow1-athens-harpy-hall-opening-check-c1083.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
