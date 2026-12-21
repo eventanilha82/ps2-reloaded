@@ -1389,6 +1389,12 @@ open while independent work may continue.
   beside Kratos. The earlier C1061 descent is preserved. Placing both
   statues and leaving the hall remain open.
   [C1080](../evidence/gow1-athens-harpy-hall-rear-kick-c1080.json).
+  In C1081, two kicks move the right-hand statue from the curved steps to
+  the main floor in Reloaded. The next pull moves it to the right. In
+  PCSX2, Kratos reaches the statue's right side while the statue stays
+  on the steps after the harpy hits. The cards keep their hashes.
+  Placement and the exit still require validation.
+  [C1081](../evidence/gow1-athens-harpy-hall-step-kick-c1081.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
