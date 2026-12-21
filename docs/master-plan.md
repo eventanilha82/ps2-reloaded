@@ -1035,6 +1035,16 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   a derrota no PCSX2 e o Reloaded ainda em combate. Os checkpoints da
   abertura preservam o cartão. A vitória e a rotação seguem em validação.
   [C907](evidence/gow1-athens-helmet-door-encounter-c907.json).
+  Em C908, os mesmos comandos de recuo mantêm Kratos vivo nos dois
+  runtimes. Em outro replay a partir dos puxadores, os dois
+  voltam a abrir a porta, saltam para dentro da sala e veem o aviso de R2.
+  Os dois checkpoints preservam os valores iniciais de vida e o cartão.
+  [C908](evidence/gow1-athens-helmet-side-room-c908.json).
+  C909 testa R2 logo após retomar na sala e C910 antecipa o comando para
+  a entrada. Os inimigos continuam ativos nos dois casos. Uma sequência
+  de combate do C909 mostra a tela escurecer em vermelho no Reloaded,
+  enquanto o PCSX2 segue lutando. O acionamento da alavanca e a rotação
+  continuam abertos. [C909/C910](evidence/gow1-athens-helmet-lever-probes-c910.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

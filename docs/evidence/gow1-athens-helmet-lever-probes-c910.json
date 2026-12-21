@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "id": "C910",
+  "date": "2026-12-20",
+  "scope": "GoW I SCUS-97399. Try the interaction by the ballista plate before and during the first fight in Reloaded headless Metal 2\u00d7 and pinned PCSX2.",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "ed6425edef8d5aab5cb7bcb13f92ba17077403bf58e7bde9e51cf1d3dfc669ec",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "observations": {
+    "pull-lever": "From the C908 side chamber, one R2 press and sustained block leave both runs alive with the enemies active. The sampled frames do not establish platform rotation.",
+    "clear-side-room": "The same combat inputs produce a red fade with raw health 2 in Reloaded. In PCSX2, Kratos is still fighting beside the plate with raw health 17. The retained checkpoints come from the separate pull-lever replay.",
+    "approach-and-interact": "Both repeat the C908 movement and jump inputs from the earlier C906 handles, with four R2 taps at offsets 437, 452, 467 and 482. This branch shifts the block from frame 457 for 55 frames to frame 508 for 128 frames and runs for 650 frames instead of 520. Both show enemies persisting in the side chamber. The sampled frames do not establish platform rotation."
+  },
+  "cases": {
+    "C909": {
+      "parent": "docs/evidence/gow1-athens-helmet-side-room-c908.json",
+      "runs": {
+        "pull-lever": {
+          "reloaded": {
+            "stop": [
+              60142,
+              295905842286,
+              "frame limit reached"
+            ],
+            "health_meter_value": 17,
+            "seed_sha256": "20e97091be74a5e338aaa191cd9a1a65446f3607bb4e60f318877bc8c38fdb65",
+            "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+            "captures": [
+              {
+                "member": "native/pull-lever/frames/frame_59840.ppm",
+                "sha256": "7a08e52f8dd1c5b6cf265a67353348771a92ae30fa4d5ccd9cfa6925929c412f"
+              },
+              {
+                "member": "native/pull-lever/frames/frame_60120.ppm",
+                "sha256": "32c82037c1ba8b892b81ef08f984974446a2071ad829bd306786117a4dcb4c26"
+              }
+            ],
+            "checkpoint": {
+              "frame": 60141,
+              "sha256": "957be30d6483bba3aa6c0cacd58061a9c35a60c2da2e26b88839b90d3c7607f5",
+              "bytes": 44514825,
+              "state_member": "native/pull-lever/end.state"
+            },
+            "vu1_interpreted_calls": 0
+          },
+          "pcsx2": {
+            "stop": [
+              11144,
+              54829492671,
+              "frame limit reached"
+            ],
+            "health_meter_value": 21,
+            "seed_sha256": "7419d13d1df696faa05deae902ee93706b7a666c0c68dd95216e81bc4feeaad5",
+            "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+            "captures": [
+              {
+                "member": "pcsx2/pull-lever/frames/God of War_frame10840.png",
+                "sha256": "bf3a8f2530f7354bd2f1eebef27f834c53c1f414775d45aac64683ceb2efca66"
+              },
+              {
+                "member": "pcsx2/pull-lever/frames/God of War_frame11120.png",
+                "sha256": "377d81e3bf9d5b47621d9053d269955ff677b5b3e8fb84408012ecd1c5b569dc"
+              }
+            ],
+            "checkpoint": {
+              "frame": 11144,
+              "sha256": "6293ae687f950d34d553b2e4c6dbbfb6521a1dced3f2d0c1932b09bceb6c8b1e",
+              "bytes": 17178623,
+              "state_member": "pcsx2/pull-lever/reference-end.p2s"
+            }
+          }
+        },
+        "clear-side-room": {
+          "reloaded": {
+            "stop": [
+              60912,
+              299694334683,
+              "frame limit reached"
+            ],
+            "health_meter_value": 2,
+            "seed_sha256": "20e97091be74a5e338aaa191cd9a1a65446f3607bb4e60f318877bc8c38fdb65",
+            "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+            "captures": [
+              {
+                "member": "native/clear-side-room/frames/frame_60672.ppm",
+                "sha256": "90c8b3d16fd7b044aac7c1462fb9dfae2b0b3845c1180a2f23bc0a8a7c70cf87"
+              },
+              {
+                "member": "native/clear-side-room/frames/frame_60800.ppm",
+                "sha256": "f3956f13f5f3d99e9242ab5c1ff8c51852160c9f618f162533cc5e2bf56bf5a5"
+              }
+            ],
+            "checkpoint": null,
+            "vu1_interpreted_calls": 0
+          },
+          "pcsx2": {
+            "stop": [
+              11914,
+              58617985071,
+              "frame limit reached"
+            ],
+            "health_meter_value": 17,
+            "seed_sha256": "7419d13d1df696faa05deae902ee93706b7a666c0c68dd95216e81bc4feeaad5",
+            "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+            "captures": [
+              {
+                "member": "pcsx2/clear-side-room/frames/God of War_frame11648.png",
+                "sha256": "d93513ff3632d0594c1b9a94e2f4913794a1f0008bf4aaebb898b7cfa3cd4f1d"
+              },
+              {
+                "member": "pcsx2/clear-side-room/frames/God of War_frame11904.png",
+                "sha256": "e3d0200d9bacad4edea46d1d49b8cf827f7e39fab45f2e49733179058bbfff3f"
+              }
+            ],
+            "checkpoint": null
+          }
+        }
+      }
+    },
+    "C910": {
+      "parent": "docs/evidence/gow1-athens-helmet-door-lift-c906.json",
+      "runs": {
+        "approach-and-interact": {
+          "reloaded": {
+            "stop": [
+              59942,
+              294921818283,
+              "frame limit reached"
+            ],
+            "health_meter_value": 17,
+            "seed_sha256": "dd45537d97d2d921d6a5ce2b6c9105f50a47b4b1cb893af721dcbeb5579917e5",
+            "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+            "captures": [
+              {
+                "member": "native/approach-and-interact/frames/frame_59710.ppm",
+                "sha256": "3438c2789d6d839fc4e24d2fdf96b3bb6142e527cda158984f6ad826138b3977"
+              },
+              {
+                "member": "native/approach-and-interact/frames/frame_59780.ppm",
+                "sha256": "8b0e2a2abecff5b5117bb6d698640069638de5db0f831cb2b17c85593c3168b6"
+              },
+              {
+                "member": "native/approach-and-interact/frames/frame_59920.ppm",
+                "sha256": "810e674412f264ed6302f803171184e87383b4b5e79fc7ff2fc5d4ce00dbf448"
+              }
+            ],
+            "checkpoint": {
+              "frame": 59941,
+              "sha256": "1d033284102476598fbc2ec750f1a5b4bda182a773b5381c44aaff65b75cd3de",
+              "bytes": 44327759,
+              "state_member": "native/approach-and-interact/end.state"
+            },
+            "vu1_interpreted_calls": 0
+          },
+          "pcsx2": {
+            "stop": [
+              10944,
+              53845468671,
+              "frame limit reached"
+            ],
+            "health_meter_value": 23,
+            "seed_sha256": "4e43f35b5f1bdc296e9f692546a110097bd1690af4e037d7c3f779d8ed649b50",
+            "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+            "captures": [
+              {
+                "member": "pcsx2/approach-and-interact/frames/God of War_frame10710.png",
+                "sha256": "439ddb9b3ac62bc81f53fea6343341b2aa0ef19d91999442a98a3cc9aa4be391"
+              },
+              {
+                "member": "pcsx2/approach-and-interact/frames/God of War_frame10780.png",
+                "sha256": "4eb75383d61768872ac449123fe6639e0588fc30ae537d33610c0a6db6a57d17"
+              },
+              {
+                "member": "pcsx2/approach-and-interact/frames/God of War_frame10920.png",
+                "sha256": "835f0936f7c2012f6971a2bae41963c046489132753915d06f91034a7512372e"
+              }
+            ],
+            "checkpoint": {
+              "frame": 10944,
+              "sha256": "68f52da90d4ce7c2738a9eb4b4988439ab781fe7e02d8491a065914efb5ed644",
+              "bytes": 16940825,
+              "state_member": "pcsx2/approach-and-interact/reference-end.p2s"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proofs": {
+    "C909": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C909-athens-rotation-lever/C909-athens-rotation-lever-proof.zip",
+      "sha256": "4cf2004959c37d31069d0a726b9e331aca88ac0bc1e2322d4b2b86ad446be330",
+      "bytes": 47304826,
+      "files": 44
+    },
+    "C910": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C910-athens-early-lever-input/C910-athens-early-lever-input-proof.zip",
+      "sha256": "68413e926c357e7e2a746e1326059313329d63439df5ded42011793b356324ed",
+      "bytes": 43862762,
+      "files": 29
+    }
+  },
+  "scratch": {
+    "C909": {
+      "budget_bytes": 469762048,
+      "allocated_bytes_moved": 327626752
+    },
+    "C910": {
+      "budget_bytes": 469762048,
+      "allocated_bytes_moved": 207364096
+    }
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Use the pinned runners and C886 card as in C908. Keep the C908 side-room proof for C909 and the C906 door-lift proof for C910 with their qualified.json at the paths selected by inputs.json. Restore missing helpers to the workspace-relative paths in manifest.json and check their hashes.",
+    "cases": [
+      "Create fresh C909-athens-rotation-lever and C910-athens-early-lever-input cases under .work/m5-hydra-phase/2026-12-20, with no source.json or output ZIP. Keep the original proofs outside the fresh case directories. Extract run.py, inputs.json, selection.json and the plan files from method/ by basename in each proof.",
+      "In each case reserve scratch with validation_scratch.py using a 448 MiB budget, an 18 GiB reserve and prefix ps2-c909-mac. or ps2-c910-mac. Run prepare. Replay pull-lever.json and clear-side-room.json in C909 and approach-and-interact.json in C910 in both runtimes.",
+      "Run seal for each case. Checkpoints come from the end of pull-lever and approach-and-interact. Retire the per-case scratch after verifying its sealed proof."
+    ]
+  },
+  "limits": "These paired runs establish the sampled interaction and combat outcomes. Victory, lever actuation, moving the ballista onto the plate and rotating it remain open."
+}

@@ -410,6 +410,12 @@ and the R2 and Cross sequence sends the ballista down the ramp.
 Both then walk through the right-hand opening to the rotation chamber.
 Moving the ballista into the chamber remains open.
 [Rotation chamber](../evidence/gow1-athens-rotation-chamber-c905.json).
+Both runtimes retreat before the enemy charge and end with combat still
+active. In separate replays from the handles, both jump into the side
+chamber and show the R2 prompt with their starting health preserved.
+Lever actuation and platform rotation remain under validation.
+[Side chamber](../evidence/gow1-athens-helmet-side-room-c908.json) ·
+[Chamber interaction](../evidence/gow1-athens-helmet-lever-probes-c910.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

@@ -1028,6 +1028,16 @@ open while independent work may continue.
   and an active fight in Reloaded. The opening checkpoints preserve the
   card. Victory and rotation remain under validation.
   [C907](../evidence/gow1-athens-helmet-door-encounter-c907.json).
+  In C908, the same retreat inputs keep Kratos alive in both runtimes.
+  In a separate replay from the handles, both open the door again, jump
+  inside the chamber and see the R2 prompt. Both checkpoints preserve
+  the initial health values and the card.
+  [C908](../evidence/gow1-athens-helmet-side-room-c908.json).
+  C909 tests R2 just after resuming inside the chamber. C910 moves the
+  input earlier to the entry. Enemies remain active in both cases. A
+  separate C909 fight shows the screen fading red in Reloaded, while
+  PCSX2 is still fighting. Lever actuation and rotation remain open.
+  [C909/C910](../evidence/gow1-athens-helmet-lever-probes-c910.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

@@ -405,6 +405,12 @@ sequência de R2 e Cruz faz a balista descer a rampa.
 Depois, os dois chegam a pé à sala de rotação pela abertura à direita.
 O transporte da balista para a sala segue aberto.
 [Sala de rotação](evidence/gow1-athens-rotation-chamber-c905.json).
+Os dois runtimes recuam antes da investida e a luta segue ativa.
+Em replays separados a partir dos puxadores, ambos saltam para
+dentro da sala lateral e exibem o aviso de R2 com a vida inicial preservada.
+O acionamento da alavanca e o giro da plataforma continuam em validação.
+[Sala lateral](evidence/gow1-athens-helmet-side-room-c908.json) ·
+[Interação na sala](evidence/gow1-athens-helmet-lever-probes-c910.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).
