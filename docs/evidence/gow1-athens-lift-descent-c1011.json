@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "id": "C1011",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-lift-rim-c1010.json",
+  "scope": "GoW I SCUS-97399. Controller-only lift approach from the two C1010 checkpoints in headless GS/Metal 2x and PCSX2 software. The runtimes use separate routes.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 17427,
+        "bytes": 44498640,
+        "sha256": "1e2ad5ac3ab90a923fdc4ae135094a49fdc8903ce9255ec3bedc79c7b9bb7bbd",
+        "member": "native/center-control/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stages": {
+        "step-to-button": {
+          "stop": [
+            17788,
+            87519079802,
+            "frame limit reached"
+          ],
+          "frame": 17787,
+          "seed_sha256": "1e2ad5ac3ab90a923fdc4ae135094a49fdc8903ce9255ec3bedc79c7b9bb7bbd",
+          "captures": [
+            {
+              "member": "native/step-to-button/frames/frame_17460.ppm",
+              "sha256": "8d68bbdf89795aaa0a8ef171b0b8f8c1f87f3d859f29a510260e21fa9739c143"
+            },
+            {
+              "member": "native/step-to-button/frames/frame_17640.ppm",
+              "sha256": "035e2672fa14090fd095b725c7883afbf1218400d97fe27d1f74a90c0bbb4313"
+            },
+            {
+              "member": "native/step-to-button/frames/frame_17760.ppm",
+              "sha256": "1e2f52a932b4ad14ca5b3a98f4ecfcc2ec892ad1daf59d7087f5ce3cfeffe615"
+            }
+          ],
+          "health_meter": 31,
+          "state_sha256": "3eda8f835ab243975291f88be13a9ef14609c976ba40bdaced849a9ced3368db"
+        },
+        "center-step": {
+          "stop": [
+            18208,
+            89585530205,
+            "frame limit reached"
+          ],
+          "frame": 18207,
+          "seed_sha256": "3eda8f835ab243975291f88be13a9ef14609c976ba40bdaced849a9ced3368db",
+          "captures": [
+            {
+              "member": "native/center-step/frames/frame_17820.ppm",
+              "sha256": "66f997e9e567a9d1ecf2317b99c7a09e1f5e33b0f4d234cbf7797539b513fb73"
+            },
+            {
+              "member": "native/center-step/frames/frame_17880.ppm",
+              "sha256": "994cc7bccf1b4b98105d5d06df8ae1423ca42f30b74626e7de2d5204c9799431"
+            },
+            {
+              "member": "native/center-step/frames/frame_17940.ppm",
+              "sha256": "213c34b007eaf86cb9fb53d9892a425e66eca6c9c33812608405f84f95b2d2c6"
+            },
+            {
+              "member": "native/center-step/frames/frame_18000.ppm",
+              "sha256": "feb39d8216e95a2da816212b3bad72bb54eefc269a7293f2d053771e769a3305"
+            },
+            {
+              "member": "native/center-step/frames/frame_18060.ppm",
+              "sha256": "300865b8d003a9abe0da61590de11f5d758253f7fed32643abaafaefc6e27f50"
+            },
+            {
+              "member": "native/center-step/frames/frame_18120.ppm",
+              "sha256": "15210e723bfc9e00afd1da52ed2abf89f025f4a1071515315d54a66f3554aab1"
+            },
+            {
+              "member": "native/center-step/frames/frame_18180.ppm",
+              "sha256": "146de84f1b54170265410d6459f7d6e5c802af472adbe2796ae65691b38ebf3b"
+            }
+          ],
+          "health_meter": 31,
+          "state_sha256": "a9e78dd30eba19e371bb1db6b1f4f317e5a64548d80f63089a673ec0aad41790"
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 18207,
+        "bytes": 42304310,
+        "sha256": "a9e78dd30eba19e371bb1db6b1f4f317e5a64548d80f63089a673ec0aad41790",
+        "member": "native/center-step/end.state",
+        "version": 47
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 16035,
+        "bytes": 17582025,
+        "sha256": "196542c6495a017e6e25ad7a82c9e45bb3f2a56df1a0d741b0ab1c4c273d1234",
+        "member": "pcsx2/center-control/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stages": {
+        "step-to-button": {
+          "stop": [
+            16695,
+            82141078791,
+            "frame limit reached"
+          ],
+          "frame": 16695,
+          "seed_sha256": "196542c6495a017e6e25ad7a82c9e45bb3f2a56df1a0d741b0ab1c4c273d1234",
+          "captures": [
+            {
+              "member": "pcsx2/step-to-button/frames/God of War_frame16060.png",
+              "sha256": "b0cb5fed427cef42fb4780aac451128378705a08d2ff5a5a848ab2d715814e73"
+            },
+            {
+              "member": "pcsx2/step-to-button/frames/God of War_frame16390.png",
+              "sha256": "517da1b74b46bd30dd43ced8f13a339149857fb29455f11e2c1438e1a038ab20"
+            },
+            {
+              "member": "pcsx2/step-to-button/frames/God of War_frame16500.png",
+              "sha256": "0122ecb70c3de80fe8729a2a15ede6fc6ce76486c67588b71a042b37a138a28e"
+            },
+            {
+              "member": "pcsx2/step-to-button/frames/God of War_frame16610.png",
+              "sha256": "9a0df19d3c9dfe37ed0e98ff3dd8dbaa28c74ce3383200f281a0b98488790545"
+            }
+          ],
+          "health_meter": 30,
+          "state_sha256": "ef3440ec8b0c134d7f299f3ec2e2bb0eb113d3337b750cfe87f80713b41708df"
+        },
+        "center-step": {
+          "stop": [
+            17295,
+            85093150791,
+            "frame limit reached"
+          ],
+          "frame": 17295,
+          "seed_sha256": "ef3440ec8b0c134d7f299f3ec2e2bb0eb113d3337b750cfe87f80713b41708df",
+          "captures": [
+            {
+              "member": "pcsx2/center-step/frames/God of War_frame16700.png",
+              "sha256": "dd7d55d10e21c400cf77f6485eefddba1985b8be6c55d15e0722f5acf237f5fd"
+            },
+            {
+              "member": "pcsx2/center-step/frames/God of War_frame16900.png",
+              "sha256": "fe71d6fba9161b5b4f37d29aeb515282141aebaf2b786e2d99a483479624a1ef"
+            },
+            {
+              "member": "pcsx2/center-step/frames/God of War_frame17000.png",
+              "sha256": "5ae184905b3a1e292643ba4f1048852b779867eecd6370bf9b34ef1e10133be0"
+            },
+            {
+              "member": "pcsx2/center-step/frames/God of War_frame17200.png",
+              "sha256": "63a22e56b23149eabbdee2a505c8778a558d3b67d47311e610cfe40a9bcfb540"
+            }
+          ],
+          "health_meter": 24,
+          "state_sha256": "35552676adf1febaa188210a0e7cd0670f94bcbd6071e443f19ac9f5a38a4852"
+        },
+        "left-flank-to-door": {
+          "stop": [
+            17715,
+            87159601191,
+            "frame limit reached"
+          ],
+          "frame": 17715,
+          "seed_sha256": "35552676adf1febaa188210a0e7cd0670f94bcbd6071e443f19ac9f5a38a4852",
+          "captures": [
+            {
+              "member": "pcsx2/left-flank-to-door/frames/God of War_frame17360.png",
+              "sha256": "511193829760abb33a098e0bfce6b6d5524fe611a7e696289c80de6820f725b8"
+            },
+            {
+              "member": "pcsx2/left-flank-to-door/frames/God of War_frame17430.png",
+              "sha256": "ecb903e3fb8783af4d08cb254ab643828ee6fdec694a9c9ede75aefbe6a2b452"
+            },
+            {
+              "member": "pcsx2/left-flank-to-door/frames/God of War_frame17500.png",
+              "sha256": "b8b36d85c4240b05fadbb96ca1952c345285617c9b76cf739278d35bd6533ab1"
+            },
+            {
+              "member": "pcsx2/left-flank-to-door/frames/God of War_frame17570.png",
+              "sha256": "efd9ee03318e95efcb71169da855765b503257f5aee134dd4a3ff1d63d91510c"
+            },
+            {
+              "member": "pcsx2/left-flank-to-door/frames/God of War_frame17710.png",
+              "sha256": "ee6415331492ed208d92d5116c055a6a25e443c6d9f7ce583a0a411d93680228"
+            }
+          ],
+          "health_meter": 24,
+          "state_sha256": "b19779b8b42939d73c94477dd156e0491902e98f3f21c66350f5d503493d0a6b"
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 17715,
+        "bytes": 17591362,
+        "sha256": "b19779b8b42939d73c94477dd156e0491902e98f3f21c66350f5d503493d0a6b",
+        "member": "pcsx2/left-flank-to-door/reference-end.p2s",
+        "ee_ram_sha256": "bc52ba00d21e4b295448c1fbd70394afc55bd04545d46371ef3c3abc7aec4a0e"
+      }
+    }
+  },
+  "observations": [
+    "In Reloaded, the first step passes the button and stops at the back wall. Turning left and walking back onto the button triggers the lift without a button press. The cameras at frames 17940, 18060 and 18120 show the downward movement, followed by the fade at frame 18180.",
+    "In PCSX2, the route crosses the wooden floor and returns past the chests. It reaches the entrance to the circular platform, while wraiths remain active. The final captures show the platform at its upper position.",
+    "All five runs stop at their requested frame limits and preserve their input cards. The Reloaded state retains 31 health."
+  ],
+  "limits": [
+    "The retained Reloaded checkpoint is during the lift transition. The paired descent, lower exit and next memory-card save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1011-athens-platform-activation/C1011-athens-platform-activation-proof.zip",
+    "sha256": "18fe99d50e06529096fe81c0550860d7903593c2dc0cbc7a4d5d9dbe7542f4c8",
+    "bytes": 45540577,
+    "files": 58
+  },
+  "scratch": {
+    "budget_bytes": 402653184,
+    "allocated_bytes_moved": 394469376
+  },
+  "reproduction": [
+    "Keep C1010-athens-early-turn/run.py, its imports, the sealed C1010 ZIP and qualified.json at their original paths. Keep the C977 test cards, C417 reference, native runner and the C871 guard with its C870/C823 imports.",
+    "Restore method/run.py, method/selection.json and the five plan files by basename into a fresh sibling case of C1010. Reserve with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 384 --reserve-mib 18432 --prefix ps2-c1011-mac.",
+    "Run python3 -B <case>/run.py prepare. Run python3 -B <case>/run.py <side> --plan <case>/<plan> in the order listed for each side in selection.json. Seal both checkpoints with python3 -B <case>/run.py seal before retiring scratch."
+  ]
+}
