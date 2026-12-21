@@ -585,6 +585,11 @@ No C997, a curva antecipada e o avanço seguinte levam os dois ao
 combate. Retirar apenas o ajuste lateral inicial mantém o encontro no
 Reloaded. Os dois usam a Fúria de Poseidon e a luta continua aberta.
 [Curva antecipada](evidence/gow1-athens-corridor-encounter-route-c997.json).
+Das retomadas de combate, os mesmos comandos de esquiva, salto e avanço
+levam os dois à sala alagada. A perseguição na água aparece no PCSX2.
+Na sequência lateral, o Reloaded volta à entrada do corredor e o PCSX2
+permanece na água. O fim do encontro e o próximo save continuam abertos.
+[Sala alagada](evidence/gow1-athens-water-room-c998.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

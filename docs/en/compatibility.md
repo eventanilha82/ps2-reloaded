@@ -589,6 +589,11 @@ In C997, the earlier turn and subsequent advance take both runtimes
 into combat. Reloaded still shows the encounter with only the initial
 lateral lead-in removed. Both cast Poseidon’s Rage and the fight remains open.
 [Earlier turn](../evidence/gow1-athens-corridor-encounter-route-c997.json).
+From the combat checkpoints, the same dodge, jump, and advance inputs
+take both runtimes into the flooded room. PCSX2 shows pursuit in the
+water. In the lateral sequence Reloaded returns to the corridor entrance
+and PCSX2 stays in the water. Encounter completion and the next save remain open.
+[Flooded room](../evidence/gow1-athens-water-room-c998.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

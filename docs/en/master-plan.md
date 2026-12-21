@@ -1260,6 +1260,12 @@ open while independent work may continue.
   Both cast Poseidon’s Rage and retain active-fight checkpoints. The
   difference on the original route still needs investigation.
   [C997](../evidence/gow1-athens-corridor-encounter-route-c997.json).
+  In C998, both reach the water after resuming the fight and following the
+  same dodge, jump, and advance sequence. In the lateral sequence, Reloaded
+  returns to the corridor entrance and PCSX2 stays in the water. Both test
+  cards remain intact. The differences in damage and pursuit, encounter
+  completion, and the next save remain open.
+  [C998](../evidence/gow1-athens-water-room-c998.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

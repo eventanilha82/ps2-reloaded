@@ -1266,6 +1266,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   dois usam a Fúria de Poseidon e conservam checkpoints com luta ativa.
   A diferença na rota original ainda requer explicação.
   [C997](evidence/gow1-athens-corridor-encounter-route-c997.json).
+  No C998, os dois chegam à água após retomar a luta e repetir a sequência
+  de esquiva, salto e avanço. Na sequência lateral, o Reloaded volta à
+  entrada do corredor e o PCSX2 permanece na água. Os cartões de teste
+  ficam intactos. A diferença de dano e perseguição, o fim do encontro e
+  a próxima gravação continuam abertos.
+  [C998](evidence/gow1-athens-water-room-c998.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

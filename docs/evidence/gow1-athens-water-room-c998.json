@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "id": "C998",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-corridor-encounter-route-c997.json",
+  "scope": "GoW I SCUS-97399. Paired controller replays from the active C997 Athens corridor fight in headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 14667,
+        "bytes": 44369557,
+        "sha256": "e339fb5675353a51605808d8a2c20dc500e26d65884e7f5783744be6ed2692ca",
+        "member": "native/attack-hall/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "plan_order": [
+        "dodge-advance.json",
+        "water-left.json"
+      ],
+      "stops": {
+        "dodge-advance": {
+          "stop": [
+            15208,
+            74825170205,
+            "frame limit reached"
+          ],
+          "saved_frame": 15207,
+          "seed_sha256": "e339fb5675353a51605808d8a2c20dc500e26d65884e7f5783744be6ed2692ca",
+          "state_sha256": "8136f9f24fc28fda52fe64704a8777df46ab319653efdc2c3a9dd86adb5d2096",
+          "health_meter": 42
+        },
+        "water-left": {
+          "stop": [
+            15568,
+            76596413406,
+            "frame limit reached"
+          ],
+          "saved_frame": 15567,
+          "seed_sha256": "8136f9f24fc28fda52fe64704a8777df46ab319653efdc2c3a9dd86adb5d2096",
+          "state_sha256": "41a3cd81f85d4e9a6591a3aa41f901ad2ca199897aacf58b4a20b46a9ad840e0",
+          "health_meter": 42
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 15567,
+        "bytes": 44471814,
+        "sha256": "41a3cd81f85d4e9a6591a3aa41f901ad2ca199897aacf58b4a20b46a9ad840e0",
+        "member": "native/water-left/end.state"
+      },
+      "representative_captures": {
+        "dodge-advance": [
+          {
+            "member": "native/dodge-advance/frames/frame_14700.ppm",
+            "sha256": "aaa81f06d798123919a0e0c3cafb57c7f79ecab4e595345eb860d7b1e1ac3eab"
+          },
+          {
+            "member": "native/dodge-advance/frames/frame_14820.ppm",
+            "sha256": "ad6296eccec18eb954d4dad804ab6081ebcdc7eacbcb6b03efdc0ceda53d7d11"
+          },
+          {
+            "member": "native/dodge-advance/frames/frame_14940.ppm",
+            "sha256": "50469602e2e27aaab4d0ffe212574c70549f4ddc1b7f0b968b87cd2e6ed6f135"
+          },
+          {
+            "member": "native/dodge-advance/frames/frame_15180.ppm",
+            "sha256": "ba8e228abf1063fbf40f3bfcfe4bae89501fc9dad1086154b785e8e1c6164a70"
+          }
+        ],
+        "water-left": [
+          {
+            "member": "native/water-left/frames/frame_15210.ppm",
+            "sha256": "79b43972acb22c08a95c0576f7c99126250eff704d347eb5429378aac6f52b74"
+          },
+          {
+            "member": "native/water-left/frames/frame_15255.ppm",
+            "sha256": "b72a8629eb5d08baf7e4bd7557ea15d52d6a3c7393eb0ce237119dfbb1b96376"
+          },
+          {
+            "member": "native/water-left/frames/frame_15390.ppm",
+            "sha256": "04b660958083c7a650a4ad4c23cb6aac43e864365395b17e5f5f2c0e0e042909"
+          },
+          {
+            "member": "native/water-left/frames/frame_15525.ppm",
+            "sha256": "d989d5bb0c28d0c8322625043eef0e6d98933a0fb215fbbad927eced22a90fd0"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 13275,
+        "bytes": 17030874,
+        "sha256": "c3c866764ffcee7909d9abd8d4c9089f960c9c92fa90a1c26c68dce1bc507e43",
+        "member": "pcsx2/attack-hall/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "plan_order": [
+        "dodge-advance.json",
+        "water-left.json"
+      ],
+      "stops": {
+        "dodge-advance": {
+          "stop": [
+            13815,
+            67971133191,
+            "frame limit reached"
+          ],
+          "saved_frame": 13815,
+          "seed_sha256": "c3c866764ffcee7909d9abd8d4c9089f960c9c92fa90a1c26c68dce1bc507e43",
+          "state_sha256": "112f57671939b1b58656ba0ed19a4739b227323926e788eaeb60dadfc88c064f",
+          "health_meter": 52
+        },
+        "water-left": {
+          "stop": [
+            14175,
+            69742376391,
+            "frame limit reached"
+          ],
+          "saved_frame": 14175,
+          "seed_sha256": "112f57671939b1b58656ba0ed19a4739b227323926e788eaeb60dadfc88c064f",
+          "state_sha256": "eec9283f52988c7d188b4b52224341d877b5daa2bf1e242c06368c59af161158",
+          "health_meter": 48
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 14175,
+        "bytes": 16931748,
+        "sha256": "eec9283f52988c7d188b4b52224341d877b5daa2bf1e242c06368c59af161158",
+        "member": "pcsx2/water-left/reference-end.p2s"
+      },
+      "representative_captures": {
+        "dodge-advance": [
+          {
+            "member": "pcsx2/dodge-advance/frames/God of War_frame13320.png",
+            "sha256": "53094ae31ecd9a74da7a65d538a5c0751a3849cf21f6e31ca5537d61f4050efc"
+          },
+          {
+            "member": "pcsx2/dodge-advance/frames/God of War_frame13440.png",
+            "sha256": "d481f0efa9d8b1f6221437b7af64928c83ec5c6786927ce3cc7e9cc78bbbc3de"
+          },
+          {
+            "member": "pcsx2/dodge-advance/frames/God of War_frame13560.png",
+            "sha256": "10a8cbf904d3b27bcd3906886ae6d971d1390d6076a0a7c63a39fccb0f3449c3"
+          },
+          {
+            "member": "pcsx2/dodge-advance/frames/God of War_frame13800.png",
+            "sha256": "11548f21ada75a7a0354b4aaa12778a07d5b96a1af7722629b18ba8ec8d6d506"
+          }
+        ],
+        "water-left": [
+          {
+            "member": "pcsx2/water-left/frames/God of War_frame13860.png",
+            "sha256": "a7a91c8d935bdf7843d645d69bc110d636188238416ebc4608882b09436fa252"
+          },
+          {
+            "member": "pcsx2/water-left/frames/God of War_frame13905.png",
+            "sha256": "15bffdf1e5d0c59b15c9d2bfa3948e5b5ec3d7617dc82d9ab353c353d2cd0516"
+          },
+          {
+            "member": "pcsx2/water-left/frames/God of War_frame13995.png",
+            "sha256": "ea8347ea7d017dbdce1a5505dd8c19bd4802561b8953c62b760868fb7646a87a"
+          },
+          {
+            "member": "pcsx2/water-left/frames/God of War_frame14040.png",
+            "sha256": "fb21c841b658067949f6e170aeece49913154652e6caf280a5e5936df59ae28b"
+          },
+          {
+            "member": "pcsx2/water-left/frames/God of War_frame14130.png",
+            "sha256": "cd544f95d3e4cb6dcba537b621cc37eb37ead30a88a03269ec5c8c821cf0c4c6"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "From the preserved C997 combat checkpoints, both runtimes reach the flooded room using the same guard, dodge, jump, and advance sequence. Reloaded reaches the water with 42 health, unchanged from its seed. PCSX2 shows enemies pursuing into the water and ends the sequence at 52, down from 57.",
+    "Continuing from each water-room stop, the same left and forward sequence takes Reloaded around the corner by the brazier and back to the corridor entrance, with enemies in view. PCSX2 remains in the water. Final health is 42 in Reloaded and 48 in PCSX2.",
+    "Both isolated memory-card hashes match their C997 inputs and all four processes stop at the requested frame limit."
+  ],
+  "limits": [
+    "The two routes from the active fight reach the same room. Damage, pursuit, and the post-resume position differ.",
+    "The original C996 activation difference, encounter completion, the next memory-card save, and the campaigns retain separate acceptance."
+  ],
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 329080832
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C998-athens-water-room/C998-athens-water-room-proof.zip",
+    "sha256": "58d162e165e394056d10ab4ca4e8708ffcf0ac1dafdd66b30127724c67b393c4",
+    "bytes": 43889920,
+    "files": 44
+  },
+  "reproduction": [
+    "Keep the C997 sealed archive and qualified.json, the C977 save archive, and the same pinned local runner dependency chain. Restore method/run.py, method/selection.json and both plan files from the C998 proof by basename into a fresh sibling of C997.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c998-mac. Run python3 -B <case>/run.py prepare.",
+    "Run the two plans in order per runtime with python3 -B <case>/run.py <side> --plan <case>/<plan>. Seal with python3 -B <case>/run.py seal and verify both snapshots and card hashes before retiring scratch."
+  ]
+}
