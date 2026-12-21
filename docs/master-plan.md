@@ -1450,6 +1450,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   respectivamente, a partir de poses distintas. A interrupção de novos
   surgimentos de harpias e a saída do salão seguem abertas.
   [C1090](evidence/gow1-athens-harpy-hall-left-opening-c1090.json).
+  No C1091, a diagonal a partir de Z −1358,87 leva o pedestal do
+  PCSX2 ao ponto onde o Reloaded parou, a 0,00055 unidade. As posições
+  dos pedestais coincidem na entrada e na saída de cada replay de 1.320
+  quadros de combate. As harpias seguem visíveis e a saída do salão
+  permanece em validação.
+  [C1091](evidence/gow1-athens-harpy-hall-left-contact-c1091.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

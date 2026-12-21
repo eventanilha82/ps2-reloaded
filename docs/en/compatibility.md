@@ -671,9 +671,9 @@ through the portico and interior stairs to the Harpy Hall introduction.
 Both resume control, cross the pool and reach the platform during combat.
 Both follow their own routes to bring the statues to the main floor and
 preserve the cards. The right statue stays at the opening. The left shield
-covers part of the opening in both sets of captured frames. Blocking new
+positions match across runtimes within 0.00055 game unit. Blocking new
 harpies from spawning and clearing the hall remain under validation.
-[Hall entrance](../evidence/gow1-athens-temple-interior-c1050.json) · [Pool crossing](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Altar steps](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Right statue](../evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Left statue descent](../evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alignment](../evidence/gow1-athens-harpy-hall-left-opening-c1090.json).
+[Hall entrance](../evidence/gow1-athens-temple-interior-c1050.json) · [Pool crossing](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Altar steps](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Right statue](../evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Left statue descent](../evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alignment](../evidence/gow1-athens-harpy-hall-left-contact-c1091.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
