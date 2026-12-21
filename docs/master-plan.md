@@ -1261,6 +1261,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   retomada na ponte, o Reloaded repete o snapshot na água. O PCSX2
   registra os ataques e termina com 63 de vida. A causa permanece aberta.
   [C996](evidence/gow1-athens-bridge-to-corridor-c996.json).
+  No C997, a curva antecipada leva ambos ao combate. Um controle retira
+  só o movimento lateral inicial e mantém o encontro no Reloaded. Os
+  dois usam a Fúria de Poseidon e conservam checkpoints com luta ativa.
+  A diferença na rota original ainda requer explicação.
+  [C997](evidence/gow1-athens-corridor-encounter-route-c997.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

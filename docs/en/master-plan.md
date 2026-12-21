@@ -1255,6 +1255,11 @@ open while independent work may continue.
   the bridge, Reloaded repeats the water-room snapshot. PCSX2 shows the
   attacks and ends at 63 health. The cause remains open.
   [C996](../evidence/gow1-athens-bridge-to-corridor-c996.json).
+  In C997, the earlier turn takes both into combat. A control removes
+  only the initial lateral movement and keeps the encounter in Reloaded.
+  Both cast Poseidon’s Rage and retain active-fight checkpoints. The
+  difference on the original route still needs investigation.
+  [C997](../evidence/gow1-athens-corridor-encounter-route-c997.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

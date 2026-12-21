@@ -581,6 +581,10 @@ O C996 começa durante a descida da ponte e segue por 2.760 quadros em
 um processo por runtime. O Reloaded repete o snapshot na água. O PCSX2
 mantém os ataques e termina com 63 de vida. A causa continua aberta.
 [Desde a ponte](evidence/gow1-athens-bridge-to-corridor-c996.json).
+No C997, a curva antecipada e o avanço seguinte levam os dois ao
+combate. Retirar apenas o ajuste lateral inicial mantém o encontro no
+Reloaded. Os dois usam a Fúria de Poseidon e a luta continua aberta.
+[Curva antecipada](evidence/gow1-athens-corridor-encounter-route-c997.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

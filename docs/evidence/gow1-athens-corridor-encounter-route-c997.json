@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "id": "C997",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-drawbridge-crossing-c993.json",
+  "comparison": "docs/evidence/gow1-athens-bridge-to-corridor-c996.json",
+  "scope": "GoW I SCUS-97399. Earlier turn into the same post-bridge corridor and a paired combat sequence in headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 13155,
+        "bytes": 44260055,
+        "sha256": "0bbd98ccf148f7df87000e0ce6ce55145b93d8ff33c8dd081321feaa24bce758",
+        "member": "native/door-center/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "plan_order": [
+        "center-turn.json",
+        "attack-hall.json",
+        "no-opening-offset.json"
+      ],
+      "stops": {
+        "center-turn": {
+          "stop": [
+            13804,
+            67917321722,
+            "frame limit reached"
+          ],
+          "saved_frame": 13803,
+          "seed_sha256": "0bbd98ccf148f7df87000e0ce6ce55145b93d8ff33c8dd081321feaa24bce758",
+          "health_meter": 54
+        },
+        "attack-hall": {
+          "stop": [
+            14668,
+            72168305406,
+            "frame limit reached"
+          ],
+          "saved_frame": 14667,
+          "seed_sha256": "bb474ea568a1be280561772b1f3c159c24ff070ac5bbf2268194a29813194317",
+          "health_meter": 42
+        },
+        "no-opening-offset": {
+          "stop": [
+            13804,
+            67917321721,
+            "frame limit reached"
+          ],
+          "saved_frame": 13803,
+          "seed_sha256": "0bbd98ccf148f7df87000e0ce6ce55145b93d8ff33c8dd081321feaa24bce758",
+          "health_meter": 57
+        }
+      },
+      "combat_checkpoint": {
+        "frame": 14667,
+        "bytes": 44369557,
+        "sha256": "e339fb5675353a51605808d8a2c20dc500e26d65884e7f5783744be6ed2692ca",
+        "member": "native/attack-hall/end.state"
+      },
+      "representative_captures": {
+        "center-turn": [
+          {
+            "member": "native/center-turn/frames/frame_13392.ppm",
+            "sha256": "93f9a0ac63b1db5518fbbf81b12e1cf587d8ff161df8ec963fac07445d41bd6e"
+          },
+          {
+            "member": "native/center-turn/frames/frame_13464.ppm",
+            "sha256": "057657b2a65361018478a7c9620d5ed24c62fea289932cd4cd138a2cfc0c5a5e"
+          },
+          {
+            "member": "native/center-turn/frames/frame_13608.ppm",
+            "sha256": "386ff4e2e4c93caf65d4b875669f42d2a36d96ff33355309b02007bf5cefc033"
+          },
+          {
+            "member": "native/center-turn/frames/frame_13752.ppm",
+            "sha256": "7332496b93d90e6fdc21719e92b6a1bef86fbb75b6ac1422ac0affc67ba98a44"
+          }
+        ],
+        "attack-hall": [
+          {
+            "member": "native/attack-hall/frames/frame_13920.ppm",
+            "sha256": "343df0c3648a664782b06beedbeaa4aceb824b5d861d10cfbd301baa2f106eae"
+          },
+          {
+            "member": "native/attack-hall/frames/frame_14112.ppm",
+            "sha256": "a04e05f936739b4f1c35b56bfb6d67b83c3cf285b3a6d92ce30a6c7cb9bded30"
+          },
+          {
+            "member": "native/attack-hall/frames/frame_14592.ppm",
+            "sha256": "33c598e9545d08d4c6cbe618b7a9a51199c00e7c5285e746a11d0ab5a21fefe5"
+          }
+        ],
+        "no-opening-offset": [
+          {
+            "member": "native/no-opening-offset/frames/frame_13392.ppm",
+            "sha256": "7afd52843efcc7b1809cb46f683f6befeeb6e9c3d4122878dd11222367bebe0b"
+          },
+          {
+            "member": "native/no-opening-offset/frames/frame_13536.ppm",
+            "sha256": "621919d5c92f052e0866eae115d8803f254ea9f9d0f07b77b44c45c6f31426cb"
+          },
+          {
+            "member": "native/no-opening-offset/frames/frame_13680.ppm",
+            "sha256": "b2c1b6a1009311492a074acaced6aa28cbe989b14b60095901915244f0329d06"
+          },
+          {
+            "member": "native/no-opening-offset/frames/frame_13752.ppm",
+            "sha256": "aa44a1031f6891b7b15d55e2f6563bde2292f41706cc29e2ce7275d6e6938eb2"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 11763,
+        "bytes": 17084430,
+        "sha256": "fa8a9827ee25a169341f744aa334f4ce3dba5c156436bf91fa4a142f5becab52",
+        "member": "pcsx2/door-center/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "plan_order": [
+        "center-turn.json",
+        "attack-hall.json"
+      ],
+      "stops": {
+        "center-turn": {
+          "stop": [
+            12411,
+            61063284711,
+            "frame limit reached"
+          ],
+          "saved_frame": 12411,
+          "seed_sha256": "fa8a9827ee25a169341f744aa334f4ce3dba5c156436bf91fa4a142f5becab52",
+          "health_meter": 68
+        },
+        "attack-hall": {
+          "stop": [
+            13275,
+            65314268391,
+            "frame limit reached"
+          ],
+          "saved_frame": 13275,
+          "seed_sha256": "e5f1e8d93af332d3b8edfadd2dfb317cf0787599a069e4d6522c4a9865cc1e35",
+          "health_meter": 57
+        }
+      },
+      "combat_checkpoint": {
+        "frame": 13275,
+        "bytes": 17030874,
+        "sha256": "c3c866764ffcee7909d9abd8d4c9089f960c9c92fa90a1c26c68dce1bc507e43",
+        "member": "pcsx2/attack-hall/reference-end.p2s"
+      },
+      "representative_captures": {
+        "center-turn": [
+          {
+            "member": "pcsx2/center-turn/frames/God of War_frame12024.png",
+            "sha256": "62d4c4b90e9b8d5bd74b20a63363821f70905c090d67400b1c708cf069f2085f"
+          },
+          {
+            "member": "pcsx2/center-turn/frames/God of War_frame12096.png",
+            "sha256": "87399296820db5262f6acfbc354579d6c4624879552eb0cdeff8d578b65ac011"
+          },
+          {
+            "member": "pcsx2/center-turn/frames/God of War_frame12168.png",
+            "sha256": "5c8473fb81471eaee92190d4ff07d31c5811963615410dafab84eacc9dd2f568"
+          },
+          {
+            "member": "pcsx2/center-turn/frames/God of War_frame12384.png",
+            "sha256": "72a922a457f3f601ea09aa246ec595dba97768c2e1aa69d04f3404a71285b133"
+          }
+        ],
+        "attack-hall": [
+          {
+            "member": "pcsx2/attack-hall/frames/God of War_frame12480.png",
+            "sha256": "c457f553cedaddf3cba52e89c1c6971567a0e276f2736318f0b2879f1ad501b4"
+          },
+          {
+            "member": "pcsx2/attack-hall/frames/God of War_frame12576.png",
+            "sha256": "673b0f5e4354309dd9fa47e6d8cedd402e43b02d1e850a8c6471ef1d6e47ae52"
+          },
+          {
+            "member": "pcsx2/attack-hall/frames/God of War_frame13248.png",
+            "sha256": "fc71c049ef101dc295a88b3ee56e78b21bd16aad500fe68523d64f937e0e8701"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "The same adjusted route from the C993 hall checkpoints shows enemies in the corridor of both runtimes. The route changes the lateral lead-in, forward duration, and timing of the right turn and subsequent advance from the previously recorded route.",
+    "A Reloaded control removes only the first lateral lead-in from the adjusted route. It still shows enemies attacking and ends at 57 health. The adjusted route ends at 54 in Reloaded and 68 in PCSX2.",
+    "From each adjusted-route checkpoint, the same combat commands cast Poseidon\u2019s Rage and display hit counters in both runtimes. Enemies remain visible near the end. Both cards retain their input hashes. Final health is 42 in Reloaded and 57 in PCSX2."
+  ],
+  "limits": [
+    "The alternative route reproduces the encounter in both runtimes. The difference observed on the original route and the exact activation condition remain open.",
+    "Encounter completion, state and timing equivalence, the next memory card save and the campaigns retain separate acceptance."
+  ],
+  "scratch": {
+    "budget_bytes": 469762048,
+    "allocated_bytes_moved": 412454912
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C997-athens-corridor-centerline/C997-athens-corridor-centerline-proof.zip",
+    "sha256": "987f3b4f25888de6f7f53d87e5f05bc4567f8250613caa22a0e995cbc5a76d61",
+    "bytes": 52873056,
+    "files": 57
+  },
+  "reproduction": [
+    "Keep C993-athens-bridge-crossing/qualified.json, its sealed archive, the C977 save archive, and the same pinned local runner dependency chain. Restore method/run.py, method/selection.json and the three plan files from the C997 proof by basename into a fresh sibling of C993.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 448 --reserve-mib 18432 --prefix ps2-c997-mac. Run python3 -B <case>/run.py prepare.",
+    "Run the listed plans per runtime with python3 -B <case>/run.py <side> --plan <case>/<plan>. Seal with python3 -B <case>/run.py seal and verify both snapshots and card hashes before retiring scratch."
+  ]
+}

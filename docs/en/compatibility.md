@@ -585,6 +585,10 @@ C996 starts during bridge lowering and runs for 2,760 frames in one
 process per runtime. Reloaded repeats the water-room snapshot. Attacks
 continue in PCSX2, which ends at 63 health. The cause remains open.
 [Replay from the bridge](../evidence/gow1-athens-bridge-to-corridor-c996.json).
+In C997, the earlier turn and subsequent advance take both runtimes
+into combat. Reloaded still shows the encounter with only the initial
+lateral lead-in removed. Both cast Poseidon’s Rage and the fight remains open.
+[Earlier turn](../evidence/gow1-athens-corridor-encounter-route-c997.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
