@@ -136,8 +136,12 @@ the same profile through virtual X11.
 
 The C1057 Windows x86_64 ZIP from the same revision selects Direct3D 12
 by default in the manifest. The extracted CLI passes `--version` and
-`--help` and reopens after repair. Execution through the ordinary WARP
-flow remains open. [C1057](../evidence/windows-native-default-package-c1057.json).
+`--help` and reopens after repair. In a prepared VM, C1063 passes build,
+`compile-vu` cancellation and retry, `refresh-runtime`, and `verify`
+using the synthetic ISO in WARP. Window, physical audio and the complete
+option matrix have separate acceptance.
+[C1057](../evidence/windows-native-default-package-c1057.json) ·
+[C1063](../evidence/windows-native-default-warm-c1063.json).
 
 ## Discovery and AOT coverage
 

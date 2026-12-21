@@ -51,9 +51,9 @@
     "clean_receipt": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/clean-inputs.retired.json"
   },
   "pending": [
-    "Run the ordinary extracted-package ISO lifecycle with Direct3D 12/WARP.",
     "Run native CI on the reviewed delivery revision and qualify physical x86_64 GPU and sound."
   ],
+  "follow_up": "docs/evidence/windows-native-default-warm-c1063.json",
   "reproduction": [
     "Use a disposable checkout with the C1057 dist destination absent. Keep the retained C1057 ZIP and the previous C974 candidate outside the reproduction output.",
     "Restore the case scripts from the proofs. Keep the C974 receipts, its verified UTM media, Windows and MSVC backing disks, offline package inputs and producer helpers at the recipe locations. The recipe also uses C680 qemu-run.c, the C768/C784 FAT and ZIP helpers, and the C755 clean-consumer helper. Build the foundation with the C974 recipe when restoring it from pinned media.",

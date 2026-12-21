@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "C1063",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Ordinary build, run, compile-vu, refresh-runtime and verify with the extracted C1057 Windows x86_64 ZIP and an owned synthetic ISO.",
+  "package": {
+    "candidate": "docs/evidence/windows-native-default-package-c1057.json",
+    "file": "dist/ci/windows-x86_64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1057/ps2-reloaded-windows-x86_64-1797871092197450900.zip",
+    "sha256": "402fb64924e574e4574019de6f5e09b7231c0ac4bc2edf61d979e159251a11e1",
+    "launcher_sha256": "b27456978c6bfea846caf9558fb4911cd9465b56d670a644593b10ee6c9a14d9",
+    "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+  },
+  "guest": {
+    "os": "Windows Server 2022 x64, build 20348",
+    "emulation": "QEMU TCG",
+    "network": "none",
+    "renderer": "Direct3D 12/WARP",
+    "adapter_software_flag": 2,
+    "spu2": "web-recomp",
+    "audio": "SDL dummy",
+    "prepared_toolchain_and_sources_reused": true,
+    "fresh_fixture_directory": true,
+    "cold_diagnostic": {
+      "file": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/C1057-windows-warp-cold-deadline-proof.zip",
+      "sha256": "51a1bd1196c26313d01e1d959f64be764a9c18919b450c2fab8f4724be6bd958",
+      "bytes": 27630,
+      "sealed_files": 14
+    },
+    "cold_steps_completed": 1,
+    "cold_build_log_sha256": "486023bc5efc08af882423dea9dbc29313ae22b598c4618be9246b5b43f1d789",
+    "read_only_ancestor_layers": 4,
+    "qemu_stop_reason": "guest shut down",
+    "qemu_exit": 0,
+    "serial_sha256": "eedad00704af7506f6773d008333553b6c780f033ea94b6ab24c8b56b9c38d31",
+    "result_sha256": "e35bf8fb42f619f62a8d3b2aad5a58b85978ab6ff23ea04986d7a040e7151e13"
+  },
+  "results": {
+    "game_id": "ps2-smok-000-00-ce15b59d55cc0a50",
+    "synthetic_iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "test_script_sha256": "c2b38e3f0a63eddb89671bb548c7830f83e6aa03f011e50a25179259bf20e7f4",
+    "ordinary_receipt_created": false,
+    "native_receipt_formats": [
+      2,
+      3,
+      3
+    ],
+    "runs": [
+      {
+        "name": "before-update-record-VU",
+        "frames": 8,
+        "cycles": 40402403,
+        "RAM_bytes": 37748736,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 1
+      },
+      {
+        "name": "after-compile-VU",
+        "frames": 8,
+        "cycles": 40402403,
+        "RAM_bytes": 37748736,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      },
+      {
+        "name": "after-refresh-runtime",
+        "frames": 8,
+        "cycles": 40402403,
+        "RAM_bytes": 37748736,
+        "RAM_SHA256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+        "FIFO": [
+          2153067281,
+          2153067281,
+          2153067281,
+          2153067281
+        ],
+        "VU": 37,
+        "VU_interpreted_calls": 0
+      }
+    ],
+    "processes_reaped": 17,
+    "rejected_controls": [
+      "empty-VU-refused",
+      "invalid-PC-refused",
+      "legacy-update-requires-legacy-build",
+      "windows-update-dependencies-required",
+      "windows-refresh-dependencies-required",
+      "changed-generated-refused",
+      "conflicting-recording-refused",
+      "changed-AOT-refused"
+    ],
+    "cancelled_after_stage_prepare_and_reaped": true,
+    "prior_artifact_aot_header_generated_and_discovery_files_preserved": 90,
+    "source_iso_and_vu_recordings_preserved": true,
+    "mounted_card_preserved": true,
+    "persistent_save_marker_preserved": true
+  },
+  "proof": {
+    "path": ".work/m7-closeout/2026-12-21/C1063-windows-warm-native-default/C1063-windows-warm-native-default-proof.zip",
+    "sha256": "33cdc6df7c984e96f157ef6ad4483be0247144011d9fdb71f9a036d1494b6fb2",
+    "bytes": 38093,
+    "files": 27
+  },
+  "retention": {
+    "allocated_bytes_moved": 4085702656,
+    "receipt": ".work/m7-closeout/2026-12-21/C1057-windows-native-default/scratch.retired.json"
+  },
+  "limits": [
+    "The earlier cold attempt reached the 900 s test deadline. This retry starts a separate fixture in a prepared guest.",
+    "The synthetic lifecycle uses software graphics and dummy audio. Physical GPU and audio, retail performance, native CI for the delivery revision and the full CLI option matrix have separate acceptance."
+  ],
+  "reproduction": [
+    "Audit the recorded run from the sealed ZIP and the exact C1057 candidate. Check MANIFEST.json, host/result.json, host/serial.log, guest/result.json and the three guest logs and compressed memory dumps.",
+    "For a new run use a disposable workspace. Reconstruct or restore only the cold WARP fixture to active C1057 scratch using the C1057 recipe. Keep its expectations, stopped-guest diagnostics, scratch receipt, read-only ancestor disks and pinned inputs. Start with the warm-input directory and warm disk absent.",
+    "Restore run.py, retry.ps1.inc and collect.py from this proof to a fresh sibling of C1057. Run python3 -B <case>/run.py prepare to verify the cold guest and generate the offline input medium.",
+    "Run python3 -B <case>/run.py boot to create and start the writable disk layer. Verify attachments with the attachments action and open the reviewed RUN.CMD elevated in the isolated guest. Wait for PASSED, shutdown and detach, then run python3 -B <case>/collect.py.",
+    "Verify MANIFEST.json, the package and guest receipts before moving the closed scratch to Trash."
+  ]
+}

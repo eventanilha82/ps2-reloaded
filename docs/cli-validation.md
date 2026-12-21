@@ -138,8 +138,11 @@ mesmo perfil em X11 virtual. [C1055](evidence/linux-native-default-cli-c1055.jso
 
 O ZIP Windows x86_64 C1057 da mesma revisão ativa Direct3D 12 como padrão
 no manifesto. A CLI extraída abre com `--version` e `--help` e volta a abrir
-após o reparo. A execução pelo fluxo padrão em WARP segue aberta.
-[C1057](evidence/windows-native-default-package-c1057.json).
+após o reparo. Em VM preparada, o C1063 passa o build, o cancelamento e a
+retomada de `compile-vu`, o `refresh-runtime` e o `verify` com a ISO
+sintética em WARP. A janela, o áudio físico e a matriz completa de opções
+têm aceites próprios. [C1057](evidence/windows-native-default-package-c1057.json) ·
+[C1063](evidence/windows-native-default-warm-c1063.json).
 
 ## Descoberta e cobertura AOT
 

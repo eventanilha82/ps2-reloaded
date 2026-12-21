@@ -16,7 +16,7 @@ engines and mechanisms with a third retail ISO.
 |---|---|---|
 | M5 | Build, gameplay, cross-runtime save loading, and checkpoint resumes in both GoWs. In GoW I, Reloaded and PCSX2 win the courtyard fight, load each other’s *Temple of the Oracle* save and bring the right-hand statue below the edge in the Harpy Hall using different routes. In GoW II, Reloaded resumes the minotaur wave and PCSX2 resumes the ground duel. Physical DualShock 4 passed in GoW II. [C1049](../evidence/gow1-athens-temple-save-roundtrip-c1049.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1004](../evidence/gow2-theseus-resume-c1004.json) | Full campaigns, sustained sessions, more save points, and the state, timing, EE/VU/VIF/DMA coverage gaps in the plan. |
 | M6 | GS/Metal measured at 1×–4× and 4K output in selected scenes. The component built by the current ZIP passes Flush, GPU pixel readback, destination alpha with framebuffer fetch, and continuation after restore at 1× and 4×. Window transitions were measured with CoreAudio and original SPU2 clocks were verified in both GoWs. [C982](../evidence/spu2-treasury-pegasus-clock-c982.json) · [C1003](../evidence/metal-delivery-component-gates-c1003.json) | Listening acceptance and window transitions on the delivery revision, in-game fidelity and DSP, sustained performance, promotion of native GS to the default flow, and retirement of replaced components after acceptance. |
-| M7 | All three native-default candidates come from `677d06f`. The ordinary CLI passes with a synthetic ISO on Mac and Linux. The Windows ZIP passes launch, repair and upgrade in a clean VM. The `5e4574b` packages build both GoWs and reopen the caches on all three targets. [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Windows](../evidence/windows-native-default-package-c1057.json) · [Earlier inventories](../evidence/native-delivery-archives-5e4574b.json) | Run the ordinary Windows flow in WARP and complete CI, CLI coverage, installation, physical GPU and audio qualification on x86_64, and Apple trust for the release channel. |
+| M7 | The native-default candidates come from `677d06f`. The ordinary CLI passes with a synthetic ISO on Mac and Linux. On Windows, the same flow passes in a prepared WARP VM. The Windows ZIP also passes launch, repair and upgrade in a clean VM. The `5e4574b` packages build both GoWs and reopen the caches on all three targets. [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Windows](../evidence/windows-native-default-warm-c1063.json) · [Earlier inventories](../evidence/native-delivery-archives-5e4574b.json) | CI for the delivery revision, full CLI coverage, installation, physical GPU and audio qualification on x86_64, and Apple trust for the release channel. |
 
 - **M5 in progress.** The DualShock 4 was validated in GoW II. Reloaded and
   PCSX2 reached the Garden of Lahkesis altar, saved to slot 10 and loaded
@@ -159,10 +159,13 @@ engines and mechanisms with a third retail ISO.
   from the same revision and verifies all 1,453 files. In a clean offline
   VM, the CLI opens after repair and after upgrading from `5e4574b`. The
   test rejects an installation with a mixed manifest and preserves two
-  persistence markers. The WARP guest prepares Direct3D 12 and inspects
-  the synthetic ISO. The first build reaches the 900 s deadline under
-  QEMU TCG. The full lifecycle remains open.
-  [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Linux caches](../evidence/linux-retail-default-cache-c1056.json) · [Mac caches](../evidence/macos-retail-default-cache-c1058.json) · [Windows](../evidence/windows-native-default-package-c1057.json).
+  persistence markers. The first WARP build reaches the 900 s test
+  deadline. C1063 repeats the test from the same ZIP in a prepared VM
+  with fresh test state. The synthetic ISO build, VU update cancellation
+  and retry, and runtime refresh pass. The three Direct3D 12/WARP runs
+  retain identical cycles and RAM, with 1, 0 and 0 interpreted VU1 calls.
+  The guest shuts down normally.
+  [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Linux caches](../evidence/linux-retail-default-cache-c1056.json) · [Mac caches](../evidence/macos-retail-default-cache-c1058.json) · [C1057](../evidence/windows-native-default-package-c1057.json) · [C1063](../evidence/windows-native-default-warm-c1063.json).
   C1059 repeats ARM64 ZIP repair with ordinary `verify` and `run` and
   preserves seven cache and persistence files. The package test can select
   this profile through the manual Linux and Windows CI flows.

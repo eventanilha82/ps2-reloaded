@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | All three `5e4574b` packages were built and verified and run both GoWs headlessly at 1× and 2×. Windows passes CLI startup, repair, and upgrade in a clean VM and runs both games in a prepared VM with WARP. Final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | The ordinary synthetic ISO flow passes on all three `677d06f` candidates. Windows uses Direct3D 12/WARP in a prepared VM and passes startup, repair and upgrade in a clean VM. The `5e4574b` packages run both GoWs headlessly. Final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3254,6 +3254,8 @@ stretched output does not satisfy the requirement.
   dependency preparation and consumer packaging, with verified install/update.
   The three local native-default candidates use `677d06f`. Installation,
   runtime and distribution results are recorded for each target.
+  On Windows, the ordinary synthetic ISO flow passes in Direct3D 12/WARP
+  in a prepared VM. [C1063](../evidence/windows-native-default-warm-c1063.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

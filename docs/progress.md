@@ -16,7 +16,7 @@ motores e mecanismos com uma terceira ISO comercial.
 |---|---|---|
 | M5 | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Em GoW I, Reloaded e PCSX2 vencem a luta do pátio, carregam o save um do outro em *Temple of the Oracle* e levam a estátua direita abaixo da borda no salão das harpias por roteiros distintos. Em GoW II, o Reloaded reabre na onda dos minotauros e o PCSX2 reabre no duelo no piso. DualShock 4 físico validado em GoW II. [C1049](evidence/gow1-athens-temple-save-roundtrip-c1049.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1004](evidence/gow2-theseus-resume-c1004.json) | Campanhas completas, sessões prolongadas, mais pontos de save e as diferenças de estado, timing e cobertura EE/VU/VIF/DMA do plano. |
 | M6 | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. O componente gerado pelo ZIP atual passa nos testes de Flush, leitura de pixels da GPU, alfa de destino com framebuffer fetch e continuação após retomada em 1× e 4×. Transições medidas com CoreAudio e clocks do SPU2 original conferidos nos dois GoWs. [C982](evidence/spu2-treasury-pegasus-clock-c982.json) · [C1003](evidence/metal-delivery-component-gates-c1003.json) | Aceite auditivo e transições na revisão de entrega, fidelidade e DSP nos jogos, desempenho sustentado, adoção do GS nativo no fluxo padrão e retirada dos componentes substituídos após o aceite. |
-| M7 | Os três candidatos com GS nativo como padrão são da revisão `677d06f`. A CLI padrão passa com ISO sintética no Mac e no Linux. O ZIP Windows passa abertura, reparo e atualização em VM limpa. Os pacotes `5e4574b` compilam os dois GoWs e reabrem os caches nos três alvos. [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Windows](evidence/windows-native-default-package-c1057.json) · [Inventários anteriores](evidence/native-delivery-archives-5e4574b.json) | Executar o fluxo padrão Windows em WARP e completar CI, cobertura da CLI, instalações, GPU e áudio físicos em x86_64 e confiança Apple conforme o canal. |
+| M7 | Os candidatos com GS nativo como padrão usam `677d06f`. A CLI padrão passa com ISO sintética no Mac e no Linux. No Windows, o mesmo fluxo passa em VM preparada com WARP. O ZIP Windows também passa abertura, reparo e atualização em VM limpa. Os pacotes `5e4574b` compilam os dois GoWs e reabrem os caches nos três alvos. [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Windows](evidence/windows-native-default-warm-c1063.json) · [Inventários anteriores](evidence/native-delivery-archives-5e4574b.json) | CI da revisão de entrega, cobertura completa da CLI, instalações, GPU e áudio físicos em x86_64 e confiança Apple conforme o canal. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -158,10 +158,13 @@ motores e mecanismos com uma terceira ISO comercial.
   da mesma revisão e verifica os 1.453 arquivos. Em VM limpa e offline,
   a CLI abre após reparo e após atualização de `5e4574b`. O teste recusa
   uma instalação com manifesto misto e conserva dois marcadores de
-  persistência. A VM WARP prepara o Direct3D 12 e inspeciona a ISO sintética.
-  O primeiro build atinge o limite de 900 s sob QEMU TCG. O ciclo completo
-  segue pendente.
-  [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches no Linux](evidence/linux-retail-default-cache-c1056.json) · [Caches no Mac](evidence/macos-retail-default-cache-c1058.json) · [Windows](evidence/windows-native-default-package-c1057.json).
+  persistência. O primeiro build em WARP atinge o limite de 900 s do
+  teste. O C1063 repete a prova do mesmo ZIP em uma VM preparada com
+  estado de teste novo. Passam o build da ISO sintética, o cancelamento
+  e a retomada da compilação VU e o refresh do runtime. As três execuções
+  em Direct3D 12/WARP conservam ciclos e RAM, com chamadas interpretadas
+  VU1 de 1, 0 e 0. A VM encerra normalmente.
+  [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Caches no Linux](evidence/linux-retail-default-cache-c1056.json) · [Caches no Mac](evidence/macos-retail-default-cache-c1058.json) · [C1057](evidence/windows-native-default-package-c1057.json) · [C1063](evidence/windows-native-default-warm-c1063.json).
   O C1059 repete o reparo do ZIP ARM64 com `verify` e `run` padrão e
   conserva sete arquivos de cache e persistência. O ensaio de pacote
   pode selecionar esse perfil pelo fluxo manual de CI no Linux e Windows.

@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três pacotes de `5e4574b` foram construídos, conferidos e executam os dois GoWs em 1× e 2× sem janela. Windows passa abertura, reparo e atualização em VM limpa e a prova dos jogos em VM preparada com WARP. Faltam CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | O fluxo padrão com ISO sintética passa nos três candidatos `677d06f`. O Windows usa Direct3D 12/WARP em VM preparada e passa abertura, reparo e atualização em VM limpa. Os pacotes `5e4574b` executam os dois GoWs sem janela. Faltam CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3290,6 +3290,8 @@ esticar a saída não atende ao critério.
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
   Os três candidatos locais com GS nativo como padrão usam `677d06f`. A
   instalação, a execução e a distribuição têm evidências por alvo.
+  No Windows, o fluxo padrão com ISO sintética passa em Direct3D 12/WARP
+  em VM preparada. [C1063](evidence/windows-native-default-warm-c1063.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

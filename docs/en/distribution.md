@@ -765,11 +765,17 @@ On clean, offline Windows Server 2022 x64, the test verifies all 1,453
 files and reopens the CLI after repairing the truncated executable. The
 upgrade from `5e4574b` rejects a mixed manifest, restores the previous
 manifest and reopens the earlier installation before applying the new ZIP.
-The test preserves the save and cache markers. In the offline QEMU TCG
-guest, the WARP test prepares Direct3D 12 and inspects the synthetic ISO.
-The first CLI build reaches the 900 s inner deadline. The full lifecycle
-remains open.
+The test preserves the save and cache markers. In the first WARP trial
+under QEMU TCG, the initial build reaches the 900 s test deadline.
 [C1057](../evidence/windows-native-default-package-c1057.json).
+
+C1063 repeats the test from the same ZIP in a prepared offline VM with a
+fresh state directory. The ordinary CLI builds the synthetic ISO and
+verifies its Direct3D 12/WARP profile. `compile-vu` resumes after cancellation
+and `refresh-runtime` registers another runner. The three eight-frame
+runs retain identical cycles and RAM. Interpreted VU1 calls drop from
+one to zero. The memory card and save marker are preserved. The test
+uses dummy audio. [C1063](../evidence/windows-native-default-warm-c1063.json).
 
 ## Local macOS candidate
 
