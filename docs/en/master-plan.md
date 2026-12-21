@@ -1230,6 +1230,9 @@ open while independent work may continue.
   subsequent jumps end in falls. The retained checkpoints are at the
   opening, with both test cards intact.
   [C989](../evidence/gow1-athens-stone-barrier-c989.json).
+  In C990, the same inputs take both to the ledge on the vine wall
+  and, on resume, onto the opposite roof. The checkpoints are on the
+  way to the blue chest and staircase. [C990](../evidence/gow1-athens-opposite-roof-c990.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

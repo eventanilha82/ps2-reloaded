@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "id": "C990",
+  "date": "2026-12-21",
+  "parent": "docs/evidence/gow1-athens-stone-barrier-c989.json",
+  "scope": "GoW I SCUS-97399. Jump from the open stone barrier to the vine-covered wall, climb and proceed on the opposite roof in headless GS/Metal 2\u00d7 and PCSX2 software.",
+  "plan_order": [
+    "near-edge.json",
+    "edge-double.json",
+    "pull-up.json",
+    "roof-advance.json"
+  ],
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "frame": 8231,
+        "bytes": 45169729,
+        "sha256": "dc89f89830b558111d5931aa322e62382352183b569d4ccbad6bc3c54c6bd543",
+        "member": "native/back-to-barrier/end.state"
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stops": {
+        "near-edge": {
+          "stop": [
+            8352,
+            41092827482,
+            "frame limit reached"
+          ],
+          "saved_frame": 8351,
+          "seed_sha256": "dc89f89830b558111d5931aa322e62382352183b569d4ccbad6bc3c54c6bd543",
+          "health_meter": 61
+        },
+        "edge-double": {
+          "stop": [
+            8448,
+            41565159005,
+            "frame limit reached"
+          ],
+          "saved_frame": 8447,
+          "seed_sha256": "dc89f89830b558111d5931aa322e62382352183b569d4ccbad6bc3c54c6bd543",
+          "health_meter": 63
+        },
+        "pull-up": {
+          "stop": [
+            8592,
+            42273656283,
+            "frame limit reached"
+          ],
+          "saved_frame": 8591,
+          "seed_sha256": "68721307241cf2c50f79fd232cc38d2704255bc6b5f1ae4ee6d2ca16079531f1",
+          "health_meter": 63
+        },
+        "roof-advance": {
+          "stop": [
+            8784,
+            43218319326,
+            "frame limit reached"
+          ],
+          "saved_frame": 8783,
+          "seed_sha256": "2a32ad0346ccef147eaa88a50bc6740cc11aa0721d6ad0513d4f74ff5c1482ad",
+          "health_meter": 58
+        }
+      },
+      "opposite_roof_checkpoint": {
+        "frame": 8783,
+        "bytes": 44667476,
+        "sha256": "7b726bb39a5932a4ceb0d7de39314bb43081c2344cd8939bbb57f46977ed707a",
+        "member": "native/roof-advance/end.state"
+      },
+      "representative_captures": {
+        "near-edge": [
+          {
+            "member": "native/near-edge/frames/frame_08232.ppm",
+            "sha256": "d1726ef4e5a6098b5b5a1854344dbd786c221b88d295f8084335a6f167c0c00e"
+          },
+          {
+            "member": "native/near-edge/frames/frame_08304.ppm",
+            "sha256": "3643058ffca464249b1fe55d61a9e2aaea918d97ae93c2d27a0d4ec008d8fbc4"
+          }
+        ],
+        "edge-double": [
+          {
+            "member": "native/edge-double/frames/frame_08280.ppm",
+            "sha256": "2f444000e6dcc9af3ffe3246cc97ae95953440e8a0a0d0a18767c1d4ed30f13f"
+          },
+          {
+            "member": "native/edge-double/frames/frame_08304.ppm",
+            "sha256": "88ec2ef9231870d28fb0668832340757c164ae8c8b49d7674ddc333e69fb951e"
+          },
+          {
+            "member": "native/edge-double/frames/frame_08352.ppm",
+            "sha256": "37f86de0d67841e2471b25d6b54603e210b3c180f061f3680a0f21763e13974e"
+          },
+          {
+            "member": "native/edge-double/frames/frame_08448.ppm",
+            "sha256": "b009df15e109b6a0d1e3ed4797c68de8043efbbe379d303cea51a451b4b6f79e"
+          }
+        ],
+        "pull-up": [
+          {
+            "member": "native/pull-up/frames/frame_08472.ppm",
+            "sha256": "7708b855e4c4eecb96243357ace8f850760062a0f1bfe81ddb0853f08ca46352"
+          },
+          {
+            "member": "native/pull-up/frames/frame_08496.ppm",
+            "sha256": "00b635f335070c7417408aeb0678e2a56a277da04c1601dc7655129f99230316"
+          },
+          {
+            "member": "native/pull-up/frames/frame_08592.ppm",
+            "sha256": "d4a232f7e007b9c7bc5227b57eb60cb88e654b7a1f8a0e5311987c06dda7f29e"
+          }
+        ],
+        "roof-advance": [
+          {
+            "member": "native/roof-advance/frames/frame_08640.ppm",
+            "sha256": "0cefcf7184b7d4b93d5a0f236980643497645c24f2b7e5682d4360f776535d00"
+          },
+          {
+            "member": "native/roof-advance/frames/frame_08736.ppm",
+            "sha256": "318d3642b61521a90594a61fc8d71be259672e1cf2ea97a59fd07aff413e6005"
+          },
+          {
+            "member": "native/roof-advance/frames/frame_08784.ppm",
+            "sha256": "56021cce025533f7b26ca95fe9d63efb6a67cf6b5ce121841ea55799224dccb9"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "frame": 6839,
+        "bytes": 16883573,
+        "sha256": "7456b115ea85a086f4cee4bfc3f360d70df3fd7e81aa8f8b447da81ddd13379a",
+        "member": "pcsx2/stone-barrier/reference-end.p2s"
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stops": {
+        "near-edge": {
+          "stop": [
+            6959,
+            34238790471,
+            "frame limit reached"
+          ],
+          "saved_frame": 6959,
+          "seed_sha256": "7456b115ea85a086f4cee4bfc3f360d70df3fd7e81aa8f8b447da81ddd13379a",
+          "health_meter": 70
+        },
+        "edge-double": {
+          "stop": [
+            7055,
+            34711121991,
+            "frame limit reached"
+          ],
+          "saved_frame": 7055,
+          "seed_sha256": "7456b115ea85a086f4cee4bfc3f360d70df3fd7e81aa8f8b447da81ddd13379a",
+          "health_meter": 70
+        },
+        "pull-up": {
+          "stop": [
+            7199,
+            35419619271,
+            "frame limit reached"
+          ],
+          "saved_frame": 7199,
+          "seed_sha256": "3b802ea10b02d79c47bdbe3761b5f35e07a3bded730f5bf0d7951eb7957ff300",
+          "health_meter": 70
+        },
+        "roof-advance": {
+          "stop": [
+            7391,
+            36364282311,
+            "frame limit reached"
+          ],
+          "saved_frame": 7391,
+          "seed_sha256": "6471df67f69a2d407fb937797ea27d58dc7c29475cb25828a7f83318a2ca1940",
+          "health_meter": 68
+        }
+      },
+      "opposite_roof_checkpoint": {
+        "frame": 7391,
+        "bytes": 16598292,
+        "sha256": "573de6eed4875539afa84b47d09d21ff05319e3e876e997450a325984a374af9",
+        "member": "pcsx2/roof-advance/reference-end.p2s"
+      },
+      "representative_captures": {
+        "near-edge": [
+          {
+            "member": "pcsx2/near-edge/frames/God of War_frame06840.png",
+            "sha256": "1653e390578cb07f354f647c59c922afd9d4b94d8ed5e122561eca5496b59a66"
+          },
+          {
+            "member": "pcsx2/near-edge/frames/God of War_frame06912.png",
+            "sha256": "30c0768043c3413e86971b5b97f5ba59321a3c9fd5b0240a05ea651dbe1d455f"
+          }
+        ],
+        "edge-double": [
+          {
+            "member": "pcsx2/edge-double/frames/God of War_frame06888.png",
+            "sha256": "a3df50ddf70a9234180d60bb944f2c443cfb19c00f9ee43bdc4b8ef7301fd4ec"
+          },
+          {
+            "member": "pcsx2/edge-double/frames/God of War_frame06912.png",
+            "sha256": "f2b0b4291ec7ecf57a1f235a5dd77d864783e19edf6f7cd9d9dc85ebb2542d6d"
+          },
+          {
+            "member": "pcsx2/edge-double/frames/God of War_frame06960.png",
+            "sha256": "434734d68eef7e860aa56d9f5c9ff5df30681e3f14ca1b0d1f7588776e11dea9"
+          },
+          {
+            "member": "pcsx2/edge-double/frames/God of War_frame07032.png",
+            "sha256": "eea521adede2643c36fdda28b8abccd9881de45ebe89133d294184c352af7617"
+          }
+        ],
+        "pull-up": [
+          {
+            "member": "pcsx2/pull-up/frames/God of War_frame07080.png",
+            "sha256": "9940257d87dfd92a10398e257d996a93e375fe785ee1a31857cc6710dd7acabf"
+          },
+          {
+            "member": "pcsx2/pull-up/frames/God of War_frame07104.png",
+            "sha256": "7e7624fe175df37c1ec185cd901eb295cd8c90c70a362a7029e5f63b63dd005b"
+          },
+          {
+            "member": "pcsx2/pull-up/frames/God of War_frame07176.png",
+            "sha256": "6c454434248524a351d43774e591e37271203493013bc93bd60644f38bf2ec28"
+          }
+        ],
+        "roof-advance": [
+          {
+            "member": "pcsx2/roof-advance/frames/God of War_frame07248.png",
+            "sha256": "e390776eddd3cf50796953199635beb9b1e0542a20c6f2e92846c46882838852"
+          },
+          {
+            "member": "pcsx2/roof-advance/frames/God of War_frame07344.png",
+            "sha256": "a5c728e24a929bfd51b43e846904a690cddceeee528be29d00194b6464fe2c2b"
+          },
+          {
+            "member": "pcsx2/roof-advance/frames/God of War_frame07368.png",
+            "sha256": "5e74c1508aff54ae20a16bc9178a9b86a2c28e2f6c84fa8a90b4235ccc176161"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "Both approach the edge in the no-jump control and remain on the starting roof.",
+    "From the same per-runtime C989 seeds, a forward lead-in and Cross presses 30 frames apart produce a double jump. Reloaded is holding the opposite vine-wall ledge at frame 8352 and PCSX2 at frame 6960. The grip is still visible in the final jump captures.",
+    "From each grip checkpoint, an upward stick and one Cross press take both onto the opposite roof. The next shared input sequence moves both toward the blue chest and the staircase. Harpy positions and Kratos's health differ."
+  ],
+  "limits": [
+    "The routes establish shared controller inputs and visual milestones. Full state and timing parity and the rest of the third-roof encounter remain unqualified.",
+    "The blue chest, staircase, drawbridge and the next memory card save remain open. The retained states are runtime snapshots."
+  ],
+  "scratch": {
+    "budget_bytes": 671088640,
+    "allocated_bytes_moved": 597012480
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C990-athens-roof-vines/C990-athens-roof-vines-proof.zip",
+    "sha256": "ec3e5124ac54c5e34e0deb315bb6a01c94f0ef4477f2a88a60ade6cb6c305eff",
+    "bytes": 61071476,
+    "files": 85
+  },
+  "reproduction": [
+    "Keep C989-athens-roof-exit/qualified.json, its sealed archive, the C977 save archive, and the chain of local runners and read-only inputs used by C989. Restore method/run.py, method/selection.json and the four plan files from the C990 proof by basename into a fresh sibling of C989.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c990-mac. Then run python3 -B <case>/run.py prepare.",
+    "For each runtime run the four plans in method/selection.json order with python3 -B <case>/run.py <side> --plan <case>/<plan>. Both runners require local permission to provide their own process isolation. Seal with python3 -B <case>/run.py seal and verify both selected states and card hashes before retiring scratch."
+  ]
+}

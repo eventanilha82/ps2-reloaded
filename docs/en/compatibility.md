@@ -558,6 +558,10 @@ Different input sequences break the stone barrier and expose the vine
 wall in both runtimes. The tested jumps from the opening end in falls.
 Both retained checkpoints are before the jump.
 [Stone barrier](../evidence/gow1-athens-stone-barrier-c989.json).
+A double jump with two Cross presses 30 frames apart takes both to the
+ledge on the vine wall. On resume, forward movement and Cross take them
+onto the opposite roof. Both head toward the blue chest and staircase.
+[Opposite roof](../evidence/gow1-athens-opposite-roof-c990.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

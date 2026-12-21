@@ -554,6 +554,10 @@ Roteiros distintos quebram a barreira de pedra e revelam a parede de
 trepadeiras nos dois runtimes. Os saltos testados a partir da abertura
 terminam em queda. Os dois checkpoints preservados ficam antes do salto.
 [Barreira de pedra](evidence/gow1-athens-stone-barrier-c989.json).
+O salto duplo com dois comandos de Cruz separados por 30 quadros leva
+os dois à borda na parede de trepadeiras. Na retomada, avanço e Cruz
+levam ao telhado oposto. Os dois seguem em direção ao baú azul e à escada.
+[Telhado oposto](evidence/gow1-athens-opposite-roof-c990.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
