@@ -12,7 +12,7 @@ game executables, cards or developer caches.
 
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | `9160551` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | `5e4574b` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | `9160551` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | `9160551` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -29,6 +29,15 @@ Windows generator also includes that file in its adapter hash. Both hashes
 change and affect build identity. The verified packages carry revision
 `9160551`. The delivery revision requires its own packages and CI.
 [Source comparison and receipts](../evidence/native-delivery-source-scope-c955.json).
+
+C960 rebuilds the `5e4574b` macOS ARM64 ZIP and verifies the 5,388 files
+in its manifest. The isolated offline installation passes repair and
+five VU1 cases with a synthetic ISO. GoW I and II build from their ISOs
+and complete four 1,500-frame cached reopens at Metal 1× and 2×, headless
+with test audio. EE cycles and GS counters match C838. The three builds
+record the source hash identified in C955. The test uses a prepared Mac
+and ad hoc signing.
+[C960 package and validation](../evidence/macos-arm64-delivery-package-c960.json).
 
 All three `10aa92c` candidates pass extraction, CLI startup, repair and update
 from `cf6e5a4`. On the prepared Mac, the ZIP passes dependency bootstrap

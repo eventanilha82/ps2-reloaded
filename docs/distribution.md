@@ -12,7 +12,7 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | ZIP `9160551` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | ZIP `5e4574b` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | ZIP `9160551` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | TAR.GZ `9160551` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -29,6 +29,15 @@ também inclui esse arquivo no hash de sua adaptação. Os dois hashes mudam
 e afetam a identidade de build. Os pacotes verificados trazem a revisão
 `9160551`. A revisão de entrega exige pacotes e CI próprios.
 [Comparação de fontes e recibos](evidence/native-delivery-source-scope-c955.json).
+
+O C960 recompila o ZIP macOS ARM64 de `5e4574b` e confere os 5.388
+arquivos do manifesto. A instalação isolada e offline passa no reparo e
+em cinco casos de VU1 com ISO sintética. GoW I e II recompilam a partir das
+ISOs e completam quatro reaberturas de 1.500 quadros em Metal 1× e 2×,
+sem janela e com áudio de teste. Os ciclos e contadores do GS conferem
+com o C838. Os três builds registram o hash de fonte previsto pelo C955.
+O teste usa um Mac preparado e assinatura ad hoc.
+[Pacote e validação C960](evidence/macos-arm64-delivery-package-c960.json).
 
 Os três candidatos de `10aa92c` passaram em extração, abertura da CLI,
 reparo e atualização de `cf6e5a4`. No Mac preparado, o ZIP passa pelo bootstrap

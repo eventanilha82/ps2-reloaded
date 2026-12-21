@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "id": "C960",
+  "date": "2026-12-21",
+  "scope": "Build the exact 5e4574b ARM64 Metal ZIP and exercise the clean extraction, synthetic VU1 fixture, repair and two reference games on the prepared macOS host with network disabled in the consumer.",
+  "parent": "docs/evidence/macos-arm64-current-delivery-c890.json",
+  "build_input_audit": "docs/evidence/native-delivery-source-scope-c955.json",
+  "source": {
+    "source_commit": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "source_tree": "e55956c2bf8fc72710035577c6f804e30f3a445c",
+    "source_files": 1261,
+    "dirty": false,
+    "verified_parent_package_sha256": "34819575c5ad886d619605498a7e2051a0aa49dad277bfdb099a370645e62668"
+  },
+  "package": {
+    "file": "dist/ci/macos-arm64/5e4574b5f548323f7a08ca56b12494b95f42d788-local-C960/ps2-reloaded-macos-arm64-1797831490500961000.zip",
+    "bytes": 50616479,
+    "sha256": "0f432dce234bdf378900aa2f91496aad2a1c22f9ffc2daa50a35ab6a6475e230",
+    "target": "aarch64-apple-darwin",
+    "inventory_files": 5388,
+    "source_files_equal_to_git_archive": 1261,
+    "manifest_sha256": "5bb681881bfadcaad0921991b671bff9ca2b4195f1b722be941930736e96df4f",
+    "launcher_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+    "launcher_sha256_equal_to_c890": true,
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "consumer": {
+    "fresh_extraction": true,
+    "network_disabled": true,
+    "root_checkout_and_producer_access_denied": true,
+    "expected_process_exits": {
+      "architecture": 0,
+      "bootstrap": 0,
+      "checkout-denied": 1,
+      "doctor-after": 0,
+      "doctor-before": 1,
+      "fresh-extract": 0,
+      "gow1-1x": 0,
+      "gow1-2x": 0,
+      "gow1-build": 0,
+      "gow1-inspect": 0,
+      "gow1-verify": 0,
+      "gow2-1x": 0,
+      "gow2-2x": 0,
+      "gow2-build": 0,
+      "gow2-inspect": 0,
+      "gow2-verify": 0,
+      "help": 0,
+      "producer-denied": 1,
+      "recovery-after-1": 0,
+      "recovery-after-1-verify": 0,
+      "recovery-before-1": 0,
+      "recovery-before-1-verify": 0,
+      "recovery-extract-input": 0,
+      "recovery-partial-refused": 1,
+      "recovery-reapply": 0,
+      "recovery-verify-input": 0,
+      "recovery-verify-installed": 0,
+      "signature": 0,
+      "verify-pinned-sources": 0,
+      "version": 0,
+      "vu-boot": 0,
+      "vu-build": 0,
+      "vu-fixture": 0,
+      "vu-verify": 0
+    },
+    "launcher_version": "ps2-reloaded 0.1.0",
+    "synthetic_vu_cases": 5,
+    "vu_mailbox_sha256": "9c720de55231fcbe2036221500fded0a778adbee1878e89ad7812c5ca6901f9a",
+    "bootstrap_seed": {
+      "file": "wgpu-native-macos-aarch64-v29.0.1.1.zip",
+      "sha256": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
+      "bytes": 13733288,
+      "source": "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-macos-aarch64-release.zip"
+    },
+    "repair": {
+      "same_archive_reapplied": true,
+      "partial_launcher_bytes": 2519008,
+      "cached_boot_frames": 8,
+      "actual_partial_install_rejected": true,
+      "preserved_cached_and_persistent_files": 7,
+      "preserved_SHA256_and_mtime": true,
+      "before": [
+        {
+          "backend": "metal",
+          "spu2": "web-recomp",
+          "cycles": 47185922,
+          "log_SHA256": "a56a8d4856f3317184f54e41f850d6c275251a5d11b6b8a84716b7d4e79aa3e1"
+        }
+      ],
+      "after": [
+        {
+          "backend": "metal",
+          "spu2": "web-recomp",
+          "cycles": 47185922,
+          "log_SHA256": "68f9da08f9044525480105a544473c88a2205f2fafdb1e466848cd75b326c7b6"
+        }
+      ]
+    },
+    "source_unpack_scratch_absent": true
+  },
+  "reference_games": {
+    "baseline": "docs/evidence/macos-metal-aligned-retail-c838.json",
+    "headless": true,
+    "audio": "SDL dummy",
+    "games": {
+      "gow1": {
+        "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "runner_SHA256": "27543106ebff43be5ae7fa996d0fa1dfc1e5f4bda984650567819f9d97abaf1e",
+        "origin_SHA256": "b8b8a18ea94122b610e4b3ddd010e4e10c928f3934ab8a58a09f6726059bfc82",
+        "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "file_hashes_and_mtimes_preserved": true,
+        "cached_boots": [
+          {
+            "scale": 1,
+            "stop": [
+              1500,
+              7383114367,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              191590993,
+              14265909,
+              0
+            ],
+            "interpreted_VU1_calls": 0,
+            "log_SHA256": "eceeed75e4246cafd9c0c75da46cff950545f8811dff560d78ea41cb79a3864b"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              1500,
+              7383114367,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              191590993,
+              14707134,
+              0
+            ],
+            "interpreted_VU1_calls": 0,
+            "log_SHA256": "98f4f4aad2bf445a693cca5d25c99bff60c9872fc1e6c99612a8b377487d2b45"
+          }
+        ]
+      },
+      "gow2": {
+        "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "runner_SHA256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+        "origin_SHA256": "7d370e38dc01d3601026b8fa4f4710256b0e66c9a7bb2b3980a937ea94719e33",
+        "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+        "file_hashes_and_mtimes_preserved": true,
+        "cached_boots": [
+          {
+            "scale": 1,
+            "stop": [
+              1500,
+              7383114363,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              290150480,
+              4852223,
+              0
+            ],
+            "interpreted_VU1_calls": 0,
+            "log_SHA256": "990ab91e4676a229f6a508259b12296fd1295e742aa09f8ffc7801e085b28397"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              1500,
+              7383114363,
+              "frame limit reached"
+            ],
+            "GS": [
+              1500,
+              290150480,
+              4867770,
+              0
+            ],
+            "interpreted_VU1_calls": 0,
+            "log_SHA256": "a415fc8e3e3d139353b32c17327d1a18ed32b79af52242bf049cff84a4d28471"
+          }
+        ]
+      }
+    }
+  },
+  "origin_bindings": {
+    "package_revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "source_patch_sha256": "2166dc302e0452a19de65f6275813611a68d5ad9f343b76833c0f057d44d2aaf",
+    "native_origins": {
+      "fixture": {
+        "origin_sha256": "67fac96d29406f6b288f8c3894965020b8cabd45983b77dec94d9c307146bb29",
+        "runner_sha256": "fa3488654baa0eadecc55b888eadd0ab290546d06cecf01ea3c9764c5c80511b",
+        "input_revision": "13fa7843d4cb549fddd6c3b9cffbd2f6ade037c5a1045b5169a720c4b66fef0b",
+        "source_patch_sha256": "2166dc302e0452a19de65f6275813611a68d5ad9f343b76833c0f057d44d2aaf"
+      },
+      "gow1": {
+        "origin_sha256": "b8b8a18ea94122b610e4b3ddd010e4e10c928f3934ab8a58a09f6726059bfc82",
+        "runner_sha256": "27543106ebff43be5ae7fa996d0fa1dfc1e5f4bda984650567819f9d97abaf1e",
+        "input_revision": "e585a2399fc81755321aa2c1a75dcb25303735a3685855cae79f78338d406266",
+        "source_patch_sha256": "2166dc302e0452a19de65f6275813611a68d5ad9f343b76833c0f057d44d2aaf"
+      },
+      "gow2": {
+        "origin_sha256": "7d370e38dc01d3601026b8fa4f4710256b0e66c9a7bb2b3980a937ea94719e33",
+        "runner_sha256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+        "input_revision": "68035f58853444a68802d7683addb3927891fe3f16bc5383bec73f2a74efcc5b",
+        "source_patch_sha256": "2166dc302e0452a19de65f6275813611a68d5ad9f343b76833c0f057d44d2aaf"
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/C960-macos-delivery/C960-macos-delivery-package-proof.zip",
+    "sha256": "35b09c97654b3f14df2e929c31a71deb863f2228d2082361ce8b27cd0474c1b1",
+    "bytes": 79842,
+    "members": 130
+  },
+  "scratch": {
+    "budget_bytes": 2684354560,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 2176704512
+  },
+  "reproduction": [
+    "Keep Git revision 5e4574b, the C890 package, pinned repositories, local Cargo and FPU inputs, the C704 fixture/retail helper and both read-only retail inputs. Restore produce.py, seed_wgpu.py, consume.py, retail.py, origins.py, seal.py and revision.json from the proof by basename into a fresh sibling case under .work/m7-closeout/2026-12-21.",
+    "Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2560 --reserve-mib 18432 --prefix ps2-c960-mac.",
+    "Run python3 -B <case>/produce.py and python3 -B <case>/seed_wgpu.py. The seed script verifies the pinned archive before the offline consumer starts.",
+    "Run python3 -B <case>/consume.py, then python3 -B <case>/retail.py gow1 and python3 -B <case>/retail.py gow2 from the same extracted instance.",
+    "Run python3 -B <case>/origins.py and python3 -B <case>/seal.py. Verify the archive and run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C960-macos-delivery-package-proof.zip."
+  ],
+  "limits": [
+    "Prepared Apple Silicon host, ad hoc signing and software test audio. The evidence covers this package revision, native builds and headless cached reopens.",
+    "Native CI on the final delivery revision, clean user-machine installation and updates, physical x86_64 GPU/audio acceptance and applicable Apple trust remain separate."
+  ]
+}
