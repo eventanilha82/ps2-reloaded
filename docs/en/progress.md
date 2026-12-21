@@ -92,6 +92,12 @@ engines and mechanisms with a third retail ISO.
   frames/s at 2× and 35.75 at 4×, with the same 2,298,998 interpreted VU1
   calls. Cycles, memory and PCM match between scales in both GoWs.
   [C1035](../evidence/metal-delivery-offscreen-c1035.json).
+  C1037 adds 206 VU1 entry points to GoW II with the package compiler.
+  The Rhodes candidate eliminates interpretation at 2× and 4× with
+  matching cycles, GS counters, memory, PCM and card against a control
+  rebuilt with the same inputs. Windowed validation and adoption of the
+  expanded coverage in the default flow remain open.
+  [C1037](../evidence/gow2-rhodes-delivery-vu-c1037.json).
   The updated Metal runner in C808 programs `SMODE1` during `SetGsCrt`.
   The game's call removes the band in the headless capture of the GoW I
   Athens cinematic. In C809, the GoW II boot at 2× preserves all four

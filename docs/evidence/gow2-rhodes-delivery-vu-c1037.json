@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "id": "C1037",
+  "date": "2026-12-21",
+  "scope": "Compare expanded AOT against a matched native rebuild of the package VU1 profile in Bathhouse of Rhodes on Apple M4, GS/Metal offscreen and SDL dummy audio.",
+  "delivery_baseline": "docs/evidence/metal-delivery-offscreen-c1035.json",
+  "revision": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+  "package_cli_sha256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+  "pcsx2_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "package_runner_sha256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+  "control": {
+    "runner_sha256": "26a74a4f37f3145119c0c7b312afbe639e383f2ee47cf084ec1c4617f1977f37",
+    "origin_sha256": "5c171314f28b1355ce394194488ce95e77e1ddeddccef6fb533ce4fb37c19923"
+  },
+  "candidate": {
+    "runner_sha256": "6424fb1c245d7c6c63894571778d08adcb9c9168a17e8a7a8d45dd8bb8954a28",
+    "origin_sha256": "25f89affb57a820e91fe6599f0233d3a1d8d52c41e9f47c276fc1a6735702d63"
+  },
+  "matched_build_fields": [
+    "backend",
+    "boot_elf_name",
+    "component_origin_sha256",
+    "direct3d12_resource_files",
+    "elf_sha256",
+    "experimental",
+    "format",
+    "game_id",
+    "gs_session_format",
+    "host_arch",
+    "host_os",
+    "input_revision",
+    "inputs",
+    "iso_sha256",
+    "library_bundle",
+    "linked_library_sha256",
+    "linux_libraries",
+    "metal_resource_files",
+    "resource_directory",
+    "runtime_rev",
+    "sdk_rev",
+    "snapshot_format",
+    "spu2",
+    "state",
+    "vulkan_resource_files"
+  ],
+  "capture": {
+    "archive": ".work/m6-native-window/2026-12-21/C1036-rhodes-package-vu/C1036-rhodes-vu-record-proof.zip",
+    "sha256": "29d4424bb206c2f59ab53b0baa978882767a40b96add26f6d2101fbdde9d1e55",
+    "vu1_entries_added": 206,
+    "distinct_recorded_binary_images": 60,
+    "archive_includes_only_recordings_absent_from_original_profile": true
+  },
+  "input": {
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "test_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+    "range": [
+      2400,
+      5040
+    ],
+    "guest_frames_per_trial": 2640,
+    "checkpoint_format": 46,
+    "actual_pcm_output": "SDL dummy"
+  },
+  "equal_in_all_trials": {
+    "stop": {
+      "frame": 5040,
+      "ee_cycles": 24797390045,
+      "reason": "frame limit reached"
+    },
+    "gs": {
+      "frames": 5040,
+      "qwords": 874817440,
+      "primitives": 101253637,
+      "host_errors": 0
+    },
+    "end_memory_region_sha256": {
+      "EE": "7f0d9b9831db614c23c7642d0304a9b30d30aa7249309b64d0ab37e1d9455a96",
+      "IOP": "0e8329e5e66fc305963afebeb9c0a42c7a634ae36dff04302d421cfbe2b807d8",
+      "SPU2": "e2684544a79f87077baab62274238a7cc77fb0da6606f01d5c5c70aa12ca5fb2"
+    },
+    "pcm_s16le_stereo_48000": {
+      "frames": 2114112,
+      "sha256": "e71defdc7fd0ee6faaf9e85c77457cdcebffb77ce9574547aa1a5bb85a1e50aa",
+      "wav_sha256": "4e94a2b1bbf8a5a7ffdf123758b8defdf4fbffd09ba98cff788a1f0483c765b4"
+    },
+    "test_card_unchanged": true
+  },
+  "runs": {
+    "2": {
+      "checkpoint_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+      "guest_frames_per_wall_second": {
+        "package": 37.35,
+        "matched_control": 36.1,
+        "expanded_vu": 96.25
+      },
+      "measured": {
+        "package": {
+          "elapsed_seconds": 70.6876627090387,
+          "process_CPU_seconds": 71.15103500000001,
+          "GPU_completed_command_ms": 7346.539291,
+          "VU_interpreted_calls": 2298998
+        },
+        "matched_control": {
+          "elapsed_seconds": 73.12160391698126,
+          "process_CPU_seconds": 73.20549999999999,
+          "GPU_completed_command_ms": 7455.83692,
+          "VU_interpreted_calls": 2298998
+        },
+        "expanded_vu": {
+          "elapsed_seconds": 27.429165167035535,
+          "process_CPU_seconds": 26.236126,
+          "GPU_completed_command_ms": 10407.565537,
+          "VU_interpreted_calls": 0
+        }
+      }
+    },
+    "4": {
+      "checkpoint_sha256": "4dc18a92ff81fb01453ae887680043868df3b0d81bd926245cfd6cc504ebc3cb",
+      "guest_frames_per_wall_second": {
+        "package": 35.75,
+        "matched_control": 34.63,
+        "expanded_vu": 102.12
+      },
+      "measured": {
+        "package": {
+          "elapsed_seconds": 73.84082062495872,
+          "process_CPU_seconds": 74.718453,
+          "GPU_completed_command_ms": 20528.865532,
+          "VU_interpreted_calls": 2298998
+        },
+        "matched_control": {
+          "elapsed_seconds": 76.23399770795368,
+          "process_CPU_seconds": 76.631146,
+          "GPU_completed_command_ms": 20396.451503,
+          "VU_interpreted_calls": 2298998
+        },
+        "expanded_vu": {
+          "elapsed_seconds": 25.852127915946767,
+          "process_CPU_seconds": 26.500067,
+          "GPU_completed_command_ms": 20172.916117,
+          "VU_interpreted_calls": 0
+        }
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-21/C1037-rhodes-package-aot/C1037-rhodes-package-aot-proof.zip",
+    "sha256": "f3fb0efa59111f7e8a39dda8d4c5cbf18871fc7b503f3692d591fe50afeb7130",
+    "bytes": 34855800,
+    "members": 57
+  },
+  "binary_delta": {
+    "sha256": "1397e82010d8625f903941d95943573efd790a606e1cefbe6b2dce8e1b3b996f",
+    "bytes": 5859397,
+    "restored_runner_sha256": "6424fb1c245d7c6c63894571778d08adcb9c9168a17e8a7a8d45dd8bb8954a28"
+  },
+  "scratch": {
+    "budget_bytes": 1207959552,
+    "allocated_bytes_sent_to_trash": 1123762176
+  },
+  "reproduction": [
+    "Restore compare.py and seal.py from the C1037 private proof into an empty sibling case under .work/m6-native-window/2026-12-21. Keep the C1035 replay inputs and method (run.py, inputs.json, qualified.json and the C1035 proof), the C1036 recording result, proof and scratch.retired.json, and the C960 installed inputs and scratch.retired.json in their original case directories. Rebind local input file identities after checking hashes if recreating the C960 artifacts.",
+    "Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1152 --reserve-mib 18432 --prefix ps2-c1037-mac. Keep the final dot in the prefix. Place the retained C1037 proof in the new case under its original basename for the 4× checkpoint. The 2× checkpoint comes from the C1035 proof.",
+    "Run compare.py compile, compare.py replay --scale 2, then compare.py replay --scale 4. Run compare.py refresh-control, then repeat both replays with --control. The driver verifies the C960 launcher and source archive, matches the tracked native sources and compiler hashes to the package, and compiles in two isolated state directories.",
+    "Move the input copy of the C1037 proof aside before running seal.py to create a new proof under the original basename. Retire the scratch as in C1035. The retained zstd delta also reconstructs the candidate binary from the exact C960 runner."
+  ],
+  "limits": [
+    "C960 and the workspace rebuild have different SDL/static-link build inputs and linked library paths. The rebuilt control and candidate match on these inputs, the GS component origin, and Metal resources.",
+    "Each runtime and scale has one observed replay. Wall rate includes load, replay, PCM/RAM dump and teardown. This measurement establishes offscreen throughput for the chosen scene.",
+    "Displayed cadence, physical audio, transitions, 1×/3×, 4K output, prolonged sessions, other portions of either game, and integration into the normal user build remain open."
+  ]
+}

@@ -2323,8 +2323,12 @@ and full campaigns explicit.
   C1035 resumes Hydra and Rhodes offscreen in Metal at 2× and 4× with
   the `5e4574b` ZIP. Cycles, GS counters, memory and PCM match across
   scales. Rhodes processes 37.35 and 35.75 guest frames/s with 2,298,998
-  interpreted VU1 calls at each scale. Windowed measurement and comparison
-  with expanded VU coverage remain open. [C1035](../evidence/metal-delivery-offscreen-c1035.json).
+  interpreted VU1 calls at each scale. C1037 adds 206 VU1 entries and
+  eliminates interpretation in both Rhodes replays. The control uses the
+  candidate's SDL and GS inputs. Offscreen throughput rises from 36.10 to
+  96.25 guest frames/s at 2× and from 34.63 to 102.12 at 4×, with matching
+  cycles, GS counters, memory and PCM. Default-flow adoption and windowed
+  acceptance remain open. [C1035](../evidence/metal-delivery-offscreen-c1035.json) · [C1037](../evidence/gow2-rhodes-delivery-vu-c1037.json).
   In C762, the fight by the Athens switch logs 76 interpreted VU1 calls
   in Metal 2×. Repeating it records one VU1 program and preserves final
   state, cycles, 17 captures and the card.

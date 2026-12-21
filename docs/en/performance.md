@@ -212,6 +212,26 @@ from asynchronously completed commands. Displayed cadence, listening and
 4K output for this revision remain open.
 [Data and reproduction](../evidence/metal-delivery-offscreen-c1035.json).
 
+### Rhodes with expanded VU1 AOT
+
+C1037 recompiles 206 VU1 entry points observed during the Rhodes replay with
+the package's `compile-vu --native-gs`. A control built with
+`refresh-runtime --native-gs` preserves the original VU1 coverage and
+uses the candidate's SDL and GS/Metal inputs. Each run executes 2,640
+frames from the same checkpoint and test card for its scale.
+
+| Internal scale | Offscreen control | Offscreen expanded AOT |
+|---|---:|---:|
+| 2× | 36.10 guest frames/s | 96.25 guest frames/s |
+| 4× | 34.63 guest frames/s | 102.12 guest frames/s |
+
+Interpreted VU1 calls drop from 2,298,998 to zero at each scale. Cycles,
+GS counters, final EE/IOP/SPU2 memory and PCM match. The test card stays
+intact. The wall rate includes load, dumps and shutdown, with one run per
+profile and scale. Default-build validation, windowed cadence, listening
+through transitions and 4K output remain open.
+[Data and reproduction](../evidence/gow2-rhodes-delivery-vu-c1037.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

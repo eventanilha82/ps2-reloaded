@@ -2346,8 +2346,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   No ZIP `5e4574b`, o C1035 retoma Hydra e Rhodes em Metal 2× e 4× sem
   janela. Ciclos, contadores do GS, RAM e PCM coincidem entre escalas.
   Rhodes processa 37,35 e 35,75 quadros/s, com 2.298.998 chamadas VU1
-  interpretadas em cada escala. A medição em janela e a comparação com
-  cobertura VU ampliada seguem abertas. [C1035](evidence/metal-delivery-offscreen-c1035.json).
+  interpretadas em cada escala. O C1037 acrescenta 206 entradas VU1 e
+  zera a interpretação nos dois replays de Rhodes. O controle usa os
+  mesmos insumos SDL e GS da candidata. A taxa sem janela passa de 36,10
+  para 96,25 quadros/s em 2× e de 34,63 para 102,12 em 4×, com igualdade
+  de ciclos, GS, RAM e PCM. A adoção no fluxo padrão e o aceite em
+  janela seguem abertos. [C1035](evidence/metal-delivery-offscreen-c1035.json) · [C1037](evidence/gow2-rhodes-delivery-vu-c1037.json).
   No C762, a luta junto à placa de Atenas registra 76 chamadas VU1
   interpretadas em Metal 2×. Uma repetição grava um programa VU1
   e conserva o estado final, os ciclos, 17 capturas e o cartão.

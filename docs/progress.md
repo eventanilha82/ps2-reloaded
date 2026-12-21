@@ -92,6 +92,12 @@ motores e mecanismos com uma terceira ISO comercial.
   2× e 35,75 em 4×, com as mesmas 2.298.998 chamadas VU1 interpretadas.
   Os dois GoWs preservam ciclos, RAM e PCM entre escalas.
   [C1035](evidence/metal-delivery-offscreen-c1035.json).
+  O C1037 acrescenta 206 entradas VU1 a GoW II com o recompilador do
+  pacote. A candidata de Rhodes zera a interpretação em 2× e 4×, com
+  igualdade de ciclos, GS, RAM, PCM e cartão frente ao controle
+  recompilado com os mesmos insumos. Falta validar a candidata em janela
+  e incorporar a cobertura ao fluxo padrão.
+  [C1037](evidence/gow2-rhodes-delivery-vu-c1037.json).
   O runner Metal atualizado no C808 programa `SMODE1` na chamada
   `SetGsCrt`. Em GoW I, a chamada real remove a faixa na captura sem
   janela da cinemática de Atenas. No C809, a abertura de GoW II em 2×

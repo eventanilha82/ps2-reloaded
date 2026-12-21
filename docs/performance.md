@@ -215,6 +215,26 @@ tempo Metal vem dos comandos concluídos, medidos de forma assíncrona. A
 cadência exibida, a escuta e a saída 4K desta revisão seguem abertas.
 [Dados e reprodução](evidence/metal-delivery-offscreen-c1035.json).
 
+### Rhodes com AOT VU1 ampliado
+
+O C1037 recompila 206 entradas VU1 observadas durante o replay de Rhodes
+com o `compile-vu --native-gs` do pacote. Um controle gerado por
+`refresh-runtime --native-gs` conserva a cobertura VU1 original e usa os
+mesmos insumos SDL e GS/Metal da candidata. Cada rodada executa 2.640
+quadros usando o mesmo checkpoint e cartão de teste para sua escala.
+
+| Escala interna | Controle sem janela | AOT ampliado sem janela |
+|---|---:|---:|
+| 2× | 36,10 quadros/s | 96,25 quadros/s |
+| 4× | 34,63 quadros/s | 102,12 quadros/s |
+
+As chamadas VU1 interpretadas caem de 2.298.998 a zero em cada escala.
+Ciclos, contadores do GS, RAM final do EE/IOP/SPU2 e PCM coincidem. O
+cartão de teste permanece intacto. A taxa inclui carga, dumps e saída,
+com uma rodada por perfil e escala. A validação no build padrão, a
+cadência em janela, a escuta nas transições e a saída 4K seguem abertas.
+[Dados e reprodução](evidence/gow2-rhodes-delivery-vu-c1037.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,
