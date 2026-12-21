@@ -1224,6 +1224,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   ao segundo telhado. A mesma sequência de ataques quebra a barricada,
   com cartões e estados finais preservados.
   [C983](evidence/gow1-athens-next-roof-c983.json).
+  No C987, a nova aproximação e os tempos de salto levam o PCSX2 ao
+  terceiro telhado e deixam o Reloaded pendurado na borda. Com o comando
+  seguinte de subida, ambos ficam no telhado com o Minotauro ativo e
+  preservam os dois estados e cartões. [C987](evidence/gow1-athens-third-roof-c987.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

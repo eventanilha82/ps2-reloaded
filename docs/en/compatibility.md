@@ -546,6 +546,10 @@ PCSX2 lands on the second roof. Guarding first and jumping later takes
 both runtimes to the second roof. The same attacks break the barrier,
 and each runtime retains a checkpoint.
 [Second roof](../evidence/gow1-athens-next-roof-c983.json).
+On the same third-roof jump, PCSX2 lands and Reloaded grabs the ledge.
+The next input completes the climb, and both preserve checkpoints with
+the Minotaur active and their cards intact.
+[Third roof](../evidence/gow1-athens-third-roof-c987.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.

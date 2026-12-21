@@ -1219,6 +1219,10 @@ open while independent work may continue.
   second roof. The same attacks break the barrier, with cards and final
   states preserved.
   [C983](../evidence/gow1-athens-next-roof-c983.json).
+  In C987, the changed approach and jump timing take PCSX2 onto the third
+  roof and leave Reloaded hanging from the ledge. After the next climb
+  input, both are on the roof with the Minotaur active, and both states
+  and cards are preserved. [C987](../evidence/gow1-athens-third-roof-c987.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

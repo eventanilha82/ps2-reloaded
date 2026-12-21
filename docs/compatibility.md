@@ -542,6 +542,10 @@ PCSX2 aterrissa no segundo telhado. A sequência com defesa inicial e
 saltos mais tarde chega ao segundo telhado nos dois runtimes. Os mesmos
 ataques quebram a barricada e preservam um checkpoint por runtime.
 [Segundo telhado](evidence/gow1-athens-next-roof-c983.json).
+No terceiro telhado, o PCSX2 pousa e o Reloaded se agarra à borda na
+mesma sequência de salto. O comando seguinte permite a subida e ambos
+guardam checkpoints com o Minotauro ativo e os cartões intactos.
+[Terceiro telhado](evidence/gow1-athens-third-roof-c987.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.

@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "id": "C987",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Identical relative controller schedules from the separate C983 checkpoints on Reloaded GS/Metal 2\u00d7 and pinned PCSX2 software.",
+  "parent": "docs/evidence/gow1-athens-next-roof-c983.json",
+  "native_profile": {
+    "directory": ".work/m6-native-window/2026-12-20/C953-athens-zeus-vu-aot/retained-runners/f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "inventory_files": 24
+  },
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "schedule": [
+    [
+      "next-roof",
+      "cleared-barrier",
+      256,
+      32,
+      [
+        "1:l1:32",
+        "80:cross:8",
+        "109:cross:8"
+      ],
+      [
+        "38:ly:0:116"
+      ]
+    ],
+    [
+      "late-apex",
+      "cleared-barrier",
+      256,
+      32,
+      [
+        "1:l1:29",
+        "103:cross:8",
+        "124:cross:8"
+      ],
+      [
+        "34:lx:20:21",
+        "50:ly:0:126"
+      ]
+    ],
+    [
+      "pull-up",
+      "late-apex",
+      224,
+      28,
+      [
+        "2:cross:8",
+        "59:l1:40",
+        "110:square:7",
+        "130:square:7",
+        "150:triangle:8",
+        "175:l1:32"
+      ],
+      [
+        "1:ly:0:38"
+      ]
+    ]
+  ],
+  "runtimes": {
+    "native": {
+      "start_checkpoint": {
+        "member": "native/clear-barrier/end.state",
+        "sha256": "b85a0011579190dea821ba3301f24f74a8abd45cf3f30c4dd810490ccfb3491e",
+        "bytes": 45091188,
+        "frame": 4679
+      },
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "stops": {
+        "next-roof": {
+          "stop": [
+            4936,
+            24285697561,
+            "frame limit reached"
+          ],
+          "saved_frame": 4935
+        },
+        "late-apex": {
+          "stop": [
+            4936,
+            24285697566,
+            "frame limit reached"
+          ],
+          "saved_frame": 4935
+        },
+        "pull-up": {
+          "stop": [
+            5160,
+            25387804443,
+            "frame limit reached"
+          ],
+          "saved_frame": 5159
+        }
+      },
+      "third_roof_checkpoint": {
+        "frame": 5159,
+        "bytes": 44833133,
+        "sha256": "b36a17ffb7e71fc4d0ea806bc6b991e40912b735881d271ec73473c17a8b32e7",
+        "member": "native/pull-up/end.state"
+      },
+      "health_meter": 84,
+      "representative_captures": {
+        "next-roof": [
+          {
+            "member": "native/next-roof/frames/frame_04832.ppm",
+            "sha256": "81813803394108c04b69c9d69e20e86e7fd1f74022f37df557675f920b28b78b"
+          },
+          {
+            "member": "native/next-roof/frames/frame_04928.ppm",
+            "sha256": "bec76017f9255c67869a3f66913e3ce1aa6c9a23c2807e46b30997a7e73c82fa"
+          }
+        ],
+        "late-apex": [
+          {
+            "member": "native/late-apex/frames/frame_04928.ppm",
+            "sha256": "b2a47643832527811bd5e2424a6da58c37e313d5d80f370b425b3958f74db0fb"
+          }
+        ],
+        "pull-up": [
+          {
+            "member": "native/pull-up/frames/frame_04956.ppm",
+            "sha256": "f2f87d8a632d4500bdb5879aa7ed526940e53ba451b1d467c1605ef7b61a80eb"
+          },
+          {
+            "member": "native/pull-up/frames/frame_04984.ppm",
+            "sha256": "635ec2f4aac64d19cf440fd881bf5035ccb268617bdadb22d790ba11865e5794"
+          },
+          {
+            "member": "native/pull-up/frames/frame_05152.ppm",
+            "sha256": "3ff113f1ea078dbe331a03e06604e3b359e000ae38dafea694b9fa6ab3d861e0"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "start_checkpoint": {
+        "member": "pcsx2/clear-barrier/reference-end.p2s",
+        "sha256": "9fc366146d00d5c3303b3241196e22b7a19d75387a2719fb04b7a4b355ec27e6",
+        "bytes": 16652843,
+        "frame": 4679
+      },
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "stops": {
+        "next-roof": {
+          "stop": [
+            4935,
+            24280467591,
+            "frame limit reached"
+          ],
+          "saved_frame": 4935
+        },
+        "late-apex": {
+          "stop": [
+            4935,
+            24280467591,
+            "frame limit reached"
+          ],
+          "saved_frame": 4935
+        },
+        "pull-up": {
+          "stop": [
+            5159,
+            25382574471,
+            "frame limit reached"
+          ],
+          "saved_frame": 5159
+        }
+      },
+      "third_roof_checkpoint": {
+        "frame": 5159,
+        "bytes": 16634753,
+        "sha256": "e5e57103a518b964a6cbe9ed2d1b37ddac371ef2a95370e1a5514ae3019e7bab",
+        "member": "pcsx2/pull-up/reference-end.p2s"
+      },
+      "health_meter": 73,
+      "representative_captures": {
+        "next-roof": [
+          {
+            "member": "pcsx2/next-roof/frames/God of War_frame04832.png",
+            "sha256": "6058f437f5c18aaa4079dc173e80ec10ec555d90494074499359f9a762419be8"
+          },
+          {
+            "member": "pcsx2/next-roof/frames/God of War_frame04928.png",
+            "sha256": "f25a10e20bf19e0b99cb8acd471a2c6a5eb00731c80750909c7eadbd5e2d9965"
+          }
+        ],
+        "late-apex": [
+          {
+            "member": "pcsx2/late-apex/frames/God of War_frame04928.png",
+            "sha256": "b14063bc46a5dcde4e409ed9a29405e83fb7bdb9dd6f9c625ee42e3fa2ce3169"
+          }
+        ],
+        "pull-up": [
+          {
+            "member": "pcsx2/pull-up/frames/God of War_frame04956.png",
+            "sha256": "6e317ec5830e199c23052f1445eb26904f8eda4966074b9a1237b6eb10c0fdd8"
+          },
+          {
+            "member": "pcsx2/pull-up/frames/God of War_frame04984.png",
+            "sha256": "6aea535ea6037a766c22a8e5edef8a71d1ece2232113c6d37eacf98418b07ff0"
+          },
+          {
+            "member": "pcsx2/pull-up/frames/God of War_frame05152.png",
+            "sha256": "1576ef5a3a7d36fdf738a5bae55891bb385f46c4073bd3697afaa7f1843cf5c9"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "Both original attempts fall after jumping through the opening left by the broken barrier.",
+    "With a short lateral movement and a changed jump schedule, PCSX2 lands on the third roof and Reloaded hangs from its edge.",
+    "After the same up and Cross input on the two saved states, Reloaded pulls up and both stay on the roof with Minotaur combat active."
+  ],
+  "limitations": [
+    "The later route changes the lateral approach and the timing of both jumps. The two runtimes reach distinct poses and enemy states.",
+    "The third-roof encounter, next barrier and subsequent campaign progression remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C987-athens-third-roof/C987-athens-third-roof-proof.zip",
+    "sha256": "24120ba6680c20d21767eb08dde76cf36a2dce84873b16464c28c124bfe40db1",
+    "bytes": 47988934,
+    "files": 57
+  },
+  "scratch": {
+    "allocated_bytes_moved": 451198976,
+    "budget_bytes": 671088640
+  },
+  "reproduction": [
+    "Keep the sealed C983 and C977 archives, C983/qualified.json, the C983, C981, C870, C871 and C823 host scripts, and the pinned runners and read-only inputs identified by C983.",
+    "From the proof's method directory, restore run.py, selection.json and the three plans by basename into a fresh sibling of the C983 case. Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c987-mac.",
+    "Run python3 -B <case>/run.py prepare. Run native and pcsx2 for each plan in order (next-roof.json, late-apex.json, pull-up.json), passing --plan <case>/<plan>. Run python3 -B <case>/run.py seal and verify the proof before retiring scratch."
+  ]
+}
