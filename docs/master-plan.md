@@ -1216,6 +1216,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C975](evidence/gow1-athens-save-fork-c975.json) ·
   [C976](evidence/gow1-athens-save-beam-c976.json) ·
   [C977](evidence/gow1-athens-post-archer-save-c977.json).
+  No C981, os dois saem desse save, sobem a escada e chegam ao telhado
+  com inimigos ativos. Os inputs relativos coincidem e os estados finais
+  ficam preservados separadamente, com posições distintas dos inimigos.
+  [C981](evidence/gow1-athens-treasury-exit-c981.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -1211,6 +1211,10 @@ open while independent work may continue.
   [C975](../evidence/gow1-athens-save-fork-c975.json) ·
   [C976](../evidence/gow1-athens-save-beam-c976.json) ·
   [C977](../evidence/gow1-athens-post-archer-save-c977.json).
+  In C981, both leave that save, climb the ladder and reach the roof with
+  active enemies. Relative inputs match and both final states are retained,
+  with different enemy positions.
+  [C981](../evidence/gow1-athens-treasury-exit-c981.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,

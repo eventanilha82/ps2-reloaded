@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "id": "C981",
+  "date": "2026-12-21",
+  "scope": "SCUS-97399. Retained GoW I outputs from the C977 in-game cross-loads followed by a paired headless route in Reloaded Metal 2\u00d7 and PCSX2 software.",
+  "parent": "docs/evidence/gow1-athens-post-archer-save-c977.json",
+  "native_profile": {
+    "directory": ".work/m6-native-window/2026-12-20/C953-athens-zeus-vu-aot/retained-runners/f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "inventory_files": 24
+  },
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "route": [
+    [
+      "leave-beam",
+      "treasury-loaded",
+      236,
+      30,
+      [],
+      [
+        "12:lx:0:65",
+        "88:ly:0:95"
+      ]
+    ],
+    [
+      "wall-opening",
+      "leave-beam",
+      243,
+      34,
+      [],
+      [
+        "12:lx:0:46",
+        "69:ly:0:133"
+      ]
+    ],
+    [
+      "climb-ladder",
+      "wall-opening",
+      297,
+      39,
+      [],
+      [
+        "12:lx:255:21",
+        "41:ly:0:213"
+      ]
+    ],
+    [
+      "reach-roof",
+      "climb-ladder",
+      297,
+      39,
+      [],
+      [
+        "12:ly:0:187"
+      ]
+    ]
+  ],
+  "runtimes": {
+    "native": {
+      "start_frame": 2700,
+      "start_state_sha256": "78f237262dd35ebd6e38ad8c7f68009ef5b55a6fe06572d1b8028c2ab5ffe130",
+      "card_sha256": "82cffe250222a0cc616e0e97163b2d0c6430f04ac2fb362878cfd6a6f0143fa6",
+      "health_at_roof": 86,
+      "stops": {
+        "leave-beam": {
+          "stop": [
+            2937,
+            14450377683,
+            "frame limit reached"
+          ],
+          "saved_frame": 2936
+        },
+        "wall-opening": {
+          "stop": [
+            3180,
+            15645966842,
+            "frame limit reached"
+          ],
+          "saved_frame": 3179
+        },
+        "climb-ladder": {
+          "stop": [
+            3477,
+            17107242484,
+            "frame limit reached"
+          ],
+          "saved_frame": 3476
+        },
+        "reach-roof": {
+          "stop": [
+            3774,
+            18568518127,
+            "frame limit reached"
+          ],
+          "saved_frame": 3773
+        }
+      },
+      "roof_checkpoint": {
+        "member": "native/reach-roof/end.state",
+        "sha256": "cd4f53b7aa38700fff8fac0c1782e3a7bda655b5a5262b0bf58ce612b46bb40f",
+        "bytes": 44493560,
+        "frame": 3773
+      },
+      "representative_captures": {
+        "leave-beam": {
+          "member": "native/leave-beam/frames/frame_02910.ppm",
+          "sha256": "3ef4a367a8c4ba2840e9720e9cbecef7adc41d0611eea2cfc04cb2f8c178d787"
+        },
+        "wall-opening": {
+          "member": "native/wall-opening/frames/frame_03162.ppm",
+          "sha256": "e73624875492613f61612fe276f3a26e3269bd68a084da73142cfc7f97c18c5e"
+        },
+        "climb-ladder": {
+          "member": "native/climb-ladder/frames/frame_03471.ppm",
+          "sha256": "626ab9418667c02d1153a1427ddab63868f79b77cb8ed883e920bba461972cc0"
+        },
+        "reach-roof": {
+          "member": "native/reach-roof/frames/frame_03744.ppm",
+          "sha256": "b64b3e98a4b15a90d1ac63e18a169bfaaa3984e17596db55b0a4c1e560dc3509"
+        }
+      }
+    },
+    "pcsx2": {
+      "start_frame": 2700,
+      "start_state_sha256": "be9521a4a749ad4b6569c69e383a9a4ec02b1b0becec12f3ba0f259c12c7599d",
+      "card_sha256": "272258dc32ceac2e9546c9c5d4505fa9d74627195ea15ba5f69098ce2668fa69",
+      "health_at_roof": 80,
+      "stops": {
+        "leave-beam": {
+          "stop": [
+            2936,
+            14445147711,
+            "frame limit reached"
+          ],
+          "saved_frame": 2936
+        },
+        "wall-opening": {
+          "stop": [
+            3179,
+            15640736871,
+            "frame limit reached"
+          ],
+          "saved_frame": 3179
+        },
+        "climb-ladder": {
+          "stop": [
+            3476,
+            17102012511,
+            "frame limit reached"
+          ],
+          "saved_frame": 3476
+        },
+        "reach-roof": {
+          "stop": [
+            3773,
+            18563288151,
+            "frame limit reached"
+          ],
+          "saved_frame": 3773
+        }
+      },
+      "roof_checkpoint": {
+        "member": "pcsx2/reach-roof/reference-end.p2s",
+        "sha256": "a91f1ae11733bf13864c4828f3e9e9b926120ec702b76999def0112191a54786",
+        "bytes": 16738368,
+        "frame": 3773
+      },
+      "representative_captures": {
+        "leave-beam": {
+          "member": "pcsx2/leave-beam/frames/God of War_frame02910.png",
+          "sha256": "81335754d7247ad4813ae7cb21f423dc723ecb4299c72062546b8a7398e8c42f"
+        },
+        "wall-opening": {
+          "member": "pcsx2/wall-opening/frames/God of War_frame03162.png",
+          "sha256": "9a5baed62685879c430d32bd01396a6d48bfed27b866c3b9420d3d1b172ad77f"
+        },
+        "climb-ladder": {
+          "member": "pcsx2/climb-ladder/frames/God of War_frame03471.png",
+          "sha256": "57e7a56e160e4242eb90236bac9457a72510f5bf8997e3d230c86ca04fd5585c"
+        },
+        "reach-roof": {
+          "member": "pcsx2/reach-roof/frames/God of War_frame03744.png",
+          "sha256": "ac4c48272b7aa4dbaca785fa0b41dc72ede2d558c76ea12bc18806ded45014db"
+        }
+      }
+    }
+  },
+  "observations": [
+    "Both runtimes use the same relative stick schedule to move from the save beam to the broken wall, find and climb the ladder, and step onto the roof.",
+    "The retained rooftop captures across both runtimes show a ground enemy and flying enemies. The characters and enemies occupy different positions in the last captures. Each runtime retains its own rooftop state and cross-loaded test card."
+  ],
+  "scratch": {
+    "allocated_bytes_moved": 577933312,
+    "budget_bytes": 671088640,
+    "proof_retained": true
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C981-athens-treasury-exit/C981-athens-treasury-exit-proof.zip",
+    "sha256": "9ea6e496c446dd5ae363e33d2988cfae6e638688dbd43d06be2bd2b22111020f",
+    "bytes": 53932809,
+    "files": 76
+  },
+  "reproduction": [
+    "Keep the sealed C977 proof, its qualified.json and the associated Reloaded and PCSX2 pins, the C870/C871 host helpers and the C823 replay helper. Keep the recorded ISO and original memory card read-only.",
+    "Restore run.py, selection.json, the four input plans and the historical sandbox-first-attempt.json by basename from the proof method directory into a fresh sibling of C977. Reserve 640 MiB with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 640 --reserve-mib 18432 --prefix ps2-c981-mac. Prepare creates source.json for the new scratch.",
+    "Run python3 -B <case>/run.py prepare. Run native and pcsx2 once each for approach.json, wall-opening.json, climb.json and reach-roof.json in that order, using --plan to select each file. The child uses the local replay sandbox.",
+    "Run python3 -B <case>/run.py seal with the proof selection and preserve the two roof checkpoints. Verify and retire scratch with scripts/validation_scratch.py."
+  ],
+  "limits": [
+    "The same relative gameplay inputs start from two separately cross-loaded cards. Equal EE timing and identical enemy behavior are outside the observation.",
+    "The new encounter is active at the saved roof boundary. This replay covers the return to gameplay and traversal through the ladder, with campaign completion and physical audio still open."
+  ]
+}
