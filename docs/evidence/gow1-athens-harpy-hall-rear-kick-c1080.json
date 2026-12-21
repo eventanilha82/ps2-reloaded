@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "id": "C1080",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Approach the right-hand Harpy Hall statue from behind and test its descent.",
+  "runtimes": {
+    "native": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-right-recess-c1079.json",
+      "start": {
+        "frame": 8516,
+        "sha256": "39cf3b83907a0a548636e669a17302bb19fbacb6b25110d8d376ef424d649e73",
+        "health": 89,
+        "magic": 67
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "trials": {
+        "native-early-grip": {
+          "frame": 8764,
+          "sha256": "edc8ef96925c8e82601e001f9b78ee4b96f816f45f0c82f7a632d7fce84c0558",
+          "health": 89,
+          "magic": 67,
+          "plan": "method/native-early-grip.json",
+          "frames": 248,
+          "seed_sha256": "39cf3b83907a0a548636e669a17302bb19fbacb6b25110d8d376ef424d649e73",
+          "stop": [
+            8765,
+            43124837046,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1220189758,
+          "captures": [
+            {
+              "member": "native/native-early-grip/frames/frame_08540.ppm",
+              "sha256": "5ca94e1cb9f2b1ad78160ae743a960b8e46faf9c78115a823961297b7d44857c"
+            },
+            {
+              "member": "native/native-early-grip/frames/frame_08568.ppm",
+              "sha256": "291e243902d79d36893fd29fba2c9f3e25d728b352abab753f8a933738379248"
+            },
+            {
+              "member": "native/native-early-grip/frames/frame_08652.ppm",
+              "sha256": "f403b0ca9278cc548447c4a0928a8af3a75a2d16a05a8d5c2ed41af20653d0ed"
+            },
+            {
+              "member": "native/native-early-grip/frames/frame_08708.ppm",
+              "sha256": "246ad8b42de27a6716e97dfcba8b0d8f7c6a2236622df2068c4dd4897fbe5ba5"
+            },
+            {
+              "member": "native/native-early-grip/frames/frame_08764.ppm",
+              "sha256": "6f4f38bbc2c78470aff419212478137a1dd18cd2a121dacc08a51bbc66243289"
+            }
+          ]
+        },
+        "native-rear-kick": {
+          "frame": 8729,
+          "sha256": "f8b4f0031500d6a7d96f60453ce3b2209d4e13d233713f4dd11c8a8e4209b494",
+          "health": 89,
+          "magic": 67,
+          "plan": "method/native-rear-kick.json",
+          "frames": 213,
+          "seed_sha256": "39cf3b83907a0a548636e669a17302bb19fbacb6b25110d8d376ef424d649e73",
+          "stop": [
+            8730,
+            42952632841,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1047985558,
+          "captures": [
+            {
+              "member": "native/native-rear-kick/frames/frame_08525.ppm",
+              "sha256": "5d918cd5c38f3fb0d1e9dc1af22b1ab254fb58c29620ffb4f0a8a13493e17727"
+            },
+            {
+              "member": "native/native-rear-kick/frames/frame_08600.ppm",
+              "sha256": "22dbbdd47e7795a37e874c9042abe69b16ae802d077dd6d06e9fe87e1d5ce28a"
+            },
+            {
+              "member": "native/native-rear-kick/frames/frame_08625.ppm",
+              "sha256": "265b3a2a63531fb9542faa63b6fc3b69bb9b6d17bd79c223aad91ef4717bae07"
+            },
+            {
+              "member": "native/native-rear-kick/frames/frame_08700.ppm",
+              "sha256": "40c3bb67dc15bc192fd67d1956bbb629db411bce47710a6d114ffbc1d9c985c6"
+            },
+            {
+              "member": "native/native-rear-kick/frames/frame_08725.ppm",
+              "sha256": "6a46be29ce6ab2186d50af6555087d15567a42b2cf4aba0da7fc461048de4a35"
+            }
+          ]
+        },
+        "native-rim-push": {
+          "frame": 8978,
+          "sha256": "044b07ee48d7c3688b887d95c66302e8cde69fb566620e33cbb2c6b35cdfb170",
+          "health": 86,
+          "magic": 67,
+          "plan": "method/native-rim-push.json",
+          "frames": 249,
+          "seed_sha256": "f8b4f0031500d6a7d96f60453ce3b2209d4e13d233713f4dd11c8a8e4209b494",
+          "stop": [
+            8979,
+            44177742726,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1225109883,
+          "captures": [
+            {
+              "member": "native/native-rim-push/frames/frame_08758.ppm",
+              "sha256": "3d9577462e7aed43432dd9c9f0c65b206d428d575b6ea98d6a57e2dd31c0bcc9"
+            },
+            {
+              "member": "native/native-rim-push/frames/frame_08787.ppm",
+              "sha256": "31c735d2228305a5663fc52f03a7eee316405f8d31c9e484482a34124a1d169a"
+            },
+            {
+              "member": "native/native-rim-push/frames/frame_08816.ppm",
+              "sha256": "da2d5d90113c033c56a72f55b25c5de18b065940a4970830338f728206c32827"
+            },
+            {
+              "member": "native/native-rim-push/frames/frame_08874.ppm",
+              "sha256": "6a2cbd9ab381fe880fab1000587956f3e7714758b4536447153a0654b368f0ac"
+            },
+            {
+              "member": "native/native-rim-push/frames/frame_08961.ppm",
+              "sha256": "2c95ea8899940fbdc4565a5d8357535c188dea14639e9a83e1196a09d73d00d3"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 8978,
+        "bytes": 44848026,
+        "sha256": "044b07ee48d7c3688b887d95c66302e8cde69fb566620e33cbb2c6b35cdfb170",
+        "state_member": "native/native-rim-push/end.state",
+        "health": 86,
+        "magic": 67
+      }
+    },
+    "pcsx2": {
+      "parent": "docs/evidence/gow1-athens-harpy-hall-right-recess-c1079.json",
+      "start": {
+        "frame": 7816,
+        "sha256": "7bce883bd72b6ba31d8663332dd1b9007307deb25e9722afb97e70be689dcc4c",
+        "health": 31,
+        "magic": 34
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "trials": {
+        "ref-right-grip": {
+          "frame": 8066,
+          "sha256": "d4f1e737857fec9958f4654ca17c4a0dfbb4d913c6144db9ae459494938f57c0",
+          "health": 31,
+          "magic": 34,
+          "plan": "method/ref-right-grip.json",
+          "frames": 250,
+          "seed_sha256": "7bce883bd72b6ba31d8663332dd1b9007307deb25e9722afb97e70be689dcc4c",
+          "stop": [
+            8066,
+            39685363965,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1230030000,
+          "captures": [
+            {
+              "member": "pcsx2/ref-right-grip/frames/God of War_frame07840.png",
+              "sha256": "bb5dbace06e43c59e26f8d2733cc564289a8438027ffa26c8df94a79f929aa4c"
+            },
+            {
+              "member": "pcsx2/ref-right-grip/frames/God of War_frame07868.png",
+              "sha256": "4209dde9cd64026e1c130c5f93d4aadac65783e317afbf4ebb3af846107c3f01"
+            },
+            {
+              "member": "pcsx2/ref-right-grip/frames/God of War_frame07952.png",
+              "sha256": "cfb5693ea727e9b822f92ec2ed3a91affeb0cc215dbdabea91a564ac2c322f22"
+            },
+            {
+              "member": "pcsx2/ref-right-grip/frames/God of War_frame08064.png",
+              "sha256": "74352bd4d799bcbe99b4650db2028f60733c4143617595a5bc124ea0cd1152c2"
+            }
+          ]
+        },
+        "ref-grip-kick": {
+          "frame": 8026,
+          "sha256": "516bcaa25f9051d7fe9f3e9a26fb407943fefd9c5a8e61bdcfe0b246c90421c8",
+          "health": 29,
+          "magic": 34,
+          "plan": "method/ref-grip-kick.json",
+          "frames": 210,
+          "seed_sha256": "7bce883bd72b6ba31d8663332dd1b9007307deb25e9722afb97e70be689dcc4c",
+          "stop": [
+            8026,
+            39488559165,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1033225200,
+          "captures": [
+            {
+              "member": "pcsx2/ref-grip-kick/frames/God of War_frame07825.png",
+              "sha256": "bb21c25ff586c892d82e9740c4edec93ec044cc0944aed9a780d1dc81c127d50"
+            },
+            {
+              "member": "pcsx2/ref-grip-kick/frames/God of War_frame07875.png",
+              "sha256": "659f117daf9952db8fd974ca236fabcd8275355fc8006ccc14a6aba89405d049"
+            },
+            {
+              "member": "pcsx2/ref-grip-kick/frames/God of War_frame07900.png",
+              "sha256": "f04b3188b3cc92c6ef7355dd2f75721390791266487ad2c0f369e42627b51915"
+            },
+            {
+              "member": "pcsx2/ref-grip-kick/frames/God of War_frame07925.png",
+              "sha256": "392758378411fa5996c828e242b4665a12423581f51e3c5c83db2c5471dae79c"
+            },
+            {
+              "member": "pcsx2/ref-grip-kick/frames/God of War_frame08025.png",
+              "sha256": "2cc6690b64bd4dabf82c0584e04d6286113bf729ab87d4dfb8de6c51dd966ed4"
+            }
+          ]
+        },
+        "ref-back-route": {
+          "frame": 8255,
+          "sha256": "8bb2e51fa2c297bd829e1cf1e93ba7d13afc2967649e3a2d3ff73f229d4afaf1",
+          "health": 29,
+          "magic": 34,
+          "plan": "method/ref-back-route.json",
+          "frames": 229,
+          "seed_sha256": "516bcaa25f9051d7fe9f3e9a26fb407943fefd9c5a8e61bdcfe0b246c90421c8",
+          "stop": [
+            8255,
+            40615266645,
+            "frame limit reached"
+          ],
+          "ee_cycles": 1126707480,
+          "captures": [
+            {
+              "member": "pcsx2/ref-back-route/frames/God of War_frame08034.png",
+              "sha256": "11e55ecb86e4fc8f9dc56749b1bd38ba28e7e6ab8da1a02e3077d26934dd1171"
+            },
+            {
+              "member": "pcsx2/ref-back-route/frames/God of War_frame08086.png",
+              "sha256": "a91f1e0be764fa9a52964d02b343911cc6c3ff75f5528b3d659a55714e18ae65"
+            },
+            {
+              "member": "pcsx2/ref-back-route/frames/God of War_frame08138.png",
+              "sha256": "72bfaf4bcd9f7e6e78e3df61124b23307b394e4a492fa228f32844a2dc83e17c"
+            },
+            {
+              "member": "pcsx2/ref-back-route/frames/God of War_frame08242.png",
+              "sha256": "7e14fb52c22a52bc4f80b20ece34a29315a9bbe1cb0240e9c8a294e7f9eeead1"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 8255,
+        "bytes": 15340615,
+        "sha256": "8bb2e51fa2c297bd829e1cf1e93ba7d13afc2967649e3a2d3ff73f229d4afaf1",
+        "state_member": "pcsx2/ref-back-route/reference-end.p2s",
+        "health": 29,
+        "magic": 34
+      }
+    }
+  },
+  "observations": [
+    "The Reloaded side approach followed by a downward hold leaves the statue on the platform while Kratos reaches the steps.",
+    "The shorter crossing behind the right-hand statue shows the R2 cue at frame 8600. The charged kick places the statue at the rim by frame 8725.",
+    "After resuming the rear-kick checkpoint, Reloaded pushes the statue below the rim by frame 8816. It stays below the rim through the retained checkpoint and Kratos moves left on the upper platform.",
+    "In the PCSX2 trials from the replenished checkpoint, the downward hold takes Kratos to the steps. The kick and wall approach leave the statue on the platform, with an R2 cue at frame 8086. The earlier C1061 descent remains preserved."
+  ],
+  "remaining": [
+    "Confirm placement in both openings and clear the hall in both runtimes.",
+    "The replays use different starting conditions and inputs. This case does not establish timing parity."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1080-athens-statue-rear-route/C1080-athens-statue-rear-route-proof.zip",
+    "sha256": "dce604efa02e93c93de81824d6b0d04b4e038e2ec08fe2279cfa11164a551d98",
+    "bytes": 52422691,
+    "files": 70
+  },
+  "scratch": {
+    "budget_bytes": 939524096,
+    "allocated_bytes_moved": 841256960
+  },
+  "reproduction": [
+    "Use the C1079 proof and qualified index, C1049 card proof, pinned native profile and C417 reference. Keep the local imports of the archived scripts, including the C1078 record.py helper and C320-hydra-guest-hud.py.",
+    "Restore method/run.py, method/record.py, method/selection.json and the listed plans in a fresh sibling. Reserve scratch with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 896 --reserve-mib 18432 --prefix ps2-c1080-mac.",
+    "Run prepare, then python3 -B <case>/run.py <side> --plan <case>/<plan> in the selection order. Use record.py inspect before sealing and retire after proof verification. Run record.py record in a disposable project copy with the evidence JSON absent to regenerate the index."
+  ]
+}

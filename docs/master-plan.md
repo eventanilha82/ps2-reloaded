@@ -1390,6 +1390,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   67 de magia. No PCSX2, o checkpoint após duas conjurações guarda 31
   de vida e 34 de magia. A estátua continua na plataforma nos ensaios
   dos dois runtimes. [C1079](evidence/gow1-athens-harpy-hall-right-recess-c1079.json).
+  No C1080, o Reloaded contorna a estátua direita, leva a peça à borda
+  com um chute por trás e a empurra abaixo da plataforma. O checkpoint
+  preserva 86 de vida e 67 de magia. No PCSX2, as novas tentativas deixam a
+  peça na plataforma junto de Kratos. A descida anterior do C1061 está
+  preservada. Os dois encaixes e a saída do salão permanecem abertos.
+  [C1080](evidence/gow1-athens-harpy-hall-rear-kick-c1080.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
