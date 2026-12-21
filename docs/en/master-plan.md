@@ -1427,6 +1427,12 @@ open while independent work may continue.
   The statue remains on the platform through both follow-up pairs with
   matching inputs.
   [C1087](../evidence/gow1-athens-harpy-hall-left-statue-pull-c1087.json).
+  In C1088, both runtimes show the R2 cue. In PCSX2, two kicks take the
+  left statue to the steps and then the floor. In Reloaded, magic before
+  the approach, adjusted stick input and a kick take the statue to the
+  same floor height, Y 736. The right statue stays fixed. Placing the
+  second shield and clearing the hall remain open.
+  [C1088](../evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

@@ -1433,6 +1433,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   0,03 unidade de distância entre os runtimes. Nos dois reensaios com
   entradas iguais, a estátua ainda termina no nível da plataforma.
   [C1087](evidence/gow1-athens-harpy-hall-left-statue-pull-c1087.json).
+  No C1088, o aviso de R2 aparece nos dois runtimes. No PCSX2, dois
+  chutes levam a estátua esquerda aos degraus e ao piso. No Reloaded,
+  a combinação de magia antes da aproximação, ajuste do analógico e
+  chute leva a peça ao mesmo nível, Y 736. A peça direita fica imóvel.
+  O encaixe do segundo escudo e a saída do salão seguem abertos.
+  [C1088](evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
