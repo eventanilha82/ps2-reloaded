@@ -534,6 +534,9 @@ Both runners reach the doorway shown in the cutscene via the right side
 of the courtyard. Both then cross the threshold and keep checkpoints inside.
 [Cleared gate](../evidence/gow1-athens-cleared-gate-c970.json) ·
 [Corridor](../evidence/gow1-athens-cleared-passage-c971.json).
+At the other end of the bridge, both save at *Treasure Room* and resume
+from the title menu using the test card written by the other runtime.
+[Save and cross-load](../evidence/gow1-athens-post-archer-save-c977.json).
 Both also lift the side door and trigger the first wave. Combat remains
 under validation, with checkpoints at the door opening.
 [Door and combat](../evidence/gow1-athens-helmet-door-encounter-c907.json).

@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C975",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Cross the other end of the archer bridge and locate the save-room entrance.",
+  "parent": "docs/evidence/gow1-athens-archer-gate-cleared-c965.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "reloaded": {
+      "cross-toward-fork": {
+        "anchor": "bridge-after-archers",
+        "relative_frames": 323,
+        "sample_every_frames": 37,
+        "presses": [],
+        "axes": [
+          "9:ly:255:213"
+        ]
+      },
+      "approach-gold-beam": {
+        "anchor": "cross-toward-fork",
+        "relative_frames": 275,
+        "sample_every_frames": 31,
+        "presses": [],
+        "axes": [
+          "9:lx:255:63",
+          "82:ly:0:91"
+        ]
+      },
+      "enter-save-room": {
+        "anchor": "approach-gold-beam",
+        "relative_frames": 354,
+        "sample_every_frames": 41,
+        "presses": [
+          "230:r2:12"
+        ],
+        "axes": [
+          "9:ly:255:10",
+          "23:lx:255:49",
+          "79:ly:0:124"
+        ]
+      }
+    },
+    "pcsx2": {
+      "cross-toward-fork": {
+        "anchor": "bridge-after-archers",
+        "relative_frames": 323,
+        "sample_every_frames": 37,
+        "presses": [],
+        "axes": [
+          "9:ly:255:213"
+        ]
+      },
+      "approach-gold-beam": {
+        "anchor": "cross-toward-fork",
+        "relative_frames": 275,
+        "sample_every_frames": 31,
+        "presses": [],
+        "axes": [
+          "9:lx:255:63",
+          "82:ly:0:91"
+        ]
+      }
+    }
+  },
+  "observations": {
+    "shared": "Both follow the bridge away from the Zeus room. At the fork the lit doorway shows the gold save beam inside. Both approach the doorway beside the open chest.",
+    "reloaded": "The continuation turns across the threshold and reaches the torch-lit interior. The R2 input leaves gameplay on screen.",
+    "pcsx2": "The retained checkpoint is outside beside the open chest. The next trial starts there."
+  },
+  "save_room_checkpoints": {
+    "reloaded": {
+      "sha256": "4b0a3bcf0a9867615c56391a7180029e8668aa438218a279c8de42d2079cc762",
+      "frame": 98510,
+      "stop": [
+        98511,
+        484685926564,
+        "frame limit reached"
+      ],
+      "seed_sha256": "79d148207606cf1db0c4376a0ad9b0dd6278bfbb47a781b6217f51bb55d50752",
+      "capture_count": 8,
+      "vu_interpreted_calls": 0,
+      "state_member": "native/enter-save-room/end.state",
+      "bytes": 44727974,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/enter-save-room/frames/frame_98195.ppm",
+          "sha256": "b6b448820e3bd80f4d284f25fc1cc0c018309fccaf5145810a2b6d439c308541"
+        },
+        {
+          "member": "native/enter-save-room/frames/frame_98277.ppm",
+          "sha256": "bcc5987e17d35748fa70a9cf2920f292711cc895665d70852e52acd0bcf91895"
+        },
+        {
+          "member": "native/enter-save-room/frames/frame_98318.ppm",
+          "sha256": "e088ead7ebe655c85623eee5980209e348ab7408fb5ce522bc9cb1707f89cc27"
+        },
+        {
+          "member": "native/enter-save-room/frames/frame_98359.ppm",
+          "sha256": "3a5028c0d115b304cc42e8eb180379066e12812a37027740982c52bffda1c770"
+        },
+        {
+          "member": "native/enter-save-room/frames/frame_98482.ppm",
+          "sha256": "a60326bba9b550e89897f0efa2dd69de159b16a8e642bbadfd4b986ee1d25f16"
+        }
+      ],
+      "health_meter_value": 80
+    },
+    "pcsx2": {
+      "sha256": "4e65fec772197dee19e28939a4e2dad7d84b60221ce640e7dfb51ea3af01d96e",
+      "frame": 48789,
+      "stop": [
+        48789,
+        240047410725,
+        "frame limit reached"
+      ],
+      "seed_sha256": "c3b453eded770d1cfc21a54fafe4658012ffe72fe3c88fa47d08dd4580e0768e",
+      "capture_count": 9,
+      "state_member": "pcsx2/approach-gold-beam/reference-end.p2s",
+      "bytes": 17362256,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/approach-gold-beam/frames/God of War_frame48515.png",
+          "sha256": "5e4197d33aedb23d2f712846bc902ae8542af592f8042a235c6c6f584c47cffc"
+        },
+        {
+          "member": "pcsx2/approach-gold-beam/frames/God of War_frame48639.png",
+          "sha256": "e1261b4350ddef1d2adea01cac2273f77454257c1d14dc223f555113119bf4b7"
+        },
+        {
+          "member": "pcsx2/approach-gold-beam/frames/God of War_frame48670.png",
+          "sha256": "89c35b55a71c30058a5e1c6869eb70a98b26b64f7353871a0af273fad27f49ea"
+        },
+        {
+          "member": "pcsx2/approach-gold-beam/frames/God of War_frame48732.png",
+          "sha256": "7ffa83716d6db78a5133605cd28e8487d2bb5d4f37b09d0b45f398a8e9567dad"
+        },
+        {
+          "member": "pcsx2/approach-gold-beam/frames/God of War_frame48763.png",
+          "sha256": "807ca13bf10b014b2bfc183812aca35df0a14d48c8fcdc853274f51721bfa95c"
+        }
+      ],
+      "health_meter_value": 86
+    }
+  },
+  "proofs": {
+    "C975": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C975-athens-save-fork/C975-athens-save-fork-proof.zip",
+      "sha256": "f5d6561867f6f95a622da67051978057600ba463e54cf4c79a58bf03bd9e26af",
+      "bytes": 55569900,
+      "files": 58
+    }
+  },
+  "scratch": {
+    "budget_bytes": 452984832,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 378613760,
+    "duplicate_input_bytes_moved": 34189312
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C965 proof and qualified.json, C886 card proof, pinned runners and helper archive.",
+    "steps": [
+      "Create a fresh sibling of C975-athens-save-fork named C975-athens-save-fork-replay-<id> with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json, retire-input-copies.py and the three plans by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 432 --reserve-mib 18432 --prefix ps2-c975-mac.",
+      "python3 -B <case>/run.py prepare",
+      "Run cross-toward-fork.json and approach-gold-beam.json for both sides in that order. Run python3 -B <case>/retire-input-copies.py. Run enter-save-room.json with native.",
+      "python3 -B <case>/run.py seal",
+      "Verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C975-athens-save-fork-proof.zip."
+    ]
+  },
+  "limits": "These are emulator/runtime checkpoints at the save room. No new game save is claimed."
+}

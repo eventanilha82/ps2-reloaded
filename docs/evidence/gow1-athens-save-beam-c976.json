@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "id": "C976",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Reach the Treasure Room save slots after the rooftop archers in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-save-fork-c975.json",
+  "inputs": {
+    "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+    "shared_card": {
+      "member": "native/written/card.ps2",
+      "sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "bytes": 8650752,
+      "input_sha256": "525290efbd6918965e993cf860ba4c4487dd7dd408d592411a15b4ac49749596"
+    },
+    "reloaded_runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "reloaded_origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "pcsx2_pins": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    },
+    "original_sources_preserved": true
+  },
+  "schedule": {
+    "reloaded": {
+      "close-to-beam": {
+        "anchor": "save-room-approach",
+        "relative_frames": 483,
+        "sample_every_frames": 56,
+        "presses": [
+          "83:square:7",
+          "97:square:7",
+          "112:square:7",
+          "230:r2:14",
+          "335:cross:10"
+        ],
+        "axes": [
+          "7:lx:255:57",
+          "124:lx:255:48",
+          "184:ly:0:18"
+        ]
+      },
+      "save-slots": {
+        "anchor": "close-to-beam",
+        "relative_frames": 383,
+        "sample_every_frames": 45,
+        "presses": [
+          "147:r2:14",
+          "245:cross:10"
+        ],
+        "axes": [
+          "9:lx:255:83",
+          "105:ly:0:16"
+        ]
+      }
+    },
+    "pcsx2": {
+      "reference-inside": {
+        "anchor": "save-room-approach",
+        "relative_frames": 354,
+        "sample_every_frames": 41,
+        "presses": [
+          "230:r2:12"
+        ],
+        "axes": [
+          "9:ly:255:10",
+          "23:lx:255:49",
+          "79:ly:0:124"
+        ]
+      },
+      "close-to-beam": {
+        "anchor": "reference-inside",
+        "relative_frames": 483,
+        "sample_every_frames": 56,
+        "presses": [
+          "83:square:7",
+          "97:square:7",
+          "112:square:7",
+          "230:r2:14",
+          "335:cross:10"
+        ],
+        "axes": [
+          "7:lx:255:57",
+          "124:lx:255:48",
+          "184:ly:0:18"
+        ]
+      },
+      "save-slots": {
+        "anchor": "close-to-beam",
+        "relative_frames": 383,
+        "sample_every_frames": 45,
+        "presses": [
+          "147:r2:14",
+          "245:cross:10"
+        ],
+        "axes": [
+          "9:lx:255:83",
+          "105:ly:0:16"
+        ]
+      }
+    }
+  },
+  "observations": {
+    "reloaded": "After the barrel approach, the last sidestep brings the R2 prompt into range. R2 opens the save confirmation. Cross opens memory card slot 1 with the existing Treasure Room entry highlighted.",
+    "pcsx2": "After the doorway and barrel approach, the same sidestep and inputs show R2, the save confirmation and the same highlighted Treasure Room entry."
+  },
+  "slot_checkpoints": {
+    "reloaded": {
+      "sha256": "fc68bddc0b2b79a948b6b2d480962c505898f576203c0bfcdad1542ace740459",
+      "frame": 99376,
+      "stop": [
+        99377,
+        488946750482,
+        "frame limit reached"
+      ],
+      "seed_sha256": "328ad0a2aae51f9e3396e871a93d6cd0f7f62e936169cc11e0c581aece3f8b83",
+      "capture_count": 9,
+      "vu_interpreted_calls": 0,
+      "state_member": "native/save-slots/end.state",
+      "bytes": 42975770,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "native/save-slots/frames/frame_99000.ppm",
+          "sha256": "525a9246d444048a5eefd04f9fdeab4b754f406d80c11ff7f655c67d3c151bbc"
+        },
+        {
+          "member": "native/save-slots/frames/frame_99045.ppm",
+          "sha256": "cff092e4f11fcfc9fe1866d49881e56eb283ac5107217064e8cc44cb6e72773c"
+        },
+        {
+          "member": "native/save-slots/frames/frame_99180.ppm",
+          "sha256": "88de4a12107004dccef4350a45b3c0620896b98e17a7023999643e7430188c53"
+        },
+        {
+          "member": "native/save-slots/frames/frame_99360.ppm",
+          "sha256": "8d0cec1a4ebb21eecdadea3f9defe3b3eea74f892fd812fb3dac5aaf39ba8612"
+        }
+      ],
+      "health_meter_value": 80
+    },
+    "pcsx2": {
+      "sha256": "fdb0168f1fb18055c891580d682e216a265cff81cf7759acb00affc7d6a2ccbc",
+      "frame": 50009,
+      "stop": [
+        50009,
+        246049957125,
+        "frame limit reached"
+      ],
+      "seed_sha256": "2f3224dc4405fccfa6a5c5a66cb8dd10488e0993146a2f3b3134064ec4eecd72",
+      "capture_count": 9,
+      "state_member": "pcsx2/save-slots/reference-end.p2s",
+      "bytes": 16853396,
+      "card_sha256": "48439c5f1c90f39c1acc70cdaf417fcd116666ac0dddc20d2169e7b19809ec87",
+      "captures": [
+        {
+          "member": "pcsx2/save-slots/frames/God of War_frame49635.png",
+          "sha256": "cb2c4b2b4ce7642fcec72562cee6a7b62f1100253da4aacabbb8a47e2e2f750f"
+        },
+        {
+          "member": "pcsx2/save-slots/frames/God of War_frame49680.png",
+          "sha256": "7338ce6787ac7dd2640ef7fcb593b71b361db3fc9701fbaa3cdfc688fb33a664"
+        },
+        {
+          "member": "pcsx2/save-slots/frames/God of War_frame49815.png",
+          "sha256": "2f289da797867431be11c88a38d2f4ada7e3a44c50a0bb682077b182ca08a14c"
+        },
+        {
+          "member": "pcsx2/save-slots/frames/God of War_frame49995.png",
+          "sha256": "3a48b42b7c313d03246f5aadca87b01665ff5b91524a401214b8fa99d1f5a675"
+        }
+      ],
+      "health_meter_value": 86
+    }
+  },
+  "proofs": {
+    "C976": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C976-athens-save-beam/C976-athens-save-beam-proof.zip",
+      "sha256": "16219fa3d1aad3575d6993953fe81870f5ab3977e7646a38ef367ffdcd537de6",
+      "bytes": 46280486,
+      "files": 54
+    }
+  },
+  "scratch": {
+    "budget_bytes": 452984832,
+    "reserve_bytes": 19327352832,
+    "allocated_bytes_moved": 384958464
+  },
+  "reproduction": {
+    "helpers": {
+      "file": ".work/m5-hydra-phase/2026-12-20/C886-athens-reciprocal-save/C885-C886-replay-helpers.zip",
+      "sha256": "71d02b02ba696eaba74cecd32be9dc211c481149c480f5f26c956f6cb695adaa",
+      "bytes": 524405
+    },
+    "prerequisites": "Retain the C975 proof and qualified.json, C886 card proof, pinned runners and helper archive.",
+    "steps": [
+      "Create a fresh sibling of C976-athens-save-beam named C976-athens-save-beam-replay-<id> with a lowercase alphanumeric id. Restore method/run.py, inputs.json, selection.json and the four plans by basename.",
+      "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 432 --reserve-mib 18432 --prefix ps2-c976-mac.",
+      "python3 -B <case>/run.py prepare",
+      "Run reloaded-beam.json for native. Run pcsx2-enter.json and pcsx2-beam.json in order for pcsx2. Run save-slots.json for both sides.",
+      "python3 -B <case>/run.py seal",
+      "Verify the proof, then run python3 -B scripts/validation_scratch.py retire <case>/scratch.json <case>/C976-athens-save-beam-proof.zip."
+    ]
+  },
+  "limits": "The original Treasure Room slot remains intact. The screenshots and states cover menu entry before the game writes a save."
+}

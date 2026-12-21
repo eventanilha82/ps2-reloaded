@@ -1203,9 +1203,19 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   [C968](evidence/gow1-athens-courtyard-door-c968.json).
   No C970, os dois chegam à porta mostrada na cena, com os vasos à
   esquerda e a coluna à direita. No C971, os dois cruzam a soleira e
-  avançam pelo corredor interno. O próximo save segue em aberto.
+  avançam pelo corredor interno.
   [C970](evidence/gow1-athens-cleared-gate-c970.json) ·
   [C971](evidence/gow1-athens-cleared-passage-c971.json).
+  No C973, o PCSX2 derruba a parede rachada. O Reloaded termina com a
+  parede de pé após uma aproximação diferente. A comparação precisa
+  alinhar posição e tempo dos golpes.
+  [C973](evidence/gow1-athens-chamber-wall-c973.json).
+  Na outra ponta da ponte, C975 e C976 chegam ao feixe e abrem a lista
+  de slots. No C977, os dois gravam em *Treasure Room* em cópias do cartão
+  e carregam a gravação um do outro a partir do menu inicial.
+  [C975](evidence/gow1-athens-save-fork-c975.json) ·
+  [C976](evidence/gow1-athens-save-beam-c976.json) ·
+  [C977](evidence/gow1-athens-post-archer-save-c977.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
   entrada é observada no mesmo PC, com transiente inicial distinto; memória
   e estado LCG já divergem antes do combate. Cinco/quatro golpes,

@@ -530,6 +530,9 @@ Os dois runners alcançam a porta da cena pela direita do pátio. Na
 continuação, ambos cruzam a soleira e guardam checkpoints do lado de dentro.
 [Porta liberada](evidence/gow1-athens-cleared-gate-c970.json) ·
 [Corredor](evidence/gow1-athens-cleared-passage-c971.json).
+Na outra ponta da ponte, os dois gravam em *Treasure Room* e retomam
+o jogo pelo menu inicial com o cartão de teste escrito pelo outro runtime.
+[Save e carga cruzada](evidence/gow1-athens-post-archer-save-c977.json).
 Os dois também levantam a porta lateral e acionam a primeira onda. O
 combate permanece em validação, com checkpoints na abertura.
 [Porta e combate](evidence/gow1-athens-helmet-door-encounter-c907.json).

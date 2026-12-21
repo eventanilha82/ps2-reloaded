@@ -1198,9 +1198,19 @@ open while independent work may continue.
   [C968](../evidence/gow1-athens-courtyard-door-c968.json).
   In C970, both reach the doorway shown in the cutscene, with the pots on
   the left and the column on the right. In C971, both cross the threshold
-  and advance through the inner corridor. The next in-game save is open.
+  and advance through the inner corridor.
   [C970](../evidence/gow1-athens-cleared-gate-c970.json) ·
   [C971](../evidence/gow1-athens-cleared-passage-c971.json).
+  In C973, PCSX2 breaks the cracked wall. Reloaded ends with the wall
+  standing after a different approach. The comparison still needs
+  matched position and hit timing.
+  [C973](../evidence/gow1-athens-chamber-wall-c973.json).
+  At the other end of the bridge, C975 and C976 reach the beam and open
+  the slot list. In C977, both save at *Treasure Room* on card copies
+  and load one another's save from the title menu.
+  [C975](../evidence/gow1-athens-save-fork-c975.json) ·
+  [C976](../evidence/gow1-athens-save-beam-c976.json) ·
+  [C977](../evidence/gow1-athens-post-archer-save-c977.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
   Input copy is observed at the same PC with a distinct initial transient;
   memory and LCG state already differ before combat. Five/four Hits,
