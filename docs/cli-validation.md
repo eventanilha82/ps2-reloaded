@@ -138,6 +138,14 @@ com uma gravação truncada conserva o cache anterior. Os dois artefatos
 passam em `verify --native-gs`, e `run --native-gs` reabre o atualizado
 de 1× a 4× sem recompilar. [C420](evidence/macos-athens-vu-package.json).
 
+No C1038, uma extração nova do ZIP ARM64 `5e4574b` identifica GoW II com
+`build-gs auto --iso`. A CLI recusa uma gravação VU1 truncada com a
+seleção e o cartão intactos. Depois, aplica 206 entradas válidas com
+`compile-vu --native-gs`. Quatro processos novos de `run --native-gs`
+reabrem o cache de 1× a 4×, sem criar outro build. Cada abertura chega
+ao limite de 1.500 quadros, com os mesmos ciclos e qwords GIF.
+[C1038](evidence/macos-rhodes-native-package-c1038.json).
+
 O teste de consumo Linux e Windows também exige a continuação de um perfil
 nativo registrado pelo pacote extraído. Uma ISO própria gera uma gravação VU.
 O teste cancela a primeira compilação após observar o preparo, repete com

@@ -2352,6 +2352,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   para 96,25 quadros/s em 2× e de 34,63 para 102,12 em 4×, com igualdade
   de ciclos, GS, RAM e PCM. A adoção no fluxo padrão e o aceite em
   janela seguem abertos. [C1035](evidence/metal-delivery-offscreen-c1035.json) · [C1037](evidence/gow2-rhodes-delivery-vu-c1037.json).
+  O C1038 aplica a mesma cobertura em uma extração nova do ZIP ARM64.
+  O runner registrado retoma Rhodes de 1× a 4× sem janela, com zero
+  chamadas VU1 interpretadas, ciclos, tráfego GIF, RAM e PCM preservados.
+  [C1038](evidence/macos-rhodes-native-package-c1038.json).
   No C762, a luta junto à placa de Atenas registra 76 chamadas VU1
   interpretadas em Metal 2×. Uma repetição grava um programa VU1
   e conserva o estado final, os ciclos, 17 capturas e o cartão.
@@ -3436,6 +3440,10 @@ esticar a saída não atende ao critério.
   a mesma ISO sintética pelo cache C980 e confere os resultados literais
   de boot, FIFO e VU1. O fluxo padrão segue pendente de adoção do GS nativo.
   [C1032](evidence/linux-x86-cli-routes-c1032.json).
+  O C1038 confere `build-gs auto --iso`, `compile-vu --native-gs` e
+  reabertura por `run --native-gs` de 1× a 4× para GoW II no ZIP ARM64
+  `5e4574b`. A instalação começa sem cache e a recusa de uma gravação
+  truncada preserva o perfil anterior. [C1038](evidence/macos-rhodes-native-package-c1038.json).
   O C1000 atualiza `9160551` para o ZIP Metal `5e4574b` no Mac preparado.
   A atualização offline recusa o manifesto misto e preserva sete arquivos
   de cache e persistência. A CLI da instalação atual confirma projeto,

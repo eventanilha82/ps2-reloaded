@@ -232,6 +232,23 @@ profile and scale. Default-build validation, windowed cadence, listening
 through transitions and 4K output remain open.
 [Data and reproduction](../evidence/gow2-rhodes-delivery-vu-c1037.json).
 
+C1038 applies the same entries with the CLI from a fresh extraction of
+the `5e4574b` ZIP. The registered runner replays Rhodes at four scales.
+
+| Internal scale | Raster at checkpoint | Guest frames per wall second |
+|---|---:|---:|
+| 1× | 512×448 | 104.08 |
+| 2× | 1024×896 | 100.82 |
+| 3× | 1536×1344 | 103.93 |
+| 4× | 2048×1792 | 103.02 |
+
+Each offscreen replay executes 2,640 frames with neutral input and zero
+interpreted VU1 calls. Cycles, GIF traffic, final RAM and PCM match the
+reference at every scale. Full GS counters also match the same-scale
+controls at 2× and 4×. Displayed cadence, listening and UHD output remain
+open for this runner.
+[Measurements from the extracted ZIP](../evidence/macos-rhodes-native-package-c1038.json).
+
 ### CPU time in The Hydra Attacks replay
 
 Four sequential runs in ABBA order on the M4 at 2× headless replayed the

@@ -235,6 +235,23 @@ com uma rodada por perfil e escala. A validação no build padrão, a
 cadência em janela, a escuta nas transições e a saída 4K seguem abertas.
 [Dados e reprodução](evidence/gow2-rhodes-delivery-vu-c1037.json).
 
+O C1038 aplica as mesmas entradas com a CLI do ZIP `5e4574b` em uma
+extração nova. O runner registrado repete Rhodes em quatro escalas.
+
+| Escala interna | Raster no checkpoint | Quadros executados por segundo |
+|---|---:|---:|
+| 1× | 512×448 | 104,08 |
+| 2× | 1024×896 | 100,82 |
+| 3× | 1536×1344 | 103,93 |
+| 4× | 2048×1792 | 103,02 |
+
+Cada replay executa 2.640 quadros sem janela, com entrada neutra e zero
+chamadas VU1 interpretadas. Ciclos, tráfego GIF, RAM final e PCM coincidem
+com a referência em todas as escalas. Os contadores completos do GS também
+coincidem nas comparações de mesma escala em 2× e 4×. A cadência exibida,
+a escuta e a saída UHD desse runner permanecem abertas.
+[Medições no ZIP extraído](evidence/macos-rhodes-native-package-c1038.json).
+
 ### CPU no replay de The Hydra Attacks
 
 Quatro execuções sequenciais em ordem ABBA, no M4 em 2× sem janela,

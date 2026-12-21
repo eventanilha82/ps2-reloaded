@@ -98,6 +98,10 @@ engines and mechanisms with a third retail ISO.
   rebuilt with the same inputs. Windowed validation and adoption of the
   expanded coverage in the default flow remain open.
   [C1037](../evidence/gow2-rhodes-delivery-vu-c1037.json).
+  C1038 repeats Rhodes with the runner updated and registered by the CLI
+  from the extracted ZIP. All four offscreen replays at 1× to 4× eliminate
+  VU1 interpretation and preserve cycles, GIF traffic, final RAM and PCM.
+  [C1038](../evidence/macos-rhodes-native-package-c1038.json).
   The updated Metal runner in C808 programs `SMODE1` during `SetGsCrt`.
   The game's call removes the band in the headless capture of the GoW I
   Athens cinematic. In C809, the GoW II boot at 2× preserves all four
@@ -148,6 +152,10 @@ engines and mechanisms with a third retail ISO.
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,
   and the same owned ISO reopens from the Vulkan cache.
   [C1032](../evidence/linux-x86-cli-routes-c1032.json).
+  In a fresh, offline extraction of the `5e4574b` ARM64 ZIP, C1038
+  builds GoW II from the ISO, updates the VU1 profile and confirms that
+  the CLI reopens the cache from 1× to 4×. A rejected truncated recording
+  preserves the previous selection and card. [C1038](../evidence/macos-rhodes-native-package-c1038.json).
   Linux and Windows pass first launch and repair in clean
   VMs and upgrades between revisions in CI. The `cf6e5a4` Metal ZIP
   passes extraction, CLI startup and repair with the same native inputs as

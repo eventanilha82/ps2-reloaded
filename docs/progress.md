@@ -98,6 +98,10 @@ motores e mecanismos com uma terceira ISO comercial.
   recompilado com os mesmos insumos. Falta validar a candidata em janela
   e incorporar a cobertura ao fluxo padrão.
   [C1037](evidence/gow2-rhodes-delivery-vu-c1037.json).
+  O C1038 repete Rhodes com o runner atualizado e registrado pela CLI do
+  ZIP extraído. Em 1× a 4×, os quatro replays sem janela zeram a
+  interpretação da VU1 e conservam ciclos, tráfego GIF, RAM final e PCM.
+  [C1038](evidence/macos-rhodes-native-package-c1038.json).
   O runner Metal atualizado no C808 programa `SMODE1` na chamada
   `SetGsCrt`. Em GoW I, a chamada real remove a faixa na captura sem
   janela da cinemática de Atenas. No C809, a abertura de GoW II em 2×
@@ -146,6 +150,10 @@ motores e mecanismos com uma terceira ISO comercial.
   três alvos. No pacote Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO
   sintética reabre pelo cache Vulkan. [C1032](evidence/linux-x86-cli-routes-c1032.json).
+  Em uma extração nova e offline do ZIP ARM64 `5e4574b`, o C1038 compila
+  GoW II a partir da ISO, atualiza o perfil VU1 e confirma que a CLI
+  reabre o cache de 1× a 4×. A recusa de uma gravação truncada conserva
+  a seleção anterior e o cartão. [C1038](evidence/macos-rhodes-native-package-c1038.json).
   Linux e Windows passam na primeira abertura e no reparo em
   VMs limpas e na atualização entre revisões na CI. O ZIP Metal de
   `cf6e5a4` passa na extração, na abertura da CLI e no reparo com os

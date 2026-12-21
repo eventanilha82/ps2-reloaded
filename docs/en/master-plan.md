@@ -2329,6 +2329,10 @@ and full campaigns explicit.
   96.25 guest frames/s at 2× and from 34.63 to 102.12 at 4×, with matching
   cycles, GS counters, memory and PCM. Default-flow adoption and windowed
   acceptance remain open. [C1035](../evidence/metal-delivery-offscreen-c1035.json) · [C1037](../evidence/gow2-rhodes-delivery-vu-c1037.json).
+  C1038 applies the same coverage in a fresh extraction of the ARM64 ZIP.
+  The registered runner resumes Rhodes offscreen from 1× to 4× with zero
+  interpreted VU1 calls and matching cycles, GIF traffic, memory and PCM.
+  [C1038](../evidence/macos-rhodes-native-package-c1038.json).
   In C762, the fight by the Athens switch logs 76 interpreted VU1 calls
   in Metal 2×. Repeating it records one VU1 program and preserves final
   state, cycles, 17 captures and the card.
@@ -3398,6 +3402,11 @@ stretched output does not satisfy the requirement.
   the same owned ISO from the C980 cache and verifies the literal boot,
   FIFO and VU1 results. The default flow still awaits native GS adoption.
   [C1032](../evidence/linux-x86-cli-routes-c1032.json).
+  C1038 verifies `build-gs auto --iso`, `compile-vu --native-gs` and
+  `run --native-gs` cached reopens at 1× to 4× for GoW II with the
+  `5e4574b` ARM64 ZIP. The installation starts with an empty cache, and
+  rejecting a truncated recording preserves the previous profile.
+  [C1038](../evidence/macos-rhodes-native-package-c1038.json).
   C1000 upgrades `9160551` to the `5e4574b` Metal ZIP on the prepared Mac.
   The offline upgrade rejects the mixed manifest and preserves seven
   cache and state files. The upgraded CLI confirms project selection,
