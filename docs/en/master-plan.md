@@ -1568,6 +1568,14 @@ open while independent work may continue.
   steps in the earlier branch and retains a separate checkpoint in front
   of the gate after the second fight.
   [C1118](../evidence/gow1-athens-harpy-sealed-combat-c1118.json).
+  In C1119, PCSX2 lifts the gate after the second fight. Both runtimes
+  reach the first junction with their health intact and positions less
+  than 0.28 game unit apart. Walking along the crossbeam incurs damage
+  in both. The early jump ends with Kratos hanging in both runtimes,
+  less than 0.003 game unit apart, with health intact. Reloaded recovers
+  to Y 990.94, close to beam height. A jump with different timing
+  leaves PCSX2 on the beam at Y 992.006. The following attempts still
+  end in falls. [C1119](../evidence/gow1-athens-post-combat-rafters-c1119.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

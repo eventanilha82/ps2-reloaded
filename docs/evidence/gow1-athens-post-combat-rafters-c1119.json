@@ -1,0 +1,283 @@
+{
+  "format": 1,
+  "id": "C1119",
+  "date": "2026-12-22",
+  "scope": "GoW I SCUS-97399. Climb and cross the rafters from the two C1118 checkpoints. Reloaded runs headless GS/Metal 2× with v47 snapshots, PCSX2 SPU2 and SDL dummy audio.",
+  "seed_evidence": "docs/evidence/gow1-athens-harpy-sealed-combat-c1118.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "a5c9f4649d7b9c294129418bc182321368bda8e36af7cb65441351f555f62d48",
+      "origin_sha256": "bf230d16897c076729cb4155f3481cc972c7e67556e11d8994df4ada19b7b4fd"
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "verified_terminal_replays": {
+    "native": 11,
+    "pcsx2": 11
+  },
+  "captured_frames": {
+    "native": 53,
+    "pcsx2": 62
+  },
+  "pcsx2_gate_after_second_fight": {
+    "saved_frame": 22399,
+    "stop": [
+      22399,
+      110205443925,
+      "frame limit reached"
+    ],
+    "position": [
+      -2647.077880859375,
+      839.8325805664062,
+      -930.5645751953125
+    ],
+    "health_before": 94,
+    "health": 94,
+    "snapshot_sha256": "9c73a5bba71f2bfa2dfe25c54d6c15ec238ae592c322fd235941c3ee6b5c92b0"
+  },
+  "first_junction": {
+    "native": {
+      "saved_frame": 23203,
+      "stop": [
+        23204,
+        114166449724,
+        "frame limit reached"
+      ],
+      "position": [
+        -2917.348388671875,
+        992.0062255859375,
+        -1446.5706787109375
+      ],
+      "health_before": 71,
+      "health": 71,
+      "snapshot_sha256": "0f36505c5d85012044913126cb2723dd4924a08f5efd123eddeeef7e29284a5b"
+    },
+    "pcsx2": {
+      "saved_frame": 23286,
+      "stop": [
+        23286,
+        114569590365,
+        "frame limit reached"
+      ],
+      "position": [
+        -2917.07275390625,
+        992.0062255859375,
+        -1446.5565185546875
+      ],
+      "health_before": 94,
+      "health": 94,
+      "snapshot_sha256": "bdb5b40fcfc26168f24173d301fb9eef27758f11acd7da8d44e284a0f47763e5"
+    },
+    "position_distance": 0.2759982500780994
+  },
+  "walk_across": {
+    "native": {
+      "saved_frame": 23494,
+      "stop": [
+        23495,
+        115598204641,
+        "frame limit reached"
+      ],
+      "position": [
+        -2985.285888671875,
+        895.423583984375,
+        -1455.528076171875
+      ],
+      "health_before": 71,
+      "health": 68,
+      "snapshot_sha256": "5355f96654587cfa4f098007c9cee648a8657112b932e5a385786b8f4ae30999"
+    },
+    "pcsx2": {
+      "saved_frame": 23577,
+      "stop": [
+        23577,
+        116001345285,
+        "frame limit reached"
+      ],
+      "position": [
+        -3013.700439453125,
+        991.7393188476562,
+        -1429.1053466796875
+      ],
+      "health_before": 94,
+      "health": 89,
+      "snapshot_sha256": "d76a55030a170f829f10251db6d14045498d8fb186825e4fede5f02550fb748b"
+    },
+    "harpy_during_fall": {
+      "member": "native/crossing-east/frames/frame_23440.ppm",
+      "sha256": "dc7efde51a1ff3d80f52a5aaf0f0c462f812e3b7875e9bd252bf42f0c5ca3224"
+    },
+    "damage": {
+      "member": "native/crossing-east/frames/frame_23400.ppm",
+      "sha256": "25dc20d06f102f07ebc1f22a253d575cc5a7e907ffcfef9909b965e982e9ee6a"
+    }
+  },
+  "early_jump": {
+    "native": {
+      "saved_frame": 23398,
+      "stop": [
+        23399,
+        115125873123,
+        "frame limit reached"
+      ],
+      "position": [
+        -3021.60009765625,
+        956.8035888671875,
+        -1426.430419921875
+      ],
+      "health_before": 71,
+      "health": 71,
+      "snapshot_sha256": "49b7a6e77745ce19c8d5f79c99b50e896dba52e0919bd27eed803ba8583047c5"
+    },
+    "pcsx2": {
+      "saved_frame": 23481,
+      "stop": [
+        23481,
+        115529013765,
+        "frame limit reached"
+      ],
+      "position": [
+        -3021.60009765625,
+        956.8008422851562,
+        -1426.430419921875
+      ],
+      "health_before": 94,
+      "health": 94,
+      "snapshot_sha256": "3f77970011942cee56372e27ed3eb8f4c36f7d3697ed6aaa2b11a7ba42e88d8e"
+    },
+    "position_distance": 0.00274658203125,
+    "pose": "Hanging from the beam in both runtimes."
+  },
+  "later_jump": {
+    "native": {
+      "saved_frame": 23480,
+      "stop": [
+        23481,
+        115529322965,
+        "frame limit reached"
+      ],
+      "position": [
+        -2949.914794921875,
+        727.9999389648438,
+        -1525.7698974609375
+      ],
+      "health_before": 71,
+      "health": 67,
+      "snapshot_sha256": "01b824ce8b6c59706f48050a9655f08e4a542eb05e09821eb1febbebc41b556e"
+    },
+    "pcsx2": {
+      "saved_frame": 23563,
+      "stop": [
+        23563,
+        115932463605,
+        "frame limit reached"
+      ],
+      "position": [
+        -3080.3818359375,
+        992.0062255859375,
+        -1436.5882568359375
+      ],
+      "health_before": 94,
+      "health": 94,
+      "snapshot_sha256": "08eac2a2b82cc749aaec6a9b9f00cb71daac9879391eaaf9ac2fac1b1310e22d"
+    }
+  },
+  "continuation": {
+    "native_recovery": {
+      "saved_frame": 23500,
+      "stop": [
+        23501,
+        115627725361,
+        "frame limit reached"
+      ],
+      "position": [
+        -3020.1806640625,
+        990.9378051757812,
+        -1424.2451171875
+      ],
+      "health_before": 71,
+      "health": 71,
+      "snapshot_sha256": "347edb96d49cc0acbdcc94595dab79e37408dd40eb22969f91d08f5226b2d9b5"
+    },
+    "native_next_attempt": {
+      "saved_frame": 23709,
+      "stop": [
+        23710,
+        116656030441,
+        "frame limit reached"
+      ],
+      "position": [
+        -3182.144287109375,
+        730.2341918945312,
+        -1506.3489990234375
+      ],
+      "health_before": 71,
+      "health": 70,
+      "snapshot_sha256": "904a7599c129f335f4ecab09a4ee1f1f5c2a80987b3657e1c12df0d8466e948b"
+    },
+    "pcsx2_next_attempt": {
+      "saved_frame": 23689,
+      "stop": [
+        23689,
+        116552398725,
+        "frame limit reached"
+      ],
+      "position": [
+        -3095.596923828125,
+        992.0061645507812,
+        -1422.4852294921875
+      ],
+      "health_before": 94,
+      "health": 89,
+      "snapshot_sha256": "bf0c43ebc596c01727ec425f7edc2164449d3c2b1082096435c635c6704267ac"
+    },
+    "pcsx2_following_fall": {
+      "saved_frame": 23835,
+      "stop": [
+        23835,
+        117270736245,
+        "frame limit reached"
+      ],
+      "position": [
+        -3206.732666015625,
+        735.9999389648438,
+        -1371.4520263671875
+      ],
+      "health_before": 89,
+      "health": 89,
+      "snapshot_sha256": "23d7905a8f458a93903bb6ce4a2704232fe4b49a38ab2e792bd86266f3a0e563"
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "recover-center": {
+        "member": "native/recover-center/end.state",
+        "sha256": "347edb96d49cc0acbdcc94595dab79e37408dd40eb22969f91d08f5226b2d9b5",
+        "bytes": 45246699,
+        "frame": 23500
+      }
+    },
+    "pcsx2": {
+      "jump-at-attack": {
+        "member": "pcsx2/jump-at-attack/reference-end.p2s",
+        "sha256": "08eac2a2b82cc749aaec6a9b9f00cb71daac9879391eaaf9ac2fac1b1310e22d",
+        "bytes": 15831166,
+        "frame": 23563
+      }
+    }
+  },
+  "limits": [
+    "Each runtime starts from its own saved state and enemy phase.",
+    "The replays cover the observed frames and viewpoints. Full hall traversal and the next in-game save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1119-athens-post-combat-rafters/C1119-athens-post-combat-rafters-proof.zip",
+    "sha256": "65d275986caa46968bb3ac0cb98fe5e1d2928258d385e3f2ea226445142759e4",
+    "bytes": 45323880,
+    "members": 117,
+    "trial_index": "index.json"
+  }
+}
