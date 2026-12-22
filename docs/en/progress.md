@@ -90,6 +90,10 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   and 370 state and execution checks also pass. Hardware fill and timing
   checks remain open.
   [C1115](../evidence/vif-buffer-pointers-c1115.json).
+  The CLI refreshes both retail runners. The 5,460 Hydra frames and
+  2,640 Rhodes frames match their controls on Metal at 2× for cycles,
+  captures, RAM, PCM and final snapshots, with zero interpreted VU1 calls.
+  [C1116](../evidence/gow-retail-vif-regression-c1116.json).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
   The owner confirmed GoW II startup at 2× in the `9fcb76b` package. The

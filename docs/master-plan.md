@@ -1656,6 +1656,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   cobrem a alternância dos buffers, o limite de endereço e UNPACK
   relativo. As dez palavras divergentes conferem após a correção.
   [C1115](evidence/vif-buffer-pointers-c1115.json).
+  O C1116 atualiza os runners da Hydra e de Rhodes com a correção e
+  repete os dois trechos em Metal 2×. Controles e candidatas conservam
+  ciclos, GS, RAM, PCM, capturas e snapshots finais.
+  [C1116](evidence/gow-retail-vif-regression-c1116.json).
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
   em replays contínuos desde o slot 3. A composição do replay de referência

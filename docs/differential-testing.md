@@ -1402,6 +1402,13 @@ os valores documentados desses campos para a leitura pelo EE. Overflow
 de TOPS, latch de preenchimento e timing de filas em console mantêm
 validação própria. [C1115](evidence/vif-buffer-pointers-c1115.json)
 
+Depois de `refresh-runtime`, os dois jogos retomam os checkpoints v46
+em Metal 2× e repetem 5.460 quadros na Hydra e 2.640 em Rhodes. Os replays
+pareados coincidem em ciclos, contadores do GS, seis capturas, RAM,
+PCM, snapshots finais e cartões. Ambos os perfis têm zero chamadas VU1
+interpretadas. O C1035 também coincide em ciclos, GS, RAM e PCM, com
+outra cobertura AOT. [C1116](evidence/gow-retail-vif-regression-c1116.json)
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

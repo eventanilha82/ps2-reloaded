@@ -1647,6 +1647,10 @@ open while independent work may continue.
   switching, the address boundary and relative UNPACK. All ten differing
   words match after the correction.
   [C1115](../evidence/vif-buffer-pointers-c1115.json).
+  C1116 refreshes the Hydra and Rhodes runners with the correction and
+  repeats both scenes on Metal at 2×. Controls and candidates preserve
+  cycles, GS, RAM, PCM, captures and final snapshots.
+  [C1116](../evidence/gow-retail-vif-regression-c1116.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled

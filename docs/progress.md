@@ -90,6 +90,10 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   observações de UNPACK e os 370 controles de estado e execução. Faltam
   os controles físicos de preenchimento e timing.
   [C1115](evidence/vif-buffer-pointers-c1115.json).
+  Com os runners atualizados pela CLI, os replays comerciais de 5.460
+  quadros na Hydra e 2.640 em Rhodes mantêm ciclos, capturas, RAM, PCM e
+  snapshots finais idênticos aos controles em Metal 2×, sem chamadas VU1
+  interpretadas. [C1116](evidence/gow-retail-vif-regression-c1116.json).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
   proprietário confirmou a abertura de GoW II em 2× no pacote `9fcb76b`.

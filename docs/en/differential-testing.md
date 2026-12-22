@@ -1384,6 +1384,13 @@ the documented values for those EE-visible fields. TOPS overflow, the fill
 latch and hardware queue timing retain separate acceptance.
 [C1115](../evidence/vif-buffer-pointers-c1115.json)
 
+After `refresh-runtime`, both games resume the v46 checkpoints on Metal
+at 2× and replay 5,460 frames in Hydra and 2,640 in Rhodes. The paired
+runs match cycles, GS counters, six captures, RAM, PCM, final snapshots
+and cards. Both profiles have zero interpreted VU1 calls. C1035 also
+matches cycles, GS, RAM and PCM with different AOT coverage.
+[C1116](../evidence/gow-retail-vif-regression-c1116.json)
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's
