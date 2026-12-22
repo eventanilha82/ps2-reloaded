@@ -671,9 +671,13 @@ principal e mantêm os cartões íntegros. A peça direita permanece junto
 com diferença de 0,00055 unidade. Os dois levantam a grade junto à
 entrada, sobem e se equilibram no primeiro caibro. Nos ensaios de encaixe,
 os dois runtimes registram a entrada direita. O empurrão frontal aciona
-também o sensor esquerdo e preserva o evento direito. A limpeza do salão
-e a travessia a partir desses checkpoints seguem em validação.
+também o sensor esquerdo e preserva o evento direito. Os dois passam pela
+grade e preservam checkpoints na escadaria. A partir desses checkpoints,
+ambos chegam ao primeiro cruzamento à altura dos caibros com a vida
+registrada na escada. A tentativa de curva termina abaixo da viga nos
+dois. A travessia e a limpeza do salão seguem em validação.
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
+[Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json).
 [Entrada do salão](evidence/gow1-athens-temple-interior-c1050.json) · [Travessia da piscina](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Degraus do altar](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Peça da direita](evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Descida da esquerda](evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alinhamento](evidence/gow1-athens-harpy-hall-left-contact-c1091.json) · [Subida pela grade](evidence/gow1-athens-harpy-hall-gate-lift-c1093.json) · [Primeiro caibro](evidence/gow1-athens-rafters-entry-c1094.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O

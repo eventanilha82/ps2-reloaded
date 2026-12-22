@@ -1522,6 +1522,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   o evento esquerdo e preservam o evento direito. Os chutes de controle
   terminam fora da esfera. Os checkpoints ficam antes da limpeza do salão.
   [C1107](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
+  A partir dos checkpoints na escada após a grade, o C1109 mantém os
+  dois eventos de entrada e chega ao primeiro cruzamento nos dois
+  runtimes a Y 992,006, preservando a vida de cada retomada. As posições
+  ficam a 0,14 unidade. Uma aproximação mais longa e a tentativa de virar
+  à esquerda terminam abaixo da viga nos dois. Os checkpoints ficam no
+  cruzamento antes da curva.
+  [C1109](evidence/gow1-athens-rafters-sealed-route-c1109.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

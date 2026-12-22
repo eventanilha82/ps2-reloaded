@@ -1514,6 +1514,13 @@ open while independent work may continue.
   event and preserve the right event. The control kicks finish outside
   the sphere. The checkpoints are before the hall clear.
   [C1107](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
+  From the stair checkpoints past the gate, C1109 preserves both entry
+  events and reaches the first junction in both runtimes at Y 992.006.
+  Both keep the health from their stair checkpoint. The positions are
+  about 0.14 game unit apart. A longer approach and the attempted left
+  turn end below beam height in both. The retained checkpoints are at
+  the junction before the turn.
+  [C1109](../evidence/gow1-athens-rafters-sealed-route-c1109.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
