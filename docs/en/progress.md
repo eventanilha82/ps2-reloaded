@@ -177,7 +177,12 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   [Pipeline profile and CoreAudio](../evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
-- **M7 in progress.** C1054 verifies the ordinary CLI from the ARM64 ZIP
+- **M7 in progress.** The ARM64 ZIP of `b644383` updates C1122 at the
+  same path, rejects a mixed installation, and completes repair with
+  1,200 files preserved across both profiles. The extracted CLI matches
+  all 800 fixture bytes through `--legacy-gs`.
+  [C1127](../evidence/macos-vif-stop-package-c1127.json).
+  C1054 verifies the ordinary CLI from the ARM64 ZIP
   `677d06f` with GS/Metal as the default. The offline extraction builds
   the own ISO, verifies and reopens it, cancels and retries VU compilation,
   and refreshes the runtime. Reapplying the ZIP preserves the cache and

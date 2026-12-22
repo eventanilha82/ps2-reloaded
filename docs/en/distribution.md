@@ -774,6 +774,15 @@ hashes, card data and the installation inventory. The six synthetic
 replays complete eight frames at 1×, 2× and 4×, headless with dummy audio.
 [C1123](../evidence/macos-metal-updated-replay-c1123.json).
 
+C1127 verifies the upgrade from C1122 to the ARM64 ZIP of `b644383` at
+the same installation path. The verifier rejects an overlay that leaves
+the previous VIF patch in place. Reapplying the intact ZIP preserves
+1,200 files across the two Metal profiles, including AOT and cards.
+In a separate extraction on the same prepared Mac, the CLI builds and
+runs the VIF stop fixture through `--legacy-gs`. All 800 bytes match
+across 14 observations, with `PS2_GS=off` and SDL dummy.
+[C1127](../evidence/macos-vif-stop-package-c1127.json).
+
 The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
 in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save
 and cache markers. In a separate test on prepared Debian under Rosetta,

@@ -3571,6 +3571,11 @@ esticar a saída não atende ao critério.
 - [ ] Qualificar a instalação limpa e a recuperação de atualização em
   máquinas de usuário. Os ensaios atuais cobrem o reparo manual e a
   migração do cache. [Atualização dos GoWs](evidence/macos-2a10dd4-upgrade.json).
+  No C1127, o ZIP ARM64 de `b644383` atualiza o C1122 no mesmo caminho.
+  O reparo após a recusa da instalação mista conserva 1.200 arquivos
+  dos dois perfis. A extração separada compila e executa a fixture
+  VIF pelo `--legacy-gs` com todos os 800 bytes conferidos.
+  [C1127](evidence/macos-vif-stop-package-c1127.json).
   No C1114, o Mac preparado aplica `677d06f` sobre `5e4574b`. A opção
   explícita do pacote antigo e os comandos padrão do novo reabrem os
   mesmos caches dos dois GoWs, com 13 arquivos de cache e persistência

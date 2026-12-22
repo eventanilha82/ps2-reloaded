@@ -3534,6 +3534,11 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
+  In C1127, the ARM64 ZIP of `b644383` upgrades C1122 at the same path.
+  Repair after rejecting the mixed installation preserves 1,200 files
+  across both profiles. The separate extraction builds and runs the VIF
+  fixture through `--legacy-gs` and matches all 800 bytes.
+  [C1127](../evidence/macos-vif-stop-package-c1127.json).
   In C1114, the prepared Mac upgrades `5e4574b` to `677d06f`. The older
   package's explicit option and the new package's ordinary commands reopen
   the same GoW caches and preserve 13 cache and persistence files.

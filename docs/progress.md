@@ -176,7 +176,12 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   [Perfil de pipelines e CoreAudio](evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
-- **M7 em andamento.** O C1054 valida o fluxo comum do ZIP ARM64
+- **M7 em andamento.** O ZIP ARM64 de `b644383` atualiza o C1122 no
+  mesmo caminho, recusa uma instalação mista e conclui o reparo com
+  1.200 arquivos dos dois perfis preservados. A CLI extraída reproduz
+  os 800 bytes da fixture VIF por `--legacy-gs`.
+  [C1127](evidence/macos-vif-stop-package-c1127.json).
+  O C1054 valida o fluxo comum do ZIP ARM64
   `677d06f` com GS/Metal como padrão. A extração offline compila a ISO
   sintética, verifica, reabre, cancela e retoma a compilação VU e atualiza
   o runtime. O reparo reaplica o ZIP e preserva o cache e o cartão.
