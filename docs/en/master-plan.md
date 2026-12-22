@@ -1692,6 +1692,10 @@ open while independent work may continue.
   `FBRST.STC` release the queue. Fourteen original observations match
   all 800 bytes. Physical FIFO/DMA timing remains open.
   [C1124](../evidence/vif-software-stop-c1124.json).
+  C1125 updates both retail profiles and replays Hydra and Rhodes on
+  GS/Metal at 2×. The 8,100 frames preserve cycles, images, PCM, RAM,
+  final snapshots and cards against C1116.
+  [C1125](../evidence/gow-retail-vif-stop-c1125.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled

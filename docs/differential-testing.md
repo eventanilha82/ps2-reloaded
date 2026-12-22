@@ -1430,6 +1430,14 @@ os papéis do EE e do consumidor VU1. A latência em console e a ocupação
 do FIFO mantêm validação própria.
 [C1124](evidence/vif-software-stop-c1124.json)
 
+O C1125 atualiza pelo `refresh-runtime` os dois perfis comerciais do
+C1116 e retoma os mesmos estados v46 em GS/Metal 2×. Hydra (5.460 quadros)
+e Rhodes (2.640) coincidem com o controle em ciclos, contadores do GS,
+seis capturas, RAM, PCM, snapshots finais e cartões. Os arquivos de
+descoberta, as fontes AOT geradas e os headers do runtime conferem por
+hash. O replay usa Metal sem janela e captura PCM com SDL dummy.
+[C1125](evidence/gow-retail-vif-stop-c1125.json)
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

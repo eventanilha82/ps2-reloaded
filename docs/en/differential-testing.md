@@ -1411,6 +1411,14 @@ candidate matches all 800 bytes. State checks also exercise partial
 Console latency and FIFO occupancy retain separate checks.
 [C1124](../evidence/vif-software-stop-c1124.json)
 
+C1125 updates both C1116 retail profiles with `refresh-runtime` and
+resumes the same v46 states on GS/Metal at 2×. Hydra (5,460 frames) and
+Rhodes (2,640) match the controls for cycles, GS counters, six captures,
+RAM, PCM, final snapshots and cards. Discovery files, generated AOT
+sources and runtime headers match by hash. The replay runs Metal
+headless and captures PCM with SDL dummy.
+[C1125](../evidence/gow-retail-vif-stop-c1125.json)
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's

@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "C1125",
+  "date": "2026-12-22",
+  "revision": "6f243e379a816a986c39f4cc4397944a865aa384",
+  "scope": "Commercial game regression after FBRST.STP, macOS ARM64, native GS/Metal 2× headless, SDL dummy.",
+  "runtime_change": "docs/evidence/vif-software-stop-c1124.json",
+  "replay_control": "docs/evidence/gow-retail-vif-regression-c1116.json",
+  "control_proof_sha256": "937f1ea57db0d66a973cd0e27e56187ee24c069ff842ed951544e0579e93097d",
+  "checkpoint_proof_sha256": "697b340213e4dc5284e797b7ba113a8783f3527f7a7c58a049d66f358e14ecc4",
+  "launcher_sha256": "a8518bce6def10dc16b0ef82615f9e3c52f4a7fd41db06061ee54a6fc6acaf41",
+  "gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "total_frames_from_checkpoints": 8100,
+  "captures_compared": 6,
+  "child_processes_reaped": 8,
+  "games": {
+    "gow1": {
+      "scene": "Hydra",
+      "runner": [
+        "6977534d8ec97dd9afdbed141ee2f20d6d4f8c525bb9e7ba90b2c70d7587a52d",
+        "f9f413795aef4636276065247a4be9a1a25de460a17ecf3d45b602425e8a6ac8"
+      ],
+      "origins": [
+        "3874d6c787b9057aae60cf717fb341e03bc6cea8e6e93aeccdb90a1d021796c5",
+        "a0a491b8ed5ec9e462fab0bf17f60f0a844ec71ce12ad9b70e9ba9899cc900f4"
+      ],
+      "stage_changes": {
+        "native-host.cmake": [
+          "99cd71c392bd7f03cd6fa282e6489e692c9f48b75820f47eb39cbf2a3cb0f2ff",
+          "83bcf0f8a37c6e92ed587be41efe1bba9dd4dd42bcce1b811b3555a84398fb99"
+        ],
+        "runtime/src/vif.cpp": [
+          "7614da1aed61153750f0f7aa28a46fc01a3e95dca7584652d18760520b952121",
+          "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411"
+        ]
+      },
+      "host_preset": {
+        "exact_c1116_sha256_reconstructed": true,
+        "changed_fields": [
+          "PS2_RELOADED_INPUT_REVISION",
+          "PS2_RELOADED_WEB_STAGE"
+        ],
+        "component_origin_sha256": "c6774408fc03f77b052f7e55559b2bc30c2fd3e77d0b18a489791f4421fa3fbb"
+      },
+      "preserved_discovery_files": 366,
+      "preserved_generated_files": 138,
+      "preserved_public_headers": 13,
+      "preserved_metal_resources": 3,
+      "baseline_and_updated_aot_archive_sha256": [
+        "38fd277bb4cb052922a8299e51b6b8afd3fddc03c7c54cced85ee4f5692a1805",
+        "3bb0fcefc3de673f66c220e3d6d40b9c6806ae42a661cff75fbcbbb1071d2d3e"
+      ],
+      "matched_fields": {
+        "seed_sha256": true,
+        "frames_from_seed": true,
+        "stop": true,
+        "GS": true,
+        "VU_interpreted_calls": true,
+        "memory": true,
+        "PCM": true,
+        "card_sha256": true,
+        "frame_sha256": true,
+        "end_snapshot_sha256": true
+      },
+      "result": {
+        "seed_sha256": "f88464af4787dfd58f55abb1fc22727fb756a7e690f52b1149b386156c4f134b",
+        "frames_from_seed": 5460,
+        "stop": [
+          8580,
+          42214614842,
+          "frame limit reached"
+        ],
+        "GS": [
+          8580,
+          1053562346,
+          107900229,
+          0
+        ],
+        "VU_interpreted_calls": 0,
+        "memory": {
+          "EE": "6aef68b4bbcf453dfeab8f84b2f6f07eafa2166d8827354e9c5a650ebf2d432f",
+          "IOP": "cb70fce4063570f4aaa51a590cc443813692f8205bdeb620211d8cda1c7c10fa",
+          "SPU2": "d106a8592711592360b3b7cc8d49d6075c50680382161036cab1d4b91af5f180"
+        },
+        "PCM": {
+          "frames": 4372384,
+          "sha256": "f074f8cddac701dc16331fed423e828a7aa9f251bf973f0449967dbce03d2831",
+          "wav_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6"
+        },
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "frame_sha256": {
+          "frame_03960.ppm": "fd11c05485fc21197dc08b3c21b16223822a23367fee0e07863aade441cbcc85",
+          "frame_05280.ppm": "b478ace3f5984e617a64ae5669de1bd7e3544be9aa5492da6af4eb5870e2ca9b",
+          "frame_06600.ppm": "6ea4406cb10cf70d7af5a2eea1d35a0e49e4afe753080c50c162188d5b787aa0",
+          "frame_07920.ppm": "591a705bd5148ff0455a05405ef3226d96940f4870bc70342a1917d5399c377d"
+        },
+        "end_snapshot_sha256": "72c6a145ee9288dbe336b4631c0fdc7eb9f35b47034cb149cd32b8dd7ba7cfcd"
+      }
+    },
+    "gow2": {
+      "scene": "Rhodes",
+      "runner": [
+        "03da173b9089fc1ee42bdd3bca237319935f6f1810f5e0cdd55f9e13d19a24af",
+        "3ff8c82e869fa27b88a49cd8b1c7cdbc241ed1470ee810c2eda0ae6cb7dc0b34"
+      ],
+      "origins": [
+        "0c8b655196b3921c6705e884ec5a31042a20ce0adf7c15f8a00cb188566e2dd3",
+        "24af243e176ae42f74700e924598882f7051e1c64ce18087b11e38c224c7fb55"
+      ],
+      "stage_changes": {
+        "native-host.cmake": [
+          "dbae0bf71130e6e76b70cd8b6fa76ada3a4c640221edba7c9ccd4462ea50c7dd",
+          "7402f4febedb5e4823d795745f07005e60efa10ec2287237bd4b33c38aefa676"
+        ],
+        "runtime/src/vif.cpp": [
+          "7614da1aed61153750f0f7aa28a46fc01a3e95dca7584652d18760520b952121",
+          "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411"
+        ]
+      },
+      "host_preset": {
+        "exact_c1116_sha256_reconstructed": true,
+        "changed_fields": [
+          "PS2_RELOADED_INPUT_REVISION",
+          "PS2_RELOADED_WEB_STAGE"
+        ],
+        "component_origin_sha256": "c6774408fc03f77b052f7e55559b2bc30c2fd3e77d0b18a489791f4421fa3fbb"
+      },
+      "preserved_discovery_files": 457,
+      "preserved_generated_files": 157,
+      "preserved_public_headers": 13,
+      "preserved_metal_resources": 3,
+      "baseline_and_updated_aot_archive_sha256": [
+        "fdaeeb65645eeab7860c4bc4570fa0e24939d362a6184709aa988ac4bc0fad96",
+        "3d71f22e69b80948bfdbfe314a08f38c3661bb66e4e917c577577e6c168762f2"
+      ],
+      "matched_fields": {
+        "seed_sha256": true,
+        "frames_from_seed": true,
+        "stop": true,
+        "GS": true,
+        "VU_interpreted_calls": true,
+        "memory": true,
+        "PCM": true,
+        "card_sha256": true,
+        "frame_sha256": true,
+        "end_snapshot_sha256": true
+      },
+      "result": {
+        "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+        "frames_from_seed": 2640,
+        "stop": [
+          5040,
+          24797390045,
+          "frame limit reached"
+        ],
+        "GS": [
+          5040,
+          874817440,
+          101253637,
+          0
+        ],
+        "VU_interpreted_calls": 0,
+        "memory": {
+          "EE": "7f0d9b9831db614c23c7642d0304a9b30d30aa7249309b64d0ab37e1d9455a96",
+          "IOP": "0e8329e5e66fc305963afebeb9c0a42c7a634ae36dff04302d421cfbe2b807d8",
+          "SPU2": "e2684544a79f87077baab62274238a7cc77fb0da6606f01d5c5c70aa12ca5fb2"
+        },
+        "PCM": {
+          "frames": 2114112,
+          "sha256": "e71defdc7fd0ee6faaf9e85c77457cdcebffb77ce9574547aa1a5bb85a1e50aa",
+          "wav_sha256": "4e94a2b1bbf8a5a7ffdf123758b8defdf4fbffd09ba98cff788a1f0483c765b4"
+        },
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "frame_sha256": {
+          "frame_02640.ppm": "15914b994b730ab3070af7104c935ea20d45a4b3964cd24ebe5f794b0ecf491c",
+          "frame_03960.ppm": "cd1a2821a097b1f783d42ff0ef8fd8c084ccb5cebdc101e250054d15a763d4c5"
+        },
+        "end_snapshot_sha256": "2d5c8f30fafb67369e11d7ec1c73df687baf2edc06b6099a49ddf586f0a24433"
+      }
+    }
+  },
+  "reproduction": [
+    "Use the C1116 retained profiles and the local C1035 checkpoint/input ZIP. Reuse the pinned local GS archive.",
+    "Run scripts/cargo.sh build --release --locked -p ps2-reloaded at the recorded revision.",
+    "Reserve 2304 MiB with scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2304 --reserve-mib 18432 --prefix ps2-c1125-mac.",
+    "Restore replay.py and seal.py in the C1125 validation directory and run python3 -B replay.py prepare.",
+    "On the device-enabled macOS host run python3 -B replay.py run gow1 and python3 -B replay.py run gow2. The CLI verifies each profile before and after refresh-runtime. The replays use copied memory cards.",
+    "Seal metadata with python3 -B seal.py. The reference save states and pads remain in the C1035 evidence."
+  ],
+  "limits": [
+    "This comparison covers Hydra and Rhodes with the preserved controller schedules and format-46 checkpoints.",
+    "Physical VIF timing, campaign completion, audio output, frame pacing and host window transitions retain separate checks."
+  ],
+  "local_proof": {
+    "file": ".work/m5-vif-control/2026-12-22/C1125-retail-vif-stop/vif-stop-retail-proof.zip",
+    "bytes": 41738,
+    "sha256": "67ed818947e3fcf524dbcb6e1420ca06670a273b3e6ecc7ef5c8fb6feb28e8a3",
+    "files": 48
+  }
+}

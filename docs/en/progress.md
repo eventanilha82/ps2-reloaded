@@ -99,6 +99,9 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   observations on the two VIFs and matches all 800 bytes. The 399 ASan/UBSan
   state and role checks also pass, including pending requests and resume.
   [C1124](../evidence/vif-software-stop-c1124.json).
+  After the CLI update, both GoWs replay 8,100 frames on Metal at 2×.
+  Cycles, images, PCM, RAM, final snapshots and cards match the controls.
+  [C1125](../evidence/gow-retail-vif-stop-c1125.json).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
   The owner confirmed GoW II startup at 2× in the `9fcb76b` package. The

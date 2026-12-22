@@ -99,6 +99,9 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   divergências e confere todos os 800 bytes. Passam também 399 controles
   de estado e papéis sob ASan/UBSan, incluindo pedido pendente e retomada.
   [C1124](evidence/vif-software-stop-c1124.json).
+  Depois da atualização pela CLI, os dois GoWs repetem 8.100 quadros em
+  Metal 2× com ciclos, imagens, PCM, RAM, snapshots finais e cartões
+  iguais ao controle. [C1125](evidence/gow-retail-vif-stop-c1125.json).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
   proprietário confirmou a abertura de GoW II em 2× no pacote `9fcb76b`.

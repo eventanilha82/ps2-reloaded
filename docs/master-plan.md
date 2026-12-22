@@ -1701,6 +1701,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   `FBRST.STC` liberar a fila. As 14 observações próprias conferem 800
   bytes. O timing físico de FIFO/DMA segue aberto.
   [C1124](evidence/vif-software-stop-c1124.json).
+  O C1125 atualiza os dois perfis comerciais e repete Hydra e Rhodes em
+  GS/Metal 2×. Os 8.100 quadros conservam ciclos, imagens, PCM, RAM,
+  snapshots finais e cartões frente ao C1116.
+  [C1125](evidence/gow-retail-vif-stop-c1125.json).
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
   em replays contínuos desde o slot 3. A composição do replay de referência
