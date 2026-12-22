@@ -759,6 +759,13 @@ cinco arquivos de cache por jogo e um marcador. Os dois GoWs reabrem
 em Metal 2× com os mesmos ciclos e contadores do GS após 1.500 quadros.
 [C1114](evidence/macos-native-default-retail-upgrade-c1114.json).
 
+O C1122 gera um ZIP ARM64 da `main` limpa em `7b4de2a`, reutiliza os insumos
+Metal fixados do C1054 e inclui a correção de ponteiros VIF. O inventário de
+5.533 arquivos, a assinatura ad hoc e a preparação em nova extração
+passam. Os dois perfis recompilam a mesma ISO sintética e executam oito
+quadros em Metal e com o renderer legado em software.
+[C1122](evidence/macos-paired-cli-c1122.json).
+
 O TAR.GZ Linux x86_64 de `677d06f` abre e passa no reparo em um Debian
 amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de
 save e cache. Em outro ensaio, com ferramentas preparadas no Debian sob

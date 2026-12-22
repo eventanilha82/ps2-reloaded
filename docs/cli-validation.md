@@ -137,7 +137,16 @@ os comandos padrão selecionam os mesmos caches GS/Metal de GoW I e II.
 Os quatro boots de 1.500 quadros em 2× preservam os cartões de teste.
 [C1114](evidence/macos-native-default-retail-upgrade-c1114.json).
 
-O C1097 extrai o mesmo ZIP e reúne os dois perfis verificados de cada
+No C1122, o ZIP ARM64 `7b4de2a` cria os dois perfis da mesma ISO sintética
+com `build` e `build --legacy-gs`. Os dois selecionam o mesmo cartão. As
+atualizações do legado em software preservam ciclos, RAM e o perfil Metal.
+A entrada VU1 gravada antes dessas atualizações deixa de ser gravada
+depois, com o valor 37 preservado no programa de teste. As atualizações
+padrão registram e verificam os dois artefatos Metal e preservam o perfil
+legado. A execução Metal após essas atualizações segue aberta.
+[C1122](evidence/macos-paired-cli-c1122.json).
+
+O C1097 extrai o ZIP ARM64 `677d06f` e reúne os dois perfis verificados de cada
 GoW em estado isolado. `verify` seleciona GS/Metal por padrão e
 `--legacy-gs verify` valida Web Recomp. A ausência do recibo selecionado
 e o conflito entre seletores retornam erro. Os 58 arquivos preexistentes

@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "id": "C1122",
+  "date": "2026-12-22",
+  "scope": "Local ARM64 macOS delivery candidate with corrections from b7f4cb0. Two graphics profiles, one owned ISO and one isolated state directory.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/7b4de2a26bf3bad9e0f234ea059760cae3f9e6da-local-C1122/ps2-reloaded-macos-arm64-1797923279099046000.zip",
+    "sha256": "8f21271883ab077d52ec1aaf8174a253f1f546fd675a107dc171579a6d36bf66",
+    "bytes": 51237872,
+    "source_commit": "7b4de2a26bf3bad9e0f234ea059760cae3f9e6da",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 5533,
+    "native_gs_inputs": true,
+    "platform": "macos-aarch64",
+    "target": "aarch64-apple-darwin",
+    "source_tree": "bd2e1600f84383858d93573d6f27d8cca92d96ec",
+    "launcher_sha256": "8f8356323d6a65e41f00f55e19d48f74c6e0b95603d4fca868077d6d4f25550a",
+    "manifest_sha256": "dea2fb2d9aa1ff61c07d1f738b8cdd420c4edd6c2c0d62dd7e48a2bed89ac5d4",
+    "vif_patch_sha256": "6bcb12f2469cadf5782170f78d000257e5b77364747267df07157949d1543fae",
+    "input_package_sha256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c"
+  },
+  "consumer": {
+    "fresh_extraction": true,
+    "ad_hoc_signature_verified": true,
+    "package_inventory_unchanged": true,
+    "packaged_GS_inputs_identical_to_C1054": true,
+    "pinned_wgpu_archive_sha256": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
+    "checkout_and_network_denied_during_bootstrap_builds_and_initial_runs": true,
+    "updates_in_managed_workspace_sandbox": true,
+    "fetch_disabled_for_updates": true,
+    "audio": "SDL dummy",
+    "legacy_graphics": "Web Recomp software, PS2_GS=off",
+    "native_graphics": "GS/Metal 1× for the initial replay",
+    "commands": {
+      "successful_commands": 26,
+      "expected_refusals": 4,
+      "failed_bootstrap_attempts": 1
+    }
+  },
+  "paired_profiles": {
+    "game": "ps2-smok-000-00-ce15b59d55cc0a50",
+    "iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "elf_sha256": "ce15b59d55cc0a507227ad03e454ad2747a0efd2781c2e0b3feb706e28d09443",
+    "card_sha256": "47ebe237a3987f843fc19b0f801ce1edc1690768ef6b18e4b03a12ca6b298358",
+    "updates": {
+      "native-build": {
+        "profile": "native",
+        "receipt_sha256": "b4b0d1e00436c71db95dcbd34ca1e68ff61111d81d5190e50dba05998747559c",
+        "runner_sha256": "fd4348c7e70156a6ce68ddbd0b43a36c94f3a353b3c375ffd89e769736da004d",
+        "generated_units": 6
+      },
+      "legacy-build": {
+        "profile": "legacy",
+        "receipt_sha256": "94c0439d64516a1bc42d0cb2062fabb53b8a8fb5b68b35d9cc89567fe8c81985",
+        "runner_sha256": "6812e71fb626d8873d441fb2c71947f208946235754f33c42b7891857acd5c12",
+        "generated_units": 6
+      },
+      "legacy-compile-vu": {
+        "profile": "legacy",
+        "receipt_sha256": "9317e48fb6c08883d2ca21cc9a7791517fcd3a0f77c7a16a4433e40f15b440c9",
+        "runner_sha256": "0c17396080b1a1f7ecdf935a48bbcc28225d4aea4aca71d9f1813a942a10e4e8",
+        "generated_units": 8
+      },
+      "legacy-refresh": {
+        "profile": "legacy",
+        "receipt_sha256": "2cd99a0eb86647ae1ce48bc09eaebcb9cd57e2b43e0dcbc676945f6f189ae175",
+        "runner_sha256": "0971ae0a633c6a1d1302aa730344fc16642627cd22b1b3af7061fe3b63e7da92",
+        "generated_units": 8
+      }
+    },
+    "observations": {
+      "native": [
+        {
+          "name": "native-before",
+          "frames": 8,
+          "cycles": 40402403,
+          "reason": "frame limit reached",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "vu1_interpreted_calls": 1,
+          "recorded_vu1_entries": {
+            "C664503AF6E64061_0000.bin": "324195e64cd4c048e71e503fec1626c241e782b183aadde56c2d81898e92a3bb"
+          },
+          "vu_value": 37,
+          "fifo_words": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+          "log_sha256": "6e6e73d12e7f7381f73fe1471e9e1370a6fd920ab7907f30ee1fe20395dd6cf4",
+          "selected_runner_sha256": "fd4348c7e70156a6ce68ddbd0b43a36c94f3a353b3c375ffd89e769736da004d"
+        }
+      ],
+      "legacy": [
+        {
+          "name": "legacy-recorded-baseline",
+          "frames": 8,
+          "cycles": 40402403,
+          "reason": "frame limit reached",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "vu1_interpreted_calls": null,
+          "recorded_vu1_entries": {
+            "C664503AF6E64061_0000.bin": "324195e64cd4c048e71e503fec1626c241e782b183aadde56c2d81898e92a3bb"
+          },
+          "vu_value": 37,
+          "fifo_words": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+          "log_sha256": "a5035df9e62c2bf8d55e8f9feb3b218b9453f86db56909035f529d9670437016",
+          "selected_runner_sha256": "6812e71fb626d8873d441fb2c71947f208946235754f33c42b7891857acd5c12"
+        },
+        {
+          "name": "legacy-after-compile",
+          "frames": 8,
+          "cycles": 40402403,
+          "reason": "frame limit reached",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "vu1_interpreted_calls": null,
+          "recorded_vu1_entries": {},
+          "vu_value": 37,
+          "fifo_words": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+          "log_sha256": "a5035df9e62c2bf8d55e8f9feb3b218b9453f86db56909035f529d9670437016",
+          "selected_runner_sha256": "0c17396080b1a1f7ecdf935a48bbcc28225d4aea4aca71d9f1813a942a10e4e8"
+        },
+        {
+          "name": "legacy-after-refresh",
+          "frames": 8,
+          "cycles": 40402403,
+          "reason": "frame limit reached",
+          "boot": {
+            "argc": 1,
+            "argv0": "cdrom0:\\SMOK_000.00;1",
+            "done": 1112493908
+          },
+          "vu1_interpreted_calls": null,
+          "recorded_vu1_entries": {},
+          "vu_value": 37,
+          "fifo_words": [
+            2153067281,
+            2153067281,
+            2153067281,
+            2153067281
+          ],
+          "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+          "log_sha256": "a5035df9e62c2bf8d55e8f9feb3b218b9453f86db56909035f529d9670437016",
+          "selected_runner_sha256": "0971ae0a633c6a1d1302aa730344fc16642627cd22b1b3af7061fe3b63e7da92"
+        }
+      ]
+    },
+    "update_mode": "managed-software",
+    "native_counterpart_files_unchanged": 25,
+    "legacy_counterpart_files_unchanged": 4,
+    "card_mtime_preserved": true
+  },
+  "native_build_only_updates": {
+    "steps": {
+      "native-compile-vu": {
+        "receipt_sha256": "20f3193f6d12249dc629433e0d2793a5c870a06ae46858ae0d053a47dd61a612",
+        "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+        "origin_sha256": "661ad66f865c3f82b3743051cc294d7d0aca2d9e85020222d5a3536b05541ef6",
+        "parent_origin_sha256": "862d3507e9993faaaad832d06c5ecbe1c567f3b45289b69d3496fdba55e76c34",
+        "recording_inputs": {
+          "C664503AF6E64061_0000.bin": "324195e64cd4c048e71e503fec1626c241e782b183aadde56c2d81898e92a3bb"
+        },
+        "previous_native_files_preserved": 24
+      },
+      "native-refresh-runtime": {
+        "receipt_sha256": "8ed53a798d258d30bf59febcf78174f1a8e8feabeaf048832571e6e287225196",
+        "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+        "origin_sha256": "1b5cf14b659e30ca515bd1f1c6e4143a74648c80702bfa2991b1e57296ddd20f",
+        "parent_origin_sha256": "661ad66f865c3f82b3743051cc294d7d0aca2d9e85020222d5a3536b05541ef6",
+        "recording_inputs": {},
+        "previous_native_files_preserved": 48
+      }
+    },
+    "legacy_files_preserved": 4,
+    "card_and_save_marker_sha256_mtime_preserved": true,
+    "verified_compiled_artifacts": 2,
+    "new_native_runtime_replays": 0
+  },
+  "observations": [
+    "The first bootstrap exited before compilation. The retry bound python3 to the selected interpreter and continued in the same extraction.",
+    "The first legacy probe reached the frame limit and exposed a driver assumption about a native-only counter. The subsequent probes record VU1 inputs directly and observe the owned VU mailbox.",
+    "Both routes build the same own ISO at a two-frame discovery limit and one round. The default route initially runs Metal. Legacy runs in software after both selected updates, preserving RAM and cycles.",
+    "The two attempts to obtain a sandbox capable of post-update Metal runs timed out during approval review. Build-only native updates run in the existing managed sandbox, with distinct origin links and verify results. Post-update Metal playback is pending."
+  ],
+  "reproduction": [
+    "Restore the method files into a fresh sibling under .work/m7-closeout/2026-12-22. Keep the C1054 proof and tools, its exact predecessor package, and the pinned local source repositories and FPU inputs.",
+    "Reserve scratch using scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 3584 --reserve-mib 18432 --prefix ps2-c1122-mac.",
+    "Reuse the candidate with the recorded archive hash, or run produce.py on clean source_commit to measure a new build. Place the matching producer.json in the retained case and place the pinned wgpu-native ZIP in scratch after verifying its hash against third_party/pins.toml.",
+    "Run qualify.py --stage-pair inside the qualifying ARM64 environment and retain qualify.log. This prepares the bundle and reaches both build receipts and the initial Metal replay.",
+    "Run paired.py --managed-software and compile_native.py in that order, retaining paired.log and compile-native.log. These use the already prepared prefix and leave the initial Metal result separate from the build-only updates.",
+    "Run seal.py. After review, retire scratch with scripts/validation_scratch.py retire <case>/scratch.json <case>/C1122-macos-paired-cli-proof.zip."
+  ],
+  "separate_acceptance": [
+    "Post-update GS/Metal playback in this candidate",
+    "User-host installation and updates",
+    "Final CI on the delivery revision",
+    "Linux and Windows physical GPU/audio",
+    "Apple trust for the release channel"
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-22/C1122-macos-paired-cli/C1122-macos-paired-cli-proof.zip",
+    "sha256": "ffd81d4b2394a4b57de8df76b911635eb731c733f755a9e5e4f9a7064fafb033",
+    "bytes": 121985,
+    "members": 123
+  }
+}

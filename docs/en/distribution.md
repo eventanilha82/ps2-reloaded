@@ -760,6 +760,13 @@ and one marker by SHA-256 and mtime. Both GoWs reopen in Metal at 2× with
 matching cycles and GS counters after 1,500 frames.
 [C1114](../evidence/macos-native-default-retail-upgrade-c1114.json).
 
+C1122 produces an ARM64 ZIP from clean `main` at `7b4de2a`, reuses the
+pinned C1054 Metal inputs and includes the VIF pointer fix. The 5,533-file
+inventory, ad-hoc signature and setup in a fresh extraction pass. Both
+profiles recompile the same synthetic ISO and run eight frames using
+Metal and the legacy software renderer.
+[C1122](../evidence/macos-paired-cli-c1122.json).
+
 The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
 in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save
 and cache markers. In a separate test on prepared Debian under Rosetta,

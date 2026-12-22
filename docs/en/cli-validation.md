@@ -134,7 +134,16 @@ the ordinary commands select the same GoW I and II GS/Metal caches.
 The four 1,500-frame boots at 2× preserve the test cards.
 [C1114](../evidence/macos-native-default-retail-upgrade-c1114.json).
 
-C1097 extracts the same ZIP and places both verified profiles for each
+In C1122, ARM64 ZIP `7b4de2a` creates both profiles from the same synthetic
+ISO through `build` and `build --legacy-gs`. Both select the same memory
+card. The legacy software updates preserve cycles, RAM and the Metal
+profile. The VU1 entry recorded before these updates is no longer recorded
+afterward, while the fixture still observes 37. The default update
+commands register and verify both Metal artifacts and preserve the legacy
+profile. Metal playback after those updates remains open.
+[C1122](../evidence/macos-paired-cli-c1122.json).
+
+C1097 extracts ARM64 ZIP `677d06f` and places both verified profiles for each
 GoW in isolated state. `verify` selects GS/Metal by default, and
 `--legacy-gs verify` checks Web Recomp. A missing selected receipt or
 conflicting selectors returns an error. All 58 preexisting state files retain their
