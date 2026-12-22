@@ -36,6 +36,7 @@ from fpu_divunit_fixture import fixture as fpu_divunit_fixture, expected_mailbox
 from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected_mailbox
 from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
+from vif_stop_fixture import fixture as vif_stop_fixture, expected_mailbox as vif_stop_expected_mailbox
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
 from vif_pointer_fixture import fixture as vif_pointer_fixture, expected_mailbox as vif_pointer_expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
@@ -58,7 +59,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "fpu-accumulator": accumulator_fixture,
               "fpu-rsqrt-flags": fpu_rsqrt_flags_fixture, "fpu-rsqrt": fpu_rsqrt_fixture,
               "vif": vif_fixture, "vif-partial": vif_partial_fixture,
-              "vif-stream": vif_stream_fixture, "vif-formats": vif_formats_fixture,
+              "vif-stream": vif_stream_fixture, "vif-stop": vif_stop_fixture, "vif-formats": vif_formats_fixture,
               "vif-pointer": vif_pointer_fixture,
               "vif-irq": vif_irq_fixture, "vif-tag": vif_tag_fixture, "vif-tag-packed": vif_tag_packed_fixture,
               "vif-mfifo": vif_mfifo_fixture, "vif-mfifo-irq": vif_mfifo_irq_fixture,
@@ -71,7 +72,8 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "fpu-divunit": fpu_divunit_fixture}
 MAILBOX_EXPANDERS = {
     "vif": vif_expected_mailbox, "vif-partial": vif_partial_expected_mailbox,
-    "vif-stream": vif_stream_expected_mailbox, "vif-formats": vif_formats_expected_mailbox,
+    "vif-stream": vif_stream_expected_mailbox, "vif-stop": vif_stop_expected_mailbox,
+    "vif-formats": vif_formats_expected_mailbox,
     "vif-pointer": vif_pointer_expected_mailbox,
     "vif-irq": vif_irq_expected_mailbox,
     "vu-clip": vu_clip_expected_mailbox, "vu-fdiv": vu_fdiv_expected_mailbox,
@@ -676,11 +678,11 @@ def main():
                  *libraries], work, env, "vif-state-build", 60)
         bounded([str(helper)], work, dict(env, ASAN_OPTIONS="detect_leaks=0"), "vif-state-run", 10)
         control_log = work / "vif-state-run.stderr"
-        if "[vif-state] checks=370 failures=0;" not in control_log.read_text():
+        if "[vif-state] checks=399 failures=0;" not in control_log.read_text():
             raise RuntimeError("VIF state/role controls did not complete")
-        vif_controls = {"checks": 370, "failures": 0, "private_staged_source_verified": True,
+        vif_controls = {"checks": 399, "failures": 0, "private_staged_source_verified": True,
                         "source_sha256": mfifo_patch["after_sha256"], "log_sha256": hashlib.sha256(control_log.read_bytes()).hexdigest(),
-                        "scope": "Packed modes, pending UNPACK/IRQ, split-tag and VU pointer state roundtrips, MRK/ERR.MII and deterministic roles; no real threads or additional console execution."}
+                        "scope": "Packed modes, pending UNPACK/IRQ/STOP, split-tag and VU pointer state roundtrips, MRK/ERR.MII and deterministic roles; no real threads or additional console execution."}
     cpcond_controls = None
     if args.suite == "cpcond":
         native = Path(receipt["runner"]).parent

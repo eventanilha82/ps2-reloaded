@@ -1409,6 +1409,27 @@ PCM, snapshots finais e cartões. Ambos os perfis têm zero chamadas VU1
 interpretadas. O C1035 também coincide em ciclos, GS, RAM e PCM, com
 outra cobertura AOT. [C1116](evidence/gow-retail-vif-regression-c1116.json)
 
+## Parada por software no VIF
+
+`FBRST.STP` permite concluir o comando em execução e segura o próximo
+comando. `STAT.VSS` sinaliza a parada efetiva e `FBRST.STC` libera a
+fila. O decoder mantém o pedido durante uma transferência parcial. O
+estado existente distingue um pedido pendente de uma parada efetiva e
+conserva ambos ao salvar e restaurar.
+[Manual do Emotion Engine, pp. 140–145](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=140)
+
+    python3 scripts/ee_reference_smoke.py --suite vif-stop
+    python3 scripts/ee_reference_smoke.py --suite vif
+
+A fixture própria usa expectativas do manual e observa sete sequências
+por VIF, com `MARK`, dois vetores de `UNPACK V4_32` e os casos de
+pedido, retenção e cancelamento. Antes da correção há dez palavras
+divergentes. A candidata confere todos os 800 bytes. O teste de estado
+usa também `STROW` parcial, restauração, cancelamento e reset, incluindo
+os papéis do EE e do consumidor VU1. A latência em console e a ocupação
+do FIFO mantêm validação própria.
+[C1124](evidence/vif-software-stop-c1124.json)
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

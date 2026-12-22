@@ -1697,6 +1697,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   repete os dois trechos em Metal 2×. Controles e candidatas conservam
   ciclos, GS, RAM, PCM, capturas e snapshots finais.
   [C1116](evidence/gow-retail-vif-regression-c1116.json).
+  O C1124 faz `FBRST.STP` parar os dois VIFs entre comandos e
+  `FBRST.STC` liberar a fila. As 14 observações próprias conferem 800
+  bytes. O timing físico de FIFO/DMA segue aberto.
+  [C1124](evidence/vif-software-stop-c1124.json).
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
   em replays contínuos desde o slot 3. A composição do replay de referência

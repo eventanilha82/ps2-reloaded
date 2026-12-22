@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "study": "C1124",
+  "date": "2026-12-22",
+  "base_main": "692463c37fa628a2f77367ea593108002817eadb",
+  "host": "Apple M4 / macOS ARM64",
+  "scope": "Synthetic VIF0 and VIF1 software STOP, effective VSS, and cancellation at command boundaries.",
+  "reference": {
+    "source": "Emotion Engine User’s Manual, Version 6.0, pages 140–145",
+    "url": "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=140",
+    "hardware_capture": false,
+    "pcsx2_capture": false,
+    "rule": "STP allows the active command to complete, VSS indicates a stop, and STC releases it."
+  },
+  "fixture": {
+    "source": "tests/vif_stop_fixture.py",
+    "expected": "tests/fixtures/vif-stop-reference.json",
+    "elf_sha256": "fa616e228c45872dc2a8646f1e17135003194e364bf6b3407c995c6464171f1c",
+    "layout_sha256": "3d91683af40754e57c8746ccf2074e36e27e4aa1563eefd812c6beeee3ce2158",
+    "expected_mailbox_sha256": "0435f9b01d9a500ff9b69c22633670e6129f29c040b4d26f38715896af399bd6",
+    "cases": 14,
+    "mailbox_bytes": 800,
+    "iso_sha256": "2440915fb3ed03ee252ebfd7295fe3349035c7d8b807a4a63f963db30af579c0"
+  },
+  "reproduction": [
+    "scripts/cargo.sh build --locked -p ps2-reloaded",
+    "python3 scripts/ee_reference_smoke.py --suite vif-stop",
+    "python3 scripts/ee_reference_smoke.py --suite vif"
+  ],
+  "baseline": {
+    "stop": [
+      [
+        "2",
+        "11796482",
+        "frame limit reached"
+      ]
+    ],
+    "vif_source_sha256": "7614da1aed61153750f0f7aa28a46fc01a3e95dca7584652d18760520b952121",
+    "runner_sha256": "df9fed5f7cefd7c0681ffe1d46b2e99672a69877f3c8552d50846cfc71f9acbf",
+    "mailbox_sha256": "8f8422500dcca0c59c2dd7b830b08c7af3e8291b20d96dacef04e63822f3b8d6",
+    "differing_words": [
+      {
+        "case": "vif0-stop-at-idle",
+        "field": "vss",
+        "observed": 0,
+        "expected": 256
+      },
+      {
+        "case": "vif0-queued-at-idle-stop",
+        "field": "vss",
+        "observed": 0,
+        "expected": 256
+      },
+      {
+        "case": "vif0-queued-at-idle-stop",
+        "field": "mark",
+        "observed": 22136,
+        "expected": 4660
+      },
+      {
+        "case": "vif0-completed-unpack-stops-before-mark",
+        "field": "vss",
+        "observed": 0,
+        "expected": 256
+      },
+      {
+        "case": "vif0-completed-unpack-stops-before-mark",
+        "field": "mark",
+        "observed": 22136,
+        "expected": 4660
+      },
+      {
+        "case": "vif1-stop-at-idle",
+        "field": "vss",
+        "observed": 0,
+        "expected": 256
+      },
+      {
+        "case": "vif1-queued-at-idle-stop",
+        "field": "vss",
+        "observed": 0,
+        "expected": 256
+      },
+      {
+        "case": "vif1-queued-at-idle-stop",
+        "field": "mark",
+        "observed": 22136,
+        "expected": 4660
+      },
+      {
+        "case": "vif1-completed-unpack-stops-before-mark",
+        "field": "vss",
+        "observed": 0,
+        "expected": 256
+      },
+      {
+        "case": "vif1-completed-unpack-stops-before-mark",
+        "field": "mark",
+        "observed": 22136,
+        "expected": 4660
+      }
+    ]
+  },
+  "candidate": {
+    "stop": [
+      [
+        "2",
+        "11796482",
+        "frame limit reached"
+      ]
+    ],
+    "vif_source_sha256": "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411",
+    "runner_sha256": "faec278dbda9fab47e91c42ab064281c9f9da72b92b34bfbdf0119c2663af069",
+    "mailbox_sha256": "0435f9b01d9a500ff9b69c22633670e6129f29c040b4d26f38715896af399bd6",
+    "differing_words": []
+  },
+  "regression": {
+    "cases": 858,
+    "mailbox_bytes": 237792,
+    "suites": [
+      {
+        "suite": "vif-stop",
+        "cases": 14,
+        "mailbox_bytes": 800,
+        "mailbox_sha256": "0435f9b01d9a500ff9b69c22633670e6129f29c040b4d26f38715896af399bd6",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "81e8bb8e1a7477df0efc89544fa700edce37c50a6c2033072d4501c873d1bffa"
+      },
+      {
+        "suite": "vif",
+        "cases": 570,
+        "mailbox_bytes": 164224,
+        "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "d526082f3f876bfc061bb6d64cdafb1d5420f6369e9beea60ca2295d606870ac"
+      },
+      {
+        "suite": "vif-partial",
+        "cases": 80,
+        "mailbox_bytes": 23104,
+        "mailbox_sha256": "dbf93e9dca0edd3ee217a4700393ad37c2938ce5e39d198a38430ee475fd20a9",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "af214c3a49cf05774619fbaeabd21f3c3339dac056873776b367a5f3be43dd1e"
+      },
+      {
+        "suite": "vif-stream",
+        "cases": 160,
+        "mailbox_bytes": 46144,
+        "mailbox_sha256": "d0364820c82685f030fea06e118a24e88f8b598c6abd8a8563ef85841090b2e4",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "93708e97accc89ad8647ef3eff3aece24addf3a7f50e5a8674629859d19eeff2"
+      },
+      {
+        "suite": "vif-irq",
+        "cases": 6,
+        "mailbox_bytes": 1792,
+        "mailbox_sha256": "52deca1db6de6c0b2474da8f2f1a6a69e582aefacb3be7a3ef109e23e42b5b4a",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "40b0f7478e98a450dd31b355790e78aab009d7a30d2e422d5a7eba5b224beb9c"
+      },
+      {
+        "suite": "vif-tag",
+        "cases": 12,
+        "mailbox_bytes": 704,
+        "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "db52fa6179d611ff64010d898ab20d01030de902c6b6b09590c7da9e64abd855"
+      },
+      {
+        "suite": "vif-mfifo",
+        "cases": 10,
+        "mailbox_bytes": 864,
+        "mailbox_sha256": "8eae031bf69fce6cae432a51c043b5b5eceda38679a525e8b0d0d0eaf8e9ea9b",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "aae2b5ea150ebeda583ff01d60425a3fc523b55c36a73ef96a919a9da430d4e1"
+      },
+      {
+        "suite": "vif-mfifo-irq",
+        "cases": 6,
+        "mailbox_bytes": 160,
+        "mailbox_sha256": "b84663adc7a28f50f92d1632ffaeb3136a6c7660a09e338e60a3aef8d260de38",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "result_sha256": "60ffb11fd5f8d80a8372d4b38e7ab3f70740ed0e7eeb3515b300aff046da58a0"
+      }
+    ],
+    "state_controls": {
+      "checks": 399,
+      "failures": 0,
+      "private_staged_source_verified": true,
+      "source_sha256": "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411",
+      "log_sha256": "dcd05ba39b3fa6bad655a7680209355fe4502dbf2234bcc6c2cd3eeccedd0452",
+      "scope": "Packed modes, pending UNPACK/IRQ/STOP, split-tag and VU pointer state roundtrips, MRK/ERR.MII and deterministic roles; no real threads or additional console execution."
+    },
+    "all_child_groups_reaped": true
+  },
+  "limits": [
+    "Hardware cycles, FIFO occupancy and DMA completion latency retain separate acceptance.",
+    "Commercial-game regression and physical VIF capture retain separate acceptance."
+  ],
+  "local_proof": {
+    "path": ".work/m5-vif-control/2026-12-22/C1124-vif-software-stop/vif-software-stop-proof.zip",
+    "sha256": "63bfd2d63fbce8864418c37fa23f6eb3e00e20d14850a514c0ce1fd581650c59",
+    "bytes": 88136,
+    "members": 57
+  }
+}

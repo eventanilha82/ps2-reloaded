@@ -1391,6 +1391,26 @@ and cards. Both profiles have zero interpreted VU1 calls. C1035 also
 matches cycles, GS, RAM and PCM with different AOT coverage.
 [C1116](../evidence/gow-retail-vif-regression-c1116.json)
 
+## VIF software stop
+
+`FBRST.STP` lets the active command finish and holds the following
+command. `STAT.VSS` reports the effective stop and `FBRST.STC` lets the
+queue resume. The decoder retains the request during a partial transfer.
+Existing state distinguishes a pending request from an effective stop
+and preserves both through save and restore.
+[Emotion Engine manual, pp. 140–145](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=140)
+
+    python3 scripts/ee_reference_smoke.py --suite vif-stop
+    python3 scripts/ee_reference_smoke.py --suite vif
+
+The original fixture uses expectations from the manual. It observes
+seven sequences per VIF, including `MARK`, two `UNPACK V4_32` vectors
+and stop, hold and cancel cases. Ten words differ before the fix. The
+candidate matches all 800 bytes. State checks also exercise partial
+`STROW`, restore, cancel and reset in the EE and VU1 consumer roles.
+Console latency and FIFO occupancy retain separate checks.
+[C1124](../evidence/vif-software-stop-c1124.json)
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's

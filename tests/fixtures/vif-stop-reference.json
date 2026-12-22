@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "elf_sha256": "fa616e228c45872dc2a8646f1e17135003194e364bf6b3407c995c6464171f1c",
+  "layout_canonical_sha256": "3d91683af40754e57c8746ccf2074e36e27e4aa1563eefd812c6beeee3ce2158",
+  "mailbox_sha256": "0435f9b01d9a500ff9b69c22633670e6129f29c040b4d26f38715896af399bd6",
+  "observations": {
+    "vif0-stop-at-idle": {
+      "vss": 256,
+      "mark": 4660
+    },
+    "vif0-queued-at-idle-stop": {
+      "vss": 256,
+      "mark": 4660
+    },
+    "vif0-released-idle-stop": {
+      "vss": 0,
+      "mark": 22136
+    },
+    "vif0-requested-during-unpack": {
+      "vss": 0,
+      "mark": 4660
+    },
+    "vif0-completed-unpack-stops-before-mark": {
+      "vss": 256,
+      "mark": 4660,
+      "vu0_x": 305419896,
+      "vu0_y": 2596069104,
+      "vu0_z": 2809160018,
+      "vu0_w": 3241192397,
+      "vu1_x": 16909060,
+      "vu1_y": 2154848336,
+      "vu1_z": 288585625,
+      "vu1_w": 610839776
+    },
+    "vif0-released-after-unpack": {
+      "vss": 0,
+      "mark": 22136,
+      "vu0_x": 305419896,
+      "vu0_y": 2596069104,
+      "vu0_z": 2809160018,
+      "vu0_w": 3241192397,
+      "vu1_x": 16909060,
+      "vu1_y": 2154848336,
+      "vu1_z": 288585625,
+      "vu1_w": 610839776
+    },
+    "vif0-cancelled-before-payload": {
+      "vss": 0,
+      "mark": 22136,
+      "vu0_x": 305419896,
+      "vu0_y": 2596069104,
+      "vu0_z": 2809160018,
+      "vu0_w": 3241192397,
+      "vu1_x": 16909060,
+      "vu1_y": 2154848336,
+      "vu1_z": 288585625,
+      "vu1_w": 610839776
+    },
+    "vif1-stop-at-idle": {
+      "vss": 256,
+      "mark": 4660
+    },
+    "vif1-queued-at-idle-stop": {
+      "vss": 256,
+      "mark": 4660
+    },
+    "vif1-released-idle-stop": {
+      "vss": 0,
+      "mark": 22136
+    },
+    "vif1-requested-during-unpack": {
+      "vss": 0,
+      "mark": 4660
+    },
+    "vif1-completed-unpack-stops-before-mark": {
+      "vss": 256,
+      "mark": 4660,
+      "vu0_x": 305419896,
+      "vu0_y": 2596069104,
+      "vu0_z": 2809160018,
+      "vu0_w": 3241192397,
+      "vu1_x": 16909060,
+      "vu1_y": 2154848336,
+      "vu1_z": 288585625,
+      "vu1_w": 610839776
+    },
+    "vif1-released-after-unpack": {
+      "vss": 0,
+      "mark": 22136,
+      "vu0_x": 305419896,
+      "vu0_y": 2596069104,
+      "vu0_z": 2809160018,
+      "vu0_w": 3241192397,
+      "vu1_x": 16909060,
+      "vu1_y": 2154848336,
+      "vu1_z": 288585625,
+      "vu1_w": 610839776
+    },
+    "vif1-cancelled-before-payload": {
+      "vss": 0,
+      "mark": 22136,
+      "vu0_x": 305419896,
+      "vu0_y": 2596069104,
+      "vu0_z": 2809160018,
+      "vu0_w": 3241192397,
+      "vu1_x": 16909060,
+      "vu1_y": 2154848336,
+      "vu1_z": 288585625,
+      "vu1_w": 610839776
+    }
+  }
+}

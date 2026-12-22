@@ -1688,6 +1688,10 @@ open while independent work may continue.
   repeats both scenes on Metal at 2×. Controls and candidates preserve
   cycles, GS, RAM, PCM, captures and final snapshots.
   [C1116](../evidence/gow-retail-vif-regression-c1116.json).
+  C1124 makes `FBRST.STP` stop both VIFs between commands and
+  `FBRST.STC` release the queue. Fourteen original observations match
+  all 800 bytes. Physical FIFO/DMA timing remains open.
+  [C1124](../evidence/vif-software-stop-c1124.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled

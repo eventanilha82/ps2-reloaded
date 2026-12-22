@@ -160,8 +160,8 @@ after = '''
 
 [[files]]
 path = "vif.cpp"
-before_sha256 = "0793a0c54b11e575df083017537aeaef8649f958ed8fbf85df953aff65baf312"
-after_sha256 = "7614da1aed61153750f0f7aa28a46fc01a3e95dca7584652d18760520b952121"
+before_sha256 = "ab68ce7d4285135dcea233e02d32813fdb36d6634c856332d2b8e0469540c76c"
+after_sha256 = "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411"
 
 [[files.edits]]
 before = '''

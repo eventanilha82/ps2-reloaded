@@ -94,6 +94,11 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   quadros na Hydra e 2.640 em Rhodes mantêm ciclos, capturas, RAM, PCM e
   snapshots finais idênticos aos controles em Metal 2×, sem chamadas VU1
   interpretadas. [C1116](evidence/gow-retail-vif-regression-c1116.json).
+- **Parada por software no VIF.** O C1124 termina o comando corrente antes
+  de parar a fila. Em 14 observações nos dois VIFs, a correção elimina dez
+  divergências e confere todos os 800 bytes. Passam também 399 controles
+  de estado e papéis sob ASan/UBSan, incluindo pedido pendente e retomada.
+  [C1124](evidence/vif-software-stop-c1124.json).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
   proprietário confirmou a abertura de GoW II em 2× no pacote `9fcb76b`.

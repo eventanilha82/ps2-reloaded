@@ -1,9 +1,9 @@
-# VIF transfers, partial NUM, MARK/IRQ, source-tag transport and TOP.
+# VIF transfers, partial NUM, MARK/IRQ, software STOP, source tags and TOP.
 # Published ISC ps2autotests data; shared decoder retained, no per-game rule.
 [[files]]
 path = "vif.cpp"
 before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
-after_sha256 = "0793a0c54b11e575df083017537aeaef8649f958ed8fbf85df953aff65baf312"
+after_sha256 = "ab68ce7d4285135dcea233e02d32813fdb36d6634c856332d2b8e0469540c76c"
 [[files.edits]]
 before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
 after = '''std::uint32_t cycle_width(const Unit &u) {
@@ -152,6 +152,41 @@ after = '''        u.top = u.tops & 0x3FFu;
 before = '''    case 0xE0: return u.top;
 '''
 after = '''    case 0xE0: return u.top & 0x3FFu;
+'''
+
+[[files.edits]]
+before = '''struct Unit {
+'''
+after = '''constexpr std::uint32_t kVss = 0x100u;
+
+struct Unit {
+'''
+
+[[files.edits]]
+before = '''        pos = start + need;
+'''
+after = '''        pos = start + need;
+        if (u.stat & kVss) u.stalled = true;
+'''
+
+[[files.edits]]
+before = '''        // With FDR set the FIFO runs from the GS'''
+after = '''        // VSS is visible only once the requested stop has taken effect.
+        if (!u.stalled) stat &= ~kVss;
+        // With FDR set the FIFO runs from the GS'''
+
+[[files.edits]]
+before = '''        if (value & 8u) {
+            u.stat &= ~0x3F00u;
+'''
+after = '''        if (value & 4u) {
+            // While running, buffered words belong to the incomplete leading command.
+            // Reuse the serialized VSS bit to carry the request until that command ends.
+            u.stat |= kVss;
+            if (u.pending.empty()) u.stalled = true;
+        }
+        if (value & 8u) {
+            u.stat &= ~0x3F00u;
 '''
 
 [[files]]

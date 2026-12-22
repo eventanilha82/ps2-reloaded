@@ -271,6 +271,69 @@ void irq_state(bool shadow) {
               "EE MARK write clears only MRK");
     }
 }
+
+void software_stop_state(bool shadow) {
+    constexpr std::uint32_t vss = 0x100u;
+    const Words prefix{0, 0, 0x30000000, 0x11111111};
+    const Words suffix{0x22222222, 0x33333333, 0x44444444, 0x07005678};
+    const std::array<std::uint32_t, 4> expected_row{0x11111111, 0x22222222, 0x33333333, 0x44444444};
+    for (int unit = shadow ? 1 : 0; unit < 2; ++unit) {
+        auto drain = [&] { if (shadow) drain_role_queue(); };
+        auto vss_set = [&] { return (ps2::vif::read(unit, 0) & vss) != 0; };
+        auto mark = [&] { return ps2::vif::read(unit, 0x30); };
+        clear(unit);
+        send(unit, prefix);
+        ps2::vif::write(unit, 0x10, 4);
+        drain();
+        check(!vss_set() && !ps2::vif::stalled(unit), "partial STROW keeps a software stop pending");
+        if (shadow) {
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+            check(!vss_set() && !ps2::vif::stalled(1), "VU consumer keeps the same stop pending");
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+        }
+        const auto pending = snapshot();
+
+        send(unit, suffix);
+        drain();
+        check(vss_set() && ps2::vif::stalled(unit), "STROW completion takes the software stop");
+        check(row(unit) == expected_row && mark() == 0, "software stop finishes STROW and holds the next MARK");
+        if (shadow) {
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+            check(vss_set() && ps2::vif::stalled(1) && row(1) == expected_row && mark() == 0,
+                  "VU consumer stops on the same command boundary");
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+        }
+        const auto stopped = snapshot();
+
+        ps2::vif::write(unit, 0x10, 8);
+        drain();
+        check(!vss_set() && !ps2::vif::stalled(unit) && mark() == 0x5678, "STC releases the buffered MARK");
+        const auto resumed = snapshot();
+
+        clear(unit);
+        drain();
+        restore(pending);
+        check(snapshot() == pending, "pending software stop roundtrips");
+        send(unit, suffix);
+        drain();
+        check(snapshot() == stopped, "restored stop takes effect on the same command boundary");
+        clear(unit);
+        drain();
+        restore(stopped);
+        check(snapshot() == stopped, "effective software stop roundtrips");
+        ps2::vif::write(unit, 0x10, 8);
+        drain();
+        check(snapshot() == resumed, "restored effective stop releases the same buffered words");
+
+        send(unit, prefix);
+        ps2::vif::write(unit, 0x10, 4);
+        ps2::vif::write(unit, 0x10, 1);
+        send(unit, {0x0700BEEF, 0, 0, 0});
+        drain();
+        check(!vss_set() && !ps2::vif::stalled(unit) && row(unit) == expected_row && mark() == 0xBEEF,
+              "reset drops the pending stop and incomplete STROW while preserving ROW");
+    }
+}
 }
 int main() {
     try {
@@ -279,9 +342,11 @@ int main() {
         packed_modes();
         pending_state();
         irq_state(false);
+        software_stop_state(false);
         shadow_row();
         shadow_tag();
         irq_state(true);
+        software_stop_state(true);
         pointer_state();
         std::fprintf(stderr, "[vif-state] checks=%u failures=%u; contract and role controls, no real threads\n", checks, failures);
         return failures ? 1 : 0;
