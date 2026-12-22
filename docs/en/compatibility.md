@@ -673,7 +673,10 @@ Both follow their own routes to bring the statues to the main floor and
 preserve the cards. The right statue stays at the opening. The left shield
 positions match across runtimes within 0.00055 game unit. Both lift
 the gate beside the entrance, climb the stairs and balance on the first
-rafter. Blocking new harpies and crossing the rafters remain under validation.
+rafter. The saved states register right sensor entry in both runtimes.
+Left sensor entry, control of new spawns and the crossing remain under
+validation.
+[Opening sensors](../evidence/gow1-athens-harpy-sensors-c1104.json).
 [Hall entrance](../evidence/gow1-athens-temple-interior-c1050.json) · [Pool crossing](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Altar steps](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Right statue](../evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Left statue descent](../evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alignment](../evidence/gow1-athens-harpy-hall-left-contact-c1091.json) · [Gate passage](../evidence/gow1-athens-harpy-hall-gate-lift-c1093.json) · [First rafter](../evidence/gow1-athens-rafters-entry-c1094.json).
 
 Both also lift the side door and trigger the first wave. Combat remains

@@ -1,0 +1,1932 @@
+{
+  "schema": 1,
+  "id": "C1104",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Compare the original opening sensors with the matched left-pedestal approaches in both runtimes.",
+  "parent": "docs/evidence/gow1-athens-harpy-hall-left-wall-route-c1103.json",
+  "native_runner_evidence": "docs/evidence/gow1-athens-harpy-hall-vu-aot-c1101.json",
+  "native_runner": {
+    "directory": ".work/m6-native-window/2026-12-20/C1101-harpy-hall-vu-aot/retained-runners/649b871605b73cd87136093afb66f27873b83fa358a18239d09173b4a496b3d2",
+    "runner_sha256": "0953f89f33c5112ded57e1845ee3398c4b22942cc0c6d948c114bff891bb9d30",
+    "origin_sha256": "649b871605b73cd87136093afb66f27873b83fa358a18239d09173b4a496b3d2",
+    "inventory_files": 24
+  },
+  "pcsx2_pins": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+  },
+  "sensor_assignments": {
+    "right_entry": {
+      "variable": "Hole1",
+      "id": 4,
+      "value": true,
+      "handler": 4,
+      "shape_id": 1
+    },
+    "right_exit": {
+      "variable": "Hole1",
+      "id": 4,
+      "value": false,
+      "handler": 4,
+      "shape_id": 1
+    },
+    "left_entry": {
+      "variable": "Hole2",
+      "id": 5,
+      "value": true,
+      "handler": 4,
+      "shape_id": 2
+    },
+    "left_exit": {
+      "variable": "Hole2",
+      "id": 5,
+      "value": false,
+      "handler": 4,
+      "shape_id": 2
+    },
+    "right_wrong_entry": {
+      "variable": "RightWrongStatue",
+      "id": 16,
+      "value": true,
+      "handler": 4,
+      "shape_id": 3
+    },
+    "right_wrong_exit": {
+      "variable": "RightWrongStatue",
+      "id": 16,
+      "value": false,
+      "handler": 4,
+      "shape_id": 3
+    },
+    "left_wrong_entry": {
+      "variable": "LeftWrongStatue",
+      "id": 15,
+      "value": true,
+      "handler": 4,
+      "shape_id": 4
+    },
+    "left_wrong_exit": {
+      "variable": "LeftWrongStatue",
+      "id": 15,
+      "value": false,
+      "handler": 4,
+      "shape_id": 4
+    }
+  },
+  "historical_controls": {
+    "native": [
+      {
+        "evidence": "docs/evidence/gow1-athens-harpy-hall-pool-c1051.json",
+        "frame": 6115,
+        "sha256": "dbfea15731a8e5ab70c3329c385fd8f928e336d436dd893bbb5a9062deb99f0d",
+        "right_statue_xyz": [
+          -3535.179931640625,
+          791.9999389648438,
+          -1584.6800537109375
+        ],
+        "left_statue_xyz": [
+          -3537.989990234375,
+          791.9999389648438,
+          -1456.0
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45dbcd25",
+            "event_field": 7033.64306640625
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45dbcd25",
+            "event_field": 7033.64306640625
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45dbcd25",
+            "event_field": 7033.64306640625
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45dbcd25",
+            "event_field": 7033.64306640625
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        }
+      },
+      {
+        "evidence": "docs/evidence/gow1-athens-harpy-hall-statue-depth-c1085.json",
+        "frame": 14305,
+        "sha256": "102d9e89532156334087410f84eeb10dd24d0b670590e8e046588c7d1a222a6f",
+        "right_statue_xyz": [
+          -3059.246337890625,
+          735.9999389648438,
+          -1723.2908935546875
+        ],
+        "left_statue_xyz": [
+          -3537.989990234375,
+          791.9999389648438,
+          -1456.0
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45dbcd25",
+            "event_field": 7033.64306640625
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          }
+        }
+      },
+      {
+        "evidence": "docs/evidence/gow1-athens-harpy-hall-centered-push-c1086.json",
+        "frame": 15386,
+        "sha256": "7fbc8db8e3b7c254ac946aac39b4534786a2ce8ed8b90c0abb7f198c4088e598",
+        "right_statue_xyz": [
+          -3053.556640625,
+          735.9999389648438,
+          -1767.9193115234375
+        ],
+        "left_statue_xyz": [
+          -3537.989990234375,
+          791.9999389648438,
+          -1456.0
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "45e0cd71",
+            "event_field": 7193.68017578125
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45dbcd25",
+            "event_field": 7033.64306640625
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          }
+        }
+      },
+      {
+        "evidence": "docs/evidence/gow1-athens-junction-approach-c1096.json",
+        "frame": 21600,
+        "sha256": "0301ade651c60eaf9db200dee5c4e7cd659e0a9f2427b0f29e5f631afdda7833",
+        "right_statue_xyz": [
+          -3053.556640625,
+          735.9999389648438,
+          -1767.9193115234375
+        ],
+        "left_statue_xyz": [
+          -3163.70263671875,
+          735.9999389648438,
+          -1350.6285400390625
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "45e0cd71",
+            "event_field": 7193.68017578125
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45dbcd25",
+            "event_field": 7033.64306640625
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45e2b499",
+            "event_field": 7254.57470703125
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "45dd91e3",
+            "event_field": 7090.23583984375
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "45e2b499",
+            "event_field": 7254.57470703125
+          }
+        }
+      }
+    ],
+    "pcsx2": [
+      {
+        "evidence": "docs/evidence/gow1-athens-harpy-hall-pool-c1051.json",
+        "frame": 6115,
+        "sha256": "4e4a81eb75d910900874a084723b2fc2b2fa6d75ce904a8dd43777c5ae774b92",
+        "right_statue_xyz": [
+          -3535.179931640625,
+          791.9999389648438,
+          -1584.6790771484375
+        ],
+        "left_statue_xyz": [
+          -3537.989990234375,
+          791.9999389648438,
+          -1456.0
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        }
+      },
+      {
+        "evidence": "docs/evidence/gow1-athens-harpy-hall-statue-position-c1084.json",
+        "frame": 11909,
+        "sha256": "83255920d1b634dd43042455f6f805102e06a488d581df848bb381a3d8cb17ab",
+        "right_statue_xyz": [
+          -3060.611572265625,
+          735.9999389648438,
+          -1721.6865234375
+        ],
+        "left_statue_xyz": [
+          -3537.989990234375,
+          791.9999389648438,
+          -1456.0
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        }
+      },
+      {
+        "evidence": "docs/evidence/gow1-athens-harpy-hall-statue-depth-c1085.json",
+        "frame": 12420,
+        "sha256": "d3fb52df391858b3ae0f34131d3e14a737ee6064f04a9fa9e8ff398be92dc84e",
+        "right_statue_xyz": [
+          -3053.573486328125,
+          735.9999389648438,
+          -1763.1324462890625
+        ],
+        "left_statue_xyz": [
+          -3537.989990234375,
+          791.9999389648438,
+          -1456.0
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "45df0125",
+            "event_field": 7136.14306640625
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        }
+      },
+      {
+        "evidence": "docs/evidence/gow1-athens-junction-approach-c1096.json",
+        "frame": 21152,
+        "sha256": "b346ef8fbc52f67ff2f8fca39dd2836c59a3b949e7a898b16031c69c91a6fd59",
+        "right_statue_xyz": [
+          -3053.573486328125,
+          735.9999389648438,
+          -1763.1324462890625
+        ],
+        "left_statue_xyz": [
+          -3163.7021484375,
+          735.9999389648438,
+          -1350.6282958984375
+        ],
+        "sensors": {
+          "left_entry": {
+            "entity_id": 89,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_exit": {
+            "entity_id": 90,
+            "shape_id": 2,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_entry": {
+            "entity_id": 91,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "left_wrong_exit": {
+            "entity_id": 92,
+            "shape_id": 4,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_entry": {
+            "entity_id": 85,
+            "shape_id": 1,
+            "field_bits": "45df0125",
+            "event_field": 7136.14306640625
+          },
+          "right_exit": {
+            "entity_id": 86,
+            "shape_id": 1,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_entry": {
+            "entity_id": 87,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          },
+          "right_wrong_exit": {
+            "entity_id": 88,
+            "shape_id": 3,
+            "field_bits": "ff7fffff",
+            "event_field": null
+          }
+        },
+        "harpy_events": {
+          "left_spawner_1": {
+            "entity_id": 81,
+            "shape_id": 0,
+            "field_bits": "45db3910",
+            "event_field": 7015.1328125
+          },
+          "left_spawner_2": {
+            "entity_id": 82,
+            "shape_id": 0,
+            "field_bits": "45e1e2a7",
+            "event_field": 7228.33154296875
+          },
+          "right_spawner_1": {
+            "entity_id": 83,
+            "shape_id": 0,
+            "field_bits": "45e18219",
+            "event_field": 7216.26220703125
+          },
+          "right_spawner_2": {
+            "entity_id": 84,
+            "shape_id": 0,
+            "field_bits": "45e21a4d",
+            "event_field": 7235.28759765625
+          },
+          "left_destruction": {
+            "entity_id": 95,
+            "shape_id": 0,
+            "field_bits": "45e1e2a7",
+            "event_field": 7228.33154296875
+          },
+          "right_destruction": {
+            "entity_id": 96,
+            "shape_id": 0,
+            "field_bits": "45e21a4d",
+            "event_field": 7235.28759765625
+          }
+        }
+      }
+    ]
+  },
+  "method": "Resolve the named original entity and its live instance by identifier, matrix and parent. Read the event field at offset 0x68 with 0xff7fffff as the unset value. Calibrate the observation with states before and after right-side contact.",
+  "entity_format_reference": "https://github.com/mogaika/god_of_war_browser/blob/master/pack/wad/scr/targets/entity/entities.go",
+  "matching_wall_pose_distance": 0.008830502620315832,
+  "runtimes": {
+    "native": {
+      "start": {
+        "frame": 18943,
+        "sha256": "1c05ea1bf87236807f541abeca06eaeca1c7c91a63d647676e05d78e9c3ebea1",
+        "health": 73,
+        "magic": 1,
+        "kratos_xyz": [
+          -3171.73876953125,
+          735.9999389648438,
+          -1343.9195556640625
+        ],
+        "left_statue_xyz": [
+          -3195.241943359375,
+          735.9999389648438,
+          -1352.001220703125
+        ],
+        "right_statue_xyz": [
+          -3053.556640625,
+          735.9999389648438,
+          -1767.9193115234375
+        ],
+        "event_fields": {
+          "right_entry": 7193.68017578125,
+          "right_exit": null,
+          "right_wrong_entry": null,
+          "right_wrong_exit": null,
+          "left_entry": null,
+          "left_exit": null,
+          "left_wrong_entry": null,
+          "left_wrong_exit": null,
+          "left_spawner_1": 7033.64306640625,
+          "left_spawner_2": 7090.23583984375,
+          "right_spawner_1": 7090.23583984375,
+          "right_spawner_2": 7090.23583984375,
+          "left_destruction": 7090.23583984375,
+          "right_destruction": 7090.23583984375,
+          "left_camera": null,
+          "right_camera": null,
+          "room_entry": 7033.64306640625
+        }
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "trials": {
+        "native-guard-regrip": {
+          "frame": 19067,
+          "sha256": "df7f2717bd36ccada8cd2c71b5fbab6962148769347368ce4c1aa97c10f3bbcb",
+          "health": 73,
+          "magic": 1,
+          "kratos_xyz": [
+            -3171.541748046875,
+            735.9999389648438,
+            -1344.8682861328125
+          ],
+          "left_statue_xyz": [
+            -3195.241943359375,
+            735.9999389648438,
+            -1352.001220703125
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "event_fields": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7033.64306640625,
+            "left_spawner_2": 7090.23583984375,
+            "right_spawner_1": 7090.23583984375,
+            "right_spawner_2": 7090.23583984375,
+            "left_destruction": 7090.23583984375,
+            "right_destruction": 7090.23583984375,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7033.64306640625
+          },
+          "frames": 124,
+          "stop": [
+            19068,
+            93816833403,
+            "frame limit reached"
+          ],
+          "plan": "method/native-grip.json",
+          "seed_sha256": "1c05ea1bf87236807f541abeca06eaeca1c7c91a63d647676e05d78e9c3ebea1",
+          "captures": [
+            {
+              "member": "native/native-guard-regrip/frames/frame_18960.ppm",
+              "sha256": "cf67cad496fd7617a6aaba9a1c8e947fc9f3db8ad6cf32bd135b4d13665a2a49"
+            },
+            {
+              "member": "native/native-guard-regrip/frames/frame_19008.ppm",
+              "sha256": "c38dd609f9e05cb7fb5800e7ae8ba1ea8ed48b4b508c4ae55523e69ebdd2edaa"
+            },
+            {
+              "member": "native/native-guard-regrip/frames/frame_19056.ppm",
+              "sha256": "e3783eeedeeb36150b175e744e8bdb8094c7c756f61cb4d4d70393d9330bda12"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-guard-seat": {
+          "frame": 19113,
+          "sha256": "42293566b21bb83b8aad5bcb3ae05de90598491e3450cecdaa6ebaa16836644f",
+          "health": 73,
+          "magic": 1,
+          "kratos_xyz": [
+            -3177.822265625,
+            736.8003540039062,
+            -1315.4808349609375
+          ],
+          "left_statue_xyz": [
+            -3195.241943359375,
+            735.9999389648438,
+            -1352.001220703125
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "event_fields": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7033.64306640625,
+            "left_spawner_2": 7090.23583984375,
+            "right_spawner_1": 7090.23583984375,
+            "right_spawner_2": 7090.23583984375,
+            "left_destruction": 7090.23583984375,
+            "right_destruction": 7090.23583984375,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7033.64306640625
+          },
+          "frames": 170,
+          "stop": [
+            19114,
+            94043158924,
+            "frame limit reached"
+          ],
+          "plan": "method/native-grip.json",
+          "seed_sha256": "1c05ea1bf87236807f541abeca06eaeca1c7c91a63d647676e05d78e9c3ebea1",
+          "captures": [
+            {
+              "member": "native/native-guard-seat/frames/frame_18960.ppm",
+              "sha256": "cf67cad496fd7617a6aaba9a1c8e947fc9f3db8ad6cf32bd135b4d13665a2a49"
+            },
+            {
+              "member": "native/native-guard-seat/frames/frame_19032.ppm",
+              "sha256": "023f48d7f9cc093f89da6f1fa98af675cc21004f78d3ae663652d11ad4508bbe"
+            },
+            {
+              "member": "native/native-guard-seat/frames/frame_19104.ppm",
+              "sha256": "2e70b25f8ea95186703f0fa4a2f991db4aef43c3994be0d5f42df6a0c56a9085"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-face-grip": {
+          "frame": 19159,
+          "sha256": "06398f3f207d5f1cc3bab145501dffca258c1ce58f1e6a642101a61ab53784a4",
+          "health": 73,
+          "magic": 1,
+          "kratos_xyz": [
+            -3169.641845703125,
+            735.9999389648438,
+            -1352.001220703125
+          ],
+          "left_statue_xyz": [
+            -3195.241943359375,
+            735.9999389648438,
+            -1352.001220703125
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "event_fields": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7033.64306640625,
+            "left_spawner_2": 7090.23583984375,
+            "right_spawner_1": 7090.23583984375,
+            "right_spawner_2": 7090.23583984375,
+            "left_destruction": 7090.23583984375,
+            "right_destruction": 7090.23583984375,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7033.64306640625
+          },
+          "frames": 92,
+          "stop": [
+            19160,
+            94269484441,
+            "frame limit reached"
+          ],
+          "plan": "method/native-face-grip.json",
+          "seed_sha256": "df7f2717bd36ccada8cd2c71b5fbab6962148769347368ce4c1aa97c10f3bbcb",
+          "captures": [
+            {
+              "member": "native/native-face-grip/frames/frame_19080.ppm",
+              "sha256": "6d47d618b270d0181043f9a18d9ed6989198af8c996a0f236f164e3305630496"
+            },
+            {
+              "member": "native/native-face-grip/frames/frame_19104.ppm",
+              "sha256": "be6fe129bcce26fd9601ba8a4d99b9b7db1ecb0c91792801d09ba3d2c464114a"
+            },
+            {
+              "member": "native/native-face-grip/frames/frame_19128.ppm",
+              "sha256": "da474391a28d081b7ed9d71e74604085a90e7afb6b79e9e482dcaffa1a235665"
+            },
+            {
+              "member": "native/native-face-grip/frames/frame_19152.ppm",
+              "sha256": "4fdbc47c5889ac4ff9fd82f252c95f1c683e13a9f46e5e77087bfac097619a52"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-wall-depth": {
+          "frame": 19342,
+          "sha256": "8e125a1e7881cbe92575f8c7cced73037e2e6e1984ed83ec4a9fda6761dc7061",
+          "health": 73,
+          "magic": 1,
+          "kratos_xyz": [
+            -3182.51806640625,
+            739.17333984375,
+            -1321.6781005859375
+          ],
+          "left_statue_xyz": [
+            -3208.1181640625,
+            735.9999389648438,
+            -1321.6781005859375
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "event_fields": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7033.64306640625,
+            "left_spawner_2": 7090.23583984375,
+            "right_spawner_1": 7090.23583984375,
+            "right_spawner_2": 7090.23583984375,
+            "left_destruction": 7090.23583984375,
+            "right_destruction": 7090.23583984375,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7033.64306640625
+          },
+          "frames": 183,
+          "stop": [
+            19343,
+            95169866406,
+            "frame limit reached"
+          ],
+          "plan": "method/native-wall-approach.json",
+          "seed_sha256": "06398f3f207d5f1cc3bab145501dffca258c1ce58f1e6a642101a61ab53784a4",
+          "captures": [
+            {
+              "member": "native/native-wall-depth/frames/frame_19170.ppm",
+              "sha256": "72bd9fc766cc1382041fed85679993ca2b508640cc8235f486ac5ea17a386640"
+            },
+            {
+              "member": "native/native-wall-depth/frames/frame_19260.ppm",
+              "sha256": "447ca2a3907c30d95c105fcca2cf358735db4e4503431b592ab832da3b92b9ff"
+            },
+            {
+              "member": "native/native-wall-depth/frames/frame_19320.ppm",
+              "sha256": "cfe5f4b45f130981e29871a3d5df0f47cefe35dfb982a36aa58cc84a713a5f19"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-wall-diagonal": {
+          "frame": 19342,
+          "sha256": "b341ea054ece2bf3ea14e069e12a83d95a092bf92b3aaf1ab6a8b685574717a4",
+          "health": 73,
+          "magic": 1,
+          "kratos_xyz": [
+            -3182.50439453125,
+            739.194091796875,
+            -1321.6766357421875
+          ],
+          "left_statue_xyz": [
+            -3208.1044921875,
+            735.9999389648438,
+            -1321.6766357421875
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "event_fields": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7033.64306640625,
+            "left_spawner_2": 7090.23583984375,
+            "right_spawner_1": 7090.23583984375,
+            "right_spawner_2": 7090.23583984375,
+            "left_destruction": 7090.23583984375,
+            "right_destruction": 7090.23583984375,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7033.64306640625
+          },
+          "frames": 183,
+          "stop": [
+            19343,
+            95169866407,
+            "frame limit reached"
+          ],
+          "plan": "method/native-wall-approach.json",
+          "seed_sha256": "06398f3f207d5f1cc3bab145501dffca258c1ce58f1e6a642101a61ab53784a4",
+          "captures": [
+            {
+              "member": "native/native-wall-diagonal/frames/frame_19170.ppm",
+              "sha256": "72bd9fc766cc1382041fed85679993ca2b508640cc8235f486ac5ea17a386640"
+            },
+            {
+              "member": "native/native-wall-diagonal/frames/frame_19260.ppm",
+              "sha256": "4dc3776467ff332adc5cf1e87583e3fdfdab2b0bb7d51f166c186114e9d84fbf"
+            },
+            {
+              "member": "native/native-wall-diagonal/frames/frame_19320.ppm",
+              "sha256": "70f193eef300e4457d48144a3ebc22153ca5aa15f378b10ca21cf7acc7bad157"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-wall-sweep": {
+          "frame": 19668,
+          "sha256": "f86b2f05795068f21d0c2723466789994121c60f46671f70bba037b6a94faa6b",
+          "health": 73,
+          "magic": 1,
+          "kratos_xyz": [
+            -3222.3916015625,
+            735.9999389648438,
+            -1312.15673828125
+          ],
+          "left_statue_xyz": [
+            -3247.920166015625,
+            735.9999389648438,
+            -1310.67333984375
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "event_fields": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7033.64306640625,
+            "left_spawner_2": 7090.23583984375,
+            "right_spawner_1": 7090.23583984375,
+            "right_spawner_2": 7090.23583984375,
+            "left_destruction": 7090.23583984375,
+            "right_destruction": 7090.23583984375,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7033.64306640625
+          },
+          "frames": 326,
+          "stop": [
+            19669,
+            96773825525,
+            "frame limit reached"
+          ],
+          "plan": "method/native-wall-sweep.json",
+          "seed_sha256": "8e125a1e7881cbe92575f8c7cced73037e2e6e1984ed83ec4a9fda6761dc7061",
+          "captures": [
+            {
+              "member": "native/native-wall-sweep/frames/frame_19350.ppm",
+              "sha256": "7031617cded1f204a0bd07c4d13e0b82fb2f5dd9d013bb0a67c1704bb30e7040"
+            },
+            {
+              "member": "native/native-wall-sweep/frames/frame_19530.ppm",
+              "sha256": "b3543256995260d4dce09fc26d42c19b29a2fedaa62296feacf80f4c6590ccda"
+            },
+            {
+              "member": "native/native-wall-sweep/frames/frame_19665.ppm",
+              "sha256": "1d22558e6a3e22fde93bb2e06adc9ca5afcb04338e9820f2b0e9d8c96b418a3f"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-far-side": {
+          "frame": 19860,
+          "sha256": "2b860ba109ee9c4b486ad8e83f1dab6d499ffaa32b1a188123e62bc3952fdaea",
+          "health": 73,
+          "magic": 1,
+          "kratos_xyz": [
+            -3223.473876953125,
+            735.9999389648438,
+            -1310.61669921875
+          ],
+          "left_statue_xyz": [
+            -3249.073974609375,
+            735.9999389648438,
+            -1310.61669921875
+          ],
+          "right_statue_xyz": [
+            -3053.556640625,
+            735.9999389648438,
+            -1767.9193115234375
+          ],
+          "event_fields": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7033.64306640625,
+            "left_spawner_2": 7090.23583984375,
+            "right_spawner_1": 7090.23583984375,
+            "right_spawner_2": 7090.23583984375,
+            "left_destruction": 7090.23583984375,
+            "right_destruction": 7090.23583984375,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7033.64306640625
+          },
+          "frames": 192,
+          "stop": [
+            19861,
+            97718488561,
+            "frame limit reached"
+          ],
+          "plan": "method/native-far-side.json",
+          "seed_sha256": "f86b2f05795068f21d0c2723466789994121c60f46671f70bba037b6a94faa6b",
+          "captures": [
+            {
+              "member": "native/native-far-side/frames/frame_19680.ppm",
+              "sha256": "bb410ad43456f788e4ddac580335cc60c1c7829e2ea94164986786f09ef6ce95"
+            },
+            {
+              "member": "native/native-far-side/frames/frame_19770.ppm",
+              "sha256": "88557d175ce513d5ab74478dada1b3c66f59125a59ddcf47fca16293d163570b"
+            },
+            {
+              "member": "native/native-far-side/frames/frame_19860.ppm",
+              "sha256": "1c7dfd7d3d00e8c5984af43be2461142dda2d3d663bf33bf736817de9fbdc97b"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 19860,
+        "sha256": "2b860ba109ee9c4b486ad8e83f1dab6d499ffaa32b1a188123e62bc3952fdaea",
+        "health": 73,
+        "magic": 1,
+        "kratos_xyz": [
+          -3223.473876953125,
+          735.9999389648438,
+          -1310.61669921875
+        ],
+        "left_statue_xyz": [
+          -3249.073974609375,
+          735.9999389648438,
+          -1310.61669921875
+        ],
+        "right_statue_xyz": [
+          -3053.556640625,
+          735.9999389648438,
+          -1767.9193115234375
+        ],
+        "event_fields": {
+          "right_entry": 7193.68017578125,
+          "right_exit": null,
+          "right_wrong_entry": null,
+          "right_wrong_exit": null,
+          "left_entry": null,
+          "left_exit": null,
+          "left_wrong_entry": null,
+          "left_wrong_exit": null,
+          "left_spawner_1": 7033.64306640625,
+          "left_spawner_2": 7090.23583984375,
+          "right_spawner_1": 7090.23583984375,
+          "right_spawner_2": 7090.23583984375,
+          "left_destruction": 7090.23583984375,
+          "right_destruction": 7090.23583984375,
+          "left_camera": null,
+          "right_camera": null,
+          "room_entry": 7033.64306640625
+        },
+        "label": "native-far-side",
+        "bytes": 45072446,
+        "state_member": "native/native-far-side/end.state"
+      }
+    },
+    "pcsx2": {
+      "start": {
+        "frame": 18441,
+        "sha256": "97030d3328dd414fd84a6d77e6879bffc0b10ffec18eda3f786aeefda1806909",
+        "health": 94,
+        "magic": 19,
+        "kratos_xyz": [
+          -3234.585205078125,
+          735.9999389648438,
+          -1321.67138671875
+        ],
+        "left_statue_xyz": [
+          -3208.119140625,
+          735.9999389648438,
+          -1321.67822265625
+        ],
+        "right_statue_xyz": [
+          -3053.573486328125,
+          735.9999389648438,
+          -1763.1324462890625
+        ],
+        "event_fields": {
+          "right_entry": 7136.14306640625,
+          "right_exit": null,
+          "right_wrong_entry": null,
+          "right_wrong_exit": null,
+          "left_entry": null,
+          "left_exit": null,
+          "left_wrong_entry": null,
+          "left_wrong_exit": null,
+          "left_spawner_1": 7015.1328125,
+          "left_spawner_2": 7015.1328125,
+          "right_spawner_1": 7015.1328125,
+          "right_spawner_2": 7015.1328125,
+          "left_destruction": null,
+          "right_destruction": null,
+          "left_camera": null,
+          "right_camera": null,
+          "room_entry": 7015.1328125
+        }
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "trials": {
+        "ref-guard-control": {
+          "frame": 18681,
+          "sha256": "8d91cc62882e57cd2b71cabf200eb309054c16a087efced9477a2cec12b9d780",
+          "health": 94,
+          "magic": 19,
+          "kratos_xyz": [
+            -3230.546142578125,
+            735.9999389648438,
+            -1315.533935546875
+          ],
+          "left_statue_xyz": [
+            -3208.119140625,
+            735.9999389648438,
+            -1321.67822265625
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "event_fields": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7015.1328125,
+            "left_spawner_2": 7015.1328125,
+            "right_spawner_1": 7015.1328125,
+            "right_spawner_2": 7015.1328125,
+            "left_destruction": null,
+            "right_destruction": null,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7015.1328125
+          },
+          "frames": 240,
+          "stop": [
+            18681,
+            91912437765,
+            "frame limit reached"
+          ],
+          "plan": "method/ref-guards-grabs.json",
+          "seed_sha256": "97030d3328dd414fd84a6d77e6879bffc0b10ffec18eda3f786aeefda1806909",
+          "captures": [
+            {
+              "member": "pcsx2/ref-guard-control/frames/God of War_frame18468.png",
+              "sha256": "151ed7a33c7f9059d4a52910f275c1f2b11aead5380543132755b69b2f2b1193"
+            },
+            {
+              "member": "pcsx2/ref-guard-control/frames/God of War_frame18576.png",
+              "sha256": "dfdd2b69d43db75a05a34a2057410fd87a4f0043285aefb7c34e987112d5f5e6"
+            },
+            {
+              "member": "pcsx2/ref-guard-control/frames/God of War_frame18648.png",
+              "sha256": "1ec58ed58e7d35d5080abc3240b57e96a098a409e9074a9b605e1339afa80683"
+            }
+          ]
+        },
+        "ref-floor-grab": {
+          "frame": 18789,
+          "sha256": "c1909dafd35153404c88cdefcc2b293fdc79c43a072fcdc32a23ab8da09eec8b",
+          "health": 94,
+          "magic": 19,
+          "kratos_xyz": [
+            -3232.166259765625,
+            735.9999389648438,
+            -1372.399658203125
+          ],
+          "left_statue_xyz": [
+            -3208.119140625,
+            735.9999389648438,
+            -1321.67822265625
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "event_fields": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7015.1328125,
+            "left_spawner_2": 7015.1328125,
+            "right_spawner_1": 7015.1328125,
+            "right_spawner_2": 7015.1328125,
+            "left_destruction": null,
+            "right_destruction": null,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7015.1328125
+          },
+          "frames": 348,
+          "stop": [
+            18789,
+            92443810725,
+            "frame limit reached"
+          ],
+          "plan": "method/ref-guards-grabs.json",
+          "seed_sha256": "97030d3328dd414fd84a6d77e6879bffc0b10ffec18eda3f786aeefda1806909",
+          "captures": [
+            {
+              "member": "pcsx2/ref-floor-grab/frames/God of War_frame18450.png",
+              "sha256": "00a29a17915feb2589ea48e446c4546a601b2f8d476edd83bb2c20190a286ca5"
+            },
+            {
+              "member": "pcsx2/ref-floor-grab/frames/God of War_frame18630.png",
+              "sha256": "6a884ce42b840080578c1912339474331b88db2a427da1fa907481c2197223b6"
+            },
+            {
+              "member": "pcsx2/ref-floor-grab/frames/God of War_frame18765.png",
+              "sha256": "e0eac0e71f4c090a571a1dc5a19e9f03a040bd5e93b2f981e89b2001ad0d1eff"
+            }
+          ]
+        },
+        "ref-poseidon": {
+          "frame": 18961,
+          "sha256": "e9a7da36b76925d5779917fb6e58ecb852f00859243bded9d4f218e5ecaeb7b1",
+          "health": 94,
+          "magic": 19,
+          "kratos_xyz": [
+            -3227.2900390625,
+            735.9999389648438,
+            -1376.94873046875
+          ],
+          "left_statue_xyz": [
+            -3208.119140625,
+            735.9999389648438,
+            -1321.67822265625
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "event_fields": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7015.1328125,
+            "left_spawner_2": 7015.1328125,
+            "right_spawner_1": 7015.1328125,
+            "right_spawner_2": 7015.1328125,
+            "left_destruction": null,
+            "right_destruction": null,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7015.1328125
+          },
+          "frames": 172,
+          "stop": [
+            18961,
+            93290071365,
+            "frame limit reached"
+          ],
+          "plan": "method/ref-poseidon.json",
+          "seed_sha256": "c1909dafd35153404c88cdefcc2b293fdc79c43a072fcdc32a23ab8da09eec8b",
+          "captures": [
+            {
+              "member": "pcsx2/ref-poseidon/frames/God of War_frame18792.png",
+              "sha256": "b82a69d8b5bb56878105d25d8c80962dbe91d8d68f59b583c7442d886c6e44d9"
+            },
+            {
+              "member": "pcsx2/ref-poseidon/frames/God of War_frame18888.png",
+              "sha256": "e3fe406f3bde8bcd2817e27b4ef1d2b697396befe7f9dd92fe4ef0f5ac922615"
+            },
+            {
+              "member": "pcsx2/ref-poseidon/frames/God of War_frame18960.png",
+              "sha256": "73caeaa849864472ef376e60156156f92610e56992296f9eda7ce0bac15e4dd2"
+            }
+          ]
+        },
+        "ref-wall-depth": {
+          "frame": 18624,
+          "sha256": "b496dc6dc8cccbd6fbd27e395f01d4a94cb0dbc4493b5e35de1971d6c5b36118",
+          "health": 94,
+          "magic": 19,
+          "kratos_xyz": [
+            -3233.72705078125,
+            735.9999389648438,
+            -1321.678955078125
+          ],
+          "left_statue_xyz": [
+            -3208.126953125,
+            735.9999389648438,
+            -1321.678955078125
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "event_fields": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7015.1328125,
+            "left_spawner_2": 7015.1328125,
+            "right_spawner_1": 7015.1328125,
+            "right_spawner_2": 7015.1328125,
+            "left_destruction": null,
+            "right_destruction": null,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7015.1328125
+          },
+          "frames": 183,
+          "stop": [
+            18624,
+            91631990925,
+            "frame limit reached"
+          ],
+          "plan": "method/ref-wall-approach.json",
+          "seed_sha256": "97030d3328dd414fd84a6d77e6879bffc0b10ffec18eda3f786aeefda1806909",
+          "captures": [
+            {
+              "member": "pcsx2/ref-wall-depth/frames/God of War_frame18450.png",
+              "sha256": "7edb7a908541bf09f301d21523ca268ce930cfa4569a7b9537fe52cae470eeb1"
+            },
+            {
+              "member": "pcsx2/ref-wall-depth/frames/God of War_frame18540.png",
+              "sha256": "73efe53b2a4d54640ff69dc6f0d8ddd11c920f01df228ef528b653550580f71d"
+            },
+            {
+              "member": "pcsx2/ref-wall-depth/frames/God of War_frame18600.png",
+              "sha256": "cc8ed47bdddf03253d90c32e700247f04204d5827858881b017197f4a457cc24"
+            }
+          ]
+        },
+        "ref-wall-sweep": {
+          "frame": 18950,
+          "sha256": "83833bdc62363fd49721ecccf554bfa6f07f1eabb2f9edcfc9252fe10f1ed0ec",
+          "health": 94,
+          "magic": 19,
+          "kratos_xyz": [
+            -3271.281494140625,
+            735.9999389648438,
+            -1313.97412109375
+          ],
+          "left_statue_xyz": [
+            -3245.966064453125,
+            735.9999389648438,
+            -1313.5911865234375
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "event_fields": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7015.1328125,
+            "left_spawner_2": 7015.1328125,
+            "right_spawner_1": 7015.1328125,
+            "right_spawner_2": 7015.1328125,
+            "left_destruction": null,
+            "right_destruction": null,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7015.1328125
+          },
+          "frames": 326,
+          "stop": [
+            18950,
+            93235950045,
+            "frame limit reached"
+          ],
+          "plan": "method/ref-wall-sweep.json",
+          "seed_sha256": "b496dc6dc8cccbd6fbd27e395f01d4a94cb0dbc4493b5e35de1971d6c5b36118",
+          "captures": [
+            {
+              "member": "pcsx2/ref-wall-sweep/frames/God of War_frame18630.png",
+              "sha256": "42bc62480908f2ee1330627733bdcfce38c94d29c7bea7a3f5ed171d932fc266"
+            },
+            {
+              "member": "pcsx2/ref-wall-sweep/frames/God of War_frame18810.png",
+              "sha256": "65e4fc158f210464a3cfa01da6d27a405225ac796f97f9311c22998dd62687cb"
+            },
+            {
+              "member": "pcsx2/ref-wall-sweep/frames/God of War_frame18945.png",
+              "sha256": "a400454cd48455218e4645108405803440c5bffa6fdf3aa054e7f13bf1d2eba0"
+            }
+          ]
+        },
+        "ref-far-side": {
+          "frame": 19142,
+          "sha256": "5197a4127c3b10898a42aabc5e206083dcce2450ffe4b56061d45a6408429b2d",
+          "health": 94,
+          "magic": 19,
+          "kratos_xyz": [
+            -3271.565185546875,
+            735.9999389648438,
+            -1313.5906982421875
+          ],
+          "left_statue_xyz": [
+            -3245.966064453125,
+            735.9999389648438,
+            -1313.5911865234375
+          ],
+          "right_statue_xyz": [
+            -3053.573486328125,
+            735.9999389648438,
+            -1763.1324462890625
+          ],
+          "event_fields": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": null,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "left_spawner_1": 7015.1328125,
+            "left_spawner_2": 7015.1328125,
+            "right_spawner_1": 7015.1328125,
+            "right_spawner_2": 7015.1328125,
+            "left_destruction": null,
+            "right_destruction": null,
+            "left_camera": null,
+            "right_camera": null,
+            "room_entry": 7015.1328125
+          },
+          "frames": 192,
+          "stop": [
+            19142,
+            94180613085,
+            "frame limit reached"
+          ],
+          "plan": "method/ref-far-side.json",
+          "seed_sha256": "83833bdc62363fd49721ecccf554bfa6f07f1eabb2f9edcfc9252fe10f1ed0ec",
+          "captures": [
+            {
+              "member": "pcsx2/ref-far-side/frames/God of War_frame18960.png",
+              "sha256": "e655fc5f067f63184a1fdaf46bc2a56eeb55e4f170db9617dcb0720b65ea4e78"
+            },
+            {
+              "member": "pcsx2/ref-far-side/frames/God of War_frame19050.png",
+              "sha256": "0d79cd6cc2fcb2efbdadc849c1682a4d1f50b9d3220bef84f75d51bf5359f5d8"
+            },
+            {
+              "member": "pcsx2/ref-far-side/frames/God of War_frame19140.png",
+              "sha256": "03af720cce2eecc0fe25412a6e826cccecb96b484d5aac8d85ae513d28c98a3e"
+            }
+          ]
+        }
+      },
+      "continuation_checkpoint": {
+        "frame": 19142,
+        "sha256": "5197a4127c3b10898a42aabc5e206083dcce2450ffe4b56061d45a6408429b2d",
+        "health": 94,
+        "magic": 19,
+        "kratos_xyz": [
+          -3271.565185546875,
+          735.9999389648438,
+          -1313.5906982421875
+        ],
+        "left_statue_xyz": [
+          -3245.966064453125,
+          735.9999389648438,
+          -1313.5911865234375
+        ],
+        "right_statue_xyz": [
+          -3053.573486328125,
+          735.9999389648438,
+          -1763.1324462890625
+        ],
+        "event_fields": {
+          "right_entry": 7136.14306640625,
+          "right_exit": null,
+          "right_wrong_entry": null,
+          "right_wrong_exit": null,
+          "left_entry": null,
+          "left_exit": null,
+          "left_wrong_entry": null,
+          "left_wrong_exit": null,
+          "left_spawner_1": 7015.1328125,
+          "left_spawner_2": 7015.1328125,
+          "right_spawner_1": 7015.1328125,
+          "right_spawner_2": 7015.1328125,
+          "left_destruction": null,
+          "right_destruction": null,
+          "left_camera": null,
+          "right_camera": null,
+          "room_entry": 7015.1328125
+        },
+        "label": "ref-far-side",
+        "bytes": 15377870,
+        "state_member": "pcsx2/ref-far-side/reference-end.p2s"
+      }
+    }
+  },
+  "observations": [
+    "The original scene handlers associate Hole1 with the right opening and Hole2 with the left, with distinct entry and exit sensors for the wrong statue. The reads verify the original handler assignments in both runtimes.",
+    "The early right-opening controls begin with the event field unset. The field is populated after the right pedestal reaches the wall in C1085 on PCSX2 and C1086 on Reloaded. It has the same value at the rafter approach in C1096 and throughout the new replays. Right exit remains unset.",
+    "The native facing adjustment restores the 25.6-unit grip alignment. The direct wall approach puts the pedestals within 0.01 game unit in the two runtimes at their separate stops. The later lateral and angled attempts keep both left entry fields unset, including the wrong-statue entry fields.",
+    "The PCSX2 defense and grab controls and the attempt to cast Poseidon's Rage keep the same magic count and spawn and destruction fields as the PCSX2 start. Earlier native controls show that the destruction and spawner fields can change during combat."
+  ],
+  "remaining": [
+    "Reach the left sensor with the pedestal, verify the subsequent spawning behavior and cross the rafters to the next in-game save."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1104-athens-harpy-state/C1104-athens-harpy-state-proof.zip",
+    "sha256": "e7904a93bf611afcf729dbf6051bf9dfc8c701aa8c29348dfca2104829ef4507",
+    "bytes": 66799035,
+    "files": 121
+  },
+  "verifier": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1104-athens-harpy-state/record.py",
+    "sha256": "6ce94c7fc3158fdfbca442f1cba6dd30592d4f5dcea46b13f470a1a95d7f23a7"
+  },
+  "scratch": {
+    "budget_bytes": 1488977920,
+    "allocated_bytes_moved": 851615744
+  },
+  "reproduction": [
+    "Retain the C1103 proof, C1049 cards, C1101 profile, C417 reference worker, and the C1051, C1084, C1085, C1086 and C1096 proofs for the before-and-after controls.",
+    "Keep the earlier case methods and their transitive imports. Restore this archived method alongside them in a fresh sibling and use scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1420 --reserve-mib 18432 --prefix ps2-c1104-mac.",
+    "Run prepare, replay each side in selection order, run measure.py, then seal and retire scratch. Regenerate this evidence with the separately pinned verifier and the public output file absent."
+  ]
+}
