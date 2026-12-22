@@ -93,6 +93,16 @@ visibilidade na RAM EE e o instante da captura. O mesmo save do jogo não
 alinha a memória inteira, o histórico de animação/IA ou os clocks de dois
 boots. Contadores absolutos, paradas e diferenças permanecem registrados.
 
+O C1111 usa o mesmo estado inicial, cartão e 211 quadros de entrada no
+PCSX2 2.8.2, com e sem abertura de um novo processo no quadro relativo
+111. Os 211 registros de controle, o quadro final e o ciclo EE final
+coincidem.
+Sete dos 16 membros do snapshot diferem, incluindo 102.877 bytes da RAM EE.
+O snapshot contínuo do Reloaded coincide byte a byte com o resultado
+segmentado do C1110. O histórico de retomadas integra a identificação
+da execução de referência nas comparações de estado.
+[Controle de continuidade](evidence/gow1-athens-transverse-beam-c1111.json).
+
 A primeira calibração mantém quatro valores analógicos distintos e lê os
 32 MiB inteiros de RAM EE em três fases, com troca de padrão como controle.
 As cópias aparecem nas mesmas posições; as janelas completas de 128 bytes

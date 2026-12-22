@@ -93,6 +93,15 @@ capture time. Loading the same in-game save does not align whole memory,
 animation/AI history or clocks across two boots. Absolute counters, stops
 and differences remain recorded.
 
+C1111 uses the same initial state, card and 211 input frames in PCSX2
+2.8.2, with and without opening a fresh process at relative frame 111.
+The 211 controller records, final frame and final EE cycle match.
+Seven of the 16 snapshot members differ, including 102,877 bytes of
+EE RAM. The continuous Reloaded snapshot matches the segmented C1110
+result byte for byte. State comparisons record the reference run's
+resume history as part of its identity.
+[Continuity control](../evidence/gow1-athens-transverse-beam-c1111.json).
+
 The first calibration holds four distinct analog values and reads the full
 32 MiB of EE RAM at three phases, with a pattern switch as a control. Copies
 appear at identical addresses; complete 128-byte windows retain differences

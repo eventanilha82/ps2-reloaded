@@ -682,9 +682,16 @@ diagonal input takes both onto the transverse beam with health intact
 through the turn. In longer attempts, both end up hanging or fall to
 the floor. The centered controls with and without L1 finish with
 65 health in Reloaded and 91 in PCSX2, down from 70 and 92.
-Clearing the hall and completing the crossing remain open.
+In new resumes, both return to the center of the beam from opposite
+edges and reach the second junction. Attempting the right turn into
+the broken span leaves both hanging. With the leftward input, the
+final positions lie more than 140 game units beyond the junction
+along X. Reloaded finishes on the beam. The retained PCSX2 capture at
+frame 22,144 shows Kratos on the floor. Clearing the hall and completing
+the crossing remain open.
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
+[Second junction](../evidence/gow1-athens-transverse-beam-c1111.json).
 [Hall entrance](../evidence/gow1-athens-temple-interior-c1050.json) · [Pool crossing](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Altar steps](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Right statue](../evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Left statue descent](../evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alignment](../evidence/gow1-athens-harpy-hall-left-contact-c1091.json) · [Gate passage](../evidence/gow1-athens-harpy-hall-gate-lift-c1093.json) · [First rafter](../evidence/gow1-athens-rafters-entry-c1094.json).
 
 Both also lift the side door and trigger the first wave. Combat remains

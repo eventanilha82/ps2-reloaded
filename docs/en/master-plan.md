@@ -1528,6 +1528,14 @@ open while independent work may continue.
   EE cycles between saved states differ by at most five across the
   nine pairs. Both cards and entry events are preserved.
   [C1110](../evidence/gow1-athens-rafter-turn-c1110.json).
+  C1111 restores height from opposite edges and reaches the second
+  junction in both runtimes at Y 992.006. Continuing along the transverse
+  beam leaves Reloaded on the beam and PCSX2 on the floor. Continuous
+  Reloaded replay matches the segmented C1110 snapshot byte for byte.
+  On PCSX2, matching controller records, final frame and final cycle
+  coexist with differences in EE RAM and other snapshot members after
+  an intermediate resume.
+  [C1111](../evidence/gow1-athens-transverse-beam-c1111.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
