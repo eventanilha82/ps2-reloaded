@@ -181,6 +181,11 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   conserva sete arquivos de cache e persistência. O ensaio de pacote
   pode selecionar esse perfil pelo fluxo manual de CI no Linux e Windows.
   [C1059](evidence/macos-package-default-recovery-c1059.json).
+  O C1114 qualifica a atualização manual do pacote macOS no mesmo caminho,
+  de `5e4574b` para `677d06f`, com os dois caches de GoW preservados.
+  O manifesto misto é recusado e as duas reaberturas em 2× com o novo
+  pacote repetem ciclos e contadores.
+  [C1114](evidence/macos-native-default-retail-upgrade-c1114.json).
   No mesmo ZIP, o C1097 verifica os perfis GS/Metal e Web Recomp dos
   dois GoWs e preserva os 58 arquivos preexistentes nos estados isolados.
   [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json).

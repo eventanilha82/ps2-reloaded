@@ -131,6 +131,12 @@ fluxo padrão em GS/Metal. Em ISO sintética, a seleção explícita
 de save e alcança `Exit` com os valores EE de referência.
 [C1058](evidence/macos-retail-default-cache-c1058.json).
 
+Na atualização macOS ARM64 C1114, `verify` e `run` usam `--native-gs`
+com o pacote `5e4574b`. Após instalar `677d06f` no mesmo caminho,
+os comandos padrão selecionam os mesmos caches GS/Metal de GoW I e II.
+Os quatro boots de 1.500 quadros em 2× preservam os cartões de teste.
+[C1114](evidence/macos-native-default-retail-upgrade-c1114.json).
+
 O C1097 extrai o mesmo ZIP e reúne os dois perfis verificados de cada
 GoW em estado isolado. `verify` seleciona GS/Metal por padrão e
 `--legacy-gs verify` valida Web Recomp. A ausência do recibo selecionado

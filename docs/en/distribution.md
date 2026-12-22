@@ -753,6 +753,13 @@ ZIP in the repair test. Both replays with Metal and `web-recomp` complete
 eight frames and 40,402,403 cycles, with the cache and card intact.
 [C1059](../evidence/macos-package-default-recovery-c1059.json).
 
+C1114 replaces package `5e4574b` with `677d06f` in the same prepared
+offline macOS ARM64 installation. The verifier rejects a mixed manifest.
+The manual upgrade preserves both test cards, five cache files per game,
+and one marker by SHA-256 and mtime. Both GoWs reopen in Metal at 2× with
+matching cycles and GS counters after 1,500 frames.
+[C1114](../evidence/macos-native-default-retail-upgrade-c1114.json).
+
 The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
 in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save
 and cache markers. In a separate test on prepared Debian under Rosetta,

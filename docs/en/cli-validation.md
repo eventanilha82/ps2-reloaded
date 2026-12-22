@@ -128,6 +128,12 @@ ordinary GS/Metal flow. With a synthetic ISO, `--legacy-gs` reopens an
 existing Web Recomp build, preserves its save marker and reaches `Exit`
 with the reference EE values. [C1058](../evidence/macos-retail-default-cache-c1058.json).
 
+In the C1114 macOS ARM64 upgrade, `verify` and `run` use `--native-gs`
+with package `5e4574b`. After installing `677d06f` at the same path,
+the ordinary commands select the same GoW I and II GS/Metal caches.
+The four 1,500-frame boots at 2× preserve the test cards.
+[C1114](../evidence/macos-native-default-retail-upgrade-c1114.json).
+
 C1097 extracts the same ZIP and places both verified profiles for each
 GoW in isolated state. `verify` selects GS/Metal by default, and
 `--legacy-gs verify` checks Web Recomp. A missing selected receipt or

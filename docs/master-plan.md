@@ -3510,6 +3510,10 @@ esticar a saída não atende ao critério.
 - [ ] Qualificar a instalação limpa e a recuperação de atualização em
   máquinas de usuário. Os ensaios atuais cobrem o reparo manual e a
   migração do cache. [Atualização dos GoWs](evidence/macos-2a10dd4-upgrade.json).
+  No C1114, o Mac preparado aplica `677d06f` sobre `5e4574b`. A opção
+  explícita do pacote antigo e os comandos padrão do novo reabrem os
+  mesmos caches dos dois GoWs, com 13 arquivos de cache e persistência
+  preservados. [C1114](evidence/macos-native-default-retail-upgrade-c1114.json).
   O C1057 passa abertura, reparo e atualização a partir de `5e4574b` em VM
   Windows x86_64 limpa e offline, com os marcadores conservados.
   [C1057](evidence/windows-native-default-package-c1057.json).

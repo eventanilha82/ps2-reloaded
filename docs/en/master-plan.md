@@ -3473,6 +3473,10 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
+  In C1114, the prepared Mac upgrades `5e4574b` to `677d06f`. The older
+  package's explicit option and the new package's ordinary commands reopen
+  the same GoW caches and preserve 13 cache and persistence files.
+  [C1114](../evidence/macos-native-default-retail-upgrade-c1114.json).
   C1057 passes launch, repair and upgrade from `5e4574b` in a clean,
   offline Windows x86_64 VM and preserves the persistence markers.
   [C1057](../evidence/windows-native-default-package-c1057.json).

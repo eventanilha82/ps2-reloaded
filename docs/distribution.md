@@ -752,6 +752,13 @@ depois da restauração do mesmo ZIP. Os dois replays em Metal com `web-recomp`
 completam oito quadros e 40.402.403 ciclos, com cache e cartão intactos.
 [C1059](evidence/macos-package-default-recovery-c1059.json).
 
+O C1114 substitui o pacote `5e4574b` pelo `677d06f` na mesma instalação
+macOS ARM64 preparada e offline. O verificador recusa o manifesto misto.
+A migração manual preserva por SHA-256 e mtime os dois cartões de teste,
+cinco arquivos de cache por jogo e um marcador. Os dois GoWs reabrem
+em Metal 2× com os mesmos ciclos e contadores do GS após 1.500 quadros.
+[C1114](evidence/macos-native-default-retail-upgrade-c1114.json).
+
 O TAR.GZ Linux x86_64 de `677d06f` abre e passa no reparo em um Debian
 amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de
 save e cache. Em outro ensaio, com ferramentas preparadas no Debian sob

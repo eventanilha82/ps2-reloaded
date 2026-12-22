@@ -1,0 +1,137 @@
+{
+  "id": "C1114",
+  "scope": "Same-path offline macOS ARM64 upgrade of two prepared native GoW caches. Manual managed-file replacement on a prepared Mac with ad hoc signatures.",
+  "predecessor_package_SHA256": "0f432dce234bdf378900aa2f91496aad2a1c22f9ffc2daa50a35ab6a6475e230",
+  "candidate_package_SHA256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+  "predecessor_uses_explicit_native_gs": true,
+  "candidate_uses_ordinary_cli": true,
+  "migration": {
+    "from_source": "5e4574b5f548323f7a08ca56b12494b95f42d788",
+    "to_source": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+    "platform": "macos-aarch64",
+    "from_launcher_SHA256": "2cde2203ca692b3ae7c08a7ec36391af222736aa1ac8e556b4accd128a5421bf",
+    "to_launcher_SHA256": "c94e5a2fe82f3e7fc0233df395f9301d8e01ae9683418d6af335c25f2546d753",
+    "mixed_manifest_rejected": true,
+    "changed_managed_files": 36,
+    "added_managed_files": 84,
+    "retired_managed_files": 0,
+    "cached_boot_frames": 8,
+    "preserved_cached_and_persistent_files": 13,
+    "preserved_SHA256_and_mtime": true,
+    "before": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 42295515,
+        "log_SHA256": "6d94a97ca33d4f681d479ed924b07aee93e1d7a3459db4091cbcc67d146f3cd6"
+      },
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 42295401,
+        "log_SHA256": "d3100417a3f0a3162fcb84c39bf27d1624ccbdb0b0592ce4a896745395b3df58"
+      }
+    ],
+    "after": [
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 42295515,
+        "log_SHA256": "11fe4cdd344dc30ccebe4bd6ef0fbad29f5416442dda634bb708827f3f4e1faf"
+      },
+      {
+        "backend": "metal",
+        "spu2": "web-recomp",
+        "cycles": 42295401,
+        "log_SHA256": "48aecb750bc4a288dbdd7b04287cf04efd926093ee7676520759e34e699be989"
+      }
+    ]
+  },
+  "game_cache_sources": {
+    "gow1": {
+      "cache_source": "docs/evidence/gow1-hydra-long-route-aot-c681.json",
+      "input_ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "runner_SHA256": "fd75a7629f71732b2364766a4637878cae34f3c3b11ead5468adc214409dac8f",
+      "AOT_library_SHA256": "b5d46ada8496762732d741e260756a58604ca74043e87764cb160ebb2d36bbef",
+      "card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+    },
+    "gow2": {
+      "cache_source": "docs/evidence/gow2-theseus-vu-aot-c726.json",
+      "input_ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "runner_SHA256": "b3eeffff1c579af9d6ee769a4934c7416a3996d647ddbf163a263c60d98b9f82",
+      "AOT_library_SHA256": "8d8e6cae992cbdf603eaab3375c6554adf274a59d28f4fd760914d846b6d7aba",
+      "card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+    }
+  },
+  "boot_frames": 1500,
+  "scale": 2,
+  "headless": true,
+  "audio": "SDL dummy",
+  "retail_before": {
+    "gow1": {
+      "cycles": 7383114367,
+      "GS": [
+        1500,
+        191590993,
+        14707134,
+        0
+      ],
+      "VU1_interpreted_calls": 0
+    },
+    "gow2": {
+      "cycles": 7383114363,
+      "GS": [
+        1500,
+        290150480,
+        4867770,
+        0
+      ],
+      "VU1_interpreted_calls": 0
+    }
+  },
+  "retail_after": {
+    "gow1": {
+      "cycles": 7383114367,
+      "GS": [
+        1500,
+        191590993,
+        14707134,
+        0
+      ],
+      "VU1_interpreted_calls": 0
+    },
+    "gow2": {
+      "cycles": 7383114363,
+      "GS": [
+        1500,
+        290150480,
+        4867770,
+        0
+      ],
+      "VU1_interpreted_calls": 0
+    }
+  },
+  "original_inputs_preserved": true,
+  "verified_processes": 21,
+  "method": ".work/m7-closeout/2026-12-22/C1114-macos-native-default-retail-upgrade/upgrade.py",
+  "test_card_source": "C621 offline test copies",
+  "retail_log_SHA256": {
+    "gow1": {
+      "predecessor": "e90d78c1f15cbd77b4728a795cdb196c8267af346b1669da48e1823400010eda",
+      "candidate": "bdb0fa262fde20f204bc40173a8869eaccdd9223e2ae69cdcae8bc1d99d8cbe1"
+    },
+    "gow2": {
+      "predecessor": "9809fd8e69a4792d9bd03f58dc1c2e6c8bb5f804f55f7e24977250b35995517f",
+      "candidate": "ce1dc41f34509d7707eb7a14b44686e6bdd53e6208112dda8fef86a72de3c766"
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-22/C1114-macos-native-default-retail-upgrade/C1114-macos-native-default-retail-upgrade-proof.zip",
+    "sha256": "d94f3320b83e4f6d77839abedb5243bd33103090bb9cae00a8e031891abfbf0b",
+    "bytes": 45622,
+    "entries": 76
+  },
+  "scratch_allocated_bytes_moved_to_trash": 401297408
+}
