@@ -1358,6 +1358,32 @@ suspended. This retains separate physical acceptance, distinct from the
 explicitly indeterminate V2/V3 components. The decoder and earlier strict
 diagnostic remain unchanged. [Proof and limits](../evidence/vif-fill-selection.json).
 
+## VIF and VU data pointers
+
+C1115 limits the VIF1 transfer from TOPS to TOP to ten bits when a
+microprogram starts. The interpreter and AOT share the `XTOP` and
+`XITOP` accessors. VU0 reads eight bits through `XITOP`. The manual
+specifies ten bits for the ITOP and ITOPS registers visible to the EE.
+The accessors also bound stored values from earlier runtime snapshots.
+[EE manual, pp. 130–135](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=130)
+
+    python3 scripts/ee_reference_smoke.py --suite vif-pointer
+
+The fixture exercises `MSCAL`, `MSCALF` and `MSCNT` across the
+1,024-address VU1 boundary. It reads the EE registers, records `XTOP`
+and `XITOP` from the running microprogram, and checks absolute and relative
+UNPACK destinations. All ten pointer mismatches are corrected. The AOT
+and four VU dispatch controls agree across all 2,944 bytes, including the
+canaries. The earlier 570 observations and 370 state and execution checks pass.
+The runner produced by `build-gs` reproduces the same mailbox on GS/Metal
+at 2×, with thirteen interpreted VU1 invocations.
+
+The receipt retains both original PCSX2 mailboxes. The reference
+narrows VIF0 ITOP and ITOPS in the two overflow sequences. The gate uses
+the documented values for those EE-visible fields. TOPS overflow, the fill
+latch and hardware queue timing retain separate acceptance.
+[C1115](../evidence/vif-buffer-pointers-c1115.json)
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's

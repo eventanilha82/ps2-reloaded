@@ -1375,6 +1375,33 @@ Esse caso mantém uma pendência física própria, distinta das componentes
 V2/V3 explicitamente indeterminadas. O decoder e o diagnóstico estrito
 anterior permanecem inalterados. [Prova e limites](evidence/vif-fill-selection.json).
 
+## Ponteiros de dados do VIF e da VU
+
+C1115 limita a cópia de TOPS para TOP no VIF1 a dez bits ao iniciar um
+microprograma. O interpretador usa os mesmos acessores do AOT para
+`XTOP` e `XITOP`. A VU0 lê oito bits por `XITOP`. O manual especifica dez
+bits para os registradores ITOP e ITOPS que o EE lê. Os acessores também
+limitam os valores de estados gravados pelo runtime anterior.
+[Manual do EE, pp. 130–135](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=130)
+
+    python3 scripts/ee_reference_smoke.py --suite vif-pointer
+
+A fixture cruza `MSCAL`, `MSCALF` e `MSCNT` com o limite dos 1.024
+endereços da VU1. Lê os registradores no EE, guarda os valores de
+`XTOP` e `XITOP` escritos pelo microprograma e confere os destinos de
+UNPACK absoluto e relativo. As dez palavras divergentes de ponteiros
+ficam corretas. O AOT e os quatro controles de despacho da VU coincidem
+nos 2.944 bytes, incluindo os canários. A matriz anterior de 570
+observações e os 370 controles de estado e execução também passam.
+O runner gerado por `build-gs` reproduz o mesmo mailbox em GS/Metal 2×,
+com as treze execuções VU1 no interpretador.
+
+O recibo conserva os dois mailboxes originais do PCSX2. A referência
+estreita ITOP e ITOPS do VIF0 nas duas sequências de overflow. O teste usa
+os valores documentados desses campos para a leitura pelo EE. Overflow
+de TOPS, latch de preenchimento e timing de filas em console mantêm
+validação própria. [C1115](evidence/vif-buffer-pointers-c1115.json)
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

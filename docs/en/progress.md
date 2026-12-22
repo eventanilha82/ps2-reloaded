@@ -84,6 +84,12 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   [Restart comparison with matched inputs](../evidence/gow2-theseus-matched-retry-c720.json) ·
   [Checkpoint resumes](../evidence/gow2-theseus-resume-c1004.json) ·
   [M5 criteria](master-plan.md#m5--differential-validation).
+- **VIF/VU pointers.** C1115 corrects VU1 TOP/XTOP and VU0 XITOP.
+  Ten sequences verify 2,944 bytes in all five VU dispatch modes and on
+  the GS/Metal 2× runner with interpreted VU. The 570 UNPACK observations
+  and 370 state and execution checks also pass. Hardware fill and timing
+  checks remain open.
+  [C1115](../evidence/vif-buffer-pointers-c1115.json).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
   The owner confirmed GoW II startup at 2× in the `9fcb76b` package. The

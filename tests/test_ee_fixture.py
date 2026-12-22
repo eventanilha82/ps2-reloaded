@@ -29,6 +29,7 @@ from vif_fixture import fixture as vif_fixture, expected_mailbox as vif_expected
 from vif_partial_fixture import fixture as vif_partial_fixture, expected_mailbox as vif_partial_expected_mailbox
 from vif_stream_fixture import fixture as vif_stream_fixture, expected_mailbox as vif_stream_expected_mailbox
 from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox as vif_formats_expected_mailbox
+from vif_pointer_fixture import encode_mailbox as vif_pointer_mailbox, fixture as vif_pointer_fixture
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
 from vif_tag_fixture import fixture as vif_tag_fixture
 from vif_tag_fixture import packed_fixture as vif_tag_packed_fixture, TAGS as VIF_TAGS
@@ -317,6 +318,30 @@ class EeReferenceTests(unittest.TestCase):
                           ("dma_fixture.py", "transport_generator_sha256"),
                           ("vif_fixture.py", "input_format_table_sha256")]:
             self.assertEqual(hashlib.sha256((ROOT / "tests" / name).read_bytes()).hexdigest(), frozen[key])
+
+    def test_vif_pointer_preserves_raw_reference_and_documented_widths(self):
+        elf, layout = vif_pointer_fixture()
+        frozen = json.loads((ROOT / "tests/fixtures/vif-pointer-reference.json").read_text())
+        self.assertEqual(hashlib.sha256(elf).hexdigest(), frozen["elf_sha256"])
+        canonical = json.dumps(layout, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), frozen["layout_canonical_sha256"])
+        reference = frozen["reference_observations"]
+        expected = frozen["observations"]
+        for observations, key in [(reference, "reference_mailbox_sha256"), (expected, "mailbox_sha256")]:
+            raw = vif_pointer_mailbox(observations, layout)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), frozen[key])
+            self.assertEqual(raw[-16:], b"\xA5" * 16)
+        differences = {(name, field): (value, expected[name][field])
+                       for name, row in reference.items() for field, value in row.items()
+                       if expected[name][field] != value}
+        self.assertEqual(differences, {
+            ("vif0-overflow-call", "ITOPS"): (0xA5, 0x3A5),
+            ("vif0-overflow-call", "ITOP"): (0xA5, 0x3A5),
+            ("vif0-overflow-continue", "ITOPS"): (0xFE, 0x2FE),
+            ("vif0-overflow-continue", "ITOP"): (0xFE, 0x2FE),
+        })
+        self.assertEqual(expected["vif1-before-wrap-latch"]["TOPS"], 0x400)
+        self.assertEqual(expected["vif1-wrap-continue"]["TOP"], 0x3FE)
 
     def test_vif_formats_batches_preserve_transport_and_separate_oracles(self):
         elf, first = vif_formats_fixture()

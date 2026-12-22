@@ -1,9 +1,9 @@
-# VIF transfers, partial NUM, MARK/IRQ and source-tag transport.
+# VIF transfers, partial NUM, MARK/IRQ, source-tag transport and TOP.
 # Published ISC ps2autotests data; shared decoder retained, no per-game rule.
 [[files]]
 path = "vif.cpp"
 before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
-after_sha256 = "cee6386c05e9a6b677bf707b52615c944f056c6ed8a5ad7643e1f16b81a01d6f"
+after_sha256 = "0793a0c54b11e575df083017537aeaef8649f958ed8fbf85df953aff65baf312"
 [[files.edits]]
 before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
 after = '''std::uint32_t cycle_width(const Unit &u) {
@@ -140,6 +140,18 @@ void transfer_words(int unit, const std::uint8_t *data, std::uint32_t count) {
 void transfer(int unit, const std::uint8_t *data, std::uint32_t qwc) {
     transfer_words(unit, data, qwc * 4);
 }
+'''
+
+[[files.edits]]
+before = '''        u.top = u.tops;
+'''
+after = '''        u.top = u.tops & 0x3FFu;
+'''
+
+[[files.edits]]
+before = '''    case 0xE0: return u.top;
+'''
+after = '''    case 0xE0: return u.top & 0x3FFu;
 '''
 
 [[files]]

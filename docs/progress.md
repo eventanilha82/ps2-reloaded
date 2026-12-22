@@ -84,6 +84,12 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   [Comparação do reinício com os mesmos comandos](evidence/gow2-theseus-matched-retry-c720.json) ·
   [Retomada dos checkpoints](evidence/gow2-theseus-resume-c1004.json) ·
   [Critérios M5](master-plan.md#m5--validação-diferencial).
+- **Ponteiros VIF/VU.** O C1115 corrige TOP/XTOP da VU1 e XITOP da VU0.
+  As dez sequências conferem 2.944 bytes nos cinco modos de despacho da
+  VU e no runner GS/Metal 2× com VU interpretada. Também passam as 570
+  observações de UNPACK e os 370 controles de estado e execução. Faltam
+  os controles físicos de preenchimento e timing.
+  [C1115](evidence/vif-buffer-pointers-c1115.json).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
   proprietário confirmou a abertura de GoW II em 2× no pacote `9fcb76b`.

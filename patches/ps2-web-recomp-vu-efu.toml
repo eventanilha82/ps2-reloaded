@@ -1,10 +1,10 @@
-# Share native VU flags arithmetic and preserve EFU result timing.
+# Share native VU flags arithmetic, preserve EFU timing and read VIF pointers.
 # PS2 Web Recomp e026b971324068773eed88bf502437de9e581b6b (MIT).
 
 [[files]]
 path = "vu_micro.cpp"
 before_sha256 = "ea8ccd483c0d646126387a4e499c3afbb1e4e2d5c11d05204dd35e51df673f06"
-after_sha256 = "462e234ee89b8b33c1eda781cb89510d3e26a2bcab8ad7792ccfa5327fec5145"
+after_sha256 = "1678441aefe2d56b7cf816db3778cf354ce5b8130fea80e9edff7a7a7f63b0e4"
 
 [[files.edits]]
 before = '''        case 0x78: r.p = f2u(std::sqrt(std::fabs(u2f(r.vf[fs].w[fsf])))); break;
@@ -533,3 +533,19 @@ after = '''    vuops::FlagPipe pipe;
     std::uint32_t pc = address & u.code_mask, npc = (pc + 8u) & u.code_mask;
     bool ending = false;
     BranchView view;'''
+
+[[files.edits]]
+before = '''        case 0x68: store_vi(r, it, g_top[u.n]); break;
+        case 0x69: store_vi(r, it, g_itop[u.n]); break;
+'''
+after = '''        case 0x68: store_vi(r, it, vu::top(u.n)); break;
+        case 0x69: store_vi(r, it, vu::itop(u.n)); break;
+'''
+
+[[files.edits]]
+before = '''std::uint32_t top(int unit) { return g_top[unit]; }
+std::uint32_t itop(int unit) { return g_itop[unit]; }
+'''
+after = '''std::uint32_t top(int unit) { return g_top[unit] & 0x3FFu; }
+std::uint32_t itop(int unit) { return g_itop[unit] & (unit == 0 ? 0xFFu : 0x3FFu); }
+'''

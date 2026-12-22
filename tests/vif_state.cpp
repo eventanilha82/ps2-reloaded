@@ -5,6 +5,8 @@
 #include "gs/queue.hpp"
 #include "ps2/memory.hpp"
 #include "ps2/state.hpp"
+#include "ps2/vu_ops.hpp"
+#include "vu_micro.hpp"
 #include <array>
 #include <cstdio>
 #include <stdexcept>
@@ -78,6 +80,27 @@ void restore(const std::vector<std::uint8_t> &bytes) {
     ps2::state::Reader reader(bytes.data(), bytes.size());
     reader.set_version(7);
     ps2::vif::state(reader);
+}
+void pointer_state() {
+    ps2::vu::set_tops(0, 0, 0x3A5);
+    ps2::vu::set_tops(1, 0x440, 0x2FE);
+    ps2::state::Writer legacy;
+    legacy.set_version(7);
+    ps2::vu::state(legacy);
+
+    ps2::vu::set_tops(0, 0, 0);
+    ps2::vu::set_tops(1, 0, 0);
+    ps2::state::Reader reader(legacy.out.data(), legacy.out.size());
+    reader.set_version(7);
+    ps2::vu::state(reader);
+    check(ps2::vu::top(1) == 0x40, "loaded VU1 TOP must read ten bits");
+    check(ps2::vu::itop(0) == 0xA5, "loaded VU0 XITOP must read eight bits");
+    check(ps2::vu::itop(1) == 0x2FE, "loaded VU1 XITOP must read ten bits");
+
+    ps2::state::Writer restored;
+    restored.set_version(7);
+    ps2::vu::state(restored);
+    check(restored.out == legacy.out, "reading loaded VU pointers preserves serialized fields");
 }
 void pending_state() {
     for (int unit = 0; unit < 2; ++unit) for (bool masked : {false, true})
@@ -259,6 +282,7 @@ int main() {
         shadow_row();
         shadow_tag();
         irq_state(true);
+        pointer_state();
         std::fprintf(stderr, "[vif-state] checks=%u failures=%u; contract and role controls, no real threads\n", checks, failures);
         return failures ? 1 : 0;
     } catch (const std::exception &error) {

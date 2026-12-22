@@ -1,0 +1,286 @@
+{
+  "format": 1,
+  "date": "2026-12-22",
+  "study": "C1115",
+  "base_main": "51661afb5e351771dd07265fc629aab24d58d0aa",
+  "host": "Apple M4 / macOS ARM64, PCSX2 2.8.2 reference",
+  "scope": "Synthetic VIF1 data buffer pointer latching and VIF0/VIF1 access through VU microinstructions.",
+  "fixture": {
+    "source": "tests/vif_pointer_fixture.py",
+    "reference": "tests/fixtures/vif-pointer-reference.json",
+    "elf_sha256": "d668e6305d56a7cc8c7aec2421074dfe6a26ed3850c0b8b3712ec1e633ddaa9f",
+    "sequences": 10,
+    "mailbox_bytes": 2944,
+    "expected_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+    "observations": [
+      "MSCAL",
+      "MSCALF",
+      "MSCNT",
+      "VIF1 buffer switching and TOP wrap",
+      "relative and absolute UNPACK destinations",
+      "VU0 and VU1 XITOP at high ITOP values"
+    ]
+  },
+  "baseline": {
+    "runner_sha256": "64c7d173b604de661243dc1c78dba19ac5d718236befd81e497e045074afcc15",
+    "mailbox_sha256": "6beac4baa5fda24d602cff4ee1cd7881230ff6f87e20251aa77509078bd4dfa1",
+    "stop": [
+      [
+        "2",
+        "11796482",
+        "frame limit reached"
+      ]
+    ],
+    "differing_words": [
+      {
+        "case": "vif0-overflow-call",
+        "field": "first_XITOP",
+        "before": "0x100",
+        "after": "0x0"
+      },
+      {
+        "case": "vif0-overflow-call",
+        "field": "second_XITOP",
+        "before": "0x3a5",
+        "after": "0xa5"
+      },
+      {
+        "case": "vif0-overflow-continue",
+        "field": "first_XITOP",
+        "before": "0x182",
+        "after": "0x82"
+      },
+      {
+        "case": "vif0-overflow-continue",
+        "field": "second_XITOP",
+        "before": "0x2fe",
+        "after": "0xfe"
+      },
+      {
+        "case": "vif1-wrap-call",
+        "field": "second_XTOP",
+        "before": "0x400",
+        "after": "0x0"
+      },
+      {
+        "case": "vif1-wrap-call",
+        "field": "TOP",
+        "before": "0x400",
+        "after": "0x0"
+      },
+      {
+        "case": "vif1-wrap-wait-gif",
+        "field": "second_XTOP",
+        "before": "0x440",
+        "after": "0x40"
+      },
+      {
+        "case": "vif1-wrap-wait-gif",
+        "field": "TOP",
+        "before": "0x440",
+        "after": "0x40"
+      },
+      {
+        "case": "vif1-wrap-continue",
+        "field": "second_XTOP",
+        "before": "0x7fe",
+        "after": "0x3fe"
+      },
+      {
+        "case": "vif1-wrap-continue",
+        "field": "TOP",
+        "before": "0x7fe",
+        "after": "0x3fe"
+      }
+    ]
+  },
+  "reference": {
+    "source_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "executable_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "runs": {
+      "recompiler": {
+        "mailbox_sha256": "231c966cc3b3a01c6bc719f65bea3bc7eac68c0ff66ddaf20ad928937b010bff",
+        "stop": [
+          90,
+          442368000,
+          "frame limit reached"
+        ]
+      },
+      "interpreter": {
+        "mailbox_sha256": "231c966cc3b3a01c6bc719f65bea3bc7eac68c0ff66ddaf20ad928937b010bff",
+        "stop": [
+          90,
+          442368000,
+          "frame limit reached"
+        ]
+      }
+    },
+    "documented_EE_field_expectations": [
+      {
+        "case": "vif0-overflow-call",
+        "field": "ITOPS",
+        "before": "0xa5",
+        "after": "0x3a5"
+      },
+      {
+        "case": "vif0-overflow-call",
+        "field": "ITOP",
+        "before": "0xa5",
+        "after": "0x3a5"
+      },
+      {
+        "case": "vif0-overflow-continue",
+        "field": "ITOPS",
+        "before": "0xfe",
+        "after": "0x2fe"
+      },
+      {
+        "case": "vif0-overflow-continue",
+        "field": "ITOP",
+        "before": "0xfe",
+        "after": "0x2fe"
+      }
+    ]
+  },
+  "candidate": {
+    "runner_sha256": "5461970f39785782a481acb9c22acd3e38d00b290d030a58ea0529ab7fccc5ad",
+    "runtime_rev": "e026b971324068773eed88bf502437de9e581b6b",
+    "sdk_rev": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+    "staged_source_sha256": {
+      "vif.cpp": "7614da1aed61153750f0f7aa28a46fc01a3e95dca7584652d18760520b952121",
+      "vu_micro.cpp": "1678441aefe2d56b7cf816db3778cf354ce5b8130fea80e9edff7a7a7f63b0e4"
+    },
+    "modes": [
+      {
+        "mode": "aot",
+        "mailbox_equal": true,
+        "mailbox_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "7f6a7b2ebd41d05e941adba289118078328e3230b409b827363c511075d27312"
+      },
+      {
+        "mode": "fast",
+        "mailbox_equal": true,
+        "mailbox_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+        "fast_interpreted_calls": 13,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "bbf406f026a4a7e1e2ebac61f79944e3cbdca8bd441962c849af26c843e443da"
+      },
+      {
+        "mode": "exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "8c84b59c385823940ebe4a7574834fe2cbadb840e7884e954367030efa16fbf8"
+      },
+      {
+        "mode": "no-registration",
+        "mailbox_equal": true,
+        "mailbox_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+        "fast_interpreted_calls": 13,
+        "counter_verified": true,
+        "missing_programs": 2,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "373e58fba0752bf59b4f206f62c7824fc81389b683e1cfaf6ff71f4974968d23"
+      },
+      {
+        "mode": "no-registration-exact",
+        "mailbox_equal": true,
+        "mailbox_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+        "fast_interpreted_calls": 0,
+        "counter_verified": true,
+        "missing_programs": 0,
+        "recordings_match_cold_discovery": true,
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+        "stderr_sha256": "f900fd11bb979099aee2261d39eeda7554eb6370bf0a4d6ef04c892fb2102bff"
+      }
+    ],
+    "registered_VU1_programs": 2,
+    "mailbox_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+    "mismatches": 0
+  },
+  "regression": {
+    "cases": 570,
+    "mailbox_bytes": 164224,
+    "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "runner_sha256": "cd2489161aeeb6ae4d5b0b56f06ad0126ac76022ca0b13ad3a7b9821b376e40a",
+    "state_and_execution_checks": 370,
+    "state_and_execution_failures": 0,
+    "instrumentation": [
+      "ASan",
+      "UBSan"
+    ]
+  },
+  "commands": [
+    "scripts/cargo.sh build --locked -p ps2-reloaded",
+    "python3 -B scripts/ee_reference_smoke.py --suite vif-pointer --keep-project",
+    "python3 -B scripts/ee_reference_smoke.py --suite vif --keep-project",
+    "scripts/check.sh"
+  ],
+  "gs_staging": {
+    "recipe": "patches/ps2-web-recomp-gs-hardware.toml",
+    "generated_numeric_revision": "7e0956c509c1b68ee8cfbcdca9208ba944a3914d332859d916bc38d1027f8d97",
+    "portable_cmake_sha256": "856ba274edcb2b671e956d8933637eeb771425c97d102df0926ca07caa759c54",
+    "native_cmake_sha256": "b5409fea418baf2cf18044d9c1595bdcaf5d6fcce877a52756c9b9f369b01753",
+    "verified_compositions": [
+      "native GS",
+      "native GS with Windows host adaptations"
+    ],
+    "sandboxed_discovery": {
+      "stop": "No Metal device available",
+      "frame": 0,
+      "process_exit": 1,
+      "registered": false
+    },
+    "headless_metal_runner": {
+      "backend": "GS/metal",
+      "scale": 2,
+      "frames": 2,
+      "cycles": 11796482,
+      "stop": "frame limit reached",
+      "invocation": "Reused the staged build-gs runner headless",
+      "runner_sha256": "7ced29f83049644d385bd57e0f1c7da51f787026fc7ea8d40800b84f1443a09a",
+      "iso_sha256": "5aa23a436f64ea53766bd09f42029625db6d48bd28b5ca25000bd461b86c11cd",
+      "staged_cmake_sha256": "b5409fea418baf2cf18044d9c1595bdcaf5d6fcce877a52756c9b9f369b01753",
+      "mailbox_bytes": 2944,
+      "mailbox_sha256": "644e0442ea08ccb80c872b5a15ee099024e2246ec8338d142171f1520ceec5d7",
+      "vu1_interpreted_calls": 13,
+      "owner_teardown": true,
+      "host_log_sha256": "98448524d0b73225e939c619df259f139d1d29c4cdbba5811cd58f0c585299d9"
+    }
+  },
+  "normal_check": {
+    "rust_passed": 74,
+    "python_passed": 144,
+    "log_sha256": "f14bda81523c6133e5c556850075fa58b386b2e7c1c98fab5f61ac38728d3455"
+  },
+  "limits": [
+    "The PCSX2 captures are two software dispatch modes of the same engine.",
+    "The four documented EE register values are kept separate from the raw PCSX2 results.",
+    "The fixture exercises MSCALF with GIF idle. Overflow of raw TOPS, fill data selection and physical queue timing retain separate validation.",
+    "Commercial gameplay and audio were outside this run."
+  ],
+  "local_proof": {
+    "file": ".work/m5-vif-control/2026-12-22/C1115-vif-buffer-pointers/C1115-vif-buffer-pointers-proof.zip",
+    "sha256": "5117be97831ea0d45dfb89410c790a6bed7f526256d27be01878cdeccd5cb21a",
+    "bytes": 55800,
+    "archive_indexed_files": 47
+  },
+  "sources": [
+    "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=130",
+    "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Codes.cpp#L67"
+  ]
+}

@@ -1643,6 +1643,10 @@ open while independent work may continue.
   C616 covers six EE dispatcher cases, with two cause 14 deliveries,
   masking, acknowledgment and rearming. PCSX2 interrupt delivery and
   hardware timing remain open. [C616](../evidence/vif1-mfifo-irq-c616.json).
+  C1115 verifies VIF1 TOP/XTOP and VU0 XITOP. Ten sequences cover buffer
+  switching, the address boundary and relative UNPACK. All ten differing
+  words match after the correction.
+  [C1115](../evidence/vif-buffer-pointers-c1115.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled
