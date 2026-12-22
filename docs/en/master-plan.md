@@ -1465,6 +1465,12 @@ open while independent work may continue.
   The forward-input control after entry ends on the floor in Reloaded.
   The first junction and route beyond it remain open.
   [C1094](../evidence/gow1-athens-rafters-entry-c1094.json).
+  In C1095, movement along the first rafter preserves height and health
+  at the retained checkpoints with stick adjustments for each runtime.
+  In Reloaded, two Cross presses leave Kratos higher than the neutral
+  control, still gripping below the top of the rafter. PCSX2 loses five
+  health points on the next attempt near the first junction.
+  [C1095](../evidence/gow1-athens-first-rafter-control-c1095.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
