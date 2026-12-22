@@ -1502,6 +1502,12 @@ open while independent work may continue.
   statue and reaches within 0.01 game unit of the PCSX2 wall position.
   The left entry sensors stay unset in the subsequent attempts.
   [C1104](../evidence/gow1-athens-harpy-sensors-c1104.json).
+  C1105 measures the same left entry sphere of radius 32 in both
+  runtimes. The right-side control moves from outside to inside the
+  radius as the event is recorded. Pushes from the opposite face of
+  the left pedestal end about 53 to 56 game units from the center,
+  with the entry field unset.
+  [C1105](../evidence/gow1-athens-harpy-left-volume-c1105.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
