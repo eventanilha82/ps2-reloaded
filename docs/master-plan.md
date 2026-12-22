@@ -1492,6 +1492,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   a posição das duas estátuas em cada runtime. Harpias continuam visíveis.
   A vedação funcional e a travessia seguem em validação.
   [C1100](evidence/gow1-athens-harpy-combat-vu-c1100.json).
+  No C1102, os dois retomam a aproximação em Y 992,006. Os primeiros
+  avanços registram dano ainda na altura da viga. As capturas mostram o
+  golpe nos dois runtimes e a queda no Reloaded. O Reloaded termina em
+  Y 895,245 e o PCSX2 em Y 965,315, ambos com o cartão íntegro. A
+  travessia após controlar as harpias e o próximo save seguem em
+  validação.
+  [C1102](evidence/gow1-athens-rafter-strike-c1102.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
