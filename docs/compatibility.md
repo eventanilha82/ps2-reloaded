@@ -686,11 +686,15 @@ ficam mais de 140 unidades além do cruzamento no eixo X. O Reloaded
 termina sobre a viga. No PCSX2, a captura preservada do quadro 22.144
 mostra Kratos no piso. Nas retomadas seguintes, ambos preservam novos
 checkpoints sobre a viga. No PCSX2, dois saltos a partir do segundo
-cruzamento mantêm a vida e permitem retomar o avanço. A travessia e a
-limpeza do salão seguem em validação.
+cruzamento mantêm a vida e permitem retomar o avanço. A referência
+preserva um ponto mais adiante sobre a viga e alcança uma plataforma
+lateral em uma tentativa separada. No Reloaded, o avanço parte de outro
+checkpoint e registra dano e queda. A travessia e a limpeza do salão
+seguem em validação.
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
+[Viga oeste e plataforma lateral](evidence/gow1-athens-rafter-west-span-c1113.json).
 [Entrada do salão](evidence/gow1-athens-temple-interior-c1050.json) · [Travessia da piscina](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Degraus do altar](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Peça da direita](evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Descida da esquerda](evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alinhamento](evidence/gow1-athens-harpy-hall-left-contact-c1091.json) · [Subida pela grade](evidence/gow1-athens-harpy-hall-gate-lift-c1093.json) · [Primeiro caibro](evidence/gow1-athens-rafters-entry-c1094.json).
 
 Os dois também levantam a porta lateral e acionam a primeira onda. O

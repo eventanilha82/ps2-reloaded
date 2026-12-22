@@ -1551,6 +1551,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   avança 24,31 unidades no percurso curto, com a mesma altura e vida.
   A travessia e o save seguinte continuam em validação.
   [C1112](evidence/gow1-athens-rafter-advances-c1112.json).
+  No C1113, o PCSX2 avança mais 116,45 unidades na viga com os mesmos
+  86 pontos de vida. Dois ensaios a partir de um ponto intermediário
+  chegam à plataforma lateral com altura Y 800, também com 86 de vida.
+  No Reloaded, a retomada registra três pontos de dano e queda de altura
+  nos primeiros 15 quadros. Quatro tentativas de avanço pela viga
+  terminam no piso, a Y 736.
+  Os dois runtimes partem de estados distintos.
+  [C1113](evidence/gow1-athens-rafter-west-span-c1113.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
