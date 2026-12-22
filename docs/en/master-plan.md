@@ -1536,6 +1536,13 @@ open while independent work may continue.
   coexist with differences in EE RAM and other snapshot members after
   an intermediate resume.
   [C1111](../evidence/gow1-athens-transverse-beam-c1111.json).
+  In C1112, PCSX2 starts at the second junction and returns to beam
+  height after two jumps, 111.64 game units to the left with health intact.
+  The next run leaves a checkpoint on the beam 149.61 units from the
+  junction, with 86 health. Reloaded starts farther along and advances
+  24.31 units in the shorter run, keeping its height and health.
+  The full crossing and the next save remain under validation.
+  [C1112](../evidence/gow1-athens-rafter-advances-c1112.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

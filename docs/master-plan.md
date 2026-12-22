@@ -1544,6 +1544,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   controle e o mesmo quadro e ciclo finais coexistem com diferenças na
   RAM EE e em outros membros do snapshot após a retomada intermediária.
   [C1111](evidence/gow1-athens-transverse-beam-c1111.json).
+  No C1112, o PCSX2 parte do segundo cruzamento e volta à altura da viga
+  após dois saltos, 111,64 unidades à esquerda e com a vida preservada.
+  A rodada seguinte deixa um checkpoint sobre a viga a 149,61 unidades do
+  cruzamento, com 86 de vida. O Reloaded parte de um ponto mais adiante e
+  avança 24,31 unidades no percurso curto, com a mesma altura e vida.
+  A travessia e o save seguinte continuam em validação.
+  [C1112](evidence/gow1-athens-rafter-advances-c1112.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
