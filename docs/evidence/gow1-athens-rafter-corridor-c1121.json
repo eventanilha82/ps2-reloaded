@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "id": "C1121",
+  "date": "2026-12-22",
+  "scope": "GoW I SCUS-97399. Continue from two separate west crossbeam checkpoints in headless PCSX2 and probe Reloaded host initialization in the managed workspace sandbox.",
+  "seed_evidence": {
+    "historical_west": "docs/evidence/gow1-athens-rafter-west-span-c1113.json",
+    "recent_crossbeam": "docs/evidence/gow1-athens-west-rafter-turn-c1120.json",
+    "native_launch_seed": "docs/evidence/gow1-athens-post-combat-rafters-c1119.json"
+  },
+  "profiles": {
+    "native": {
+      "runner_sha256": "a5c9f4649d7b9c294129418bc182321368bda8e36af7cb65441351f555f62d48",
+      "origin_sha256": "bf230d16897c076729cb4155f3481cc972c7e67556e11d8994df4ada19b7b4fd"
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "verified_terminal_replays": {
+    "native": 0,
+    "pcsx2": 11
+  },
+  "captured_frames": {
+    "native": 0,
+    "pcsx2": 49
+  },
+  "reference_results": {
+    "side_platform": {
+      "seed": "historical-west",
+      "saved_frame": 22580,
+      "stop": [
+        22580,
+        111095985645,
+        "frame limit reached"
+      ],
+      "position": [
+        -3401.125,
+        799.9999389648438,
+        -1411.669677734375
+      ],
+      "health_before": 86,
+      "health": 85,
+      "magic_before": 19,
+      "magic": 19,
+      "snapshot_sha256": "9dbda0fe5419dadc5091daa723143b203a5faf6c3bffa07b27e98d14dd903f88",
+      "route_inputs": [
+        136,
+        24,
+        [
+          "1:cross:6",
+          "20:cross:6"
+        ],
+        [
+          "1:lx:0:19",
+          "20:ly:0:106"
+        ]
+      ],
+      "capture": {
+        "member": "pcsx2/corner-early-turn/frames/God of War_frame22560.png",
+        "sha256": "7553e33a70b4a68fd61702b48b28ffe2bfa5e427c2cd450f07b3135467f06136"
+      }
+    },
+    "chest_attempt": {
+      "seed": "corner-early-turn",
+      "saved_frame": 22724,
+      "stop": [
+        22724,
+        111804482925,
+        "frame limit reached"
+      ],
+      "position": [
+        -3433.650146484375,
+        763.9999389648438,
+        -1484.245361328125
+      ],
+      "health_before": 85,
+      "health": 85,
+      "magic_before": 19,
+      "magic": 19,
+      "snapshot_sha256": "edcd7ecce1607818f72ae1e181fe469a6214e0c0383da5a1838b3e195e44ca0f",
+      "route_inputs": [
+        144,
+        24,
+        [
+          "40:r2:88"
+        ],
+        [
+          "1:lx:255:30",
+          "7:ly:112:18"
+        ]
+      ],
+      "capture": {
+        "member": "pcsx2/ledge-chest/frames/God of War_frame22704.png",
+        "sha256": "d3b2bf65f206e9fbbff52f6faf0d095b4aebe7de6e31a72d5aa69d206756fe32"
+      }
+    },
+    "second_chest_attempt": {
+      "seed": "ledge-chest",
+      "saved_frame": 22904,
+      "stop": [
+        22904,
+        112690104525,
+        "frame limit reached"
+      ],
+      "position": [
+        -3428.29052734375,
+        763.9999389648438,
+        -1491.777587890625
+      ],
+      "health_before": 85,
+      "health": 83,
+      "magic_before": 19,
+      "magic": 19,
+      "snapshot_sha256": "4f620d3a0c6af9da07a373bcdfe3baa11d4a4350162c441d0eff26c89458ebed",
+      "route_inputs": [
+        180,
+        30,
+        [
+          "1:cross:7",
+          "36:r2:112"
+        ],
+        [
+          "1:ly:0:19"
+        ]
+      ],
+      "capture": {
+        "member": "pcsx2/refill-chest/frames/God of War_frame22890.png",
+        "sha256": "4158d6bc5fb655ac2115b183937b0eb2419c6b1b6965cf42a628f0aef06f954d"
+      }
+    },
+    "beam_support": {
+      "seed": "fresh-neutral",
+      "saved_frame": 23840,
+      "stop": [
+        23840,
+        117295336845,
+        "frame limit reached"
+      ],
+      "position": [
+        -3099.617431640625,
+        992.0062255859375,
+        -1428.2508544921875
+      ],
+      "health_before": 89,
+      "health": 89,
+      "magic_before": 19,
+      "magic": 19,
+      "snapshot_sha256": "3ff29be028b5caad141e37450bd2dd37c85b1b7c80713f36c34983145329e301",
+      "route_inputs": [
+        68,
+        24,
+        [],
+        [
+          "1:ly:0:13"
+        ]
+      ],
+      "capture": {
+        "member": "pcsx2/fresh-center/frames/God of War_frame23832.png",
+        "sha256": "c4f1e21f48acb4d5a3c0be5d0cf6f826f978973c87380bb4666075dd8ad10412"
+      }
+    },
+    "westward_jump_below_beam": {
+      "seed": "beam-center",
+      "saved_frame": 24024,
+      "stop": [
+        24024,
+        118200638925,
+        "frame limit reached"
+      ],
+      "position": [
+        -3123.78271484375,
+        853.3662109375,
+        -1426.3836669921875
+      ],
+      "health_before": 86,
+      "health": 86,
+      "magic_before": 19,
+      "magic": 19,
+      "snapshot_sha256": "3f23fb2fa2c1639241836fb7fb0c408221642c85600f97f9f47d66ed2a08111e",
+      "route_inputs": [
+        134,
+        26,
+        [
+          "1:cross:6",
+          "19:cross:6"
+        ],
+        [
+          "1:lx:0:120"
+        ]
+      ],
+      "capture": {
+        "member": "pcsx2/centered-west-hop/frames/God of War_frame23998.png",
+        "sha256": "6fe5667e8224f8f865766e96160264bd2c2e0c8c6d178f8d900489b98e6563c3"
+      }
+    }
+  },
+  "native_launch": {
+    "unstarted_plan": "native-frontier",
+    "unstarted_attempts": 2,
+    "unstarted_reason": "Permission review timed out before launch.",
+    "workspace_probe": {
+      "started": true,
+      "exit": 2,
+      "frame": 0,
+      "reason": "AOT GS/metal exception at frame=0: GS session device creation failed",
+      "host_error": "No Metal Devices Available",
+      "last_guest_frame_observed": null,
+      "state_saved": false,
+      "card_preserved": true,
+      "process_reaped": true,
+      "process_group_absent": true,
+      "log_member": "workspace-probe/gameplay.stderr",
+      "process_member": "workspace-probe/gameplay-process.json"
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {},
+    "pcsx2": {
+      "corner-early-turn": {
+        "member": "pcsx2/corner-early-turn/reference-end.p2s",
+        "sha256": "9dbda0fe5419dadc5091daa723143b203a5faf6c3bffa07b27e98d14dd903f88",
+        "bytes": 15368250,
+        "frame": 22580
+      },
+      "fresh-center": {
+        "member": "pcsx2/fresh-center/reference-end.p2s",
+        "sha256": "3ff29be028b5caad141e37450bd2dd37c85b1b7c80713f36c34983145329e301",
+        "bytes": 15645628,
+        "frame": 23840
+      }
+    }
+  },
+  "limits": [
+    "The side platform and beam checkpoints come from different reference branches.",
+    "The chest attempts leave magic unchanged. Entry into the corridor and the next in-game save remain unverified.",
+    "The native probe does not establish a successful state load or guest execution. The retained native continuation remains C1120."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1121-athens-rafter-corridor/C1121-athens-rafter-corridor-proof.zip",
+    "sha256": "6c300c95515101348c5c5f59fb28cbdf60b2099c0ee6db08e11641a1f2ead60e",
+    "bytes": 32961697,
+    "members": 72,
+    "trial_index": "index.json"
+  }
+}
