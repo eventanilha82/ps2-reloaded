@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "id": "C1097",
+  "date": "2026-12-21",
+  "scope": "Verify both existing commercial profiles of each GoW with the exact CLI extracted from the macOS ARM64 native-default package.",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "package": {
+    "archive": "dist/ci/macos-arm64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1054/ps2-reloaded-macos-arm64-1797867896087962000.zip",
+    "sha256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+    "launcher_sha256": "c94e5a2fe82f3e7fc0233df395f9301d8e01ae9683418d6af335c25f2546d753",
+    "manifest_sha256": "049f0e982a4c62d12a23ace75d0bf74f4a2a7a53180c6fcc336e5c357cb83557",
+    "target": "aarch64-apple-darwin"
+  },
+  "private_input_proof": {
+    "source": "macos-retail-default-cache-c1058.json",
+    "sha256": "84dd5a932ad96047d422363a20db0fddda9a2d7d1db77d07e707fe19f7bc312f"
+  },
+  "conditions": {
+    "signed_native_arm64_executable_verified_strictly": true,
+    "producer_checkout_and_network_denied_to_cli": true,
+    "installation_and_state_paths_use_Unicode": true,
+    "native_selected_by_package_manifest": "Metal",
+    "legacy_selected_explicitly": "Web Recomp",
+    "native_receipt_rebound_path_fields": [
+      "runner",
+      "elf",
+      "save_dir",
+      "build_log"
+    ],
+    "legacy_receipt_rebound_path_fields": [
+      "runner",
+      "elf",
+      "save_dir"
+    ],
+    "checked_package_inventory_files": 5472,
+    "cache_and_test_saves_unchanged_by_SHA256_and_mtime": 58,
+    "games_launched": 0
+  },
+  "games": {
+    "gow1": {
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "native_origin_SHA256": "b8b8a18ea94122b610e4b3ddd010e4e10c928f3934ab8a58a09f6726059bfc82",
+      "native_runner_SHA256": "27543106ebff43be5ae7fa996d0fa1dfc1e5f4bda984650567819f9d97abaf1e",
+      "legacy_runner_SHA256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+      "legacy_source_receipt_SHA256": "4679079c3397aa4c28adda6da25ee696a15cfc8b7a7ff7e5a8226dca8ac5ddb4",
+      "native_receipt_SHA256": "61d0241451f69c6833da349c57a18d3039d3d12165ae721babcf58206f8ae8f2",
+      "legacy_receipt_SHA256": "fdedaae18276f77fb8147b975172d9183744223e710a80fa7c8c004b59451f69",
+      "shared_isolated_card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+    },
+    "gow2": {
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "native_origin_SHA256": "7d370e38dc01d3601026b8fa4f4710256b0e66c9a7bb2b3980a937ea94719e33",
+      "native_runner_SHA256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+      "legacy_runner_SHA256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+      "legacy_source_receipt_SHA256": "1e1f17eb44c96d69458f7be3727221b30c941ea06769a5af64d9aa4dab7834a1",
+      "native_receipt_SHA256": "ec45f520263cc566b97afb37663d2e763da9abcc511e7d5a3c448e7d01dd0f7e",
+      "legacy_receipt_SHA256": "ec79e82288b568f32b1016ad8344a4fd258142d8ca41be5ee69ea692b5cccdca",
+      "shared_isolated_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584"
+    }
+  },
+  "trials": {
+    "extract": {
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "checkout-denied": {
+      "exit": 1,
+      "process_group_absent": true
+    },
+    "signature": {
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "architecture": {
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "gow1-native-default": {
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "gow1-legacy-selector": {
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "gow1-conflicting-selectors": {
+      "exit": 1,
+      "process_group_absent": true
+    },
+    "gow1-missing-build-gs": {
+      "exit": 1,
+      "process_group_absent": true
+    },
+    "gow1-missing-build": {
+      "exit": 1,
+      "process_group_absent": true
+    },
+    "gow2-native-default": {
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "gow2-legacy-selector": {
+      "exit": 0,
+      "process_group_absent": true
+    },
+    "gow2-conflicting-selectors": {
+      "exit": 1,
+      "process_group_absent": true
+    },
+    "gow2-missing-build-gs": {
+      "exit": 1,
+      "process_group_absent": true
+    },
+    "gow2-missing-build": {
+      "exit": 1,
+      "process_group_absent": true
+    }
+  },
+  "observations": [
+    "Each GoW has two genuine installed-state receipts with the same ISO and ELF digests and different verified runner digests.",
+    "The environment selects the extracted project for the ordinary verify. Explicit --project overrides the invalid environment setting for --legacy-gs, using the same independent state with its copied card.",
+    "Ordinary verify refuses a missing native receipt even when the legacy receipt is present. --legacy-gs refuses a missing legacy receipt even when the native receipt is present.",
+    "Combining --legacy-gs and --native-gs is refused. Each supervised command exits with its expected status and leaves no process group alive.",
+    "This verifies commercial cache selection and integrity for the macOS package under test. Commercial execution in Web Recomp, hardware acceptance and native CI for the delivery revision remain open."
+  ],
+  "retention": {
+    "scratch_budget_bytes": 335544320,
+    "allocated_bytes_moved_to_trash": 253263872,
+    "receipt": ".work/m7-closeout/2026-12-21/macos-retail-paired-legacy-selector/scratch.retired.json"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/macos-retail-paired-legacy-selector/macos-retail-paired-legacy-selector-proof.zip",
+    "sha256": "d8bb2fdf4ab7b096297cec69812116140bebcb26952239002f0cc4937aa434a5",
+    "bytes": 16397,
+    "entries": 46
+  },
+  "reproduction": [
+    "Keep the C1054 ZIP at its recorded exact SHA-256, the qualified C1058 proof and its retired scratch with both native artifacts, and the original protected Web Recomp receipts and runner/ELF files for both GoWs.",
+    "Restore verify-selectors.py from the sealed proof to a fresh sibling of the C1058 case. Reserve scratch using scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 320 --reserve-mib 20480 --prefix ps2-m7-retail-selector.",
+    "Run python3 -B <case>/verify-selectors.py on ARM64 macOS with permission for sandbox-exec. Verify that the package and private input hashes match and that all ten selector calls produce the logged outcomes.",
+    "Use scripts/validation_scratch.py retire <case>/scratch.json <case>/macos-retail-paired-legacy-selector-proof.zip after the processes exit."
+  ]
+}

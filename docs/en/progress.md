@@ -182,6 +182,9 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   preserves seven cache and persistence files. The package test can select
   this profile through the manual Linux and Windows CI flows.
   [C1059](../evidence/macos-package-default-recovery-c1059.json).
+  With the same ZIP, C1097 verifies the GS/Metal and Web Recomp profiles
+  for both GoWs and preserves all 58 preexisting files in the isolated state.
+  [C1097](../evidence/macos-retail-paired-legacy-selector-c1097.json).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,

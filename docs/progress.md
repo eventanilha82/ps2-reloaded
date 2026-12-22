@@ -181,6 +181,9 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   conserva sete arquivos de cache e persistência. O ensaio de pacote
   pode selecionar esse perfil pelo fluxo manual de CI no Linux e Windows.
   [C1059](evidence/macos-package-default-recovery-c1059.json).
+  No mesmo ZIP, o C1097 verifica os perfis GS/Metal e Web Recomp dos
+  dois GoWs e preserva os 58 arquivos preexistentes nos estados isolados.
+  [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO

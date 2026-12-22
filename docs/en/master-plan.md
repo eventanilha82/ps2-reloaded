@@ -2930,9 +2930,10 @@ and full campaigns explicit.
   the same profile for building, verification, execution, and updates.
   The ARM64 and Linux x86_64 candidates pass an owned ISO with Metal and
   Vulkan/Lavapipe. The Windows ZIP from the same revision passes launch
-  and repair. The gate also requires WARP execution and the fidelity and
-  performance acceptance checks.
-  [Package selection](distribution.md#candidate-with-native-gs-as-the-default) · [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Windows](../evidence/windows-native-default-package-c1057.json).
+  and repair. Its CLI also passes build, execution, and update with a
+  synthetic ISO in Direct3D 12/WARP. Fidelity and performance in the final
+  path retain separate acceptance.
+  [Package selection](distribution.md#candidate-with-native-gs-as-the-default) · [Mac](../evidence/macos-native-default-cli-c1054.json) · [Linux](../evidence/linux-native-default-cli-c1055.json) · [Windows](../evidence/windows-native-default-package-c1057.json) · [WARP](../evidence/windows-native-default-warm-c1063.json).
 - [x] Opt-in GS EE→GS history separates DBP/DBW/DPSM destinations.
   IMAGE/HWREG regression with 94 checks and both-game 2× replays checked;
   broader physical coverage retains separate acceptance; C66 checks strict
@@ -3566,6 +3567,9 @@ stretched output does not satisfy the requirement.
   real effect. Mac has owned project, frames/scale, deadline and discovery-bound
   controls. Direct-native continuation has a
   [Mac/both-mixer proof](../evidence/native-incremental.json).
+  The `677d06f` ARM64 ZIP distinguishes retail GS/Metal and Web Recomp
+  profiles in `verify` and refuses conflicting selectors or a missing receipt.
+  [C1097](../evidence/macos-retail-paired-legacy-selector-c1097.json).
   C681 verifies the GoW I VU continuation with the `7d01324` Metal ZIP CLI
   on a prepared Mac. `verify --native-gs` accepts the original and expanded
   profiles. [C681](../evidence/gow1-hydra-long-route-aot-c681.json).

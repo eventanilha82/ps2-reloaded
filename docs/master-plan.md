@@ -2954,9 +2954,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O empacotador pode selecionar esse fluxo em um candidato para homologação.
   A CLI usa o mesmo perfil em build, verificação, execução e atualização.
   Os candidatos ARM64 e Linux x86_64 passam com ISO sintética em Metal
-  e Vulkan/Lavapipe. O ZIP Windows da mesma revisão passa abertura e reparo.
-  O gate ainda exige execução em WARP e aceites de fidelidade e desempenho.
-  [Seleção no pacote](distribution.md#candidato-com-gs-nativo-como-padrão) · [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Windows](evidence/windows-native-default-package-c1057.json).
+  e Vulkan/Lavapipe. O ZIP Windows da mesma revisão passa abertura e
+  reparo. A CLI Windows passa também build, execução e atualização com
+  ISO sintética em Direct3D 12/WARP. Fidelidade e desempenho no caminho
+  final mantêm aceite próprio.
+  [Seleção no pacote](distribution.md#candidato-com-gs-nativo-como-padrão) · [Mac](evidence/macos-native-default-cli-c1054.json) · [Linux](evidence/linux-native-default-cli-c1055.json) · [Windows](evidence/windows-native-default-package-c1057.json) · [WARP](evidence/windows-native-default-warm-c1063.json).
 - [x] Histórico EE→GS separa destinos por DBP/DBW/DPSM no GS opt-in.
   Regressão IMAGE/HWREG com 94 checks e replays 2× dos dois jogos conferidos;
   cobertura física ampliada mantém aceite próprio; C66 confere o gate
@@ -3602,6 +3604,9 @@ esticar a saída não atende ao critério.
   até seu efeito real. Mac tem controles próprios de projeto, frames/escala,
   deadline e limites de descoberta. A continuação nativa direta tem
   [prova Mac/ambos os mixers](evidence/native-incremental.json).
+  O ZIP ARM64 `677d06f` distingue os perfis comerciais GS/Metal e
+  Web Recomp em `verify`, com recusas por conflito ou recibo ausente.
+  [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json).
   O C681 confirma a continuação VU de GoW I com a CLI do ZIP Metal
   `7d01324` em um Mac preparado. `verify --native-gs` aceita o perfil
   anterior e o ampliado. [C681](evidence/gow1-hydra-long-route-aot-c681.json).
