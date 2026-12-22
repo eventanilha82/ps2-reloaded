@@ -1565,6 +1565,17 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   o Reloaded se estabiliza numa borda inferior a Y 816 e o PCSX2 retorna
   à plataforma lateral a Y 800. A travessia e o save seguinte seguem abertos.
   [C1117](evidence/gow1-athens-harpy-west-c1117.json).
+  No C1118, ambos retomam os próprios checkpoints do salão com as duas
+  aberturas vedadas. A rodada neutra de 240 quadros mantém os campos dos
+  geradores e de destruição. A sequência de ataques pesados muda o campo
+  de destruição direito nos dois runtimes. No PCSX2, uma harpia ainda
+  aparece após a espera e o avanço pelo salão. Uma segunda sequência de
+  ataques na referência muda também o campo de destruição esquerdo.
+  As capturas após o último combate de cada runtime ficam sem harpias
+  visíveis. O Reloaded levanta a grade e chega à parte alta da escada.
+  O PCSX2 subiu os degraus no ramo anterior e preserva outro checkpoint
+  diante da grade após o segundo combate.
+  [C1118](evidence/gow1-athens-harpy-sealed-combat-c1118.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

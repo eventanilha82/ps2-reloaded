@@ -1557,6 +1557,17 @@ open while independent work may continue.
   replays, Reloaded settles on a lower ledge at Y 816 and PCSX2 returns to
   the side platform at Y 800. The crossing and next save remain open.
   [C1117](../evidence/gow1-athens-harpy-west-c1117.json).
+  In C1118 both runtimes resume their own hall checkpoints with both
+  openings sealed. A 240-frame neutral control leaves the spawner and
+  destruction fields unchanged. The heavy attack sequence changes the
+  right destruction field in both runtimes. PCSX2 still shows a harpy
+  after the wait and walk back through the hall. A second attack sequence
+  in the reference also changes the left destruction field. The captures
+  after each runtime's final fight show no visible harpies. Reloaded
+  lifts the gate and reaches the upper stairs. PCSX2 climbs the first
+  steps in the earlier branch and retains a separate checkpoint in front
+  of the gate after the second fight.
+  [C1118](../evidence/gow1-athens-harpy-sealed-combat-c1118.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
