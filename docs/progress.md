@@ -192,6 +192,12 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   script registra a contagem observada e exige execução com testes e
   resultado `OK` sem casos ignorados. O job encerrou antes de publicar o pacote.
   [Execução do Windows](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605633).
+  A CI de `1c37c26` publicou o ZIP base macOS ARM64 e o TAR.GZ Linux x86_64.
+  Os dois artefatos passaram na conferência de transporte e inventário.
+  A CLI do ZIP abriu no Mac. A CI Linux compilou e executou a ISO
+  sintética pelo GS/Vulkan em Mesa software, reparou a instalação e
+  reabriu o cache preservado.
+  [Validação dos pacotes publicados](evidence/hosted-native-packages-1c37c26.json).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO

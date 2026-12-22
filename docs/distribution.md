@@ -1089,7 +1089,7 @@ em `consumer_directory` no resultado.
 uma pasta nova de `dist/ci/`, depois dos checks, exigindo fonte limpa. O
 recibo vincula revisão, alvo, tamanho, SHA-256 e o escopo da prova. Os workflows
 macOS, Linux e Windows estão configurados para reter esses dois arquivos
-por sete dias no GitHub privado. Caches, estados e cards ficam fora do upload.
+por sete dias no GitHub Actions. Caches, estados e cards ficam fora do upload.
 O archive interno conserva as permissões do pacote.
 
 Use `python3 scripts/package_candidate.py --verify DIRETORIO_RECEBIDO` de
@@ -1105,6 +1105,16 @@ arquivos gerenciados. A CLI recebida passou em `--version`, `--help`,
 pins públicos e voltar ao modo offline. Esse ZIP contém a CLI base. O
 pacote GS/Metal permanece qualificado em ensaio local separado.
 [Transporte C432](evidence/macos-hosted-candidate-4d7ff89.json).
+
+Na revisão pública `1c37c26`, os artefatos macOS e Linux foram baixados,
+vinculados aos respectivos SHA-256 e conferidos após a extração. O ZIP
+macOS conserva os 1.508 arquivos e a CLI base abre em ARM64. O TAR.GZ
+Linux conserva os 1.490 arquivos e a CI compila e executa uma ISO
+sintética pelo GS/Vulkan com Mesa software. O ensaio também repara a
+instalação e reabre o cache preservado. O GS nativo permanece uma opção
+nesse pacote. O job Windows da mesma revisão encerrou na verificação da
+suíte da CLI.
+[Hashes e escopo](evidence/hosted-native-packages-1c37c26.json) · [CI do Linux](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605530) · [CI do macOS](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605547).
 
 O ZIP ARM64 `77ce2b8` passa o bootstrap e o primeiro build de uma ISO sintética
 em extração nova, com checkout indisponível e rede desativada após o

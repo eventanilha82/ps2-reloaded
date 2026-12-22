@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "source_commit": "1c37c266213891e439fc1e555fa900a13f68b8db",
+  "scope": "Published artifacts from the automatic CI of 1c37c26. Local archive and inventory checks plus producer evidence. The Linux fixture proof uses software Vulkan. Physical-device and campaign gates are outside these receipts.",
+  "platforms": {
+    "macos-aarch64": {
+      "ci_run": 50953605547,
+      "ci_url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605547",
+      "artifact_id": 17504295350,
+      "transport_sha256": "0b5a3596f98974c82cd7ec0da73d1674d5ab5504765b422520a9f1d1ad899bd6",
+      "transport_bytes": 11668457,
+      "candidate": {
+        "file": "ps2-reloaded-macos-arm64-1797906619262935000.zip",
+        "bytes": 11666402,
+        "SHA256": "d726dfa6a4f373de145732a314d38e66b8cf72724a1ee49f9285684a50bc67b1"
+      },
+      "local_receipt": ".work/push-review/macos-candidate-1c37c26/candidate-receipt.json",
+      "receipt_sha256": "4424a176acb65f13f0ca9d5a1633ef73d2deaeede468b7a65200190fea28a688",
+      "managed_files": 1508,
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "launcher_sha256": "9a2a723f4d5ec4b5cef4dd5f2f84997d565028f69129280eaf3ce0cf2fec7a76",
+      "ci_verified_extracted_cli_version_help_inspect": true,
+      "ci_native_GS_inputs_bundled": false,
+      "ci_native_GS_default_profile": false,
+      "ci_extracted_ISO_build_and_run": false,
+      "ci_processes_reaped": true,
+      "local_ARM64_launcher_version": "ps2-reloaded 0.1.0",
+      "local_ARM64_launcher_help": true
+    },
+    "linux-x86_64": {
+      "ci_run": 50953605530,
+      "ci_url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605530",
+      "artifact_id": 17504358029,
+      "transport_sha256": "96f31ef291910654f3be00d824a91f87f2e59355dfe26a9e56085a79a1d1b973",
+      "transport_bytes": 32794559,
+      "candidate": {
+        "file": "ps2-reloaded-linux-x86_64-1797906342833013586.tar.gz",
+        "bytes": 32762201,
+        "SHA256": "e9b469240819872e6fecca663cbb604a88797d77c4635c2792ac1c6e4c9ae839"
+      },
+      "local_receipt": ".work/push-review/linux-candidate-1c37c26/candidate-receipt.json",
+      "receipt_sha256": "eb04974ab90812f325e9c171736153c429697f7a64038ea5e8fd7062fd2ff974",
+      "managed_files": 1490,
+      "signing": "unsigned",
+      "notarized": false,
+      "launcher_sha256": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd",
+      "ci_verified_extracted_cli_version_help_inspect": true,
+      "ci_native_GS_inputs_bundled": true,
+      "ci_native_GS_default_profile": false,
+      "ci_extracted_ISO_build_and_run": true,
+      "ci_processes_reaped": true,
+      "ci_backend": "Vulkan (Mesa software)",
+      "ci_input": "PS2 Reloaded synthetic ISO",
+      "ci_recovery_cached_boot_frames": 8,
+      "local_ELF64_x86_64_verified": true
+    }
+  },
+  "windows_ci": {
+    "ci_run": 50953605633,
+    "ci_url": "https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605633",
+    "conclusion": "failure",
+    "reason": "The CLI suite grew to eleven cases and the probe still required ten."
+  }
+}

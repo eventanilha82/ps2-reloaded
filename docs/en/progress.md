@@ -193,6 +193,12 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   The script records the observed count and requires tests to run and
   finish with `OK` and zero skips. The job stopped before uploading its package.
   [Windows run](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605633).
+  CI for `1c37c26` published the base macOS ARM64 ZIP and the Linux x86_64
+  TAR.GZ. Both artifacts passed transport and inventory verification. The
+  ZIP's CLI opened on the Mac. Linux CI built and ran the synthetic ISO
+  with GS/Vulkan on Mesa software, repaired the installation and
+  reopened the preserved cache.
+  [Published package verification](../evidence/hosted-native-packages-1c37c26.json).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,

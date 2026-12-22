@@ -1089,7 +1089,7 @@ in `consumer_directory`.
 fresh `dist/ci/` directory after the checks, requiring clean source. The
 receipt binds revision, target, size, SHA-256 and proof scope. The macOS,
 Linux and Windows workflows are configured to retain these two files for
-seven days in private GitHub. Caches, states and cards stay outside the upload.
+seven days in GitHub Actions. Caches, states and cards stay outside the upload.
 The inner archive preserves package permissions.
 
 Use `python3 scripts/package_candidate.py --verify RECEIVED_DIRECTORY` from
@@ -1105,6 +1105,15 @@ outside the checkout. `inspect` passed offline after acquiring the three
 pinned public sources. This ZIP contains the baseline CLI. The GS/Metal
 package retains its separate local qualification.
 [C432 transport](../evidence/macos-hosted-candidate-4d7ff89.json).
+
+For published revision `1c37c26`, the downloaded macOS and Linux artifacts
+matched their respective SHA-256 values and passed extraction verification.
+The macOS ZIP preserves all 1,508 files and the base CLI launches on ARM64.
+The Linux TAR.GZ preserves all 1,490 files. CI builds and runs a synthetic
+ISO with GS/Vulkan on Mesa software. It also repairs the installation
+and reopens the preserved cache. Native GS remains opt-in in this package.
+The Windows job for the same revision stopped at the CLI suite check.
+[Hashes and scope](../evidence/hosted-native-packages-1c37c26.json) · [Linux CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605530) · [macOS CI](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605547).
 
 The ARM64 ZIP `77ce2b8` passes bootstrap and a first build from a synthetic ISO
 in a fresh extraction, with the checkout unavailable and networking disabled
