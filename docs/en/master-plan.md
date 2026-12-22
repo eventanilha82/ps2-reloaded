@@ -1508,6 +1508,12 @@ open while independent work may continue.
   the left pedestal end about 53 to 56 game units from the center,
   with the entry field unset.
   [C1105](../evidence/gow1-athens-harpy-left-volume-c1105.json).
+  In C1107, both regain the grip from the inward face and replay the
+  frontal push. The pedestals finish 22.12 game units from the left
+  sensor center, less than 0.001 game unit apart. Both record the left
+  event and preserve the right event. The control kicks finish outside
+  the sphere. The checkpoints are before the hall clear.
+  [C1107](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
