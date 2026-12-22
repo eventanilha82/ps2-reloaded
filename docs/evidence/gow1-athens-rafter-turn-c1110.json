@@ -1,0 +1,993 @@
+{
+  "method": ".work/m5-hydra-phase/2026-12-20/C1110-athens-rafter-turn/run.py",
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1110-athens-rafter-turn/C1110-athens-rafter-turn-proof.zip",
+    "sha256": "4fe44198649c559c123853a61f9710b000fb8ec155c2524b9e4ce5416b55982d",
+    "bytes": 83523944,
+    "files": 160
+  },
+  "parent": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1109-athens-sealed-rafters/C1109-athens-sealed-rafters-proof.zip",
+    "sha256": "7737cffff1cefd64c6779a394f570b663e0ca318d8229c05e6041ce5182f0040",
+    "bytes": 78597861,
+    "files": 160
+  },
+  "runtimes": {
+    "native": {
+      "anchor": {
+        "frame": 22291,
+        "sha256": "f219962167ddc446a20696ec9915713b1be2b1c83205a75e267851cc982cf211",
+        "kratos_xyz": [
+          -2917.330078125,
+          992.0062255859375,
+          -1446.52294921875
+        ],
+        "entries": {
+          "right_entry": 7193.68017578125,
+          "right_exit": null,
+          "right_wrong_entry": null,
+          "right_wrong_exit": null,
+          "left_entry": 7288.47509765625,
+          "left_exit": null,
+          "left_wrong_entry": null,
+          "left_wrong_exit": null,
+          "room_entry": 7033.64306640625
+        },
+        "health": 70,
+        "magic": 1
+      },
+      "trials": {
+        "native-left-near": {
+          "frame": 22352,
+          "sha256": "476cc4a8dafdf4f370a8f302bc1134939858c86c199a2a90309cb2973d30955c",
+          "kratos_xyz": [
+            -2932.27685546875,
+            992.0062255859375,
+            -1439.70166015625
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 70,
+          "magic": 1,
+          "frames": 61,
+          "seed_sha256": "f219962167ddc446a20696ec9915713b1be2b1c83205a75e267851cc982cf211",
+          "stop": [
+            22353,
+            109979427606,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 300127319,
+          "captures": [
+            {
+              "member": "native/native-left-near/frames/frame_22296.ppm",
+              "sha256": "304f26f2de6dc79886b0a328dc1678c33aecb684b67dbc82c8fcbbff8dd4d436"
+            },
+            {
+              "member": "native/native-left-near/frames/frame_22320.ppm",
+              "sha256": "16d5c7e0e7a9cef70a60ba3ab3aa2e7016b768d121faaed5d71a75b799725878"
+            },
+            {
+              "member": "native/native-left-near/frames/frame_22344.ppm",
+              "sha256": "16a14bf62e06f3c5338f3c45b3ac9a6ba59d3e01942569ba6438ac105963b0bf"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-left-far": {
+          "frame": 22352,
+          "sha256": "ad72215edbb4b4f4ced71fb7839c1bc697f0de5b8249c93404c42a26837ff470",
+          "kratos_xyz": [
+            -2921.1337890625,
+            956.8040161132812,
+            -1453.6304931640625
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 70,
+          "magic": 1,
+          "frames": 61,
+          "seed_sha256": "f219962167ddc446a20696ec9915713b1be2b1c83205a75e267851cc982cf211",
+          "stop": [
+            22353,
+            109979427602,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 300127315,
+          "captures": [
+            {
+              "member": "native/native-left-far/frames/frame_22296.ppm",
+              "sha256": "863dc1d3d937fd91c03c1cf3324513cd19b8b7ace393e7feb55d18b4509bda1d"
+            },
+            {
+              "member": "native/native-left-far/frames/frame_22320.ppm",
+              "sha256": "93919f52b2fbfaa09bccde555528e286745baff6bd16b8daddadda2456142874"
+            },
+            {
+              "member": "native/native-left-far/frames/frame_22344.ppm",
+              "sha256": "bbb6408f2ad127c212c1b0c146b1e34539dfb072c60223881e60c312fed1bb2a"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-hang": {
+          "frame": 22344,
+          "sha256": "6669757e40ed220b32d21d29c88b4b9410883cdeee433c3356ab3e94d21b33a9",
+          "kratos_xyz": [
+            -2920.44482421875,
+            956.8038330078125,
+            -1453.6304931640625
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 70,
+          "magic": 1,
+          "frames": 53,
+          "seed_sha256": "f219962167ddc446a20696ec9915713b1be2b1c83205a75e267851cc982cf211",
+          "stop": [
+            22345,
+            109940066646,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 260766355,
+          "captures": [
+            {
+              "member": "native/native-hang/frames/frame_22296.ppm",
+              "sha256": "0557ac196de80390cb47c15b9611710bbf1d7bac964b94666369cbb38f570852"
+            },
+            {
+              "member": "native/native-hang/frames/frame_22320.ppm",
+              "sha256": "1d3d1f3a2c9b9c3fc496b3e666d41082de7b9131ba719f80f16516b9def4198c"
+            },
+            {
+              "member": "native/native-hang/frames/frame_22344.ppm",
+              "sha256": "10ee96fa4c505186a11cdb4e70bd54a61f2e44eecc760a590ff2b8f58b49d2ff"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-pull-up": {
+          "frame": 22444,
+          "sha256": "fcfecef479393a8a8b4b5452010f1c199acbcd1d7e472d31503c2cb2a2f7950c",
+          "kratos_xyz": [
+            -2921.857666015625,
+            990.9567260742188,
+            -1456.0736083984375
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 70,
+          "magic": 1,
+          "frames": 100,
+          "seed_sha256": "6669757e40ed220b32d21d29c88b4b9410883cdeee433c3356ab3e94d21b33a9",
+          "stop": [
+            22445,
+            110432078647,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 492012001,
+          "captures": [
+            {
+              "member": "native/native-pull-up/frames/frame_22368.ppm",
+              "sha256": "b979ffdbed958d0fcd2d1dfdc70df0c271a95ed93ad30eac5fba526173f669cf"
+            },
+            {
+              "member": "native/native-pull-up/frames/frame_22392.ppm",
+              "sha256": "426b1cd64ac58f0508ee66372f38685243e9b7371667a83b046cbf2437738422"
+            },
+            {
+              "member": "native/native-pull-up/frames/frame_22416.ppm",
+              "sha256": "7cd01fd11f0fc5420343f8ea1226fb22db1ec62ebbd27e4b10e428c6565d8ddf"
+            },
+            {
+              "member": "native/native-pull-up/frames/frame_22440.ppm",
+              "sha256": "b22282ea39396b5f405615105bb67def2fb83664c3a1192f8b77d55ea13e9738"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-across": {
+          "frame": 22463,
+          "sha256": "d2d36c1d5c94a6f25ed827d5f6d0afd1e93357ad90f03e4a483a0643ce5737ed",
+          "kratos_xyz": [
+            -2958.74365234375,
+            956.8042602539062,
+            -1426.4305419921875
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 70,
+          "magic": 1,
+          "frames": 111,
+          "seed_sha256": "476cc4a8dafdf4f370a8f302bc1134939858c86c199a2a90309cb2973d30955c",
+          "stop": [
+            22464,
+            110525560924,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 546133317,
+          "captures": [
+            {
+              "member": "native/native-across/frames/frame_22368.ppm",
+              "sha256": "2ed9baaaf150274e374019c8da9e1f32d7453c1da82cf7e72eaa5384863924b7"
+            },
+            {
+              "member": "native/native-across/frames/frame_22392.ppm",
+              "sha256": "9cac7e42a8bf3158405c7fb7ada6bb11685301013731598ecef512d7d244cb6e"
+            },
+            {
+              "member": "native/native-across/frames/frame_22416.ppm",
+              "sha256": "f111217702ac95d430e1242d046b222b93c174ce36ec1b57681bdb4e3f261a5e"
+            },
+            {
+              "member": "native/native-across/frames/frame_22440.ppm",
+              "sha256": "58036026d20579b147a455f1e7737a8fff4aac2a3edfd11667efc87d022e56c9"
+            },
+            {
+              "member": "native/native-across/frames/frame_22464.ppm",
+              "sha256": "d78166d413f40beb48a0eb89b4bb39cd50973ecac68619c27a10f88a95afa455"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-across-up": {
+          "frame": 22563,
+          "sha256": "c786dad1046489e2ba25ee145c2b1af06f8822899c048727da3ad530d7d71e15",
+          "kratos_xyz": [
+            -2957.319580078125,
+            990.9387817382812,
+            -1427.5472412109375
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 70,
+          "magic": 1,
+          "frames": 100,
+          "seed_sha256": "d2d36c1d5c94a6f25ed827d5f6d0afd1e93357ad90f03e4a483a0643ce5737ed",
+          "stop": [
+            22564,
+            111017572924,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 492012001,
+          "captures": [
+            {
+              "member": "native/native-across-up/frames/frame_22464.ppm",
+              "sha256": "d78166d413f40beb48a0eb89b4bb39cd50973ecac68619c27a10f88a95afa455"
+            },
+            {
+              "member": "native/native-across-up/frames/frame_22488.ppm",
+              "sha256": "17ea5ac8d5a4b7d8613e09d2a5d8e4a4343ee547ba099249d08b1d5d66950078"
+            },
+            {
+              "member": "native/native-across-up/frames/frame_22512.ppm",
+              "sha256": "c744c45063a1cc8b7a1e12a78d31293c00006ecb19882bf7fcda46789933b986"
+            },
+            {
+              "member": "native/native-across-up/frames/frame_22536.ppm",
+              "sha256": "4d5dd9a54cfa5a3749fdcacab406b109e67e7bab8dad463db97bce77a6e1ffbd"
+            },
+            {
+              "member": "native/native-across-up/frames/frame_22560.ppm",
+              "sha256": "df6e53254e2974e4f6f682a565833c32788bfcfe2e67b325aefb4f51d242217b"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-left-align": {
+          "frame": 22483,
+          "sha256": "78db2b99400b590b1e2c6ed038148e55c9b17d472ffb539f5d262f01b19a433d",
+          "kratos_xyz": [
+            -2962.094482421875,
+            956.8034057617188,
+            -1453.6304931640625
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 70,
+          "magic": 1,
+          "frames": 131,
+          "seed_sha256": "476cc4a8dafdf4f370a8f302bc1134939858c86c199a2a90309cb2973d30955c",
+          "stop": [
+            22484,
+            110623963323,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 644535721,
+          "captures": [
+            {
+              "member": "native/native-left-align/frames/frame_22368.ppm",
+              "sha256": "6f2f8362f2a53c9a9fb2d481cbc4076cfe7a24236b0f3e2a97efb3b67cc04408"
+            },
+            {
+              "member": "native/native-left-align/frames/frame_22416.ppm",
+              "sha256": "e02ef6658222e0ffe257f20d19b067d31118fddff6f1c15f312acdc097dbcea1"
+            },
+            {
+              "member": "native/native-left-align/frames/frame_22464.ppm",
+              "sha256": "1bed1b285655d85c7c2d8fc777c48045b123f953be7323d8f0701fa0abf5ec7e"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-left-center": {
+          "frame": 22518,
+          "sha256": "1b8d6fd85a5c59a1fadda24dd64c125182a78e92ff3613b5b946f77b46f308e6",
+          "kratos_xyz": [
+            -2996.583984375,
+            734.5559692382812,
+            -1456.1097412109375
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 65,
+          "magic": 1,
+          "frames": 166,
+          "seed_sha256": "476cc4a8dafdf4f370a8f302bc1134939858c86c199a2a90309cb2973d30955c",
+          "stop": [
+            22519,
+            110796167527,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 816739918,
+          "captures": [
+            {
+              "member": "native/native-left-center/frames/frame_22368.ppm",
+              "sha256": "f1cec4f28a9349a716f60d5607eceef286eb949a400eafb458b13adf475cea72"
+            },
+            {
+              "member": "native/native-left-center/frames/frame_22440.ppm",
+              "sha256": "2f1a14f222831db8c1de94c4da39ffd0307ccb17abbda9506a86084972e5fc67"
+            },
+            {
+              "member": "native/native-left-center/frames/frame_22512.ppm",
+              "sha256": "2de963bd33ee110aeb4f2a80237072112bb5e0cb7970987d9b44ac8c77966c4a"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        },
+        "native-left-guard": {
+          "frame": 22518,
+          "sha256": "7f3e21a9e4892330c5cd9ca47544d23ea4f98a11db5e447559dd762486248fd2",
+          "kratos_xyz": [
+            -2853.784423828125,
+            735.9999389648438,
+            -1625.832763671875
+          ],
+          "entries": {
+            "right_entry": 7193.68017578125,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7288.47509765625,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7033.64306640625
+          },
+          "health": 65,
+          "magic": 1,
+          "frames": 166,
+          "seed_sha256": "476cc4a8dafdf4f370a8f302bc1134939858c86c199a2a90309cb2973d30955c",
+          "stop": [
+            22519,
+            110796167525,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 816739916,
+          "captures": [
+            {
+              "member": "native/native-left-guard/frames/frame_22368.ppm",
+              "sha256": "3ac27c07206f4c1d23aa6067121651eb1f943e90434e194ce9c069847f722616"
+            },
+            {
+              "member": "native/native-left-guard/frames/frame_22440.ppm",
+              "sha256": "207e1d38c813530d85c5c6e00e4af417f7602660d4a867452dac1f91b5b856ab"
+            },
+            {
+              "member": "native/native-left-guard/frames/frame_22512.ppm",
+              "sha256": "9492d4898e07ab6fd75380b41245936e7b49cf28ff9edab17aad1a1d1dcd832d"
+            }
+          ],
+          "vu_interpreted_calls": 0
+        }
+      },
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "continuation_checkpoint": {
+        "sha256": "476cc4a8dafdf4f370a8f302bc1134939858c86c199a2a90309cb2973d30955c",
+        "frame": 22352,
+        "stop": [
+          22353,
+          109979427606,
+          "frame limit reached"
+        ],
+        "seed_sha256": "f219962167ddc446a20696ec9915713b1be2b1c83205a75e267851cc982cf211",
+        "capture_count": 3,
+        "vu_interpreted_calls": 0,
+        "state_member": "native/native-left-near/end.state",
+        "bytes": 45216174,
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "hud": {
+          "HealthMeter_Value": 70,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "captures": [
+          {
+            "member": "native/native-left-near/frames/frame_22296.ppm",
+            "sha256": "304f26f2de6dc79886b0a328dc1678c33aecb684b67dbc82c8fcbbff8dd4d436"
+          },
+          {
+            "member": "native/native-left-near/frames/frame_22320.ppm",
+            "sha256": "16d5c7e0e7a9cef70a60ba3ab3aa2e7016b768d121faaed5d71a75b799725878"
+          },
+          {
+            "member": "native/native-left-near/frames/frame_22344.ppm",
+            "sha256": "16a14bf62e06f3c5338f3c45b3ac9a6ba59d3e01942569ba6438ac105963b0bf"
+          }
+        ]
+      }
+    },
+    "pcsx2": {
+      "anchor": {
+        "frame": 21552,
+        "sha256": "a4de37d034198be4f9f3d124b6d2f361eba248209b9aa5a033120c2d4bfea684",
+        "kratos_xyz": [
+          -2917.197021484375,
+          992.0062255859375,
+          -1446.496826171875
+        ],
+        "entries": {
+          "right_entry": 7136.14306640625,
+          "right_exit": null,
+          "right_wrong_entry": null,
+          "right_wrong_exit": null,
+          "left_entry": 7257.78271484375,
+          "left_exit": null,
+          "left_wrong_entry": null,
+          "left_wrong_exit": null,
+          "room_entry": 7015.1328125
+        },
+        "health": 92,
+        "magic": 19
+      },
+      "trials": {
+        "ref-left-near": {
+          "frame": 21613,
+          "sha256": "96c854a470ac68b2634e4b6afc6f65102eeefe0e324662423108ef0a9d1bb5ec",
+          "kratos_xyz": [
+            -2932.14208984375,
+            992.0062255859375,
+            -1439.6734619140625
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 92,
+          "magic": 19,
+          "frames": 61,
+          "seed_sha256": "a4de37d034198be4f9f3d124b6d2f361eba248209b9aa5a033120c2d4bfea684",
+          "stop": [
+            21613,
+            106338229605,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 300127320,
+          "captures": [
+            {
+              "member": "pcsx2/ref-left-near/frames/God of War_frame21576.png",
+              "sha256": "02662f04ac019f8212ed1cad3bda5139c0f4127af1a09f30fa5bea31b922cdbb"
+            },
+            {
+              "member": "pcsx2/ref-left-near/frames/God of War_frame21600.png",
+              "sha256": "a504e186ceed3a8248e30001a7c2e0206c700ef3d09be32c3ba4d195d6b9aa12"
+            }
+          ]
+        },
+        "ref-left-far": {
+          "frame": 21613,
+          "sha256": "a9652a3081d1544a393b5a6d9a3062baed81c75a6cdfab28ad7bd26d830bf7c9",
+          "kratos_xyz": [
+            -2921.162841796875,
+            956.8018188476562,
+            -1453.6304931640625
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 92,
+          "magic": 19,
+          "frames": 61,
+          "seed_sha256": "a4de37d034198be4f9f3d124b6d2f361eba248209b9aa5a033120c2d4bfea684",
+          "stop": [
+            21613,
+            106338229605,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 300127320,
+          "captures": [
+            {
+              "member": "pcsx2/ref-left-far/frames/God of War_frame21576.png",
+              "sha256": "1e62c754f73e49b781b087dec2b7fdb9a8e2bf17844cf1416ae7822afe650e47"
+            },
+            {
+              "member": "pcsx2/ref-left-far/frames/God of War_frame21600.png",
+              "sha256": "fd2facd55533e32b4f7c3ac0481ab51292cb5b326543f44739b4a3ef443286a7"
+            }
+          ]
+        },
+        "ref-hang": {
+          "frame": 21605,
+          "sha256": "aef4deec249d034a805085e351ad5b6641f6c054352111db8f58469141fabd3b",
+          "kratos_xyz": [
+            -2920.75048828125,
+            956.8014526367188,
+            -1453.6304931640625
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 92,
+          "magic": 19,
+          "frames": 53,
+          "seed_sha256": "a4de37d034198be4f9f3d124b6d2f361eba248209b9aa5a033120c2d4bfea684",
+          "stop": [
+            21605,
+            106298868645,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 260766360,
+          "captures": [
+            {
+              "member": "pcsx2/ref-hang/frames/God of War_frame21576.png",
+              "sha256": "9accdb691351107dd9915fbdec558ddd0407a6b9cb8e7a5d75cbcf86facc5c6a"
+            },
+            {
+              "member": "pcsx2/ref-hang/frames/God of War_frame21600.png",
+              "sha256": "81d75941f340682d7d914f5e7201ad41528b51a99c8d4b74b5f0332dc5a5f919"
+            }
+          ]
+        },
+        "ref-pull-up": {
+          "frame": 21705,
+          "sha256": "fc5c16fbc29c62a34e9bad207efa69a715cedc9443701096fe61839c1ca88652",
+          "kratos_xyz": [
+            -2922.162353515625,
+            990.9473876953125,
+            -1456.0648193359375
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 92,
+          "magic": 19,
+          "frames": 100,
+          "seed_sha256": "aef4deec249d034a805085e351ad5b6641f6c054352111db8f58469141fabd3b",
+          "stop": [
+            21705,
+            106790880645,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 492012000,
+          "captures": [
+            {
+              "member": "pcsx2/ref-pull-up/frames/God of War_frame21624.png",
+              "sha256": "dbb8584b9772b80cc85b6afe0d792eb22f2b2e36bfc0b1aa3a0e44dba9a031fd"
+            },
+            {
+              "member": "pcsx2/ref-pull-up/frames/God of War_frame21648.png",
+              "sha256": "11f2c2ccce45a2b7e030946dfdae00819feccaf32a841baff444cae27e104c44"
+            },
+            {
+              "member": "pcsx2/ref-pull-up/frames/God of War_frame21672.png",
+              "sha256": "765126d07c065b27928d8a5fdf2d2e987a735ac6028d36664a1df75679724606"
+            },
+            {
+              "member": "pcsx2/ref-pull-up/frames/God of War_frame21696.png",
+              "sha256": "e2463f2a40182e4ca82f69758bcc541764a49002e06a4f21f7b5e6a6ea82dca9"
+            }
+          ]
+        },
+        "ref-across": {
+          "frame": 21724,
+          "sha256": "495bf6d4f89772f52adb9c86523557911eb975724e0f4b6387f387558e7bf849",
+          "kratos_xyz": [
+            -2962.29541015625,
+            956.8013916015625,
+            -1453.6304931640625
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 91,
+          "magic": 19,
+          "frames": 111,
+          "seed_sha256": "96c854a470ac68b2634e4b6afc6f65102eeefe0e324662423108ef0a9d1bb5ec",
+          "stop": [
+            21724,
+            106884362925,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 546133320,
+          "captures": [
+            {
+              "member": "pcsx2/ref-across/frames/God of War_frame21624.png",
+              "sha256": "6c027927593f7511bb51735bf1bffcca0b5dd51aab56ad378764487e27c97964"
+            },
+            {
+              "member": "pcsx2/ref-across/frames/God of War_frame21648.png",
+              "sha256": "58b6cd15371b67997865002478805c6dd4ef3bb2e40001cf586f578db462f690"
+            },
+            {
+              "member": "pcsx2/ref-across/frames/God of War_frame21672.png",
+              "sha256": "bf9a97d9e7667f9ba05bb59680a2e0f73fd48b138cf71184f60f440920411a70"
+            },
+            {
+              "member": "pcsx2/ref-across/frames/God of War_frame21696.png",
+              "sha256": "3ceac32872248f389607b9718cada428ec95fe91a9df1f5f865400e495c064bb"
+            },
+            {
+              "member": "pcsx2/ref-across/frames/God of War_frame21720.png",
+              "sha256": "af0119eab6922d9e70c06209faa43b2ec5425b7bd55c009384e3e989fe6181d5"
+            }
+          ]
+        },
+        "ref-across-up": {
+          "frame": 21824,
+          "sha256": "3a662d32bc36f395ad7f54a38a771e19a4949098fdd79edf8095ecb70c413123",
+          "kratos_xyz": [
+            -2963.707275390625,
+            990.930908203125,
+            -1452.5086669921875
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 91,
+          "magic": 19,
+          "frames": 100,
+          "seed_sha256": "495bf6d4f89772f52adb9c86523557911eb975724e0f4b6387f387558e7bf849",
+          "stop": [
+            21824,
+            107376374925,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 492012000,
+          "captures": [
+            {
+              "member": "pcsx2/ref-across-up/frames/God of War_frame21744.png",
+              "sha256": "8ee04cc9f115b3dfcf871cd4477fbba6c809ca3da43973d08e052f0e030ecd2b"
+            },
+            {
+              "member": "pcsx2/ref-across-up/frames/God of War_frame21768.png",
+              "sha256": "b3f8da465dec6671acb025899e1e3a7b7133a7c302a0fffbedb1ff783e4332ea"
+            },
+            {
+              "member": "pcsx2/ref-across-up/frames/God of War_frame21792.png",
+              "sha256": "c11c95127610133355f801ed7149acf8a80149824e85696dc8f5891a78b3a38a"
+            },
+            {
+              "member": "pcsx2/ref-across-up/frames/God of War_frame21816.png",
+              "sha256": "1c55f8543ec8804c82b1c0674be6443bf3cb5935dba1561bdc112cd904023b3a"
+            }
+          ]
+        },
+        "ref-left-align": {
+          "frame": 21744,
+          "sha256": "eb3edec3209851a7ccc96d891c0b871f657d9640b0eb79ec6ee8df250626d9c7",
+          "kratos_xyz": [
+            -2962.775634765625,
+            729.6296997070312,
+            -1460.151123046875
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 91,
+          "magic": 19,
+          "frames": 131,
+          "seed_sha256": "96c854a470ac68b2634e4b6afc6f65102eeefe0e324662423108ef0a9d1bb5ec",
+          "stop": [
+            21744,
+            106982765325,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 644535720,
+          "captures": [
+            {
+              "member": "pcsx2/ref-left-align/frames/God of War_frame21624.png",
+              "sha256": "45d3ab176ddadd223f7b05058a7ee04fef41eea687a40941c75a11f0893d60af"
+            },
+            {
+              "member": "pcsx2/ref-left-align/frames/God of War_frame21672.png",
+              "sha256": "cf36e95f989a68495f5dc03a3eb18058abdae4dbf6951278a291fb346260acc2"
+            },
+            {
+              "member": "pcsx2/ref-left-align/frames/God of War_frame21720.png",
+              "sha256": "8133a7b4c68fb9fb00bc14f8434c0dd3a6cbef75edd8c45c28660b90566b1546"
+            }
+          ]
+        },
+        "ref-left-center": {
+          "frame": 21779,
+          "sha256": "883e37405f57e76314968c6990394affca02efc97831d53bf40209991763dc82",
+          "kratos_xyz": [
+            -2987.85498046875,
+            732.4225463867188,
+            -1458.7254638671875
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 91,
+          "magic": 19,
+          "frames": 166,
+          "seed_sha256": "96c854a470ac68b2634e4b6afc6f65102eeefe0e324662423108ef0a9d1bb5ec",
+          "stop": [
+            21779,
+            107154969525,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 816739920,
+          "captures": [
+            {
+              "member": "pcsx2/ref-left-center/frames/God of War_frame21624.png",
+              "sha256": "bfe7dfdb2b08d4f01a901e605ebcc7fbdc79bf9d0d3703124d64fa971b4c5065"
+            },
+            {
+              "member": "pcsx2/ref-left-center/frames/God of War_frame21696.png",
+              "sha256": "8887df27dc4e05875f3c555ef2b5b5621f6a16554c244b3e6b8a896d1082381f"
+            },
+            {
+              "member": "pcsx2/ref-left-center/frames/God of War_frame21768.png",
+              "sha256": "195a1bbf5f6edab8e75776e90eb94f9aae53cd01c8333476d2e0b6f603fe713b"
+            }
+          ]
+        },
+        "ref-left-guard": {
+          "frame": 21779,
+          "sha256": "8832fdcb5a581319831617d5802d51b21beb67bc3b4332c71e6aef8523da1965",
+          "kratos_xyz": [
+            -3073.854248046875,
+            735.9999389648438,
+            -1628.7227783203125
+          ],
+          "entries": {
+            "right_entry": 7136.14306640625,
+            "right_exit": null,
+            "right_wrong_entry": null,
+            "right_wrong_exit": null,
+            "left_entry": 7257.78271484375,
+            "left_exit": null,
+            "left_wrong_entry": null,
+            "left_wrong_exit": null,
+            "room_entry": 7015.1328125
+          },
+          "health": 91,
+          "magic": 19,
+          "frames": 166,
+          "seed_sha256": "96c854a470ac68b2634e4b6afc6f65102eeefe0e324662423108ef0a9d1bb5ec",
+          "stop": [
+            21779,
+            107154969525,
+            "frame limit reached"
+          ],
+          "elapsed_ee_cycles": 816739920,
+          "captures": [
+            {
+              "member": "pcsx2/ref-left-guard/frames/God of War_frame21624.png",
+              "sha256": "093d6233fcaea9eec5d67d8407057d06513c944f93a46afe25455f900baa9c9b"
+            },
+            {
+              "member": "pcsx2/ref-left-guard/frames/God of War_frame21696.png",
+              "sha256": "2f76c564f75865fa331a5656337162f98e843cff620c1678cd06afe2f7fb6472"
+            },
+            {
+              "member": "pcsx2/ref-left-guard/frames/God of War_frame21768.png",
+              "sha256": "39c1ea7f725e88b53b10a8969d7c4b69f6e1f0e1b195b8004c2ae8696d26e9ee"
+            }
+          ]
+        }
+      },
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "continuation_checkpoint": {
+        "sha256": "96c854a470ac68b2634e4b6afc6f65102eeefe0e324662423108ef0a9d1bb5ec",
+        "frame": 21613,
+        "stop": [
+          21613,
+          106338229605,
+          "frame limit reached"
+        ],
+        "seed_sha256": "a4de37d034198be4f9f3d124b6d2f361eba248209b9aa5a033120c2d4bfea684",
+        "capture_count": 2,
+        "state_member": "pcsx2/ref-left-near/reference-end.p2s",
+        "bytes": 15666411,
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "hud": {
+          "HealthMeter_Value": 92,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1
+        },
+        "captures": [
+          {
+            "member": "pcsx2/ref-left-near/frames/God of War_frame21576.png",
+            "sha256": "02662f04ac019f8212ed1cad3bda5139c0f4127af1a09f30fa5bea31b922cdbb"
+          },
+          {
+            "member": "pcsx2/ref-left-near/frames/God of War_frame21600.png",
+            "sha256": "a504e186ceed3a8248e30001a7c2e0206c700ef3d09be32c3ba4d195d6b9aa12"
+          }
+        ]
+      }
+    }
+  },
+  "turn_position_distance": 0.1376841114439336,
+  "elapsed_ee_cycle_difference": {
+    "left-near": -1,
+    "left-far": -5,
+    "hang": -5,
+    "pull-up": 1,
+    "across": -3,
+    "across-up": 1,
+    "left-align": 1,
+    "left-center": -2,
+    "left-guard": -4
+  },
+  "scope": "Paired GoW I replays from the preserved C1109 first-junction checkpoints with matching controller input.",
+  "observations": [
+    "The near-side diagonal moves both runtimes roughly 15 game units left onto the transverse beam at Y 992.006. Both keep the health from their own junction checkpoint.",
+    "The far-side diagonal and straight left leave both hanging below the beam. A single Cross press from the straight-left hang returns both to about Y 990.95.",
+    "Holding the next left input for 105 frames advances both along the beam before they hang on opposite edges. Reloaded keeps 70 health. The reference loses one point and ends at 91. A Cross press brings both back to about Y 990.94 from their respective edges.",
+    "The stronger upward correction leaves Reloaded hanging on the far edge and the reference below the beam.",
+    "The centered controls with and without L1 end on the lower floor in both runtimes. Within each runtime the two controls finish with the same health, 65 in Reloaded and 91 in the reference.",
+    "Across nine paired inputs, the elapsed EE cycle counts read from the saved states differ by at most five cycles.",
+    "Completing the rafter route and the campaign remains open."
+  ]
+}

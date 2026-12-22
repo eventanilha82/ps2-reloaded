@@ -1521,6 +1521,13 @@ open while independent work may continue.
   turn end below beam height in both. The retained checkpoints are at
   the junction before the turn.
   [C1109](../evidence/gow1-athens-rafters-sealed-route-c1109.json).
+  C1110 starts at the junction and reproduces the turn onto the
+  transverse beam in both runtimes. Both keep Y 992.006 and their
+  starting health through the turn. Longer attempts leave them hanging
+  or on the floor, with health lost in the centered controls. Elapsed
+  EE cycles between saved states differ by at most five across the
+  nine pairs. Both cards and entry events are preserved.
+  [C1110](../evidence/gow1-athens-rafter-turn-c1110.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
