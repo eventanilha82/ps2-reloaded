@@ -1465,6 +1465,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   e Y 983,85 no PCSX2. A travessia dos caibros e o comportamento de
   surgimento das harpias seguem em validação.
   [C1093](evidence/gow1-athens-harpy-hall-gate-lift-c1093.json).
+  No C1094, os mesmos comandos de 142 quadros levam os dois à abertura
+  no corrimão. As aproximações com defesa e ajuste lateral preservam a
+  vida e deixam Kratos equilibrado no primeiro caibro em Y 992,006.
+  O controle com avanço após a entrada termina no piso no Reloaded.
+  O primeiro cruzamento e a rota após ele seguem abertos.
+  [C1094](evidence/gow1-athens-rafters-entry-c1094.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

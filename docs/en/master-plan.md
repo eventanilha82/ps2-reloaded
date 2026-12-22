@@ -1459,6 +1459,12 @@ open while independent work may continue.
   and Y 983.85 in PCSX2. The rafter crossing and harpy spawning behavior
   remain under validation.
   [C1093](../evidence/gow1-athens-harpy-hall-gate-lift-c1093.json).
+  In C1094, matching 142-frame inputs take both to the railing gap.
+  The guarded approaches and lateral adjustments preserve health
+  and leave Kratos balancing on the first rafter at Y 992.006.
+  The forward-input control after entry ends on the floor in Reloaded.
+  The first junction and route beyond it remain open.
+  [C1094](../evidence/gow1-athens-rafters-entry-c1094.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
