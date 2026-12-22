@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "C1120",
+  "date": "2026-12-22",
+  "scope": "GoW I SCUS-97399. Resume the C1119 crossbeam checkpoints and compare the independent historical PCSX2 west checkpoint. Reloaded uses headless GS/Metal 2×, v47 snapshots, PCSX2 SPU2 and SDL dummy audio.",
+  "seed_evidence": {
+    "post_combat": "docs/evidence/gow1-athens-post-combat-rafters-c1119.json",
+    "historical_west": "docs/evidence/gow1-athens-rafter-west-span-c1113.json"
+  },
+  "profiles": {
+    "native": {
+      "runner_sha256": "a5c9f4649d7b9c294129418bc182321368bda8e36af7cb65441351f555f62d48",
+      "origin_sha256": "bf230d16897c076729cb4155f3481cc972c7e67556e11d8994df4ada19b7b4fd"
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "verified_terminal_replays": {
+    "native": 8,
+    "pcsx2": 8
+  },
+  "captured_frames": {
+    "native": 30,
+    "pcsx2": 41
+  },
+  "native_center": {
+    "center-control": {
+      "saved_frame": 23560,
+      "stop": [
+        23561,
+        115922932564,
+        "frame limit reached"
+      ],
+      "position": [
+        -3020.250732421875,
+        992.0062255859375,
+        -1435.104736328125
+      ],
+      "health_before": 71,
+      "health": 71,
+      "snapshot_sha256": "225ade6333b20bfb5ffc83b9641db280d737d40609897e1b9b60a48b65d8fbe7"
+    },
+    "center-short": {
+      "saved_frame": 23544,
+      "stop": [
+        23545,
+        115844210643,
+        "frame limit reached"
+      ],
+      "position": [
+        -3020.251708984375,
+        992.0062255859375,
+        -1435.1593017578125
+      ],
+      "health_before": 71,
+      "health": 71,
+      "snapshot_sha256": "05f76490e92f31b86ea7d2b136e233a236170ffa6c8e4fbce9a5ebe62c0329e8"
+    },
+    "center-soft": {
+      "saved_frame": 23564,
+      "stop": [
+        23565,
+        115942613043,
+        "frame limit reached"
+      ],
+      "position": [
+        -3020.24951171875,
+        992.0062255859375,
+        -1435.0731201171875
+      ],
+      "health_before": 71,
+      "health": 71,
+      "snapshot_sha256": "a9aed63d8b042520b447ac05e112d21c508c8236d8e536845ee874874125cf06"
+    }
+  },
+  "native_west_jump": {
+    "saved_frame": 23670,
+    "stop": [
+      23671,
+      116464145765,
+      "frame limit reached"
+    ],
+    "position": [
+      -3133.55908203125,
+      992.0062255859375,
+      -1438.4227294921875
+    ],
+    "health_before": 71,
+    "health": 71,
+    "snapshot_sha256": "de44c7412f60bc852e439c21c973d89a38babae260fe168fdb51d9bdb3199cfe",
+    "route_inputs": [
+      126,
+      26,
+      [
+        "1:cross:6",
+        "19:cross:6"
+      ],
+      [
+        "1:lx:0:120"
+      ]
+    ],
+    "west_x_advance": 113.307373046875,
+    "capture": {
+      "member": "native/native-west-hop/frames/frame_23660.ppm",
+      "sha256": "f17c66489f5ee7894c7824edf6d0400130bbec96d9366c428abff590e3f5acfa"
+    }
+  },
+  "continuation": {
+    "native_crossbeam": {
+      "saved_frame": 23815,
+      "stop": [
+        23816,
+        117177563163,
+        "frame limit reached"
+      ],
+      "position": [
+        -3159.687744140625,
+        992.0062866210938,
+        -1441.7427978515625
+      ],
+      "health_before": 71,
+      "health": 70,
+      "snapshot_sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b"
+    },
+    "pcsx2_crossbeam": {
+      "saved_frame": 23713,
+      "stop": [
+        23713,
+        116670481605,
+        "frame limit reached"
+      ],
+      "position": [
+        -3102.781982421875,
+        992.0061645507812,
+        -1422.3585205078125
+      ],
+      "health_before": 94,
+      "health": 89,
+      "snapshot_sha256": "26f5ff1252dadae3ee4a1d614c8c440bd9bd3872e7740b11c1a57d6e39a7d71c"
+    },
+    "pcsx2_historical_idle": {
+      "saved_frame": 22518,
+      "stop": [
+        22518,
+        110790938205,
+        "frame limit reached"
+      ],
+      "position": [
+        -3274.790771484375,
+        956.7991333007812,
+        -1426.4302978515625
+      ],
+      "health_before": 86,
+      "health": 86,
+      "snapshot_sha256": "ef1b6fbd68e5baaeaf9590641568ce6cb06550dd578984405ae0646c3a26b200",
+      "pose": "Hanging from the beam.",
+      "capture": {
+        "member": "pcsx2/corner-idle/frames/God of War_frame22512.png",
+        "sha256": "b01bad13537350f4b1c95bfb5b85d6c515bceebf74886e9dbb171c8406de73e8"
+      }
+    },
+    "pcsx2_historical_nudge": {
+      "saved_frame": 22532,
+      "stop": [
+        22532,
+        110859819885,
+        "frame limit reached"
+      ],
+      "position": [
+        -3272.737548828125,
+        735.9999389648438,
+        -1422.4493408203125
+      ],
+      "health_before": 86,
+      "health": 86,
+      "snapshot_sha256": "de67ffe8d0c5994769b54155940f8312478767560461e09ab5dcf3596e5ebd39"
+    }
+  },
+  "unstarted_plans": [
+    {
+      "name": "native-west-flight",
+      "attempts": 2,
+      "reason": "Permission review timed out before process launch."
+    },
+    {
+      "name": "ref-west-turn",
+      "attempts": 2,
+      "reason": "Permission review timed out before process launch."
+    }
+  ],
+  "continuation_checkpoints": {
+    "native": {
+      "native-west-north": {
+        "member": "native/native-west-north/end.state",
+        "sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b",
+        "bytes": 45363894,
+        "frame": 23815
+      }
+    },
+    "pcsx2": {
+      "mid-rib-hop": {
+        "member": "pcsx2/mid-rib-hop/reference-end.p2s",
+        "sha256": "26f5ff1252dadae3ee4a1d614c8c440bd9bd3872e7740b11c1a57d6e39a7d71c",
+        "bytes": 15816980,
+        "frame": 23713
+      }
+    }
+  },
+  "limits": [
+    "The historical and recent reference checkpoints come from different replay branches.",
+    "The full crossing, entry into the corridor and the next in-game save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1120-athens-west-rafter-turn/C1120-athens-west-rafter-turn-proof.zip",
+    "sha256": "24b06f2a9ac840a71bc07b117a464c849f944969a88656c9d7af743b8ad82147",
+    "bytes": 41680090,
+    "members": 83,
+    "trial_index": "index.json"
+  }
+}

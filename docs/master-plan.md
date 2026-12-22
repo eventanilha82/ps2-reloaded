@@ -1584,6 +1584,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   recupera Y 990,94, próximo à altura da viga. Um salto com outra
   sincronização retém o PCSX2 sobre a viga a Y 992,006. Os avanços
   seguintes ainda terminam em queda. [C1119](evidence/gow1-athens-post-combat-rafters-c1119.json).
+  No C1120, dois ajustes curtos e um controle neutro deixam o Reloaded
+  apoiado a Y 992,006 com 71 de vida. Um salto duplo avança 113,31
+  unidades a oeste com a mesma altura e vida. A tentativa seguinte
+  deixa um checkpoint na travessa a X −3159,69 com 70 de vida. No
+  PCSX2, um ensaio neutro no ponto histórico oeste termina pendurado
+  com a vida preservada. A curva para o corredor e o save seguinte
+  seguem abertos. [C1120](evidence/gow1-athens-west-rafter-turn-c1120.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

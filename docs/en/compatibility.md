@@ -699,7 +699,9 @@ After sealing both openings, the same attack sequence changes the right
 destruction field in Reloaded and PCSX2. Both later resumes reach the
 first junction with their health intact. Walking on the crossbeam incurs
 damage in both. An early jump leaves Kratos hanging less than 0.003 game
-unit apart. The full hall crossing and next save remain open.
+unit apart. In the next resume, Reloaded regains support at Y 992.006
+and moves 113.31 game units west with health intact. The full hall
+crossing and next save remain open.
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
@@ -707,6 +709,7 @@ unit apart. The full hall crossing and next save remain open.
 [Refreshed profile and lower ledge](../evidence/gow1-athens-harpy-west-c1117.json).
 [Combat after sealing both openings](../evidence/gow1-athens-harpy-sealed-combat-c1118.json).
 [Rafter resumes after combat](../evidence/gow1-athens-post-combat-rafters-c1119.json).
+[West crossbeam advance](../evidence/gow1-athens-west-rafter-turn-c1120.json).
 [Hall entrance](../evidence/gow1-athens-temple-interior-c1050.json) · [Pool crossing](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [Altar steps](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [Right statue](../evidence/gow1-athens-harpy-hall-centered-push-c1086.json) · [Left statue descent](../evidence/gow1-athens-harpy-hall-left-statue-grip-c1088.json) · [Alignment](../evidence/gow1-athens-harpy-hall-left-contact-c1091.json) · [Gate passage](../evidence/gow1-athens-harpy-hall-gate-lift-c1093.json) · [First rafter](../evidence/gow1-athens-rafters-entry-c1094.json).
 
 Both also lift the side door and trigger the first wave. Combat remains
