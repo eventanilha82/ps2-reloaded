@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "id": "C1117",
+  "date": "2026-12-22",
+  "revision": "b7f4cb052fbd43521b1b332a16150a48677c7845",
+  "scope": "GoW I Harpy Hall controller replays from retained checkpoints on macOS ARM64. Reloaded uses headless GS/Metal at 2×, snapshot v47, GS session v5, PCSX2 SPU2 and SDL dummy audio.",
+  "basis": [
+    "docs/evidence/gow1-athens-temple-save-roundtrip-c1049.json",
+    "docs/evidence/gow1-athens-harpy-hall-vu-aot-c1101.json",
+    "docs/evidence/gow1-athens-transverse-beam-c1111.json",
+    "docs/evidence/gow1-athens-rafter-advances-c1112.json",
+    "docs/evidence/gow1-athens-rafter-west-span-c1113.json"
+  ],
+  "profiles": {
+    "previous": {
+      "runner_sha256": "0953f89f33c5112ded57e1845ee3398c4b22942cc0c6d948c114bff891bb9d30",
+      "origin_sha256": "649b871605b73cd87136093afb66f27873b83fa358a18239d09173b4a496b3d2"
+    },
+    "refreshed": {
+      "runner_sha256": "a5c9f4649d7b9c294129418bc182321368bda8e36af7cb65441351f555f62d48",
+      "origin_sha256": "bf230d16897c076729cb4155f3481cc972c7e67556e11d8994df4ada19b7b4fd"
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "refresh": {
+    "generated_files_equal": 149,
+    "discovery_files_equal": 550,
+    "stage_differences": [
+      "CMakeLists.txt",
+      "native-host.cmake",
+      "runtime/src/vif.cpp",
+      "runtime/src/vu_micro.cpp"
+    ]
+  },
+  "verified_terminal_replays": {
+    "native": 18,
+    "pcsx2": 13
+  },
+  "controlled_jump": {
+    "seed_sha256": "c39afd68f8297b4bd3b1a0b0a70f977ea14bcc8da74d1c6b71a586f65ba1357c",
+    "seed_frame": 22999,
+    "elapsed_frames": 42,
+    "capture_stride": 24,
+    "buttons": [
+      "4:cross:6",
+      "22:cross:6"
+    ],
+    "axes": [
+      "1:lx:0:38"
+    ],
+    "stopping_frame_and_cycle": [
+      23042,
+      113369390282,
+      "frame limit reached"
+    ],
+    "saved_ee_cycle": 113364470161,
+    "snapshot_bytes": 45811236,
+    "snapshot_sha256": "66347459cf44b513db9f0492c7b890b79bf26af2cbc67c911a9d662ebb7a4602",
+    "snapshot_frame": 23041,
+    "captured_frame_sha256": {
+      "frame_23016.ppm": "eeaafcf7451c43511bec4e122c693ac5781a73613b671efc745570a8826df4dc",
+      "frame_23040.ppm": "e3d3039e0df4ba8d41390b8ef244101c3ea27767066a560d1d6239dc303a42cb"
+    },
+    "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+    "health": 68,
+    "VU1_interpreted_calls_each": 0,
+    "scope": "The previous and refreshed Reloaded runners match for these inputs from this shared seed."
+  },
+  "continuation": {
+    "updated-air-grab": {
+      "engine": "native",
+      "seed": "updated-early-west",
+      "frames": 76,
+      "frame": 23117,
+      "kratos_xyz": [
+        -3289.14208984375,
+        1061.50341796875,
+        -1436.1578369140625
+      ],
+      "health": 64,
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stop": [
+        23118,
+        113743319402,
+        "frame limit reached"
+      ],
+      "checkpoint": {
+        "bytes": 45976290,
+        "sha256": "ae4bf783c988a9a026b01c5f1d3ed83a6035f5dac8c11e81c20c24b2190a4e18",
+        "frame": 23117,
+        "member": "native/updated-air-grab/end.state"
+      },
+      "preview": {
+        "member": "native/updated-air-grab/frames/frame_23112.ppm",
+        "sha256": "c3d256e45fd6e08f6c80aad9b5a10c1f1290fd20d8e0bd8d3cbc70d97e54e5e1"
+      }
+    },
+    "updated-ledge-settle": {
+      "engine": "native",
+      "seed": "updated-hop-wait",
+      "frames": 48,
+      "frame": 23192,
+      "kratos_xyz": [
+        -3395.505615234375,
+        815.9999389648438,
+        -1325.8197021484375
+      ],
+      "health": 64,
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "stop": [
+        23193,
+        114112328405,
+        "frame limit reached"
+      ],
+      "checkpoint": {
+        "bytes": 44666896,
+        "sha256": "ac16033d527f1c53a01be36f8c02694526c15a95698479fae3c04f9133910db5",
+        "frame": 23192,
+        "member": "native/updated-ledge-settle/end.state"
+      },
+      "preview": {
+        "member": "native/updated-ledge-settle/frames/frame_23184.ppm",
+        "sha256": "2e61615414c3225c203e674ea98234e04edc3033e59987012737aafd2a1244d2"
+      }
+    },
+    "ref-ledge-return": {
+      "engine": "pcsx2",
+      "seed": "side-platform",
+      "frames": 94,
+      "frame": 22607,
+      "kratos_xyz": [
+        -3404.9560546875,
+        799.9999389648438,
+        -1421.9093017578125
+      ],
+      "health": 86,
+      "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "stop": [
+        22607,
+        111228828885,
+        "frame limit reached"
+      ],
+      "checkpoint": {
+        "bytes": 15732945,
+        "sha256": "e29aeeb54012ab68580a5e2d6c93089df120644313fc3c81dc5c3cea5dc6e9dc",
+        "frame": 22607,
+        "member": "pcsx2/ref-ledge-return/reference-end.p2s"
+      },
+      "preview": {
+        "member": "pcsx2/ref-ledge-return/frames/God of War_frame22590.png",
+        "sha256": "f56c14716b327cbe9b524da0af8224929f2790c767a0083639f9e06950de7089"
+      }
+    }
+  },
+  "limits": [
+    "The Reloaded and PCSX2 continuation replays start from different checkpoints.",
+    "The full crossing, clearance of the hall, and the next in-game save remain open.",
+    "The replay does not qualify physical audio, window transitions, or sustained frame pacing."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1117-athens-harpy-continuation/C1117-athens-harpy-continuation-proof.zip",
+    "sha256": "df8a694a596579a8ae2cf5f14d4ead94a11adc52b4f934ae0d9954e863f1f40a",
+    "bytes": 61076256,
+    "members": 154,
+    "trial_index": "index.json"
+  }
+}

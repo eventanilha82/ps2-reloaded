@@ -1551,6 +1551,12 @@ open while independent work may continue.
   on the floor at Y 736.
   The runtimes start from distinct states.
   [C1113](../evidence/gow1-athens-rafter-west-span-c1113.json).
+  C1117 rebuilds the hall profile with GS/Metal at 2×, the v47 state format,
+  and PCSX2 SPU2. The same 42-frame jump yields identical snapshots,
+  captures, cycles, and card contents in both Reloaded versions. In separate
+  replays, Reloaded settles on a lower ledge at Y 816 and PCSX2 returns to
+  the side platform at Y 800. The crossing and next save remain open.
+  [C1117](../evidence/gow1-athens-harpy-west-c1117.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
