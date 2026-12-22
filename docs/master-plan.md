@@ -1477,6 +1477,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   controle neutro, ainda agarrado abaixo do topo do caibro. O PCSX2 perde
   cinco pontos de vida na tentativa seguinte perto do primeiro cruzamento.
   [C1095](evidence/gow1-athens-first-rafter-control-c1095.json).
+  No C1096, os dois avançam até a aproximação do cruzamento com os
+  medidores de vida intactos. Os saltos antecipados preservam a vida e
+  terminam abaixo da viga transversal. Os checkpoints anteriores
+  às tentativas de travessia preservam a altura de 992,006.
+  [C1096](evidence/gow1-athens-junction-approach-c1096.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
