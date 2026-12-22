@@ -3742,8 +3742,10 @@ esticar a saída não atende ao critério.
   [prova Mac/ambos os mixers](evidence/native-incremental.json).
   O ZIP ARM64 `7b4de2a` recompila a mesma ISO sintética com a seleção
   padrão e com `--legacy-gs`. As atualizações de cada perfil preservam
-  o cache do outro e o cartão por hash e mtime. A execução Metal após
-  atualização segue aberta. [C1122](evidence/macos-paired-cli-c1122.json).
+  o cache do outro e o cartão por hash e mtime. A CLI padrão em nova
+  extração verifica e executa os dois artefatos Metal após as atualizações,
+  com RAM e ciclos iguais ao controle. [C1122](evidence/macos-paired-cli-c1122.json) ·
+  [C1123](evidence/macos-metal-updated-replay-c1123.json).
   O ZIP ARM64 `677d06f` distingue os perfis comerciais GS/Metal e
   Web Recomp em `verify`, com recusas por conflito ou recibo ausente.
   [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json).

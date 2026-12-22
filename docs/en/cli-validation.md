@@ -140,8 +140,15 @@ card. The legacy software updates preserve cycles, RAM and the Metal
 profile. The VU1 entry recorded before these updates is no longer recorded
 afterward, while the fixture still observes 37. The default update
 commands register and verify both Metal artifacts and preserve the legacy
-profile. Metal playback after those updates remains open.
+profile.
 [C1122](../evidence/macos-paired-cli-c1122.json).
+
+In C1123, `run` uses the CLI extracted from the same ZIP to execute the
+control at 1×, the `compile-vu` profile at 1× and 2×, and the
+`refresh-runtime` profile at 1×, 2× and 4×. Each run completes eight
+frames and 40,402,403 cycles with identical RAM and its test card intact.
+Interpreted VU1 calls fall from one in the control to zero after the
+updates. [C1123](../evidence/macos-metal-updated-replay-c1123.json).
 
 C1097 extracts ARM64 ZIP `677d06f` and places both verified profiles for each
 GoW in isolated state. `verify` selects GS/Metal by default, and

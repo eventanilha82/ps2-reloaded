@@ -143,8 +143,15 @@ atualizações do legado em software preservam ciclos, RAM e o perfil Metal.
 A entrada VU1 gravada antes dessas atualizações deixa de ser gravada
 depois, com o valor 37 preservado no programa de teste. As atualizações
 padrão registram e verificam os dois artefatos Metal e preservam o perfil
-legado. A execução Metal após essas atualizações segue aberta.
+legado.
 [C1122](evidence/macos-paired-cli-c1122.json).
+
+No C1123, `run` usa a CLI extraída do mesmo ZIP para executar o controle
+em 1×, o perfil após `compile-vu` em 1× e 2× e o perfil após
+`refresh-runtime` em 1×, 2× e 4×. Todos completam oito quadros e
+40.402.403 ciclos com a mesma RAM e o cartão de teste preservado. As
+chamadas VU1 interpretadas passam de uma no controle a zero após as
+atualizações. [C1123](evidence/macos-metal-updated-replay-c1123.json).
 
 O C1097 extrai o ZIP ARM64 `677d06f` e reúne os dois perfis verificados de cada
 GoW em estado isolado. `verify` seleciona GS/Metal por padrão e

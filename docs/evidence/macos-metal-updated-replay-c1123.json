@@ -1,0 +1,262 @@
+{
+  "format": 1,
+  "id": "C1123",
+  "date": "2026-12-22",
+  "scope": "macOS ARM64. Post-update playback of the exact C1122 native profiles with the native-default packaged CLI and its owned synthetic ISO.",
+  "source_evidence": "docs/evidence/macos-paired-cli-c1122.json",
+  "package": {
+    "archive": "dist/ci/macos-arm64/7b4de2a26bf3bad9e0f234ea059760cae3f9e6da-local-C1122/ps2-reloaded-macos-arm64-1797923279099046000.zip",
+    "source_commit": "7b4de2a26bf3bad9e0f234ea059760cae3f9e6da",
+    "sha256": "8f21271883ab077d52ec1aaf8174a253f1f546fd675a107dc171579a6d36bf66",
+    "launcher_sha256": "8f8356323d6a65e41f00f55e19d48f74c6e0b95603d4fca868077d6d4f25550a",
+    "manifest_sha256": "dea2fb2d9aa1ff61c07d1f738b8cdd420c4edd6c2c0d62dd7e48a2bed89ac5d4",
+    "files": 5533
+  },
+  "consumer": {
+    "fresh_extraction": true,
+    "ad_hoc_signature_verified": true,
+    "checkout_and_network_denied_during_replays": true,
+    "build_tools_prepared": false,
+    "audio": "SDL dummy",
+    "surface": "headless Metal",
+    "command_counts": {
+      "accepted": 11,
+      "expected_refusals": 4
+    },
+    "read_only_source": "Exact synthetic cache artifacts recovered from the retired C1122 case by read-only copies.",
+    "receipt_path_fields_rebound": [
+      "source",
+      "build_log",
+      "save_dir",
+      "elf",
+      "runner"
+    ],
+    "negative_selection": "Legacy verify refused the missing legacy profile for all three isolated states."
+  },
+  "iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+  "profiles": {
+    "before": {
+      "origin_sha256": "862d3507e9993faaaad832d06c5ecbe1c567f3b45289b69d3496fdba55e76c34",
+      "runner_sha256": "fd4348c7e70156a6ce68ddbd0b43a36c94f3a353b3c375ffd89e769736da004d",
+      "artifact_count": 24
+    },
+    "compile-vu": {
+      "origin_sha256": "661ad66f865c3f82b3743051cc294d7d0aca2d9e85020222d5a3536b05541ef6",
+      "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+      "artifact_count": 24
+    },
+    "refresh-runtime": {
+      "origin_sha256": "1b5cf14b659e30ca515bd1f1c6e4143a74648c80702bfa2991b1e57296ddd20f",
+      "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+      "artifact_count": 24
+    }
+  },
+  "replays": [
+    {
+      "role": "before",
+      "scale": 1,
+      "frames": 8,
+      "cycles": 40402403,
+      "reason": "frame limit reached",
+      "vu1_interpreted_calls": 1,
+      "fifo": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "vu": 37,
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+      "log_sha256": "1814c8b3388dc4e904ef6de5f063793f462a3201bdcaa8a238685bbe282cdecd",
+      "origin_sha256": "862d3507e9993faaaad832d06c5ecbe1c567f3b45289b69d3496fdba55e76c34",
+      "runner_sha256": "fd4348c7e70156a6ce68ddbd0b43a36c94f3a353b3c375ffd89e769736da004d",
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ]
+    },
+    {
+      "role": "compile-vu",
+      "scale": 1,
+      "frames": 8,
+      "cycles": 40402403,
+      "reason": "frame limit reached",
+      "vu1_interpreted_calls": 0,
+      "fifo": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "vu": 37,
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+      "log_sha256": "6d4593c24dd0f6fd57049d3ab7f0412ade0cf4117f52c9dd9e2e5880e40616e7",
+      "origin_sha256": "661ad66f865c3f82b3743051cc294d7d0aca2d9e85020222d5a3536b05541ef6",
+      "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ]
+    },
+    {
+      "role": "refresh-runtime",
+      "scale": 1,
+      "frames": 8,
+      "cycles": 40402403,
+      "reason": "frame limit reached",
+      "vu1_interpreted_calls": 0,
+      "fifo": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "vu": 37,
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+      "log_sha256": "8ef3a78fbaa7aca3da871b5fd83d43f2b4885e96dc91d2c1965954a80fd44e91",
+      "origin_sha256": "1b5cf14b659e30ca515bd1f1c6e4143a74648c80702bfa2991b1e57296ddd20f",
+      "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ]
+    },
+    {
+      "role": "compile-vu",
+      "scale": 2,
+      "frames": 8,
+      "cycles": 40402403,
+      "reason": "frame limit reached",
+      "vu1_interpreted_calls": 0,
+      "fifo": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "vu": 37,
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+      "log_sha256": "87e77996e6c9ab535722b2c1cd1c2b91b38538fa245cf71e0d9a957c0cdde269",
+      "origin_sha256": "661ad66f865c3f82b3743051cc294d7d0aca2d9e85020222d5a3536b05541ef6",
+      "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ]
+    },
+    {
+      "role": "refresh-runtime",
+      "scale": 2,
+      "frames": 8,
+      "cycles": 40402403,
+      "reason": "frame limit reached",
+      "vu1_interpreted_calls": 0,
+      "fifo": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "vu": 37,
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+      "log_sha256": "41e1ec56607bb1815f902ca9e21caf4cad6876e0795e36786b878580c18625c3",
+      "origin_sha256": "1b5cf14b659e30ca515bd1f1c6e4143a74648c80702bfa2991b1e57296ddd20f",
+      "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ]
+    },
+    {
+      "role": "refresh-runtime",
+      "scale": 4,
+      "frames": 8,
+      "cycles": 40402403,
+      "reason": "frame limit reached",
+      "vu1_interpreted_calls": 0,
+      "fifo": [
+        2153067281,
+        2153067281,
+        2153067281,
+        2153067281
+      ],
+      "vu": 37,
+      "boot": {
+        "argc": 1,
+        "argv0": "cdrom0:\\SMOK_000.00;1",
+        "done": 1112493908
+      },
+      "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+      "log_sha256": "d141b3230fb6b5836746393e0409839585d555acb42feee6ec9010b2da528c74",
+      "origin_sha256": "1b5cf14b659e30ca515bd1f1c6e4143a74648c80702bfa2991b1e57296ddd20f",
+      "runner_sha256": "59834fb8ca3ff6b99cff030cabda9d641090777f214cee740eb738188042d802",
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ]
+    }
+  ],
+  "checks": {
+    "package_inventory_unchanged": true,
+    "three_cards_and_markers_preserved": true,
+    "prior_inputs_preserved": true
+  },
+  "observer": "The baseline produced a periodic and a terminal GS summary. The adjusted reader checked the terminal summary and reused the completed baseline process and RAM.",
+  "separate_acceptance": [
+    "Commercial gameplay and campaigns",
+    "Physical audio and window transitions",
+    "Sustained performance",
+    "Release CI and user-machine qualification"
+  ],
+  "reproduction": [
+    "Keep the exact C1122 ARM64 ZIP, its proof ZIP and retired scratch receipt. Restore replay.py and seal.py into a fresh case under .work/m7-closeout/2026-12-22.",
+    "Reserve scratch using scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 768 --reserve-mib 18432 --prefix ps2-c1123-metal.",
+    "Run replay.py prepare with read access to the retired C1122 synthetic state. It extracts a fresh package and verifies the three rebound receipts plus the missing legacy receipt controls.",
+    "Run replay.py run with host Metal access and the generated sandbox policy. The isolated replays use the packaged CLI and the copied synthetic ISO and cards.",
+    "Run seal.py, review the evidence, then retire scratch with scripts/validation_scratch.py retire <case>/scratch.json <case>/C1123-macos-metal-updated-replay-proof.zip.",
+    "If the retired C1122 objects were cleared, repeat the C1122 build and update recipe and qualify its new exact artifact identities in a fresh case."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-22/C1123-macos-metal-updated-replay/C1123-macos-metal-updated-replay-proof.zip",
+    "sha256": "1ec085beb8f7a927e33de473f7f5e0d0b5b766b7c66890944d03618ce08bf4af",
+    "bytes": 95147,
+    "members": 73
+  }
+}

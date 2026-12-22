@@ -766,6 +766,13 @@ passam. Os dois perfis recompilam a mesma ISO sintética e executam oito
 quadros em Metal e com o renderer legado em software.
 [C1122](evidence/macos-paired-cli-c1122.json).
 
+O C1123 reabre os artefatos GS/Metal das duas atualizações em uma nova
+extração do mesmo ZIP com as dependências de execução do pacote. `verify` e
+`run` padrão selecionam os recibos reabertos, mantendo os hashes dos
+executáveis, dados do cartão e inventário da instalação. Os seis replays
+sintéticos completam oito quadros em 1×, 2× e 4×, sem janela e com
+áudio de teste. [C1123](evidence/macos-metal-updated-replay-c1123.json).
+
 O TAR.GZ Linux x86_64 de `677d06f` abre e passa no reparo em um Debian
 amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de
 save e cache. Em outro ensaio, com ferramentas preparadas no Debian sob

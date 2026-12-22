@@ -767,6 +767,13 @@ profiles recompile the same synthetic ISO and run eight frames using
 Metal and the legacy software renderer.
 [C1122](../evidence/macos-paired-cli-c1122.json).
 
+C1123 reopens the GS/Metal artifacts from both updates in a fresh
+extraction of the same ZIP with its runtime dependencies. The default
+`verify` and `run` select the relocated receipts, preserving executable
+hashes, card data and the installation inventory. The six synthetic
+replays complete eight frames at 1×, 2× and 4×, headless with dummy audio.
+[C1123](../evidence/macos-metal-updated-replay-c1123.json).
+
 The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
 in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save
 and cache markers. In a separate test on prepared Debian under Rosetta,
