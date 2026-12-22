@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "C1101",
+  "date": "2026-12-21",
+  "scope": "GoW I SCUS-97399. Incremental VU1 AOT coverage for 940 replayed frames in Harpy Hall on macOS ARM64, using headless GS/Metal 2× and dummy host audio.",
+  "input_evidence": "docs/evidence/gow1-athens-harpy-combat-vu-c1100.json",
+  "input_proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1100-athens-harpy-clear/C1100-athens-harpy-clear-proof.zip",
+    "sha256": "e41e6b6804d03c3d06bbf34cbfaa6550c21583f5e22cf576fb82df77cba5321e",
+    "bytes": 69595659,
+    "files": 72
+  },
+  "parent_evidence": "docs/evidence/gow1-athens-zeus-vu-aot-c953.json",
+  "parent_runner": {
+    "directory": ".work/m6-native-window/2026-12-20/C953-athens-zeus-vu-aot/retained-runners/f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+    "origin_sha256": "f6daa33c6167214022ad0661be9d313b422a4ae7363171c6b4b3fa9e574eb8f7",
+    "inventory_files": 24
+  },
+  "candidate_runner": {
+    "directory": ".work/m6-native-window/2026-12-20/C1101-harpy-hall-vu-aot/retained-runners/649b871605b73cd87136093afb66f27873b83fa358a18239d09173b4a496b3d2",
+    "runner_sha256": "0953f89f33c5112ded57e1845ee3398c4b22942cc0c6d948c114bff891bb9d30",
+    "origin_sha256": "649b871605b73cd87136093afb66f27873b83fa358a18239d09173b4a496b3d2",
+    "inventory_files": 24
+  },
+  "launcher_sha256": "23043bcd8cc3b6efc1fa2bcec04dd145356546289edc1e5f5a439fad54d7d2e2",
+  "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "continuation_inputs": 715,
+  "entries_before": 534,
+  "entries_after": 548,
+  "programs": {
+    "05F18776256CC6FF_2EE0.bin": "8c5532ad6e5eb2d305665b880fbcd2d56282bd01a6462ddb2bf273962a5a362e",
+    "0B08E402C39660BE_3C20.bin": "1f3512818ac88e1871f56c1d8670aa030a46610f94a8ad0c941feb47697de1f3",
+    "3213549CC34F688A_3C08.bin": "1f3512818ac88e1871f56c1d8670aa030a46610f94a8ad0c941feb47697de1f3",
+    "5791FD3FBE170666_3218.bin": "be92466086c16090864e4419dc22f7be855bf6e92641ad242c4aced9bba66ac0",
+    "588A2D68DF23AF0F_2B78.bin": "588029f47aa05db34e7f9e86fa7c00e9da02e9357a7b9d2b03758bfb911e92a1",
+    "58FAB7DA29C8E805_38D0.bin": "2007a83bb1dd1b27896a3640879d49f6d653ca3bf93e8151fcc9deb1a8171439",
+    "90A9828334A6BCBE_2B90.bin": "588029f47aa05db34e7f9e86fa7c00e9da02e9357a7b9d2b03758bfb911e92a1",
+    "9976DF350D22DB45_38B8.bin": "2007a83bb1dd1b27896a3640879d49f6d653ca3bf93e8151fcc9deb1a8171439",
+    "A20682312C3DE0C8_3230.bin": "be92466086c16090864e4419dc22f7be855bf6e92641ad242c4aced9bba66ac0",
+    "BB23A39A9F67DF02_2828.bin": "f69bc74129ea08f9f6b27b6c85997111b13049d75a9d40783d061acef82a253c",
+    "BCC3488D309E6559_2EC8.bin": "8c5532ad6e5eb2d305665b880fbcd2d56282bd01a6462ddb2bf273962a5a362e",
+    "C3F9196C5F48CBF4_3580.bin": "730b2718dee025998eba6c83c5da70a4c17d407d553068e0eac617893111e7bd",
+    "C500146994EAB63F_3568.bin": "730b2718dee025998eba6c83c5da70a4c17d407d553068e0eac617893111e7bd",
+    "CD380E7D43BA2342_2840.bin": "f69bc74129ea08f9f6b27b6c85997111b13049d75a9d40783d061acef82a253c"
+  },
+  "comparison": {
+    "frames": 940,
+    "before": {
+      "stop": [
+        19564,
+        96257212921,
+        "frame limit reached"
+      ],
+      "runner_sha256": "8b9ec7af0feb4bfa2f48a97bc3470304c1f13cba5af41ef9044b999d900f0f10",
+      "state_sha256": "b34105919b866f89f26fd19a100415ff594757719c01697561a6489da9dbe5f3",
+      "seed_sha256": "68cb5b421f761f48076ade5564d2549edd6bc1cce41783a8344f9f24bbd90b1e",
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "vu_interpreted_calls": 13174,
+      "gs": [
+        "19564",
+        "3756912817",
+        "525335786",
+        "0"
+      ],
+      "images": {
+        "frame_18684.ppm": "84149c8897d5d537f4f1e226183564114c78e5c4da0272cc93cf4acfd5108721",
+        "frame_18792.ppm": "35fc80b4fd0ce6dab712f55c6b03d8d88e8c4c1d828cb66a06d0e392b2130e07",
+        "frame_18900.ppm": "c3272e5dddc99dcae5c6524a4e562cc1c8d54f11e8a13c43deb143c3dcccedca",
+        "frame_19008.ppm": "77f96b4ec2c8d0e04d5f393c4ae77d8fb02603207502b04836378e849c65fc37",
+        "frame_19116.ppm": "ffb30c4010822754962688dd9c883721b680c12efc0a272bc48c976f8344ec80",
+        "frame_19224.ppm": "32f401fdee5333a90a974bb37173dcc5b380151da6ab2856ac483159bef2d458",
+        "frame_19332.ppm": "7e07163c29c2997bd406061f93813f96e64fc19198ff2847ffd58bb4410c2f26",
+        "frame_19440.ppm": "8f9f5028fe72e63eb6b8df1e7982c9eff86b1a0fcdc4bdee8ef4127c8d3a1d03",
+        "frame_19548.ppm": "e985cff2b1b3b538a3799b505a66fb578af01197c05a11ba64573ece1a3c0151"
+      },
+      "pcm": {
+        "sample_frames": 753584,
+        "peak_s16": 32766,
+        "pcm_sha256": "9a1490d4a4df11e21860c95eb1fa369eec8553cf0f8467d2a5a7c5f992beccee"
+      }
+    },
+    "after": {
+      "stop": [
+        19564,
+        96257212921,
+        "frame limit reached"
+      ],
+      "runner_sha256": "0953f89f33c5112ded57e1845ee3398c4b22942cc0c6d948c114bff891bb9d30",
+      "state_sha256": "b34105919b866f89f26fd19a100415ff594757719c01697561a6489da9dbe5f3",
+      "seed_sha256": "68cb5b421f761f48076ade5564d2549edd6bc1cce41783a8344f9f24bbd90b1e",
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "vu_interpreted_calls": 0,
+      "gs": [
+        "19564",
+        "3756912817",
+        "525335786",
+        "0"
+      ],
+      "images": {
+        "frame_18684.ppm": "84149c8897d5d537f4f1e226183564114c78e5c4da0272cc93cf4acfd5108721",
+        "frame_18792.ppm": "35fc80b4fd0ce6dab712f55c6b03d8d88e8c4c1d828cb66a06d0e392b2130e07",
+        "frame_18900.ppm": "c3272e5dddc99dcae5c6524a4e562cc1c8d54f11e8a13c43deb143c3dcccedca",
+        "frame_19008.ppm": "77f96b4ec2c8d0e04d5f393c4ae77d8fb02603207502b04836378e849c65fc37",
+        "frame_19116.ppm": "ffb30c4010822754962688dd9c883721b680c12efc0a272bc48c976f8344ec80",
+        "frame_19224.ppm": "32f401fdee5333a90a974bb37173dcc5b380151da6ab2856ac483159bef2d458",
+        "frame_19332.ppm": "7e07163c29c2997bd406061f93813f96e64fc19198ff2847ffd58bb4410c2f26",
+        "frame_19440.ppm": "8f9f5028fe72e63eb6b8df1e7982c9eff86b1a0fcdc4bdee8ef4127c8d3a1d03",
+        "frame_19548.ppm": "e985cff2b1b3b538a3799b505a66fb578af01197c05a11ba64573ece1a3c0151"
+      },
+      "pcm": {
+        "sample_frames": 753584,
+        "peak_s16": 32766,
+        "pcm_sha256": "9a1490d4a4df11e21860c95eb1fa369eec8553cf0f8467d2a5a7c5f992beccee"
+      }
+    },
+    "identical": {
+      "stop": true,
+      "state_sha256": true,
+      "seed_sha256": true,
+      "card_sha256": true,
+      "gs": true,
+      "images": true,
+      "pcm": true
+    }
+  },
+  "observations": [
+    "The compiled profile eliminates the interpreted VU calls in the recorded replay.",
+    "Frame limit, clocks, saved state, GS counters, sampled pixels, PCM and input card match.",
+    "This control qualifies the recorded scene. Interactive performance and later VU1 programs retain separate acceptance."
+  ],
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-20/C1101-harpy-hall-vu-aot/C1101-harpy-hall-vu-aot-proof.zip",
+    "sha256": "6fafe105f2d88825b3db2b92374d4c10a823660379a2bf41f14e1c0e81cd6df7",
+    "bytes": 24492182,
+    "members": 747
+  },
+  "scratch": {
+    "budget_bytes": 1610612736,
+    "allocated_bytes_moved": 598921216
+  },
+  "reproduction": [
+    "Keep the C1100 and C953 proofs, the C953 retained runner and the pinned package and source archive recorded here.",
+    "Restore run.py and replay.sb from method/ in a new sibling and run scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1536 --reserve-mib 18432 --prefix ps2-c1101-vu.",
+    "Run python3 -B <case>/run.py. It restores the parent receipt, compiles the captured VU1 entries, verifies the candidate and replays both runners with the original inputs.",
+    "Check comparison.json and qualified.json, retire the scratch using the sealed proof, and retain the candidate directory and record.py for reproducing this evidence."
+  ]
+}

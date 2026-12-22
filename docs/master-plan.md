@@ -2623,6 +2623,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   do GS, 26 capturas amostradas, PCM e cartão coincidem com a base.
   O desempenho sustentado e o áudio em janela permanecem em validação.
   [C953](evidence/gow1-athens-zeus-vu-aot-c953.json).
+  O C1101 amplia o perfil C953 de 534 para 548 entradas VU1. No replay
+  de 940 quadros do salão das harpias em Metal 2× sem janela, as
+  13.174 chamadas interpretadas caem a zero. Estado integral, ciclos,
+  contadores GS, capturas amostradas, PCM e cartão coincidem.
+  [C1101](evidence/gow1-athens-harpy-hall-vu-aot-c1101.json).
   O C681 recompila 18 programas da Hydra com `compile-vu --native-gs`
   pela CLI do ZIP Metal `7d01324`. No replay C679 de 5.460 quadros em
   Metal 2× sem janela, as 51.204 chamadas interpretadas caem a zero.

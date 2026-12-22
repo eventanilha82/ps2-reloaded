@@ -2600,6 +2600,11 @@ and full campaigns explicit.
   26 sampled captures, PCM and the memory card match the baseline.
   Sustained performance and windowed audio remain in validation.
   [C953](../evidence/gow1-athens-zeus-vu-aot-c953.json).
+  C1101 expands the C953 profile from 534 to 548 VU1 entries. In the
+  940-frame Harpy Hall replay at headless Metal 2×, interpreted calls
+  fall from 13,174 to zero. Whole state, cycles, GS counters, sampled
+  captures, PCM and the card match.
+  [C1101](../evidence/gow1-athens-harpy-hall-vu-aot-c1101.json).
   C681 recompiles 18 Hydra programs with `compile-vu --native-gs` from
   the `7d01324` Metal ZIP CLI. The 5,460-frame C679 replay in headless
   Metal 2× goes from 51,204 interpreted calls to zero. Cycles, six captures,
