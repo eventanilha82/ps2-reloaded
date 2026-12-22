@@ -188,6 +188,11 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   C1099 reopens both Web Recomp caches at 1× and 2× from the same ZIP.
   All four headless runs reach the 300-frame limit.
   [C1099](../evidence/macos-retail-legacy-reopen-c1099.json).
+  In the Windows CI run for `1c37c26`, the synthetic CLI suite check
+  stopped at its fixed count of ten tests. The suite had grown to eleven.
+  The script records the observed count and requires tests to run and
+  finish with `OK` and zero skips. The job stopped before uploading its package.
+  [Windows run](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605633).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,

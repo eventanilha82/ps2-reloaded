@@ -187,6 +187,11 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   O C1099 reabre os dois caches Web Recomp em 1× e 2× pelo mesmo ZIP.
   As quatro execuções sem janela atingem o limite de 300 quadros.
   [C1099](evidence/macos-retail-legacy-reopen-c1099.json).
+  Na CI Windows de `1c37c26`, a verificação da suíte sintética da CLI
+  parou na contagem fixa de dez testes. A suíte passou a ter onze. O
+  script registra a contagem observada e exige execução com testes e
+  resultado `OK` sem casos ignorados. O job encerrou antes de publicar o pacote.
+  [Execução do Windows](https://github.com/eventanilha82/ps2-reloaded/actions/runs/50953605633).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO
