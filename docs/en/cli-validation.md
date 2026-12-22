@@ -109,7 +109,7 @@ the outer PowerShell wrapper. [C852](../evidence/windows-x86-aligned-gow1-scale-
 | `run GAME --native-gs --headless --frames N --timeout S --scale N` | All three packages check frame limits of 1/5/8 and the default 1× scale. Mac/Linux exercise 1×/3×/8× and a 3 s deadline with POSIX groups. Windows exercises 1×/2×/3× and a 5 s deadline with a Job under both mixers. The tests confirm precedence under a conflicting environment and refusals before launch. | Physical window/audio/FPS and retail game scales/scenes. |
 | `run GAME` | Ordinary path retained; manifest scale, integrity and launch staging have separate proofs. | Final acceptance after native GS adoption and per-platform coverage. |
 | `verify GAME [--native-gs]` | Artifact hashes, architecture and GPU resources/libraries; corruption controls on all three hosts. | Keep verification aligned with future build origins. |
-| `--legacy-gs` | In the `677d06f` ARM64 ZIP, `verify` distinguishes the two retail profiles for both GoWs and rejects a missing selected receipt. With a synthetic ISO, `run` reopens Web Recomp and repeats four EE reads. [C1058](../evidence/macos-retail-default-cache-c1058.json) · [C1097](../evidence/macos-retail-paired-legacy-selector-c1097.json) | Retail execution in Web Recomp. |
+| `--legacy-gs` | In the `677d06f` ARM64 ZIP, `verify` distinguishes the two retail profiles for both GoWs and rejects a missing selected receipt. `run` reopens both Web Recomp caches at 1× and 2× for 300 headless frames. [C1097](../evidence/macos-retail-paired-legacy-selector-c1097.json) · [C1099](../evidence/macos-retail-legacy-reopen-c1099.json) | Sustained retail sessions. |
 | `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Without a selector, follow the package default profile. With `--native-gs --source-archive`, update in a separate stage. On Windows, also pass `--dependency-archives DIR` for the explicit selection. All three packages check VU 1→0→0, RAM/cycles and cancellation/retry with an owned ISO. The Windows ZIP uses `pcsx2` for this test. Both GoWs also have short Metal continuations. | Broader game coverage and distribution. [Owned ISO](../evidence/native-package-incremental.json) · [Windows](../evidence/windows-x86-package-8fa50bb.json) · [GoW I](../evidence/gow1-native-iso-lifecycle.json) · [GoW II](../evidence/gow2-native-iso-lifecycle.json) |
 | `doctor` | Real states of the same caches on all three hosts; read-only inspection without preparation. | Broader distribution readiness and clean installation. |
 | `prepare-runtime-sources` (hidden bootstrap) | Public acquisition/verification of pinned numeric sources in preparation flows. | Clean installation and final-package preparation coverage. |
@@ -133,6 +133,12 @@ GoW in isolated state. `verify` selects GS/Metal by default, and
 `--legacy-gs verify` checks Web Recomp. A missing selected receipt or
 conflicting selectors returns an error. All 58 preexisting state files retain their
 hashes and mtimes. [C1097](../evidence/macos-retail-paired-legacy-selector-c1097.json).
+
+C1099 uses the CLI from the same ZIP to reopen each retail cache with
+`--legacy-gs run`. Four 1× and 2× runs stop at the 300-frame limit with
+WebGPU active on Apple M4 and the cards preserved. Two GS/Metal controls
+at 1× retain distinct cycle totals.
+[C1099](../evidence/macos-retail-legacy-reopen-c1099.json).
 
 C1075 repeats `verify` and `run` after updating the GoW I cache with
 `compile-vu` from the same ZIP. In a separate state directory,

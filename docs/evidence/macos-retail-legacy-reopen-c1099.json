@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "id": "C1099",
+  "date": "2026-12-21",
+  "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+  "scope": "Reopen both existing retail Web Recomp caches with the exact macOS ARM64 package CLI at 1× and 2×, with a GS/Metal 1× control for each title.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/677d06f68a750a06be10498ee64577ab56ff9a4e-local-C1054/ps2-reloaded-macos-arm64-1797867896087962000.zip",
+    "sha256": "3e37e56a44a257fff66f95e315814d2c4c2a87688fcbb16bcc2d8180ebd5283c",
+    "launcher_sha256": "c94e5a2fe82f3e7fc0233df395f9301d8e01ae9683418d6af335c25f2546d753",
+    "manifest_sha256": "049f0e982a4c62d12a23ace75d0bf74f4a2a7a53180c6fcc336e5c357cb83557",
+    "target": "aarch64-apple-darwin"
+  },
+  "baseline": {
+    "cache_selection_evidence": "macos-retail-paired-legacy-selector-c1097.json",
+    "cache_selection_proof_SHA256": "d8bb2fdf4ab7b096297cec69812116140bebcb26952239002f0cc4937aa434a5",
+    "earlier_native_1500_frame_reference": "macos-retail-default-cache-c1058.json"
+  },
+  "conditions": {
+    "headless": true,
+    "SDL_video": "dummy",
+    "SDL_audio": "dummy",
+    "PS2_GS_for_legacy": "gpu",
+    "maximum_frames": 300,
+    "CLI_timeout_seconds": 75,
+    "producer_checkout_and_prior_cache_reads_denied": true,
+    "network_denied": true,
+    "no_recompilation_or_vm": true,
+    "verified_cache_and_test_card_files_unchanged_by_SHA256_and_mtime": 58,
+    "prior_private_state_files_unchanged_by_SHA256_and_mtime": 58,
+    "original_ISO_metadata_unchanged": true
+  },
+  "games": {
+    "gow1": {
+      "ISO_SHA256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "ELF_SHA256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "native_origin_SHA256": "b8b8a18ea94122b610e4b3ddd010e4e10c928f3934ab8a58a09f6726059bfc82",
+      "native_runner_SHA256": "27543106ebff43be5ae7fa996d0fa1dfc1e5f4bda984650567819f9d97abaf1e",
+      "legacy_runner_SHA256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+      "shared_isolated_card_SHA256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "legacy_internal_scale_cycle_delta": 0,
+      "native_minus_legacy_1x_cycles": 1455043,
+      "trials": {
+        "legacy-1x": {
+          "backend": "Web Recomp",
+          "scale": 1,
+          "started_UTC": "2026-12-22T00:37:30.617951+00:00",
+          "finished_UTC": "2026-12-22T00:37:38.823966+00:00",
+          "stop": [
+            300,
+            1477515324,
+            "frame limit reached"
+          ],
+          "CLI_exit": 0,
+          "runner_SHA256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+          "staged_executable_SHA256": "c098682f4fba8b41432cd90afc056057ec81526504505eebdb9d51eff6cf09bb",
+          "staged_executable_inode": 80152663,
+          "test_card_path_observed": true,
+          "supervised_processes": {
+            "CLI_group_absent": true,
+            "runner_PID": 39291,
+            "runner_PGID": 39291,
+            "runner_group_absent": true
+          },
+          "runtime_log": {
+            "member": "gow1-legacy-1x-runtime.log",
+            "sha256": "e99ee67e65a2848f1b3708f7a7c8bcc9ddec377fd13e723d581ca6699e2a253d"
+          },
+          "GPU_adapter": "Apple M4",
+          "WebGPU_submits": 668
+        },
+        "legacy-2x": {
+          "backend": "Web Recomp",
+          "scale": 2,
+          "started_UTC": "2026-12-22T00:37:38.867150+00:00",
+          "finished_UTC": "2026-12-22T00:37:46.751764+00:00",
+          "stop": [
+            300,
+            1477515324,
+            "frame limit reached"
+          ],
+          "CLI_exit": 0,
+          "runner_SHA256": "1400072efb25d1c01b18f57dc903bdaec42ce766be18da0fcefc3294e7f3386e",
+          "staged_executable_SHA256": "c098682f4fba8b41432cd90afc056057ec81526504505eebdb9d51eff6cf09bb",
+          "staged_executable_inode": 80152920,
+          "test_card_path_observed": true,
+          "supervised_processes": {
+            "CLI_group_absent": true,
+            "runner_PID": 39550,
+            "runner_PGID": 39550,
+            "runner_group_absent": true
+          },
+          "runtime_log": {
+            "member": "gow1-legacy-2x-runtime.log",
+            "sha256": "76aaac2382db9e53390a64faac679b3c5d0f0eeb2c36bc773238b7a71faf46ca"
+          },
+          "GPU_adapter": "Apple M4",
+          "WebGPU_submits": 668
+        },
+        "native-control-1x": {
+          "backend": "GS/Metal",
+          "scale": 1,
+          "started_UTC": "2026-12-22T00:37:46.791844+00:00",
+          "finished_UTC": "2026-12-22T00:37:55.913661+00:00",
+          "stop": [
+            300,
+            1478970367,
+            "frame limit reached"
+          ],
+          "CLI_exit": 0,
+          "runner_SHA256": "27543106ebff43be5ae7fa996d0fa1dfc1e5f4bda984650567819f9d97abaf1e",
+          "staged_executable_SHA256": "fba60f95adcea7496acba875c7d13f2cb5d2d51b164f17d8cf75b443b5486b1b",
+          "staged_executable_inode": 80153122,
+          "test_card_path_observed": true,
+          "supervised_processes": {
+            "CLI_group_absent": true,
+            "runner_PID": 39718,
+            "runner_PGID": 39718,
+            "runner_group_absent": true
+          },
+          "runtime_log": {
+            "member": "gow1-native-control-1x-runtime.log",
+            "sha256": "dabb8626b7d973fb0c83bb0294d349ff6b093833079b6e773d5127c044517462"
+          },
+          "last_GS_counters": [
+            300,
+            20578833,
+            1514788,
+            0
+          ]
+        }
+      }
+    },
+    "gow2": {
+      "ISO_SHA256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "ELF_SHA256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+      "native_origin_SHA256": "7d370e38dc01d3601026b8fa4f4710256b0e66c9a7bb2b3980a937ea94719e33",
+      "native_runner_SHA256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+      "legacy_runner_SHA256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+      "shared_isolated_card_SHA256": "f306ebc6ac3bbf0d26ab1e8f3eb34a30bd95898b82d16a924e73021c4422d584",
+      "legacy_internal_scale_cycle_delta": 0,
+      "native_minus_legacy_1x_cycles": 1456036,
+      "trials": {
+        "legacy-1x": {
+          "backend": "Web Recomp",
+          "scale": 1,
+          "started_UTC": "2026-12-22T00:37:55.952049+00:00",
+          "finished_UTC": "2026-12-22T00:38:02.489007+00:00",
+          "stop": [
+            300,
+            1477514325,
+            "frame limit reached"
+          ],
+          "CLI_exit": 0,
+          "runner_SHA256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+          "staged_executable_SHA256": "8d5fc913181272b3419bacfe2ecec2e777febebe90b450025ab666d864934b66",
+          "staged_executable_inode": 80153348,
+          "test_card_path_observed": true,
+          "supervised_processes": {
+            "CLI_group_absent": true,
+            "runner_PID": 39908,
+            "runner_PGID": 39908,
+            "runner_group_absent": true
+          },
+          "runtime_log": {
+            "member": "gow2-legacy-1x-runtime.log",
+            "sha256": "31e4c8e4b0e68588bbc743ba6ff5a8abc53a0540c0606aab050d6bcccd31ab1b"
+          },
+          "GPU_adapter": "Apple M4",
+          "WebGPU_submits": 413
+        },
+        "legacy-2x": {
+          "backend": "Web Recomp",
+          "scale": 2,
+          "started_UTC": "2026-12-22T00:38:02.528209+00:00",
+          "finished_UTC": "2026-12-22T00:38:09.386809+00:00",
+          "stop": [
+            300,
+            1477514325,
+            "frame limit reached"
+          ],
+          "CLI_exit": 0,
+          "runner_SHA256": "57b56c5e79ef9c8bddee4e693c045c7640875cc76f94d89e1f4a3ae1c66dc269",
+          "staged_executable_SHA256": "8d5fc913181272b3419bacfe2ecec2e777febebe90b450025ab666d864934b66",
+          "staged_executable_inode": 80153398,
+          "test_card_path_observed": true,
+          "supervised_processes": {
+            "CLI_group_absent": true,
+            "runner_PID": 39989,
+            "runner_PGID": 39989,
+            "runner_group_absent": true
+          },
+          "runtime_log": {
+            "member": "gow2-legacy-2x-runtime.log",
+            "sha256": "2c98550df6fc48f8eba01244a653b20de4458cafa819d45926ae2a4be76054ee"
+          },
+          "GPU_adapter": "Apple M4",
+          "WebGPU_submits": 413
+        },
+        "native-control-1x": {
+          "backend": "GS/Metal",
+          "scale": 1,
+          "started_UTC": "2026-12-22T00:38:09.425384+00:00",
+          "finished_UTC": "2026-12-22T00:38:16.049278+00:00",
+          "stop": [
+            300,
+            1478970361,
+            "frame limit reached"
+          ],
+          "CLI_exit": 0,
+          "runner_SHA256": "39e3230a26b92b8d5c9a0f7fb9cdc5041b0b6a8ee0f7b3d76d21ac747715ab77",
+          "staged_executable_SHA256": "b5e51de9656e5b6633a69447db41a0425e0be5dbc0e87dda0bca39896ecd3cae",
+          "staged_executable_inode": 80153422,
+          "test_card_path_observed": true,
+          "supervised_processes": {
+            "CLI_group_absent": true,
+            "runner_PID": 40071,
+            "runner_PGID": 40071,
+            "runner_group_absent": true
+          },
+          "runtime_log": {
+            "member": "gow2-native-control-1x-runtime.log",
+            "sha256": "066b2ab5ba90fe99600babcb65969dbe512b25861fd5419c5335dd477ba2fce7"
+          },
+          "last_GS_counters": [
+            300,
+            11853325,
+            210879,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "observations": [
+    "Four --legacy-gs launches reached the literal frame limit. The Web Recomp runners reported an Apple M4 adapter, the requested effective internal scale, and a nonzero WebGPU submission count.",
+    "Each repeated launch has an independently staged signed executable and the same verified existing origin artifact. Both backend profiles of a title use the same copied card.",
+    "The six CLI calls and their six observed runner groups terminated on their own. Each runtime log records 300 frames and frame limit reached.",
+    "The two Web Recomp scales have identical EE cycle totals within each title. The aligned GS/Metal controls have different EE cycle totals, retained without normalization.",
+    "This verifies bounded commercial-cache execution through the package. Campaign progress, interactive video and physical audio, sustained performance and other platforms require their own acceptance."
+  ],
+  "retention": {
+    "scratch_budget_bytes": 471859200,
+    "allocated_bytes_moved_to_trash": 307462144,
+    "receipt": ".work/m7-closeout/2026-12-21/macos-retail-legacy-reopen/scratch.retired.json"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-21/macos-retail-legacy-reopen/macos-retail-legacy-reopen-proof.zip",
+    "sha256": "5ecbee4a7b59e76a4cfad44a63442d241ea81a7169c7a9abc9a89e584a7fdb81",
+    "bytes": 35268,
+    "entries": 43
+  },
+  "reproduction": [
+    "Keep the exact C1054 package archive, the C1097 proof and its retired isolated state, plus the two original read-only ISOs. The code checks the retained directory identity and all package, runner and ELF bindings.",
+    "Restore reopen.py to a fresh sibling of the C1097 case from the sealed archive. Reserve scratch using scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 450 --reserve-mib 20480 --prefix ps2-m7-retail-reopen.",
+    "Run python3 -B <case>/reopen.py on ARM64 macOS with sandbox-exec available. The packaged CLI selects its GS/Metal default or runs --legacy-gs run GAME --headless --frames 300 --timeout 75 --scale N against copied receipts.",
+    "Verify the sealed proof and retire scratch with scripts/validation_scratch.py retire <case>/scratch.json <case>/macos-retail-legacy-reopen-proof.zip."
+  ]
+}

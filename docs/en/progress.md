@@ -185,6 +185,9 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   With the same ZIP, C1097 verifies the GS/Metal and Web Recomp profiles
   for both GoWs and preserves all 58 preexisting files in the isolated state.
   [C1097](../evidence/macos-retail-paired-legacy-selector-c1097.json).
+  C1099 reopens both Web Recomp caches at 1× and 2× from the same ZIP.
+  All four headless runs reach the 300-frame limit.
+  [C1099](../evidence/macos-retail-legacy-reopen-c1099.json).
   CI passed for published revision `9fcb76b` on all three targets. On the
   `5e4574b` Linux package, the ordinary build stops
   at the missing wgpu-native library. The `build-gs --iso` flow is verified,

@@ -3574,6 +3574,10 @@ stretched output does not satisfy the requirement.
   The `677d06f` ARM64 ZIP distinguishes retail GS/Metal and Web Recomp
   profiles in `verify` and refuses conflicting selectors or a missing receipt.
   [C1097](../evidence/macos-retail-paired-legacy-selector-c1097.json).
+  The same ZIP reopens both GoWs through `--legacy-gs run` at 1× and 2×.
+  The four headless boots complete 300 frames with WebGPU active and
+  preserve each game's card.
+  [C1099](../evidence/macos-retail-legacy-reopen-c1099.json).
   C681 verifies the GoW I VU continuation with the `7d01324` Metal ZIP CLI
   on a prepared Mac. `verify --native-gs` accepts the original and expanded
   profiles. [C681](../evidence/gow1-hydra-long-route-aot-c681.json).

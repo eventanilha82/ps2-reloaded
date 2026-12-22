@@ -112,7 +112,7 @@ código ausente na leitura do supervisor PowerShell. [C852](evidence/windows-x86
 | `run GAME --native-gs --headless --frames N --timeout S --scale N` | Os três pacotes conferem limites de 1/5/8 quadros e escala padrão 1×. Mac/Linux exercitam 1×/3×/8× e o prazo de 3 s em grupos POSIX. Windows exercita 1×/2×/3× e o prazo de 5 s com Job nos dois mixers. Os testes confirmam precedência sob ambiente conflitante e recusas antes de lançar. | Janela/áudio/FPS reais e escalas/cenas dos jogos comerciais. |
 | `run GAME` | Caminho ordinário preservado; escala pelo manifest, integridade e staging têm provas próprias. | Aceite final após adoção do GS nativo e cobertura por plataforma. |
 | `verify GAME [--native-gs]` | Hashes, arquitetura e recursos/bibliotecas do artefato; controles de corrupção nos três hosts. | Manter a verificação alinhada às próximas origens de build. |
-| `--legacy-gs` | No ZIP ARM64 `677d06f`, `verify` distingue os dois perfis comerciais de GoW I e II e recusa a ausência do recibo selecionado. Em ISO sintética, `run` reabre o Web Recomp e repete quatro leituras EE. [C1058](evidence/macos-retail-default-cache-c1058.json) · [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json) | Execução comercial em Web Recomp. |
+| `--legacy-gs` | No ZIP ARM64 `677d06f`, `verify` distingue os dois perfis comerciais de GoW I e II e recusa a ausência do recibo selecionado. `run` reabre os dois caches Web Recomp em 1× e 2× por 300 quadros, sem janela. [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json) · [C1099](evidence/macos-retail-legacy-reopen-c1099.json) | Sessões comerciais prolongadas. |
 | `compile-vu GAME RECORDINGS`, `refresh-runtime GAME` | Sem seletor, seguem o perfil padrão do pacote. Com `--native-gs --source-archive`, atualizam em estágio separado. No Windows, passe também `--dependency-archives DIR` para a seleção explícita. Os três pacotes conferem VU 1→0→0, RAM/ciclos e cancelamento/retry em ISO própria. O ZIP Windows usa `pcsx2` nessa prova. Os GoWs também têm continuações curtas em Metal. | Cobertura ampliada de jogos e distribuição. [ISO própria](evidence/native-package-incremental.json) · [Windows](evidence/windows-x86-package-8fa50bb.json) · [GoW I](evidence/gow1-native-iso-lifecycle.json) · [GoW II](evidence/gow2-native-iso-lifecycle.json) |
 | `doctor` | Estados reais dos mesmos caches nos três hosts; leitura sem preparo ou alteração de estado. | Readiness ampliada de distribuição e instalação limpa. |
 | `prepare-runtime-sources` (bootstrap, oculto) | Obtenção/verificação da fonte numérica fixada pelo comando público nos fluxos de preparo. | Instalação limpa e cobertura da preparação no pacote final. |
@@ -136,6 +136,12 @@ GoW em estado isolado. `verify` seleciona GS/Metal por padrão e
 `--legacy-gs verify` valida Web Recomp. A ausência do recibo selecionado
 e o conflito entre seletores retornam erro. Os 58 arquivos preexistentes
 conservam hash e mtime. [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json).
+
+O C1099 usa a CLI do mesmo ZIP para reabrir cada cache comercial com
+`--legacy-gs run`. As quatro execuções em 1× e 2× param no limite de
+300 quadros, com WebGPU ativo no Apple M4 e cartões preservados. Dois
+controles GS/Metal em 1× registram contagens de ciclos distintas.
+[C1099](evidence/macos-retail-legacy-reopen-c1099.json).
 
 O C1075 repete `verify` e `run` após atualizar o cache de GoW I com
 `compile-vu` no mesmo ZIP. Em estado separado, `refresh-runtime` recompila

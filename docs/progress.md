@@ -184,6 +184,9 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   No mesmo ZIP, o C1097 verifica os perfis GS/Metal e Web Recomp dos
   dois GoWs e preserva os 58 arquivos preexistentes nos estados isolados.
   [C1097](evidence/macos-retail-paired-legacy-selector-c1097.json).
+  O C1099 reabre os dois caches Web Recomp em 1× e 2× pelo mesmo ZIP.
+  As quatro execuções sem janela atingem o limite de 300 quadros.
+  [C1099](evidence/macos-retail-legacy-reopen-c1099.json).
   A CI da revisão publicada `9fcb76b` passou nos três alvos. No pacote
   Linux `5e4574b`, o build ordinário para na ausência
   de wgpu-native. O fluxo `build-gs --iso` continua validado e a mesma ISO
