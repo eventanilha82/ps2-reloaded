@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "id": "C1140",
+  "date": "2026-12-25",
+  "revision": "5726095e6aebf34a9983a67fb32420acc04a261f",
+  "scope": "ARM64 ZIP including the indirect MFIFO fix, same-install update and repair, default Metal AOT.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/5726095e6aebf34a9983a67fb32420acc04a261f-local-C1140/ps2-reloaded-macos-arm64-1798227218904220000.zip",
+    "sha256": "8d2fb5e862f28a1215656ccbb064c490d2a1a14a1e1d09aa588f88475eb92f71",
+    "bytes": 51313122,
+    "source_commit": "5726095e6aebf34a9983a67fb32420acc04a261f",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 5554,
+    "native_gs_inputs": true,
+    "platform": "macos-aarch64",
+    "target": "aarch64-apple-darwin",
+    "source_tree": "04aaccd9943880e325e73a72e6fce44cb5305361",
+    "launcher_sha256": "c17fc51d57ddc4d0b2109b232bd8b3bc3cd0175b082fc25046942e4c371a397f",
+    "manifest_sha256": "b66bad2454b68744eaf0134debb0358eee326aadb1dd25a611225cafcd511a83",
+    "metal_header_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+    "input_package_sha256": "fab0a6a634b972940f0254b8cfedf2875f7d7e4f803520373d7cbf7f3606dcbb",
+    "mfifo_patch_sha256": "7dcd60ba429e8dbc798fbc72d3d6e04027bf8515e3a273ca4994ce53cb5eda58",
+    "predecessor_mfifo_patch_sha256": "d449461e7fbee262ff373abcdf5bb4bbac255c36e3812b07275e0acbb9861337",
+    "dmac_source_sha256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+    "predecessor_dmac_source_sha256": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872"
+  },
+  "predecessor": {
+    "reference": "docs/evidence/macos-metal-drawable-package-c1136.json",
+    "revision": "b8cb4dd8f5142f7a6b1fc73ce523f77104cdb985",
+    "sha256": "fab0a6a634b972940f0254b8cfedf2875f7d7e4f803520373d7cbf7f3606dcbb"
+  },
+  "installation": {
+    "network": "denied by macOS sandbox",
+    "signed": "ad-hoc",
+    "fresh_inventories_verified": 2,
+    "same_installation": true,
+    "stale_mfifo_patch_refused_and_repaired": "patches/ps2-web-recomp-dmac-mfifo.toml",
+    "protected_fixture_files": 6,
+    "protected_private_retail_files": 24
+  },
+  "fixture": {
+    "reference": "docs/evidence/vif1-mfifo-reference-tags-c1139.json",
+    "iso_sha256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+    "elf_sha256": "414af2c6c52faf37209d71fe108bfef7e6c4e13f0ad0c402da39404ca5f42f78",
+    "mailbox_bytes": 784,
+    "different_words_after_repair": 0,
+    "backend": "metal",
+    "observations": 9,
+    "baseline": {
+      "stop": [
+        2,
+        11796482,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "d2a755821d55ebbad42d4dea3c7f2bcdef62937c0877a03420a0b6f7a0f402ca",
+      "differing_bytes": 110,
+      "differing_words": 43,
+      "runtime_log_sha256": "a54444d0dde7faab5e8707bf79e2a8e1f2384ccb545de3f8f4ff406c4302b7b5",
+      "runner_sha256": "c02e75ae856eec5b79bedd4cee54293c2f17d1d5c4b2b7b4b371cf9509b637cd",
+      "origin_sha256": "4c733b44046bb9e777821d411abbb9c06405b15757a230cbe36c1f34b5e6bc6b",
+      "dmac_source_sha256": "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872",
+      "aot_archive_sha256": "eae1b70a9916f527745f5b051fb44f8addd0bf513055cd9457736652120f0f24",
+      "runtime_operation": null,
+      "parent_origin_sha256": null
+    },
+    "candidate": {
+      "stop": [
+        2,
+        11796482,
+        "frame limit reached"
+      ],
+      "mailbox_sha256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+      "differing_bytes": 0,
+      "differing_words": 0,
+      "runtime_log_sha256": "5da8bfe9023cca23297820fba566d4a4576e4cdf393c540af4dca02e480210b9",
+      "runner_sha256": "be57ab4c6d3cd25b127b3e0d78c97da449f253f33ba9642f471e2e3f5dcf4734",
+      "origin_sha256": "8ebfb7a6f44c7e107871c2a2032727e5f254981d96718f179dac98e76d127c71",
+      "dmac_source_sha256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+      "aot_archive_sha256": "a78a5f7eee439be298d8a8e6abcc661c3f649d9f30342a64e7807c85d0dd3f07",
+      "runtime_operation": "refresh-runtime",
+      "parent_origin_sha256": "4c733b44046bb9e777821d411abbb9c06405b15757a230cbe36c1f34b5e6bc6b"
+    }
+  },
+  "retail": {
+    "backend": "metal",
+    "window": "headless",
+    "audio_driver": "dummy",
+    "ordinary_cli": [
+      "verify",
+      "refresh-runtime",
+      "run"
+    ],
+    "boot_frames": 4800,
+    "gameplay_frames_at_2x": 8100,
+    "latest_gameplay_proof_sha256": "7e613feef9bc3243ece1d1902d3d5b1c764d5b8fda28d8c04ab29dd95506347b",
+    "games": {
+      "gow1": {
+        "baseline_2x": {
+          "scale": 2,
+          "stop": [
+            600,
+            2955006365,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            63331839,
+            4846808,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "f86d6612912a95b3cca69e22126fd32bb5b1b071f0acdbd22c81e374e206663f"
+        },
+        "candidate": [
+          {
+            "scale": 1,
+            "stop": [
+              600,
+              2955006365,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63331839,
+              4703202,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "11550cebf30e753eba52e3156bd7985889a41b7608cb0fc10a9be30890fdd742"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              600,
+              2955006365,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63331839,
+              4846808,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "64f79c2d8b309ba20ebebe92cd1c528b97178945f46685824338c0e650f2e9d3"
+          },
+          {
+            "scale": 4,
+            "stop": [
+              600,
+              2955006365,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63331839,
+              4846808,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "393f98cf319cc55917287b4bfeb0667f882f503fbed9c77673dc0657d1a8bfc0"
+          }
+        ],
+        "predecessor_runner_sha256": "f9f413795aef4636276065247a4be9a1a25de460a17ecf3d45b602425e8a6ac8",
+        "runner_sha256": "0c804c1eb69dfb33020404b3f3b4c51ffa4ac363cc62dc2732635830b9039306",
+        "origin_sha256": "243ca266acf1ad3eeaee1646381ebce8c9b9f9f5d13d8ba417d551edb8142265",
+        "managed_dmac_sha256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "preserved_aot_files": 138,
+        "preserved_discovery_files": 366,
+        "preserved_runtime_headers": 13,
+        "protected_files": 12,
+        "gameplay_replay_2x": {
+          "scene": "Hydra",
+          "seed_sha256": "f88464af4787dfd58f55abb1fc22727fb756a7e690f52b1149b386156c4f134b",
+          "frames_from_seed": 5460,
+          "stop": [
+            8580,
+            42214614842,
+            "frame limit reached"
+          ],
+          "GS": [
+            8580,
+            1053562346,
+            107900229,
+            0
+          ],
+          "VU_interpreted_calls": 0,
+          "memory": {
+            "EE": "6aef68b4bbcf453dfeab8f84b2f6f07eafa2166d8827354e9c5a650ebf2d432f",
+            "IOP": "cb70fce4063570f4aaa51a590cc443813692f8205bdeb620211d8cda1c7c10fa",
+            "SPU2": "d106a8592711592360b3b7cc8d49d6075c50680382161036cab1d4b91af5f180"
+          },
+          "PCM": {
+            "frames": 4372384,
+            "sha256": "f074f8cddac701dc16331fed423e828a7aa9f251bf973f0449967dbce03d2831",
+            "wav_sha256": "20f6d8c4558b2f137d34d92952a5d6b63921d674c3ff4a6d0f00d317b78947f6"
+          },
+          "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+          "frame_sha256": {
+            "frame_03960.ppm": "fd11c05485fc21197dc08b3c21b16223822a23367fee0e07863aade441cbcc85",
+            "frame_05280.ppm": "b478ace3f5984e617a64ae5669de1bd7e3544be9aa5492da6af4eb5870e2ca9b",
+            "frame_06600.ppm": "6ea4406cb10cf70d7af5a2eea1d35a0e49e4afe753080c50c162188d5b787aa0",
+            "frame_07920.ppm": "591a705bd5148ff0455a05405ef3226d96940f4870bc70342a1917d5399c377d"
+          },
+          "end_snapshot_sha256": "72c6a145ee9288dbe336b4631c0fdc7eb9f35b47034cb149cd32b8dd7ba7cfcd"
+        }
+      },
+      "gow2": {
+        "baseline_2x": {
+          "scale": 2,
+          "stop": [
+            600,
+            2955006362,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            81177650,
+            1378322,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "0720d1fc9fbd771c411325f68e140a2b9fbfa6b262853ecea86c810720faf9d4"
+        },
+        "candidate": [
+          {
+            "scale": 1,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1370966,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "2969d5cc51ae430e94c30d364e38efc378aca132bbef80590bd6156e2f7a13b5"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1378322,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "7a4336a82b2e826f0c90fcde0361cf44d4422755794a33e8d0fe293d80efe050"
+          },
+          {
+            "scale": 4,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1378322,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "3a8d8f0f8e0c49c425e3a4efdf2b077d06607396d68d2142bdff1df6a70b4fbe"
+          }
+        ],
+        "predecessor_runner_sha256": "3ff8c82e869fa27b88a49cd8b1c7cdbc241ed1470ee810c2eda0ae6cb7dc0b34",
+        "runner_sha256": "f23a3baee998f67d4e8f1459b985c4ab3ef5664b5e09b9e8db4ba171cf38fd40",
+        "origin_sha256": "ff281aab0fbedd91573794683c48bde67c9655d82656ab80a74f59b9a0c28456",
+        "managed_dmac_sha256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "preserved_aot_files": 157,
+        "preserved_discovery_files": 457,
+        "preserved_runtime_headers": 13,
+        "protected_files": 12,
+        "gameplay_replay_2x": {
+          "scene": "Rhodes",
+          "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+          "frames_from_seed": 2640,
+          "stop": [
+            5040,
+            24797390045,
+            "frame limit reached"
+          ],
+          "GS": [
+            5040,
+            874817440,
+            101253637,
+            0
+          ],
+          "VU_interpreted_calls": 0,
+          "memory": {
+            "EE": "7f0d9b9831db614c23c7642d0304a9b30d30aa7249309b64d0ab37e1d9455a96",
+            "IOP": "0e8329e5e66fc305963afebeb9c0a42c7a634ae36dff04302d421cfbe2b807d8",
+            "SPU2": "e2684544a79f87077baab62274238a7cc77fb0da6606f01d5c5c70aa12ca5fb2"
+          },
+          "PCM": {
+            "frames": 2114112,
+            "sha256": "e71defdc7fd0ee6faaf9e85c77457cdcebffb77ce9574547aa1a5bb85a1e50aa",
+            "wav_sha256": "4e94a2b1bbf8a5a7ffdf123758b8defdf4fbffd09ba98cff788a1f0483c765b4"
+          },
+          "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+          "frame_sha256": {
+            "frame_02640.ppm": "15914b994b730ab3070af7104c935ea20d45a4b3964cd24ebe5f794b0ecf491c",
+            "frame_03960.ppm": "cd1a2821a097b1f783d42ff0ef8fd8c084ccb5cebdc101e250054d15a763d4c5"
+          },
+          "end_snapshot_sha256": "2d5c8f30fafb67369e11d7ec1c73df687baf2edc06b6099a49ddf586f0a24433"
+        }
+      }
+    }
+  },
+  "processes": {
+    "completed": 43,
+    "expected_refusals": [
+      "checkout-denied",
+      "stale-mfifo-patch-refused"
+    ],
+    "reaped": 43
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1140-macos-mfifo-package/C1140-macos-mfifo-package-proof.zip",
+    "sha256": "d03739e177bb4f004405da4c813393f8efd85ffd94087fb3af0ea33a5dfa1017",
+    "bytes": 103238,
+    "files": 154
+  },
+  "retention": {
+    "receipt": ".work/m7-closeout/2026-12-25/C1140-macos-mfifo-package/scratch.retired.json",
+    "receipt_sha256": "acc5e7119947ab69b190cb7a930a3d4d724d245b983a002130e52c9a6b4d4272",
+    "allocated_bytes_moved_to_trash": 2405330944,
+    "scratch_budget_bytes": 4294967296
+  },
+  "reproduction": [
+    "Use the C1136 predecessor and scripts/package_macos.py --gs-input-package <extracted> --default-native-gs.",
+    "In a disposable no-network installation verify both ZIPs, build the owned ISO through the old default, and record the 784-byte mailbox.",
+    "Overlay and verify the candidate. Restore the stale managed patch to verify refusal, reapply the intact package, run refresh-runtime, verify, and repeat the mailbox probe.",
+    "Clone the verified C1125 AOT profiles, refresh and run the ordinary boot at 1x/2x/4x. Compare the 2x replay from C1035 against C1139 using the sealed scripts."
+  ],
+  "open_gates": [
+    "Attended picture and CoreAudio, macOS distribution trust for the release channel, exact-revision CI."
+  ]
+}

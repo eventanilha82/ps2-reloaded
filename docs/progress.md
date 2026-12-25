@@ -19,7 +19,7 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
 |---|---|---|
 | M5 · 6 abertos | Build, gameplay, saves cruzados e retomadas nos dois GoWs. Em GoW I, ambos carregam o save um do outro em *Temple of the Oracle*, acionam os dois sensores do salão das harpias e preservam checkpoints além do segundo cruzamento dos caibros. A travessia segue aberta. Em GoW II, o Reloaded reabre na onda dos minotauros e o PCSX2 no duelo no piso. DualShock 4 físico validado em GoW II. [C1049](evidence/gow1-athens-temple-save-roundtrip-c1049.json) · [C1107](evidence/gow1-athens-harpy-frontal-seat-c1107.json) · [C1112](evidence/gow1-athens-rafter-advances-c1112.json) · [C1004](evidence/gow2-theseus-resume-c1004.json) | Comparar estados EE/FPU/RAM, comportamento, timing e sincronismo audiovisual. Ampliar cobertura aritmética e VU. Resolver formatos e preenchimento VIF. Ampliar VIF parcial, DMA/MFIFO, IRQ e temporização. Validar mais saves cruzados. Homologar as campanhas e as sessões prolongadas dos dois GoWs. |
 | M6 · 7 abertos | GS/Metal com medições de 1× a 4× e saída 4K em cenas selecionadas. O componente Metal do C1003 passa nos testes de Flush, leitura de pixels da GPU, alfa de destino com framebuffer fetch e continuação após retomada em 1× e 4×. Transições medidas com CoreAudio e clocks do SPU2 original conferidos nos dois GoWs. [C982](evidence/spu2-treasury-pegasus-clock-c982.json) · [C1003](evidence/metal-delivery-component-gates-c1003.json) | Ampliar VU e medir o custo no caminho final. Validar os dois jogos em 2× com som real, foco e transições de janela. Promover o GS ao fluxo padrão após o aceite. Ampliar cobertura de primitivas e fidelidade de cenas e estado. Fechar o roteamento e o reverb SPU2. Retirar os componentes substituídos depois da homologação. |
-| M7 · 5 abertos | O ZIP ARM64 e o TAR.GZ Linux de `b8cb4dd` passam em atualização e reparo. O Mac preparado preserva os dois perfis dos GoWs. O Debian reabre a ISO sintética em Vulkan/Lavapipe. O ZIP Windows `677d06f` passa abertura, reparo e atualização em VM limpa e executa uma ISO sintética em WARP numa VM preparada. [Mac](evidence/macos-metal-drawable-package-c1136.json) · [Linux](evidence/linux-x86-metal-aligned-c1137.json) · [Windows](evidence/windows-native-default-warm-c1063.json) · [Inventários anteriores](evidence/native-delivery-archives-5e4574b.json) | Empacotar o GS aceito e verificar a revisão de entrega na CI. Qualificar instalação limpa e recuperação nos hosts de usuário. Completar a matriz da CLI. Validar Developer ID e notarização conforme o canal. Executar os pacotes x86_64 com GPU e áudio físicos em Linux e Windows. |
+| M7 · 5 abertos | O ZIP ARM64 e o TAR.GZ Linux de `5726095` passam localmente em instalação e reparo. Metal e Vulkan/Lavapipe executam a fixture de MFIFO atualizada e conferem os 784 bytes. O ZIP Windows `677d06f` passa abertura, reparo e atualização em VM limpa e executa uma ISO sintética em WARP numa VM preparada. [Mac](evidence/macos-mfifo-package-c1140.json) · [Linux](evidence/linux-mfifo-package-c1141.json) · [Windows](evidence/windows-native-default-warm-c1063.json) · [Inventários anteriores](evidence/native-delivery-archives-5e4574b.json) | Empacotar o GS aceito e verificar a revisão de entrega na CI. Qualificar instalação limpa e recuperação nos hosts de usuário. Completar a matriz da CLI. Validar Developer ID e notarização conforme o canal. Executar os pacotes x86_64 com GPU e áudio físicos em Linux e Windows. |
 
 - **M5 em andamento.** O DualShock 4 foi validado em GoW II. Reloaded e PCSX2
   chegaram ao altar do Jardim de Lahkesis, gravaram o slot 10 e carregaram
@@ -219,6 +219,15 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   preparado, a atualização do C1134 preserva AOT e cartão, e a ISO
   sintética reabre em 1×, 2× e 4× e em X11 virtual com Vulkan/Lavapipe e
   SDL dummy. [C1137](evidence/linux-x86-metal-aligned-c1137.json).
+  Os pacotes ARM64 e Linux de `5726095` carregam o mesmo patch MFIFO.
+  O Mac recusa e repara o patch antigo na mesma instalação. O teste
+  em Metal termina com os 784 bytes exatos. Os replays de Hydra e Rhodes
+  em Metal 2× conferem as capturas, o PCM e os estados finais em 8.100
+  quadros. O Debian limpo confere 1.528 arquivos e recupera a CLI e o
+  patch com os marcadores preservados. Em Debian preparado, o Vulkan por
+  software também confere os 784 bytes em 1× e 2× com áudio dummy.
+  [C1140](evidence/macos-mfifo-package-c1140.json) ·
+  [C1141](evidence/linux-mfifo-package-c1141.json).
   O C1054 valida o fluxo comum do ZIP ARM64
   `677d06f` com GS/Metal como padrão. A extração offline compila a ISO
   sintética, verifica, reabre, cancela e retoma a compilação VU e atualiza

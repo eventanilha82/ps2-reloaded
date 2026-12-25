@@ -3554,6 +3554,14 @@ stretched output does not satisfy the requirement.
   C1137 aligns the TAR.GZ to `b8cb4dd`. The existing synthetic profile
   reopens at 1×, 2× and 4× after the upgrade and also runs in virtual X11.
   [C1137](../evidence/linux-x86-metal-aligned-c1137.json).
+  The ARM64 ZIP and Linux TAR.GZ from `5726095` package the MFIFO fix.
+  In the macOS installation, the updated runtime executes the fixture
+  through the default Metal path and matches all 784 bytes. Both GoWs
+  reopen at 1×, 2× and 4× and replay 8,100 Hydra and Rhodes frames at 2×.
+  Linux rebuilds the synthetic ISO and matches the 784 bytes at 1× and 2×
+  with Vulkan/Lavapipe and dummy audio.
+  [C1140](../evidence/macos-mfifo-package-c1140.json) ·
+  [C1141](../evidence/linux-mfifo-package-c1141.json).
   On Windows, the ordinary synthetic ISO flow passes in Direct3D 12/WARP
   in a prepared VM. [C1063](../evidence/windows-native-default-warm-c1063.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
@@ -3589,6 +3597,11 @@ stretched output does not satisfy the requirement.
   CLI. Upgrading C1134 preserves the hashes, sizes and timestamps of
   eight synthetic-profile files, including the AOT archive and card.
   [C1137](../evidence/linux-x86-metal-aligned-c1137.json).
+  C1140 rejects and repairs the stale MFIFO patch at the same install
+  path. C1141 verifies 1,528 files on clean Debian and restores the CLI
+  and patch after tampering while preserving the save and cache markers.
+  [Mac](../evidence/macos-mfifo-package-c1140.json) ·
+  [Linux](../evidence/linux-mfifo-package-c1141.json).
   In C1114, the prepared Mac upgrades `5e4574b` to `677d06f`. The older
   package's explicit option and the new package's ordinary commands reopen
   the same GoW caches and preserve 13 cache and persistence files.

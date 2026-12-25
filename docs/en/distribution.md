@@ -835,6 +835,20 @@ virtual X11 window. The test uses Vulkan/Lavapipe and SDL dummy and
 preserves eight profile files, including the AOT archive and card.
 [C1137](../evidence/linux-x86-metal-aligned-c1137.json).
 
+The macOS ARM64 ZIP and Linux x86_64 TAR.GZ from `5726095` carry the same
+VIF1 MFIFO patch. The ZIP test upgrades the previous installation,
+rejects the stale patch, reapplies the ZIP and rebuilds the runtime
+from the packaged sources. The Metal result goes from 110 divergent
+bytes to all 784 matching. Both GoWs reopen at 1×, 2× and 4×. At 2×,
+the Hydra and Rhodes replays cover 8,100 frames and match the C1139
+captures, PCM and final states. On clean Debian, extraction verifies
+1,528 files. Reapplying the package restores the truncated CLI and altered
+patch and preserves the save and cache markers. On prepared Debian,
+the TAR.GZ builds the synthetic ISO and matches the same 784 bytes in
+headless Vulkan/Lavapipe at 1× and 2× with dummy audio.
+[ARM64 ZIP](../evidence/macos-mfifo-package-c1140.json) ·
+[Linux TAR.GZ](../evidence/linux-mfifo-package-c1141.json).
+
 C1056 uses an extraction of the TAR.GZ from `677d06f` to verify and reopen the
 GoW I and GoW II caches built by `5e4574b`. The CLI preserves six cache
 and persistence files per game and repeats the cycles and counters in

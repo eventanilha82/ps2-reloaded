@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "id": "C1141",
+  "date": "2026-12-25",
+  "revision": "5726095e6aebf34a9983a67fb32420acc04a261f",
+  "scope": "Linux x86_64 build, offline clean Debian repair, and installed Vulkan/Lavapipe MFIFO qualification.",
+  "package": {
+    "file": "dist/ci/linux-x86_64/5726095e6aebf34a9983a67fb32420acc04a261f-local-C1141/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "8d06161ccf8d00719c8f87c5ce745bdacf2b86cc6c95229f04a49f3408b91a0e",
+    "bytes": 32882770,
+    "launcher_sha256": "cbee83abade23827d586cb9c7684d166a6f8cc0e7069fbd768ed735525710cf0",
+    "inventory_files": 1528,
+    "revision": "5726095e6aebf34a9983a67fb32420acc04a261f",
+    "backend": "vulkan",
+    "managed_mfifo_patch_sha256": "7dcd60ba429e8dbc798fbc72d3d6e04027bf8515e3a273ca4994ce53cb5eda58",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "source_tree": "04aaccd9943880e325e73a72e6fce44cb5305361",
+  "paired_mac_package_sha256": "8d2fb5e862f28a1215656ccbb064c490d2a1a14a1e1d09aa588f88475eb92f71",
+  "paired_managed_patch_sha256": "7dcd60ba429e8dbc798fbc72d3d6e04027bf8515e3a273ca4994ce53cb5eda58",
+  "guest": {
+    "userspace": "12.15 amd64",
+    "kernel": "6.12.115-0-virt aarch64",
+    "translation": "Rosetta",
+    "offline_build_sha256": "6db0a6f44e5cdcf95ae9ca68a2370a2ae4e4019e042d9348b76b0c10449072ce",
+    "signed_dependency_install_sha256": "9e46a2bcca0e3777825f709cb0fb508fe814163dd57d5a0b2536ac9500ffac44",
+    "clean_consumer_sha256": "b447c61ea0290f1a1af5eaffde08b6f4ffb01e9e85d98995e20ecd716235a63f",
+    "offline_vulkan_sha256": "3bbce8dc3e0abbf38d9f6f10bf3740793a74674c9500620719a7e0a48b194f9f"
+  },
+  "clean_install": {
+    "NO_NETWORK_DEVICE": "1",
+    "KERNEL": "6.12.115-0-virt aarch64",
+    "DEBIAN": "12.15 amd64",
+    "CLEAN_DEVELOPMENT_PATH": "1",
+    "VERIFIED_FILES": "1528",
+    "LAUNCHER_BEFORE": "cbee83abade23827d586cb9c7684d166a6f8cc0e7069fbd768ed735525710cf0",
+    "CLI_VERSION": "ps2-reloaded 0.1.0",
+    "UNPREPARED_DIAGNOSTIC": "1",
+    "OWNED_ISO_SHA256": "1",
+    "SHORT_PAYLOAD_BYTES": "128",
+    "BROKEN_LAUNCHER_REFUSED": "1",
+    "MFIFO_TAMPER_REFUSED": "1",
+    "TAMPER_REFUSED": "1",
+    "MARKERS_SHA_AND_MTIME": "2",
+    "LAUNCHER_AFTER": "cbee83abade23827d586cb9c7684d166a6f8cc0e7069fbd768ed735525710cf0",
+    "REPAIR_AND_REOPEN": "1",
+    "EXIT": "0",
+    "update": {
+      "from_source": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+      "to_source": "5726095e6aebf34a9983a67fb32420acc04a261f",
+      "from_archive_SHA256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+      "old_launcher_SHA256": "7b947a4b861f63c4ea73c600316407702bd82e3dbe22ca988c281db9122c6e47",
+      "launcher_SHA256": "cbee83abade23827d586cb9c7684d166a6f8cc0e7069fbd768ed735525710cf0",
+      "old_version": "ps2-reloaded 0.1.0",
+      "version": "ps2-reloaded 0.1.0",
+      "mixed_refused_member": ".github/workflows/ci.yml",
+      "predecessor_reopened_after_manifest_restore": true,
+      "candidate_reopened": true,
+      "changed": 65,
+      "added": 323,
+      "retired": 0,
+      "markers": {
+        ".work/c756-synthetic-save/card": [
+          "c36e9ea613ae97afab33fc92aec9624b3c292f2b7883558fd7728f778c50d8f4",
+          47,
+          1798227549883000054
+        ],
+        ".work/c756-synthetic-cache/profile": [
+          "269f6cfcf6313996c3faedadff90be63ccaa251d3e90851f7e75a621ce37ccfc",
+          51,
+          1798227549883000054
+        ]
+      }
+    },
+    "initial_probe_limit": "ISO inspection needs Python and the pinned upstream reader; the diskless host verifies the input hash. The prepared guest inspects and runs it."
+  },
+  "execution": {
+    "archive_sha256": "8d06161ccf8d00719c8f87c5ce745bdacf2b86cc6c95229f04a49f3408b91a0e",
+    "source_revision": "5726095e6aebf34a9983a67fb32420acc04a261f",
+    "launcher_sha256": "cbee83abade23827d586cb9c7684d166a6f8cc0e7069fbd768ed735525710cf0",
+    "runner_sha256": "85895c887cae221bfaac1c0876f7684a8d5965f312bc8cd1b42f21574dccded5",
+    "origin_sha256": "7d6b10567383776b2be3b8d400ad357148ad693a035c5d0682a5674545807f51",
+    "mesa_driver": "mesa-vulkan-drivers:amd64\t22.3.6-1+deb12u2",
+    "icd_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "spu2": "web-recomp",
+    "sdl_audio": "dummy",
+    "backend": "vulkan",
+    "iso_sha256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+    "elf_sha256": "414af2c6c52faf37209d71fe108bfef7e6c4e13f0ad0c402da39404ca5f42f78",
+    "owned_saved_sha256": [
+      "47ebe237a3987f843fc19b0f801ce1edc1690768ef6b18e4b03a12ca6b298358",
+      "4b931c450fdab8f457bec84b1f603ce1cf0b91bae75de8bcf921bf02f9087061"
+    ],
+    "dmac_source_sha256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+    "observations": {
+      "1": {
+        "stop": [
+          2,
+          11796482,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "gs": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "log_sha256": "5ef778b3edeb9d100f21ca78a250cee19992053902face5c6dda6be557fd6bc3",
+        "differences": 0
+      },
+      "2": {
+        "stop": [
+          2,
+          11796482,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "gs": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "log_sha256": "ec28c35c80abc9acfbb7556e50697d0d7f86db0e5dd43d827bf90cdc395dd9e7",
+        "differences": 0
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1141-linux-mfifo-package/C1141-linux-mfifo-package-proof.zip",
+    "sha256": "3b065ab902c0ff0613402ab9ec229884bde695da648c986786dc0a224215ef6e",
+    "bytes": 122579,
+    "files": 105
+  },
+  "retention": {
+    "receipt": ".work/m7-closeout/2026-12-25/C1141-linux-mfifo-package/scratch.retired.json",
+    "receipt_sha256": "c600663266e14a7ae41101a23fd375b1558fde75a90b3f22848565c415304eda",
+    "allocated_bytes_moved_to_trash": 2763264000,
+    "scratch_budget_bytes": 5368709120
+  },
+  "reproduction": [
+    "Build the exact clean revision with scripts/package_framework.py --default-native-gs and pinned offline dependencies in Debian amd64.",
+    "On a diskless guest verify the inventory, truncate the launcher and change the managed MFIFO patch, then reapply and reopen with both persistence markers intact.",
+    "Prepare the archived dependencies and ordinary AOT build without a guest network. Run the owned ISO in Vulkan/Lavapipe at 1x and 2x and compare its 784-byte mailbox."
+  ],
+  "open_gates": [
+    "Physical Linux GPU and audio, current Windows delivery archive, exact-revision CI."
+  ]
+}
