@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "study": "C1129",
+  "date": "2026-12-25",
+  "base_main": "ad195e37a11b8ba35045a554dc945b6fc7181202",
+  "host": "Apple M4 / macOS ARM64",
+  "scope": "Own VIF0/VIF1 DMA fixture with I=0, undefined formats and ER1/ME1/STC, plus packed V4_5 controls.",
+  "fixture": {
+    "source": "tests/vif_error_fixture.py",
+    "reference": "tests/fixtures/vif-error-reference.json",
+    "elf_sha256": "88387c01610002d686f846e9515c0a772e95e52c22a55309e1fcb468157d5eb9",
+    "iso_sha256": "fff77329ed17af53bca1516b7454c34ba49e5ba8483421eb4dd62dff0c22343d",
+    "layout_sha256": "ffdeca66c0a742ef98daf079447786a8baed844efd7f9bd456fa445d19a28916",
+    "mailbox_sha256": "61a5155dcf085b430a72d9908ea0d142e59b5f8c21bf344246c89abd005b3d2c",
+    "cases": 46,
+    "bytes": 1600
+  },
+  "baseline": {
+    "work": ".work/ee-differential/1797930967178911000",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "iso_sha256": "fff77329ed17af53bca1516b7454c34ba49e5ba8483421eb4dd62dff0c22343d",
+    "staged_vif_sha256": "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411",
+    "runner_sha256": "4ed313ac3843f560f93f4a6224699ac49af4362a0ae83c6b84b5bf8296e800d5",
+    "mailbox_sha256": "0062504c3cac6cd5097d95ffa476d1192addc7037896bc12f7b8fed44dc66b2c",
+    "differing_observations": 38,
+    "differing_words": 184,
+    "result_sha256": "d8320cc9c3851e597b45fd6dec25255a7d54548badc5bd272402831954a80193"
+  },
+  "candidate": {
+    "work": ".work/ee-differential/1798219924826000000",
+    "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached",
+    "iso_sha256": "fff77329ed17af53bca1516b7454c34ba49e5ba8483421eb4dd62dff0c22343d",
+    "staged_vif_sha256": "9abbc0049ee422363fd41ef89f593f5f7db27661b7d3056ae595e49251293848",
+    "runner_sha256": "1a4baecf7c0164847d40ad29aab4fc195f5ae88171f251bdbfc77a4f12a4dea7",
+    "mailbox_sha256": "61a5155dcf085b430a72d9908ea0d142e59b5f8c21bf344246c89abd005b3d2c",
+    "differing_observations": 0,
+    "differing_words": 0,
+    "result_sha256": "15a9607b452e129c095f66e700cef444a0f0b13ce4fda5a1c97d30dc3e263e27"
+  },
+  "pcsx2": {
+    "source_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "runs": {
+      "recompiler": {
+        "stop": [
+          90,
+          442368000,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "e514e8097efe619aa9de08b7e5c7bb08f17f8dfbfbf4a135642926a8c06e1d00",
+        "differing_words": 100,
+        "differing_bytes": 330
+      },
+      "interpreter": {
+        "stop": [
+          90,
+          442368002,
+          "frame limit reached"
+        ],
+        "mailbox_sha256": "e514e8097efe619aa9de08b7e5c7bb08f17f8dfbfbf4a135642926a8c06e1d00",
+        "differing_words": 100,
+        "differing_bytes": 330
+      }
+    },
+    "differing_fields": {
+      "er1": 14,
+      "mark": 14,
+      "x": 18,
+      "y": 18,
+      "z": 18,
+      "w": 18
+    },
+    "analysis": "The pinned transfer loop clears ER1 on entry. Both mode captures run after settling and show early MARK and clear ER1. Three reserved opcode forms also write VU words in this build."
+  },
+  "regression": {
+    "cases_including_new_fixture": 928,
+    "bytes_including_new_fixture": 242208,
+    "suites": {
+      "vif": {
+        "work": ".work/ee-differential/1798219935325079000",
+        "cases": 570,
+        "bytes": 164224,
+        "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-partial": {
+        "work": ".work/ee-differential/1798219946179764000",
+        "cases": 80,
+        "bytes": 23104,
+        "mailbox_sha256": "dbf93e9dca0edd3ee217a4700393ad37c2938ce5e39d198a38430ee475fd20a9",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-stream": {
+        "work": ".work/ee-differential/1798219957633407000",
+        "cases": 160,
+        "bytes": 46144,
+        "mailbox_sha256": "d0364820c82685f030fea06e118a24e88f8b598c6abd8a8563ef85841090b2e4",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-stop": {
+        "work": ".work/ee-differential/1798219968668903000",
+        "cases": 14,
+        "bytes": 800,
+        "mailbox_sha256": "0435f9b01d9a500ff9b69c22633670e6129f29c040b4d26f38715896af399bd6",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-irq": {
+        "work": ".work/ee-differential/1798219977670424000",
+        "cases": 6,
+        "bytes": 1792,
+        "mailbox_sha256": "52deca1db6de6c0b2474da8f2f1a6a69e582aefacb3be7a3ef109e23e42b5b4a",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-tag": {
+        "work": ".work/ee-differential/1798219987516899000",
+        "cases": 12,
+        "bytes": 704,
+        "mailbox_sha256": "358b1dd83ef039cd7ec46f30b80340521acaa920ff007a0928c8f4c2984be688",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-tag-packed": {
+        "work": ".work/ee-differential/1798219996438068000",
+        "cases": 24,
+        "bytes": 2816,
+        "mailbox_sha256": "cb6abae808c958bd672765500ef31a067cd193ff1be09862123b69279185d9b9",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-mfifo": {
+        "work": ".work/ee-differential/1798220006031772000",
+        "cases": 10,
+        "bytes": 864,
+        "mailbox_sha256": "8eae031bf69fce6cae432a51c043b5b5eceda38679a525e8b0d0d0eaf8e9ea9b",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      },
+      "vif-mfifo-irq": {
+        "work": ".work/ee-differential/1798220016938003000",
+        "cases": 6,
+        "bytes": 160,
+        "mailbox_sha256": "b84663adc7a28f50f92d1632ffaeb3136a6c7660a09e338e60a3aef8d260de38",
+        "stop": "[ee] stopped after 2 frames, 11796482 cycles: frame limit reached"
+      }
+    },
+    "state_checks": {
+      "checks": 427,
+      "failures": 0,
+      "private_staged_source_verified": true,
+      "source_sha256": "9abbc0049ee422363fd41ef89f593f5f7db27661b7d3056ae595e49251293848",
+      "log_sha256": "2434d5912012b70a9e755907e339ddb4189717282ab9f72e537a63fe5d93a7bb",
+      "scope": "Packed modes, pending UNPACK/IRQ/STOP/ER1, split-tag and VU pointer state roundtrips, MRK, ERR.MII/ME1 and deterministic roles; no real threads or additional console execution."
+    },
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ]
+  },
+  "reproduction": [
+    "scripts/cargo.sh build --locked -p ps2-reloaded",
+    "python3 scripts/ee_reference_smoke.py --suite vif-error",
+    "python3 scripts/ee_reference_smoke.py --suite vif"
+  ],
+  "sources": [
+    "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=89",
+    "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=142",
+    "https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Transfer.cpp"
+  ],
+  "limits": [
+    "Manual-based expectations and software reference captures are recorded independently.",
+    "Physical console behavior, I-bit interaction and DMA timing remain separate checks.",
+    "Gameplay and distribution acceptance require their own runs."
+  ],
+  "local_proof": {
+    "file": ".work/m5-vif-control/2026-12-22/C1129-vif-command-errors/vif-command-errors-proof.zip",
+    "sha256": "adc087ec5affda88e5c2f3f51a95a85252ac6030bdd1f18783c663b5fd261b08",
+    "bytes": 46420,
+    "members": 52
+  }
+}

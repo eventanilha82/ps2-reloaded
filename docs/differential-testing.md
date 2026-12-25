@@ -1438,6 +1438,33 @@ descoberta, as fontes AOT geradas e os headers do runtime conferem por
 hash. O replay usa Metal sem janela e captura PCM com SDL dummy.
 [C1125](evidence/gow-retail-vif-stop-c1125.json)
 
+## Comandos reservados do VIF
+
+O cálculo do payload e o decoder usam a mesma lista de formatos `UNPACK`.
+A codificação de cinco bits é válida para `V4_5`, nas formas com e sem
+máscara de componentes. Os comandos reservados ocupam uma palavra. Com
+`ERR.ME1` desativado, o decoder sinaliza `STAT.ER1` e retém os comandos
+seguintes até `FBRST.STC`. Com `ERR.ME1` ativado, passa pelo comando como
+`NOP`. O snapshot preserva o erro e a fila pelos campos existentes.
+[Manual do Emotion Engine, pp. 89 e 140–146](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=89).
+
+    python3 scripts/ee_reference_smoke.py --suite vif-error
+    python3 scripts/ee_reference_smoke.py --suite vif
+
+Nos dois VIFs, a fixture com `I=0` observa `ER1`, o comando `MARK` seguinte
+e quatro palavras da VU. A candidata resolve 184 palavras divergentes em
+38 observações e confere todos os 1.600 bytes nas 46 observações. Os 427
+controles de estado e papéis em `vif` passam com ASan/UBSan. Eles conferem
+também a preservação do tratamento vigente de `I=1` e `ERR.MII`.
+
+Os dois modos EE do PCSX2 fixado produzem o mesmo resultado entre si e
+divergem em 100 palavras das expectativas do manual. Na amostra após a
+transferência, `ER1` já está limpo e `MARK` já foi executado. O loop de
+transferência dessa revisão limpa `ER1` a cada chamada. A captura em
+console da interação entre o erro e o bit `I` mantém teste próprio.
+[Fonte do PCSX2](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Transfer.cpp) ·
+[C1129](evidence/vif-command-errors-c1129.json).
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

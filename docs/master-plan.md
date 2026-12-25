@@ -1705,6 +1705,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   GS/Metal 2×. Os 8.100 quadros conservam ciclos, imagens, PCM, RAM,
   snapshots finais e cartões frente ao C1116.
   [C1125](evidence/gow-retail-vif-stop-c1125.json).
+  O C1129 separa formatos `UNPACK` reservados e observa `ER1`, a máscara
+  `ME1` e a retomada com `STC` nos dois VIFs. As 46 observações conferem
+  os 1.600 bytes com as expectativas do manual. A comparação com PCSX2
+  conserva 100 palavras divergentes. [C1129](evidence/vif-command-errors-c1129.json).
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
   em replays contínuos desde o slot 3. A composição do replay de referência

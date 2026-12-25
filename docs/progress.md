@@ -2,7 +2,7 @@
 
 **Português (Brasil)** · [English](en/progress.md)
 
-Atualizado em 22/12/2026. As páginas técnicas registram decisões e mecanismos.
+Atualizado em 25/12/2026. As páginas técnicas registram decisões e mecanismos.
 Os resultados e seus limites ficam em `evidence/`.
 
 Direção do produto: um fluxo genérico ISO→AOT→execução→save/load→cache.
@@ -102,6 +102,11 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   Depois da atualização pela CLI, os dois GoWs repetem 8.100 quadros em
   Metal 2× com ciclos, imagens, PCM, RAM, snapshots finais e cartões
   iguais ao controle. [C1125](evidence/gow-retail-vif-stop-c1125.json).
+- **Comandos reservados do VIF.** O C1129 impede que um formato reservado
+  consuma a próxima palavra como payload. As 46 observações conferem
+  `ER1`, `ME1`, retomada e memória pelos critérios do manual. Ambos os
+  modos EE do PCSX2 repetem as mesmas 100 palavras divergentes.
+  [C1129](evidence/vif-command-errors-c1129.json).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
   proprietário confirmou a abertura de GoW II em 2× no pacote `9fcb76b`.

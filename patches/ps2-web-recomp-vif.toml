@@ -1,9 +1,9 @@
-# VIF transfers, partial NUM, MARK/IRQ, software STOP, source tags and TOP.
+# VIF transfers, partial NUM, MARK/IRQ, command errors, STOP, source tags and TOP.
 # Published ISC ps2autotests data; shared decoder retained, no per-game rule.
 [[files]]
 path = "vif.cpp"
 before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
-after_sha256 = "ab68ce7d4285135dcea233e02d32813fdb36d6634c856332d2b8e0469540c76c"
+after_sha256 = "91d12c3c9054f62a06409a6f13d1e7e9b29db48cc6939acaa25178c04058ebe2"
 [[files.edits]]
 before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
 after = '''std::uint32_t cycle_width(const Unit &u) {
@@ -57,7 +57,7 @@ after = '''    u.code = cmd;
 before = '''        if (start + need > count) break;
         execute(unit, cmd, words + start);'''
 after = '''        if (start + need > count) {
-            if (((cmd >> 24) & 0x60u) == 0x60u) {
+            if (is_unpack_opcode((cmd >> 24) & 0x7Fu)) {
                 u.code = cmd;
                 const std::uint32_t vn = (cmd >> 26) & 3u, vl = (cmd >> 24) & 3u;
                 const std::uint32_t vector_bits = (vn == 3 && vl == 3)
@@ -158,6 +158,8 @@ after = '''    case 0xE0: return u.top & 0x3FFu;
 before = '''struct Unit {
 '''
 after = '''constexpr std::uint32_t kVss = 0x100u;
+constexpr std::uint32_t kEr1 = 0x2000u;
+constexpr std::uint32_t kMe1 = 4u;
 
 struct Unit {
 '''
@@ -188,6 +190,29 @@ after = '''        if (value & 4u) {
         if (value & 8u) {
             u.stat &= ~0x3F00u;
 '''
+
+[[files.edits]]
+before = '''std::uint32_t data_words(int unit, std::uint32_t cmd) {'''
+after = '''bool is_unpack_opcode(std::uint32_t op) {
+    const std::uint32_t format = op & 0xFu;
+    // The 5-bit element encoding belongs only to the packed V4 format.
+    return (op & 0x60u) == 0x60u && ((format & 3u) != 3u || format == 0xFu);
+}
+
+std::uint32_t data_words(int unit, std::uint32_t cmd) {'''
+
+[[files.edits]]
+before = '''        if ((op & 0x60u) == 0x60u) return unpack_words(cmd, u, num ? num : 256u);'''
+after = '''        if (is_unpack_opcode(op)) return unpack_words(cmd, u, num ? num : 256u);'''
+
+[[files.edits]]
+before = '''        if ((op & 0x60u) == 0x60u) unpack(unit, cmd, data);
+        else std::fprintf(stderr, "[vif%d] unknown command 0x%08X\n", unit, cmd);'''
+after = '''        if (is_unpack_opcode(op)) unpack(unit, cmd, data);
+        else if (!(u.err & kMe1)) {
+            u.stat |= kEr1;
+            u.stalled = true;
+        }'''
 
 [[files]]
 path = "vif.hpp"

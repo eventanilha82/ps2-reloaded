@@ -2,7 +2,7 @@
 
 [Português (Brasil)](../progress.md) · **English**
 
-Updated December 22, 2026. Technical pages record decisions and mechanisms.
+Updated December 25, 2026. Technical pages record decisions and mechanisms.
 Results and their limits are in `../evidence/`.
 
 Product direction: one generic ISO→AOT→execution→save/load→cache flow.
@@ -102,6 +102,10 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   After the CLI update, both GoWs replay 8,100 frames on Metal at 2×.
   Cycles, images, PCM, RAM, final snapshots and cards match the controls.
   [C1125](../evidence/gow-retail-vif-stop-c1125.json).
+- **Reserved VIF commands.** C1129 prevents a reserved format from
+  consuming the next word as payload. Its 46 observations cover `ER1`,
+  `ME1`, resume and memory against the manual. Both PCSX2 EE modes produce
+  the same 100 differing words. [C1129](../evidence/vif-command-errors-c1129.json).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
   The owner confirmed GoW II startup at 2× in the `9fcb76b` package. The

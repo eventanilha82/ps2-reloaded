@@ -1419,6 +1419,34 @@ sources and runtime headers match by hash. The replay runs Metal
 headless and captures PCM with SDL dummy.
 [C1125](../evidence/gow-retail-vif-stop-c1125.json)
 
+## Reserved VIF commands
+
+Payload sizing and decoding use the same list of `UNPACK` formats.
+The five-bit encoding is valid for `V4_5` with or without a component
+mask. A reserved command occupies one word. With `ERR.ME1` clear,
+the decoder raises `STAT.ER1` and holds later commands until `FBRST.STC`.
+With `ERR.ME1` set, the decoder treats the command as a `NOP`.
+Snapshots preserve the error and the queue in the existing fields.
+[Emotion Engine manual, pp. 89 and 140–146](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=89).
+
+    python3 scripts/ee_reference_smoke.py --suite vif-error
+    python3 scripts/ee_reference_smoke.py --suite vif
+
+On both VIFs, the `I=0` fixture observes `ER1`, the following `MARK`
+and four VU words. The candidate resolves 184 differing words across
+38 observations and matches all 1,600 bytes in the 46 observations.
+All 427 state and role checks in `vif` pass with ASan/UBSan. They also
+check preservation of the runtime's existing `I=1` and `ERR.MII` handling.
+
+The pinned PCSX2 EE modes produce identical results to each other and
+differ by 100 words from the manual-based expectations. In the capture
+after the transfer, `ER1` is already clear and `MARK` has executed. The
+transfer loop at this revision clears `ER1` on each invocation.
+The interaction between the error and the `I` bit retains a separate
+console check.
+[PCSX2 source](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Transfer.cpp) ·
+[C1129](../evidence/vif-command-errors-c1129.json).
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's

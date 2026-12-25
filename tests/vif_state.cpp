@@ -334,6 +334,62 @@ void software_stop_state(bool shadow) {
               "reset drops the pending stop and incomplete STROW while preserving ROW");
     }
 }
+
+void command_error_state(bool shadow) {
+    constexpr std::uint32_t er1 = 0x2000u;
+    const Words packet{0x01000101, 0x73010000, 0x07005678, 0};
+    for (int unit = shadow ? 1 : 0; unit < 2; ++unit) {
+        auto drain = [&] { if (shadow) drain_role_queue(); };
+        auto er1_set = [&] { return (ps2::vif::read(unit, 0) & er1) != 0; };
+        auto mark = [&] { return ps2::vif::read(unit, 0x30); };
+
+        clear(unit);
+        ps2::vif::write(unit, 0x20, 2);
+        send(unit, packet);
+        drain();
+        check(er1_set() && ps2::vif::stalled(unit) && mark() == 0, "ER1 holds the following MARK");
+        if (shadow) {
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Vu;
+            check(er1_set() && ps2::vif::stalled(1) && mark() == 0, "VU consumer stalls on the same opcode");
+            ps2::gs::queue::role() = ps2::gs::queue::Role::Emulation;
+        }
+        const auto stopped = snapshot();
+        ps2::vif::write(unit, 0x10, 8);
+        drain();
+        check(!er1_set() && !ps2::vif::stalled(unit) && mark() == 0x5678, "STC clears ER1 and releases MARK");
+        const auto resumed = snapshot();
+
+        clear(unit);
+        drain();
+        restore(stopped);
+        check(snapshot() == stopped, "ER1 and the buffered command roundtrip");
+        ps2::vif::write(unit, 0x10, 8);
+        drain();
+        check(snapshot() == resumed, "restored ER1 resumes to the same VIF state");
+
+        clear(unit);
+        ps2::vif::write(unit, 0x20, 6);
+        send(unit, packet);
+        drain();
+        check(!er1_set() && !ps2::vif::stalled(unit) && mark() == 0x5678 &&
+              memory(unit) == std::array<std::uint32_t, 16>{}, "ME1 ignores the reserved format without writes");
+
+        const auto irq = 1u << (4 + unit);
+        for (unsigned mii : {0u, 1u}) {
+            clear(unit);
+            ps2::hw::write32(0x1000F000u, irq);
+            ps2::vif::write(unit, 0x20, 2u | mii);
+            send(unit, {0x88000000, 0x07005678, 0, 0});
+            drain();
+            const auto expected = er1 | (mii ? 0u : 0xC00u);
+            check((ps2::vif::read(unit, 0) & 0x2C00u) == expected && mark() == 0,
+                  "reserved command retains existing I-bit and error-stall handling");
+            check(bool(ps2::hw::read32(0x1000F000u) & irq) == (mii == 0),
+                  "MII still controls delivery of the I-bit interrupt");
+        }
+        ps2::hw::write32(0x1000F000u, irq);
+    }
+}
 }
 int main() {
     try {
@@ -343,10 +399,12 @@ int main() {
         pending_state();
         irq_state(false);
         software_stop_state(false);
+        command_error_state(false);
         shadow_row();
         shadow_tag();
         irq_state(true);
         software_stop_state(true);
+        command_error_state(true);
         pointer_state();
         std::fprintf(stderr, "[vif-state] checks=%u failures=%u; contract and role controls, no real threads\n", checks, failures);
         return failures ? 1 : 0;

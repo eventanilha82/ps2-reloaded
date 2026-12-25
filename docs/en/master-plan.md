@@ -1696,6 +1696,10 @@ open while independent work may continue.
   GS/Metal at 2×. The 8,100 frames preserve cycles, images, PCM, RAM,
   final snapshots and cards against C1116.
   [C1125](../evidence/gow-retail-vif-stop-c1125.json).
+  C1129 separates reserved `UNPACK` formats and checks `ER1`, `ME1`
+  masking and `STC` resume on both VIFs. All 1,600 bytes across 46
+  observations match the manual-based expectations. The PCSX2 comparison
+  retains 100 differing words. [C1129](../evidence/vif-command-errors-c1129.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled
