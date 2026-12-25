@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "id": "C1138",
+  "evidence_date": "2026-12-25",
+  "scope": "Headless GoW I rafter controls on the retained Metal 2x and PCSX2 software profiles with isolated cards.",
+  "seed_evidence": [
+    "docs/evidence/gow1-athens-west-resume-c1133.json",
+    "docs/evidence/gow1-athens-rafter-corridor-c1121.json"
+  ],
+  "trials": {
+    "native": {
+      "hop-before-hit": {
+        "seed": "west-first-hop",
+        "controls": [
+          110,
+          24,
+          [
+            "21:cross:6",
+            "39:cross:6",
+            "62:cross:6"
+          ],
+          [
+            "1:lx:0:96"
+          ]
+        ],
+        "start": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "finish": [
+          -3282.033203125,
+          794.5488891601562,
+          -1420.39697265625
+        ],
+        "frames": 110,
+        "stop": [
+          24054,
+          118348551725,
+          "frame limit reached"
+        ],
+        "health": [
+          70,
+          65
+        ],
+        "seed_sha256": "dee6b88493db04698501eee6912be89235d61d8bf571fbe9955ca749d62d88be",
+        "state_sha256": "300f9c67f3726c3f3d86143e1ee04452b3c390f3c810855aa05bfce3e9d0db18",
+        "representative_capture": {
+          "member": "native/hop-before-hit/frames/frame_24048.ppm",
+          "sha256": "eec928730de564f59b80b4c195a3c0bd831d398ed764218ea3414b4aeb0d9627"
+        }
+      },
+      "recover-at-impact": {
+        "seed": "west-first-hop",
+        "controls": [
+          110,
+          24,
+          [
+            "53:cross:4",
+            "59:cross:4",
+            "65:cross:4",
+            "72:cross:4"
+          ],
+          [
+            "1:lx:0:97"
+          ]
+        ],
+        "start": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "finish": [
+          -3244.74365234375,
+          735.9999389648438,
+          -1363.5821533203125
+        ],
+        "frames": 110,
+        "stop": [
+          24054,
+          118348551722,
+          "frame limit reached"
+        ],
+        "health": [
+          70,
+          64
+        ],
+        "seed_sha256": "dee6b88493db04698501eee6912be89235d61d8bf571fbe9955ca749d62d88be",
+        "state_sha256": "706a39258ed8e1d09e8521e2fbb2eb4188931d41f039c96152fbe6158a2d11a3"
+      },
+      "guard-facing-harpy": {
+        "seed": "west-first-hop",
+        "controls": [
+          118,
+          24,
+          [
+            "26:l1:49"
+          ],
+          [
+            "1:lx:0:21",
+            "23:lx:255:8",
+            "76:lx:0:34"
+          ]
+        ],
+        "start": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "finish": [
+          -3313.61083984375,
+          735.9999389648438,
+          -1313.06640625
+        ],
+        "frames": 118,
+        "stop": [
+          24062,
+          118387912686,
+          "frame limit reached"
+        ],
+        "health": [
+          70,
+          68
+        ],
+        "seed_sha256": "dee6b88493db04698501eee6912be89235d61d8bf571fbe9955ca749d62d88be",
+        "state_sha256": "f8fabf1556785b63755dedd0cf8739ae64a8104a2dbbb1c166b0a8d09cc3e856"
+      },
+      "east-crossbeam": {
+        "seed": "fresh",
+        "controls": [
+          144,
+          36,
+          [
+            "1:cross:6",
+            "19:cross:6"
+          ],
+          [
+            "1:lx:255:126"
+          ]
+        ],
+        "start": [
+          -3159.687744140625,
+          992.0062866210938,
+          -1441.7427978515625
+        ],
+        "finish": [
+          -3068.278564453125,
+          735.9999389648438,
+          -1413.9056396484375
+        ],
+        "frames": 144,
+        "stop": [
+          23960,
+          117886060441,
+          "frame limit reached"
+        ],
+        "health": [
+          70,
+          70
+        ],
+        "seed_sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b",
+        "state_sha256": "890a2573d332a80ea88910376403942e2fb7177ea5b5a7f37500019d6400431f"
+      },
+      "east-guard-step": {
+        "seed": "fresh",
+        "controls": [
+          156,
+          39,
+          [
+            "1:l1:28",
+            "30:cross:6",
+            "49:cross:6"
+          ],
+          [
+            "30:lx:255:112"
+          ]
+        ],
+        "start": [
+          -3159.687744140625,
+          992.0062866210938,
+          -1441.7427978515625
+        ],
+        "finish": [
+          -3066.490234375,
+          735.9999389648438,
+          -1421.3624267578125
+        ],
+        "frames": 156,
+        "stop": [
+          23972,
+          117945101885,
+          "frame limit reached"
+        ],
+        "health": [
+          70,
+          70
+        ],
+        "seed_sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b",
+        "state_sha256": "f4db83aa2ba965fbf27364e73b695e01f87114d249dd81365541fdfd60661698"
+      },
+      "east-axis-correction": {
+        "seed": "fresh",
+        "controls": [
+          144,
+          36,
+          [
+            "1:cross:6",
+            "19:cross:6"
+          ],
+          [
+            "1:lx:255:126",
+            "24:ly:99:53",
+            "84:ly:103:38"
+          ]
+        ],
+        "start": [
+          -3159.687744140625,
+          992.0062866210938,
+          -1441.7427978515625
+        ],
+        "finish": [
+          -3072.1435546875,
+          735.9999389648438,
+          -1429.686279296875
+        ],
+        "frames": 144,
+        "stop": [
+          23960,
+          117886060443,
+          "frame limit reached"
+        ],
+        "health": [
+          70,
+          70
+        ],
+        "seed_sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b",
+        "state_sha256": "efeee6870ca0d8d7a5cf9b6a2c2ef56647db46fd67234791b15802cba7fa6c6b",
+        "representative_capture": {
+          "member": "native/east-axis-correction/frames/frame_23940.ppm",
+          "sha256": "f88a93c3ce3f368cddad246c812c707469dc9af2c8327b9b4e0e17711723b1d7"
+        }
+      }
+    },
+    "pcsx2": {
+      "ref-recover-cross": {
+        "seed": "ref-wall-up",
+        "controls": [
+          96,
+          24,
+          [
+            "1:cross:4",
+            "12:cross:4",
+            "23:cross:4",
+            "36:cross:4"
+          ],
+          []
+        ],
+        "start": [
+          -3318.874267578125,
+          919.6983642578125,
+          -1449.861328125
+        ],
+        "finish": [
+          -3319.130615234375,
+          735.9999389648438,
+          -1450.51171875
+        ],
+        "frames": 96,
+        "stop": [
+          22605,
+          111218988645,
+          "frame limit reached"
+        ],
+        "health": [
+          85,
+          85
+        ],
+        "seed_sha256": "2e9043224d2dc2c31b821e57a5bbbeb9f7618d91ec8295105e675a9ad57d6105",
+        "state_sha256": "7665c8751379b1bb50f598a245ec699295f5251997fa47476211ab125583ae6e"
+      },
+      "ref-up-before-hit": {
+        "seed": "historical-west",
+        "controls": [
+          112,
+          24,
+          [
+            "1:cross:5",
+            "17:cross:5",
+            "39:cross:5"
+          ],
+          [
+            "1:lx:0:11",
+            "13:ly:0:70"
+          ]
+        ],
+        "start": [
+          -3278.897705078125,
+          992.0062255859375,
+          -1435.8131103515625
+        ],
+        "finish": [
+          -3394.5009765625,
+          799.9999389648438,
+          -1417.27783203125
+        ],
+        "frames": 112,
+        "stop": [
+          22556,
+          110977902765,
+          "frame limit reached"
+        ],
+        "health": [
+          86,
+          85
+        ],
+        "seed_sha256": "13c6f5c755865ce03dc9742bfdadcc1131b07a80a4e50107b32b653dfead90c0",
+        "state_sha256": "8d1761768ebd6d05d1234ae0659caf7c7f57520346819e0cd04af165d145b0c1",
+        "representative_capture": {
+          "member": "pcsx2/ref-up-before-hit/frames/God of War_frame22536.png",
+          "sha256": "29fd8a83531f9003a3411f0340cf89f9403aae15c887ffcd78dfbcd2aaaf0601"
+        }
+      }
+    }
+  },
+  "retained_checkpoints": {},
+  "limits": [
+    "The runners resume different initial positions. The attempt outcomes do not establish cycle-level equivalence across runtimes.",
+    "Entry onto the upper balcony, completion of the rafter crossing and the next save remain open."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1138-athens-handoff/C1138-athens-handoff-proof.zip",
+    "sha256": "6d871a3acbdbf6a1f94f5901a12299fc0dbac7e943429b5be13999502cfe8e65",
+    "bytes": 2383834,
+    "verified_members": 15
+  },
+  "workspace_revision": "fed5653ebb98711e166b9531fba666571a0ee71a",
+  "profiles": {
+    "native": {
+      "runner_sha256": "a5c9f4649d7b9c294129418bc182321368bda8e36af7cb65441351f555f62d48",
+      "origin_sha256": "bf230d16897c076729cb4155f3481cc972c7e67556e11d8994df4ada19b7b4fd",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+    },
+    "pcsx2": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "observations": {
+    "native_west": "All three inputs fall below the original beam. Timed jumps, recovery inputs and turning to guard do not preserve the beam height.",
+    "native_east": "All three inputs end at floor height with 70 health. The left-stick Y correction shifts the endpoint 15.78 units along world Z relative to the east-crossbeam control, with unchanged floor height.",
+    "pcsx2": "The first replay falls to the floor. The second reaches the side platform at Y 800, consistent with C1121. The run ends at its frame limit.",
+    "continuation": "C1133 retains the representative west beam and reference checkpoints. This batch retained no new checkpoint."
+  },
+  "retention": {
+    "budget_bytes": 805306368,
+    "allocated_bytes_moved_to_trash": 688824320,
+    "receipt": ".work/m5-hydra-phase/2026-12-20/C1138-athens-handoff/scratch.retired.json",
+    "receipt_sha256": "f73d06174f3b1594ceb0f6b5963f44a111ee3b5ccfd5ba877883725d1256670d",
+    "trash": "~/.Trash/PS2-Reloaded-ps2-c1138-athens.dqgf9h27"
+  }
+}
