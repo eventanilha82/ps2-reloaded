@@ -705,8 +705,9 @@ adiantado termina pendurado a menos de 0,003 unidade entre as posições.
 Na retomada seguinte, o Reloaded volta ao apoio a Y 992,006 e avança
 113,31 unidades a oeste com a vida preservada.
 O PCSX2 preserva dois pontos adicionais em ramos separados, na plataforma
-lateral e sobre a viga. O trecho nativo correspondente segue em validação.
-A travessia do salão e o próximo save seguem em validação.
+lateral e sobre a viga. Depois, o PCSX2 cruza o salão e carrega em processo
+novo o save gravado no balcão. O Reloaded chega à junção do caibro de
+saída. A travessia e o save no Reloaded continuam em validação. [C1148](evidence/gow1-athens-harpy-hall-c1148.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

@@ -1637,6 +1637,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com a diagonal. Pelo trecho leste da travessa, o PCSX2 avança 13,21
   unidades em X com 83 pontos de vida. O próximo save segue aberto.
   [C1147](evidence/gow1-athens-blue-crossbeam-c1147.json).
+  No C1148, oito toques de Cruz recuperam a altura da viga no PCSX2. A entrada
+  neutra termina no piso no mesmo quadro e ciclo, com 83 de vida nos dois
+  replays. O PCSX2 atravessa o caibro, grava no balcão e carrega o cartão em
+  processo novo. O Reloaded conserva um checkpoint a X −3012,16 e Y 992,01,
+  na junção do caibro de saída. A travessia nativa permanece aberta. [C1148](evidence/gow1-athens-harpy-hall-c1148.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

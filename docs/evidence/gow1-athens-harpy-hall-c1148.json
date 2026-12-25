@@ -1,0 +1,915 @@
+{
+  "schema": 1,
+  "id": "C1148",
+  "date": "2026-12-25",
+  "scope": "GoW I SCUS-97399. Original controller inputs in Harpy Hall with headless native Metal 2\u00d7 and the recorded PCSX2 software reference.",
+  "base_commit": "b28ef5fd0123343b5bed96bf3ffe7bf297e536c3",
+  "parent": "docs/evidence/gow1-athens-blue-crossbeam-c1147.json",
+  "guide": "https://www.supercheats.com/playstation2/walkthroughs/godofwar-walkthrough40.txt",
+  "profiles": {
+    "native_runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "native_origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "native_snapshot_format": 47,
+    "native_spu2": "pcsx2",
+    "native_audio": "SDL dummy",
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "completed_replays": {
+    "native": 29,
+    "pcsx2": 30
+  },
+  "verified_capture_hashes": {
+    "native": 96,
+    "pcsx2": 104
+  },
+  "isolated_card_sha256": {
+    "native": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+    "pcsx2": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77"
+  },
+  "source_input_identities_unchanged": true,
+  "observations": {
+    "native": {
+      "met-cross-hop": {
+        "seed": "met-west-pause",
+        "input": [
+          94,
+          26,
+          [
+            "1:cross:6",
+            "22:cross:6"
+          ],
+          [
+            "1:lx:247:64",
+            "1:ly:161:64"
+          ]
+        ],
+        "seed_frame": 24605,
+        "seed_position": [
+          -3294.472900390625,
+          992.0062255859375,
+          -1589.27978515625
+        ],
+        "seed_sha256": "c7be3e6de9147589f43c86d8dade0cf1441e67f50dff14cdf3d1e0507e3cfb64",
+        "saved_frame": 24699,
+        "position": [
+          -3279.491943359375,
+          992.0062255859375,
+          -1603.55126953125
+        ],
+        "health_before_after": [
+          65,
+          61
+        ],
+        "magic_before_after": [
+          1,
+          1
+        ],
+        "stop": [
+          24700,
+          121526949242,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+        "snapshot_sha256": "53e09354094a2d47857ce1977ce334f5a7ff6524804edef7a51b86d485620a0e",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "interpreted_vu_calls": 0,
+        "capture_count": 4
+      },
+      "met-blue-down": {
+        "seed": "met-cross-hop",
+        "input": [
+          94,
+          26,
+          [
+            "1:cross:6",
+            "23:cross:6"
+          ],
+          [
+            "1:lx:246:64",
+            "1:ly:184:45",
+            "46:ly:177:19"
+          ]
+        ],
+        "seed_frame": 24699,
+        "seed_position": [
+          -3279.491943359375,
+          992.0062255859375,
+          -1603.55126953125
+        ],
+        "seed_sha256": "53e09354094a2d47857ce1977ce334f5a7ff6524804edef7a51b86d485620a0e",
+        "saved_frame": 24793,
+        "position": [
+          -3202.224365234375,
+          992.0062255859375,
+          -1604.817138671875
+        ],
+        "health_before_after": [
+          61,
+          61
+        ],
+        "magic_before_after": [
+          1,
+          1
+        ],
+        "stop": [
+          24794,
+          121989440525,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+        "snapshot_sha256": "fb25349d2f00bdf8b1fa95ea2823931dc28761ea6d3d8d96b912d403b8e4c8e3",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "interpreted_vu_calls": 0,
+        "capture_count": 4
+      },
+      "met-straight-neutral": {
+        "seed": "met-blue-down",
+        "input": [
+          104,
+          26,
+          [
+            "1:cross:6",
+            "23:cross:6"
+          ],
+          [
+            "1:lx:247:70"
+          ]
+        ],
+        "seed_frame": 24793,
+        "seed_position": [
+          -3202.224365234375,
+          992.0062255859375,
+          -1604.817138671875
+        ],
+        "seed_sha256": "fb25349d2f00bdf8b1fa95ea2823931dc28761ea6d3d8d96b912d403b8e4c8e3",
+        "saved_frame": 24897,
+        "position": [
+          -3124.001708984375,
+          992.0062255859375,
+          -1603.812255859375
+        ],
+        "health_before_after": [
+          61,
+          61
+        ],
+        "magic_before_after": [
+          1,
+          1
+        ],
+        "stop": [
+          24898,
+          122501133007,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+        "snapshot_sha256": "cc25f7abfeec1ecabf45a536e49252f37f6b20db882c3b9199e366c9341e24e9",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "interpreted_vu_calls": 0,
+        "capture_count": 4
+      },
+      "met-east-gap-pull": {
+        "seed": "met-east-air-attack",
+        "input": [
+          90,
+          26,
+          [
+            "1:cross:5",
+            "8:cross:5",
+            "15:cross:5",
+            "22:cross:5",
+            "29:cross:5",
+            "36:cross:5",
+            "43:cross:5",
+            "50:cross:5"
+          ],
+          []
+        ],
+        "seed_frame": 24992,
+        "seed_position": [
+          -3107.635009765625,
+          961.7496337890625,
+          -1618.0111083984375
+        ],
+        "seed_sha256": "de51705dc2f844dc703e2246a5293ce5939723ccf8974b9611af32f47b89c325",
+        "saved_frame": 25082,
+        "position": [
+          -3108.5947265625,
+          992.0062255859375,
+          -1604.7144775390625
+        ],
+        "health_before_after": [
+          56,
+          56
+        ],
+        "magic_before_after": [
+          1,
+          1
+        ],
+        "stop": [
+          25083,
+          123411355202,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+        "snapshot_sha256": "7a71f1cad92bee10798075967b85efef32d0901a65e354b208a8849e7a41fd7a",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "interpreted_vu_calls": 0,
+        "capture_count": 3
+      },
+      "met-east-link": {
+        "seed": "met-east-gap-pull",
+        "input": [
+          108,
+          27,
+          [
+            "1:cross:6",
+            "23:cross:6"
+          ],
+          [
+            "1:lx:247:74"
+          ]
+        ],
+        "seed_frame": 25082,
+        "seed_position": [
+          -3108.5947265625,
+          992.0062255859375,
+          -1604.7144775390625
+        ],
+        "seed_sha256": "7a71f1cad92bee10798075967b85efef32d0901a65e354b208a8849e7a41fd7a",
+        "saved_frame": 25190,
+        "position": [
+          -3027.94091796875,
+          992.0062255859375,
+          -1604.2908935546875
+        ],
+        "health_before_after": [
+          56,
+          56
+        ],
+        "magic_before_after": [
+          1,
+          1
+        ],
+        "stop": [
+          25191,
+          123942728164,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+        "snapshot_sha256": "7b0479ee53a3470ca2207047befc0e89be85d72c3d7b34f4d6de8ba53da39370",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "interpreted_vu_calls": 0,
+        "capture_count": 5
+      },
+      "met-east-rib-align": {
+        "seed": "met-east-link",
+        "input": [
+          65,
+          24,
+          [],
+          [
+            "1:lx:246:28"
+          ]
+        ],
+        "seed_frame": 25190,
+        "seed_position": [
+          -3027.94091796875,
+          992.0062255859375,
+          -1604.2908935546875
+        ],
+        "seed_sha256": "7b0479ee53a3470ca2207047befc0e89be85d72c3d7b34f4d6de8ba53da39370",
+        "saved_frame": 25255,
+        "position": [
+          -3012.160400390625,
+          992.0062255859375,
+          -1602.372314453125
+        ],
+        "health_before_after": [
+          56,
+          56
+        ],
+        "magic_before_after": [
+          1,
+          1
+        ],
+        "stop": [
+          25256,
+          124262535965,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+        "snapshot_sha256": "36eebe74bee926108538ea362e706512cae53f576806ee43a0f895da782d2082",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "interpreted_vu_calls": 0,
+        "capture_count": 3
+      },
+      "met-east-rib-entry": {
+        "seed": "met-east-link",
+        "input": [
+          128,
+          32,
+          [],
+          [
+            "1:lx:246:28",
+            "32:lx:80:78",
+            "32:ly:0:78"
+          ]
+        ],
+        "seed_frame": 25190,
+        "seed_position": [
+          -3027.94091796875,
+          992.0062255859375,
+          -1604.2908935546875
+        ],
+        "seed_sha256": "7b0479ee53a3470ca2207047befc0e89be85d72c3d7b34f4d6de8ba53da39370",
+        "saved_frame": 25318,
+        "position": [
+          -3021.599853515625,
+          956.8021850585938,
+          -1627.9371337890625
+        ],
+        "health_before_after": [
+          56,
+          56
+        ],
+        "magic_before_after": [
+          1,
+          1
+        ],
+        "stop": [
+          25319,
+          124572503524,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+        "snapshot_sha256": "bdef2979ffa3bf67c290568409266932c071c2b4395cc349923bcc4806707f35",
+        "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+        "interpreted_vu_calls": 0,
+        "capture_count": 4
+      }
+    },
+    "pcsx2": {
+      "ref-east-double": {
+        "seed": "ref-east-row-up",
+        "input": [
+          91,
+          24,
+          [
+            "2:cross:5",
+            "24:cross:6"
+          ],
+          [
+            "1:lx:246:63",
+            "1:ly:152:27",
+            "28:ly:128:36"
+          ]
+        ],
+        "seed_frame": 23193,
+        "seed_position": [
+          -3003.188232421875,
+          992.0054931640625,
+          -1622.4874267578125
+        ],
+        "seed_sha256": "1f990916ab0bb1cd0650b19ca3ad37dec1d988a731979d48c5c7ca1f3ad2aaac",
+        "saved_frame": 23284,
+        "position": [
+          -2915.38671875,
+          992.0062255859375,
+          -1592.880615234375
+        ],
+        "health_before_after": [
+          83,
+          83
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23284,
+          114559750125,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "c710a173eda080505e125d330acb04674b6536d6a7ccf7e530a0d3acc8a7aae2",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 4
+      },
+      "ref-cross-far": {
+        "seed": "ref-east-double",
+        "input": [
+          85,
+          24,
+          [
+            "1:cross:6",
+            "24:cross:6"
+          ],
+          [
+            "1:lx:251:60",
+            "1:ly:108:49"
+          ]
+        ],
+        "seed_frame": 23284,
+        "seed_position": [
+          -2915.38671875,
+          992.0062255859375,
+          -1592.880615234375
+        ],
+        "seed_sha256": "c710a173eda080505e125d330acb04674b6536d6a7ccf7e530a0d3acc8a7aae2",
+        "saved_frame": 23369,
+        "position": [
+          -2837.37158203125,
+          992.0062255859375,
+          -1598.31201171875
+        ],
+        "health_before_after": [
+          83,
+          83
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23369,
+          114977960325,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "7e4e4ec18827ad1a905c9394d438ea5a2d9b81df886287075c8a9b40585cc1ee",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 3
+      },
+      "ref-rib-pull": {
+        "seed": "ref-east-forward",
+        "input": [
+          108,
+          30,
+          [
+            "1:cross:5",
+            "8:cross:5",
+            "15:cross:5",
+            "22:cross:5",
+            "29:cross:5",
+            "36:cross:5",
+            "43:cross:5",
+            "50:cross:5"
+          ],
+          []
+        ],
+        "seed_frame": 23245,
+        "seed_position": [
+          -2994.39990234375,
+          956.800537109375,
+          -1629.5997314453125
+        ],
+        "seed_sha256": "7e8cf784dd6c815d6ffd3882cb426e6591ba12901972465093c5a0425c6f2f32",
+        "saved_frame": 23353,
+        "position": [
+          -2998.170166015625,
+          990.9453125,
+          -1630.991455078125
+        ],
+        "health_before_after": [
+          83,
+          83
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23353,
+          114899238405,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "fd1ad9f5c718b292cccedbf8c5eb8574ca02c8fc2759128536813083d99591fa",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 4
+      },
+      "ref-rib-idle": {
+        "seed": "ref-east-forward",
+        "input": [
+          108,
+          30,
+          [],
+          []
+        ],
+        "seed_frame": 23245,
+        "seed_position": [
+          -2994.39990234375,
+          956.800537109375,
+          -1629.5997314453125
+        ],
+        "seed_sha256": "7e8cf784dd6c815d6ffd3882cb426e6591ba12901972465093c5a0425c6f2f32",
+        "saved_frame": 23353,
+        "position": [
+          -2994.39453125,
+          735.9999389648438,
+          -1629.597412109375
+        ],
+        "health_before_after": [
+          83,
+          83
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23353,
+          114899238405,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "91648ac563a8692f37abf8de4bcc6cfe155642c3c75560f87fcc87c0bfe1b007",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 4
+      },
+      "ref-guide-walk": {
+        "seed": "ref-east-row-up",
+        "input": [
+          96,
+          24,
+          [],
+          [
+            "1:lx:80:77",
+            "1:ly:0:77"
+          ]
+        ],
+        "seed_frame": 23193,
+        "seed_position": [
+          -3003.188232421875,
+          992.0054931640625,
+          -1622.4874267578125
+        ],
+        "seed_sha256": "1f990916ab0bb1cd0650b19ca3ad37dec1d988a731979d48c5c7ca1f3ad2aaac",
+        "saved_frame": 23289,
+        "position": [
+          -3007.264404296875,
+          992.0023803710938,
+          -1672.2491455078125
+        ],
+        "health_before_after": [
+          83,
+          83
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23289,
+          114584350725,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "bed1aa43c3c0bb5542fbc34d8d0e31d78dcbaa1f73738793b359f26db3556e31",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 4
+      },
+      "ref-balcony-jump": {
+        "seed": "ref-guide-walk",
+        "input": [
+          145,
+          36,
+          [
+            "69:cross:6",
+            "90:cross:6"
+          ],
+          [
+            "1:lx:101:124",
+            "1:ly:0:124"
+          ]
+        ],
+        "seed_frame": 23289,
+        "seed_position": [
+          -3007.264404296875,
+          992.0023803710938,
+          -1672.2491455078125
+        ],
+        "seed_sha256": "bed1aa43c3c0bb5542fbc34d8d0e31d78dcbaa1f73738793b359f26db3556e31",
+        "saved_frame": 23434,
+        "position": [
+          -3058.601806640625,
+          991.9999389648438,
+          -1838.967041015625
+        ],
+        "health_before_after": [
+          83,
+          82
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23434,
+          115297768125,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "f0cc4e0aa33f782febffeb1c0a77be2b7bae63dfd018d96827eda6c15121b750",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 4
+      },
+      "ref-balcony-stand": {
+        "seed": "ref-balcony-jump",
+        "input": [
+          52,
+          24,
+          [],
+          []
+        ],
+        "seed_frame": 23434,
+        "seed_position": [
+          -3058.601806640625,
+          991.9999389648438,
+          -1838.967041015625
+        ],
+        "seed_sha256": "f0cc4e0aa33f782febffeb1c0a77be2b7bae63dfd018d96827eda6c15121b750",
+        "saved_frame": 23486,
+        "position": [
+          -3058.589111328125,
+          991.9999389648438,
+          -1838.960693359375
+        ],
+        "health_before_after": [
+          82,
+          82
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23486,
+          115553614365,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "7e3b274404c6cde701da91a3f585942b9dbf208871c75017957891e95cdb3a26",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 2
+      },
+      "ref-balcony-west": {
+        "seed": "ref-balcony-jump",
+        "input": [
+          100,
+          25,
+          [],
+          [
+            "1:lx:0:74",
+            "1:ly:116:74"
+          ]
+        ],
+        "seed_frame": 23434,
+        "seed_position": [
+          -3058.601806640625,
+          991.9999389648438,
+          -1838.967041015625
+        ],
+        "seed_sha256": "f0cc4e0aa33f782febffeb1c0a77be2b7bae63dfd018d96827eda6c15121b750",
+        "saved_frame": 23534,
+        "position": [
+          -3124.331787109375,
+          991.9999389648438,
+          -1823.781494140625
+        ],
+        "health_before_after": [
+          82,
+          82
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23534,
+          115789780125,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "883be262a784d028a18539720947bf69ade924bf721dfd90b4a944a98c7cccf2",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 4
+      },
+      "ref-balcony-save-menu": {
+        "seed": "ref-balcony-west",
+        "input": [
+          108,
+          27,
+          [
+            "8:r2:8"
+          ],
+          []
+        ],
+        "seed_frame": 23534,
+        "seed_position": [
+          -3124.331787109375,
+          991.9999389648438,
+          -1823.781494140625
+        ],
+        "seed_sha256": "883be262a784d028a18539720947bf69ade924bf721dfd90b4a944a98c7cccf2",
+        "saved_frame": 23642,
+        "position": [
+          -3124.32958984375,
+          991.9999389648438,
+          -1823.7803955078125
+        ],
+        "health_before_after": [
+          82,
+          82
+        ],
+        "magic_before_after": [
+          19,
+          19
+        ],
+        "stop": [
+          23642,
+          116321153085,
+          "frame limit reached"
+        ],
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+        "snapshot_sha256": "b7bf208f348bab3c8f44182de3b0bc016ea1445d2492a195cba0f1bb3fc3f762",
+        "card_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+        "interpreted_vu_calls": null,
+        "capture_count": 4
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "met-east-rib-align": {
+        "member": "native/met-east-rib-align/end.state",
+        "sha256": "36eebe74bee926108538ea362e706512cae53f576806ee43a0f895da782d2082",
+        "bytes": 45217082,
+        "frame": 25255,
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873"
+      }
+    },
+    "pcsx2": {
+      "ref-balcony-west": {
+        "member": "pcsx2/ref-balcony-west/reference-end.p2s",
+        "sha256": "883be262a784d028a18539720947bf69ade924bf721dfd90b4a944a98c7cccf2",
+        "bytes": 15389296,
+        "frame": 23534,
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      }
+    }
+  },
+  "reference_persistent_save": {
+    "card": {
+      "member": "save/card.ps2",
+      "sha256": "3112b5a04a079805691c2eb1d8a809e8fcfe8e707d3dbcc9225932f42977985e",
+      "bytes": 8650752,
+      "input_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "memory_card_slot": 1,
+      "file_selection": 1,
+      "title": "The Path to the Oracle"
+    },
+    "write": {
+      "start_frame": 23642,
+      "stop": [
+        24372,
+        119912840685,
+        "frame limit reached"
+      ],
+      "state": {
+        "member": "save/write/reference-end.p2s",
+        "sha256": "7583d5cb50ca5bfd32cdc4464963605fd2bec5b8a108affaff557c78254c34e8",
+        "bytes": 15448952
+      },
+      "position": [
+        -3124.283935546875,
+        991.9999389648438,
+        -1823.757568359375
+      ],
+      "health": 82,
+      "card_before_sha256": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77",
+      "card_after_sha256": "3112b5a04a079805691c2eb1d8a809e8fcfe8e707d3dbcc9225932f42977985e",
+      "verified_capture_count": 15,
+      "captures": {
+        "save/write/frames/God of War_frame24096.png": "0956908847b8e2ba80bbbba775d5c97c3e6b63a584ec41b84de766861e5eb575",
+        "save/write/frames/God of War_frame24336.png": "3b12779f9bb3f17d4a13d5c2cea5facae03a0c4673f261e0e85023c83cba2d70"
+      }
+    },
+    "load": {
+      "start_frame": 0,
+      "stop": [
+        2700,
+        13283999391,
+        "frame limit reached"
+      ],
+      "state": {
+        "member": "save/load/reference-end.p2s",
+        "sha256": "053c023cae32866ee5e01067da28c7e75a21ad4d87089084cb1208358152feb5",
+        "bytes": 11223452
+      },
+      "position": [
+        -3124.195068359375,
+        991.9999389648438,
+        -1823.713134765625
+      ],
+      "health": 82,
+      "card_before_sha256": "3112b5a04a079805691c2eb1d8a809e8fcfe8e707d3dbcc9225932f42977985e",
+      "card_after_sha256": "3112b5a04a079805691c2eb1d8a809e8fcfe8e707d3dbcc9225932f42977985e",
+      "verified_capture_count": 17,
+      "captures": {
+        "save/load/frames/God of War_frame01350.png": "ff1968ffa4865ffe2fbfa48e63a980a387214848d9b3a06e4a1b219ec425acbb",
+        "save/load/frames/God of War_frame01800.png": "4c921c793c2a02d741d5f11265808f27b95d7815438916eed0a791d8642ff96d",
+        "save/load/frames/God of War_frame02550.png": "59568c679eb8f97b29b3dec354cf436cd2cfe418ecaa69c44b225eba1275ae11"
+      }
+    },
+    "first_write": {
+      "stop": [
+        24262,
+        119371627485,
+        "frame limit reached"
+      ],
+      "process_exit": 1,
+      "checkpoint_completed": false,
+      "card_written": true,
+      "first_card_sha256": "3112b5a04a079805691c2eb1d8a809e8fcfe8e707d3dbcc9225932f42977985e",
+      "reason": "PCSX2 refused a diagnostic snapshot while the game remained in the save menu."
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/C1148-athens-crossbeam-exit-proof.zip",
+    "sha256": "44dd4da594993f2f85fffeb272f68d9a10b3829891ae8e02553bc4ce0a27ce1c",
+    "bytes": 67514702,
+    "members": 166,
+    "trial_index": "index.json"
+  },
+  "record_generator": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/record-final.py",
+    "sha256": "bc423106ecee6c893f0f099b97629bd9396a1bd55a1508bb3718bfa0f99a619d"
+  },
+  "earlier_probe_proofs": [
+    ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-1.zip",
+    ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-2.zip",
+    ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-3.zip",
+    ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-4.zip",
+    ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-5.zip",
+    ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-6.zip"
+  ],
+  "retention": [
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-1.json",
+      "sha256": "c8e39a8e004318b4c587463c357fd2a3746ff147305bdb2d1ebe6786ee692485",
+      "allocated_bytes_moved_to_trash": 592687104
+    },
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-2.json",
+      "sha256": "4fd16b1c8962622a70ad558dcc922da3da2855eea798b5b0ceb299d1f83f932d",
+      "allocated_bytes_moved_to_trash": 542011392
+    },
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-3.json",
+      "sha256": "5d692622aa35658978c2b15ad62d8ef41d81609bf5ba19fd43e35d59ccdcf238",
+      "allocated_bytes_moved_to_trash": 500576256
+    },
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-4.json",
+      "sha256": "29be9f7603e0e74465b8a200a815d3a918cb4c7a3cd225275e6a704dead9ec4a",
+      "allocated_bytes_moved_to_trash": 312221696
+    },
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-5.json",
+      "sha256": "e31cac2d0946f76c752464ad9f0e9b05ac12cc4c513b4ab2388b33148b07d021",
+      "allocated_bytes_moved_to_trash": 154206208
+    },
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/closed-probes-6.json",
+      "sha256": "233c972559ae7582337b1ddeae28222fb3abb50ddc0d1f9d05bb7a86888b679c",
+      "allocated_bytes_moved_to_trash": 64864256
+    },
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1148-athens-crossbeam-exit/scratch.retired.json",
+      "sha256": "e764fcf6b8248cfc5d70cdccb27ce759e044bd66a4904b1a2c0972d66ea64ab5",
+      "allocated_bytes_moved_to_trash": 1254232064
+    }
+  ],
+  "reproduction": [
+    "Verify the C1147 proof and the retained Metal and PCSX2 inputs. Extract method/route.py and the plan JSON files into a fresh case beside C1147.",
+    "Reserve an owned 1,280 MiB scratch area with an 18,432 MiB minimum free-space reserve and the ps2-c1148-athens. prefix. Run route.py init.",
+    "Run route.py <side> <plan-basename> in seed order. Match end reasons, frames, positions, snapshots and card hashes to index.json. Retire disposable branches after sealing their results, before reaching the scratch limit.",
+    "Run balcony-save.py write and load with the saved-menu checkpoint and an isolated copy of the prepared reference card. Check the game save screen, the new boot position and the preserved card hash from write through reload."
+  ],
+  "limits": [
+    "The test cards are isolated copies. Only the PCSX2 campaign reaches the balcony in this case. Reloaded stops on the crossbeam at the next north beam.",
+    "The two game states and frame origins differ. The results cover controller behavior and the reference save, without paired campaign, presentation, real audio, or performance acceptance."
+  ]
+}
