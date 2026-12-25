@@ -1447,6 +1447,12 @@ console check.
 [PCSX2 source](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Transfer.cpp) ·
 [C1129](../evidence/vif-command-errors-c1129.json).
 
+C1130 refreshes both C1125 retail profiles through the CLI. The Hydra and
+Rhodes replays cover 8,100 frames on headless GS/Metal at 2×. Cycles, GS
+counters, six captures, RAM, PCM, final snapshots and cards match the
+controls. Both runners use VU1 AOT throughout the replays.
+[C1130](../evidence/gow-retail-vif-errors-c1130.json).
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's

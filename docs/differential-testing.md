@@ -1465,6 +1465,12 @@ console da interação entre o erro e o bit `I` mantém teste próprio.
 [Fonte do PCSX2](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/Vif_Transfer.cpp) ·
 [C1129](evidence/vif-command-errors-c1129.json).
 
+O C1130 atualiza pela CLI os dois perfis comerciais do C1125. Os replays
+da Hydra e de Rhodes totalizam 8.100 quadros em GS/Metal 2× sem janela.
+Ciclos, contadores GS, seis capturas, RAM, PCM, snapshots finais e cartões
+coincidem com os controles. Os dois runners usam VU1 AOT durante os
+replays. [C1130](evidence/gow-retail-vif-errors-c1130.json).
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

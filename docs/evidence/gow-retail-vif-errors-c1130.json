@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "C1130",
+  "date": "2026-12-25",
+  "revision": "57e3c5557ba84b23314c121cfc80adca9ead8f10",
+  "scope": "Retail save and replay regression on GS/Metal at 2\u00d7, headless with SDL dummy PCM capture.",
+  "control": "docs/evidence/gow-retail-vif-stop-c1125.json",
+  "runtime_change": "docs/evidence/vif-command-errors-c1129.json",
+  "launcher_sha256": "67babad94782dc64ac6be77ebec219cb3d7bae399dbf81885ca33d268a88060e",
+  "gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "total_frames": 8100,
+  "captures": 6,
+  "processes_reaped": 8,
+  "games": {
+    "gow1": {
+      "scene": "Hydra",
+      "frames": 5460,
+      "stop": [
+        8580,
+        42214614842,
+        "frame limit reached"
+      ],
+      "baseline_runner_sha256": "f9f413795aef4636276065247a4be9a1a25de460a17ecf3d45b602425e8a6ac8",
+      "runner_sha256": "5f968284afe5866e5349f759b0236714c602b6ad4c096a0c9c2294f2bdd9db07",
+      "origins_sha256": [
+        "a0a491b8ed5ec9e462fab0bf17f60f0a844ec71ce12ad9b70e9ba9899cc900f4",
+        "7af38b9997e3b4c6035e86ebb9b3121c6a2300c186111ae9f9a9a689747c0c43"
+      ],
+      "changed_stage_files": {
+        "native-host.cmake": [
+          "83bcf0f8a37c6e92ed587be41efe1bba9dd4dd42bcce1b811b3555a84398fb99",
+          "7ada215478591642c46ad3800102664ab64c1f74c3852803ba4849111c19f51f"
+        ],
+        "runtime/src/vif.cpp": [
+          "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411",
+          "9abbc0049ee422363fd41ef89f593f5f7db27661b7d3056ae595e49251293848"
+        ]
+      },
+      "matched_fields": [
+        "seed_sha256",
+        "frames_from_seed",
+        "stop",
+        "GS",
+        "VU_interpreted_calls",
+        "memory",
+        "PCM",
+        "card_sha256",
+        "frame_sha256",
+        "end_snapshot_sha256"
+      ],
+      "frame_sha256": {
+        "frame_03960.ppm": "fd11c05485fc21197dc08b3c21b16223822a23367fee0e07863aade441cbcc85",
+        "frame_05280.ppm": "b478ace3f5984e617a64ae5669de1bd7e3544be9aa5492da6af4eb5870e2ca9b",
+        "frame_06600.ppm": "6ea4406cb10cf70d7af5a2eea1d35a0e49e4afe753080c50c162188d5b787aa0",
+        "frame_07920.ppm": "591a705bd5148ff0455a05405ef3226d96940f4870bc70342a1917d5399c377d"
+      },
+      "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+      "end_snapshot_sha256": "72c6a145ee9288dbe336b4631c0fdc7eb9f35b47034cb149cd32b8dd7ba7cfcd"
+    },
+    "gow2": {
+      "scene": "Rhodes",
+      "frames": 2640,
+      "stop": [
+        5040,
+        24797390045,
+        "frame limit reached"
+      ],
+      "baseline_runner_sha256": "3ff8c82e869fa27b88a49cd8b1c7cdbc241ed1470ee810c2eda0ae6cb7dc0b34",
+      "runner_sha256": "121eec3891d96d452bbd335cc01c4ef26effacbe59572f44544862bb2deaa783",
+      "origins_sha256": [
+        "24af243e176ae42f74700e924598882f7051e1c64ce18087b11e38c224c7fb55",
+        "869984ce15e23962e91f715cb97da89fa20b65aaf679bde78b2fc8ed0f4f278d"
+      ],
+      "changed_stage_files": {
+        "native-host.cmake": [
+          "7402f4febedb5e4823d795745f07005e60efa10ec2287237bd4b33c38aefa676",
+          "18348855a4f65a538d613059d82df6295d1c524ae12e54edc515ea3c57cc7653"
+        ],
+        "runtime/src/vif.cpp": [
+          "3c12ed7b953097b27b5ba69ebd084a371c43ca87590db289f295d64d6916d411",
+          "9abbc0049ee422363fd41ef89f593f5f7db27661b7d3056ae595e49251293848"
+        ]
+      },
+      "matched_fields": [
+        "seed_sha256",
+        "frames_from_seed",
+        "stop",
+        "GS",
+        "VU_interpreted_calls",
+        "memory",
+        "PCM",
+        "card_sha256",
+        "frame_sha256",
+        "end_snapshot_sha256"
+      ],
+      "frame_sha256": {
+        "frame_02640.ppm": "15914b994b730ab3070af7104c935ea20d45a4b3964cd24ebe5f794b0ecf491c",
+        "frame_03960.ppm": "cd1a2821a097b1f783d42ff0ef8fd8c084ccb5cebdc101e250054d15a763d4c5"
+      },
+      "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "end_snapshot_sha256": "2d5c8f30fafb67369e11d7ec1c73df687baf2edc06b6099a49ddf586f0a24433"
+    }
+  },
+  "reproduction": [
+    "Build the release CLI at the revision above with scripts/cargo.sh build --release --locked -p ps2-reloaded.",
+    "Restore replay.py and seal.py under .work/m5-vif-control/<date>/<case>. Reuse the C1125 and C1116 replay helpers, the pinned GS archive, C1125 profiles and C1035 checkpoints.",
+    "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 2304 --reserve-mib 18432 --prefix ps2-c1130-mac.",
+    "Run replay.py prepare, then replay.py run gow1 and replay.py run gow2 on a Metal-capable host."
+  ],
+  "limits": [
+    "Two checkpoint replays. Full campaigns, frame pacing, live audio and window transitions retain separate checks."
+  ],
+  "local_proof": {
+    "file": ".work/m5-vif-control/2026-12-25/C1130-retail-vif-errors/vif-command-errors-retail-proof.zip",
+    "sha256": "29f566f99f2f9f8db6962e456b50960a39b7792071628c2c8b1b563c87f61306",
+    "bytes": 29358,
+    "members": 42
+  }
+}

@@ -1700,6 +1700,9 @@ open while independent work may continue.
   masking and `STC` resume on both VIFs. All 1,600 bytes across 46
   observations match the manual-based expectations. The PCSX2 comparison
   retains 100 differing words. [C1129](../evidence/vif-command-errors-c1129.json).
+  After refreshing the runners, C1130 replays 8,100 retail frames on
+  Metal at 2×. Cycles, images, PCM, RAM, snapshots and cards match C1125.
+  [C1130](../evidence/gow-retail-vif-errors-c1130.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled

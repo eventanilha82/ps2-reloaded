@@ -1709,6 +1709,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   `ME1` e a retomada com `STC` nos dois VIFs. As 46 observações conferem
   os 1.600 bytes com as expectativas do manual. A comparação com PCSX2
   conserva 100 palavras divergentes. [C1129](evidence/vif-command-errors-c1129.json).
+  Após atualizar os runners, o C1130 repete 8.100 quadros dos GoWs em
+  Metal 2× com ciclos, imagens, PCM, RAM, snapshots e cartões iguais
+  ao C1125. [C1130](evidence/gow-retail-vif-errors-c1130.json).
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
   em replays contínuos desde o slot 3. A composição do replay de referência
