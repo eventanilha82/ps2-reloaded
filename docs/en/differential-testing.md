@@ -1548,6 +1548,23 @@ investigation. The 864-byte polling matrix still passes.
 
     python3 scripts/ee_reference_smoke.py --suite vif-mfifo-irq
 
+C1139 covers the indirect REF, REFS and REFE tags with payload outside
+the ring. When the tag is last in the `fromSPR` batch, `TADR` catches
+`D8_MADR`. The runtime keeps DMA active with two pending quadwords,
+preserves VU1 RAM and resumes after the producer adds the following
+tags. The manual specifies clear MEIS for this type of wait.
+[Emotion Engine manual, section 5.5](https://studylib.net/doc/25813272/emotion-engine-user-s-manual)
+
+The previous AOT and both PCSX2 EE modes produce identical bytes to each
+other and read the payload early. The fix checks all nine observations.
+The three transfers submitted in a single batch still match the control.
+A fresh process resumes with identical 784-byte observations, cycles and
+complete final state. Physical console observation, REFS stalls with
+`STD` enabled and interrupt delivery in this case remain open.
+[C1139](../evidence/vif1-mfifo-reference-tags-c1139.json).
+
+    python3 scripts/ee_reference_smoke.py --suite vif-mfifo-indirect
+
 ## VIF interrupts and MARK
 
 C59 keeps the shared decoder and separates interrupt detection from stalling.

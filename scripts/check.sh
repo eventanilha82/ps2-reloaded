@@ -46,6 +46,7 @@ if [ "${1:-}" = --native ]; then
   python3 scripts/ee_reference_smoke.py --suite vif-tag-packed
   python3 scripts/ee_reference_smoke.py --suite vif-mfifo
   python3 scripts/ee_reference_smoke.py --suite vif-mfifo-irq
+  python3 scripts/ee_reference_smoke.py --suite vif-mfifo-indirect
   python3 scripts/ee_reference_smoke.py --suite dma-chcr
   python3 scripts/ee_reference_smoke.py --suite ipu-dma
   python3 scripts/ee_reference_smoke.py --suite ipu-command-data

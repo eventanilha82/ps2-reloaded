@@ -1565,6 +1565,23 @@ referência e o timing físico permanecem em investigação. A matriz de
 
     python3 scripts/ee_reference_smoke.py --suite vif-mfifo-irq
 
+C1139 cobre as tags indiretas REF, REFS e REFE com carga fora do anel.
+Quando a tag fica no fim do lote do `fromSPR`, `TADR` alcança `D8_MADR`.
+O runtime mantém o DMA ativo com dois qwords pendentes, conserva a RAM
+da VU1 e retoma quando o produtor acrescenta os tags seguintes. Nesse
+tipo de espera o manual define MEIS limpo. [Manual do Emotion Engine, seção 5.5](https://studylib.net/doc/25813272/emotion-engine-user-s-manual)
+
+O AOT anterior e os dois modos EE do PCSX2 produzem os mesmos bytes
+entre si e leem a carga antes dessa espera. A correção confere as nove
+observações por inteiro. As três transferências publicadas em um lote
+continuam iguais ao controle. A retomada em processo novo conserva os
+784 bytes observados, os ciclos e o estado final integral. A exposição
+em console físico, os stalls de REFS com `STD` habilitado e a entrega
+de interrupções nessa situação seguem em aberto.
+[C1139](evidence/vif1-mfifo-reference-tags-c1139.json).
+
+    python3 scripts/ee_reference_smoke.py --suite vif-mfifo-indirect
+
 ## Interrupções VIF e MARK
 
 C59 mantém o decoder compartilhado e separa detecção de interrupção de parada.

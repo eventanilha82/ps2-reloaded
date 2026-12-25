@@ -8,6 +8,7 @@ from vif_tag_fixture import MAILBOX, MARK, STCYCL
 
 
 RING = 0x0010C000
+REFERENCED_DATA = RING + 0x100
 FIRST_VECTOR = (0x11223344, 0x55667788, 0x12345678, 0x23456789)
 SECOND_VECTOR = (0x778899AA, 0x789ABCDE, 0xABCDEF01, 0xDEF01234)
 UNPRODUCED = (0xBAD10001, 0xBAD10002, 0xBAD10003, 0xBAD10004)
@@ -17,7 +18,7 @@ FIELDS = ("str", "madr", "qwc", "tadr", "producer", "irq", "vps", "num", "mark",
           "vu_0_x", "vu_0_y", "vu_0_z", "vu_0_w", "vu_1_x", "vu_1_y", "vu_1_z", "vu_1_w")
 
 
-def fixture(wait_vblanks=0):
+def fixture(wait_vblanks=0, *, indirect=False):
     code = [0x42000039]  # DI. DMA completion and empty flags are polled as registers.
     dma, drain, producer, vif, vu, ring, scratch, mailbox, value, count, intc = range(8, 19)
 
@@ -68,9 +69,14 @@ def fixture(wait_vblanks=0):
                               (vif, 0x10003C00), (vu, 0x1100C000), (ring, RING | 0x20000000),
                               (scratch, 0x70000000), (mailbox, MAILBOX)):
         immediate(register, address)
-    streams = (("cnt-staged", 1, (2, 2)), ("cnt-contiguous", 1, (4,)),
-               ("end-staged", 7, (1, 1, 1)), ("end-contiguous", 7, (3,)),
-               ("cnt-tag-wait", 1, (0, 2, 2)))
+    if indirect:
+        streams = tuple((f"{label}-{delivery}", tag, packets)
+                        for label, tag in (("ref", 3), ("refs", 4), ("refe", 0))
+                        for delivery, packets in (("staged", (1, 2)), ("contiguous", (3,))))
+    else:
+        streams = (("cnt-staged", 1, (2, 2)), ("cnt-contiguous", 1, (4,)),
+                   ("end-staged", 7, (1, 1, 1)), ("end-contiguous", 7, (3,)),
+                   ("cnt-tag-wait", 1, (0, 2, 2)))
     for name, tag, (first, *remaining) in streams:
         store(dma, 0x00, 0x01)
         store(drain, 0x00, 0x01)
@@ -80,8 +86,14 @@ def fixture(wait_vblanks=0):
         put(vu, 0, (DESTINATION_CANARY,) * 8)
         put(ring, 0, UNPRODUCED)
         put(ring, 0x10, (0x70000000, 0, 0, 0))
-        put(scratch, 0, ((tag << 28) | 2, 0, STCYCL, 0x6C020000, *FIRST_VECTOR,
-                         *SECOND_VECTOR, 0x70000000, 0, MARK, 0))
+        if indirect:
+            put(ring, REFERENCED_DATA - RING, (*FIRST_VECTOR, *SECOND_VECTOR))
+            # A dummy CNT and an END follow the indirect tag in the ring.
+            put(scratch, 0, ((tag << 28) | 2, REFERENCED_DATA, STCYCL, 0x6C020000,
+                             0x10000000, 0, 0, 0, 0x70000000, 0, MARK, 0))
+        else:
+            put(scratch, 0, ((tag << 28) | 2, 0, STCYCL, 0x6C020000, *FIRST_VECTOR,
+                             *SECOND_VECTOR, 0x70000000, 0, MARK, 0))
         store(dma, 0x40, 0x70)
         store(dma, 0x50, RING)
         store(dma, 0x00, 0x09)
@@ -96,7 +108,7 @@ def fixture(wait_vblanks=0):
         store(drain, 0x00, 0x145)
         settle()
         observe_phase(f"{name}-part-1")
-        if wait_vblanks and name == "cnt-staged":
+        if wait_vblanks and name in ("cnt-staged", "ref-staged"):
             hold_for_snapshot()
         produced = first
         for part, qwc in enumerate(remaining, 2):
@@ -115,3 +127,7 @@ def fixture(wait_vblanks=0):
     elf[start:] = b"\xA5" * length
     struct.pack_into("<4I", elf, start, 0, 1, len(cases), len(code))
     return elf, {"bytes": length, "mailbox": MAILBOX, "done": DONE, "words": len(code), "cases": cases}
+
+
+def indirect_fixture():
+    return fixture(indirect=True)

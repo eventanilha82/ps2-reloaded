@@ -1,9 +1,9 @@
-# Limit VIF1 MFIFO reads to qwords written by fromSPR and dispatch MFIFO-empty IRQs.
+# Preserve VIF1 MFIFO producer waits and dispatch MFIFO-empty IRQs.
 
 [[files]]
 path = "dmac.cpp"
 before_sha256 = "016d08668c3d9c80e16cf86ef3a95c8b035e3bb473e77bf62b9f39d9b63207f0"
-after_sha256 = "9a24e120baadf1561d25028fefbbc01c31429ccf21e52afe27312197931e4872"
+after_sha256 = "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c"
 
 [[files.edits]]
 before = '''
@@ -46,8 +46,21 @@ before = '''
 void run_chain(int ch) {
 '''
 after = '''
+bool mfifo_referenced_payload_waiting(const Channel &c) {
+    const std::uint32_t id = (c.chcr >> 28) & 7u;
+    return c.qwc && (id == 0 || id == 3 || id == 4) &&
+           ring(c.tadr) == ring(g_ch[8].madr);
+}
+
 bool transfer_chain_payload(int ch, bool mfifo, bool end) {
     Channel &c = g_ch[ch];
+    if (mfifo && mfifo_referenced_payload_waiting(c)) {
+        // EE User's Manual 5.5: the next tag must be available before
+        // consuming REF/REFS/REFE data. This wait does not raise MEIS.
+        if (vif_stalled(ch)) pause(ch, false);
+        else g_mfifo_waiting = true;
+        return false;
+    }
     if (mfifo && tag_data_in_ring(c.chcr)) {
         const std::uint32_t available = ((g_ch[8].madr - c.madr) & g_rbsr) >> 4;
         const std::uint32_t count = std::min(c.qwc, available);
@@ -141,7 +154,8 @@ void resume(int ch) {
 '''
 after = '''
 bool vif1_mfifo_payload_waiting() {
-    return g_mfifo_waiting && mfifo_vif1() && g_ch[1].qwc != 0;
+    const Channel &v = g_ch[1];
+    return g_mfifo_waiting && mfifo_vif1() && v.qwc != 0 && tag_data_in_ring(v.chcr);
 }
 
 void resume(int ch) {
@@ -154,8 +168,9 @@ before = '''
 after = '''
         const bool ring_payload = v.qwc && tag_data_in_ring(v.chcr);
         const std::uint32_t cursor = ring_payload ? v.madr : v.tadr;
+        const bool ring_wait = (!v.qwc || ring_payload) && ring(cursor) == ring(g_ch[8].madr);
         g_mfifo_waiting = mfifo_vif1() && (v.chcr & 0x100u) && !v.paused &&
-                          (!v.qwc || ring_payload) && ring(cursor) == ring(g_ch[8].madr);
+                          (ring_wait || mfifo_referenced_payload_waiting(v));
 '''
 
 [[files]]

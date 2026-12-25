@@ -1723,6 +1723,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Após atualizar os runners, o C1130 repete 8.100 quadros dos GoWs em
   Metal 2× com ciclos, imagens, PCM, RAM, snapshots e cartões iguais
   ao C1125. [C1130](evidence/gow-retail-vif-errors-c1130.json).
+  O C1139 cobre REF, REFS e REFE no MFIFO do VIF1. Quando o consumidor
+  alcança o produtor logo após a tag, a carga fica pendente sem marcar
+  MEIS, conforme o manual. O teste confere os 784 bytes e o estado
+  após retomada. Os dois modos do PCSX2 ainda leem a carga adiantada
+  nessa condição. Os replays de 8.100 quadros da Hydra e de Rhodes em
+  Metal 2× preservam ciclos, RAM, PCM, capturas e cartões.
+  [C1139](evidence/vif1-mfifo-reference-tags-c1139.json).
 - [ ] Ampliar pontos de save/progressão e combinações de interoperabilidade.
   Em GoW I, o nativo e o núcleo original do PCSX2 chegam a The Hydra Attacks
   em replays contínuos desde o slot 3. A composição do replay de referência

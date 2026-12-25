@@ -42,6 +42,7 @@ from vif_formats_fixture import fixture as vif_formats_fixture, expected_mailbox
 from vif_pointer_fixture import fixture as vif_pointer_fixture, expected_mailbox as vif_pointer_expected_mailbox
 from vif_irq_fixture import fixture as vif_irq_fixture, expected_mailbox as vif_irq_expected_mailbox
 from vif_mfifo_fixture import fixture as vif_mfifo_fixture
+from vif_mfifo_fixture import indirect_fixture as vif_mfifo_indirect_fixture
 from vif_mfifo_irq_fixture import fixture as vif_mfifo_irq_fixture
 from vif_tag_fixture import fixture as vif_tag_fixture
 from vif_tag_fixture import packed_fixture as vif_tag_packed_fixture
@@ -65,6 +66,7 @@ GENERATORS = {"ee": ee_fixture, "cpcond": cpcond_fixture, "fpu-control": fpu_con
               "vif-pointer": vif_pointer_fixture,
               "vif-irq": vif_irq_fixture, "vif-tag": vif_tag_fixture, "vif-tag-packed": vif_tag_packed_fixture,
               "vif-mfifo": vif_mfifo_fixture, "vif-mfifo-irq": vif_mfifo_irq_fixture,
+              "vif-mfifo-indirect": vif_mfifo_indirect_fixture,
               "vu-clip": vu_clip_fixture, "vu-fdiv": vu_fdiv_fixture, "vu-efu": vu_efu_fixture,
               "vu-flags": vu_flags_fixture, "vu-p-timing": vu_p_fixture,
               "dma-chcr": dma_chcr_fixture,

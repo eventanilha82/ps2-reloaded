@@ -1714,6 +1714,13 @@ open while independent work may continue.
   After refreshing the runners, C1130 replays 8,100 retail frames on
   Metal at 2×. Cycles, images, PCM, RAM, snapshots and cards match C1125.
   [C1130](../evidence/gow-retail-vif-errors-c1130.json).
+  C1139 covers REF, REFS and REFE in VIF1 MFIFO. When the drain catches
+  the producer just after the tag, the payload stays pending with MEIS
+  clear, as specified by the manual. The test checks all 784 bytes and
+  the state after resume. Both PCSX2 modes still read the payload early
+  under these conditions. The 8,100 Hydra and Rhodes frames on Metal at
+  2× preserve cycles, RAM, PCM, captures and cards.
+  [C1139](../evidence/vif1-mfifo-reference-tags-c1139.json).
 - [ ] Extend save points/progression and interoperability combinations.
   In GoW I, the native build and original PCSX2 core reach The Hydra Attacks
   in continuous replays from slot 3. The reference replay is assembled
