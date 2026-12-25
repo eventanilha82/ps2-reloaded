@@ -1607,6 +1607,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   a leste terminam no piso com vida preservada. O PCSX2 volta a alcançar
   a plataforma lateral. O balcão e o próximo save seguem abertos.
   [C1138](evidence/gow1-athens-junction-controls-c1138.json).
+  No C1142, os dois runtimes aterrissam sobre a junção oeste a partir de
+  posições separadas por 2,76 unidades, com estados iniciais distintos.
+  Com o ajuste diagonal, o PCSX2 avança 102,72 unidades pelo caibro e
+  preserva outro checkpoint à altura da viga. O mesmo comando no Reloaded
+  termina no piso. O runner Metal atualizado reproduz integralmente o
+  controle de 86 quadros do runner anterior, incluindo ciclos, estado e
+  quatro hashes de captura. O balcão e o próximo save seguem abertos.
+  [C1142](evidence/gow1-athens-outer-junction-c1142.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
