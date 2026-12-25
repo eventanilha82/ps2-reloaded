@@ -1629,6 +1629,14 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Cruz. Ambos conservam 70 de vida e terminam no mesmo quadro, em Y
   990,62 com os toques e Y 736 com entrada neutra. O balcão e o save
   seguem abertos. [C1144](evidence/gow1-athens-outer-plank-c1144.json).
+  No C1147, oito toques de Cruz recuperam Y 991,87 a partir de uma borda
+  mais adiante. O controle neutro termina no piso no mesmo quadro, com
+  os mesmos 65 pontos de vida. O Reloaded avança sobre a viga até Z
+  −1572,50 e preserva esse ponto de retomada. No PCSX2, a seção oeste
+  que aponta para o balcão desaparece tanto com entrada neutra quanto
+  com a diagonal. Pelo trecho leste da travessa, o PCSX2 avança 13,21
+  unidades em X com 83 pontos de vida. O próximo save segue aberto.
+  [C1147](evidence/gow1-athens-blue-crossbeam-c1147.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

@@ -1621,6 +1621,13 @@ open while independent work may continue.
   the Cross taps. Both retain 70 health and end on the same frame, at
   Y 990.62 with the taps and Y 736 with neutral input. The balcony and
   next save remain open. [C1144](../evidence/gow1-athens-outer-plank-c1144.json).
+  In C1147, eight Cross taps recover Y 991.87 from a farther ledge.
+  The neutral control ends on the floor on the same frame with the same
+  65 health. Reloaded advances along the beam to Z −1572.50 and retains
+  that checkpoint. In PCSX2, the west section leading toward the balcony
+  disappears with both neutral and diagonal input. On the east crossbeam,
+  PCSX2 advances 13.21 units in X with 83 health. The next save remains open.
+  [C1147](../evidence/gow1-athens-blue-crossbeam-c1147.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
