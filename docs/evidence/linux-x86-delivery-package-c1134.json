@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "id": "C1134",
+  "date": "2026-12-25",
+  "revision": "bfd82b3ba9c461069488ea3dffc7303f13809a5e",
+  "scope": "Linux x86_64 candidate built offline from the same revision as the C1132 macOS ZIP. Managed upgrade, clean Debian installation and repair, and synthetic build and cached execution on Vulkan/Lavapipe.",
+  "package": {
+    "file": "dist/ci/linux-x86_64/bfd82b3ba9c461069488ea3dffc7303f13809a5e-local/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "073062da93e3e5b14b5704192df9ae47733e9c752c38d322d53e9294a07245b3",
+    "bytes": 32850918,
+    "launcher_sha256": "7ed88e4ea9bc56326edec86bd4da936694609578c049dad12312eb7b04e66dce",
+    "launcher_format": "ELF64 x86-64",
+    "inventory_files": 1519,
+    "manifest_sha256": "59620358be145f98dbfaa0e86499ed3185add39efaacee131ed7d40d2d62429d",
+    "target": "x86_64-unknown-linux-gnu",
+    "default_backend": "vulkan",
+    "signing": "unsigned"
+  },
+  "build": {
+    "source_tree": "66c38734550ca29c8b4ab200197b17a36a6098c3",
+    "source_files_matched_git": 1418,
+    "source_inventory_sha256": "d483aef20dccfd2516c3d8cb49e85ebc69e1a076a288962de0a92d24892467d2",
+    "source_worktree_dirty": false,
+    "rust": "1.100.0",
+    "cargo": "1.100.0",
+    "guest": "Debian 12.15 amd64 userland under Rosetta with an aarch64 guest kernel",
+    "network": "none",
+    "supervisor_elapsed_seconds": 74.662,
+    "exit": 0,
+    "process_group_absent": true,
+    "serial_sha256": "7ca0084a358b57b22859b2af28718543de4babf54cc0cd0f8e760b17ce594c5e"
+  },
+  "upgrade": {
+    "from_revision": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "from_archive_sha256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "mixed_installation_rejected": ".github/workflows/ci.yml",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "preserved_marker_hash_size_and_mtime": 2,
+    "changed_added_retired": [62, 314, 0]
+  },
+  "clean_consumer": {
+    "guest": "Debian 12.15 amd64 in RAM under Rosetta",
+    "kernel": "6.12.115-0-virt aarch64",
+    "network": "none",
+    "persistent_guest_disk_attached": false,
+    "development_tools_on_path": false,
+    "inventory_files_verified": 1519,
+    "prepared_dependencies_diagnostic_checked": true,
+    "version": "ps2-reloaded 0.1.0",
+    "truncated_launcher_bytes": 128,
+    "truncated_launcher_rejected": true,
+    "repaired_and_reopened": true,
+    "launcher_hash_restored": true,
+    "preserved_marker_hash_and_mtime": 2,
+    "supervisor_elapsed_seconds": 3.416,
+    "exit": 0,
+    "process_group_absent": true,
+    "serial_sha256": "f9848c3aff7b78d98b3165738ba934698ee5456782263b3718a126d499c00a85"
+  },
+  "execution": {
+    "guest": "Prepared Debian 12.15 amd64 userland under Rosetta",
+    "network": "none",
+    "backend": "vulkan",
+    "device": "Mesa Lavapipe software Vulkan",
+    "icd_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "cli_default_profile": "native GS",
+    "mixer": "web-recomp",
+    "audio_driver": "SDL dummy",
+    "synthetic_iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "smoke_script_sha256": "c2b38e3f0a63eddb89671bb548c7830f83e6aa03f011e50a25179259bf20e7f4",
+    "run_order": ["before-update-record-VU", "after-compile-VU", "after-refresh-runtime"],
+    "frames_per_run": 8,
+    "cycles_per_run": 40402403,
+    "ram_bytes_per_run": 37748736,
+    "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad",
+    "vu1_interpreted_calls": [1, 0, 0],
+    "synthetic_reference": "docs/evidence/macos-native-default-cli-c1054.json",
+    "same_boot_fifo_vu_cycles_and_ram_hashes_as_reference": true,
+    "controlled_SIGINT_and_retry": true,
+    "additional_negative_controls_refused": 7,
+    "prior_AOT_and_discovery_files_preserved_after_interruption": 90,
+    "synthetic_iso_vu_records_and_card_preserved": true,
+    "reapplied_archive_cached_run": {
+      "partial_launcher_rejected": true,
+      "partial_launcher_bytes": 1924368,
+      "preserved_cache_and_persistence_hash_and_mtime": 7,
+      "frames": 8,
+      "cycles": 40402403
+    },
+    "virtual_window": {
+      "display": "Xvfb",
+      "presentation": "WebGPU host presentation with GS/Vulkan rendering",
+      "internal_scale": 1,
+      "frames": 8,
+      "cycles": 40402404,
+      "stop_reason": "frame limit reached",
+      "runtime_log_sha256": "f638d042c776615fd32b2b63d9f48fb64d52dbd35407acd5d6755cf810e8f1d0"
+    },
+    "smoke_processes_reaped": 16,
+    "supervisor_elapsed_seconds": 620.179,
+    "exit": 0,
+    "process_group_absent": true,
+    "serial_sha256": "ff7b180437e19116be2af9ea4847e9113809c66304afbf3c95ed5f9afa4c2be1",
+    "guest_result_sha256": "676b6d69dd5021800f25a1b042adaf02509083be6f1e82aedf1905fee5abf960"
+  },
+  "proofs": {
+    "development_guest": {
+      "file": ".work/m7-closeout/2026-12-22/C1128-linux-dev-guest/C1128-linux-development-guest-proof.zip",
+      "bytes": 101322,
+      "sha256": "c7bf0ac0caeea40370be6867280ba1e198b98784e406caa43a5fc9cbbebe14d8",
+      "sealed_files": 56
+    },
+    "package_and_repair": {
+      "file": ".work/m7-closeout/2026-12-22/linux-bfd82b3-delivery/linux-bfd82b3-package-proof.zip",
+      "bytes": 32427,
+      "sha256": "8cb50ec07bd673927227bf61d712f24e54774b9ae89d3ce362ee7a4071dfeddc",
+      "sealed_files": 36
+    },
+    "vulkan": {
+      "file": ".work/m7-closeout/2026-12-22/linux-bfd82b3-delivery/linux-bfd82b3-vulkan-proof.zip",
+      "bytes": 84304,
+      "sha256": "1bc5a04041d916770f8efd7b134289e12637859c8f0158623ddb22997eb130d5",
+      "sealed_files": 130,
+      "result_sha256": "3bb1dc997e217cc4cb1f13f28a51f10dc50716d5203b916f45783ff3786f59b1"
+    }
+  },
+  "retention": {
+    "scratch_budget_bytes": 5368709120,
+    "allocated_bytes_moved_to_trash": 3570753536,
+    "trash": "~/.Trash/PS2-Reloaded-ps2-c1128-debian-dev.hsm1uc87",
+    "receipt": ".work/m7-closeout/2026-12-22/C1128-linux-dev-guest/scratch.retired.json",
+    "receipt_sha256": "e3075e418c49ff263befeeb6593caf8addcfdf559b15a246f2f85e5c3f8f75a9"
+  },
+  "reproduction": [
+    "Restore the offline Debian development guest using the development proof. Use a fresh bounded lease and preserve the locally qualified archive outside the new output path.",
+    "Restore run.py and the referenced helpers from their proofs. The prepared guest uses the C1128 recipe. The frozen checkout uses C831 and the offline build uses C820 with the C786 and C756 templates. Run python3 -B run.py freeze and python3 -B run.py build. Bind the supervisor to the new lease and the staged command and input hashes.",
+    "In the prepared guest, build with the recorded build script using package_framework.py --default-native-gs and the pinned GS source archive. Compare the source inventory, package target and packaged inventory.",
+    "Run python3 -B run.py clean to stage the clean-consumer test with the C677 boot script and the pinned Debian rootfs. Boot with the recorded offline command and no persistent guest disk. Verify the complete, damaged and repaired copies, including the launcher and both markers. After shutdown run python3 -B run.py seal-package.",
+    "Run python3 -B run.py native with the C1055 guest test, C786 bootstrap and C967 init template. Boot the prepared guest offline with the exact TAR.GZ pinned to the input manifest. Run the packaged synthetic ISO lifecycle, repair with the cached run and open the Xvfb window. After the guest shuts down run python3 -B run.py seal-native."
+  ],
+  "pending": [
+    "Run native CI on the delivery revision and qualify the retail games, physical x86_64 GPU, audio and performance on a Linux user host."
+  ]
+}

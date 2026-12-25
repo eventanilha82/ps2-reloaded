@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | O ZIP ARM64 `bfd82b3` passa na extração, atualização, reparo e execução da fixture VIF no Mac preparado. Os candidatos `677d06f` passam o fluxo sintético nos três alvos. Faltam CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | ZIP ARM64 e TAR.GZ Linux x86_64 de `bfd82b3` conferidos, incluindo atualização e reparo. O ZIP Windows mais recente foi testado em `677d06f`. Faltam CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3566,6 +3566,8 @@ esticar a saída não atende ao critério.
   preparação e ao pacote de consumo, com instalação/atualização verificadas.
   Os três candidatos locais com GS nativo como padrão usam `677d06f`. A
   instalação, a execução e a distribuição têm evidências por alvo.
+  O TAR.GZ Linux de `bfd82b3` repete build, retomada e janela virtual
+  do perfil padrão em Vulkan/Lavapipe. [C1134](evidence/linux-x86-delivery-package-c1134.json).
   No Windows, o fluxo padrão com ISO sintética passa em Direct3D 12/WARP
   em VM preparada. [C1063](evidence/windows-native-default-warm-c1063.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
@@ -3590,8 +3592,10 @@ esticar a saída não atende ao critério.
   VIF pelo `--legacy-gs` com todos os 800 bytes conferidos.
   [C1127](evidence/macos-vif-stop-package-c1127.json).
   O C1128 recria um Debian amd64 limpo e offline para verificar abertura
-  e reparo do TAR.GZ de controle do C1055. A revisão de entrega tem
-  qualificação própria. [C1128](evidence/linux-diskless-preflight-c1128.json).
+  e reparo do TAR.GZ de controle do C1055. O C1134 repete o teste com o
+  pacote de `bfd82b3`, confere 1.519 arquivos e qualifica a atualização
+  de `67a9c62`. [C1128](evidence/linux-diskless-preflight-c1128.json) ·
+  [C1134](evidence/linux-x86-delivery-package-c1134.json).
   No C1114, o Mac preparado aplica `677d06f` sobre `5e4574b`. A opção
   explícita do pacote antigo e os comandos padrão do novo reabrem os
   mesmos caches dos dois GoWs, com 13 arquivos de cache e persistência

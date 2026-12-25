@@ -801,8 +801,18 @@ The repaired package reopens from cache and runs in a virtual X11 window.
 C1128 restores the Linux test environment with Debian 12.15 amd64 under
 Rosetta, offline and with the test system in RAM. The C1055 control TAR.GZ
 matches all 1,446 files, refuses the truncated CLI and reopens after repair,
-preserving both save and cache markers. The delivery revision retains its
-own package check. [C1128](../evidence/linux-diskless-preflight-c1128.json).
+preserving both save and cache markers.
+[C1128](../evidence/linux-diskless-preflight-c1128.json).
+
+C1134 builds the Linux x86_64 TAR.GZ from `bfd82b3`, the same revision as
+the C1132 ARM64 ZIP. Clean offline Debian verifies all 1,519 files, rejects
+the truncated CLI and reopens after repair, preserving both save and cache
+markers. Upgrading from `67a9c62` preserves two synthetic markers on the
+prepared Debian guest. There, the packaged CLI builds the synthetic ISO,
+retries `compile-vu` after cancellation and refreshes the runtime on
+Vulkan/Lavapipe. Reapplying the archive preserves seven cache and
+persistence files, and the fixture runs in virtual X11 with SDL dummy.
+[C1134](../evidence/linux-x86-delivery-package-c1134.json).
 
 C1056 uses an extraction of the same TAR.GZ to verify and reopen the
 GoW I and GoW II caches built by `5e4574b`. The CLI preserves six cache

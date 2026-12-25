@@ -800,8 +800,18 @@ X11 virtual. [C1055](evidence/linux-native-default-cli-c1055.json).
 O C1128 restabelece a bancada Linux com Debian 12.15 amd64 via Rosetta,
 sem rede e com o sistema de teste em RAM. O TAR.GZ de controle do C1055
 confere 1.446 arquivos, recusa a CLI truncada e reabre após reaplicar o
-pacote, com os dois marcadores de save e cache preservados. A qualificação
-da revisão de entrega usa um pacote próprio. [C1128](evidence/linux-diskless-preflight-c1128.json).
+pacote, com os dois marcadores de save e cache preservados.
+[C1128](evidence/linux-diskless-preflight-c1128.json).
+
+O C1134 gera o TAR.GZ Linux x86_64 de `bfd82b3`, a mesma revisão do ZIP
+ARM64 C1132. Em Debian limpo e offline, confere os 1.519 arquivos, recusa
+a CLI truncada e reabre após reparo, preservando os marcadores de save
+e cache. A atualização de `67a9c62` preserva dois marcadores sintéticos
+em um Debian preparado. Nesse ambiente, a CLI do TAR.GZ compila a ISO
+sintética, retoma o `compile-vu` após cancelamento e atualiza o runtime
+em Vulkan/Lavapipe. A reaplicação preserva sete arquivos de cache e
+persistência, e a fixture abre em X11 virtual com SDL dummy.
+[C1134](evidence/linux-x86-delivery-package-c1134.json).
 
 O C1056 usa uma extração do mesmo TAR.GZ para verificar e reabrir os
 caches de GoW I e GoW II criados pelo pacote `5e4574b`. A CLI mantém
