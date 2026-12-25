@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "id": "C1143",
+  "date": "2026-12-25",
+  "scope": "GoW I SCUS-97399. GoW I Harpy Hall far rafters, with pinned headless GS/Metal 2x and PCSX2 software.",
+  "base_commit": "d53546c9736e7fe46c7d6fed526d7084c2f8d605",
+  "inputs": [
+    "docs/evidence/gow1-athens-west-rafter-turn-c1120.json",
+    "docs/evidence/gow1-athens-outer-junction-c1142.json"
+  ],
+  "profiles": {
+    "native_runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "native_origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "native_snapshot_format": 47,
+    "native_gs_session_format": 5,
+    "native_spu2": "pcsx2",
+    "native_audio": "SDL dummy",
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "disc_sha256_verified_against_pin": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_input_identities_unchanged": true,
+  "isolated_card_sha256": {
+    "native": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+    "pcsx2": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77"
+  },
+  "completed_replays": {
+    "native": 26,
+    "pcsx2": 28
+  },
+  "verified_frame_hashes": {
+    "native": 128,
+    "pcsx2": 111
+  },
+  "native_vu_interpreted_calls": 0,
+  "native_west_recovery": {
+    "additional_cross_taps": [
+      "193:cross:5",
+      "202:cross:5",
+      "211:cross:5",
+      "220:cross:5"
+    ],
+    "initial_approach": {
+      "member": "native/native-west-north/end.state",
+      "sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b",
+      "bytes": 45363894,
+      "frame": 23815
+    },
+    "hanging_after_taps": {
+      "seed": "west-approach",
+      "input": [
+        248,
+        36,
+        [
+          "1:cross:6",
+          "18:cross:6",
+          "79:cross:6",
+          "101:cross:6",
+          "193:cross:5",
+          "202:cross:5",
+          "211:cross:5",
+          "220:cross:5"
+        ],
+        [
+          "1:lx:0:112",
+          "132:lx:184:68",
+          "132:ly:0:68"
+        ]
+      ],
+      "seed_frame": 23815,
+      "seed_position": [
+        -3159.687744140625,
+        992.0062866210938,
+        -1441.7427978515625
+      ],
+      "seed_sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b",
+      "saved_frame": 24063,
+      "position": [
+        -3278.3154296875,
+        957.225341796875,
+        -1453.8978271484375
+      ],
+      "health_before_after": [
+        70,
+        70
+      ],
+      "magic_before_after": [
+        1,
+        1
+      ],
+      "stop": [
+        24064,
+        118397752927,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "snapshot_sha256": "7046cb38486fac4631ad7b40a2ae45de0a1bf9b4385f29b4e35ba984ceb66fcd",
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "interpreted_vu_calls": 0,
+      "capture_count": 7
+    },
+    "no_input_after_hanging": {
+      "seed": "met-west-mash",
+      "input": [
+        104,
+        24,
+        [],
+        []
+      ],
+      "seed_frame": 24063,
+      "seed_position": [
+        -3278.3154296875,
+        957.225341796875,
+        -1453.8978271484375
+      ],
+      "seed_sha256": "7046cb38486fac4631ad7b40a2ae45de0a1bf9b4385f29b4e35ba984ceb66fcd",
+      "saved_frame": 24167,
+      "position": [
+        -3278.593017578125,
+        992.0062255859375,
+        -1440.86669921875
+      ],
+      "health_before_after": [
+        70,
+        70
+      ],
+      "magic_before_after": [
+        1,
+        1
+      ],
+      "stop": [
+        24168,
+        118909445403,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "snapshot_sha256": "9f858dbc174cd8c38d4ba6572fac856b536a848f146445a4fba916d634662276",
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "interpreted_vu_calls": 0,
+      "capture_count": 5
+    },
+    "no_recovery_taps_control": {
+      "seed": "west-approach",
+      "input": [
+        352,
+        52,
+        [
+          "1:cross:6",
+          "18:cross:6",
+          "79:cross:6",
+          "101:cross:6"
+        ],
+        [
+          "1:lx:0:112",
+          "132:lx:184:68",
+          "132:ly:0:68"
+        ]
+      ],
+      "seed_frame": 23815,
+      "seed_position": [
+        -3159.687744140625,
+        992.0062866210938,
+        -1441.7427978515625
+      ],
+      "seed_sha256": "7b9ab60ef6f5f32afc4ede20f3226e79b6eff1e3a3366d6127c87ebd6a77b14b",
+      "saved_frame": 24167,
+      "position": [
+        -3278.2158203125,
+        735.9999389648438,
+        -1453.625
+      ],
+      "health_before_after": [
+        70,
+        70
+      ],
+      "magic_before_after": [
+        1,
+        1
+      ],
+      "stop": [
+        24168,
+        118909445405,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "snapshot_sha256": "c36a461538a46baa29cda52cfc517a05f90d20f47540e753e27f639d1b9f0eb6",
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "interpreted_vu_calls": 0,
+      "capture_count": 7
+    },
+    "paired_scope": "Same starting checkpoint, approach input and final saved frame. The recovery path resumes a new process at frame 24063. The control is continuous.",
+    "other_resumes_keep_beam_height_and_health": [
+      "met-hang-taps",
+      "met-hang-taps-north"
+    ]
+  },
+  "reference_route": {
+    "ref-north-72": {
+      "seed": "outer-north",
+      "saved_frame": 22634,
+      "position": [
+        -3302.22216796875,
+        992.0062255859375,
+        -1589.415771484375
+      ],
+      "health_before_after": [
+        85,
+        85
+      ],
+      "stop": [
+        22634,
+        111361672125,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "36347f24eecd0506d101bce60b7d6d747526b1e6266d45fc20bcbbc2724af2c4"
+    },
+    "ref-east-temper": {
+      "seed": "ref-north-72",
+      "saved_frame": 22718,
+      "position": [
+        -3264.499267578125,
+        992.0062255859375,
+        -1601.23095703125
+      ],
+      "health_before_after": [
+        85,
+        85
+      ],
+      "stop": [
+        22718,
+        111774962205,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "1b3301dadf94707b4c2cdea9b90678162e177afefe7f1615fdf65bc2698a630a"
+    },
+    "ref-row-center": {
+      "seed": "ref-east-temper",
+      "saved_frame": 22824,
+      "position": [
+        -3202.345703125,
+        992.0062255859375,
+        -1595.935302734375
+      ],
+      "health_before_after": [
+        85,
+        85
+      ],
+      "stop": [
+        22824,
+        112296494925,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "90ca160b2b97cc4afbe4af4b87e12f75f418fb0e2058856d1ad36ccd83bb8af0"
+    },
+    "ref-hop-attack": {
+      "seed": "ref-row-center",
+      "saved_frame": 22928,
+      "position": [
+        -3105.4580078125,
+        989.3667602539062,
+        -1613.568359375
+      ],
+      "health_before_after": [
+        85,
+        83
+      ],
+      "stop": [
+        22928,
+        112808187405,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "47fe5ba8ad58bfe2ce8f81b01c845418544b604e42711df68c3721018a2eed5e"
+    },
+    "ref-balcony-plank": {
+      "seed": "ref-hop-attack",
+      "saved_frame": 23090,
+      "position": [
+        -3089.512451171875,
+        735.9999389648438,
+        -1701.689697265625
+      ],
+      "health_before_after": [
+        83,
+        83
+      ],
+      "stop": [
+        23090,
+        113605246845,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "7137f73d5458441114bdb4765b978e21a76620650a7baaa5dd7845632104c677"
+    },
+    "ref-balcony-hurdle": {
+      "seed": "ref-hop-attack",
+      "saved_frame": 23090,
+      "position": [
+        -3102.802490234375,
+        735.9999389648438,
+        -1720.0645751953125
+      ],
+      "health_before_after": [
+        83,
+        83
+      ],
+      "stop": [
+        23090,
+        113605246845,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "44d322472f62a0f995282ee6b134a782157a65a4f00b2ba36400f8f33fb3725a"
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "met-west-mash": {
+        "member": "native/met-west-mash/end.state",
+        "sha256": "7046cb38486fac4631ad7b40a2ae45de0a1bf9b4385f29b4e35ba984ceb66fcd",
+        "bytes": 45176822,
+        "frame": 24063,
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873"
+      },
+      "met-hang-no-buttons": {
+        "member": "native/met-hang-no-buttons/end.state",
+        "sha256": "9f858dbc174cd8c38d4ba6572fac856b536a848f146445a4fba916d634662276",
+        "bytes": 45428432,
+        "frame": 24167,
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873"
+      }
+    },
+    "pcsx2": {
+      "ref-row-center": {
+        "member": "pcsx2/ref-row-center/reference-end.p2s",
+        "sha256": "90ca160b2b97cc4afbe4af4b87e12f75f418fb0e2058856d1ad36ccd83bb8af0",
+        "bytes": 15612945,
+        "frame": 22824,
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      },
+      "ref-hop-attack": {
+        "member": "pcsx2/ref-hop-attack/reference-end.p2s",
+        "sha256": "47fe5ba8ad58bfe2ce8f81b01c845418544b604e42711df68c3721018a2eed5e",
+        "bytes": 15628198,
+        "frame": 22928,
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1143-athens-far-rafters/C1143-athens-far-rafters-proof.zip",
+    "sha256": "e72a47eef75c1213a17957cbd36c4652d0ea98d5ef1648bfa902563dac5a67ec",
+    "bytes": 76643923,
+    "members": 253,
+    "trial_index": "index.json"
+  },
+  "retained_runner": {
+    "receipt": ".work/m5-hydra-phase/2026-12-20/C1143-athens-far-rafters/retained-runner.json",
+    "sha256": "5e93a93abcfc69c2291007aa00622e4430a5a1ad6ba9cb6522eb98bdca7d154f",
+    "file_bytes": 30076908,
+    "files": 24,
+    "fresh_init": ".work/m5-hydra-phase/2026-12-20/C1143-athens-far-rafters/init-with-retained-runner.py",
+    "fresh_init_sha256": "e828ecae066ed90db1ec53f363e7508a91072a506d64ff03bb9d806b23646769"
+  },
+  "retention": {
+    "receipt": ".work/m5-hydra-phase/2026-12-20/C1143-athens-far-rafters/scratch.retired.json",
+    "sha256": "ab07407808d834a743266f6eb6c4b23091be67502b2cb91a4c7603eb48670cd7",
+    "allocated_bytes_moved_to_trash": 3182723072,
+    "budget_bytes": 3221225472
+  },
+  "reproduction": [
+    "Verify the C1120 and C1142 proofs and the pinned runner, core, commercial input and isolated cards.",
+    "Restore method/route.py, method/restore-approach.py and the controller plans to a fresh case beside C1142. Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --prefix ps2-c1143-athens. --budget-mib 3072 --reserve-mib 18432.",
+    "Use python3 -B <fresh_init> <case>/route.py to verify the retained runner inventory and restore the C1142 checkpoints. Run python3 -B <case>/restore-approach.py for the C1120 checkpoint.",
+    "Run python3 -B <case>/route.py <side> <plan-basename> in the recorded plan order. Compare real stop reasons, frame hashes, health, positions, VU counts and card hashes with index.json.",
+    "Keep the selected checkpoint files private. Check manifest.json and record terminal process receipts before retiring scratch."
+  ],
+  "plan_order": {
+    "native": [
+      "native-corner-probe",
+      "native-before-hit",
+      "native-ledge-rise",
+      "native-air-cross",
+      "native-west-phase",
+      "native-land-phase",
+      "native-block-west",
+      "native-hang-test",
+      "native-hang-control",
+      "native-direct-control"
+    ],
+    "pcsx2": [
+      "ref-to-crossbeam",
+      "ref-cross-align",
+      "ref-east-beam",
+      "ref-square-turn",
+      "ref-east-steady",
+      "ref-center-row",
+      "ref-balcony-jumps",
+      "ref-outer-recovery",
+      "ref-last-plank"
+    ]
+  },
+  "limits": [
+    "Different initial states and harpy timing limit direct runtime comparison. The native recovery and floor control also differ in their snapshot resume boundary.",
+    "The reference reaches the balcony beam entrance. Both attempts from that point end on the floor with 83 health. The balcony and next in-game save remain open.",
+    "This evidence covers bounded gameplay and local checkpoint continuation. Campaign, real audio, window transitions and delivery criteria retain their existing acceptance gates."
+  ]
+}
