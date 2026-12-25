@@ -3580,6 +3580,9 @@ esticar a saída não atende ao critério.
   dos dois perfis. A extração separada compila e executa a fixture
   VIF pelo `--legacy-gs` com todos os 800 bytes conferidos.
   [C1127](evidence/macos-vif-stop-package-c1127.json).
+  O C1128 recria um Debian amd64 limpo e offline para verificar abertura
+  e reparo do TAR.GZ de controle do C1055. A revisão de entrega tem
+  qualificação própria. [C1128](evidence/linux-diskless-preflight-c1128.json).
   No C1114, o Mac preparado aplica `677d06f` sobre `5e4574b`. A opção
   explícita do pacote antigo e os comandos padrão do novo reabrem os
   mesmos caches dos dois GoWs, com 13 arquivos de cache e persistência

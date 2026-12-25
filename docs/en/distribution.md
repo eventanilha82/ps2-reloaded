@@ -791,6 +791,12 @@ SIGINT preserves the profile and retrying compiles the recorded VU program.
 The repaired package reopens from cache and runs in a virtual X11 window.
 [C1055](../evidence/linux-native-default-cli-c1055.json).
 
+C1128 restores the Linux test environment with Debian 12.15 amd64 under
+Rosetta, offline and with the test system in RAM. The C1055 control TAR.GZ
+matches all 1,446 files, refuses the truncated CLI and reopens after repair,
+preserving both save and cache markers. The delivery revision retains its
+own package check. [C1128](../evidence/linux-diskless-preflight-c1128.json).
+
 C1056 uses an extraction of the same TAR.GZ to verify and reopen the
 GoW I and GoW II caches built by `5e4574b`. The CLI preserves six cache
 and persistence files per game and repeats the cycles and counters in

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "C1128",
+  "date": "2026-12-25",
+  "scope": "Diskless Debian amd64 clean-install and repair control for restoring the Linux x86_64 test environment.",
+  "package_control": {
+    "revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+    "sha256": "c79fa92ef85ec3f178a8ae2c54a94f6422c8fbe66f5ac4b3a1ce21a687f76c57",
+    "evidence": "docs/evidence/linux-native-default-cli-c1055.json"
+  },
+  "host": "macOS ARM64, vfkit and Rosetta",
+  "guest": {
+    "kernel": "6.12.115-0-virt aarch64",
+    "userspace": "12.15 amd64",
+    "network": "loopback only",
+    "disk": "RAM and read-only boot media"
+  },
+  "validation": {
+    "verified_files": 1446,
+    "truncated_launcher_refused": true,
+    "repair_and_reopen": true,
+    "sha256_and_mtime_markers_preserved": 2,
+    "launcher_before_and_after_sha256": "c4452cea92b6e1db328e503fc1a1807c0aa1b335e7da4b482e9428b7fc6e81bd",
+    "serial_sha256": "190ba0f12e9bbf040d8ceeaeed2ac7180bd80d749f4bfda95949cb904609b502",
+    "guest_exit": 0,
+    "vfkit_exit": 0,
+    "reaped": true,
+    "group_absent": true
+  },
+  "first_attempt": "Virtualization.framework rejected the VM configuration before boot in the standard sandbox. The isolated host-side run reached poweroff.",
+  "limits": [
+    "The TAR.GZ is the earlier C1055 control. The current Linux package, its build, GPU and audio retain separate acceptance."
+  ],
+  "reproduction": [
+    "Restore run.py from the proof under .work/m7-closeout/<date>/<case>. Reuse the C820 workbench.py, C591 boot.py, pinned C593 boot media, C1055 TAR.GZ and C677 guest script.",
+    "python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 256 --reserve-mib 18432 --prefix ps2-c1128-linux.",
+    "Run python3 -B <case>/run.py preflight on a host with Virtualization access. The recipe boots with no guest network or writable disk and verifies the result."
+  ],
+  "local_proof": {
+    "file": ".work/m7-closeout/2026-12-22/C1128-linux-current-package/C1128-linux-diskless-preflight-proof.zip",
+    "sha256": "2cbecafcb8a9f38c86d4e616dbec4a4befa40351c353db93374bc9d779743d5f",
+    "bytes": 87721,
+    "members": 21
+  }
+}

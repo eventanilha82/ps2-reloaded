@@ -186,6 +186,9 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   1,200 files preserved across both profiles. The extracted CLI matches
   all 800 fixture bytes through `--legacy-gs`.
   [C1127](../evidence/macos-vif-stop-package-c1127.json).
+  C1128 boots a clean in-memory Debian amd64 guest offline and repeats
+  launch and repair of the C1055 control TAR.GZ. The delivery revision
+  retains its own build and run checks. [C1128](../evidence/linux-diskless-preflight-c1128.json).
   C1054 verifies the ordinary CLI from the ARM64 ZIP
   `677d06f` with GS/Metal as the default. The offline extraction builds
   the own ISO, verifies and reopens it, cancels and retries VU compilation,

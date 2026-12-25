@@ -790,6 +790,12 @@ com Vulkan/Lavapipe. O SIGINT preserva o perfil e a retomada recompila a
 VU gravada. O pacote reparado reabre pelo cache e roda em uma janela
 X11 virtual. [C1055](evidence/linux-native-default-cli-c1055.json).
 
+O C1128 restabelece a bancada Linux com Debian 12.15 amd64 via Rosetta,
+sem rede e com o sistema de teste em RAM. O TAR.GZ de controle do C1055
+confere 1.446 arquivos, recusa a CLI truncada e reabre após reaplicar o
+pacote, com os dois marcadores de save e cache preservados. A qualificação
+da revisão de entrega usa um pacote próprio. [C1128](evidence/linux-diskless-preflight-c1128.json).
+
 O C1056 usa uma extração do mesmo TAR.GZ para verificar e reabrir os
 caches de GoW I e GoW II criados pelo pacote `5e4574b`. A CLI mantém
 seis arquivos de cache e persistência por jogo e repete os ciclos e

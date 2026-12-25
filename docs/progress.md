@@ -186,6 +186,9 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   1.200 arquivos dos dois perfis preservados. A CLI extraída reproduz
   os 800 bytes da fixture VIF por `--legacy-gs`.
   [C1127](evidence/macos-vif-stop-package-c1127.json).
+  O C1128 abre um Debian amd64 limpo em RAM, sem rede, e repete a abertura
+  e o reparo do TAR.GZ de controle do C1055. A revisão de entrega ainda
+  precisa de um build e de uma rodada próprios. [C1128](evidence/linux-diskless-preflight-c1128.json).
   O C1054 valida o fluxo comum do ZIP ARM64
   `677d06f` com GS/Metal como padrão. A extração offline compila a ISO
   sintética, verifica, reabre, cancela e retoma a compilação VU e atualiza

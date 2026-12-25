@@ -3543,6 +3543,9 @@ stretched output does not satisfy the requirement.
   across both profiles. The separate extraction builds and runs the VIF
   fixture through `--legacy-gs` and matches all 800 bytes.
   [C1127](../evidence/macos-vif-stop-package-c1127.json).
+  C1128 recreates a clean, offline Debian amd64 guest and verifies launch
+  and repair of the C1055 control TAR.GZ. The delivery revision retains
+  its own qualification. [C1128](../evidence/linux-diskless-preflight-c1128.json).
   In C1114, the prepared Mac upgrades `5e4574b` to `677d06f`. The older
   package's explicit option and the new package's ordinary commands reopen
   the same GoW caches and preserve 13 cache and persistence files.
