@@ -450,7 +450,8 @@ def main():
         raise RuntimeError('Expected the one actual native GS component origin')
     component = json.loads(origins[0].read_text())
     native_states = check_native_states(origins[0].parent / 'build/adapter/ps2_reloaded_gs_state_checks',
-        component['resource_directory'], invocation / 'native-states', env, bounded, component['native_state_checks_sha256'])
+        component['resource_directory'], invocation / 'native-states', env, bounded, component['native_state_checks_sha256'],
+        alpha_test_fail=component['backend'] == 'metal' and 'tests/alpha_test_fail.inc' in component['inputs'])
     component_report = None
     if args.component_checks:
         if sys.platform != 'linux':

@@ -45,6 +45,7 @@ pub struct Build {
 }
 
 const METAL_PROFILE_PATCH: &str = "patches/pcsx2-metal-pipeline-profile.toml";
+const METAL_ALPHA_DEPTH_PATCH: &str = "patches/pcsx2-metal-alpha-depth.toml";
 
 pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String>) -> Result<()> {
     for (name, expected) in inputs {
@@ -58,6 +59,7 @@ pub(crate) fn verify_inputs(ctx: &ContextPaths, inputs: &BTreeMap<String, String
             || name == "patches/pcsx2-gs-metal-init.toml"
             || name == "patches/pcsx2-gs-vulkan-feedback.toml"
             || name == METAL_PROFILE_PATCH
+            || name == METAL_ALPHA_DEPTH_PATCH
         {
             ctx.project.join(name)
         } else {
@@ -202,6 +204,7 @@ pub(crate) fn component(
         "tests/native_device.cpp",
         "tests/native_state.cpp",
         "tests/destination_alpha.inc",
+        "tests/alpha_test_fail.inc",
         "MetalDevice.mm",
         "GSDeviceWGPU.h",
         "GSDeviceWGPUDisplay.cpp",
@@ -325,10 +328,9 @@ pub(crate) fn component(
         sha256(&ctx.project.join("patches/pcsx2-gs-metal-init.toml"))?,
     );
     if cfg!(target_os = "macos") {
-        inputs.insert(
-            METAL_PROFILE_PATCH.to_owned(),
-            sha256(&ctx.project.join(METAL_PROFILE_PATCH))?,
-        );
+        for path in [METAL_PROFILE_PATCH, METAL_ALPHA_DEPTH_PATCH] {
+            inputs.insert(path.to_owned(), sha256(&ctx.project.join(path))?);
+        }
     }
     let vulkan_feedback_source_hash = sha256(
         &prepared

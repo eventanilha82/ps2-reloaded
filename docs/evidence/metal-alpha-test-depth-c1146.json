@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "C1146",
+  "date": "2026-12-25",
+  "scope": "Synthetic native GS on physical Metal, macOS ARM64. AFAIL color and depth writes, strict Flush and state continuation.",
+  "baseline_revision": "932254d6066c6ba802acf0260ce7a36bea38a150",
+  "implementation": {
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "recipe": "patches/pcsx2-metal-alpha-depth.toml",
+    "recipe_sha256": "dfa5c8ac8ca51e4dd44e30bd7738e70a41447ae2c9b4e9f08bd8c36d00b396f0",
+    "device_before_sha256": "1998a5672a6042a654ba5276e843df36166f7f74f69ce519708fd9bf4ba399a5",
+    "device_after_sha256": "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65",
+    "origin_sha256": "de85aac227cfe2d0e036e69ddecd48ee3c3680886eb9377d45df37f58ce8abbc",
+    "active_tree_sha256": "c4cb35409d395bd349af65295590081a986e914faa635ac01eb4a157cd4dc295",
+    "fixture_sha256": "929a6d68921f7f922bbfdd3c7377d2cef36f803872e299ddc9477f434a6e6d22",
+    "fixture_executable_sha256": "5c397d05b1a2b718b3575c3a5eeca3766ce35c6dd74fa961252205b4e8263662",
+    "reverted_fixture_executable_sha256": "e4d8aedede44cc39bce09697dd6f0a7ea9e36978378e146d47cf20fff0c9ca93",
+    "strict_executable_sha256": "5eac04ddd5342e87ac34584797e5e1d461f7252845141f0fa514372d97089e41",
+    "shader_libraries": {
+      "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+      "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+      "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+    },
+    "warm_build_reused_archives_and_executables": 8
+  },
+  "alpha_test": {
+    "packet_fixture": "native/gs_wgpu/tests/alpha_test_fail.inc",
+    "scales": [
+      1,
+      2,
+      4
+    ],
+    "depth_tests": [
+      "ALWAYS",
+      "GREATER"
+    ],
+    "fail_modes": [
+      "KEEP",
+      "FB_ONLY",
+      "ZB_ONLY",
+      "RGB_ONLY"
+    ],
+    "formats": [
+      "PSMCT32",
+      "PSMZ32"
+    ],
+    "cases": 24,
+    "words_per_plane_per_case": 4096,
+    "color_differences_after": 0,
+    "depth_differences_before": 24576,
+    "depth_differences_after": 0,
+    "only_mismatching_modes_before": [
+      "FB_ONLY",
+      "RGB_ONLY"
+    ],
+    "expected_z_hex": "00654321",
+    "observed_z_before_hex": "00654322",
+    "reverted_control": "Relinked the same state fixture with the same libraries and Metal shaders. Verified that the other compiled members of the GS core archive match."
+  },
+  "native_regressions": {
+    "strict_flush": {
+      "cases": 18525,
+      "checks": 2207283598,
+      "failures": 0,
+      "host_errors": 0,
+      "point_readback_traces": 576,
+      "native_readback_traces": 768
+    },
+    "transfer_alignment": {
+      "passed": true,
+      "cases": 96,
+      "paths": 3,
+      "offsets": 16,
+      "split": true,
+      "checks": 291
+    },
+    "destination_alpha": {
+      "passed": true,
+      "backend": "metal",
+      "cases": 24,
+      "pixels_per_case": 4096,
+      "fetch_enabled_cases": 24,
+      "fetch_disabled_cases": 0
+    },
+    "fresh_process_continuation": [
+      {
+        "scale": 1,
+        "saved_bytes": 5980595,
+        "continuation_hash": "a6fea4aad2ab2614",
+        "whole_continuation_equal": true
+      },
+      {
+        "scale": 4,
+        "saved_bytes": 32754864,
+        "continuation_hash": "d904eb25e208383b",
+        "whole_continuation_equal": true
+      }
+    ]
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-25/C1146-alpha-test-fail/C1146-alpha-test-depth-proof.zip",
+    "sha256": "cf4cef4a44beb0e418e3ea17443ac89b4149d32188d11201e3054bd30afea4b7",
+    "bytes": 65281
+  },
+  "retention": {
+    "receipt": ".work/m6-native-window/2026-12-25/C1146-alpha-test-fail/scratch.retired.json",
+    "allocated_bytes_moved_to_trash": 53796864
+  },
+  "reproduction": [
+    "On macOS ARM64, run scripts/cargo.sh run --release --locked -p ps2-reloaded --example build_gs_native -- PROJECT PINNED_PCSX2_ARCHIVE.",
+    "From an owned working directory with tmp/ present, run the prepared ps2_reloaded_gs_state_checks with the reported resources argument and alpha-test-fail. Then run ps2_reloaded_gs_native_checks with the same resources and --strict-flush-invariance.",
+    "The proof includes method/probe.py, process receipts and logs for the positive test and the same component with the exact depth edit reversed."
+  ],
+  "limits": [
+    "The campaign, window transitions, physical audio, frame pacing and other backends retain their separate acceptance criteria."
+  ]
+}

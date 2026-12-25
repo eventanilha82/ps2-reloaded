@@ -3193,6 +3193,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   ampliado, a sessão AOT mantém zero diferenças e o Freeze bruto repete as
   95.876 diferenças conhecidas em 2× e 4×.
   [C1003](evidence/metal-delivery-component-gates-c1003.json).
+  O C1146 corrige o Z gravado pelo segundo passe do teste de alfa no Metal.
+  Os modos de falha `KEEP`, `FB_ONLY`, `ZB_ONLY` e `RGB_ONLY` passam em
+  1×, 2× e 4×, com comparação exata de cor e profundidade na VRAM.
+  [C1146](evidence/metal-alpha-test-depth-c1146.json).
   No C806, repetir a cinemática de Atenas com o valor de `SMODE1` da
   referência numa cópia do checkpoint muda a captura de 1280×960 para
   1280×896 e elimina a faixa inferior na amostra. Os dois ensaios nativos

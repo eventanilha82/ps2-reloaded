@@ -57,6 +57,8 @@ pub(crate) const GS_METAL_INIT_PATH: &str = "pcsx2/GS/Renderers/Metal/GSDeviceMT
 pub(crate) const GS_METAL_PROFILE_PATCH: &str =
     include_str!("../../../patches/pcsx2-metal-pipeline-profile.toml");
 pub(crate) const GS_METAL_PROFILE_HEADER: &str = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.h";
+pub(crate) const GS_METAL_ALPHA_DEPTH_PATCH: &str =
+    include_str!("../../../patches/pcsx2-metal-alpha-depth.toml");
 
 pub(crate) const GS_VULKAN_FEEDBACK_PATCH: &str =
     include_str!("../../../patches/pcsx2-gs-vulkan-feedback.toml");
@@ -104,8 +106,16 @@ pub(crate) fn gs_metal_sources(source: &Path) -> Result<(String, Option<String>)
             && header.output.is_none(),
         "Unknown GS Metal pipeline profile sources"
     );
+    let depth: Patches = toml::from_str(GS_METAL_ALPHA_DEPTH_PATCH)?;
+    let [depth] = depth.files.as_slice() else {
+        anyhow::bail!("Unknown GS Metal alpha-depth adaptation");
+    };
+    ensure!(
+        depth.path == GS_METAL_INIT_PATH && depth.output.is_none(),
+        "Unknown GS Metal alpha-depth source"
+    );
     Ok((
-        apply(&device, implementation)?,
+        apply(&apply(&device, implementation)?, depth)?,
         Some(apply(
             &fs::read_to_string(source.join(&header.path))?,
             header,

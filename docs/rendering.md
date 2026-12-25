@@ -827,9 +827,25 @@ registradores, geometria, clocks, formatos de estado ou configurações por jogo
 A regressão usa os mesmos 24 casos próprios no Metal e em cada política Vulkan:
 cores literais, transparência, textura DECAL/MODULATE e DATE com os dois DATM.
 Confere todos os 4.096 pixels por caso; dois desenhos sucessivos são distintos
-do `alpha_second_pass` interno. FBMASK, essa segunda passagem e feedback de
-profundidade têm cobertura própria pendente. O controle de menu não certifica
-fidelidade completa nem desempenho Linux. [Escopo](evidence/gs-vulkan-feedback.json).
+do `alpha_second_pass` interno. FBMASK e feedback de profundidade seguem com
+critérios próprios. O controle de menu cobre o cenário registrado.
+[Escopo](evidence/gs-vulkan-feedback.json).
+
+## Profundidade nos passes do teste de alfa no Metal
+
+Nos dispositivos com `broken_shader_depth`, o shader de vértice acrescenta
+uma unidade a Z. O shader de fragmento desfaz o deslocamento antes de gravar
+a profundidade. Modos como `FB_ONLY` e `RGB_ONLY` podem escrever cor e Z em
+passes separados. O device ativa `zfloor` em cada passe de acordo com seu
+teste ou escrita de profundidade. A adaptação integra a identidade do cache
+de fonte no macOS.
+
+Um sprite próprio cruza o limiar de alfa e confere a cor CT32 e a profundidade
+Z32 em toda a região de 64×64, em 1×, 2× e 4×. A fixture cobre os testes de Z
+`ALWAYS` e `GREATER`. Reverter a adaptação reproduz o desvio de uma unidade
+em `FB_ONLY` e `RGB_ONLY` no mesmo componente.
+[Adaptação](../patches/pcsx2-metal-alpha-depth.toml) ·
+[Evidência](evidence/metal-alpha-test-depth-c1146.json).
 
 ## Estado do componente Vulkan
 

@@ -80,6 +80,7 @@ fn active_source_path_for(source: &Path, target_os: &str) -> Result<PathBuf> {
     );
     if target_os == "macos" {
         replacements.push_str(source_patch::GS_METAL_PROFILE_PATCH);
+        replacements.push_str(source_patch::GS_METAL_ALPHA_DEPTH_PATCH);
     }
     let revision = digest(replacements);
     if target_os == "windows" {
@@ -690,6 +691,7 @@ pub fn prepare(ctx: &ContextPaths, archive: &Path, cancel: &AtomicBool) -> Resul
             "upload_history_patch_sha256":digest(source_patch::GS_UPLOAD_HISTORY_PATCH),"upload_history_source_sha256":digest(&upload_history_source),
             "metal_init_patch_sha256":digest(source_patch::GS_METAL_INIT_PATCH),"metal_init_source_sha256":metal_init_source_sha256,
             "metal_pipeline_profile":metal_pipeline_profile,
+            "metal_alpha_depth_patch_sha256":cfg!(target_os = "macos").then(|| digest(source_patch::GS_METAL_ALPHA_DEPTH_PATCH)),
             "vulkan_feedback_patch_sha256":digest(source_patch::GS_VULKAN_FEEDBACK_PATCH),"vulkan_feedback_source_sha256":digest(&vulkan_feedback_source),
             "active_tree_sha256":active_tree.sha256,"active_tree_files":active_tree.files,"active_tree_bytes":active_tree.bytes
         }))?,

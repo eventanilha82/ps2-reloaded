@@ -29,6 +29,13 @@
 extern unsigned host_errors;
 void release_gs_host_memory();
 namespace {
+#ifdef PS2_RELOADED_GS_D3D12
+constexpr const char* backend = "direct3d12";
+#elif defined(PS2_RELOADED_GS_VULKAN)
+constexpr const char* backend = "vulkan";
+#else
+constexpr const char* backend = "metal";
+#endif
 unsigned checks = 0;
 void require(bool value, const char* name) {
     ++checks;
@@ -105,6 +112,7 @@ void alignment_checks(gswgpu::AotSession& session) {
     require(host_errors == 0, "no host errors");
 }
 #include "destination_alpha.inc"
+#include "alpha_test_fail.inc"
 void entropy(u32 rng) {
     const auto next = [&] { rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5; return rng; };
     bool color = false, depth = false;
@@ -185,8 +193,10 @@ int main(int argc, char** argv) {
 #endif
         const bool alignment = argc == 3 && std::string_view(argv[2]) == "alignment";
         const bool destination_alpha = argc == 3 && std::string_view(argv[2]) == "destination-alpha";
-        const bool isolated = alignment || destination_alpha;
-        if (!isolated && argc != 5) throw std::invalid_argument("usage: native_state RESOURCE_DIRECTORY alignment|destination-alpha | write|read 1|4 OWN_STATE");
+        const bool alpha_test_fail = argc == 3 && std::string_view(argv[2]) == "alpha-test-fail";
+        const bool isolated = alignment || destination_alpha || alpha_test_fail;
+        if (!isolated && argc != 5)
+            throw std::invalid_argument("usage: native_state RESOURCE_DIRECTORY alignment|destination-alpha|alpha-test-fail | write|read 1|4 OWN_STATE");
         const bool writing = std::string_view(argv[2]) == "write";
         require(isolated || writing || std::string_view(argv[2]) == "read", "mode");
         const unsigned scale = isolated || std::string_view(argv[3]) == "1" ? 1 : 4;
@@ -194,16 +204,17 @@ int main(int argc, char** argv) {
         Log::SetConsoleOutputLevel(LOGLEVEL_INFO); EmuFolders::Resources = argv[1]; EmuFolders::Cache = "cache";
         std::filesystem::create_directories("cache"); std::filesystem::create_directories("tmp");
         UI ui;
+        if (alpha_test_fail) {
+            alpha_test_fail_fixture::run();
+            release_gs_host_memory();
+            std::printf("NATIVE_ALPHA_TEST_FAIL_CHECK {\"passed\":true,\"backend\":\"%s\",\"cases\":%zu,\"words_per_plane\":%u}\n",
+                backend, std::size(alpha_test_fail_fixture::cases) * std::size(alpha_test_fail_fixture::scales) *
+                    std::size(alpha_test_fail_fixture::depth_tests), alpha_test_fail_fixture::width * alpha_test_fail_fixture::height);
+            std::puts("EXPLICIT_STOP: native GS alpha-test fail fixture completed; no guest CPU started"); return 0;
+        }
         if (destination_alpha) {
             const auto result = destination_alpha_fixture::run();
             release_gs_host_memory();
-#ifdef PS2_RELOADED_GS_D3D12
-            constexpr const char* backend = "direct3d12";
-#elif defined(PS2_RELOADED_GS_VULKAN)
-            constexpr const char* backend = "vulkan";
-#else
-            constexpr const char* backend = "metal";
-#endif
             std::printf("NATIVE_DESTINATION_ALPHA_CHECK {\"passed\":true,\"backend\":\"%s\",\"cases\":%u,\"pixels_per_case\":4096,\"fetch_enabled_cases\":%u,\"fetch_disabled_cases\":%u}\n",
                 backend, result.total, result.fetch_enabled, result.fetch_disabled);
             std::puts("EXPLICIT_STOP: native GS destination alpha fixture completed; no guest CPU started"); return 0;

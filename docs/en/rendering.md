@@ -811,9 +811,24 @@ register, geometry, clock, state format or per-game setting. Regression uses
 the same 24 own cases on Metal and under each Vulkan policy: literal colors,
 transparency, DECAL/MODULATE textures and DATE with both DATM values. Every
 one of 4,096 pixels per case is checked; successive draws are distinct from
-the internal `alpha_second_pass`. FBMASK, that second pass and depth feedback
-retain separate pending coverage. The menu control does not establish full
-Linux fidelity or performance. [Scope](../evidence/gs-vulkan-feedback.json).
+the internal `alpha_second_pass`. FBMASK and depth feedback retain separate
+criteria. The menu check covers its recorded scenario.
+[Scope](../evidence/gs-vulkan-feedback.json).
+
+## Depth in Metal alpha-test passes
+
+On devices with `broken_shader_depth`, the vertex shader adds one unit to Z.
+The fragment shader removes the offset before writing depth. Modes such as
+`FB_ONLY` and `RGB_ONLY` can write color and Z in separate passes. The device
+enables `zfloor` for each pass according to that pass's depth test or write.
+The adaptation is part of the source-cache identity on macOS.
+
+An own sprite crosses the alpha threshold and checks CT32 color and Z32 depth
+across the full 64×64 region at 1×, 2× and 4×. The fixture covers `ALWAYS` and
+`GREATER` depth tests. Reverting the adaptation reproduces the one-unit
+difference in `FB_ONLY` and `RGB_ONLY` in the same component.
+[Adaptation](../../patches/pcsx2-metal-alpha-depth.toml) ·
+[Evidence](../evidence/metal-alpha-test-depth-c1146.json).
 
 ## Vulkan component state
 

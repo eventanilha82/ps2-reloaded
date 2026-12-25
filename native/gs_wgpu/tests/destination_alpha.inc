@@ -38,39 +38,45 @@ constexpr Case cases[]{
     {"texture_DATE_second_fails", 64, true, true, false, 0x40806040, 2, 1, 1},
     {"texture_modulate_DATE_second_fails", 64, true, true, false, 0x40806040, 2, 0, 1},
 };
-void background(gswgpu::AotSession& session) {
+void background(gswgpu::AotSession& session, u64 zbuf = 1ULL << 32, u32 depth = 0) {
+    const u64 xyz = u64(depth) << 32;
     send(session, {{GIF_A_D_REG_PRMODECONT, 1}, {GIF_A_D_REG_FRAME_1, 1ULL << 16},
-        {GIF_A_D_REG_ZBUF_1, 1ULL << 32}, {GIF_A_D_REG_XYOFFSET_1, 0},
+        {GIF_A_D_REG_ZBUF_1, zbuf}, {GIF_A_D_REG_XYOFFSET_1, 0},
         {GIF_A_D_REG_SCISSOR_1, (63ULL << 16) | (63ULL << 48)},
         {GIF_A_D_REG_TEST_1, 0x30000}, {GIF_A_D_REG_COLCLAMP, 1},
         {GIF_A_D_REG_PABE, 0}, {GIF_A_D_REG_FBA_1, 0}, {GIF_A_D_REG_DIMX, 0},
         {GIF_A_D_REG_DTHE, 0}, {GIF_A_D_REG_PRIM, 3},
         {GIF_A_D_REG_RGBAQ, 0x80604020ULL | (0x3f800000ULL << 32)},
-        {GIF_A_D_REG_XYZ2, 0}, {GIF_A_D_REG_XYZ2, 128ULL * 16},
-        {GIF_A_D_REG_XYZ2, (128ULL * 16) << 16}});
+        {GIF_A_D_REG_XYZ2, xyz}, {GIF_A_D_REG_XYZ2, xyz | (128ULL * 16)},
+        {GIF_A_D_REG_XYZ2, xyz | ((128ULL * 16) << 16)}});
 }
-void sprite(gswgpu::AotSession& session) {
-    send(session, {{GIF_A_D_REG_UV, 0}, {GIF_A_D_REG_XYZ2, 0},
+void sprite(gswgpu::AotSession& session, u32 depth = 0) {
+    const u64 xyz = u64(depth) << 32;
+    send(session, {{GIF_A_D_REG_UV, 0}, {GIF_A_D_REG_XYZ2, xyz},
         {GIF_A_D_REG_UV, (64ULL * 16) | ((1ULL * 16) << 16)},
-        {GIF_A_D_REG_XYZ2, (64ULL * 16) | ((64ULL * 16) << 16)}});
+        {GIF_A_D_REG_XYZ2, xyz | (64ULL * 16) | ((64ULL * 16) << 16)}});
+}
+void upload_texture(gswgpu::AotSession& session, u32 left, u32 right, unsigned tfx) {
+    send(session, {{GIF_A_D_REG_BITBLTBUF, (1024ULL << 32) | (1ULL << 48)},
+        {GIF_A_D_REG_TRXPOS, 0}, {GIF_A_D_REG_TRXREG, 64ULL | (1ULL << 32)},
+        {GIF_A_D_REG_TRXDIR, 0}});
+    std::vector<Qword> data{{16ULL | (1ULL << 15) | (2ULL << 58), 0}};
+    for (unsigned i = 0; i < 16; ++i) {
+        const u32 color = i < 8 ? left : right;
+        const u64 pair = u64(color) | (u64(color) << 32);
+        data.push_back({pair, pair});
+    }
+    session.transfer(3, {reinterpret_cast<const u8*>(data.data()), data.size() * sizeof(Qword)});
+    GIFRegTEX0 tex{}; tex.TBP0 = 1024; tex.TBW = 1; tex.TW = 6;
+    tex.TH = 0; tex.TCC = 1; tex.TFX = tfx;
+    GIFRegTEX1 filter{}; filter.LCM = 1;
+    GIFRegCLAMP clamp{}; clamp.WMS = 1; clamp.WMT = 1;
+    send(session, {{GIF_A_D_REG_TEX0_1, tex.U64}, {GIF_A_D_REG_TEX1_1, filter.U64},
+        {GIF_A_D_REG_CLAMP_1, clamp.U64}, {GIF_A_D_REG_TEXFLUSH, 0}});
 }
 void source(gswgpu::AotSession& session, const Case& test) {
     const u32 color = 0x00a08060u | (test.alpha << 24);
-    if (test.textured) {
-        send(session, {{GIF_A_D_REG_BITBLTBUF, (1024ULL << 32) | (1ULL << 48)},
-            {GIF_A_D_REG_TRXPOS, 0}, {GIF_A_D_REG_TRXREG, 64ULL | (1ULL << 32)},
-            {GIF_A_D_REG_TRXDIR, 0}});
-        std::vector<Qword> data{{16ULL | (1ULL << 15) | (2ULL << 58), 0}};
-        const u64 pair = u64(color) | (u64(color) << 32);
-        for (unsigned i = 0; i < 16; ++i) data.push_back({pair, pair});
-        session.transfer(3, {reinterpret_cast<const u8*>(data.data()), data.size() * sizeof(Qword)});
-        GIFRegTEX0 tex{}; tex.TBP0 = 1024; tex.TBW = 1; tex.TW = 6;
-        tex.TH = 0; tex.TCC = 1; tex.TFX = test.tfx;
-        GIFRegTEX1 filter{}; filter.LCM = 1;
-        GIFRegCLAMP clamp{}; clamp.WMS = 1; clamp.WMT = 1;
-        send(session, {{GIF_A_D_REG_TEX0_1, tex.U64}, {GIF_A_D_REG_TEX1_1, filter.U64},
-            {GIF_A_D_REG_CLAMP_1, clamp.U64}, {GIF_A_D_REG_TEXFLUSH, 0}});
-    }
+    if (test.textured) upload_texture(session, color, color, test.tfx);
     send(session, {{GIF_A_D_REG_ALPHA_1, 0x44},
         {GIF_A_D_REG_PRIM, 6ULL | (test.blend ? 1ULL << 6 : 0) |
             (test.textured ? (1ULL << 4) | (1ULL << 8) : 0)},

@@ -13,7 +13,7 @@ def sha(path):
         return hashlib.file_digest(source, 'sha256').hexdigest()
 
 
-def check(executable, resources, directory, env, bounded, expected_sha256):
+def check(executable, resources, directory, env, bounded, expected_sha256, *, alpha_test_fail=False):
     directory.mkdir()
     if sha(executable) != expected_sha256:
         raise RuntimeError('Native GS state-check executable changed')
@@ -42,6 +42,18 @@ def check(executable, resources, directory, env, bounded, expected_sha256):
             or alpha['fetch_enabled_cases'] + alpha['fetch_disabled_cases'] != expected_cases
             or 'EXPLICIT_STOP: native GS destination alpha fixture completed; no guest CPU started' not in output):
         raise RuntimeError('Invalid native GS destination-alpha result')
+    report = {'alignment': alignment[0], 'destination_alpha': alpha}
+    if alpha_test_fail:
+        output = bounded([str(executable), str(resources), 'alpha-test-fail'],
+                         directory, env, 'alpha-test-fail', 120, cwd=directory)
+        marker = 'NATIVE_ALPHA_TEST_FAIL_CHECK '
+        rows = [json.loads(line.removeprefix(marker))
+                for line in output.splitlines() if line.startswith(marker)]
+        expected = {'passed': True, 'backend': 'metal', 'cases': 24, 'words_per_plane': 4096}
+        if (rows != [expected] or
+                'EXPLICIT_STOP: native GS alpha-test fail fixture completed; no guest CPU started' not in output):
+            raise RuntimeError('Missing native Metal alpha-test fail result')
+        report['alpha_test_fail'] = rows[0]
     cases = []
     for scale in (1, 4):
         state = directory / f'scale-{scale}.state'
@@ -80,6 +92,6 @@ def check(executable, resources, directory, env, bounded, expected_sha256):
             path.unlink()  # This invocation's own outputs only.
         cases.append({'scale': scale, 'write': a, 'read': b, 'whole_continuation_equal': True, 'retained': files})
     result = {'passed': True, 'scope': 'Own headless original-GS native component, encoded state size, physical targets and fresh-process continuation; no guest, physical AV or FPS acceptance.',
-              'alignment': alignment[0], 'destination_alpha': alpha, 'cases': cases, 'executable_SHA256': expected_sha256, 'goal_complete': False}
+              **report, 'cases': cases, 'executable_SHA256': expected_sha256, 'goal_complete': False}
     (directory / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
     return result

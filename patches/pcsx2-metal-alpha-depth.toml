@@ -1,0 +1,26 @@
+# Apply the existing Apple depth correction to every active alpha-test pass.
+# Preimage follows the Metal init and pipeline profile adaptations.
+
+[[files]]
+path = "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm"
+before_sha256 = "1998a5672a6042a654ba5276e843df36166f7f74f69ce519708fd9bf4ba399a5"
+after_sha256 = "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65"
+
+[[files.edits]]
+before = '''
+	if (m_dev.features.broken_shader_depth && (config.depth.ztst >= ZTST_GEQUAL || config.depth.zwe))
+		config.ps.zfloor = true; // Depth must always go through shader (see tfx vs for comment with details)
+'''
+after = '''
+	if (m_dev.features.broken_shader_depth)
+	{
+		// Route depth through the fragment shader to undo the vertex depth bias.
+		if (config.depth.ztst >= ZTST_GEQUAL || config.depth.zwe)
+			config.ps.zfloor = true;
+		if (config.alpha_second_pass.enable &&
+			(config.alpha_second_pass.depth.ztst >= ZTST_GEQUAL || config.alpha_second_pass.depth.zwe))
+		{
+			config.alpha_second_pass.ps.zfloor = true;
+		}
+	}
+'''

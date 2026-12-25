@@ -3165,6 +3165,10 @@ and full campaigns explicit.
   history, the AOT session retains zero differences and raw Freeze repeats
   the 95,876 known differences at 2× and 4×.
   [C1003](../evidence/metal-delivery-component-gates-c1003.json).
+  C1146 fixes Z writes in the second Metal alpha-test pass. The `KEEP`,
+  `FB_ONLY`, `ZB_ONLY` and `RGB_ONLY` failure modes pass at 1×, 2× and 4×,
+  with exact checks of both color and depth in VRAM.
+  [C1146](../evidence/metal-alpha-test-depth-c1146.json).
   In C806, replaying the Athens cinematic with the reference `SMODE1` value
   in a checkpoint copy changes the capture from 1280×960 to 1280×896 and
   removes the lower band in the sample. Both native runs stop at the same
