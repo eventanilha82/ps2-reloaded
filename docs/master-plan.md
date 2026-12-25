@@ -1622,6 +1622,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   caibro do balcão com 83. As duas tentativas de seguir desse ponto acabam
   no piso com a mesma vida. A travessia e o save seguem abertos.
   [C1143](evidence/gow1-athens-far-rafters-c1143.json).
+  O C1144 reproduz no PCSX2 o caibro que se solta e cai, com as seis
+  capturas e o ciclo final do C1143. O desvio por salto e a retomada
+  na borda levam a um checkpoint mais a leste com 83 de vida. No
+  Reloaded, dois replays da mesma borda diferem apenas pelos toques de
+  Cruz. Ambos conservam 70 de vida e terminam no mesmo quadro, em Y
+  990,62 com os toques e Y 736 com entrada neutra. O balcão e o save
+  seguem abertos. [C1144](evidence/gow1-athens-outer-plank-c1144.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

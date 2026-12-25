@@ -1614,6 +1614,13 @@ open while independent work may continue.
   entrance with 83. Both attempts to continue from there end on the
   floor with unchanged health. The crossing and next save remain open.
   [C1143](../evidence/gow1-athens-far-rafters-c1143.json).
+  C1144 reproduces the plank coming loose and falling in PCSX2, with the
+  same six captures and final cycle as C1143. Jumping around it and
+  recovering from the ledge reach a checkpoint farther east with 83
+  health. In Reloaded, two replays from the same ledge differ only in
+  the Cross taps. Both retain 70 health and end on the same frame, at
+  Y 990.62 with the taps and Y 736 with neutral input. The balcony and
+  next save remain open. [C1144](../evidence/gow1-athens-outer-plank-c1144.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "id": "C1144",
+  "date": "2026-12-25",
+  "scope": "GoW I SCUS-97399. Headless Metal 2x and pinned PCSX2 software in Harpy Hall.",
+  "base_commit": "175a778900c103ac4f43d8c2ee827a1006981b4b",
+  "parent": "docs/evidence/gow1-athens-far-rafters-c1143.json",
+  "profiles": {
+    "native_runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "native_origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "native_snapshot_format": 47,
+    "native_spu2": "pcsx2",
+    "native_audio": "SDL dummy",
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "completed_replays": {
+    "native": 9,
+    "pcsx2": 16
+  },
+  "verified_frame_hashes": {
+    "native": 40,
+    "pcsx2": 74
+  },
+  "isolated_card_sha256": {
+    "native": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+    "pcsx2": "d69928b6b58d6ff007bfcbaf2ed8bb74c94a48390ab33c544bde881537822f77"
+  },
+  "source_input_identities_unchanged": true,
+  "native_input_control": {
+    "with_cross": {
+      "seed": "met-west-hop-up",
+      "input": [
+        106,
+        24,
+        [
+          "1:cross:5",
+          "8:cross:5",
+          "15:cross:5",
+          "22:cross:5",
+          "29:cross:5",
+          "36:cross:5",
+          "43:cross:5",
+          "50:cross:5"
+        ],
+        []
+      ],
+      "seed_frame": 24295,
+      "seed_position": [
+        -3282.404052734375,
+        956.484130859375,
+        -1473.7557373046875
+      ],
+      "seed_sha256": "fa92ae84701b0c42bf89bef826c318c0cbcc1c1d1ed5e7d862ea51a826c29e33",
+      "saved_frame": 24401,
+      "position": [
+        -3286.352783203125,
+        990.6195678710938,
+        -1475.1552734375
+      ],
+      "health_before_after": [
+        70,
+        70
+      ],
+      "magic_before_after": [
+        1,
+        1
+      ],
+      "stop": [
+        24402,
+        120060753485,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "snapshot_sha256": "652f6ca78f116ffaa0eb6f00b6fac361f252aa35a9718c706f3e3cee0531969f",
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "interpreted_vu_calls": 0,
+      "capture_count": 4
+    },
+    "neutral": {
+      "seed": "met-west-hop-up",
+      "input": [
+        106,
+        24,
+        [],
+        []
+      ],
+      "seed_frame": 24295,
+      "seed_position": [
+        -3282.404052734375,
+        956.484130859375,
+        -1473.7557373046875
+      ],
+      "seed_sha256": "fa92ae84701b0c42bf89bef826c318c0cbcc1c1d1ed5e7d862ea51a826c29e33",
+      "saved_frame": 24401,
+      "position": [
+        -3282.399169921875,
+        735.9999389648438,
+        -1473.7537841796875
+      ],
+      "health_before_after": [
+        70,
+        70
+      ],
+      "magic_before_after": [
+        1,
+        1
+      ],
+      "stop": [
+        24402,
+        120060753481,
+        "frame limit reached"
+      ],
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "snapshot_sha256": "91878c400a909960bf25395a3b29e927d4203e1370701d85edee5439e5658bd8",
+      "card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "interpreted_vu_calls": 0,
+      "capture_count": 4
+    },
+    "difference_in_y": 254.61962890625
+  },
+  "reference_collapse_repeat": {
+    "input": [
+      162,
+      29,
+      [],
+      [
+        "1:lx:139:123",
+        "1:ly:0:123"
+      ]
+    ],
+    "seed_sha256": "47fe5ba8ad58bfe2ce8f81b01c845418544b604e42711df68c3721018a2eed5e",
+    "stop": [
+      23090,
+      113605246845,
+      "frame limit reached"
+    ],
+    "verified_matching_frame_hashes": {
+      "God of War_frame22939.png": "85dcf482f15c09227d8a83214bc83af1614d8321be26a8954922ae2268004eae",
+      "God of War_frame22968.png": "9ca787aa2ebb4cd65dc0c66cdb57307cacf5c05590f8d32213a7e0a3304883f3",
+      "God of War_frame22997.png": "670f3a27c1f515ad3a13c10671411b148769bfe61daba5845afb6b57e7b71fe9",
+      "God of War_frame23026.png": "bccf9ace6587c4c5284e31220f339f8211cf1ee37ce33c8d9626a0c5b61364c6",
+      "God of War_frame23055.png": "b5db3a5e95ee3f541e3b3e6db848e376a1feca55f2dd346a5b029bf02100a967",
+      "God of War_frame23084.png": "dbbf6fb22ecc2ca651f11c02584a43aab4c4fa9109721a4c7f90e5b741bd8021"
+    },
+    "snapshot_sha256": {
+      "C1143": "7137f73d5458441114bdb4765b978e21a76620650a7baaa5dd7845632104c677",
+      "C1144": "333439401ce2003a729a6b94fe016610cb5524b20047e25ace0efe8efa979439"
+    },
+    "snapshot_members_identical": 13,
+    "snapshot_members_different": [
+      "PCSX2 Internal Structures.dat",
+      "SPU2.bin",
+      "GS.bin"
+    ],
+    "position": [
+      -3089.512451171875,
+      735.9999389648438,
+      -1701.689697265625
+    ],
+    "health_before_after": [
+      83,
+      83
+    ]
+  },
+  "reference_east_route": {
+    "ref-clear-east-hop": {
+      "seed": "balcony-junction",
+      "saved_frame": 23028,
+      "position": [
+        -3021.599853515625,
+        956.8016357421875,
+        -1622.084716796875
+      ],
+      "health_before_after": [
+        83,
+        83
+      ],
+      "stop": [
+        23028,
+        113300199405,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "5e9865b550cf4c272e6fa4311e4bf57357a59b1417cc093671a10e3333bf85ce"
+    },
+    "ref-east-grip-taps": {
+      "seed": "ref-clear-east-hop",
+      "saved_frame": 23136,
+      "position": [
+        -3016.3955078125,
+        992.005615234375,
+        -1620.685791015625
+      ],
+      "health_before_after": [
+        83,
+        83
+      ],
+      "stop": [
+        23136,
+        113831572365,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "fedfa2cb1bb0e048d550e421454c9bc3fcb2d37175c9eb2d68739a935096a17f"
+    },
+    "ref-outer-hop-early": {
+      "seed": "ref-east-grip-taps",
+      "saved_frame": 23258,
+      "position": [
+        -2994.39990234375,
+        956.7985229492188,
+        -1643.7359619140625
+      ],
+      "health_before_after": [
+        83,
+        83
+      ],
+      "stop": [
+        23258,
+        114431827005,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "e06b065b100cd6dcada190c864aea6e89db5e4fc1d763f0e7de075ed7ebcfbed"
+    },
+    "ref-outer-pull-up": {
+      "seed": "ref-outer-hop-early",
+      "saved_frame": 23354,
+      "position": [
+        -2993.781494140625,
+        988.0408935546875,
+        -1645.048095703125
+      ],
+      "health_before_after": [
+        83,
+        83
+      ],
+      "stop": [
+        23354,
+        114904158525,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "95db6ed3229ca91f2fda8a411d398334420c202f30d30b0dbd2f944c55aff67c"
+    },
+    "ref-outer-far-dash": {
+      "seed": "ref-outer-pull-up",
+      "saved_frame": 23486,
+      "position": [
+        -3127.976806640625,
+        735.9999389648438,
+        -1678.263427734375
+      ],
+      "health_before_after": [
+        83,
+        79
+      ],
+      "stop": [
+        23486,
+        115553614365,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "bdfbb9b7a105e652d85786ec7a14866a4c21a2e765a884c185181688809cee52"
+    },
+    "ref-outer-toward-wall": {
+      "seed": "ref-outer-pull-up",
+      "saved_frame": 23486,
+      "position": [
+        -3022.787109375,
+        735.9999389648438,
+        -1695.4832763671875
+      ],
+      "health_before_after": [
+        83,
+        79
+      ],
+      "stop": [
+        23486,
+        115553614365,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "8a62b7025891a438f39afa5b692a3768cb66308d86ea03176a788a42adec785f"
+    },
+    "ref-outer-far-right": {
+      "seed": "ref-outer-pull-up",
+      "saved_frame": 23462,
+      "position": [
+        -3133.8203125,
+        727.9999389648438,
+        -1501.7059326171875
+      ],
+      "health_before_after": [
+        83,
+        79
+      ],
+      "stop": [
+        23462,
+        115435531485,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "a84dff5e6aa967b08ec2c7c8a877a0ae8ed2a0d0d34aa0d91dd7f3da2332371a"
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "met-north-grip-taps": {
+        "member": "native/met-north-grip-taps/end.state",
+        "sha256": "652f6ca78f116ffaa0eb6f00b6fac361f252aa35a9718c706f3e3cee0531969f",
+        "bytes": 45408077,
+        "frame": 24401,
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873"
+      },
+      "met-north-regain": {
+        "member": "native/met-north-regain/end.state",
+        "sha256": "dfe27fd87873a3b88317f4739505c7ad6cbba65b10d093f004d5adf343f78b08",
+        "bytes": 45261844,
+        "frame": 24604,
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873"
+      }
+    },
+    "pcsx2": {
+      "ref-east-grip-taps": {
+        "member": "pcsx2/ref-east-grip-taps/reference-end.p2s",
+        "sha256": "fedfa2cb1bb0e048d550e421454c9bc3fcb2d37175c9eb2d68739a935096a17f",
+        "bytes": 15872464,
+        "frame": 23136,
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      },
+      "ref-outer-pull-up": {
+        "member": "pcsx2/ref-outer-pull-up/reference-end.p2s",
+        "sha256": "95db6ed3229ca91f2fda8a411d398334420c202f30d30b0dbd2f944c55aff67c",
+        "bytes": 15383497,
+        "frame": 23354,
+        "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1144-athens-outer-plank/C1144-athens-outer-plank-proof.zip",
+    "sha256": "f892667f154f6c333409b9a1def6efcadebd3b0b165e09a91419c1dd5c0f07b8",
+    "bytes": 74664949,
+    "members": 127,
+    "trial_index": "index.json"
+  },
+  "retention": {
+    "receipt": ".work/m5-hydra-phase/2026-12-20/C1144-athens-outer-plank/scratch.retired.json",
+    "sha256": "53f1eff968f399a01147ec95c5328bb51b7039b9c3f64fffefecb4cf1abe1c03",
+    "allocated_bytes_moved_to_trash": 1457385472,
+    "budget_bytes": 1610612736
+  },
+  "reproduction": [
+    "Verify the C1143 checkpoint proof and the retained exact Metal runner. Unpack method/route.py and the controller plans into a fresh case beside C1143.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --prefix ps2-c1144-athens. --budget-mib 1536 --reserve-mib 18432. Run python3 -B <case>/route.py init.",
+    "Run python3 -B <case>/route.py <side> <plan-basename> in the recorded order. Compare terminal reasons, positions, health, captures and isolated card hashes with index.json and manifest.json.",
+    "Retain the selected private checkpoints and verify process closure before retiring scratch."
+  ],
+  "plan_order": {
+    "native": [
+      "native-corner-next",
+      "native-corner-grip",
+      "native-advance-north",
+      "native-long-viga"
+    ],
+    "pcsx2": [
+      "ref-next-square",
+      "ref-east-edge",
+      "ref-balcony-outer",
+      "ref-outer-continue"
+    ]
+  },
+  "limits": [
+    "The matching PCSX2 collapse captures establish the plank behavior. The complete terminal snapshots differ in three members.",
+    "The two native runs isolate the controller input from the same snapshot. Their final EE cycles differ by four.",
+    "The balcony and next in-game save remain open. This evidence does not qualify either campaign, real audio, window transitions or distribution."
+  ]
+}
