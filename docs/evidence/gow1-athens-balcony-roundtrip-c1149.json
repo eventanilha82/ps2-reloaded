@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "id": "C1149",
+  "date": "2026-12-25",
+  "base_commit": "a017b5b2c072bca4a055fe4d85697c7315f19034",
+  "parent": "docs/evidence/gow1-athens-harpy-hall-c1148.json",
+  "scope": "GoW I SCUS-97399. Native Harpy Hall crossing, original balcony save menu, and reciprocal persistent-card loads.",
+  "profiles": {
+    "native_runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "native_origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "native_snapshot_format": 47,
+    "native_gpu": "GS/Metal 2\u00d7 headless",
+    "native_spu2": "pcsx2",
+    "native_audio": "SDL dummy",
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "completed_route_replays": 12,
+  "verified_route_capture_hashes": 51,
+  "original_inputs_unchanged": true,
+  "route_card_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+  "route": {
+    "met-exit-104": {
+      "seed": "met-east-rib-align",
+      "input": [
+        110,
+        27,
+        [],
+        [
+          "1:lx:104:91",
+          "1:ly:0:91"
+        ]
+      ],
+      "seed_frame": 25255,
+      "saved_frame": 25365,
+      "position": [
+        -3008.589599609375,
+        992.0029907226562,
+        -1661.4200439453125
+      ],
+      "health_before_after": [
+        56,
+        56
+      ],
+      "stop": [
+        25366,
+        124803749167,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "0345a1c693f25fbbcf5bf71439cf91ab84d78b49921da94af462f87f2f974188",
+      "capture_count": 4
+    },
+    "met-upper-116": {
+      "seed": "met-exit-104",
+      "input": [
+        73,
+        24,
+        [],
+        [
+          "1:lx:116:61",
+          "1:ly:0:61"
+        ]
+      ],
+      "seed_frame": 25365,
+      "saved_frame": 25438,
+      "position": [
+        -3008.166259765625,
+        992.0007934570312,
+        -1701.2772216796875
+      ],
+      "health_before_after": [
+        56,
+        56
+      ],
+      "stop": [
+        25439,
+        125162917923,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "854cbd29e3e1a4668980fac069040eea734fd83420b92ea48b85201bbb9cae94",
+      "capture_count": 3
+    },
+    "met-takeoff-20": {
+      "seed": "met-upper-116",
+      "input": [
+        111,
+        27,
+        [
+          "21:cross:6",
+          "42:cross:6"
+        ],
+        [
+          "1:lx:112:88",
+          "1:ly:0:88"
+        ]
+      ],
+      "seed_frame": 25438,
+      "saved_frame": 25549,
+      "position": [
+        -3026.5791015625,
+        991.9999389648438,
+        -1828.4813232421875
+      ],
+      "health_before_after": [
+        56,
+        56
+      ],
+      "stop": [
+        25550,
+        125709051245,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "40bef30bd645f140d975902f781cbaedf5465a70fdd9d2a667e37bee448cd6fe",
+      "capture_count": 4
+    },
+    "met-takeoff-30": {
+      "seed": "met-upper-116",
+      "input": [
+        122,
+        30,
+        [
+          "31:cross:6",
+          "52:cross:6"
+        ],
+        [
+          "1:lx:112:98",
+          "1:ly:0:98"
+        ]
+      ],
+      "seed_frame": 25438,
+      "saved_frame": 25560,
+      "position": [
+        -3030.274169921875,
+        991.9999389648438,
+        -1833.859375
+      ],
+      "health_before_after": [
+        56,
+        56
+      ],
+      "stop": [
+        25561,
+        125763172565,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "d8d55d067d4d7425b60e9b5e95c6b8d625c4669c1bc2ee66feb5ad845d7252cc",
+      "capture_count": 5
+    },
+    "met-balcony-left": {
+      "seed": "met-takeoff-30",
+      "input": [
+        127,
+        30,
+        [],
+        [
+          "1:lx:0:101",
+          "1:ly:116:101"
+        ]
+      ],
+      "seed_frame": 25560,
+      "saved_frame": 25687,
+      "position": [
+        -3224.254638671875,
+        991.9999389648438,
+        -1786.4239501953125
+      ],
+      "health_before_after": [
+        56,
+        56
+      ],
+      "stop": [
+        25688,
+        126388027803,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "0664215127dc8f993d773cfb2210cc33986dfc1a81152656d719a90c0b26af99",
+      "capture_count": 4
+    },
+    "met-at-save-light": {
+      "seed": "met-takeoff-30",
+      "input": [
+        77,
+        25,
+        [],
+        [
+          "1:lx:0:48",
+          "1:ly:96:48"
+        ]
+      ],
+      "seed_frame": 25560,
+      "saved_frame": 25637,
+      "position": [
+        -3121.2958984375,
+        991.9999389648438,
+        -1827.843994140625
+      ],
+      "health_before_after": [
+        56,
+        56
+      ],
+      "stop": [
+        25638,
+        126142021804,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "b4cd22977920d36aeb8a9d054dc56cf533cbbceb08e81d1ec2ae9d5996454237",
+      "capture_count": 3
+    },
+    "met-save-confirm-dialog": {
+      "seed": "met-at-save-light",
+      "input": [
+        108,
+        27,
+        [
+          "8:r2:8"
+        ],
+        []
+      ],
+      "seed_frame": 25637,
+      "saved_frame": 25745,
+      "position": [
+        -3121.295166015625,
+        991.9999389648438,
+        -1827.843017578125
+      ],
+      "health_before_after": [
+        56,
+        56
+      ],
+      "stop": [
+        25746,
+        126673394762,
+        "frame limit reached"
+      ],
+      "snapshot_sha256": "1c1c2850552cfb32a1930b933fa369863a947bc31966a154cc843599fd86cc1d",
+      "capture_count": 4
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "met-balcony-left": {
+        "member": "native/met-balcony-left/end.state",
+        "sha256": "0664215127dc8f993d773cfb2210cc33986dfc1a81152656d719a90c0b26af99",
+        "bytes": 45717007,
+        "frame": 25687,
+        "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873"
+      }
+    },
+    "pcsx2": {}
+  },
+  "card_roundtrip": {
+    "native_authored_card": {
+      "member": "cards/native.ps2",
+      "sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "bytes": 8650752,
+      "input_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "title": "The Path to the Oracle",
+      "memory_card_slot": 1,
+      "file_selection": 1
+    },
+    "load-reference": {
+      "start_frame": 0,
+      "saved_frame": 2700,
+      "stop": [
+        2701,
+        13289229362,
+        "frame limit reached"
+      ],
+      "cold_boot": true,
+      "anchor": null,
+      "card_before_sha256": "3112b5a04a079805691c2eb1d8a809e8fcfe8e707d3dbcc9225932f42977985e",
+      "card_after_sha256": "3112b5a04a079805691c2eb1d8a809e8fcfe8e707d3dbcc9225932f42977985e",
+      "fresh_process_without_snapshot": true,
+      "position": [
+        -3124.24560546875,
+        991.9999389648438,
+        -1823.7410888671875
+      ],
+      "health": 82,
+      "verified_capture_count": 18,
+      "state": {
+        "member": "cards/load-reference/end.state",
+        "sha256": "2105c316019899bff57a442438d0454123f48133903314bb69ea0eefe62c8b46",
+        "bytes": 45037043,
+        "frame": 2700
+      },
+      "captures": {
+        "cards/load-reference/frames/frame_01350.ppm": "a5d07695db6603d55d65ea76807ac600387d810943c71c9e96498b05886ff6dd",
+        "cards/load-reference/frames/frame_01800.ppm": "c225668841fdc4543ffddb2a56d91ba57f545d6b5fd6e78c8af80181ef25964b",
+        "cards/load-reference/frames/frame_02550.ppm": "8ebb0f9afc22f58c907988e0faedbeb9663942fc145d58bbd4e0bc1d6d614284"
+      }
+    },
+    "write-native": {
+      "start_frame": 25745,
+      "saved_frame": 26425,
+      "stop": [
+        26426,
+        130019076366,
+        "frame limit reached"
+      ],
+      "cold_boot": false,
+      "anchor": "met-save-confirm-dialog",
+      "card_before_sha256": "36a8a0f1c220fa8e54b05a314171771b2c9498c9d71c4a7d1400a90893bfd26f",
+      "card_after_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "seed_sha256": "1c1c2850552cfb32a1930b933fa369863a947bc31966a154cc843599fd86cc1d",
+      "fresh_process_without_snapshot": false,
+      "position": [
+        -3121.276123046875,
+        991.9999389648438,
+        -1827.8355712890625
+      ],
+      "health": 56,
+      "verified_capture_count": 14,
+      "state": {
+        "member": "cards/write-native/end.state",
+        "sha256": "1b0502c732ac87ddfd45fcb26aa9554e4498d5af8299aa9ffad90221d78cc4ad",
+        "bytes": 44719405,
+        "frame": 26425
+      },
+      "captures": {
+        "cards/write-native/frames/frame_25920.ppm": "a485c1c3e7cb6fdbcb6d4d0be5a105c6959c6738cff49f176e87a36beccb5b60",
+        "cards/write-native/frames/frame_26208.ppm": "c735f7329b7b74b57d534e2b6a637adcbd746f62b9774b771cfce8d47dec8755",
+        "cards/write-native/frames/frame_26400.ppm": "0d1ad3c8418f33f5c2058baf5e22d2094bafeb1a1b30e3dbbe7d1cf2ff41ec04"
+      }
+    },
+    "load-native-reference": {
+      "start_frame": 0,
+      "saved_frame": 2700,
+      "fresh_process_without_snapshot": true,
+      "stop": [
+        2700,
+        13283999391,
+        "frame limit reached"
+      ],
+      "position": [
+        -3121.160888671875,
+        991.9999389648438,
+        -1827.77587890625
+      ],
+      "health": 56,
+      "card_before_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "card_after_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "verified_capture_count": 17,
+      "state": {
+        "member": "cards/load-native-reference/reference-end.p2s",
+        "sha256": "ecafe2cccd2866ce6219e3df5e016251e344c9a2be8da42da30e19543d61e58a",
+        "bytes": 11237727,
+        "frame": 2700
+      },
+      "captures": {
+        "cards/load-native-reference/frames/God of War_frame01350.png": "7e1f968bc16433e25e5a6486a4e9d80b6bb5a3e233396a7fae241d3bea9aa01c",
+        "cards/load-native-reference/frames/God of War_frame01800.png": "a571d16187a5031ac1040eeeb9023f6d2ca75aef1cd2825d1e4ccb755ab2102e",
+        "cards/load-native-reference/frames/God of War_frame02550.png": "e419308e43783fd742bad71e7554d23c0f3306a4ee66047923a54af42b526f7e"
+      }
+    },
+    "reference_to_native_position_distance": 0.05775319227668093,
+    "native_to_reference_position_distance_from_write": 0.12977727746980466
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1149-athens-balcony-interop/C1149-athens-balcony-interop-proof.zip",
+    "sha256": "642bd946d55f5696ad8e7ad5d5fcb34c033e517042e724253f1c6d372780da25",
+    "bytes": 74028682,
+    "members": 77,
+    "trial_index": "index.json"
+  },
+  "earlier_probe_proofs": [
+    ".work/m5-hydra-phase/2026-12-20/C1149-athens-balcony-interop/closed-probes-1.zip"
+  ],
+  "retention": [
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1149-athens-balcony-interop/closed-probes-1.json",
+      "sha256": "b660b20fcc01d3a8ef384b319631ed3c979c9e8ead2cfad86e3ece06dbb222fe",
+      "allocated_bytes_moved_to_trash": 331726848
+    },
+    {
+      "receipt": ".work/m5-hydra-phase/2026-12-20/C1149-athens-balcony-interop/scratch.retired.json",
+      "sha256": "75be1a6fd40be39a2895847d247601e209bb85a8ac70004dd042c74da15586c4",
+      "allocated_bytes_moved_to_trash": 774213632
+    }
+  ],
+  "reproduction": [
+    "Verify C1148 and the retained runner. Extract the case method and plan JSON into a fresh case beside C1148.",
+    "Reserve an owned 1,024 MiB area with at least 18,432 MiB free space and prefix ps2-c1149-athens. Run route.py init.",
+    "Run route.py native with the plan names in seed order. The accepted path is exit-line, upper-line, balcony-takeoff and save-light. Match the scene, state hashes, card signatures, and stop reasons against index.json.",
+    "Run crossload.py load-reference, crossload.py write-native and crossload.py load-native-reference. Inspect the title, the Save/Load Complete screens and the balcony after both fresh loads."
+  ],
+  "acceptance": "The Harpy Hall crossing and reciprocal balcony saves pass in the retained profiles. Full campaigns, cross-runtime timing, physical AV and final delivery have separate acceptance criteria."
+}

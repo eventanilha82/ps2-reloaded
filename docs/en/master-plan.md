@@ -1632,7 +1632,11 @@ open while independent work may continue.
   ends on the floor at the same frame and cycle, with 83 health in both
   replays. PCSX2 crosses the exit beam, writes the balcony save and loads
   the card in a fresh process. Reloaded retains a checkpoint at X −3012.16
-  and Y 992.01 at the exit-beam junction. Its crossing remains open. [C1148](../evidence/gow1-athens-harpy-hall-c1148.json).
+  and Y 992.01 at the exit-beam junction. [C1148](../evidence/gow1-athens-harpy-hall-c1148.json).
+  In C1149, Reloaded crosses the beam and lands on the balcony with 56
+  health in two jump sequences. Each runtime opens the other’s *The Path to the Oracle*
+  save from the title menu in a fresh process. Both return to the balcony
+  and preserve the loaded card hash. [C1149](../evidence/gow1-athens-balcony-roundtrip-c1149.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

@@ -1641,7 +1641,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   neutra termina no piso no mesmo quadro e ciclo, com 83 de vida nos dois
   replays. O PCSX2 atravessa o caibro, grava no balcão e carrega o cartão em
   processo novo. O Reloaded conserva um checkpoint a X −3012,16 e Y 992,01,
-  na junção do caibro de saída. A travessia nativa permanece aberta. [C1148](evidence/gow1-athens-harpy-hall-c1148.json).
+  na junção do caibro de saída. [C1148](evidence/gow1-athens-harpy-hall-c1148.json).
+  No C1149, o Reloaded atravessa o caibro e aterrissa no balcão com 56 de
+  vida em duas sequências de salto. Cada runtime abre pelo menu inicial, em um processo
+  novo, o save *The Path to the Oracle* gravado pelo outro. Ambos voltam ao
+  balcão e preservam o hash do cartão carregado. [C1149](evidence/gow1-athens-balcony-roundtrip-c1149.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

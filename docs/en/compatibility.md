@@ -707,9 +707,9 @@ damage in both. An early jump leaves Kratos hanging less than 0.003 game
 unit apart. In the next resume, Reloaded regains support at Y 992.006
 and moves 113.31 game units west with health intact. PCSX2 retains two
 additional checkpoints in separate branches, on the side platform and on
-the beam. PCSX2 later crosses the hall and loads the balcony save in a fresh
-process. Reloaded reaches the exit-beam junction. Its crossing and save
-remain open. [C1148](../evidence/gow1-athens-harpy-hall-c1148.json).
+the beam. Both runtimes later cross the hall and write *The Path to the
+Oracle* on the balcony. Each loads the other’s card in a fresh process
+and returns to the balcony. [C1149](../evidence/gow1-athens-balcony-roundtrip-c1149.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
