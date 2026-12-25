@@ -782,6 +782,13 @@ pelo `--legacy-gs` a fixture de parada do VIF. As 14 observações
 conferem nos 800 bytes, com `PS2_GS=off` e SDL dummy.
 [C1127](evidence/macos-vif-stop-package-c1127.json).
 
+O C1132 gera o ZIP ARM64 de `bfd82b3` numa árvore limpa. Na extração
+separada, o inventário confere 5.545 arquivos e a CLI passa na verificação
+da assinatura ad hoc. A atualização e o reparo a partir do C1127
+preservam 1.200 arquivos e verificam os dois caches GS/Metal. A CLI
+extraída executa a fixture de erros VIF pelo `--legacy-gs` e confere os
+1.600 bytes. [C1132](evidence/macos-vif-error-package-c1132.json).
+
 O TAR.GZ Linux x86_64 de `677d06f` abre e passa no reparo em um Debian
 amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de
 save e cache. Em outro ensaio, com ferramentas preparadas no Debian sob

@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "id": "C1132",
+  "date": "2026-12-25",
+  "scope": "Local macOS ARM64 ZIP, same-path upgrade and repair, verified Metal caches, and installed synthetic VIF error replay.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/bfd82b3ba9c461069488ea3dffc7303f13809a5e-local-C1132/ps2-reloaded-macos-arm64-1798220792622657000.zip",
+    "sha256": "61ff86d788f492678539249058d774d6c44fb3ae544420f385737d0cfe8b946e",
+    "bytes": 51275048,
+    "source_commit": "bfd82b3ba9c461069488ea3dffc7303f13809a5e",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 5545,
+    "native_gs_inputs": true,
+    "platform": "macos-aarch64",
+    "target": "aarch64-apple-darwin",
+    "source_tree": "66c38734550ca29c8b4ab200197b17a36a6098c3",
+    "launcher_sha256": "527a3efa0c9f1c504837af8be951af8942854c7d847f0ee5f1b3f889d0e0f3bb",
+    "manifest_sha256": "91ba7fea9e607519e4066d8c4c7dda579e44ae43af78c5cce825f155deed232f",
+    "vif_patch_sha256": "3ebd518c720b3b4a64377f96fbb78fd645cfdf9ad1a0c7af7b11756f9ec6cd7e",
+    "mfifo_patch_sha256": "d449461e7fbee262ff373abcdf5bb4bbac255c36e3812b07275e0acbb9861337",
+    "input_package_sha256": "7dd28150c650f1c6d9162d181adaa5a6987f6969a3cc22def0f283cfb7d58f31"
+  },
+  "predecessor": {
+    "reference": "docs/evidence/macos-vif-stop-package-c1127.json",
+    "source_commit": "b644383eb50a8d2d850b301d3d3ec3211cd1f4ba",
+    "archive_sha256": "7dd28150c650f1c6d9162d181adaa5a6987f6969a3cc22def0f283cfb7d58f31"
+  },
+  "installation": {
+    "fresh_extractions_verified": 2,
+    "same_installation_path": true,
+    "incomplete_overlay_control": {
+      "path_with_predecessor_bytes": "patches/ps2-web-recomp-vif.toml",
+      "integrity_verifier_exit": 1,
+      "repaired_from_complete_candidate": true
+    },
+    "game_cache_source": "docs/evidence/gow-retail-vif-regression-c1116.json",
+    "game_cache_check": "Default packaged verify accepts both copied GS/Metal profiles before the update, after it and after repair.",
+    "private_files_preserved_by_sha256_size_mtime_and_mode": 1200,
+    "profile_inputs_unchanged": true,
+    "profiles": {
+      "gow1": {
+        "runner_sha256": "6977534d8ec97dd9afdbed141ee2f20d6d4f8c525bb9e7ba90b2c70d7587a52d",
+        "origin_sha256": "3874d6c787b9057aae60cf717fb341e03bc6cea8e6e93aeccdb90a1d021796c5",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338"
+      },
+      "gow2": {
+        "runner_sha256": "03da173b9089fc1ee42bdd3bca237319935f6f1810f5e0cdd55f9e13d19a24af",
+        "origin_sha256": "0c8b655196b3921c6705e884ec5a31042a20ce0adf7c15f8a00cb188566e2dd3",
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98"
+      }
+    }
+  },
+  "installed_fixture": {
+    "reference": "docs/evidence/vif-command-errors-c1129.json",
+    "profile": "legacy-gs",
+    "fixture_elf_sha256": "88387c01610002d686f846e9515c0a772e95e52c22a55309e1fcb468157d5eb9",
+    "iso_sha256": "fff77329ed17af53bca1516b7454c34ba49e5ba8483421eb4dd62dff0c22343d",
+    "runner_sha256": "10874e75e26b7ca8df624d4af12b68fb60abcb0ed4101d96e753c964be496112",
+    "stage_vif_sha256": "9abbc0049ee422363fd41ef89f593f5f7db27661b7d3056ae595e49251293848",
+    "mailbox_sha256": "61a5155dcf085b430a72d9908ea0d142e59b5f8c21bf344246c89abd005b3d2c",
+    "mailbox_bytes": 1600,
+    "cases": 46,
+    "stop": [
+      2,
+      11796482,
+      "frame limit reached"
+    ],
+    "wgpu_archive_sha256": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
+    "package_inventory_preserved": true,
+    "graphics": "Web Recomp, headless, PS2_GS=off",
+    "audio": "SDL dummy",
+    "verified_local_bootstrap_archive": {
+      "path": ".cache/wgpu-native-macos-aarch64-v29.0.1.1.zip",
+      "bytes": 13733288,
+      "sha256": "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e",
+      "matches_executed_archive": true
+    }
+  },
+  "validation_commands": {
+    "successes": 31,
+    "expected_refusals": 1,
+    "processes_reaped": 32
+  },
+  "limits": [
+    "Prepared macOS host. The clean extraction has its own installation path and pinned local source inputs.",
+    "The two commercial caches were verified by the packaged CLI. The synthetic fixture runs through the explicit legacy profile.",
+    "User-host installation, final CI, Apple notarization, and physical GPU/audio checks retain separate acceptance."
+  ],
+  "reproduction": [
+    "Restore recipe.md and the four drivers from the proof at .work/m7-closeout/<date>/<case>.",
+    "Use the recorded clean revision, verified C1127 ZIP, C1116 retail caches, C1058 copy helper and C1054 source seed helper. Follow the exact reserve, produce, consume, guest and seal commands in recipe.md.",
+    "The guest driver verifies the pinned wgpu archive from .cache, builds and runs the packaged fixture through --legacy-gs, and writes its bootstrap receipt for the seal.",
+    "Retain the exact package, evidence and sealed ZIP before retiring the disposable scratch."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1132-macos-vif-error-package/C1132-macos-vif-error-package-proof.zip",
+    "bytes": 114521,
+    "sha256": "0fe3ffd28d24745d8045be539a71cb5f69cf5a55676993cd2128dadeabd50b0e",
+    "members": 108
+  }
+}

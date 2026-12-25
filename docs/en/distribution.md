@@ -783,6 +783,13 @@ runs the VIF stop fixture through `--legacy-gs`. All 800 bytes match
 across 14 observations, with `PS2_GS=off` and SDL dummy.
 [C1127](../evidence/macos-vif-stop-package-c1127.json).
 
+C1132 builds the ARM64 ZIP from a clean `bfd82b3` checkout. In a separate
+extraction, all 5,545 managed files match and the CLI passes ad hoc
+signature verification. Upgrading and repairing from C1127 preserves
+1,200 files and verifies both GS/Metal caches. The extracted CLI runs
+the VIF error fixture through `--legacy-gs` and matches all 1,600 bytes.
+[C1132](../evidence/macos-vif-error-package-c1132.json).
+
 The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
 in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save
 and cache markers. In a separate test on prepared Debian under Rosetta,
