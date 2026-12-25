@@ -849,6 +849,18 @@ headless Vulkan/Lavapipe at 1× and 2× with dummy audio.
 [ARM64 ZIP](../evidence/macos-mfifo-package-c1140.json) ·
 [Linux TAR.GZ](../evidence/linux-mfifo-package-c1141.json).
 
+The ARM64 ZIP from `266d241` carries the depth fix into the Metal
+component built by the extracted installation. Strict verification
+passes for the launcher and signed package dependencies. The test
+detects a changed Metal recipe and restores it by reapplying the ZIP
+while preserving the save marker. The default CLI updates both GoWs
+and verifies their cards. GoW I loads *The Path to the Oracle* from
+the menu and GoW II resumes Rhodes. Updating the cache through the same
+CLI with `compile-vu` cuts interpreted calls from 2,608 to zero when
+loading the balcony save. The replay preserves cycles, the whole state,
+18 captures and the card. The test uses ad hoc signing and dummy audio.
+[C1150](../evidence/macos-metal-alpha-package-c1150.json).
+
 C1056 uses an extraction of the TAR.GZ from `677d06f` to verify and reopen the
 GoW I and GoW II caches built by `5e4574b`. The CLI preserves six cache
 and persistence files per game and repeats the cycles and counters in

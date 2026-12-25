@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "id": "C1150",
+  "date": "2026-12-25",
+  "revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "scope": "Local macOS ARM64 package, isolated extraction and repair, physical Metal fixtures and protected headless retail runs.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1150/ps2-reloaded-macos-arm64-1798236965523212000.zip",
+    "sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3",
+    "bytes": 51368518,
+    "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 5567,
+    "native_gs_inputs": true,
+    "platform": "macos-aarch64",
+    "target": "aarch64-apple-darwin",
+    "source_tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+    "launcher_sha256": "cfa14c3a6e1c1479877b4fc7832e542a2eeda1179ff6f02d652617e38b563f07",
+    "manifest_sha256": "9542b9ff325efa2e85a502faf6194e069f7ee472da9a5b815959277e04cbe5c4",
+    "input_package_sha256": "8d2fb5e862f28a1215656ccbb064c490d2a1a14a1e1d09aa588f88475eb92f71",
+    "alpha_recipe_sha256": "dfa5c8ac8ca51e4dd44e30bd7738e70a41447ae2c9b4e9f08bd8c36d00b396f0",
+    "mfifo_patch_sha256": "7dcd60ba429e8dbc798fbc72d3d6e04027bf8515e3a273ca4994ce53cb5eda58"
+  },
+  "host": {
+    "architecture": "arm64",
+    "macos": "27.2.1",
+    "code_signing_identities": 0
+  },
+  "candidate_receipt": {
+    "file": "dist/ci/macos-arm64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1150/candidate-receipt.json",
+    "sha256": "74db827f43c70b20bdbdeb567c4da05fc1d9de9489b018785a40c6442b64ba3f"
+  },
+  "predecessor": {
+    "reference": "docs/evidence/macos-mfifo-package-c1140.json",
+    "archive_sha256": "8d2fb5e862f28a1215656ccbb064c490d2a1a14a1e1d09aa588f88475eb92f71"
+  },
+  "metal_correction": "docs/evidence/metal-alpha-test-depth-c1146.json",
+  "installation": {
+    "scope": "Prepared Apple Silicon Mac, checkout reads and network denied for consumer processes",
+    "signatures": {
+      "bin/ps2-reloaded": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "cfa14c3a6e1c1479877b4fc7832e542a2eeda1179ff6f02d652617e38b563f07"
+      },
+      "share/gs-macos/lib/libbrotlicommon.1.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "1422180cea6ccf23875d18b0b043d49d43566c750af0b123c21c8eb97cf0c7c9"
+      },
+      "share/gs-macos/lib/libbrotlidec.1.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "9552b5224a03b01c179e72f810b2859bf49d36cd32ad3af7880618edfa13b5bf"
+      },
+      "share/gs-macos/lib/libfreetype.6.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "1bf70387c4ef59accba8116c847cb87d2018ded2672db551686b95dce4c5d931"
+      },
+      "share/gs-macos/lib/libjpeg.8.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "14f622f5c236df60a7f97b3146785497f990a39f0481d4a53ccc0e5cb8a0df3d"
+      },
+      "share/gs-macos/lib/libpng16.16.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "90d0355e32b2a6bda0d9556b7f93b7c0cadc99815944ba83145c901b4787ae73"
+      },
+      "share/gs-macos/lib/libsharpyuv.0.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "0de28035c9e770feee00c84fbb023b96c572ef06e86b52aa4a009a9c87462c1f"
+      },
+      "share/gs-macos/lib/libwebp.7.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "d052b4517bb0183a40165f41d9b0d29a90cea9709bd586d477ca1f35fa557a9e"
+      },
+      "share/gs-macos/lib/libzstd.1.dylib": {
+        "architectures": [
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "e2847c4613b386683c234913ae3b7b04299254096caf7616e3b3cd9bb97a39ab"
+      },
+      "share/macos-build-tools/cmake/bin/cmake": {
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "8d3300a1116ef2d6f29c48d8dcb309eb44ef4dc034b13c97f983e5a51bba6f00"
+      },
+      "share/macos-build-tools/ninja/bin/ninja": {
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ],
+        "strict_signing_check": "passed",
+        "sha256": "037167562f254a82367a484586263f49cb603272f0f255e935145788aa945f6f"
+      }
+    },
+    "local_signing_identities": 0,
+    "altered_recipe_refused_and_repaired": "patches/pcsx2-metal-alpha-depth.toml",
+    "preserved_upgrade_marker_sha256": "2c9aa73ef49b982267269d3f2c87f405ddf3c42b85057490effdec0078bb4a08"
+  },
+  "synthetic": {
+    "profile": {
+      "runner_sha256": "66c57ce890297d048fb59a20940226815870a0bf745390132cab74c96ff9bab3",
+      "runner_origin_sha256": "3d0e6e9b1c1cdd28d794528c8b2ea711c3a91b2b37236c5f88068159c83ba172",
+      "component_origin_sha256": "734756b522ad5e496ea0a6462ad40879a49b846befb46685774477a140384d2b",
+      "active_tree_sha256": "c4cb35409d395bd349af65295590081a986e914faa635ac01eb4a157cd4dc295",
+      "device_sha256": "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65",
+      "state_checks_sha256": "a122ff3b5d71b8e2053c3b50d0e003fd0ccf9f1a3da75bc0c065e62bb501b91f",
+      "component_library_sha256": "da7ef032e9a2a67a93e779f4d7acec3edf3275147d6e9b325e6d1f9e10197a16",
+      "shader_libraries": {
+        "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+        "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+      }
+    },
+    "default_run": {
+      "scale": 2,
+      "stop": [
+        2,
+        11796482,
+        "frame limit reached"
+      ],
+      "GS": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "vu1_interpreted_calls": 0,
+      "runtime_log_sha256": "32fa2bf70686c967c2dda6be910004344c30ffaa69a0e6176bbf7ad45cb7f8bc"
+    },
+    "card_sha256": "47ebe237a3987f843fc19b0f801ce1edc1690768ef6b18e4b03a12ca6b298358",
+    "iso_sha256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+    "mfifo_mailbox_sha256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+    "mailbox_bytes": 784,
+    "gs_checks": {
+      "passed": true,
+      "scope": "Own headless original-GS native component, encoded state size, physical targets and fresh-process continuation; no guest, physical AV or FPS acceptance.",
+      "alignment": {
+        "passed": true,
+        "cases": 96,
+        "paths": 3,
+        "offsets": 16,
+        "split": true,
+        "checks": 291
+      },
+      "destination_alpha": {
+        "passed": true,
+        "backend": "metal",
+        "cases": 24,
+        "pixels_per_case": 4096,
+        "fetch_enabled_cases": 24,
+        "fetch_disabled_cases": 0
+      },
+      "alpha_test_fail": {
+        "passed": true,
+        "backend": "metal",
+        "cases": 24,
+        "words_per_plane": 4096
+      },
+      "cases": [
+        {
+          "scale": 1,
+          "serialized_bytes": 5980595,
+          "whole_continuation_equal": true
+        },
+        {
+          "scale": 4,
+          "serialized_bytes": 32754864,
+          "whole_continuation_equal": true
+        }
+      ],
+      "executable_SHA256": "a122ff3b5d71b8e2053c3b50d0e003fd0ccf9f1a3da75bc0c065e62bb501b91f",
+      "goal_complete": false
+    },
+    "alpha_cases": 24,
+    "alpha_color_differences": 0,
+    "alpha_depth_differences": 0,
+    "adapter_messages_filtered_from_counter_log": true,
+    "audio": "SDL dummy"
+  },
+  "retail": {
+    "profiles": {
+      "gow1": {
+        "profile": {
+          "runner_sha256": "fc59a0305d239639e03a0564b204e3d0b577f4f210477c2442621fc96dd0720c",
+          "runner_origin_sha256": "060943bf9b8440f8f28395aca79d7fa63ec3a83e26779a6c946888ff58311b2a",
+          "component_origin_sha256": "734756b522ad5e496ea0a6462ad40879a49b846befb46685774477a140384d2b",
+          "active_tree_sha256": "c4cb35409d395bd349af65295590081a986e914faa635ac01eb4a157cd4dc295",
+          "device_sha256": "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65",
+          "state_checks_sha256": "a122ff3b5d71b8e2053c3b50d0e003fd0ccf9f1a3da75bc0c065e62bb501b91f",
+          "component_library_sha256": "da7ef032e9a2a67a93e779f4d7acec3edf3275147d6e9b325e6d1f9e10197a16",
+          "shader_libraries": {
+            "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+            "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+            "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+          }
+        },
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "parent_origin_sha256": "a0a491b8ed5ec9e462fab0bf17f60f0a844ec71ce12ad9b70e9ba9899cc900f4",
+        "protected_files": 13,
+        "preserved_generated_units": 138,
+        "preserved_discovery_files": 366,
+        "preserved_runtime_headers": 13,
+        "package_default_boots": [
+          {
+            "scale": 1,
+            "stop": [
+              600,
+              2955006364,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63189384,
+              4692616,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "3e67355c95fef4c74178a4e4e166cd34f70d10af8816982e5cb5c4bc1bf92b4a"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              600,
+              2955006364,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63189384,
+              4835886,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "e9f0a6aa1813300051e7368d22f23e11db14bf3bed5d68f8097b9b2a45c2a23f"
+          },
+          {
+            "scale": 4,
+            "stop": [
+              600,
+              2955006364,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63189384,
+              4835886,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "05582e1599424f14c43711706a55161ec62465bcfc60cefb92c3faeb4af5fca6"
+          }
+        ],
+        "headless_gameplay_2x": {
+          "stop": [
+            2701,
+            13289229366,
+            "frame limit reached"
+          ],
+          "state_sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125",
+          "state_bytes": 44762454,
+          "runner_sha256": "fc59a0305d239639e03a0564b204e3d0b577f4f210477c2442621fc96dd0720c",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "frame_hashes": {
+            "frame_00150.ppm": "eb6ef5331231f21503911ee15845e79d0a5573672a2ccacb9701fa0e373d779b",
+            "frame_00300.ppm": "f5c4b68daedd6a7256a7441e1e2a29bb2a3d21de00f9a0c90e3af5371d591cc9",
+            "frame_00450.ppm": "f0fd97edcd0d0cd3b09811bec9af2ceccc27755f47d814ab2b97add4a85bb99d",
+            "frame_00600.ppm": "dda85696fd8b13f9e9b9d72ad1cc9c4f39b9edc17984cf39cb7e0f3c634d2d71",
+            "frame_00750.ppm": "fbaded6a78907a53487c734de3f1b10ef93790abeb057b4ce8bd7bf842b759fa",
+            "frame_00900.ppm": "bf51ff5ea6933d4795d4a8715a9e472de9516091bf45083321ae847c8462e0b3",
+            "frame_01050.ppm": "6c7c2cfdad16496f4d514152c452984c9afa088104d89613486aaf2f81c93490",
+            "frame_01200.ppm": "3c280fc3a1fc57827ff61ba572a24d8de62e5302db5d884a5402f9c9ce2e22f2",
+            "frame_01350.ppm": "00478089a2f236657f82413924fc8f27aae6da2ddd2f8534f3b4bc45f93aa64b",
+            "frame_01500.ppm": "bd5575980d8e86ca67f2ef44b88828677ba93565e496f14cba9323fb186b4f6e",
+            "frame_01650.ppm": "a35f6dcd1653844ab721e51f9f9db468b4bd8845628de966d8a86b3dfd9e9694",
+            "frame_01800.ppm": "5cbf16e71d8297183a3a9286151c7e9dda0c22926154405fad1f8e1118a2335c",
+            "frame_01950.ppm": "e3914ae3c29e6b9fe7a41024699891621cc232e9c847de7d619c7dd77165bdfc",
+            "frame_02100.ppm": "53ef8595a71f0c8a7850bc35fcbfe17e44333c4ab41a1ebff5b9bce4026a3a65",
+            "frame_02250.ppm": "1e184a42aa4278e4fd87339c69d2149b596c5fda4c19f95e7341fd4265f1afb0",
+            "frame_02400.ppm": "3fa3fd3c373cb3f022242fa18f13fe1aecaba41379c9c56f2fcf2ebbdcca1dd4",
+            "frame_02550.ppm": "99cf2e42c50f73d07e79e2be8f6f3c726f1f44685ad612803ac31ad05d00e2aa",
+            "frame_02700.ppm": "5038d2aa7813537ee1a181f2c069aa8289fcf39301f60ed83955a290bc4fcb84"
+          },
+          "GS": [
+            2701,
+            316280847,
+            22667088,
+            0
+          ],
+          "vu1_interpreted_calls": 2608,
+          "runtime_log_sha256": "2a4b99ceecbd3606b0a4b58fc2cd211565b1d38697fca8c9ef74088b603c202d",
+          "vu1_recording": {
+            "9D1318478722E06E_07D8.bin": {
+              "bytes": 16384,
+              "sha256": "377fc3cf21cfa57803e8abd9e56bb474f7c2f5d0e2f96a4819145328d06ab8a5"
+            }
+          },
+          "fresh_boot": true,
+          "position": [
+            -3121.214111328125,
+            991.9999389648438,
+            -1827.80224609375
+          ],
+          "position_distance_from_C1149": 0.05939595705909469,
+          "health": 56,
+          "snapshot_format": 46
+        }
+      },
+      "gow2": {
+        "profile": {
+          "runner_sha256": "46f209269762e50267a99f2b2c02d50537f527e0eb23980648763dc794a375bd",
+          "runner_origin_sha256": "ef4bc157ef8e74101b7f3caf7432e84b54452135c9a01490955e8387fe676615",
+          "component_origin_sha256": "734756b522ad5e496ea0a6462ad40879a49b846befb46685774477a140384d2b",
+          "active_tree_sha256": "c4cb35409d395bd349af65295590081a986e914faa635ac01eb4a157cd4dc295",
+          "device_sha256": "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65",
+          "state_checks_sha256": "a122ff3b5d71b8e2053c3b50d0e003fd0ccf9f1a3da75bc0c065e62bb501b91f",
+          "component_library_sha256": "da7ef032e9a2a67a93e779f4d7acec3edf3275147d6e9b325e6d1f9e10197a16",
+          "shader_libraries": {
+            "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+            "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+            "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+          }
+        },
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "parent_origin_sha256": "24af243e176ae42f74700e924598882f7051e1c64ce18087b11e38c224c7fb55",
+        "protected_files": 12,
+        "preserved_generated_units": 157,
+        "preserved_discovery_files": 457,
+        "preserved_runtime_headers": 13,
+        "package_default_boots": [
+          {
+            "scale": 1,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1370966,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "ddcb359870e52edcad5b9d21a2ae969c8fd6940e18ed0a4b7349317b0af392fc"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1378322,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "998541f3484bfc94b3acb005d894e30a9db01505bd7ff780a6e8817c22963d83"
+          },
+          {
+            "scale": 4,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1378322,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "7da652d89bd75840bf8789b287076bf3192e4c295d2eb580c1e467002cbd31b9"
+          }
+        ],
+        "headless_gameplay_2x": {
+          "stop": [
+            3361,
+            16536508562,
+            "frame limit reached"
+          ],
+          "state_sha256": "600ad4a8fdbacb73ff6548a7a636ade51c5f3c5366778af943ce7e3566149547",
+          "state_bytes": 45838833,
+          "runner_sha256": "46f209269762e50267a99f2b2c02d50537f527e0eb23980648763dc794a375bd",
+          "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+          "frame_hashes": {
+            "frame_02700.ppm": "a1da93fb2b954262d910f05d74a3a7664ace0b680d2392e563a6ebae0cc62fd6",
+            "frame_03000.ppm": "9de5e3a642d288ea8f7a89d5fdb9c786adebd05c2139227b7d7476af924c51a2",
+            "frame_03300.ppm": "183452e31dcd3413bceee6ab29fac6e90060c906d2af5de241e0c88c2d630e81"
+          },
+          "GS": [
+            3361,
+            526409920,
+            54251383,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "1aa90a7a36bda7321ca0db523ea2d946dc506db86b36cff8704f3d7e2b871588",
+          "fresh_boot": false,
+          "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+          "start_frame": 2400,
+          "frames_from_seed": 960,
+          "input_events": 0
+        }
+      }
+    },
+    "audio_driver": "SDL dummy",
+    "seed_archive_sha256": "697b340213e4dc5284e797b7ba113a8783f3527f7a7c58a049d66f358e14ecc4",
+    "native_authored_card_proof_sha256": "642bd946d55f5696ad8e7ad5d5fcb34c033e517042e724253f1c6d372780da25",
+    "same_component_origin_as_synthetic": true
+  },
+  "gow1_incremental_vu": {
+    "baseline_runner_sha256": "fc59a0305d239639e03a0564b204e3d0b577f4f210477c2442621fc96dd0720c",
+    "updated_profile": {
+      "runner_sha256": "2ed7b25d748a88f0baebafc3df63d15e3e5a2b700675529be4799f869eb09d35",
+      "runner_origin_sha256": "93b00eee6731a175bb1883a78a8dd828e50325d13283d2d78c91dbfc5e25843e",
+      "component_origin_sha256": "734756b522ad5e496ea0a6462ad40879a49b846befb46685774477a140384d2b",
+      "active_tree_sha256": "c4cb35409d395bd349af65295590081a986e914faa635ac01eb4a157cd4dc295",
+      "device_sha256": "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65",
+      "state_checks_sha256": "a122ff3b5d71b8e2053c3b50d0e003fd0ccf9f1a3da75bc0c065e62bb501b91f",
+      "component_library_sha256": "da7ef032e9a2a67a93e779f4d7acec3edf3275147d6e9b325e6d1f9e10197a16",
+      "shader_libraries": {
+        "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+        "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+      }
+    },
+    "recordings": {
+      "9D1318478722E06E_07D8.bin": "377fc3cf21cfa57803e8abd9e56bb474f7c2f5d0e2f96a4819145328d06ab8a5"
+    },
+    "old_origin_sha256": "060943bf9b8440f8f28395aca79d7fa63ec3a83e26779a6c946888ff58311b2a",
+    "interpreted_vu1_before": 2608,
+    "interpreted_vu1_after": 0,
+    "same_graphics_counters": true,
+    "same_stop": true,
+    "frame_differences": [],
+    "same_ee_ram": true,
+    "baseline_ee_ram_sha256": "4f731eb4f9eae58fb3465daf991a38ed936f7e8650581b95ba4f48f318118ad5",
+    "updated_ee_ram_sha256": "4f731eb4f9eae58fb3465daf991a38ed936f7e8650581b95ba4f48f318118ad5",
+    "same_snapshot": true,
+    "unchanged_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+    "observation": {
+      "stop": [
+        2701,
+        13289229366,
+        "frame limit reached"
+      ],
+      "state_sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125",
+      "state_bytes": 44762454,
+      "runner_sha256": "2ed7b25d748a88f0baebafc3df63d15e3e5a2b700675529be4799f869eb09d35",
+      "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "frame_hashes": {
+        "frame_00150.ppm": "eb6ef5331231f21503911ee15845e79d0a5573672a2ccacb9701fa0e373d779b",
+        "frame_00300.ppm": "f5c4b68daedd6a7256a7441e1e2a29bb2a3d21de00f9a0c90e3af5371d591cc9",
+        "frame_00450.ppm": "f0fd97edcd0d0cd3b09811bec9af2ceccc27755f47d814ab2b97add4a85bb99d",
+        "frame_00600.ppm": "dda85696fd8b13f9e9b9d72ad1cc9c4f39b9edc17984cf39cb7e0f3c634d2d71",
+        "frame_00750.ppm": "fbaded6a78907a53487c734de3f1b10ef93790abeb057b4ce8bd7bf842b759fa",
+        "frame_00900.ppm": "bf51ff5ea6933d4795d4a8715a9e472de9516091bf45083321ae847c8462e0b3",
+        "frame_01050.ppm": "6c7c2cfdad16496f4d514152c452984c9afa088104d89613486aaf2f81c93490",
+        "frame_01200.ppm": "3c280fc3a1fc57827ff61ba572a24d8de62e5302db5d884a5402f9c9ce2e22f2",
+        "frame_01350.ppm": "00478089a2f236657f82413924fc8f27aae6da2ddd2f8534f3b4bc45f93aa64b",
+        "frame_01500.ppm": "bd5575980d8e86ca67f2ef44b88828677ba93565e496f14cba9323fb186b4f6e",
+        "frame_01650.ppm": "a35f6dcd1653844ab721e51f9f9db468b4bd8845628de966d8a86b3dfd9e9694",
+        "frame_01800.ppm": "5cbf16e71d8297183a3a9286151c7e9dda0c22926154405fad1f8e1118a2335c",
+        "frame_01950.ppm": "e3914ae3c29e6b9fe7a41024699891621cc232e9c847de7d619c7dd77165bdfc",
+        "frame_02100.ppm": "53ef8595a71f0c8a7850bc35fcbfe17e44333c4ab41a1ebff5b9bce4026a3a65",
+        "frame_02250.ppm": "1e184a42aa4278e4fd87339c69d2149b596c5fda4c19f95e7341fd4265f1afb0",
+        "frame_02400.ppm": "3fa3fd3c373cb3f022242fa18f13fe1aecaba41379c9c56f2fcf2ebbdcca1dd4",
+        "frame_02550.ppm": "99cf2e42c50f73d07e79e2be8f6f3c726f1f44685ad612803ac31ad05d00e2aa",
+        "frame_02700.ppm": "5038d2aa7813537ee1a181f2c069aa8289fcf39301f60ed83955a290bc4fcb84"
+      },
+      "GS": [
+        2701,
+        316280847,
+        22667088,
+        0
+      ],
+      "vu1_interpreted_calls": 0,
+      "runtime_log_sha256": "c7555640d7bacff65091a252735b91e4ff2909ab92f297b58300021d8d371712",
+      "fresh_boot": true,
+      "position": [
+        -3121.214111328125,
+        991.9999389648438,
+        -1827.80224609375
+      ],
+      "position_distance_from_C1149": 0.05939595705909469,
+      "health": 56,
+      "snapshot_format": 46
+    }
+  },
+  "processes": {
+    "completed": 66,
+    "expected_refusals": 2
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1150-macos-metal-alpha-package/C1150-macos-metal-alpha-package-proof.zip",
+    "sha256": "d89653c5940a84bfd1dce8fd44d3f52c92267700cdae5d8382e82aaf50ecaccf",
+    "bytes": 19116328,
+    "files": 234
+  },
+  "retention": {
+    "receipt": ".work/m7-closeout/2026-12-25/C1150-macos-metal-alpha-package/scratch.retired.json",
+    "receipt_sha256": "0c5b97e113f4aa4b4338eab3bccbaa3cc9eddd0df0768200a4224fc6854cddc6",
+    "allocated_bytes_moved_to_trash": 2605772800
+  },
+  "reproduction": [
+    "Use the verified C1140 ARM64 archive as the packaged input. Reserve an owned 4 GiB scratch area with an 18 GiB free-space reserve and prefix ps2-c1150-mac.",
+    "On the clean source revision, run the retained produce.py, consume.py prepare and consume.py synthetic. The alpha counter parser removes only observed Metal adapter diagnostics before reading the rows.",
+    "Run retail.py with the local C1125 profile, C1035 checkpoints, C1149 native-authored card and the two original local ISOs. Verify and refresh through the extracted package launcher.",
+    "Run warm.py to compile the captured VU1 recording using the extracted CLI and repeat the same GoW I card load. Compare the interpreted calls, EE RAM, captures and card hash."
+  ],
+  "acceptance": "The prepared Mac accepts the local ad hoc candidate. Physical AV, clean-host distribution, native CI, and the trust policy for signed releases retain separate acceptance criteria."
+}

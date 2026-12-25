@@ -3214,6 +3214,8 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Os modos de falha `KEEP`, `FB_ONLY`, `ZB_ONLY` e `RGB_ONLY` passam em
   1×, 2× e 4×, com comparação exata de cor e profundidade na VRAM.
   [C1146](evidence/metal-alpha-test-depth-c1146.json).
+  O componente recompilado pela extração ARM64 do C1150 confirma os 24
+  casos de cor e Z e a retomada integral de estado em 1× e 4×. [C1150](evidence/macos-metal-alpha-package-c1150.json).
   No C806, repetir a cinemática de Atenas com o valor de `SMODE1` da
   referência numa cópia do checkpoint muda a captura de 1280×960 para
   1280×896 e elimina a faixa inferior na amostra. Os dois ensaios nativos
@@ -3643,6 +3645,11 @@ esticar a saída não atende ao critério.
   com Vulkan/Lavapipe e áudio dummy.
   [C1140](evidence/macos-mfifo-package-c1140.json) ·
   [C1141](evidence/linux-mfifo-package-c1141.json).
+  O C1150 gera o ZIP ARM64 de `266d241`, confere as assinaturas locais
+  após a extração e testa o reparo da receita Metal. A CLI comum atualiza
+  os perfis dos dois GoWs, reabre em 1×, 2× e 4× e preserva os cartões.
+  Em Metal 2×, GoW I carrega o save do balcão pelo menu inicial e
+  GoW II retoma o checkpoint de Rhodes. O teste usa SDL dummy. [C1150](evidence/macos-metal-alpha-package-c1150.json).
   No Windows, o fluxo padrão com ISO sintética passa em Direct3D 12/WARP
   em VM preparada. [C1063](evidence/windows-native-default-warm-c1063.json).
   O C1145 liga a fixture de MFIFO à qualificação do ZIP Windows a partir
