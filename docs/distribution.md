@@ -789,6 +789,17 @@ preservam 1.200 arquivos e verificam os dois caches GS/Metal. A CLI
 extraída executa a fixture de erros VIF pelo `--legacy-gs` e confere os
 1.600 bytes. [C1132](evidence/macos-vif-error-package-c1132.json).
 
+O C1136 empacota a correção de espera do Metal em um ZIP ARM64 de
+`b8cb4dd`. A extração confere os 5.549 arquivos e a assinatura ad hoc.
+A atualização do C1132 no mesmo caminho conserva 1.200 arquivos privados
+dos dois GoWs. O verificador rejeita uma sobreposição com o header Metal
+antigo e aceita o reparo pelo ZIP íntegro. A CLI instalada atualiza os
+dois runners pelo `refresh-runtime` padrão, usando o AOT registrado e
+as fontes do pacote. Seis aberturas sem janela em Metal 1×, 2× e 4×
+completam 600 quadros cada, com os cartões preservados. A sonda de
+superfície compilada na instalação reproduz os três snapshots do C1135.
+[C1136](evidence/macos-metal-drawable-package-c1136.json).
+
 O TAR.GZ Linux x86_64 de `677d06f` abre e passa no reparo em um Debian
 amd64 limpo em RAM. A atualização de `67a9c62` preserva os marcadores de
 save e cache. Em outro ensaio, com ferramentas preparadas no Debian sob

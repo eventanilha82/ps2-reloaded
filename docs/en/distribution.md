@@ -790,6 +790,17 @@ signature verification. Upgrading and repairing from C1127 preserves
 the VIF error fixture through `--legacy-gs` and matches all 1,600 bytes.
 [C1132](../evidence/macos-vif-error-package-c1132.json).
 
+C1136 packages the Metal wait fix in the ARM64 ZIP from `b8cb4dd`.
+Extraction verifies all 5,549 files and the ad hoc signature. Upgrading
+C1132 at the same path preserves 1,200 private files across both GoWs.
+The verifier rejects an overlay with the old Metal header and accepts
+the repair from the intact ZIP. The installed CLI refreshes both runners
+through the default `refresh-runtime` path using the registered AOT inputs
+and the package sources. Six headless Metal boots at 1×, 2× and 4× each
+complete 600 frames and preserve the cards. The surface fixture built in
+the installed copy reproduces all three C1135 snapshots.
+[C1136](../evidence/macos-metal-drawable-package-c1136.json).
+
 The Linux x86_64 TAR.GZ of `677d06f` opens and passes repair on a clean,
 in-memory Debian amd64 guest. Upgrading from `67a9c62` preserves the save
 and cache markers. In a separate test on prepared Debian under Rosetta,

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | The ARM64 ZIP and Linux x86_64 TAR.GZ from `bfd82b3` pass package, upgrade and repair checks. The latest tested Windows ZIP is from `677d06f`. Final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | The ARM64 ZIP from `b8cb4dd` and Linux x86_64 TAR.GZ from `bfd82b3` pass local package, upgrade and repair checks. The latest tested Windows ZIP is from `677d06f`. Final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3533,8 +3533,10 @@ stretched output does not satisfy the requirement.
 
 - [ ] Bring the accepted backend and its pinned GPU sources/resources into
   dependency preparation and consumer packaging, with verified install/update.
-  The three local native-default candidates use `677d06f`. Installation,
-  runtime and distribution results are recorded for each target.
+  The three local candidates aligned at `677d06f` have evidence per target.
+  The ARM64 ZIP from `b8cb4dd` refreshes and reopens both GoWs from cache
+  in headless Metal at 1×, 2× and 4× through the default profile.
+  [C1136](../evidence/macos-metal-drawable-package-c1136.json).
   The Linux TAR.GZ from `bfd82b3` repeats the default profile's build,
   resume and virtual window on Vulkan/Lavapipe. [C1134](../evidence/linux-x86-delivery-package-c1134.json).
   On Windows, the ordinary synthetic ISO flow passes in Direct3D 12/WARP
@@ -3560,6 +3562,9 @@ stretched output does not satisfy the requirement.
   across both profiles. The separate extraction builds and runs the VIF
   fixture through `--legacy-gs` and matches all 800 bytes.
   [C1127](../evidence/macos-vif-stop-package-c1127.json).
+  In C1136, the upgrade to `b8cb4dd` verifies all 5,549 files in the ARM64
+  ZIP. Repair after rejecting the old Metal header preserves both prepared
+  profiles and their cards. [C1136](../evidence/macos-metal-drawable-package-c1136.json).
   C1128 recreates a clean, offline Debian amd64 guest and verifies launch
   and repair of the C1055 control TAR.GZ. C1134 repeats the test with the
   `bfd82b3` package, verifies 1,519 files and qualifies the upgrade from

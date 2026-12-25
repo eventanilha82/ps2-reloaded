@@ -18,6 +18,11 @@ created by the `5e4574b` package. All four 1× and 2× boots complete 1,500
 frames in GS/Metal, preserve the cards and repeat the reference cycles and
 counters. [C1058](../evidence/macos-retail-default-cache-c1058.json).
 
+The macOS ZIP from `b8cb4dd` refreshes both Metal runners through the
+default CLI and preserves the cards. Six headless boots at 1×, 2× and 4×
+each complete 600 frames with the same cycles and qwords as the control
+boots. [C1136](../evidence/macos-metal-drawable-package-c1136.json).
+
 In the Linux TAR.GZ `677d06f`, `verify` and `run` reopen both GoW profiles
 registered by the `5e4574b` package. Each game completes 600 frames at 1× and
 2× from cache, preserves its card, and repeats the previous Vulkan/Lavapipe

@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "id": "C1136",
+  "date": "2026-12-25",
+  "revision": "b8cb4dd8f5142f7a6b1fc73ce523f77104cdb985",
+  "scope": "Native-default ARM64 ZIP with the reviewed Metal drawable fix, isolated same-path repair, default CLI refresh and boots of both retail profiles, and an installed Metal surface fixture.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/b8cb4dd8f5142f7a6b1fc73ce523f77104cdb985-local-C1136/ps2-reloaded-macos-arm64-1798223780510826000.zip",
+    "sha256": "fab0a6a634b972940f0254b8cfedf2875f7d7e4f803520373d7cbf7f3606dcbb",
+    "bytes": 51290413,
+    "source_commit": "b8cb4dd8f5142f7a6b1fc73ce523f77104cdb985",
+    "source_worktree_dirty": false,
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "files": 5549,
+    "native_gs_inputs": true,
+    "platform": "macos-aarch64",
+    "target": "aarch64-apple-darwin",
+    "source_tree": "ef61757292a763ad4c6a031df487f0dca8909481",
+    "launcher_sha256": "527a3efa0c9f1c504837af8be951af8942854c7d847f0ee5f1b3f889d0e0f3bb",
+    "manifest_sha256": "040ab031c67b16eb88dd0a8dc8c9428689f6daf68590b5ebd3fc93475c3a2920",
+    "metal_header_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+    "predecessor_metal_header_sha256": "756f5aaa7254969030cd3097ddfee076b04b70d4cd3b8807f1dd4e540bf88ca1",
+    "metal_surface_fixture_sha256": "39c20a124c487aca5b60bc88f31d1bd81751335b3c4f2f3b2da0a83f14a32773",
+    "input_package_sha256": "61ff86d788f492678539249058d774d6c44fb3ae544420f385737d0cfe8b946e"
+  },
+  "predecessor": {
+    "reference": "docs/evidence/macos-vif-error-package-c1132.json",
+    "revision": "bfd82b3ba9c461069488ea3dffc7303f13809a5e",
+    "sha256": "61ff86d788f492678539249058d774d6c44fb3ae544420f385737d0cfe8b946e"
+  },
+  "installation": {
+    "fresh_extractions_verified": 2,
+    "same_install_path": true,
+    "stale_managed_header_refused_and_repaired": "native/gs_wgpu/MetalDrawableHandoff.h",
+    "private_files_preserved_through_update_and_repair": 1200,
+    "old_private_files_preserved_after_runtime_refresh": 1198,
+    "producer_checkout_and_retired_sources_denied": true,
+    "network": "denied",
+    "local_seed_preparation": {
+      "rea-launcher-sdk": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+      "ps2-web-recomp": "e026b971324068773eed88bf502437de9e581b6b",
+      "SDL2": "5d249570393f7a37e037abf22cd6012a4cc56a71",
+      "PS2Float.cpp": "2fa504d2ec7fbad7c3c7a40ea0e106f67e19321d46c2b6c54328327be53f5511",
+      "PS2Float.h": "2c7a6550a756f2e8e994ef5027ec67c4ed7cb07f81490da209a2f8e34d7b6b68",
+      "BitUtils.h": "6b669c934089c13d7ceb8df54f12e12651dcfc5495ef0165a52215ce3d44192e"
+    }
+  },
+  "execution": {
+    "cache_reference": "docs/evidence/gow-retail-vif-errors-c1130.json",
+    "ordinary_cli": [
+      "verify",
+      "refresh-runtime",
+      "run"
+    ],
+    "backend": "GS/Metal",
+    "headless": true,
+    "audio_driver": "dummy",
+    "runtime_refreshes": 2,
+    "games": {
+      "gow1": {
+        "replaced_runner": "b6696842b5bf3459fb856a8bad17a75db941f9899c1cb7846ac95d63264662e1",
+        "previous_runner": "5f968284afe5866e5349f759b0236714c602b6ad4c096a0c9c2294f2bdd9db07",
+        "replaced_origin": "5b4f3cff29a74584e1407370c99b186747fe85ea9bb707f962ed56b61040ab3e",
+        "previous_origin": "7af38b9997e3b4c6035e86ebb9b3121c6a2300c186111ae9f9a9a689747c0c43",
+        "component_origin": "26812439d2a4a1460ce9aada957d148212664ecae33deb24d540867b8e841579",
+        "component_header_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+        "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+        "discovery_files": 366,
+        "generated_files": 138,
+        "runtime_headers": 13,
+        "aot_archive_sha256_before_after": [
+          "99b290b7fe7abaa3a4d0f20ab60ddceaf55c4b5ab3d7a1b6991b6210c5de5a07",
+          "ec946a9e67986660bcf2063d52f9688567a617913c3053fc95bd3a9cb23f1350"
+        ],
+        "snapshot_format": 46,
+        "gs_session_format": 5,
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "baseline_2x": {
+          "scale": 2,
+          "stop": [
+            600,
+            2955006365,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            63331839,
+            4846808,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "3c9e183358085698f4d4c87ffd2d59574ce21b0b1d86649ddb1fa5ef2c0d84b7"
+        },
+        "reopens": [
+          {
+            "scale": 1,
+            "stop": [
+              600,
+              2955006365,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63331839,
+              4703202,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "d95acf3393183f08eb8ec37744669510ea4eb5deb58620cb5ad8bf342e7803d5"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              600,
+              2955006365,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63331839,
+              4846808,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "3861787334d388186246396b7d8a47d27edd0a676bbb0e85ebcfeb8d516646ea"
+          },
+          {
+            "scale": 4,
+            "stop": [
+              600,
+              2955006365,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              63331839,
+              4846808,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "3ce6d8d5a2713eb22c4d1e89294329ddbe1caa179da0511a3faa2d4295734c2b"
+          }
+        ],
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4"
+      },
+      "gow2": {
+        "replaced_runner": "a40d05a0c2f9f3166f5c433192d60f1a3e00703173ed8cdfcd018d69b61af698",
+        "previous_runner": "121eec3891d96d452bbd335cc01c4ef26effacbe59572f44544862bb2deaa783",
+        "replaced_origin": "f54c91e8a986c303f5288a8fe6088bb7602c562b74f3a05a73c4a7f508b0f882",
+        "previous_origin": "869984ce15e23962e91f715cb97da89fa20b65aaf679bde78b2fc8ed0f4f278d",
+        "component_origin": "26812439d2a4a1460ce9aada957d148212664ecae33deb24d540867b8e841579",
+        "component_header_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+        "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+        "discovery_files": 457,
+        "generated_files": 157,
+        "runtime_headers": 13,
+        "aot_archive_sha256_before_after": [
+          "c7ab75b4e09d2dbe3e4d5b023809cdc6b09ddf245b5e39b190a05e3d1a0ed262",
+          "d1317d7ede637d5a6845c2dc1c52f13c0cbba698d32e20b40d038bbe6b6940e4"
+        ],
+        "snapshot_format": 46,
+        "gs_session_format": 5,
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "baseline_2x": {
+          "scale": 2,
+          "stop": [
+            600,
+            2955006362,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            81177650,
+            1378322,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "7da23f08d69ccda20cafcb3f1b882b7bd91999f145e7dcd31ac69a9cd778b114"
+        },
+        "reopens": [
+          {
+            "scale": 1,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1370966,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "28a6770c8d1b6c98141685f9cb2d97ec46f3076924ce0e6c8ac6432e36710f1b"
+          },
+          {
+            "scale": 2,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1378322,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "97e8fb7672a225569c189d373dd544b3072c028a29edd3aa59cc57f518b78eff"
+          },
+          {
+            "scale": 4,
+            "stop": [
+              600,
+              2955006362,
+              "frame limit reached"
+            ],
+            "GS": [
+              600,
+              81177650,
+              1378322,
+              0
+            ],
+            "vu1_interpreted_calls": 0,
+            "runtime_log_sha256": "4db3cbe2c09ba628591823d5b7f2e32c7184b2f9a1b9544e65139de272516a55"
+          }
+        ],
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+      }
+    },
+    "previous_cached_boots": 2,
+    "refreshed_cached_boots": 6,
+    "total_boot_frames": 4800,
+    "offline_boot_completed_gpu_commands": {
+      "gow1": {
+        "predecessor_2x": {
+          "completed_command_ms": 1408.858038,
+          "completed_command_ms_per_guest_frame": 2.34809673
+        },
+        "refreshed": {
+          "1": {
+            "completed_command_ms": 1165.46146,
+            "completed_command_ms_per_guest_frame": 1.9424357666666667
+          },
+          "2": {
+            "completed_command_ms": 1577.236543,
+            "completed_command_ms_per_guest_frame": 2.6287275716666665
+          },
+          "4": {
+            "completed_command_ms": 2295.353581,
+            "completed_command_ms_per_guest_frame": 3.825589301666666
+          }
+        }
+      },
+      "gow2": {
+        "predecessor_2x": {
+          "completed_command_ms": 1397.042292,
+          "completed_command_ms_per_guest_frame": 2.32840382
+        },
+        "refreshed": {
+          "1": {
+            "completed_command_ms": 732.028419,
+            "completed_command_ms_per_guest_frame": 1.2200473649999999
+          },
+          "2": {
+            "completed_command_ms": 1395.808417,
+            "completed_command_ms_per_guest_frame": 2.3263473616666666
+          },
+          "4": {
+            "completed_command_ms": 1931.237745,
+            "completed_command_ms_per_guest_frame": 3.218729575
+          }
+        }
+      }
+    }
+  },
+  "installed_surface": {
+    "reference": "docs/evidence/metal-stale-drawable-wait-c1135.json",
+    "scales": {
+      "1": {
+        "result": {
+          "unavailable_ms": 4.45975,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 8.966792,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "drawable_worker_wait_bounded": true,
+          "stale_drawable_rejected": true,
+          "stale_drawable_epoch_64_takes_ms": 0.000875,
+          "stale_drawable_resize_64_takes_ms": 0.000792,
+          "window_created": false,
+          "audio_device_opened": false
+        },
+        "snapshot_sha256": "e16181a7c75a00ffff1f2fa667dc7d99a1ee698b97a20dc059e9cc1cc074b5ca",
+        "test_sha256": "8aebc9db0bc8138cadc04b996ea6157d2572bb47e86429b53b22164a865a6808"
+      },
+      "2": {
+        "result": {
+          "unavailable_ms": 3.717209,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 8.960834,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "drawable_worker_wait_bounded": true,
+          "stale_drawable_rejected": true,
+          "stale_drawable_epoch_64_takes_ms": 0.000791,
+          "stale_drawable_resize_64_takes_ms": 0.000833,
+          "window_created": false,
+          "audio_device_opened": false
+        },
+        "snapshot_sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8",
+        "test_sha256": "8aebc9db0bc8138cadc04b996ea6157d2572bb47e86429b53b22164a865a6808"
+      },
+      "4": {
+        "result": {
+          "unavailable_ms": 3.692583,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 8.951833,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195565,
+          "owner_stop_detached": true,
+          "drawable_worker_wait_bounded": true,
+          "stale_drawable_rejected": true,
+          "stale_drawable_epoch_64_takes_ms": 0.00175,
+          "stale_drawable_resize_64_takes_ms": 0.008166,
+          "window_created": false,
+          "audio_device_opened": false
+        },
+        "snapshot_sha256": "c76fa41ac2abd8009b3a1d05020356a5886439e5a4b81d8a793bcaf2a5d76f1f",
+        "test_sha256": "8aebc9db0bc8138cadc04b996ea6157d2572bb47e86429b53b22164a865a6808"
+      }
+    },
+    "package_derived_dylib_hashes": {
+      "libfreetype.6.dylib": "eab85831c03523fa9f7d831aa1343e9f92255cf1facddba3aacfc5b33db0557f",
+      "libpng16.16.dylib": "435d8a5e3e312353e374f3096f54e94659f629136bc3f1c9b6268cc24934ac24",
+      "libjpeg.8.dylib": "46bb770712a5c75f4a6c36d6313025e929010e67dbdc415206e02140598de5d3",
+      "libzstd.1.dylib": "2436b4f523699171a7d1d4de96c74adde852de66629fd3ad2ea994f716fc6c69",
+      "libwebp.7.dylib": "41e51a61e7c027a7fa2cc7216674ef4e2ae7f77269d9dbfe3570325fa30d314f",
+      "libsharpyuv.0.dylib": "099b4a26c790e59b1253dc5b076b7fef6d255434a369d1e6445e772a9d5d91ff",
+      "libbrotlidec.1.dylib": "8ce8d21f8af817c8aec78db674dac454b08af5eb73301fa5d182b6e6e2dc1b2c",
+      "libbrotlicommon.1.dylib": "96ebce99c0c51aac6beaab5366c74454e17e04500eaef5548d9e761515ead8f8"
+    }
+  },
+  "validation_commands": {
+    "successes": 42,
+    "expected_refusals": 3,
+    "processes_reaped": 45
+  },
+  "retention": {
+    "scratch_budget_bytes": 3221225472,
+    "allocated_bytes_moved_to_trash": 1881497600,
+    "receipt": ".work/m7-closeout/2026-12-25/C1136-macos-metal-drawable-package/scratch.retired.json",
+    "receipt_sha256": "dd8da595bffa5c0b5442faef158cca36861a16d23a4c62ee9694dc820fcf6ebc"
+  },
+  "reproduction": [
+    "Restore the four drivers and the two archived helpers. Use the recorded clean ARM64 revision and the verified predecessor ZIP.",
+    "From the project root, reserve the case scratch with scripts/validation_scratch.py reserve using --prefix ps2-c1136-mac. --budget-mib 3072 --reserve-mib 18432. Run python3 -B produce.py.",
+    "Run python3 -B consume.py with the C1130 retired test profiles and original read-only ISOs available. It verifies both extractions, overlays the new ZIP and checks repair after replacing a managed header with the old bytes.",
+    "Run python3 -B rebuild.py with the pinned local PS2 Web Recomp seeds. It prepares the packaged dependencies offline, refreshes the native runners through the default CLI, runs at 1x, 2x and 4x, and repeats the C1135 surface fixture built from the package.",
+    "Run python3 -B seal.py. After verifying the final ZIP and the proof, retire the disposable scratch with the existing guard."
+  ],
+  "limits": [
+    "Prepared Apple Silicon Mac with installed compiler tools and separately supplied, pinned offline PS2 Web Recomp source inputs.",
+    "The boots use the existing game inputs and private cards. They cover cache and runtime compatibility and the test surface, with no visible game window or physical audio device.",
+    "The asynchronous GPU timer accumulates completed commands during headless boot. Display frame times and sustained gameplay require their own measurements.",
+    "Apple Developer ID/notarization when applicable, clean user-host acceptance, hardware audio/window validation, and CI of the final delivery revision remain separate."
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1136-macos-metal-drawable-package/C1136-macos-metal-drawable-package-proof.zip",
+    "sha256": "27b3ffcb3e5786c012f7266227de03d8322f5a16a28398a764380a73d9470e09",
+    "bytes": 163900,
+    "members": 156
+  }
+}

@@ -19,6 +19,11 @@ criados pelo pacote `5e4574b`. Os quatro boots em 1× e 2× completam
 1.500 quadros cada em GS/Metal, conservam os cartões e repetem os
 ciclos e contadores de referência. [C1058](evidence/macos-retail-default-cache-c1058.json).
 
+No ZIP macOS `b8cb4dd`, a CLI atualiza os dois runners Metal pelo fluxo
+padrão e mantém os cartões. As seis aberturas sem janela em 1×, 2× e 4×
+completam 600 quadros por execução, com os mesmos ciclos e qwords das
+aberturas de controle. [C1136](evidence/macos-metal-drawable-package-c1136.json).
+
 No TAR.GZ Linux `677d06f`, `verify` e `run` reabrem os perfis dos dois
 GoWs registrados pelo pacote `5e4574b`. Cada jogo completa 600 quadros em
 1× e 2× pelo cache, conserva o cartão e repete os ciclos e contadores do
