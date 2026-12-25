@@ -1596,6 +1596,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   travessia deixam o próximo save em aberto. A sonda do Reloaded no
   sandbox para no quadro zero ao inicializar Metal.
   [C1121](evidence/gow1-athens-rafter-corridor-c1121.json).
+  O C1133 retoma os checkpoints preservados e confere nove replays em
+  Metal 2× e três no PCSX2. O Reloaded avança mais 69,11 unidades a oeste
+  mantendo a altura da viga e 70 de vida. Nas tentativas seguintes, as
+  capturas mostram dano antes da queda. O salto alcança a borda da fonte
+  e a retomada neutra termina no piso. O balcão e o save seguinte seguem
+  abertos. [C1133](evidence/gow1-athens-west-resume-c1133.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

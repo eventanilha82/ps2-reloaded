@@ -1,0 +1,415 @@
+{
+  "format": 1,
+  "id": "C1133",
+  "date": "2026-12-25",
+  "scope": "GoW I rafter controller replays on the retained C1120 Metal 2\u00d7 runner and pinned headless PCSX2. Each run uses a test card.",
+  "seed_evidence": [
+    "docs/evidence/gow1-athens-west-rafter-turn-c1120.json",
+    "docs/evidence/gow1-athens-rafter-corridor-c1121.json"
+  ],
+  "controlled_trials": {
+    "native": 9,
+    "pcsx2": 3
+  },
+  "measurements": {
+    "native": {
+      "west-junction-near": {
+        "seed": "west-first-hop",
+        "inputs": [
+          152,
+          32,
+          [],
+          [
+            "1:lx:0:124"
+          ]
+        ],
+        "frame": 24095,
+        "position": [
+          -3310.28759765625,
+          735.9999389648438,
+          -1425.9595947265625
+        ],
+        "seed_position": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "health": 68,
+        "health_before": 70,
+        "stop": [
+          24096,
+          118555196763,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "00bd8fd5a379a4c86d034078dabc4da11dd538634fcaae0798222898268e2e8d"
+      },
+      "west-junction-far": {
+        "seed": "west-first-hop",
+        "inputs": [
+          312,
+          48,
+          [],
+          [
+            "1:lx:0:278"
+          ]
+        ],
+        "frame": 24255,
+        "position": [
+          -3345.852783203125,
+          735.9999389648438,
+          -1424.5518798828125
+        ],
+        "seed_position": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "health": 68,
+        "health_before": 70,
+        "stop": [
+          24256,
+          119342415967,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "cf5b96891e1b4ba77917f60d9624c36f2230b6d24dbdb0090b079a112678b1f0"
+      },
+      "west-ledge-settle": {
+        "seed": "west-junction-evade",
+        "inputs": [
+          72,
+          24,
+          [],
+          []
+        ],
+        "frame": 24167,
+        "position": [
+          -3349.699462890625,
+          735.9999389648438,
+          -1361.0433349609375
+        ],
+        "seed_position": [
+          -3378.259033203125,
+          787.7632446289062,
+          -1361.0472412109375
+        ],
+        "health": 62,
+        "health_before": 62,
+        "stop": [
+          24168,
+          118909445402,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "336e8397e76fe04cf5d4b00d848747c6ede57cd0703abad65ef2458d5e279203"
+      },
+      "west-junction-guard": {
+        "seed": "west-first-hop",
+        "inputs": [
+          152,
+          32,
+          [
+            "23:l1:88"
+          ],
+          [
+            "1:lx:0:124"
+          ]
+        ],
+        "frame": 24095,
+        "position": [
+          -3251.581787109375,
+          735.9999389648438,
+          -1341.234130859375
+        ],
+        "seed_position": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "health": 68,
+        "health_before": 70,
+        "stop": [
+          24096,
+          118555196762,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "6489eee22dd136189df4f45d34202586fab1bf35ad6fa61a9762e4db28be1b68"
+      },
+      "west-junction-evade": {
+        "seed": "west-first-hop",
+        "inputs": [
+          152,
+          32,
+          [
+            "30:cross:6",
+            "49:cross:6"
+          ],
+          [
+            "1:lx:0:124"
+          ]
+        ],
+        "frame": 24095,
+        "position": [
+          -3378.259033203125,
+          787.7632446289062,
+          -1361.0472412109375
+        ],
+        "seed_position": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "health": 62,
+        "health_before": 70,
+        "stop": [
+          24096,
+          118555196765,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "bb3264e442303bea68ff77950836ea3c7ebb00e434070b8d7d9679e232ba15fe"
+      },
+      "west-idle": {
+        "seed": "fresh",
+        "inputs": [
+          52,
+          24,
+          [],
+          []
+        ],
+        "frame": 23867,
+        "position": [
+          -3159.682373046875,
+          992.0062255859375,
+          -1441.7587890625
+        ],
+        "seed_position": [
+          -3159.687744140625,
+          992.0062866210938,
+          -1441.7427978515625
+        ],
+        "health": 70,
+        "health_before": 70,
+        "stop": [
+          23868,
+          117433409403,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "0f175c1fd0e410329280c6fbdd2bc425f5d8ab4dc4e387f3fc3bb64bc9ee6cc2"
+      },
+      "west-short-walk": {
+        "seed": "fresh",
+        "inputs": [
+          52,
+          24,
+          [],
+          [
+            "1:lx:0:38"
+          ]
+        ],
+        "frame": 23867,
+        "position": [
+          -3173.42431640625,
+          992.0062255859375,
+          -1441.5491943359375
+        ],
+        "seed_position": [
+          -3159.687744140625,
+          992.0062866210938,
+          -1441.7427978515625
+        ],
+        "health": 70,
+        "health_before": 70,
+        "stop": [
+          23868,
+          117433409402,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "c384d2125c8121807be6a913b112a5f23bc37fb3280fe71d63ab3a9b29406f8b"
+      },
+      "west-long-walk": {
+        "seed": "fresh",
+        "inputs": [
+          102,
+          24,
+          [],
+          [
+            "1:lx:0:86"
+          ]
+        ],
+        "frame": 23917,
+        "position": [
+          -3205.421630859375,
+          992.0062255859375,
+          -1441.0426025390625
+        ],
+        "seed_position": [
+          -3159.687744140625,
+          992.0062866210938,
+          -1441.7427978515625
+        ],
+        "health": 70,
+        "health_before": 70,
+        "stop": [
+          23918,
+          117679415404,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "1f81e7d4f61efb6671dce313632bcd85031bbcce425ee76c4040c85267b332ef"
+      },
+      "west-first-hop": {
+        "seed": "fresh",
+        "inputs": [
+          128,
+          26,
+          [
+            "1:cross:6",
+            "18:cross:6"
+          ],
+          [
+            "1:lx:0:112"
+          ]
+        ],
+        "frame": 23943,
+        "position": [
+          -3228.802001953125,
+          992.0062255859375,
+          -1440.7532958984375
+        ],
+        "seed_position": [
+          -3159.687744140625,
+          992.0062866210938,
+          -1441.7427978515625
+        ],
+        "health": 70,
+        "health_before": 70,
+        "stop": [
+          23944,
+          117807338523,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "dee6b88493db04698501eee6912be89235d61d8bf571fbe9955ca749d62d88be"
+      }
+    },
+    "pcsx2": {
+      "ref-wall-align": {
+        "seed": "historical-west",
+        "inputs": [
+          44,
+          24,
+          [],
+          [
+            "1:lx:0:12"
+          ]
+        ],
+        "frame": 22488,
+        "position": [
+          -3287.514404296875,
+          904.1492919921875,
+          -1425.460693359375
+        ],
+        "seed_position": [
+          -3278.897705078125,
+          992.0062255859375,
+          -1435.8131103515625
+        ],
+        "health": 85,
+        "health_before": 86,
+        "stop": [
+          22488,
+          110643334605,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "acfb6d7e8e183ada2ccf77ce49f89b888e185320b389c06ef70b68da3beaa200"
+      },
+      "ref-wall-up": {
+        "seed": "historical-west",
+        "inputs": [
+          65,
+          24,
+          [],
+          [
+            "1:lx:0:8",
+            "10:ly:0:45"
+          ]
+        ],
+        "frame": 22509,
+        "position": [
+          -3318.874267578125,
+          919.6983642578125,
+          -1449.861328125
+        ],
+        "seed_position": [
+          -3278.897705078125,
+          992.0062255859375,
+          -1435.8131103515625
+        ],
+        "health": 85,
+        "health_before": 86,
+        "stop": [
+          22509,
+          110746657125,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "2e9043224d2dc2c31b821e57a5bbbeb9f7618d91ec8295105e675a9ad57d6105"
+      },
+      "ref-center-west": {
+        "seed": "beam-center",
+        "inputs": [
+          102,
+          24,
+          [],
+          [
+            "1:lx:0:86"
+          ]
+        ],
+        "frame": 23942,
+        "position": [
+          -3117.60009765625,
+          936.55029296875,
+          -1390.748779296875
+        ],
+        "seed_position": [
+          -3099.617431640625,
+          992.0062255859375,
+          -1428.2508544921875
+        ],
+        "health": 88,
+        "health_before": 89,
+        "stop": [
+          23942,
+          117797189085,
+          "frame limit reached"
+        ],
+        "snapshot_sha256": "c6ff60d6b20e8c2e68c8661a9ad83d9807c5e405c6e7df18e707fd382ff91c61"
+      }
+    }
+  },
+  "native_west_advance_at_same_height": 69.11426,
+  "continuation_checkpoints": {
+    "native": {
+      "west-first-hop": {
+        "member": "native/west-first-hop/end.state",
+        "sha256": "dee6b88493db04698501eee6912be89235d61d8bf571fbe9955ca749d62d88be",
+        "bytes": 45316948,
+        "frame": 23943
+      }
+    },
+    "pcsx2": {
+      "ref-wall-up": {
+        "member": "pcsx2/ref-wall-up/reference-end.p2s",
+        "sha256": "2e9043224d2dc2c31b821e57a5bbbeb9f7618d91ec8295105e675a9ad57d6105",
+        "bytes": 15524545,
+        "frame": 22509
+      }
+    }
+  },
+  "limits": [
+    "The headless runtimes resume different checkpoint paths. Timing equivalence retains separate validation.",
+    "The crossing onto the upper balcony and the next save remain open. The native fountain position falls to the floor under neutral input."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1133-athens-west-resume/C1133-athens-west-resume-proof.zip",
+    "sha256": "2cec9d1119a662d85aea35eebd7d5e9162b6a3d72c89df9a87a08e4d0a6fc500",
+    "bytes": 39501269,
+    "members": 21,
+    "trial_index": "index.json"
+  }
+}
