@@ -3586,6 +3586,11 @@ stretched output does not satisfy the requirement.
   [C1141](../evidence/linux-mfifo-package-c1141.json).
   On Windows, the ordinary synthetic ISO flow passes in Direct3D 12/WARP
   in a prepared VM. [C1063](../evidence/windows-native-default-warm-c1063.json).
+  C1145 wires the MFIFO fixture into Windows ZIP qualification through
+  the extracted CLI. The probe already matches all 784 bytes at 1× and
+  2× from the extracted Metal and Lavapipe packages. WARP execution
+  awaits CI on the delivery revision.
+  [C1145](../evidence/native-package-mfifo-gate-c1145.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

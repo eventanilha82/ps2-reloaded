@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import package_common as common
 import package_framework as package
+import package_mfifo_smoke as mfifo
 import package_recovery_smoke as recovery
 from gs_incremental_smoke import json_result
 from native_test_process import windows_job
@@ -38,6 +39,35 @@ def own_header(target):
 
 
 class NativePackageTests(unittest.TestCase):
+    def test_mfifo_requires_the_software_adapter_and_exact_mailbox(self):
+        reference = json.loads((ROOT / mfifo.REFERENCE).read_text(encoding='utf-8'))
+        layout = reference['layout']
+        words = [int(word, 16) for word in reference['mailbox_words']]
+        expected = struct.pack(f'<{len(words)}I', *words)
+        card = (ROOT / 'owned-fixture-card.ps2').resolve()
+        peek = [f'[peek] {layout["mailbox"] + 4 * i:08X}: ' +
+                ' '.join(f'{word:08X}' for word in words[i:i + 4]) for i in range(0, len(words), 4)]
+        log = '\n'.join([
+            '[GS/direct3d12-adapter] flags=2 adapter_luid=00000000:00000001 device_luid=00000000:00000001',
+            '[gpu] internal scale: requested=2 effective=2 backend=GS/direct3d12',
+            f'[mc] card in slot 1: {card}', '[spu2] backend=web-recomp',
+            *peek, '[ee] stopped after 2 frames, 11796482 cycles: frame limit reached',
+            '[GS/direct3d12] frames=2 qwords=0 primitives=0 host_errors=0',
+            '[host-lifecycle] GS and surface destroyed on owner', 'EXPLICIT_STOP: AOT GS/direct3d12 returned result=0',
+        ])
+        options = {'backend': 'direct3d12', 'scale': 2, 'card': card}
+        result = mfifo.observe(log, layout, expected, **options)
+        self.assertEqual((result['mailbox_bytes'], result['mailbox_SHA256']), (784, reference['mailbox_sha256']))
+        for source, replacement, reason in (
+            ('flags=2', 'flags=0', 'software D3D12 adapter'),
+            ('device_luid=00000000:00000001', 'device_luid=00000000:00000002', 'software D3D12 adapter'),
+            ('11796482 cycles', '11796483 cycles', 'expected native run'),
+            (peek[-1], peek[-1][:-8] + f'{words[-1] ^ 1:08X}', 'mailbox differs in 1/784 bytes'),
+        ):
+            with self.subTest(reason=reason):
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    mfifo.observe(log.replace(source, replacement), layout, expected, **options)
+
     @unittest.skipUnless(shutil.which('cargo'), 'requires Cargo')
     def test_packaged_rust_flags_preserve_effective_cargo_config(self):
         cargo = [shutil.which('cargo')]

@@ -228,6 +228,11 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   matches the 784 bytes at 1× and 2× with dummy audio.
   [C1140](../evidence/macos-mfifo-package-c1140.json) ·
   [C1141](../evidence/linux-mfifo-package-c1141.json).
+  C1145 adds this fixture to qualification of the extracted Windows ZIP
+  with WARP. The probe runs at 1× and 2× and binds the receipts and logs
+  to the package. The four Metal and Lavapipe runs match all 784 bytes
+  and stop on the same cycle. The Windows proof awaits CI on the delivery
+  revision. [C1145](../evidence/native-package-mfifo-gate-c1145.json).
   C1054 verifies the ordinary CLI from the ARM64 ZIP
   `677d06f` with GS/Metal as the default. The offline extraction builds
   the own ISO, verifies and reopens it, cancels and retries VU compilation,

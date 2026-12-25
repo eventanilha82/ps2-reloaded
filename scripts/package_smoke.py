@@ -30,7 +30,8 @@ def retain_native_reports(consumer, work, *, failed=False):
     reports = ('run-*/result.json', 'run-*/**/*-process.json',
                'run-*/cli-options/result.json', 'run-*/cli-options/*-cleanup.json',
                'Estado */result.json', 'Estado */native-result.json',
-               'incremental/result.json', 'incremental/processes.json', 'incremental/interrupted-update.json')
+               'incremental/result.json', 'incremental/processes.json', 'incremental/interrupted-update.json',
+               'mfifo/result.json', 'mfifo/*-process.json', 'mfifo/*-runtime.log')
     diagnostics = ('run-*/native-ISO-build.stderr', 'run-*/state/builds/native-*/build.log',
                    'run-*/state/builds/native-*/games/*/explore.log') if failed else ()
     for study in consumer.glob('*/.work/consumer-native-proof'):

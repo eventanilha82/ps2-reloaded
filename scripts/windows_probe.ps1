@@ -548,8 +548,26 @@ if ($packageReport.passed -ne $true -or $packageReport.platform -ne 'windows-x86
     $packageReport.native_incremental.report.passed -ne $true -or
     $packageReport.native_incremental.report.actual_mid_build_cancellation.cancelled_after_prepare -ne $true -or
     $packageReport.native_ISO_consumer.reports.Count -ne 2 -or
+    $packageReport.native_ISO_consumer.mfifo.report.passed -ne $true -or
+    $packageReport.native_ISO_consumer.mfifo.report.observations.Count -ne 2 -or
+    $packageReport.native_ISO_consumer.mfifo.report.package_revision -cne $packageReport.source_commit -or
     $packageReport.native_ISO_consumer.extracted_CLI_SHA256 -cne $packageReport.launcher_SHA256) {
     throw 'Incomplete extracted native framework package candidate proof.'
+}
+$mfifoDirectory = Join-Path $work 'framework-package/native-reports/mfifo'
+$mfifo = $packageReport.native_ISO_consumer.mfifo
+if ((Get-FileHash -LiteralPath (Join-Path $mfifoDirectory 'result.json') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $mfifo.report_SHA256) {
+    throw 'Retained MFIFO report differs from the package receipt.'
+}
+foreach ($observation in $mfifo.report.observations) {
+    $runtimeLog = Join-Path $mfifoDirectory "reopen-$($observation.scale)x-runtime.log"
+    if ((Get-FileHash -LiteralPath $runtimeLog -Algorithm SHA256).Hash.ToLowerInvariant() -cne $observation.log_SHA256) {
+        throw 'Retained MFIFO runtime log differs from the verified run.'
+    }
+}
+if ($env:GITHUB_OUTPUT) {
+    $relative = [IO.Path]::GetRelativePath($repo, $mfifoDirectory).Replace('\', '/')
+    [IO.File]::AppendAllText($env:GITHUB_OUTPUT, "mfifo_evidence_directory=$relative`n", $utf8)
 }
 $readerRevision = (Invoke-ProbeStep -Name 'ISO-reader-commit' -Executable (Get-Command git.exe).Source -Arguments @(
     '-C', (Join-Path $repo 'third_party/ps2-web-recomp'), 'rev-parse', 'HEAD')).Trim()

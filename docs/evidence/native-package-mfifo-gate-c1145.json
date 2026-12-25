@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "C1145",
+  "date": "2026-12-25",
+  "scope": "One package MFIFO smoke, verified on the previously qualified Metal and Lavapipe archives. Windows native package qualification invokes the same script.",
+  "base_commit": "a1907a5cb262a8a1c830ff022a9385904a104d1c",
+  "package_revision": "5726095e6aebf34a9983a67fb32420acc04a261f",
+  "script": {
+    "path": "scripts/package_mfifo_smoke.py",
+    "sha256": "95907ba1b46a76b11304efaef86d49a8c728e53aae40885ffa96fc72852842ac"
+  },
+  "fixture": {
+    "reference": "tests/fixtures/vif-mfifo-indirect-reference.json",
+    "ISO_SHA256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+    "ELF_SHA256": "414af2c6c52faf37209d71fe108bfef7e6c4e13f0ad0c402da39404ca5f42f78",
+    "expected_dmac_source_SHA256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c"
+  },
+  "macos": {
+    "package_evidence": "docs/evidence/macos-mfifo-package-c1140.json",
+    "archive_SHA256": "8d2fb5e862f28a1215656ccbb064c490d2a1a14a1e1d09aa588f88475eb92f71",
+    "host": "macOS ARM64, real Metal and dummy audio",
+    "platform": "macos-aarch64",
+    "backend": "metal",
+    "package_native_default": true,
+    "launcher_SHA256": "c17fc51d57ddc4d0b2109b232bd8b3bc3cd0175b082fc25046942e4c371a397f",
+    "runner_SHA256": "30e6f6b4cf6b8fe18c151bf98deb24518253459ee50a2d65818f11eeb704cedc",
+    "observations": [
+      {
+        "scale": 1,
+        "frames": 2,
+        "cycles": 11796482,
+        "reason": "frame limit reached",
+        "mailbox_bytes": 784,
+        "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "log_SHA256": "afecd08443036b0182b2c7c4346a3442eef9a24d18c2463a2c38983ead29dc60"
+      },
+      {
+        "scale": 2,
+        "frames": 2,
+        "cycles": 11796482,
+        "reason": "frame limit reached",
+        "mailbox_bytes": 784,
+        "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "log_SHA256": "cdcfe576b6cd2860147768051bc7d639bd901bb07af52a8460e3efab52444427"
+      }
+    ]
+  },
+  "linux": {
+    "package_evidence": "docs/evidence/linux-mfifo-package-c1141.json",
+    "archive_SHA256": "8d06161ccf8d00719c8f87c5ce745bdacf2b86cc6c95229f04a49f3408b91a0e",
+    "host": "Debian 12.15 amd64 under Rosetta, Vulkan/Lavapipe and dummy audio",
+    "prepared_source_disk_unchanged": true,
+    "platform": "linux-x86_64",
+    "backend": "vulkan",
+    "package_native_default": true,
+    "launcher_SHA256": "cbee83abade23827d586cb9c7684d166a6f8cc0e7069fbd768ed735525710cf0",
+    "runner_SHA256": "85895c887cae221bfaac1c0876f7684a8d5965f312bc8cd1b42f21574dccded5",
+    "observations": [
+      {
+        "scale": 1,
+        "frames": 2,
+        "cycles": 11796482,
+        "reason": "frame limit reached",
+        "mailbox_bytes": 784,
+        "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "log_SHA256": "fc52d2627d82a88d203bc98f8ce7c206632b87309857c0a4ef31f12e1dacd848"
+      },
+      {
+        "scale": 2,
+        "frames": 2,
+        "cycles": 11796482,
+        "reason": "frame limit reached",
+        "mailbox_bytes": 784,
+        "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "log_SHA256": "697b8b778f2f4f1f65bab1ca05c6319324f2251bdbba5ade1928eddd66b2fde6"
+      }
+    ]
+  },
+  "windows": {
+    "workflow": ".github/workflows/windows-native.yml",
+    "script": "scripts/windows_probe.ps1",
+    "consumer": "scripts/windows_package_consumer.py",
+    "requested_adapter": "D3D12/WARP",
+    "acceptance": "awaiting native CI and the ZIP from the delivery revision"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1145-native-package-mfifo-gate/C1145-native-package-mfifo-gate-proof.zip",
+    "sha256": "e482936eb3ca8edfe388bafbe9013f7a9ae1b6e146e5bcaa81e415f9d3aa8d2b",
+    "bytes": 29545,
+    "files": 33
+  },
+  "retention": {
+    "macos-aarch64": {
+      "receipt": ".work/m7-closeout/2026-12-25/C1145-native-package-mfifo-gate/scratch.retired.json",
+      "sha256": "06f07d3bf3ef295f540d33f18233ab5f7e63c99bd993545647f9f1e30b2a284d",
+      "allocated_bytes_moved_to_trash": 938270720
+    },
+    "linux-x86_64": {
+      "receipt": ".work/m7-closeout/2026-12-25/C1145-native-package-mfifo-gate/linux/scratch.retired.json",
+      "sha256": "8bdd9f161558fc7ca859b19958bd2e0d416cd282a2c47a3becfc5cce1246c6ea",
+      "allocated_bytes_moved_to_trash": 2495959040
+    }
+  },
+  "reproduction": [
+    "Verify and extract the C1140 or C1141 candidate. Prepare its pinned dependencies according to the recorded offline recipe.",
+    "For the earlier Mac and Linux archives, place only method/package_mfifo_smoke.py from the proof in <driver-directory>/scripts inside a fresh driver directory. Run PYTHONPATH=\"<installed-package>/scripts:<installed-package>/tests\" python3 -B \"<driver-directory>/scripts/package_mfifo_smoke.py\" --project \"<installed-package>\" --work \"<fresh-directory>\". This resolves the helper modules and fixtures from the installation.",
+    "On Windows, scripts/windows_probe.ps1 runs the gate from the freshly extracted candidate with the installed x64 compiler and private Job adapter. Use -DefaultNativeGS for the ordinary native-default profile.",
+    "Check both terminal process receipts and the exact reference bytes. On Windows also check the observed WARP LUID evidence."
+  ],
+  "limits": [
+    "Mac and Linux results are isolated headless executions. Windows native execution, user-install tests, physical x86 GPU/audio, and Apple trust remain separate M7 criteria."
+  ]
+}

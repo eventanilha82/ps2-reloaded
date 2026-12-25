@@ -872,6 +872,14 @@ runs retain identical cycles and RAM. Interpreted VU1 calls drop from
 one to zero. The memory card and save marker are preserved. The test
 uses dummy audio. [C1063](../evidence/windows-native-default-warm-c1063.json).
 
+Windows ZIP qualification now requires the MFIFO fixture in D3D12/WARP
+through the extracted CLI. The probe builds the owned ISO and checks all
+784 bytes, the stop reason and the effective scale at 1× and 2×. CI keeps
+the probe receipts and logs in a separate artifact from the ZIP. The same
+probe passed in Metal and Vulkan/Lavapipe on the `5726095` packages.
+Windows execution remains pending in CI for the delivery revision.
+[C1145](../evidence/native-package-mfifo-gate-c1145.json).
+
 ## Local macOS candidate
 
 In a development checkout, `python3 scripts/package_macos.py` builds the CLI,

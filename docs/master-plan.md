@@ -3624,6 +3624,10 @@ esticar a saída não atende ao critério.
   [C1141](evidence/linux-mfifo-package-c1141.json).
   No Windows, o fluxo padrão com ISO sintética passa em Direct3D 12/WARP
   em VM preparada. [C1063](evidence/windows-native-default-warm-c1063.json).
+  O C1145 liga a fixture de MFIFO à qualificação do ZIP Windows a partir
+  da CLI extraída. A sonda já confere os 784 bytes em 1× e 2× nas
+  extrações Metal e Lavapipe. A execução em WARP aguarda a CI da revisão
+  de entrega. [C1145](evidence/native-package-mfifo-gate-c1145.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

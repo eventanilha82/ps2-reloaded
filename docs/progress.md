@@ -228,6 +228,11 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   software também confere os 784 bytes em 1× e 2× com áudio dummy.
   [C1140](evidence/macos-mfifo-package-c1140.json) ·
   [C1141](evidence/linux-mfifo-package-c1141.json).
+  O C1145 coloca essa fixture na qualificação da extração do ZIP Windows
+  com WARP. A sonda roda em 1× e 2×, com recibos e logs vinculados ao
+  pacote. Em Metal e Lavapipe, os quatro testes conferem os 784 bytes
+  e a parada no mesmo ciclo. A prova Windows aguarda a CI da revisão
+  de entrega. [C1145](evidence/native-package-mfifo-gate-c1145.json).
   O C1054 valida o fluxo comum do ZIP ARM64
   `677d06f` com GS/Metal como padrão. A extração offline compila a ISO
   sintética, verifica, reabre, cancela e retoma a compilação VU e atualiza

@@ -871,6 +871,14 @@ quadros mantêm os ciclos e a RAM. As chamadas VU1 interpretadas caem de
 uma a zero. O cartão e o marcador de save ficam preservados. A prova usa
 áudio dummy. [C1063](evidence/windows-native-default-warm-c1063.json).
 
+A qualificação do ZIP Windows agora exige a fixture de MFIFO em D3D12/WARP
+com a CLI extraída. A sonda recompila a ISO própria e confere os 784
+bytes, o motivo de parada e a escala efetiva em 1× e 2×. A CI conserva
+os recibos e logs da sonda em um artefato separado do ZIP. A mesma sonda
+passou em Metal e Vulkan/Lavapipe nos pacotes de `5726095`. A execução
+Windows segue pendente na CI da revisão de entrega.
+[C1145](evidence/native-package-mfifo-gate-c1145.json).
+
 ## Candidato local macOS
 
 No checkout de desenvolvimento, `python3 scripts/package_macos.py` compila a

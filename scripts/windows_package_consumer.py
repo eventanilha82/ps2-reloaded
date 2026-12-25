@@ -158,6 +158,20 @@ if errorlevel 1 exit /b 1
                      '--dependency-archives', dependency_archives, '--supervisor', instruments['supervisor']])
     incremental = verify_consumer_result(project, executable, source_archive, incremental_work, 'direct3d12',
                                          spu2_option=incremental_spu2, package_default=package_default)
+    mfifo = None
+    if not args.upgrade:
+        script = project / 'scripts/package_mfifo_smoke.py'
+        report_file = study / 'mfifo/result.json'
+        run_with_vcvars('consumer-native-mfifo',
+                        [sys.executable, script, '--project', project, '--work', report_file.parent,
+                         '--supervisor', instruments['supervisor']])
+        report = json.loads(report_file.read_text(encoding='utf-8'))
+        if (report.get('passed') is not True or report['platform'] != 'windows-x86_64' or
+                report['backend'] != 'direct3d12' or report['package_native_default'] is not package_default or
+                report['launcher_SHA256'] != digest(executable) or report['proof_script_SHA256'] != digest(script)):
+            raise RuntimeError('MFIFO report does not bind the extracted Windows package')
+        mfifo = {'report': report, 'report_SHA256': digest(report_file),
+                 'retained_report': 'native-reports/mfifo/result.json'}
     doctor = run('consumer-native-doctor', [*cli, 'doctor'], project)
     if 'Native generators: adapted-verified' not in doctor or diagnostic_state.exists():
         raise RuntimeError('Actual packaged native generators were not verified without state writes')
@@ -180,4 +194,6 @@ if errorlevel 1 exit /b 1
             'external_CI_instruments': {name: {'SHA256': value[0], 'path': str(instruments[name])}
                                         for name, value in instruments_frozen.items()},
             'physical_or_retail_or_clean_install_qualified': False}
+    if mfifo is not None:
+        proof['mfifo'] = mfifo
     return proof, profiles, incremental
