@@ -214,6 +214,11 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   extracted CLI builds the synthetic ISO, resumes `compile-vu`, applies
   `refresh-runtime` and reopens from cache, including in virtual X11.
   [C1128](../evidence/linux-diskless-preflight-c1128.json) · [C1134](../evidence/linux-x86-delivery-package-c1134.json).
+  C1137 builds the Linux TAR.GZ from `b8cb4dd`, the same revision as the
+  ARM64 ZIP. Clean Debian verifies 1,523 files and repairs the truncated
+  CLI. On prepared Debian, upgrading C1134 preserves the AOT archive and
+  card. The synthetic ISO reopens at 1×, 2× and 4× and in virtual X11
+  with Vulkan/Lavapipe and SDL dummy. [C1137](../evidence/linux-x86-metal-aligned-c1137.json).
   C1054 verifies the ordinary CLI from the ARM64 ZIP
   `677d06f` with GS/Metal as the default. The offline extraction builds
   the own ISO, verifies and reopens it, cancels and retries VU compilation,

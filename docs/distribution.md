@@ -824,13 +824,23 @@ em Vulkan/Lavapipe. A reaplicação preserva sete arquivos de cache e
 persistência, e a fixture abre em X11 virtual com SDL dummy.
 [C1134](evidence/linux-x86-delivery-package-c1134.json).
 
-O C1056 usa uma extração do mesmo TAR.GZ para verificar e reabrir os
+O C1137 gera o TAR.GZ Linux x86_64 de `b8cb4dd`, a mesma árvore do ZIP
+ARM64 C1136. Em Debian limpo, confere 1.523 arquivos e recupera a CLI
+truncada. No Debian preparado, a atualização do C1134 no mesmo caminho
+recusa o header Metal antigo e aceita o reparo pelo TAR.GZ íntegro. O
+executável Linux tem o mesmo SHA-256 do C1134. A ISO sintética mantém os
+ciclos e o hash da RAM em 1×, reabre em 2× e 4×, e roda em janela X11
+virtual. O teste usa Vulkan/Lavapipe e SDL dummy, com oito arquivos do
+perfil preservados, incluindo AOT e cartão.
+[C1137](evidence/linux-x86-metal-aligned-c1137.json).
+
+O C1056 usa uma extração do TAR.GZ de `677d06f` para verificar e reabrir os
 caches de GoW I e GoW II criados pelo pacote `5e4574b`. A CLI mantém
 seis arquivos de cache e persistência por jogo e repete os ciclos e
 contadores em quatro reaberturas sem janela, em 1× e 2×.
 [C1056](evidence/linux-retail-default-cache-c1056.json).
 
-O ZIP Windows x86_64 C1057 alinha o candidato Direct3D 12 à mesma revisão.
+O ZIP Windows x86_64 C1057 usa `677d06f` com Direct3D 12.
 Em Windows Server 2022 x64 limpo e offline, o teste verifica os 1.453
 arquivos e reabre a CLI após reparo do executável truncado. A atualização de
 `5e4574b` recusa o manifesto misto, restaura o manifesto anterior e reabre

@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "id": "C1137",
+  "date": "2026-12-25",
+  "revision": "b8cb4dd8f5142f7a6b1fc73ce523f77104cdb985",
+  "scope": "Offline Linux x86_64 release candidate from the exact C1136 macOS source tree. Clean install and repair, then same-path upgrade and cached runs of the C1134 synthetic profile.",
+  "package": {
+    "file": "dist/ci/linux-x86_64/b8cb4dd8f5142f7a6b1fc73ce523f77104cdb985-local/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "f058e425ed76450b5903503e88feaba51842f8ee4e14bbe7b78a08fe57eeae24",
+    "bytes": 32863845,
+    "launcher_sha256": "7ed88e4ea9bc56326edec86bd4da936694609578c049dad12312eb7b04e66dce",
+    "inventory_files": 1523,
+    "revision": "b8cb4dd8f5142f7a6b1fc73ce523f77104cdb985",
+    "backend": "vulkan",
+    "launcher_format": "ELF64 x86-64",
+    "target": "x86_64-unknown-linux-gnu",
+    "manifest_sha256": "ee1369ae805d087afc14263a9993db2712a99237d4107ac0931b10a7c60a07b3",
+    "signing": "unsigned",
+    "managed_header_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+    "matches_macos_source": "docs/evidence/macos-metal-drawable-package-c1136.json"
+  },
+  "build": {
+    "source_tree": "ef61757292a763ad4c6a031df487f0dca8909481",
+    "source_files_matched_git": 1422,
+    "source_inventory_sha256": "880b128691cb67a10659f8e5ffb14d3bab82fcf4eab7813e9afa8e09de4e589a",
+    "source_worktree_dirty": false,
+    "guest": "Debian 12.15 amd64 under Rosetta with an aarch64 VM kernel",
+    "network": "none",
+    "rust": "1.100.0",
+    "cargo": "1.100.0",
+    "exit": 0,
+    "supervisor_elapsed_seconds": 77.965,
+    "process_group_reaped": true,
+    "process_group_absent": true,
+    "forced_kill": false,
+    "command_sha256": "b55741a49dc7a5566c1a4c42627373d3047bdc46fc75796aa261f2ecd41df5c5",
+    "serial_sha256": "ce1456271364510e65d92607f0866057510601bcd989304cd1f6464656459fce"
+  },
+  "managed_migration": {
+    "from_revision": "67a9c62f9edb6cdcf3a2e06c6533e517832595fe",
+    "from_archive_sha256": "c61c427177614f2a6001e64b4d7f52e588df7c37302f904776edb156906173d0",
+    "mixed_installation_rejected_member": ".github/workflows/ci.yml",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "preserved_marker_hash_size_and_mtime": 2,
+    "changed_added_retired": [
+      64,
+      318,
+      0
+    ]
+  },
+  "clean_consumer": {
+    "debian": "12.15 amd64",
+    "kernel": "6.12.115-0-virt aarch64",
+    "network": "none",
+    "persistent_guest_disk_attached": false,
+    "development_tools_on_path": false,
+    "inventory_files_verified": 1523,
+    "launcher_version": "ps2-reloaded 0.1.0",
+    "unprepared_dependency_diagnostic_checked": true,
+    "truncated_launcher_bytes": 128,
+    "truncated_launcher_rejected": true,
+    "launcher_restored_and_reopened": true,
+    "preserved_marker_hash_and_mtime": 2,
+    "exit": 0,
+    "supervisor_elapsed_seconds": 3.446,
+    "process_group_reaped": true,
+    "process_group_absent": true,
+    "forced_kill": false,
+    "command_sha256": "4de6d94e7eda2d70521611ba1a953e30c653f97285786f5925c8ce640daef319",
+    "serial_sha256": "03ec047be8f4d86b1316354249c4f03ec419e419c8b37a8afcbe13bcc7bbcf3f"
+  },
+  "prepared_upgrade": {
+    "from_evidence": "docs/evidence/linux-x86-delivery-package-c1134.json",
+    "from_revision": "bfd82b3ba9c461069488ea3dffc7303f13809a5e",
+    "from_archive_sha256": "073062da93e3e5b14b5704192df9ae47733e9c752c38d322d53e9294a07245b3",
+    "from_launcher_sha256": "7ed88e4ea9bc56326edec86bd4da936694609578c049dad12312eb7b04e66dce",
+    "same_launcher_bytes": true,
+    "same_install_path": true,
+    "stale_managed_file_refused": "native/gs_wgpu/MetalDrawableHandoff.h",
+    "stale_managed_file_sha256": "756f5aaa7254969030cd3097ddfee076b04b70d4cd3b8807f1dd4e540bf88ca1",
+    "exact_archive_reapplied": true,
+    "preserved_hash_size_and_mtime": 8,
+    "preserved_synthetic_card_sha256": "47ebe237a3987f843fc19b0f801ce1edc1690768ef6b18e4b03a12ca6b298358",
+    "unchanged_build_stage_inventory": true
+  },
+  "execution": {
+    "guest": "Prepared Debian 12.15 amd64 under Rosetta",
+    "network": "none",
+    "device": "Vulkan/Lavapipe",
+    "icd_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "audio_driver": "SDL dummy",
+    "cli_default_profile": "native GS",
+    "synthetic_iso_sha256": "f027d07811bcae630216a6ff399302bf68db8c44090b31c7ca11ca1681e99f0f",
+    "gs_fields": [
+      "frames",
+      "qwords",
+      "primitives",
+      "host_errors"
+    ],
+    "cached_baseline": {
+      "scale": 1,
+      "frames": 8,
+      "cycles": 40402403,
+      "stop": "frame limit reached",
+      "vu1_interpreted_calls": 0,
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ],
+      "log_sha256": "5fd38a4bb62493ea65228eaf4464c3e065b3f91a8a37e13de4d78d19fed8182f",
+      "ram_bytes": 37748736,
+      "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad"
+    },
+    "cached_after_repair": [
+      {
+        "scale": 1,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "vu1_interpreted_calls": 0,
+        "gs": [
+          8,
+          18,
+          1,
+          0
+        ],
+        "log_sha256": "c755f058cff415bb5e00a3cebf88dc4690039f6f801af2f12c7e8ad01e4362a4",
+        "ram_bytes": 37748736,
+        "ram_sha256": "b4348fc548b433b7c55898e702c85c911e0fca817f42b2f6300692f69f3f97ad"
+      },
+      {
+        "scale": 2,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "vu1_interpreted_calls": 0,
+        "gs": [
+          8,
+          18,
+          1,
+          0
+        ],
+        "log_sha256": "db7cad18e8b8322274ad51431b09fcd91ca8aa5da43af6d51f6dfb2c0bb7dfef"
+      },
+      {
+        "scale": 4,
+        "frames": 8,
+        "cycles": 40402403,
+        "stop": "frame limit reached",
+        "vu1_interpreted_calls": 0,
+        "gs": [
+          8,
+          18,
+          1,
+          0
+        ],
+        "log_sha256": "aa80a02e71a3c0d2d6a29ea10180c93379793a9dac7f2c10ea6c8bdbb298411e"
+      }
+    ],
+    "virtual_window": {
+      "scale": 1,
+      "frames": 8,
+      "cycles": 40402404,
+      "stop": "frame limit reached",
+      "vu1_interpreted_calls": 0,
+      "gs": [
+        8,
+        18,
+        1,
+        0
+      ],
+      "log_sha256": "20115bc4cd588a35152905faeb285f9d0eb3ef1175c71af32e2dfa62395b9c10",
+      "display": "Xvfb"
+    },
+    "xvfb_group_reaped": true,
+    "child_groups_closed_including_xvfb": 11,
+    "guest_result_sha256": "605ad15a69d2df98c23534c4b62ac3123bcd56dbc2b70fa0738807629a862e9a",
+    "exit": 0,
+    "supervisor_elapsed_seconds": 12.972,
+    "process_group_reaped": true,
+    "process_group_absent": true,
+    "forced_kill": false,
+    "command_sha256": "4b8696064305178b5b855919062c983a2e9b4719743e3aa7c6db2b9dc513c37e",
+    "serial_sha256": "5dd803f656db694fe6f2fbce89d5c46b2dbf543c17b76ad74ff74be856350cc2"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1137-linux-metal-aligned/C1137-linux-metal-aligned-proof.zip",
+    "bytes": 61075,
+    "sha256": "4a94fc7cddf2f328657012ee28cf625e61aba9f849815e94e21928cf6b7f83a1",
+    "sealed_files": 88
+  },
+  "retention": {
+    "scratch_budget_bytes": 5368709120,
+    "reserve_bytes": 19327352832,
+    "original_debian_disk_unchanged": true,
+    "original_disk_sha256": "847cf824c10192a640fad180ddce181b70466905eca9a823d2e4c8a65e894c0e",
+    "allocated_bytes_moved_to_trash": 3995824128,
+    "trash": "~/.Trash/PS2-Reloaded-ps2-c1137-linux.gwc5k7ov",
+    "receipt": ".work/m7-closeout/2026-12-25/C1137-linux-metal-aligned/scratch.retired.json",
+    "receipt_sha256": "f02e20726abc720f6ab16f0eca059269bb3d6456f008d0f421e2e88ca4a20698"
+  },
+  "reproduction": [
+    "Recover the C1134 Debian installation with its synthetic profile using the C1128 and C1134 proofs. Reserve a bounded scratch lease and clone the stopped disk using the sealed C1137 clone.py recipe. Bind the new physical disk identity and keep the original read-only.",
+    "Use the sealed run.py build in the new lease. It fetches the frozen source from the local Git object store, verifies the file manifest, builds with the pinned x86_64 Rust toolchain offline, and uses package_framework.py --default-native-gs with the pinned GS source and dependency archives.",
+    "Use run.py clean to stage the clean consumer. Run the sealed supervisor.py with the new command and input digests. It starts Debian from the pinned rootfs without a persistent disk. Run run.py seal-clean after poweroff.",
+    "Use run.py native and the sealed guest.py with the exact archive. Verify and reopen the predecessor profile, extract at the same path, reject the stale managed file, repair and run the ordinary CLI at 1x, 2x and 4x. Check the 1x RAM hash against C1134, the Xvfb result and the eight file stamps. Check the guest stop and run run.py seal-native."
+  ],
+  "pending": [
+    "Windows ZIP and hosted CI on the delivery revision",
+    "GoW I and II on this Linux archive",
+    "Linux and Windows physical GPU and audio",
+    "fresh macOS machine and Apple trust when applicable"
+  ]
+}

@@ -214,6 +214,11 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   a CLI extraída compila a ISO sintética, retoma o `compile-vu`, aplica
   `refresh-runtime` e reabre pelo cache, inclusive em X11 virtual.
   [C1128](evidence/linux-diskless-preflight-c1128.json) · [C1134](evidence/linux-x86-delivery-package-c1134.json).
+  O C1137 gera o TAR.GZ Linux de `b8cb4dd`, a mesma revisão do ZIP ARM64.
+  O Debian limpo confere 1.523 arquivos e repara a CLI truncada. Em Debian
+  preparado, a atualização do C1134 preserva AOT e cartão, e a ISO
+  sintética reabre em 1×, 2× e 4× e em X11 virtual com Vulkan/Lavapipe e
+  SDL dummy. [C1137](evidence/linux-x86-metal-aligned-c1137.json).
   O C1054 valida o fluxo comum do ZIP ARM64
   `677d06f` com GS/Metal como padrão. A extração offline compila a ISO
   sintética, verifica, reabre, cancela e retoma a compilação VU e atualiza

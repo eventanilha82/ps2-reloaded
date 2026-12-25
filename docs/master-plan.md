@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | ZIP ARM64 de `b8cb4dd` e TAR.GZ Linux x86_64 de `bfd82b3` conferidos localmente, incluindo atualização e reparo. O ZIP Windows mais recente foi testado em `677d06f`. Faltam CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | ZIP ARM64 e TAR.GZ Linux x86_64 de `b8cb4dd` conferidos localmente, incluindo atualização e reparo. O ZIP Windows mais recente foi testado em `677d06f`. Faltam CI final, cobertura da CLI, aceites de instalação e hardware e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3577,6 +3577,9 @@ esticar a saída não atende ao critério.
   [C1136](evidence/macos-metal-drawable-package-c1136.json).
   O TAR.GZ Linux de `bfd82b3` repete build, retomada e janela virtual
   do perfil padrão em Vulkan/Lavapipe. [C1134](evidence/linux-x86-delivery-package-c1134.json).
+  O C1137 alinha o TAR.GZ a `b8cb4dd`. O perfil sintético existente
+  reabre em 1×, 2× e 4× após a atualização e também em X11 virtual.
+  [C1137](evidence/linux-x86-metal-aligned-c1137.json).
   No Windows, o fluxo padrão com ISO sintética passa em Direct3D 12/WARP
   em VM preparada. [C1063](evidence/windows-native-default-warm-c1063.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
@@ -3608,6 +3611,10 @@ esticar a saída não atende ao critério.
   pacote de `bfd82b3`, confere 1.519 arquivos e qualifica a atualização
   de `67a9c62`. [C1128](evidence/linux-diskless-preflight-c1128.json) ·
   [C1134](evidence/linux-x86-delivery-package-c1134.json).
+  O C1137 confere 1.523 arquivos em Debian limpo e repara a CLI
+  truncada. A atualização do C1134 preserva oito arquivos do perfil de
+  teste, incluindo AOT e cartão, pelos hashes, tamanhos e datas.
+  [C1137](evidence/linux-x86-metal-aligned-c1137.json).
   No C1114, o Mac preparado aplica `677d06f` sobre `5e4574b`. A opção
   explícita do pacote antigo e os comandos padrão do novo reabrem os
   mesmos caches dos dois GoWs, com 13 arquivos de cache e persistência

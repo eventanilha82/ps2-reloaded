@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | The ARM64 ZIP from `b8cb4dd` and Linux x86_64 TAR.GZ from `bfd82b3` pass local package, upgrade and repair checks. The latest tested Windows ZIP is from `677d06f`. Final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | The ARM64 ZIP and Linux x86_64 TAR.GZ from `b8cb4dd` pass local package, upgrade and repair checks. The latest tested Windows ZIP is from `677d06f`. Final CI, CLI coverage, installation and hardware acceptance, and Apple trust for the release channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3539,6 +3539,9 @@ stretched output does not satisfy the requirement.
   [C1136](../evidence/macos-metal-drawable-package-c1136.json).
   The Linux TAR.GZ from `bfd82b3` repeats the default profile's build,
   resume and virtual window on Vulkan/Lavapipe. [C1134](../evidence/linux-x86-delivery-package-c1134.json).
+  C1137 aligns the TAR.GZ to `b8cb4dd`. The existing synthetic profile
+  reopens at 1×, 2× and 4× after the upgrade and also runs in virtual X11.
+  [C1137](../evidence/linux-x86-metal-aligned-c1137.json).
   On Windows, the ordinary synthetic ISO flow passes in Direct3D 12/WARP
   in a prepared VM. [C1063](../evidence/windows-native-default-warm-c1063.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
@@ -3570,6 +3573,10 @@ stretched output does not satisfy the requirement.
   `bfd82b3` package, verifies 1,519 files and qualifies the upgrade from
   `67a9c62`. [C1128](../evidence/linux-diskless-preflight-c1128.json) ·
   [C1134](../evidence/linux-x86-delivery-package-c1134.json).
+  C1137 verifies 1,523 files on clean Debian and repairs the truncated
+  CLI. Upgrading C1134 preserves the hashes, sizes and timestamps of
+  eight synthetic-profile files, including the AOT archive and card.
+  [C1137](../evidence/linux-x86-metal-aligned-c1137.json).
   In C1114, the prepared Mac upgrades `5e4574b` to `677d06f`. The older
   package's explicit option and the new package's ordinary commands reopen
   the same GoW caches and preserve 13 cache and persistence files.

@@ -825,13 +825,23 @@ Vulkan/Lavapipe. Reapplying the archive preserves seven cache and
 persistence files, and the fixture runs in virtual X11 with SDL dummy.
 [C1134](../evidence/linux-x86-delivery-package-c1134.json).
 
-C1056 uses an extraction of the same TAR.GZ to verify and reopen the
+C1137 builds the Linux x86_64 TAR.GZ from `b8cb4dd`, the same tree as the
+C1136 ARM64 ZIP. Clean Debian verifies 1,523 files and repairs the
+truncated CLI. On prepared Debian, upgrading C1134 at the same path
+rejects the old Metal header and accepts repair from the intact TAR.GZ.
+The Linux executable has the same SHA-256 as in C1134. The synthetic ISO
+matches cycles and the RAM hash at 1×, reopens at 2× and 4×, and runs in a
+virtual X11 window. The test uses Vulkan/Lavapipe and SDL dummy and
+preserves eight profile files, including the AOT archive and card.
+[C1137](../evidence/linux-x86-metal-aligned-c1137.json).
+
+C1056 uses an extraction of the TAR.GZ from `677d06f` to verify and reopen the
 GoW I and GoW II caches built by `5e4574b`. The CLI preserves six cache
 and persistence files per game and repeats the cycles and counters in
 four headless reopens at 1× and 2×.
 [C1056](../evidence/linux-retail-default-cache-c1056.json).
 
-C1057 aligns the Windows x86_64 Direct3D 12 ZIP to the same revision.
+C1057 builds the Windows x86_64 Direct3D 12 ZIP from `677d06f`.
 On clean, offline Windows Server 2022 x64, the test verifies all 1,453
 files and reopens the CLI after repairing the truncated executable. The
 upgrade from `5e4574b` rejects a mixed manifest, restores the previous
