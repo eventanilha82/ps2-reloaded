@@ -38,7 +38,7 @@
 @interface PS2ReloadedHeldDrawableLayer : CAMetalLayer {
 @public
     dispatch_semaphore_t entered, resume, returned;
-    BOOL first_requested;
+    std::atomic<bool> first_requested;
 }
 @end
 
@@ -46,6 +46,7 @@
 - (instancetype)init {
     self = [super init];
     if (self) {
+        first_requested.store(false, std::memory_order_relaxed);
         entered = dispatch_semaphore_create(0);
         resume = dispatch_semaphore_create(0);
         returned = dispatch_semaphore_create(0);
@@ -59,9 +60,9 @@
     [super dealloc];
 }
 - (id<CAMetalDrawable>)nextDrawable {
+    const bool first = !first_requested.exchange(true);
     dispatch_semaphore_signal(entered);
-    if (first_requested) return nil;
-    first_requested = YES;
+    if (!first) return nil;
     dispatch_semaphore_wait(resume, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC));
     dispatch_semaphore_signal(returned);
     return [[[PS2ReloadedDrawableToken alloc] init] autorelease];
@@ -88,26 +89,42 @@ void check_drawable_wait() {
         "drawable worker did not finish");
 }
 
-void check_drawable_epoch() {
+double check_drawable_invalidation(bool change_epoch) {
     auto owned_layer = MRCTransfer([[PS2ReloadedHeldDrawableLayer alloc] init]);
     auto* layer = owned_layer.Get();
     ps2::gs::MetalDrawableHandoff handoff;
     handoff.request(layer);
     require(dispatch_semaphore_wait(layer->entered, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC)) == 0,
         "initial drawable request did not start");
-    // No GS call observes the suspended state. The first request returns a token
-    // only after the surface is available again.
-    ps2::host::set_presentation_available(false);
-    ps2::host::set_presentation_available(true);
+    if (change_epoch) {
+        // No GS call observes the suspended state.
+        ps2::host::set_presentation_available(false);
+        ps2::host::set_presentation_available(true);
+    } else {
+        handoff.invalidate(); // Resize while presentation stays available.
+    }
+    // One old acquisition is still blocked. A stale request must not spend
+    // 64 frame waits or allow concurrent acquisitions on the same layer.
+    const auto start = Clock::now();
+    for (int frame = 0; frame < 64; ++frame)
+        require(!handoff.take(layer), "held drawable escaped after invalidation");
+    const double elapsed = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
+    require(dispatch_semaphore_wait(layer->entered, DISPATCH_TIME_NOW) != 0,
+        "invalidated drawable request allowed concurrent acquisition");
+    require(dispatch_semaphore_wait(layer->returned, DISPATCH_TIME_NOW) != 0,
+        "old acquisition finished before the test released it");
     dispatch_semaphore_signal(layer->resume);
     require(dispatch_semaphore_wait(layer->returned, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC)) == 0,
         "initial drawable request did not return");
+    std::fprintf(stderr, "DRAWABLE_INVALIDATION %s %.6f ms for 64 calls\n", change_epoch ? "epoch" : "resize", elapsed);
+    require(elapsed < 256.0, "invalidated drawable still used the current frame wait");
     const auto deadline = Clock::now() + std::chrono::seconds(1);
     do {
-        require(!handoff.take(layer), "old drawable escaped after suspend/resume");
+        require(!handoff.take(layer), "old drawable escaped after invalidation");
         require(Clock::now() < deadline, "new drawable request did not start");
     } while (dispatch_semaphore_wait(layer->entered, DISPATCH_TIME_NOW) != 0);
     handoff.detach();
+    return elapsed;
 }
 
 struct alignas(16) Qword { u64 lo, hi; };
@@ -188,7 +205,8 @@ int main(int argc, char** argv) {
     try {
         require(argc == 3, "usage: surface-probe RESOURCES STATE");
         check_drawable_wait();
-        check_drawable_epoch();
+        const double restored_epoch_ms = check_drawable_invalidation(true);
+        const double resized_generation_ms = check_drawable_invalidation(false);
         setenv("PS2_GS_RESOURCES", argv[1], 1);
         gs::init(); gs::reset(true);
         draw(0x80553311, 1); pixels(0x80553311); // Warm actual shaders while surfaceless.
@@ -241,10 +259,11 @@ int main(int argc, char** argv) {
             "\"restore_frame_finished_before_ui\":%s,\"layer_same_after_restore\":%s,"
             "\"restore_drawable_width\":80,\"restore_drawable_height\":64,\"snapshot_bytes\":%zu,"
             "\"owner_stop_detached\":true,\"drawable_worker_wait_bounded\":true,"
-            "\"stale_drawable_rejected\":true,\"window_created\":false,\"audio_device_opened\":false}\n",
+            "\"stale_drawable_rejected\":true,\"stale_drawable_epoch_64_takes_ms\":%.6f,"
+            "\"stale_drawable_resize_64_takes_ms\":%.6f,\"window_created\":false,\"audio_device_opened\":false}\n",
             minimized.elapsed_ms, minimized.before_ui ? "true" : "false", minimized.completed_before_ui,
             retained ? "true" : "false", restored.elapsed_ms, restored.before_ui ? "true" : "false",
-            same_after_restore ? "true" : "false", state.out.size());
+            same_after_restore ? "true" : "false", state.out.size(), restored_epoch_ms, resized_generation_ms);
         return 0;
     } catch (const std::exception& error) { std::fprintf(stderr, "SURFACE_PROBE_ERROR: %s\n", error.what()); return 2; }
 }

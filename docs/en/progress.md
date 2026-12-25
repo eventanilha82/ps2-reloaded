@@ -174,6 +174,14 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   callbacks. All four C825 runs have complete coverage, with one
   underrun in the first cold run. C855 still has no window evidence.
   [C863](../evidence/macos-transition-coverage-c863.json).
+  C1135 reproduces the GS wait for an invalidated drawable across 64
+  calls after suspension/resume or resize. The previous implementation
+  sums to 607.98–619.36 ms per run. The fix takes under 0.003 ms per run
+  in the same probe, with one request in flight per layer.
+  The surface fixture matches the 1×, 2× and 4× snapshots. Hydra and
+  Rhodes replay 8,100 headless 2× frames with state, PCM, cycles and
+  captures matching C1130.
+  [C1135](../evidence/metal-stale-drawable-wait-c1135.json).
   [CRT fix](../evidence/gs-native-crt-smode1-c808.json) ·
   [GoW II boot](../evidence/gow2-native-crt-c809.json) ·
   [UHD](../evidence/metal-package-presentation.json) ·

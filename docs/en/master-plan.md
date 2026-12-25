@@ -3039,6 +3039,12 @@ and full campaigns explicit.
   the first cold run's underrun and reports incomplete coverage for C855.
   The delivery-revision trial and listening remain open.
   [C863](../evidence/macos-transition-coverage-c863.json).
+  C1135 removes repeated GS waits for a drawable invalidated during
+  suspension or resize. The test keeps the previous request blocked and
+  checks serial acquisition and discarding the old result. The surface
+  fixture matches the 1×, 2× and 4× snapshots. Hydra and Rhodes repeat
+  8,100 headless Metal 2× frames with the same final state and PCM as C1130.
+  [C1135](../evidence/metal-stale-drawable-wait-c1135.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

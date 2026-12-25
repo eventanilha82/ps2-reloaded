@@ -74,15 +74,22 @@ CoreAudio kept requesting samples while the GS queue held up the PCM producer.
 [Preparation](../evidence/metal-attended-preparation.json) ·
 [Rhodes transitions](../evidence/metal-window-drawable-audio.json)
 
-The GS prefetches one drawable at a time off its render queue and waits up
-to 8 ms for the result while the window can display. If it is still pending,
-the original frame-skip path keeps GS work moving. Requests from before a
-suspension, resize or detach are discarded. Surface tests cover 1×, 2× and
-4×. In the repeat, the GS queue had a median of 59.9 FPS, and audio had no
-underruns in the 1.5 seconds after each of six fullscreen commands. One
-underrun fell outside those intervals. An earlier run had a frame-rate drop
-and audio underruns. M6 requires listening and presented frame times across
-transitions in both games. [Evidence and scope](../evidence/metal-window-drawable-audio.json)
+The GS prefetches one drawable at a time off its render queue. The 8 ms
+wait budget applies to a request for the current window state and layer
+generation. After suspension or resize, the worker finishes the earlier
+request and discards its result. Subsequent GS calls take the frame-skip
+path while that request finishes. Detaching the layer also invalidates the
+request. The C1135 probe holds the acquisition and checks suspension and
+resize. The test surface preserves the layer, VRAM and reference snapshots
+at 1×, 2× and 4×.
+[C1135](../evidence/metal-stale-drawable-wait-c1135.json).
+
+In the C505 interactive repeat, the GS queue had a median of 59.9 FPS.
+Audio had zero underruns in the 1.5 seconds after each of six fullscreen
+commands and one underrun outside those intervals. An earlier run had a
+frame-rate drop and audio underruns. M6 requires listening and presented
+frame times across transitions in both games.
+[Evidence and scope](../evidence/metal-window-drawable-audio.json)
 
 During play with the DualShock 4, the owner still heard cuts. Three
 underruns occurred within 1.5 seconds of the AppKit transitions starting in

@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "id": "C1135",
+  "date": "2026-12-25",
+  "baseline_revision": "0cc4624b0c497bc700d5a70e001dcba56652e64c",
+  "scope": "GS/Metal drawable handoff after suspension or resize on macOS ARM64, with a blocked acquisition probe, native surface and VRAM fixture, and two retail checkpoint replays.",
+  "implementation": {
+    "baseline_header_sha256": "756f5aaa7254969030cd3097ddfee076b04b70d4cd3b8807f1dd4e540bf88ca1",
+    "candidate_header_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+    "surface_fixture_sha256": "39c20a124c487aca5b60bc88f31d1bd81751335b3c4f2f3b2da0a83f14a32773",
+    "current_request": "The in-flight epoch and generation must match before the owner waits. The worker still serializes acquisitions and discards stale results.",
+    "valid_request_wait_budget_ms": 8
+  },
+  "blocked_acquisition": {
+    "probe_source_sha256": "d6caa7c32d74dee0670b296b2b8b526e9cf0687b5f843829adf1f2078e172dc7",
+    "mrc_header_sha256": "f1584b3642fb873ce1afa0de2598a3fc480a70dea1558a51c594f96507676805",
+    "calls_per_run": 64,
+    "regression_bound_ms": 256,
+    "repeats_per_case": 3,
+    "baseline_epoch_ms": [
+      619.360792,
+      607.977,
+      614.618417
+    ],
+    "candidate_epoch_ms": [
+      0.001417,
+      0.001,
+      0.000875
+    ],
+    "baseline_resize_ms": [
+      615.793541,
+      617.766917,
+      612.983209
+    ],
+    "candidate_resize_ms": [
+      0.000833,
+      0.002041,
+      0.000875
+    ],
+    "baseline_expected_failures": 6,
+    "candidate_failures": 0,
+    "bounded_valid_wait_and_detach_controls_per_variant": 3
+  },
+  "native_surface": {
+    "reference": "docs/evidence/metal-surface-lifecycle.json",
+    "matching_state_hashes": true,
+    "scales": {
+      "1": {
+        "test_sha256": "02c8f5d9b4736de6ead0052c737505839a1ee89775bdfc37d60dfeeb6797065c",
+        "snapshot_sha256": "e16181a7c75a00ffff1f2fa667dc7d99a1ee698b97a20dc059e9cc1cc074b5ca",
+        "result": {
+          "unavailable_ms": 3.675583,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 9.936209,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "drawable_worker_wait_bounded": true,
+          "stale_drawable_rejected": true,
+          "stale_drawable_epoch_64_takes_ms": 0.002167,
+          "stale_drawable_resize_64_takes_ms": 0.008334,
+          "window_created": false,
+          "audio_device_opened": false
+        }
+      },
+      "2": {
+        "test_sha256": "02c8f5d9b4736de6ead0052c737505839a1ee89775bdfc37d60dfeeb6797065c",
+        "snapshot_sha256": "767f47d9b1fac8f1aeec872d549151db0975e6a7cd31d29ab3793214cafc4bc8",
+        "result": {
+          "unavailable_ms": 3.777541,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 10.080959,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195551,
+          "owner_stop_detached": true,
+          "drawable_worker_wait_bounded": true,
+          "stale_drawable_rejected": true,
+          "stale_drawable_epoch_64_takes_ms": 0.000834,
+          "stale_drawable_resize_64_takes_ms": 0.001,
+          "window_created": false,
+          "audio_device_opened": false
+        }
+      },
+      "4": {
+        "test_sha256": "02c8f5d9b4736de6ead0052c737505839a1ee89775bdfc37d60dfeeb6797065c",
+        "snapshot_sha256": "c76fa41ac2abd8009b3a1d05020356a5886439e5a4b81d8a793bcaf2a5d76f1f",
+        "result": {
+          "unavailable_ms": 4.398833,
+          "unavailable_finished_before_ui": true,
+          "frames_before_ui": 8,
+          "frames_total": 8,
+          "pixels_per_frame": 4096,
+          "layer_retained": true,
+          "restore_resize_and_frame_ms": 9.224917,
+          "restore_frame_finished_before_ui": true,
+          "layer_same_after_restore": true,
+          "restore_drawable_width": 80,
+          "restore_drawable_height": 64,
+          "snapshot_bytes": 4195565,
+          "owner_stop_detached": true,
+          "drawable_worker_wait_bounded": true,
+          "stale_drawable_rejected": true,
+          "stale_drawable_epoch_64_takes_ms": 0.000916,
+          "stale_drawable_resize_64_takes_ms": 0.000834,
+          "window_created": false,
+          "audio_device_opened": false
+        }
+      }
+    }
+  },
+  "retail_replays": {
+    "reference": "docs/evidence/gow-retail-vif-errors-c1130.json",
+    "reference_proof_sha256": "29f566f99f2f9f8db6962e456b50960a39b7792071628c2c8b1b563c87f61306",
+    "launcher_sha256": "67babad94782dc64ac6be77ebec219cb3d7bae399dbf81885ca33d268a88060e",
+    "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "scale": 2,
+    "surface": "headless",
+    "audio_driver": "SDL dummy",
+    "games": {
+      "gow1": {
+        "scene": "Hydra",
+        "frames_from_seed": 5460,
+        "runner_sha256": "2d021a2ab681a9642b4f9dd978f3f1f2818e3d6e73a08d04ed0c63175dd51778",
+        "stop": [
+          8580,
+          42214614842,
+          "frame limit reached"
+        ],
+        "GS": [
+          8580,
+          1053562346,
+          107900229,
+          0
+        ],
+        "VU_interpreted_calls": 0,
+        "frame_sha256": {
+          "frame_03960.ppm": "fd11c05485fc21197dc08b3c21b16223822a23367fee0e07863aade441cbcc85",
+          "frame_05280.ppm": "b478ace3f5984e617a64ae5669de1bd7e3544be9aa5492da6af4eb5870e2ca9b",
+          "frame_06600.ppm": "6ea4406cb10cf70d7af5a2eea1d35a0e49e4afe753080c50c162188d5b787aa0",
+          "frame_07920.ppm": "591a705bd5148ff0455a05405ef3226d96940f4870bc70342a1917d5399c377d"
+        },
+        "end_snapshot_sha256": "72c6a145ee9288dbe336b4631c0fdc7eb9f35b47034cb149cd32b8dd7ba7cfcd",
+        "card_sha256": "806da574daaa3f60d69908462fdf03a9a32e7c7916e1f9a760c828df03d569b4",
+        "matched_fields": [
+          "seed_sha256",
+          "frames_from_seed",
+          "stop",
+          "GS",
+          "VU_interpreted_calls",
+          "memory",
+          "PCM",
+          "card_sha256",
+          "frame_sha256",
+          "end_snapshot_sha256"
+        ],
+        "historical_runner_sha256": "5f968284afe5866e5349f759b0236714c602b6ad4c096a0c9c2294f2bdd9db07",
+        "component_origin_sha256": "6fa1f9d97ca53799848d28813b5bc2e34ca02ffd3a22adca57b0e3a82168d9ce"
+      },
+      "gow2": {
+        "scene": "Rhodes",
+        "frames_from_seed": 2640,
+        "runner_sha256": "131f8505c6fd21f184fbd961d470611d7cde9330db342d31b88064710df25273",
+        "stop": [
+          5040,
+          24797390045,
+          "frame limit reached"
+        ],
+        "GS": [
+          5040,
+          874817440,
+          101253637,
+          0
+        ],
+        "VU_interpreted_calls": 0,
+        "frame_sha256": {
+          "frame_02640.ppm": "15914b994b730ab3070af7104c935ea20d45a4b3964cd24ebe5f794b0ecf491c",
+          "frame_03960.ppm": "cd1a2821a097b1f783d42ff0ef8fd8c084ccb5cebdc101e250054d15a763d4c5"
+        },
+        "end_snapshot_sha256": "2d5c8f30fafb67369e11d7ec1c73df687baf2edc06b6099a49ddf586f0a24433",
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "matched_fields": [
+          "seed_sha256",
+          "frames_from_seed",
+          "stop",
+          "GS",
+          "VU_interpreted_calls",
+          "memory",
+          "PCM",
+          "card_sha256",
+          "frame_sha256",
+          "end_snapshot_sha256"
+        ],
+        "historical_runner_sha256": "121eec3891d96d452bbd335cc01c4ef26effacbe59572f44544862bb2deaa783",
+        "component_origin_sha256": "6fa1f9d97ca53799848d28813b5bc2e34ca02ffd3a22adca57b0e3a82168d9ce"
+      }
+    },
+    "total_replayed_frames": 8100
+  },
+  "processes_reaped": 12,
+  "retention": {
+    "scratch_budget_bytes": 2147483648,
+    "allocated_bytes_moved_to_trash": 1062510592,
+    "receipt": ".work/m6-native-window/2026-12-25/C1135-metal-stale-drawable/scratch.retired.json",
+    "receipt_sha256": "35705cd3f1ce09daa6e0667a80023499988e82b329d0a2d2c174dfd4ecd6a400"
+  },
+  "reproduction": [
+    "Use the recorded Git base with the two reviewed source edits only, the existing C1125 AOT profiles and the C1035/C1130 proofs. Keep the original cards and ISOs read-only.",
+    "Restore probe.py, retail.py and seal.py to a case under .work/m6-native-window/<date>. Reserve the case scratch with scripts/validation_scratch.py reserve using --prefix ps2-c1135-metal. --budget-mib 2048 --reserve-mib 18432.",
+    "Run python3 -B probe.py baseline and python3 -B probe.py candidate. The controls pass on both headers and the six invalidation trials fail only on the baseline.",
+    "Run python3 -B retail.py prepare. Run retail.py run gow1, retail.py run gow2 and retail.py surface with the preserved launcher and pinned source archive. The fixture uses a parentless NSView and verifies 1x, 2x and 4x.",
+    "Run python3 -B seal.py and retire the scratch after process and archive verification."
+  ],
+  "limits": [
+    "A wait begun before the window epoch changes may finish its existing 8 ms wait budget. The blocked acquisition probe measures subsequent calls, not display frame time.",
+    "The integrated surface and retail tests do not create a visible window or open physical audio. Real window transitions, listening and sustained presentation remain separate acceptance tests."
+  ],
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-25/C1135-metal-stale-drawable/C1135-metal-stale-drawable-proof.zip",
+    "sha256": "9a6bcfbc23e13e9bb67d12f9f8caec92c8920df893d20cb7f335ec214ad7c4d8",
+    "bytes": 47700,
+    "members": 64
+  }
+}

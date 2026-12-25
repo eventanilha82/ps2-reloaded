@@ -28,9 +28,10 @@ public:
         auto slot = slot_;
         std::lock_guard lock(slot->mutex);
         if (slot->ready_epoch != epoch) slot->ready = nullptr;
-        if (slot->pending || slot->ready) return;
-        slot->pending = true;
+        if (slot->pending_epoch || slot->ready) return;
         const auto generation = slot->generation;
+        slot->pending_epoch = epoch;
+        slot->pending_generation = generation;
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
             @autoreleasepool {
                 MRCOwned<id<CAMetalDrawable>> drawable;
@@ -46,7 +47,7 @@ public:
                         slot->ready = std::move(drawable);
                         slot->ready_epoch = epoch;
                     }
-                    slot->pending = false;
+                    slot->pending_epoch = 0;
                 }
                 slot->wake.notify_one();
             }
@@ -58,9 +59,14 @@ public:
         if (!slot_) return {};
         auto& slot = *slot_;
         std::unique_lock lock(slot.mutex);
-        // Preserve the display cadence when a prefetched drawable is close.
-        // Window-server waits must never stall the GS for a whole frame.
-        if (slot.pending) slot.wake.wait_for(lock, std::chrono::milliseconds(8), [&] { return !slot.pending; });
+        const auto current_request = [&slot] {
+            return slot.pending_epoch && slot.pending_epoch == Host::PresentationEpoch() &&
+                slot.pending_generation == slot.generation;
+        };
+        // Keep one acquisition in flight per layer. An invalidated request can
+        // still be blocked in nextDrawable and cannot produce a usable drawable.
+        if (current_request())
+            slot.wake.wait_for(lock, std::chrono::milliseconds(8), [&] { return !current_request(); });
         if (slot.ready_epoch != Host::PresentationEpoch()) slot.ready = nullptr;
         return std::move(slot.ready);
     }
@@ -83,7 +89,7 @@ private:
         std::condition_variable wake;
         MRCOwned<id<CAMetalDrawable>> ready;
         std::uint64_t generation = 0, ready_epoch = 0;
-        bool pending = false;
+        std::uint64_t pending_epoch = 0, pending_generation = 0;
     };
 
     std::shared_ptr<Slot> slot_;

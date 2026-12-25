@@ -174,6 +174,14 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   callbacks CoreAudio. As quatro rodadas C825 passam na cobertura, com
   uma falta de áudio na primeira rodada fria. O C855 continua sem
   evidência de janela. [C863](evidence/macos-transition-coverage-c863.json).
+  O C1135 reproduz a espera do GS por um drawable invalidado em 64
+  chamadas após suspensão/retomada ou resize. A versão anterior acumula
+  607,98–619,36 ms por rodada. A correção fica abaixo de 0,003 ms por
+  rodada na mesma sonda, com um único pedido em andamento por camada.
+  O teste de superfície repete os snapshots em 1×, 2× e 4×. Os replays
+  da Hydra e de Rhodes em 2× conferem 8.100 quadros sem janela com estado,
+  PCM, ciclos e capturas iguais aos controles do C1130.
+  [C1135](evidence/metal-stale-drawable-wait-c1135.json).
   [Correção CRT](evidence/gs-native-crt-smode1-c808.json) ·
   [Abertura de GoW II](evidence/gow2-native-crt-c809.json) ·
   [UHD](evidence/metal-package-presentation.json) ·

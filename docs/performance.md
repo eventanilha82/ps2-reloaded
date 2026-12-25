@@ -74,15 +74,21 @@ CoreAudio continuou pedindo amostras enquanto a fila do GS atrasava o
 produtor de PCM. [Preparação](evidence/metal-attended-preparation.json) ·
 [Transições em Rhodes](evidence/metal-window-drawable-audio.json)
 
-O GS prepara um drawable por vez fora da fila de render e espera até 8 ms
-pelo resultado quando a janela pode exibir. Se o resultado ainda estiver
-pendente, o caminho original de quadro pulado mantém o processamento do GS.
-Pedidos anteriores a suspensão, resize ou detach são descartados. Os testes
-de superfície cobrem 1×, 2× e 4×. Na repetição, a fila do GS ficou em 59,9
-FPS de mediana e não houve faltas nos 1,5 s após cada um dos seis comandos de
-tela cheia. Houve uma falta fora desses intervalos. Uma rodada anterior
-registrou queda de FPS e faltas de áudio. A M6 exige escuta e tempos dos
-quadros exibidos nas transições dos dois jogos.
+O GS prepara um drawable por vez fora da fila de render. O prazo de 8 ms
+vale para pedidos do estado atual da janela e da geração atual da camada.
+Após suspensão ou resize, o pedido anterior termina no worker e seu
+resultado é descartado. As chamadas seguintes do GS usam o caminho de
+quadro pulado enquanto esse pedido termina. O detach também invalida o
+pedido. A sonda C1135 mantém a aquisição bloqueada e verifica as transições
+por suspensão e resize. A superfície de teste conserva a camada, a VRAM
+e os snapshots de referência em 1×, 2× e 4×.
+[C1135](evidence/metal-stale-drawable-wait-c1135.json).
+
+Na repetição do ensaio interativo C505, a fila do GS teve mediana de
+59,9 FPS. O áudio teve zero faltas nos 1,5 s após cada um dos seis
+comandos de tela cheia e uma falta fora desses intervalos. Uma rodada
+anterior registrou queda de FPS e faltas de áudio. A M6 exige escuta e
+tempos dos quadros exibidos nas transições dos dois jogos.
 [Prova e limites](evidence/metal-window-drawable-audio.json)
 
 Na sessão jogada com o DualShock 4, o usuário ainda ouviu cortes. O primeiro

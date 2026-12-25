@@ -3065,6 +3065,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   a falta da primeira rodada fria e registra cobertura incompleta no C855.
   Faltam o ensaio e a escuta na revisão de entrega.
   [C863](evidence/macos-transition-coverage-c863.json).
+  O C1135 elimina a espera repetida do GS por um drawable invalidado
+  durante suspensão ou resize. O teste mantém o pedido antigo bloqueado
+  e confere a aquisição serial e o descarte do resultado antigo. A
+  superfície de teste reproduz os snapshots de 1×, 2× e 4×. Hydra e
+  Rhodes repetem 8.100 quadros em Metal 2× sem janela com o mesmo estado
+  final e PCM do C1130.
+  [C1135](evidence/metal-stale-drawable-wait-c1135.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais
