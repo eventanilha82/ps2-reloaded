@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | O conjunto anterior dos três alvos usa a revisão `266d241`. O ZIP macOS ARM64 de `7c521bf` passa na extração, no reparo, na fixture VIF e no MFIFO sintético em Metal 1× e 2×. Em VM Windows limpa, a CLI passa abertura, reparo e recuperação da atualização. Faltam o aceite em máquinas de usuário, dispositivos x86_64 físicos, CI final, cobertura da CLI e confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os três pacotes locais usam a revisão `e6ae57f`. As fixtures passam em Metal e Vulkan/Lavapipe. Em VM Windows limpa, a CLI passa abertura, reparo e recuperação da atualização. Faltam a execução do pacote atual em WARP, o aceite em máquinas de usuário, dispositivos x86_64 físicos, CI final, cobertura da CLI e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -4076,10 +4076,10 @@ esticar a saída não atende ao critério.
   desde C1238. O bootstrap retoma após falha de fetch e a ISO sintética
   confere o MFIFO em Vulkan/Lavapipe a 1× e 2×.
   [C1263](evidence/linux-x86-bootstrap-aligned-c1263.json).
-  O ZIP Windows C1244 recompila a árvore `2b04118` em MSVC
-  offline. Extração e reparo conferem 1.625 arquivos, preservam os dois
-  marcadores de teste e mantêm Direct3D 12 como perfil padrão.
-  [C1244](evidence/windows-x86-current-producer-c1244.json).
+  O ZIP Windows C1264 usa a mesma revisão `e6ae57f` dos pacotes Mac e
+  Linux. O produtor MSVC offline confere a extração e o reparo de 1.643
+  arquivos e seleciona Direct3D 12 por padrão.
+  [C1264](evidence/windows-x86-bootstrap-aligned-c1264.json).
   Na VM Windows x86_64 sob TCG, o MFIFO do C1244 chegou à compilação de
   descoberta nos dois ensaios, com limites de 360 s e 900 s. O segundo
   limite valeu só para o diagnóstico; as reaberturas em WARP seguem abertas.
@@ -4103,11 +4103,11 @@ esticar a saída não atende ao critério.
   O ZIP ARM64 C1262 recupera uma falha de download no bootstrap em uma
   extração nova no Mac preparado. O teste usa espelhos Git locais e confere
   os três commits fixados. [C1262](evidence/macos-arm64-bootstrap-retry-c1262.json).
-  Em VM Windows limpa, o ZIP C1244 abre sem elevação e confere 1.625
-  arquivos. O teste restaura a CLI truncada. A atualização desde C1187
+  Em VM Windows limpa, o ZIP C1264 abre sem elevação e confere 1.643
+  arquivos. O teste restaura a CLI truncada. A atualização desde C1244
   rejeita o manifesto misto e reabre o predecessor com o manifesto anterior.
   Os marcadores de save e cache preservam hash, tamanho e data.
-  [VM limpa C1244](evidence/windows-x86-current-clean-consumer-c1244.json).
+  [VM limpa C1264](evidence/windows-x86-bootstrap-aligned-c1264.json).
   No C1127, o ZIP ARM64 de `b644383` atualiza o C1122 no mesmo caminho.
   O reparo após a recusa da instalação mista conserva 1.200 arquivos
   dos dois perfis. A extração separada compila e executa a fixture

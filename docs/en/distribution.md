@@ -20,15 +20,13 @@ and M7 criteria. [GitHub runs](https://github.com/eventanilha82/ps2-reloaded/act
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [`e6ae57f` ZIP](../evidence/macos-arm64-bootstrap-retry-c1262.json) | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | [`2b04118` ZIP](../evidence/windows-x86-current-producer-c1244.json) | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | [`e6ae57f` ZIP](../evidence/windows-x86-bootstrap-aligned-c1264.json) | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [`e6ae57f` TAR.GZ](../evidence/linux-x86-bootstrap-aligned-c1263.json) | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-The three `266d241` archives verify across 8,656 inventory entries.
-Each package contains all 1,440 files from the Git tree, the same pinned
-GS source, resources for its backend, and the Rust target’s license notices.
-The difference from the audited `main` commit `ae0b8a2` lies in 61
-documentation files.
-[Inventory of all three candidates](../evidence/native-delivery-archives-c1204.json).
+All three local packages from `e6ae57f` contain the same 1,535 tracked files
+and pinned GS source, with resources for each backend and license notices for
+each Rust target.
+[Inventory of all three candidates](../evidence/windows-x86-bootstrap-aligned-c1264.json).
 
 C1235 rebuilds the ARM64 ZIP with the VIF fix from `039a439`. Isolated
 extraction verifies all 5,641 files, the ad hoc signature and VIF recipe
@@ -63,21 +61,19 @@ ISO matches all 784 expected bytes in Vulkan/Lavapipe at 1× and 2× with
 dummy audio.
 [C1263](../evidence/linux-x86-bootstrap-aligned-c1263.json).
 
-C1244 builds the Windows x86_64 ZIP from `2b04118` with MSVC in an
-offline VM. Extraction verifies 1,625 files. CLI repair preserves
-the synthetic save and cache markers. The host verifies the PE x86-64
-launcher and the same source tree as the C1238 TAR.GZ. In a separate
-clean offline Windows VM, first launch, repair and upgrade from C1187
-pass without elevation. The test rejects the mixed manifest, restores
-the previous one to reopen the predecessor and preserves both markers.
-[Producer](../evidence/windows-x86-current-producer-c1244.json) ·
-[Clean VM](../evidence/windows-x86-current-clean-consumer-c1244.json).
+C1264 builds the Windows x86_64 ZIP from `e6ae57f` with MSVC in an offline
+VM. The incremental build reuses the C1244 launcher with the same SHA-256.
+In a clean VM, the CLI opens without elevation, and extraction and repair
+verify all 1,643 files. Upgrading from C1244 rejects the mixed manifest,
+reopens the predecessor after restoring its manifest, and preserves the
+save and cache markers. The package selects Direct3D 12 by default.
+[C1264](../evidence/windows-x86-bootstrap-aligned-c1264.json).
 
-On Windows x86_64 under QEMU TCG, the MFIFO probe from the same ZIP hit
+On Windows x86_64 under QEMU TCG, the MFIFO probe from the earlier C1244 ZIP hit
 the 360 s build deadline in C1257 and the 900 s diagnostic deadline in
 C1259. The first attempt linked the discovery executable and left an empty
-log. The second stopped before linking. This ZIP still requires the 1× and
-2× Direct3D 12/WARP replays.
+log. The second stopped before linking. Direct3D 12/WARP acceptance at
+1× and 2× remains open for the current package.
 [C1257–C1259](../evidence/windows-x86-warp-build-deadline-c1259.json).
 
 C955 rechecks all three candidates and compares their sources with main

@@ -20,15 +20,13 @@ release exige a revisão de entrega verificada e os critérios de M6 e M7.
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [ZIP `e6ae57f`](evidence/macos-arm64-bootstrap-retry-c1262.json) | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | [ZIP `2b04118`](evidence/windows-x86-current-producer-c1244.json) | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | [ZIP `e6ae57f`](evidence/windows-x86-bootstrap-aligned-c1264.json) | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [TAR.GZ `e6ae57f`](evidence/linux-x86-bootstrap-aligned-c1263.json) | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-Nos três pacotes de `266d241`, os 8.656 itens de inventário conferem.
-Os 1.440 arquivos da árvore Git estão presentes em cada pacote, junto com
-a mesma fonte fixada do GS, os recursos de cada backend e os avisos de
-licença do alvo Rust. A diferença para a `main` conferida em `ae0b8a2`
-está em 61 arquivos de documentação.
-[Inventário dos três candidatos](evidence/native-delivery-archives-c1204.json).
+Os três pacotes locais de `e6ae57f` usam a mesma árvore Git de 1.535 arquivos
+e a mesma fonte fixada do GS, com os recursos de cada backend e os avisos
+de licença do alvo Rust.
+[Inventário dos três candidatos](evidence/windows-x86-bootstrap-aligned-c1264.json).
 
 O C1235 recompila o ZIP ARM64 com a correção de VIF de `039a439`. A extração
 isolada confere os 5.641 arquivos, a assinatura ad hoc e o reparo da receita
@@ -63,21 +61,19 @@ sintética de MFIFO confere os 784 bytes esperados em Vulkan/Lavapipe a 1×
 e 2×, com áudio dummy.
 [C1263](evidence/linux-x86-bootstrap-aligned-c1263.json).
 
-O C1244 gera o ZIP Windows x86_64 de `2b04118` com MSVC em uma VM
-offline. A extração confere 1.625 arquivos. O reparo da CLI preserva os
-marcadores sintéticos de save e cache. O host confere o executável
-PE x86-64 e a mesma árvore de fontes do TAR.GZ C1238. Em outra VM
-Windows limpa e offline, passam sem elevação a primeira abertura, o
-reparo e a atualização desde C1187. O teste rejeita o manifesto misto,
-restaura o anterior para reabrir o predecessor e preserva os dois marcadores.
-[Produtor](evidence/windows-x86-current-producer-c1244.json) ·
-[VM limpa](evidence/windows-x86-current-clean-consumer-c1244.json).
+O C1264 gera o ZIP Windows x86_64 de `e6ae57f` com MSVC em uma VM offline.
+O build incremental reaproveita o launcher do C1244, com o mesmo SHA-256.
+Em uma VM limpa, a CLI abre sem elevação e a extração e o reparo conferem
+1.643 arquivos. A atualização desde C1244 recusa o manifesto misto,
+reabre o predecessor após restaurar o manifesto anterior e preserva os
+marcadores de save e cache. O pacote seleciona Direct3D 12 por padrão.
+[C1264](evidence/windows-x86-bootstrap-aligned-c1264.json).
 
-Em Windows x86_64 sob QEMU TCG, a sonda MFIFO do mesmo ZIP atingiu o
+Em Windows x86_64 sob QEMU TCG, a sonda MFIFO do ZIP anterior C1244 atingiu o
 limite de compilação de 360 s no C1257 e o limite de diagnóstico de 900 s
 no C1259. O primeiro ensaio ligou o executável de descoberta, cujo log
-ficou vazio. O segundo parou antes do link. As execuções em 1× e 2× com
-Direct3D 12/WARP desse ZIP seguem pendentes.
+ficou vazio. O segundo parou antes do link. O aceite em Direct3D 12/WARP a
+1× e 2× segue pendente para o ZIP atual.
 [C1257–C1259](evidence/windows-x86-warp-build-deadline-c1259.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até

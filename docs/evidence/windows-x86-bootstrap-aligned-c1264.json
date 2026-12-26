@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": "C1264",
+  "date": "2026-12-26",
+  "revision": "e6ae57f0b08e61fb13f165c7fab0ce47f668f5d2",
+  "scope": "Aligned Windows x86_64 package built in an offline MSVC producer and exercised in a separate clean Windows guest.",
+  "package": {
+    "path": "dist/ci/windows-x86_64/e6ae57f0b08e61fb13f165c7fab0ce47f668f5d2-local-C1264/ps2-reloaded-windows-x86_64-1798310922530206900.zip",
+    "bytes": 59726132,
+    "sha256": "768fb43d6815845c519487a28a77edac38b9efcac00ce21ff71d0fdb2d8ed7e8",
+    "target": "x86_64-pc-windows-msvc",
+    "inventory_files": 1643,
+    "manifest_sha256": "a871cd000ba078639654d040d697608602e82ef4e882384d94aadaa6a9efb7d4",
+    "launcher": {
+      "format": "PE32+ AMD64",
+      "bytes": 4977664,
+      "sha256": "dbb079e144fd883b74695522b968709ebbcf99d158c36732799272e6cd20d76a",
+      "inventory_count": 1643
+    },
+    "source_files": 1535,
+    "source_bindings": {
+      "patches/ps2-web-recomp-vif.toml": "d7ee3f2b928573b92a205228421d22ac00056b192dc0c1d818f4ed11d956a556",
+      "patches/ps2-web-recomp-dmac-mfifo.toml": "0077c551098bea4b3b53efcf5c3de3ce446d91f9c59bc7d2faf94bb17c729b81",
+      "patches/pcsx2-metal-alpha-depth.toml": "dfa5c8ac8ca51e4dd44e30bd7738e70a41447ae2c9b4e9f08bd8c36d00b396f0",
+      "scripts/package_mfifo_smoke.py": "318d60bab9b3a16eb6ca11b2f4816693d316f635fcadc4229070bc7a5ee12ab8"
+    },
+    "native_default": "direct3d12"
+  },
+  "alignment": {
+    "source_commit": "e6ae57f0b08e61fb13f165c7fab0ce47f668f5d2",
+    "source_tree": "e3e9418465258d5b9c3ce26384d6ed650d8c79d7",
+    "tracked_files_per_package": 1535,
+    "common_source_inventory_sha256": "875d5e2950bbdc6d212630aa4a9473e740ec275d78e328406280b69ff2589206",
+    "platforms": {
+      "windows-x86_64": {
+        "archive_sha256": "768fb43d6815845c519487a28a77edac38b9efcac00ce21ff71d0fdb2d8ed7e8",
+        "files": 1643,
+        "backend": "direct3d12",
+        "launcher_format": "PE32+ AMD64",
+        "launcher_sha256": "dbb079e144fd883b74695522b968709ebbcf99d158c36732799272e6cd20d76a",
+        "gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+      },
+      "macos-arm64": {
+        "archive_sha256": "4cea03a98456eea7993bf257211a7248183f25a2968babccced34dc67e5213f6",
+        "files": 5662,
+        "backend": "metal",
+        "launcher_format": "Mach-O 64-bit ARM64",
+        "launcher_sha256": "dde223dfdeaf5d64ffb7091962f67f133ac4b9d0d8a66ca3a4e9f5f3ac4d9d8f",
+        "gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+      },
+      "linux-x86_64": {
+        "archive_sha256": "212e8d033597a8dd2434da43172734aba09fc4ed986fa19816df697fe2898965",
+        "files": 1636,
+        "backend": "vulkan",
+        "launcher_format": "ELF64 x86-64",
+        "launcher_sha256": "0b4235b99afd8973a99d13e0b27bcf3379e1218fbe8da20e51c89e46b70fab42",
+        "gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+      }
+    }
+  },
+  "producer": {
+    "offline": true,
+    "read_only_backing_layers": 3,
+    "msvc": true,
+    "cached_build": {
+      "previous_revision": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+      "cached_launcher_sha256": "dbb079e144fd883b74695522b968709ebbcf99d158c36732799272e6cd20d76a",
+      "current_launcher_sha256": "dbb079e144fd883b74695522b968709ebbcf99d158c36732799272e6cd20d76a",
+      "incremental_without_compiling": true,
+      "cargo_finish": "Finished `release` profile [optimized] target(s) in 11.57s"
+    },
+    "process": {
+      "exit": 0,
+      "reaped": true,
+      "ancestors_unchanged": true,
+      "stop_reason": "guest shut down",
+      "elapsed_seconds": 862.329,
+      "serial_sha256": "62999ab943efa905bb6e79ff487b2e7fffdc240fd04af3f975d834c1b7fe8e9a",
+      "peak_observed_allocated_bytes": 528101376
+    },
+    "proof": {
+      "path": ".work/m7-closeout/2026-12-26/C1264-windows-bootstrap-aligned/C1264-windows-current-producer-proof.zip",
+      "sha256": "18df35534ff1fd533d679c0ccd8200bb44b9859ba73938b51a8b0baac1f319c5",
+      "bytes": 124736,
+      "files": 26
+    }
+  },
+  "clean_guest": {
+    "offline": true,
+    "unelevated": true,
+    "previously_prepared": false,
+    "build": "20348",
+    "virtualization": "QEMU TCG",
+    "devices": {
+      "d3d12_dll_present": true,
+      "audio": [],
+      "video": [
+        {
+          "Name": "Microsoft Basic Display Adapter",
+          "Status": "OK"
+        }
+      ]
+    },
+    "initial_files_verified": 1643,
+    "repair_corrupt_bytes": 128,
+    "upgrade_from_revision": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+    "upgrade_from_archive_sha256": "77caaaca37d5f5705c3b415c50c5cbe9ef2dcbd0c3c65217fce40f51c0c26efc",
+    "upgrade_from_files": 1625,
+    "markers_preserved_sha_size_and_mtime": 2,
+    "mixed_manifest_rejected_member": "docs/compatibility.md",
+    "predecessor_and_candidate_reopened": true,
+    "process": {
+      "exit": 0,
+      "reaped": true,
+      "ancestors_unchanged": true,
+      "stop_reason": "guest shut down",
+      "elapsed_seconds": 868.891,
+      "serial_sha256": "6740c9177cfa62eecfc1c9977bc96618869fb55299717e26cba8139935d58ede",
+      "peak_observed_allocated_bytes": 812785664
+    },
+    "proof": {
+      "path": ".work/m7-closeout/2026-12-26/C1264-windows-bootstrap-aligned/C1264-windows-clean-consumer-proof.zip",
+      "sha256": "c12c7121d64d4e0587eb9b5ae738a6f1c3c2fa56033091a0e9f41aa38d0e8463",
+      "bytes": 22679,
+      "files": 17
+    }
+  },
+  "retention": {
+    "allocated_bytes_moved_to_trash": 1323757568,
+    "receipts": [
+      ".work/m7-closeout/2026-12-26/C1264-windows-bootstrap-aligned/scratch.retired.json",
+      ".work/m7-closeout/2026-12-26/C1264-windows-bootstrap-aligned/clean-scratch.retired.json",
+      ".work/m7-closeout/2026-12-26/C1264-windows-bootstrap-aligned/staging-retired.json"
+    ]
+  },
+  "reproduction": {
+    "recipe_in_both_proofs": "reproduction.md",
+    "alignment_script_in_clean_proof": "alignment.py",
+    "output_collision_control": "Use a fresh case directory and an unused -local-C1264-rerun output suffix in the copied collect.py.",
+    "source_producer": "Reuse the verified stopped C1244 backing chain and run warm_preflight.py before staging."
+  },
+  "remaining": [
+    "D3D12/WARP fixture on this package",
+    "Physical x86_64 GPU and audio",
+    "Hosted CI for the delivery revision"
+  ]
+}
