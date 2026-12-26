@@ -1671,6 +1671,11 @@ open while independent work may continue.
   positions are less than 0.29 units apart at all four samples. The
   timed crossing and next save remain open.
   [C1161](../evidence/gow1-athens-oracle-vine-climb-c1161.json).
+  In C1162, both runtimes show the tutorial, start the countdown and cross
+  the first wheel. Captures show 62, 58 and 54 seconds at the same route
+  milestones. Both reach the edge of the second wheel, with a 0.94-unit
+  difference in height at the stop. The rescue remains open.
+  [C1162](../evidence/gow1-athens-oracle-timed-first-wheel-c1162.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

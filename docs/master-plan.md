@@ -1680,6 +1680,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   posições ficam a menos de 0,29 unidade nos quatro pontos medidos.
   A travessia cronometrada e o próximo save seguem abertos.
   [C1161](evidence/gow1-athens-oracle-vine-climb-c1161.json).
+  No C1162, os dois runtimes exibem o tutorial, iniciam o cronômetro e
+  cruzam a primeira roda. As capturas registram 62, 58 e 54 segundos
+  nos mesmos marcos. Os dois chegam à borda da segunda roda, com
+  diferença vertical de 0,94 unidade na parada. O resgate segue aberto.
+  [C1162](evidence/gow1-athens-oracle-timed-first-wheel-c1162.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

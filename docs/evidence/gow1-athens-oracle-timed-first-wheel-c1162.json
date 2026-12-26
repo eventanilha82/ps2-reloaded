@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "id": "C1162",
+  "date": "2026-12-26",
+  "base_commit": "9af63560e5bf85de1e1d36dc85a513865ae499b8",
+  "parent": "docs/evidence/gow1-athens-oracle-vine-climb-c1161.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare the timed rescue tutorial, countdown, first wheel crossing and approach to the second wheel.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 6,
+  "verified_capture_hashes": 74,
+  "neutral_frames_during_introduction": 1640,
+  "observations": {
+    "garden-rescue-ready": {
+      "native": {
+        "saved_frame": 42269,
+        "position": [
+          -300.14886474609375,
+          294.07843017578125,
+          -1292.8780517578125
+        ],
+        "health": 50,
+        "stop": [
+          42270,
+          207973457646,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18286,
+        "position": [
+          -300.1488342285156,
+          294.08392333984375,
+          -1293.1612548828125
+        ],
+        "health": 53,
+        "stop": [
+          18286,
+          89968991019,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.2832563958545433
+    },
+    "garden-first-wheel-edge": {
+      "native": {
+        "saved_frame": 42459,
+        "position": [
+          -300.14886474609375,
+          296.4313049316406,
+          -1238.30078125
+        ],
+        "health": 50,
+        "stop": [
+          42460,
+          208908280445,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18476,
+        "position": [
+          -300.1488342285156,
+          296.43060302734375,
+          -1238.581787109375
+        ],
+        "health": 53,
+        "stop": [
+          18476,
+          90903813819,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.28100673764884504
+    },
+    "garden-wheel-one-hop": {
+      "native": {
+        "saved_frame": 42664,
+        "position": [
+          -300.14886474609375,
+          321.6558837890625,
+          -1143.6083984375
+        ],
+        "health": 50,
+        "stop": [
+          42665,
+          209916905046,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18681,
+        "position": [
+          -300.14849853515625,
+          321.6385192871094,
+          -1143.4881591796875
+        ],
+        "health": 53,
+        "stop": [
+          18681,
+          91912438419,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.12148719750587578
+    },
+    "garden-wheel-two-hop": {
+      "native": {
+        "saved_frame": 42902,
+        "position": [
+          -300.14886474609375,
+          316.2321472167969,
+          -1094.0621337890625
+        ],
+        "health": 50,
+        "stop": [
+          42903,
+          211087893605,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18919,
+        "position": [
+          -300.1475524902344,
+          315.2903747558594,
+          -1094.0625
+        ],
+        "health": 53,
+        "stop": [
+          18919,
+          93083426979,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.9417734463798425
+    }
+  },
+  "displayed_timer_samples": {
+    "garden-first-wheel-edge": {
+      "native": {
+        "seconds": 62,
+        "member": "native/garden-first-wheel-edge/frame_42432.ppm"
+      },
+      "pcsx2": {
+        "seconds": 62,
+        "member": "pcsx2/garden-first-wheel-edge/God of War_frame18464.png"
+      }
+    },
+    "garden-wheel-one-hop": {
+      "native": {
+        "seconds": 58,
+        "member": "native/garden-wheel-one-hop/frame_42656.ppm"
+      },
+      "pcsx2": {
+        "seconds": 58,
+        "member": "pcsx2/garden-wheel-one-hop/God of War_frame18656.png"
+      }
+    },
+    "garden-wheel-two-hop": {
+      "native": {
+        "seconds": 54,
+        "member": "native/garden-wheel-two-hop/frame_42883.ppm"
+      },
+      "pcsx2": {
+        "seconds": 54,
+        "member": "pcsx2/garden-wheel-two-hop/God of War_frame18907.png"
+      }
+    }
+  },
+  "second_wheel_height_difference": 0.9417724609375,
+  "continuation_checkpoints": {
+    "native": {
+      "garden-wheel-one-hop": {
+        "member": "native/garden-wheel-one-hop/end.state",
+        "sha256": "cfebe576348d49a03e88056021879732709f028b8c9f9ee93f76fb443d4dca4b",
+        "bytes": 45614986,
+        "frame": 42664
+      },
+      "garden-wheel-two-hop": {
+        "member": "native/garden-wheel-two-hop/end.state",
+        "sha256": "5d2c56261180d67f8499a83bcee9614b7503b6cfa94fd4f9b5b5ed0c2ccaa6eb",
+        "bytes": 45621918,
+        "frame": 42902
+      }
+    },
+    "pcsx2": {
+      "garden-wheel-one-hop": {
+        "member": "pcsx2/garden-wheel-one-hop/reference-end.p2s",
+        "sha256": "694f2ebeea63fdae16d2c619344c5c4bc5e365dfdf8e4c65b965dc42c303b598",
+        "bytes": 15730345,
+        "frame": 18681
+      },
+      "garden-wheel-two-hop": {
+        "member": "pcsx2/garden-wheel-two-hop/reference-end.p2s",
+        "sha256": "88ce60462fef1b583e63d5453ce8cb7801705314bdc3f1d701251d438c9eb80e",
+        "bytes": 15726721,
+        "frame": 18919
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1162-oracle-timer/C1162-oracle-timer-proof.zip",
+    "sha256": "cefaf937284674503b3592b2f36ff4a83d379c4d61e566a1b1fb5727f0b82a10",
+    "bytes": 80741818,
+    "members": 71
+  },
+  "replay": [
+    "Keep the C1161 and earlier cases at the paths recorded in the archived methods. Create a fresh case beside C1161 under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, seal.py, selection.json, the six named plans and the three historical scratch retirement receipts from method/ in the C1162 proof.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1024 --reserve-mib 18432 --prefix ps2-c1162-oracle. and then python3 -B <case>/route.py prepare.",
+    "For native and pcsx2, run python3 -B <case>/route.py <side> <plan> in the order in selection.json. Run python3 -B <case>/seal.py to verify captures, stops, positions and checkpoints."
+  ],
+  "limits": [
+    "The timer readings come from rendered captures at their recorded frames. The native and reference capture offsets differ.",
+    "The raw health field retains its own starting value in each runtime. The snapshots on the approach to the second wheel differ in height by about 0.94 game unit.",
+    "The second wheel crossing, the rescue and the next persistent save remain open. The replays use headless rendering with test audio."
+  ]
+}
