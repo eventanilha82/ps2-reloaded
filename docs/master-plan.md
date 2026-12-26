@@ -3137,6 +3137,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   medem 53,82 e 60,00 apresentações/s por 6,15 e 5,37 s. A escuta e a
   cadência sustentada em tela cheia seguem abertas.
   [C1151](evidence/macos-metal-window-coreaudio-c1151.json).
+  No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
+  sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
+  por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms
+  e cada rodada registra 2.347 callbacks CoreAudio sem faltas e
+  zero chamadas VU1 interpretadas. [C1154](evidence/macos-metal-current-uhd-c1154.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

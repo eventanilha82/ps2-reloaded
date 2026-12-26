@@ -3109,6 +3109,11 @@ and full campaigns explicit.
   presentations/s over 6.15 and 5.37 s. Listening and sustained
   fullscreen cadence remain open.
   [C1151](../evidence/macos-metal-window-coreaudio-c1151.json).
+  In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
+  delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
+  over 40.58 s in GoW II, during the focused intervals. The p99 is
+  16.67 ms, and each run records 2,347 CoreAudio callbacks with
+  zero underruns and zero interpreted VU1 calls. [C1154](../evidence/macos-metal-current-uhd-c1154.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

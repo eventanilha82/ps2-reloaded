@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "C1154",
+  "date": "2026-12-25",
+  "scope": "Sustained visible 3840×2160 window presentation at internal 4× on the verified ARM64 delivery runners.",
+  "package": {
+    "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "archive": "dist/ci/macos-arm64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1150/ps2-reloaded-macos-arm64-1798236965523212000.zip",
+    "sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3",
+    "evidence": "docs/evidence/macos-metal-alpha-package-c1150.json"
+  },
+  "host": {
+    "chip": "Apple M4",
+    "macOS": "27.2.1",
+    "audio_transport": "coreaudio_device_type_builtin",
+    "audio_rate_hz": 48000
+  },
+  "measurement": {
+    "backend": "metal",
+    "spu2": "web-recomp",
+    "internal_scale": 4,
+    "drawable_dimensions_px": [
+      3840,
+      2160
+    ],
+    "frames_per_second": "consecutive presentedTime timestamps in the focused, visible window",
+    "games": {
+      "gow1": {
+        "scene": "Athens, The Path to the Oracle balcony",
+        "seed_generated_at_internal_scale": 4,
+        "card_and_iso_unchanged": true,
+        "focus_measurement": {
+          "eligible_seconds": 48.849,
+          "presentations": 2916,
+          "seconds_between_first_last": 48.667,
+          "cadence_between_first_last": 59.897,
+          "presentations_per_eligible_second": 59.695,
+          "timing": {
+            "p50_ms": 16.667,
+            "p95_ms": 16.667,
+            "p99_ms": 16.667,
+            "max_ms": 33.334
+          },
+          "startup_edge_ms": 1.184,
+          "tail_edge_ms": 180.553
+        },
+        "stop": [
+          5701,
+          28049589362,
+          "frame limit reached"
+        ],
+        "runner_sha256": "2ed7b25d748a88f0baebafc3df63d15e3e5a2b700675529be4799f869eb09d35",
+        "seed_sha256": "fc65cc01a9a845953358fef3282d57ea23cbe83c288a22b4b3826f05704b7497",
+        "seed_guest_stop": [
+          2701,
+          13289229366,
+          "frame limit reached"
+        ],
+        "original_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "interpreted_vu1_calls": 0,
+        "completed_metal_command_ms_per_guest_frame": 9.547,
+        "audio_output": {
+          "written": 2403200,
+          "consumed": 2403200,
+          "callbacks": 2347,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        }
+      },
+      "gow2": {
+        "scene": "Rhodes Bathhouse",
+        "seed_generated_at_internal_scale": 4,
+        "card_and_iso_unchanged": true,
+        "focus_measurement": {
+          "eligible_seconds": 40.602,
+          "presentations": 2433,
+          "seconds_between_first_last": 40.583,
+          "cadence_between_first_last": 59.926,
+          "presentations_per_eligible_second": 59.924,
+          "timing": {
+            "p50_ms": 16.667,
+            "p95_ms": 16.667,
+            "p99_ms": 16.667,
+            "max_ms": 33.333
+          },
+          "startup_edge_ms": 13.284,
+          "tail_edge_ms": 4.907
+        },
+        "stop": [
+          5401,
+          26573553362,
+          "frame limit reached"
+        ],
+        "runner_sha256": "46f209269762e50267a99f2b2c02d50537f527e0eb23980648763dc794a375bd",
+        "seed_sha256": "4dc18a92ff81fb01453ae887680043868df3b0d81bd926245cfd6cc504ebc3cb",
+        "seed_guest_stop": [
+          2401,
+          11813193366,
+          "frame limit reached"
+        ],
+        "original_iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "original_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "interpreted_vu1_calls": 0,
+        "completed_metal_command_ms_per_guest_frame": 9.822,
+        "audio_output": {
+          "written": 2403200,
+          "consumed": 2403200,
+          "callbacks": 2347,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        }
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-25/C1154-current-uhd/C1154-current-uhd-proof.zip",
+    "sha256": "27ec8e2955494150588a36dda91f2f918cfa42e9e9c249074b6757345cca8e07",
+    "bytes": 182372,
+    "members": 32
+  },
+  "retention": {
+    "receipt": ".work/m6-native-window/2026-12-25/C1154-current-uhd/scratch.retired.json",
+    "receipt_sha256": "d6cfb72f617c8a76ff524efaadd7cc3b4117d0f740d59425b5f77bb23ef94efc",
+    "allocated_bytes_moved_to_trash": 330960896,
+    "scratch_budget_bytes": 402653184
+  },
+  "reproduction": [
+    "Check the C1150 package, matching runners, and C1151 test inputs. Use a private scratch area with a 384 MiB budget and an 18 GiB free-space floor.",
+    "Restore run.py, uhd-window.m and analyze.py from the proof into a sibling of C1151, and compile the window hook through the system AppKit and QuartzCore frameworks.",
+    "Run prepare and seed gow1 gow2. The warm seeder regenerates both scale-specific GS snapshots with ordinary menu inputs and an isolated card. See the archived seed receipts.",
+    "Run gow1 gow2 sequentially on an active macOS desktop with the built-in audio device. The test hook sizes each app-owned window to UHD at its actual backing scale.",
+    "Run analyze.py. Verify AppKit focus and real drawable dimensions, derive cadence from actual presentations and check audio counts and the guest stop reason."
+  ],
+  "limits": [
+    "One checkpoint per title and one focused UHD window interval per checkpoint. Native fullscreen, other scenes and resolutions remain separate measurements.",
+    "The initial 2× snapshot was rejected at 4×. The measured trials use fresh compatible 4× snapshots and preserve the ISO and test cards.",
+    "The run measures CoreAudio buffer counts and visual presentation timing. Attended listening and wider audiovisual fidelity remain open."
+  ]
+}
