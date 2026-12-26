@@ -4022,8 +4022,12 @@ esticar a saída não atende ao critério.
   C1152. Em Debian amd64 sob Rosetta, Vulkan/Lavapipe confere os 784 bytes
   do MFIFO em 1× e 2×, com o objeto VIF corrigido no runner.
   [C1238](evidence/linux-x86-current-consumer-c1238.json).
-  A execução comercial do ZIP ARM64 de `7c521bf` e o pacote Windows
-  atualizado mantêm aceite próprio.
+  O ZIP Windows C1244 recompila a mesma árvore `2b04118` em MSVC
+  offline. Extração e reparo conferem 1.625 arquivos, preservam os dois
+  marcadores de teste e mantêm Direct3D 12 como perfil padrão.
+  [C1244](evidence/windows-x86-current-producer-c1244.json).
+  A execução comercial do ZIP ARM64 de `7c521bf`, a instalação limpa do
+  C1244 e o MFIFO em WARP mantêm aceite próprio.
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

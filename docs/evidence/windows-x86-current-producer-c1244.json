@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "C1244",
+  "revision": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+  "source_tree": "8b413a41c79faa001144fb6e8500aade2d3c7ac8",
+  "scope": "Exact Windows x86_64 package from the offline MSVC producer, followed by extraction and repair.",
+  "package": {
+    "path": "dist/ci/windows-x86_64/2b04118542dd3ac2f4d41fcf8265d76ea68b9f09-local-C1244/ps2-reloaded-windows-x86_64-1798298214811616900.zip",
+    "bytes": 59665839,
+    "sha256": "77caaaca37d5f5705c3b415c50c5cbe9ef2dcbd0c3c65217fce40f51c0c26efc",
+    "target": "x86_64-pc-windows-msvc",
+    "inventory_files": 1625,
+    "manifest_sha256": "bf0238413eae7cec69b4e9c6aba9a805f1abeea94f86696daabf67fab40d5902",
+    "launcher": {
+      "format": "PE32+ AMD64",
+      "bytes": 4977664,
+      "sha256": "dbb079e144fd883b74695522b968709ebbcf99d158c36732799272e6cd20d76a",
+      "inventory_count": 1625
+    },
+    "source_files": 1517,
+    "source_bindings": {
+      "patches/ps2-web-recomp-vif.toml": "d7ee3f2b928573b92a205228421d22ac00056b192dc0c1d818f4ed11d956a556",
+      "patches/ps2-web-recomp-dmac-mfifo.toml": "0077c551098bea4b3b53efcf5c3de3ce446d91f9c59bc7d2faf94bb17c729b81",
+      "patches/pcsx2-metal-alpha-depth.toml": "dfa5c8ac8ca51e4dd44e30bd7738e70a41447ae2c9b4e9f08bd8c36d00b396f0",
+      "scripts/package_mfifo_smoke.py": "318d60bab9b3a16eb6ca11b2f4816693d316f635fcadc4229070bc7a5ee12ab8"
+    },
+    "native_default": "direct3d12"
+  },
+  "linux_package_same_tree": "docs/evidence/linux-x86-current-consumer-c1238.json",
+  "bench": {
+    "guest": "Windows Server 2022 x64",
+    "build": 20348,
+    "host": "UTM QEMU TCG",
+    "parents_read_only_checked_while_guest_paused": true,
+    "network": "none",
+    "tools_medium_sha256": "c5224d99cdc225c0c85094b98f50650ef18a58343088d2abf2e09a7c5060c37c",
+    "source_medium_bytes": 13328384,
+    "source_medium_sha256": "877a31c502f650e17911ef8a9471c7801595b9c93d76cbf182cedf584eafe4ea",
+    "source_manifest_sha256": "65bd8b68294a5a9e6cc60e659c687bc81c068772c0a825d9c6c48f0cd7775145"
+  },
+  "producer": {
+    "exit": 0,
+    "stop_reason": "guest shut down",
+    "reaped": true,
+    "ancestors_unchanged": true,
+    "events": [
+      "SOURCE_MEDIA",
+      "VCVARS_CAPTURED",
+      "RUST_READY",
+      "PACKAGE",
+      "REPAIR",
+      "COMPLETE"
+    ],
+    "terminal": {
+      "source_commit": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+      "archive_sha256": "77caaaca37d5f5705c3b415c50c5cbe9ef2dcbd0c3c65217fce40f51c0c26efc",
+      "passed": true
+    },
+    "elapsed_seconds": 1486.989,
+    "serial_sha256": "f7b7fd408e78307f6964e9be994d7c18bbe4daad9c63848e030549d6c7b1a4e9",
+    "peak_observed_allocated_bytes": 1600307200
+  },
+  "repair": {
+    "passed": true,
+    "preserved_markers": 2
+  },
+  "proof": {
+    "path": ".work/m7-closeout/2026-12-26/C1244-windows-current-producer/C1244-windows-current-producer-proof.zip",
+    "sha256": "abbcc1653075edd7d824afd63d999543d51299dc05e1d079687ce97da128a101",
+    "bytes": 115557,
+    "files": 21
+  },
+  "limits": {
+    "scratch_budget_bytes": 3221225472,
+    "free_reserve_bytes": 26843545600,
+    "host_free_bytes_at_boot": 31049621504,
+    "remaining": [
+      "Clean Windows guest with this exact ZIP",
+      "D3D12/WARP MFIFO on this ZIP",
+      "Hosted native CI",
+      "Physical x86_64 GPU and audio output"
+    ]
+  },
+  "date": "2026-12-26",
+  "inputs": {
+    "foundation": "docs/evidence/windows-x86-fresh-foundation-c1185.json",
+    "tool_medium": "docs/evidence/windows-x86-producer-medium-c1187.json"
+  },
+  "reproduction": [
+    "Verify and restore the original read-only backing disks and tool medium from the input receipts.",
+    "Extract reproduction.md and the scripts from the proof. In a fresh case, use inputs.py and vm.py prepare-media to make the exact source medium and keep the candidate destination separate.",
+    "Boot the prepared MSVC guest with vm.py run and verify the read-only ancestors and media and absence of networking in attachments.json before guest execution.",
+    "Start the producer from the PS2C1244 optical volume. Require PACKAGE, REPAIR and COMPLETE for the expected revision and SHA-256, followed by a normal QEMU exit and unchanged backing fingerprints.",
+    "Run python3 -B collect.py after shutdown. Verify the ZIP, embedded manifest, PE32+ AMD64 launcher, source tree, corrected VIF and marker preservation against this receipt."
+  ]
+}

@@ -20,7 +20,7 @@ release exige a revisão de entrega verificada e os critérios de M6 e M7.
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [ZIP `7c521bf`](evidence/macos-arm64-vif-package-c1235.json) | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | ZIP `266d241` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | [ZIP `2b04118`](evidence/windows-x86-current-producer-c1244.json) | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [TAR.GZ `2b04118`](evidence/linux-x86-current-consumer-c1238.json) | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Nos três pacotes de `266d241`, os 8.656 itens de inventário conferem.
@@ -47,6 +47,13 @@ No convidado preparado, Vulkan/Lavapipe confere os 784 bytes do MFIFO em
 A validação usa Rosetta
 em kernel ARM64, GPU por software e áudio dummy.
 [C1238](evidence/linux-x86-current-consumer-c1238.json).
+
+O C1244 gera o ZIP Windows x86_64 de `2b04118` com MSVC em uma VM
+offline. A extração confere 1.625 arquivos. O reparo da CLI preserva os
+marcadores sintéticos de save e cache. O host confere o executável
+PE x86-64 e a mesma árvore de fontes do TAR.GZ C1238. A instalação em VM
+limpa e a execução D3D12/WARP desse ZIP têm validações próprias.
+[C1244](evidence/windows-x86-current-producer-c1244.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste

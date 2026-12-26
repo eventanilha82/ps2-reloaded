@@ -20,7 +20,7 @@ and M7 criteria. [GitHub runs](https://github.com/eventanilha82/ps2-reloaded/act
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [`7c521bf` ZIP](../evidence/macos-arm64-vif-package-c1235.json) | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | `266d241` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Windows | x86_64 | Direct3D 12 | [`2b04118` ZIP](../evidence/windows-x86-current-producer-c1244.json) | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [`2b04118` TAR.GZ](../evidence/linux-x86-current-consumer-c1238.json) | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 The three `266d241` archives verify across 8,656 inventory entries.
@@ -47,6 +47,13 @@ Vulkan/Lavapipe matches all 784 MFIFO bytes at 1× and 2×. The Ninja
 receipt binds the corrected VIF to the fixture runner. The test uses
 Rosetta on an ARM64 kernel, software graphics and dummy audio.
 [C1238](../evidence/linux-x86-current-consumer-c1238.json).
+
+C1244 builds the Windows x86_64 ZIP from `2b04118` with MSVC in an
+offline VM. Extraction verifies 1,625 files. CLI repair preserves
+the synthetic save and cache markers. The host verifies the PE x86-64
+launcher and the same source tree as the C1238 TAR.GZ. Clean VM
+installation and D3D12/WARP execution have their own checks for this ZIP.
+[C1244](../evidence/windows-x86-current-producer-c1244.json).
 
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line

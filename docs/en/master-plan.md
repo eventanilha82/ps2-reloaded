@@ -3979,8 +3979,12 @@ stretched output does not satisfy the requirement.
   C1152. On Debian amd64 under Rosetta, Vulkan/Lavapipe matches all
   784 MFIFO bytes at 1× and 2× with the corrected VIF object in the runner.
   [C1238](../evidence/linux-x86-current-consumer-c1238.json).
-  Retail gameplay from the `7c521bf` ARM64 ZIP and the updated Windows
-  package retain their own acceptance checks.
+  The C1244 Windows ZIP builds the same `2b04118` tree in MSVC offline.
+  Extraction and repair verify 1,625 files, preserve both test markers
+  and retain Direct3D 12 as the default profile.
+  [C1244](../evidence/windows-x86-current-producer-c1244.json).
+  Retail gameplay from the `7c521bf` ARM64 ZIP, clean installation of
+  C1244 and MFIFO on WARP retain their own acceptance checks.
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed
