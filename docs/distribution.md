@@ -889,6 +889,15 @@ preserva dois marcadores de persistência. Após o desligamento da VM,
 o host confere o ZIP e as 1.548 entradas do inventário. O consumo em
 VM limpa e a execução D3D12/WARP têm aceites próprios. [Produtor C1187](evidence/windows-x86-offline-producer-c1187.json).
 
+Uma VM Windows x64 separada inicia pela base limpa. Uma conta offline
+sem elevação abre a CLI e volta a abrir depois do reparo do executável
+truncado a 128 bytes. Na atualização a partir de `677d06f`, a instalação
+anterior reabre com o manifesto restaurado. A nova CLI abre após aplicar
+os arquivos alterados e novos e o manifesto atualizado. Os dois marcadores
+de persistência conservam hashes, tamanhos e datas.
+A VM expõe o Microsoft Basic Display Adapter. WARP e áudio físico
+têm aceites próprios. [VM limpa C1187](evidence/windows-x86-clean-consumer-c1187.json).
+
 A qualificação do ZIP Windows agora exige a fixture de MFIFO em D3D12/WARP
 com a CLI extraída. A sonda recompila a ISO própria e confere os 784
 bytes, o motivo de parada e a escala efetiva em 1× e 2×. A CI conserva

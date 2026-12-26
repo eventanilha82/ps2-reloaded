@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os pacotes macOS ARM64, Linux x86_64 e Windows x86_64 usam a revisão `266d241`. As verificações locais incluem o reparo no produtor Windows. Faltam aceite em instalação limpa, dispositivos x86_64 físicos, CI final, cobertura da CLI e confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | Os pacotes macOS ARM64, Linux x86_64 e Windows x86_64 usam a revisão `266d241`. Em VM Windows limpa, a CLI passa abertura, reparo e recuperação da atualização. Faltam o aceite em máquinas de usuário, dispositivos x86_64 físicos, CI final, cobertura da CLI e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3872,6 +3872,9 @@ esticar a saída não atende ao critério.
   O produtor x64 offline gera o ZIP de `266d241`, repara a CLI
   extraída e preserva os dois marcadores. O disco da VM desligada
   fornece o arquivo conferido no host. [Produtor C1187](evidence/windows-x86-offline-producer-c1187.json).
+  Em outra VM Windows limpa, o C1187 passa abertura, reparo e
+  rollback/atualização de `677d06f` sem elevação. A instalação
+  preserva os dois marcadores. [VM limpa C1187](evidence/windows-x86-clean-consumer-c1187.json).
   O C1145 liga a fixture de MFIFO à qualificação do ZIP Windows a partir
   da CLI extraída. A sonda já confere os 784 bytes em 1× e 2× nas
   extrações Metal e Lavapipe. A execução em WARP da revisão de entrega

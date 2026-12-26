@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "C1187-clean",
+  "scope": "Offline Windows x86-64 VM. Clean extraction, CLI invocation, repair and upgrade under an unelevated Windows token.",
+  "candidate": {
+    "path": "dist/ci/windows-x86_64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1181/ps2-reloaded-windows-x86_64-1798272937414060900.zip",
+    "bytes": 59402835,
+    "sha256": "3730f0c42859f1483590ef61485c88807ed307ecee35a63f7a6c0126af7121fb",
+    "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "source_tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+    "launcher": {
+      "format": "PE32+ AMD64",
+      "bytes": 4976640,
+      "sha256": "cb16b87b9027144ba600fb1ffcce930e887a85858858dde48203d4cd93e889c4",
+      "inventory_count": 1548
+    },
+    "target": "x86_64-pc-windows-msvc",
+    "native_backend": "direct3d12"
+  },
+  "records": {
+    "FRESH": {
+      "elevated": false,
+      "online_adapters": 0,
+      "path": "Windows-only",
+      "prepared_checkout_present": false,
+      "build": "20348",
+      "cpu_architecture": 9,
+      "new_install_root": true,
+      "build_tools_present": false,
+      "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+      "developer_tools_on_path": 0,
+      "msvc_redist": false
+    },
+    "OPEN": {
+      "inventory_count": 1548,
+      "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+      "archive_sha256": "3730f0c42859f1483590ef61485c88807ed307ecee35a63f7a6c0126af7121fb",
+      "version": "ps2-reloaded 0.1.0",
+      "launcher_sha256": "cb16b87b9027144ba600fb1ffcce930e887a85858858dde48203d4cd93e889c4"
+    },
+    "REPAIR": {
+      "retained_sha_size_and_mtime": 2,
+      "reopened": true,
+      "launcher_sha256": "cb16b87b9027144ba600fb1ffcce930e887a85858858dde48203d4cd93e889c4",
+      "inventory_count": 1548,
+      "corrupt_bytes": 128
+    },
+    "DEVICES": {
+      "d3d12_dll_present": true,
+      "audio": [],
+      "video": [
+        {
+          "Name": "Microsoft Basic Display Adapter",
+          "Status": "OK"
+        }
+      ]
+    },
+    "UPGRADE": {
+      "predecessor_reopened_after_rollback": true,
+      "from_version": "ps2-reloaded 0.1.0",
+      "to_revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+      "from_archive_sha256": "402fb64924e574e4574019de6f5e09b7231c0ac4bc2edf61d979e159251a11e1",
+      "to_launcher_sha256": "cb16b87b9027144ba600fb1ffcce930e887a85858858dde48203d4cd93e889c4",
+      "from_files": 1453,
+      "to_files": 1548,
+      "mixed_rejected_member": ".github/workflows/ci.yml",
+      "changed": 44,
+      "from_launcher_sha256": "b27456978c6bfea846caf9558fb4911cd9465b56d670a644593b10ee6c9a14d9",
+      "retained_sha_size_and_mtime": 2,
+      "to_version": "ps2-reloaded 0.1.0",
+      "from_revision": "677d06f68a750a06be10498ee64577ab56ff9a4e",
+      "to_archive_sha256": "3730f0c42859f1483590ef61485c88807ed307ecee35a63f7a6c0126af7121fb",
+      "candidate_reopened": true,
+      "retired": 0,
+      "added": 95
+    },
+    "PASSED": {
+      "channel": "guest-offline",
+      "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf"
+    }
+  },
+  "proof": {
+    "path": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/producer/C1181-windows-clean-proof.zip",
+    "sha256": "22563f34f7273b14209e209f325fa674caeb278055101e8681882211099bf124",
+    "bytes": 16821,
+    "files": 13
+  },
+  "shutdown": {
+    "exit": 0,
+    "stop_reason": "guest shut down",
+    "ancestors_unchanged": true,
+    "serial_sha256": "ddd5fa8ec3c8de6eeccbfbb8331ad4fd5c2b42ace91a830d7b992fbabf1a013b"
+  },
+  "retention": {
+    "receipt": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/producer/clean-runtime.retired.json",
+    "bytes": 929,
+    "sha256": "e675fb0b7acf1abd4cefe561af774574dc3c200e5acba67fa352bfd9a33a447c",
+    "allocated_bytes_moved": 871489536,
+    "before_free_bytes": 44035231744,
+    "after_free_bytes": 44035198976,
+    "moved_items": 5,
+    "trash_directory": "~/.Trash/PS2-Reloaded-C1181-clean-ps2-c1187-producer.tic4xr2s"
+  },
+  "pending": [
+    "Prepared D3D12/WARP C1145 fixture at 1\u00d7 and 2\u00d7",
+    "Physical x86-64 GPU/audio and native hosted CI are independent"
+  ],
+  "date": "2026-12-26",
+  "producer_evidence": "docs/evidence/windows-x86-offline-producer-c1187.json",
+  "reproduction": [
+    "Use the C1185 foundation from .work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/RECEITA.md and both ZIPs identified by the OPEN and UPGRADE receipts.",
+    "Run python3 -B producer/consumer.py stage and python3 -B producer/phase.py clean boot. Verify the read-only foundation and the separate writable overlay with clean attachments.",
+    "Run the attached RUN.CMD under an unelevated guest account. Require FRESH, OPEN, REPAIR, DEVICES, UPGRADE and PASSED for the matching revision before sending clean powerdown. Then run python3 -B producer/consumer.py collect on the host."
+  ]
+}

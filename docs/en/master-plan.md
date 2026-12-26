@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | Packages for macOS ARM64, Linux x86_64 and Windows x86_64 share source revision `266d241`. Local checks include Windows producer repair. Clean acceptance, physical x86_64 devices, final CI, CLI coverage and Apple trust for the release channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | Packages for macOS ARM64, Linux x86_64 and Windows x86_64 share source revision `266d241`. A clean Windows VM passes opening, repair and update recovery. Acceptance on user machines, physical x86_64 devices, final CI, CLI coverage and Apple trust for the release channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3829,6 +3829,9 @@ stretched output does not satisfy the requirement.
   The offline x64 producer builds the `266d241` ZIP, repairs the
   extracted CLI and preserves both markers. The stopped guest disk
   supplies the archive verified on the host. [C1187 build](../evidence/windows-x86-offline-producer-c1187.json).
+  In a separate clean Windows VM, C1187 passes first launch, repair
+  and rollback/upgrade from `677d06f` without elevation. The guest
+  keeps both persistence markers. [C1187 clean VM](../evidence/windows-x86-clean-consumer-c1187.json).
   C1145 wires the MFIFO fixture into Windows ZIP qualification through
   the extracted CLI. The probe already matches all 784 bytes at 1× and
   2× from the extracted Metal and Lavapipe packages. WARP execution on the delivery

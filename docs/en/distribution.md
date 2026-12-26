@@ -891,6 +891,14 @@ repair and preserves its two persistence markers. After the guest
 shuts down, the host verifies the ZIP and all 1,548 inventory entries.
 Clean consumer and D3D12/WARP execution are separate checks. [C1187 build](../evidence/windows-x86-offline-producer-c1187.json).
 
+A separate Windows x64 VM boots from the clean foundation. An offline
+account without elevation opens the CLI and reopens it after repairing
+a 128-byte truncated launcher. During the upgrade from `677d06f`, the
+previous CLI reopens with its restored manifest. The new CLI opens after
+applying the changed and added files and the new manifest. Both persistence
+markers keep their hashes, sizes and timestamps. The VM presents the Microsoft Basic Display
+Adapter. WARP execution and physical audio have separate checks. [C1187 clean VM](../evidence/windows-x86-clean-consumer-c1187.json).
+
 Windows ZIP qualification now requires the MFIFO fixture in D3D12/WARP
 through the extracted CLI. The probe builds the owned ISO and checks all
 784 bytes, the stop reason and the effective scale at 1× and 2×. CI keeps
