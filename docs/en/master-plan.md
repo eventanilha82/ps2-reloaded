@@ -1715,6 +1715,11 @@ open while independent work may continue.
   before the stone landing with 1 second left. The distance
   between positions grows to 8.1 units at that point.
   [C1170](../evidence/gow1-athens-oracle-beams-c1170.json).
+  In C1171, a shorter climb and adjusted jump onto the second
+  beam take both runtimes to the stone landing 108 frames before
+  the C1170 stop. Both final captures show 3 seconds left. With
+  the earlier steering, both runtimes fall.
+  [C1171](../evidence/gow1-athens-oracle-fast-rope-c1171.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

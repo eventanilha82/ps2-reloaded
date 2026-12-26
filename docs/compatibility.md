@@ -756,6 +756,9 @@ vigas com os mesmos comandos.
 Ambos passam pela plataforma circular e chegam à saída das
 vigas com 1 segundo nas capturas finais.
 [C1170](evidence/gow1-athens-oracle-beams-c1170.json).
+Com a subida encurtada e o salto corrigido, os dois chegam ao
+patamar antes da segunda corda. As últimas capturas mostram 3 segundos.
+[C1171](evidence/gow1-athens-oracle-fast-rope-c1171.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

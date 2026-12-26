@@ -757,6 +757,9 @@ with the same controller inputs.
 Both runtimes pass the round platform and reach the beam exit
 with 1 second in the final captures.
 [C1170](../evidence/gow1-athens-oracle-beams-c1170.json).
+With the shorter climb and adjusted jump, both reach the stone
+landing before the second rope. The final captures show 3 seconds.
+[C1171](../evidence/gow1-athens-oracle-fast-rope-c1171.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
