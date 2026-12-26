@@ -1,9 +1,9 @@
-# VIF transfers, partial NUM, MARK/IRQ, command errors, STOP, source tags and TOP.
+# VIF transfers, partial NUM, MARK/IRQ, opcode validity, STOP, source tags and TOP.
 # Published ISC ps2autotests data; shared decoder retained, no per-game rule.
 [[files]]
 path = "vif.cpp"
 before_sha256 = "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6"
-after_sha256 = "91d12c3c9054f62a06409a6f13d1e7e9b29db48cc6939acaa25178c04058ebe2"
+after_sha256 = "6b59bea5a3dabc39e26dc8a1f0af3e71070557db2317130bcbe4637a70ffc0ed"
 [[files.edits]]
 before = '''std::uint32_t unpack_words(std::uint32_t cmd, const Unit &u, std::uint32_t num) {'''
 after = '''std::uint32_t cycle_width(const Unit &u) {
@@ -199,16 +199,45 @@ after = '''bool is_unpack_opcode(std::uint32_t op) {
     return (op & 0x60u) == 0x60u && ((format & 3u) != 3u || format == 0xFu);
 }
 
+constexpr std::uint32_t kInvalidOpcode = 0x100u;
+
+std::uint32_t opcode_for_unit(int unit, std::uint32_t op) {
+    if (unit == 1) return op;
+
+    switch (op) {
+    case 0x02: case 0x03:  // OFFSET, BASE
+    case 0x06:             // MSKPATH3
+    case 0x11: case 0x13:  // FLUSH, FLUSHA
+    case 0x50: case 0x51:  // DIRECT, DIRECTHL
+        return kInvalidOpcode;
+    default:
+        return op;
+    }
+}
+
 std::uint32_t data_words(int unit, std::uint32_t cmd) {'''
+
+[[files.edits]]
+before = '''    const Unit &u = state(unit);
+    const std::uint32_t op = (cmd >> 24) & 0x7Fu;'''
+after = '''    const Unit &u = state(unit);
+    const std::uint32_t op = opcode_for_unit(unit, (cmd >> 24) & 0x7Fu);'''
 
 [[files.edits]]
 before = '''        if ((op & 0x60u) == 0x60u) return unpack_words(cmd, u, num ? num : 256u);'''
 after = '''        if (is_unpack_opcode(op)) return unpack_words(cmd, u, num ? num : 256u);'''
 
 [[files.edits]]
+before = '''    if (!on_vu_thread()) ++g_commands[unit][op];
+    switch (op) {'''
+after = '''    if (!on_vu_thread()) ++g_commands[unit][op];
+    const std::uint32_t decoded = opcode_for_unit(unit, op);
+    switch (decoded) {'''
+
+[[files.edits]]
 before = '''        if ((op & 0x60u) == 0x60u) unpack(unit, cmd, data);
         else std::fprintf(stderr, "[vif%d] unknown command 0x%08X\n", unit, cmd);'''
-after = '''        if (is_unpack_opcode(op)) unpack(unit, cmd, data);
+after = '''        if (is_unpack_opcode(decoded)) unpack(unit, cmd, data);
         else if (!(u.err & kMe1)) {
             u.stat |= kEr1;
             u.stalled = true;

@@ -1453,6 +1453,23 @@ counters, six captures, RAM, PCM, final snapshots and cards match the
 controls. Both runners use VU1 AOT throughout the replays.
 [C1130](../evidence/gow-retail-vif-errors-c1130.json).
 
+### VIF1-only commands
+
+C1215 rejects `OFFSET`, `BASE`, `MSKPATH3`, `FLUSH`, `FLUSHA`, `DIRECT`
+and `DIRECTHL` on VIF0. Both payload sizing and opcode dispatch check
+the unit. On VIF0, `DIRECT` and `DIRECTHL` reach the `ER1` and `ME1`
+handling without waiting for a GIF packet. `FBRST.STC` allows processing
+to resume at the `MARK` in the next word.
+
+The `vif-error` fixture now checks 74 observations and 2,496 bytes.
+On the same AOT build, `refresh-runtime` reduces differing words from
+16 to zero and preserves all seven VIF1 controls. The 570 `vif` cases
+and 427 state and role controls under ASan/UBSan pass. Both PCSX2 EE
+modes differ from the expectations by 116 words, with six bytes differing
+between the two modes. The captures leave VIF1 `MARK` timing for hardware
+validation. The manual's summary and detailed tables disagree about
+`MSCALF` on VIF0. [EE manual, pp. 87 and 116](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=87) · [C1215](../evidence/vif-unit-commands-c1215.json).
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's

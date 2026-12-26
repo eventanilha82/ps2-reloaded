@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "C1215",
+  "date": "2026-12-26",
+  "base_commit": "62766f7d441226d1962c75e0ae521b7c5ecd4c67",
+  "scope": "Reject seven VIF1-only commands on VIF0 before payload accounting and dispatch. Preserve the accepted VIF1 controls, synthetic AOT and upstream checkout.",
+  "manual": {
+    "url": "https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=87",
+    "pages": "87–89, 93, 105–113, 116, 121–122, 140–146",
+    "command_codes": ["02 OFFSET", "03 BASE", "06 MSKPATH3", "11 FLUSH", "13 FLUSHA", "50 DIRECT", "51 DIRECTHL"],
+    "mscalf_limit": "The summary and detailed entries disagree about MSCALF availability on VIF0.",
+    "physical_capture": false
+  },
+  "fixture": {
+    "file": "tests/vif_error_fixture.py",
+    "expectations": "tests/fixtures/vif-error-reference.json",
+    "elf_sha256": "878979840f72a539ce30ecfeb3951b20d8c1309657647824930554b5ec241e5c",
+    "layout_sha256": "1ce74293976b491c301d1c060fd3084ea4c537ccf9754229f8c29a6271c512c9",
+    "cases": 74,
+    "bytes": 2496,
+    "existing_cases_preserved": 46,
+    "new_vif0_phase_observations": 21,
+    "vif1_baseline_controls": 7
+  },
+  "native": {
+    "baseline_runner_sha256": "46866df91217c4f0dbee5b8bcf49e9a70cd2ef4ac377087fc807f0cbbea74e92",
+    "candidate_runner_sha256": "298008fef588867ef86588d2ba00cfd7619106d8f56c68b7d4e9e3479fdee1a4",
+    "aot_archive_sha256_unchanged": "b5e40caee12df8a019526a87969ea341d4c4e6b3d4c7eba315f6fee01104c5a5",
+    "original_vif_sha256": "1bae8cd91059cfb548dda4566b60f2d2379813229d13f39e8ffb412cccfc5cd6",
+    "staged_vif_candidate_sha256": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d",
+    "baseline_mailbox_sha256": "18262cab488f1510402e23b825e7fcf1bdf9808a2fe0fb0a7ba225aeac52bfbc",
+    "candidate_mailbox_sha256": "a2392a6b20406e5c7df9a9e8e631c8d58dd24f42e82abce3cfd4de75e4f1a1a9",
+    "baseline_difference_cases": 11,
+    "baseline_differing_words": 16,
+    "candidate_differing_words": 0,
+    "stop_in_both_runs": [2, 11796481, "frame limit reached"],
+    "vif1_controls_unchanged": true
+  },
+  "regression": {
+    "command": "python3 -B scripts/ee_reference_smoke.py --suite vif",
+    "cases": 570,
+    "mailbox_bytes": 164224,
+    "mailbox_sha256": "35b787bc44233bb26b9483128c52380946499f7a92d631d4c099b123d53fa9b8",
+    "sanitized_state_role_checks_passed": 427,
+    "stop": [2, 11796482, "frame limit reached"]
+  },
+  "pcsx2": {
+    "commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "recompiler_mailbox_sha256": "f207fdf2392343b1392d382164148a21629e3ad0414fb7951fe3667721f5cff2",
+    "interpreter_mailbox_sha256": "54958d49252a7ba6d60be7554c7c9b28a47e69daf55b816574058cfe1014dbce",
+    "different_bytes_between_modes": 6,
+    "different_cases_from_frozen_per_mode": 35,
+    "different_words_from_frozen_per_mode": 116,
+    "new_scope_different_words_from_frozen_per_mode": 16
+  },
+  "proof": {
+    "file": ".work/m5-vif-control/2026-12-26/C1215-vif-unit-commands/C1215-vif-unit-commands-proof.zip",
+    "sha256": "8d830e375ae8653465cf9a57bd690a95b2841598ea59ff6749af88b455ee358c",
+    "bytes": 39968,
+    "members": 36
+  },
+  "retention": {
+    "reference_receipt": ".work/m5-vif-control/2026-12-26/C1215-vif-unit-commands/reference-scratch.retired.json",
+    "native_receipt": ".work/m5-vif-control/2026-12-26/C1215-vif-unit-commands/native-builds.retired.json",
+    "allocated_bytes_moved_to_trash": 202936320
+  },
+  "reproduction": [
+    "Build the launcher with scripts/cargo.sh build --locked -p ps2-reloaded. Run python3 -B scripts/ee_reference_smoke.py --suite vif-error and then --suite vif.",
+    "For the before/after comparison, use a separate local validation checkout at the base commit with the new fixture and expectations only. Keep the synthetic build, apply the C1215 runtime recipe changes, rebuild the launcher, refresh-runtime eeprobe, verify eeprobe and run eeprobe with the same two-frame limit.",
+    "The private proof preserves the commands, payload identities, phase observations and raw mailboxes. Its study.py reuses the pinned local PCSX2 and compares both EE modes."
+  ],
+  "limits": [
+    "VIF0 tests use I=0 and check command-error state, MARK and VU canaries. The VIF1 controls check preservation of native observations. They do not qualify GIF progress or hardware timing.",
+    "The PCSX2 files record reference differences separately from manual-derived VIF0 expectations and native VIF1 controls.",
+    "Physical behavior for MSCALF and fill selector 0, gameplay with this revision and rebuilding distribution packages remain open."
+  ]
+}

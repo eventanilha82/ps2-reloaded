@@ -1945,6 +1945,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Após atualizar os runners, o C1130 repete 8.100 quadros dos GoWs em
   Metal 2× com ciclos, imagens, PCM, RAM, snapshots e cartões iguais
   ao C1125. [C1130](evidence/gow-retail-vif-errors-c1130.json).
+  O C1215 rejeita sete comandos exclusivos do VIF1 ao recebê-los no VIF0.
+  Com `ME1` ou após `STC`, o decodificador retoma pela palavra seguinte.
+  A atualização do runtime preserva o AOT e resolve as 16 divergências
+  nas 74 observações. A suíte de 570 casos e os 427 controles de estado
+  passam. [C1215](evidence/vif-unit-commands-c1215.json).
   O C1139 cobre REF, REFS e REFE no MFIFO do VIF1. Quando o consumidor
   alcança o produtor logo após a tag, a carga fica pendente sem marcar
   MEIS, conforme o manual. O teste confere os 784 bytes e o estado
@@ -3907,6 +3912,9 @@ esticar a saída não atende ao critério.
   360 s ao compilar SDL2, antes do primeiro quadro. A leitura offline
   confirma o passo 187 de 276 e preserva o disco para a retomada.
   [Diagnóstico C1187](evidence/windows-x86-warp-offline-diagnosis-c1187.json).
+  A revisão de entrega precisa regenerar os três pacotes com a correção
+  de VIF posterior a `266d241` e repetir seus testes de execução.
+  [C1215](evidence/vif-unit-commands-c1215.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

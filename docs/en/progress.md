@@ -109,6 +109,9 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   C1130 replays 8,100 Hydra and Rhodes frames on Metal at 2×. Cycles,
   images, PCM, RAM, final snapshots and cards match C1125.
   [C1130](../evidence/gow-retail-vif-errors-c1130.json).
+  C1215 rejects seven VIF1-only commands on VIF0 before reading payload.
+  All 74 observations match after refreshing the runtime with the same
+  AOT build. [C1215](../evidence/vif-unit-commands-c1215.json).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
   The owner confirmed GoW II startup at 2× in the `9fcb76b` package. The

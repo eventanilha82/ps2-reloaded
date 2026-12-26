@@ -1932,6 +1932,11 @@ open while independent work may continue.
   After refreshing the runners, C1130 replays 8,100 retail frames on
   Metal at 2×. Cycles, images, PCM, RAM, snapshots and cards match C1125.
   [C1130](../evidence/gow-retail-vif-errors-c1130.json).
+  C1215 rejects seven VIF1-only commands when sent to VIF0. With `ME1`
+  or after `STC`, the decoder resumes at the next word. Refreshing the
+  runtime preserves AOT and resolves all 16 differences across the 74
+  observations. The 570-case suite and 427 state controls pass.
+  [C1215](../evidence/vif-unit-commands-c1215.json).
   C1139 covers REF, REFS and REFE in VIF1 MFIFO. When the drain catches
   the producer just after the tag, the payload stays pending with MEIS
   clear, as specified by the manual. The test checks all 784 bytes and
@@ -3865,6 +3870,9 @@ stretched output does not satisfy the requirement.
   limit while compiling SDL2, before the first frame. Offline inspection
   confirms step 187 of 276 and preserves the disk for resuming.
   [C1187 diagnosis](../evidence/windows-x86-warp-offline-diagnosis-c1187.json).
+  The delivery revision needs to rebuild all three packages with the VIF
+  fix after `266d241` and rerun their execution checks.
+  [C1215](../evidence/vif-unit-commands-c1215.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

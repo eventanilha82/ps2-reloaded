@@ -1471,6 +1471,23 @@ Ciclos, contadores GS, seis capturas, RAM, PCM, snapshots finais e cartões
 coincidem com os controles. Os dois runners usam VU1 AOT durante os
 replays. [C1130](evidence/gow-retail-vif-errors-c1130.json).
 
+### Comandos exclusivos do VIF1
+
+O C1215 rejeita `OFFSET`, `BASE`, `MSKPATH3`, `FLUSH`, `FLUSHA`, `DIRECT`
+e `DIRECTHL` no VIF0. A unidade é verificada tanto ao calcular o tamanho
+do payload quanto ao despachar o opcode. Com isso, `DIRECT` e `DIRECTHL`
+no VIF0 chegam ao tratamento de `ER1` e `ME1` sem aguardar um pacote GIF.
+`FBRST.STC` permite continuar pelo `MARK` que vem na próxima palavra.
+
+A fixture `vif-error` agora confere 74 observações e 2.496 bytes. No
+mesmo build AOT, `refresh-runtime` reduz de 16 a zero as palavras
+divergentes e preserva os sete controles em VIF1. Os 570 casos da suíte
+`vif` e 427 controles de estado e papéis com ASan/UBSan passam. Os dois
+modos EE do PCSX2 divergem em 116 palavras das expectativas, com seis
+bytes diferentes entre eles. O tempo de execução de `MARK` no VIF1 fica
+para a validação em console. As tabelas resumida e detalhada do manual
+divergem sobre `MSCALF` no VIF0. [Manual do EE, pp. 87 e 116](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=87) · [C1215](evidence/vif-unit-commands-c1215.json).
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

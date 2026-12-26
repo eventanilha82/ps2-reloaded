@@ -12,6 +12,7 @@ MARK_NEW = 0x5678
 CANARY = 0xCCCCCCCC
 ER1 = 0x2000
 RESERVED = (0x08000000, 0x63010000, 0x67010000, 0x6B010000, 0x73010000, 0x77010000, 0x7B010000)
+VIF1_ONLY = (0x02000012, 0x03000034, 0x06008000, 0x11000000, 0x13000000, 0x50000001, 0x51000001)
 PACKED = (0x6F010000, 0x7F010000)
 FIELDS = ('er1', 'mark', 'x', 'y', 'z', 'w')
 
@@ -28,6 +29,7 @@ def fixture():
         code.append(ins(43, reg, value, offset))
 
     def start(unit, packet, mask_error):
+        assert packet and len(packet) % 4 == 0
         store(dma, 0, 1)
         store(master, 0x10, 1 << unit)
         store(vif, 0x10, 1)
@@ -37,7 +39,7 @@ def fixture():
             store(vu, lane * 4, CANARY)
         store(dma, 0x10, PACKETS + len(packets) * 4)
         packets.extend(packet)
-        store(dma, 0x20, 1)
+        store(dma, 0x20, len(packet) // 4)
         store(dma, 0, 0x101)
 
     def observe(unit, command, phase):
@@ -60,7 +62,8 @@ def fixture():
         immediate(vif, 0x10003800 + 0x400 * unit)
         immediate(dma, 0x10008000 + 0x1000 * unit)
         immediate(vu, 0x11004000 + 0x8000 * unit)
-        for command in RESERVED:
+        reserved = RESERVED if unit else RESERVED + VIF1_ONLY
+        for command in reserved:
             packet = (cycle, command, mark, 0)
             start(unit, packet, mask_error=False)
             observe(unit, command, 'stalled')
@@ -71,6 +74,17 @@ def fixture():
         for command in PACKED:
             start(unit, (cycle, command, 0xD245, mark), mask_error=False)
             observe(unit, command, 'packed')
+        if unit:
+            for command in VIF1_ONLY:
+                if command >> 24 in (0x50, 0x51):
+                    # One aligned GIFtag with an empty packet and end-of-packet set.
+                    packet = (cycle, 0, 0, command, 0x8000, 0, 0, 0, mark, 0, 0, 0)
+                else:
+                    # Release PATH3 before leaving its positive masking control.
+                    tail = 0x06000000 if command == 0x06008000 else 0
+                    packet = (cycle, command, tail, mark)
+                start(unit, packet, mask_error=False)
+                observe(unit, command, 'vif1-valid')
 
     store(mailbox, 0, DONE)
     code.extend((ins(4, 0, 0, -1), 0))
