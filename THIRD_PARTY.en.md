@@ -21,7 +21,7 @@ and maintains audited general adaptations. [Credits and responsibilities](docs/e
 | Rust crates | Per package | Direct/transitive dependencies pinned in [Cargo.lock](Cargo.lock) |
 | ps2autotests — unknownbrackets and contributors | ISC | Published FCR, DIV.S, SQRT.S, RSQRT.S and VIF0/VIF1 observations; CLIP programs/observations and assembler used only in tests; [pinned revision](https://github.com/unknownbrackets/ps2autotests/tree/97469ffbed8631277b94e28d01dabd702aa97ef3), [preserved notice](licenses/ps2autotests-ISC.txt) |
 | EE unit observations — yaps2 Dev Team | GPL-3.0-or-later | Published console numeric columns used only by tests; [pinned sources in ARMSX2](https://github.com/ARMSX2/ARMSX2/tree/2d73c39f03e8ab515c36f4a9b0f91f0db79ca0e7/tests/ctest/core/recompilers), [notice](licenses/yaps2-divunit-NOTICE.txt), [extraction](scripts/emit_fpu_divunit.py) |
-| PCSX2 — PCSX2 Dev Team and contributors | GPL-3.0-or-later | GS 2.8.2 reused in proofs and as the basis of experimental component [native/gs_wgpu](native/gs_wgpu/README.en.md): [pinned source](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [preserved terms](native/gs_wgpu/COPYING.GPLv3), [provenance](native/gs_wgpu/provenance.json). C43 derives one GS translation unit using a [hash-verified recipe](patches/pcsx2-gs-rta-clear.toml) under the same GPL. Selected by opt-in GS builds; the candidate [SPU2](native/spu2/README.en.md) reuses DSP/DMA/state from the same pin under the same GPL, in explicit check targets and opt-in `--spu2 pcsx2` builds. The default path and qualified CLI package remain separate. [Scope](docs/evidence/gs-wgpu-assessment.json) |
+| PCSX2 — PCSX2 Dev Team and contributors | GPL-3.0-or-later | GS 2.8.2 is the default in the preview packages (Metal, Vulkan and Direct3D 12) and the basis of the experimental [GS/wgpu integration](native/gs_wgpu/README.en.md). [pinned source](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3), [preserved terms](native/gs_wgpu/COPYING.GPLv3), [provenance](native/gs_wgpu/provenance.json). C43 derives one GS translation unit using a [hash-verified recipe](patches/pcsx2-gs-rta-clear.toml) under the same GPL. The candidate [SPU2](native/spu2/README.en.md) reuses DSP/DMA/state from the same pin under the same GPL, in explicit check targets and opt-in `--spu2 pcsx2` builds. The legacy profile remains available. [Distribution](docs/en/distribution.md#install-the-technical-preview) |
 | Shaderc — Shaderc Authors | Apache-2.0 | GLSL→SPIR-V compilation in the Linux GS/Vulkan component; [pinned source](https://github.com/google/shaderc/tree/69aead488f9761c3bf478deda5999549ffec2c28). glslang (BSD) and SPIRV-Tools (Apache-2.0) participate in linking; [scope](docs/en/credits.md). |
 | FreeType — David Turner, Robert Wilhelm, Werner Lemberg and contributors | FTL and additional notices | GS/ImGui typography; [project](https://freetype.org/), [FTL terms](licenses/freetype-2.15.0-FTL.txt), [subcomponent notices](licenses/freetype-2.15.0-additional-NOTICES.txt) |
 | libpng — libpng contributors | libpng-2.0 | Images in the experimental GS build; [project](http://www.libpng.org/pub/png/libpng.html) |
@@ -38,10 +38,9 @@ families, including Brotli/SharpYUV. New GS/Metal artifacts receive verified
 copies with adapted load paths/signatures, preserving their instructions.
 Notices accompany the private closure produced by `build-gs`.
 [Preparation and scope](docs/en/distribution.md#gsmetal-libraries).
-The package's `--gs-source-archive` mode includes the pinned original PCSX2
-source archive and three matching Metal shader libraries under the GS GPL.
-`package.json.native_gs` records revision, origin and hashes; the archive
-retains sources/notices. Build headers/dylibs remain local requirements.
+The GS preview packages include the pinned original PCSX2 source and its
+notices. The macOS ZIP also includes verified Metal shaders, headers and
+libraries. `package.json.native_gs` records revision, origin and hashes.
 GS also uses macOS SDK zlib (Zlib) and fmt (MIT), cpuinfo (BSD-2-Clause),
 VIXL (BSD-3-Clause), ImGui (MIT), LZMA SDK (public domain) and, for x86_64
 helpers, Xbyak — MITSUNARI Shigeo (BSD-3-Clause), included in the pinned
