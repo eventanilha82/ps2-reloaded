@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "id": "C1200",
+  "date": "2026-12-26",
+  "scope": "GoW I in the PCSX2 reference activates the sewer lever with R2 and returns to The Road to Athens",
+  "parent_evidence": "docs/evidence/gow1-sewer-spiral-staircase-c1198.json",
+  "lever_approach": {
+    "stop": [
+      20839,
+      102530056071,
+      "frame limit reached"
+    ],
+    "input_position": [
+      111.19681549072266,
+      856.864990234375,
+      1063.6025390625
+    ],
+    "position": [
+      146.947021484375,
+      863.9999389648438,
+      988.8212890625
+    ],
+    "health_before": 15,
+    "health_after": 15,
+    "previews": [
+      "pcsx2/ref-spiral-right/God of War_frame20768.png",
+      "pcsx2/ref-spiral-right/God of War_frame20812.png"
+    ]
+  },
+  "lever_checkpoint": {
+    "member": "pcsx2/ref-spiral-right/reference-end.p2s",
+    "sha256": "6b21555e8748df437bd12166a4a7ea8e2660dcf672fcdc0b15866c20d3d9c79c",
+    "bytes": 17785510,
+    "frame": 20839
+  },
+  "exit_sequence": {
+    "ref-sewer-lever": {
+      "stop": [
+        21084,
+        103735485471,
+        "frame limit reached"
+      ],
+      "input_position": [
+        146.947021484375,
+        863.9999389648438,
+        988.8212890625
+      ],
+      "position": [
+        144.90728759765625,
+        863.9999389648438,
+        990.2492065429688
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-sewer-lever/God of War_frame20923.png",
+        "pcsx2/ref-sewer-lever/God of War_frame21070.png"
+      ]
+    },
+    "ref-stairs-reveal": {
+      "stop": [
+        21424,
+        105408326271,
+        "frame limit reached"
+      ],
+      "input_position": [
+        144.90728759765625,
+        863.9999389648438,
+        990.2492065429688
+      ],
+      "position": [
+        144.90188598632812,
+        863.9999389648438,
+        990.2276000976562
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-stairs-reveal/God of War_frame21284.png",
+        "pcsx2/ref-stairs-reveal/God of War_frame21420.png"
+      ]
+    },
+    "ref-opened-stairs": {
+      "stop": [
+        21964,
+        108065191071,
+        "frame limit reached"
+      ],
+      "input_position": [
+        144.90188598632812,
+        863.9999389648438,
+        990.2276000976562
+      ],
+      "position": [
+        252.8861083984375,
+        960.9999389648438,
+        1107.487548828125
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-opened-stairs/God of War_frame21870.png",
+        "pcsx2/ref-opened-stairs/God of War_frame21960.png"
+      ]
+    }
+  },
+  "continuation": {
+    "title": "The Road to Athens",
+    "checkpoint": {
+      "member": "pcsx2/ref-opened-stairs/reference-end.p2s",
+      "sha256": "e3c6e88964dc35f4a962a4e7fd979264f8634526b9a5a84b3f345c53242f105a",
+      "bytes": 18357080,
+      "frame": 21964
+    },
+    "card_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+  },
+  "runs": 7,
+  "captures_verified": 36,
+  "previews_retained": 11,
+  "approach_proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1199-sewer-spiral-reference/C1199-sewer-spiral-reference-proof.zip",
+    "sha256": "160769a2829c1f2be424744ebd498ab52fbb1e9e5db648fad500590c3ee65c70",
+    "bytes": 19362238,
+    "members": 16
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1200-sewer-exit-lever/C1200-sewer-exit-lever-proof.zip",
+    "sha256": "6a55b25fddfb4aed596cace4a0c2f7975a871c86e4188c845cf1ca1955211275",
+    "bytes": 20620297,
+    "members": 16
+  },
+  "reproduction": [
+    "Keep the C1198 proof and source.json, inherited replay scripts, the pinned PCSX2 worker, and the card proof in their expected paths.",
+    "Use clean case directories named C1199-sewer-spiral-reference and C1200-sewer-exit-lever in the sibling layout. Copy only route.py, seal.py, selection.json and the selected input plans from each ZIP method directory. The prepare step generates source.json.",
+    "Reserve scratch.json in each case. Use prefix ps2-c1199-spiral. with a 256 MiB budget for C1199 and prefix ps2-c1200-lever. with a 240 MiB budget for C1200. Both use a 35840 MiB floor.",
+    "In C1199, run python3 -B route.py prepare. Run python3 -B route.py pcsx2 PLAN for each plan under plans.pcsx2 in selection.json, in order, using the local replay sandbox. Run python3 -B seal.py.",
+    "Write C1199 continuation.json with the new proof.json as proof and the new index.json checkpoints.pcsx2.ref-spiral-right as continuation_sites.pcsx2.checkpoint. Then repeat prepare, the ordered PCSX2 plans and seal.py in C1200."
+  ],
+  "limits": [
+    "These replays cover the reference runtime. The Reloaded checkpoint remains in the earlier canal from C1198.",
+    "The first lever attempt stopped at the scratch preflight. The C1200 attempt activated it and reached the exterior. A persistent exterior save and the complete campaign require further runs."
+  ]
+}

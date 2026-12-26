@@ -823,6 +823,9 @@ preservam as posições e os cartões. [C1197](evidence/gow1-sewer-grate-shaft-c
 O PCSX2 termina de subir pelo poço e avança na escada em espiral.
 O Reloaded chega ao lado do baú fechado no canal inferior. A
 alavanca e a saída para o exterior são os próximos pontos na referência. [C1198](evidence/gow1-sewer-spiral-staircase-c1198.json).
+No PCSX2, R2 aciona a alavanca e revela os últimos degraus.
+O replay sobe ao exterior e confirma *The Road to Athens*.
+O checkpoint e o cartão da referência ficam disponíveis para o próximo save. [C1200](evidence/gow1-sewer-exterior-reference-c1200.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

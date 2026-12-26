@@ -1809,6 +1809,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O PCSX2 termina de subir pelo poço e avança na escada em espiral.
   O Reloaded chega ao lado do baú fechado no canal inferior. A
   alavanca e a saída para o exterior são os próximos pontos na referência. [C1198](evidence/gow1-sewer-spiral-staircase-c1198.json).
+  No PCSX2, R2 aciona a alavanca e revela os últimos degraus.
+  O replay sobe ao exterior e confirma *The Road to Athens*.
+  O checkpoint e o cartão da referência ficam disponíveis para o próximo save. [C1200](evidence/gow1-sewer-exterior-reference-c1200.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
