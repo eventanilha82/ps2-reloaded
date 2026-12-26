@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "id": "C1250",
+  "date": "2026-12-26",
+  "scope": "GoW II in Rhodes, one focused fullscreen Metal 2\u00d7 trace with a diagnostic marker at the Present encoder label.",
+  "previous_trial": "docs/evidence/macos-metal-rhodes-focused-command-phase-c1247.json",
+  "phase_comparison": "docs/evidence/macos-metal-drawable-bind-timing-c1249.json",
+  "marker": {
+    "pcsx2_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "source": "pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm",
+    "source_sha256": "fabbb1e3a0e83f07148aa508ce94a9697d7d3f817f8811fd4c896f8d365e66b3",
+    "position": "GSDeviceMTL::BeginPresent sets the Present label after constructing the render encoder. The trace associates that event with the command later bound to the drawable."
+  },
+  "runner_sha256": "5c9a80b13f6599ece3581593eed1ea7e161506ef9a700a8a5c546e37c3673071",
+  "stop": [
+    6001,
+    29525625367,
+    "frame limit reached"
+  ],
+  "focus_samples": {
+    "focused": 59,
+    "total": 59
+  },
+  "drawables_with_matching_command": 2874,
+  "dimensions": [
+    4480,
+    2520
+  ],
+  "sample_seconds": 48.234,
+  "presentations_per_second": 59.564,
+  "display_periods_at_60_hz": {
+    "1": 2852,
+    "2": 21
+  },
+  "comparison": {
+    "one_period": {
+      "intervals": 2852,
+      "valid_present_encoder_markers": 2852,
+      "acquire_to_encoder_ready_ms": {
+        "min": 0.007,
+        "median": 0.046,
+        "max": 15.757
+      },
+      "encoder_ready_to_present_binding_ms": {
+        "min": 0.001,
+        "median": 0.004,
+        "max": 0.029
+      },
+      "acquire_to_present_binding_ms": {
+        "min": 0.009,
+        "median": 0.052,
+        "max": 15.763
+      }
+    },
+    "multiple_periods": {
+      "intervals": 21,
+      "valid_present_encoder_markers": 21,
+      "acquire_to_encoder_ready_ms": {
+        "min": 0.013,
+        "median": 16.856,
+        "max": 18.021
+      },
+      "encoder_ready_to_present_binding_ms": {
+        "min": 0.002,
+        "median": 0.004,
+        "max": 0.006
+      },
+      "acquire_to_present_binding_ms": {
+        "min": 0.015,
+        "median": 16.862,
+        "max": 18.024
+      }
+    }
+  },
+  "audio_output": {
+    "callbacks": 2817,
+    "underruns": 0,
+    "default_device": {
+      "coreaudio_device_transport": "coreaudio_device_type_builtin",
+      "coreaudio_device_output": 2,
+      "coreaudio_device_srate": 48000
+    }
+  },
+  "process": {
+    "exit": 0,
+    "observed_locks": 0,
+    "original_inputs_unchanged": true,
+    "test_card_unchanged": true,
+    "default_audio_output_unchanged": true
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1250-present-encoder-phase/C1250-present-encoder-phase-proof.zip",
+    "sha256": "6ee53a74a6e14d3097bc36d78cc3d9d41364a3e5b126457bd7344562b0f8f886",
+    "bytes": 245869,
+    "members": 20
+  },
+  "retention": {
+    "ram_capacity_bytes": 218103808,
+    "ram_used_bytes_before_detach": 101474304,
+    "ram_arena_detached": true,
+    "swapouts_delta": 0,
+    "receipt": ".work/m6-native-window/2026-12-26/C1250-present-encoder-phase/ram.retired.json"
+  },
+  "reproduction": [
+    "Verify the original proof. To analyse it offline, restore method/analyze.py and map trial/ to gow2-fullscreen in a fresh directory. Run python3 -B analyze.py.",
+    "For a new trial, restore only the archived Python scripts and command_phase.m in a new sibling case beside C1190/C1212. Create fresh leases and receipts.",
+    "Compile the ARM64 command_phase.m proxy with ARC, blocks and Foundation, Metal and QuartzCore, then sign it ad hoc as in C1246.",
+    "Run python3 -B ram_arena.py open, python3 -B run.py prepare and python3 -B run.py visible with a local active console and guest VMs stopped.",
+    "Run analyze.py and seal.py, then run python3 -B ram_arena.py retire C1250-present-encoder-phase-proof.zip."
+  ],
+  "limits": [
+    "The encoder marker records the setLabel: Present call in the instrumented Metal path.",
+    "The drawable handoff return time and exact cause of the scheduling delay remain unmeasured.",
+    "The comparison is within this run. One longer interval can occur with an early encoder marker. The diagnosis covers one scene."
+  ]
+}

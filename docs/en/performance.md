@@ -228,6 +228,13 @@ zero recorded wait expiries between acquisition and `commit`. The time
 at which the graphics thread receives the drawable remains unmeasured.
 [C1249](../evidence/macos-metal-drawable-bind-timing-c1249.json).
 
+In GoW II, C1250 adds a marker when the `Present` encoder is labelled.
+Median time from acquisition to that marker is 16.856 ms across the 21
+two-period intervals. From the marker to `presentDrawable:`, the median
+is 0.004 ms in both groups. The drawable handoff to GS and the work that
+precedes encoder creation remain unmeasured.
+[C1250](../evidence/macos-metal-present-encoder-phase-c1250.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

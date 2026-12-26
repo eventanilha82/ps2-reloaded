@@ -231,6 +231,13 @@ e `commit`. O instante em que a thread gráfica recebe o drawable ainda
 precisa ser medido.
 [C1249](evidence/macos-metal-drawable-bind-timing-c1249.json).
 
+Em GoW II, o C1250 acrescenta uma marca na rotulagem do encoder `Present`.
+A mediana entre a aquisição e essa marca é 16,856 ms nos 21 intervalos
+de dois períodos. Da marca a `presentDrawable:`, a mediana é 0,004 ms
+em ambos os grupos. Ainda falta medir a entrega do drawable ao GS e
+o trabalho que antecede a abertura do encoder.
+[C1250](evidence/macos-metal-present-encoder-phase-c1250.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

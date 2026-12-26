@@ -3427,6 +3427,10 @@ and full campaigns explicit.
   acquisition and `presentDrawable:` in two-period intervals. The time of
   handoff to the graphics thread and the cause of the wait remain open.
   [C1249](../evidence/macos-metal-drawable-bind-timing-c1249.json).
+  In GoW II, C1250 measures a median of 16.856 ms from acquisition to
+  `Present` encoder labelling in two-period intervals. From labelling to
+  `presentDrawable:`, the median is 0.004 ms in both groups.
+  [C1250](../evidence/macos-metal-present-encoder-phase-c1250.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

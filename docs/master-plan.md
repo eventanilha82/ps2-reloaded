@@ -3461,6 +3461,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   pela mediana de cada jogo. O momento da entrega à thread gráfica e
   a causa da espera seguem em aberto.
   [C1249](evidence/macos-metal-drawable-bind-timing-c1249.json).
+  Em GoW II, o C1250 mede 16,856 ms de mediana da aquisição à rotulagem
+  do encoder `Present` nos intervalos de dois períodos. Da rotulagem
+  a `presentDrawable:`, a mediana é 0,004 ms nos dois grupos.
+  [C1250](evidence/macos-metal-present-encoder-phase-c1250.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms
