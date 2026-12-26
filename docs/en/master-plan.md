@@ -3451,6 +3451,11 @@ and full campaigns explicit.
   and 84 interpreted VU1 calls keep the variant outside acceptance. Both
   audio counters report zero underruns.
   [C1256](../evidence/macos-metal-coreaudio-period-pair-c1256.json).
+  C1260 confirms six window transitions per game at Metal 2×, with 2,488
+  runtime audio callbacks and zero underruns in each session. After entering
+  4480×2520 fullscreen, the approximately five-second samples measure
+  60.00 presentations/s in GoW I and 55.46 in GoW II. Listening and
+  sustained cadence still require acceptance. [C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is
@@ -4017,6 +4022,11 @@ stretched output does not satisfy the requirement.
   784 MFIFO bytes when reopening at 1× and 2×.
   [C1235](../evidence/macos-arm64-vif-package-c1235.json) ·
   [C1236](../evidence/macos-arm64-package-metal-mfifo-c1236.json).
+  C1260 uses the extracted CLI to refresh both retail profiles with the
+  corrected VIF, preserve the cards and reopen both games in Metal at
+  1× and 2×. GoW I loads the balcony save and GoW II reads The Hand Cavern
+  slot 10 written by PCSX2.
+  [C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json).
   The C1238 Linux TAR.GZ uses revision `2b04118`. Clean extraction
   verifies all 1,618 files. The CLI passes repair and upgrade from
   C1152. On Debian amd64 under Rosetta, Vulkan/Lavapipe matches all
@@ -4030,7 +4040,6 @@ stretched output does not satisfy the requirement.
   compilation in both attempts, under 360 s and 900 s deadlines. The
   second deadline applied to the diagnostic only. The WARP reopens are
   still open. [C1257–C1259](../evidence/windows-x86-warp-build-deadline-c1259.json).
-  Retail gameplay from the `7c521bf` ARM64 ZIP retains its own acceptance check.
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

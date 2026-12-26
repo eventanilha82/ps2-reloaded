@@ -3485,6 +3485,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   e 84 chamadas VU1 interpretadas deixam essa
   candidata fora do aceite. Os contadores de áudio registram zero faltas nas
   duas rodadas. [C1256](evidence/macos-metal-coreaudio-period-pair-c1256.json).
+  O C1260 confirma seis transições de janela por jogo em Metal 2×,
+  com 2.488 callbacks do runtime e zero faltas em cada sessão. Após entrar
+  em tela cheia de 4480×2520, os trechos de cerca de cinco segundos medem
+  60,00 apresentações/s em GoW I e 55,46 em GoW II. Escuta e cadência
+  sustentada seguem em aceite. [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms
@@ -4061,6 +4066,11 @@ esticar a saída não atende ao critério.
   os 784 bytes do MFIFO nas reaberturas em 1× e 2×.
   [C1235](evidence/macos-arm64-vif-package-c1235.json) ·
   [C1236](evidence/macos-arm64-package-metal-mfifo-c1236.json).
+  O C1260 usa a CLI extraída desse ZIP para atualizar os perfis comerciais
+  com o VIF corrigido, preservar os cartões e reabrir os dois jogos em
+  Metal 1× e 2×. GoW I carrega o save do balcão e GoW II lê o slot 10 de
+  The Hand Cavern gravado no PCSX2.
+  [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json).
   O TAR.GZ Linux C1238 usa a revisão `2b04118`. A extração limpa
   confere 1.618 arquivos. A CLI passa no reparo e na atualização desde
   C1152. Em Debian amd64 sob Rosetta, Vulkan/Lavapipe confere os 784 bytes
@@ -4074,7 +4084,6 @@ esticar a saída não atende ao critério.
   descoberta nos dois ensaios, com limites de 360 s e 900 s. O segundo
   limite valeu só para o diagnóstico; as reaberturas em WARP seguem abertas.
   [C1257–C1259](evidence/windows-x86-warp-build-deadline-c1259.json).
-  A execução comercial do ZIP ARM64 de `7c521bf` mantém aceite próprio.
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

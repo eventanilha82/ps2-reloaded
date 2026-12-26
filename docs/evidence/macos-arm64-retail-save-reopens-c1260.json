@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "id": "C1260",
+  "date": "2026-12-26",
+  "scope": "Retail cache and cold save-menu validation of the exact C1235 macOS ARM64 ZIP on a prepared host.",
+  "package": {
+    "file": "dist/ps2-reloaded-macos-arm64-1798293124320680000.zip",
+    "bytes": 51621581,
+    "sha256": "399f2668a3bd07ac758a66b81d2c7c1ba2e3502c495eb6909e0ce232424bc1ff",
+    "revision": "7c521bf48766c1761e8e09efd68c5bd1b503670d",
+    "source_worktree_dirty": false,
+    "manifest_entries": 5641,
+    "manifest_sha256": "11eb7c17f5a09c05225bcb2a9fcd69ae517a0c7d910eba3dbd3218674608032d",
+    "launcher_sha256": "dde223dfdeaf5d64ffb7091962f67f133ac4b9d0d8a66ca3a4e9f5f3ac4d9d8f",
+    "architecture": "arm64",
+    "default_native_backend": "metal",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "headless_audio": "SDL dummy",
+  "window_audio": {
+    "coreaudio_device_transport": "coreaudio_device_type_builtin",
+    "coreaudio_device_output": 2,
+    "coreaudio_device_srate": 48000
+  },
+  "macos": "27.2.1",
+  "games": {
+    "gow1": {
+      "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "runner_sha256": "0bcaceee932b454a24cbe5267ec5e19decd2d057b0f7951d179ff0ad0ae14586",
+      "origin_sha256": "8ec438a7a1408f115097345ead6ebeba76068b8aa0f8cbb80375f4495944f540",
+      "compiled_vif_source_sha256": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d",
+      "compiled_vif_object_sha256": "3261cfbee412565f71144c4f03ec52089f68712badf744e07afcfbbe4deec2fc",
+      "cache_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            600,
+            2955006364,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            63189384,
+            4692616,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "c533b325e8bd7c878060e20d16b6937a36d8d68fa9483cc56898baf6ca811f1a"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            600,
+            2955006364,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            63189384,
+            4835886,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "98d1f3c7a7c2f17f41eb1220e1d5cec33470b533ca544579d856f20859319208"
+        }
+      ],
+      "cold_save_replay": {
+        "stop": [
+          2701,
+          13289229366,
+          "frame limit reached"
+        ],
+        "gs_errors": 0,
+        "interpreted_vu1": 0,
+        "originating_save_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "runtime_log_sha256": "2b491410a1a32989d7d5b26f7fb507862ed888a0c93e07b24e7d03b402da25d0",
+        "save": "Athens balcony",
+        "reference": "C1149",
+        "health": 56,
+        "position": [
+          -3121.214111328125,
+          991.9999389648438,
+          -1827.80224609375
+        ],
+        "distance_from_reference": 0.05939595705909469
+      },
+      "original_inputs_and_test_card_preserved": true,
+      "window": {
+        "transition_sequence_confirmed": true,
+        "stop": [
+          5881,
+          28935210961,
+          "frame limit reached"
+        ],
+        "elapsed_seconds": 53.657,
+        "host_focused_samples": 44,
+        "confirmations": {
+          "focus_loss": "NSApplicationDidResignActiveNotification",
+          "focus_return": "NSApplicationDidBecomeActiveNotification",
+          "fullscreen_enter": "NSWindowDidEnterFullScreenNotification",
+          "fullscreen_exit": "NSWindowDidExitFullScreenNotification",
+          "minimize": "NSWindowDidMiniaturizeNotification",
+          "restore": "NSWindowDidDeminiaturizeNotification"
+        },
+        "coreaudio_queue_callbacks": 2497,
+        "coreaudio_queue_largest_gap_ms": 21.469,
+        "callback_gaps_over_twice_nominal": 0,
+        "runtime_audio_output": {
+          "written": 2547360,
+          "consumed": 2547360,
+          "callbacks": 2488,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "post_fullscreen_sample": {
+          "presentations": 323,
+          "eligible_seconds": 5.373,
+          "seconds": 5.367,
+          "fps": 60.0,
+          "interval": {
+            "p50_ms": 16.667,
+            "p95_ms": 16.667,
+            "p99_ms": 16.667,
+            "max_ms": 16.667
+          },
+          "output_dimensions": {
+            "4480x2520": 323
+          }
+        }
+      }
+    },
+    "gow2": {
+      "disc_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "runner_sha256": "afea80252a7924db51278b553746d7e65607a9c7388b1b7c633856bcac83a6e4",
+      "origin_sha256": "a311db857fa3c6bb3d511da1e9909131c5f42b6b63780fd971c207728fa67cba",
+      "compiled_vif_source_sha256": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d",
+      "compiled_vif_object_sha256": "3261cfbee412565f71144c4f03ec52089f68712badf744e07afcfbbe4deec2fc",
+      "cache_boots": [
+        {
+          "scale": 1,
+          "stop": [
+            600,
+            2955006362,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            81177650,
+            1370966,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "160147f2c95417ccb68552d1b564d16db2d8aa31d0f87dd620c680fc49b1390f"
+        },
+        {
+          "scale": 2,
+          "stop": [
+            600,
+            2955006362,
+            "frame limit reached"
+          ],
+          "GS": [
+            600,
+            81177650,
+            1378322,
+            0
+          ],
+          "vu1_interpreted_calls": 0,
+          "runtime_log_sha256": "dc8eae41b68cdb9e859523e02fbd94a648d077b9d5bb8771fe629bcd399c87c6"
+        }
+      ],
+      "cold_save_replay": {
+        "stop": [
+          3176,
+          15626286364,
+          "frame limit reached"
+        ],
+        "gs_errors": 0,
+        "interpreted_vu1": 141,
+        "originating_save_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+        "runtime_log_sha256": "7c52e49f449be5aab4bd2103c25eb58c7d1b95e8d128d8067af6c1046fd1fd54",
+        "save": "The Hand Cavern, PCSX2-authored slot 10",
+        "reference": "C512",
+        "same_stop_and_cycles_as_reference": true,
+        "frames_equal_to_reference": 0,
+        "captures": {
+          "slot_menu": {
+            "frame": 1200,
+            "capture_sha256": "5e68cfa2741d003b81daa9615e3259878315193b7db10f97190b5a6af35317b3",
+            "preview_sha256": "bc27ed862c84458ecbfc8d1c4a4f22d1f18ba876c179ea7e49542db3439a18d9",
+            "observation": "The load menu shows slot 10 of 10 selected for The Hand Cavern."
+          },
+          "load_complete": {
+            "frame": 1500,
+            "capture_sha256": "e7a920a3bf8705df482dcdf734bdb81c0d5a66bac0faf3ce63eafc2b7fa6d8e9",
+            "preview_sha256": "6cf23e1fd4411ea9d73211400021f29bf86ecccad1904c965377aca5526d2f50",
+            "observation": "The game confirms the selected save finished loading."
+          },
+          "gameplay": {
+            "frame": 3000,
+            "capture_sha256": "9a61ea3cd5bafe74b33f6d45f61d4c66bbee7010844b01e679c9dde4131fbdde",
+            "preview_sha256": "4350ed4202a4034394e8cdda863a9c9746e0e0a18f011bb78879bddfdef6599a",
+            "observation": "Kratos has returned to combat by the lit save marker in The Hand Cavern."
+          }
+        }
+      },
+      "original_inputs_and_test_card_preserved": true,
+      "window": {
+        "transition_sequence_confirmed": true,
+        "stop": [
+          5581,
+          27459174964,
+          "frame limit reached"
+        ],
+        "elapsed_seconds": 55.345,
+        "host_focused_samples": 44,
+        "confirmations": {
+          "focus_loss": "NSApplicationDidResignActiveNotification",
+          "focus_return": "NSApplicationDidBecomeActiveNotification",
+          "fullscreen_enter": "NSWindowDidEnterFullScreenNotification",
+          "fullscreen_exit": "NSWindowDidExitFullScreenNotification",
+          "minimize": "NSWindowDidMiniaturizeNotification",
+          "restore": "NSWindowDidDeminiaturizeNotification"
+        },
+        "coreaudio_queue_callbacks": 2563,
+        "coreaudio_queue_largest_gap_ms": 21.836,
+        "callback_gaps_over_twice_nominal": 0,
+        "runtime_audio_output": {
+          "written": 2547360,
+          "consumed": 2547360,
+          "callbacks": 2488,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "post_fullscreen_sample": {
+          "presentations": 294,
+          "eligible_seconds": 5.309,
+          "seconds": 5.283,
+          "fps": 55.457,
+          "interval": {
+            "p50_ms": 16.667,
+            "p95_ms": 33.334,
+            "p99_ms": 33.334,
+            "max_ms": 33.334
+          },
+          "output_dimensions": {
+            "4480x2520": 294
+          }
+        }
+      }
+    }
+  },
+  "private_proof": {
+    "path": ".work/m7-closeout/2026-12-26/C1260-macos-retail-reopen/C1260-macos-retail-proof.zip",
+    "sha256": "d08fd6976156886d963be4b275fc8fa896db7ab04c5c7dac12f09b1832277902",
+    "bytes": 26103530,
+    "members": 170,
+    "mode": "retail"
+  },
+  "retention": {
+    "arena_detached": true,
+    "volatile_bytes_used_before_detach": 2374279168
+  },
+  "references": [
+    "docs/evidence/macos-arm64-vif-package-c1235.json",
+    "docs/evidence/gow1-athens-balcony-roundtrip-c1149.json",
+    "docs/evidence/gow2-hand-cavern-slot-ten.json"
+  ],
+  "reproduction": ".work/m7-closeout/2026-12-26/C1260-macos-retail-reopen/reproduction.md",
+  "open": [
+    "Full retail campaigns and expanded differential coverage.",
+    "Attended listening and sustained graphics cadence.",
+    "Clean end-user machine, native hosted CI and the applicable distribution signature."
+  ]
+}

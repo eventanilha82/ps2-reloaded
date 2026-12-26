@@ -39,6 +39,12 @@ MFIFO compara a identidade do arquivo no volume para aceitar as grafias
 Unicode equivalentes do nome da ISO. [C1235](evidence/macos-arm64-vif-package-c1235.json) ·
 [C1236](evidence/macos-arm64-package-metal-mfifo-c1236.json).
 
+O C1260 usa a CLI do mesmo ZIP para atualizar os dois perfis comerciais com
+o VIF corrigido. As reaberturas em Metal 1× e 2× repetem os ciclos por jogo.
+Em processos novos, GoW I carrega o save do balcão de Atenas e GoW II carrega
+o slot 10 de The Hand Cavern, escrito no PCSX2. Os cartões de teste permanecem
+intactos. [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json).
+
 O C1238 gera o TAR.GZ Linux x86_64 de `2b04118`. Uma VM Debian amd64
 limpa confere os 1.618 arquivos antes e depois do reparo. Uma execução
 separada atualiza o C1152 e preserva os marcadores de save e cache.

@@ -40,6 +40,12 @@ accept equivalent Unicode spellings of the ISO name.
 [C1235](../evidence/macos-arm64-vif-package-c1235.json) ·
 [C1236](../evidence/macos-arm64-package-metal-mfifo-c1236.json).
 
+C1260 uses the CLI from the same ZIP to refresh both retail profiles with
+the corrected VIF. Each game repeats its cycle count in Metal at 1× and 2×.
+In fresh processes, GoW I loads the Athens balcony save and GoW II loads
+The Hand Cavern slot 10, written by PCSX2. The test cards stay intact.
+[C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json).
+
 C1238 builds the Linux x86_64 TAR.GZ from `2b04118`. A clean Debian amd64
 guest verifies all 1,618 files before and after repair. A separate run
 upgrades from C1152 and preserves save and cache markers. In the prepared guest,
