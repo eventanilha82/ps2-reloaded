@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "id": "C1170",
+  "date": "2026-12-26",
+  "base_commit": "86a036ab98f53d582d2c3b2ca088ca3f88f83543",
+  "parent": "docs/evidence/gow1-athens-oracle-first-rope-c1169.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Follow the first beam, cross the round platform and approach the stone landing past the second beam.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "matched_controller_sequences": 7,
+  "verified_capture_hashes": 42,
+  "matched_landmarks": {
+    "beam-mouth": {
+      "player_distance": 0.6373985740733666,
+      "results": {
+        "native": {
+          "frame": 45656,
+          "span": 62,
+          "position": [
+            301.260498046875,
+            495.74310302734375,
+            -710.2528686523438
+          ],
+          "stop": [
+            45657,
+            224637904083,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21677,
+          "span": 62,
+          "position": [
+            300.9483337402344,
+            495.7430419921875,
+            -709.6971435546875
+          ],
+          "stop": [
+            21677,
+            106653117939,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "first-beam": {
+      "player_distance": 0.6917059782118815,
+      "results": {
+        "native": {
+          "frame": 45707,
+          "span": 51,
+          "position": [
+            290.8634033203125,
+            495.74310302734375,
+            -745.5421752929688
+          ],
+          "stop": [
+            45708,
+            224888830201,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21728,
+          "span": 51,
+          "position": [
+            290.4859619140625,
+            495.7430419921875,
+            -744.9625244140625
+          ],
+          "stop": [
+            21728,
+            106904044059,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "first-bend": {
+      "player_distance": 0.8180134230932677,
+      "results": {
+        "native": {
+          "frame": 45784,
+          "span": 77,
+          "position": [
+            269.05413818359375,
+            495.74310302734375,
+            -783.7142944335938
+          ],
+          "stop": [
+            45785,
+            225267679441,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21805,
+          "span": 77,
+          "position": [
+            268.55120849609375,
+            495.7430419921875,
+            -783.0691528320312
+          ],
+          "stop": [
+            21805,
+            107282893299,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "disc-landing": {
+      "player_distance": 1.18357156348758,
+      "results": {
+        "native": {
+          "frame": 45869,
+          "span": 85,
+          "position": [
+            285.30609130859375,
+            495.7431335449219,
+            -889.3223876953125
+          ],
+          "stop": [
+            45870,
+            225685889645,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21890,
+          "span": 85,
+          "position": [
+            284.25909423828125,
+            495.7430725097656,
+            -888.7704467773438
+          ],
+          "stop": [
+            21890,
+            107701103499,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "disc-crossing": {
+      "player_distance": 2.0465989818545443,
+      "results": {
+        "native": {
+          "frame": 45922,
+          "span": 53,
+          "position": [
+            295.55926513671875,
+            495.7431335449219,
+            -973.4051513671875
+          ],
+          "stop": [
+            45923,
+            225946656003,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21943,
+          "span": 53,
+          "position": [
+            293.5560302734375,
+            495.7430725097656,
+            -972.986083984375
+          ],
+          "stop": [
+            21943,
+            107961869859,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "far-beam": {
+      "player_distance": 4.029882295700282,
+      "results": {
+        "native": {
+          "frame": 46010,
+          "span": 88,
+          "position": [
+            319.79693603515625,
+            495.7431335449219,
+            -1077.7576904296875
+          ],
+          "stop": [
+            46011,
+            226379626563,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 22031,
+          "span": 88,
+          "position": [
+            315.7686462402344,
+            495.7430725097656,
+            -1077.8709716796875
+          ],
+          "stop": [
+            22031,
+            108394840419,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "exit-approach": {
+      "player_distance": 8.090938302562792,
+      "results": {
+        "native": {
+          "frame": 46088,
+          "span": 78,
+          "position": [
+            278.804443359375,
+            497.5815124511719,
+            -1177.4989013671875
+          ],
+          "stop": [
+            46089,
+            226763395923,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 22109,
+          "span": 78,
+          "position": [
+            271.078125,
+            495.74310302734375,
+            -1175.9537353515625
+          ],
+          "stop": [
+            22109,
+            108778609779,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "final_preview_checks": {
+    "native": {
+      "member": "native/oracle-native-ledge/frame_46080.ppm",
+      "seconds": 1
+    },
+    "pcsx2": {
+      "member": "pcsx2/oracle-ref-ledge/God of War_frame22104.png",
+      "seconds": 1
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-native-center": {
+        "member": "native/oracle-native-center/end.state",
+        "sha256": "d38cbf1586d86bd5019f820b73d1ac37e3a527ac4b82f4bba617345aadd2410c",
+        "bytes": 45914861,
+        "frame": 45922
+      },
+      "oracle-native-ledge": {
+        "member": "native/oracle-native-ledge/end.state",
+        "sha256": "d7fcb958b100fbe69551dae69476f6a3354ba28e86b88f5359296fef27b8f73c",
+        "bytes": 45368401,
+        "frame": 46088
+      }
+    },
+    "pcsx2": {
+      "oracle-ref-center": {
+        "member": "pcsx2/oracle-ref-center/reference-end.p2s",
+        "sha256": "9941c325b63d03e501dd05cd42b88e5b111bcd43f932ccb5b371855f3744188a",
+        "bytes": 15860023,
+        "frame": 21943
+      },
+      "oracle-ref-ledge": {
+        "member": "pcsx2/oracle-ref-ledge/reference-end.p2s",
+        "sha256": "3169100c89624d0dba3996fd93a0e445ed2745298849edae819de05e5076437d",
+        "bytes": 15747870,
+        "frame": 22109
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1170-oracle-beams/C1170-oracle-beams-proof.zip",
+    "sha256": "2c2103df5dce859a7f5c596a00099a0270b2942b1f6cba92051be79e6ac20d37",
+    "bytes": 82562983,
+    "members": 35
+  },
+  "replay": [
+    "Keep C1169 and its recorded prerequisites, including the C1156 replay driver and C1167 seal.py helper.",
+    "Create a fresh sibling case under .work/m5-hydra-phase/2026-12-20/ and copy route.py, seal.py, selection.json and the named plans from method/ in the C1170 proof.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 960 --reserve-mib 18432 --prefix ps2-c1170-oracle. and then python3 -B <case>/route.py prepare.",
+    "For each runtime, run python3 -B <case>/route.py <side> <plan> in the order in selection.json.",
+    "Run python3 -B <case>/seal.py to check input schedules, state chains, landmarks, stops, and capture hashes."
+  ],
+  "limits": [
+    "The same controller sequences reach the approach to the final stone landing. Positions and frame phases still differ.",
+    "Both end previews show 1 second. The second rope, rescue and next persistent save remain open.",
+    "The test covers offline headless rendering with test audio."
+  ]
+}
