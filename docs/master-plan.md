@@ -1737,6 +1737,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   mostram Kratos junto da segunda corda com 1 segundo restante.
   A captura da corda segue sem confirmação.
   [C1172](evidence/gow1-athens-oracle-second-rope-c1172.json).
+  No C1173, avançar mais pelo patamar antes do salto permite
+  agarrar a segunda corda nos dois runtimes. O salto seguinte
+  leva à bacia e aciona a cena da Oráculo. Há checkpoints na
+  corda e durante a cena para verificar o desfecho.
+  [C1173](evidence/gow1-athens-oracle-rope-followup-c1173.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

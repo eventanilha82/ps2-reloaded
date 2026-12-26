@@ -763,6 +763,9 @@ landing before the second rope. The final captures show 3 seconds.
 A single jump brings Kratos near the second rope in both runtimes.
 Retained states support a follow-up check for attachment.
 [C1172](../evidence/gow1-athens-oracle-second-rope-c1172.json).
+Both runtimes grab the second rope and reach the basin,
+where the Oracle cutscene starts.
+[C1173](../evidence/gow1-athens-oracle-rope-followup-c1173.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

@@ -762,6 +762,9 @@ patamar antes da segunda corda. As últimas capturas mostram 3 segundos.
 O salto único aproxima Kratos da segunda corda nos dois runtimes.
 Há estados salvos para conferir se ele ficou preso.
 [C1172](evidence/gow1-athens-oracle-second-rope-c1172.json).
+Os dois runtimes agarram a segunda corda e chegam à bacia,
+onde começa a cena da Oráculo.
+[C1173](evidence/gow1-athens-oracle-rope-followup-c1173.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
