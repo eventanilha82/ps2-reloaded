@@ -1857,8 +1857,12 @@ open while independent work may continue.
   In C1228, both resume from the first soul, return to the temple chest
   with zero magic and refill it to 100 in the blue phase. Health remains
   at 9 in Reloaded and 15 in PCSX2. Both retain the state at the open chest.
-  Two Sirens and temple entry remain open.
   [C1228](../evidence/gow1-desert-temple-refill-c1228.json).
+  C1229 starts from those states and repeats 2,353 frames of identical
+  inputs up to the second ambush. During combat, each runtime follows its
+  Siren’s position. Both activate Circle, show the release of the second
+  soul and retain the state. The third Siren and temple entry remain open.
+  [C1229](../evidence/gow1-desert-second-soul-c1229.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

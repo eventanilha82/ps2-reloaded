@@ -872,6 +872,10 @@ From the first soul, both return to the temple chest and refill magic from
 0 to 100 with R2 in the blue phase. A separate replay from the same Reloaded
 checkpoint verifies the green phase, with 100 health and zero magic. The
 cards remain intact. [C1228](../evidence/gow1-desert-temple-refill-c1228.json).
+After refilling, both reach the second ambush with the same inputs. The
+combat paths follow each runtime's Siren. Both finish with Circle and retain
+a checkpoint at the release of the second soul.
+[C1229](../evidence/gow1-desert-second-soul-c1229.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
