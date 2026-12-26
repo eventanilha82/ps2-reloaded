@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "C1246",
+  "date": "2026-12-26",
+  "scope": "GoW I Metal 2x, one focused fullscreen trial with the diagnostic 13 ms wait.",
+  "baseline_evidence": "docs/evidence/macos-metal-drawable-wait-live-c1212.json",
+  "windowed_probe_evidence": "docs/evidence/macos-metal-present-command-phase-c1242.json",
+  "runner_sha256": "75c43e24537585b6f610874f204d7b82d765805110e34062ef5d504c1185b2ca",
+  "stop": [
+    6301,
+    31001661367,
+    "frame limit reached"
+  ],
+  "focus_samples": {
+    "focused": 59,
+    "total": 59
+  },
+  "profile": {
+    "internal_scale": 2,
+    "drawable_dimensions": [
+      4480,
+      2520
+    ],
+    "display_period_ms": 16.666667,
+    "diagnostic_drawable_wait_ms": 13
+  },
+  "fullscreen_cadence": {
+    "presentations": 2879,
+    "seconds": 48.233617,
+    "presentations_per_second": 59.668,
+    "present_interval_ms": {
+      "p50_ms": 16.667,
+      "p95_ms": 16.667,
+      "p99_ms": 16.667,
+      "max_ms": 33.334
+    },
+    "intervals_in_display_periods": {
+      "1": 2862,
+      "2": 16
+    },
+    "gpu_command_median_ms": 4.58
+  },
+  "phase": {
+    "drawables_joined_to_command_completion": 2879,
+    "two_refresh_gpu_finished_before_first_expected_refresh": 16,
+    "completion_advance_before_first_expected_refresh_ms": {
+      "one_period": {
+        "min": 12.292,
+        "median": 27.703,
+        "max": 42.476
+      },
+      "two_periods": {
+        "min": 10.883,
+        "median": 13.082,
+        "max": 13.937
+      }
+    },
+    "one_period_intervals_within_two_period_advance_range": 10
+  },
+  "coreaudio": {
+    "device": {
+      "coreaudio_device_transport": "coreaudio_device_type_builtin",
+      "coreaudio_device_output": 2,
+      "coreaudio_device_srate": 48000
+    },
+    "runtime_callbacks": 2817,
+    "runtime_underruns": 0,
+    "measured_transition_callbacks": 2336,
+    "max_callback_interval_ms": 21.464
+  },
+  "process": {
+    "exit": 0,
+    "observed_locks": 0,
+    "original_inputs_unchanged": true,
+    "test_card_unchanged": true,
+    "default_audio_output_unchanged": true
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1246-focused-command-phase/C1246-focused-command-phase-proof.zip",
+    "sha256": "3319b5ce77a35d714783ca49399072fd7269d85af69315584eb4f19a68bd7b28",
+    "bytes": 224861,
+    "members": 17
+  },
+  "retention": {
+    "allocated_bytes_moved": 92336128,
+    "receipt": ".work/m6-native-window/2026-12-26/C1246-focused-command-phase/scratch.retired.json"
+  },
+  "reproduction": [
+    "Restore method/ and the trial/ members of the proof. Place trial/ under the name gow1-fullscreen and run python3 -B analyze.py with the proof method.",
+    "For the completion advance, join command.bin to present.bin by presentedTime within the accepted fullscreen interval. Subtract the next drawable command GPUEndTime from the previous presentedTime plus 1000/60 ms. Group by the number of elapsed display periods.",
+    "For a new run, preserve the C1190 and C1212 baselines, compile and sign the exact command_phase.m probe using the C1242 recipe and reserve 270 MiB with prefix ps2-c1246-metal. Keep the 26624 MiB host floor.",
+    "Run python3 -B run.py prepare and python3 -B run.py visible after the PS2 guest VMs exit. The wrapper stops if AppKit has not confirmed fullscreen by the startup deadline.",
+    "Require the AppKit enter and exit events, focused runtime samples and a normal frame-limit stop. Seal the analysis and retire the scratch lease."
+  ],
+  "limits": [
+    "Refresh deadlines are inferred from 60 Hz presentation times.",
+    "The trial measures one scene. Listening and the two-title transition acceptance have their own tests.",
+    "Completion margin ranges overlap. The compositor deadline remains unmeasured."
+  ]
+}

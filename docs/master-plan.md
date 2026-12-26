@@ -3441,6 +3441,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Na rodada em janela, o comando do próximo drawable já havia terminado
   na GPU nos quatro intervalos longos. Tela cheia em foco e escuta mantêm aceite
   próprio. [C1242](evidence/macos-metal-present-command-phase-c1242.json).
+  O C1246 confirma foco e tela cheia em GoW I a 2×. A amostra de 48,23 s
+  mede 59,67 apresentações/s, com zero faltas de amostras no CoreAudio.
+  Nos 16 intervalos de dois períodos, o comando do próximo drawable
+  já havia terminado antes do primeiro refresh esperado.
+  [C1246](evidence/macos-metal-focused-command-phase-c1246.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

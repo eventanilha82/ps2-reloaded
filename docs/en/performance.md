@@ -202,6 +202,15 @@ in all four long intervals. The longest interval was 66.67 ms. Focus
 confirmation and a fullscreen repeat remain open.
 [C1242](../evidence/macos-metal-present-command-phase-c1242.json).
 
+C1246 uses the same probe in GoW I at Metal 2× with focus confirmed.
+A 4480×2520 drawable delivers 59.67 presentations/s over 48.23 s.
+All 2,817 runtime audio callbacks record zero underruns. In the 16
+intervals of 33.33 ms, the command associated with the next drawable
+finishes 10.88 to 13.94 ms before the first expected refresh. Ten
+one-period intervals have margins in the same range. Listening and
+transition acceptance in both games remain in validation.
+[C1246](../evidence/macos-metal-focused-command-phase-c1246.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

@@ -205,6 +205,15 @@ maior intervalo foi de 66,67 ms. A confirmação de foco e a repetição
 em tela cheia continuam abertas.
 [C1242](evidence/macos-metal-present-command-phase-c1242.json).
 
+O C1246 usa a mesma sonda em GoW I, com Metal 2× e foco confirmado.
+Em um drawable de 4480×2520, a sessão mede 59,67 apresentações/s por
+48,23 s. Os 2.817 callbacks de áudio registram zero faltas de amostras.
+Nos 16 intervalos de 33,33 ms, o comando associado ao próximo drawable
+termina de 10,88 a 13,94 ms antes do primeiro refresh previsto. Dez
+intervalos de um período têm margem na mesma faixa. A escuta e o aceite
+das transições nos dois jogos continuam em validação.
+[C1246](evidence/macos-metal-focused-command-phase-c1246.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

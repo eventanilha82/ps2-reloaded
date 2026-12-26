@@ -3408,6 +3408,11 @@ and full campaigns explicit.
   In the windowed run, the command associated with the next drawable had
   already completed on the GPU for all four long intervals. Focused fullscreen and listening retain
   their own acceptance checks. [C1242](../evidence/macos-metal-present-command-phase-c1242.json).
+  C1246 confirms focus and fullscreen in GoW I at 2×. The 48.23 s sample
+  measures 59.67 presentations/s with zero CoreAudio underruns. In all
+  16 two-period intervals, the next drawable's command had completed
+  before the first expected refresh.
+  [C1246](../evidence/macos-metal-focused-command-phase-c1246.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is
