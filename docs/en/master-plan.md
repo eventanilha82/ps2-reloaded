@@ -4027,12 +4027,12 @@ stretched output does not satisfy the requirement.
   1× and 2×. GoW I loads the balcony save and GoW II reads The Hand Cavern
   slot 10 written by PCSX2.
   [C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json).
-  The C1238 Linux TAR.GZ uses revision `2b04118`. Clean extraction
-  verifies all 1,618 files. The CLI passes repair and upgrade from
-  C1152. On Debian amd64 under Rosetta, Vulkan/Lavapipe matches all
-  784 MFIFO bytes at 1× and 2× with the corrected VIF object in the runner.
-  [C1238](../evidence/linux-x86-current-consumer-c1238.json).
-  The C1244 Windows ZIP builds the same `2b04118` tree in MSVC offline.
+  The C1263 Linux TAR.GZ uses revision `e6ae57f` from the ARM64 ZIP. Clean
+  extraction verifies all 1,636 files. The CLI passes repair and upgrade
+  from C1238. Bootstrap recovers from a fetch failure and the synthetic ISO
+  verifies MFIFO in Vulkan/Lavapipe at 1× and 2×.
+  [C1263](../evidence/linux-x86-bootstrap-aligned-c1263.json).
+  The C1244 Windows ZIP builds the `2b04118` tree in MSVC offline.
   Extraction and repair verify 1,625 files, preserve both test markers
   and retain Direct3D 12 as the default profile.
   [C1244](../evidence/windows-x86-current-producer-c1244.json).

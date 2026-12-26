@@ -201,6 +201,9 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
 - **M7 em andamento.** O ZIP ARM64 `e6ae57f` conclui a preparação após
   uma falha de fetch em extração nova no Mac preparado.
   [C1262](evidence/macos-arm64-bootstrap-retry-c1262.json).
+  O TAR.GZ Linux da mesma revisão passa na extração, no reparo e na
+  atualização com os marcadores de save e cache preservados.
+  [C1263](evidence/linux-x86-bootstrap-aligned-c1263.json).
   O ZIP ARM64 de `b644383` atualiza o C1122 no
   mesmo caminho, recusa uma instalação mista e conclui o reparo com
   1.200 arquivos dos dois perfis preservados. A CLI extraída reproduz

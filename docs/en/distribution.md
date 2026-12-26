@@ -21,7 +21,7 @@ and M7 criteria. [GitHub runs](https://github.com/eventanilha82/ps2-reloaded/act
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [`e6ae57f` ZIP](../evidence/macos-arm64-bootstrap-retry-c1262.json) | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [`2b04118` ZIP](../evidence/windows-x86-current-producer-c1244.json) | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | [`2b04118` TAR.GZ](../evidence/linux-x86-current-consumer-c1238.json) | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | [`e6ae57f` TAR.GZ](../evidence/linux-x86-bootstrap-aligned-c1263.json) | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 The three `266d241` archives verify across 8,656 inventory entries.
 Each package contains all 1,440 files from the Git tree, the same pinned
@@ -54,13 +54,14 @@ C1235. After bootstrap, the CLI builds the synthetic
 MFIFO ISO and matches all 784 expected bytes in Metal at 1× and 2×, with
 the cache and card preserved. [C1262](../evidence/macos-arm64-bootstrap-retry-c1262.json).
 
-C1238 builds the Linux x86_64 TAR.GZ from `2b04118`. A clean Debian amd64
-guest verifies all 1,618 files before and after repair. A separate run
-upgrades from C1152 and preserves save and cache markers. In the prepared guest,
-Vulkan/Lavapipe matches all 784 MFIFO bytes at 1× and 2×. The Ninja
-receipt binds the corrected VIF to the fixture runner. The test uses
-Rosetta on an ARM64 kernel, software graphics and dummy audio.
-[C1238](../evidence/linux-x86-current-consumer-c1238.json).
+The C1263 Linux TAR.GZ uses the same 1,535 tracked files as the `e6ae57f`
+ARM64 ZIP. A diskless Debian amd64 installation verifies all 1,636 files and
+repairs the CLI. Upgrading from C1238 preserves the save and cache markers.
+Bootstrap recovers from a failure at the second local Git mirror and verifies
+all three pinned commits. On Debian amd64 under Rosetta, the synthetic MFIFO
+ISO matches all 784 expected bytes in Vulkan/Lavapipe at 1× and 2× with
+dummy audio.
+[C1263](../evidence/linux-x86-bootstrap-aligned-c1263.json).
 
 C1244 builds the Windows x86_64 ZIP from `2b04118` with MSVC in an
 offline VM. Extraction verifies 1,625 files. CLI repair preserves

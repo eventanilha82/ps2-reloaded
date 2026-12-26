@@ -4071,12 +4071,12 @@ esticar a saída não atende ao critério.
   Metal 1× e 2×. GoW I carrega o save do balcão e GoW II lê o slot 10 de
   The Hand Cavern gravado no PCSX2.
   [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json).
-  O TAR.GZ Linux C1238 usa a revisão `2b04118`. A extração limpa
-  confere 1.618 arquivos. A CLI passa no reparo e na atualização desde
-  C1152. Em Debian amd64 sob Rosetta, Vulkan/Lavapipe confere os 784 bytes
-  do MFIFO em 1× e 2×, com o objeto VIF corrigido no runner.
-  [C1238](evidence/linux-x86-current-consumer-c1238.json).
-  O ZIP Windows C1244 recompila a mesma árvore `2b04118` em MSVC
+  O TAR.GZ Linux C1263 usa a revisão `e6ae57f` do ZIP ARM64. A extração
+  limpa confere 1.636 arquivos e a CLI passa no reparo e na atualização
+  desde C1238. O bootstrap retoma após falha de fetch e a ISO sintética
+  confere o MFIFO em Vulkan/Lavapipe a 1× e 2×.
+  [C1263](evidence/linux-x86-bootstrap-aligned-c1263.json).
+  O ZIP Windows C1244 recompila a árvore `2b04118` em MSVC
   offline. Extração e reparo conferem 1.625 arquivos, preservam os dois
   marcadores de teste e mantêm Direct3D 12 como perfil padrão.
   [C1244](evidence/windows-x86-current-producer-c1244.json).
