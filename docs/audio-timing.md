@@ -27,6 +27,16 @@ host fecha o dispositivo com prazo limitado. Contadores separam written,
 consumed, underruns, concealment, refills, stalls e fila final. Consumo
 completo sozinho não comprova ausência de faltas ou sincronismo AV.
 
+### Cadência de entrega ao Metal
+
+Com callbacks de 1.024 quadros a 48 kHz, a fila de software diminui em
+blocos de cerca de 21,33 ms. A candidata C1268 usa o relógio monotônico
+do host para estimar a parte restante do último bloco entregue ao SDL e
+soma essa estimativa à ocupação real da fila. O controle e a candidata
+usam o mesmo limite de 3.840 quadros e o mesmo caminho de produção de
+PCM. A mudança atua na espera do produtor entre quadros emulados.
+[Comparação em Rhodes](evidence/macos-metal-coreaudio-pacing-c1268.json).
+
 ## Fidelidade SPU2
 
 O transporte está separado da precisão do mixer. O diagnóstico offline atual

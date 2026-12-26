@@ -25,6 +25,16 @@ separate written/consumed frames, underruns, concealment, refills, stalls
 and final queue depth. Complete consumption alone does not prove clean
 playback or AV synchronization.
 
+### Metal presentation cadence
+
+With 1,024-frame callbacks at 48 kHz, the software ring drains in batches
+of about 21.33 ms. The C1268 candidate uses the host monotonic clock to
+estimate the remaining fraction of the latest SDL callback buffer and
+adds that estimate to the measured ring occupancy. The control and
+candidate share the 3,840-frame threshold and PCM production path. The
+change affects the producer's wait between emulated frames.
+[Rhodes comparison](../evidence/macos-metal-coreaudio-pacing-c1268.json).
+
 ## SPU2 fidelity
 
 Transport correctness is separate from mixer accuracy. The current offline

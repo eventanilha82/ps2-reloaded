@@ -121,7 +121,12 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   GoW I Hydra replay sustains about 60 presentations/s at 2× and at 4× with
   4K output on the instrumented runner. Listening through package window
   transitions, performance in the default flow, and full fidelity and DSP
-  acceptance remain open. C1035 measures the `5e4574b` ZIP in offscreen
+  acceptance remain open. At 2× on Metal, the C1268 candidate delivers
+  59.87–59.94 presentations/s in Rhodes and reduces long gaps in both
+  pairs. The repeat still records an 83.33 ms gap, with most of the wait
+  between the EE post and the VU relay. The candidate remains diagnostic.
+  [C1268](../evidence/macos-metal-coreaudio-pacing-c1268.json).
+  C1035 measures the `5e4574b` ZIP in offscreen
   Metal. With the package-built runners, Rhodes processes 37.35 guest
   frames/s at 2× and 35.75 at 4×, with the same 2,298,998 interpreted VU1
   calls. Cycles, memory and PCM match between scales in both GoWs.

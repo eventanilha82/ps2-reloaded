@@ -3465,6 +3465,13 @@ and full campaigns explicit.
   4480×2520 fullscreen, the approximately five-second samples measure
   60.00 presentations/s in GoW I and 55.46 in GoW II. Listening and
   sustained cadence still require acceptance. [C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json).
+  At 2× in Rhodes, C1268 runs two pairs in opposite orders. Presentation
+  gaps longer than one refresh fall from 31 and 26 in the control to 3
+  in each candidate run. All four reach frame 6,001 with matching cycles
+  and GS counters and zero audio underruns. One candidate run still has
+  an 83.33 ms gap, with 56.54 ms from the EE post to the VU relay.
+  Promotion depends on diagnosing this tail and on package acceptance.
+  [C1268](../evidence/macos-metal-coreaudio-pacing-c1268.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

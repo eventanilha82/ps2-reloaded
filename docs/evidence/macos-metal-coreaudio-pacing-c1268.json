@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "id": "C1268",
+  "date": "2026-12-26",
+  "scope": "Two counterbalanced GoW II Rhodes pairs at Metal 2\u00d7 fullscreen on Apple M4. One rebuilt diagnostic runner and one physical CoreAudio output.",
+  "runtime": {
+    "rebuild_base_case": "C1258",
+    "original_executable_sha256": "acc23292fe90466bcb80b3dbc27f62f8140a21c96256ec0a26f6331ab888ba57",
+    "diagnostic_executable_sha256": "8ae9ae6fecc85aa37a57bd1b68e763b8465c6a13bbffaf6106622d4900c00819",
+    "aot_sha256": "acbdff1acc13ea9cbc13eaf300c95ac2c7d330f54b1a668c1633ac3463b8a19a",
+    "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+    "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+    "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+    "elf_sha256": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+    "seed_frame": 2400,
+    "drawable_wait_ms": 13,
+    "internal_scale": 2,
+    "drawable_dimensions": [
+      4480,
+      2520
+    ],
+    "inputs_unchanged": true
+  },
+  "control": "Software ring occupancy sampled as the SDL callback consumes batches.",
+  "candidate": "Software ring plus the estimated unplayed fraction of the newest SDL callback buffer. This measurement uses a monotonic host counter and clamps the estimate to one callback buffer.",
+  "audio_device": {
+    "coreaudio_device_transport": "coreaudio_device_type_builtin",
+    "coreaudio_device_output": 2,
+    "coreaudio_device_srate": 48000,
+    "requested_callback_frames": 1024,
+    "obtained_callback_frames": 1024,
+    "pacing_threshold_frames": 3840
+  },
+  "shared_outcome": {
+    "stop": [
+      6001,
+      29525625367,
+      "frame limit reached"
+    ],
+    "gs_counts": {
+      "frames": 6001,
+      "qwords": 1074221970,
+      "primitives": 128155749,
+      "host_errors": 0
+    },
+    "interpreted_vu1": 0,
+    "comparison_frame_range": [
+      2645,
+      5510
+    ]
+  },
+  "trials": [
+    {
+      "common_interval": {
+        "displayed_first_frame": 2645,
+        "displayed_last_frame": 5510,
+        "intervals": 2837,
+        "seconds": 47.8,
+        "presentations_per_second": 59.351,
+        "intervals_over_one_refresh": 31,
+        "missed_refreshes": 31,
+        "longest_interval_ms": 33.33375
+      },
+      "fullscreen_presentations_per_second": 59.357,
+      "audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 2817,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "fullscreen_audio": {
+        "fullscreen_enter": {
+          "appkit_transition_ms": 609.851,
+          "audio_callback_intervals": 53,
+          "longest_callback_interval_ms": 22.664,
+          "callback_intervals_over_twice_nominal": 0
+        },
+        "fullscreen_exit": {
+          "appkit_transition_ms": 587.339,
+          "audio_callback_intervals": 52,
+          "longest_callback_interval_ms": 21.454375,
+          "callback_intervals_over_twice_nominal": 0
+        }
+      },
+      "pace_exit_within_2ms": {
+        "count": 2808,
+        "waits_of_at_least_8ms": 2808
+      },
+      "producer_post_intervals": {
+        "0\u20138": 786,
+        "8\u201312": 3,
+        "12\u201316": 14,
+        "16\u201319": 590,
+        "19\u201324": 2200,
+        "24\u2013inf": 7
+      },
+      "new_swapouts": 0,
+      "trial": "callback",
+      "mode": "callback",
+      "interval_ms": {
+        "p50_ms": 16.667,
+        "p95_ms": 16.667,
+        "p99_ms": 33.333,
+        "max_ms": 33.334
+      },
+      "seconds_in_fullscreen": 48.234,
+      "display_intervals_at_60_hz": {
+        "1": 2832,
+        "2": 31
+      },
+      "drawable_acquire_p99_ms": 23.912,
+      "display_cpu_median_pct": 91,
+      "gpu_command_median_ms": 4.55,
+      "longest_interval_witness": {
+        "frame": 5361,
+        "frame_step": 1,
+        "display_interval_ms": 33.33375,
+        "producer_present_step_ms": 21.980875,
+        "producer_emulated_step_ms": 21.980875,
+        "after_pace_to_next_emulated_post_ms": 2.875958,
+        "prior_vblank_pace_ms": 19.104792,
+        "prior_producer_throttle_ms": 0.0,
+        "post_call_ms": 0.000167,
+        "producer_to_vu_ms": 5.023292,
+        "producer_return_to_vu_ms": 5.023125,
+        "vu_forward_call_ms": 4.2e-05,
+        "vu_to_render_ms": 0.147542,
+        "vu_return_to_render_ms": 0.1475,
+        "post_to_render_ms": 5.170833,
+        "render_to_begin_present_ms": 0.00625,
+        "begin_present_to_drawable_take_return_ms": 8.3e-05,
+        "acquire_to_producer_ms": 10.941625,
+        "acquire_to_vu_ms": 15.964917,
+        "acquire_to_render_ms": 16.112458,
+        "acquire_to_begin_present_ms": 16.118708,
+        "render_callback_ms": 0.02825
+      }
+    },
+    {
+      "common_interval": {
+        "displayed_first_frame": 2645,
+        "displayed_last_frame": 5510,
+        "intervals": 2865,
+        "seconds": 47.8,
+        "presentations_per_second": 59.937,
+        "intervals_over_one_refresh": 3,
+        "missed_refreshes": 3,
+        "longest_interval_ms": 33.333458
+      },
+      "fullscreen_presentations_per_second": 59.937,
+      "audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 2817,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4480,
+        "queued_frames": 0
+      },
+      "fullscreen_audio": {
+        "fullscreen_enter": {
+          "appkit_transition_ms": 606.372,
+          "audio_callback_intervals": 53,
+          "longest_callback_interval_ms": 21.467458,
+          "callback_intervals_over_twice_nominal": 0
+        },
+        "fullscreen_exit": {
+          "appkit_transition_ms": 586.718,
+          "audio_callback_intervals": 52,
+          "longest_callback_interval_ms": 21.447208,
+          "callback_intervals_over_twice_nominal": 0
+        }
+      },
+      "pace_exit_within_2ms": {
+        "count": 334,
+        "waits_of_at_least_8ms": 3589
+      },
+      "producer_post_intervals": {
+        "0\u20138": 3,
+        "8\u201312": 1,
+        "12\u201316": 342,
+        "16\u201319": 3242,
+        "19\u201324": 10,
+        "24\u2013inf": 2
+      },
+      "new_swapouts": 0,
+      "trial": "smooth",
+      "mode": "smooth",
+      "interval_ms": {
+        "p50_ms": 16.667,
+        "p95_ms": 16.667,
+        "p99_ms": 16.667,
+        "max_ms": 33.333
+      },
+      "seconds_in_fullscreen": 48.234,
+      "display_intervals_at_60_hz": {
+        "1": 2888,
+        "2": 3
+      },
+      "drawable_acquire_p99_ms": 16.775,
+      "display_cpu_median_pct": 94,
+      "gpu_command_median_ms": 5.02,
+      "longest_interval_witness": {
+        "frame": 5139,
+        "frame_step": 1,
+        "display_interval_ms": 33.333458,
+        "producer_present_step_ms": 17.8075,
+        "producer_emulated_step_ms": 17.8075,
+        "after_pace_to_next_emulated_post_ms": 3.139458,
+        "prior_vblank_pace_ms": 14.667917,
+        "prior_producer_throttle_ms": 0.0,
+        "post_call_ms": 0.000208,
+        "producer_to_vu_ms": 5.013167,
+        "producer_return_to_vu_ms": 5.012958,
+        "vu_forward_call_ms": 4.2e-05,
+        "vu_to_render_ms": 0.142917,
+        "vu_return_to_render_ms": 0.142875,
+        "post_to_render_ms": 5.156083,
+        "render_to_begin_present_ms": 0.0055,
+        "begin_present_to_drawable_take_return_ms": 8.3e-05,
+        "acquire_to_producer_ms": 10.843708,
+        "acquire_to_vu_ms": 15.856875,
+        "acquire_to_render_ms": 15.999792,
+        "acquire_to_begin_present_ms": 16.005292,
+        "render_callback_ms": 0.026875
+      }
+    },
+    {
+      "common_interval": {
+        "displayed_first_frame": 2645,
+        "displayed_last_frame": 5510,
+        "intervals": 2861,
+        "seconds": 47.784,
+        "presentations_per_second": 59.874,
+        "intervals_over_one_refresh": 3,
+        "missed_refreshes": 6,
+        "longest_interval_ms": 83.333875
+      },
+      "fullscreen_presentations_per_second": 59.875,
+      "audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 2817,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4480,
+        "queued_frames": 0
+      },
+      "fullscreen_audio": {
+        "fullscreen_enter": {
+          "appkit_transition_ms": 593.62,
+          "audio_callback_intervals": 52,
+          "longest_callback_interval_ms": 21.459458,
+          "callback_intervals_over_twice_nominal": 0
+        },
+        "fullscreen_exit": {
+          "appkit_transition_ms": 574.194,
+          "audio_callback_intervals": 51,
+          "longest_callback_interval_ms": 21.44725,
+          "callback_intervals_over_twice_nominal": 0
+        }
+      },
+      "pace_exit_within_2ms": {
+        "count": 324,
+        "waits_of_at_least_8ms": 3588
+      },
+      "producer_post_intervals": {
+        "0\u20138": 5,
+        "8\u201312": 3,
+        "12\u201316": 424,
+        "16\u201319": 3148,
+        "19\u201324": 18,
+        "24\u2013inf": 2
+      },
+      "new_swapouts": 0,
+      "trial": "smooth2",
+      "mode": "smooth",
+      "interval_ms": {
+        "p50_ms": 16.667,
+        "p95_ms": 16.667,
+        "p99_ms": 16.667,
+        "max_ms": 83.334
+      },
+      "seconds_in_fullscreen": 48.234,
+      "display_intervals_at_60_hz": {
+        "1": 2885,
+        "2": 2,
+        "5": 1
+      },
+      "drawable_acquire_p99_ms": 16.677,
+      "display_cpu_median_pct": 95,
+      "gpu_command_median_ms": 4.84,
+      "longest_interval_witness": {
+        "frame": 4696,
+        "frame_step": 1,
+        "display_interval_ms": 83.333875,
+        "producer_present_step_ms": 16.98675,
+        "producer_emulated_step_ms": 16.98675,
+        "after_pace_to_next_emulated_post_ms": 3.433958,
+        "prior_vblank_pace_ms": 13.552542,
+        "prior_producer_throttle_ms": 0.0,
+        "post_call_ms": 0.00025,
+        "producer_to_vu_ms": 56.539375,
+        "producer_return_to_vu_ms": 56.539125,
+        "vu_forward_call_ms": 0.000208,
+        "vu_to_render_ms": 0.162375,
+        "vu_return_to_render_ms": 0.162167,
+        "post_to_render_ms": 56.70175,
+        "render_to_begin_present_ms": 0.012458,
+        "begin_present_to_drawable_take_return_ms": 0.000542,
+        "acquire_to_producer_ms": -4.4925,
+        "acquire_to_vu_ms": 52.046875,
+        "acquire_to_render_ms": 52.20925,
+        "acquire_to_begin_present_ms": 52.221708,
+        "render_callback_ms": 0.071167
+      }
+    },
+    {
+      "common_interval": {
+        "displayed_first_frame": 2645,
+        "displayed_last_frame": 5510,
+        "intervals": 2842,
+        "seconds": 47.8,
+        "presentations_per_second": 59.456,
+        "intervals_over_one_refresh": 26,
+        "missed_refreshes": 26,
+        "longest_interval_ms": 33.333833
+      },
+      "fullscreen_presentations_per_second": 59.461,
+      "audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 2817,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "fullscreen_audio": {
+        "fullscreen_enter": {
+          "appkit_transition_ms": 580.052,
+          "audio_callback_intervals": 52,
+          "longest_callback_interval_ms": 23.044583,
+          "callback_intervals_over_twice_nominal": 0
+        },
+        "fullscreen_exit": {
+          "appkit_transition_ms": 598.689,
+          "audio_callback_intervals": 52,
+          "longest_callback_interval_ms": 21.414417,
+          "callback_intervals_over_twice_nominal": 0
+        }
+      },
+      "pace_exit_within_2ms": {
+        "count": 2806,
+        "waits_of_at_least_8ms": 2807
+      },
+      "producer_post_intervals": {
+        "0\u20138": 787,
+        "8\u201312": 3,
+        "12\u201316": 10,
+        "16\u201319": 672,
+        "19\u201324": 2123,
+        "24\u2013inf": 5
+      },
+      "new_swapouts": 0,
+      "trial": "callback2",
+      "mode": "callback",
+      "interval_ms": {
+        "p50_ms": 16.667,
+        "p95_ms": 16.667,
+        "p99_ms": 16.667,
+        "max_ms": 33.334
+      },
+      "seconds_in_fullscreen": 48.25,
+      "display_intervals_at_60_hz": {
+        "1": 2843,
+        "2": 26
+      },
+      "drawable_acquire_p99_ms": 16.818,
+      "display_cpu_median_pct": 99,
+      "gpu_command_median_ms": 4.46,
+      "longest_interval_witness": {
+        "frame": 4159,
+        "frame_step": 1,
+        "display_interval_ms": 33.333833,
+        "producer_present_step_ms": 21.708292,
+        "producer_emulated_step_ms": 21.708292,
+        "after_pace_to_next_emulated_post_ms": 3.626333,
+        "prior_vblank_pace_ms": 18.081792,
+        "prior_producer_throttle_ms": 0.0,
+        "post_call_ms": 0.000208,
+        "producer_to_vu_ms": 5.114917,
+        "producer_return_to_vu_ms": 5.114708,
+        "vu_forward_call_ms": 8.3e-05,
+        "vu_to_render_ms": 0.179,
+        "vu_return_to_render_ms": 0.178917,
+        "post_to_render_ms": 5.293917,
+        "render_to_begin_present_ms": 0.009167,
+        "begin_present_to_drawable_take_return_ms": 0.000167,
+        "acquire_to_producer_ms": 11.513333,
+        "acquire_to_vu_ms": 16.62825,
+        "acquire_to_render_ms": 16.80725,
+        "acquire_to_begin_present_ms": 16.816417,
+        "render_callback_ms": 0.046958
+      }
+    }
+  ],
+  "limits": [
+    "The experimental runner and measured scene cover 2\u00d7 fullscreen cadence in GoW II.",
+    "Counters and callback intervals cover device delivery for this test. Listening, PCM identity and audio/video sync need their own evidence.",
+    "The window sequence covers fullscreen entry and exit. Minimizing, restoring and switching applications need separate coverage with this candidate.",
+    "Integration and the other game, scales and platforms still require qualification."
+  ],
+  "proof": {
+    "archive": ".work/m6-native-window/2026-12-26/C1268-audio-clock-pair/C1268-audio-clock-pair-proof.zip",
+    "sha256": "e4d8e2ea999e0c670c2d5db8abd00005fa2f25744686e669bfc4d0169ca8ccb1",
+    "bytes": 1642925,
+    "members": 86,
+    "raw_trace_copies_moved": 20,
+    "raw_allocated_bytes_moved": 6111232,
+    "ram_used_bytes_before_detach": 171610112,
+    "ram_detached": true
+  }
+}

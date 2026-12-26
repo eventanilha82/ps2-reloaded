@@ -3499,6 +3499,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   em tela cheia de 4480×2520, os trechos de cerca de cinco segundos medem
   60,00 apresentações/s em GoW I e 55,46 em GoW II. Escuta e cadência
   sustentada seguem em aceite. [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json).
+  Em Rhodes a 2×, o C1268 compara dois pares em ordens opostas. Os
+  intervalos de apresentação acima de um período caem de 31 e 26 no
+  controle para 3 em cada rodada da candidata. As quatro rodadas chegam
+  ao quadro 6.001 com os mesmos ciclos e contadores do GS e sem faltas
+  de áudio. Uma rodada da candidata ainda tem um intervalo de 83,33 ms,
+  com 56,54 ms do envio pelo EE ao repasse pela VU. A promoção depende do
+  diagnóstico dessa cauda e dos aceites do pacote. [C1268](evidence/macos-metal-coreaudio-pacing-c1268.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

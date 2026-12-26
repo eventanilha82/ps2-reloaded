@@ -122,7 +122,12 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   O replay da Hydra em GoW I sustenta aproximadamente 60 apresentações/s
   em 2× e em 4× com saída 4K no runner instrumentado. Faltam escuta nas
   transições do pacote, desempenho no fluxo padrão e o aceite completo
-  de fidelidade e DSP. O C1035 mede o ZIP `5e4574b` em Metal sem janela.
+  de fidelidade e DSP. Em Metal 2×, a candidata C1268 mede 59,87–59,94
+  apresentações/s em Rhodes e reduz a frequência de intervalos longos
+  nos dois pares. A repetição ainda registra uma pausa de 83,33 ms, com a
+  espera dominante entre o envio pelo EE e o repasse da VU. A candidata
+  segue em diagnóstico. [C1268](evidence/macos-metal-coreaudio-pacing-c1268.json).
+  O C1035 mede o ZIP `5e4574b` em Metal sem janela.
   Com os runners gerados pelo pacote, Rhodes processa 37,35 quadros/s em
   2× e 35,75 em 4×, com as mesmas 2.298.998 chamadas VU1 interpretadas.
   Os dois GoWs preservam ciclos, RAM e PCM entre escalas.
