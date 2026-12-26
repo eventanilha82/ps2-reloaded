@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "id": "C1169",
+  "date": "2026-12-26",
+  "base_commit": "31a611230f44cb6ab426cc9a0bb6a72a00f63eea",
+  "parent": "docs/evidence/gow1-athens-oracle-rope-approach-c1168.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Replay the first Oracle rope crossing from the vine to the stone platform before the beams.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "matched_controller_sequences": 7,
+  "verified_capture_hashes": 63,
+  "matched_landmarks": {
+    "wall-climb": {
+      "player_distance": 0.059485502139801416,
+      "results": {
+        "native": {
+          "frame": 45080,
+          "span": 142,
+          "position": [
+            -141.3464813232422,
+            461.2600402832031,
+            -498.6493835449219
+          ],
+          "stop": [
+            45081,
+            221803914961,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21101,
+          "span": 142,
+          "position": [
+            -141.32510375976562,
+            461.20452880859375,
+            -498.64935302734375
+          ],
+          "stop": [
+            21101,
+            103819128819,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "wall-rim": {
+      "player_distance": 0.04180486059108453,
+      "results": {
+        "native": {
+          "frame": 45286,
+          "span": 206,
+          "position": [
+            -138.18701171875,
+            500.73504638671875,
+            -498.6495056152344
+          ],
+          "stop": [
+            45287,
+            222817459682,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21307,
+          "span": 206,
+          "position": [
+            -138.17056274414062,
+            500.69671630859375,
+            -498.6466979980469
+          ],
+          "stop": [
+            21307,
+            104832673539,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "rim-control": {
+      "player_distance": 0.04865575167061425,
+      "results": {
+        "native": {
+          "frame": 45390,
+          "span": 104,
+          "position": [
+            -138.18701171875,
+            500.73504638671875,
+            -498.6495056152344
+          ],
+          "stop": [
+            45391,
+            223329152164,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21411,
+          "span": 104,
+          "position": [
+            -138.16880798339844,
+            500.69036865234375,
+            -498.6431884765625
+          ],
+          "stop": [
+            21411,
+            105344366019,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "rope-grab": {
+      "player_distance": 0.7917908717000448,
+      "results": {
+        "native": {
+          "frame": 45410,
+          "span": 124,
+          "position": [
+            105.56422424316406,
+            573.1465454101562,
+            -505.74859619140625
+          ],
+          "stop": [
+            45411,
+            223427554561,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21431,
+          "span": 124,
+          "position": [
+            105.56334686279297,
+            573.118408203125,
+            -504.9573059082031
+          ],
+          "stop": [
+            21431,
+            105442768419,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "rope-exit": {
+      "player_distance": 0.689042491849421,
+      "results": {
+        "native": {
+          "frame": 45530,
+          "span": 120,
+          "position": [
+            263.1357727050781,
+            497.8310852050781,
+            -526.8793334960938
+          ],
+          "stop": [
+            45531,
+            224017968961,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21551,
+          "span": 120,
+          "position": [
+            262.68133544921875,
+            497.8310546875,
+            -526.3613891601562
+          ],
+          "stop": [
+            21551,
+            106033182819,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "diagonal-control": {
+      "player_distance": 0.5093345765371313,
+      "results": {
+        "native": {
+          "frame": 45588,
+          "span": 58,
+          "position": [
+            213.82557678222656,
+            497.8310852050781,
+            -601.7523193359375
+          ],
+          "stop": [
+            45589,
+            224303335923,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21609,
+          "span": 58,
+          "position": [
+            213.72572326660156,
+            497.8310546875,
+            -601.2528686523438
+          ],
+          "stop": [
+            21609,
+            106318549779,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "beam-entry": {
+      "player_distance": 0.6335211460892831,
+      "results": {
+        "native": {
+          "frame": 45594,
+          "span": 64,
+          "position": [
+            286.7846984863281,
+            497.8310852050781,
+            -611.4400024414062
+          ],
+          "stop": [
+            45595,
+            224332856646,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 21615,
+          "span": 64,
+          "position": [
+            286.4836730957031,
+            497.8310546875,
+            -610.882568359375
+          ],
+          "stop": [
+            21615,
+            106348070499,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "visual_outcomes": {
+    "first_rope_grab": {
+      "native": "native/oracle-native-rope-grab/frame_45408.ppm",
+      "pcsx2": "pcsx2/oracle-ref-rope-grab/God of War_frame21408.png"
+    },
+    "stone_platform_after_rope": {
+      "native": "native/oracle-native-rope-exit/frame_45528.ppm",
+      "pcsx2": "pcsx2/oracle-ref-rope-exit/God of War_frame21528.png"
+    },
+    "approach_to_the_beams": {
+      "native": "native/oracle-native-entry/frame_45576.ppm",
+      "pcsx2": "pcsx2/oracle-ref-entry/God of War_frame21600.png"
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-native-rope-exit": {
+        "member": "native/oracle-native-rope-exit/end.state",
+        "sha256": "69c077b06e6c513e4c6f377a0e131a44316d77f2ea79b92022cb150711333d2d",
+        "bytes": 45184824,
+        "frame": 45530
+      },
+      "oracle-native-entry": {
+        "member": "native/oracle-native-entry/end.state",
+        "sha256": "05ce0051738b5bf7c760d6a268194be201e16fcd3bac448577119b77b1653787",
+        "bytes": 45587913,
+        "frame": 45594
+      }
+    },
+    "pcsx2": {
+      "oracle-ref-rope-exit": {
+        "member": "pcsx2/oracle-ref-rope-exit/reference-end.p2s",
+        "sha256": "62a48749cfdc5f692ea9e6489bd36af640e3efb116cf881812f2ed4d0ea0c45d",
+        "bytes": 15657492,
+        "frame": 21551
+      },
+      "oracle-ref-entry": {
+        "member": "pcsx2/oracle-ref-entry/reference-end.p2s",
+        "sha256": "5fe96d24e18b49863fa7237bf4f8f4fde1165b09d0000c0c51aaff767bd0ab75",
+        "bytes": 15769848,
+        "frame": 21615
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1169-oracle-rope/C1169-oracle-rope-proof.zip",
+    "sha256": "d3b9986a4c9b259dcd21034e852caec91f0ba6b65e5464e365dd2f735f3c7455",
+    "bytes": 78677361,
+    "members": 33
+  },
+  "replay": [
+    "Keep the C1168 parent, the C1167 seal.py helper and their recorded prerequisites, including the C1156 replay driver.",
+    "Create a fresh sibling case under .work/m5-hydra-phase/2026-12-20/ and copy route.py, seal.py, selection.json and the named plans from method/ in the C1169 proof.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 960 --reserve-mib 18432 --prefix ps2-c1169-oracle. and then python3 -B <case>/route.py prepare.",
+    "For each runtime, run python3 -B <case>/route.py <side> <plan> in the order in selection.json. The rope jump starts at the rim, before the extra climbing control.",
+    "Run python3 -B <case>/seal.py to verify captures, stops, landmark positions and continuation checkpoints."
+  ],
+  "limits": [
+    "Each runtime starts from its own C1168 checkpoint. The outcome matches across the sampled route; frame-exact rope motion is unqualified.",
+    "The straight approach reaches the front of the beams. The beam traversal, remaining rope, rescue and next persistent save remain open.",
+    "The test covers offline headless rendering with test audio."
+  ]
+}
