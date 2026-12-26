@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "id": "C1155",
+  "date": "2026-12-25",
+  "base_commit": "8022adeddc4dd3bf734849ca3c7b44b908710559",
+  "parent": "docs/evidence/gow1-athens-oracle-garden-c1153.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare the Oracle garden cutscene, the first statue interaction and the lift descent from the C1153 checkpoints.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 12,
+  "verified_capture_hashes": 84,
+  "statue_movement": {
+    "native": {
+      "short_pull_distance": 34.361375088279246,
+      "without_r2_distance": 0.0,
+      "statue_y_at_approach": 111.99999237060547,
+      "statue_y_during_descent": -10.855746269226074
+    },
+    "pcsx2": {
+      "short_pull_distance": 34.36279189064822,
+      "without_r2_distance": 0.0,
+      "statue_y_at_approach": 111.99999237060547,
+      "statue_y_during_descent": -10.878787994384766
+    }
+  },
+  "distance_after_descent": {
+    "player_units": 1.1272959078883487,
+    "statue_units": 0.29098481967069895
+  },
+  "selected_trials": {
+    "garden-cutscene-exit": {
+      "input": [
+        "garden-cutscene-exit",
+        "garden-opening",
+        890,
+        175,
+        [],
+        []
+      ],
+      "results": {
+        "native": {
+          "start_frame": 29543,
+          "saved_frame": 30433,
+          "stop": [
+            30434,
+            149738917324,
+            "frame limit reached"
+          ],
+          "health": 50,
+          "magic": 1,
+          "position": [
+            -95.99805450439453,
+            111.99999237060547,
+            -497.829345703125
+          ],
+          "state_sha256": "d62cd988a68ef83e3fa025a148262cef23b8ac57aa811a7c4d851951e6261646",
+          "verified_captures": 5,
+          "seed_sha256": "e5086c06b6846846982943edfaf6ea28f75771a12cd930f90fd096721cd7e21f",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 149733997205,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 5560,
+          "saved_frame": 6450,
+          "stop": [
+            6450,
+            31734450045,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -95.99794006347656,
+            111.99999237060547,
+            -497.81951904296875
+          ],
+          "state_sha256": "76effd5da56b2fd9ef5177f415064b62c6b943dfffe7af41007d5d59335142f4",
+          "verified_captures": 5,
+          "seed_sha256": "de39f0978ff9f221d0b0c513f12f23974cfa61439259f2a1228c7bdf12ebaf4a",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 31734450045
+        }
+      },
+      "player_distance": 0.009827326520989155
+    },
+    "garden-path-left": {
+      "input": [
+        "garden-path-left",
+        "garden-floor",
+        84,
+        38,
+        [
+          "35:r2:48"
+        ],
+        [
+          "1:lx:0:34",
+          "1:ly:128:34"
+        ]
+      ],
+      "results": {
+        "native": {
+          "start_frame": 30523,
+          "saved_frame": 30607,
+          "stop": [
+            30608,
+            150595018202,
+            "frame limit reached"
+          ],
+          "health": 50,
+          "magic": 1,
+          "position": [
+            1.8881114721298218,
+            111.99999237060547,
+            -464.7755432128906
+          ],
+          "state_sha256": "72c75c1c49b9864d4ccebf8421e89f0e6735fdb6310316ea17ac77b35f15fc46",
+          "verified_captures": 2,
+          "seed_sha256": "e7f922f1c41e378da4233fd9429ef708fef37999906b301f49b4bea223cea0f9",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 150590098083,
+          "interpreted_vu1_calls": 0,
+          "first_statue_xyz": [
+            1.8881114721298218,
+            111.99999237060547,
+            -440.77557373046875
+          ]
+        },
+        "pcsx2": {
+          "start_frame": 6540,
+          "saved_frame": 6624,
+          "stop": [
+            6624,
+            32590550925,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            1.8881579637527466,
+            111.99999237060547,
+            -464.77545166015625
+          ],
+          "state_sha256": "dad174ab8e25519f2e427d54423b2aafda9e0dd55a1134b6b6ba70788da2e96f",
+          "verified_captures": 2,
+          "seed_sha256": "ae1a5ab26d767cf6bf82874fb43dc4c047af1630241aae1411b09b73b83f79f6",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 32590550925,
+          "first_statue_xyz": [
+            1.8881579637527466,
+            111.99999237060547,
+            -440.7754821777344
+          ]
+        }
+      },
+      "player_distance": 0.00010268093383740495,
+      "statue_distance": 0.00010268093383740495
+    },
+    "garden-left-pull": {
+      "input": [
+        "garden-left-pull",
+        "garden-path-left",
+        121,
+        30,
+        [
+          "1:r2:120"
+        ],
+        [
+          "16:lx:255:100",
+          "16:ly:128:100"
+        ]
+      ],
+      "results": {
+        "native": {
+          "start_frame": 30607,
+          "saved_frame": 30728,
+          "stop": [
+            30729,
+            151190352725,
+            "frame limit reached"
+          ],
+          "health": 50,
+          "magic": 1,
+          "position": [
+            -10.086346626281738,
+            111.99999237060547,
+            -496.9829406738281
+          ],
+          "state_sha256": "be6c05209aa991650ffd400aabdd41a67dc819018cad1ff9978d5fa42557ff50",
+          "verified_captures": 4,
+          "seed_sha256": "72c75c1c49b9864d4ccebf8421e89f0e6735fdb6310316ea17ac77b35f15fc46",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 151185432606,
+          "interpreted_vu1_calls": 0,
+          "first_statue_xyz": [
+            -10.086346626281738,
+            111.99999237060547,
+            -472.98297119140625
+          ]
+        },
+        "pcsx2": {
+          "start_frame": 6624,
+          "saved_frame": 6745,
+          "stop": [
+            6745,
+            33185885445,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -10.08765697479248,
+            111.99999237060547,
+            -496.9838562011719
+          ],
+          "state_sha256": "7735144dbb218bf100b75b720416321374b7579bb4464d99a928ce1d73ca8ade",
+          "verified_captures": 4,
+          "seed_sha256": "dad174ab8e25519f2e427d54423b2aafda9e0dd55a1134b6b6ba70788da2e96f",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 33185885445,
+          "first_statue_xyz": [
+            -10.08765697479248,
+            111.99999237060547,
+            -472.98388671875
+          ]
+        }
+      },
+      "player_distance": 0.0015985004024892202,
+      "statue_distance": 0.0015985004024892202
+    },
+    "garden-left-no-grip": {
+      "input": [
+        "garden-left-no-grip",
+        "garden-path-left",
+        121,
+        30,
+        [],
+        [
+          "16:lx:255:100",
+          "16:ly:128:100"
+        ]
+      ],
+      "results": {
+        "native": {
+          "start_frame": 30607,
+          "saved_frame": 30728,
+          "stop": [
+            30729,
+            151190352721,
+            "frame limit reached"
+          ],
+          "health": 50,
+          "magic": 1,
+          "position": [
+            -87.92390441894531,
+            111.99999237060547,
+            -640.5010375976562
+          ],
+          "state_sha256": "a022d7541e2dece10182fc1c108493da17a73302b888e79dc2ad6baf1df78e1a",
+          "verified_captures": 4,
+          "seed_sha256": "72c75c1c49b9864d4ccebf8421e89f0e6735fdb6310316ea17ac77b35f15fc46",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 151185432603,
+          "interpreted_vu1_calls": 0,
+          "first_statue_xyz": [
+            1.8881114721298218,
+            111.99999237060547,
+            -440.77557373046875
+          ]
+        },
+        "pcsx2": {
+          "start_frame": 6624,
+          "saved_frame": 6745,
+          "stop": [
+            6745,
+            33185885445,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -87.92924499511719,
+            111.99999237060547,
+            -640.4974975585938
+          ],
+          "state_sha256": "ceeaeaddcf2f1e3db3cce904c5de3a4664058fce81571433618a403e22916248",
+          "verified_captures": 4,
+          "seed_sha256": "dad174ab8e25519f2e427d54423b2aafda9e0dd55a1134b6b6ba70788da2e96f",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 33185885445,
+          "first_statue_xyz": [
+            1.8881579637527466,
+            111.99999237060547,
+            -440.7754821777344
+          ]
+        }
+      },
+      "player_distance": 0.006407310700412843,
+      "statue_distance": 0.00010268093383740495
+    },
+    "garden-first-elevator": {
+      "input": [
+        "garden-first-elevator",
+        "garden-first-past-rail",
+        262,
+        81,
+        [
+          "1:r2:260"
+        ],
+        [
+          "1:lx:238:252",
+          "1:ly:168:252"
+        ]
+      ],
+      "results": {
+        "native": {
+          "start_frame": 31679,
+          "saved_frame": 31941,
+          "stop": [
+            31942,
+            157158458285,
+            "frame limit reached"
+          ],
+          "health": 50,
+          "magic": 1,
+          "position": [
+            -198.93804931640625,
+            111.99999237060547,
+            -738.7601928710938
+          ],
+          "state_sha256": "a2ae7536e766be17df955aa4f1039f0b9564f910b430c4ee4ff540552de77683",
+          "verified_captures": 3,
+          "seed_sha256": "8051bb99439e700e7d22d3ba8019cf313c13f9001c9a6188ffe4f7ebe8843d03",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 157153538164,
+          "interpreted_vu1_calls": 0,
+          "first_statue_xyz": [
+            -198.93804931640625,
+            111.99999237060547,
+            -714.76025390625
+          ]
+        },
+        "pcsx2": {
+          "start_frame": 7696,
+          "saved_frame": 7958,
+          "stop": [
+            7958,
+            39153991005,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -198.76437377929688,
+            111.99999237060547,
+            -739.0265502929688
+          ],
+          "state_sha256": "5d1b9f29a79a6746ce13afb8f13e714e674869b40fdbd20f06fff319c549e09c",
+          "verified_captures": 3,
+          "seed_sha256": "865455a5cde85af50439a9c45271b8e684af65fd6fa5cfa72088134b30c97fa7",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 39153991005,
+          "first_statue_xyz": [
+            -198.76437377929688,
+            111.99999237060547,
+            -715.026611328125
+          ]
+        }
+      },
+      "player_distance": 0.31797715071703914,
+      "statue_distance": 0.31797715071703914
+    },
+    "garden-board-platform": {
+      "input": [
+        "garden-board-platform",
+        "garden-first-elevator",
+        240,
+        57,
+        [
+          "1:r2:239"
+        ],
+        [
+          "1:lx:128:230",
+          "1:ly:255:230"
+        ]
+      ],
+      "results": {
+        "native": {
+          "start_frame": 31941,
+          "saved_frame": 32181,
+          "stop": [
+            32182,
+            158339287084,
+            "frame limit reached"
+          ],
+          "health": 50,
+          "magic": 1,
+          "position": [
+            -105.26726531982422,
+            -12.524436950683594,
+            -729.4497680664062
+          ],
+          "state_sha256": "95583605a7f0c341e88250b922b4ef1f3da2af0ddd109e132f1050cdba08d2ce",
+          "verified_captures": 4,
+          "seed_sha256": "a2ae7536e766be17df955aa4f1039f0b9564f910b430c4ee4ff540552de77683",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 158334366963,
+          "interpreted_vu1_calls": 0,
+          "first_statue_xyz": [
+            -108.86131286621094,
+            -10.855746269226074,
+            -702.9307861328125
+          ]
+        },
+        "pcsx2": {
+          "start_frame": 7958,
+          "saved_frame": 8198,
+          "stop": [
+            8198,
+            40334819805,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -105.0841064453125,
+            -13.613714218139648,
+            -729.6749877929688
+          ],
+          "state_sha256": "d65a3c25b086d70824fd1cab0ff1baeb2a9b8b6e1584887bf0b3eb387f870a9f",
+          "verified_captures": 4,
+          "seed_sha256": "5d1b9f29a79a6746ce13afb8f13e714e674869b40fdbd20f06fff319c549e09c",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 40334819805,
+          "first_statue_xyz": [
+            -108.67994689941406,
+            -10.878787994384766,
+            -703.1571655273438
+          ]
+        }
+      },
+      "player_distance": 1.1272959078883487,
+      "statue_distance": 0.29098481967069895
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "garden-first-elevator": {
+        "member": "native/garden-first-elevator/end.state",
+        "sha256": "a2ae7536e766be17df955aa4f1039f0b9564f910b430c4ee4ff540552de77683",
+        "bytes": 45537636,
+        "frame": 31941
+      },
+      "garden-board-platform": {
+        "member": "native/garden-board-platform/end.state",
+        "sha256": "95583605a7f0c341e88250b922b4ef1f3da2af0ddd109e132f1050cdba08d2ce",
+        "bytes": 44643165,
+        "frame": 32181
+      }
+    },
+    "pcsx2": {
+      "garden-first-elevator": {
+        "member": "pcsx2/garden-first-elevator/reference-end.p2s",
+        "sha256": "5d1b9f29a79a6746ce13afb8f13e714e674869b40fdbd20f06fff319c549e09c",
+        "bytes": 16306609,
+        "frame": 7958
+      },
+      "garden-board-platform": {
+        "member": "pcsx2/garden-board-platform/reference-end.p2s",
+        "sha256": "d65a3c25b086d70824fd1cab0ff1baeb2a9b8b6e1584887bf0b3eb387f870a9f",
+        "bytes": 15745002,
+        "frame": 8198
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1155-oracle-rescue/C1155-oracle-garden-proof.zip",
+    "sha256": "82f962b032833bbe80d5759d80dbb2cebfa1705f5e948d5d37a3622ab6ae9121",
+    "bytes": 84674411,
+    "members": 119
+  },
+  "replay": [
+    "Create a new case directory alongside C1153-athens-oracle-exit under .work/m5-hydra-phase/2026-12-20/. Copy route.py, seal.py, the nine named plans and the historical scratch-probes.retired.json from the archive's method/ directory into the case.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1744 --reserve-mib 18432 --prefix ps2-c1155-oracle. to allocate fresh scratch. Run python3 -B <case>/route.py prepare to restore the two C1153 states and the unchanged C1149 balcony card and generate source.json.",
+    "Keep the plan rows whose first field appears in index.json under pairs. For each of native and pcsx2, run python3 -B <case>/route.py <side> <plan> for entry, cinematic, pedestals, approach, grip, drag, lift, rail and board in that order.",
+    "Run python3 -B <case>/seal.py to verify input and state hashes, guest stops, per-runtime logs, capture hashes, copied statue transforms, card preservation and the descent on both engines."
+  ],
+  "limits": [
+    "Replays continue from saved states and use a copied card. Reloaded uses SDL dummy audio. The measured positions apply to this input sequence and scene.",
+    "The four continuation states cover the upper lift approach and the descent. Stacking the second statue, the timed rescue, the next in-game save and full campaign qualification remain open."
+  ]
+}
