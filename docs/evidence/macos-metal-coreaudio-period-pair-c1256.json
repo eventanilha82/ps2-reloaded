@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "id": "C1256",
+  "date": "2026-12-26",
+  "scope": "Single sequential GoW II Rhodes pair at 2\u00d7 fullscreen on Apple M4 with built-in CoreAudio, using one rebuilt runner and two SDL callback requests.",
+  "parent": "docs/evidence/macos-metal-present-queue-phase-c1252.json",
+  "runtime": {
+    "package_revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "runner_sha256": "fff5e0325212b7e39b365de4d95b56ef47e93ee30f00376ea312bdecfb211330",
+    "rebuild_original_runner_sha256": "acc23292fe90466bcb80b3dbc27f62f8140a21c96256ec0a26f6331ab888ba57",
+    "shared_aot_sha256": "acbdff1acc13ea9cbc13eaf300c95ac2c7d330f54b1a668c1633ac3463b8a19a",
+    "rebuild_seed_control": [
+      2521,
+      12403607764,
+      "frame limit reached"
+    ],
+    "historical_aot_matches": false,
+    "base_wait_ms": 13,
+    "run_order": [
+      1024,
+      512
+    ],
+    "cli_or_game_files_changed": false
+  },
+  "historical_audio_clock": {
+    "audioqueue_callbacks": 2824,
+    "callback_median_ms": 21.33325,
+    "producer_waits_at_least_8ms": 2801,
+    "producer_waits_exiting_within_2ms_of_callback": 2801
+  },
+  "variants": {
+    "1024": {
+      "stop": [
+        6001,
+        29525625367,
+        "frame limit reached"
+      ],
+      "scope": {
+        "internal_scale": 2,
+        "dimensions": [
+          4480,
+          2520
+        ],
+        "fullscreen_seconds": 48.234,
+        "host_focus_samples": {
+          "focused": 54,
+          "total": 59
+        },
+        "continuous_focus_in_fullscreen_measurement": true
+      },
+      "presentations_per_second": 59.523,
+      "display_periods_at_60_hz": {
+        "1": 2848,
+        "2": 23
+      },
+      "p99_interval_ms": 16.667,
+      "maximum_interval_ms": 33.334,
+      "interpreted_vu1_calls": 0,
+      "runtime_audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 2817,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "trace_audio_clock": {
+        "requested_callback_frames": 1024,
+        "obtained_callback_frames": 1024,
+        "audioqueue_recorded_callbacks": 2826,
+        "callback_bytes_distribution": {
+          "4096": 2826
+        },
+        "audioqueue_callback_interval_median_ms": 21.33308333158493,
+        "pace_waits_at_least_8ms": 2809,
+        "pace_exits_within_2ms_after_callback": 2808,
+        "pace_exit_after_callback_median_ms": 0.6493749916553497,
+        "producer_post_intervals": {
+          "0\u20138": 787,
+          "8\u201312": 2,
+          "12\u201316": 12,
+          "16\u201319": 594,
+          "19\u201324": 2195,
+          "24\u2013inf": 10
+        }
+      },
+      "longest_interval_witness": {
+        "frame": 4402,
+        "frame_step": 1,
+        "display_interval_ms": 33.333792,
+        "producer_present_step_ms": 22.096958,
+        "producer_emulated_step_ms": 22.096958,
+        "after_pace_to_next_emulated_post_ms": 3.362,
+        "prior_vblank_pace_ms": 18.734792,
+        "prior_producer_throttle_ms": 4.2e-05,
+        "post_call_ms": 0.00025,
+        "producer_to_vu_ms": 4.780708,
+        "producer_return_to_vu_ms": 4.780458,
+        "vu_forward_call_ms": 8.3e-05,
+        "vu_to_render_ms": 0.156292,
+        "vu_return_to_render_ms": 0.156208,
+        "post_to_render_ms": 4.937,
+        "render_to_begin_present_ms": 0.007917,
+        "begin_present_to_drawable_take_return_ms": 0.00025,
+        "acquire_to_producer_ms": 12.222167,
+        "acquire_to_vu_ms": 17.002875,
+        "acquire_to_render_ms": 17.159167,
+        "acquire_to_begin_present_ms": 17.167083,
+        "render_callback_ms": 0.037292
+      }
+    },
+    "512": {
+      "stop": [
+        6001,
+        29525625364,
+        "frame limit reached"
+      ],
+      "scope": {
+        "internal_scale": 2,
+        "dimensions": [
+          4480,
+          2520
+        ],
+        "fullscreen_seconds": 48.234,
+        "host_focus_samples": {
+          "focused": 58,
+          "total": 59
+        },
+        "continuous_focus_in_fullscreen_measurement": true
+      },
+      "presentations_per_second": 59.73,
+      "display_periods_at_60_hz": {
+        "1": 2874,
+        "2": 5,
+        "5": 2
+      },
+      "p99_interval_ms": 16.667,
+      "maximum_interval_ms": 83.336,
+      "interpreted_vu1_calls": 84,
+      "runtime_audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 5633,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "trace_audio_clock": {
+        "requested_callback_frames": 512,
+        "obtained_callback_frames": 512,
+        "audioqueue_recorded_callbacks": 5650,
+        "callback_bytes_distribution": {
+          "2048": 5650
+        },
+        "audioqueue_callback_interval_median_ms": 10.667166650295258,
+        "pace_waits_at_least_8ms": 2100,
+        "pace_exits_within_2ms_after_callback": 2097,
+        "pace_exit_after_callback_median_ms": 0.6514791995286942,
+        "producer_post_intervals": {
+          "0\u20138": 10,
+          "8\u201312": 1535,
+          "12\u201316": 29,
+          "16\u201319": 16,
+          "19\u201324": 1999,
+          "24\u2013inf": 11
+        }
+      },
+      "longest_interval_witness": {
+        "frame": 4826,
+        "frame_step": 1,
+        "display_interval_ms": 83.335875,
+        "producer_present_step_ms": 20.636917,
+        "producer_emulated_step_ms": 20.636917,
+        "after_pace_to_next_emulated_post_ms": 3.679333,
+        "prior_vblank_pace_ms": 6.287125,
+        "prior_producer_throttle_ms": 10.67025,
+        "post_call_ms": 0.000375,
+        "producer_to_vu_ms": 2.882042,
+        "producer_return_to_vu_ms": 2.881667,
+        "vu_forward_call_ms": 4.2e-05,
+        "vu_to_render_ms": 74.518583,
+        "vu_return_to_render_ms": 74.518542,
+        "post_to_render_ms": 77.400625,
+        "render_to_begin_present_ms": 0.028417,
+        "begin_present_to_drawable_take_return_ms": 0.000292,
+        "acquire_to_producer_ms": -26.372833,
+        "acquire_to_vu_ms": -23.490792,
+        "acquire_to_render_ms": 51.027792,
+        "acquire_to_begin_present_ms": 51.056208,
+        "render_callback_ms": 0.084083
+      }
+    }
+  },
+  "cycles_512_minus_1024": -3,
+  "outcome": "The 512-frame variant remains outside pacing acceptance. The paired run records two intervals of five display periods (maximum 83.336 ms), 84 interpreted VU1 calls and a three-cycle final difference. Both runtime audio counters report zero underruns.",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1256-host-audio-period/C1256-host-audio-period-proof.zip",
+    "sha256": "f20a63103548f581dc44484155a28989c68d51e03fdf19867d3eca4487a79803",
+    "bytes": 817923,
+    "members": 51
+  },
+  "rebuild_proof": {
+    "proof": ".work/m6-native-window/2026-12-26/C1258-rhodes-package-rebuild/C1258-rhodes-package-rebuild-proof.zip",
+    "sha256": "40a3120fa66060103058e9e3b1f5ea8640dc72222c5e45d90a88cca7ac6f9765",
+    "bytes": 14561
+  },
+  "retention": {
+    "ram_arena_detached": true,
+    "ram_used_bytes": 160550912,
+    "rebuild_bytes_moved_to_macos_trash": 1294770176,
+    "arena_receipt": ".work/m6-native-window/2026-12-26/C1256-host-audio-period/ram.retired.json",
+    "rebuild_retirement_receipt": ".work/m6-native-window/2026-12-26/C1258-rhodes-package-rebuild/scratch.retired.json"
+  },
+  "reproduction": [
+    "Verify both proof archives. For offline recalculation restore method/analyze.py and map trial-1024 and trial-512 to gow2-fullscreen-1024 and gow2-fullscreen-512. Run the analyzer once per recorded sample count.",
+    "For a live replay, preserve the retired C1258 records and prepare an empty C1258-rhodes-package-rebuild sibling at the expected path. Extract restore.py and seal.py from the verified rebuild proof. Keep the C1150 ZIP and the C1190 source recipe and helper paths available.",
+    "From the project root run python3 -B scripts/validation_scratch.py reserve .work/m6-native-window/2026-12-26/C1258-rhodes-package-rebuild/scratch.json --prefix ps2-c1258-rebuild. --budget-mib 4096 --reserve-mib 35840. In the C1258 case run python3 -B restore.py prepare, python3 -B restore.py gow2, python3 -B restore.py probe gow2 and python3 -B seal.py. Require the seed, card and headless frame-and-cycle checks.",
+    "Restore the case scripts and source from method/ and follow method/reproduction.md. Use one rebuilt runner in the same order with the two callback requests and the same physical CoreAudio device. The qualification requires the same controls on more than one scene.",
+    "Each test is accepted for measurement by its AppKit fullscreen interval and normal frame-limit stop. The first window without confirmed fullscreen is retained separately in the proof. Once the new pair is sealed and its arena detached, use scripts/validation_scratch.py retire with the C1258 scratch.json and C1258-rhodes-package-rebuild-proof.zip."
+  ],
+  "limits": [
+    "This is one pair of runs, with rebuilt AOT shared between them. The recorded order is 1024 then 512.",
+    "The trace measures callback timing and reported queue behavior. Audible window transitions and general cadence acceptance require further validation."
+  ]
+}

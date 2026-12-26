@@ -3479,6 +3479,12 @@ a homologação parcial e a campanha completa como critérios explícitos.
   intervalos longos, `CAMetalLayer.nextDrawable` já havia retornado
   quando o EE enviou o frame. O intervalo de 50 ms registra 58,186 ms entre
   o envio no EE e o repasse pela VU. [C1252](evidence/macos-metal-present-queue-phase-c1252.json).
+  O C1256 compara callbacks de 1.024 e 512 quadros de áudio com o mesmo
+  runner reconstruído. Em 512, a taxa sobe de 59,52 para 59,73 apresentações/s.
+  Dois intervalos de cinco períodos do monitor, com máximo de 83,336 ms,
+  e 84 chamadas VU1 interpretadas deixam essa
+  candidata fora do aceite. Os contadores de áudio registram zero faltas nas
+  duas rodadas. [C1256](evidence/macos-metal-coreaudio-period-pair-c1256.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

@@ -256,6 +256,14 @@ O efeito do controle de cadência do host ainda
 precisa de um teste com a mesma cena.
 [C1252](evidence/macos-metal-present-queue-phase-c1252.json).
 
+O C1256 reduz o callback CoreAudio de 21,333 para 10,667 ms na mesma cena
+de GoW II. A taxa sobe de 59,52 para 59,73 apresentações/s. O maior intervalo
+passa de 33,33 para 83,34 ms, com espera de 74,52 ms entre o repasse da VU
+e o consumo pelo GS no pior caso. A rodada com 512 quadros de áudio registra
+84 chamadas VU1 interpretadas e termina com três ciclos a menos. O runtime
+registra zero faltas de áudio nas duas rodadas. O perfil de 512 fica fora
+do aceite. [C1256](evidence/macos-metal-coreaudio-period-pair-c1256.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

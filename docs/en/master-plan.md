@@ -3445,6 +3445,12 @@ and full campaigns explicit.
   28 longer intervals, `CAMetalLayer.nextDrawable` had returned before the EE posted
   the frame. The 50 ms interval also records 58.186 ms from the EE post
   to the VU relay. [C1252](../evidence/macos-metal-present-queue-phase-c1252.json).
+  C1256 compares 1,024- and 512-frame audio callbacks on the same rebuilt
+  runner. At 512 frames the presentation rate rises from 59.52 to 59.73 per
+  second. Two gaps of five display periods, with a maximum of 83.336 ms,
+  and 84 interpreted VU1 calls keep the variant outside acceptance. Both
+  audio counters report zero underruns.
+  [C1256](../evidence/macos-metal-coreaudio-period-pair-c1256.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

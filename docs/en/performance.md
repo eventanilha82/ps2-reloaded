@@ -252,6 +252,15 @@ zero underruns. The AudioQueue probe records 2,824 callbacks. The effect
 of host pacing still needs a controlled test in the same scene.
 [C1252](../evidence/macos-metal-present-queue-phase-c1252.json).
 
+C1256 shortens the CoreAudio callback period from 21.333 to 10.667 ms in
+the same GoW II scene. Presentation rises from 59.52 to 59.73 per second.
+The largest gap grows from 33.33 to 83.34 ms, with a 74.52 ms wait between
+the VU relay and GS consumption in the longest interval. The run with
+512 audio frames records 84 interpreted VU1 calls and ends three cycles
+earlier. The runtime reports zero audio underruns in either run. The
+512-frame profile remains outside acceptance.
+[C1256](../evidence/macos-metal-coreaudio-period-pair-c1256.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the
