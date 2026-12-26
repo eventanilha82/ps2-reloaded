@@ -765,6 +765,10 @@ Há estados salvos para conferir se ele ficou preso.
 Os dois runtimes agarram a segunda corda e chegam à bacia,
 onde começa a cena da Oráculo.
 [C1173](evidence/gow1-athens-oracle-rope-followup-c1173.json).
+A cena termina no menu de falha por tempo. Os dois runtimes voltam
+às trepadeiras ao reiniciar e cruzam a primeira roda com mais tempo
+no cronômetro.
+[C1174](evidence/gow1-athens-oracle-timeout-retry-c1174.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

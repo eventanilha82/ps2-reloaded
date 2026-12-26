@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "id": "C1174",
+  "date": "2026-12-26",
+  "base_commit": "59a564dbc6e528d697fd2f42bf3b4f2f3949f2fc",
+  "parent": "docs/evidence/gow1-athens-oracle-rope-followup-c1173.json",
+  "compared_with": "docs/evidence/gow1-athens-oracle-timed-first-wheel-c1162.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Verify the timeout failure, checkpoint restart and first-wheel crossing with the earlier timer.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "matched_controller_sequences": 5,
+  "verified_capture_hashes": 57,
+  "matched_landmarks": {
+    "timeout-menu": {
+      "player_distance": 4.9717309455911725,
+      "results": {
+        "native": {
+          "frame": 46774,
+          "span": 456,
+          "position": [
+            33.340389251708984,
+            581.6154174804688,
+            -1434.65576171875
+          ],
+          "stop": [
+            46775,
+            230138598242,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 22795,
+          "span": 456,
+          "position": [
+            33.49715805053711,
+            586.5588989257812,
+            -1434.1502685546875
+          ],
+          "stop": [
+            22795,
+            112153812099,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "restart-idle": {
+      "player_distance": 0.2825327997029067,
+      "results": {
+        "native": {
+          "frame": 47116,
+          "span": 342,
+          "position": [
+            -300.14886474609375,
+            294.06024169921875,
+            -1292.47802734375
+          ],
+          "stop": [
+            47117,
+            231821279283,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23137,
+          "span": 342,
+          "position": [
+            -300.148681640625,
+            294.0543212890625,
+            -1292.760498046875
+          ],
+          "stop": [
+            23137,
+            113836493139,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "fresh-restart": {
+      "player_distance": 0.28247522005971837,
+      "results": {
+        "native": {
+          "frame": 46870,
+          "span": 96,
+          "position": [
+            -300.14886474609375,
+            294.0677490234375,
+            -1292.47802734375
+          ],
+          "stop": [
+            46871,
+            230610929762,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 22891,
+          "span": 96,
+          "position": [
+            -300.148681640625,
+            294.0693359375,
+            -1292.760498046875
+          ],
+          "stop": [
+            22891,
+            112626143619,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "first-wheel-edge": {
+      "player_distance": 0.28003010171842774,
+      "results": {
+        "native": {
+          "frame": 47060,
+          "span": 190,
+          "position": [
+            -300.14886474609375,
+            296.4312744140625,
+            -1238.30029296875
+          ],
+          "stop": [
+            47061,
+            231545752564,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23081,
+          "span": 190,
+          "position": [
+            -300.14886474609375,
+            296.43060302734375,
+            -1238.580322265625
+          ],
+          "stop": [
+            23081,
+            113560966419,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "first-wheel-crossing": {
+      "player_distance": 0.14227173819859096,
+      "results": {
+        "native": {
+          "frame": 47265,
+          "span": 205,
+          "position": [
+            -300.14886474609375,
+            321.6575927734375,
+            -1143.6221923828125
+          ],
+          "stop": [
+            47266,
+            232554377162,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23286,
+          "span": 205,
+          "position": [
+            -300.1487731933594,
+            321.6376647949219,
+            -1143.4813232421875
+          ],
+          "stop": [
+            23286,
+            114569591019,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "visual_checks": {
+    "timeout_menu": {
+      "native": {
+        "member": "native/oracle-native-r2scene/frame_46740.ppm",
+        "menu": "YOU HAVE FAILED"
+      },
+      "pcsx2": {
+        "member": "pcsx2/oracle-ref-r2scene/God of War_frame22724.png",
+        "menu": "YOU HAVE FAILED"
+      }
+    },
+    "fresh_restart": {
+      "native": {
+        "member": "native/oracle-native-retry1/frame_46848.ppm",
+        "seconds": 69
+      },
+      "pcsx2": {
+        "member": "pcsx2/oracle-ref-retry-early/God of War_frame22872.png",
+        "seconds": 69
+      }
+    },
+    "first_wheel_crossing": {
+      "native": {
+        "member": "native/oracle-native-f1hop/frame_47264.ppm",
+        "seconds": 62
+      },
+      "pcsx2": {
+        "member": "pcsx2/oracle-ref-f1hop/God of War_frame23264.png",
+        "seconds": 63
+      }
+    }
+  },
+  "first_wheel_timer_comparison": {
+    "native": {
+      "previous_displayed_seconds": 58,
+      "fresh_displayed_seconds": 62,
+      "player_distance_from_previous_stop": 0.013899408436269325
+    },
+    "pcsx2": {
+      "previous_displayed_seconds": 58,
+      "fresh_displayed_seconds": 63,
+      "player_distance_from_previous_stop": 0.006894609164481235
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-native-retry1": {
+        "member": "native/oracle-native-retry1/end.state",
+        "sha256": "1bee8ea195c5bac52dba72c543333e006b2a8a6028bf5ea1fe2f575beb8cbe9c",
+        "bytes": 45906088,
+        "frame": 46870
+      },
+      "oracle-native-f1hop": {
+        "member": "native/oracle-native-f1hop/end.state",
+        "sha256": "6f1bafa09326b718496b90ec24c683b83ba76ece323c4c8dd77c5d0bd08422b8",
+        "bytes": 45582050,
+        "frame": 47265
+      }
+    },
+    "pcsx2": {
+      "oracle-ref-retry-early": {
+        "member": "pcsx2/oracle-ref-retry-early/reference-end.p2s",
+        "sha256": "169f42ab8cdf04ffbcee47f7b2da9e163365b0ca7d248a580565f213308ab6a0",
+        "bytes": 16186879,
+        "frame": 22891
+      },
+      "oracle-ref-f1hop": {
+        "member": "pcsx2/oracle-ref-f1hop/reference-end.p2s",
+        "sha256": "722120f6e3d1de14f0fe7d2a28cada29cf79cdcd2ec8a1c588397d6bd361e741",
+        "bytes": 16076928,
+        "frame": 23286
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1174-oracle-rescue-scene/C1174-oracle-rescue-scene-proof.zip",
+    "sha256": "af0d83dbf7574b50a3aadf0b700a541641ccca1f8d90719739ead25d323a9748",
+    "bytes": 81089376,
+    "members": 27
+  },
+  "replay": [
+    "Keep C1173 and its recorded prerequisites, including the C1156 replay driver and C1167 seal.py helper.",
+    "Create a fresh sibling case under .work/m5-hydra-phase/2026-12-20/ and copy route.py, seal.py, selection.json and the named plans from method/ in the C1174 proof.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 896 --reserve-mib 18432 --prefix ps2-c1174-oracle. and then python3 -B <case>/route.py prepare.",
+    "For each runtime, run python3 -B <case>/route.py <side> <plan> in the order in selection.json. Both restart timings reuse the same failure checkpoint.",
+    "Run python3 -B <case>/seal.py to check input schedules, state chains, landmarks, stops, and capture hashes."
+  ],
+  "limits": [
+    "The C1173 cutscene ends in failure in both runtimes. The fresh restart reaches the previous first-wheel landmark with more time in the samples.",
+    "The timer values come from the individual captures. The refreshed route beyond the first wheel, successful rescue and next persistent save remain open.",
+    "The test covers offline headless rendering with test audio."
+  ]
+}

@@ -1730,6 +1730,12 @@ open while independent work may continue.
   the basin and starts the Oracle cutscene. Checkpoints on the
   rope and during the cutscene support verification of the outcome.
   [C1173](../evidence/gow1-athens-oracle-rope-followup-c1173.json).
+  In C1174, the cutscene ends at the failure menu in both
+  runtimes. Restarting returns to the vines with 69 seconds in
+  both captures. The C1162 inputs cross the first wheel again.
+  After the jump, captures show 62 seconds in Reloaded and 63 in
+  PCSX2, up from 58 in both C1162 captures.
+  [C1174](../evidence/gow1-athens-oracle-timeout-retry-c1174.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
