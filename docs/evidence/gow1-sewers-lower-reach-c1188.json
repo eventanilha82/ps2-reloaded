@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "id": "C1188",
+  "date": "2026-12-26",
+  "scope": "GoW I traversal from the upper sewer gallery through the lower channel to the second platform in Reloaded and PCSX2",
+  "serial": "SCUS_973.99",
+  "parent_evidence": "docs/evidence/gow1-sewers-upper-gallery-c1184.json",
+  "profiles": {
+    "native": {
+      "backend": "GS/Metal 2x",
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0"
+    },
+    "pcsx2": {
+      "backend": "PCSX2 software reference",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "measurements": {
+    "replays": {
+      "native": 7,
+      "pcsx2": 8
+    },
+    "verified_frame_captures": 87,
+    "retained_previews": 23,
+    "isolated_card_sha256": {
+      "native": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+      "pcsx2": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+    },
+    "input_cards_preserved": true,
+    "both_descend_below_the_arch": true,
+    "both_reach_the_second_upper_platform": true,
+    "final_position_distance_game_units": 76.218413
+  },
+  "selected_stages": {
+    "native": {
+      "center-jump": {
+        "from_position": [
+          -3116.566162109375,
+          72.85320281982422,
+          -1730.64404296875
+        ],
+        "position": [
+          -3429.160888671875,
+          -22.950057983398438,
+          -1970.125244140625
+        ],
+        "health_before": 39,
+        "health_after": 39,
+        "span": 330,
+        "presses": [
+          "89:cross:6",
+          "110:cross:6"
+        ],
+        "axes": [
+          "1:lx:255:74",
+          "79:ly:0:226"
+        ],
+        "stop": [
+          12646,
+          62219822767,
+          "frame limit reached"
+        ],
+        "seed_sha256": "86776e3b43f779a45ad38e88ea4ff7c68ceca91fd5a0d71796a454e255a039a4",
+        "state_sha256": "9f7df12a5afdb8e3e3e8c1fa369e90e84cf96e04493ead4d1e413feb81db8708",
+        "previews": [
+          "native/center-jump/frame_12430.ppm",
+          "native/center-jump/frame_12595.ppm"
+        ]
+      },
+      "ledge-followup": {
+        "from_position": [
+          -4311.888671875,
+          80.0,
+          -2908.925048828125
+        ],
+        "position": [
+          -4162.537109375,
+          73.99999237060547,
+          -2975.690673828125
+        ],
+        "health_before": 39,
+        "health_after": 39,
+        "span": 250,
+        "presses": [],
+        "axes": [
+          "1:ly:0:152",
+          "153:lx:255:82"
+        ],
+        "stop": [
+          14186,
+          69796807564,
+          "frame limit reached"
+        ],
+        "seed_sha256": "b9a43e90950067b87e57d33dee8b26ee4192e1d81046600ca224ac839d9d7a13",
+        "state_sha256": "f25ca39f74dc210afa079a27087de5dd87c74cf0a11db46ef540d5122f05436e",
+        "previews": [
+          "native/ledge-followup/frame_14074.ppm",
+          "native/ledge-followup/frame_14136.ppm"
+        ]
+      }
+    },
+    "pcsx2": {
+      "center-jump": {
+        "from_position": [
+          -3142.3173828125,
+          71.98300170898438,
+          -1926.5675048828125
+        ],
+        "position": [
+          -3667.999267578125,
+          -23.993925094604492,
+          -1848.5364990234375
+        ],
+        "health_before": 28,
+        "health_after": 28,
+        "span": 330,
+        "presses": [
+          "75:cross:6",
+          "96:cross:6"
+        ],
+        "axes": [
+          "1:lx:0:60",
+          "65:ly:0:240"
+        ],
+        "stop": [
+          12437,
+          61191207831,
+          "frame limit reached"
+        ],
+        "seed_sha256": "d9739cca25df0290c188b03f8aa1f1cf8d97e0e00e0f7dbc209343110aab84af",
+        "state_sha256": "a96cad7d6db2ae5b75f094af4e735de3e924b5e4d8fcee3d984155de82107020",
+        "previews": [
+          "pcsx2/center-jump/God of War_frame12210.png",
+          "pcsx2/center-jump/God of War_frame12430.png"
+        ]
+      },
+      "ledge-followup": {
+        "from_position": [
+          -4317.572265625,
+          44.799774169921875,
+          -2900.540283203125
+        ],
+        "position": [
+          -4295.31640625,
+          44.79991149902344,
+          -2900.541015625
+        ],
+        "health_before": 28,
+        "health_after": 28,
+        "span": 250,
+        "presses": [],
+        "axes": [
+          "1:ly:0:152",
+          "153:lx:255:82"
+        ],
+        "stop": [
+          13941,
+          68591068311,
+          "frame limit reached"
+        ],
+        "seed_sha256": "db8cf53ef2c94c2cd8eba8097a3d6faa44da57931419b4a0eae17be2f9b69e3d",
+        "state_sha256": "46f1c2d07d77c3875107f27c1d51f205aa98075fa23b688013239aaf041646e2",
+        "previews": [
+          "pcsx2/ledge-followup/God of War_frame13826.png",
+          "pcsx2/ledge-followup/God of War_frame13888.png"
+        ]
+      },
+      "pull-up": {
+        "from_position": [
+          -4295.31640625,
+          44.79991149902344,
+          -2900.541015625
+        ],
+        "position": [
+          -4238.3505859375,
+          72.88163757324219,
+          -2983.456787109375
+        ],
+        "health_before": 28,
+        "health_after": 28,
+        "span": 190,
+        "presses": [
+          "18:cross:6",
+          "93:cross:6"
+        ],
+        "axes": [
+          "1:ly:0:135",
+          "141:lx:255:38"
+        ],
+        "stop": [
+          14131,
+          69525891111,
+          "frame limit reached"
+        ],
+        "seed_sha256": "46f1c2d07d77c3875107f27c1d51f205aa98075fa23b688013239aaf041646e2",
+        "state_sha256": "26308a2076c082dd55b001fe0895962fd22cea1f45289d4650f5cb1d10b4a65e",
+        "previews": [
+          "pcsx2/pull-up/God of War_frame13946.png",
+          "pcsx2/pull-up/God of War_frame13984.png",
+          "pcsx2/pull-up/God of War_frame14098.png"
+        ]
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "ledge-followup": {
+        "member": "native/ledge-followup/end.state",
+        "sha256": "f25ca39f74dc210afa079a27087de5dd87c74cf0a11db46ef540d5122f05436e",
+        "bytes": 45749530,
+        "frame": 14185
+      }
+    },
+    "pcsx2": {
+      "pull-up": {
+        "member": "pcsx2/pull-up/reference-end.p2s",
+        "sha256": "26308a2076c082dd55b001fe0895962fd22cea1f45289d4650f5cb1d10b4a65e",
+        "bytes": 18105845,
+        "frame": 14131
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1188-sewers-exit/C1188-sewers-lower-reach-proof.zip",
+    "sha256": "ea092841763b4d1df303c4f8d52b67c3945fade20f1640c51821359e51c32cb9",
+    "bytes": 54339850,
+    "members": 44
+  },
+  "reproduction": [
+    "Keep the C1184 proof and source.json, its referenced card proof, the inherited replay directories, and the pinned C417 reference worker and C1143 runner inputs.",
+    "From method/ in the C1188 proof, copy route.py, seal.py, selection.json and the replay plans into a clean case directory alongside C1184. Let prepare generate source.json in that directory.",
+    "Reserve scratch.json with scripts/validation_scratch.py using prefix ps2-c1188-sewers., a 1100 MiB budget and a 35840 MiB free-space floor.",
+    "Run python3 -B route.py prepare. Replay both plans from selection.json in order with python3 -B route.py SIDE PLAN in a host session that allows the replay sandbox profile. Run python3 -B seal.py to verify and seal the continuation states."
+  ],
+  "limits": [
+    "The matched ledge-followup starts at different heights. PCSX2 remains hanging during that replay and reaches the platform after the recorded Cross sequence in its own continuation.",
+    "The exit of the sewers, full campaign and timing equivalence remain in validation."
+  ]
+}
