@@ -51,9 +51,13 @@ Rosetta on an ARM64 kernel, software graphics and dummy audio.
 C1244 builds the Windows x86_64 ZIP from `2b04118` with MSVC in an
 offline VM. Extraction verifies 1,625 files. CLI repair preserves
 the synthetic save and cache markers. The host verifies the PE x86-64
-launcher and the same source tree as the C1238 TAR.GZ. Clean VM
-installation and D3D12/WARP execution have their own checks for this ZIP.
-[C1244](../evidence/windows-x86-current-producer-c1244.json).
+launcher and the same source tree as the C1238 TAR.GZ. In a separate
+clean offline Windows VM, first launch, repair and upgrade from C1187
+pass without elevation. The test rejects the mixed manifest, restores
+the previous one to reopen the predecessor and preserves both markers.
+D3D12/WARP execution for this ZIP remains in validation.
+[Producer](../evidence/windows-x86-current-producer-c1244.json) ·
+[Clean VM](../evidence/windows-x86-current-clean-consumer-c1244.json).
 
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line

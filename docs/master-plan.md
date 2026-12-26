@@ -4026,8 +4026,8 @@ esticar a saída não atende ao critério.
   offline. Extração e reparo conferem 1.625 arquivos, preservam os dois
   marcadores de teste e mantêm Direct3D 12 como perfil padrão.
   [C1244](evidence/windows-x86-current-producer-c1244.json).
-  A execução comercial do ZIP ARM64 de `7c521bf`, a instalação limpa do
-  C1244 e o MFIFO em WARP mantêm aceite próprio.
+  A execução comercial do ZIP ARM64 de `7c521bf` e o MFIFO em WARP
+  no C1244 mantêm aceite próprio.
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto
@@ -4044,6 +4044,11 @@ esticar a saída não atende ao critério.
 - [ ] Qualificar a instalação limpa e a recuperação de atualização em
   máquinas de usuário. Os ensaios atuais cobrem o reparo manual e a
   migração do cache. [Atualização dos GoWs](evidence/macos-2a10dd4-upgrade.json).
+  Em VM Windows limpa, o ZIP C1244 abre sem elevação e confere 1.625
+  arquivos. O teste restaura a CLI truncada. A atualização desde C1187
+  rejeita o manifesto misto e reabre o predecessor com o manifesto anterior.
+  Os marcadores de save e cache preservam hash, tamanho e data.
+  [VM limpa C1244](evidence/windows-x86-current-clean-consumer-c1244.json).
   No C1127, o ZIP ARM64 de `b644383` atualiza o C1122 no mesmo caminho.
   O reparo após a recusa da instalação mista conserva 1.200 arquivos
   dos dois perfis. A extração separada compila e executa a fixture

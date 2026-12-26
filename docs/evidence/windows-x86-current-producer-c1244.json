@@ -27,6 +27,7 @@
     "native_default": "direct3d12"
   },
   "linux_package_same_tree": "docs/evidence/linux-x86-current-consumer-c1238.json",
+  "clean_consumer_evidence": "docs/evidence/windows-x86-current-clean-consumer-c1244.json",
   "bench": {
     "guest": "Windows Server 2022 x64",
     "build": 20348,
@@ -75,7 +76,6 @@
     "free_reserve_bytes": 26843545600,
     "host_free_bytes_at_boot": 31049621504,
     "remaining": [
-      "Clean Windows guest with this exact ZIP",
       "D3D12/WARP MFIFO on this ZIP",
       "Hosted native CI",
       "Physical x86_64 GPU and audio output"

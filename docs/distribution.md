@@ -51,9 +51,13 @@ em kernel ARM64, GPU por software e áudio dummy.
 O C1244 gera o ZIP Windows x86_64 de `2b04118` com MSVC em uma VM
 offline. A extração confere 1.625 arquivos. O reparo da CLI preserva os
 marcadores sintéticos de save e cache. O host confere o executável
-PE x86-64 e a mesma árvore de fontes do TAR.GZ C1238. A instalação em VM
-limpa e a execução D3D12/WARP desse ZIP têm validações próprias.
-[C1244](evidence/windows-x86-current-producer-c1244.json).
+PE x86-64 e a mesma árvore de fontes do TAR.GZ C1238. Em outra VM
+Windows limpa e offline, passam sem elevação a primeira abertura, o
+reparo e a atualização desde C1187. O teste rejeita o manifesto misto,
+restaura o anterior para reabrir o predecessor e preserva os dois marcadores.
+A execução D3D12/WARP desse ZIP segue em validação.
+[Produtor](evidence/windows-x86-current-producer-c1244.json) ·
+[VM limpa](evidence/windows-x86-current-clean-consumer-c1244.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste

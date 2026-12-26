@@ -3983,8 +3983,8 @@ stretched output does not satisfy the requirement.
   Extraction and repair verify 1,625 files, preserve both test markers
   and retain Direct3D 12 as the default profile.
   [C1244](../evidence/windows-x86-current-producer-c1244.json).
-  Retail gameplay from the `7c521bf` ARM64 ZIP, clean installation of
-  C1244 and MFIFO on WARP retain their own acceptance checks.
+  Retail gameplay from the `7c521bf` ARM64 ZIP and MFIFO on WARP
+  in C1244 retain their own acceptance checks.
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed
@@ -4001,6 +4001,12 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
+  In a clean Windows VM, the C1244 ZIP opens without elevation and
+  verifies 1,625 files. The test restores the truncated CLI. The upgrade
+  from C1187 rejects the mixed manifest and reopens the predecessor with
+  its previous manifest. The save and cache markers retain their hashes, sizes
+  and timestamps.
+  [C1244 clean VM](../evidence/windows-x86-current-clean-consumer-c1244.json).
   In C1127, the ARM64 ZIP of `b644383` upgrades C1122 at the same path.
   Repair after rejecting the mixed installation preserves 1,200 files
   across both profiles. The separate extraction builds and runs the VIF
