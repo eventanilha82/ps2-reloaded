@@ -4100,6 +4100,9 @@ esticar a saída não atende ao critério.
 - [ ] Qualificar a instalação limpa e a recuperação de atualização em
   máquinas de usuário. Os ensaios atuais cobrem o reparo manual e a
   migração do cache. [Atualização dos GoWs](evidence/macos-2a10dd4-upgrade.json).
+  O ZIP ARM64 C1262 recupera uma falha de download no bootstrap em uma
+  extração nova no Mac preparado. O teste usa espelhos Git locais e confere
+  os três commits fixados. [C1262](evidence/macos-arm64-bootstrap-retry-c1262.json).
   Em VM Windows limpa, o ZIP C1244 abre sem elevação e confere 1.625
   arquivos. O teste restaura a CLI truncada. A atualização desde C1187
   rejeita o manifesto misto e reabre o predecessor com o manifesto anterior.

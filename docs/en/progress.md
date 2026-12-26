@@ -198,7 +198,10 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   [Pipeline profile and CoreAudio](../evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Hydra presentation cadence](../evidence/gow1-hydra-expanded-display-c736.json) ·
   [M6 criteria](master-plan.md#m6--gpu-performance-and-quality).
-- **M7 in progress.** The ARM64 ZIP of `b644383` updates C1122 at the
+- **M7 in progress.** The `e6ae57f` ARM64 ZIP completes setup after a fetch
+  failure in a fresh extraction on the prepared Mac.
+  [C1262](../evidence/macos-arm64-bootstrap-retry-c1262.json).
+  The ARM64 ZIP of `b644383` updates C1122 at the
   same path, rejects a mixed installation, and completes repair with
   1,200 files preserved across both profiles. The extracted CLI matches
   all 800 fixture bytes through `--legacy-gs`.

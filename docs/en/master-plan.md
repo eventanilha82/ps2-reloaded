@@ -4056,6 +4056,9 @@ stretched output does not satisfy the requirement.
 - [ ] Qualify clean installation and update recovery on user hosts. The
   current tests cover manual repair and cache migration.
   [GoW upgrade](../evidence/macos-2a10dd4-upgrade.json).
+  The C1262 ARM64 ZIP recovers from a bootstrap download failure in a
+  fresh extraction on the prepared Mac. The test uses local Git mirrors
+  and verifies the three pinned commits. [C1262](../evidence/macos-arm64-bootstrap-retry-c1262.json).
   In a clean Windows VM, the C1244 ZIP opens without elevation and
   verifies 1,625 files. The test restores the truncated CLI. The upgrade
   from C1187 rejects the mixed manifest and reopens the predecessor with

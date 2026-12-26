@@ -19,7 +19,7 @@ and M7 criteria. [GitHub runs](https://github.com/eventanilha82/ps2-reloaded/act
 
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [`7c521bf` ZIP](../evidence/macos-arm64-vif-package-c1235.json) | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | [`e6ae57f` ZIP](../evidence/macos-arm64-bootstrap-retry-c1262.json) | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [`2b04118` ZIP](../evidence/windows-x86-current-producer-c1244.json) | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [`2b04118` TAR.GZ](../evidence/linux-x86-current-consumer-c1238.json) | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -45,6 +45,14 @@ the corrected VIF. Each game repeats its cycle count in Metal at 1× and 2×.
 In fresh processes, GoW I loads the Athens balcony save and GoW II loads
 The Hand Cavern slot 10, written by PCSX2. The test cards stay intact.
 [C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json).
+
+The `e6ae57f` ARM64 ZIP completes bootstrap after a dependency download
+failure. The test uses a fresh extraction on the prepared Mac and local Git
+mirrors with external networking blocked. The retry prepares all three pinned
+commits and reuses the first checkout. The launcher and GS/Metal inputs match
+C1235. After bootstrap, the CLI builds the synthetic
+MFIFO ISO and matches all 784 expected bytes in Metal at 1× and 2×, with
+the cache and card preserved. [C1262](../evidence/macos-arm64-bootstrap-retry-c1262.json).
 
 C1238 builds the Linux x86_64 TAR.GZ from `2b04118`. A clean Debian amd64
 guest verifies all 1,618 files before and after repair. A separate run

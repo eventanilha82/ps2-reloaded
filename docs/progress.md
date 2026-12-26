@@ -198,7 +198,10 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   [Perfil de pipelines e CoreAudio](evidence/gow2-metal-pipeline-coreaudio-c825.json) ·
   [Cadência na Hydra](evidence/gow1-hydra-expanded-display-c736.json) ·
   [Critérios M6](master-plan.md#m6--gpu-desempenho-e-qualidade).
-- **M7 em andamento.** O ZIP ARM64 de `b644383` atualiza o C1122 no
+- **M7 em andamento.** O ZIP ARM64 `e6ae57f` conclui a preparação após
+  uma falha de fetch em extração nova no Mac preparado.
+  [C1262](evidence/macos-arm64-bootstrap-retry-c1262.json).
+  O ZIP ARM64 de `b644383` atualiza o C1122 no
   mesmo caminho, recusa uma instalação mista e conclui o reparo com
   1.200 arquivos dos dois perfis preservados. A CLI extraída reproduz
   os 800 bytes da fixture VIF por `--legacy-gs`.

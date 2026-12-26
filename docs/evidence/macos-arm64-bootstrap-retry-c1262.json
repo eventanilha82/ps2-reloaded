@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "id": "C1262",
+  "date": "2026-12-26",
+  "scope": "First-install dependency download and retry through the exact local macOS ARM64 ZIP.",
+  "control": {
+    "revision": "7c521bf48766c1761e8e09efd68c5bd1b503670d",
+    "evidence": "docs/evidence/macos-arm64-vif-package-c1235.json",
+    "incomplete_checkout_blocks_retry": true,
+    "package_delta": {
+      "launcher_identical": true,
+      "native_gs_inputs_identical": true,
+      "macos_tool_inputs_identical": true,
+      "non_documentation_paths_changed": [
+        "scripts/fetch_upstreams.py",
+        "scripts/package_mfifo_smoke.py",
+        "tests/test_fetch_sources.py"
+      ],
+      "documentation_paths_changed": 31
+    }
+  },
+  "package": {
+    "file": "dist/ps2-reloaded-macos-arm64-1798308936806942000.zip",
+    "sha256": "4cea03a98456eea7993bf257211a7248183f25a2968babccced34dc67e5213f6",
+    "bytes": 51691571,
+    "revision": "e6ae57f0b08e61fb13f165c7fab0ce47f668f5d2",
+    "source_worktree_dirty": false,
+    "manifest_entries": 5662,
+    "manifest_sha256": "cc39f7837d3498f6dd232f2b37e2dd3746589ce4057299d28a2b3ed980ae8a80",
+    "launcher_sha256": "dde223dfdeaf5d64ffb7091962f67f133ac4b9d0d8a66ca3a4e9f5f3ac4d9d8f",
+    "architecture": "arm64",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "default_native_backend": "metal"
+  },
+  "consumer": {
+    "host": "27.2.1 ARM64 prepared Mac",
+    "fresh_extraction": true,
+    "empty_test_home": true,
+    "checkout_read_denied": true,
+    "external_network_denied": true,
+    "upstream_transport": "local Git mirrors of the pinned commits",
+    "missing_source": "ps2-web-recomp",
+    "bootstrap_process_exits": {
+      "control-fetch-failed": 1,
+      "control-retry-failed": 1,
+      "candidate-fetch-failed": 1,
+      "candidate-retry-passed": 0
+    },
+    "pinned_repository_heads_after_retry": {
+      "rea-launcher-sdk": "ff00ab96b04789c6b92a2a54c75ad58315da1f2c",
+      "ps2-web-recomp": "e026b971324068773eed88bf502437de9e581b6b",
+      "SDL2": "5d249570393f7a37e037abf22cd6012a4cc56a71"
+    },
+    "partial_checkout_after_failure": false,
+    "previously_fetched_repository_identity_preserved": true,
+    "temporary_fetch_directories_after_retry": 0,
+    "installed_manifest_and_strict_adhoc_signature_verified": true
+  },
+  "fixture": {
+    "kind": "owned synthetic VIF1 MFIFO",
+    "iso_sha256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+    "runner_sha256": "86c2df8908c2368d07ba403721fbb312f7134bb6a713d0689e92105c2aa4830c",
+    "audio": "SDL dummy",
+    "presentation": "headless",
+    "card_and_cached_runner_preserved": true,
+    "observations": [
+      {
+        "scale": 1,
+        "frames": 2,
+        "cycles": 11796482,
+        "reason": "frame limit reached",
+        "mailbox_bytes": 784,
+        "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "log_SHA256": "25e9be79a30a22dfedd87160a111bc926f8bf751ef383fac21f7af3c8f30df79"
+      },
+      {
+        "scale": 2,
+        "frames": 2,
+        "cycles": 11796482,
+        "reason": "frame limit reached",
+        "mailbox_bytes": 784,
+        "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+        "log_SHA256": "fcfed6fee55d1782f2eefac5f642bf2dba5d57e2d2f61643ee2464f61db3c907"
+      }
+    ]
+  },
+  "checks": {
+    "rust": 74,
+    "python": 147,
+    "focused_source_tests": 4,
+    "concurrent_macos_installers": {
+      "attempts": 2,
+      "completed": 2,
+      "published": 1,
+      "collision_errno": 66,
+      "contents_verified": true,
+      "staging_leftovers": 0
+    },
+    "review_patch_sha256": "f893305355ac049ad9a56e3cfbe8932e5ec21088bd7dc7db78fe5c268983b82a"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1262-bootstrap-retry/C1262-macos-bootstrap-retry-proof.zip",
+    "sha256": "ebc3a5fd58e02ca724baedb56bb3728a8773fc69a1ca2dcc7aa0f33d4e540cb3",
+    "bytes": 50813,
+    "members": 48
+  },
+  "retention": {
+    "ram_detached": true,
+    "ram_bytes_used_before_detach": 1162375168,
+    "duplicate_producer_bytes_moved_to_trash": 108269568,
+    "trash_receipt": ".work/m7-closeout/2026-12-26/C1262-bootstrap-retry/trash.retired.json"
+  },
+  "reproduction": ".work/m7-closeout/2026-12-26/C1262-bootstrap-retry/reproduction.md",
+  "reproduction_startup": [
+    "Restore consumer.py and ram_arena.py from the verified proof into a new case directory at the same depth. Run python3 -B ram_arena.py open from that directory and use the mount path it prints.",
+    "Extract the verified C1235 ZIP with ditto -x -k into the control folder in that volume. To replay this exact candidate, restore the sealed producer.log next to consumer.py and keep the candidate ZIP at the path recorded in its final JSON line.",
+    "To build another e6ae57f candidate for the same test, run its producer from that clean revision with --gs-input-package pointing to the verified C1235 extraction and --default-native-gs. Save the producer output in producer.log next to consumer.py, including the final JSON line, before running the consumer."
+  ],
+  "remaining": "Another macOS host, public network and trust, both retail games on this exact ZIP, and Windows/Linux delivery acceptance remain separate."
+}

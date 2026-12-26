@@ -19,7 +19,7 @@ release exige a revisão de entrega verificada e os critérios de M6 e M7.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | [ZIP `7c521bf`](evidence/macos-arm64-vif-package-c1235.json) | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP `e6ae57f`](evidence/macos-arm64-bootstrap-retry-c1262.json) | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | [ZIP `2b04118`](evidence/windows-x86-current-producer-c1244.json) | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | [TAR.GZ `2b04118`](evidence/linux-x86-current-consumer-c1238.json) | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -44,6 +44,15 @@ o VIF corrigido. As reaberturas em Metal 1× e 2× repetem os ciclos por jogo.
 Em processos novos, GoW I carrega o save do balcão de Atenas e GoW II carrega
 o slot 10 de The Hand Cavern, escrito no PCSX2. Os cartões de teste permanecem
 intactos. [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json).
+
+O ZIP ARM64 `e6ae57f` conclui o bootstrap após uma falha no download de
+uma dependência. Em uma extração nova no Mac preparado, o teste usa
+espelhos Git locais com rede externa bloqueada. A segunda tentativa prepara
+os três commits fixados e reaproveita o primeiro checkout. O launcher e os
+insumos GS/Metal coincidem com os do C1235.
+Após o bootstrap, a CLI compila a ISO sintética de MFIFO e confere os
+784 bytes esperados em Metal 1× e 2×, com cache e cartão preservados.
+[C1262](evidence/macos-arm64-bootstrap-retry-c1262.json).
 
 O C1238 gera o TAR.GZ Linux x86_64 de `2b04118`. Uma VM Debian amd64
 limpa confere os 1.618 arquivos antes e depois do reparo. Uma execução
