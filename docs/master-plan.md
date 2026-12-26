@@ -1849,6 +1849,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   acionam Círculo. As duas capturas mostram a primeira alma sendo liberada
   e os checkpoints preservam esse ponto. Restam as outras duas Sirenes.
   [C1220](evidence/gow1-desert-siren-first-soul-c1220.json).
+  No C1221, os dois retomam a cena, veem o aviso das duas Sirenes restantes
+  e voltam ao controle. Os dois acertam o primeiro golpe na Sirene seguinte
+  e exibem um minotauro na emboscada. Os checkpoints mantêm a luta aberta.
+  [C1221](evidence/gow1-desert-second-siren-ambush-c1221.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
@@ -3162,6 +3166,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   VU1. O replay Metal 2× sem janela passa de 26 chamadas interpretadas
   a zero. Os 454 quadros conservam ciclos, estado, cartão e cinco capturas.
   [C1183](evidence/gow1-suicide-bluff-metal-vu-aot-c1183.json).
+  No retorno ao deserto após a primeira alma, o C1221 registra 400 chamadas
+  interpretadas e sete programas VU1. A gravação preserva os hashes do
+  estado e da captura. [C1221](evidence/gow1-desert-second-siren-ambush-c1221.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre

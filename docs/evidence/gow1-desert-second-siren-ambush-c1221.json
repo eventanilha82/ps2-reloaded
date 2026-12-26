@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "id": "C1221",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/gow1-desert-siren-first-soul-c1220.json",
+  "scope": "GoW I SCUS-97399. Both runtimes see the two remaining Sirens message, return to movement, reach the next Siren, land a first hit and show a Minotaur in the encounter.",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "runtimes": {
+    "native": {
+      "renderer": "GS/Metal 2×",
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0"
+    },
+    "reference": {
+      "renderer": "PCSX2 software 1×",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "temple_message": {
+    "frames_replayed": 420,
+    "native": {
+      "seed": {
+        "sha256": "594cba8d8ec68a27e626e44319a12f83180b0ed777f90a49ee302b6707614dab",
+        "frame": 21030,
+        "member": "runs/native/native-soul-landed/checkpoint.state"
+      },
+      "stop": [
+        21451,
+        105541479362,
+        "frame limit reached"
+      ],
+      "preview": {
+        "member": "runs/native/after-soul/screen.ppm",
+        "sha256": "72fc3b78c43367a011a454f8a1a5795957eaa182da0fa0c9e451ce22682744db",
+        "bytes": 2752528,
+        "frame": 21450
+      }
+    },
+    "reference": {
+      "seed": {
+        "sha256": "90a4afa617f161c4e7dba449cd925da4c951c4136d018f3b18ce8a5726dde5f1",
+        "frame": 20269,
+        "member": "runs/reference/reference-soul-landed/checkpoint.p2s"
+      },
+      "stop": [
+        20689,
+        101792038725,
+        "frame limit reached"
+      ],
+      "preview": {
+        "member": "runs/reference/after-soul/screen.png",
+        "sha256": "cc3e67d4febc95b6763379a4e5421ac1b2485f30ec03ea8613eb7d2d332e214a",
+        "bytes": 265542,
+        "frame": 20674
+      }
+    }
+  },
+  "encounter": {
+    "native": {
+      "ordered_plan_members": [
+        "runs/native/native-south-first/plan.json",
+        "runs/native/native-intercept-center/plan.json",
+        "runs/native/native-second-contact/plan.json",
+        "runs/native/native-near-late/plan.json",
+        "runs/native/native-close-second/plan.json",
+        "runs/native/native-siren-engage/plan.json",
+        "runs/native/native-ambush/plan.json"
+      ],
+      "first_hit_frame": 23899,
+      "actor_field_at_arrival": 10000.0,
+      "actor_field_after_hit": 9994.0,
+      "terminal_guest_health": 15,
+      "terminal_stop": [
+        23992,
+        118043504286,
+        "frame limit reached"
+      ],
+      "terminal_checkpoint": {
+        "member": "runs/native/native-ambush/checkpoint.state",
+        "sha256": "783e6b623e48220e4114f726f8d1f21bbae17342e758eee439312d11b77c53f9",
+        "bytes": 44302863,
+        "frame": 23991
+      },
+      "terminal_preview": {
+        "member": "runs/native/native-ambush/screen.ppm",
+        "sha256": "30a0350d41c20e91a6df858b5fee07031442d8c2f8a179adc394fadb94ccc1ee",
+        "bytes": 2752528,
+        "frame": 23991
+      }
+    },
+    "reference": {
+      "ordered_plan_members": [
+        "runs/reference/reference-south-first/plan.json",
+        "runs/reference/reference-second-approach/plan.json",
+        "runs/reference/reference-near-late/plan.json",
+        "runs/reference/reference-close-second/plan.json",
+        "runs/reference/reference-siren-engage/plan.json",
+        "runs/reference/reference-first-hit/plan.json",
+        "runs/reference/reference-ambush/plan.json",
+        "runs/reference/reference-ambush-follow/plan.json"
+      ],
+      "first_hit_frame": 23588,
+      "actor_field_at_arrival": 10000.0,
+      "actor_field_after_hit": 9994.0,
+      "terminal_guest_health": 9,
+      "terminal_stop": [
+        23892,
+        117551183085,
+        "frame limit reached"
+      ],
+      "terminal_checkpoint": {
+        "member": "runs/reference/reference-ambush-follow/checkpoint.p2s",
+        "sha256": "7d5efe878d687211062fd427bdaf05282c02e0e3b62e42aa8ad5569b652c5beb",
+        "bytes": 17142848,
+        "frame": 23892
+      },
+      "terminal_preview": {
+        "member": "runs/reference/reference-ambush-follow/screen.png",
+        "sha256": "39b71437b3ae470c905214d17a81e2a1d97456328f34859f3a84d06e1c2621ed",
+        "bytes": 287673,
+        "frame": 23877
+      }
+    }
+  },
+  "vu1_recording": {
+    "plan_member": "runs/native/record-after-soul/plan.json",
+    "interpreted_calls": 400,
+    "programs": {
+      "1841D39E2B87EE84_3220.bin": "d4f551741cb2b87e35fa6f9e078dd1f4c39c5cea0d0ae0e84ece9ee21db0cdf0",
+      "2AF7703AB3AB6602_2B80.bin": "92d217a49dc6ecc7783a803b057a6dbfecf73bdabab5d47acb1c11dd22b54f6a",
+      "5AE5E177BB8413EE_2830.bin": "f75674d4e86db883f6b5e9665d3feadadbcacddb2e4b4cd9c4e5e58514425888",
+      "7F039DF57AFAB982_3C10.bin": "42245bb97e55f1a479c588b28e55250786488215927a935dcabbc1840dc896f0",
+      "ADADC5FC06CF3385_3570.bin": "e788302965f454a9e480e6116a3e34a837a99c38745ebb6d179339dda1df8b68",
+      "C9F656DC333D5B55_38C0.bin": "0470c3e88ecad6209205ea15f5c78b579fdeec91096b712baa6f896ef11104de",
+      "D1B0CF285F532E2B_2ED0.bin": "02e51a63f07a52a684625353040e7d10f73420c744b22965e81506dc63e8e9af"
+    },
+    "same_neutral_state_and_capture": true,
+    "limit": "The recorded programs identify missing entries in the retained native profile. Compilation and equality against a newly qualified profile require a separate run."
+  },
+  "reproduction": {
+    "working_directory": "repository root",
+    "scripts": ".work/m5-hydra-phase/2026-12-26/C1221-desert-second-siren",
+    "setup": "Verify the archive, then copy method/ram_arena.py and method/replay.py to a fresh sibling directory. Restore the plans from their archive members and use each run directory name as its plan label.",
+    "commands": [
+      "python3 -B <fresh-sibling>/ram_arena.py open",
+      "python3 -B <fresh-sibling>/replay.py prepare",
+      "Run after-soul on both sides with python3 -B <fresh-sibling>/replay.py <side> after-soul.",
+      "Before the native route consumes the return seed, run python3 -B <fresh-sibling>/replay.py native record-after-soul.",
+      "Replay the ordered route on each side with python3 -B <fresh-sibling>/replay.py <side> <label>.",
+      "Before a run with an anchor, use replay.py pin <side> <parent-label>. Recycle reference input duplicates after verified runs and retain the terminal checkpoint."
+    ],
+    "archive_manifest": "sha256.json",
+    "requires": "The C1220 and C1202 proofs, read-only local game and BIOS, and the verified Reloaded and PCSX2 runners recorded in the parent evidence."
+  },
+  "limits": [
+    "The neutral return uses the same relative input. Navigation and encounter inputs differ between Reloaded and PCSX2.",
+    "PCSX2 screenshots precede the corresponding guest checkpoints by 15 frames.",
+    "These checkpoints remain in the second Siren encounter. The second and third Siren defeats, temple access, physical audio and full campaign remain open."
+  ],
+  "storage": {
+    "temporary_ram_bytes": 268435456,
+    "ram_retirement_receipt": ".work/m5-hydra-phase/2026-12-26/C1221-desert-second-siren/ram.retired.json"
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1221-desert-second-siren/C1221-next-siren-proof.zip",
+    "bytes": 44706136,
+    "sha256": "de6cbf1d860f0e429fcbe4f5b5bb5e0793afb8a150105890354a3e391fe03612",
+    "members": 151
+  }
+}

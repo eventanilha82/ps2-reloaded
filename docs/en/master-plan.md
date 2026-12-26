@@ -1836,6 +1836,10 @@ open while independent work may continue.
   Circle. Both captures show the first soul release and the checkpoints
   preserve that point. Two Sirens remain.
   [C1220](../evidence/gow1-desert-siren-first-soul-c1220.json).
+  In C1221, both resume the scene, see the two remaining Sirens message
+  and regain control. Each lands the first hit on the next Siren and
+  shows a Minotaur in the ambush. The checkpoints retain the active fight.
+  [C1221](../evidence/gow1-desert-second-siren-ambush-c1221.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
@@ -3130,6 +3134,9 @@ and full campaigns explicit.
   program. Interpreted calls fall from 26 to zero in the 454-frame
   headless Metal 2× replay. Cycles, state, card, and five captures match.
   [C1183](../evidence/gow1-suicide-bluff-metal-vu-aot-c1183.json).
+  On the return to the desert after the first soul, C1221 records 400
+  interpreted calls and seven VU1 programs. Recording preserves the
+  snapshot and capture hashes. [C1221](../evidence/gow1-desert-second-siren-ambush-c1221.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws and VRAM while the main queue waits. The test covers resize and the
