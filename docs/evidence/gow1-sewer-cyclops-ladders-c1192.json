@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "id": "C1192",
+  "date": "2026-12-26",
+  "serial": "SCUS_973.99",
+  "scope": "GoW I Cyclops chamber in the Sewers of Athens, matched segments and separate ladder ascents",
+  "parent_evidence": "docs/evidence/gow1-sewers-lower-reach-c1188.json",
+  "profiles": {
+    "native": {
+      "backend": "GS/Metal 2x",
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873"
+    },
+    "pcsx2": {
+      "backend": "PCSX2 software reference",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "observations": {
+    "replays": {
+      "native": 7,
+      "pcsx2": 4
+    },
+    "verified_frame_captures": 62,
+    "retained_previews": 22,
+    "isolated_card_sha256": {
+      "native": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+      "pcsx2": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+    },
+    "input_cards_preserved": true,
+    "both_reach_upper_walkways": true
+  },
+  "matched_input_segments": {
+    "upper-passage": {
+      "matched_controls": true,
+      "initial_distance": 76.21841287669751,
+      "final_distance": 0.10954657895119334,
+      "cycle_difference": 0,
+      "frames": 420,
+      "presses": [],
+      "axes": [
+        "1:lx:255:58",
+        "60:ly:0:345"
+      ],
+      "reloaded_ee_cycles": 2066450400,
+      "pcsx2_ee_cycles": 2066450400,
+      "reloaded_health": [
+        39,
+        39
+      ],
+      "pcsx2_health": [
+        28,
+        28
+      ],
+      "reloaded_captures": [
+        "native/upper-passage/frame_14560.ppm"
+      ],
+      "pcsx2_captures": [
+        "pcsx2/upper-passage/God of War_frame14490.png"
+      ]
+    },
+    "canal-turn": {
+      "matched_controls": true,
+      "initial_distance": 0.10954657895119334,
+      "final_distance": 36.83254574869447,
+      "cycle_difference": -1,
+      "frames": 510,
+      "presses": [],
+      "axes": [
+        "1:lx:0:120",
+        "122:ly:0:365"
+      ],
+      "reloaded_ee_cycles": 2509261199,
+      "pcsx2_ee_cycles": 2509261200,
+      "reloaded_health": [
+        39,
+        32
+      ],
+      "pcsx2_health": [
+        28,
+        18
+      ],
+      "reloaded_captures": [
+        "native/canal-turn/frame_14705.ppm",
+        "native/canal-turn/frame_14790.ppm",
+        "native/canal-turn/frame_15045.ppm"
+      ],
+      "pcsx2_captures": [
+        "pcsx2/canal-turn/God of War_frame14705.png",
+        "pcsx2/canal-turn/God of War_frame14790.png",
+        "pcsx2/canal-turn/God of War_frame15045.png"
+      ]
+    },
+    "ladder-approach": {
+      "matched_controls": true,
+      "initial_distance": 0.10954657895119334,
+      "final_distance": 161.5189123027302,
+      "cycle_difference": 2,
+      "frames": 420,
+      "presses": [
+        "196:cross:6",
+        "218:cross:6"
+      ],
+      "axes": [
+        "1:lx:0:100",
+        "102:ly:0:298",
+        "147:lx:183:112"
+      ],
+      "reloaded_ee_cycles": 2066450402,
+      "pcsx2_ee_cycles": 2066450400,
+      "reloaded_health": [
+        39,
+        17
+      ],
+      "pcsx2_health": [
+        28,
+        23
+      ],
+      "reloaded_captures": [
+        "native/ladder-approach/frame_14840.ppm",
+        "native/ladder-approach/frame_14980.ppm"
+      ],
+      "pcsx2_captures": [
+        "pcsx2/ladder-approach/God of War_frame14770.png",
+        "pcsx2/ladder-approach/God of War_frame14910.png"
+      ]
+    }
+  },
+  "climbs_with_separate_inputs": {
+    "native": {
+      "route": "far ladder",
+      "position": [
+        -5320.46142578125,
+        179.9999542236328,
+        -3288.52392578125
+      ],
+      "health": 17,
+      "stop": [
+        15830,
+        77885484847,
+        "frame limit reached"
+      ],
+      "checkpoint": {
+        "member": "native/ladder-top/end.state",
+        "sha256": "f247d72554af3210a7fc6b07d3b4d3ba0aeba88fdfe01acfc13a6a1224b8c1c6",
+        "bytes": 44389472,
+        "frame": 15829
+      },
+      "previews": [
+        "native/ladder-top/frame_15696.ppm",
+        "native/ladder-top/frame_15792.ppm"
+      ]
+    },
+    "pcsx2": {
+      "route": "ladder by the waterfall",
+      "position": [
+        -4626.27734375,
+        192.00003051757812,
+        -3588.17431640625
+      ],
+      "health": 23,
+      "stop": [
+        15337,
+        75459555831,
+        "frame limit reached"
+      ],
+      "checkpoint": {
+        "member": "pcsx2/ladder-followup/reference-end.p2s",
+        "sha256": "835e6282a71cf81c297f3946978bd561bfe02c2bf2297df3a6140f9e0d62bcde",
+        "bytes": 17538965,
+        "frame": 15337
+      },
+      "previews": [
+        "pcsx2/ladder-followup/God of War_frame15006.png",
+        "pcsx2/ladder-followup/God of War_frame15311.png"
+      ]
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1192-sewer-exit-approach/C1192-sewer-exit-approach-proof.zip",
+    "sha256": "4c728271faea4cddf942ca5706d3a66fac0dfb0faf2113785a268c3a0bfd56f3",
+    "bytes": 51406934,
+    "members": 38
+  },
+  "reproduction": [
+    "Keep the C1188 proof and source.json, its card proof and inherited replay scripts, and the pinned reference worker and native runner inputs.",
+    "Copy route.py, seal.py, selection.json and the replay plans from method/ into a clean case beside C1188. Prepare generates source.json.",
+    "Reserve scratch.json with scripts/validation_scratch.py, using prefix ps2-c1192-sewer-exit., a budget of 800 MiB and a 35840 MiB floor.",
+    "Run python3 -B route.py prepare. Replay the per-side plans in selection.json with python3 -B route.py SIDE PLAN using a session that can apply the replay sandbox profile, then run python3 -B seal.py."
+  ],
+  "limits": [
+    "The paired replays begin from separate saved states and measure relative EE cycle intervals. Damage and position differences remain in the evidence.",
+    "Each runtime reaches a different ladder and upper walkway. The sewer exit, campaign completion and audiovisual timing have separate validation."
+  ]
+}

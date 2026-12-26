@@ -805,6 +805,11 @@ climb. The resume with matching inputs begins at different heights.
 Reloaded moves along the platform. In PCSX2, Kratos remains hanging
 and reaches the same platform in a separate resume that includes Cross.
 [C1188](../evidence/gow1-sewers-lower-reach-c1188.json).
+From the platform, the first walk with matching inputs ends about 0.1
+game units apart. In the Cyclops chamber, damage differs and each
+runtime proceeds up a different ladder. The checkpoints preserve both
+arrivals at the top and both cards.
+[C1192](../evidence/gow1-sewer-cyclops-ladders-c1192.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

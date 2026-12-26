@@ -1778,6 +1778,11 @@ open while independent work may continue.
   In PCSX2, Kratos starts out hanging and reaches the platform in the
   sequence with Cross. Both checkpoints preserve the cards.
   [C1188](../evidence/gow1-sewers-lower-reach-c1188.json).
+  In C1192, three segments with matching inputs have absolute EE cycle
+  differences of 0, 1 and 2. Both enter the Cyclops chamber and take
+  different damage. PCSX2 climbs beside the waterfall and Reloaded
+  uses the far ladder. Both retain their own checkpoints at the top.
+  [C1192](../evidence/gow1-sewer-cyclops-ladders-c1192.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

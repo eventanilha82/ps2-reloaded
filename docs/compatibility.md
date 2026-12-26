@@ -804,6 +804,11 @@ subida. A retomada com os mesmos comandos começa em alturas distintas.
 O Reloaded anda pela plataforma. No PCSX2, Kratos fica pendurado e
 alcança o mesmo patamar numa retomada separada que inclui Cruz.
 [C1188](evidence/gow1-sewers-lower-reach-c1188.json).
+Ao sair da plataforma, a primeira caminhada com comandos iguais deixa
+as posições finais a cerca de 0,1 unidade de distância. Na sala dos
+ciclopes, o dano diverge e cada runtime segue por uma escada diferente.
+Os checkpoints preservam as duas chegadas ao alto e os cartões.
+[C1192](evidence/gow1-sewer-cyclops-ladders-c1192.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
