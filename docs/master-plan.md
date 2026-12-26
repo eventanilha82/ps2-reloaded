@@ -1862,6 +1862,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Os 2.733 quadros de retorno às ruínas usam os mesmos comandos e deixam
   as posições a 1,13 unidade. A reentrada na luta segue aberta.
   [C1223](evidence/gow1-desert-siren-restart-c1223.json).
+  O C1227 retoma a cena de Atena com a magia do baú do portão. Os dois
+  chegam à primeira Sirene com 100 de magia, liberam a alma com Círculo
+  e preservam o baú do templo fechado. Os mesmos comandos de raio
+  registram 15 e 16 acertos. As aproximações finais usam os checkpoints
+  de cada runtime. [C1227](evidence/gow1-desert-siren-sealed-chest-c1227.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "id": "C1227",
+  "date": "2026-12-26",
+  "base_commit": "652a9c3f5cf0f72bd405464e83c03193a104c070",
+  "scope": "GoW I SCUS-97399. Both runtimes resume the Athena movie with magic from the gate chest, reach the first Siren with 100 magic, and release her soul with the temple chest still closed.",
+  "parent": "docs/evidence/gow1-desert-gate-supply-c1225.json",
+  "native_profile": "docs/evidence/gow1-desert-metal-vu-aot-c1222.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "runtimes": {
+    "native": {
+      "renderer": "GS/Metal 2× headless",
+      "runner_sha256": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+      "origin_sha256": "be0c5111b222d435306386a6f6ac83be0452f8fba2004de5f3624d65b49bedce",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+    },
+    "reference": {
+      "renderer": "PCSX2 software 1×",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "cinematic_source": {
+    "case": "C1226",
+    "frame": 8583,
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-26/C1226-athena-with-magic/C1226-athena-with-magic-proof.zip",
+      "bytes": 34729706,
+      "sha256": "2d3fa20f7e035200f3037a9d5b85403540959564c2672ae8c3e8dbe9c4205f99",
+      "members": 22
+    },
+    "checkpoints": {
+      "native": {
+        "sha256": "4eab8b7c829407042f676d26487bc30054a20b1d82bd778db057223a926f0ee5",
+        "frame": 8583,
+        "member": "runs/native/native-athena-passage/checkpoint.state"
+      },
+      "reference": {
+        "sha256": "87baa066f371d4db5b930509caab7a9acad1db2fb59157c7fa62700da09d7ff1",
+        "frame": 8583,
+        "member": "runs/reference/reference-athena-passage/checkpoint.p2s"
+      }
+    }
+  },
+  "matched_route": {
+    "cinematic_resume_frames": 5050,
+    "desert_walk_frames": 5860,
+    "after_cinematic": {
+      "native": {
+        "frame": 13633,
+        "stop": [
+          13634,
+          67080901326,
+          "frame limit reached"
+        ],
+        "position": [
+          2389.811279296875,
+          503.29290771484375,
+          1456.5548095703125
+        ],
+        "health": 15,
+        "magic": 100,
+        "observed_actor_field": 10000.0,
+        "hit_counter": 0,
+        "preview": {
+          "member": "runs/native/native-cinema-b/screen.ppm",
+          "sha256": "92b9aee8b4942f1386c9a19a9c62dd3974cfdc0ae30c6c38ab00329b73ab4e38",
+          "bytes": 2752528,
+          "frame": 13633
+        }
+      },
+      "reference": {
+        "frame": 13633,
+        "stop": [
+          13633,
+          67075672005,
+          "frame limit reached"
+        ],
+        "position": [
+          2389.640380859375,
+          503.3187561035156,
+          1456.7352294921875
+        ],
+        "health": 15,
+        "magic": 100,
+        "observed_actor_field": 10000.0,
+        "hit_counter": 0,
+        "preview": {
+          "member": "runs/reference/reference-cinema-b/screen.png",
+          "sha256": "3c375bceef7b1294166328c7c8d015530ccba68eb6a9134da06f4735e1b8edac",
+          "bytes": 200671,
+          "frame": 13618
+        }
+      }
+    },
+    "first_siren": {
+      "native": {
+        "frame": 19493,
+        "stop": [
+          19494,
+          95912804527,
+          "frame limit reached"
+        ],
+        "position": [
+          2337.0986328125,
+          501.8643798828125,
+          6056.7578125
+        ],
+        "health": 15,
+        "magic": 100,
+        "observed_actor_field": 10000.0,
+        "hit_counter": 0,
+        "preview": {
+          "member": "runs/native/native-first-siren/screen.ppm",
+          "sha256": "e190e08812deaac6801b7326c779a420c8a0379e22c561be7b8db09459ef22d2",
+          "bytes": 2752528,
+          "frame": 19493
+        }
+      },
+      "reference": {
+        "frame": 19493,
+        "stop": [
+          19493,
+          95907575205,
+          "frame limit reached"
+        ],
+        "position": [
+          2337.113037109375,
+          501.85931396484375,
+          6056.78076171875
+        ],
+        "health": 15,
+        "magic": 100,
+        "observed_actor_field": 10000.0,
+        "hit_counter": 0,
+        "preview": {
+          "member": "runs/reference/reference-first-siren/screen.png",
+          "sha256": "741deb0c0ad9e703d9de6589fb676ab7958bbad8689b6a606123c37ae493ef35",
+          "bytes": 339482,
+          "frame": 19478
+        }
+      }
+    },
+    "distance_at_first_siren": 0.02756472264624824
+  },
+  "first_ranged_sample": {
+    "native": {
+      "frame": 20608,
+      "stop": [
+        20609,
+        101398738322,
+        "frame limit reached"
+      ],
+      "position": [
+        2547.967041015625,
+        533.4573974609375,
+        5470.6865234375
+      ],
+      "health": 15,
+      "magic": 50,
+      "observed_actor_field": 9936.0,
+      "hit_counter": 8,
+      "preview": {
+        "sha256": "ed7d88d65cf712c4221470ea952525d967510cfb614e3fbfa10704c005cabcf5",
+        "bytes": 2752528,
+        "retained": false,
+        "frame": 20608
+      }
+    },
+    "reference": {
+      "frame": 20608,
+      "stop": [
+        20608,
+        101393509005,
+        "frame limit reached"
+      ],
+      "position": [
+        2546.065673828125,
+        533.2542724609375,
+        5478.64501953125
+      ],
+      "health": 15,
+      "magic": 50,
+      "observed_actor_field": 9944.0,
+      "hit_counter": 7,
+      "preview": {
+        "sha256": "e5f0d41be62e141764c532875fd6760a836584b07526fae91f938dc67633bb77",
+        "bytes": 235123,
+        "retained": false,
+        "frame": 20593
+      }
+    }
+  },
+  "second_ranged_sample": {
+    "native": {
+      "frame": 20928,
+      "stop": [
+        20929,
+        102973176723,
+        "frame limit reached"
+      ],
+      "position": [
+        2545.706298828125,
+        535.3306884765625,
+        5443.056640625
+      ],
+      "health": 9,
+      "magic": 5,
+      "observed_actor_field": 9880.0,
+      "hit_counter": 15,
+      "preview": {
+        "sha256": "4edc1ddbf81bf7069a661a910af3b323571c2db4d98fea30c0510838c4c237fa",
+        "bytes": 2752528,
+        "retained": false,
+        "frame": 20928
+      }
+    },
+    "reference": {
+      "frame": 20928,
+      "stop": [
+        20928,
+        102967947405,
+        "frame limit reached"
+      ],
+      "position": [
+        2545.990478515625,
+        533.088134765625,
+        5478.4912109375
+      ],
+      "health": 15,
+      "magic": 0,
+      "observed_actor_field": 9872.0,
+      "hit_counter": 16,
+      "preview": {
+        "sha256": "f3eb3c42c2b0a9e1ebce83343a3cbd0774e2ee8c4570e2bf5c319dcfcf7d020c",
+        "bytes": 225670,
+        "retained": false,
+        "frame": 20913
+      }
+    }
+  },
+  "completion": {
+    "native": {
+      "frame": 21633,
+      "stop": [
+        21634,
+        106441861325,
+        "frame limit reached"
+      ],
+      "position": [
+        2580.12939453125,
+        535.9223022460938,
+        5445.86181640625
+      ],
+      "health": 9,
+      "magic": 0,
+      "observed_actor_field": 9872.0,
+      "hit_counter": 0,
+      "preview": {
+        "member": "runs/native/native-first-soul/screen.ppm",
+        "sha256": "23cf1049702d691f3342212933ac7df2e0e8547707eebe0917d602a62d4209dd",
+        "bytes": 2752528,
+        "frame": 21633
+      },
+      "checkpoint": {
+        "member": "runs/native/native-first-soul/checkpoint.state",
+        "sha256": "35a03e0233949bab662aeae395b516a199aa1b47bd1413dc22e8488f452cd918",
+        "bytes": 44132115,
+        "frame": 21633
+      }
+    },
+    "reference": {
+      "frame": 22009,
+      "stop": [
+        22009,
+        108286597125,
+        "frame limit reached"
+      ],
+      "position": [
+        2351.584228515625,
+        510.1494140625,
+        4923.291015625
+      ],
+      "health": 15,
+      "magic": 0,
+      "observed_actor_field": 9872.0,
+      "hit_counter": 0,
+      "preview": {
+        "member": "runs/reference/reference-first-soul/screen.png",
+        "sha256": "0f94c53c3baa8f201d854b899555dd3dabe470bea904fbc6c670c6a880f23469",
+        "bytes": 248361,
+        "frame": 21994
+      },
+      "checkpoint": {
+        "member": "runs/reference/reference-first-soul/checkpoint.p2s",
+        "sha256": "d1d15757f9862ec12764bb7d1fe1fdc9002c7dc298ab3b3ec5eb15dbfb05181a",
+        "bytes": 16921782,
+        "frame": 22009
+      }
+    }
+  },
+  "temple_chest_open_inputs": 0,
+  "reproduction": [
+    "Verify the C1227 proof, the C1226 Athena proof and the linked C1225 and C1222 evidence. Copy method/ram_arena.py, method/replay.py, method/play_pair.py, method/combat.py and the saved plans into a fresh sibling directory. The preparation verifies the C1217 helper and the retained C1143 profile. C1202 supplies the read-only source card by hash. Keep the original ISO and BIOS available in their verified locations.",
+    "Run python3 -B ram_arena.py open and python3 -B replay.py prepare. Follow the insertion order under routes in index.json for each side. From cinema-a through first-bolts-b, the relative actions match in both runtimes. Each approach after the bolt series uses the archived controls for its side.",
+    "For each dependent run, pin the previous checkpoint before running the child. Check the successor receipt and use play_pair.release(side, label) for the consumed parent to stay inside 320 MiB. Recycle the reference input copies after each PCSX2 run. Only the latest native state uses native/end.state, so run each side’s first-soul plan last.",
+    "The retained previews for both first-soul runs identify the soul release. The two terminal states start the next replay before entry into the temples or the remaining Siren encounters."
+  ],
+  "limits": [
+    "The shared input prefix ends with the second bolt series. Hit counters diverge under the shared input and pursuit uses side-specific control plans.",
+    "Reference screenshots precede their guest snapshots by 15 frames. The previews document the sequence in each runtime.",
+    "The session stops at the first soul. The remaining Sirens, temple access, physical audio and full campaign remain open."
+  ],
+  "storage": {
+    "ram_bytes": 335544320,
+    "ram_retirement_receipt": ".work/m5-hydra-phase/2026-12-26/C1227-siren-with-sealed-chest/ram.retired.json"
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1227-siren-with-sealed-chest/C1227-siren-with-sealed-chest-proof.zip",
+    "bytes": 40036680,
+    "sha256": "e564195b73037cf542c545107ec33c9e5dd9186fe11c7c55f407803a989688e2",
+    "members": 214
+  }
+}
