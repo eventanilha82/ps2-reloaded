@@ -743,6 +743,9 @@ with no intermediate restore.
 C1165 confirms matching game-visible controller values in three early
 samples. The fall occurs in both PCSX2 EE modes.
 [C1165](../evidence/gow1-athens-oracle-wheel-input-ee-c1165.json).
+With the jump at the same relative frame, both runtimes fall on the three
+approach routes, including the edge position about 40 units lower.
+[C1166](../evidence/gow1-athens-oracle-wheel-height-c1166.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

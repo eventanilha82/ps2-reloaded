@@ -1691,6 +1691,11 @@ open while independent work may continue.
   at frame 12 to 4.22 at frame 16. The PCSX2 EE interpreter and
   recompiler both end on the floor, less than 0.008 units apart.
   [C1165](../evidence/gow1-athens-oracle-wheel-input-ee-c1165.json).
+  In C1166, the three approaches use 260 frames and the same jump
+  schedule. The descent lowers the position at the edge by about
+  40 units. The initial climb leads to the same edge height as the
+  neutral route. Both runtimes fall on all three tested routes.
+  [C1166](../evidence/gow1-athens-oracle-wheel-height-c1166.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
