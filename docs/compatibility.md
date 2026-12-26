@@ -841,6 +841,10 @@ novos e retornam ao ponto de save. [Cartão PCSX2](evidence/gow1-athens-battlegr
 Com os mesmos comandos relativos a partir dos checkpoints do C1202,
 Reloaded em Metal 2× e PCSX2 em software 1× cruzam a saída de Atenas.
 Os dois checkpoints finais ficam do lado do deserto. [C1217](evidence/gow1-desert-gate-c1217.json).
+Os dois runtimes retomam a cena de Atena e recuperam o controle no
+deserto. Com os mesmos comandos, chegam à apresentação da primeira
+Sirene na escadaria. Cada um preserva um checkpoint do encontro.
+[C1218](evidence/gow1-desert-siren-c1218.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

@@ -842,6 +842,10 @@ in fresh processes and spawn at the save point. [PCSX2 card](../evidence/gow1-at
 With the same relative controls from the C1202 checkpoints, Reloaded
 on Metal at 2× and PCSX2 in software at 1× cross the Athens exit.
 Both terminal checkpoints are on the desert side. [C1217](../evidence/gow1-desert-gate-c1217.json).
+Both runtimes resume the Athena cutscene and return control in the
+desert. With the same inputs they reach the first Siren introduction
+on the temple steps. Each retains an encounter checkpoint.
+[C1218](../evidence/gow1-desert-siren-c1218.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

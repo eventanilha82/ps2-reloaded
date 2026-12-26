@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "id": "C1218",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/gow1-desert-gate-c1217.json",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "scope": "GoW I SCUS-97399 from the C1217 gate checkpoints through the Athena FMV, the playable desert and the first Siren presentation outside the temple.",
+  "native": {
+    "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "checkpoint": {
+      "member": "native/checkpoint.state",
+      "sha256": "5d904ae205c2617092ed1ffcb7b57e0f74450b3847d353652e119d5e39c8ee7e",
+      "bytes": 45339779,
+      "frame": 18090
+    },
+    "preview": {
+      "member": "native/encounter.ppm",
+      "sha256": "c574d7666237b14ad54d768fe685484f0e8499de75b8fbebbb83a981cb6b8139",
+      "bytes": 2752528,
+      "frame": 18090
+    },
+    "position": [
+      2337.096923828125,
+      501.86444091796875,
+      6056.75732421875
+    ],
+    "stop": [
+      18091,
+      89009876163,
+      "frame limit reached"
+    ],
+    "hud": {
+      "HealthMeter_Value": 15,
+      "EnemyMeter_Value1": 0,
+      "EnemyMeter_Value2": 0,
+      "EnemyMeter_Value3": 0,
+      "EnemyState_Value1": 0,
+      "EnemyState_Value2": 0,
+      "EnemyState_Value3": 0,
+      "HitCounter_Value": 0,
+      "HitCounter_Event": -1,
+      "MagicMeter_Value": 1
+    },
+    "stages": [
+      {
+        "start": 5180,
+        "end": 8200,
+        "stop": [
+          8201,
+          40349889730,
+          "frame limit reached"
+        ],
+        "position": [
+          2401.652099609375,
+          501.2535095214844,
+          1446.831787109375
+        ]
+      },
+      {
+        "start": 8200,
+        "end": 10000,
+        "stop": [
+          10001,
+          49206105417,
+          "frame limit reached"
+        ],
+        "position": [
+          2401.652099609375,
+          501.2535095214844,
+          1446.831787109375
+        ]
+      },
+      {
+        "start": 10000,
+        "end": 14000,
+        "stop": [
+          14001,
+          68886585365,
+          "frame limit reached"
+        ],
+        "position": [
+          908.2620239257812,
+          515.3062744140625,
+          3593.60595703125
+        ]
+      },
+      {
+        "start": 14000,
+        "end": 15600,
+        "stop": [
+          15601,
+          76758777361,
+          "frame limit reached"
+        ],
+        "position": [
+          2178.584716796875,
+          523.2838134765625,
+          5482.93798828125
+        ]
+      },
+      {
+        "start": 15600,
+        "end": 16800,
+        "stop": [
+          16801,
+          82662921365,
+          "frame limit reached"
+        ],
+        "position": [
+          2598.6728515625,
+          573.6549682617188,
+          6487.37060546875
+        ]
+      },
+      {
+        "start": 16800,
+        "end": 17550,
+        "stop": [
+          17551,
+          86353011367,
+          "frame limit reached"
+        ],
+        "position": [
+          1984.0242919921875,
+          513.9541015625,
+          6559.47509765625
+        ]
+      },
+      {
+        "start": 17550,
+        "end": 18090,
+        "stop": [
+          18091,
+          89009876163,
+          "frame limit reached"
+        ],
+        "position": [
+          2337.096923828125,
+          501.86444091796875,
+          6056.75732421875
+        ]
+      }
+    ],
+    "renderer": "GS/Metal 2x, Web Recomp EE/VU AOT, PCSX2 SPU2, SDL dummy"
+  },
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "checkpoint": {
+      "member": "reference/checkpoint.p2s",
+      "sha256": "8182edb117e9e2b95e918a5a0f9dcb3c5fb6033b14734afeea9701d59f7349c7",
+      "bytes": 17797962,
+      "frame": 18090
+    },
+    "preview": {
+      "member": "reference/encounter.png",
+      "sha256": "4fe9050b0a25b82643f3027605b9069b3bf296361512e788e8fc85292480e466",
+      "bytes": 339661,
+      "frame": 18075
+    },
+    "position": [
+      2337.384033203125,
+      501.8021240234375,
+      6056.99755859375
+    ],
+    "stop": [
+      18090,
+      89004646845,
+      "frame limit reached"
+    ],
+    "hud": {
+      "HealthMeter_Value": 15,
+      "EnemyMeter_Value1": 0,
+      "EnemyMeter_Value2": 0,
+      "EnemyMeter_Value3": 0,
+      "EnemyState_Value1": 0,
+      "EnemyState_Value2": 0,
+      "EnemyState_Value3": 0,
+      "HitCounter_Value": 0,
+      "HitCounter_Event": -1,
+      "MagicMeter_Value": 1
+    },
+    "stages": [
+      {
+        "start": 5180,
+        "end": 10000,
+        "stop": [
+          10000,
+          49200876053,
+          "frame limit reached"
+        ],
+        "position": [
+          2401.583251953125,
+          501.4563903808594,
+          1447.33935546875
+        ]
+      },
+      {
+        "start": 10000,
+        "end": 12150,
+        "stop": [
+          12150,
+          59779134045,
+          "frame limit reached"
+        ],
+        "position": [
+          2402.29150390625,
+          503.4544372558594,
+          1456.8057861328125
+        ]
+      },
+      {
+        "start": 12150,
+        "end": 14000,
+        "stop": [
+          14000,
+          68881356045,
+          "frame limit reached"
+        ],
+        "position": [
+          908.1929931640625,
+          515.3143310546875,
+          3593.935546875
+        ]
+      },
+      {
+        "start": 14000,
+        "end": 16800,
+        "stop": [
+          16800,
+          82657692045,
+          "frame limit reached"
+        ],
+        "position": [
+          2598.64501953125,
+          573.616455078125,
+          6487.30517578125
+        ]
+      },
+      {
+        "start": 16800,
+        "end": 18090,
+        "stop": [
+          18090,
+          89004646845,
+          "frame limit reached"
+        ],
+        "position": [
+          2337.384033203125,
+          501.8021240234375,
+          6056.99755859375
+        ]
+      }
+    ],
+    "renderer": "PCSX2 software 1x"
+  },
+  "comparison": {
+    "start_frame": 5180,
+    "checkpoint_frame": 18090,
+    "relative_frames_each": 12910,
+    "same_absolute_recorded_inputs": true,
+    "endpoint_distance": 0.37950987271552,
+    "scene": "The native and reference captures show the first Siren on the same temple steps. Both runtimes restore an in-movie checkpoint, return to the playable desert and follow the recorded route to the first encounter.",
+    "native_fmv_checkpoints_loaded": [
+      8200,
+      10000
+    ],
+    "reference_fmv_checkpoints_loaded": [
+      10000
+    ]
+  },
+  "attempts": {
+    "native_small_ram_volume": "The game reached the frame limit after loading frame 10000. The state could not be written in the RAM volume. The successful replay recycled volatile previews and checked room for the next bounded write.",
+    "reference_continuous": "The pinned PCSX2 runner exited on a failed MTLBuffer allocation after the FMV. The segmented proof uses the original reference runner and fresh processes."
+  },
+  "volatile_storage": {
+    "capacity_bytes": 268435456,
+    "native_state_preflight_bytes": 67108864,
+    "initial_host_reserve_bytes": 36507222016,
+    "short_replay_host_reserve_bytes": 34359738368,
+    "short_reference_max_frames": 2800,
+    "host_proof_budget_bytes": 67108864,
+    "detach_receipt": ".work/m5-hydra-phase/2026-12-26/C1218-desert-first-siren/ram.retired.json",
+    "ram_used_bytes_before_detach": 231526400,
+    "host_free_bytes_after_detach": 34610888704,
+    "host_free_observed_kib_before_short_replays": 33760000,
+    "macos_swap_used_mib_at_observation": 8766.81
+  },
+  "reproduction": [
+    "Use the retained C1217 proof and replay method, the paired checkpoints at frame 5180, the matching C1202 memory card and the C1143 and C417 runners.",
+    "Run ram_arena.py open and replay.py prepare. Run the recorded native plans in order, pinning each output that the following plan uses. Release consumed volatile anchors and preview buffers as needed after their receipts are saved.",
+    "Run the five recorded PCSX2 plans in order and pin each state that the following plan uses. Recycle duplicate reference inputs and release an earlier volatile anchor after the following checkpoint passes. Use a single runner at a time on the 256 MiB arena.",
+    "Check both terminal images and checkpoints against the retained manifest. The archive also records the two earlier operational failures for diagnosis."
+  ],
+  "limits": [
+    "The proof compares progression and the first encounter. Native and reference have different checkpoint boundaries, presentation sampling and renderer. Damage, siren defeat, physical audio, A/V sync and campaign completion need separate checks."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1218-desert-first-siren/C1218-desert-first-siren-proof.zip",
+    "sha256": "0f921ce12917d7a81b86a5b3def309f77e8345d0276222723afb0419a51eeab0",
+    "bytes": 44315655,
+    "members": 96
+  },
+  "base_commit": "6a640e05d9b94e46b6142690972fdb2f965640b4"
+}
