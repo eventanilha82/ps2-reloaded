@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "C1187",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/windows-x86-foundation-media-c1185.json",
+  "scope": "Host-side assembly and verification of the offline Windows x86_64 producer optical medium for the C1150/C1152 release tree.",
+  "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "source_tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+  "medium": {
+    "path": ".work/m7-closeout/2026-12-26/C1187-windows-producer-medium/ps2-reloaded-windows-producer.iso",
+    "bytes": 331370496,
+    "sha256": "c5224d99cdc225c0c85094b98f50650ef18a58343088d2abf2e09a7c5060c37c",
+    "volume": "PS2BUILD",
+    "files": {
+      "BASE.BUNDLE": {
+        "bytes": 12287761,
+        "sha256": "43383d5a65b9ec67f9e89141bb1d94eda20011b792f5dcfc937958e78a6c6007"
+      },
+      "BUILD.PS1": {
+        "bytes": 16148,
+        "sha256": "79bceb04d85321e47bf3754e0f3870d5cd0ec3354faa119a704d1c8daffa8c08"
+      },
+      "CACHE.TGZ": {
+        "bytes": 19446377,
+        "sha256": "bd274e8f2ab8b4c5e4fb42a1ebf749376cdf13cc7c1b9a407bc5b014a37e1644"
+      },
+      "GSINPUTS.TAR": {
+        "bytes": 48926720,
+        "sha256": "953899ca13192b8d42ee7cc79048d13abb5a0b5b1086d62d67773182bfb364f6"
+      },
+      "INPUTS.JSON": {
+        "bytes": 1394,
+        "sha256": "e0ca1111ac103d12d42b1ac683753044ea4342a280b7e04e638496bf0afee28f"
+      },
+      "MINGIT.ZIP": {
+        "bytes": 52686313,
+        "sha256": "e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28"
+      },
+      "PYTHON.ZIP": {
+        "bytes": 11441267,
+        "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"
+      },
+      "RUN.CMD": {
+        "bytes": 85,
+        "sha256": "a012dbcd372df59c9da63ca2aa0d168f62979a0fecf62fd1a21375c1f3c4673a"
+      },
+      "RUST.TGZ": {
+        "bytes": 186345763,
+        "sha256": "3a49844e881a29fd8760417fcabf419b65d2579484f1d2ba8abc89607519657d"
+      },
+      "TREE.SHA": {
+        "bytes": 154742,
+        "sha256": "1313f3977f21721dc605603b2419bb7f78a843c417983e55ea5f0663c73f5526"
+      },
+      "WARM.PY": {
+        "bytes": 3068,
+        "sha256": "0b1d26b791aef2b43b8d2f2a5d31f5df38ee3863711a1541cee4ce508ede93dc"
+      }
+    },
+    "verified_member_count": 11
+  },
+  "verification": "Read each member back from the ISO9660 image and compare its full size and SHA-256 with the validated producer manifest or derived recipe.",
+  "windows_build_run": false,
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1187-windows-producer-medium/C1187-windows-producer-medium-proof.zip",
+    "bytes": 10364,
+    "sha256": "1bfd2cee9f08f09b209b6b401a07173fe26d5a14f20d361a4bb622fe112209d5"
+  },
+  "retention": {
+    "receipt": ".work/m7-closeout/2026-12-26/C1187-windows-producer-medium/scratch.retired.json",
+    "allocated_bytes_moved": 347234304,
+    "scratch_budget_bytes": 1153433600
+  },
+  "reproduction": [
+    "Keep the C1181 producer-input ZIP and official-inputs directory used by the C1185 evidence. Copy stage_medium.py from the proof into a clean sibling of the C1187 case.",
+    "Reserve a fresh scratch.json with scripts/validation_scratch.py, 1100 MiB of working space, a 35840 MiB free-space reserve and prefix ps2-c1187-producer. Then run python3 -B stage_medium.py from the new case.",
+    "Keep a single verified PS2BUILD ISO and attach it read-only after the Windows foundation and MSVC overlay pass their own tests."
+  ]
+}

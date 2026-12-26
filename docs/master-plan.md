@@ -3819,6 +3819,9 @@ esticar a saída não atende ao critério.
   C1185 confere os hashes da ISO x64 e do UTM e prepara a receita
   para uma instalação limpa e offline.
   [C1185](evidence/windows-x86-foundation-media-c1185.json).
+  A mídia offline de produção do C1187 reúne os insumos e a receita
+  derivados. Os 11 arquivos conferem ao serem lidos de volta da ISO.
+  [C1187](evidence/windows-x86-producer-medium-c1187.json).
   O C1145 liga a fixture de MFIFO à qualificação do ZIP Windows a partir
   da CLI extraída. A sonda já confere os 784 bytes em 1× e 2× nas
   extrações Metal e Lavapipe. A execução em WARP da revisão de entrega

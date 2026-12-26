@@ -3777,6 +3777,9 @@ stretched output does not satisfy the requirement.
   verifies the Windows x64 ISO and UTM hashes and stages the clean
   offline installation recipe.
   [C1185](../evidence/windows-x86-foundation-media-c1185.json).
+  The C1187 offline producer medium combines the derived recipe and
+  its inputs. All 11 files match when read back from the ISO.
+  [C1187](../evidence/windows-x86-producer-medium-c1187.json).
   C1145 wires the MFIFO fixture into Windows ZIP qualification through
   the extracted CLI. The probe already matches all 784 bytes at 1× and
   2× from the extracted Metal and Lavapipe packages. WARP execution on the delivery
