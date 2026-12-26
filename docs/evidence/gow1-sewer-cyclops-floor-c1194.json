@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "id": "C1194",
+  "date": "2026-12-26",
+  "scope": "GoW I resumes both upper walkway checkpoints and returns to the Cyclops canal floor",
+  "parent_evidence": "docs/evidence/gow1-sewer-cyclops-ladders-c1192.json",
+  "matched_input_intervals": {
+    "walk-left": {
+      "frames": 121,
+      "presses": [],
+      "axes": [
+        "1:lx:0:61"
+      ],
+      "observations": {
+        "native": {
+          "stop": [
+            15951,
+            78480819362,
+            "frame limit reached"
+          ],
+          "ee_cycles_delta": 595334515,
+          "position": [
+            -5204.30859375,
+            180.0,
+            -3258.443359375
+          ],
+          "health_after": 17
+        },
+        "pcsx2": {
+          "stop": [
+            15458,
+            76054890351,
+            "frame limit reached"
+          ],
+          "ee_cycles_delta": 595334520,
+          "position": [
+            -4730.4501953125,
+            195.64944458007812,
+            -3532.61767578125
+          ],
+          "health_after": 23
+        }
+      },
+      "matched_controls": true,
+      "initial_distance": 756.1917072927637,
+      "final_distance": 547.6844371189051,
+      "cycle_difference": -5
+    },
+    "follow-ledge": {
+      "frames": 171,
+      "presses": [],
+      "axes": [
+        "1:lx:0:140"
+      ],
+      "observations": {
+        "native": {
+          "stop": [
+            16122,
+            79322159887,
+            "frame limit reached"
+          ],
+          "ee_cycles_delta": 841340525,
+          "position": [
+            -5053.8505859375,
+            185.50958251953125,
+            -3229.635498046875
+          ],
+          "health_after": 17
+        },
+        "pcsx2": {
+          "stop": [
+            15629,
+            76896230871,
+            "frame limit reached"
+          ],
+          "ee_cycles_delta": 841340520,
+          "position": [
+            -4871.4228515625,
+            73.49403381347656,
+            -3325.672607421875
+          ],
+          "health_after": 23
+        }
+      },
+      "matched_controls": true,
+      "initial_distance": 547.6844371189051,
+      "final_distance": 234.62840364759714,
+      "cycle_difference": 5
+    }
+  },
+  "combined_matched_intervals": {
+    "frames": 292,
+    "ee_cycles": {
+      "native": 1436675040,
+      "pcsx2": 1436675040
+    },
+    "native_minus_pcsx2": 0
+  },
+  "return_to_canal_separate_inputs": {
+    "native": {
+      "plan": "drop-to-canal",
+      "span": 150,
+      "axes": [
+        "1:ly:255:102"
+      ],
+      "stop": [
+        16272,
+        80060177883,
+        "frame limit reached"
+      ],
+      "position": [
+        -5031.52099609375,
+        74.22183990478516,
+        -3428.973388671875
+      ],
+      "health_after": 17,
+      "previews": [
+        "native/drop-to-canal/frame_16200.ppm",
+        "native/drop-to-canal/frame_16250.ppm"
+      ],
+      "checkpoint": {
+        "member": "native/drop-to-canal/end.state",
+        "sha256": "155cfb092b49b39e2fff32d52b9434d295e4c23be32e7ac32aad4df80d1bf182",
+        "bytes": 44686424,
+        "frame": 16271
+      },
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "input_card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a"
+    },
+    "pcsx2": {
+      "plan": "toward-canal-bend",
+      "span": 150,
+      "axes": [
+        "1:ly:0:102"
+      ],
+      "stop": [
+        15779,
+        77634248871,
+        "frame limit reached"
+      ],
+      "position": [
+        -5061.67333984375,
+        72.3909683227539,
+        -3288.1591796875
+      ],
+      "health_after": 23,
+      "previews": [
+        "pcsx2/toward-canal-bend/God of War_frame15700.png",
+        "pcsx2/toward-canal-bend/God of War_frame15750.png"
+      ],
+      "checkpoint": {
+        "member": "pcsx2/toward-canal-bend/reference-end.p2s",
+        "sha256": "cdde5583332c0369ea8a17dfe9733c161956be9d34d770a3c3633ee40350870e",
+        "bytes": 17490870,
+        "frame": 15779
+      },
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "input_card_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+    }
+  },
+  "final_distance": 144.01790644313397,
+  "runs": 6,
+  "captures_verified": 18,
+  "previews_retained": 8,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1194-sewers-upper-walkways/C1194-sewers-upper-walkways-proof.zip",
+    "sha256": "09452a3d2474561b1d0ce0da29ca78e375d1a92309fe67e7b3e14c4deba16257",
+    "bytes": 40559927,
+    "members": 20
+  },
+  "reproduction": [
+    "Keep the C1192 proof and source.json, its inherited replay scripts, pinned reference worker, runner and card proof.",
+    "Restore route.py, seal.py, selection.json and the plans from method/ into a fresh sibling of C1192. Reserve scratch.json with prefix ps2-c1194-upper-walk., 640 MiB budget and 35840 MiB free floor.",
+    "Run python3 -B route.py prepare, then python3 -B route.py SIDE PLAN for each entry in selection.json using the replay sandbox. Run python3 -B seal.py to verify the saved checkpoints and replay logs."
+  ],
+  "limits": [
+    "The two checkpoint positions and HP values differ. Equal aggregate EE cycles in these matched-input intervals only characterize the measured relative timing.",
+    "Both runtimes return to the lower canal. The Cyclops fight, sewer exit, campaign and audiovisual timing remain open."
+  ]
+}

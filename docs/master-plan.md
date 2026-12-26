@@ -1795,6 +1795,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   e recebem dano diferente. O PCSX2 sobe junto à queda d’água e o
   Reloaded sobe pela escada do fundo. Os checkpoints preservam as duas
   chegadas ao alto. [C1192](evidence/gow1-sewer-cyclops-ladders-c1192.json).
+  Os dois checkpoints reabrem. Em 292 quadros com comandos iguais, os
+  intervalos EE somam 1.436.675.040 ciclos em cada runtime. Os dois
+  voltam ao piso do canal por rotas distintas. O combate e a saída dos
+  esgotos seguem abertos. [C1194](evidence/gow1-sewer-cyclops-floor-c1194.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

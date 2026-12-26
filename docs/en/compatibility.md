@@ -810,6 +810,10 @@ game units apart. In the Cyclops chamber, damage differs and each
 runtime proceeds up a different ladder. The checkpoints preserve both
 arrivals at the top and both cards.
 [C1192](../evidence/gow1-sewer-cyclops-ladders-c1192.json).
+Both checkpoints reopen. Across 292 frames with matching inputs,
+the measured EE intervals total 1,436,675,040 cycles in each runtime.
+Both return to the canal floor via separate routes. The Cyclops fight
+and sewer exit remain open. [C1194](../evidence/gow1-sewer-cyclops-floor-c1194.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

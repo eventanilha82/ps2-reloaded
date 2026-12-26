@@ -809,6 +809,10 @@ as posições finais a cerca de 0,1 unidade de distância. Na sala dos
 ciclopes, o dano diverge e cada runtime segue por uma escada diferente.
 Os checkpoints preservam as duas chegadas ao alto e os cartões.
 [C1192](evidence/gow1-sewer-cyclops-ladders-c1192.json).
+Os dois checkpoints reabrem. Em 292 quadros com comandos iguais, os
+intervalos EE somam 1.436.675.040 ciclos em cada runtime. Os dois
+voltam ao piso do canal por rotas distintas. O combate e a saída dos
+esgotos seguem abertos. [C1194](evidence/gow1-sewer-cyclops-floor-c1194.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
