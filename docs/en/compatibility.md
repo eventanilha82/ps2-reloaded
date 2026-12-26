@@ -781,6 +781,9 @@ spikes with 33 seconds and leaves a checkpoint on the next vines.
 The fresh route completes the rescue in both runtimes. Both
 reach the basin before time expires and trigger the Oracle dialogue.
 [C1177](../evidence/gow1-athens-oracle-retry-rescue-c1177.json).
+After the rescue cutscene, both resume in front of the door
+opened by the Oracle.
+[C1178](../evidence/gow1-athens-oracle-after-rescue-c1178.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

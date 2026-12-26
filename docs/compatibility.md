@@ -780,6 +780,9 @@ espinhos com 33 segundos e preserva a retomada na trepadeira seguinte.
 A nova rota conclui o resgate nos dois runtimes. Ambos chegam
 à bacia antes de o tempo acabar e acionam a conversa com a Oráculo.
 [C1177](evidence/gow1-athens-oracle-retry-rescue-c1177.json).
+Depois da cena do resgate, os dois retomam diante da porta
+aberta pela Oráculo.
+[C1178](evidence/gow1-athens-oracle-after-rescue-c1178.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

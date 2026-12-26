@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "id": "C1178",
+  "date": "2026-12-26",
+  "base_commit": "f644647ad2b8afc2ee793e24c7c1db40b5cb579d",
+  "parent": "docs/evidence/gow1-athens-oracle-retry-rescue-c1177.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Continue the post-rescue dialogue and flashback through the return to the Oracle courtyard at the open door.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "matched_landmark_sequences": 5,
+  "verified_capture_hashes": 80,
+  "matched_landmarks": {
+    "flashback-start": {
+      "player_distance": 1.6610725801085047,
+      "results": {
+        "native": {
+          "frame": 53310,
+          "span": 1260,
+          "position": [
+            -109.8535385131836,
+            337.9794006347656,
+            -1305.480224609375
+          ],
+          "stop": [
+            53311,
+            262296502593,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 29296,
+          "span": 1260,
+          "position": [
+            -108.8531494140625,
+            337.9967041015625,
+            -1304.154296875
+          ],
+          "stop": [
+            29296,
+            144139512878,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "flashback-advance": {
+      "player_distance": 1.6610725801085047,
+      "results": {
+        "native": {
+          "frame": 54750,
+          "span": 1440,
+          "position": [
+            -109.8535385131836,
+            337.9794006347656,
+            -1305.480224609375
+          ],
+          "stop": [
+            54751,
+            269381475375,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 30736,
+          "span": 1440,
+          "position": [
+            -108.8531494140625,
+            337.9967041015625,
+            -1304.154296875
+          ],
+          "stop": [
+            30736,
+            151224485676,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "oracle-return": {
+      "player_distance": 1.6610725801085047,
+      "results": {
+        "native": {
+          "frame": 56220,
+          "span": 1470,
+          "position": [
+            -109.8535385131836,
+            337.9794006347656,
+            -1305.480224609375
+          ],
+          "stop": [
+            56221,
+            276614051780,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 32206,
+          "span": 1470,
+          "position": [
+            -108.8531494140625,
+            337.9967041015625,
+            -1304.154296875
+          ],
+          "stop": [
+            32206,
+            158457062082,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "opening-vision": {
+      "player_distance": 1.6610725801085047,
+      "results": {
+        "native": {
+          "frame": 57090,
+          "span": 330,
+          "position": [
+            -109.8535385131836,
+            337.9794006347656,
+            -1305.480224609375
+          ],
+          "stop": [
+            57091,
+            280894556189,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 33076,
+          "span": 330,
+          "position": [
+            -108.8531494140625,
+            337.9967041015625,
+            -1304.154296875
+          ],
+          "stop": [
+            33076,
+            162737566478,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "playable-exit": {
+      "player_distance": 0.00012230849870209807,
+      "results": {
+        "native": {
+          "frame": 58530,
+          "span": 1440,
+          "position": [
+            -85.70124816894531,
+            -70.12257385253906,
+            -1476.66552734375
+          ],
+          "stop": [
+            58531,
+            287979528964,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 34516,
+          "span": 1440,
+          "position": [
+            -85.70124816894531,
+            -70.12256622314453,
+            -1476.6654052734375
+          ],
+          "stop": [
+            34516,
+            169822539273,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_frames_since_dialogue_checkpoint": {
+    "native": 6480,
+    "pcsx2": 6480
+  },
+  "visual_checks": {
+    "flashback-advance": {
+      "native": "native/oracle-native-scene-out/frame_54648.ppm",
+      "pcsx2": "pcsx2/oracle-ref-scene-out/God of War_frame30672.png"
+    },
+    "opening-vision": {
+      "native": "native/oracle-native-gate-open/frame_57090.ppm",
+      "pcsx2": "pcsx2/oracle-ref-gate-open/God of War_frame33055.png"
+    },
+    "playable-exit": {
+      "native": "native/oracle-native-exit-fmv/frame_58320.ppm",
+      "pcsx2": "pcsx2/oracle-ref-after-vision/God of War_frame34344.png"
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-native-exit-fmv": {
+        "member": "native/oracle-native-exit-fmv/end.state",
+        "sha256": "85598bf6786dc3252877ce999eabb53c3a931d5803f4fdc4b21849faaf03500e",
+        "bytes": 45139832,
+        "frame": 58530
+      }
+    },
+    "pcsx2": {
+      "oracle-ref-after-vision": {
+        "member": "pcsx2/oracle-ref-after-vision/reference-end.p2s",
+        "sha256": "51497712e1fb40aed900827b46d323b2b2c9770d7870a500789ee65554fc50cf",
+        "bytes": 15012350,
+        "frame": 34516
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1178-oracle-after-rescue/C1178-oracle-after-rescue-proof.zip",
+    "sha256": "72843da3a0f425e10a75138c53108af09b898a31af96f8fb6e31473b8c8c522c",
+    "bytes": 40515056,
+    "members": 29
+  },
+  "replay": [
+    "Keep C1177 and its prerequisites, including the C1156 replay driver and C1167 seal.py helper.",
+    "Copy route.py, seal.py, selection.json and the named plans from method/ of the C1178 proof into a fresh sibling case under .work/m5-hydra-phase/2026-12-20/.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 896 --reserve-mib 18432 --prefix ps2-c1178-oracle. and then python3 -B <case>/route.py prepare.",
+    "For each runtime, run python3 -B <case>/route.py <side> <plan> in the order in selection.json.",
+    "Run python3 -B <case>/seal.py to check input schedules, state chains, landmarks, stops, and capture hashes."
+  ],
+  "limits": [
+    "The player position remains fixed during the captured cinematic stages. The final captures show the gameplay camera, the open doorway and the R2 prompt beside the Oracle.",
+    "The frames quantify the test window from the dialogue checkpoints. They are not a frame-exact audio or video synchronization measure.",
+    "Passing through the door and writing the next persistent save remain open for these checkpoints.",
+    "The test covers offline headless rendering with test audio."
+  ]
+}

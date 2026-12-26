@@ -1763,6 +1763,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A aproximação até a borda aciona a cena de sucesso, com a
   Oráculo em segurança, conversando com Kratos.
   [C1177](evidence/gow1-athens-oracle-retry-rescue-c1177.json).
+  No C1178, o flashback e a abertura da passagem avançam nos
+  dois runtimes. O jogo retoma diante da porta aberta, com a
+  Oráculo ao lado e a indicação de R2 na tela.
+  [C1178](evidence/gow1-athens-oracle-after-rescue-c1178.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
