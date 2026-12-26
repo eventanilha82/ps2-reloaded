@@ -243,6 +243,15 @@ still needs to be measured across frame submission, the GS queue
 and host scheduling.
 [C1251](../evidence/macos-metal-drawable-handoff-phase-c1251.json).
 
+C1252 follows the same frame from EE to Metal in GoW II. In 27 of the 28
+longer intervals, `CAMetalLayer.nextDrawable` had returned when the EE began posting.
+The median lead in the group is 11.689 ms. The VU-to-GS relay has a median
+of 0.147 ms. The 50 ms interval has a 58.186 ms wait from the post to the
+VU relay. With CoreAudio output, the runtime records 2,817 callbacks and
+zero underruns. The AudioQueue probe records 2,824 callbacks. The effect
+of host pacing still needs a controlled test in the same scene.
+[C1252](../evidence/macos-metal-present-queue-phase-c1252.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

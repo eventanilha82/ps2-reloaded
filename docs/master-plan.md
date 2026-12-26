@@ -3475,6 +3475,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   A chamada `take` leva até 0,333 µs nesses intervalos. O envio do frame,
   a fila do GS e o escalonamento antes dessa entrada seguem em estudo.
   [C1251](evidence/macos-metal-drawable-handoff-phase-c1251.json).
+  O C1252 liga o mesmo frame às filas EE → VU → GS. Em 27 dos 28
+  intervalos longos, `CAMetalLayer.nextDrawable` já havia retornado
+  quando o EE enviou o frame. O intervalo de 50 ms registra 58,186 ms entre
+  o envio no EE e o repasse pela VU. [C1252](evidence/macos-metal-present-queue-phase-c1252.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

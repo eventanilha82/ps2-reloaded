@@ -3441,6 +3441,10 @@ and full campaigns explicit.
   `take` call takes at most 0.333 µs in these intervals. Frame submission,
   the GS queue and scheduling before that entry remain under study.
   [C1251](../evidence/macos-metal-drawable-handoff-phase-c1251.json).
+  C1252 joins the same frame across the EE → VU → GS queues. In 27 of
+  28 longer intervals, `CAMetalLayer.nextDrawable` had returned before the EE posted
+  the frame. The 50 ms interval also records 58.186 ms from the EE post
+  to the VU relay. [C1252](../evidence/macos-metal-present-queue-phase-c1252.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

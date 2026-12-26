@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "date": "2026-12-26",
+  "id": "C1252",
+  "parent": "docs/evidence/macos-metal-drawable-handoff-phase-c1251.json",
+  "scope": "GoW II Rhodes, confirmed fullscreen in the C1190 Metal runner with the C1251 diagnostic wait profile and exact producer/relay/render joins.",
+  "profile": {
+    "internal_scale": 2,
+    "dimensions": [
+      4480,
+      2520
+    ],
+    "drawable_wait_limit_ms": 13,
+    "vm_concurrent": false
+  },
+  "runner": {
+    "candidate_sha256": "477ead20a73b823afe916b32b728c34f756b5269da7004a511dace4642af8834",
+    "original_sha256": "21c38ee5004f9141d70b36b776b0057a565f16e61847120802e431f953885454",
+    "control_text_sha256": "fce7201d67d1657e680f9c71179378c33f285501809f0ec7eeaf1a6f2c2e1c48",
+    "aot_sha256": "257a7361ed4f44ec70a288d2f3fe890644da4a56c63572d688f04086c09d89aa",
+    "instrumentation": "GSDeviceMTL.mm plus runtime/src/gs/gs.cpp and runtime/src/system.cpp, with four host objects and AOT unchanged.",
+    "runtime_headers_verified": 40,
+    "runtime_sources": {
+      "runtime/src/gs/gs.cpp": {
+        "original_sha256": "ed668ef2d32dc64fefa004abd0e6e68952afe9f6ca2f142f94aef4d3e06ab483",
+        "instrument_sha256": "0939f3b5a6e5720ed45cf0d75b95308a73feaa23c90cc2866dfbe0d6c8858c35",
+        "original_object_sha256": "42eac62a500e0ea8e1d9825d58cb56c44f0d3f420a25b6331ac1481fe708285e",
+        "instrument_object_sha256": "e4582ebe7f6c9bd65bdb9782ef921e0576702659cb66e6cb4eafcadfae1e6cb2"
+      },
+      "runtime/src/system.cpp": {
+        "original_sha256": "dc843febe54a3103f13bad33d95a7e8dc323cf9f4ee520c5a4f569f9222fa221",
+        "instrument_sha256": "04b88600850503252d0baaf6c95110d8d8c60a10512f893c670910461757a37b",
+        "original_object_sha256": "5e90247714a34a11fed21414fb14d2eb5f1acced6e730d18ddfa2cdd05453cd1",
+        "instrument_object_sha256": "5cd53225731c382204cc720c8916898c55c221ef84a65601a346e8a96d62d16a"
+      }
+    },
+    "phase_shim_sha256": "99bf104008b9135e9647031777c27dae22a4a43ee76611374f8bf729332bc654",
+    "relink_member": "method/relink.json"
+  },
+  "observations": {
+    "stop": [
+      6001,
+      29525625367,
+      "frame limit reached"
+    ],
+    "focused_runtime_samples": {
+      "focused": 59,
+      "total": 59
+    },
+    "appkit_fullscreen_enter_and_exit": true,
+    "presentations": 2867,
+    "fullscreen_seconds": 48.25,
+    "presentations_per_second": 59.399,
+    "display_periods_at_60_hz": {
+      "1": 2838,
+      "2": 27,
+      "3": 1
+    },
+    "complete_queue_frames": 3601,
+    "comparisons": {
+      "one_period": {
+        "intervals": 2838,
+        "emulated_frame_steps": {
+          "1": 2812,
+          "2": 26
+        },
+        "producer_after_acquire": 616,
+        "vu_after_acquire": 1395,
+        "acquire_to_producer_ms": {
+          "min": -40.681917,
+          "median": -6.201792,
+          "max": 10.903083
+        },
+        "acquire_to_vu_ms": {
+          "min": -31.854125,
+          "median": -0.232917,
+          "max": 15.597542
+        },
+        "acquire_to_begin_present_ms": {
+          "min": -15.684958,
+          "median": -0.061,
+          "max": 15.749958
+        },
+        "prior_vblank_pace_ms": {
+          "min": 0.0,
+          "median": 17.899396,
+          "max": 19.700667
+        },
+        "after_pace_to_next_emulated_post_ms": {
+          "min": 2.5235,
+          "median": 2.873833,
+          "max": 4.377167
+        },
+        "producer_to_vu_ms": {
+          "min": 2.9135,
+          "median": 4.8865,
+          "max": 45.425667
+        },
+        "vu_to_render_ms": {
+          "min": 0.127792,
+          "median": 0.142,
+          "max": 25.641167
+        },
+        "render_to_begin_present_ms": {
+          "min": 0.0045,
+          "median": 0.005333,
+          "max": 0.019083
+        },
+        "post_call_ms": {
+          "min": 0.0,
+          "median": 0.000167,
+          "max": 0.034833
+        }
+      },
+      "multiple_periods": {
+        "intervals": 28,
+        "emulated_frame_steps": {
+          "1": 28
+        },
+        "producer_after_acquire": 27,
+        "vu_after_acquire": 28,
+        "acquire_to_producer_ms": {
+          "min": -17.896542,
+          "median": 11.688938,
+          "max": 13.547792
+        },
+        "acquire_to_vu_ms": {
+          "min": 12.2895,
+          "median": 16.757458,
+          "max": 40.289167
+        },
+        "acquire_to_begin_present_ms": {
+          "min": 15.727708,
+          "median": 16.910479,
+          "max": 40.457792
+        },
+        "prior_vblank_pace_ms": {
+          "min": 15.11025,
+          "median": 18.118542,
+          "max": 19.684792
+        },
+        "after_pace_to_next_emulated_post_ms": {
+          "min": 2.708583,
+          "median": 2.896312,
+          "max": 3.53025
+        },
+        "producer_to_vu_ms": {
+          "min": 3.965042,
+          "median": 4.944021,
+          "max": 58.185708
+        },
+        "vu_to_render_ms": {
+          "min": 0.136,
+          "median": 0.147125,
+          "max": 4.209792
+        },
+        "render_to_begin_present_ms": {
+          "min": 0.004917,
+          "median": 0.005729,
+          "max": 0.0295
+        },
+        "post_call_ms": {
+          "min": 8.3e-05,
+          "median": 0.000146,
+          "max": 0.00025
+        }
+      }
+    },
+    "longest_interval": {
+      "frame": 5156,
+      "frame_step": 1,
+      "display_interval_ms": 50.000083,
+      "producer_present_step_ms": 17.819,
+      "producer_emulated_step_ms": 17.819,
+      "after_pace_to_next_emulated_post_ms": 2.708583,
+      "prior_vblank_pace_ms": 15.11025,
+      "prior_producer_throttle_ms": 4.2e-05,
+      "post_call_ms": 8.3e-05,
+      "producer_to_vu_ms": 58.185708,
+      "producer_return_to_vu_ms": 58.185625,
+      "vu_forward_call_ms": 0.0,
+      "vu_to_render_ms": 0.162375,
+      "vu_return_to_render_ms": 0.162375,
+      "post_to_render_ms": 58.348083,
+      "render_to_begin_present_ms": 0.00625,
+      "begin_present_to_drawable_take_return_ms": 8.3e-05,
+      "acquire_to_producer_ms": -17.896542,
+      "acquire_to_vu_ms": 40.289167,
+      "acquire_to_render_ms": 40.451542,
+      "acquire_to_begin_present_ms": 40.457792,
+      "render_callback_ms": 0.028208
+    },
+    "coreaudio_device": {
+      "coreaudio_device_transport": "coreaudio_device_type_builtin",
+      "coreaudio_device_output": 2,
+      "coreaudio_device_srate": 48000
+    },
+    "original_inputs_unchanged": true,
+    "test_card_unchanged": true,
+    "runtime_audio_output": {
+      "written": 2883680,
+      "consumed": 2883680,
+      "callbacks": 2817,
+      "underruns": 0,
+      "concealed_frames": 0,
+      "refill_callbacks": 0,
+      "write_stalls": 0,
+      "peak_frames": 4672,
+      "queued_frames": 0
+    },
+    "coreaudio_audioqueue_probe": {
+      "callbacks": 2824,
+      "transition_window_callbacks": 2336
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1252-present-queue-phase/C1252-present-queue-phase-proof.zip",
+    "sha256": "a4a535fa47b3b588ac0e924f9f46a9eb02bc20787be4576788c40c285e7b5039",
+    "bytes": 417933,
+    "members": 28
+  },
+  "retention": {
+    "ram_arena_detached": true,
+    "ram_used_bytes_before_detach": 140001280,
+    "swapouts_delta": 0,
+    "receipt": ".work/m6-native-window/2026-12-26/C1252-present-queue-phase/ram.retired.json"
+  },
+  "reproduction": [
+    "For offline recalculation, extract the verified method/analyze.py and map the proof trial/ directory to gow2-fullscreen in a fresh directory. Run python3 -B analyze.py.",
+    "For a fresh replay, restore the proof Python scripts, queue_events.h and command_phase.m beside the C1190 case. Authenticate the C1251 reproduction sidecar and the C1190 method scripts referenced by C1251. Preserve the C1190 parked runtime and the same checkpoint/card sources.",
+    "Run python3 -B ram_arena.py open, python3 -B relink.py and python3 -B run.py prepare. The staged header copies match the original receipt. The control has the same text section as the original. The variant rebuilds three measured objects and verifies the two members replaced in the copied runtime archive.",
+    "With the Mac console and CoreAudio output active and no PS2 validation VM, run python3 -B run.py visible. Require both AppKit transitions, focus, unchanged input stamps and the ordinary frame-limit stop.",
+    "Run python3 -B analyze.py and python3 -B seal.py. Run python3 -B ram_arena.py retire C1252-present-queue-phase-proof.zip after the seal verifies."
+  ],
+  "limits": [
+    "Each command uses the emulated frame ID captured on the render thread and joins its drawable by exact presentedTime.",
+    "Queue call return timestamps are not publish timestamps. A reader can dispatch before a writer call returns.",
+    "The producer step includes emulation and thread scheduling after the previous vblank callback. The diagnostic cannot separate tasks within that interval.",
+    "This is one GoW II scene in a diagnostic runner. No other title, audio listening or release acceptance is implied.",
+    "Acquisition precedes the producer post in 27 of the 28 longer intervals. The 50 ms interval also shows an unusually long producer-to-VU relay wait. The result gives the timing of the observed stages and does not prove a single scheduling cause.",
+    "The acquisition mark records the return of CAMetalLayer.nextDrawable. Publication into the handoff slot is not measured by that mark."
+  ]
+}

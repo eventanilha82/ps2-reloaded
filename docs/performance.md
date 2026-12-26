@@ -246,6 +246,16 @@ nesses intervalos é 0,333 µs. A distribuição da espera antes de
 host, ainda precisa ser medida.
 [C1251](evidence/macos-metal-drawable-handoff-phase-c1251.json).
 
+O C1252 acompanha o mesmo frame do EE até o Metal em GoW II. Em 27 dos 28
+intervalos longos, `CAMetalLayer.nextDrawable` já havia retornado quando
+o EE iniciou o envio. A mediana dessa antecedência é 11,689 ms no grupo. O repasse VU → GS
+tem mediana de 0,147 ms. O intervalo de 50 ms tem uma espera de 58,186 ms
+entre o envio e o repasse pela VU. Com saída CoreAudio, o runtime registra
+2.817 callbacks e zero faltas. A sonda do AudioQueue registra 2.824 callbacks.
+O efeito do controle de cadência do host ainda
+precisa de um teste com a mesma cena.
+[C1252](evidence/macos-metal-present-queue-phase-c1252.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables
