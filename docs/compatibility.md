@@ -783,6 +783,9 @@ A nova rota conclui o resgate nos dois runtimes. Ambos chegam
 Depois da cena do resgate, os dois retomam diante da porta
 aberta pela Oráculo.
 [C1178](evidence/gow1-athens-oracle-after-rescue-c1178.json).
+Os dois atravessam a passagem e alcançam a entrada do terraço,
+de onde o próximo ponto de save está visível.
+[C1179](evidence/gow1-athens-oracle-exit-save-c1179.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
