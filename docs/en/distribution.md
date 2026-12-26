@@ -1039,6 +1039,11 @@ CLI and requires no Rust/Cargo on the consumer installation. Git, Python 3.11+
 and Xcode Command Line Tools must be available on the Mac. Local builds still
 require storage, a compiler and the player's own game copy.
 
+Bootstrap places each source checkout in its final folder after verifying
+the pinned commit. If a download fails, restore the connection and rerun
+the same command. If an older version left an incomplete checkout, the
+error identifies the folder to move aside before retrying.
+
 Repeat the proof in a fresh GS/Metal package extraction just after bootstrap.
 
 ```sh

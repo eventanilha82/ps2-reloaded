@@ -1039,6 +1039,11 @@ CLI pronta e dispensa Rust/Cargo na instalação de consumo. Git, Python 3.11+
 e Xcode Command Line Tools devem estar disponíveis no Mac. Builds locais
 continuam exigindo espaço, compilador e a cópia do jogo do usuário.
 
+O bootstrap coloca cada fonte na pasta definitiva após conferir o commit
+fixado. Se o download falhar, corrija a conexão e repita o mesmo comando.
+Se uma versão antiga deixou um checkout incompleto, o diagnóstico indica
+qual pasta mover para outro local antes de tentar novamente.
+
 Na extração nova do pacote GS/Metal, repita a prova logo após o bootstrap.
 
 ```sh

@@ -1,6 +1,5 @@
 """Pinned source materialization must preserve raw bytes under Git CRLF settings."""
 import contextlib
-import importlib.util
 import io
 import json
 import os
@@ -12,9 +11,8 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('owned_fetch_upstreams', ROOT / 'scripts/fetch_upstreams.py')
-fetch = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(fetch)
+sys.path.insert(0, str(ROOT / 'scripts'))
+import fetch_upstreams as fetch
 
 
 class SourceMaterializationTests(unittest.TestCase):
@@ -66,6 +64,22 @@ class SourceMaterializationTests(unittest.TestCase):
         for name, expected in self.payload.items():
             self.assertEqual((destination / name).read_bytes(), expected, name)
 
+    def test_failed_first_fetch_leaves_the_installation_ready_to_retry(self):
+        unavailable = self.source.with_name('temporarily-unavailable')
+        self.source.rename(unavailable)
+        try:
+            with self.assertRaises(subprocess.CalledProcessError) as failure:
+                self.prepare()
+            self.assertIn('fetch', failure.exception.cmd)
+        finally:
+            unavailable.rename(self.source)
+
+        self.assertEqual({entry.name for entry in (self.project / 'third_party').iterdir()}, {'pins.toml'})
+        destination = self.prepare()
+        self.assertEqual(self.git('-C', str(destination), 'rev-parse', 'HEAD').strip(), self.commit)
+        for name, expected in self.payload.items():
+            self.assertEqual((destination / name).read_bytes(), expected, name)
+
     def test_existing_checkout_local_edit_is_not_rewritten(self):
         destination = self.prepare()
         path = destination / 'source.c'
@@ -75,6 +89,17 @@ class SourceMaterializationTests(unittest.TestCase):
         self.prepare()
         self.assertEqual(path.read_bytes(), changed)
         self.assertEqual(path.stat().st_mtime_ns, before)
+
+    def test_incomplete_checkout_from_older_bootstrap_is_preserved(self):
+        destination = self.project / 'third_party/own'
+        self.git('init', '--quiet', str(destination))
+        self.git('-C', str(destination), 'remote', 'add', 'origin', self.source.resolve().as_posix())
+        marker = destination / 'local-notes.txt'
+        marker.write_bytes(b'owned local notes\n')
+        with self.assertRaisesRegex(SystemExit, 'move this directory aside and retry'):
+            self.prepare()
+        self.assertEqual(marker.read_bytes(), b'owned local notes\n')
+        self.assertFalse((destination / 'source.c').exists())
 
 
 if __name__ == '__main__':
