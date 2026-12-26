@@ -3280,6 +3280,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   medem 53,82 e 60,00 apresentações/s por 6,15 e 5,37 s. A escuta e a
   cadência sustentada em tela cheia seguem abertas.
   [C1151](evidence/macos-metal-window-coreaudio-c1151.json).
+  A reanálise C1189 localiza 29 dos 38 intervalos de dois períodos de
+  GoW I na segunda metade da amostra estável em tela cheia. O recibo
+  confere o ZIP, os estados e os cartões preservados para um novo ensaio.
+  [C1189](evidence/macos-fullscreen-trace-recheck-c1189.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

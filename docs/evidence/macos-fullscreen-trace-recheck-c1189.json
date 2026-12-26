@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "id": "C1189",
+  "date": "2026-12-26",
+  "scope": "Reanalysis of the recorded Metal 2x fullscreen traces and verification of retained replay inputs",
+  "source_evidence": "docs/evidence/macos-metal-window-coreaudio-c1151.json",
+  "source_trace_sha256": "3a9a9ddf44a6e6ef44edbfcf138829b22e5f2abd340e9cc9a2285b8de47f6ed3",
+  "sample": {
+    "start_ms_after_fullscreen_notification": 500,
+    "end_ms_before_fullscreen_exit_request": 250,
+    "midpoint": "temporal midpoint of the eligible interval",
+    "display_period_basis_hz": 60
+  },
+  "internal_scale": 2,
+  "output_dimensions_px": [
+    4480,
+    2520
+  ],
+  "games": {
+    "gow1": {
+      "trial": "gow1-transitions-2",
+      "settled": {
+        "presentations": 332,
+        "seconds": 6.15,
+        "presentation_cadence": 53.821,
+        "one_period_intervals": 293,
+        "two_period_intervals": 38
+      },
+      "first_half": {
+        "presentations": 176,
+        "seconds": 3.067,
+        "presentation_cadence": 57.065,
+        "one_period_intervals": 166,
+        "two_period_intervals": 9
+      },
+      "second_half": {
+        "presentations": 156,
+        "seconds": 3.067,
+        "presentation_cadence": 50.543,
+        "one_period_intervals": 126,
+        "two_period_intervals": 29
+      },
+      "drawable_requests": 331,
+      "nil_drawables": 0,
+      "drawable_acquisition_p99_ms": 28.928
+    },
+    "gow2": {
+      "trial": "gow2-transitions-5",
+      "settled": {
+        "presentations": 323,
+        "seconds": 5.367,
+        "presentation_cadence": 60.0,
+        "one_period_intervals": 322,
+        "two_period_intervals": 0
+      },
+      "first_half": {
+        "presentations": 161,
+        "seconds": 2.667,
+        "presentation_cadence": 60.0,
+        "one_period_intervals": 160,
+        "two_period_intervals": 0
+      },
+      "second_half": {
+        "presentations": 162,
+        "seconds": 2.683,
+        "presentation_cadence": 60.0,
+        "one_period_intervals": 161,
+        "two_period_intervals": 0
+      },
+      "drawable_requests": 322,
+      "nil_drawables": 0,
+      "drawable_acquisition_p99_ms": 11.6
+    }
+  },
+  "retained_replay_inputs": {
+    "gow1.state": {
+      "evidence": "docs/evidence/macos-metal-alpha-package-c1150.json",
+      "member": "retail/gow1/end.state",
+      "sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125"
+    },
+    "gow2.state": {
+      "evidence": "docs/evidence/metal-delivery-offscreen-c1035.json",
+      "member": "checkpoints/gow2/seed.state",
+      "sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12"
+    },
+    "gow1.ps2": {
+      "evidence": "docs/evidence/gow1-athens-balcony-roundtrip-c1149.json",
+      "member": "cards/native.ps2",
+      "sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2"
+    },
+    "gow2.ps2": {
+      "file": ".work/m5-vif-control/2026-12-22/C1125-retail-vif-stop/retained-state/saves/gow2/fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6/card.ps2",
+      "sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+    },
+    "trace.dylib": {
+      "file": ".work/m6-native-window/2026-12-13/C637-hydra-drawable/trace.dylib",
+      "sha256": "d97223b95ecef3351cdfe96365c37183721e50e9593d65da0ecd0480c9722338"
+    },
+    "package": {
+      "file": "dist/ci/macos-arm64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1150/ps2-reloaded-macos-arm64-1798236965523212000.zip",
+      "sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3"
+    }
+  },
+  "recipe": ".work/m6-native-window/2026-12-26/C1189-fullscreen-trace-recheck/recheck.py",
+  "recipe_sha256": "13fb4354874cefca969110d2d3c8ecf792ba492a2e9cf6e6dd656828ea2211da",
+  "limits": [
+    "Each fullscreen sample is a single interval of about six seconds.",
+    "Causal attribution and audible behavior require a new live test.",
+    "The previously staged app bundles were temporary. New runs need restored inputs and runners prepared from the verified package."
+  ]
+}

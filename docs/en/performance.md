@@ -148,6 +148,16 @@ records zero underruns in 2,065 callbacks per run. GS cadence uses roughly
 one-second samples. C537 measures displayed frames with the same package.
 Listening remains open. [Data and commands](../evidence/metal-package-window-coreaudio.json).
 
+### Fullscreen at 4480×2520 from the ARM64 ZIP
+
+C1189 reanalyzes the Metal 2× presentation trace from C1151. The interval
+starts 500 ms after AppKit confirms fullscreen and ends 250 ms before
+the exit request. In GoW I, 38 presentation intervals span two display
+periods. Of those, 29 fall in the second half of the sample. Drawable
+acquisition p99 is 28.93 ms in GoW I and 11.60 ms in GoW II. Both samples
+have zero nil acquisitions. Finding the cause and listening on the device
+require a new run. [C1189](../evidence/macos-fullscreen-trace-recheck-c1189.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

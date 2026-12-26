@@ -150,6 +150,17 @@ usa amostras de cerca de um segundo. O C537 mede os quadros exibidos no
 mesmo pacote. A escuta segue aberta.
 [Dados e comandos](evidence/metal-package-window-coreaudio.json).
 
+### Tela cheia a 4480×2520 no ZIP ARM64
+
+O C1189 reanalisa a apresentação em Metal 2× da rodada C1151. A janela
+de análise começa 500 ms após a confirmação do AppKit e termina 250 ms
+antes do pedido de saída da tela cheia. Em GoW I, 38 intervalos duram
+dois períodos do monitor. Desses, 29 caem na segunda metade da amostra.
+A aquisição de imagens do Metal tem p99 de 28,93 ms em GoW I e 11,60 ms
+em GoW II. Nenhuma aquisição retorna nula nos dois trechos. A causa dos
+atrasos e a escuta requerem uma rodada nova.
+[C1189](evidence/macos-fullscreen-trace-recheck-c1189.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

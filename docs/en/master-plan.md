@@ -3249,6 +3249,10 @@ and full campaigns explicit.
   presentations/s over 6.15 and 5.37 s. Listening and sustained
   fullscreen cadence remain open.
   [C1151](../evidence/macos-metal-window-coreaudio-c1151.json).
+  The C1189 reanalysis finds 29 of GoW I's 38 two-period intervals in
+  the second half of the settled fullscreen sample. The receipt verifies
+  the ZIP, states and cards retained for a new run.
+  [C1189](../evidence/macos-fullscreen-trace-recheck-c1189.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is
