@@ -1971,6 +1971,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   aéreos junto ao rolo, a esteira ainda desloca Kratos cerca de 16 unidades
   em 75 quadros neutros.
   A subida com o bloco segue em validação. [C1267](evidence/gow1-desert-temple-ledge-control-c1267.json).
+  No C1279, ambos passam para trás do bloco e voltam com ele parado.
+  Dois puxões com comandos iguais recuam o bloco. Depois do contorno, os
+  checkpoints preservam a reentrada na alcova. Em uma tentativa anterior,
+  o PCSX2 eleva a magia de 1 a 100 e o Reloaded mantém 1. As duas
+  tentativas dessa rota começam em posições diferentes.
+  [C1279](evidence/gow1-desert-temple-gate-reentry-c1279.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

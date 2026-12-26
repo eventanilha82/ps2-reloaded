@@ -925,6 +925,13 @@ at the foot of the ledge. Both return to the floor after the double jump.
 The C1266 checkpoints retain the earlier block position for the ascent.
 [C1267](../evidence/gow1-desert-temple-ledge-control-c1267.json).
 
+In C1279, both replays pass behind the block in 119 frames with matching
+inputs and finish less than 0.001 units apart. Both return to the front
+with the block in its initial position. Two pulls move it about 81 units
+back along the Z axis. After going around the block, both pass through
+the gate and reach the chest. Refilling during combat and reaching the
+upper ledge remain open. [C1279](../evidence/gow1-desert-temple-gate-reentry-c1279.json).
+
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

@@ -1,0 +1,1253 @@
+{
+  "schema": 1,
+  "id": "C1279",
+  "date": "2026-12-26",
+  "scope": "Paired Desert of Lost Souls temple gate, passage around the stationary block, matched pulls across the gate and chest attempts.",
+  "parents": [
+    "docs/evidence/gow1-desert-temple-roller-control-c1254.json",
+    "docs/evidence/gow1-desert-temple-block-push-c1266.json",
+    "docs/evidence/gow1-desert-temple-ledge-control-c1267.json"
+  ],
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "runner_sha256": {
+    "native": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+    "reference": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "reference_core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+  "stages": {
+    "gate-finish": {
+      "native": {
+        "frame": 6442,
+        "stop": [
+          6443,
+          31700318405,
+          "frame limit reached"
+        ],
+        "position": [
+          2754.767578125,
+          274.06402587890625,
+          6753.87744140625
+        ],
+        "stone": [
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ],
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ],
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ]
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "5e62ba34c71624f6973eba5dc3765d182f14649d625dd2a260bd1abc01bc3c60",
+        "plan": {
+          "anchor": "native-over-crate",
+          "start": 6094,
+          "frames": 348,
+          "axes": [],
+          "presses": [
+            "4:r2:3",
+            "10:r2:3",
+            "16:r2:3",
+            "22:r2:3",
+            "28:r2:3",
+            "34:r2:3",
+            "40:r2:3",
+            "46:r2:3",
+            "52:r2:3",
+            "58:r2:3",
+            "64:r2:3",
+            "70:r2:3",
+            "76:r2:3",
+            "82:r2:3",
+            "88:r2:3",
+            "94:r2:3",
+            "100:r2:3",
+            "106:r2:3",
+            "112:r2:3",
+            "118:r2:3",
+            "124:r2:3",
+            "143:r2:3",
+            "149:r2:3",
+            "155:r2:3",
+            "161:r2:3",
+            "167:r2:3",
+            "173:r2:3",
+            "179:r2:3",
+            "185:r2:3",
+            "191:r2:3",
+            "197:r2:3",
+            "203:r2:3",
+            "209:r2:3",
+            "215:r2:3",
+            "221:r2:3",
+            "227:r2:3",
+            "233:r2:3",
+            "239:r2:3",
+            "245:r2:3",
+            "251:r2:3",
+            "257:r2:3",
+            "263:r2:3",
+            "269:r2:3",
+            "275:r2:3",
+            "281:r2:3",
+            "287:r2:3",
+            "293:r2:3",
+            "299:r2:3"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 6472,
+        "stop": [
+          6472,
+          31842692031,
+          "frame limit reached"
+        ],
+        "position": [
+          2754.757568359375,
+          274.0639953613281,
+          6753.8623046875
+        ],
+        "stone": [
+          [
+            2768.0,
+            275.89190673828125,
+            6815.99951171875
+          ],
+          [
+            2768.0,
+            275.8918762207031,
+            6815.99951171875
+          ],
+          [
+            2768.0,
+            275.8918762207031,
+            6815.99951171875
+          ]
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "ce7ab0c4c2cbfc72657e358ffcf243b76a79ce8d434d7a6c61fde034387f2610",
+        "plan": {
+          "anchor": "reference-over-crate",
+          "start": 6124,
+          "frames": 348,
+          "axes": [],
+          "presses": [
+            "4:r2:3",
+            "10:r2:3",
+            "16:r2:3",
+            "22:r2:3",
+            "28:r2:3",
+            "34:r2:3",
+            "40:r2:3",
+            "46:r2:3",
+            "52:r2:3",
+            "58:r2:3",
+            "64:r2:3",
+            "70:r2:3",
+            "76:r2:3",
+            "82:r2:3",
+            "88:r2:3",
+            "94:r2:3",
+            "100:r2:3",
+            "106:r2:3",
+            "112:r2:3",
+            "118:r2:3",
+            "124:r2:3",
+            "143:r2:3",
+            "149:r2:3",
+            "155:r2:3",
+            "161:r2:3",
+            "167:r2:3",
+            "173:r2:3",
+            "179:r2:3",
+            "185:r2:3",
+            "191:r2:3",
+            "197:r2:3",
+            "203:r2:3",
+            "209:r2:3",
+            "215:r2:3",
+            "221:r2:3",
+            "227:r2:3",
+            "233:r2:3",
+            "239:r2:3",
+            "245:r2:3",
+            "251:r2:3",
+            "257:r2:3",
+            "263:r2:3",
+            "269:r2:3",
+            "275:r2:3",
+            "281:r2:3",
+            "287:r2:3",
+            "293:r2:3",
+            "299:r2:3"
+          ]
+        }
+      },
+      "terminal_player_distance": 0.018147082236729072,
+      "same_relative_commands": true
+    },
+    "crate-hop": {
+      "native": {
+        "frame": 6561,
+        "stop": [
+          6562,
+          32285812685,
+          "frame limit reached"
+        ],
+        "position": [
+          2748.04248046875,
+          275.8919372558594,
+          6866.1494140625
+        ],
+        "stone": [
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ],
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ],
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ]
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "929d11f556305b6132a790a2f48e110950ca27004ea3f12ffe3475dad1785274",
+        "plan": {
+          "anchor": "native-gate-finish",
+          "start": 6442,
+          "frames": 119,
+          "axes": [
+            "2:ly:0:111"
+          ],
+          "presses": [
+            "17:cross:9",
+            "39:cross:9"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 6591,
+        "stop": [
+          6591,
+          32428186311,
+          "frame limit reached"
+        ],
+        "position": [
+          2748.04296875,
+          275.89190673828125,
+          6866.14892578125
+        ],
+        "stone": [
+          [
+            2768.0,
+            275.89190673828125,
+            6815.99951171875
+          ],
+          [
+            2768.0,
+            275.8918762207031,
+            6815.99951171875
+          ],
+          [
+            2768.0,
+            275.8918762207031,
+            6815.99951171875
+          ]
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "435e435d392ca756ba8700029aacdc1d7a943038860f125f49a8399387825333",
+        "plan": {
+          "anchor": "reference-gate-finish",
+          "start": 6472,
+          "frames": 119,
+          "axes": [
+            "2:ly:0:111"
+          ],
+          "presses": [
+            "17:cross:9",
+            "39:cross:9"
+          ]
+        }
+      },
+      "terminal_player_distance": 0.0006912079866275711,
+      "same_relative_commands": true
+    },
+    "crate-hop-back": {
+      "native": {
+        "frame": 7110,
+        "stop": [
+          7111,
+          34986958564,
+          "frame limit reached"
+        ],
+        "position": [
+          2768.430419921875,
+          274.06402587890625,
+          6748.47314453125
+        ],
+        "stone": [
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ],
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ],
+          [
+            2768.0,
+            275.8919372558594,
+            6816.0
+          ]
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "6903c00488ba4e843d02069539347b5b0390bd6454874466c2e77a685cf54ecd",
+        "plan": {
+          "anchor": "native-chest-front-open",
+          "start": 7027,
+          "frames": 83,
+          "axes": [
+            "2:ly:255:74"
+          ],
+          "presses": [
+            "7:cross:9",
+            "28:cross:9"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 7140,
+        "stop": [
+          7140,
+          35129332191,
+          "frame limit reached"
+        ],
+        "position": [
+          2768.427734375,
+          274.0639953613281,
+          6748.46240234375
+        ],
+        "stone": [
+          [
+            2768.0,
+            275.89190673828125,
+            6815.99951171875
+          ],
+          [
+            2768.0,
+            275.8918762207031,
+            6815.99951171875
+          ],
+          [
+            2768.0,
+            275.8918762207031,
+            6815.99951171875
+          ]
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "d2dd51196f7a47d36dc9bf421e65552d049742b2287f5bf74a73e29c8a8d6e3f",
+        "plan": {
+          "anchor": "reference-chest-front-open",
+          "start": 7057,
+          "frames": 83,
+          "axes": [
+            "2:ly:255:74"
+          ],
+          "presses": [
+            "7:cross:9",
+            "28:cross:9"
+          ]
+        }
+      },
+      "terminal_player_distance": 0.011072835482637369,
+      "same_relative_commands": true
+    },
+    "short-pull": {
+      "native": {
+        "frame": 7267,
+        "stop": [
+          7268,
+          35759417401,
+          "frame limit reached"
+        ],
+        "position": [
+          2756.29345703125,
+          274.06402587890625,
+          6745.94287109375
+        ],
+        "stone": [
+          [
+            2758.001953125,
+            275.8919372558594,
+            6772.02294921875
+          ],
+          [
+            2758.001953125,
+            275.8919372558594,
+            6772.02294921875
+          ],
+          [
+            2758.001953125,
+            275.8919372558594,
+            6772.02294921875
+          ]
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "81cc2620d4326a40801ee5b090903372ef81d1d489f2e75bd2d6d61c2e58a093",
+        "plan": {
+          "anchor": "native-crate-hop-back",
+          "start": 7110,
+          "frames": 157,
+          "axes": [
+            "2:ly:0:25",
+            "34:ly:255:111"
+          ],
+          "presses": [
+            "28:r2:120"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 7297,
+        "stop": [
+          7297,
+          35901791031,
+          "frame limit reached"
+        ],
+        "position": [
+          2756.278076171875,
+          274.0639953613281,
+          6745.90234375
+        ],
+        "stone": [
+          [
+            2757.98828125,
+            275.89190673828125,
+            6771.98095703125
+          ],
+          [
+            2757.98828125,
+            275.8918762207031,
+            6771.98095703125
+          ],
+          [
+            2757.98828125,
+            275.8918762207031,
+            6771.98095703125
+          ]
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "d0926ab9b878aec822cfd6774fa41a2857c61b3b1c04193608cd0e2f3c4a1639",
+        "plan": {
+          "anchor": "reference-crate-hop-back",
+          "start": 7140,
+          "frames": 157,
+          "axes": [
+            "2:ly:0:25",
+            "34:ly:255:111"
+          ],
+          "presses": [
+            "28:r2:120"
+          ]
+        }
+      },
+      "terminal_player_distance": 0.04334786451333865,
+      "same_relative_commands": true
+    },
+    "shift-hop": {
+      "native": {
+        "frame": 7506,
+        "stop": [
+          7507,
+          36935326086,
+          "frame limit reached"
+        ],
+        "position": [
+          2737.904052734375,
+          274.06402587890625,
+          6743.37451171875
+        ],
+        "stone": [
+          [
+            2758.001953125,
+            275.8919372558594,
+            6772.02294921875
+          ],
+          [
+            2758.001953125,
+            275.8919372558594,
+            6772.02294921875
+          ],
+          [
+            2758.001953125,
+            275.8919372558594,
+            6772.02294921875
+          ]
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "cecd363fde5858c6308d384e8004a160bac2876fbf96250d0775cb81290d064d",
+        "plan": {
+          "anchor": "native-jump-run-up",
+          "start": 7377,
+          "frames": 129,
+          "axes": [
+            "2:lx:0:11",
+            "14:ly:0:107"
+          ],
+          "presses": [
+            "29:cross:9",
+            "51:cross:9"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 7536,
+        "stop": [
+          7536,
+          37077699711,
+          "frame limit reached"
+        ],
+        "position": [
+          2737.85107421875,
+          274.0639953613281,
+          6743.33251953125
+        ],
+        "stone": [
+          [
+            2757.98828125,
+            275.89190673828125,
+            6771.98095703125
+          ],
+          [
+            2757.98828125,
+            275.8918762207031,
+            6771.98095703125
+          ],
+          [
+            2757.98828125,
+            275.8918762207031,
+            6771.98095703125
+          ]
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor": null,
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "435124c90bf6c2beafdccdc159adce0701b5e75c9b5ce94b1a702bd0e8430d17",
+        "plan": {
+          "anchor": "reference-jump-run-up",
+          "start": 7407,
+          "frames": 129,
+          "axes": [
+            "2:lx:0:11",
+            "14:ly:0:107"
+          ],
+          "presses": [
+            "29:cross:9",
+            "51:cross:9"
+          ]
+        }
+      },
+      "terminal_player_distance": 0.06760227703403267,
+      "same_relative_commands": true
+    },
+    "pull-clear-gate": {
+      "native": {
+        "frame": 7648,
+        "stop": [
+          7649,
+          37633983123,
+          "frame limit reached"
+        ],
+        "position": [
+          2748.83251953125,
+          274.06402587890625,
+          6708.83251953125
+        ],
+        "stone": [
+          [
+            2748.6240234375,
+            274.06402587890625,
+            6735.25732421875
+          ],
+          [
+            2749.197998046875,
+            274.06402587890625,
+            6735.1484375
+          ],
+          [
+            2749.197998046875,
+            274.06402587890625,
+            6735.1484375
+          ]
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor": [
+          2766.236572265625,
+          274.06402587890625,
+          6705.65625
+        ],
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "1dd4739fab3635f8856d3c88763416807fa8492d19ec03ef0d8e4fd8928c6aac",
+        "plan": {
+          "anchor": "native-shift-hop",
+          "start": 7506,
+          "frames": 142,
+          "axes": [
+            "2:lx:0:13",
+            "16:ly:0:8",
+            "34:ly:255:98"
+          ],
+          "presses": [
+            "26:r2:108"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 7678,
+        "stop": [
+          7678,
+          37776356751,
+          "frame limit reached"
+        ],
+        "position": [
+          2748.845458984375,
+          274.0639953613281,
+          6708.82421875
+        ],
+        "stone": [
+          [
+            2748.6396484375,
+            274.0639953613281,
+            6735.25146484375
+          ],
+          [
+            2749.212646484375,
+            274.0639953613281,
+            6735.13818359375
+          ],
+          [
+            2749.212646484375,
+            274.0639953613281,
+            6735.13818359375
+          ]
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor": [
+          2766.0791015625,
+          274.0639953613281,
+          6705.65185546875
+        ],
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "7d1f5291347e2198964e79bede4e6d662dd84969cfa8cbeb3583408c1efa370f",
+        "plan": {
+          "anchor": "reference-shift-hop",
+          "start": 7536,
+          "frames": 142,
+          "axes": [
+            "2:lx:0:13",
+            "16:ly:0:8",
+            "34:ly:255:98"
+          ],
+          "presses": [
+            "26:r2:108"
+          ]
+        }
+      },
+      "terminal_player_distance": 0.015373137215838491,
+      "same_relative_commands": true
+    },
+    "gate-reentry": {
+      "native": {
+        "frame": 8067,
+        "stop": [
+          8068,
+          39695513404,
+          "frame limit reached"
+        ],
+        "position": [
+          2779.2158203125,
+          275.8919372558594,
+          6832.00537109375
+        ],
+        "stone": [
+          [
+            2722.8076171875,
+            274.06402587890625,
+            6735.31396484375
+          ],
+          [
+            2722.80859375,
+            274.06402587890625,
+            6735.31396484375
+          ],
+          [
+            2722.80859375,
+            274.06402587890625,
+            6735.31396484375
+          ]
+        ],
+        "health": 16,
+        "magic": 1,
+        "actor": [
+          2750.923583984375,
+          274.06402587890625,
+          6726.4287109375
+        ],
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "50f919284841ae287b5319374d90b9bd9c98fb15799cf692e8cb640432db8023",
+        "plan": {
+          "anchor": "native-gate-return-x",
+          "start": 7947,
+          "frames": 120,
+          "axes": [
+            "2:ly:0:108"
+          ],
+          "presses": [
+            "9:cross:9",
+            "31:cross:9"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 8097,
+        "stop": [
+          8097,
+          39837887031,
+          "frame limit reached"
+        ],
+        "position": [
+          2782.80078125,
+          275.89190673828125,
+          6831.994140625
+        ],
+        "stone": [
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ],
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ],
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ]
+        ],
+        "health": 18,
+        "magic": 1,
+        "actor": [
+          2738.075927734375,
+          274.0639953613281,
+          6688.2265625
+        ],
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "be622fc4c11cd51a1ff44565325d11acf7bd4b6344a0fa103629dafdcf4d5892",
+        "plan": {
+          "anchor": "reference-gate-return-x",
+          "start": 7977,
+          "frames": 120,
+          "axes": [
+            "2:ly:0:108"
+          ],
+          "presses": [
+            "9:cross:9",
+            "31:cross:9"
+          ]
+        }
+      },
+      "terminal_player_distance": 3.584978528214715,
+      "same_relative_commands": true
+    },
+    "chest-interaction": {
+      "native": {
+        "frame": 8269,
+        "stop": [
+          8270,
+          40689377645,
+          "frame limit reached"
+        ],
+        "position": [
+          2776.136962890625,
+          275.8919372558594,
+          6823.201171875
+        ],
+        "stone": [
+          [
+            2587.0380859375,
+            274.06402587890625,
+            6695.326171875
+          ],
+          [
+            2587.0380859375,
+            274.06402587890625,
+            6695.326171875
+          ],
+          [
+            2587.0380859375,
+            274.06402587890625,
+            6695.326171875
+          ]
+        ],
+        "health": 7,
+        "magic": 1,
+        "actor": [
+          2759.069580078125,
+          275.8919372558594,
+          6835.4931640625
+        ],
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "98ae1abbfbe242e9db7cd2fa0dcd207e84cc5f44863c75c03ee127ae2c6f71dc",
+        "plan": {
+          "anchor": "native-chest-hold",
+          "start": 8059,
+          "frames": 210,
+          "axes": [
+            "2:ly:0:7"
+          ],
+          "presses": [
+            "12:r2:185"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 8215,
+        "stop": [
+          8215,
+          40418461191,
+          "frame limit reached"
+        ],
+        "position": [
+          2787.1796875,
+          275.89190673828125,
+          6824.28955078125
+        ],
+        "stone": [
+          [
+            2588.09912109375,
+            274.0639953613281,
+            6687.09814453125
+          ],
+          [
+            2588.09912109375,
+            274.0639953613281,
+            6687.09814453125
+          ],
+          [
+            2588.09912109375,
+            274.0639953613281,
+            6687.09814453125
+          ]
+        ],
+        "health": 12,
+        "magic": 100,
+        "actor": [
+          2766.498291015625,
+          275.89190673828125,
+          6833.0009765625
+        ],
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "1c06db304a347efeac9db989c96535a6b7542231fff26d13f669127d05f79882",
+        "plan": {
+          "anchor": "reference-chest-hold",
+          "start": 8005,
+          "frames": 210,
+          "axes": [
+            "2:ly:0:7"
+          ],
+          "presses": [
+            "12:r2:185"
+          ]
+        }
+      },
+      "terminal_player_distance": 11.096230686273493,
+      "same_relative_commands": true
+    },
+    "gate-chest": {
+      "native": {
+        "frame": 8288,
+        "stop": [
+          8289,
+          40782859922,
+          "frame limit reached"
+        ],
+        "position": [
+          2745.25146484375,
+          275.8919372558594,
+          6801.3525390625
+        ],
+        "stone": [
+          [
+            2722.8076171875,
+            274.06402587890625,
+            6735.31396484375
+          ],
+          [
+            2722.80859375,
+            274.06402587890625,
+            6735.31396484375
+          ],
+          [
+            2722.80859375,
+            274.06402587890625,
+            6735.31396484375
+          ]
+        ],
+        "health": 13,
+        "magic": 1,
+        "actor": [
+          2767.157470703125,
+          275.8919372558594,
+          6831.287109375
+        ],
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "16cdfb595755290cdbb4509d49dd8acbd979b80ba499d684277871e16b467a13",
+        "plan": {
+          "anchor": "native-gate-reentry",
+          "start": 8067,
+          "frames": 221,
+          "axes": [
+            "2:lx:250:8",
+            "2:ly:101:8",
+            "13:ly:0:5"
+          ],
+          "presses": [
+            "20:r2:185"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 8318,
+        "stop": [
+          8318,
+          40925233551,
+          "frame limit reached"
+        ],
+        "position": [
+          2758.895751953125,
+          275.89190673828125,
+          6819.6259765625
+        ],
+        "stone": [
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ],
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ],
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ]
+        ],
+        "health": 17,
+        "magic": 1,
+        "actor": [
+          2759.293212890625,
+          275.89190673828125,
+          6776.81005859375
+        ],
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "4b1ade02ea691545aea3bb4aecb6a8bd88daed08154fc286645bc4cb6796be85",
+        "plan": {
+          "anchor": "reference-gate-reentry",
+          "start": 8097,
+          "frames": 221,
+          "axes": [
+            "2:lx:250:8",
+            "2:ly:101:8",
+            "13:ly:0:5"
+          ],
+          "presses": [
+            "20:r2:185"
+          ]
+        }
+      },
+      "terminal_player_distance": 22.805374120816225,
+      "same_relative_commands": true
+    },
+    "gate-quick": {
+      "native": {
+        "frame": 8245,
+        "stop": [
+          8246,
+          40571294765,
+          "frame limit reached"
+        ],
+        "position": [
+          2747.529541015625,
+          275.8919372558594,
+          6812.08544921875
+        ],
+        "stone": [
+          [
+            2722.8076171875,
+            274.06402587890625,
+            6735.31396484375
+          ],
+          [
+            2722.80859375,
+            274.06402587890625,
+            6735.31396484375
+          ],
+          [
+            2722.80859375,
+            274.06402587890625,
+            6735.31396484375
+          ]
+        ],
+        "health": 14,
+        "magic": 1,
+        "actor": [
+          2756.76708984375,
+          275.8919372558594,
+          6831.26220703125
+        ],
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "checkpoint_sha256": "eccc378b9722241f107d75ed0d549c40e4363ba31b7a287076d6855b62243414",
+        "plan": {
+          "anchor": "native-gate-reentry",
+          "start": 8067,
+          "frames": 178,
+          "axes": [],
+          "presses": [
+            "1:r2:172"
+          ]
+        },
+        "vu1_interpreted_calls": 0
+      },
+      "reference": {
+        "frame": 8275,
+        "stop": [
+          8275,
+          40713668391,
+          "frame limit reached"
+        ],
+        "position": [
+          2758.909912109375,
+          275.89190673828125,
+          6819.64599609375
+        ],
+        "stone": [
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ],
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ],
+          [
+            2722.8076171875,
+            274.0639953613281,
+            6735.30615234375
+          ]
+        ],
+        "health": 17,
+        "magic": 1,
+        "actor": [
+          2759.2890625,
+          275.89190673828125,
+          6776.7998046875
+        ],
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "checkpoint_sha256": "2b876147874517522ba75476bebd7668e077caa004802c037efbe6fe4e35a666",
+        "plan": {
+          "anchor": "reference-gate-reentry",
+          "start": 8097,
+          "frames": 178,
+          "axes": [],
+          "presses": [
+            "1:r2:172"
+          ]
+        }
+      },
+      "terminal_player_distance": 13.662895567245771,
+      "same_relative_commands": true
+    }
+  },
+  "terminals": {
+    "native": {
+      "stage": "gate-reentry",
+      "frame": 8067,
+      "stop": [
+        8068,
+        39695513404,
+        "frame limit reached"
+      ],
+      "position": [
+        2779.2158203125,
+        275.8919372558594,
+        6832.00537109375
+      ],
+      "health": 16,
+      "magic": 1,
+      "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+      "checkpoint": {
+        "member": "native/terminal/checkpoint.state",
+        "bytes": 44174976,
+        "sha256": "50f919284841ae287b5319374d90b9bd9c98fb15799cf692e8cb640432db8023"
+      },
+      "screen": {
+        "member": "native/terminal/screen.ppm",
+        "bytes": 2752528,
+        "sha256": "cfb46b737788772d354b5d3927d7f16d1622b6d93114d8c77bbed19dcb3c536c"
+      },
+      "screen_is_15_frames_before_terminal": false
+    },
+    "reference": {
+      "stage": "gate-reentry",
+      "frame": 8097,
+      "stop": [
+        8097,
+        39837887031,
+        "frame limit reached"
+      ],
+      "position": [
+        2782.80078125,
+        275.89190673828125,
+        6831.994140625
+      ],
+      "health": 18,
+      "magic": 1,
+      "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+      "checkpoint": {
+        "member": "reference/terminal/checkpoint.p2s",
+        "bytes": 16685956,
+        "sha256": "be622fc4c11cd51a1ff44565325d11acf7bd4b6344a0fa103629dafdcf4d5892"
+      },
+      "screen": {
+        "member": "reference/terminal/screen.png",
+        "bytes": 227884,
+        "sha256": "fb2364bf641aebcd0e106768a4cebda0c09511855416e7d309399b2fd5a8ffb0"
+      },
+      "screen_is_15_frames_before_terminal": true
+    }
+  },
+  "upper_ledge_reached": false,
+  "protected_inputs_and_cards_unchanged": true,
+  "restored_input_count": 22,
+  "reproduction": {
+    "method": "method/reproduction.md",
+    "ledger": "ledger.json",
+    "terminal_case_storage": "one resumable checkpoint and representative image per runtime",
+    "sequence": [
+      "Extract the method scripts and the reproduction note into a fresh sibling case, and create restored-proofs.json.",
+      "Open one RAM arena and prepare the profiles once.",
+      "Replay the C1266 controls from entry before running early_route.py in the same arena.",
+      "Follow the remaining C1254 gate plans and retain gate-reentry during the chest controls.",
+      "Seal gate-reentry and retire the RAM arena."
+    ]
+  },
+  "limits": [
+    "Isolated replays on a Mac with local commercial inputs. No full-campaign qualification.",
+    "A reference PNG is sampled 15 frames before its terminal state.",
+    "Earlier chest replays can start in different positions or phases and do not isolate a runtime defect."
+  ],
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1279-temple-conveyor-ascent/C1279-temple-conveyor-proof-r2.zip",
+    "sha256": "be770bae434cf27171fa111f6bd8de2eaea07913bd2b31866d5a00ecc111a3ac",
+    "bytes": 36602118,
+    "members": 277
+  },
+  "earlier_chest_attempt": {
+    "start_player_distance": 5.762706090173306,
+    "native_magic_before_after": [
+      1,
+      1
+    ],
+    "reference_magic_before_after": [
+      1,
+      100
+    ]
+  },
+  "retention": {
+    "proof_sha256": "00e916456e61a9ac16adbaa3b07e305b1c2fc284d7e52b9deeee9b9353c2abba",
+    "device": "/dev/disk4",
+    "detached": true,
+    "ram_used_bytes_before_detach": 462364672,
+    "host_free_bytes_after": 81568788480,
+    "receipt": ".work/m5-hydra-phase/2026-12-26/C1279-temple-conveyor-ascent/ram.retired.json"
+  },
+  "block_motion": {
+    "native": {
+      "z_retreat_over_both_pulls": 80.74267578125,
+      "x_change_during_bypass_attempt": -25.397705078125
+    },
+    "reference": {
+      "z_retreat_over_both_pulls": 80.748046875,
+      "x_change_during_bypass_attempt": -25.408447265625
+    }
+  },
+  "proof_reproduction_revision": {
+    "previous_seal_sha256": "00e916456e61a9ac16adbaa3b07e305b1c2fc284d7e52b9deeee9b9353c2abba",
+    "changed_member": "method/reproduction.md",
+    "observation_members_unchanged": 275
+  }
+}

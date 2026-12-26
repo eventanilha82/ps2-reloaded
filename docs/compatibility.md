@@ -926,6 +926,13 @@ com posições a cerca de 0,001 unidade. Ambos voltam ao piso após o
 salto duplo. Os checkpoints C1266 preservam a posição anterior do bloco
 para retomar a subida. [C1267](evidence/gow1-desert-temple-ledge-control-c1267.json).
 
+No C1279, os dois replays passam para trás do bloco em 119 quadros com
+os mesmos comandos, terminando a menos de 0,001 unidade entre si. Ambos
+voltam à frente com o bloco na posição inicial. Dois puxões recuam o
+bloco cerca de 81 unidades no eixo Z. Depois do contorno, ambos passam
+pela grade e chegam à frente do baú. A recarga sob combate e a subida ao
+patamar seguem em validação. [C1279](evidence/gow1-desert-temple-gate-reentry-c1279.json).
+
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

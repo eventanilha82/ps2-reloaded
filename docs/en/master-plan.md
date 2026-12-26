@@ -1958,6 +1958,12 @@ open while independent work may continue.
   aerial attack sequence near the roller, the conveyor still moves Kratos about
   16 units over 75 neutral frames. The ascent using the block remains open.
   [C1267](../evidence/gow1-desert-temple-ledge-control-c1267.json).
+  In C1279, both pass behind the block and return while it stays in place.
+  Two pulls with matching inputs draw the block back. The checkpoints
+  preserve alcove reentry after going around it. In an earlier attempt,
+  PCSX2 raises magic from 1 to 100 and Reloaded stays at 1. The two
+  attempts in that route start from different positions.
+  [C1279](../evidence/gow1-desert-temple-gate-reentry-c1279.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
