@@ -1488,6 +1488,15 @@ bytes diferentes entre eles. O tempo de execução de `MARK` no VIF1 fica
 para a validação em console. As tabelas resumida e detalhada do manual
 divergem sobre `MSCALF` no VIF0. [Manual do EE, pp. 87 e 116](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=87) · [C1215](evidence/vif-unit-commands-c1215.json).
 
+No C1216, o build Metal do C1190 é reutilizado com a troca isolada do
+objeto VIF. GoW I e II repetem a inicialização e a retomada de checkpoints
+com comandos neutros em 2×. Em 12.304 quadros por variante, coincidem
+ciclos, contadores VIF, RAM, áudio PCM, estado final e uma imagem por par.
+Os originais dos cartões e das ISOs conferem por hash. O teste usa SPU2
+do Web Recomp e saída SDL dummy. Os testes de áudio ao vivo e a
+reconstrução dos pacotes de entrega seguem em aberto.
+[C1216](evidence/gow-retail-vif-unit-c1216.json).
+
 ## Tags DMA na fila VIF
 
 Com `CHCR.TTE` no modo source chain, o DMAC entrega ao VIF as duas

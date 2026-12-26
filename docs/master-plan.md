@@ -1950,6 +1950,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A atualização do runtime preserva o AOT e resolve as 16 divergências
   nas 74 observações. A suíte de 570 casos e os 427 controles de estado
   passam. [C1215](evidence/vif-unit-commands-c1215.json).
+  O C1216 compara a versão anterior e a corrigida no boot e na retomada
+  de checkpoints de GoW I e II em Metal 2×. Os 12.304 quadros por
+  variante preservam ciclos, RAM, PCM, estado final e imagens amostradas.
+  [C1216](evidence/gow-retail-vif-unit-c1216.json).
   O C1139 cobre REF, REFS e REFE no MFIFO do VIF1. Quando o consumidor
   alcança o produtor logo após a tag, a carga fica pendente sem marcar
   MEIS, conforme o manual. O teste confere os 784 bytes e o estado

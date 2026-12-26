@@ -1470,6 +1470,14 @@ between the two modes. The captures leave VIF1 `MARK` timing for hardware
 validation. The manual's summary and detailed tables disagree about
 `MSCALF` on VIF0. [EE manual, pp. 87 and 116](https://manuals.plus/m/55bdc71d3aebc33752a7dad6526b78248b6c258294fcf8a3ebed1f010da22365.pdf#page=87) · [C1215](../evidence/vif-unit-commands-c1215.json).
 
+C1216 reuses the C1190 Metal build with only the VIF object replaced.
+GoW I and II repeat boot and checkpoint resume at 2× with neutral input.
+Across 12,304 frames per variant, cycles, VIF counters, RAM, PCM audio,
+final state and one image per pair match. The original cards and ISOs
+match their hashes. The test uses Web Recomp SPU2 and SDL dummy output.
+Live audio testing and rebuilding the delivery packages remain open.
+[C1216](../evidence/gow-retail-vif-unit-c1216.json).
+
 ## DMA tags in the VIF queue
 
 With `CHCR.TTE` enabled in source-chain mode, the DMAC gives VIF the tag's

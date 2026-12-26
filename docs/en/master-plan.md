@@ -1937,6 +1937,10 @@ open while independent work may continue.
   runtime preserves AOT and resolves all 16 differences across the 74
   observations. The 570-case suite and 427 state controls pass.
   [C1215](../evidence/vif-unit-commands-c1215.json).
+  C1216 compares the original and updated VIF during boot and checkpoint
+  resume in GoW I and II at 2× on Metal. Cycles, RAM, PCM, final state and
+  sampled frames match across 12,304 frames per variant.
+  [C1216](../evidence/gow-retail-vif-unit-c1216.json).
   C1139 covers REF, REFS and REFE in VIF1 MFIFO. When the drain catches
   the producer just after the tag, the payload stays pending with MEIS
   clear, as specified by the manual. The test checks all 784 bytes and

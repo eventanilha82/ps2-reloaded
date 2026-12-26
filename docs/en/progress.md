@@ -112,6 +112,9 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   C1215 rejects seven VIF1-only commands on VIF0 before reading payload.
   All 74 observations match after refreshing the runtime with the same
   AOT build. [C1215](../evidence/vif-unit-commands-c1215.json).
+  In C1216, boot and resume in both GoW titles at 2× on Metal match
+  cycles, RAM, PCM, images, states and cards with the fix applied.
+  [C1216](../evidence/gow-retail-vif-unit-c1216.json).
 - **M6 in progress.** Measurements cover 1× through 4× and UHD output.
   Two Lahkesis runs cover window transitions with zero CoreAudio underruns.
   The owner confirmed GoW II startup at 2× in the `9fcb76b` package. The

@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "id": "C1216",
+  "date": "2026-12-26",
+  "runtime_change": "039a439ac86723d78b8b6971f6c08653b08c792c",
+  "baseline": {
+    "package_revision": "266d241",
+    "c1190_proof_archive": ".work/m6-native-window/2026-12-26/C1190-fullscreen-package-seat/C1190-window-runtime-proof.zip",
+    "c1190_proof_sha256": "abd415532985f2d198a8af2f35d03b795eabc74cfd56b9fd47a635734158bf17",
+    "c1190_build_directories_receipt": ".work/m6-native-window/2026-12-26/C1190-fullscreen-package-seat/scratch.retired.json"
+  },
+  "scope": "GoW I and GoW II retail cold-start and checkpoint segments on macOS ARM64, GS/Metal 2x, with Web Recomp SPU2 and SDL dummy audio.",
+  "design": "Reuse the four host objects, AOT archive, renderer, shaders and runtime libraries per game. Verify the control relink __TEXT,__text SHA-256 against the original and use the link maps to confirm the only replacement is vif.cpp.o. Run each pair in separate processes with neutral input and the same ISO, ELF, initial card contents and frozen checkpoint where applicable. Rehash both local disc inputs after the runs.",
+  "pairs": 4,
+  "processes_reaped": 8,
+  "frames_per_variant": 12304,
+  "streamed_bytes": 762957900,
+  "games": {
+    "gow1": {
+      "runner_before_sha256": "f0c10d4f6da442bcbf661c565433c4fa3186c310fab863b5ad5fa22e67d62cb5",
+      "runner_after_sha256": "f82b712c44dc116808806ec12a9b8b4052f05be095a30e730d0ecf790f4c9f72",
+      "relinked_control_text_sha256": "74970b4928ef7ea85645c5640eece2caffac2ccf506a66baf9391a1a0379fe40",
+      "aot_archive_sha256": "8d68076be13a3486059fa40b11713557e413375bce3ae1cb412f653db960263a",
+      "candidate_vif_object_sha256": "3261cfbee412565f71144c4f03ec52089f68712badf744e07afcfbbe4deec2fc",
+      "runtime_vif_before_sha256": "9abbc0049ee422363fd41ef89f593f5f7db27661b7d3056ae595e49251293848",
+      "runtime_vif_after_sha256": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d",
+      "unmodified_inputs_sha256": {
+        "iso": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "elf": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+        "card": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "seed": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125"
+      },
+      "runs": {
+        "cold": {
+          "loaded_frame": null,
+          "saved_frame": 2700,
+          "frames": 2701,
+          "stop": [
+            2701,
+            13289229361,
+            "frame limit reached"
+          ],
+          "interpreted_vu1": 0,
+          "vif0": {
+            "00": 1,
+            "01": 1,
+            "4A": 1,
+            "6C": 1
+          },
+          "vif1_preexisting_commands": {
+            "02": 326984,
+            "03": 326984,
+            "06": 1,
+            "11": 86390,
+            "50": 130762
+          },
+          "audio_sample_frames": 2158496,
+          "rgb": [
+            1024,
+            896
+          ],
+          "matching_sha256": {
+            "ram": "80545269381169750a612b3c9876910ed5c482945dc572b6ba69fbc19e31e9d7",
+            "audio": "2b0233bce06886596585cb089ef5a1f930765062112a85213eb38913d8e9d650",
+            "state": "b5cf05df98016292f8086253c6d3aad80e8a0436a6514734233f01840968cf62",
+            "rgb": "f9fe66d3e436727819f129618d344adb91e38a0a65af4af835fff4a515212874"
+          }
+        },
+        "checkpoint": {
+          "loaded_frame": 2700,
+          "saved_frame": 6300,
+          "frames": 3601,
+          "stop": [
+            6301,
+            31001661367,
+            "frame limit reached"
+          ],
+          "interpreted_vu1": 0,
+          "vif0": {},
+          "vif1_preexisting_commands": {
+            "02": 561756,
+            "03": 561756,
+            "11": 100828,
+            "50": 183651
+          },
+          "audio_sample_frames": 2883680,
+          "rgb": [
+            1024,
+            896
+          ],
+          "matching_sha256": {
+            "ram": "28a370746847f2d7d13f41b4058ea5c9cb4ac6bf560a782954e78c0c986539e4",
+            "audio": "5aacfdc908b6491b1d134fd809cc3429f3311bde31066818121dbcfa7dbfe5e4",
+            "state": "0c083749694c4e9dab2bdd1cb92de9528d5473fbbef7a9269e30bcab71d8f6de",
+            "rgb": "c2a857333f1120595719daca9fda9493ca9398d40c4251117660c1e4e39c19b2"
+          }
+        }
+      }
+    },
+    "gow2": {
+      "runner_before_sha256": "21c38ee5004f9141d70b36b776b0057a565f16e61847120802e431f953885454",
+      "runner_after_sha256": "e0c6af09ff44d705a3e766599e42340bd9d039ceec78fc6237af52412b015ecc",
+      "relinked_control_text_sha256": "fce7201d67d1657e680f9c71179378c33f285501809f0ec7eeaf1a6f2c2e1c48",
+      "aot_archive_sha256": "257a7361ed4f44ec70a288d2f3fe890644da4a56c63572d688f04086c09d89aa",
+      "candidate_vif_object_sha256": "3261cfbee412565f71144c4f03ec52089f68712badf744e07afcfbbe4deec2fc",
+      "runtime_vif_before_sha256": "9abbc0049ee422363fd41ef89f593f5f7db27661b7d3056ae595e49251293848",
+      "runtime_vif_after_sha256": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d",
+      "unmodified_inputs_sha256": {
+        "iso": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "elf": "fd403603be46dea70d130695820d28b3f31de6d7e48484a5f006398a605f7dd6",
+        "card": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "seed": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12"
+      },
+      "runs": {
+        "cold": {
+          "loaded_frame": null,
+          "saved_frame": 2400,
+          "frames": 2401,
+          "stop": [
+            2401,
+            11813193361,
+            "frame limit reached"
+          ],
+          "interpreted_vu1": 0,
+          "vif0": {
+            "00": 1,
+            "01": 1,
+            "4A": 1,
+            "6C": 1
+          },
+          "vif1_preexisting_commands": {
+            "02": 343927,
+            "03": 343927,
+            "06": 1,
+            "11": 60256,
+            "50": 319418
+          },
+          "audio_sample_frames": 1919072,
+          "rgb": [
+            1024,
+            896
+          ],
+          "matching_sha256": {
+            "ram": "9f4beaae8adbe9f90a8c179572fc6e383c767be2794cbfd039da9c13ed7e8ec7",
+            "audio": "b65b83cdc5deefd8ed2a75d9eece7af74849471b13d05a16187a9481efdd3b54",
+            "state": "e25f56a647fa95216118c61c21f642bd896b23bad390f110f24ffdbc9673daf4",
+            "rgb": "dc125af36eb41ab62839889131412cb48c03a77ef41479a8f203fdc26e0898c1"
+          }
+        },
+        "checkpoint": {
+          "loaded_frame": 2400,
+          "saved_frame": 6000,
+          "frames": 3601,
+          "stop": [
+            6001,
+            29525625367,
+            "frame limit reached"
+          ],
+          "interpreted_vu1": 0,
+          "vif0": {},
+          "vif1_preexisting_commands": {
+            "02": 662584,
+            "03": 662584,
+            "11": 188194,
+            "50": 334893
+          },
+          "audio_sample_frames": 2883680,
+          "rgb": [
+            1024,
+            896
+          ],
+          "matching_sha256": {
+            "ram": "ad9fc2c91eca60170a15ed163cb8c8034675fa77e5ccce2cf2cffde45730a15b",
+            "audio": "ffd947bc8b8630e40966eed5adc13e834951310e425b406b354b023f04f24ab6",
+            "state": "79e29a5208367108777efa9b300fbcee4aa0b6b8fcb67943fe92d8ea1ddbf8cb",
+            "rgb": "57c7581910468da8a6e2bddcd3184e34755c0d4442a03c73c5fcfe1806514579"
+          }
+        }
+      }
+    }
+  },
+  "reproduction": [
+    "Use the verified C1190 archive and the original C1190 build directories recorded in its scratch retirement receipt. Verify the original input cards and checkpoints by SHA-256 and provide the same local ISOs.",
+    "Place relink.py, replay.py, verify_inputs.py and seal.py from the private proof in the corresponding .work date and case directory. The relink uses the C742 and C638 link helpers, the archived compile database and the pinned VIF and MFIFO staging recipes.",
+    "Reserve scratch with python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 96 --reserve-mib 35584 --prefix ps2-c1216-metal. Run relink.py, replay.py, verify_inputs.py and seal.py in that order. Compare the stop, VIF command counters and streamed end-state, RAM, PCM and frame hashes."
+  ],
+  "limits": [
+    "The regression covers cold and restored segments with one sampled RGB frame per pair. Full campaigns, sustained progression, live audio, frame pacing and macOS window transitions still require their own acceptance runs.",
+    "Observed VIF0 traffic stayed within its accepted opcode set. C1215 supplies the direct synthetic rejection coverage for the seven VIF1-only opcodes.",
+    "The runners are controlled relinks of the C1190 package-derived build with the C1215 VIF object. The distribution archives still need to incorporate the change."
+  ],
+  "local_proof": {
+    "file": ".work/m5-vif-control/2026-12-26/C1216-metal-unit-commands/C1216-metal-vif-compatibility-proof.zip",
+    "sha256": "72cf0af14ea007789424d504c3d955072384c715d4f25580538120560ecbfbf7",
+    "bytes": 410074,
+    "members": 62
+  },
+  "retention_receipt": ".work/m5-vif-control/2026-12-26/C1216-metal-unit-commands/scratch.retired.json",
+  "local_storage": {
+    "scratch_budget_bytes": 100663296,
+    "scratch_allocated_bytes_moved_to_trash": 74944512,
+    "raw_outputs_retained": 0
+  }
+}

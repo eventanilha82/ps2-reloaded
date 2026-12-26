@@ -113,6 +113,9 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   O C1215 rejeita no VIF0 sete comandos exclusivos do VIF1 antes da
   leitura de payload. São 74 observações conferidas, com zero divergências
   e AOT preservado na atualização. [C1215](evidence/vif-unit-commands-c1215.json).
+  No C1216, o boot e a retomada dos dois GoWs em Metal 2× conferem
+  ciclos, RAM, PCM, imagens, estados e cartões com a correção aplicada.
+  [C1216](evidence/gow-retail-vif-unit-c1216.json).
 - **M6 em andamento.** As medições cobrem 1× a 4× e saída UHD. Lahkesis tem
   duas rodadas com transições de janela e zero faltas do CoreAudio. O
   proprietário confirmou a abertura de GoW II em 2× no pacote `9fcb76b`.
