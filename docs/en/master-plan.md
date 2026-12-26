@@ -1797,6 +1797,9 @@ open while independent work may continue.
   PCSX2 finishes climbing the ladder and advances up the spiral
   staircase. Reloaded advances beside the closed chest in the lower
   canal. The lever and exterior are the next reference checks. [C1198](../evidence/gow1-sewer-spiral-staircase-c1198.json).
+  In the native continuation, the chest restores magic from 1 to 100.
+  Reloaded climbs the barrier, passes the waterfall, and preserves a canal
+  checkpoint before the second ladder with health 16 and magic 100. [C1205](../evidence/gow1-sewer-magic-upper-canal-c1205.json).
   In PCSX2, R2 moves the lever and reveals the remaining stairs.
   The replay takes those stairs outdoors to *The Road to Athens*.
   [PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json). Both

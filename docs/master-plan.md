@@ -1809,6 +1809,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   O PCSX2 termina de subir pelo poço e avança na escada em espiral.
   O Reloaded chega ao lado do baú fechado no canal inferior. A
   alavanca e a saída para o exterior são os próximos pontos na referência. [C1198](evidence/gow1-sewer-spiral-staircase-c1198.json).
+  Na retomada nativa, o baú recupera a magia de 1 a 100. O Reloaded
+  sobe a barreira, passa pela cachoeira e preserva um checkpoint no
+  canal diante da segunda escada, com vida 16 e magia 100. [C1205](evidence/gow1-sewer-magic-upper-canal-c1205.json).
   No PCSX2, R2 aciona a alavanca e revela os últimos degraus.
   O replay sobe ao exterior e confirma *The Road to Athens*.
   [Saída no PCSX2](evidence/gow1-sewer-exterior-reference-c1200.json). Depois,

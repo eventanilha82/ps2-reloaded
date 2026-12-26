@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "id": "C1205",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/gow1-sewer-spiral-staircase-c1198.json",
+  "scope": "GoW I SCUS-97399, Reloaded recovery from the lower canal. Open the chest by holding R2, collect the magic it releases, climb the barrier, pass the waterfall and resume before the second ladder.",
+  "profile": {
+    "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "renderer": "GS/Metal 2× headless",
+    "spu2": "pcsx2",
+    "audio": "SDL dummy"
+  },
+  "original_inputs_and_card_preserved": true,
+  "all_process_groups_reaped": true,
+  "stages": [
+    {
+      "id": "C1203",
+      "initial_checkpoint": "4aa10160b743db78fc225f27c410d3a3c4512b085519e0e6fc1a6d26ae40eb38",
+      "runs": {
+        "native-chest-front": {
+          "anchor": "last-checkpoint",
+          "stop": [
+            19237,
+            94648333687,
+            "frame limit reached"
+          ],
+          "position": [
+            -3655.139892578125,
+            -23.998794555664062,
+            -2006.215576171875
+          ],
+          "health_before": 39,
+          "health_after": 39,
+          "magic_before": 1,
+          "magic_after": 1,
+          "previews": [
+            "native/native-chest-front/frame_19221.ppm"
+          ]
+        },
+        "native-chest-use": {
+          "anchor": "native-chest-front",
+          "stop": [
+            19411,
+            95504434565,
+            "frame limit reached"
+          ],
+          "position": [
+            -3669.421630859375,
+            -23.998685836791992,
+            -2010.74853515625
+          ],
+          "health_before": 39,
+          "health_after": 39,
+          "magic_before": 1,
+          "magic_after": 1,
+          "previews": [
+            "native/native-chest-use/frame_19355.ppm"
+          ]
+        },
+        "native-canal-bend": {
+          "anchor": "native-chest-use",
+          "stop": [
+            19736,
+            97103473563,
+            "frame limit reached"
+          ],
+          "position": [
+            -4031.13330078125,
+            -23.996030807495117,
+            -2303.158935546875
+          ],
+          "health_before": 39,
+          "health_after": 39,
+          "magic_before": 1,
+          "magic_after": 100,
+          "previews": [
+            "native/native-canal-bend/frame_19435.ppm",
+            "native/native-canal-bend/frame_19500.ppm"
+          ]
+        },
+        "native-vine-wall": {
+          "anchor": "native-canal-bend",
+          "stop": [
+            20061,
+            98702512562,
+            "frame limit reached"
+          ],
+          "position": [
+            -4087.400390625,
+            -23.333498001098633,
+            -2737.925048828125
+          ],
+          "health_before": 39,
+          "health_after": 39,
+          "magic_before": 100,
+          "magic_after": 100,
+          "previews": [
+            "native/native-vine-wall/frame_20020.ppm"
+          ]
+        }
+      },
+      "continuation": {
+        "checkpoint": {
+          "member": "native/native-vine-wall/end.state",
+          "sha256": "d5a354fe736ec3f7af41d27e6a9698e76db0059de32a59729eca4cbcec10654c",
+          "bytes": 44717376,
+          "frame": 20060
+        },
+        "stop": [
+          20061,
+          98702512562,
+          "frame limit reached"
+        ],
+        "position": [
+          -4087.400390625,
+          -23.333498001098633,
+          -2737.925048828125
+        ],
+        "card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+        "health": 39,
+        "magic": 100
+      },
+      "verified_captures": 20,
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1203-native-sewer-recovery/C1203-native-sewer-recovery-proof.zip",
+        "sha256": "478069bc8108f8f38909a5277e7580e3bf410224b16aab7e93b64c55f77692ef",
+        "bytes": 23141120,
+        "members": 24
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1203-native-sewer-recovery/scratch.retired.json",
+        "source_prefix": "ps2-c1203-sewer.",
+        "allocated_bytes_moved_to_trash": 360849408,
+        "lease_budget_mib": 420
+      }
+    },
+    {
+      "id": "C1205",
+      "initial_checkpoint": "d5a354fe736ec3f7af41d27e6a9698e76db0059de32a59729eca4cbcec10654c",
+      "runs": {
+        "native-vines-align": {
+          "anchor": "last-checkpoint",
+          "stop": [
+            20336,
+            100055545565,
+            "frame limit reached"
+          ],
+          "position": [
+            -4073.646240234375,
+            79.99998474121094,
+            -2906.988525390625
+          ],
+          "health_before": 39,
+          "health_after": 39,
+          "magic_before": 100,
+          "magic_after": 100,
+          "previews": [
+            "native/native-vines-align/frame_20185.ppm",
+            "native/native-vines-align/frame_20240.ppm"
+          ]
+        },
+        "native-upper-canal": {
+          "anchor": "native-vines-align",
+          "stop": [
+            20746,
+            102072794765,
+            "frame limit reached"
+          ],
+          "position": [
+            -4476.5751953125,
+            72.00283813476562,
+            -3482.845703125
+          ],
+          "health_before": 39,
+          "health_after": 39,
+          "magic_before": 100,
+          "magic_after": 100,
+          "previews": [
+            "native/native-upper-canal/frame_20746.ppm"
+          ]
+        },
+        "native-waterfall-ladder": {
+          "anchor": "native-upper-canal",
+          "stop": [
+            21091,
+            103770236165,
+            "frame limit reached"
+          ],
+          "position": [
+            -4707.4541015625,
+            72.00404357910156,
+            -3324.610595703125
+          ],
+          "health_before": 39,
+          "health_after": 24,
+          "magic_before": 100,
+          "magic_after": 100,
+          "previews": [
+            "native/native-waterfall-ladder/frame_20838.ppm"
+          ]
+        },
+        "native-far-ladder": {
+          "anchor": "native-waterfall-ladder",
+          "stop": [
+            21456,
+            105566079964,
+            "frame limit reached"
+          ],
+          "position": [
+            -5032.8642578125,
+            72.46495056152344,
+            -3286.099853515625
+          ],
+          "health_before": 24,
+          "health_after": 16,
+          "magic_before": 100,
+          "magic_after": 100,
+          "previews": [
+            "native/native-far-ladder/frame_21389.ppm"
+          ]
+        }
+      },
+      "continuation": {
+        "checkpoint": {
+          "member": "native/native-far-ladder/end.state",
+          "sha256": "0bf5d0e0508643f12f4f10ed2ac108f1df6cf107a0eeea9c83a0444b67cd5b53",
+          "bytes": 44512299,
+          "frame": 21455
+        },
+        "stop": [
+          21456,
+          105566079964,
+          "frame limit reached"
+        ],
+        "position": [
+          -5032.8642578125,
+          72.46495056152344,
+          -3286.099853515625
+        ],
+        "card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+        "health": 16,
+        "magic": 100
+      },
+      "verified_captures": 21,
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1205-native-sewer-vines/C1205-native-sewer-vines-proof.zip",
+        "sha256": "5aaf359d9aef089325bb9f3ad0768f371dd9f3892c4ebda020f43ec54aafdea7",
+        "bytes": 24160886,
+        "members": 24
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1205-native-sewer-vines/scratch.retired.json",
+        "source_prefix": "ps2-c1205-vines.",
+        "allocated_bytes_moved_to_trash": 365596672,
+        "lease_budget_mib": 390
+      }
+    }
+  ],
+  "reproduction": [
+    "Keep the C1198 proof, original read-only inputs, C1180 private card proof, pinned runner and layered replay scripts.",
+    "Copy route.py, seal.py, selection.json and the listed input plans from method/ into fresh sibling case directories under the same local evidence root. Start C1203 from C1198. For a fresh paired replay, point PRIOR in C1205 route.py to the new C1203 case so it reads the new continuation.json.",
+    "For each stage use python3 -B scripts/validation_scratch.py reserve with the recorded prefix, budget and a 35840 MiB free floor. Run python3 -B route.py prepare in the case.",
+    "Run python3 -B route.py native PLAN for the names in selection.json in order. Run python3 -B seal.py and verify the retained index."
+  ],
+  "remaining_scope": [
+    "Second ladder ascent from this checkpoint, native sewer exit and campaign timing."
+  ]
+}
