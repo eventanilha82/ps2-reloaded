@@ -745,6 +745,8 @@ amostras iniciais. A queda ocorre nos dois modos de EE do PCSX2.
 Com o salto no mesmo quadro relativo, ambos caem nas três
 aproximações, incluindo a borda cerca de 40 unidades mais baixa.
 [C1166](evidence/gow1-athens-oracle-wheel-height-c1166.json).
+Os dois runtimes cruzam a segunda roda em tempos distintos e passam
+pelo conjunto largo. [C1167](evidence/gow1-athens-oracle-wheel-crossings-c1167.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

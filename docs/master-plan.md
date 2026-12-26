@@ -1706,6 +1706,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   A subida inicial leva à mesma altura da rota neutra na borda.
   Os dois runtimes caem nas três rotas testadas.
   [C1166](evidence/gow1-athens-oracle-wheel-height-c1166.json).
+  No C1167, o PCSX2 passa pela segunda roda com esperas de 54 e
+  60 quadros antes do salto. O Reloaded cai com essas mesmas esperas
+  e já havia passado com a entrada do C1163. A partir de checkpoints
+  próprios, ambos passam pelo conjunto largo com 60 quadros de espera
+  e sobem as trepadeiras seguintes.
+  [C1167](evidence/gow1-athens-oracle-wheel-crossings-c1167.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

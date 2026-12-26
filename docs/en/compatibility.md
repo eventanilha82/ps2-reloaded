@@ -746,6 +746,8 @@ samples. The fall occurs in both PCSX2 EE modes.
 With the jump at the same relative frame, both runtimes fall on the three
 approach routes, including the edge position about 40 units lower.
 [C1166](../evidence/gow1-athens-oracle-wheel-height-c1166.json).
+Both runtimes cross the second wheel with different jump timings and
+pass the wide wheel set. [C1167](../evidence/gow1-athens-oracle-wheel-crossings-c1167.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

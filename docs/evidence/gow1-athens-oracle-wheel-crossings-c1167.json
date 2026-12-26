@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "id": "C1167",
+  "date": "2026-12-26",
+  "base_commit": "f371f7b4e9877f3729615b57f6776507957ecc58",
+  "parent": "docs/evidence/gow1-athens-oracle-wheel-height-c1166.json",
+  "initial_replay_input": "docs/evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json",
+  "native_wide_replay_input": "docs/evidence/gow1-athens-oracle-second-wheel-c1163.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare the timing of the second-wheel crossing and continue each runtime through the wide wheel set to the vines beyond it.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "verified_capture_hashes": 77,
+  "reference_delay_samples": {
+    "12": {
+      "frame": 18929,
+      "stop": [
+        18929,
+        93132628179,
+        "frame limit reached"
+      ],
+      "span": 76,
+      "position": [
+        -296.660400390625,
+        129.63160705566406,
+        -1035.712890625
+      ]
+    },
+    "36": {
+      "frame": 18953,
+      "stop": [
+        18953,
+        93250711059,
+        "frame limit reached"
+      ],
+      "span": 100,
+      "position": [
+        -296.63726806640625,
+        129.5369110107422,
+        -1009.4996337890625
+      ]
+    },
+    "60": {
+      "frame": 18977,
+      "stop": [
+        18977,
+        93368793939,
+        "frame limit reached"
+      ],
+      "span": 124,
+      "position": [
+        -300.1485900878906,
+        294.1222839355469,
+        -1017.1128540039062
+      ]
+    }
+  },
+  "matched_delay_frames": [
+    54,
+    60,
+    66
+  ],
+  "position_observations": {
+    "native": {
+      "wheel-paired-60": {
+        "frame": 43056,
+        "stop": [
+          43057,
+          211845592084,
+          "frame limit reached"
+        ],
+        "span": 220,
+        "position": [
+          -274.4000244140625,
+          -56.77595520019531,
+          -1002.1058959960938
+        ]
+      },
+      "wheel-paired-54": {
+        "frame": 43050,
+        "stop": [
+          43051,
+          211816071365,
+          "frame limit reached"
+        ],
+        "span": 214,
+        "position": [
+          -274.4000244140625,
+          -57.34435272216797,
+          -1004.1075439453125
+        ]
+      },
+      "wheel-paired-66": {
+        "frame": 43062,
+        "stop": [
+          43063,
+          211875112803,
+          "frame limit reached"
+        ],
+        "span": 226,
+        "position": [
+          -274.4000244140625,
+          -56.81683349609375,
+          -1004.1105346679688
+        ]
+      },
+      "wheel-native-wide-wait": {
+        "frame": 43452,
+        "stop": [
+          43453,
+          213793959606,
+          "frame limit reached"
+        ],
+        "span": 220,
+        "position": [
+          -300.1488342285156,
+          267.8559875488281,
+          -889.2471923828125
+        ]
+      },
+      "wheel-native-tall-vines": {
+        "frame": 43706,
+        "stop": [
+          43707,
+          215043670084,
+          "frame limit reached"
+        ],
+        "span": 254,
+        "position": [
+          -300.1488342285156,
+          347.0778503417969,
+          -850.4700927734375
+        ]
+      }
+    },
+    "pcsx2": {
+      "wheel-paired-54": {
+        "frame": 19067,
+        "stop": [
+          19067,
+          93811604739,
+          "frame limit reached"
+        ],
+        "span": 214,
+        "position": [
+          -300.1485900878906,
+          296.73077392578125,
+          -1017.1096801757812
+        ]
+      },
+      "wheel-paired-66": {
+        "frame": 19079,
+        "stop": [
+          19079,
+          93870646179,
+          "frame limit reached"
+        ],
+        "span": 226,
+        "position": [
+          -274.3999938964844,
+          -56.897117614746094,
+          -1004.1069946289062
+        ]
+      },
+      "wheel-ref-wide-edge": {
+        "frame": 19253,
+        "stop": [
+          19253,
+          94726747059,
+          "frame limit reached"
+        ],
+        "span": 180,
+        "position": [
+          -300.1481018066406,
+          276.1737365722656,
+          -967.8795776367188
+        ]
+      },
+      "wheel-ref-wide-now": {
+        "frame": 19413,
+        "stop": [
+          19413,
+          95513966259,
+          "frame limit reached"
+        ],
+        "span": 160,
+        "position": [
+          -270.7190856933594,
+          139.11181640625,
+          -880.2279663085938
+        ]
+      },
+      "wheel-ref-wide-wait": {
+        "frame": 19473,
+        "stop": [
+          19473,
+          95809173459,
+          "frame limit reached"
+        ],
+        "span": 220,
+        "position": [
+          -300.14886474609375,
+          246.379150390625,
+          -889.3746337890625
+        ]
+      },
+      "wheel-ref-tall-vines": {
+        "frame": 19727,
+        "stop": [
+          19727,
+          97058883939,
+          "frame limit reached"
+        ],
+        "span": 254,
+        "position": [
+          -300.1488342285156,
+          346.22344970703125,
+          -854.7513427734375
+        ]
+      },
+      "wheel-ref-vines-left": {
+        "frame": 19925,
+        "stop": [
+          19925,
+          98033067699,
+          "frame limit reached"
+        ],
+        "span": 198,
+        "position": [
+          -300.1488342285156,
+          328.910888671875,
+          -788.1238403320312
+        ]
+      },
+      "wheel-paired-60": {
+        "frame": 19073,
+        "stop": [
+          19073,
+          93841125459,
+          "frame limit reached"
+        ],
+        "span": 220,
+        "position": [
+          -300.1485900878906,
+          294.1164245605469,
+          -1017.1128540039062
+        ]
+      }
+    }
+  },
+  "verified_routes": {
+    "second_wheel_reloaded": "C1163 matched-input comparison, Reloaded lands on the vines.",
+    "second_wheel_pcsx2": "54 and 60 neutral frames at the C1164 edge, with 160 frames of jump replay.",
+    "wide_wheels": "60 neutral frames in both runtimes from their own saved approaches.",
+    "exit": "Both climb the tall vines. The PCSX2 replay also reaches the next lateral section with 38 displayed in the last capture."
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "wheel-native-wide-wait": {
+        "member": "native/wheel-native-wide-wait/end.state",
+        "sha256": "46f15eee536a2e2aa72b80e91d4504162649dca6b0fd6872825854538274c220",
+        "bytes": 45449527,
+        "frame": 43452
+      },
+      "wheel-native-tall-vines": {
+        "member": "native/wheel-native-tall-vines/end.state",
+        "sha256": "801fad9d96cf3d702adb9a46e1a6faeb66004ffb1ac95f54817a64f7cc1f8e48",
+        "bytes": 45311633,
+        "frame": 43706
+      }
+    },
+    "pcsx2": {
+      "wheel-ref-wide-wait": {
+        "member": "pcsx2/wheel-ref-wide-wait/reference-end.p2s",
+        "sha256": "53efb695edb20b2a5a7e4c640969f85b59f1807fa7968685e3a4f0b7f29f06b2",
+        "bytes": 15694987,
+        "frame": 19473
+      },
+      "wheel-ref-vines-left": {
+        "member": "pcsx2/wheel-ref-vines-left/reference-end.p2s",
+        "sha256": "174c00437cf7fdf793e0d032ef71069932cb9833c689dbc30d3809006ce136d5",
+        "bytes": 15678748,
+        "frame": 19925
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1167-oracle-wheel-phase/C1167-oracle-wheel-phase-proof.zip",
+    "sha256": "6c83af036c1597bbd477296ee515d482470226de55d0a23e0b1f43bba507cf84",
+    "bytes": 79840610,
+    "members": 32
+  },
+  "replay": [
+    "Keep the C1163 and C1164 cases and prerequisite scripts at their recorded paths, including .work/m5-hydra-phase/2026-12-04/C404-hydra-advance/play.py and its imported helpers.",
+    "Create a fresh case beside C1164 under .work/m5-hydra-phase/2026-12-20/. Copy the case scripts and named input plans from method/ in the C1167 proof.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1088 --reserve-mib 18432 --prefix ps2-c1167-oracle. and then python3 -B <case>/route.py prepare.",
+    "Run python3 -B <case>/sweep.py. Replay confirmed-delay in native and adjacent-delays in both native and pcsx2 with python3 -B <case>/route.py <side> <plan>.",
+    "Run python3 -B <case>/resume-reference.py, then reference-wide-edge, reference-wide-jumps, reference-rope-approach and reference-along-vines in pcsx2.",
+    "Run python3 -B <case>/resume-native-wide.py, then native-wide-delay and native-rope-approach in native. Run python3 -B <case>/seal.py to verify the resulting snapshots and captures."
+  ],
+  "limits": [
+    "The second-wheel crossings use distinct successful input schedules. The matched delays reproduce different outcomes. The source of that difference remains open.",
+    "The wide-wheel replays use independent starting checkpoints. This proves route progression in both runtimes and leaves timing equivalence open.",
+    "The test covers headless replays with test audio. The rope traversal, rescue and next persistent save remain open."
+  ]
+}
