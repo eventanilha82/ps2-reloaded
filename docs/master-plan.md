@@ -4070,8 +4070,11 @@ esticar a saída não atende ao critério.
   offline. Extração e reparo conferem 1.625 arquivos, preservam os dois
   marcadores de teste e mantêm Direct3D 12 como perfil padrão.
   [C1244](evidence/windows-x86-current-producer-c1244.json).
-  A execução comercial do ZIP ARM64 de `7c521bf` e o MFIFO em WARP
-  no C1244 mantêm aceite próprio.
+  Na VM Windows x86_64 sob TCG, o MFIFO do C1244 chegou à compilação de
+  descoberta nos dois ensaios, com limites de 360 s e 900 s. O segundo
+  limite valeu só para o diagnóstico; as reaberturas em WARP seguem abertas.
+  [C1257–C1259](evidence/windows-x86-warp-build-deadline-c1259.json).
+  A execução comercial do ZIP ARM64 de `7c521bf` mantém aceite próprio.
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

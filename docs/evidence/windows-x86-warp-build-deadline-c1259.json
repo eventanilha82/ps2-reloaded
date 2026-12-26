@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "C1259",
+  "date": "2026-12-26",
+  "revision": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+  "scope": "Limits of the C1244 Windows x86_64 package MFIFO probe in an offline prepared QEMU TCG guest.",
+  "package": {
+    "producer_evidence": "docs/evidence/windows-x86-current-producer-c1244.json",
+    "clean_install_evidence": "docs/evidence/windows-x86-current-clean-consumer-c1244.json",
+    "sha256": "77caaaca37d5f5705c3b415c50c5cbe9ef2dcbd0c3c65217fce40f51c0c26efc",
+    "launcher_sha256": "dbb079e144fd883b74695522b968709ebbcf99d158c36732799272e6cd20d76a",
+    "packaged_probe_sha256": "318d60bab9b3a16eb6ca11b2f4816693d316f635fcadc4229070bc7a5ee12ab8",
+    "inventory_files": 1625
+  },
+  "attempts": {
+    "C1257": {
+      "build_job_limit_seconds": 360,
+      "build_reached": "Discovery executable linked in the Ninja build.",
+      "discovery_runner_bytes": 8086528,
+      "discovery_runner_sha256": "b4d026cff64a6cc5ab4c7051113c8328e09b02a90065179ce23f7ca2a61fd8ca",
+      "linked_vif_object_sha256": "06e22077638737218b3f214d549c8cefb8d0feb04595a1d5cb2dd1bf47f9ac8a",
+      "discovery_log_bytes": 0,
+      "discovery_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "proof": {
+        "path": ".work/m7-closeout/2026-12-26/C1257-windows-warp-prepared/C1257-windows-warp-proof.zip",
+        "sha256": "6e98c754ff7f5993b088eec49338382760cbe97558246da40c4b4ebc926b5a18",
+        "bytes": 54161,
+        "files": 24
+      }
+    },
+    "C1259": {
+      "prepared_cache_files_verified": 13,
+      "original_job_limits_seconds": {
+        "inspect-own": 45,
+        "build-owned-mfifo": 360,
+        "verify-native-cache": 90,
+        "reopen-1x": 45,
+        "reopen-2x": 45
+      },
+      "only_job_limit_changed": "build-owned-mfifo",
+      "diagnostic_build_job_limit_seconds": 900,
+      "build_job_elapsed_seconds": 900.613,
+      "inspect_elapsed_seconds": 0.949,
+      "build_reached": "Discovery compilation with 24 Ninja outputs.",
+      "outer_controller_limit_seconds": 1200,
+      "outer_controller_timed_out": false,
+      "discovery_runner_linked": false,
+      "reopen_jobs_started": false,
+      "guest_shutdown": "guest shut down",
+      "qemu_reaped": true,
+      "read_only_layers_unchanged": true,
+      "new_host_swapouts": 0,
+      "proof": {
+        "path": ".work/m7-closeout/2026-12-26/C1259-windows-warp-tcg-diagnostic/C1259-windows-warp-proof.zip",
+        "sha256": "c65750fa9f0bcec0c887b4492a6c83f59aabe77a1ce289cae1dc35b46ae2142b",
+        "bytes": 44231,
+        "files": 22
+      }
+    }
+  },
+  "stopped_guest_evidence": {
+    "path": ".work/m7-closeout/2026-12-26/C1259-windows-warp-tcg-diagnostic/C1259-stopped-aot-proof.zip",
+    "sha256": "7f40567d978adb984ea6293d234a48b79c313cb4d16e154a02bfe91adf087436",
+    "bytes": 15723,
+    "files": 7
+  },
+  "retention": {
+    "arena_detached": true,
+    "volatile_used_bytes_before_detach": 1362104320
+  },
+  "open": [
+    "D3D12/WARP MFIFO at 1x and 2x on the C1244 ZIP.",
+    "Hosted native CI for the delivery revision and physical x86_64 graphics and audio."
+  ],
+  "reproduction": [
+    "Authenticate the C1244 package and the three private proof ZIPs at their recorded paths.",
+    "Read the original Job log in the C1257 proof and guest/budget.json plus guest/hostlog.zip in C1259.",
+    "Use the stopped guest proof to verify the distinct AOT slots, the linked C1257 PE and empty explore.log, and the C1259 Ninja outputs.",
+    "For a release acceptance run, execute the original scripts/package_mfifo_smoke.py with the Windows Job supervisor on the target architecture and keep its original job limits."
+  ]
+}

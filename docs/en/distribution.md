@@ -55,9 +55,15 @@ launcher and the same source tree as the C1238 TAR.GZ. In a separate
 clean offline Windows VM, first launch, repair and upgrade from C1187
 pass without elevation. The test rejects the mixed manifest, restores
 the previous one to reopen the predecessor and preserves both markers.
-D3D12/WARP execution for this ZIP remains in validation.
 [Producer](../evidence/windows-x86-current-producer-c1244.json) ·
 [Clean VM](../evidence/windows-x86-current-clean-consumer-c1244.json).
+
+On Windows x86_64 under QEMU TCG, the MFIFO probe from the same ZIP hit
+the 360 s build deadline in C1257 and the 900 s diagnostic deadline in
+C1259. The first attempt linked the discovery executable and left an empty
+log. The second stopped before linking. This ZIP still requires the 1× and
+2× Direct3D 12/WARP replays.
+[C1257–C1259](../evidence/windows-x86-warp-build-deadline-c1259.json).
 
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line

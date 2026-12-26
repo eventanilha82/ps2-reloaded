@@ -55,9 +55,15 @@ PE x86-64 e a mesma árvore de fontes do TAR.GZ C1238. Em outra VM
 Windows limpa e offline, passam sem elevação a primeira abertura, o
 reparo e a atualização desde C1187. O teste rejeita o manifesto misto,
 restaura o anterior para reabrir o predecessor e preserva os dois marcadores.
-A execução D3D12/WARP desse ZIP segue em validação.
 [Produtor](evidence/windows-x86-current-producer-c1244.json) ·
 [VM limpa](evidence/windows-x86-current-clean-consumer-c1244.json).
+
+Em Windows x86_64 sob QEMU TCG, a sonda MFIFO do mesmo ZIP atingiu o
+limite de compilação de 360 s no C1257 e o limite de diagnóstico de 900 s
+no C1259. O primeiro ensaio ligou o executável de descoberta, cujo log
+ficou vazio. O segundo parou antes do link. As execuções em 1× e 2× com
+Direct3D 12/WARP desse ZIP seguem pendentes.
+[C1257–C1259](evidence/windows-x86-warp-build-deadline-c1259.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste

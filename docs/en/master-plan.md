@@ -4026,8 +4026,11 @@ stretched output does not satisfy the requirement.
   Extraction and repair verify 1,625 files, preserve both test markers
   and retain Direct3D 12 as the default profile.
   [C1244](../evidence/windows-x86-current-producer-c1244.json).
-  Retail gameplay from the `7c521bf` ARM64 ZIP and MFIFO on WARP
-  in C1244 retain their own acceptance checks.
+  In the Windows x86_64 TCG guest, the C1244 MFIFO probe entered discovery
+  compilation in both attempts, under 360 s and 900 s deadlines. The
+  second deadline applied to the diagnostic only. The WARP reopens are
+  still open. [C1257–C1259](../evidence/windows-x86-warp-build-deadline-c1259.json).
+  Retail gameplay from the `7c521bf` ARM64 ZIP retains its own acceptance check.
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed
