@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "id": "C1234",
+  "date": "2026-12-26",
+  "base_commit": "7c521bf48766c1761e8e09efd68c5bd1b503670d",
+  "scope": "GoW I SCUS-97399. The recovered route releases the second and last Siren souls in both runtimes and crosses the disclosed passage into the temple room.",
+  "parent": "docs/evidence/gow1-desert-compact-recovery-c1233.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "source_checkpoints": {
+    "native": {
+      "member": "runs/native/native-evasive-37693/checkpoint.state",
+      "sha256": "2c5499bea7b904787a36df19eee05accef42122a9436adf23863d21720e40a44",
+      "bytes": 44780431,
+      "frame": 37780
+    },
+    "reference": {
+      "member": "runs/reference/reference-second-approach/checkpoint.p2s",
+      "sha256": "13641100a9e6c78493868cf41a88069f697e8e57a3b0d3eb28128389ae214188",
+      "bytes": 17264110,
+      "frame": 38860
+    }
+  },
+  "milestones": {
+    "second_soul": {
+      "native": {
+        "frame": 42314,
+        "stop": [
+          42315,
+          208194863043,
+          "frame limit reached"
+        ],
+        "position": [
+          1062.20947265625,
+          509.1543273925781,
+          2989.624267578125
+        ],
+        "health": 30,
+        "magic": 1,
+        "actor_field": 9868.0,
+        "preview": {
+          "member": "runs/native/native-second-release/screen.ppm",
+          "sha256": "f092dc1e5e937cfaac4ca09df8c53e5d604e2ca5e317d7950449f459c9b1d7f0",
+          "bytes": 2752528,
+          "frame": 42314
+        }
+      },
+      "reference": {
+        "frame": 44720,
+        "stop": [
+          44720,
+          220027442445,
+          "frame limit reached"
+        ],
+        "position": [
+          1057.2242431640625,
+          520.3475952148438,
+          2678.669921875
+        ],
+        "health": 39,
+        "magic": 1,
+        "actor_field": 9838.0,
+        "preview": {
+          "member": "runs/reference/reference-second-release/screen.png",
+          "sha256": "37d31ba1a06a77726340486a40882e4abb75844c71118429e9f1847c3f78afee",
+          "bytes": 249722,
+          "frame": 44705
+        }
+      }
+    },
+    "final_siren_cue": {
+      "native": {
+        "frame": 42734,
+        "stop": [
+          42735,
+          210261313441,
+          "frame limit reached"
+        ],
+        "position": [
+          1062.189208984375,
+          507.5480041503906,
+          2989.599853515625
+        ],
+        "health": 30,
+        "magic": 1,
+        "actor_field": 148.0,
+        "preview": {
+          "member": "runs/native/native-last-siren-cue/screen.ppm",
+          "sha256": "d19c3ae550609133215064ea8817b137b9a6520e0cbf32208e993ac1e184be07",
+          "bytes": 2752528,
+          "frame": 42734
+        }
+      },
+      "reference": {
+        "frame": 45140,
+        "stop": [
+          45140,
+          222093892845,
+          "frame limit reached"
+        ],
+        "position": [
+          1057.1851806640625,
+          519.2195434570312,
+          2678.617919921875
+        ],
+        "health": 39,
+        "magic": 1,
+        "actor_field": 118.0,
+        "preview": {
+          "member": "runs/reference/reference-last-siren-cue/screen.png",
+          "sha256": "adceae808992354ec31da67ffd4b43ae6f973993b8079b01c319580f72e7bd9a",
+          "bytes": 273659,
+          "frame": 45125
+        }
+      }
+    },
+    "third_soul": {
+      "native": {
+        "frame": 49012,
+        "stop": [
+          49013,
+          241149826801,
+          "frame limit reached"
+        ],
+        "position": [
+          3979.513671875,
+          509.9273376464844,
+          4199.712890625
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor_field": 9868.0,
+        "preview": {
+          "member": "runs/native/native-third-release/screen.ppm",
+          "sha256": "b52978c8d2990336a50c79ba045d373b2d1ccc01600f1d21f23c4ab8c1bf9311",
+          "bytes": 2752528,
+          "frame": 49012
+        }
+      },
+      "reference": {
+        "frame": 51617,
+        "stop": [
+          51617,
+          253961510085,
+          "frame limit reached"
+        ],
+        "position": [
+          3851.270751953125,
+          531.611083984375,
+          4509.66015625
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor_field": 9868.0,
+        "preview": {
+          "member": "runs/reference/reference-third-release/screen.png",
+          "sha256": "34da3405ccf0bae7e1ac618b209c5e993c77322cce8ba2ee8ed777119cb09764",
+          "bytes": 229248,
+          "frame": 51602
+        }
+      }
+    },
+    "path_revealed": {
+      "native": {
+        "frame": 49432,
+        "stop": [
+          49433,
+          243216277203,
+          "frame limit reached"
+        ],
+        "position": [
+          3979.500732421875,
+          509.9273376464844,
+          4199.689453125
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor_field": 9868.0,
+        "preview": {
+          "member": "runs/native/native-door-opening/screen.ppm",
+          "sha256": "0b89d1b44d64d76438c8dedca550f67fc25037195a5c2c23833cb100dc9bcd09",
+          "bytes": 2752528,
+          "frame": 49432
+        }
+      },
+      "reference": {
+        "frame": 52037,
+        "stop": [
+          52037,
+          256027960485,
+          "frame limit reached"
+        ],
+        "position": [
+          3851.22900390625,
+          531.621337890625,
+          4509.609375
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor_field": 9868.0,
+        "preview": {
+          "member": "runs/reference/reference-door-opening/screen.png",
+          "sha256": "802ff8e6307b887bc886c468bff5aa52dbbd445cfd2f5241c9f0410d958738fe",
+          "bytes": 260253,
+          "frame": 52022
+        }
+      }
+    },
+    "temple_room": {
+      "native": {
+        "frame": 52511,
+        "stop": [
+          52512,
+          258365326685,
+          "frame limit reached"
+        ],
+        "position": [
+          2332.144775390625,
+          511.9999084472656,
+          6673.9921875
+        ],
+        "health": 21,
+        "magic": 1,
+        "actor_field": 9868.0,
+        "preview": {
+          "member": "runs/native/native-enter-temple/screen.ppm",
+          "sha256": "afd2db802923e3c63e6c9998e372f64333ae9377e228dd1e2a957bfc51f5676f",
+          "bytes": 2752528,
+          "frame": 52511
+        }
+      },
+      "reference": {
+        "frame": 54835,
+        "stop": [
+          54835,
+          269794456245,
+          "frame limit reached"
+        ],
+        "position": [
+          2332.004638671875,
+          511.9998779296875,
+          6673.81396484375
+        ],
+        "health": 19,
+        "magic": 1,
+        "actor_field": 9868.0,
+        "preview": {
+          "member": "runs/reference/reference-enter-temple/screen.png",
+          "sha256": "3529c50242516c8e58cd3a634dff2ebd2ab45d183d0fcae37be20bd6977fd7bc",
+          "bytes": 298923,
+          "frame": 54820
+        }
+      }
+    }
+  },
+  "terminal": {
+    "native": {
+      "frame": 52511,
+      "stop": [
+        52512,
+        258365326685,
+        "frame limit reached"
+      ],
+      "position": [
+        2332.144775390625,
+        511.9999084472656,
+        6673.9921875
+      ],
+      "health": 21,
+      "magic": 1,
+      "actor_field": 9868.0,
+      "preview": {
+        "member": "runs/native/native-enter-temple/screen.ppm",
+        "sha256": "afd2db802923e3c63e6c9998e372f64333ae9377e228dd1e2a957bfc51f5676f",
+        "bytes": 2752528,
+        "frame": 52511
+      },
+      "checkpoint": {
+        "member": "runs/native/native-enter-temple/checkpoint.state",
+        "sha256": "9d3542b6289adcd34281fa071703f06a8abbc468e1b3910b3a866c58f3d3e5e3",
+        "bytes": 45047900,
+        "frame": 52511
+      }
+    },
+    "reference": {
+      "frame": 54835,
+      "stop": [
+        54835,
+        269794456245,
+        "frame limit reached"
+      ],
+      "position": [
+        2332.004638671875,
+        511.9998779296875,
+        6673.81396484375
+      ],
+      "health": 19,
+      "magic": 1,
+      "actor_field": 9868.0,
+      "preview": {
+        "member": "runs/reference/reference-enter-temple/screen.png",
+        "sha256": "3529c50242516c8e58cd3a634dff2ebd2ab45d183d0fcae37be20bd6977fd7bc",
+        "bytes": 298923,
+        "frame": 54820
+      },
+      "checkpoint": {
+        "member": "runs/reference/reference-enter-temple/checkpoint.p2s",
+        "sha256": "8ae9e6e32c6bfba441fbbce3486db94cae61d380d0083f14c699bfd9e1bc63e2",
+        "bytes": 17659860,
+        "frame": 54835
+      }
+    }
+  },
+  "native_regroup": {
+    "original_segments": 68,
+    "blocks": [
+      {
+        "frame": 40278,
+        "matches": {
+          "state": true,
+          "frame": true
+        },
+        "snapshot_sha256": "2375b6e34119da1c074c455379d48d2c47d96dadf2b08849cb3efcc9f6891f5b",
+        "preview_sha256": "72017e0503b65106c1ca5e19a95bbd4ebecabd2a2be01f305198f0f414dd9c68"
+      },
+      {
+        "frame": 42734,
+        "matches": {
+          "state": true,
+          "frame": true
+        },
+        "snapshot_sha256": "0d47dacc6a93b112c7973dec24308f839fc5cd654252b39f90df7f2d2fb39f86",
+        "preview_sha256": "d19c3ae550609133215064ea8817b137b9a6520e0cbf32208e993ac1e184be07"
+      },
+      {
+        "frame": 44994,
+        "matches": {
+          "state": true,
+          "frame": true
+        },
+        "snapshot_sha256": "82885b34c80158d8e7c60d460263a1ca920ac8f2e640a564a7242945d9cada1f",
+        "preview_sha256": "dd24671e1bafb49dab21114ba70035e3a2d68045e3b52fbdd6966569c4275cc7"
+      },
+      {
+        "frame": 47136,
+        "matches": {
+          "state": true,
+          "frame": true
+        },
+        "snapshot_sha256": "96a3a9098dbac79a74b35f0927faa477ace2f301980ee807ad00e77fc6ed1f9f",
+        "preview_sha256": "382243647d9ff0d3fe51d4fc6ad64731210a6104d4f2f5236256e166f94653fa"
+      }
+    ]
+  },
+  "native_selected_route_interpreted_vu1_calls": 0,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1234-desert-temple-route/C1234-desert-temple-route-proof.zip",
+    "bytes": 45968581,
+    "sha256": "67d7910b9798d8b83478132786a4262c729735a71f926cf0d0a1606f9e48d3da",
+    "members": 1806
+  },
+  "temporary_ram": {
+    "detached": true,
+    "used_bytes_before_detach": 195280896
+  },
+  "validation_environment": "Local Reloaded GS/Metal 2\u00d7 and PCSX2 software 1\u00d7, headless with test audio. PCSX2 previews precede the saved state by 15 guest frames.",
+  "recipe": [
+    "Verify the proof and use a fresh sibling case. Extract the Python files under method/, excluding reference-worker.py. Keep the C1233 proof and retirement receipt, the C1217, C1222 and C1202 proofs and the checked C1217 and C1233 replay methods.",
+    "Copy index.json from the proof to recorded-index.json and restore each selected route plan.json as <label>.json in the case. Run python3 ram_arena.py open and python3 replay.py prepare, with the new case as the script prefix, then python3 reproduce.py from the checkout root.",
+    "The selected commands use ordinary controller input. Compare the stop reasons, recorded HUD values and selected screenshots. The proof also retains the original native segments and their four exact regrouped boundaries.",
+    "To close the replay-only case, write closing-plan.json using the selection in recorded-index.json. Set both alternatives arrays to empty and keep only preview and milestone labels present in the replayed routes. Run python3 seal.py in that case, verify the new proof manifest and run python3 ram_arena.py retire <new proof ZIP in that case>."
+  ],
+  "remaining": "Write and reload the next temple save and continue the campaign qualification in both runtimes.",
+  "matched_entry_controls": [
+    {
+      "native": "native-door-center",
+      "reference": "reference-center-detour",
+      "frames": 170
+    },
+    {
+      "native": "native-through-arch",
+      "reference": "reference-approach-arch",
+      "frames": 181
+    },
+    {
+      "native": "native-arch-side",
+      "reference": "reference-left-of-barrel",
+      "frames": 95
+    },
+    {
+      "native": "native-enter-temple",
+      "reference": "reference-enter-temple",
+      "frames": 205
+    }
+  ],
+  "reference_recovery": {
+    "replayed_segments": 11,
+    "identical_preview_count": 11,
+    "identical_checkpoint_file_count": 0,
+    "terminal_frame": 50023,
+    "health": 27,
+    "actor_field": 9916.0
+  }
+}

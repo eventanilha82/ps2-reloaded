@@ -1890,6 +1890,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No PCSX2, o último bloco diverge no combate. Com a aproximação ajustada,
   o jogo volta ao aviso de duas Sirenes restantes, com 70 de vida.
   [C1233](evidence/gow1-desert-compact-recovery-c1233.json).
+  O C1234 retoma essa rota e confirma a segunda e a terceira almas nos
+  dois runtimes. Os mesmos comandos nos quatro trechos da entrada levam
+  ambos à sala interna do templo, com 21 e 19 de vida. No Reloaded, quatro
+  blocos agrupam 68 trechos de comandos e conservam os hashes de estado e
+  imagem ao fim de cada bloco. [C1234](evidence/gow1-desert-recovered-last-siren-c1234.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

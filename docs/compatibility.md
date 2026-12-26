@@ -887,6 +887,10 @@ Os blocos de comandos do C1233 reproduzem os três pontos nativos byte
 a byte. No PCSX2, o combate do terceiro bloco diverge e é retomado com
 comandos ajustados até o aviso de duas Sirenes restantes.
 [C1233](evidence/gow1-desert-compact-recovery-c1233.json).
+Na rota retomada, os dois liberam a segunda e a terceira almas e veem o
+aviso de que o caminho foi liberado. Os mesmos comandos da entrada levam
+o Reloaded e o PCSX2 à mesma sala interna do templo. Os cartões isolados
+conservam seus hashes. [C1234](evidence/gow1-desert-recovered-last-siren-c1234.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
