@@ -127,7 +127,7 @@ def qualify(project, work, supervisor):
     dmac = stage / 'runtime/src/dmac.cpp'
     saves = state / 'saves' / game / elf_sha
     if (selected != json.loads(receipt.read_text(encoding='utf-8')) or selected['backend'] != backend or
-            selected['spu2'] != 'web-recomp' or Path(artifact['source']).resolve() != iso.resolve() or
+            selected['spu2'] != 'web-recomp' or not Path(artifact['source']).samefile(iso) or
             Path(artifact['save_dir']).resolve() != saves or artifact['elf_sha256'] != elf_sha or
             digest(runner) != artifact['executable_sha256'] or digest(origin) != selected['origin_sha256'] or
             digest(dmac) != json.loads(origin.read_text(encoding='utf-8'))['stage_files']['runtime/src/dmac.cpp'] or

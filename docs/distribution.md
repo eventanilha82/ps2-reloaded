@@ -33,7 +33,11 @@ está em 61 arquivos de documentação.
 O C1235 recompila o ZIP ARM64 com a correção de VIF de `039a439`. A extração
 isolada confere os 5.641 arquivos, a assinatura ad hoc e o reparo da receita
 VIF. Pela CLI extraída, os 74 casos da fixture conferem os 2.496 bytes. A
-execução Metal desse ZIP segue em validação. [C1235](evidence/macos-arm64-vif-package-c1235.json).
+extração com dependências fixadas passa também no MFIFO sintético em Metal
+1× e 2×. Os 784 bytes esperados conferem em cada escala. O verificador do
+MFIFO compara a identidade do arquivo no volume para aceitar as grafias
+Unicode equivalentes do nome da ISO. [C1235](evidence/macos-arm64-vif-package-c1235.json) ·
+[C1236](evidence/macos-arm64-package-metal-mfifo-c1236.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste

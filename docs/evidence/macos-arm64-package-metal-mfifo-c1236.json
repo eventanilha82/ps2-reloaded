@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "C1236",
+  "date": "2026-12-26",
+  "scope": "Boot and reopen an owned MFIFO ISO through the bundled native Metal profile of the C1235 ARM64 ZIP on a prepared Apple Silicon Mac.",
+  "parent": "docs/evidence/macos-arm64-vif-package-c1235.json",
+  "package_revision": "7c521bf48766c1761e8e09efd68c5bd1b503670d",
+  "package_sha256": "399f2668a3bd07ac758a66b81d2c7c1ba2e3502c495eb6909e0ce232424bc1ff",
+  "launcher_sha256": "dde223dfdeaf5d64ffb7091962f67f133ac4b9d0d8a66ca3a4e9f5f3ac4d9d8f",
+  "consumer": {
+    "separate_extraction": true,
+    "native_profile_default": true,
+    "pinned_dependencies_prepared_offline": true,
+    "checkout_read_denied": true,
+    "network_denied_by_consumer_sandbox": true,
+    "renderer": "GS/Metal",
+    "presentation_mode": "headless",
+    "audio_output": "SDL dummy"
+  },
+  "fixture": {
+    "iso_sha256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+    "elf_sha256": "414af2c6c52faf37209d71fe108bfef7e6c4e13f0ad0c402da39404ca5f42f78",
+    "proof_script_sha256": "95907ba1b46a76b11304efaef86d49a8c728e53aae40885ffa96fc72852842ac",
+    "resume_script_sha256": "9c4077f1cb4afbd74b828f36488ba3d53a6818e5f790af0fe6122c3a30415f9c"
+  },
+  "path_identity": {
+    "case": "HFS Unicode normalization of the synthetic ISO filename",
+    "same_file": true,
+    "path_strings_equal": false,
+    "check": "Path.samefile",
+    "cached_build_reused": true
+  },
+  "cached_runner": {
+    "sha256": "0e36055ddccab1cf015e50f16bcef63b41e95ae514e8857f8bb915aee987271f",
+    "origin_sha256": "32247ca1eb730a37157dd16e811ae4a4a58a771bf45741785fe6849fa68ca62e",
+    "dmac_stage_sha256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+    "vif_stage_sha256": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d"
+  },
+  "runs": [
+    {
+      "scale": 1,
+      "frames": 2,
+      "cycles": 11796482,
+      "reason": "frame limit reached",
+      "mailbox_bytes": 784,
+      "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+      "log_SHA256": "e024de7acbbbc9c380af85b298d230fefe3a26e91f1f778a178881317f936fde"
+    },
+    {
+      "scale": 2,
+      "frames": 2,
+      "cycles": 11796482,
+      "reason": "frame limit reached",
+      "mailbox_bytes": 784,
+      "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+      "log_SHA256": "f642c1fe4f7f1995b80486b822299e1ead5605fef0675711339d78f689a3b101"
+    }
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1236-macos-package-metal/C1236-macos-package-metal-proof.zip",
+    "sha256": "3341603690954354916f51b6564da0337bbdb134542248196199878975c9f5f8",
+    "bytes": 51799,
+    "members": 28
+  },
+  "temporary_ram": {
+    "detached": true,
+    "used_bytes_before_detach": 954097664
+  },
+  "recipe": [
+    "Verify the C1235 archive. Restore ram_arena.py from this proof into a fresh case and run python3 -B ram_arena.py open there to create a writable HFS+ volume. Extract the candidate with ditto -x -k and run python3 -B scripts/package_macos.py --verify <extracted package directory>.",
+    "Extract seed-method.py from the proof into a fresh sibling under the same .work/m7-closeout/<date>/ directory. From the checkout, call runpy.run_path(<seed-method.py path>)['seed'] with the extracted package path to populate the local pinned inputs. Then apply the archived consumer sandbox for the current checkout and run the extracted scripts/bootstrap.sh --dependencies-only and ps2-reloaded doctor with REA_NO_FETCH=1.",
+    "With the same sandbox, run the extracted scripts/package_mfifo_smoke.py with --project <extracted package directory> and --work <fresh test directory>. The original C1235 verifier finishes the build and then rejects the HFS spelling of the ISO name. Check that both paths identify the same file.",
+    "Place the archived resume_mfifo.py beside the extraction and run it under the consumer sandbox with the extracted package and the existing test directory as arguments. Check the Metal profile, both stop reasons, mailbox digests and unchanged synthetic card. The checkout verifier now uses filesystem identity for this check.",
+    "After preserving the new receipts and logs in a ZIP with its sha256.json manifest in the new case, run python3 -B ram_arena.py retire <new proof ZIP>."
+  ],
+  "remaining": "Retail game coverage from this exact ZIP, other user machines, the updated x86_64 packages, native CI, physical peripherals and Apple trust for the distribution channel remain open."
+}

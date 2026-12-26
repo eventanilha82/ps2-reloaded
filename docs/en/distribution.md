@@ -33,8 +33,12 @@ documentation files.
 C1235 rebuilds the ARM64 ZIP with the VIF fix from `039a439`. Isolated
 extraction verifies all 5,641 files, the ad hoc signature and VIF recipe
 repair. The extracted CLI passes 74 fixture cases and matches all 2,496
-bytes. Metal execution from this ZIP remains in validation.
-[C1235](../evidence/macos-arm64-vif-package-c1235.json).
+bytes. With the pinned dependencies prepared, the extraction also passes
+the synthetic MFIFO test in Metal at 1× and 2×, matching all 784 expected
+bytes at each scale. The MFIFO verifier compares filesystem identities to
+accept equivalent Unicode spellings of the ISO name.
+[C1235](../evidence/macos-arm64-vif-package-c1235.json) ·
+[C1236](../evidence/macos-arm64-package-metal-mfifo-c1236.json).
 
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line
