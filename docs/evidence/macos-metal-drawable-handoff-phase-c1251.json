@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "id": "C1251",
+  "date": "2026-12-26",
+  "scope": "GoW II in Rhodes, focused fullscreen Metal 2\u00d7, with diagnostic timestamps at BeginPresent and around MetalDrawableHandoff::take.",
+  "previous_trial": "docs/evidence/macos-metal-present-encoder-phase-c1250.json",
+  "profile": {
+    "internal_scale": 2,
+    "drawable_dimensions": [
+      4480,
+      2520
+    ],
+    "diagnostic_drawable_wait_ms": 13
+  },
+  "probe_build": {
+    "original_runner_sha256": "21c38ee5004f9141d70b36b776b0057a565f16e61847120802e431f953885454",
+    "diagnostic_runner_sha256": "15038c58972463426551b1e0c110fac465b2a75696ec8a21e25fbd4b00885c36",
+    "matching_control_text_sha256": "fce7201d67d1657e680f9c71179378c33f285501809f0ec7eeaf1a6f2c2e1c48",
+    "reused_aot_sha256": "257a7361ed4f44ec70a288d2f3fe890644da4a56c63572d688f04086c09d89aa",
+    "reused_host_object_sha256": {
+      "CMakeFiles/ps2run.dir/main.cpp.o": "7fca128498b006cb17a1c7c17a4656db5fe91fd9feb586f2b86e30509fef8699",
+      "CMakeFiles/ps2run.dir/private/tmp/ps2-c1190-fullscreen.4ll2_ckv/gow2/state/builds/native-gow2-266b08b7823c569b-1798269984194526000/host/main.cpp.o": "715aab68ce20dc479388ba0bd7e0531aed8afeeb3ecafd078afc2474a43dc46a",
+      "CMakeFiles/ps2run.dir/private/tmp/ps2-c1190-fullscreen.4ll2_ckv/gow2/state/builds/native-gow2-266b08b7823c569b-1798269984194526000/host/window.cpp.o": "3c0cfedf312576014d33e50a3d9f0ad8aa96cacd1e31133419dee2f62b28335b",
+      "CMakeFiles/ps2run.dir/private/tmp/ps2-c1190-fullscreen.4ll2_ckv/gow2/state/builds/native-gow2-266b08b7823c569b-1798269984194526000/host/macos_window.mm.o": "52be2c38b8b883cbb38f52c0eb2bf77c761f64b22d703057aaf793029c753976"
+    },
+    "device_source_sha256": "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65",
+    "handoff_source_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+    "diagnostic_object_sha256": "97e7a3e4fc50036a24fbecf89ac9e2e21a5d75b920fb734e0fc131018379ff67"
+  },
+  "stop": [
+    6001,
+    29525625367,
+    "frame limit reached"
+  ],
+  "focus_samples": {
+    "focused": 59,
+    "total": 59
+  },
+  "drawables_with_matching_command": 2876,
+  "sample_seconds": 48.233,
+  "presentations_per_second": 59.606,
+  "display_periods_at_60_hz": {
+    "1": 2856,
+    "2": 19
+  },
+  "comparison": {
+    "one_period": {
+      "intervals": 2856,
+      "valid_handoff_markers": 2856,
+      "acquire_to_gs_begin_ms": {
+        "min": -15.586,
+        "median": 0.117,
+        "max": 15.786
+      },
+      "acquire_to_take_return_ms": {
+        "min": 0.003,
+        "median": 0.117,
+        "max": 15.786
+      },
+      "gs_begin_to_take_call_ms": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.003
+      },
+      "take_call_duration_ms": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 15.593
+      },
+      "take_return_to_encoder_ms": {
+        "min": 0.004,
+        "median": 0.006,
+        "max": 0.085
+      },
+      "encoder_to_present_binding_ms": {
+        "min": 0.001,
+        "median": 0.002,
+        "max": 0.032
+      }
+    },
+    "multiple_periods": {
+      "intervals": 19,
+      "valid_handoff_markers": 19,
+      "acquire_to_gs_begin_ms": {
+        "min": 15.943,
+        "median": 17.166,
+        "max": 18.67
+      },
+      "acquire_to_take_return_ms": {
+        "min": 15.943,
+        "median": 17.166,
+        "max": 18.67
+      },
+      "gs_begin_to_take_call_ms": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "take_call_duration_ms": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "take_return_to_encoder_ms": {
+        "min": 0.005,
+        "median": 0.005,
+        "max": 0.009
+      },
+      "encoder_to_present_binding_ms": {
+        "min": 0.001,
+        "median": 0.002,
+        "max": 0.007
+      }
+    }
+  },
+  "long_interval_take_call_max_us": 0.333,
+  "coreaudio": {
+    "runtime_callbacks": 2817,
+    "runtime_underruns": 0,
+    "device": {
+      "coreaudio_device_transport": "coreaudio_device_type_builtin",
+      "coreaudio_device_output": 2,
+      "coreaudio_device_srate": 48000
+    }
+  },
+  "process": {
+    "exit": 0,
+    "observed_locks": 0,
+    "original_inputs_unchanged": true,
+    "test_card_unchanged": true,
+    "default_audio_output_unchanged": true
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1251-drawable-handoff-phase/C1251-drawable-handoff-phase-proof.zip",
+    "sha256": "d907946ad175ac1010d25e5237f1837feeb60b01ddb9e0e78ab6c1175e9794db",
+    "bytes": 289325,
+    "members": 23
+  },
+  "retention": {
+    "ram_capacity_bytes": 301989888,
+    "ram_used_bytes_before_detach": 136687616,
+    "ram_arena_detached": true,
+    "swapouts_delta": 0,
+    "receipt": ".work/m6-native-window/2026-12-26/C1251-drawable-handoff-phase/ram.retired.json"
+  },
+  "reproduction": [
+    "Verify the proof ZIP. For offline analysis, restore method/analyze.py and map trial/ to gow2-fullscreen in a fresh directory. Run python3 -B analyze.py.",
+    "To repeat the trial, extract only the archived Python scripts and command_phase.m into a fresh sibling case beside C1190/C1212. Verify the parked C1190 tree and recorded input and AOT hashes.",
+    "Verify the reproduction_helpers sidecar and retain or restore its five scripts at their listed workspace paths. Retain or restore method/restore.py and method/fullscreen.py from the C1190 proof at the original C1190 case path.",
+    "Compile and sign the ARM64 command_phase.m probe using the C1246 recipe. Run python3 -B ram_arena.py open and python3 -B relink.py. The relink verifies that control text matches the original and replaces only the instrumented Metal object for the game runner.",
+    "Run python3 -B run.py prepare and python3 -B run.py visible with a local console and no PS2 validation VM. Require both AppKit fullscreen transitions, active focus and a normal frame-limit stop.",
+    "Run analyze.py and seal.py. Run python3 -B ram_arena.py retire C1251-drawable-handoff-phase-proof.zip after the proof validates."
+  ],
+  "limits": [
+    "The return from MetalDrawableHandoff::take records delivery to GS. A negative acquire-to-GS-start interval means GS entered BeginPresent before acquisition completed.",
+    "The observed stages localize delays in this diagnostic run. Scheduling cause and retail acceptance have separate checks.",
+    "The trace starts at BeginPresent. The eligible frame, GS queue and host pacing before that call remain unmeasured. This run covers one scene."
+  ],
+  "reproduction_helpers": {
+    "file": ".work/m6-native-window/2026-12-26/C1251-drawable-handoff-phase/C1251-reproduction-helpers.zip",
+    "sha256": "9beeaa9ba67f29e0ab3d6f428e705b7dd380ca2111669391db6ce2bf9ac2551c",
+    "bytes": 16893,
+    "members": 6,
+    "paths": [
+      ".work/m6-native-window/2026-12-15/C742-hydra-fullscreen-wait/relink.py",
+      ".work/m6-native-window/2026-12-13/C639-hydra-wait/relink.py",
+      ".work/m6-native-window/2026-12-13/C638-hydra-prefetch/relink.py",
+      ".work/m6-native-window/2026-12-25/C1151-current-window-coreaudio/seat.py",
+      ".work/m6-native-window/2026-12-25/C1151-current-window-coreaudio/measure.py"
+    ]
+  }
+}

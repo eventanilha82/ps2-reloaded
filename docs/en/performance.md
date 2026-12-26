@@ -235,6 +235,14 @@ is 0.004 ms in both groups. The drawable handoff to GS and the work that
 precedes encoder creation remain unmeasured.
 [C1250](../evidence/macos-metal-present-encoder-phase-c1250.json).
 
+C1251 times `BeginPresent` entry and `take` return in GoW II. In the
+19 two-period intervals, the drawable had been acquired for a median
+of 17.166 ms on entry to `BeginPresent`. The longest `take` call in
+these intervals measures 0.333 µs. The wait before `BeginPresent`
+still needs to be measured across frame submission, the GS queue
+and host scheduling.
+[C1251](../evidence/macos-metal-drawable-handoff-phase-c1251.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

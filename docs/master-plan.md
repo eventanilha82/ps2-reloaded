@@ -3465,6 +3465,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   do encoder `Present` nos intervalos de dois períodos. Da rotulagem
   a `presentDrawable:`, a mediana é 0,004 ms nos dois grupos.
   [C1250](evidence/macos-metal-present-encoder-phase-c1250.json).
+  Nos 19 intervalos longos do C1251 em GoW II, o drawable já estava
+  adquirido havia 17,166 ms na mediana ao entrar em `BeginPresent`.
+  A chamada `take` leva até 0,333 µs nesses intervalos. O envio do frame,
+  a fila do GS e o escalonamento antes dessa entrada seguem em estudo.
+  [C1251](evidence/macos-metal-drawable-handoff-phase-c1251.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

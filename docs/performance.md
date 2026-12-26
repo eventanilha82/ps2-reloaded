@@ -238,6 +238,14 @@ em ambos os grupos. Ainda falta medir a entrega do drawable ao GS e
 o trabalho que antecede a abertura do encoder.
 [C1250](evidence/macos-metal-present-encoder-phase-c1250.json).
 
+O C1251 mede a entrada de `BeginPresent` e o retorno de `take` em GoW II.
+Nos 19 intervalos de dois períodos, o drawable já estava adquirido havia
+17,166 ms na mediana ao entrar em `BeginPresent`. O máximo de `take`
+nesses intervalos é 0,333 µs. A distribuição da espera antes de
+`BeginPresent`, entre o envio do frame, a fila do GS e o escalonamento do
+host, ainda precisa ser medida.
+[C1251](evidence/macos-metal-drawable-handoff-phase-c1251.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables
