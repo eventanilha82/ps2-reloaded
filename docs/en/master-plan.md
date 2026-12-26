@@ -3137,6 +3137,10 @@ and full campaigns explicit.
   On the return to the desert after the first soul, C1221 records 400
   interpreted calls and seven VU1 programs. Recording preserves the
   snapshot and capture hashes. [C1221](../evidence/gow1-desert-second-siren-ambush-c1221.json).
+  C1222 recompiles all seven programs through the current CLI. In a
+  420-frame headless replay with the corrected VIF in both profiles,
+  interpreted calls fall from 400 to zero. State, cycles, EE RAM, PCM,
+  card and all three captures match. [C1222](../evidence/gow1-desert-metal-vu-aot-c1222.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws and VRAM while the main queue waits. The test covers resize and the

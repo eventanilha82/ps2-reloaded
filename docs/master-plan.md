@@ -3169,6 +3169,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   No retorno ao deserto após a primeira alma, o C1221 registra 400 chamadas
   interpretadas e sete programas VU1. A gravação preserva os hashes do
   estado e da captura. [C1221](evidence/gow1-desert-second-siren-ambush-c1221.json).
+  O C1222 recompila os sete programas pela CLI atual. Em 420 quadros
+  sem janela, com o VIF corrigido nos dois perfis, as chamadas interpretadas
+  caem de 400 a zero. Estado, ciclos, RAM do EE, PCM, cartão e as três
+  imagens coincidem. [C1222](evidence/gow1-desert-metal-vu-aot-c1222.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre

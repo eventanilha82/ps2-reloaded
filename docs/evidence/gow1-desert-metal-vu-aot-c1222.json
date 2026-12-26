@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "id": "C1222",
+  "date": "2026-12-26",
+  "base_commit": "5fd713b8c0015d0f7d473a153b568cdec1dbf338",
+  "scope": "GoW I SCUS-97399. Headless GS/Metal 2× on Apple Silicon with the PCSX2 SPU2 mixer and SDL dummy audio. A neutral replay covers the return to the Desert of Lost Souls after the first Siren.",
+  "source_cases": {
+    "runtime_vif": "docs/evidence/gow-retail-vif-unit-c1216.json",
+    "start_checkpoint": "docs/evidence/gow1-desert-siren-first-soul-c1220.json",
+    "same_route_and_recordings": "docs/evidence/gow1-desert-second-siren-ambush-c1221.json",
+    "test_card": "docs/evidence/gow1-athens-battleground-save-c1202.json"
+  },
+  "launcher": {
+    "source_tree": "79345336d1bd9f404cced81639a29917ca65ccd8",
+    "sha256": "be5d6b414b8da78557021bd10295848b233266c50e350649b6ae5ae8ce53a7ee"
+  },
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "corrected_vif_sha256_in_both_profiles": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d",
+  "seed_frame": 21030,
+  "seed_sha256": "594cba8d8ec68a27e626e44319a12f83180b0ed777f90a49ee302b6707614dab",
+  "frames_replayed": 420,
+  "input": "neutral",
+  "test_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "update": {
+    "original_discovery_entries": 550,
+    "new_programs": {
+      "1841D39E2B87EE84_3220.bin": "d4f551741cb2b87e35fa6f9e078dd1f4c39c5cea0d0ae0e84ece9ee21db0cdf0",
+      "2AF7703AB3AB6602_2B80.bin": "92d217a49dc6ecc7783a803b057a6dbfecf73bdabab5d47acb1c11dd22b54f6a",
+      "5AE5E177BB8413EE_2830.bin": "f75674d4e86db883f6b5e9665d3feadadbcacddb2e4b4cd9c4e5e58514425888",
+      "7F039DF57AFAB982_3C10.bin": "42245bb97e55f1a479c588b28e55250786488215927a935dcabbc1840dc896f0",
+      "ADADC5FC06CF3385_3570.bin": "e788302965f454a9e480e6116a3e34a837a99c38745ebb6d179339dda1df8b68",
+      "C9F656DC333D5B55_38C0.bin": "0470c3e88ecad6209205ea15f5c78b579fdeec91096b712baa6f896ef11104de",
+      "D1B0CF285F532E2B_2ED0.bin": "02e51a63f07a52a684625353040e7d10f73420c744b22965e81506dc63e8e9af"
+    },
+    "changed_vu_generated_files": [
+      "vu1_003.cpp",
+      "vu1_004.cpp",
+      "vu1_005.cpp",
+      "vu1_006.cpp",
+      "vu1_007.cpp",
+      "vu1_008.cpp",
+      "vu1_009.cpp",
+      "vu1_010.cpp",
+      "vu1_011.cpp",
+      "vu1_012.cpp",
+      "vu1_013.cpp",
+      "vu1_014.cpp",
+      "vu1_015.cpp",
+      "vu1_016.cpp",
+      "vu1_017.cpp",
+      "vu1_018.cpp",
+      "vu1_019.cpp",
+      "vu1_020.cpp",
+      "vu1_021.cpp",
+      "vu1_022.cpp",
+      "vu1_023.cpp",
+      "vu1_024.cpp",
+      "vu1_025.cpp",
+      "vu1_026.cpp",
+      "vu1_027.cpp",
+      "vu1_028.cpp",
+      "vu1_029.cpp",
+      "vu1_030.cpp",
+      "vu1_031.cpp",
+      "vu1_032.cpp",
+      "vu1_033.cpp",
+      "vu1_034.cpp",
+      "vu1_035.cpp",
+      "vu1_036.cpp",
+      "vu1_037.cpp",
+      "vu1_038.cpp",
+      "vu1_039.cpp",
+      "vu1_040.cpp",
+      "vu1_table.cpp"
+    ],
+    "runtime_header_files": 13,
+    "identical_runtime_stage_files": 88,
+    "identical_metal_files": 3,
+    "host_cmake_stage_path_only": true,
+    "baseline_runner_sha256": "264e03b7d0e5a54796d587c3fd410849cf76bb3df8dc104e0386f7bd15367e46",
+    "updated_runner_sha256": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc"
+  },
+  "baseline": {
+    "stop": [
+      21451,
+      105541479362,
+      "frame limit reached"
+    ],
+    "saved_frame": 21450,
+    "vu_fallbacks": 400,
+    "vu_records": {
+      "1841D39E2B87EE84_3220.bin": {
+        "bytes": 16384,
+        "sha256": "d4f551741cb2b87e35fa6f9e078dd1f4c39c5cea0d0ae0e84ece9ee21db0cdf0"
+      },
+      "2AF7703AB3AB6602_2B80.bin": {
+        "bytes": 16384,
+        "sha256": "92d217a49dc6ecc7783a803b057a6dbfecf73bdabab5d47acb1c11dd22b54f6a"
+      },
+      "5AE5E177BB8413EE_2830.bin": {
+        "bytes": 16384,
+        "sha256": "f75674d4e86db883f6b5e9665d3feadadbcacddb2e4b4cd9c4e5e58514425888"
+      },
+      "7F039DF57AFAB982_3C10.bin": {
+        "bytes": 16384,
+        "sha256": "42245bb97e55f1a479c588b28e55250786488215927a935dcabbc1840dc896f0"
+      },
+      "ADADC5FC06CF3385_3570.bin": {
+        "bytes": 16384,
+        "sha256": "e788302965f454a9e480e6116a3e34a837a99c38745ebb6d179339dda1df8b68"
+      },
+      "C9F656DC333D5B55_38C0.bin": {
+        "bytes": 16384,
+        "sha256": "0470c3e88ecad6209205ea15f5c78b579fdeec91096b712baa6f896ef11104de"
+      },
+      "D1B0CF285F532E2B_2ED0.bin": {
+        "bytes": 16384,
+        "sha256": "02e51a63f07a52a684625353040e7d10f73420c744b22965e81506dc63e8e9af"
+      }
+    },
+    "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+    "runner_sha256": "264e03b7d0e5a54796d587c3fd410849cf76bb3df8dc104e0386f7bd15367e46",
+    "state_sha256": "21334d89dc61c6903c498c2c955424fa0cb2964def95e9cb857906457faabe63",
+    "ee_ram_sha256": "8c4247319b1f2360ddd3a0b9d980767c757b4209c1c4db8bc9360668dc63e951",
+    "captures": {
+      "frame_21150.ppm": "4808d7ee26a064d8f0e4e9564c60eb16ea17b99ea0f643d351846e12176ba4df",
+      "frame_21300.ppm": "c7ab993d6bd2f6183ef73472a2ed9955f1aebfe6c0e555281751b8d0373f59c1",
+      "frame_21450.ppm": "72fc3b78c43367a011a454f8a1a5795957eaa182da0fa0c9e451ce22682744db"
+    },
+    "initial_state_sha256": "594cba8d8ec68a27e626e44319a12f83180b0ed777f90a49ee302b6707614dab",
+    "pcm_sha256": "bb5352f62bb040936b65ebfc582b65009080da082ecd0b18cd4ee23daa542e87",
+    "pcm_format": [
+      2,
+      2,
+      48000,
+      337143
+    ]
+  },
+  "candidate": {
+    "stop": [
+      21451,
+      105541479362,
+      "frame limit reached"
+    ],
+    "saved_frame": 21450,
+    "vu_fallbacks": 0,
+    "vu_records": {},
+    "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+    "runner_sha256": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+    "state_sha256": "21334d89dc61c6903c498c2c955424fa0cb2964def95e9cb857906457faabe63",
+    "ee_ram_sha256": "8c4247319b1f2360ddd3a0b9d980767c757b4209c1c4db8bc9360668dc63e951",
+    "captures": {
+      "frame_21150.ppm": "4808d7ee26a064d8f0e4e9564c60eb16ea17b99ea0f643d351846e12176ba4df",
+      "frame_21300.ppm": "c7ab993d6bd2f6183ef73472a2ed9955f1aebfe6c0e555281751b8d0373f59c1",
+      "frame_21450.ppm": "72fc3b78c43367a011a454f8a1a5795957eaa182da0fa0c9e451ce22682744db"
+    },
+    "initial_state_sha256": "594cba8d8ec68a27e626e44319a12f83180b0ed777f90a49ee302b6707614dab",
+    "pcm_sha256": "bb5352f62bb040936b65ebfc582b65009080da082ecd0b18cd4ee23daa542e87",
+    "pcm_format": [
+      2,
+      2,
+      48000,
+      337143
+    ]
+  },
+  "baseline_origin_sha256": "4a36f7e92558e389f8fa70e4c6135fdba29b4dd799ecb4dd5d0c774e06efe7c3",
+  "identical": [
+    "stop reason and guest cycles",
+    "complete final state",
+    "EE RAM",
+    "three RGB captures",
+    "48 kHz stereo PCM",
+    "memory card"
+  ],
+  "pcm_format": {
+    "channels": 2,
+    "bits_per_sample": 16,
+    "sample_rate_hz": 48000,
+    "samples_per_channel": 337143
+  },
+  "retained_candidate": {
+    "root": "runtime/",
+    "origin_sha256": "be0c5111b222d435306386a6f6ac83be0452f8fba2004de5f3624d65b49bedce",
+    "members": 24
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1222-desert-vu-coverage/C1222-desert-vu-proof.zip",
+    "sha256": "525d527a4c0992f97ba6e5593aa3474dedbe49806968af513a352e26948a9d64",
+    "bytes": 31515011,
+    "members": 66
+  },
+  "storage": {
+    "temporary_ram_bytes": 2147483648,
+    "ram_retirement_receipt": ".work/m6-native-window/2026-12-26/C1222-desert-vu-coverage/ram.retired.json"
+  },
+  "reproduction": [
+    "On the same Mac with the locally held ISO, BIOS and pinned GS source archive, use a clean main checkout at the stated technical tree or a docs-only descendant. Reuse the exact local debug CLI or rebuild it with CARGO_NET_OFFLINE=true scripts/cargo.sh build --locked -p ps2-reloaded and verify its checksum.",
+    "Verify the proof archive and copy method/qualify.py, method/seal.py and method/ram_arena.py into a fresh sibling directory. The preparation reuses the verified C1150 ZIP, C1101 AOT profile, C1142 staging helper, C1143 origin, C1221 source receipt and the C418 replay helper at their recorded workspace locations.",
+    "Run python3 -B ram_arena.py open. Run python3 -B qualify.py prepare, register-cli and freeze-replay as separate commands. Freeze-replay restores the C1220 checkpoint, C1202 test card and C1221 programs directly from the verified archives into the fresh arena. This input restoration was checked byte for byte against the original run.",
+    "For a fresh sibling, verify its staged prior profile with the inputs and invocation pattern in cli/prior-verify-invocation.json, rebasing owned temporary paths to the fresh arena. Run qualify.py baseline, baseline-replay, compile and candidate-replay. Use SDL dummy and capture every 150 frames as defined by the method. The cli/ receipts give the full argument lists.",
+    "The sealed index lists both origins and output hashes. Verify the reproduction using the stop and output checks in qualify.py. The original archive stores the candidate runner, one terminal capture and checkpoint. It retains PCM hashes only."
+  ],
+  "limits": [
+    "Qualification covers this route and profile with VIF C1216 in both runners. The older packaged profile was excluded as a control because its VIF hash differs.",
+    "The baseline records missing programs. C1221 verifies that recording preserves the neutral replay state and capture.",
+    "The measured effect is AOT coverage and output equality in a headless replay. Visible presentation cadence, physical audio and distribution of the final backend remain open."
+  ]
+}
