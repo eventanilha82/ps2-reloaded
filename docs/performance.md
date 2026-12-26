@@ -214,6 +214,14 @@ intervalos de um período têm margem na mesma faixa. A escuta e o aceite
 das transições nos dois jogos continuam em validação.
 [C1246](evidence/macos-metal-focused-command-phase-c1246.json).
 
+Em GoW II, o C1247 repete a medição a 2×, com foco e tela cheia
+confirmados. São 59,42 apresentações/s em 48,23 s e zero faltas nos
+2.817 callbacks contados pelo runtime. Nos 28 intervalos de dois períodos, o
+comando do próximo drawable termina antes do primeiro refresh esperado.
+As margens de conclusão se sobrepõem às dos intervalos de um período.
+A causa da cadência irregular e a escuta nas transições seguem em validação.
+[C1247](evidence/macos-metal-rhodes-focused-command-phase-c1247.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

@@ -211,6 +211,15 @@ one-period intervals have margins in the same range. Listening and
 transition acceptance in both games remain in validation.
 [C1246](../evidence/macos-metal-focused-command-phase-c1246.json).
 
+C1247 repeats the 2× measurement in GoW II with focus and fullscreen
+confirmed. It measures 59.42 presentations/s over 48.23 s and zero
+underruns across 2,817 runtime audio callbacks. The next drawable's
+command finishes before the first expected refresh in all 28 two-period
+intervals. The completion margins overlap with those of one-period
+intervals. The cause of the irregular cadence and listening across
+transitions remain in validation.
+[C1247](../evidence/macos-metal-rhodes-focused-command-phase-c1247.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

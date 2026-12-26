@@ -3413,6 +3413,11 @@ and full campaigns explicit.
   16 two-period intervals, the next drawable's command had completed
   before the first expected refresh.
   [C1246](../evidence/macos-metal-focused-command-phase-c1246.json).
+  In GoW II, C1247 confirms focus and fullscreen at Metal 2×. It measures
+  59.42 presentations/s over 48.23 s with zero CoreAudio underruns. The
+  next drawable command had finished in all 28 two-period intervals.
+  Listening and the cause of the delays remain open.
+  [C1247](../evidence/macos-metal-rhodes-focused-command-phase-c1247.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is
