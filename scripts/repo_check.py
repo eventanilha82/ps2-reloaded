@@ -14,6 +14,11 @@ PRIVATE_ROOTS = {".work", ".cache", ".tools", ".git", ".codex", ".agents", ".aws
 GAME_SUFFIXES = {".iso", ".cso", ".chd", ".elf", ".irx", ".ps2", ".state", ".bin"}
 HOME_PATH = re.compile(r"/(?:Users|home)/[^/\s]+/")
 BINARY_HEADERS = (b"\x7fELF", b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"MZ")
+REVIEWED_IMAGES = {
+    "assets/branding/ps2-reloaded.png": "5aa069cdf7deef1bf5a20755fd1e6001be478878ec99177507fe934ac9961678",
+    "docs/screenshots/god-of-war-athens-4k.png": "b8181da5d1be37a7127bd048532eec7de747c4be5469895b0a9c407f59fe0c4e",
+    "docs/screenshots/god-of-war-ii-rhodes-4k.png": "407da9fa9a59dc43fa325f74b3d938ee01e3945f01fdb91a3458f7b914499cdb",
+}
 TOPICS = (
     "architecture", "rendering", "audio-timing", "development", "credits",
     "research", "master-plan", "compatibility", "progress", "input",
@@ -34,8 +39,7 @@ def publication_errors(name, data):
         errors.append("native executable disguised as source")
     if name == "tests/fixtures/aa1-fragments.json.gz":
         return errors
-    # Project-owned artwork is reviewed by exact bytes; other binaries retain their check.
-    if name == "assets/branding/ps2-reloaded.png" and hashlib.sha256(data).hexdigest() == "5aa069cdf7deef1bf5a20755fd1e6001be478878ec99177507fe934ac9961678":
+    if name in REVIEWED_IMAGES and hashlib.sha256(data).hexdigest() == REVIEWED_IMAGES[name]:
         return errors
     try:
         text = data.decode("utf-8")

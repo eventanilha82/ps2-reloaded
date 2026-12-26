@@ -14,6 +14,10 @@ The [approved preview checklist](master-plan.md#approved-technical-preview-scope
 focuses M5–M7 on the first playable flow and all three packages. The table
 below tracks engineering scope, including the extended M8 tests.
 
+The 3840 × 2160 preview screenshots use 2× internal scale on the M4 Mac.
+The two scenes render at 59.72 and 59.69 presentations/s over 29 seconds.
+[Athens and Rhodes](../evidence/macos-metal-uhd-preview-c1276.json).
+
 ## M5 to M7 checklist
 
 The [master plan](master-plan.md) has 18 open criteria across these three

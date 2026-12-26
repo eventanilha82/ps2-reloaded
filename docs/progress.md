@@ -14,6 +14,10 @@ O [checklist aprovado da prévia](master-plan.md#recorte-aprovado-para-a-prévia
 concentra M5–M7 no fluxo inicial de jogo e nos três pacotes. O quadro abaixo
 acompanha o escopo de engenharia, incluindo os ensaios estendidos da M8.
 
+As capturas da prévia em 3840 × 2160 usam escala interna 2× no Mac com chip
+M4. As duas cenas renderizam a 59,72 e 59,69 apresentações/s por 29 s.
+[Atenas e Rhodes](evidence/macos-metal-uhd-preview-c1276.json).
+
 ## Checklist de M5 a M7
 
 O [plano mestre](master-plan.md) tem 18 critérios abertos nesses três marcos.

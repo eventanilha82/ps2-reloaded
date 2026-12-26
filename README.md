@@ -28,8 +28,20 @@ Jogos, BIOS e cartões de memória ficam fora dos pacotes.
 | Linux x86_64 | Vulkan | TAR.GZ experimental. Validação em VM com Vulkan/Lavapipe. |
 | Windows x86_64 | Direct3D 12 | ZIP experimental. Validação em VM e resultados registrados por revisão. |
 
+### Capturas em 4K no Mac com chip M4
+
+| *God of War* — SCUS_973.99 | *God of War II* — SCUS_974.81 |
+|---|---|
+| ![Kratos no ponto de save do balcão de Atenas](docs/screenshots/god-of-war-athens-4k.png) | ![Kratos ao lado do ponto de save no banho de Rhodes](docs/screenshots/god-of-war-ii-rhodes-4k.png) |
+| **59,72 FPS** · Balcão de Atenas | **59,69 FPS** · Banho de Rhodes |
+
+Capturas diretas da saída Metal em **3840 × 2160**, com escala interna **2×**.
+A fluidez é a taxa de quadros apresentados em 29 segundos de cada cena,
+com intervalo p99 de 16,67 ms, medida antes da leitura da imagem.
+[Método e resultados](docs/evidence/macos-metal-uhd-preview-c1276.json).
+
 Todos os direitos sobre *God of War* e *God of War II*, incluindo o conteúdo
-original dos jogos, pertencem à Sony Interactive Entertainment e aos
+mostrado nas capturas, pertencem à Sony Interactive Entertainment e aos
 respectivos titulares. PS2 Reloaded é um projeto independente.
 [PlayStation — avisos de direitos e marcas](https://www.playstation.com/en-us/legal/copyright-and-trademark-notice/).
 

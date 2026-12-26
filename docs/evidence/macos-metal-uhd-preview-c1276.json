@@ -1,0 +1,99 @@
+{
+  "case": "C1276",
+  "hardware": "Apple M4",
+  "backend": "Metal",
+  "internal_scale": 2,
+  "output_pixels": [
+    3840,
+    2160
+  ],
+  "scope": "Visible gameplay in two started save checkpoints. FPS corresponds to unique CAMetalDrawable presentations.",
+  "method": "Single GPU blit of the same 3840×2160 drawable after the timed interval; presented timestamp verified; lossless PNG with no scaling or overlay.",
+  "package_sha256": "5906d3f016c18bec8a63974a6f135a452ef38c20d3328eae9193985f6902b435",
+  "games": {
+    "gow1": {
+      "scene": "Athens Balcony",
+      "png": {
+        "width": 3840,
+        "height": 2160,
+        "sha256": "b8181da5d1be37a7127bd048532eec7de747c4be5469895b0a9c407f59fe0c4e",
+        "bytes": 3307341,
+        "drawable_id": 1791,
+        "presented_seconds_after_ready": 29.068,
+        "file": "docs/screenshots/god-of-war-athens-4k.png"
+      },
+      "measurement_ends_before_png_readback": true,
+      "presentation": {
+        "eligible_seconds": 29.025,
+        "presentations": 1733,
+        "seconds_between_first_last": 29.0,
+        "cadence_between_first_last": 59.724,
+        "presentations_per_eligible_second": 59.707,
+        "timing": {
+          "p50_ms": 16.667,
+          "p95_ms": 16.667,
+          "p99_ms": 16.667,
+          "max_ms": 33.334
+        },
+        "startup_edge_ms": 1.014,
+        "tail_edge_ms": 24.161
+      },
+      "runner_sha256": "eff69969a1aaf70897b64991402228087ba2bfafe451f6d5d1f35c3447bb1093",
+      "iso_and_test_card_unchanged": true,
+      "stop": [
+        4921,
+        24211895765,
+        "frame limit reached"
+      ],
+      "runtime_audio_underruns_observed": 0,
+      "camera": "scene held at a playable save point"
+    },
+    "gow2": {
+      "scene": "Bath of Rhodes",
+      "png": {
+        "width": 3840,
+        "height": 2160,
+        "sha256": "407da9fa9a59dc43fa325f74b3d938ee01e3945f01fdb91a3458f7b914499cdb",
+        "bytes": 4478911,
+        "drawable_id": 1790,
+        "presented_seconds_after_ready": 29.071,
+        "file": "docs/screenshots/god-of-war-ii-rhodes-4k.png"
+      },
+      "measurement_ends_before_png_readback": true,
+      "presentation": {
+        "eligible_seconds": 29.025,
+        "presentations": 1732,
+        "seconds_between_first_last": 29.0,
+        "cadence_between_first_last": 59.689,
+        "presentations_per_eligible_second": 59.673,
+        "timing": {
+          "p50_ms": 16.667,
+          "p95_ms": 16.667,
+          "p99_ms": 16.667,
+          "max_ms": 33.334
+        },
+        "startup_edge_ms": 3.752,
+        "tail_edge_ms": 20.882
+      },
+      "runner_sha256": "f55a2015a66f59047164127751093e20f3d67010cdae06eb6a7677ff8646d745",
+      "iso_and_test_card_unchanged": true,
+      "stop": [
+        4621,
+        22735859764,
+        "frame limit reached"
+      ],
+      "runtime_audio_underruns_observed": 0,
+      "camera": "scene held at a playable save point"
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1276-preview-uhd/C1276-preview-uhd-proof.zip",
+    "sha256": "9324fb2303dd9f2d5d796089954736512b4c3e6bfcd78d0c5cd8babc7f72a9d7",
+    "bytes": 102361
+  },
+  "not_measured": [
+    "All-game or full-campaign performance",
+    "New window-interface or audio listening acceptance",
+    "Physical GPU on Linux or Windows"
+  ]
+}

@@ -7,6 +7,8 @@
 - **Technical preview:** PT/EN guide for using your own ISO with the Metal,
   Vulkan and Direct3D 12 packages, with validation scope by platform.
   [Installation and scope](docs/en/distribution.md#install-the-technical-preview).
+- **4K screenshots:** gameplay scenes in Athens and Rhodes at 3840 × 2160
+  Metal output and 2× internal scale on M4. [Measurements](docs/evidence/macos-metal-uhd-preview-c1276.json).
 
 - GS source extraction has a 180-second limit on Windows. Preparation
   attempts to remove its temporary directory after success or failure. The
