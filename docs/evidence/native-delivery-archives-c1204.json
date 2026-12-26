@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "C1204",
+  "date": "2026-12-26",
+  "package_revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "package_tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+  "compared_main": "ae0b8a2f41a6d869ebeeb3a845d66075b1cc63e9",
+  "files_checked": 8656,
+  "shared_source_files": 1440,
+  "shared_source_inventory_sha256": "3dfcde344a0870a29b90423eeb5d3c55e08cd21c1cd4de0b776507bbe6fe94d3",
+  "source_paths_differing_from_main": {
+    "documentation": 61,
+    "outside_docs": 0
+  },
+  "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+  "shared_gs_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+  "shared_recipes": {
+    "patches/ps2-web-recomp-dmac-mfifo.toml": "7dcd60ba429e8dbc798fbc72d3d6e04027bf8515e3a273ca4994ce53cb5eda58",
+    "patches/pcsx2-metal-alpha-depth.toml": "dfa5c8ac8ca51e4dd44e30bd7738e70a41447ae2c9b4e9f08bd8c36d00b396f0"
+  },
+  "platforms": [
+    {
+      "evidence": "docs/evidence/macos-metal-alpha-package-c1150.json",
+      "archive": "dist/ci/macos-arm64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1150/ps2-reloaded-macos-arm64-1798236965523212000.zip",
+      "archive_bytes": 51368518,
+      "archive_sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3",
+      "manifest_sha256": "9542b9ff325efa2e85a502faf6194e069f7ee472da9a5b815959277e04cbe5c4",
+      "target": "aarch64-apple-darwin",
+      "backend": "metal",
+      "native_gs_default": true,
+      "package_files": 5567,
+      "checkout_source_files": 1440,
+      "launcher_sha256": "cfa14c3a6e1c1479877b4fc7832e542a2eeda1179ff6f02d652617e38b563f07",
+      "launcher_format": "Mach-O 64-bit ARM64",
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "rust_dependencies_with_notices": 54,
+      "rust_notice_files": 117,
+      "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+      "gs_inventory_files": 101
+    },
+    {
+      "evidence": "docs/evidence/linux-x86-metal-alpha-aligned-c1152.json",
+      "archive": "dist/ci/linux-x86_64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1152/ps2-reloaded-linux-x86_64.tar.gz",
+      "archive_bytes": 32922799,
+      "archive_sha256": "a151e90269503eb6f92440e6e0a57e5b7badf47a5a40c63cb1730ae8e04eff14",
+      "manifest_sha256": "a292feee219016595c5097a1913adf1075744b5cb9d6c8f379d2eb5b4b674440",
+      "target": "x86_64-unknown-linux-gnu",
+      "backend": "vulkan",
+      "native_gs_default": true,
+      "package_files": 1541,
+      "checkout_source_files": 1440,
+      "launcher_sha256": "4612f59c6a32c8cad471ada3fd8aa858c974be345f3a5d19c70f1b932a27151e",
+      "launcher_format": "ELF64 x86-64",
+      "signing": "unsigned",
+      "notarized": false,
+      "rust_dependencies_with_notices": 50,
+      "rust_notice_files": 97,
+      "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+      "gs_inventory_files": 2
+    },
+    {
+      "evidence": "docs/evidence/windows-x86-offline-producer-c1187.json",
+      "archive": "dist/ci/windows-x86_64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1181/ps2-reloaded-windows-x86_64-1798272937414060900.zip",
+      "archive_bytes": 59402835,
+      "archive_sha256": "3730f0c42859f1483590ef61485c88807ed307ecee35a63f7a6c0126af7121fb",
+      "manifest_sha256": "93fbd0f9f171c10c6a54b5a9f214bd2b1b7419ab538d195293943a8d33b57a32",
+      "target": "x86_64-pc-windows-msvc",
+      "backend": "direct3d12",
+      "native_gs_default": true,
+      "package_files": 1548,
+      "checkout_source_files": 1440,
+      "launcher_sha256": "cb16b87b9027144ba600fb1ffcce930e887a85858858dde48203d4cd93e889c4",
+      "launcher_format": "PE32+ AMD64",
+      "signing": "unsigned",
+      "notarized": false,
+      "rust_dependencies_with_notices": 50,
+      "rust_notice_files": 98,
+      "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+      "gs_inventory_files": 9
+    }
+  ],
+  "proof": {
+    "result": ".work/m7-closeout/2026-12-26/C1204-aligned-package-inventories/result.json",
+    "result_sha256": "e42d5e59c78ea28fb3a7e0940d2eacb1118a14501a0641d6aea1860cda2060ee",
+    "method": ".work/m7-closeout/2026-12-26/C1204-aligned-package-inventories/audit.py",
+    "method_sha256": "3aa0463e5064bbe33c627e5a36d593d78b36cc6fb4b298d47ad96257a2f505d6",
+    "shared_method": ".work/m7-closeout/2026-12-21/verify-aligned-delivery-archives.py",
+    "shared_method_sha256": "231dd808f09973169fb191aee9d8bb4afa5b80da85a934e9da89200e575da13b"
+  },
+  "reproduction": [
+    "Keep the three archives, the Git objects named here, and both audit scripts with the stated hashes.",
+    "From the checkout, run python3 -B .work/m7-closeout/2026-12-26/C1204-aligned-package-inventories/audit.py and compare stdout with the retained result."
+  ],
+  "scope": "Read-only comparison of archives, inventory and declared notices, backend configuration, launcher format and Git source bytes.",
+  "remaining_acceptance": [
+    "Same-revision runtime and CI checks.",
+    "Physical x86_64 devices for GPU and audio.",
+    "Apple trust for channels that require Developer ID and notarization."
+  ]
+}

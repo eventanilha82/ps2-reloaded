@@ -3879,6 +3879,8 @@ esticar a saída não atende ao critério.
   Em outra VM Windows limpa, o C1187 passa abertura, reparo e
   rollback/atualização de `677d06f` sem elevação. A instalação
   preserva os dois marcadores. [VM limpa C1187](evidence/windows-x86-clean-consumer-c1187.json).
+  Os três pacotes de `266d241` conferem no inventário, nas fontes e nos
+  avisos de licença. [Inventários C1204](evidence/native-delivery-archives-c1204.json).
   O C1145 liga a fixture de MFIFO à qualificação do ZIP Windows a partir
   da CLI extraída. A sonda já confere os 784 bytes em 1× e 2× nas
   extrações Metal e Lavapipe. A execução em WARP da revisão de entrega

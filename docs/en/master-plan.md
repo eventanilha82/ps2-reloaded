@@ -3836,6 +3836,8 @@ stretched output does not satisfy the requirement.
   In a separate clean Windows VM, C1187 passes first launch, repair
   and rollback/upgrade from `677d06f` without elevation. The guest
   keeps both persistence markers. [C1187 clean VM](../evidence/windows-x86-clean-consumer-c1187.json).
+  All three `266d241` packages match their inventories, source files and
+  license notices. [C1204 inventories](../evidence/native-delivery-archives-c1204.json).
   C1145 wires the MFIFO fixture into Windows ZIP qualification through
   the extracted CLI. The probe already matches all 784 bytes at 1× and
   2× from the extracted Metal and Lavapipe packages. WARP execution on the delivery

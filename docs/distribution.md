@@ -19,15 +19,16 @@ release exige a revisão de entrega verificada e os critérios de M6 e M7.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | ZIP `5e4574b` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | ZIP `5e4574b` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | TAR.GZ `5e4574b` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| macOS | ARM64 / Apple Silicon | Metal | ZIP `266d241` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| Windows | x86_64 | Direct3D 12 | ZIP `266d241` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | TAR.GZ `266d241` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-A conferência dos três pacotes de `5e4574b` verificou 8.119 membros de
-inventário. Os 1.261 arquivos de fonte de cada pacote conferem com a
-árvore Git. Os três incluem o mesmo arquivo fonte do GS fixado, os
-recursos declarados para o backend e os avisos de licença do alvo Rust.
-[Inventário dos três candidatos](evidence/native-delivery-archives-5e4574b.json).
+Nos três pacotes de `266d241`, os 8.656 itens de inventário conferem.
+Os 1.440 arquivos da árvore Git estão presentes em cada pacote, junto com
+a mesma fonte fixada do GS, os recursos de cada backend e os avisos de
+licença do alvo Rust. A diferença para a `main` conferida em `ae0b8a2`
+está em 61 arquivos de documentação.
+[Inventário dos três candidatos](evidence/native-delivery-archives-c1204.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste

@@ -19,15 +19,16 @@ and M7 criteria. [GitHub runs](https://github.com/eventanilha82/ps2-reloaded/act
 
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | `5e4574b` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
-| Windows | x86_64 | Direct3D 12 | `5e4574b` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | `5e4574b` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| macOS | ARM64 / Apple Silicon | Metal | `266d241` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| Windows | x86_64 | Direct3D 12 | `266d241` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
+| Linux | x86_64 | Vulkan | `266d241` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
-The three `5e4574b` archives verify across 8,119 inventory members.
-All 1,261 source files in each package match the Git tree. The packages
-carry the same pinned GS source archive, the declared backend resources
-and the license notices for the Rust target.
-[Inventory for all three candidates](../evidence/native-delivery-archives-5e4574b.json).
+The three `266d241` archives verify across 8,656 inventory entries.
+Each package contains all 1,440 files from the Git tree, the same pinned
+GS source, resources for its backend, and the Rust target’s license notices.
+The difference from the audited `main` commit `ae0b8a2` lies in 61
+documentation files.
+[Inventory of all three candidates](../evidence/native-delivery-archives-c1204.json).
 
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line
