@@ -831,9 +831,10 @@ a grade de saída. No canal, os mesmos comandos ao longo de 285 quadros
 partem de estados distintos e levam as posições de 28,88 a 2,26 unidades
 de distância. Na grade, a sequência com novo alinhamento do analógico e
 saltos em outros quadros alcança o corredor da escada de saída. [C1207](evidence/gow1-sewer-exit-grate-c1207.json).
-No PCSX2, R2 aciona a alavanca e revela os últimos degraus.
-O replay sobe ao exterior e confirma *The Road to Athens*.
-[Saída no PCSX2](evidence/gow1-sewer-exterior-reference-c1200.json).
+Reloaded e PCSX2 sobem o poço, acionam a alavanca com R2 e saem
+em *The Road to Athens*. Os 13 trechos comparados usam os mesmos
+comandos relativos desde o corredor além da grade.
+[Saída no PCSX2](evidence/gow1-sewer-exterior-reference-c1200.json). [Saída no Reloaded](evidence/gow1-sewer-exterior-native-c1211.json).
 O PCSX2 grava *Athens Battleground* no mirante. Os dois runtimes carregam
 esse cartão de teste pelo menu em processos novos e reaparecem no ponto
 de save. [Gravação e reabertura](evidence/gow1-athens-battleground-save-c1202.json).

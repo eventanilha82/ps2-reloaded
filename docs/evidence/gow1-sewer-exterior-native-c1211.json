@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "id": "C1211",
+  "date": "2026-12-26",
+  "base_commit": "eabd3f25959cd982a640e55b2a5406d8b8058ee8",
+  "parent": "docs/evidence/gow1-sewer-exit-grate-c1207.json",
+  "reference": "docs/evidence/gow1-sewer-exterior-reference-c1200.json",
+  "scope": "GoW I SCUS-97399. From the corridor beyond the exit grate, Reloaded climbs the shaft and spiral staircase, pulls the lever and reaches the playable Road to Athens exterior.",
+  "profile": {
+    "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "renderer": "GS/Metal 2× headless",
+    "spu2": "pcsx2",
+    "audio": "SDL dummy"
+  },
+  "matched_segments": 13,
+  "max_endpoint_position_distance": 1.693323014607597,
+  "relative_cycle_difference_range": [
+    -3,
+    6
+  ],
+  "lever_final_position_distance": 0.0,
+  "exterior": {
+    "visible_title": "The Road to Athens",
+    "health": 16,
+    "magic": 100,
+    "capture_members": [
+      "native/native-opened-stairs/frame_27540.ppm",
+      "native/native-opened-stairs/frame_27630.ppm"
+    ],
+    "position_distance_from_reference": 0.03423117778291445
+  },
+  "source_card_preserved": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+  "original_inputs_preserved": true,
+  "process_groups_reaped": 13,
+  "stages": [
+    {
+      "id": "C1208",
+      "segments": 4,
+      "comparison": {
+        "native-shaft-mouth": {
+          "initial_player_distance": 27.52529541955812,
+          "final_player_distance": 1.693323014607597,
+          "relative_cycle_difference": -2
+        },
+        "native-water-center": {
+          "initial_player_distance": 1.693323014607597,
+          "final_player_distance": 0.011622069822721195,
+          "relative_cycle_difference": 4
+        },
+        "native-shaft-ladder": {
+          "initial_player_distance": 0.011622069822721195,
+          "final_player_distance": 0.009216321225189244,
+          "relative_cycle_difference": -1
+        },
+        "native-shaft-top": {
+          "initial_player_distance": 0.009216321225189244,
+          "final_player_distance": 0.055309387081719744,
+          "relative_cycle_difference": -1
+        }
+      },
+      "captures_verified": 20,
+      "previews_retained": 4,
+      "terminal_checkpoint": {
+        "member": "native/native-shaft-top/end.state",
+        "sha256": "ab45ce83c877d35e0382155f323e20e651ca987417ec2dad9dc7c3f81f8dcf9f",
+        "bytes": 45108620,
+        "frame": 24195
+      },
+      "terminal_stop": [
+        24196,
+        119047208765,
+        "frame limit reached"
+      ],
+      "terminal_position": [
+        185.67173767089844,
+        504.00592041015625,
+        1190.53955078125
+      ],
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1208-native-sewer-exit-shaft/C1208-native-sewer-exit-shaft-proof.zip",
+        "sha256": "df97cd9dfcc4f6f67477582d8c1ef4334dba6d448d4357a0819150d07f62e146",
+        "bytes": 23320352,
+        "members": 23
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1208-native-sewer-exit-shaft/scratch.retired.json",
+        "prefix": "ps2-c1208-shaft.",
+        "budget_mib": 400,
+        "reserve_mib": 35840,
+        "allocated_bytes_moved_to_trash": 352071680
+      }
+    },
+    {
+      "id": "C1209",
+      "segments": 4,
+      "comparison": {
+        "native-spiral-lower": {
+          "initial_player_distance": 0.055309387081719744,
+          "final_player_distance": 0.03154474082197115,
+          "relative_cycle_difference": -1
+        },
+        "native-spiral-turn": {
+          "initial_player_distance": 0.03154474082197115,
+          "final_player_distance": 0.007467583397609364,
+          "relative_cycle_difference": -2
+        },
+        "native-spiral-upper": {
+          "initial_player_distance": 0.007467583397609364,
+          "final_player_distance": 0.009176826538497591,
+          "relative_cycle_difference": 2
+        },
+        "native-spiral-crest": {
+          "initial_player_distance": 0.009176826538497591,
+          "final_player_distance": 0.017081019984646183,
+          "relative_cycle_difference": -3
+        }
+      },
+      "captures_verified": 20,
+      "previews_retained": 4,
+      "terminal_checkpoint": {
+        "member": "native/native-spiral-crest/end.state",
+        "sha256": "8765f201bdb6f5373366cf02a9e7e56808da218bde0495230eb37ecb63544bb3",
+        "bytes": 45093018,
+        "frame": 25880
+      },
+      "terminal_stop": [
+        25881,
+        127337610961,
+        "frame limit reached"
+      ],
+      "terminal_position": [
+        129.26376342773438,
+        850.13720703125,
+        1082.72119140625
+      ],
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1209-native-sewer-spiral/C1209-native-sewer-spiral-proof.zip",
+        "sha256": "75bfd622ecae2cbefb3d2746edb369b3dd0da62d0a1bcbc897eaadd45917d603",
+        "bytes": 24019812,
+        "members": 25
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1209-native-sewer-spiral/scratch.retired.json",
+        "prefix": "ps2-c1209-spiral.",
+        "budget_mib": 365,
+        "reserve_mib": 35840,
+        "allocated_bytes_moved_to_trash": 351547392
+      }
+    },
+    {
+      "id": "C1210",
+      "segments": 4,
+      "comparison": {
+        "native-spiral-landing": {
+          "initial_player_distance": 0.017081019984646183,
+          "final_player_distance": 0.00863017738912664,
+          "relative_cycle_difference": 6
+        },
+        "native-spiral-right": {
+          "initial_player_distance": 0.00863017738912664,
+          "final_player_distance": 0.0013020137927241113,
+          "relative_cycle_difference": -1
+        },
+        "native-sewer-lever": {
+          "initial_player_distance": 0.0013020137927241113,
+          "final_player_distance": 0.0,
+          "relative_cycle_difference": -2
+        },
+        "native-stairs-reveal": {
+          "initial_player_distance": 0.0,
+          "final_player_distance": 0.010828581105433981,
+          "relative_cycle_difference": -1
+        }
+      },
+      "captures_verified": 20,
+      "previews_retained": 5,
+      "terminal_checkpoint": {
+        "member": "native/native-stairs-reveal/end.state",
+        "sha256": "27425d9a43bbc4c3df67ac5c0cbdd0d5d7aee1fa3a1d2f85d9e4178967c78ba4",
+        "bytes": 44938625,
+        "frame": 27100
+      },
+      "terminal_stop": [
+        27101,
+        133340157363,
+        "frame limit reached"
+      ],
+      "terminal_position": [
+        144.904541015625,
+        863.9999389648438,
+        990.2380981445312
+      ],
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1210-native-sewer-lever/C1210-native-sewer-lever-proof.zip",
+        "sha256": "9da4dca4994d8824b4ef57f3b736bcf2569babd6fe0c2ffb5d4e925a5b18c852",
+        "bytes": 25797035,
+        "members": 26
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1210-native-sewer-lever/scratch.retired.json",
+        "prefix": "ps2-c1210-lever.",
+        "budget_mib": 365,
+        "reserve_mib": 35840,
+        "allocated_bytes_moved_to_trash": 357842944
+      }
+    },
+    {
+      "id": "C1211",
+      "segments": 1,
+      "comparison": {
+        "native-opened-stairs": {
+          "initial_player_distance": 0.010828581105433981,
+          "final_player_distance": 0.03423117778291445,
+          "relative_cycle_difference": -1
+        }
+      },
+      "captures_verified": 6,
+      "previews_retained": 2,
+      "terminal_checkpoint": {
+        "member": "native/native-opened-stairs/end.state",
+        "sha256": "e00f5281503a26d2dc84c29c1755dde18eb2aed22d17b3f3436e31c76ae4d257",
+        "bytes": 45539358,
+        "frame": 27640
+      },
+      "terminal_stop": [
+        27641,
+        135997022162,
+        "frame limit reached"
+      ],
+      "terminal_position": [
+        252.8842315673828,
+        960.9999389648438,
+        1107.453369140625
+      ],
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1211-native-sewer-exterior/C1211-native-sewer-exterior-proof.zip",
+        "sha256": "506f891f3b1b9c6f7fcc02f862160a009e05ee65180fa4901ccfe9fb3abe7006",
+        "bytes": 23364666,
+        "members": 12
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1211-native-sewer-exterior/scratch.retired.json",
+        "prefix": "ps2-c1211-exterior.",
+        "budget_mib": 175,
+        "reserve_mib": 36608,
+        "allocated_bytes_moved_to_trash": 156397568
+      }
+    }
+  ],
+  "reproduction": [
+    "Keep the C1207 native continuation, C1180 private test-card proof, C1197/C1198/C1200 reference proofs, pinned runner and original read-only media.",
+    "In fresh sibling case directories, restore route.py, seal.py, selection.json and the input plans under method/ in each proof. Restore batch.py and batch.json together where present. Bind the later route.py PRIOR to the corresponding preceding case.",
+    "Reserve scratch.json with the exact prefix, budget and floor recorded for each stage. Run python3 -B route.py prepare in every stage to generate a new source.json. The archived method/source.json records the original run.",
+    "Run python3 -B route.py native PLAN in selection.json order. After prepare, stages with batch.py and batch.json can run the input plans through python3 -B batch.py.",
+    "Run python3 -B seal.py in each stage and confirm its terminal checkpoint and verified index."
+  ],
+  "remaining_scope": [
+    "Continue the native campaign from the exterior checkpoint.",
+    "Qualify full state, timing and audiovisual parity beyond these replays."
+  ]
+}

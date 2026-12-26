@@ -1817,12 +1817,13 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   partem de estados distintos e levam as posições de 28,88 a 2,26 unidades
   de distância. Na grade, a sequência com novo alinhamento do analógico e
   saltos em outros quadros alcança o corredor da escada de saída. [C1207](evidence/gow1-sewer-exit-grate-c1207.json).
-  No PCSX2, R2 aciona a alavanca e revela os últimos degraus.
-  O replay sobe ao exterior e confirma *The Road to Athens*.
-  [Saída no PCSX2](evidence/gow1-sewer-exterior-reference-c1200.json). Depois,
+  Reloaded e PCSX2 sobem o poço, acionam a alavanca com R2 e saem
+  em *The Road to Athens*. Os 13 trechos comparados usam os mesmos
+  comandos relativos desde o corredor além da grade.
+  [Saída no PCSX2](evidence/gow1-sewer-exterior-reference-c1200.json). [Saída no Reloaded](evidence/gow1-sewer-exterior-native-c1211.json). Depois,
   os dois runtimes carregam pelo menu o save *Athens Battleground* gravado
   pelo PCSX2. A posição no mirante difere em 0,0047 unidades, com vida e
-  magia iguais. A travessia nativa dos esgotos mantém aceite próprio.
+  magia iguais.
   [Gravação e reabertura](evidence/gow1-athens-battleground-save-c1202.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).

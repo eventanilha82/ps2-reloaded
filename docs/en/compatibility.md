@@ -832,9 +832,10 @@ the exit grate. Over 285 frames with matching controls and different
 starting states, the canal positions go from 28.88 to 2.26 units apart.
 At the grate, the sequence with a revised stick approach and jump timing
 reaches the exit ladder corridor. [C1207](../evidence/gow1-sewer-exit-grate-c1207.json).
-In PCSX2, R2 moves the lever and reveals the remaining stairs.
-The replay takes those stairs outdoors to *The Road to Athens*.
-[PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json).
+Reloaded and PCSX2 climb the shaft, pull the lever with R2 and emerge
+at *The Road to Athens*. The 13 matched segments use the same relative
+controls from the corridor beyond the grate.
+[PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json). [Reloaded exit](../evidence/gow1-sewer-exterior-native-c1211.json).
 PCSX2 writes *Athens Battleground* at the overlook. Both runtimes load
 that test card from the title menu in fresh processes and spawn at the
 save point. [Save and reload](../evidence/gow1-athens-battleground-save-c1202.json).

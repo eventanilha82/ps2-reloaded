@@ -1805,12 +1805,13 @@ open while independent work may continue.
   starting states, the canal positions go from 28.88 to 2.26 units apart.
   At the grate, the sequence with a revised stick approach and jump timing
   reaches the exit ladder corridor. [C1207](../evidence/gow1-sewer-exit-grate-c1207.json).
-  In PCSX2, R2 moves the lever and reveals the remaining stairs.
-  The replay takes those stairs outdoors to *The Road to Athens*.
-  [PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json). Both
+  Reloaded and PCSX2 climb the shaft, pull the lever with R2 and emerge
+  at *The Road to Athens*. The 13 matched segments use the same relative
+  controls from the corridor beyond the grate.
+  [PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json). [Reloaded exit](../evidence/gow1-sewer-exterior-native-c1211.json). Both
   runtimes then load the PCSX2-authored *Athens Battleground* save from the
   title menu. Their overlook positions differ by 0.0047 units, with matching
-  health and magic. The native sewer traversal still needs qualification.
+  health and magic.
   [Save and reload](../evidence/gow1-athens-battleground-save-c1202.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
