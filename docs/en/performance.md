@@ -279,6 +279,31 @@ Presentation metrics cover continuous focused intervals in UHD. The Hydra
 test uses C524's expanded AOT. Listening and integrated launcher acceptance
 remain open. [VU1 replay](../evidence/metal-hydra-vu-window-span.json) · [UHD measurements](../evidence/metal-uhd-presentation.json).
 
+### Preview ZIP UHD scale matrix
+
+The ARM64 ZIP at `70de457` builds the Metal runners measured on the M4.
+Athens (*God of War*) and Rhodes (*God of War II*) each use the same menu
+sequence and memory card across all four scales. Each run creates a
+checkpoint at its test scale and measures 28 seconds in focus with neutral
+input and a 3840 × 2160 drawable.
+
+| Internal scale | Athens (presentations/s) | Rhodes (presentations/s) | Athens p99 (ms) | Rhodes p99 (ms) |
+|---|---:|---:|---:|---:|
+| 1× | 59.75 | 60.00 | 16.67 | 16.67 |
+| 2× | 59.71 | 59.75 | 16.67 | 16.67 |
+| 3× | 60.00 | 59.96 | 16.67 | 16.67 |
+| 4× | 59.68 | 59.75 | 16.67 | 16.67 |
+
+At 4×, the largest gap between presentations was 33.33 ms in both scenes.
+Metal command time averaged 12.12 ms per guest frame in Athens and
+12.05 ms in Rhodes. EE RAM in the starting checkpoints matches within
+each game across all four scales.
+
+The audio queue recorded zero underruns across 13,904 runtime audio
+callbacks via CoreAudio over the eight runs. Listening through transitions
+and coverage of other scenes have separate acceptance.
+[C1278](../evidence/macos-metal-preview-scales-c1278.json).
+
 ### ARM64 package presentation cadence
 
 C537 reads `MTLDrawable.presentedTime` in measurement bundles containing the

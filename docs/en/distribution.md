@@ -24,6 +24,11 @@ launch and repair in an x86_64 VM. Physical GPU and audio acceptance
 for both experimental platforms follows in M8.
 [Files, checksums and tests](../evidence/technical-preview-packages.json).
 
+The same ZIP uses `run` to reopen both game caches in Metal at 1× and 2×.
+Each run completes 120 headless frames with dummy audio and intact test
+cards.
+[C1278](../evidence/macos-metal-preview-scales-c1278.json).
+
 You must own the game and supply your own ISO copy. The first build uses
 the host's native tools and stores the result locally. The package includes
 the CLI. Check the [platform requirements](#cpu-gpu-and-system-requirements)

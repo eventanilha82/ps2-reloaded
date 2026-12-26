@@ -24,6 +24,11 @@ no reparo na VM x86_64. A homologação de GPU e áudio físicos
 nas duas plataformas experimentais segue na M8.
 [Arquivos, hashes e testes](evidence/technical-preview-packages.json).
 
+A CLI do mesmo ZIP usa o comando `run` para reabrir os dois caches em
+Metal 1× e 2×. Cada rodada completa 120 quadros sem janela, com áudio
+dummy e cartões de teste intactos.
+[C1278](evidence/macos-metal-preview-scales-c1278.json).
+
 Você precisa possuir o jogo e fornecer a sua cópia em ISO. A primeira
 compilação usa as ferramentas nativas do alvo e grava o resultado localmente.
 O pacote já traz a CLI. Consulte os [requisitos por plataforma](#requisitos-de-cpu-gpu-e-sistema)

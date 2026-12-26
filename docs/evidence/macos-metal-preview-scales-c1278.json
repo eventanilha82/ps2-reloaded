@@ -1,0 +1,623 @@
+{
+  "case": "C1278",
+  "hardware": "Apple M4",
+  "backend": "Metal",
+  "output_pixels": [
+    3840,
+    2160
+  ],
+  "measurement_seconds": 28.0,
+  "package": {
+    "file": "dist/preview-0.1.0/ps2-reloaded-macos-arm64.zip",
+    "sha256": "3257e1d30e18bad5a0a8503ca7a16b0c1208365863f8163dd3f374544f0fe1cd",
+    "bytes": 51728099,
+    "manifest_sha256": "275fedd41d12e40b04c1658f256002e35c67a681388251bbfc45a1ca799e91f3",
+    "launcher_sha256": "3ddb2bdee9509f9b9365c5ed1c6a4bfbbafba9684211a3d53dffdb8620428275",
+    "revision": "70de4573b8b00e8d6a423f4c4a07817642aee21e",
+    "source_worktree_dirty": false,
+    "manifest_entries": 5671
+  },
+  "trial_order": [
+    [
+      "gow1",
+      2
+    ],
+    [
+      "gow2",
+      2
+    ],
+    [
+      "gow2",
+      4
+    ],
+    [
+      "gow1",
+      4
+    ],
+    [
+      "gow1",
+      1
+    ],
+    [
+      "gow2",
+      1
+    ],
+    [
+      "gow2",
+      3
+    ],
+    [
+      "gow1",
+      3
+    ]
+  ],
+  "scope": "Two playable checkpoints, no input replay. Unified 28 s windows; no PNG, audio or game files recorded. Actual frame presentations and CoreAudio runtime counters.",
+  "games": {
+    "gow1": {
+      "scene": "Athens Balcony",
+      "seed_frame": 2700,
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "runner_sha256": "a43b1a6ba60800282cf49a11291547dff2cd52180cdbc4bcaaa13b6745a0caf4",
+      "scales": {
+        "1": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1673,
+            "seconds_between_first_last": 27.983,
+            "cadence_between_first_last": 59.75,
+            "presentations_per_eligible_second": 59.75,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 33.334
+            },
+            "startup_edge_ms": 14.585,
+            "tail_edge_ms": 1.932,
+            "gaps_over_25_ms": 7
+          },
+          "stop": [
+            4921,
+            24211895765,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4416,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 3.704,
+          "checkpoint": {
+            "scale": 1,
+            "seed_sha256": "57ef500b1df762b731532cd84917fbd726318d6da16181efc7beaad4ed0fd73e",
+            "seed_frame": 2700,
+            "ee_ram_sha256": "4f731eb4f9eae58fb3465daf991a38ed936f7e8650581b95ba4f48f318118ad5",
+            "headless_stop": [
+              2701,
+              13289229366,
+              "frame limit reached"
+            ],
+            "position": [
+              -3121.214111328125,
+              991.9999389648438,
+              -1827.80224609375,
+              1.0
+            ],
+            "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        },
+        "2": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1672,
+            "seconds_between_first_last": 27.983,
+            "cadence_between_first_last": 59.714,
+            "presentations_per_eligible_second": 59.714,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 33.334
+            },
+            "startup_edge_ms": 13.355,
+            "tail_edge_ms": 3.174,
+            "gaps_over_25_ms": 8
+          },
+          "stop": [
+            4921,
+            24211895765,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4448,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 5.847,
+          "checkpoint": {
+            "scale": 2,
+            "seed_sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125",
+            "seed_frame": 2700,
+            "ee_ram_sha256": "4f731eb4f9eae58fb3465daf991a38ed936f7e8650581b95ba4f48f318118ad5",
+            "headless_stop": [
+              2701,
+              13289229366,
+              "frame limit reached"
+            ],
+            "position": [
+              -3121.214111328125,
+              991.9999389648438,
+              -1827.80224609375,
+              1.0
+            ],
+            "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        },
+        "3": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1680,
+            "seconds_between_first_last": 27.983,
+            "cadence_between_first_last": 60.0,
+            "presentations_per_eligible_second": 60.0,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 16.672
+            },
+            "startup_edge_ms": 16.026,
+            "tail_edge_ms": 0.491,
+            "gaps_over_25_ms": 0
+          },
+          "stop": [
+            4921,
+            24211895765,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4416,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 9.17,
+          "checkpoint": {
+            "scale": 3,
+            "seed_sha256": "faffa4634c69c038f133f1a8f1aa5c537b88383d2f1f7a073ef67033948d45da",
+            "seed_frame": 2700,
+            "ee_ram_sha256": "4f731eb4f9eae58fb3465daf991a38ed936f7e8650581b95ba4f48f318118ad5",
+            "headless_stop": [
+              2701,
+              13289229366,
+              "frame limit reached"
+            ],
+            "position": [
+              -3121.214111328125,
+              991.9999389648438,
+              -1827.80224609375,
+              1.0
+            ],
+            "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        },
+        "4": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1671,
+            "seconds_between_first_last": 27.983,
+            "cadence_between_first_last": 59.678,
+            "presentations_per_eligible_second": 59.679,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 33.334
+            },
+            "startup_edge_ms": 5.95,
+            "tail_edge_ms": 10.554,
+            "gaps_over_25_ms": 9
+          },
+          "stop": [
+            4921,
+            24211895765,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4384,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 12.119,
+          "checkpoint": {
+            "scale": 4,
+            "seed_sha256": "fc65cc01a9a845953358fef3282d57ea23cbe83c288a22b4b3826f05704b7497",
+            "seed_frame": 2700,
+            "ee_ram_sha256": "4f731eb4f9eae58fb3465daf991a38ed936f7e8650581b95ba4f48f318118ad5",
+            "headless_stop": [
+              2701,
+              13289229366,
+              "frame limit reached"
+            ],
+            "position": [
+              -3121.214111328125,
+              991.9999389648438,
+              -1827.80224609375,
+              1.0
+            ],
+            "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        }
+      },
+      "comparison": {
+        "ee_ram_identical_across_scales": true,
+        "headless_stop_cycles_equal": true,
+        "window_stop_cycles_equal": true,
+        "measured_c1276_seed_matches_at_2x": true,
+        "measured_c1276_window_stop_matches_at_2x": true
+      }
+    },
+    "gow2": {
+      "scene": "Bath of Rhodes",
+      "seed_frame": 2400,
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "runner_sha256": "2310af712d4d8dadec3718b3961802cf639c4e0065ce9ad330254fb9ece24f3a",
+      "scales": {
+        "1": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1680,
+            "seconds_between_first_last": 27.983,
+            "cadence_between_first_last": 60.0,
+            "presentations_per_eligible_second": 60.0,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 16.667
+            },
+            "startup_edge_ms": 3.919,
+            "tail_edge_ms": 12.581,
+            "gaps_over_25_ms": 0
+          },
+          "stop": [
+            4621,
+            22735859764,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4448,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 3.422,
+          "checkpoint": {
+            "scale": 1,
+            "seed_sha256": "c8f24bcfb5aa4e8dcbfd6e2c2dfd0b49046d07741c5a20c4fd75f4e8c4f47e89",
+            "seed_frame": 2400,
+            "ee_ram_sha256": "544254afd0fd41e76969d13df63d817291059b799c2cbbed287de4bed8ad7c31",
+            "headless_stop": [
+              2401,
+              11813193366,
+              "frame limit reached"
+            ],
+            "position": null,
+            "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        },
+        "2": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1673,
+            "seconds_between_first_last": 27.983,
+            "cadence_between_first_last": 59.75,
+            "presentations_per_eligible_second": 59.75,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 33.334
+            },
+            "startup_edge_ms": 2.96,
+            "tail_edge_ms": 13.565,
+            "gaps_over_25_ms": 7
+          },
+          "stop": [
+            4621,
+            22735859764,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4480,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 5.859,
+          "checkpoint": {
+            "scale": 2,
+            "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+            "seed_frame": 2400,
+            "ee_ram_sha256": "544254afd0fd41e76969d13df63d817291059b799c2cbbed287de4bed8ad7c31",
+            "headless_stop": [
+              2401,
+              11813193366,
+              "frame limit reached"
+            ],
+            "position": null,
+            "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        },
+        "3": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1679,
+            "seconds_between_first_last": 27.984,
+            "cadence_between_first_last": 59.964,
+            "presentations_per_eligible_second": 59.964,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 33.333
+            },
+            "startup_edge_ms": 8.619,
+            "tail_edge_ms": 7.879,
+            "gaps_over_25_ms": 1
+          },
+          "stop": [
+            4621,
+            22735859764,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4416,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 9.494,
+          "checkpoint": {
+            "scale": 3,
+            "seed_sha256": "0d27ec06e5598a1227dcd5f0773355c15a08591eddc23e016bcac283dfd30d06",
+            "seed_frame": 2400,
+            "ee_ram_sha256": "544254afd0fd41e76969d13df63d817291059b799c2cbbed287de4bed8ad7c31",
+            "headless_stop": [
+              2401,
+              11813193366,
+              "frame limit reached"
+            ],
+            "position": null,
+            "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        },
+        "4": {
+          "presentation": {
+            "eligible_seconds": 28.0,
+            "presentations": 1673,
+            "seconds_between_first_last": 27.983,
+            "cadence_between_first_last": 59.749,
+            "presentations_per_eligible_second": 59.75,
+            "timing": {
+              "p50_ms": 16.667,
+              "p95_ms": 16.667,
+              "p99_ms": 16.667,
+              "max_ms": 33.334
+            },
+            "startup_edge_ms": 0.069,
+            "tail_edge_ms": 16.432,
+            "gaps_over_25_ms": 7
+          },
+          "stop": [
+            4621,
+            22735859764,
+            "frame limit reached"
+          ],
+          "audio": {
+            "written": 1778592,
+            "consumed": 1778592,
+            "callbacks": 1738,
+            "underruns": 0,
+            "concealed_frames": 0,
+            "refill_callbacks": 0,
+            "write_stalls": 0,
+            "peak_frames": 4448,
+            "queued_frames": 0
+          },
+          "vu1_interpreted_calls": 0,
+          "window_events": 6,
+          "completed_metal_command_ms_per_guest_frame": 12.053,
+          "checkpoint": {
+            "scale": 4,
+            "seed_sha256": "4dc18a92ff81fb01453ae887680043868df3b0d81bd926245cfd6cc504ebc3cb",
+            "seed_frame": 2400,
+            "ee_ram_sha256": "544254afd0fd41e76969d13df63d817291059b799c2cbbed287de4bed8ad7c31",
+            "headless_stop": [
+              2401,
+              11813193366,
+              "frame limit reached"
+            ],
+            "position": null,
+            "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+          },
+          "default_audio_device": {
+            "coreaudio_device_transport": "coreaudio_device_type_builtin",
+            "coreaudio_device_output": 2,
+            "coreaudio_device_srate": 48000
+          }
+        }
+      },
+      "comparison": {
+        "ee_ram_identical_across_scales": true,
+        "headless_stop_cycles_equal": true,
+        "window_stop_cycles_equal": true,
+        "measured_c1276_seed_matches_at_2x": true,
+        "measured_c1276_window_stop_matches_at_2x": true
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1278-preview-metal-scale-matrix/C1278-preview-metal-scales-proof.zip",
+    "sha256": "34c37306f02d1c637dd42f19cb70b9dd92ed9e6a729abd912591f7b397f91e1b",
+    "bytes": 382164
+  },
+  "ordinary_cli_reopen": {
+    "package_sha256": "3257e1d30e18bad5a0a8503ca7a16b0c1208365863f8163dd3f374544f0fe1cd",
+    "scope": "Ordinary cached run; headless, audio dummy",
+    "runs": {
+      "gow1-cli-reopen-1x": {
+        "default_profile": true,
+        "explicit_scale": null,
+        "effective_scale": 1,
+        "stop": [
+          120,
+          593348763,
+          "frame limit reached"
+        ],
+        "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "cache_receipt_sha256": "dc20ff47d9c438a54424849929643f49380ac63aaae2ed5950f048225563634e",
+        "runner_sha256": "a43b1a6ba60800282cf49a11291547dff2cd52180cdbc4bcaaa13b6745a0caf4"
+      },
+      "gow1-cli-reopen-2x": {
+        "default_profile": true,
+        "explicit_scale": 2,
+        "effective_scale": 2,
+        "stop": [
+          120,
+          593348763,
+          "frame limit reached"
+        ],
+        "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "cache_receipt_sha256": "dc20ff47d9c438a54424849929643f49380ac63aaae2ed5950f048225563634e",
+        "runner_sha256": "a43b1a6ba60800282cf49a11291547dff2cd52180cdbc4bcaaa13b6745a0caf4"
+      },
+      "gow2-cli-reopen-1x": {
+        "default_profile": true,
+        "explicit_scale": null,
+        "effective_scale": 1,
+        "stop": [
+          120,
+          593348766,
+          "frame limit reached"
+        ],
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "cache_receipt_sha256": "961ebe347e3d8cf395a8b01f3def5cdec96878a8ddde4d697e6ef57f66752b93",
+        "runner_sha256": "2310af712d4d8dadec3718b3961802cf639c4e0065ce9ad330254fb9ece24f3a"
+      },
+      "gow2-cli-reopen-2x": {
+        "default_profile": true,
+        "explicit_scale": 2,
+        "effective_scale": 2,
+        "stop": [
+          120,
+          593348766,
+          "frame limit reached"
+        ],
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "cache_receipt_sha256": "961ebe347e3d8cf395a8b01f3def5cdec96878a8ddde4d697e6ef57f66752b93",
+        "runner_sha256": "2310af712d4d8dadec3718b3961802cf639c4e0065ce9ad330254fb9ece24f3a"
+      }
+    },
+    "proof": {
+      "file": ".work/m6-native-window/2026-12-26/C1278-preview-metal-scale-matrix/C1278-preview-cli-reopen-proof.zip",
+      "sha256": "c9399acdf9133571335fb8eb344c9257f083e480a39d599f3fe48e46aa6ea6d4",
+      "bytes": 16389
+    }
+  },
+  "observed_limits": [
+    "Single sample per scene and scale; neutral gameplay input",
+    "Listening and window transitions are outside this focused measurement",
+    "No Windows or Linux graphics inference"
+  ],
+  "method": "Observer records actual CAMetalDrawable presentation timestamps at 3840×2160. The 28 s interval starts 500 ms after window readiness. Audio counters cover the full window run."
+}

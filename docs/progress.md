@@ -18,6 +18,9 @@ As capturas da prévia em 3840 × 2160 usam escala interna 2× no Mac com chip
 M4. As duas cenas renderizam a 59,72 e 59,69 apresentações/s por 29 s.
 [Atenas e Rhodes](evidence/macos-metal-uhd-preview-c1276.json).
 
+O ZIP de entrega também mede 59,68–60,00 apresentações/s em UHD com
+escala interna de 1× a 4× nas mesmas duas cenas. [C1278](evidence/macos-metal-preview-scales-c1278.json).
+
 Os três pacotes locais da prévia foram verificados na mesma revisão
 `70de457`. O [recibo](evidence/technical-preview-packages.json) registra o alcance do
 macOS ARM64, Linux x86_64 e Windows x86_64.
