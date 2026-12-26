@@ -1655,6 +1655,9 @@ open while independent work may continue.
   Kratos descends and the lift starts rising with both pieces aligned.
   The checkpoints preserve the stack. The timed rescue and the next
   persistent save remain open. [C1157](../evidence/gow1-athens-oracle-statue-stack-c1157.json).
+  In C1158, the same inputs take the stack off the lift and move both
+  statues together across the courtyard floor in both runtimes. The input
+  cards remain intact. [C1158](../evidence/gow1-athens-oracle-garden-floor-c1158.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

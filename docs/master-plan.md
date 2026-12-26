@@ -1664,6 +1664,9 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Kratos desce e o elevador começa a subir com as duas peças alinhadas.
   Os checkpoints preservam o empilhamento. O resgate cronometrado e o
   próximo save seguem abertos. [C1157](evidence/gow1-athens-oracle-statue-stack-c1157.json).
+  No C1158, os mesmos comandos retiram a pilha do elevador e deslocam
+  as duas estátuas juntas pelo piso do pátio nos dois runtimes. Os cartões
+  de entrada continuam intactos. [C1158](evidence/gow1-athens-oracle-garden-floor-c1158.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

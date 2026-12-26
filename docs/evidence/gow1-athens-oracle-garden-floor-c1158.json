@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "id": "C1158",
+  "date": "2026-12-26",
+  "base_commit": "4c137b950f93f56d957af908f4d0eef2a3f6d10b",
+  "parent": "docs/evidence/gow1-athens-oracle-statue-stack-c1157.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Ride and leave the lift with the stack, then compare the coupled movement of the two statues on the courtyard floor.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 8,
+  "verified_capture_hashes": 50,
+  "observations": {
+    "native": {
+      "plan_release_frame": 34231,
+      "lift_height_before_release": 110.59159851074219,
+      "first_statue_floor_height": -78.95287322998047,
+      "floor_second_statue_separation": 116.90619277954102,
+      "clearing_frame": 34915,
+      "first_statue_courtyard_displacement": [
+        126.17869186401367,
+        0.0,
+        81.40533447265625
+      ],
+      "second_statue_courtyard_displacement": [
+        126.04574966430664,
+        6.103515625e-05,
+        81.3934326171875
+      ],
+      "difference_between_displacements": 0.1334739163725763,
+      "clear_first_xyz": [
+        72.94448852539062,
+        -78.95286560058594,
+        -622.4988403320312
+      ],
+      "clear_second_xyz": [
+        91.32012176513672,
+        37.9533805847168,
+        -630.4038696289062
+      ],
+      "clear_player_xyz": [
+        96.9444808959961,
+        -78.95287322998047,
+        -622.4988403320312
+      ],
+      "stop": [
+        34916,
+        171790895164,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "plan_release_frame": 10248,
+      "lift_height_before_release": 110.59159851074219,
+      "first_statue_floor_height": -78.95286560058594,
+      "floor_second_statue_separation": 116.90619277954102,
+      "clearing_frame": 10932,
+      "first_statue_courtyard_displacement": [
+        126.00944900512695,
+        0.0,
+        81.66473388671875
+      ],
+      "second_statue_courtyard_displacement": [
+        125.87633895874023,
+        6.866455078125e-05,
+        81.653076171875
+      ],
+      "difference_between_displacements": 0.13361957745507633,
+      "clear_first_xyz": [
+        72.95109558105469,
+        -78.95286560058594,
+        -622.4981689453125
+      ],
+      "clear_second_xyz": [
+        91.14823913574219,
+        37.9533805847168,
+        -630.160888671875
+      ],
+      "clear_player_xyz": [
+        96.95108795166016,
+        -78.95286560058594,
+        -622.4981689453125
+      ],
+      "stop": [
+        10932,
+        53786427885,
+        "frame limit reached"
+      ]
+    }
+  },
+  "final_player_distance": 0.006641084465792855,
+  "continuation_checkpoints": {
+    "native": {
+      "garden-stack-floor": {
+        "member": "native/garden-stack-floor/end.state",
+        "sha256": "03e1d4e661eac3a8bf5f608dc3dcdb3cf51e68f657f3d5680442d91e09769fa1",
+        "bytes": 45253854,
+        "frame": 34379
+      },
+      "garden-stack-clearing": {
+        "member": "native/garden-stack-clearing/end.state",
+        "sha256": "56f1f664db93069d958f1b6027ad52fe356d43bef7e2aa775b6a693cffd98bae",
+        "bytes": 45111810,
+        "frame": 34915
+      }
+    },
+    "pcsx2": {
+      "garden-stack-floor": {
+        "member": "pcsx2/garden-stack-floor/reference-end.p2s",
+        "sha256": "6369afffa051dbfcb085274cb2ee6c500b8623e6d66d0b87e2fe7305f5c0fa6d",
+        "bytes": 15954541,
+        "frame": 10396
+      },
+      "garden-stack-clearing": {
+        "member": "pcsx2/garden-stack-clearing/reference-end.p2s",
+        "sha256": "f9ecd1ce2a85e3944d26ca7736dac60b919e3c5f6f9b7aa0f03381c7682252c7",
+        "bytes": 15900660,
+        "frame": 10932
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1158-oracle-garden-floor/C1158-oracle-floor-proof.zip",
+    "sha256": "8022b547c3be1d5fe1baade5038bb531328999d9d8e21bb1ca4896f2afbf5fc7",
+    "bytes": 80511704,
+    "members": 84
+  },
+  "replay": [
+    "Keep the C1157 and earlier case paths as recorded in the proof methods. For a fresh replay, create a new case beside C1157 under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, seal.py, the six plans and the historical scratch-side-exit.retired.json from method/ in the proof archive into the new case.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1120 --reserve-mib 18432 --prefix ps2-c1158-oracle. Then run python3 -B <case>/route.py prepare to restore pinned states and generate fresh source.json.",
+    "Run python3 -B <case>/route.py <side> <plan> for native and pcsx2 in the order lower-grip, ride-up, upper-release, floor, floor-grip and yard-move. Run python3 -B <case>/seal.py to verify stops, hashes, transforms and card preservation."
+  ],
+  "limits": [
+    "Checkpoint-based runs with SDL dummy audio in Reloaded. Each result describes the recorded path and motion in this courtyard.",
+    "The fountain approach, timed rescue, next persistent save and full campaigns remain open."
+  ]
+}

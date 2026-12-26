@@ -721,6 +721,9 @@ segunda fora da base. [C1156](evidence/gow1-athens-oracle-second-statue-c1156.js
 No C1157, os dois empilham as estátuas e retomam a subida do elevador
 com as duas alinhadas. O resgate segue em validação.
 [C1157](evidence/gow1-athens-oracle-statue-stack-c1157.json).
+No C1158, ambos retiram a pilha do elevador e movem as duas estátuas
+juntas no piso do pátio, com os cartões intactos.
+[C1158](evidence/gow1-athens-oracle-garden-floor-c1158.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
