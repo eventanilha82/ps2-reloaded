@@ -6,17 +6,22 @@ PS2 Reloaded integra e aprimora componentes existentes para executar GoW I
 e GoW II nativamente. **O núcleo de recompilação e o runtime PS2 são do
 PS2 Web Recomp, de Samir Nuri e seus contribuidores.** O launcher reutiliza
 o núcleo portátil do REA Launcher SDK, de AkitaOnRails e contribuidores.
+Os pacotes da prévia reutilizam o GS e os backends nativos do PCSX2.
+[PS2 Web Recomp](https://github.com/snuri00/ps2-web-recomp) ·
+[REA Launcher SDK](https://github.com/akitaonrails/rea-launcher-sdk) ·
+[PCSX2](https://github.com/PCSX2/pcsx2).
 
 ## Componentes usados na execução
 
 | Projeto e autoria | Responsabilidade neste projeto | Versão/revisão usada | Licença |
 |---|---|---|---|
 | [PS2 Web Recomp — Samir Nuri / snuri00](https://github.com/snuri00/ps2-web-recomp/tree/e026b971324068773eed88bf502437de9e581b6b) | `eerecomp`, `vurecomp`, pipeline de descoberta e build; runtime EE/VU, DMA, IOP, GS, SPU2 e IPU; host nativo existente | `e026b971324068773eed88bf502437de9e581b6b` | MIT, com o notice BSD das tabelas IPU abaixo |
+| [GS do PCSX2 — PCSX2 Dev Team e contribuidores](https://github.com/PCSX2/pcsx2/tree/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3) | GS, cache de texturas, shaders e backends Metal, Vulkan e Direct3D 12 da prévia | PCSX2 2.8.2, `fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3` | GPL-3.0-or-later |
 | [PS2Float — PCSX2 Dev Team, GitHubProUser67 e contribuidores](https://github.com/GitHubProUser67/pcsx2/tree/0392a64e992ac3fa5445dbe484933616cb204674) | Aritmética escalar EE/ACC, DIV.S/SQRT.S/RSQRT.S e operações EFU da VU1. Add/Sub, Booth, composição MAC, raiz/divisão e BitUtils originais | `0392a64e992ac3fa5445dbe484933616cb204674` | GPL-3.0-or-later |
 | [microVU — PCSX2 Dev Team](https://github.com/PCSX2/pcsx2/blob/fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3/pcsx2/x86/microVU_Misc.h) | Coeficientes de `ESIN` e das três arctangentes na EFU da VU1 | `fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3` | GPL-3.0-or-later |
 | [REA Launcher SDK — AkitaOnRails e contribuidores](https://github.com/akitaonrails/rea-launcher-sdk/tree/ff00ab96b04789c6b92a2a54c75ad58315da1f2c) | Hashes, operações de arquivo, caminhos, locks, logs e helpers de testes Rust | `ff00ab96b04789c6b92a2a54c75ad58315da1f2c` | MIT OR Apache-2.0 |
 | [SDL2 — Sam Lantinga e contribuidores](https://github.com/libsdl-org/SDL/tree/5d249570393f7a37e037abf22cd6012a4cc56a71) | Janela, eventos, teclado/gamepad e saída de áudio; build estático local | 2.32.10, commit `5d249570393f7a37e037abf22cd6012a4cc56a71` | zlib |
-| [wgpu-native — gfx-rs e contribuidores](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | API gráfica nativa usada pelo GS; acesso ao Metal no macOS | v29.0.1.1, artefato ARM64 verificado por SHA-256 | MIT OR Apache-2.0 |
+| [wgpu-native — gfx-rs e contribuidores](https://github.com/gfx-rs/wgpu-native/tree/v29.0.1.1) | API gráfica do perfil PS2 Web legado e da integração GS/wgpu experimental | v29.0.1.1, artefato ARM64 verificado por SHA-256 | MIT OR Apache-2.0 |
 | [Play! — Jean-Philip Desjardins e contribuidores](https://github.com/jpd002/Play-) | Tabelas VLC do decoder MPEG/IPU, já adaptadas e incluídas pelo PS2 Web Recomp | Proveniência do `runtime/src/ipu/NOTICE` na revisão PS2 Web fixada | BSD-2-Clause |
 
 O crédito a Play! acompanha código efetivamente herdado pelo runtime: o
@@ -25,11 +30,11 @@ O [notice completo](../licenses/ps2-web-recomp-Play-BSD-2-Clause.txt) está
 preservado neste repositório, junto ao
 [MIT de Samir Nuri](../licenses/ps2-web-recomp-MIT.txt).
 
-O fluxo usado é: ferramentas EE/VU do PS2 Web traduzem a lógica original do
-jogo para C++; Clang compila esse código e o runtime existente para ARM64;
-SDL2 e wgpu fornecem os serviços do host. O runtime implementa os serviços
-e dispositivos do PS2. GoW I e II têm código gerado, receipts e saves próprios.
-Rust coordena o processo por meio da CLI e do SDK.
+As ferramentas EE/VU do PS2 Web traduzem a lógica original do jogo para C++.
+O compilador do alvo gera o executável nativo, o runtime PS2 Web fornece os
+dispositivos do PS2 e a integração liga seu host SDL2 ao GS do PCSX2. Rust
+coordena o processo por meio da CLI e do SDK. GoW I e II têm código gerado,
+recibos e saves próprios.
 
 ## Contribuições de PS2 Reloaded
 
@@ -41,9 +46,8 @@ Rust coordena o processo por meio da CLI e do SDK.
 - Regressões e fixtures sintéticas próprias, documentação PT/EN e registro
   dos resultados e limites por título.
 
-As adaptações são versionadas em `patches/` e aplicadas a uma área privada;
-o checkout upstream permanece identificável e limpo. Nos runners vigentes, o renderer e os recompiladores continuam sendo os
-componentes PS2 Web reutilizados.
+As adaptações versionadas em `patches/` são aplicadas à área privada de
+build. Os pins identificam o código de origem.
 O [registro de adaptações](CONTRIBUTIONS.md) descreve cada mudança local, inclusive
 o experimento retirado. Essas contribuições ainda não foram enviadas ao upstream.
 
@@ -57,8 +61,8 @@ Rust/CMake organiza staging, link, proveniência e cache desse executável
 experimental; não substitui os recompiladores nem o frontend GS.
 O codec C44 e seu transporte de dimensões/MRU/idade são nossos; a política
 e os dados do cache continuam sendo os do GS reutilizado.
-O backend Metal original participa como controle independente. Esse caminho
-não é selecionado pelos runners ou pelo pacote vigentes.
+O ensaio GS/wgpu usou o backend Metal original como controle independente.
+A prévia seleciona os backends nativos do GS conforme a plataforma.
 [Proveniência](../native/gs_wgpu/provenance.json) e
 [escopo verificado](evidence/gs-wgpu-assessment.json).
 

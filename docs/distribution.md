@@ -8,7 +8,71 @@ CLI release, fontes publicáveis do projeto, manifests e notices das crates
 resolvidas para o alvo. Não contém ISOs, BIOS, código gerado dos jogos,
 executáveis dos jogos, cards ou caches do desenvolvedor.
 
-## Fluxo de release planejado
+## Instalar a prévia técnica
+
+| Plataforma | Pacote | Perfil |
+|---|---|---|
+| macOS ARM64 | ZIP | Metal. Plataforma de referência para GoW I e II. Assinatura local ad hoc, sem Developer ID ou notarização. |
+| Linux x86_64 | TAR.GZ | Vulkan. Experimental, com validação de VM por revisão. |
+| Windows x86_64 | ZIP | Direct3D 12. Experimental, com validação de VM por revisão. |
+
+Você precisa possuir o jogo e fornecer a sua cópia em ISO. A primeira
+compilação usa as ferramentas nativas do alvo e grava o resultado localmente.
+O pacote já traz a CLI. Consulte os [requisitos por plataforma](#requisitos-de-cpu-gpu-e-sistema)
+e mantenha o pacote extraído em uma pasta gravável.
+
+1. Compare o SHA-256 do arquivo com o recibo de entrega. Extraia o pacote
+   e execute os comandos abaixo a partir da pasta extraída.
+2. Prepare as dependências fixadas, faça `build` com a sua ISO e use o valor
+   de `build.game_id` nos comandos `verify` e `run`. Os perfis de referência
+   retornam `gow1` e `gow2`.
+3. Use `run` nas próximas sessões para reutilizar o build e os saves.
+   Comece em 1× e acrescente `--scale 2` no Mac se o sistema mantiver a fluidez.
+4. Antes de atualizar ou reparar a instalação, preserve seus cartões de
+   memória. A [verificação instalada](#verificação-após-o-bootstrap) trata
+   separadamente os arquivos do pacote e os dados criados no primeiro uso.
+   [Localizar os cartões](memory-cards.md).
+
+**macOS** — Git, Python 3.11+ e Xcode Command Line Tools.
+
+```sh
+python3 scripts/package_macos.py --verify .
+bash scripts/bootstrap.sh --dependencies-only
+./ps2-reloaded doctor
+./ps2-reloaded build "/caminho/seu-jogo.iso"
+./ps2-reloaded verify GAME_ID
+./ps2-reloaded run GAME_ID
+```
+
+**Linux** — Git, Python 3.11+ e o [ambiente nativo Vulkan](#requisitos-de-cpu-gpu-e-sistema).
+
+```sh
+python3 scripts/package_framework.py --verify .
+bash scripts/bootstrap.sh --dependencies-only
+./ps2-reloaded doctor
+./ps2-reloaded build "/caminho/seu-jogo.iso"
+./ps2-reloaded verify GAME_ID
+./ps2-reloaded run GAME_ID
+```
+
+**Windows** — PowerShell com ambiente MSVC x64, `clang-cl`, CMake, Ninja,
+Python 3.11+ e Git for Windows com Bash.
+
+```powershell
+python scripts/package_framework.py --verify .
+python scripts/fetch_upstreams.py --sources-only
+.\bin\ps2-reloaded.exe --project . prepare-runtime-sources
+.\bin\ps2-reloaded.exe --project . doctor
+.\bin\ps2-reloaded.exe --project . build "C:\Jogos\seu-jogo.iso"
+.\bin\ps2-reloaded.exe --project . verify GAME_ID
+.\bin\ps2-reloaded.exe --project . run GAME_ID
+```
+
+O ZIP Mac é para teste local da prévia. A distribuição que exigir a
+confiança da Apple dependerá de Developer ID e notarização. O alcance dos
+três pacotes segue o [checklist da prévia](master-plan.md#recorte-aprovado-para-a-prévia-técnica).
+
+## Histórico de empacotamento e release
 
 Um push à `main` aciona a CI geral e o empacotamento macOS. O workflow
 Windows também roda quando o lote altera os caminhos que ele acompanha.

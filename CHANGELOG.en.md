@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Technical preview:** PT/EN guide for using your own ISO with the Metal,
+  Vulkan and Direct3D 12 packages, with validation scope by platform.
+  [Installation and scope](docs/en/distribution.md#install-the-technical-preview).
+
 - GS source extraction has a 180-second limit on Windows. Preparation
   attempts to remove its temporary directory after success or failure. The
   extractor was still running at the reported 75-second mark in the VM.

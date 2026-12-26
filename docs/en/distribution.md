@@ -8,7 +8,70 @@ release CLI, publishable project sources, manifests and notices for crates
 resolved for the target. It contains no ISOs, BIOS, game-generated code,
 game executables, cards or developer caches.
 
-## Planned release flow
+## Install the technical preview
+
+| Platform | Package | Profile |
+|---|---|---|
+| macOS ARM64 | ZIP | Metal. Reference platform for GoW I and II. Locally signed ad hoc, with no Developer ID or notarization. |
+| Linux x86_64 | TAR.GZ | Vulkan. Experimental, with VM validation tracked by revision. |
+| Windows x86_64 | ZIP | Direct3D 12. Experimental, with VM validation tracked by revision. |
+
+You must own the game and supply your own ISO copy. The first build uses
+the host's native tools and stores the result locally. The package includes
+the CLI. Check the [platform requirements](#cpu-gpu-and-system-requirements)
+and extract the package to a writable folder.
+
+1. Compare the archive SHA-256 with the delivery receipt. Extract the
+   package and run the commands below from the extracted folder.
+2. Prepare the pinned dependencies, run `build` with your ISO, and use the
+   returned `build.game_id` with `verify` and `run`. The reference profiles
+   return `gow1` and `gow2`.
+3. Use `run` in later sessions to reuse the build and saves. Start at 1×.
+   On Mac, add `--scale 2` if the system maintains smooth play.
+4. Keep your memory cards before updating or repairing the installation.
+   [Installed verification](#verification-after-bootstrap) checks packaged
+   files separately from first-run data. [Find your memory cards](memory-cards.md).
+
+**macOS** — Git, Python 3.11+ and Xcode Command Line Tools.
+
+```sh
+python3 scripts/package_macos.py --verify .
+bash scripts/bootstrap.sh --dependencies-only
+./ps2-reloaded doctor
+./ps2-reloaded build "/path/to/your-game.iso"
+./ps2-reloaded verify GAME_ID
+./ps2-reloaded run GAME_ID
+```
+
+**Linux** — Git, Python 3.11+ and the [native Vulkan environment](#cpu-gpu-and-system-requirements).
+
+```sh
+python3 scripts/package_framework.py --verify .
+bash scripts/bootstrap.sh --dependencies-only
+./ps2-reloaded doctor
+./ps2-reloaded build "/path/to/your-game.iso"
+./ps2-reloaded verify GAME_ID
+./ps2-reloaded run GAME_ID
+```
+
+**Windows** — PowerShell with the MSVC x64 environment, `clang-cl`, CMake,
+Ninja, Python 3.11+ and Git for Windows with Bash.
+
+```powershell
+python scripts/package_framework.py --verify .
+python scripts/fetch_upstreams.py --sources-only
+.\bin\ps2-reloaded.exe --project . prepare-runtime-sources
+.\bin\ps2-reloaded.exe --project . doctor
+.\bin\ps2-reloaded.exe --project . build "C:\Games\your-game.iso"
+.\bin\ps2-reloaded.exe --project . verify GAME_ID
+.\bin\ps2-reloaded.exe --project . run GAME_ID
+```
+
+The Mac ZIP is for local preview testing. A distribution channel that needs
+Apple trust will require Developer ID and notarization. See the
+[preview checklist](master-plan.md#approved-technical-preview-scope) for the scope of all three packages.
+
+## Packaging and release history
 
 Pushing to `main` triggers general CI and macOS packaging. The Windows
 workflow also runs when the batch changes paths covered by its filter.

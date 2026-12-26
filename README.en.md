@@ -14,6 +14,28 @@ On Apple Silicon Macs, *God of War* and *God of War II* already run as
 recompiled ARM64 code with Metal rendering. They are the first reference
 games for a platform designed to bring other titles through the same process.
 
+**Use your own ISO.** You must own the game and supply your own ISO copy.
+PS2 Reloaded distributes the framework and build tools. Games, BIOS files,
+and memory cards are kept outside the packages.
+
+## Technical preview
+
+| Platform | Backend | Scope |
+|---|---|---|
+| macOS ARM64 (Apple Silicon) | Metal | Reference platform for both games. Test ZIP with local ad hoc signing and no notarization. |
+| Linux x86_64 | Vulkan | Experimental TAR.GZ. VM validation with Vulkan/Lavapipe. |
+| Windows x86_64 | Direct3D 12 | Experimental ZIP. VM validation and results tracked per revision. |
+
+All rights to *God of War* and *God of War II*, including original game
+content, belong to Sony Interactive Entertainment and the respective
+rights holders. PS2 Reloaded is an independent project.
+[PlayStation copyright and trademark notice](https://www.playstation.com/en-us/legal/copyright-and-trademark-notice/).
+
+[Install and requirements](docs/en/distribution.md#install-the-technical-preview) ·
+[Controls](docs/en/input.md) · [Roadmap](docs/en/master-plan.md).
+
+## From ISO to executable
+
 **ISO → identification → EE/VU discovery → native build → execution →
 save/load → cached launch**
 
@@ -31,7 +53,8 @@ We reuse most of the required technical foundation: EE/VU recompilers, PS2
 runtime, GS, IOP, SPU2, IPU and native host from **PS2 Web Recomp, by Samir
 Nuri and contributors**. Upstream already provides native execution and
 wgpu. The launcher uses **REA Launcher SDK's portable core, by AkitaOnRails
-and contributors**; SDL2 supplies window/input/audio and wgpu-native accesses Metal.
+and contributors**. SDL2 supplies the window, input and audio. The GS from
+the **PCSX2 Dev Team** provides Metal, Vulkan and Direct3D 12 in the preview.
 Scalar EE arithmetic and DIV.S/SQRT.S/RSQRT.S results reuse the **PS2Float integer model, by the
 PCSX2 Dev Team, GitHubProUser67 and contributors**, under GPL-3.0-or-later.
 
@@ -51,43 +74,20 @@ Improvements target shared mechanisms while preserving original game logic.
 
 ## Status
 
-On Mac, GoW I reached the ballista rotation chamber and GoW II reached the
-Theseus fight. Both runtimes load shared saves, and DualShock 4 passed in gameplay.
-Full campaigns, timing, and audio transitions still have open acceptance
-criteria. [Compatibility](docs/en/compatibility.md) ·
-[M5–M7 checklist](docs/en/progress.md#m5-to-m7-checklist).
+On Mac, both games have validated gameplay, saves loaded in new processes,
+and cached launches at 1× and 2×. DualShock 4 was validated in GoW II. On the Mac with an
+M4 chip, the Metal candidate measured about 60 presentations per second in
+two scenes at 2×, with zero runtime audio underruns in the window-transition
+tests. Listening tests for the final build have their own acceptance check.
+[Measurements](docs/evidence/macos-metal-package-pacing-c1270.json) ·
+[Compatibility](docs/en/compatibility.md).
 
-The three local `9160551` packages passed extraction, repair, and upgrade.
-Each package recompiled and reopened both GoW titles at 1× and 2× headlessly.
-The Mac renderer uses Metal. The Linux and Windows VM tests use
-Vulkan/Lavapipe and Direct3D 12/WARP. Delivery revision CI, physical x86_64
-devices, and Apple trust for the intended channel remain in qualification.
-[Distribution](docs/en/distribution.md).
+The preview focuses M5–M7 on that playable flow and the three packages.
+M8 extends campaign coverage, fidelity, scaling and x86_64 hardware testing,
+and adds a third ISO. M9 brings a frontend with automatic graphics and
+controller setup. [Preview checklist](docs/en/master-plan.md#approved-technical-preview-scope).
 
-Apple Silicon sessions measured 3840×2160 UHD output in both titles.
-Internal resolution has separate per-scene measurements.
-[Measurements](docs/evidence/metal-package-presentation.json) ·
-[CPU, GPU, and system requirements](docs/en/distribution.md#cpu-gpu-and-system-requirements).
-
-Graphics priority: PCSX2 GS/Metal with PS2 Web EE/VU AOT and SDL/audio host.
-The [experimental CLI](docs/en/development.md#experimental-gs-runner-build)
-exposes `build-gs` and `run/verify --native-gs` with verified artifacts/resources
-for both games. `build-gs --iso` reuses EE/VU discovery to build directly on
-Metal/macOS, Vulkan/Linux and D3D12/Windows. The public own-ISO flow passed on
-Mac and native Linux x86_64/Lavapipe and Windows x86_64/WARP CI, including
-EE/VU discovery, registration, execution and whole-state continuation.
-Linux includes virtual X11. Windows includes normal and warm Win32 and both
-mixers. GoW I and II also launch from the packages in prepared environments
-with Metal on Mac, Vulkan/Lavapipe in the Linux VM and D3D12/WARP in the
-Windows VM. Performance and physical devices retain their own acceptance.
-[Distribution](docs/en/distribution.md) · [Metal/Vulkan](docs/evidence/native-iso-build.json) · [Windows](docs/evidence/windows-aot-host.json).
-Windows builds also require `--dependency-archives`.
-[Prerequisites](docs/en/development.md#windows-aot-host-proof).
-`--spu2 pcsx2` links the original PCSX2 DSP; the previous
-mixer remains the default. GS/wgpu remains experimental. Default adoption, focused 2×
-performance/audio, full fidelity and physical acceptance on other targets remain open.
-
-## Setup
+## Development checkout setup
 
 Requires Git, Python 3.11+, Rust 1.100+, Clang C++20 with `std::format`, Objective-C++, and
 macOS 14.4+ queue primitives. Bootstrap prepares CMake, Ninja, SDL2 and wgpu
@@ -107,7 +107,7 @@ preparation; [states and scope](docs/en/development.md#tool-diagnostics).
 Use `./script/build_and_run.sh --debug <command>` for an LLDB session.
 Revisions/artifacts are pinned in [pins.toml](third_party/pins.toml) and [Cargo.lock](Cargo.lock).
 
-## Build and run
+## Build and run from a checkout
 
 ```sh
 target/release/ps2-reloaded inspect "/games/game.iso"

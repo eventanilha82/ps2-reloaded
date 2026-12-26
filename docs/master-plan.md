@@ -9,16 +9,62 @@
 | M2 — Launcher Rust | Concluído no escopo CLI | Inspect/build/run/verify, manifests, supervisão, integridade, VU incremental e refresh |
 | M3 — GoW II | Integração funcional entregue; homologação parcial | Gameplay e três save points; progressão completa ainda aberta |
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
-| M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
+| M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle DualShock 4 aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os três pacotes locais usam a revisão `e6ae57f`. As fixtures passam em Metal e Vulkan/Lavapipe. Em VM Windows limpa, a CLI passa abertura, reparo e recuperação da atualização. Faltam a execução do pacote atual em WARP, o aceite em máquinas de usuário, dispositivos x86_64 físicos, CI final, cobertura da CLI e confiança Apple conforme o canal. [Distribuição](distribution.md) |
-| M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
+| M7 — Distribuição | Parcial | Prévia com ZIP ad hoc no macOS ARM64 e pacotes experimentais no Linux e Windows x86_64. A distribuição geral tem critérios próprios de CI, hardware e confiança. [Distribuição](distribution.md) |
+| M8 — Generalização | Planejado | Terceiro título da ISO ao gameplay, save/load e cache. Ampliação da cobertura adiada no recorte da prévia |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
 M4 original exige integrar, reutilizar runtime e validar gameplay. A base
 comum PS2 Web foi selecionada pelo proprietário para os dois títulos.
 Fechar integração preserva os critérios completos de aceitação na
 [matriz por jogo](compatibility.md).
+
+## Recorte aprovado para a prévia técnica
+
+A primeira entrega para jogadores tem macOS ARM64 como referência e inclui
+pacotes experimentais Linux e Windows x86_64. Cada jogador fornece a ISO de
+um jogo que possui. A tabela define o aceite da prévia. Os checklists de
+engenharia abaixo preservam a cobertura que será ampliada na M8.
+
+| Marco | Essencial para a prévia | Evidência e pendência |
+|---|---|---|
+| M5 | GoW I (`SCUS_973.99`) e GoW II (`SCUS_974.81`) no Mac. Abrir pela própria ISO, jogar uma cena, conferir comandos, gravar/carregar e reabrir pelo cache. | Gameplay, comandos dos replays e persistência verificados nos dois jogos. [DualShock 4 físico em GoW II](evidence/macos-dualshock4-physical.json). Reaberturas de saves e cache em processos novos registradas no [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json) e no [C1270](evidence/macos-metal-package-pacing-c1270.json). |
+| M6 | Metal a 2× perto de 60 apresentações/s em cenas representativas no M4, 1× como opção segura e áudio ao alternar foco, minimizar, restaurar e usar tela cheia. | O [C1270](evidence/macos-metal-package-pacing-c1270.json) mede cerca de 60 apresentações/s nas duas cenas e zero faltas de áudio nas transições. A escuta na versão de entrega tem aceite separado. |
+| M7 | Gerar os três pacotes da mesma revisão, conferir extração, CLI, inventário e SHA-256, incluir licenças e guias PT/EN e revisar o lote. No Mac, usar a assinatura local ad hoc. | Linux e Windows têm escopo experimental com evidência em VM vinculada à revisão testada. Developer ID e notarização ficam para o canal macOS que os exigir. [Distribuição](distribution.md#instalar-a-prévia-técnica). |
+
+### Divulgação da prévia
+
+1. Usar o GitHub do PS2 Reloaded como endereço oficial da prévia. Apresentar
+   a experiência com ISO própria, os dois jogos de referência e o nível de
+   suporte de cada plataforma. Manter no mesmo endereço os pacotes, os
+   hashes, as instruções PT/EN e os créditos. Abrir uma discussão própria
+   para resultados por jogo, edição, hardware e backend, sem anexos de
+   jogos ou BIOS. [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) ·
+   [GitHub Discussions](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions).
+2. Em português, apresentar o projeto autoral no Reddit e publicar um relato
+   de engenharia no TabNews sobre AOT, GS nativo e o reaproveitamento do
+   build. Conferir as regras do canal antes de postar.
+   [r/gamesEcultura](https://www.reddit.com/r/gamesEcultura/) ·
+   [TabNews](https://www.tabnews.com.br/).
+3. Em inglês, começar pela comunidade de recompilação e pelo público Apple
+   Silicon. Levar a análise técnica ao PSX-Place e ao Show HN quando os
+   pacotes estiverem acessíveis. O r/emulation reserva espaço a avanços de
+   bibliotecas e técnicas de recompilação. Um relato sobre uma técnica nova
+   pode ser avaliado pela moderação desse canal.
+   [r/recomps](https://www.reddit.com/r/recomps/comments/1vmo0bl/community_poll_results_new_subreddit_rules_and/) ·
+   [r/macgaming](https://www.reddit.com/r/macgaming/) ·
+   [PSX-Place](https://www.psx-place.com/resources/?prefix_id=3) ·
+   [Show HN](https://news.ycombinator.com/showhn.html) ·
+   [Regras de r/emulation](https://www.reddit.com/r/emulation/comments/1x6rvvz/rule_changes_static_recompilationbased_ports/).
+4. Creditar os autores na apresentação e convidar colaboração nos canais que
+   aceitarem o assunto. Enviar mudanças upstream em contribuições pequenas e
+   reproduzíveis. Usar Discussions ou o Discord do projeto para temas
+   pertinentes e consultar a moderação antes de divulgar.
+   [Créditos](credits.md) ·
+   [PCSX2 Discussions](https://github.com/PCSX2/pcsx2/discussions) ·
+   [Discord oficial do PCSX2](https://pcsx2.net/discord/) ·
+   [Fórum do PCSX2](https://forums.pcsx2.net/).
 
 ## Contrato do produto
 
@@ -4687,6 +4733,12 @@ esticar a saída não atende ao critério.
   software e áudio de teste. [Pacotes verificados](evidence/native-packages-f96a410.json).
 
 ### M8 — Generalização
+
+Após a prévia, amplie as campanhas de GoW I/II, a validação diferencial de
+EE/FPU/VU/VIF e o sincronismo audiovisual em sessões longas. Qualifique 4×
+e saída 4K em mais cenas, a matriz completa da CLI e instalações com GPU,
+áudio e controle físicos em Linux e Windows x86_64. As regressões que
+bloqueiem o fluxo jogável da prévia continuam com prioridade imediata.
 
 O alvo é um framework para jogos de PS2 em geral. GoW I/II são os primeiros
 casos de validação. Manifests devem fornecer nomes, opções e conhecimento de

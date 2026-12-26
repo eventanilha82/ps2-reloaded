@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Prévia técnica:** guia PT/EN para o fluxo com ISO própria, pacotes Metal,
+  Vulkan e Direct3D 12, com o escopo de validação por plataforma.
+  [Instalação e escopo](docs/distribution.md#instalar-a-prévia-técnica).
+
 - A extração do GS tem um limite de 180 s no Windows. A preparação tenta
   remover a pasta temporária após sucesso ou falha. A VM registrou o extrator
   ativo na marca de 75 s. [Medição](docs/evidence/windows-gs-source-extraction-c833.json).

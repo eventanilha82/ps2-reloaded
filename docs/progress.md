@@ -10,6 +10,10 @@ GoW I/II são a base de regressão para M5–M7.
 A [bancada M8](compatibility.md#bancada-de-generalização) diversifica
 motores e mecanismos com uma terceira ISO comercial.
 
+O [checklist aprovado da prévia](master-plan.md#recorte-aprovado-para-a-prévia-técnica)
+concentra M5–M7 no fluxo inicial de jogo e nos três pacotes. O quadro abaixo
+acompanha o escopo de engenharia, incluindo os ensaios estendidos da M8.
+
 ## Checklist de M5 a M7
 
 O [plano mestre](master-plan.md) tem 18 critérios abertos nesses três marcos.

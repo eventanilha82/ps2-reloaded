@@ -16,6 +16,28 @@ código recompilado para ARM64 e renderização Metal. São os primeiros
 jogos de referência de uma plataforma feita para receber outros títulos
 pelo mesmo fluxo.
 
+**Use a sua própria ISO.** Você precisa possuir o jogo e fornecer a sua cópia
+em ISO. O PS2 Reloaded distribui o framework e as ferramentas de build.
+Jogos, BIOS e cartões de memória ficam fora dos pacotes.
+
+## Prévia técnica
+
+| Plataforma | Backend | Escopo |
+|---|---|---|
+| macOS ARM64 (Apple Silicon) | Metal | Plataforma de referência para os dois jogos. ZIP de teste com assinatura local ad hoc e sem notarização. |
+| Linux x86_64 | Vulkan | TAR.GZ experimental. Validação em VM com Vulkan/Lavapipe. |
+| Windows x86_64 | Direct3D 12 | ZIP experimental. Validação em VM e resultados registrados por revisão. |
+
+Todos os direitos sobre *God of War* e *God of War II*, incluindo o conteúdo
+original dos jogos, pertencem à Sony Interactive Entertainment e aos
+respectivos titulares. PS2 Reloaded é um projeto independente.
+[PlayStation — avisos de direitos e marcas](https://www.playstation.com/en-us/legal/copyright-and-trademark-notice/).
+
+[Instalação e requisitos](docs/distribution.md#instalar-a-prévia-técnica) ·
+[Controles](docs/input.md) · [Plano de evolução](docs/master-plan.md).
+
+## Da ISO ao executável
+
 **ISO → identificação → descoberta EE/VU → build nativo → execução →
 save/load → abertura pelo cache**
 
@@ -33,7 +55,8 @@ Reutilizamos a maior parte da base técnica necessária: recompiladores EE/VU,
 runtime PS2, GS, IOP, SPU2, IPU e host nativo do **PS2 Web Recomp, de Samir
 Nuri e contribuidores**. O upstream já oferece execução nativa e wgpu.
 O launcher usa o núcleo portátil do **REA Launcher SDK, de AkitaOnRails e
-contribuidores**; SDL2 fornece janela/input/áudio, e wgpu-native acessa Metal.
+contribuidores**. SDL2 fornece janela, input e áudio. O GS reutilizado do
+**PCSX2 Dev Team** entrega Metal, Vulkan e Direct3D 12 na prévia.
 A aritmética escalar EE e os resultados DIV.S/SQRT.S/RSQRT.S reutilizam o modelo inteiro
 **PS2Float, do PCSX2 Dev Team, GitHubProUser67 e contribuidores**, com licença GPL-3.0-or-later.
 
@@ -54,43 +77,19 @@ original dos jogos. [Créditos e origem do código](docs/credits.md) ·
 
 ## Estado
 
-No Mac, GoW I chegou à sala de rotação da balista e GoW II ao duelo com Teseu.
-Há saves carregados nos dois runtimes e controle DualShock 4 validado em
-gameplay. Campanhas completas, timing e transições de áudio ainda têm
-critérios abertos. [Compatibilidade](docs/compatibility.md) ·
-[Checklist M5–M7](docs/progress.md#checklist-de-m5-a-m7).
+No Mac, os dois jogos têm gameplay validado, saves carregados em processos
+novos e reabertura pelo cache em 1× e 2×. O DualShock 4 foi validado em GoW II. No Mac com chip M4,
+o candidato Metal mediu cerca de 60 apresentações/s em duas cenas a 2×,
+com zero faltas registradas pelo runtime nos testes de transição. A escuta
+da versão final tem aceite próprio. [Medição](docs/evidence/macos-metal-package-pacing-c1270.json) ·
+[Compatibilidade](docs/compatibility.md).
 
-Os três pacotes locais de `9160551` passaram em extração, reparo e
-atualização. Cada pacote recompilou e reabriu os dois GoWs em 1× e 2×
-sem janela. No Mac, o renderer usa Metal. No Linux e no Windows, o teste
-em VM usa Vulkan/Lavapipe e Direct3D 12/WARP. A CI da revisão de entrega,
-o aceite em dispositivos físicos x86_64 e a confiança Apple conforme o
-canal seguem em validação. [Distribuição](docs/distribution.md).
+O plano da prévia concentra M5–M7 nesse fluxo jogável e na entrega dos três
+pacotes. A M8 amplia campanhas, fidelidade, escalas, hardware x86_64 e inclui
+uma terceira ISO. A M9 traz a interface com configuração automática de vídeo
+e controles. [Checklist da prévia](docs/master-plan.md#recorte-aprovado-para-a-prévia-técnica).
 
-Sessões no Apple Silicon mediram saída UHD de 3840×2160 nos dois títulos.
-A resolução interna tem medições próprias por cena.
-[Medições](docs/evidence/metal-package-presentation.json) ·
-[Requisitos de CPU, GPU e sistema](docs/distribution.md#requisitos-de-cpu-gpu-e-sistema).
-
-Prioridade gráfica: GS/Metal do PCSX2 com EE/VU AOT e host SDL/áudio PS2 Web.
-A [CLI experimental](docs/development.md#build-experimental-do-runner-gs) expõe
-`build-gs` e `run/verify --native-gs`, com artefatos e recursos verificados
-para os dois jogos. `build-gs --iso` reutiliza a descoberta EE/VU para compilar
-diretamente em Metal/macOS, Vulkan/Linux e D3D12/Windows. O fluxo público com
-ISO própria passou no Mac e nas CIs nativas Linux x86_64/Lavapipe e Windows
-x86_64/WARP, com descoberta EE/VU, registro, execução e retomada integral.
-Linux inclui X11 virtual. Windows inclui Win32 normal e com aquecimento e
-os dois mixers. GoW I e II também abrem pelos pacotes em ambientes preparados
-com Metal no Mac, Vulkan/Lavapipe na VM Linux e D3D12/WARP na VM Windows.
-Desempenho e dispositivos físicos mantêm homologação própria.
-[Distribuição](docs/distribution.md) · [Metal/Vulkan](docs/evidence/native-iso-build.json) · [Windows](docs/evidence/windows-aot-host.json).
-O build Windows exige também `--dependency-archives`.
-[Pré-requisitos](docs/development.md#prova-do-host-aot-windows).
-A opção `--spu2 pcsx2` liga o DSP original do PCSX2; o
-mixer anterior permanece como padrão. GS/wgpu continua experimental. Adoção como padrão,
-2× com foco/áudio, fidelidade completa e aceite físico dos outros alvos permanecem abertos.
-
-## Preparação
+## Preparação do checkout de desenvolvimento
 
 Requer Git, Python 3.11+, Rust 1.100+, Clang C++20 com `std::format`, Objective-C++ e macOS
 14.4+ para as primitivas de fila. Bootstrap prepara CMake, Ninja, SDL2 e
@@ -110,7 +109,7 @@ pendente; [estados e alcance](docs/development.md#diagnóstico-das-ferramentas).
 Use `./script/build_and_run.sh --debug <comando>` para uma sessão LLDB.
 Revisões e artefatos ficam fixados em [pins.toml](third_party/pins.toml) e [Cargo.lock](Cargo.lock).
 
-## Compilar e executar
+## Compilar e executar no checkout
 
 ```sh
 target/release/ps2-reloaded inspect "/games/jogo.iso"
@@ -171,5 +170,5 @@ uma área privada. Inputs comerciais e lógica/assets dos jogos são preservados
 - [Desenvolvimento e validação](docs/development.md)
 - [Próximos marcos](docs/master-plan.md)
 
-ISO, BIOS, ELF/IRX, código gerado de jogos, snapshots, saves e assets
-comerciais ficam fora do Git. [Documentação](docs/README.md).
+ISO, BIOS, ELF/IRX, código gerado de jogos, snapshots, saves e arquivos usados
+pelos jogos ficam fora do Git. [Documentação](docs/README.md).

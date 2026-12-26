@@ -24,3 +24,10 @@ condition = "AND"
 paths = ['''(^|/)native/gs_wgpu/dependencies/macos/headers\.json$''']
 regexTarget = "secret"
 regexes = ['''^1e526ff1f741cce96bf8d5e935bd9f1ba8db4afdd5c76f387ac54964b25d3fde$''']
+
+[[rules.allowlists]]
+description = "Published SHA-256 of the Debian Mesa Lavapipe ICD manifest verified in C1152, C1238 and C1263"
+condition = "AND"
+regexTarget = "line"
+paths = ['''(?:^|/)docs/evidence/(?:linux-x86-metal-alpha-aligned-c1152|linux-x86-current-consumer-c1238|linux-x86-bootstrap-aligned-c1263)\.json$''']
+regexes = ['''^\s*"lavapipe_icd_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",?\s*$''']

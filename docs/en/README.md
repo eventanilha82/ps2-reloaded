@@ -17,7 +17,8 @@ Numerical evidence lives separately under ../evidence/.
 - [Card persistence](memory-cards.md)
 - [Differential validation](differential-testing.md)
 - [Per-game compatibility](compatibility.md)
-- [Master plan](master-plan.md)
+- [Installation, distribution and requirements](distribution.md#install-the-technical-preview)
+- [Master plan and next milestones](master-plan.md)
 - [Current checkpoint](progress.md)
 
 [Project README](../../README.en.md) · [Licenses](../../THIRD_PARTY.en.md)

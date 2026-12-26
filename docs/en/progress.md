@@ -10,6 +10,10 @@ GoW I/II are the regression baseline for M5–M7.
 The [M8 test set](compatibility.md#generalization-test-set) diversifies
 engines and mechanisms with a third retail ISO.
 
+The [approved preview checklist](master-plan.md#approved-technical-preview-scope)
+focuses M5–M7 on the first playable flow and all three packages. The table
+below tracks engineering scope, including the extended M8 tests.
+
 ## M5 to M7 checklist
 
 The [master plan](master-plan.md) has 18 open criteria across these three
