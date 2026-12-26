@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "id": "C1159",
+  "date": "2026-12-26",
+  "base_commit": "dba0964d1dfa6c79783d420cb8d60385c6399540",
+  "parent": "docs/evidence/gow1-athens-oracle-garden-floor-c1158.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare positioning the stack between the fountain and pavilion and climbing both roofs in the Oracle garden.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 10,
+  "verified_capture_hashes": 73,
+  "observations": {
+    "native": {
+      "fountain_frame": 37345,
+      "first_statue_xyz": [
+        -177.7556915283203,
+        -78.952880859375,
+        -1401.26025390625
+      ],
+      "second_statue_xyz": [
+        -159.24725341796875,
+        37.953311920166016,
+        -1409.15234375
+      ],
+      "stack_vertical_separation": 116.90619277954102,
+      "low_roof_frame": 37663,
+      "low_roof_player_y": 16.0,
+      "upper_edge_player_y": 80.09722900390625,
+      "roof_frame": 37871,
+      "roof_player_xyz": [
+        -50.30607604980469,
+        115.29751586914062,
+        -1443.06640625
+      ],
+      "roof_gain_from_low_roof": 99.29751586914062,
+      "first_statue_motion_during_climb": 7.62939453125e-06,
+      "second_statue_motion_during_climb": 7.62939453125e-06,
+      "roof_stop": [
+        37872,
+        186334769887,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "fountain_frame": 13362,
+      "first_statue_xyz": [
+        -177.76834106445312,
+        -78.952880859375,
+        -1401.2886962890625
+      ],
+      "second_statue_xyz": [
+        -159.4384307861328,
+        37.953311920166016,
+        -1408.9388427734375
+      ],
+      "stack_vertical_separation": 116.90619277954102,
+      "low_roof_frame": 13680,
+      "low_roof_player_y": 15.999999046325684,
+      "upper_edge_player_y": 80.09722900390625,
+      "roof_frame": 13888,
+      "roof_player_xyz": [
+        -50.32157516479492,
+        115.29751586914062,
+        -1443.0654296875
+      ],
+      "roof_gain_from_low_roof": 99.29751682281494,
+      "first_statue_motion_during_climb": 7.62939453125e-06,
+      "second_statue_motion_during_climb": 7.62939453125e-06,
+      "roof_stop": [
+        13888,
+        68330302605,
+        "frame limit reached"
+      ]
+    }
+  },
+  "roof_player_distance": 0.015529849960540963,
+  "continuation_checkpoints": {
+    "native": {
+      "garden-stack-fountain": {
+        "member": "native/garden-stack-fountain/end.state",
+        "sha256": "63d2e7d18a66ecd3b1eca0f80ba8fc89136e4208583534632a9188a9c42a829e",
+        "bytes": 45658793,
+        "frame": 37345
+      },
+      "garden-canopy-top": {
+        "member": "native/garden-canopy-top/end.state",
+        "sha256": "7c7aea8d68a7f10e0d4b4f2357c186c810e12fdc38e345fcb4b4149dafbaf77b",
+        "bytes": 45474387,
+        "frame": 37871
+      }
+    },
+    "pcsx2": {
+      "garden-stack-fountain": {
+        "member": "pcsx2/garden-stack-fountain/reference-end.p2s",
+        "sha256": "97999110e01621f7fe891e9fbae033dd1f97a8351649ae91a7d5d76566caf6b9",
+        "bytes": 16328731,
+        "frame": 13362
+      },
+      "garden-canopy-top": {
+        "member": "pcsx2/garden-canopy-top/reference-end.p2s",
+        "sha256": "0a0e62b80e70ce8a740f1a93a186b7b863af567bb6e462e26592b4e3bf9e8662",
+        "bytes": 16434455,
+        "frame": 13888
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1159-oracle-fountain/C1159-oracle-fountain-proof.zip",
+    "sha256": "6e54f86c790943e01e0fc037c81a22f59dfd42dc54f5736ada31640242370797",
+    "bytes": 83010721,
+    "members": 107
+  },
+  "replay": [
+    "Keep the C1158 and earlier cases at the paths recorded in the archived methods. Create a fresh case beside C1158 under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, seal.py, selection.json, the ten named plans and the five historical scratch retirement receipts from method/ in the C1159 proof to the new case.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1536 --reserve-mib 18432 --prefix ps2-c1159-oracle. from the repository root. This allocation covers a replay with its duplicated inputs retained. The original run used 1152 MiB and retired duplicated input state copies and discarded probes. Run python3 -B <case>/route.py prepare to regenerate source.json and restore the pinned states.",
+    "For native and pcsx2, run python3 -B <case>/route.py <side> <plan> for to-pond, bank, fountain-stack, gazebo-side, chest-side, chest-up, chest-mantle, chest-edge, canopy-runup and canopy-mantle in that order. Run python3 -B <case>/seal.py to verify stops, hashes and measured positions."
+  ],
+  "limits": [
+    "Checkpoint-based runs with SDL dummy audio in Reloaded. The scope ends on the pavilion roof with the statues parked.",
+    "The ivy wall, timed rescue, persistent save and full campaigns remain open."
+  ]
+}

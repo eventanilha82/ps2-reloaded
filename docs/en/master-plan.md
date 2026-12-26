@@ -1658,6 +1658,10 @@ open while independent work may continue.
   In C1158, the same inputs take the stack off the lift and move both
   statues together across the courtyard floor in both runtimes. The input
   cards remain intact. [C1158](../evidence/gow1-athens-oracle-garden-floor-c1158.json).
+  In C1159, both bring the stack to the fountain and climb to the pavilion
+  via the lower roof. The checkpoints preserve the parked stack and Kratos
+  on the pavilion roof. The timed crossing remains open.
+  [C1159](../evidence/gow1-athens-oracle-pavilion-c1159.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

@@ -726,6 +726,8 @@ the pieces aligned. The rescue remains open.
 In C1158, both move the stack off the lift and pull the two statues
 together on the courtyard floor with the cards intact.
 [C1158](../evidence/gow1-athens-oracle-garden-floor-c1158.json).
+In C1159, both park the stack at the fountain and reach the pavilion roof
+via the lower roof. [C1159](../evidence/gow1-athens-oracle-pavilion-c1159.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
