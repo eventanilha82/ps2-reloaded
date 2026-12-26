@@ -1799,7 +1799,11 @@ open while independent work may continue.
   canal. The lever and exterior are the next reference checks. [C1198](../evidence/gow1-sewer-spiral-staircase-c1198.json).
   In PCSX2, R2 moves the lever and reveals the remaining stairs.
   The replay takes those stairs outdoors to *The Road to Athens*.
-  The reference checkpoint and card remain available for the next save. [C1200](../evidence/gow1-sewer-exterior-reference-c1200.json).
+  [PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json). Both
+  runtimes then load the PCSX2-authored *Athens Battleground* save from the
+  title menu. Their overlook positions differ by 0.0047 units, with matching
+  health and magic. The native sewer traversal still needs qualification.
+  [Save and reload](../evidence/gow1-athens-battleground-save-c1202.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

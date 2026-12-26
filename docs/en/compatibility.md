@@ -826,7 +826,10 @@ staircase. Reloaded advances beside the closed chest in the lower
 canal. The lever and exterior are the next reference checks. [C1198](../evidence/gow1-sewer-spiral-staircase-c1198.json).
 In PCSX2, R2 moves the lever and reveals the remaining stairs.
 The replay takes those stairs outdoors to *The Road to Athens*.
-The reference checkpoint and card remain available for the next save. [C1200](../evidence/gow1-sewer-exterior-reference-c1200.json).
+[PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json).
+PCSX2 writes *Athens Battleground* at the overlook. Both runtimes load
+that test card from the title menu in fresh processes and spawn at the
+save point. [Save and reload](../evidence/gow1-athens-battleground-save-c1202.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

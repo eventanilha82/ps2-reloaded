@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "id": "C1202",
+  "date": "2026-12-26",
+  "base_commit": "663f1b525d082c6053c63a08eeb613fa6cf1503c",
+  "parent": "docs/evidence/gow1-sewer-exterior-reference-c1200.json",
+  "scope": "GoW I SCUS-97399. PCSX2 writes the Athens Battleground save at The Road to Athens. Both runtimes load the same card from the title menu and return to the overlook.",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "reference": {
+    "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+    "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+    "renderer": "PCSX2 software 1×"
+  },
+  "native": {
+    "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "renderer": "GS/Metal 2× headless",
+    "spu2": "pcsx2",
+    "audio": "SDL dummy"
+  },
+  "save": {
+    "route": "The Road to Athens",
+    "title_on_card": "Athens Battleground",
+    "card_port": 1,
+    "file_slot": 1,
+    "initial_card_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1",
+    "written_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+    "written_card_member": "cards/road-to-athens.ps2",
+    "original_inputs_unchanged": true,
+    "save_menu_checkpoint": {
+      "frame": 23584,
+      "sha256": "43b8d08eb574792c3b73339d6cfa03a9f4bbf57f8c02e6f45677a3330e899094",
+      "presses": [
+        "91:r2:10"
+      ],
+      "axes": [
+        "1:lx:255:85"
+      ]
+    }
+  },
+  "runs": {
+    "reference_write": {
+      "fresh_process_without_snapshot": false,
+      "presses": [
+        "24:cross:10",
+        "168:cross:10",
+        "252:up:6",
+        "299:cross:10",
+        "506:cross:10"
+      ],
+      "stop": [
+        24334,
+        119725875471,
+        "frame limit reached"
+      ],
+      "process_group_reaped": true,
+      "checkpoint": {
+        "frame": 24334,
+        "sha256": "0a621d2de2ff4bd646cc9bbd4975542500cb4c312efc1f458ecead83be2b8ee0",
+        "bytes": 17853323,
+        "position": [
+          331.9434509277344,
+          1120.000244140625,
+          -454.8348083496094
+        ],
+        "health": 15,
+        "magic": 1,
+        "member": null
+      },
+      "previews": {
+        "pcsx2/road-to-athens-write/frames/God of War_frame24030.png": "3b36e3445ede7da2b6c1017cd393c74fa78671eb9562fc5f48db796bbb845566",
+        "pcsx2/road-to-athens-write/frames/God of War_frame24300.png": "e832fbffb776efc748bcffeb9ae1d1f1f936f5a843f1b8c6e48d2fb60f6a6710"
+      }
+    },
+    "native_load": {
+      "fresh_process_without_snapshot": true,
+      "presses": [
+        "300:start:6",
+        "600:down:6",
+        "900:cross:12",
+        "1600:cross:12",
+        "1900:cross:12"
+      ],
+      "stop": [
+        2701,
+        13289229365,
+        "frame limit reached"
+      ],
+      "process_group_reaped": true,
+      "checkpoint": {
+        "frame": 2700,
+        "sha256": "6d0154155ef325c4190a40eed3ce77acc4ad932785aafc33ccd1711534421b2e",
+        "bytes": 45135735,
+        "position": [
+          331.5883483886719,
+          1120.000244140625,
+          -455.3956298828125
+        ],
+        "health": 15,
+        "magic": 1,
+        "member": "native/road-to-athens-load/end.state"
+      },
+      "previews": {
+        "native/road-to-athens-load/frames/frame_01200.ppm": "58fa1f9a399bbe441a16eb8a6cb93a02080b0ed91272bd6290249b11b5f3188f",
+        "native/road-to-athens-load/frames/frame_01800.ppm": "d99f7716a90951dd18057527d5995f9650f9b274fd4cd7c1cac1b84588ade9ad",
+        "native/road-to-athens-load/frames/frame_02700.ppm": "af480462abb1cce3f532f45ae46daea59dddae7e498deea3609eafd8f79ec4d6"
+      }
+    },
+    "reference_load": {
+      "fresh_process_without_snapshot": true,
+      "presses": [
+        "600:down:6",
+        "900:cross:12",
+        "1600:cross:12",
+        "1900:cross:12"
+      ],
+      "stop": [
+        2700,
+        13283999391,
+        "frame limit reached"
+      ],
+      "process_group_reaped": true,
+      "checkpoint": {
+        "frame": 2700,
+        "sha256": "1766cd4fcc08894cc5f76d61a34367ff4cf962c83d11ec7842d99d1a688c3f48",
+        "bytes": 13120818,
+        "position": [
+          331.5851135253906,
+          1120.000244140625,
+          -455.39227294921875
+        ],
+        "health": 15,
+        "magic": 1,
+        "member": "pcsx2/road-to-athens-load/reference-end.p2s"
+      },
+      "previews": {
+        "pcsx2/road-to-athens-load/frames/God of War_frame01200.png": "400497b733e98c5a1030417a5dacaa77a98f1d53031511238a733738af3f92ad",
+        "pcsx2/road-to-athens-load/frames/God of War_frame01800.png": "7fcd8c39e19009336222fbd3fc4534b8d4c3f66e25935af464b7f3e3825292e4",
+        "pcsx2/road-to-athens-load/frames/God of War_frame02550.png": "2f16c075c9f438f577decd6b7aa1ecf83583ea113e84e19a158990d18cc85b6a"
+      }
+    }
+  },
+  "comparison": {
+    "loaded_player_distance": 0.004661903431134842,
+    "matching_health": 15,
+    "matching_magic": 1,
+    "verified_captures": 55,
+    "retained_captures": 10,
+    "card_preserved_by_both_loads": true
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1202-road-to-athens-card/C1202-road-to-athens-card-proof.zip",
+    "sha256": "d3e7d46e98a36925c542e43c615a4d17ba01e37ef99a6b13db08b7f06df92f69",
+    "bytes": 34541550,
+    "members": 36,
+    "index_member": "index.json"
+  },
+  "retention": {
+    "receipt": ".work/m5-hydra-phase/2026-12-20/C1202-road-to-athens-card/scratch.retired.json",
+    "allocated_bytes_moved_to_trash": 343519232
+  },
+  "reproduction": [
+    "Use a fresh sibling case directory under the same local M5 evidence root. Copy route.py, card-actions.py, seal.py, card-plans.json, ref-save-approach.json, ref-save-menu.json and selection.json from method/ in the proof. Keep the C1201 continuation proof and its checked input card available.",
+    "python3 -B scripts/validation_scratch.py reserve \"$case_dir/scratch.json\" --budget-mib 448 --reserve-mib 35840 --prefix ps2-c1202-card.",
+    "python3 -B \"$case_dir/route.py\" prepare",
+    "python3 -B \"$case_dir/route.py\" pcsx2 ref-save-approach",
+    "python3 -B \"$case_dir/route.py\" pcsx2 ref-save-menu",
+    "python3 -B \"$case_dir/card-actions.py\" write",
+    "python3 -B \"$case_dir/card-actions.py\" load",
+    "python3 -B \"$case_dir/card-actions.py\" reference-load",
+    "python3 -B \"$case_dir/seal.py\""
+  ],
+  "remaining_scope": [
+    "Native sewer traversal.",
+    "Native writing at this save point.",
+    "Extended campaign, timing and audiovisual qualification."
+  ]
+}
