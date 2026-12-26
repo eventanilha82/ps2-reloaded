@@ -813,6 +813,10 @@ Os dois checkpoints reabrem. Em 292 quadros com comandos iguais, os
 intervalos EE somam 1.436.675.040 ciclos em cada runtime. Os dois
 voltam ao piso do canal por rotas distintas. O combate e a saída dos
 esgotos seguem abertos. [C1194](evidence/gow1-sewer-cyclops-floor-c1194.json).
+Em 630 quadros com comandos iguais, o intervalo difere por um ciclo EE.
+A vida cai de 17 para 1 no Reloaded e de 23 para 21 no PCSX2. Nas
+rotas seguintes, o Reloaded retoma após morrer e o PCSX2 chega à grade.
+A saída dos esgotos segue em validação. [C1195](evidence/gow1-sewer-cyclops-retry-c1195.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

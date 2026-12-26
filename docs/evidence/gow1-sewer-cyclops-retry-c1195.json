@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "id": "C1195",
+  "date": "2026-12-26",
+  "scope": "GoW I Cyclops fight, native retry and PCSX2 approach to the canal grate",
+  "parent_evidence": "docs/evidence/gow1-sewer-cyclops-floor-c1194.json",
+  "fight_with_matching_inputs": {
+    "frames": 630,
+    "presses": [
+      "1:l1:28",
+      "39:l2:22",
+      "84:square:8",
+      "105:square:8",
+      "127:triangle:10",
+      "168:circle:9",
+      "216:square:8",
+      "237:square:9",
+      "260:triangle:9",
+      "297:circle:9",
+      "330:l1:25",
+      "369:square:8",
+      "390:square:8",
+      "412:triangle:9",
+      "454:circle:9",
+      "500:square:8",
+      "521:square:8",
+      "543:triangle:9",
+      "585:l1:25"
+    ],
+    "axes": [
+      "28:ly:0:28",
+      "180:rx:0:6",
+      "205:ly:0:12",
+      "310:ry:255:6",
+      "355:ly:0:10",
+      "470:rx:255:7",
+      "490:ly:0:9"
+    ],
+    "replays": {
+      "native": {
+        "stop": [
+          16902,
+          83159853482,
+          "frame limit reached"
+        ],
+        "position": [
+          -4943.296875,
+          72.58847045898438,
+          -3517.676513671875
+        ],
+        "ee_cycles_delta": 3099675599,
+        "health_before": 17,
+        "health_after": 1,
+        "previews": [
+          "native/fight-cycle/frame_16800.ppm"
+        ]
+      },
+      "pcsx2": {
+        "stop": [
+          16409,
+          80733924471,
+          "frame limit reached"
+        ],
+        "position": [
+          -4962.4794921875,
+          72.36034393310547,
+          -3286.7841796875
+        ],
+        "ee_cycles_delta": 3099675600,
+        "health_before": 23,
+        "health_after": 21,
+        "previews": [
+          "pcsx2/fight-cycle/God of War_frame16380.png"
+        ]
+      }
+    },
+    "matched_controls": true,
+    "initial_distance": 144.01790644313397,
+    "final_distance": 231.68792531469168,
+    "cycle_difference": -1
+  },
+  "separate_continuations": {
+    "native": {
+      "observation": "Death transition and retry to an earlier canal section",
+      "stop": [
+        17147,
+        84365282885,
+        "frame limit reached"
+      ],
+      "position": [
+        -3428.9775390625,
+        -22.91688346862793,
+        -1970.3858642578125
+      ],
+      "health_before": 7,
+      "health_after": 39,
+      "previews": [
+        "native/native-grate-approach/frame_16896.ppm",
+        "native/native-grate-approach/frame_16962.ppm",
+        "native/native-grate-approach/frame_17094.ppm"
+      ],
+      "checkpoint": {
+        "member": "native/native-grate-approach/end.state",
+        "sha256": "4f4f85c9a86b3fff5f777c0e026499d1f41aa1d83657dd83bafb500719774e7e",
+        "bytes": 46019039,
+        "frame": 17146
+      },
+      "input_card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a"
+    },
+    "pcsx2": {
+      "observation": "Reaches the floor directly before the visible grate",
+      "stop": [
+        16654,
+        81939353871,
+        "frame limit reached"
+      ],
+      "position": [
+        -5263.0576171875,
+        68.92850494384766,
+        -3981.433349609375
+      ],
+      "health_before": 23,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-grate/God of War_frame16566.png",
+        "pcsx2/ref-grate/God of War_frame16632.png"
+      ],
+      "checkpoint": {
+        "member": "pcsx2/ref-grate/reference-end.p2s",
+        "sha256": "60019be69f65bf5e4de4acd6a779f9a477486f9899bf6d26d42086045c56d53c",
+        "bytes": 17714509,
+        "frame": 16654
+      },
+      "input_card_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+    }
+  },
+  "runs": 9,
+  "captures_verified": 47,
+  "previews_retained": 12,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1195-sewer-cyclops-combat/C1195-sewer-cyclops-combat-proof.zip",
+    "sha256": "f11580479b484a1af8e11a553d2ec50e7daf61d89530a1e8d416b5f8ff07c85b",
+    "bytes": 45392931,
+    "members": 28
+  },
+  "reproduction": [
+    "Keep the C1194 ZIP and source.json, layered replay scripts, pinned reference worker, runner and the test card proof.",
+    "Restore route.py, seal.py, selection.json and the plans from method/ into a fresh sibling of C1194. Reserve scratch.json with prefix ps2-c1195-cyclops., 700 MiB budget and 35840 MiB free floor.",
+    "Run python3 -B route.py prepare, then python3 -B route.py SIDE PLAN for the entries in selection.json using the replay sandbox. Run python3 -B seal.py to verify the logs, captures and checkpoints."
+  ],
+  "limits": [
+    "Starting locations and health differ. Isolating runtime behavior requires equivalent initial states.",
+    "The reference replay ends before the grate. The native retry returns to an earlier point. The Cyclops victory, sewer exit, AV parity and full campaign still need validation.",
+    "An additional reference jump attempt stopped at the scratch quota preflight before the replay. It is excluded from the recorded run count."
+  ]
+}

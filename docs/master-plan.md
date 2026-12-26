@@ -1799,6 +1799,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   intervalos EE somam 1.436.675.040 ciclos em cada runtime. Os dois
   voltam ao piso do canal por rotas distintas. O combate e a saída dos
   esgotos seguem abertos. [C1194](evidence/gow1-sewer-cyclops-floor-c1194.json).
+  Em 630 quadros com comandos iguais, o intervalo difere por um ciclo EE.
+  A vida cai de 17 para 1 no Reloaded e de 23 para 21 no PCSX2. Nas
+  rotas seguintes, o Reloaded retoma após morrer e o PCSX2 chega à grade.
+  A saída dos esgotos segue em validação. [C1195](evidence/gow1-sewer-cyclops-retry-c1195.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
