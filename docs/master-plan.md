@@ -3297,6 +3297,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   checkpoints após remover os intermediários da área de teste. Cada
   retomada conserva cartão, ciclos e 121 quadros em Metal 2× sem janela.
   [C1191](evidence/macos-package-window-runners-restore-c1191.json).
+  O C1193 mede 57,26 e 57,64 apresentações/s em tela cheia a 2× e
+  4480×2520, por 48,23 s em cada jogo. Persistem intervalos de dois
+  períodos do monitor, com p99 de 33,33 ms. O CoreAudio integrado
+  registra zero faltas. A meta de 60 FPS sustentados e a escuta
+  acompanhada seguem abertas. [C1193](evidence/macos-metal-sustained-fullscreen-c1193.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

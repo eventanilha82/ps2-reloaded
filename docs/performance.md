@@ -168,6 +168,14 @@ avançam 121 quadros com os mesmos ciclos da primeira abertura, cartões
 preservados e zero chamadas VU1 interpretadas. Os executáveis recompilados
 têm hashes próprios. [C1191](evidence/macos-package-window-runners-restore-c1191.json).
 
+Em tela cheia a 2× e 4480×2520, o C1193 mede 57,26 apresentações/s em
+GoW I e 57,64 em GoW II, por 48,23 segundos cada. O intervalo no p99
+é de 33,33 ms nos dois jogos, com 132 e 114 intervalos de dois
+períodos do monitor. O CoreAudio integrado registra zero faltas e
+nenhum intervalo entre callbacks acima do dobro do nominal nas
+transições. Cada checkpoint roda com zero chamadas VU1 interpretadas.
+A meta de 60 FPS sustentados e a escuta acompanhada seguem abertas. [C1193](evidence/macos-metal-sustained-fullscreen-c1193.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

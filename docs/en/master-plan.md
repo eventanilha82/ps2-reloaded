@@ -3266,6 +3266,10 @@ and full campaigns explicit.
   recovery after the build intermediates leave the test area. Each run
   preserves the card and cycles across 121 frames in headless Metal 2×.
   [C1191](../evidence/macos-package-window-runners-restore-c1191.json).
+  C1193 measures 57.26 and 57.64 presentations/s at 2× and 4480×2520
+  fullscreen, over 48.23 s per game. Double-refresh intervals persist,
+  with a p99 of 33.33 ms. Built-in CoreAudio records zero underruns.
+  Sustained 60 FPS and attended listening remain open. [C1193](../evidence/macos-metal-sustained-fullscreen-c1193.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

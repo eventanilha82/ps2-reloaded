@@ -165,6 +165,14 @@ Trash, both reopen the same checkpoints in headless Metal 2× and advance
 zero interpreted VU1 calls. The rebuilt executables have their own hashes.
 [C1191](../evidence/macos-package-window-runners-restore-c1191.json).
 
+At 2× and 4480×2520 fullscreen, C1193 measures 57.26 presentations/s in
+GoW I and 57.64 in GoW II, over 48.23 seconds each. The 99th-percentile
+interval is 33.33 ms in both games, with 132 and 114 two-refresh
+intervals. The built-in CoreAudio device records no underruns and no
+callback gaps above twice the nominal interval during the transitions.
+Each checkpoint runs with zero interpreted VU1 calls. Sustained 60 FPS
+and attended listening remain open. [C1193](../evidence/macos-metal-sustained-fullscreen-c1193.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

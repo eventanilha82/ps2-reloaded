@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "C1193",
+  "date": "2026-12-26",
+  "scope": "Sustained focused fullscreen on the Mac with both restored GS/Metal runners",
+  "parent_evidence": "docs/evidence/macos-package-window-runners-restore-c1191.json",
+  "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "test_host": "macOS ARM64 Apple M4, Windows validation VM stopped",
+  "diagnostic_bundle": "Verify the intact copied runner before installing temporary AppKit metadata. The initial signature preflight before either launch failed when the metadata was installed first.",
+  "window_protocol": {
+    "scale": 2,
+    "appkit_fullscreen_hold_ms": 49000,
+    "window_trim_after_enter_ms": 500,
+    "window_trim_before_exit_request_ms": 250,
+    "minimum_continuous_seconds": 45,
+    "refresh_period_basis_hz": 60,
+    "audio": "Physical built-in stereo CoreAudio output at 48 kHz; callback timing and queue counters only"
+  },
+  "runtime_proof": {
+    "archive": ".work/m6-native-window/2026-12-26/C1190-fullscreen-package-seat/C1190-window-runtime-proof.zip",
+    "sha256": "abd415532985f2d198a8af2f35d03b795eabc74cfd56b9fd47a635734158bf17",
+    "bytes": 23369083,
+    "members": 73
+  },
+  "games": {
+    "gow1": {
+      "measurement": {
+        "game": "gow1",
+        "stop": [
+          6301,
+          31001661367,
+          "frame limit reached"
+        ],
+        "dimensions": [
+          4480,
+          2520
+        ],
+        "scale": 2,
+        "full_screen_presentations": 2763,
+        "sample_seconds": 48.233,
+        "full_screen_presentations_per_second": 57.263,
+        "interval_ms": {
+          "p50_ms": 16.667,
+          "p95_ms": 16.667,
+          "p99_ms": 33.334,
+          "max_ms": 33.334
+        },
+        "display_periods_at_60_hz": {
+          "1": 2630,
+          "2": 132
+        },
+        "drawables": 2762,
+        "nil_drawables": 0,
+        "acquisition_p99_ms": 28.084,
+        "interpreted_vu1": 0,
+        "audio_output": {
+          "written": 2883680,
+          "consumed": 2883680,
+          "callbacks": 2817,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "audio_transition_callbacks": 2337,
+        "coreaudio_device": {
+          "coreaudio_device_transport": "coreaudio_device_type_builtin",
+          "coreaudio_device_output": 2,
+          "coreaudio_device_srate": 48000
+        },
+        "gs_host_errors": 0,
+        "audio_transition_callback_gap_ms": {
+          "p50_ms": 21.333,
+          "p95_ms": 21.413,
+          "p99_ms": 21.466,
+          "max_ms": 21.526
+        },
+        "audio_transition_callback_gaps_over_twice_nominal": 0,
+        "focused_runtime_samples": 59,
+        "focused_cpu_median_pct": 76,
+        "focused_gpu_command_median_ms": 4.1
+      },
+      "runner_sha256": "f0c10d4f6da442bcbf661c565433c4fa3186c310fab863b5ad5fa22e67d62cb5",
+      "seed_sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125",
+      "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2"
+    },
+    "gow2": {
+      "measurement": {
+        "game": "gow2",
+        "stop": [
+          6001,
+          29525625367,
+          "frame limit reached"
+        ],
+        "dimensions": [
+          4480,
+          2520
+        ],
+        "scale": 2,
+        "full_screen_presentations": 2781,
+        "sample_seconds": 48.233,
+        "full_screen_presentations_per_second": 57.636,
+        "interval_ms": {
+          "p50_ms": 16.667,
+          "p95_ms": 16.667,
+          "p99_ms": 33.334,
+          "max_ms": 33.334
+        },
+        "display_periods_at_60_hz": {
+          "1": 2666,
+          "2": 114
+        },
+        "drawables": 2780,
+        "nil_drawables": 0,
+        "acquisition_p99_ms": 25.559,
+        "interpreted_vu1": 0,
+        "audio_output": {
+          "written": 2883680,
+          "consumed": 2883680,
+          "callbacks": 2817,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "audio_transition_callbacks": 2335,
+        "coreaudio_device": {
+          "coreaudio_device_transport": "coreaudio_device_type_builtin",
+          "coreaudio_device_output": 2,
+          "coreaudio_device_srate": 48000
+        },
+        "gs_host_errors": 0,
+        "audio_transition_callback_gap_ms": {
+          "p50_ms": 21.332,
+          "p95_ms": 21.432,
+          "p99_ms": 21.487,
+          "max_ms": 21.587
+        },
+        "audio_transition_callback_gaps_over_twice_nominal": 0,
+        "focused_runtime_samples": 59,
+        "focused_cpu_median_pct": 90,
+        "focused_gpu_command_median_ms": 4.32
+      },
+      "runner_sha256": "21c38ee5004f9141d70b36b776b0057a565f16e61847120802e431f953885454",
+      "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+      "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91"
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1191-sustained-fullscreen/C1193-sustained-fullscreen-proof.zip",
+    "sha256": "2aa03aaaa33cb38f41f7a905be163751a60830c8d99247029eb328126e1095d3",
+    "bytes": 241459,
+    "members": 21
+  },
+  "reproduction": [
+    "Restore a fresh C1191 workspace from its recipe and retained runtime proof, including prepare, both inputs and the signed measurement dylibs. Keep the C1151 helpers or restore them from control/ into their original case.",
+    "Copy method/run-visible.py alongside replay.py in the fresh case. Set PYTHONPATH to the C1190 case, then run python3 -B run-visible.py gow1 and python3 -B run-visible.py gow2 sequentially.",
+    "Use an unlocked Mac with built-in CoreAudio at 48 kHz and the Windows validation VM stopped. Run with permission to apply the local replay sandbox profile. Seal both successful traces using method/seal-visible.py."
+  ],
+  "limits": [
+    "The two focused checkpoint scenes use separate regenerated runners from the same package source revision. The reported frequency counts drawable presentations.",
+    "Two-refresh presentation intervals persist in both measured scenes and keep sustained 60 FPS open.",
+    "The counters validate the physical device callback and queue behavior in these fullscreen transitions. Attended listening and the complete M6 acceptance remain open."
+  ]
+}
