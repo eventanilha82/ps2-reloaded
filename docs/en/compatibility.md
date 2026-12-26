@@ -787,6 +787,10 @@ opened by the Oracle.
 Both cross the passage and reach the terrace entrance with
 the next save point in view.
 [C1179](../evidence/gow1-athens-oracle-exit-save-c1179.json).
+On the terrace, each runtime writes *Suicide Bluff* to its own card copy.
+Both load the other runtime’s save from the title menu in fresh processes
+and return to the base of the marker.
+[C1180](../evidence/gow1-athens-oracle-next-save-c1180.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

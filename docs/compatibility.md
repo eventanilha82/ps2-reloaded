@@ -786,6 +786,10 @@ aberta pela Oráculo.
 Os dois atravessam a passagem e alcançam a entrada do terraço,
 de onde o próximo ponto de save está visível.
 [C1179](evidence/gow1-athens-oracle-exit-save-c1179.json).
+No terraço, cada runtime grava *Suicide Bluff* em uma cópia do cartão.
+Os dois carregam pelo menu a gravação do outro, em processos novos,
+e voltam ao pé do marcador.
+[C1180](evidence/gow1-athens-oracle-next-save-c1180.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "id": "C1180",
+  "date": "2026-12-26",
+  "base_commit": "70cf590978e4a3a790f506d6e574394f7d195091",
+  "parent": "docs/evidence/gow1-athens-oracle-exit-save-c1179.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "scope": "GoW I SCUS-97399. Approach the post-rescue save point, write Suicide Bluff in each runtime, then load the other runtime\u2019s save through the title menu in a fresh process.",
+  "initial_test_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_inputs_and_base_test_card_unchanged": true,
+  "route": {
+    "plaza": {
+      "native": {
+        "start_checkpoint_sha256": "b2ae829f9d336e81c74ec1c1914bb0b0ce9b718f490a4ff57f1538344362e192",
+        "final_frame": 59628,
+        "frames_replayed": 69,
+        "axes": [
+          "1:lx:198:55",
+          "1:ly:255:55"
+        ],
+        "presses": [],
+        "position": [
+          -18.711341857910156,
+          -70.05708312988281,
+          -2.230700969696045
+        ],
+        "stop": [
+          59629,
+          293381820722,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "start_checkpoint_sha256": "f0020cbe24fb360da52e6b98527d931a89504d04fbb52d73c50aa1db1d8510d9",
+        "final_frame": 35614,
+        "frames_replayed": 69,
+        "axes": [
+          "1:lx:198:55",
+          "1:ly:255:55"
+        ],
+        "presses": [],
+        "position": [
+          -18.714529037475586,
+          -70.05706787109375,
+          -2.246464729309082
+        ],
+        "stop": [
+          35614,
+          175224831033,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.016082738061367414
+    },
+    "open-air": {
+      "native": {
+        "start_checkpoint_sha256": "d236b9955d377ad294d6a29d45ac989e9df61b33dc5b6c6e30ffa9e98ff2b9a8",
+        "final_frame": 59754,
+        "frames_replayed": 126,
+        "axes": [
+          "1:lx:108:20",
+          "1:ly:0:20",
+          "21:lx:128:92",
+          "21:ly:0:92"
+        ],
+        "presses": [],
+        "position": [
+          -23.67159080505371,
+          -78.77046203613281,
+          210.14674377441406
+        ],
+        "stop": [
+          59755,
+          294001755845,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "start_checkpoint_sha256": "aac7e18003a192f9083958520c1a9e9db7904a691783ee9a506a0acbfdac883c",
+        "final_frame": 35740,
+        "frames_replayed": 126,
+        "axes": [
+          "1:lx:108:20",
+          "1:ly:0:20",
+          "21:lx:128:92",
+          "21:ly:0:92"
+        ],
+        "presses": [],
+        "position": [
+          -23.67524528503418,
+          -78.77046203613281,
+          210.15826416015625
+        ],
+        "stop": [
+          35740,
+          175844766153,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.012086128891272172
+    },
+    "save-aim": {
+      "native": {
+        "start_checkpoint_sha256": "e671294713f9707d21b38726e673f989d9b5bc1a8f4f0ab247837040b11e6c59",
+        "final_frame": 59846,
+        "frames_replayed": 92,
+        "axes": [
+          "1:lx:255:78",
+          "1:ly:92:78"
+        ],
+        "presses": [],
+        "position": [
+          32.48994827270508,
+          -77.15792846679688,
+          279.83905029296875
+        ],
+        "stop": [
+          59847,
+          294454406883,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "start_checkpoint_sha256": "2c86be07a80e5d32b4212c990eb28de7054a3a9465307a565403baa8ed7e206b",
+        "final_frame": 35832,
+        "frames_replayed": 92,
+        "axes": [
+          "1:lx:255:78",
+          "1:ly:92:78"
+        ],
+        "presses": [],
+        "position": [
+          32.48654556274414,
+          -77.15809631347656,
+          279.8449401855469
+        ],
+        "stop": [
+          35832,
+          176297417193,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.006804222377906043
+    },
+    "toward-light": {
+      "native": {
+        "start_checkpoint_sha256": "a2fa3f972842726db2ead2ab1b7e3cf0c8c51a9a3ab7a1f19c2461fa316b9788",
+        "final_frame": 59896,
+        "frames_replayed": 50,
+        "axes": [
+          "1:lx:0:35",
+          "1:ly:70:35"
+        ],
+        "presses": [],
+        "position": [
+          41.74330139160156,
+          -80.00202941894531,
+          212.7418670654297
+        ],
+        "stop": [
+          59897,
+          294700412886,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "start_checkpoint_sha256": "02d087a33f511e643d69615829dacaacc9196cb5de5ba4abeab3243cd646ac6d",
+        "final_frame": 35882,
+        "frames_replayed": 50,
+        "axes": [
+          "1:lx:0:35",
+          "1:ly:70:35"
+        ],
+        "presses": [],
+        "position": [
+          41.74537658691406,
+          -80.00202178955078,
+          212.7415313720703
+        ],
+        "stop": [
+          35882,
+          176543423193,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.0021021854875846136
+    },
+    "save-menu": {
+      "native": {
+        "start_checkpoint_sha256": "af19722f2454dd835d4b4d6a7685eee2ee67f99cc73dfa8b114d516fab875816",
+        "final_frame": 60064,
+        "frames_replayed": 168,
+        "axes": [],
+        "presses": [
+          "8:r2:10"
+        ],
+        "position": [
+          41.7432861328125,
+          -80.00215911865234,
+          212.7418212890625
+        ],
+        "stop": [
+          60065,
+          295526993044,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "start_checkpoint_sha256": "2d868f308449724110978eafc881cb722878fdd6b0b7a16b54757378da1a25ff",
+        "final_frame": 36050,
+        "frames_replayed": 168,
+        "axes": [],
+        "presses": [
+          "8:r2:10"
+        ],
+        "position": [
+          41.74534225463867,
+          -80.00215148925781,
+          212.74139404296875
+        ],
+        "stop": [
+          36050,
+          177370003353,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.002100055807912236
+    }
+  },
+  "authored_cards": {
+    "native": {
+      "member": "cards/native.ps2",
+      "sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1",
+      "bytes": 8650752,
+      "input_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "title": "Suicide Bluff",
+      "memory_card_slot": 1,
+      "file_selection": 1
+    },
+    "pcsx2": {
+      "member": "cards/pcsx2.ps2",
+      "sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+      "bytes": 8650752,
+      "input_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "title": "Suicide Bluff",
+      "memory_card_slot": 1,
+      "file_selection": 1
+    }
+  },
+  "card_trials": {
+    "write": {
+      "native": {
+        "fresh_process_without_snapshot": false,
+        "start_frame": 60064,
+        "saved_frame": 60814,
+        "presses": [
+          "24:cross:10",
+          "168:cross:10",
+          "252:up:6",
+          "299:cross:10",
+          "506:cross:10"
+        ],
+        "stop": [
+          60815,
+          299217083042,
+          "frame limit reached"
+        ],
+        "card_before_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "card_after_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1",
+        "position": [
+          41.74285888671875,
+          -80.00215148925781,
+          212.74024963378906
+        ],
+        "health": 50,
+        "verified_capture_count": 8,
+        "previews": {
+          "cards/write/native/frames/frame_60210.ppm": "c85799953fa55f4e0ad13acf32d68e60b198951d1d83f5ef24204cbeae0d0985",
+          "cards/write/native/frames/frame_60570.ppm": "2597652ea970069d87351565abc443367e1a1fe15e521266ff03022c972121ce",
+          "cards/write/native/frames/frame_60750.ppm": "55b44e046a5ed4131802e6f8089a2931a234fe3aedc2890248405fbd8d11bf16"
+        }
+      },
+      "pcsx2": {
+        "fresh_process_without_snapshot": false,
+        "start_frame": 36050,
+        "saved_frame": 36800,
+        "presses": [
+          "24:cross:10",
+          "168:cross:10",
+          "252:up:6",
+          "299:cross:10",
+          "506:cross:10"
+        ],
+        "stop": [
+          36800,
+          181060093353,
+          "frame limit reached"
+        ],
+        "card_before_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "card_after_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+        "position": [
+          41.74454879760742,
+          -80.00215911865234,
+          212.73822021484375
+        ],
+        "health": 53,
+        "verified_capture_count": 8,
+        "previews": {
+          "cards/write/pcsx2/frames/God of War_frame36180.png": "4091911f13687a93d97df19581a0a45fdcac086ef980e68659ea1b92cb6b4ecd",
+          "cards/write/pcsx2/frames/God of War_frame36540.png": "cbc794652f2b833485e1ac2c05ccbf0aaea3d40a29e06d014a5ca7cdb4f6b188",
+          "cards/write/pcsx2/frames/God of War_frame36720.png": "23ad1f174c4dfc4a3873cd4c1a1d0158015ae5470b68db9f7c6321a3d7703131"
+        }
+      }
+    },
+    "load": {
+      "native": {
+        "fresh_process_without_snapshot": true,
+        "start_frame": 0,
+        "saved_frame": 2700,
+        "presses": [
+          "300:start:6",
+          "600:down:6",
+          "900:cross:12",
+          "1600:cross:12",
+          "1900:cross:12"
+        ],
+        "stop": [
+          2701,
+          13289229365,
+          "frame limit reached"
+        ],
+        "card_before_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+        "card_after_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+        "position": [
+          41.74409866333008,
+          -80.00216674804688,
+          212.736572265625
+        ],
+        "health": 53,
+        "verified_capture_count": 18,
+        "previews": {
+          "cards/load/native/frames/frame_01500.ppm": "00de6be257ac03338f7d0eccdf49db8ac251d9d3062239434e0dc50582346ef5",
+          "cards/load/native/frames/frame_01800.ppm": "46daca34ff8d58366477bee625b030aa7c3abea9609c9ab4bd53a83f9d0bb5c4",
+          "cards/load/native/frames/frame_02550.ppm": "8749c15cace411331a4bc065712164525117fff5a5acaa3b2d1670bc8743d776"
+        },
+        "checkpoint": {
+          "member": "cards/load/native/end.state",
+          "sha256": "fbb4c4d821ec2fe1618fab082c1153aa4dd562c5a37d9a2a0b7f9a4a28bbf19b",
+          "bytes": 44859829,
+          "frame": 2700
+        }
+      },
+      "pcsx2": {
+        "fresh_process_without_snapshot": true,
+        "start_frame": 0,
+        "saved_frame": 2700,
+        "presses": [
+          "600:down:6",
+          "900:cross:12",
+          "1600:cross:12",
+          "1900:cross:12"
+        ],
+        "stop": [
+          2700,
+          13283999391,
+          "frame limit reached"
+        ],
+        "card_before_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1",
+        "card_after_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1",
+        "position": [
+          41.741615295410156,
+          -80.00215148925781,
+          212.73513793945312
+        ],
+        "health": 50,
+        "verified_capture_count": 17,
+        "previews": {
+          "cards/load/pcsx2/frames/God of War_frame01500.png": "625261681c74b084123f6568eea888f31b2a703225556fa347ec8f5d561fe630",
+          "cards/load/pcsx2/frames/God of War_frame01800.png": "a571d16187a5031ac1040eeeb9023f6d2ca75aef1cd2825d1e4ccb755ab2102e",
+          "cards/load/pcsx2/frames/God of War_frame02550.png": "99b2790917a7221f631d4a7c01d3cfd3a5668878954f818f720a914b47084ec9"
+        },
+        "checkpoint": {
+          "member": "cards/load/pcsx2/reference-end.p2s",
+          "sha256": "f460bf79ea31644d8124f8eddb9cc63333c1a007ac93cbc2431534d7c06f21a0",
+          "bytes": 14272951,
+          "frame": 2700
+        }
+      }
+    }
+  },
+  "cross_loaded_spawn_distance": 0.002867863424862897,
+  "each_cold_load_preserves_other_author_health": true,
+  "replay": {
+    "case_directory": ".work/m5-hydra-phase/2026-12-20/C1180-oracle-save-card",
+    "setup": "Create a clean C1180-rerun directory next to the retained case and copy the archive method/ files into it. Keep the C1179 and C1149 archives and the retained C415, C1149, C1156 and C1167 replay helpers in their existing locations. From the repository root, reserve the new case receipt with python3 scripts/validation_scratch.py reserve \"$case_dir/scratch.json\" --budget-mib 1280 --reserve-mib 18432 --prefix ps2-c1180-oracle. Set case_dir to the clean sibling before reserving. Then run python3 route.py prepare and the remaining commands from the clean case directory.",
+    "route": [
+      "python3 route.py native native-plaza",
+      "python3 route.py pcsx2 pcsx2-plaza",
+      "python3 route.py native native-open-air",
+      "python3 route.py pcsx2 pcsx2-open-air",
+      "python3 route.py native native-save-aim",
+      "python3 route.py pcsx2 pcsx2-save-aim",
+      "python3 route.py native native-toward-light",
+      "python3 route.py pcsx2 pcsx2-toward-light",
+      "python3 route.py native native-save-menu",
+      "python3 route.py pcsx2 pcsx2-save-menu"
+    ],
+    "card_runs": [
+      "python3 card-actions.py write native",
+      "python3 card-actions.py write pcsx2",
+      "python3 card-actions.py load native",
+      "python3 card-actions.py load pcsx2"
+    ],
+    "seal": "python3 seal.py"
+  },
+  "checkpoint_for_continuation": {
+    "native": {
+      "member": "cards/load/native/end.state",
+      "sha256": "fbb4c4d821ec2fe1618fab082c1153aa4dd562c5a37d9a2a0b7f9a4a28bbf19b",
+      "bytes": 44859829,
+      "frame": 2700
+    },
+    "pcsx2": {
+      "member": "cards/load/pcsx2/reference-end.p2s",
+      "sha256": "f460bf79ea31644d8124f8eddb9cc63333c1a007ac93cbc2431534d7c06f21a0",
+      "bytes": 14272951,
+      "frame": 2700
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1180-oracle-save-card/C1180-oracle-save-card-proof.zip",
+    "sha256": "28d225923383388946c3e1e9dc5e632ed63b8e81a59439da9d4582aaee0926eb",
+    "bytes": 72310828,
+    "members": 54
+  },
+  "limitations": "The two saves carry different health values and timestamps. This establishes the marker, cold menu loads, spawn and saved health for this route. Full campaigns, general behavioral parity, audio output and timing qualification remain separate acceptance items."
+}
