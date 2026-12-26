@@ -173,6 +173,10 @@ callback gaps above twice the nominal interval during the transitions.
 Each checkpoint runs with zero interpreted VU1 calls. Sustained 60 FPS
 and attended listening remain open. [C1193](../evidence/macos-metal-sustained-fullscreen-c1193.json).
 
+The C1196 diagnostic runners select 8 or 13 ms for the drawable wait.
+Both replay the headless 2× checkpoints with the same cycles and cards.
+The live comparison requires the Windows VM to be stopped. [C1196](../evidence/macos-metal-drawable-wait-preparation-c1196.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

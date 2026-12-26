@@ -3274,6 +3274,9 @@ and full campaigns explicit.
   fullscreen, over 48.23 s per game. Double-refresh intervals persist,
   with a p99 of 33.33 ms. Built-in CoreAudio records zero underruns.
   Sustained 60 FPS and attended listening remain open. [C1193](../evidence/macos-metal-sustained-fullscreen-c1193.json).
+  The C1196 diagnostic runners select 8 or 13 ms for the drawable wait.
+  Both replay the headless 2× checkpoints with the same cycles and cards.
+  The live comparison requires the Windows VM to be stopped. [C1196](../evidence/macos-metal-drawable-wait-preparation-c1196.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

@@ -176,6 +176,10 @@ nenhum intervalo entre callbacks acima do dobro do nominal nas
 transições. Cada checkpoint roda com zero chamadas VU1 interpretadas.
 A meta de 60 FPS sustentados e a escuta acompanhada seguem abertas. [C1193](evidence/macos-metal-sustained-fullscreen-c1193.json).
 
+Os runners de diagnóstico C1196 alternam entre 8 e 13 ms de espera pelo
+drawable. Ambos reproduzem os checkpoints em 2× sem janela com os mesmos
+ciclos e cartões. A comparação ao vivo exige a VM Windows desligada. [C1196](evidence/macos-metal-drawable-wait-preparation-c1196.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

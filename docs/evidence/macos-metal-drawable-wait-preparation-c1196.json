@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "C1196",
+  "date": "2026-12-26",
+  "scope": "Reproduce a single Metal drawable-wait diagnostic binary per GoW and gate live testing on an idle Windows validation VM",
+  "parent_evidence": "docs/evidence/macos-metal-sustained-fullscreen-c1193.json",
+  "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "provenance": {
+    "device_source_sha256": "c48355457ee16b80f3d55edb876f075c89093990834adc2f95413e9dfc901c65",
+    "handoff_source_sha256": "472b51bb2c9eaea55577626a8028cb58487aa4b972253d7142357a8af9861bc7",
+    "instrument_sha256": "c6471d486f77856f2fd98b3fc766cbab1eba10e76c04f775ccba16fd15fb54b0",
+    "instrument_handoff_sha256": "70aa2814861961b4a64d1c261d5fb02d4e992cb913ed7269f592322189bd10f8"
+  },
+  "diagnostic_deadlines_ms": [
+    8,
+    13
+  ],
+  "alternating_sequence_ms": [
+    8,
+    13,
+    13,
+    8
+  ],
+  "headless_metal_2x": {
+    "gow1": {
+      "original_sha256": "f0c10d4f6da442bcbf661c565433c4fa3186c310fab863b5ad5fa22e67d62cb5",
+      "control_text_sha256": "74970b4928ef7ea85645c5640eece2caffac2ccf506a66baf9391a1a0379fe40",
+      "candidate_sha256": "75c43e24537585b6f610874f204d7b82d765805110e34062ef5d504c1185b2ca",
+      "aot_sha256": "8d68076be13a3486059fa40b11713557e413375bce3ae1cb412f653db960263a",
+      "runner_sha256": "75c43e24537585b6f610874f204d7b82d765805110e34062ef5d504c1185b2ca",
+      "stop": [
+        2821,
+        13879643765,
+        "frame limit reached"
+      ],
+      "interpreted_vu1": 0,
+      "card_unchanged": true,
+      "trace_sha256": "7e211951826bc25e8813faa41b831a2830cb268365b7922d143d990435097b85"
+    },
+    "gow2": {
+      "original_sha256": "21c38ee5004f9141d70b36b776b0057a565f16e61847120802e431f953885454",
+      "control_text_sha256": "fce7201d67d1657e680f9c71179378c33f285501809f0ec7eeaf1a6f2c2e1c48",
+      "candidate_sha256": "5c9a80b13f6599ece3581593eed1ea7e161506ef9a700a8a5c546e37c3673071",
+      "aot_sha256": "257a7361ed4f44ec70a288d2f3fe890644da4a56c63572d688f04086c09d89aa",
+      "runner_sha256": "5c9a80b13f6599ece3581593eed1ea7e161506ef9a700a8a5c546e37c3673071",
+      "stop": [
+        2521,
+        12403607764,
+        "frame limit reached"
+      ],
+      "interpreted_vu1": 0,
+      "card_unchanged": true,
+      "trace_sha256": "cf07a969a27cfb61f0921ce620d1d7b8693cfc8958bf64dabdf7b100d78d6467"
+    }
+  },
+  "active_vm_preflight": {
+    "refused_before_launch": true,
+    "trace_sha256": "048eefa6b0134dcb0a4e116fcde0669f5f9e811bd398c68f6c7887c0907c5f4b"
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1196-fullscreen-wait-isolation/C1196-wait-candidates-proof.zip",
+    "sha256": "7b9044f53fe181e0c32e90593a6f425676ff0d32195b218fc5881a9b24fcce83",
+    "bytes": 18649066,
+    "members": 18
+  },
+  "retention": {
+    "retirement_receipt": ".work/m6-native-window/2026-12-26/C1196-fullscreen-wait-isolation/scratch.retired.json",
+    "allocated_bytes_moved_to_trash": 301785088
+  },
+  "reproduction": [
+    "Keep the C1190 runtime archive, the original ISOs and the C1191 checkpoint/card sources.",
+    "Follow method/REPLAY.md in the C1196 proof. Restore the candidates with candidate-probe.py restore, prepare the two profiles and verify both headless restores.",
+    "Run the alternating fullscreen trials in run-wait.py while the Windows validation VM is stopped. Verify both presentation and CoreAudio receipts."
+  ],
+  "limits": [
+    "The control relink matches the original executable code section. The diagnostic relink changes the Metal device object while keeping the referenced AOT archives.",
+    "The first preparation encountered a precompiled header containing old absolute paths. The compiled candidate used the relocated prefix header as source.",
+    "The checkpoint comparison is headless with SDL dummy. Cadence, interactive audio and any production wait change depend on a separate live comparison."
+  ]
+}

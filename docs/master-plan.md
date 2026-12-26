@@ -3306,6 +3306,9 @@ a homologação parcial e a campanha completa como critérios explícitos.
   períodos do monitor, com p99 de 33,33 ms. O CoreAudio integrado
   registra zero faltas. A meta de 60 FPS sustentados e a escuta
   acompanhada seguem abertas. [C1193](evidence/macos-metal-sustained-fullscreen-c1193.json).
+  Os runners de diagnóstico C1196 alternam entre 8 e 13 ms de espera pelo
+  drawable. Ambos reproduzem os checkpoints em 2× sem janela com os mesmos
+  ciclos e cartões. A comparação ao vivo exige a VM Windows desligada. [C1196](evidence/macos-metal-drawable-wait-preparation-c1196.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms
