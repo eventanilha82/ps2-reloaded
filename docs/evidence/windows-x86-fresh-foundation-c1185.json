@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "C1185",
+  "date": "2026-12-26",
+  "scope": "Fresh offline Windows x86_64 installation and sealed VM base for native package production",
+  "related_evidence": {
+    "foundation_media": "docs/evidence/windows-x86-foundation-media-c1185.json",
+    "offline_producer": "docs/evidence/windows-x86-producer-medium-c1187.json"
+  },
+  "guest": {
+    "marker": "C1185_WIN FRESH",
+    "msvc_redist": false,
+    "build": "20348",
+    "caption": "Microsoft Windows Server 2022 Standard Evaluation",
+    "cpu_architecture": 9,
+    "online_adapters": 0,
+    "path": "Windows-only"
+  },
+  "host": {
+    "virtualization": "QEMU x86_64 TCG supplied by UTM 5.0.8",
+    "qemu_sha256": "e3974987dee2e2929a31abf20427a7b37a17ce77ee18999214828d2e0befa5cd",
+    "vcpu_count": 4,
+    "ram_mib": 6144,
+    "initial_network": "none",
+    "initial_disk_allocated_bytes": 393216,
+    "initial_cdroms_read_only": true
+  },
+  "clean_shutdown": true,
+  "terminal": {
+    "exit": 0,
+    "duration_s": 967,
+    "stop_reason": null,
+    "allocated_disk_bytes": 9345433600,
+    "serial_sha256": "3d63d980c723a51f4a84bc13e795f3d3cf0c6b399cf0f7d2a5c6fce819d6adb1",
+    "installation_media_sha256": "3e4fa6d8507b554856fc9ca6079cc402df11a8b79344871669f0251535255325"
+  },
+  "sealed_disk": {
+    "format": "qcow2",
+    "virtual_bytes": 42949672960,
+    "allocated_bytes": 9345433600,
+    "file_bytes": 9332719616,
+    "read_only_after_seal": true,
+    "dirty": false,
+    "backing_file": null,
+    "sha256": "14912728aed41db7b3163fec9b2587a5e53633d0f193ef075083b6de81c2e83e"
+  },
+  "retained_recipe": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/RECEITA.md",
+  "commands_from_recipe_directory": [
+    "python3 -B foundation_host.py prepare-host",
+    "python3 -B foundation-tools/install-base.py",
+    "python3 -B seal_foundation.py seal"
+  ],
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/C1185-windows-fresh-proof.zip",
+    "bytes": 5538,
+    "sha256": "d21e87da3868c23551beb5025800f097a232f8d5e84dbeaa7aac908db8a74174",
+    "verified_members": 11
+  },
+  "msvc_provisioned_in_this_receipt": false,
+  "windows_package_qualified_in_this_receipt": false,
+  "physical_gpu_audio_tested_in_this_receipt": false
+}

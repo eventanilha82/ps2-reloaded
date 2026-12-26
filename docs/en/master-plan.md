@@ -3777,6 +3777,10 @@ stretched output does not satisfy the requirement.
   verifies the Windows x64 ISO and UTM hashes and stages the clean
   offline installation recipe.
   [C1185](../evidence/windows-x86-foundation-media-c1185.json).
+  The fresh installation confirms Windows Server 2022 x64 build
+  20348 with networking disabled. After a normal shutdown, the QCOW2
+  base is sealed read-only for the production and validation overlays.
+  [C1185 boot](../evidence/windows-x86-fresh-foundation-c1185.json).
   The C1187 offline producer medium combines the derived recipe and
   its inputs. All 11 files match when read back from the ISO.
   [C1187](../evidence/windows-x86-producer-medium-c1187.json).

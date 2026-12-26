@@ -3819,6 +3819,10 @@ esticar a saída não atende ao critério.
   C1185 confere os hashes da ISO x64 e do UTM e prepara a receita
   para uma instalação limpa e offline.
   [C1185](evidence/windows-x86-foundation-media-c1185.json).
+  A instalação nova confirma o Windows Server 2022 x64 build 20348,
+  sem rede. Após o desligamento normal, a base QCOW2 fica selada em
+  leitura para os overlays de produção e validação.
+  [Boot C1185](evidence/windows-x86-fresh-foundation-c1185.json).
   A mídia offline de produção do C1187 reúne os insumos e a receita
   derivados. Os 11 arquivos conferem ao serem lidos de volta da ISO.
   [C1187](evidence/windows-x86-producer-medium-c1187.json).
