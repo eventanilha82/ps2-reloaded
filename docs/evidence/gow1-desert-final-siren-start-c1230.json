@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "id": "C1230",
+  "date": "2026-12-26",
+  "base_commit": "409f4eaa7a541bbe7be1e319f95a56f16eb0c3f4",
+  "scope": "GoW I SCUS-97399. Both runtimes resume after releasing the second soul, show the final Siren prompt and return to player control with the same pad inputs.",
+  "parent": "docs/evidence/gow1-desert-second-soul-c1229.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "source_checkpoints": {
+    "native": {
+      "member": "runs/native/native-second-soul/checkpoint.state",
+      "sha256": "97aa7b0bf2462bde0d7b09ca2bdb37ebb80b971f20a81ed233c7e4382c60d04b",
+      "bytes": 44077255,
+      "frame": 28671
+    },
+    "reference": {
+      "member": "runs/reference/reference-second-soul/checkpoint.p2s",
+      "sha256": "5a6d01237cf633fd9a3129ab1bb4c25aabb0d46b3f1438d98db69655655df725",
+      "bytes": 17111872,
+      "frame": 29127
+    }
+  },
+  "matched_inputs": {
+    "cue": {
+      "frames": 420,
+      "axes": [],
+      "presses": [
+        "1:l1:410"
+      ]
+    },
+    "return_to_control": {
+      "frames": 480,
+      "axes": [
+        "434:lx:48:20",
+        "434:ly:221:20"
+      ],
+      "presses": [
+        "1:l1:428",
+        "455:l1:24"
+      ]
+    }
+  },
+  "runs": {
+    "native": {
+      "cue": {
+        "frame": 29091,
+        "stop": [
+          29092,
+          143136116285,
+          "frame limit reached"
+        ],
+        "position": [
+          1701.119140625,
+          527.13623046875,
+          2626.4365234375
+        ],
+        "health": 3,
+        "magic": 0,
+        "preview": {
+          "member": "runs/native/native-after-second-soul/screen.ppm",
+          "sha256": "5525574f4d8b260066f19ea2adac298bb65204e96a7d02e791a7cad38d1a4e6e",
+          "bytes": 2752528,
+          "frame": 29091
+        }
+      },
+      "resumed": {
+        "frame": 29571,
+        "stop": [
+          29572,
+          145497773887,
+          "frame limit reached"
+        ],
+        "position": [
+          1688.8358154296875,
+          528.0294799804688,
+          2646.8671875
+        ],
+        "health": 3,
+        "magic": 0,
+        "preview": {
+          "member": "runs/native/native-third-siren-control/screen.ppm",
+          "sha256": "1045e6163a6b94f02e34e898f34e43810f01c777da407142117155bc2e6cb155",
+          "bytes": 2752528,
+          "frame": 29571
+        },
+        "checkpoint": {
+          "member": "runs/native/native-third-siren-control/checkpoint.state",
+          "sha256": "f658c09809d5d297f7925e7a8f1cd745b1440ce7c0a5beec3fe5ccf95a20c541",
+          "bytes": 44343607,
+          "frame": 29571
+        }
+      },
+      "player_displacement": 23.855607445183903
+    },
+    "reference": {
+      "cue": {
+        "frame": 29547,
+        "stop": [
+          29547,
+          145374461685,
+          "frame limit reached"
+        ],
+        "position": [
+          1605.8956298828125,
+          522.164794921875,
+          2797.347900390625
+        ],
+        "health": 1,
+        "magic": 5,
+        "preview": {
+          "member": "runs/reference/reference-after-second-soul/screen.png",
+          "sha256": "0366706539db898f4cc8c79facb05b1506da154742a328eee06de246e8ba50eb",
+          "bytes": 267585,
+          "frame": 29532
+        }
+      },
+      "resumed": {
+        "frame": 30027,
+        "stop": [
+          30027,
+          147736119285,
+          "frame limit reached"
+        ],
+        "position": [
+          1614.631103515625,
+          522.222900390625,
+          2754.287841796875
+        ],
+        "health": 1,
+        "magic": 5,
+        "preview": {
+          "member": "runs/reference/reference-third-control/screen.png",
+          "sha256": "d90a64e3561a1cee592594a954cc4534b4fd8d97fc7643f5c8599343cc431454",
+          "bytes": 209875,
+          "frame": 30012
+        },
+        "checkpoint": {
+          "member": "runs/reference/reference-third-control/checkpoint.p2s",
+          "sha256": "ed3bd70367ada870a2a1ea503d6f63656494068cb86717406a554f1983a47031",
+          "bytes": 17309617,
+          "frame": 30027
+        }
+      },
+      "player_displacement": 43.93723389031499
+    }
+  },
+  "remaining": "The final Siren fight and temple entry remain open.",
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1230-third-siren-start/C1230-third-siren-start-proof.zip",
+    "bytes": 38725572,
+    "sha256": "0ec05079abfad6da3fa2c3b6b8e3317ef446548a1efdfa797e1b1e5428a0c33d",
+    "members": 41
+  },
+  "proof_recipe": [
+    "Verify the archive. Extract ram_arena.py, replay.py, play_pair.py, seal.py and closing-plan.json from method/ into an empty sibling case. Keep the C1229 parent proof and retirement receipt, C1217 and C1222 proofs and profiles, and the local C1221 source receipt.",
+    "From the checkout root, prefix scripts with the new case path. Run python3 ram_arena.py open, then python3 replay.py prepare. Restore runs/<side>/<label>/plan.json as <label>.json in the case.",
+    "Run python3 replay.py native native-after-second-soul and python3 replay.py reference reference-after-second-soul. Run python3 replay.py recycle-reference reference-after-second-soul.",
+    "Run python3 replay.py pin native native-after-second-soul, then python3 replay.py native native-third-siren-control. Run python3 replay.py pin reference reference-after-second-soul, then python3 replay.py reference reference-third-control and python3 replay.py recycle-reference reference-third-control.",
+    "Run python3 seal.py, verify the manifest and run python3 ram_arena.py retire <path-to-proof>."
+  ],
+  "temporary_ram": {
+    "capacity_bytes": 335544320,
+    "used_before_detach_bytes": 247005184,
+    "detached": true
+  }
+}

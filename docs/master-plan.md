@@ -1876,6 +1876,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Sirene. Os dois acionam Círculo, mostram a segunda alma liberada e preservam
   o estado. Restam a terceira Sirene e a entrada do templo.
   [C1229](evidence/gow1-desert-second-soul-c1229.json).
+  O C1230 confirma o aviso da última Sirene e a volta ao controle nos
+  dois runtimes com 900 quadros de comandos iguais. Os checkpoints
+  preservam vida 3 no Reloaded e 1 no PCSX2.
+  [C1230](evidence/gow1-desert-final-siren-start-c1230.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

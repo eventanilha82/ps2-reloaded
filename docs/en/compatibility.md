@@ -876,6 +876,9 @@ After refilling, both reach the second ambush with the same inputs. The
 combat paths follow each runtime's Siren. Both finish with Circle and retain
 a checkpoint at the release of the second soul.
 [C1229](../evidence/gow1-desert-second-soul-c1229.json).
+Both display the final Siren prompt and return to player control. The same
+inputs move Kratos in both runtimes while preserving health and cards.
+[C1230](../evidence/gow1-desert-final-siren-start-c1230.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
