@@ -879,6 +879,10 @@ com Círculo e preservam um checkpoint na segunda alma.
 O aviso da última Sirene e a volta ao controle também coincidem. Ambos
 se movem com os mesmos comandos e preservam a vida e o cartão.
 [C1230](evidence/gow1-desert-final-siren-start-c1230.json).
+O reinício após derrota restaura vida e magia, e a vitória seguinte
+exibe o aviso de duas Sirenes restantes nos dois runtimes. A rota que
+conserva as duas almas tem checkpoints junto da última Sirene.
+[C1231](evidence/gow1-desert-restart-counter-c1231.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

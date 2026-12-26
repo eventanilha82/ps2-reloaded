@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "id": "C1231",
+  "date": "2026-12-26",
+  "base_commit": "58a4bec841fcf821ec9c357efb797eeedcaa1e38",
+  "scope": "GoW I SCUS-97399. The native and PCSX2 restart branches restore both defeated Sirens. The separate encounter branches retain both souls and reach the final Siren.",
+  "parent": "docs/evidence/gow1-desert-final-siren-start-c1230.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "same_relative_inputs": {
+    "retry-east": {
+      "frames": 480,
+      "axes": [],
+      "presses": [
+        "3:cross:8"
+      ]
+    },
+    "green-late": {
+      "frames": 414,
+      "axes": [
+        "2:lx:220:11",
+        "2:ly:32:11"
+      ],
+      "presses": [
+        "92:r2:185"
+      ]
+    }
+  },
+  "restart_distance": 0.1058983002777505,
+  "restart_observation": "The gameplay HUD still reports 1 health in both samples of the defeat menu. The rendered menu establishes defeat. Restart restores 25 health and 100 magic. The green chest brings both to 100 health without spending magic. The next victory leads to the cue that two Sirens remain.",
+  "restart_runs": {
+    "native": {
+      "defeat_menu": {
+        "frame": 29991,
+        "position": [
+          1716.1671142578125,
+          525.2814331054688,
+          2591.853515625
+        ],
+        "health": 1,
+        "magic": 0,
+        "preview": {
+          "member": "runs/native/native-idle-risk/screen.ppm",
+          "sha256": "493e6e8aebe47e05c76f8f60c8240b43f1920f45151fdcfb583066e1335257fc",
+          "bytes": 2752528,
+          "frame": 29991
+        }
+      },
+      "restart": {
+        "frame": 30471,
+        "position": [
+          2341.60693359375,
+          501.5933837890625,
+          6056.04052734375
+        ],
+        "health": 25,
+        "magic": 100,
+        "preview": {
+          "sha256": "54454b16e5f862a98c4c5e3383300348500e4fa25cd12d623cc347020a18388e",
+          "bytes": 2752528,
+          "retained": false,
+          "frame": 30471
+        }
+      },
+      "green_chest": {
+        "frame": 30885,
+        "position": [
+          2322.005126953125,
+          498.8320617675781,
+          6089.72119140625
+        ],
+        "health": 100,
+        "magic": 100,
+        "preview": {
+          "member": "runs/native/native-green-late/screen.ppm",
+          "sha256": "ecea9bd04bceaeb1c214641f97fef0f5d2a5ceffa0932d7b92663946e7ece496",
+          "bytes": 2752528,
+          "frame": 30885
+        }
+      },
+      "remaining_sirens_cue": {
+        "frame": 34446,
+        "position": [
+          1211.5152587890625,
+          503.3133239746094,
+          5180.23486328125
+        ],
+        "health": 82,
+        "magic": 1,
+        "preview": {
+          "member": "runs/native/native-retry-cue/screen.ppm",
+          "sha256": "75a1e8653075097bdff3c1cc73382d434c863be08851c6e1709a47efa9a87987",
+          "bytes": 2752528,
+          "frame": 34446
+        }
+      }
+    },
+    "reference": {
+      "defeat_menu": {
+        "frame": 30547,
+        "position": [
+          1616.472412109375,
+          523.3619384765625,
+          2778.5888671875
+        ],
+        "health": 1,
+        "magic": 5,
+        "preview": {
+          "member": "runs/reference/reference-east-dunes/screen.png",
+          "sha256": "2072a5944783383ef5d024e432e5f81764836bb844e2d3c220790635a023e0ec",
+          "bytes": 69008,
+          "frame": 30532
+        }
+      },
+      "restart": {
+        "frame": 31027,
+        "position": [
+          2341.560791015625,
+          501.610595703125,
+          6055.94677734375
+        ],
+        "health": 25,
+        "magic": 100,
+        "preview": {
+          "sha256": "cc7a41cd8447a3ce891fff0726a0a2bba40e833a1e098c3d705278fd123db738",
+          "bytes": 198842,
+          "retained": false,
+          "frame": 31012
+        }
+      },
+      "green_chest": {
+        "frame": 31441,
+        "position": [
+          2322.00439453125,
+          498.828857421875,
+          6089.74267578125
+        ],
+        "health": 100,
+        "magic": 100,
+        "preview": {
+          "member": "runs/reference/reference-green-late/screen.png",
+          "sha256": "b35a54dd33ddad722d21b7e57c107d00c71ef8cdfe4b329e62b08f7785fa0d41",
+          "bytes": 238362,
+          "frame": 31426
+        }
+      },
+      "remaining_sirens_cue": {
+        "frame": 35213,
+        "position": [
+          1502.4876708984375,
+          530.2083740234375,
+          5828.5888671875
+        ],
+        "health": 82,
+        "magic": 1,
+        "preview": {
+          "member": "runs/reference/reference-retry-cue/screen.png",
+          "sha256": "13768a353557bbd54f95c94359e336bc4c9cc2b8bddfc8398ba297379a7b8d01",
+          "bytes": 271944,
+          "frame": 35198
+        }
+      }
+    }
+  },
+  "original_encounter": {
+    "native": {
+      "frame": 30777,
+      "position": [
+        2982.17529296875,
+        512.0230712890625,
+        3533.33056640625
+      ],
+      "health": 3,
+      "magic": 0,
+      "preview": {
+        "member": "runs/native/native-return-5/screen.ppm",
+        "sha256": "e1f840b68cd9d4f0e8ce18d34812a187c888e5c54dc87d02c75ed3a0ffbb596e",
+        "bytes": 2752528,
+        "frame": 30777
+      },
+      "checkpoint": {
+        "member": "runs/native/native-return-5/checkpoint.state",
+        "sha256": "447be73cc7151e8cd6fdceda330714f513e4e119f71028343984589ffcfef7f5",
+        "bytes": 44408970,
+        "frame": 30777
+      },
+      "target_position": [
+        2943.07275390625,
+        513.5053100585938,
+        3577.7958984375
+      ],
+      "target_slot": 1,
+      "planar_gap": 59.21295731327431
+    },
+    "reference": {
+      "frame": 32617,
+      "position": [
+        3444.88623046875,
+        521.712646484375,
+        4396.23681640625
+      ],
+      "health": 1,
+      "magic": 5,
+      "preview": {
+        "member": "runs/reference/reference-intercept-32560/screen.png",
+        "sha256": "a888c777050a63982c5ecdecffd34abfbb12d712d3aa8955f8913de4dd68dec4",
+        "bytes": 249284,
+        "frame": 32602
+      },
+      "checkpoint": {
+        "member": "runs/reference/reference-intercept-32560/checkpoint.p2s",
+        "sha256": "a94bb08bd07d9102d39421503db708cb39426c1a79e3193728b320fbe7713695",
+        "bytes": 17027174,
+        "frame": 32617
+      },
+      "target_position": [
+        3473.62255859375,
+        530.5956420898438,
+        4349.380859375
+      ],
+      "target_slot": 2,
+      "planar_gap": 54.965964591026804
+    }
+  },
+  "native_reproduction": {
+    "replayed_segments": 6,
+    "checkpoint_hash_matches": 6,
+    "preview_hash_matches": 6
+  },
+  "earlier_reference_seed": {
+    "checkpoint": {
+      "member": "runs/reference/reference-second-soul/checkpoint.p2s",
+      "sha256": "5a6d01237cf633fd9a3129ab1bb4c25aabb0d46b3f1438d98db69655655df725",
+      "bytes": 17111872,
+      "frame": 29127
+    },
+    "proof": {
+      "file": ".work/m5-hydra-phase/2026-12-26/C1229-second-siren/C1229-second-siren-proof.zip",
+      "bytes": 41331729,
+      "sha256": "470559433833e8353cc42ae666e515d5331010386d9e29fb5e3f0f4f9c7d6611",
+      "members": 465
+    }
+  },
+  "reference_followup": {
+    "frame": 32696,
+    "position": [
+      3444.7138671875,
+      521.20947265625,
+      4396.8681640625
+    ],
+    "health": 1,
+    "magic": 0,
+    "preview": {
+      "member": "runs/reference/reference-original-ray/screen.png",
+      "sha256": "ab67e3f4637d73f6041b70e8235e6a9ff7847ed81fde6b9f8549555b15080b12",
+      "bytes": 256697,
+      "frame": 32681
+    },
+    "actor_field_before": 10000.0,
+    "actor_field_after": 9992.0
+  },
+  "remaining": "The final Siren fight and temple entry remain open.",
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1231-final-siren/C1231-final-siren-proof.zip",
+    "bytes": 42035576,
+    "sha256": "9a924bd0dfb74e29f50edcbde8f84eb0047ba875cd8cc0bd9eec83549d90f6f0",
+    "members": 656
+  },
+  "recipe": [
+    "Verify the proof and use an empty sibling case. Extract the Python methods and closing-plan.json under method/, excluding reference-worker.py. Keep the parent C1230 and earlier C1229 proofs with retirement receipts, the C1217 and C1222 proofs and profiles, and the C1221 source receipt.",
+    "Run from the checkout root with case-qualified script paths. Run python3 ram_arena.py open and python3 replay.py prepare. Extract runs/<side>/<label>/plan.json as <label>.json in the new case, excluding native-return-0 through native-return-5.",
+    "Run the four anchor-free plans native-east-dunes, native-idle-risk, reference-east-dunes and reference-escape-west with python3 replay.py <side> <label>. Pin native-east-dunes with python3 replay.py pin native native-east-dunes before the next native run. Recycle each reference copy with python3 replay.py recycle-reference <label>. Then run python3 retire_seed_copies.py to release the two archived C1230 roots.",
+    "Use index.json to follow each remaining plan\u2019s anchor. Run python3 early_reference.py to restore the separate anchor reference-earlier-soul. For other anchored plans, add the case to PYTHONPATH and call play_pair.run(side, stage, keep=True), where stage omits the side prefix. Pin native outputs needed beyond the next native run. After a parent\u2019s last dependent run, release its pinned copy with play_pair.release(side, label), retaining the selected reference checkpoint. Compact intermediate native previews with compact_frames.py, keeping the previews and terminals in closing-plan.json.",
+    "The outputs of reference-escape-west and reference-green-check have no dependents. After verifying each run receipt and its reference input recycling, pin that output with python3 replay.py pin reference <label> and release it with play_pair.release(\"reference\", label). Complete both releases before reopening the native approach.",
+    "After the native verification branches, run python3 reopen_native.py. It rehydrates the native root, exports the six native-return plans, releases the root after return-0 and compares the six checkpoint and preview hashes in native-approach-replay.json. Preserve the terminal pair, run python3 seal.py, verify the manifest and run python3 ram_arena.py retire <path-to-proof>."
+  ],
+  "temporary_ram": {
+    "capacity_bytes": 335544320,
+    "used_before_detach_bytes": 269099008,
+    "detached": true
+  },
+  "validation_environment": "GS/Metal 2\u00d7 and PCSX2 software 1\u00d7 in isolated local profiles. Test audio. PCSX2 previews are sampled 15 guest frames before their checkpoints."
+}
