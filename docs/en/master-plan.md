@@ -4040,6 +4040,9 @@ stretched output does not satisfy the requirement.
   compilation in both attempts, under 360 s and 900 s deadlines. The
   second deadline applied to the diagnostic only. The WARP reopens are
   still open. [C1257–C1259](../evidence/windows-x86-warp-build-deadline-c1259.json).
+  C1265 authenticates the current ZIP in a prepared VM. New host swapouts
+  stop Direct3D 12 component verification before the MFIFO probe starts.
+  [C1265](../evidence/windows-x86-warp-host-memory-c1265.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

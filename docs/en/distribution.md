@@ -76,6 +76,11 @@ log. The second stopped before linking. Direct3D 12/WARP acceptance at
 1× and 2× remains open for the current package.
 [C1257–C1259](../evidence/windows-x86-warp-build-deadline-c1259.json).
 
+C1265 authenticates the current ZIP and upgrades an installation in the
+prepared VM. The monitor stops the VM during Direct3D 12 component
+verification after new host swapouts, before the MFIFO probe starts.
+[C1265](../evidence/windows-x86-warp-host-memory-c1265.json).
+
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line
 in a Unix Rust test. Native GS records the hash of the whole file. The

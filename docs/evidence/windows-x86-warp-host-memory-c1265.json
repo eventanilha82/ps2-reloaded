@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "C1265",
+  "date": "2026-12-26",
+  "revision": "e6ae57f0b08e61fb13f165c7fab0ce47f668f5d2",
+  "scope": "Prepared Windows x86_64 WARP attempt interrupted by new host swapouts before fixture startup.",
+  "package": {
+    "evidence": "docs/evidence/windows-x86-bootstrap-aligned-c1264.json",
+    "sha256": "768fb43d6815845c519487a28a77edac38b9efcac00ce21ff71d0fdb2d8ed7e8",
+    "manifest_sha256": "a871cd000ba078639654d040d697608602e82ef4e882384d94aadaa6a9efb7d4",
+    "manifest_entries_verified": 1643,
+    "prepared_installation": {
+      "changed": 20,
+      "added": 95,
+      "removed": 0,
+      "receipt_sha256": "73c77b950f7a776bce69c71730d00daaefc2abd72c10e8fc9672d42511d6f775"
+    }
+  },
+  "environment": {
+    "virtualization": "QEMU TCG",
+    "offline": true,
+    "read_only_parents": 4,
+    "guest_ram_bytes": 6442450944,
+    "host_ram_bytes": 25769803776
+  },
+  "observation": {
+    "last_guest_step": "verify-and-reuse-bound-D3D12",
+    "last_reported_step_seconds": 466,
+    "direct3d12_component_ready": false,
+    "mfifo_job_started": false,
+    "warp_observations": [],
+    "host_elapsed_seconds": 833.302,
+    "host_memory_guard": {
+      "baseline_swapouts": 688453,
+      "observed_swapouts": 705245,
+      "estimated_available_bytes_at_stop": 8761733283
+    },
+    "guest_terminal_receipt": null,
+    "controller_forced_termination": true,
+    "qemu_reaped": true,
+    "ancestors_unchanged": true,
+    "serial_sha256": "a1d333900616dc8066480dda379bd2cdf4d65732eee64d33ee2fe3122c968d3d"
+  },
+  "retention": {
+    "allocated_bytes_moved_to_trash": 292028416,
+    "receipt": ".work/m7-closeout/2026-12-26/C1265-windows-warp-aligned/scratch.retired.json"
+  },
+  "proof": {
+    "path": ".work/m7-closeout/2026-12-26/C1265-windows-warp-aligned/C1265-windows-warp-proof.zip",
+    "sha256": "c07cff2e331c536ca65dfd643fa79fa5c4b47938839f4eda45e4d7f5665e65f0",
+    "bytes": 50396,
+    "files": 20
+  },
+  "reproduction": {
+    "proof_recipe": "reproduction.md",
+    "known_collector_limitation": "The optical image's guest VIF assertion cannot accept a compact build stage under project/.work/win-aot. Bind the actual stage, immutable published runner and native Job receipts after the guest stops if the package probe passes."
+  },
+  "remaining": [
+    "D3D12/WARP fixture on the C1264 package.",
+    "Hosted native CI on the delivery revision and physical x86_64 graphics and audio."
+  ]
+}

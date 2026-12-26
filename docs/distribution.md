@@ -76,6 +76,11 @@ ficou vazio. O segundo parou antes do link. O aceite em Direct3D 12/WARP a
 1× e 2× segue pendente para o ZIP atual.
 [C1257–C1259](evidence/windows-x86-warp-build-deadline-c1259.json).
 
+O C1265 autentica o ZIP atual e atualiza uma instalação na VM preparada.
+O monitor encerra a VM durante a conferência do componente Direct3D 12
+após novos swapouts no Mac. A sonda MFIFO ainda não havia iniciado.
+[C1265](evidence/windows-x86-warp-host-memory-c1265.json).
+
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste
 Rust para Unix. O GS registra o hash do arquivo inteiro. O gerador Windows

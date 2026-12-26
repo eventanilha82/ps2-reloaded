@@ -4084,6 +4084,9 @@ esticar a saída não atende ao critério.
   descoberta nos dois ensaios, com limites de 360 s e 900 s. O segundo
   limite valeu só para o diagnóstico; as reaberturas em WARP seguem abertas.
   [C1257–C1259](evidence/windows-x86-warp-build-deadline-c1259.json).
+  O C1265 autentica o ZIP atual em uma VM preparada. O monitor encerra
+  a conferência do componente D3D12 após novos swapouts do Mac, antes de
+  iniciar a sonda MFIFO. [C1265](evidence/windows-x86-warp-host-memory-c1265.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto
