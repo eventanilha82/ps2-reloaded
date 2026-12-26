@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "id": "C1160",
+  "date": "2026-12-26",
+  "base_commit": "db00a515926570924d3a49a353d168247b2e7785",
+  "parent": "docs/evidence/gow1-athens-oracle-pavilion-c1159.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare the delayed advance from the pavilion roof to its edge in the Oracle garden, with split and uninterrupted replays.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 7,
+  "verified_capture_hashes": 55,
+  "continuous_input": [
+    "garden-roof-continuous",
+    "garden-canopy-top",
+    1428,
+    215,
+    [
+      "711:cross:13",
+      "733:cross:12"
+    ],
+    [
+      "711:lx:0:56",
+      "711:ly:100:56"
+    ]
+  ],
+  "observations": {
+    "garden-roof-approach": {
+      "native": {
+        "saved_frame": 37923,
+        "position": [
+          -56.59605026245117,
+          115.29751586914062,
+          -1438.3753662109375
+        ],
+        "stop": [
+          37924,
+          186590616122,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 13940,
+        "position": [
+          -56.61659240722656,
+          115.29751586914062,
+          -1438.3746337890625
+        ],
+        "stop": [
+          13940,
+          68586148845,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.02055519773137896
+    },
+    "garden-roof-face": {
+      "native": {
+        "saved_frame": 37970,
+        "position": [
+          -56.59605026245117,
+          115.29751586914062,
+          -1438.3753662109375
+        ],
+        "stop": [
+          37971,
+          186821861766,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 13987,
+        "position": [
+          -56.61659240722656,
+          115.29751586914062,
+          -1438.3746337890625
+        ],
+        "stop": [
+          13987,
+          68817394485,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.02055519773137896
+    },
+    "garden-roof-wait": {
+      "native": {
+        "saved_frame": 38581,
+        "position": [
+          -50.30474090576172,
+          115.29751586914062,
+          -1443.0242919921875
+        ],
+        "stop": [
+          38582,
+          189828055083,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 14598,
+        "position": [
+          -50.320125579833984,
+          115.29751586914062,
+          -1443.021240234375
+        ],
+        "stop": [
+          14598,
+          71823587805,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.015684432474782024
+    },
+    "garden-stack-launch": {
+      "native": {
+        "saved_frame": 38686,
+        "position": [
+          -110.80345153808594,
+          146.8402099609375,
+          -1414.91552734375
+        ],
+        "stop": [
+          38687,
+          190344667686,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 14703,
+        "position": [
+          -110.83475494384766,
+          146.8362579345703,
+          -1414.9130859375
+        ],
+        "stop": [
+          14703,
+          72340200405,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.03164620339262343
+    },
+    "garden-pillar-cap": {
+      "native": {
+        "saved_frame": 38804,
+        "position": [
+          -110.80345153808594,
+          146.8402099609375,
+          -1414.91552734375
+        ],
+        "stop": [
+          38805,
+          190925241843,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 14821,
+        "position": [
+          -110.83475494384766,
+          146.8362579345703,
+          -1414.9130859375
+        ],
+        "stop": [
+          14821,
+          72920774565,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.03164620339262343
+    },
+    "garden-roof-continuous": {
+      "native": {
+        "saved_frame": 39299,
+        "position": [
+          -126.41067504882812,
+          115.29751586914062,
+          -1408.8699951171875
+        ],
+        "stop": [
+          39300,
+          193360701243,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 15316,
+        "position": [
+          -126.59669494628906,
+          115.29751586914062,
+          -1408.8216552734375
+        ],
+        "stop": [
+          15316,
+          75356233965,
+          "frame limit reached"
+        ]
+      },
+      "player_distance": 0.19219818611306433
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "garden-roof-wait": {
+        "member": "native/garden-roof-wait/end.state",
+        "sha256": "6325eedfd8a8065006a3fbec49684c01b8e46a1cc87d465a1fa5987cf62e7814",
+        "bytes": 45781958,
+        "frame": 38581
+      },
+      "garden-roof-continuous": {
+        "member": "native/garden-roof-continuous/end.state",
+        "sha256": "4ff21813a9b5bd5e66e212260ff09550614173662666f656c41316ee6c843052",
+        "bytes": 45760958,
+        "frame": 39299
+      }
+    },
+    "pcsx2": {
+      "garden-roof-wait": {
+        "member": "pcsx2/garden-roof-wait/reference-end.p2s",
+        "sha256": "9ebbf879eee9ad74a952e47904c675c3af436d5bf7fec527e8cf9dac05991e4c",
+        "bytes": 16396410,
+        "frame": 14598
+      },
+      "garden-roof-continuous": {
+        "member": "pcsx2/garden-roof-continuous/reference-end.p2s",
+        "sha256": "3df23ce5e4399a6422d3ed8f11722b8cf34f99dd8b4c30041fa33b8091b84e99",
+        "bytes": 16430486,
+        "frame": 15316
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1160-oracle-vines/C1160-oracle-vines-proof.zip",
+    "sha256": "d22623a5fe3e5592431bdd1b4d868dcc82a8a7092cfe5d722a58ec6361411c1a",
+    "bytes": 81792444,
+    "members": 76
+  },
+  "replay": [
+    "Keep the C1159 and earlier cases at the paths recorded in the archived methods. Create a fresh case beside C1159 under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, seal.py, selection.json, the six plans and the historical scratch retirement receipt from method/ in the C1160 proof to the fresh case.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1280 --reserve-mib 18432 --prefix ps2-c1160-oracle. and then python3 -B <case>/route.py prepare.",
+    "For native and pcsx2, run python3 -B <case>/route.py <side> <plan> in the order in selection.json. Run python3 -B <case>/seal.py to verify capture hashes, stops, positions and checkpoints."
+  ],
+  "limits": [
+    "Rendered frames and snapshots cover this pavilion approach. The runs do not qualify window or audio output.",
+    "The split replay repeats two sampled positions. The uninterrupted 1,428-frame replay progresses to the edge at the same roof height. The samples do not establish the cause of the temporary stop.",
+    "Landing on the upper statue, the ivy wall, the timed rescue and a persistent save beyond it are outside the verified scope."
+  ]
+}

@@ -1671,6 +1671,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   telhado baixo. Os checkpoints deixam a pilha posicionada e Kratos na
   cobertura. A travessia cronometrada segue aberta.
   [C1159](evidence/gow1-athens-oracle-pavilion-c1159.json).
+  No C1160, os ensaios segmentados repetem duas posições. Em execução
+  contínua por 1.428 quadros, os dois runtimes chegam à borda da cobertura,
+  com distância de 0,192 unidade entre as posições finais.
+  [C1160](evidence/gow1-athens-oracle-pavilion-edge-c1160.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

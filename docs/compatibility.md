@@ -726,6 +726,8 @@ juntas no piso do pátio, com os cartões intactos.
 [C1158](evidence/gow1-athens-oracle-garden-floor-c1158.json).
 No C1159, ambos deixam a pilha junto à fonte e alcançam a cobertura do
 pavilhão pelo telhado baixo. [C1159](evidence/gow1-athens-oracle-pavilion-c1159.json).
+O replay contínuo leva Kratos à borda da cobertura nos dois runtimes.
+[C1160](evidence/gow1-athens-oracle-pavilion-edge-c1160.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
