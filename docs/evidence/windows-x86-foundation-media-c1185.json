@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "id": "C1185",
+  "date": "2026-12-26",
+  "scope": "Input verification for an offline Windows x86_64 foundation and aligned package production. This receipt covers the prepared media and recipe.",
+  "revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "source_tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+  "source_files": 1440,
+  "aligned_mac_linux": {
+    "paired_mac_sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3",
+    "paired_linux_sha256": "a151e90269503eb6f92440e6e0a57e5b7badf47a5a40c63cb1730ae8e04eff14"
+  },
+  "producer_inputs": {
+    "file": ".work/m7-closeout/2026-12-26/C1181-windows-metal-alpha-aligned/C1181-windows-producer-inputs.zip",
+    "bytes": 80837313,
+    "sha256": "47080643bdfeb95ba3595be2693a82fd715aeedf3aa38284f5b1f24b59a688dd"
+  },
+  "producer_stage_proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1181-windows-metal-alpha-aligned/C1181-windows-handoff-proof.zip",
+    "bytes": 30614,
+    "sha256": "74195ac635c3b69b35f2c058ed4725d076bac89317647b2c448f5eb0a891ab7e"
+  },
+  "official_toolchain_proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1181-windows-metal-alpha-aligned/official-inputs-2026-12-26/C1181-official-inputs-proof.zip",
+    "bytes": 111395,
+    "sha256": "ce6552573ca314307fb9e9a89d83ab7d83fd46b1af8ca5c896acfcedc1f22a45"
+  },
+  "foundation_preflight_proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/C1185-windows-foundation-preflight.zip",
+    "bytes": 22945,
+    "sha256": "9d0e46944525a80fe61f3fe67dcd139d72874cd91a6bf10aef41d76013647b38"
+  },
+  "official_tools": {
+    "MINGIT.ZIP": {
+      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip",
+      "bytes": 52686313,
+      "sha256": "e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28"
+    },
+    "Git-2.56.1.2-64-bit.tar.bz2": {
+      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.tar.bz2",
+      "bytes": 207515373,
+      "sha256": "72af905d9b890c0d3f9d5107dad790cc9a6218d9fd66514556cb790e5ea91875"
+    },
+    "PYTHON.ZIP": {
+      "url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip",
+      "bytes": 11441267,
+      "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"
+    },
+    "rustc.tar.xz": {
+      "url": "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-x86_64-pc-windows-msvc.tar.xz",
+      "bytes": 77945164,
+      "sha256": "4f1f70145ab94e1036b6a9fb0a1fa1393352999701699aedab4dd2724047149e"
+    },
+    "cargo.tar.xz": {
+      "url": "https://static.rust-lang.org/dist/2026-11-12/cargo-1.100.0-x86_64-pc-windows-msvc.tar.xz",
+      "bytes": 9827408,
+      "sha256": "efb63c35df751dbd58b7aa73d6a43d75b00bd356bfdb925901e85379d0de108a"
+    },
+    "rust-std.tar.xz": {
+      "url": "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-x86_64-pc-windows-msvc.tar.xz",
+      "bytes": 23418404,
+      "sha256": "24ad2f28791e08a573b9c7df5efa3ace884eecd1fa7e7f5b62c65f4b49bb4532"
+    },
+    "llvm-tools-preview.tar.xz": {
+      "url": "https://static.rust-lang.org/dist/2026-11-12/llvm-tools-1.100.0-x86_64-pc-windows-msvc.tar.xz",
+      "bytes": 49965392,
+      "sha256": "4663bf3080558ef7c923999fdf10b0efa31194d676ec0f3c1aad512706b41b25"
+    }
+  },
+  "rust_transport": {
+    "legacy": {
+      "bytes": 186345772,
+      "sha256": "4bb2f264b3a527030da33e1d3261f18d5a9f2fc235f6e7a6a94025da65b30670"
+    },
+    "reconstructed": {
+      "bytes": 186345763,
+      "sha256": "3a49844e881a29fd8760417fcabf419b65d2579484f1d2ba8abc89607519657d"
+    },
+    "members": 71,
+    "audit_and_repeat_preflight_in_stream": true,
+    "retained_new_rust_archive": false,
+    "malformed_stream_rejected": true
+  },
+  "foundation_media": {
+    "UTM.dmg": {
+      "url": "https://github.com/utmapp/UTM/releases/download/v5.0.8/UTM.dmg",
+      "file": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/media/UTM.dmg",
+      "bytes": 304304581,
+      "sha256": "7b2d7b2e2a02b3de1757ef19a8f36573e6d9cceae8c8cca0abcbcaa4a852019a"
+    },
+    "windows-server-2022-eval.iso": {
+      "url": "https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&country=US&culture=en-us",
+      "file": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/media/windows-server-2022-eval.iso",
+      "bytes": 5044094976,
+      "sha256": "3e4fa6d8507b554856fc9ca6079cc402df11a8b79344871669f0251535255325"
+    }
+  },
+  "single_copy_media_bytes": 5348399557,
+  "guest_plan": {
+    "architecture": "x86_64",
+    "image_index": 2,
+    "windows_build": 20348,
+    "initial_network": "none",
+    "disk": {
+      "name": "guest.qcow2",
+      "virtual_bytes": 42949672960,
+      "preallocation": "off",
+      "host_allocation_cap_bytes": 25769803776,
+      "initial_backing_file": false
+    },
+    "free_space_floor_bytes": 37580963840
+  },
+  "validated_on_host": [
+    "Source, registry crate and packaged D3D12 input hashes",
+    "Publisher archives and repeatable 71-member Rust transport",
+    "Official Windows evaluation ISO and UTM disk image against pinned SHA-256",
+    "Windows foundation recipe and thin-disk plan"
+  ],
+  "windows_boot_tested_in_this_receipt": false,
+  "windows_package_built_in_this_receipt": false,
+  "reproduction": {
+    "historical_staging_reference": ".work/m7-closeout/2026-12-26/C1181-windows-metal-alpha-aligned/RECEITA.md",
+    "toolchain_audit": ".work/m7-closeout/2026-12-26/C1181-windows-metal-alpha-aligned/official-inputs-2026-12-26/RECEITA.md",
+    "current_toolchain_preflight": "From the official-inputs directory, run python3 -B rust_transport.py stream | python3 -B derived_preflight.py - to validate the reconstructed transport and derived producer manifest.",
+    "foundation": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/RECEITA.md",
+    "host_prepare_command": "python3 -B foundation_host.py prepare-host",
+    "boot_command_after_host_prepare": "python3 -B foundation-tools/install-base.py",
+    "producer_integration_remaining": "Bind the derived toolchain transport and build recipe to the new sealed Windows foundation and its verified MSVC overlay before creating the Windows package."
+  },
+  "remaining_acceptance": [
+    "Boot and seal the clean Windows x64 foundation",
+    "Provision MSVC and produce the aligned package",
+    "Verify the ZIP on a clean Windows guest, including repair and the packaged MFIFO fixture",
+    "Native CI for the release revision, and physical x86_64 GPU and audio checks"
+  ]
+}

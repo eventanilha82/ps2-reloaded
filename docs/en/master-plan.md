@@ -3767,10 +3767,15 @@ stretched output does not satisfy the requirement.
   with the expected 784 bytes and dummy audio. [C1152](../evidence/linux-x86-metal-alpha-aligned-c1152.json).
   On Windows, the ordinary synthetic ISO flow passes in Direct3D 12/WARP
   in a prepared VM. [C1063](../evidence/windows-native-default-warm-c1063.json).
+  For the `266d241` Windows ZIP, C1181 gathers the D3D12 inputs and
+  rebuilds the Rust transport from official components. C1185
+  verifies the Windows x64 ISO and UTM hashes and stages the clean
+  offline installation recipe.
+  [C1185](../evidence/windows-x86-foundation-media-c1185.json).
   C1145 wires the MFIFO fixture into Windows ZIP qualification through
   the extracted CLI. The probe already matches all 784 bytes at 1× and
-  2× from the extracted Metal and Lavapipe packages. WARP execution
-  awaits CI on the delivery revision.
+  2× from the extracted Metal and Lavapipe packages. WARP execution on the delivery
+  revision remains in validation.
   [C1145](../evidence/native-package-mfifo-gate-c1145.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
