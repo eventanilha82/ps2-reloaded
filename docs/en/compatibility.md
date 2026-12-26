@@ -836,9 +836,9 @@ Reloaded and PCSX2 climb the shaft, pull the lever with R2 and emerge
 at *The Road to Athens*. The 13 matched segments use the same relative
 controls from the corridor beyond the grate.
 [PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json). [Reloaded exit](../evidence/gow1-sewer-exterior-native-c1211.json).
-PCSX2 writes *Athens Battleground* at the overlook. Both runtimes load
-that test card from the title menu in fresh processes and spawn at the
-save point. [Save and reload](../evidence/gow1-athens-battleground-save-c1202.json).
+Reloaded and PCSX2 each write *Athens Battleground* at the overlook on
+a separate card copy. Both runtimes load both cards from the title menu
+in fresh processes and spawn at the save point. [PCSX2 card](../evidence/gow1-athens-battleground-save-c1202.json) · [Reloaded card](../evidence/gow1-athens-battleground-native-card-c1213.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

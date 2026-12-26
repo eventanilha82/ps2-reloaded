@@ -835,9 +835,9 @@ Reloaded e PCSX2 sobem o poço, acionam a alavanca com R2 e saem
 em *The Road to Athens*. Os 13 trechos comparados usam os mesmos
 comandos relativos desde o corredor além da grade.
 [Saída no PCSX2](evidence/gow1-sewer-exterior-reference-c1200.json). [Saída no Reloaded](evidence/gow1-sewer-exterior-native-c1211.json).
-O PCSX2 grava *Athens Battleground* no mirante. Os dois runtimes carregam
-esse cartão de teste pelo menu em processos novos e reaparecem no ponto
-de save. [Gravação e reabertura](evidence/gow1-athens-battleground-save-c1202.json).
+Reloaded e PCSX2 gravam *Athens Battleground* no mirante, cada um em uma
+cópia do cartão. Ambos carregam os dois cartões pelo menu em processos
+novos e retornam ao ponto de save. [Cartão PCSX2](evidence/gow1-athens-battleground-save-c1202.json) · [Cartão Reloaded](evidence/gow1-athens-battleground-native-card-c1213.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
