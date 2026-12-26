@@ -35,6 +35,13 @@ candidate share the 3,840-frame threshold and PCM production path. The
 change affects the producer's wait between emulated frames.
 [Rhodes comparison](../evidence/macos-metal-coreaudio-pacing-c1268.json).
 
+The Apple Silicon Metal host enables this estimate on the CoreAudio driver
+with a 48 kHz, stereo S16, 1,024-frame SDL callback. The host configures the
+clock while the device is paused. Other audio device configurations pace
+the producer from ring occupancy. The estimate uses the most recent SDL
+callback buffer as an input to pacing. Audible latency requires its own
+measurement.
+
 The C1269 observer uses the presentation clock to record VU inbox waits,
 wake notifications, packets lasting at least 0.4 ms and waits for space in
 the GS queue. CPU time between consecutive relays helps distinguish active

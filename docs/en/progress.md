@@ -130,6 +130,10 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   gap of 33.33 ms. On the same runner, both modes complete all six AppKit
   transitions, with zero CoreAudio underruns and display recovery after
   restore. [C1269](../evidence/macos-metal-vu-relay-trace-c1269.json).
+  C1270 validates the audio pacing clock in a local macOS ZIP. Both CLI-built
+  runners load the test saves with the same results as C1260 and complete all
+  six AppKit transitions at 2× on Metal with zero underruns.
+  [C1270](../evidence/macos-metal-package-pacing-c1270.json).
   C1035 measures the `5e4574b` ZIP in offscreen
   Metal. With the package-built runners, Rhodes processes 37.35 guest
   frames/s at 2× and 35.75 at 4×, with the same 2,298,998 interpreted VU1

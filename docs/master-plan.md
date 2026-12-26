@@ -3513,6 +3513,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   tela cheia, minimização e restauração com 2.488 callbacks do runtime e
   zero faltas por modo. A origem da pausa de 83,33 ms e o aceite por escuta
   no pacote de entrega seguem abertos. [C1269](evidence/macos-metal-vu-relay-trace-c1269.json).
+  O C1270 leva o relógio de áudio ao host Metal no ZIP macOS local.
+  A CLI extraída gera os executáveis usados nas medições e reabre GoW I
+  e II em 1× e 2×. Nos dois jogos, o executável confirma a seleção pelo callback
+  SDL no CoreAudio e completa as seis transições do AppKit com zero faltas.
+  Em tela cheia de 4480×2520, o Metal 2× mede 59,96 apresentações/s em
+  GoW I e 59,94 em GoW II durante 48,23 s por jogo. O intervalo máximo
+  é 33,33 ms e cada rodada registra zero faltas. A escuta e a qualificação
+  da revisão de entrega seguem pendentes.
+  [C1270](evidence/macos-metal-package-pacing-c1270.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

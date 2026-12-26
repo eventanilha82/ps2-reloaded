@@ -43,6 +43,12 @@ Em processos novos, GoW I carrega o save do balcão de Atenas e GoW II carrega
 o slot 10 de The Hand Cavern, escrito no PCSX2. Os cartões de teste permanecem
 intactos. [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json).
 
+O C1270 usa o produtor padrão e uma extração isolada para verificar o
+relógio de áudio no host Metal. Os dois runtimes gerados pela CLI reabrem
+os caches em 1×/2× e carregam os saves de teste. A validação em janela
+usa os executáveis desse ZIP de engenharia, identificado pela revisão
+base e pelo hash do diff. [C1270](evidence/macos-metal-package-pacing-c1270.json).
+
 O ZIP ARM64 `e6ae57f` conclui o bootstrap após uma falha no download de
 uma dependência. Em uma extração nova no Mac preparado, o teste usa
 espelhos Git locais com rede externa bloqueada. A segunda tentativa prepara

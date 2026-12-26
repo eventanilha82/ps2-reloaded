@@ -44,6 +44,12 @@ In fresh processes, GoW I loads the Athens balcony save and GoW II loads
 The Hand Cavern slot 10, written by PCSX2. The test cards stay intact.
 [C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json).
 
+C1270 uses the standard producer and an isolated extraction to check the
+Metal host's audio pacing clock. Both CLI-built runtimes reopen cached
+profiles at 1×/2× and load the test saves. The window tests use the runners
+built by this engineering ZIP, identified by its base revision and source
+diff digest. [C1270](../evidence/macos-metal-package-pacing-c1270.json).
+
 The `e6ae57f` ARM64 ZIP completes bootstrap after a dependency download
 failure. The test uses a fresh extraction on the prepared Mac and local Git
 mirrors with external networking blocked. The retry prepares all three pinned

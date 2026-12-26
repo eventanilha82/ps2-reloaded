@@ -963,7 +963,7 @@ class Ring {
 [[files]]
 path = "host/window.cpp"
 before_sha256 = "c7791813022272506d734ba0bbdbc67678b88d2a928ba3fb5aeb5872520160d4"
-after_sha256 = "4cf0e3555994f927c128c47d77750c54607510fbd074b421f23f85f0dc38bd4a"
+after_sha256 = "bb6a77cadf1271823d498ab6e635caa0eee8412906fcd8f1368e2405a88097a6"
 [[files.edits]]
 before = '''
 #include "window.hpp"
@@ -1275,6 +1275,74 @@ after = '''
     if (g_render_worker) renderer = std::thread([&] {
         set_game_worker_qos();
         while (!done.load()) {
+'''
+
+[[files.edits]]
+before = '''
+ps2::host::AudioOutput g_audio_output;
+bool g_audio_started = false;
+'''
+after = '''
+ps2::host::AudioOutput g_audio_output;
+bool g_audio_started = false;
+#if defined(__APPLE__) && defined(__aarch64__) && defined(PS2_RELOADED_GS_METAL)
+ps2::host::AudioPacingClock g_audio_clock;
+bool g_use_audio_clock = false;
+#endif
+'''
+
+[[files.edits]]
+before = '''
+        while (g_audio_output.queued() > 80 * 48) SDL_Delay(1);
+'''
+after = '''
+#if defined(__APPLE__) && defined(__aarch64__) && defined(PS2_RELOADED_GS_METAL)
+        if (g_use_audio_clock) {
+            const auto frequency = SDL_GetPerformanceFrequency();
+            while (g_audio_clock.should_wait(g_audio_output, frequency, SDL_GetPerformanceCounter)) SDL_Delay(1);
+            return;
+        }
+#endif
+        while (g_audio_output.queued() > ps2::host::AudioPacingClock::limit_frames) SDL_Delay(1);
+'''
+
+[[files.edits]]
+before = '''
+    output.pull(reinterpret_cast<std::int16_t *>(stream), static_cast<std::uint32_t>(bytes / 4));
+    if (bytes % 4) std::memset(stream + bytes - bytes % 4, 0, bytes % 4);
+'''
+after = '''
+    const auto frames = static_cast<std::uint32_t>(bytes / 4);
+#if defined(__APPLE__) && defined(__aarch64__) && defined(PS2_RELOADED_GS_METAL)
+    if (g_use_audio_clock) g_audio_clock.begin_callback();
+#endif
+    output.pull(reinterpret_cast<std::int16_t *>(stream), frames);
+    if (bytes % 4) std::memset(stream + bytes - bytes % 4, 0, bytes % 4);
+#if defined(__APPLE__) && defined(__aarch64__) && defined(PS2_RELOADED_GS_METAL)
+    if (g_use_audio_clock) g_audio_clock.end_callback(SDL_GetPerformanceCounter(), frames);
+#endif
+'''
+
+[[files.edits]]
+before = '''
+    if (g_audio) {
+        // Start only after 64 ms of source PCM is buffered.
+'''
+after = '''
+    if (g_audio) {
+#if defined(__APPLE__) && defined(__aarch64__) && defined(PS2_RELOADED_GS_METAL)
+        const char *driver = SDL_GetCurrentAudioDriver();
+        // Configure both readers while SDL still has the callback paused.
+        g_use_audio_clock = driver && std::strcmp(driver, "coreaudio") == 0 &&
+                            have.freq == want.freq && have.format == want.format &&
+                            have.channels == want.channels && have.samples == want.samples;
+        g_audio_clock.reset();
+        if (std::getenv("PS2_HOST_TRACE")) {
+            std::fprintf(stderr, "[audio-pacing] mode=%s callback_frames=%u rate=%d\n",
+                         g_use_audio_clock ? "interpolated" : "ring", unsigned(have.samples), have.freq);
+        }
+#endif
+        // Start only after 64 ms of source PCM is buffered.
 '''
 
 [[files]]

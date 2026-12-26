@@ -37,6 +37,13 @@ usam o mesmo limite de 3.840 quadros e o mesmo caminho de produção de
 PCM. A mudança atua na espera do produtor entre quadros emulados.
 [Comparação em Rhodes](evidence/macos-metal-coreaudio-pacing-c1268.json).
 
+No host Metal do Apple Silicon, o driver CoreAudio habilita a estimativa
+quando a especificação do callback SDL é de 48 kHz, S16 estéreo e 1.024
+quadros. O host configura o relógio com o dispositivo pausado. As demais
+configurações com dispositivo de áudio regulam o produtor pela ocupação
+do anel. O relógio usa a parte estimada do último bloco do SDL como
+entrada para o pacing. A latência audível requer medição própria.
+
 O observador C1269 usa o relógio da apresentação para registrar a espera
 por trabalho da VU, as notificações, os pacotes de pelo menos 0,4 ms e a
 espera por espaço na fila do GS. O tempo de CPU entre repasses consecutivos

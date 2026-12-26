@@ -131,6 +131,10 @@ A tabela reúne o que já foi verificado e o que falta para o aceite.
   apresentações. No mesmo runner, controle e candidata completam as seis
   transições do AppKit, ambos com zero faltas no CoreAudio e retorno da
   imagem após restaurar. [C1269](evidence/macos-metal-vu-relay-trace-c1269.json).
+  O C1270 valida a integração do relógio de áudio num ZIP macOS local.
+  Os dois runtimes gerados pela CLI carregam os saves em teste com os
+  mesmos resultados do C1260 e completam as seis transições do AppKit
+  em Metal 2× com zero faltas. [C1270](evidence/macos-metal-package-pacing-c1270.json).
   O C1035 mede o ZIP `5e4574b` em Metal sem janela.
   Com os runners gerados pelo pacote, Rhodes processa 37,35 quadros/s em
   2× e 35,75 em 4×, com as mesmas 2.298.998 chamadas VU1 interpretadas.

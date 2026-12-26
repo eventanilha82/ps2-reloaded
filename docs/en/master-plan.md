@@ -3479,6 +3479,15 @@ and full campaigns explicit.
   exit, minimize and restore with 2,488 runtime callbacks and zero underruns in
   each mode. The cause of the 83.33 ms gap and listening acceptance on the
   delivery package remain open. [C1269](../evidence/macos-metal-vu-relay-trace-c1269.json).
+  C1270 integrates the audio pacing clock into the Metal host in the local
+  macOS ZIP. The extracted CLI rebuilds the two runtimes and reopens GoW I
+  and II at 1× and 2×. Both generated runners confirm selection based on
+  the SDL callback on CoreAudio and complete all six AppKit transitions
+  with zero underruns. At 2× on Metal with 4480×2520 fullscreen output,
+  GoW I delivers 59.96 presentations/s and GoW II delivers 59.94 over
+  48.23 s per game. The maximum interval is 33.33 ms and both sessions
+  record zero underruns. Listening and delivery-revision acceptance
+  remain open. [C1270](../evidence/macos-metal-package-pacing-c1270.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

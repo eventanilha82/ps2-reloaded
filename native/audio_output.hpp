@@ -122,4 +122,56 @@ private:
     std::array<std::int16_t, 2> last_{}, ramp_from_{}, tail_from_{};
     alignas(128) std::array<std::int16_t, capacity * 2> samples_{};
 };
+
+// Estimate the backlog for pacing between physical device callbacks. The
+// software ring remains the sole owner of PCM and its read/write positions.
+class AudioPacingClock {
+public:
+    static constexpr std::uint32_t limit_frames = 80 * 48;
+
+    // Reset while the device callback and emulator are stopped.
+    void reset() {
+        callback_counter_.store(0);
+        callback_frames_.store(0);
+        sequence_.store(0);
+    }
+
+    void begin_callback() { sequence_.fetch_add(1); }
+
+    void end_callback(std::uint64_t counter, std::uint32_t frames) {
+        callback_counter_.store(counter);
+        callback_frames_.store(frames);
+        sequence_.fetch_add(1);
+    }
+
+    template <typename ReadCounter>
+    bool should_wait(const AudioOutput &output, std::uint64_t frequency, ReadCounter now) const {
+        for (int attempt = 0; attempt < 2; ++attempt) {
+            const auto sequence = sequence_.load();
+            if (sequence & 1) continue;
+            const auto queued = output.queued();
+            const auto counter = callback_counter_.load();
+            const auto frames = callback_frames_.load();
+            if (sequence_.load() != sequence) continue;
+            if (!counter || !frequency) return queued > limit_frames;
+
+            const auto current = now();
+            const auto elapsed = current > counter ? current - counter : 0;
+            const auto played = elapsed * 48000.0 / frequency;
+            const auto pending = played < frames ? frames - static_cast<std::uint32_t>(played) : 0;
+            return queued + pending > limit_frames;
+        }
+        // Let the next pacing poll observe a completed callback.
+        return true;
+    }
+
+private:
+    static_assert(std::atomic<std::uint32_t>::is_always_lock_free);
+    static_assert(std::atomic<std::uint64_t>::is_always_lock_free);
+
+    // The odd/even guard pairs the ring observation with a complete callback.
+    std::atomic<std::uint32_t> sequence_{0};
+    std::atomic<std::uint32_t> callback_frames_{0};
+    std::atomic<std::uint64_t> callback_counter_{0};
+};
 } // namespace ps2::host

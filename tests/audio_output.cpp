@@ -103,5 +103,28 @@ int main() {
         require(final.written == 32 && final.consumed == 32 && eof.queued() == 0,
                 "EOF did not publish all preceding PCM");
     }
-    std::puts("[audio-output] passed: prefill, steady PCM, gap/recovery ramps, full/wrap, 200000 concurrent frames, 128 final-push/EOF races");
+    AudioOutput paced(1);
+    ps2::host::AudioPacingClock clock;
+    constexpr std::uint64_t frequency = 48000;
+    std::uint64_t tick = 1000;
+    const auto now = [&] { return tick; };
+    paced.push(input.data(), 3584);
+    require(!clock.should_wait(paced, frequency, now), "clock waited without a submitted callback");
+    paced.push(input.data(), 1024);
+    require(clock.should_wait(paced, frequency, now), "software backlog was ignored before the first callback");
+    clock.begin_callback();
+    paced.pull(output.data(), 1024);
+    require(clock.should_wait(paced, frequency, now), "pacer crossed an unfinished callback");
+    clock.end_callback(tick, 1024);
+    require(clock.should_wait(paced, frequency, now), "fresh device packet was omitted from the backlog");
+    tick += 767;
+    require(clock.should_wait(paced, frequency, now), "pacer crossed the target a frame early");
+    ++tick;
+    require(!clock.should_wait(paced, frequency, now), "pacer missed the target between callbacks");
+    tick += 8000;
+    require(!clock.should_wait(paced, frequency, now), "expired device packet increased the backlog");
+    tick = 1000;
+    clock.reset();
+    require(!clock.should_wait(paced, frequency, now), "device reopen retained the old clock");
+    std::puts("[audio-output] passed: prefill, PCM, ramps, wrap, concurrency, EOF races and device pacing");
 }

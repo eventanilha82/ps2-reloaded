@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "id": "C1270",
+  "date": "2026-12-26",
+  "scope": "Installed Apple Silicon Metal engineering package with staged CoreAudio pacing, using two approved retail test inputs and copied cards.",
+  "package": {
+    "file": "dist/ps2-reloaded-macos-arm64-1798317327866499000.zip",
+    "revision": "d4e0166680dd52df88a0675cfb657daff9a108d0",
+    "source_worktree_dirty": true,
+    "sha256": "5906d3f016c18bec8a63974a6f135a452ef38c20d3328eae9193985f6902b435",
+    "bytes": 51718693,
+    "manifest_entries": 5670,
+    "manifest_sha256": "f98c63a2ea453b82402724a6b949876851223029efef357388541f35a1953f96",
+    "launcher_sha256": "3ddb2bdee9509f9b9365c5ed1c6a4bfbbafba9684211a3d53dffdb8620428275",
+    "signing": "ad-hoc-local",
+    "notarized": false,
+    "source_patch_sha256": "a733e58cea8b579a6769741af846bf0f001107da0e0909d335c7aa5a3cc22433"
+  },
+  "source_files_sha256": {
+    "native/audio_output.hpp": "60b5c4309a5f7eb30947cc9c47afdddceb8c80f33613fcd289fe9f71e7e67a8d",
+    "patches/ps2-web-recomp-gs-hardware.toml": "5c5791effd966413d3bd525ccbadb4e812adc07a4b2da24a0d47f2710c2f20bb",
+    "patches/ps2-web-recomp-windows-host.toml": "3537001c5f3739a8a8097b9cd8ccee9e6f3328db893f40a920231ca9ed88a585",
+    "tests/audio_output.cpp": "61c780d81de8f6bdf1d8fccd19b73fde5526bee926881fef389c0eecfb4cd6be"
+  },
+  "device": {
+    "coreaudio_device_transport": "coreaudio_device_type_builtin",
+    "coreaudio_device_output": 2,
+    "coreaudio_device_srate": 48000
+  },
+  "games": {
+    "gow1": {
+      "loaded_retail_save_stop": [
+        2701,
+        13289229366,
+        "frame limit reached"
+      ],
+      "retail_save_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "window_replay_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "seed_frame": 2700,
+      "seed_sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125",
+      "runner_sha256": "a9dea3b470cfbdb2fdf45e53c55f12d03f662ef1726860e5ab55deecdea5e790",
+      "stage_host_binding": {
+        "staged_source_sha256": "bb6a77cadf1271823d498ab6e635caa0eee8412906fcd8f1368e2405a88097a6",
+        "object_sha256": "a237f100bce0dc068e08a32efbfb285d631aa5c69b4d6cd5fcfc236b2875bc76",
+        "link_object": "CMakeFiles/ps2run.dir/private/tmp/ps2-c1270-ram.zn_0xrhy/data/gow1/state/builds/native-gow1-0a41e19fae36ec8b-1798317585292176000/host/window.cpp.o"
+      },
+      "boot_by_scale": {
+        "1": [
+          600,
+          2955006364,
+          "frame limit reached"
+        ],
+        "2": [
+          600,
+          2955006364,
+          "frame limit reached"
+        ]
+      },
+      "headless_regression": {
+        "baseline": "C1260",
+        "matching_boot_stops_gs_and_vu": true,
+        "matching_save_stop_gs_card_and_frame_hashes": true
+      },
+      "window_transitions": {
+        "actions": [
+          "focus_loss",
+          "focus_return",
+          "fullscreen_enter",
+          "fullscreen_exit",
+          "minimize",
+          "restore"
+        ],
+        "recovery_ms": {
+          "focus_return": 6.39,
+          "fullscreen_enter": 54.982,
+          "fullscreen_exit": 78.384,
+          "restore": 70.45
+        },
+        "runtime_audio_output": {
+          "written": 2547360,
+          "consumed": 2547360,
+          "callbacks": 2488,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4416,
+          "queued_frames": 0
+        },
+        "stop": [
+          5881,
+          28935210961,
+          "frame limit reached"
+        ],
+        "audio_queue_callbacks": 2553,
+        "audio_queue_gap_ms": {
+          "p50_ms": 21.333,
+          "p95_ms": 21.374,
+          "p99_ms": 21.428,
+          "max_ms": 22.056
+        },
+        "audio_queue_gaps_over_twice_nominal": 0
+      },
+      "sustained_fullscreen": {
+        "sample_seconds": 48.234,
+        "full_screen_presentations_per_second": 59.958,
+        "dimensions": [
+          4480,
+          2520
+        ],
+        "scale": 2,
+        "interval_ms": {
+          "p50_ms": 16.667,
+          "p95_ms": 16.667,
+          "p99_ms": 16.667,
+          "max_ms": 33.333
+        },
+        "display_periods_at_60_hz": {
+          "1": 2890,
+          "2": 2
+        },
+        "interpreted_vu1": 0,
+        "audio_output": {
+          "written": 2883680,
+          "consumed": 2883680,
+          "callbacks": 2817,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4384,
+          "queued_frames": 0
+        },
+        "audio_transition_callback_gap_ms": {
+          "p50_ms": 21.333,
+          "p95_ms": 21.374,
+          "p99_ms": 21.399,
+          "max_ms": 22.118
+        },
+        "stop": [
+          6301,
+          31001661367,
+          "frame limit reached"
+        ]
+      }
+    },
+    "gow2": {
+      "loaded_retail_save_stop": [
+        3176,
+        15626286364,
+        "frame limit reached"
+      ],
+      "retail_save_card_sha256": "6dbc8af324f91cab99022bc44cda9e32c54e13c42d2d95da4128e184fdfe4f3f",
+      "window_replay_card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "seed_frame": 2400,
+      "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+      "runner_sha256": "e200a0ebc5a0f8401e64b1a997003dc336d8e0aa4efeaa1e5886c3a87357f7d5",
+      "stage_host_binding": {
+        "staged_source_sha256": "bb6a77cadf1271823d498ab6e635caa0eee8412906fcd8f1368e2405a88097a6",
+        "object_sha256": "a237f100bce0dc068e08a32efbfb285d631aa5c69b4d6cd5fcfc236b2875bc76",
+        "link_object": "CMakeFiles/ps2run.dir/private/tmp/ps2-c1270-ram.zn_0xrhy/data/gow2/state/builds/native-gow2-266b08b7823c569b-1798317684598645000/host/window.cpp.o"
+      },
+      "boot_by_scale": {
+        "1": [
+          600,
+          2955006362,
+          "frame limit reached"
+        ],
+        "2": [
+          600,
+          2955006362,
+          "frame limit reached"
+        ]
+      },
+      "headless_regression": {
+        "baseline": "C1260",
+        "matching_boot_stops_gs_and_vu": true,
+        "matching_save_stop_gs_card_and_frame_hashes": true
+      },
+      "window_transitions": {
+        "actions": [
+          "focus_loss",
+          "focus_return",
+          "fullscreen_enter",
+          "fullscreen_exit",
+          "minimize",
+          "restore"
+        ],
+        "recovery_ms": {
+          "focus_return": 9.479,
+          "fullscreen_enter": 50.857,
+          "fullscreen_exit": 90.191,
+          "restore": 67.01
+        },
+        "runtime_audio_output": {
+          "written": 2547360,
+          "consumed": 2547360,
+          "callbacks": 2488,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4448,
+          "queued_frames": 0
+        },
+        "stop": [
+          5581,
+          27459174964,
+          "frame limit reached"
+        ],
+        "audio_queue_callbacks": 2543,
+        "audio_queue_gap_ms": {
+          "p50_ms": 21.333,
+          "p95_ms": 21.396,
+          "p99_ms": 21.475,
+          "max_ms": 21.6
+        },
+        "audio_queue_gaps_over_twice_nominal": 0
+      },
+      "sustained_fullscreen": {
+        "sample_seconds": 48.234,
+        "full_screen_presentations_per_second": 59.937,
+        "dimensions": [
+          4480,
+          2520
+        ],
+        "scale": 2,
+        "interval_ms": {
+          "p50_ms": 16.667,
+          "p95_ms": 16.667,
+          "p99_ms": 16.667,
+          "max_ms": 33.333
+        },
+        "display_periods_at_60_hz": {
+          "1": 2888,
+          "2": 3
+        },
+        "interpreted_vu1": 0,
+        "audio_output": {
+          "written": 2883680,
+          "consumed": 2883680,
+          "callbacks": 2817,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4480,
+          "queued_frames": 0
+        },
+        "audio_transition_callback_gap_ms": {
+          "p50_ms": 21.333,
+          "p95_ms": 21.37,
+          "p99_ms": 21.394,
+          "max_ms": 21.478
+        },
+        "stop": [
+          6001,
+          29525625367,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "proof": {
+    "archive": ".work/m7-closeout/2026-12-26/C1270-macos-pacing-package/C1270-macos-pacing-proof.zip",
+    "sha256": "c70d70aaee26f5ead45bc13831bd4be93ce75403966346bedaebfb2b6bbf07e7",
+    "bytes": 498942,
+    "members": 103,
+    "ram_detached": true,
+    "producer_tree_bytes_moved": 108355584,
+    "trace_copies_moved": 12,
+    "trace_bytes_moved": 2015232
+  },
+  "remaining": [
+    "Listener acceptance on the final packaged build and the other master-plan gates.",
+    "Clean release-revision qualification and distribution trust."
+  ]
+}
