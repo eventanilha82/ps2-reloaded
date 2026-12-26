@@ -791,6 +791,10 @@ On the terrace, each runtime writes *Suicide Bluff* to its own card copy.
 Both load the other runtime’s save from the title menu in fresh processes
 and return to the base of the marker.
 [C1180](../evidence/gow1-athens-oracle-next-save-c1180.json).
+From the two menu loads, the same inputs take Kratos across the
+statue bridge and down the spiral stairs to the flooded floor at
+the sewer entrance. Both final states are retained.
+[C1182](../evidence/gow1-suicide-bluff-sewer-entry-c1182.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

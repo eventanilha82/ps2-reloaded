@@ -1,0 +1,719 @@
+{
+  "schema": 1,
+  "id": "C1182",
+  "date": "2026-12-26",
+  "base_commit": "17dc3e518dee5408fef80e341e7a8544f36be219",
+  "parent": "docs/evidence/gow1-athens-oracle-next-save-c1180.json",
+  "scope": "GoW I SCUS-97399. Replay the same controller inputs from both C1180 cold loads, across the sword bridge, through the statue and down to the flooded floor at the foot of the spiral stairs.",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "preserved_replay_card_sha256": {
+    "native": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+    "pcsx2": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+  },
+  "same_inputs_from_both_cold_checkpoints": true,
+  "original_input_metadata_preserved": true,
+  "max_player_distance": 0.14792243790673043,
+  "matched_stages": {
+    "bluff-right": {
+      "span": 111,
+      "presses": [],
+      "axes": [
+        "1:lx:255:97"
+      ],
+      "player_distance": 0.0024505681742082656,
+      "results": {
+        "native": {
+          "frame": 2811,
+          "stop": [
+            2812,
+            13835362681,
+            "frame limit reached"
+          ],
+          "position": [
+            31.067594528198242,
+            -76.97193908691406,
+            284.6392822265625
+          ],
+          "health": 53,
+          "seed_sha256": "fbb4c4d821ec2fe1618fab082c1153aa4dd562c5a37d9a2a0b7f9a4a28bbf19b",
+          "state_sha256": "6b2569c523a0dbde3c04a6f8b0fe70e75413cb6bdbadd3fdc05002f27bb62682",
+          "captures": {
+            "frame_02712.ppm": "1bb82ae9c237e1426c3c691eb30224d8055aa6a81b8d7f7b182c686e2b98260d",
+            "frame_02736.ppm": "a474def3337b444c2fc3ab9d73071226cdfc8b462904f77615788b7655089827",
+            "frame_02760.ppm": "ee2266531ff16dc25a8da5eaff8d076a0cf73de410f17416a89f618b2409416d",
+            "frame_02784.ppm": "ebe943d953c406f7828f0f2b6ac5023f0f255c1b27bac8b40f6d8f8752fcab29",
+            "frame_02808.ppm": "066e9b9c342db67f42ac04326af5150d9d92662033cec2a14a3a14bf38eecc58"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 2811,
+          "stop": [
+            2811,
+            13830132711,
+            "frame limit reached"
+          ],
+          "position": [
+            31.069799423217773,
+            -76.97199249267578,
+            284.6382141113281
+          ],
+          "health": 50,
+          "seed_sha256": "f460bf79ea31644d8124f8eddb9cc63333c1a007ac93cbc2431534d7c06f21a0",
+          "state_sha256": "abebc276aff7e953c5ec0b040e76bdac0e5aa86118f2d596c00895ce72591c0e",
+          "captures": {
+            "God of War_frame02712.png": "c8fddacfdb08cb35efcb15541fc3b47b66c5e801e008b6fff7acdc60c8abb58f",
+            "God of War_frame02736.png": "706ce034ed1a4ddfee107e2cf27ab610ef66bd6182c5dc6138a43ad18c7c2aed",
+            "God of War_frame02760.png": "8c7eeb35cad613c6b978fadd431b2df66b7f3f551e1281a297a91f3c644ed942",
+            "God of War_frame02784.png": "6556cb312080b7b1f08de2a70b13c5d76f6b3b5c0e13f3778c5826b8091fb8e9",
+            "God of War_frame02808.png": "063cc8487d0e63ddde7360eb24a5a90e513f5f0b0b6ccd362dcf6c11193848cc"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": []
+    },
+    "bridge-step": {
+      "span": 234,
+      "presses": [],
+      "axes": [
+        "1:ly:255:39",
+        "40:lx:255:175"
+      ],
+      "player_distance": 0.006804150732433627,
+      "results": {
+        "native": {
+          "frame": 3045,
+          "stop": [
+            3046,
+            14986670764,
+            "frame limit reached"
+          ],
+          "position": [
+            -27.447040557861328,
+            -52.246734619140625,
+            580.7333984375
+          ],
+          "health": 53,
+          "seed_sha256": "6b2569c523a0dbde3c04a6f8b0fe70e75413cb6bdbadd3fdc05002f27bb62682",
+          "state_sha256": "3639440531c6e562d0307a50686cbd0c9f11c80427e212a7d8500a47ee342efd",
+          "captures": {
+            "frame_02832.ppm": "8df4b295ab3516f8c6b3906e7fb01f0d903d439a8c18e3339a3e8094bf547aaa",
+            "frame_02880.ppm": "5262420c1ec701bd004c350a838b7ab006503fb26be903264cc16f305e1b6c86",
+            "frame_02928.ppm": "2d6b24835f790d647a91375057879ab5ff1c7dfa76ef72d839aafa3bf00286a3",
+            "frame_02976.ppm": "a23727c965bfa28576e25831834c3b4a7978e9c2f0a31791a50f28ac522ff3d8",
+            "frame_03024.ppm": "4656b984fdd43806952095b76f133d8a4445d1d125b4beb6d8f2985b7f6f87a4"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 3045,
+          "stop": [
+            3045,
+            14981440791,
+            "frame limit reached"
+          ],
+          "position": [
+            -27.450542449951172,
+            -52.2477912902832,
+            580.7391357421875
+          ],
+          "health": 50,
+          "seed_sha256": "abebc276aff7e953c5ec0b040e76bdac0e5aa86118f2d596c00895ce72591c0e",
+          "state_sha256": "592988b5ae23abee9dfbcf87d3fde5f5adb4b930b133e1e2d9e53a1d8298ff67",
+          "captures": {
+            "God of War_frame02832.png": "62b97d91c686784bc8a48144246db68e14cd9d260ea077210f913c2655d39b86",
+            "God of War_frame02880.png": "78d205320811ae4bc48184df5e0e78a407de14cd956f213e05ba1574bb5bef08",
+            "God of War_frame02928.png": "3dc51f90c3b21563f4df82685ec3dc3edf0c278b246a2d92c912d3ce27aecab1",
+            "God of War_frame02976.png": "707b520f0a79475314e1ab183ace97bd9e52a4eb0788a4b26dd27c1272187227",
+            "God of War_frame03024.png": "85749dc748f7c6cfa461240c9ec44b4c30d566244935d2163325bd6b6f879bf8"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": [
+        "native/bridge-step/frame_03024.ppm",
+        "pcsx2/bridge-step/God of War_frame03024.png"
+      ]
+    },
+    "bridge-cross": {
+      "span": 454,
+      "presses": [],
+      "axes": [
+        "1:lx:255:426"
+      ],
+      "player_distance": 0.014894675376835304,
+      "results": {
+        "native": {
+          "frame": 3499,
+          "stop": [
+            3500,
+            17220405244,
+            "frame limit reached"
+          ],
+          "position": [
+            -33.1400260925293,
+            -52.72062301635742,
+            922.9983520507812
+          ],
+          "health": 53,
+          "seed_sha256": "3639440531c6e562d0307a50686cbd0c9f11c80427e212a7d8500a47ee342efd",
+          "state_sha256": "e84f12067f3e3e38af702f3cfbd4b3a140ac3e56a11d3c27090056aacb1622a8",
+          "captures": {
+            "frame_03116.ppm": "f905019819d1d85739a8cd318c39905f03b997903745fda340a330f90038b0ca",
+            "frame_03198.ppm": "677612d4c31f1044f12ad408a60bd929634c5d5b82b3abfeac3970217542d3c4",
+            "frame_03280.ppm": "532a02c9453a40611512dfb60d4d43fc3c44a31439d9961177c2e364d2231086",
+            "frame_03362.ppm": "f833faf537f9258e843632f62b1890ceba54a574cfcf2c13623c5646663a9cea",
+            "frame_03444.ppm": "fd9dae4b49dd9965eef97710e2baf785583235533a319683fde3b44231eb03b8"
+          },
+          "vu_fallbacks": 26
+        },
+        "pcsx2": {
+          "frame": 3499,
+          "stop": [
+            3499,
+            17215175271,
+            "frame limit reached"
+          ],
+          "position": [
+            -33.13978576660156,
+            -52.72055435180664,
+            923.0132446289062
+          ],
+          "health": 50,
+          "seed_sha256": "592988b5ae23abee9dfbcf87d3fde5f5adb4b930b133e1e2d9e53a1d8298ff67",
+          "state_sha256": "772665760efd689d80e1e4c13f15443d13ea830568e0f39afc5559cc2bd301f4",
+          "captures": {
+            "God of War_frame03116.png": "abc864757c4edeb05b6c97f8a74632fa684d3a9faeab50d6bcbd2cadb5f1695b",
+            "God of War_frame03198.png": "269f997b8167f5ede23354c385a4c5b02aa878f9e3e13a12dfe3a83e90f40409",
+            "God of War_frame03280.png": "ee076b81ab95d42f76f3dd28b7a019727a433d96181463da4431d0501acbfab3",
+            "God of War_frame03362.png": "cc817adafded8c00d97897f03358dc97a5b1efe68b81371e7c90876aca8999a8",
+            "God of War_frame03444.png": "18487ed2cefb3124d002b338a378cc5ed7950cde8828fc644284ae3a97834ba6"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": [
+        "native/bridge-cross/frame_03444.ppm",
+        "pcsx2/bridge-cross/God of War_frame03444.png"
+      ]
+    },
+    "bridge-door": {
+      "span": 472,
+      "presses": [],
+      "axes": [
+        "1:lx:255:442"
+      ],
+      "player_distance": 0.01724662054711048,
+      "results": {
+        "native": {
+          "frame": 3971,
+          "stop": [
+            3972,
+            19542701887,
+            "frame limit reached"
+          ],
+          "position": [
+            -34.38658142089844,
+            -52.95370101928711,
+            1096.871826171875
+          ],
+          "health": 53,
+          "seed_sha256": "e84f12067f3e3e38af702f3cfbd4b3a140ac3e56a11d3c27090056aacb1622a8",
+          "state_sha256": "eb0c523308243b67f3664f078d0f3563808c2cc1aea0fbe4f261f3a840cf567c",
+          "captures": {
+            "frame_03528.ppm": "06c98efcd4a3a065be4853230691ba0221cfea5c856b5cf02c9f4d600c37e055",
+            "frame_03612.ppm": "d5914a290d28956aaf8b14bb3d54f436cead876dca8b23078f884590a4888f17",
+            "frame_03696.ppm": "8b974cd4cd8c54084317073390b6f794a8b02e4b024e289e19171236a1f0fb56",
+            "frame_03780.ppm": "d2720525b69a699bbc2c0ff6fdb2e0866f3ac7a03e70e157b6e5e56a3e856f01",
+            "frame_03864.ppm": "38d198cb8723166d9e4564c9c8da1e87bd1a7ff3cca899997336c262ae7d0a89",
+            "frame_03948.ppm": "ff312c967e3a5e816fc7bb691e771401aeeb5b52b0c5dfbb2513e714c9bc8cd3"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 3971,
+          "stop": [
+            3971,
+            19537471911,
+            "frame limit reached"
+          ],
+          "position": [
+            -34.385520935058594,
+            -52.953433990478516,
+            1096.8546142578125
+          ],
+          "health": 50,
+          "seed_sha256": "772665760efd689d80e1e4c13f15443d13ea830568e0f39afc5559cc2bd301f4",
+          "state_sha256": "b900bac4b3cdfa93bf391ff7cf2b1ec4ac744f1183a216f2268f720d23556c3e",
+          "captures": {
+            "God of War_frame03528.png": "87abaa0b748aea60bafbc026f3fa3506e6830a57b41f4b0a591a7b95de01dcf5",
+            "God of War_frame03612.png": "660bb5d341c6a5a318f171886294375e9e63d02e41ff84cf588664cf91dfa9eb",
+            "God of War_frame03696.png": "ea4e4774af45ab0a61237dec6e6b70beecfc43dad0fb1c7c3f0d25a0f03ae300",
+            "God of War_frame03780.png": "fbe4e6c47165d646b6a4d4a483577b59fb81fca860f6af4c781f61822d48c869",
+            "God of War_frame03864.png": "e75dd5627ca872bddf6a72f2deaae19b6def0fb87ced5d2f34af9fef4aa595ff",
+            "God of War_frame03948.png": "fbae7488e9be8f202bd682c2478418457536cc9ee859735e265d9738194be8ca"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": []
+    },
+    "door-enter": {
+      "span": 238,
+      "presses": [],
+      "axes": [
+        "1:lx:255:206",
+        "1:ly:64:35"
+      ],
+      "player_distance": 0.03028840345918558,
+      "results": {
+        "native": {
+          "frame": 4209,
+          "stop": [
+            4210,
+            20713690441,
+            "frame limit reached"
+          ],
+          "position": [
+            -34.87314987182617,
+            -53.04319381713867,
+            1156.1712646484375
+          ],
+          "health": 53,
+          "seed_sha256": "eb0c523308243b67f3664f078d0f3563808c2cc1aea0fbe4f261f3a840cf567c",
+          "state_sha256": "3ab012441fc38e32b606e6aea910bc7fb3e027bbcd8fb2e4f51dc917f245efa5",
+          "captures": {
+            "frame_04002.ppm": "5c02432a073dac3479b88ac0a023fda8d08fa61bfd705cc2dbeefc5763cdefe4",
+            "frame_04048.ppm": "1e892480d5557e99129eb01ff670c08d114aed1854da64ac18cac272de7e3c1e",
+            "frame_04094.ppm": "db5746082e5ce3980fc5686e5e22f61e2a619e35aa4a1da8b51ff5561f2e1c62",
+            "frame_04140.ppm": "bab2fbcff8affb51aca5d4f420caea7d9a1d0e70f71c1545d8d4f1cbfbad5dd6",
+            "frame_04186.ppm": "503129c8c6b0db3fc07a2001605a34b669ba5e169f39ab75d2d223ed23e20d2f"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 4209,
+          "stop": [
+            4209,
+            20708460471,
+            "frame limit reached"
+          ],
+          "position": [
+            -34.87407302856445,
+            -53.043426513671875,
+            1156.1409912109375
+          ],
+          "health": 50,
+          "seed_sha256": "b900bac4b3cdfa93bf391ff7cf2b1ec4ac744f1183a216f2268f720d23556c3e",
+          "state_sha256": "929603f232d3ad45483e2b3082a9e5865d8ea942efd9d6325d8b4b749c6b8e43",
+          "captures": {
+            "God of War_frame04002.png": "0f34e6afbe6197de9ee5d24b4d52660e5a451cb90b66b32c29531efb92d21218",
+            "God of War_frame04048.png": "27f817d8c3d7fc9a78e60ea7cffdf3e7fd1ecb046f68f7bad0fd19b6a9d49ea6",
+            "God of War_frame04094.png": "5e88df4ce0e0b7c4c82ef11bb90f03ffc263dcb01258726af4e512a34ad1dfb9",
+            "God of War_frame04140.png": "b14d60970c42d4e35ab1b7329d4320a05577a9a171704dec8dc5e0eb01eded53",
+            "God of War_frame04186.png": "4d9ae3aea305f6133f57dbe839d10c460db7b750fd1ca749898784949832f751"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": [
+        "native/door-enter/frame_04186.ppm",
+        "pcsx2/door-enter/God of War_frame04186.png"
+      ]
+    },
+    "door-up": {
+      "span": 332,
+      "presses": [],
+      "axes": [
+        "1:ly:0:294"
+      ],
+      "player_distance": 0.03133601034722317,
+      "results": {
+        "native": {
+          "frame": 4541,
+          "stop": [
+            4542,
+            22347170287,
+            "frame limit reached"
+          ],
+          "position": [
+            -1867.2386474609375,
+            948.0060424804688,
+            472.0015869140625
+          ],
+          "health": 53,
+          "seed_sha256": "3ab012441fc38e32b606e6aea910bc7fb3e027bbcd8fb2e4f51dc917f245efa5",
+          "state_sha256": "7156049772eeb094e6782214380f39245f37809bf5657a85825aa630a071bcc6",
+          "captures": {
+            "frame_04260.ppm": "bd68f6632f2146c82ba3ee569bcbb09975489452648442ad1368347214c294a7",
+            "frame_04320.ppm": "5bcdf3075d2b22e499a10c44332e57d80cd4d226c6d72627655b8682270781d8",
+            "frame_04380.ppm": "ea2d9a3a44fec049672a2b96377901639cf9bb404d9cc935e258befff1d8c5d3",
+            "frame_04440.ppm": "5016793174986f0cec3ae04c9542955e4369eb177c0c5b616d5be7e59ee5dffd",
+            "frame_04500.ppm": "5d0c99a82f1668f1b09e43efbd85841501faba7befa0e3855dd0ee55d6e17b65"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 4541,
+          "stop": [
+            4541,
+            22341940311,
+            "frame limit reached"
+          ],
+          "position": [
+            -1867.2073974609375,
+            948.0059814453125,
+            471.999267578125
+          ],
+          "health": 50,
+          "seed_sha256": "929603f232d3ad45483e2b3082a9e5865d8ea942efd9d6325d8b4b749c6b8e43",
+          "state_sha256": "6312a6c582b81907a5e8a069f0001d0cfb87e49abed67210e54857df7034a077",
+          "captures": {
+            "God of War_frame04260.png": "9123852ee8b8963ad44ee4bfb8a64120170ef283b0b2de55df93163535350f58",
+            "God of War_frame04320.png": "8044a314895a9cdcd459755770ead33f937d0eb91a198c904c019e5392a5c6e1",
+            "God of War_frame04380.png": "f66eb41ca2d3f627f3975e8e42bd780dcd231b28d1c17b87e1bc1cfcb5472c94",
+            "God of War_frame04440.png": "4f7fd30fdc02454f2471b8099fdd760c9a474e2c1bf8c5689dea868125dfe484",
+            "God of War_frame04500.png": "3793a31742d997193ba007767feefec2827b6e8e61bec373cc7556cdbd8175f3"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": [
+        "native/door-up/frame_04500.ppm",
+        "pcsx2/door-up/God of War_frame04500.png"
+      ]
+    },
+    "spiral-right": {
+      "span": 282,
+      "presses": [],
+      "axes": [
+        "1:lx:255:251"
+      ],
+      "player_distance": 0.025468121152264014,
+      "results": {
+        "native": {
+          "frame": 4823,
+          "stop": [
+            4824,
+            23734644126,
+            "frame limit reached"
+          ],
+          "position": [
+            -1968.6749267578125,
+            769.4137573242188,
+            609.1979370117188
+          ],
+          "health": 53,
+          "seed_sha256": "7156049772eeb094e6782214380f39245f37809bf5657a85825aa630a071bcc6",
+          "state_sha256": "f83b0ba9ec86d7fa15ac6b4288aa421a03a38da6ffe0ec10432b0c9d1b0e62c8",
+          "captures": {
+            "frame_04590.ppm": "bda4249418c87a48db15ac63d051cc77c3f05040f83f3a3c7b5da6807255af7f",
+            "frame_04644.ppm": "fc0a189a20934ec41eed8e3e6e3aa0006de05e9b4ea570e1a6e86e733f0511b2",
+            "frame_04698.ppm": "290636081019f88ab7614d65dbd1fbbb8efa15ee0878f2e4bcf05ab2e76b2fb3",
+            "frame_04752.ppm": "20f1de84bda0a866fbad859fa98096d4bdb736a9177f5b1a752c1342038f65ac",
+            "frame_04806.ppm": "33af0285393e15353e8dbe8c19acd2946ff8bddaec83a3be26e7bad78678bbad"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 4823,
+          "stop": [
+            4823,
+            23729414151,
+            "frame limit reached"
+          ],
+          "position": [
+            -1968.6820068359375,
+            769.4005126953125,
+            609.1773681640625
+          ],
+          "health": 50,
+          "seed_sha256": "6312a6c582b81907a5e8a069f0001d0cfb87e49abed67210e54857df7034a077",
+          "state_sha256": "0ce037b7477e0e2c37e129b1687ae3b7b2ed14fc061e7705608be0f16b57b4a2",
+          "captures": {
+            "God of War_frame04590.png": "c31699eea8b1e4d1b36b16e2632600326d006fc581f464204e75e05fe33e2c7c",
+            "God of War_frame04644.png": "5787079115771a19dac3d11f6793b1055df381a194f39b28e2d896452ad95f06",
+            "God of War_frame04698.png": "97d6da57704042d8f8f6cc09a23785b748a439bc01844a7dc6bf997455d5c79a",
+            "God of War_frame04752.png": "ca0b94897f144b44eb88f9ac58ac151fa7b573d6475cebc71484d21551cc904b",
+            "God of War_frame04806.png": "f1f4c71140fd731e858426df3a6ef239a0cfd45527ee9d3eb1aab0225e8d1562"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": [
+        "native/spiral-right/frame_04806.ppm",
+        "pcsx2/spiral-right/God of War_frame04806.png"
+      ]
+    },
+    "spiral-down": {
+      "span": 1030,
+      "presses": [],
+      "axes": [
+        "1:lx:255:975"
+      ],
+      "player_distance": 0.14792243790673043,
+      "results": {
+        "native": {
+          "frame": 5853,
+          "stop": [
+            5854,
+            28802367724,
+            "frame limit reached"
+          ],
+          "position": [
+            -1911.152099609375,
+            671.789306640625,
+            466.50189208984375
+          ],
+          "health": 53,
+          "seed_sha256": "f83b0ba9ec86d7fa15ac6b4288aa421a03a38da6ffe0ec10432b0c9d1b0e62c8",
+          "state_sha256": "0ae676c99ef21229fc37f7a97ad1318c419c456e34642f58ed4b5a4ba6705196",
+          "captures": {
+            "frame_04836.ppm": "e6da79205535b35e9786d87e7f82824cc0ddabd46b565de46af02849c15f7f00",
+            "frame_04992.ppm": "a2e2b9031e10b8af26329e56dcb86faa0f37fbbcd613a1d603ec1eba50e2247e",
+            "frame_05148.ppm": "27c83a3505020ba6a9e73c59b2a7670378ebc5abf72ebaf10ed5b2df8d956972",
+            "frame_05304.ppm": "060b07ab172c462be48d30a7088a7499a85c8f2d1ae0007971953b371548b209",
+            "frame_05460.ppm": "cd6e4b182110aee61acb37670359da9eacfa7ad61e81e40894c80f17dc13bbde",
+            "frame_05616.ppm": "14ef5488dedac8ebf2e3d6cc5b18ff4f46817ecf5a20479ddd81e3cc002fbf28",
+            "frame_05772.ppm": "5d09e2b4cadb92472bfa68ae964bb25a4509459a2fef310122c2012e0770301b"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 5853,
+          "stop": [
+            5853,
+            28797137751,
+            "frame limit reached"
+          ],
+          "position": [
+            -1911.1739501953125,
+            671.8267822265625,
+            466.643310546875
+          ],
+          "health": 50,
+          "seed_sha256": "0ce037b7477e0e2c37e129b1687ae3b7b2ed14fc061e7705608be0f16b57b4a2",
+          "state_sha256": "8f155aa2e7f16a582baf95472141a565782483c373dcd2d488a34356415c0632",
+          "captures": {
+            "God of War_frame04836.png": "22633472148f2fc5d4ad8defa7e4ce34a8cbd65fad78a3a73b4612038c2d3db1",
+            "God of War_frame04992.png": "a6fc35f1d4ce31ba5cb351fc640ab6eb05dcad67c77a9a655aea7e1fa4a85386",
+            "God of War_frame05148.png": "03fb11008e4249c3e1dd1369389518bf59f8bd139cd3c93ac95387f0f7768dfb",
+            "God of War_frame05304.png": "3bf86e253f72ff2d26b9b0e70dae196b51fcd0292d86a53e187fe33a31c8d220",
+            "God of War_frame05460.png": "e9381faee589107dc8bf98c9dd74309e837ad8bd9888080049c5e5ee07aaf167",
+            "God of War_frame05616.png": "728d266e78449d5dd04b54cd86cdb4b5c9786b8fb5d34d687947076918ca488a",
+            "God of War_frame05772.png": "ffdfd3fdd56c8ac60db26875f6472ac10933af05d084114f87054044e882054a"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": []
+    },
+    "spiral-turns": {
+      "span": 780,
+      "presses": [],
+      "axes": [
+        "1:ly:255:175",
+        "176:lx:0:175",
+        "351:ly:0:175",
+        "526:lx:255:212"
+      ],
+      "player_distance": 0.023039659890145607,
+      "results": {
+        "native": {
+          "frame": 6633,
+          "stop": [
+            6634,
+            32640061326,
+            "frame limit reached"
+          ],
+          "position": [
+            -1930.897216796875,
+            300.6363525390625,
+            478.0849914550781
+          ],
+          "health": 53,
+          "seed_sha256": "0ae676c99ef21229fc37f7a97ad1318c419c456e34642f58ed4b5a4ba6705196",
+          "state_sha256": "3a1f4ab8d5ccac67c0c9e39052950d0495994bfc208591544c294bfa7380a67a",
+          "captures": {
+            "frame_05928.ppm": "e595a7c217373b667323ce00ebfb3e591e7a62d1a93549d019a1b30ec9a0fbdc",
+            "frame_06042.ppm": "57a18e2194cf15e1994b9869b3a9df681c99443ff5c4b0c5d087fcb8c0139689",
+            "frame_06156.ppm": "0ab70effe50d63f6e8a6a13eaf2c1279d09d622c2e71ebb899079a6baacdb767",
+            "frame_06270.ppm": "515e4ed0312cf266d66cc0fc8f9d0b381829886c05739494246ac9482c04c31e",
+            "frame_06384.ppm": "413200565263071c8ae6e5ab2967f6ecab1846b742c3bc9b0020e5ac10313b39",
+            "frame_06498.ppm": "d13d3347ffacd21860d8beb7c49f358683fc455b9d429f126db10fcefe97b1cd",
+            "frame_06612.ppm": "905a89a69fcff1ed4d3e63d4c6c49c70108712f2fcb42a404c9bfc77f10cd3c7"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 6633,
+          "stop": [
+            6633,
+            32634831351,
+            "frame limit reached"
+          ],
+          "position": [
+            -1930.88134765625,
+            300.6244201660156,
+            478.07330322265625
+          ],
+          "health": 50,
+          "seed_sha256": "8f155aa2e7f16a582baf95472141a565782483c373dcd2d488a34356415c0632",
+          "state_sha256": "ab9e87bce86ac5c62426ebd7fab0238a0137069d93bfd298e84e3a1d6fb1e8a2",
+          "captures": {
+            "God of War_frame05928.png": "c8b8d68e575ab9dd8a973bc8e9241d67df4b26ce60238577e2debccee9c08668",
+            "God of War_frame06042.png": "d007d0330cfac33dc6daf7d777e241285e549a2e074bffd69827dd17d9634d4c",
+            "God of War_frame06156.png": "3181d8319493c0954a75f4ed151609f3c4b50993d5fd47757ea5e0e60cfd99a8",
+            "God of War_frame06270.png": "d980a27c209ba5d9dc4c3fdae66098bf5f5a367cf909fe0d44534f29085ecd3a",
+            "God of War_frame06384.png": "38431e5127ec8f457f3c12815a16e739294f5a7d0f507073d0bdfc7a78f0a8b2",
+            "God of War_frame06498.png": "130baad55d49352afac3487f2b38d135cb111008d0a303a3c81777ba4f8ddd68",
+            "God of War_frame06612.png": "1068d11665fa9004bcd8fab1f3f5aa0d1120b8048e35526a98794671e9141bfd"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": [
+        "native/spiral-turns/frame_06612.ppm",
+        "pcsx2/spiral-turns/God of War_frame06612.png"
+      ]
+    },
+    "spiral-finish": {
+      "span": 780,
+      "presses": [],
+      "axes": [
+        "1:ly:255:175",
+        "176:lx:0:175",
+        "351:ly:0:175",
+        "526:lx:255:212"
+      ],
+      "player_distance": 0.0018313099762653905,
+      "results": {
+        "native": {
+          "frame": 7413,
+          "stop": [
+            7414,
+            36477754922,
+            "frame limit reached"
+          ],
+          "position": [
+            -1948.2728271484375,
+            -23.999967575073242,
+            483.7546691894531
+          ],
+          "health": 53,
+          "seed_sha256": "3a1f4ab8d5ccac67c0c9e39052950d0495994bfc208591544c294bfa7380a67a",
+          "state_sha256": "c83e81c0031fedf79658e558c547d6ebc6dc84d2548bdd58380b77f9ec748ca9",
+          "captures": {
+            "frame_06726.ppm": "b74c29dceeb1a5063fe35dd2402b7944505e17162a017595365f8e6b39f5ed78",
+            "frame_06840.ppm": "b9f38348a8aba237e25dfa6eb0b0b79eae3319369743bd515942f46e1a12073c",
+            "frame_06954.ppm": "55d7641170d4d133e1481f9cb2a03696b9030ac8a201b40ea9f96c20163a8349",
+            "frame_07068.ppm": "253b08923cc6fa23c01ce573180df0b2358f1ef4d7dafb717911d205ea60f7ef",
+            "frame_07182.ppm": "e0e86803923d1fb77c870b56ebaccc52746a88df2763576bf538f69206f7b8b4",
+            "frame_07296.ppm": "770b1ccfff6984d00a7af0b2b5658a3b52658cbd380e940b1b871e27af1b4897",
+            "frame_07410.ppm": "ca99e172a5972483ed3a66f3305b70e27f264ddf63d6fe1327a80046fbcf1240"
+          },
+          "vu_fallbacks": 0
+        },
+        "pcsx2": {
+          "frame": 7413,
+          "stop": [
+            7413,
+            36472524951,
+            "frame limit reached"
+          ],
+          "position": [
+            -1948.2720947265625,
+            -23.99996566772461,
+            483.75634765625
+          ],
+          "health": 50,
+          "seed_sha256": "ab9e87bce86ac5c62426ebd7fab0238a0137069d93bfd298e84e3a1d6fb1e8a2",
+          "state_sha256": "318cbfb15d091e5a54d5da0533c304c449f0a3016fdf23e5fa1298e241827c38",
+          "captures": {
+            "God of War_frame06726.png": "49e4e7f0ed4d1db9918fcfc62d2cfb133de4abfd3e1780d3433b96133f1a6409",
+            "God of War_frame06840.png": "c4f907127f74f2e2a44ce423b716147b0fdf322d9071122bf5e45856aee67ce8",
+            "God of War_frame06954.png": "bb8b7ef7bdf161909544bf751113f709ce10e2b416f18abe3861c01019a3a75a",
+            "God of War_frame07068.png": "a5a6b44ba48bd085551746b5f53d4866cd2f4fd38aa69ec1a4bfca5db3594044",
+            "God of War_frame07182.png": "45b7d92b9a8081774d9fd8817bcbf05429200ddbd1919b82a6194e9bf844ede5",
+            "God of War_frame07296.png": "52d9219cc4bc296297cf386a86fb092cc73d696b9712d0bb25b10782a58e9806",
+            "God of War_frame07410.png": "497fe36b7f315da5547bd7225c1fae3ffada641555aa270786fd678c61b55bcb"
+          },
+          "vu_fallbacks": null
+        }
+      },
+      "preview_members": [
+        "native/spiral-finish/frame_07410.ppm",
+        "pcsx2/spiral-finish/God of War_frame07410.png"
+      ]
+    }
+  },
+  "isolated_vu_recording": {
+    "seed_sha256": "3639440531c6e562d0307a50686cbd0c9f11c80427e212a7d8500a47ee342efd",
+    "state_sha256": "e84f12067f3e3e38af702f3cfbd4b3a140ac3e56a11d3c27090056aacb1622a8",
+    "stop": [
+      3500,
+      17220405244,
+      "frame limit reached"
+    ],
+    "frames_with_matching_captures": 5,
+    "interpreted_calls": 26,
+    "programs": {
+      "BC8068F182570614_0D88.bin": {
+        "bytes": 16384,
+        "sha256": "eb3acbaefbb94f91effb10167351ab375f58d479233f0f3529a7b999d223bead"
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "member": "native/spiral-finish/end.state",
+      "sha256": "c83e81c0031fedf79658e558c547d6ebc6dc84d2548bdd58380b77f9ec748ca9",
+      "bytes": 44422786,
+      "frame": 7413
+    },
+    "pcsx2": {
+      "member": "pcsx2/spiral-finish/reference-end.p2s",
+      "sha256": "318cbfb15d091e5a54d5da0533c304c449f0a3016fdf23e5fa1298e241827c38",
+      "bytes": 16553762,
+      "frame": 7413
+    }
+  },
+  "bridge_warmup_checkpoint": {
+    "member": "native/bridge-step/end.state",
+    "sha256": "3639440531c6e562d0307a50686cbd0c9f11c80427e212a7d8500a47ee342efd",
+    "bytes": 43653034,
+    "frame": 3045
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1182-suicide-bluff-sewers/C1182-bluff-sewers-proof.zip",
+    "sha256": "67fe21d3bf50c4c36367638df305ad07a3c99c2ff5b641de4b4b1d5c8323fc8a",
+    "bytes": 58877429,
+    "members": 40
+  },
+  "reproduction": [
+    "Use a clean sibling of the retained C1182 case. Copy only the Python scripts and route plans from method/ in the proof. Keep the C1180 ZIP and C1180-oracle-save-card/source.json, the C418-athens-docks/replay.py helper under 2026-12-05, and the inherited C1143, C1156, C1167 and C1179 replay directories at their recorded locations.",
+    "Reserve a fresh scratch.json with scripts/validation_scratch.py using a 1280 MiB scratch budget, an 18432 MiB free-space reserve and prefix ps2-c1182-sewers. Run python3 -B route.py prepare in the clean case.",
+    "Follow the ordered STAGES table in seal.py. Use only the row matching the stage in each plan and keep the plan names unchanged. Run python3 -B route.py SIDE PLAN for both runtimes before advancing to the next stage.",
+    "Run python3 -B record.py. Copy the verified bin from the fresh scratch native/bridge-vu-log/vu directory and gameplay.stderr and gameplay-process.json from its logs into bridge-recording. Run python3 -B seal.py after both final replays and the program capture."
+  ],
+  "limits": [
+    "The endpoints and visual landmarks are compared; different initial health and host frame/cycle counters are retained in the receipt.",
+    "The sewer combat, physical audio, full-campaign coverage, and the effect of recompiling the recorded program were outside this observation."
+  ],
+  "original_game_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338"
+}

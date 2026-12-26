@@ -1764,6 +1764,10 @@ open while independent work may continue.
   other runtime’s save from the menu and return to the marker.
   The source cards retain their hashes.
   [C1180](../evidence/gow1-athens-oracle-next-save-c1180.json).
+  In C1182, both cross the statue bridge with the same inputs, pass
+  through its doorway and descend the spiral staircase. Both reach
+  height −24 on the flooded floor and preserve their cards.
+  [C1182](../evidence/gow1-suicide-bluff-sewer-entry-c1182.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
