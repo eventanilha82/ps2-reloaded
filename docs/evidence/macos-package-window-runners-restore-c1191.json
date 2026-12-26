@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "C1191",
+  "date": "2026-12-26",
+  "scope": "Recover C1150 Metal window-test runners and verify both retained retail checkpoints after retiring the build work area",
+  "package": {
+    "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "file": "dist/ci/macos-arm64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1150/ps2-reloaded-macos-arm64-1798236965523212000.zip",
+    "sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3",
+    "manifest_sha256": "9542b9ff325efa2e85a502faf6194e069f7ee472da9a5b815959277e04cbe5c4"
+  },
+  "previous_timing_evidence": "docs/evidence/macos-fullscreen-trace-recheck-c1189.json",
+  "build": {
+    "path": "extracted ARM64 package CLI with local pinned inputs",
+    "network": "denied during consumer commands",
+    "runtime_refresh": [
+      "gow1",
+      "gow2"
+    ],
+    "gow1_vu_update": "one recorded program through compile-vu",
+    "runtime_members": 48
+  },
+  "restored_runners": {
+    "gow1": {
+      "runtime_sha256": "f0c10d4f6da442bcbf661c565433c4fa3186c310fab863b5ad5fa22e67d62cb5",
+      "historical_window_runtime_sha256": "2ed7b25d748a88f0baebafc3df63d15e3e5a2b700675529be4799f869eb09d35",
+      "runtime_origin_sha256": "50e1836e10d820d2d127bcb813ed413366037eede6ed73cb9b4599685f2d7979",
+      "component_active_tree_sha256": "c4cb35409d395bd349af65295590081a986e914faa635ac01eb4a157cd4dc295",
+      "shader_libraries": {
+        "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+        "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+      },
+      "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+      "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+      "seed_sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125",
+      "loaded_frame": 2700,
+      "stop": [
+        2821,
+        13879643765,
+        "frame limit reached"
+      ],
+      "interpreted_vu1": 0,
+      "same_stop_cycles_and_vu_before_and_after_restoration": true,
+      "scenario_trace_sha256": "2d850198fb426b34fda1fed0d45e9cdeac0904d910c4f69fa912bd7b28cbdddb"
+    },
+    "gow2": {
+      "runtime_sha256": "21c38ee5004f9141d70b36b776b0057a565f16e61847120802e431f953885454",
+      "historical_window_runtime_sha256": "46f209269762e50267a99f2b2c02d50537f527e0eb23980648763dc794a375bd",
+      "runtime_origin_sha256": "0dd778603cc89118b11ecff09f905146cae07e9d16e25f750d0d23d0ec85dfc5",
+      "component_active_tree_sha256": "c4cb35409d395bd349af65295590081a986e914faa635ac01eb4a157cd4dc295",
+      "shader_libraries": {
+        "Metal22.metallib": "270032a5bd7e9d1a4b62fbbdea8db934d77d8dc331aedd34ca996a83846bbdbc",
+        "Metal23.metallib": "81b09773bdfb7e07c8cf2c50478059ac1ddf49c051d2709417c12540adbefd53",
+        "default.metallib": "9a09bdf1fd04856a8f465792d1a60ad096b2e9f13099bdfbec327c632058593a"
+      },
+      "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+      "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+      "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+      "loaded_frame": 2400,
+      "stop": [
+        2521,
+        12403607764,
+        "frame limit reached"
+      ],
+      "interpreted_vu1": 0,
+      "same_stop_cycles_and_vu_before_and_after_restoration": true,
+      "scenario_trace_sha256": "b8263d0b87060e1a830165d06fe6952499cedf4735b8d509b8fbcbda17427643"
+    }
+  },
+  "retained_runtime_archive": {
+    "archive": ".work/m6-native-window/2026-12-26/C1190-fullscreen-package-seat/C1190-window-runtime-proof.zip",
+    "sha256": "abd415532985f2d198a8af2f35d03b795eabc74cfd56b9fd47a635734158bf17",
+    "bytes": 23369083,
+    "members": 73
+  },
+  "retention": {
+    "retirement_receipt": ".work/m6-native-window/2026-12-26/C1190-fullscreen-package-seat/scratch.retired.json",
+    "allocated_build_bytes_moved_to_trash": 1964429312,
+    "restored_scratch_prepared_bytes": 170057728,
+    "restored_scratch_maximum_bytes": 805306368
+  },
+  "restoration_proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1191-sustained-fullscreen/C1191-restored-window-inputs-proof.zip",
+    "sha256": "318b27c33a7dae635e93db596acc70d76a3ab3eda7777a36d5d4d850a3eb1cec",
+    "bytes": 12724,
+    "members": 14
+  },
+  "reproduction": [
+    "Keep the retained C1190 runtime ZIP, the C1189 checkpoint and card sources, and the original ISOs at the recorded paths. Keep the existing C1150 consume.py and produce.py and C1151 seat.py and measure.py helpers under .work.",
+    "Keep restore.py and fullscreen.py in the C1190 case, or copy them back from method/ in its ZIP. Restore C1190/runtime-proof.json from retained_runtime_archive if needed. Copy method/replay.py into a new case directory beside C1190.",
+    "Reserve scratch.json with scripts/validation_scratch.py, using prefix ps2-c1191-fullscreen., a 768 MiB budget and a 35840 MiB reserve.",
+    "Run python3 -B replay.py prepare, then python3 -B replay.py verify gow1 and python3 -B replay.py verify gow2 in a session that can apply the replay sandbox profile."
+  ],
+  "limits": [
+    "This receipt covers headless GS/Metal 2x with SDL dummy and cards in isolated copies.",
+    "Both regenerated runner digests differ from the historical C1151 runners. Each restored digest exactly matches its new build probe.",
+    "Live fullscreen cadence, listening and the complete M6 acceptance have separate tests."
+  ]
+}

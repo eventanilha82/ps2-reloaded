@@ -3253,6 +3253,10 @@ and full campaigns explicit.
   the second half of the settled fullscreen sample. The receipt verifies
   the ZIP, states and cards retained for a new run.
   [C1189](../evidence/macos-fullscreen-trace-recheck-c1189.json).
+  C1191 rebuilds both runners through the ZIP and verifies checkpoint
+  recovery after the build intermediates leave the test area. Each run
+  preserves the card and cycles across 121 frames in headless Metal 2×.
+  [C1191](../evidence/macos-package-window-runners-restore-c1191.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

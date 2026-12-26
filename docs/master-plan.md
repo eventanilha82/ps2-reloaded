@@ -3284,6 +3284,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   GoW I na segunda metade da amostra estável em tela cheia. O recibo
   confere o ZIP, os estados e os cartões preservados para um novo ensaio.
   [C1189](evidence/macos-fullscreen-trace-recheck-c1189.json).
+  O C1191 recompila os dois runners pelo ZIP e verifica a retomada dos
+  checkpoints após remover os intermediários da área de teste. Cada
+  retomada conserva cartão, ciclos e 121 quadros em Metal 2× sem janela.
+  [C1191](evidence/macos-package-window-runners-restore-c1191.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

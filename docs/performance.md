@@ -161,6 +161,13 @@ em GoW II. Nenhuma aquisição retorna nula nos dois trechos. A causa dos
 atrasos e a escuta requerem uma rodada nova.
 [C1189](evidence/macos-fullscreen-trace-recheck-c1189.json).
 
+A CLI do ZIP C1150 recompila os dois runners no C1191. O teste restaura
+os executáveis do ZIP privado. Com os intermediários na Lixeira, ambos
+reabrem os mesmos checkpoints em Metal 2× sem janela e
+avançam 121 quadros com os mesmos ciclos da primeira abertura, cartões
+preservados e zero chamadas VU1 interpretadas. Os executáveis recompilados
+têm hashes próprios. [C1191](evidence/macos-package-window-runners-restore-c1191.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

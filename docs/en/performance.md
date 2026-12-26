@@ -158,6 +158,13 @@ acquisition p99 is 28.93 ms in GoW I and 11.60 ms in GoW II. Both samples
 have zero nil acquisitions. Finding the cause and listening on the device
 require a new run. [C1189](../evidence/macos-fullscreen-trace-recheck-c1189.json).
 
+The C1150 ZIP CLI rebuilds both runners in C1191. The test restores the
+executables from the private ZIP. Once the build intermediates are in
+Trash, both reopen the same checkpoints in headless Metal 2× and advance
+121 frames with the same cycles as the initial run, preserved cards and
+zero interpreted VU1 calls. The rebuilt executables have their own hashes.
+[C1191](../evidence/macos-package-window-runners-restore-c1191.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the
