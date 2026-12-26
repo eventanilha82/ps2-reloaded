@@ -2,13 +2,17 @@
 
 **Português (Brasil)** · [English](CHANGELOG.en.md)
 
-## Unreleased
+## 0.1.0-preview.1
 
 - **Prévia técnica:** guia PT/EN para o fluxo com ISO própria, pacotes Metal,
   Vulkan e Direct3D 12, com o escopo de validação por plataforma.
   [Instalação e escopo](docs/distribution.md#instalar-a-prévia-técnica).
 - **Capturas em 4K:** gameplay em Atenas e Rhodes em saída Metal 3840 × 2160
   a 2× interno no M4. [Medições](docs/evidence/macos-metal-uhd-preview-c1276.json).
+- **Pacotes:** macOS ARM64 como referência, Linux e Windows x86_64 experimentais.
+  [Arquivos e verificações](docs/evidence/technical-preview-packages.json).
+
+## Histórico da integração
 
 - A extração do GS tem um limite de 180 s no Windows. A preparação tenta
   remover a pasta temporária após sucesso ou falha. A VM registrou o extrator

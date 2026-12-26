@@ -26,6 +26,8 @@ experimental Linux and Windows x86_64 packages. Each player supplies an ISO
 of a game they own. The table defines preview acceptance. The engineering
 checklists below retain the coverage to be expanded in M8.
 
+[v0.1.0-preview.1](https://github.com/eventanilha82/ps2-reloaded/releases/tag/v0.1.0-preview.1) · [Installation](distribution.md#install-the-technical-preview).
+
 | Milestone | Essential for the preview | Evidence and open checks |
 |---|---|---|
 | M5 | GoW I (`SCUS_973.99`) and GoW II (`SCUS_974.81`) on Mac. Launch from the player's ISO, play a scene, check input, save/load and reopen from cache. | Gameplay, replay input and persistence verified in both games. [Physical DualShock 4 in GoW II](../evidence/macos-dualshock4-physical.json). Save and cache launches in new processes recorded in [C1260](../evidence/macos-arm64-retail-save-reopens-c1260.json) and [C1270](../evidence/macos-metal-package-pacing-c1270.json). |
@@ -37,15 +39,16 @@ checklists below retain the coverage to be expanded in M8.
 1. Use the PS2 Reloaded GitHub repository as the source for the preview.
    Show the own-ISO workflow, the two reference games and the support level
    of each platform. Keep archives, checksums, PT/EN instructions and credits
-   together. Open a project discussion for results by game, edition, hardware
-   and backend, without game or BIOS attachments.
+   together. Collect bugs with game, edition, hardware and backend on
+   GitHub Issues. Use a project thread for results when Discussions is
+   enabled. Keep game and BIOS files out of reports.
    [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) ·
    [GitHub Discussions](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions).
 2. In Portuguese, introduce the project to Brazilian players on Reddit and
    share the engineering behind AOT, the native GS and cached builds on
    TabNews. Check each community's rules before posting.
    [r/gamesEcultura](https://www.reddit.com/r/gamesEcultura/) ·
-   [TabNews](https://www.tabnews.com.br/).
+   [TabNews](https://www.tabnews.com.br/termos-de-uso).
 3. In English, start with the recompilation community and the Apple Silicon
    audience. Share the technical work on PSX-Place and Show HN once the
    packages are accessible. r/emulation welcomes advances in libraries and
@@ -53,7 +56,7 @@ checklists below retain the coverage to be expanded in M8.
    write-up before posting.
    [r/recomps](https://www.reddit.com/r/recomps/comments/1vmo0bl/community_poll_results_new_subreddit_rules_and/) ·
    [r/macgaming](https://www.reddit.com/r/macgaming/) ·
-   [PSX-Place](https://www.psx-place.com/resources/?prefix_id=3) ·
+   [PSX-Place forum](https://www.psx-place.com/forums/) ·
    [Show HN](https://news.ycombinator.com/showhn.html) ·
    [r/emulation rules](https://www.reddit.com/r/emulation/comments/1x6rvvz/rule_changes_static_recompilationbased_ports/).
 4. Credit upstream authors in the announcement and invite collaboration

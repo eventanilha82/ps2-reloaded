@@ -10,6 +10,8 @@ game executables, cards or developer caches.
 
 ## Install the technical preview
 
+[v0.1.0-preview.1 downloads and SHA256SUMS](https://github.com/eventanilha82/ps2-reloaded/releases/tag/v0.1.0-preview.1)
+
 | Platform | Package | Profile |
 |---|---|---|
 | macOS ARM64 | ZIP | Metal. Reference platform for GoW I and II. Locally signed ad hoc, with no Developer ID or notarization. |
@@ -34,8 +36,10 @@ the host's native tools and stores the result locally. The package includes
 the CLI. Check the [platform requirements](#cpu-gpu-and-system-requirements)
 and extract the package to a writable folder.
 
-1. Compare the archive SHA-256 with the delivery receipt. Extract the
-   package and run the commands below from the extracted folder.
+1. Compare the archive SHA-256 with the preview's `SHA256SUMS`. Use
+   `shasum -a 256 FILE` on Mac, `sha256sum FILE` on Linux, or
+   `Get-FileHash FILE -Algorithm SHA256` in PowerShell. Extract the package
+   and run the commands below from the extracted folder.
 2. Prepare the pinned dependencies, run `build` with your ISO, and use the
    returned `build.game_id` with `verify` and `run`. The reference profiles
    return `gow1` and `gow2`.
@@ -80,9 +84,14 @@ python scripts/fetch_upstreams.py --sources-only
 .\bin\ps2-reloaded.exe --project . run GAME_ID
 ```
 
-The Mac ZIP is for local preview testing. A distribution channel that needs
-Apple trust will require Developer ID and notarization. See the
-[preview checklist](master-plan.md#approved-technical-preview-scope) for the scope of all three packages.
+Local tests verified the Mac ZIP's ad hoc signature. Opening the downloaded
+ZIP under Gatekeeper still needs verification. If macOS blocks it because
+it lacks notarization, confirm the source and SHA-256 and follow Apple's
+guidance. You can also [build from a checkout](../../README.en.md#development-checkout-setup).
+[Apple Support](https://support.apple.com/en-us/102445).
+
+Developer ID and notarization apply to channels that require them.
+[Preview checklist](master-plan.md#approved-technical-preview-scope).
 
 ## Packaging and release history
 

@@ -27,6 +27,8 @@ pacotes experimentais Linux e Windows x86_64. Cada jogador fornece a ISO de
 um jogo que possui. A tabela define o aceite da prévia. Os checklists de
 engenharia abaixo preservam a cobertura que será ampliada na M8.
 
+[Prévia v0.1.0-preview.1](https://github.com/eventanilha82/ps2-reloaded/releases/tag/v0.1.0-preview.1) · [Instalação](distribution.md#instalar-a-prévia-técnica).
+
 | Marco | Essencial para a prévia | Evidência e pendência |
 |---|---|---|
 | M5 | GoW I (`SCUS_973.99`) e GoW II (`SCUS_974.81`) no Mac. Abrir pela própria ISO, jogar uma cena, conferir comandos, gravar/carregar e reabrir pelo cache. | Gameplay, comandos dos replays e persistência verificados nos dois jogos. [DualShock 4 físico em GoW II](evidence/macos-dualshock4-physical.json). Reaberturas de saves e cache em processos novos registradas no [C1260](evidence/macos-arm64-retail-save-reopens-c1260.json) e no [C1270](evidence/macos-metal-package-pacing-c1270.json). |
@@ -38,15 +40,17 @@ engenharia abaixo preservam a cobertura que será ampliada na M8.
 1. Usar o GitHub do PS2 Reloaded como endereço oficial da prévia. Apresentar
    a experiência com ISO própria, os dois jogos de referência e o nível de
    suporte de cada plataforma. Manter no mesmo endereço os pacotes, os
-   hashes, as instruções PT/EN e os créditos. Abrir uma discussão própria
-   para resultados por jogo, edição, hardware e backend, sem anexos de
-   jogos ou BIOS. [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) ·
+   hashes, as instruções PT/EN e os créditos. Receber problemas no GitHub
+   Issues com jogo, edição, hardware e backend. Quando Discussions estiver
+   habilitado, usar uma conversa própria para compartilhar resultados.
+   Arquivos de jogos e BIOS ficam fora dos relatos.
+   [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) ·
    [GitHub Discussions](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions).
 2. Em português, apresentar o projeto autoral no Reddit e publicar um relato
    de engenharia no TabNews sobre AOT, GS nativo e o reaproveitamento do
    build. Conferir as regras do canal antes de postar.
    [r/gamesEcultura](https://www.reddit.com/r/gamesEcultura/) ·
-   [TabNews](https://www.tabnews.com.br/).
+   [TabNews](https://www.tabnews.com.br/termos-de-uso).
 3. Em inglês, começar pela comunidade de recompilação e pelo público Apple
    Silicon. Levar a análise técnica ao PSX-Place e ao Show HN quando os
    pacotes estiverem acessíveis. O r/emulation reserva espaço a avanços de
@@ -54,7 +58,7 @@ engenharia abaixo preservam a cobertura que será ampliada na M8.
    pode ser avaliado pela moderação desse canal.
    [r/recomps](https://www.reddit.com/r/recomps/comments/1vmo0bl/community_poll_results_new_subreddit_rules_and/) ·
    [r/macgaming](https://www.reddit.com/r/macgaming/) ·
-   [PSX-Place](https://www.psx-place.com/resources/?prefix_id=3) ·
+   [Fórum PSX-Place](https://www.psx-place.com/forums/) ·
    [Show HN](https://news.ycombinator.com/showhn.html) ·
    [Regras de r/emulation](https://www.reddit.com/r/emulation/comments/1x6rvvz/rule_changes_static_recompilationbased_ports/).
 4. Creditar os autores na apresentação e convidar colaboração nos canais que

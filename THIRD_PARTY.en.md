@@ -59,11 +59,10 @@ remain applicable. Inherited IPU code retains the BSD
 provenance identified upstream. Preserved texts under `licenses/` retain
 authorship, conditions and disclaimers.
 
-This source publication contains the adapter and runtime adaptations, without
-commercial ISOs, BIOS, ELF/IRX, generated game code, saves or assets.
-
-The M7 candidate includes notices for crates resolved for macOS ARM64;
-where upstream supplies only a licensing declaration, complete MIT terms,
-metadata, README and pinned provenance accompany it. SDL2, wgpu and native
-tools are obtained by local bootstrap; their binaries are not in the ZIP.
-[Candidate contents, use and limits](docs/en/distribution.md).
+The packages contain adapter sources and runtime adaptations. ISOs, BIOS,
+ELF/IRX, generated game code, saves and extracted assets stay outside the
+distribution archives. Each package includes its target's Rust crate notices.
+Where upstream supplies only an MIT declaration, the package preserves the
+complete MIT terms, metadata, README and pinned provenance as well. The macOS
+ZIP includes CMake and Ninja. Bootstrap prepares SDL2 and, for the legacy
+profile, wgpu. [Preview contents and requirements](docs/en/distribution.md).

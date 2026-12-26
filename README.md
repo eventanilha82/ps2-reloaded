@@ -22,11 +22,13 @@ Jogos, BIOS e cartões de memória ficam fora dos pacotes.
 
 ## Prévia técnica
 
+[Baixar a prévia v0.1.0-preview.1](https://github.com/eventanilha82/ps2-reloaded/releases/tag/v0.1.0-preview.1) · [Instalação e requisitos](docs/distribution.md#instalar-a-prévia-técnica)
+
 | Plataforma | Backend | Escopo |
 |---|---|---|
 | macOS ARM64 (Apple Silicon) | Metal | Plataforma de referência para os dois jogos. ZIP de teste com assinatura local ad hoc e sem notarização. |
 | Linux x86_64 | Vulkan | TAR.GZ experimental. Validação em VM com Vulkan/Lavapipe. |
-| Windows x86_64 | Direct3D 12 | ZIP experimental. Validação em VM e resultados registrados por revisão. |
+| Windows x86_64 | Direct3D 12 | ZIP experimental. Extração, abertura da CLI e reparo em VM. |
 
 ### Capturas em 4K no Mac com chip M4
 
@@ -45,7 +47,6 @@ mostrado nas capturas, pertencem à Sony Interactive Entertainment e aos
 respectivos titulares. PS2 Reloaded é um projeto independente.
 [PlayStation — avisos de direitos e marcas](https://www.playstation.com/en-us/legal/copyright-and-trademark-notice/).
 
-[Instalação e requisitos](docs/distribution.md#instalar-a-prévia-técnica) ·
 [Controles](docs/input.md) · [Plano de evolução](docs/master-plan.md).
 
 ## Da ISO ao executável

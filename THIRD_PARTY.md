@@ -58,10 +58,10 @@ componentes continuam aplicáveis. O código IPU herdado mantém a exceção de
 proveniência BSD identificada pelo próprio upstream. Os textos preservados
 em `licenses/` conservam autoria, condições e avisos.
 
-Esta publicação contém fontes do adaptador e adaptações do runtime, sem
-ISO, BIOS, ELF/IRX, código gerado de jogos, saves ou assets comerciais.
-O candidato M7 inclui notices das crates resolvidas para macOS ARM64; os
-casos em que o upstream fornece apenas uma declaração conservam também os
-termos MIT completos, metadados, README e proveniência fixada. SDL2, wgpu e
-ferramentas nativas são obtidos pelo bootstrap local, sem seus binários no
-ZIP. [Conteúdo, uso e limites do candidato](docs/distribution.md).
+Os pacotes contêm fontes do adaptador e adaptações do runtime. ISOs, BIOS,
+ELF/IRX, código gerado de jogos, saves e recursos extraídos ficam fora dos
+arquivos de distribuição. Os notices das crates acompanham o alvo de cada
+pacote. Quando o upstream fornece apenas uma declaração MIT, preservamos
+também os termos MIT completos, metadados, README e proveniência fixada.
+O ZIP macOS inclui CMake e Ninja. O bootstrap prepara SDL2 e, no perfil
+legado, wgpu. [Conteúdo e requisitos da prévia](docs/distribution.md).

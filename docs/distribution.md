@@ -10,6 +10,8 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 
 ## Instalar a prévia técnica
 
+[Pacotes e SHA256SUMS da v0.1.0-preview.1](https://github.com/eventanilha82/ps2-reloaded/releases/tag/v0.1.0-preview.1)
+
 | Plataforma | Pacote | Perfil |
 |---|---|---|
 | macOS ARM64 | ZIP | Metal. Plataforma de referência para GoW I e II. Assinatura local ad hoc, sem Developer ID ou notarização. |
@@ -34,7 +36,9 @@ compilação usa as ferramentas nativas do alvo e grava o resultado localmente.
 O pacote já traz a CLI. Consulte os [requisitos por plataforma](#requisitos-de-cpu-gpu-e-sistema)
 e mantenha o pacote extraído em uma pasta gravável.
 
-1. Compare o SHA-256 do arquivo com o recibo de entrega. Extraia o pacote
+1. Compare o SHA-256 do arquivo com `SHA256SUMS` da prévia. Use
+   `shasum -a 256 ARQUIVO` no Mac, `sha256sum ARQUIVO` no Linux ou
+   `Get-FileHash ARQUIVO -Algorithm SHA256` no PowerShell. Extraia o pacote
    e execute os comandos abaixo a partir da pasta extraída.
 2. Prepare as dependências fixadas, faça `build` com a sua ISO e use o valor
    de `build.game_id` nos comandos `verify` e `run`. Os perfis de referência
@@ -81,9 +85,14 @@ python scripts/fetch_upstreams.py --sources-only
 .\bin\ps2-reloaded.exe --project . run GAME_ID
 ```
 
-O ZIP Mac é para teste local da prévia. A distribuição que exigir a
-confiança da Apple dependerá de Developer ID e notarização. O alcance dos
-três pacotes segue o [checklist da prévia](master-plan.md#recorte-aprovado-para-a-prévia-técnica).
+Os testes locais do ZIP Mac verificaram a assinatura ad hoc. A abertura do
+ZIP baixado sob Gatekeeper ainda precisa de validação. Se o macOS bloquear
+a abertura por falta de notarização, confirme a origem e o SHA-256 e siga
+a orientação da Apple. Você também pode [compilar pelo checkout](../README.md#preparação-do-checkout-de-desenvolvimento).
+[Suporte da Apple](https://support.apple.com/pt-br/102445).
+
+Developer ID e notarização ficam para o canal macOS que os exigir.
+[Checklist da prévia](master-plan.md#recorte-aprovado-para-a-prévia-técnica).
 
 ## Histórico de empacotamento e release
 

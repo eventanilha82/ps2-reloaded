@@ -13,6 +13,7 @@ engines and mechanisms with a third retail ISO.
 The [approved preview checklist](master-plan.md#approved-technical-preview-scope)
 focuses M5–M7 on the first playable flow and all three packages. The table
 below tracks engineering scope, including the extended M8 tests.
+[Preview downloads](https://github.com/eventanilha82/ps2-reloaded/releases/tag/v0.1.0-preview.1).
 
 The 3840 × 2160 preview screenshots use 2× internal scale on the M4 Mac.
 The two scenes render at 59.72 and 59.69 presentations/s over 29 seconds.
