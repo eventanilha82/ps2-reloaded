@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "id": "C1207",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/gow1-sewer-magic-upper-canal-c1205.json",
+  "scope": "GoW I SCUS-97399. Native second ladder and, in a separate run, the route through the final sewer grate to the shaft corridor.",
+  "profile": {
+    "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+    "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+    "renderer": "GS/Metal 2× headless",
+    "spu2": "pcsx2",
+    "audio": "SDL dummy"
+  },
+  "card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+  "original_inputs_and_card_preserved": true,
+  "all_process_groups_reaped": true,
+  "grate_control": {
+    "seed_sha256": "eb72d95ede574ad310df626b7815e1346995f101e1ea9020651e3c40065ddce5",
+    "matched_controls_height": 81.81727600097656,
+    "adjusted_controls_height": 173.7038116455078,
+    "frames_per_trial": 320
+  },
+  "stages": [
+    {
+      "id": "C1206",
+      "input_checkpoint_sha256": "0bf5d0e0508643f12f4f10ed2ac108f1df6cf107a0eeea9c83a0444b67cd5b53",
+      "runs": {
+        "native-ladder-corner": {
+          "anchor": "last-checkpoint",
+          "position": [
+            -5289.5791015625,
+            183.56153869628906,
+            -3374.597900390625
+          ],
+          "stop": [
+            21826,
+            107386524367,
+            "frame limit reached"
+          ],
+          "health_before": 16,
+          "health_after": 16,
+          "magic_after": 100,
+          "previews": [
+            "native/native-ladder-corner/frame_21682.ppm",
+            "native/native-ladder-corner/frame_21756.ppm"
+          ]
+        },
+        "native-ladder-top": {
+          "anchor": "native-ladder-corner",
+          "position": [
+            -5308.42822265625,
+            179.99996948242188,
+            -3278.05224609375
+          ],
+          "stop": [
+            21991,
+            108198344161,
+            "frame limit reached"
+          ],
+          "health_before": 16,
+          "health_after": 16,
+          "magic_after": 100,
+          "previews": [
+            "native/native-ladder-top/frame_21976.ppm"
+          ]
+        },
+        "native-reference-canal": {
+          "anchor": "last-checkpoint",
+          "position": [
+            -5218.85888671875,
+            72.333251953125,
+            -3553.68896484375
+          ],
+          "stop": [
+            21741,
+            106968314163,
+            "frame limit reached"
+          ],
+          "health_before": 16,
+          "health_after": 16,
+          "magic_after": 100,
+          "previews": [
+            "native/native-reference-canal/frame_21717.ppm"
+          ]
+        }
+      },
+      "comparison": {
+        "reference_evidence": "docs/evidence/gow1-sewer-cyclops-retry-c1195.json",
+        "reference_proof": {
+          "file": ".work/m5-hydra-phase/2026-12-20/C1195-sewer-cyclops-combat/C1195-sewer-cyclops-combat-proof.zip",
+          "sha256": "f11580479b484a1af8e11a553d2ec50e7daf61d89530a1e8d416b5f8ff07c85b",
+          "bytes": 45392931,
+          "members": 28
+        },
+        "reference": {
+          "stop": [
+            16064,
+            79036483071,
+            "frame limit reached"
+          ],
+          "input_position": [
+            -5061.67333984375,
+            72.3909683227539,
+            -3288.1591796875
+          ],
+          "position": [
+            -5217.6640625,
+            72.66555786132812,
+            -3551.7958984375
+          ],
+          "health_before": 23,
+          "health_after": 23,
+          "ee_cycles_delta": 1402234200,
+          "previews": [
+            "pcsx2/reference-canal-route/God of War_frame16017.png"
+          ]
+        },
+        "initial_player_distance": 28.882685213413144,
+        "final_player_distance": 2.2631245102314943,
+        "relative_cycle_difference": -1,
+        "same_relative_controls": true
+      },
+      "checkpoints": {
+        "native-ladder-top": {
+          "member": "native/native-ladder-top/end.state",
+          "sha256": "3f563c59a308c34e6e20bfbd1fc05d52782b6537273ce6d23a79d303bc4571a6",
+          "bytes": 44368206,
+          "frame": 21990
+        },
+        "native-reference-canal": {
+          "member": "native/native-reference-canal/end.state",
+          "sha256": "71ae6497f5ee7ff556132815f780a16d97152a5be1466376f23ca2321feacf7f",
+          "bytes": 45115061,
+          "frame": 21740
+        }
+      },
+      "captures_verified": 14,
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1206-native-sewer-second-ladder/C1206-native-sewer-second-ladder-proof.zip",
+        "sha256": "31c0489c0dfddd7cb9483efee79ac2a2e81d9f3309bfb089772913083d67eca7",
+        "bytes": 40903702,
+        "members": 21
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1206-native-sewer-second-ladder/scratch.retired.json",
+        "prefix": "ps2-c1206-ladder.",
+        "budget_mib": 300,
+        "allocated_bytes_moved_to_trash": 282877952
+      }
+    },
+    {
+      "id": "C1207",
+      "input_checkpoint_sha256": "71ae6497f5ee7ff556132815f780a16d97152a5be1466376f23ca2321feacf7f",
+      "runs": {
+        "native-under-arch": {
+          "anchor": "last-checkpoint",
+          "position": [
+            -5142.12353515625,
+            72.00060272216797,
+            -3654.451171875
+          ],
+          "stop": [
+            22001,
+            108247545366,
+            "frame limit reached"
+          ],
+          "health_before": 16,
+          "health_after": 16,
+          "magic_after": 100,
+          "previews": [
+            "native/native-under-arch/frame_21996.ppm"
+          ]
+        },
+        "native-exit-grate": {
+          "anchor": "native-under-arch",
+          "position": [
+            -5359.427734375,
+            76.99746704101562,
+            -3984.3359375
+          ],
+          "stop": [
+            22331,
+            109871184965,
+            "frame limit reached"
+          ],
+          "health_before": 16,
+          "health_after": 16,
+          "magic_after": 100,
+          "previews": [
+            "native/native-exit-grate/frame_22308.ppm"
+          ]
+        },
+        "native-grate-crossing": {
+          "anchor": "native-exit-grate",
+          "position": [
+            -5357.599609375,
+            81.81727600097656,
+            -4037.525390625
+          ],
+          "stop": [
+            22651,
+            111445623363,
+            "frame limit reached"
+          ],
+          "health_before": 16,
+          "health_after": 16,
+          "magic_after": 100,
+          "previews": [
+            "native/native-grate-crossing/frame_22592.ppm"
+          ]
+        },
+        "native-grate-center": {
+          "anchor": "native-exit-grate",
+          "position": [
+            -5327.4736328125,
+            173.7038116455078,
+            -4193.12548828125
+          ],
+          "stop": [
+            22651,
+            111445623365,
+            "frame limit reached"
+          ],
+          "health_before": 16,
+          "health_after": 16,
+          "magic_after": 100,
+          "previews": [
+            "native/native-grate-center/frame_22528.ppm",
+            "native/native-grate-center/frame_22592.ppm"
+          ]
+        }
+      },
+      "comparison": {
+        "native-exit-grate": {
+          "reference_evidence": "docs/evidence/gow1-sewer-cyclops-retry-c1195.json",
+          "reference_proof": {
+            "file": ".work/m5-hydra-phase/2026-12-20/C1195-sewer-cyclops-combat/C1195-sewer-cyclops-combat-proof.zip",
+            "sha256": "f11580479b484a1af8e11a553d2ec50e7daf61d89530a1e8d416b5f8ff07c85b",
+            "bytes": 45392931,
+            "members": 28
+          },
+          "reference_label": "ref-grate",
+          "reference": {
+            "stop": [
+              16654,
+              81939353871,
+              "frame limit reached"
+            ],
+            "input_position": [
+              -5142.056640625,
+              72.0005874633789,
+              -3654.407470703125
+            ],
+            "position": [
+              -5263.0576171875,
+              68.92850494384766,
+              -3981.433349609375
+            ],
+            "health_before": 23,
+            "health_after": 15,
+            "ee_cycles_delta": 1623639600,
+            "previews": [
+              "pcsx2/ref-grate/God of War_frame16566.png",
+              "pcsx2/ref-grate/God of War_frame16632.png"
+            ]
+          },
+          "initial_player_distance": 0.07990413610844035,
+          "final_player_distance": 96.75087933719682,
+          "relative_cycle_difference": -1,
+          "same_relative_controls": true
+        },
+        "native-under-arch": {
+          "reference_evidence": "docs/evidence/gow1-sewer-cyclops-retry-c1195.json",
+          "reference_proof": {
+            "file": ".work/m5-hydra-phase/2026-12-20/C1195-sewer-cyclops-combat/C1195-sewer-cyclops-combat-proof.zip",
+            "sha256": "f11580479b484a1af8e11a553d2ec50e7daf61d89530a1e8d416b5f8ff07c85b",
+            "bytes": 45392931,
+            "members": 28
+          },
+          "reference_label": "reference-under-arch",
+          "reference": {
+            "stop": [
+              16324,
+              80315714271,
+              "frame limit reached"
+            ],
+            "input_position": [
+              -5217.6640625,
+              72.66555786132812,
+              -3551.7958984375
+            ],
+            "position": [
+              -5142.056640625,
+              72.0005874633789,
+              -3654.407470703125
+            ],
+            "health_before": 23,
+            "health_after": 23,
+            "ee_cycles_delta": 1279231200,
+            "previews": [
+              "pcsx2/reference-under-arch/God of War_frame16276.png"
+            ]
+          },
+          "initial_player_distance": 2.2631245102314943,
+          "final_player_distance": 0.07990413610844035,
+          "relative_cycle_difference": 3,
+          "same_relative_controls": true
+        },
+        "native-grate-crossing": {
+          "reference_evidence": "docs/evidence/gow1-sewer-grate-shaft-c1197.json",
+          "reference_proof": {
+            "file": ".work/m5-hydra-phase/2026-12-20/C1197-sewer-grate-crossing/C1197-sewer-grate-crossing-proof.zip",
+            "sha256": "77774f19198edf98168a83472b007604ca91d94b1bed8a8df821f80b8d30ba7d",
+            "bytes": 42926654,
+            "members": 24
+          },
+          "reference_label": "ref-grate-jump",
+          "reference": {
+            "stop": [
+              16974,
+              83513792271,
+              "frame limit reached"
+            ],
+            "input_position": [
+              -5263.0576171875,
+              68.92850494384766,
+              -3981.433349609375
+            ],
+            "position": [
+              -5300.7685546875,
+              170.29417419433594,
+              -4198.857421875
+            ],
+            "health_before": 15,
+            "health_after": 15,
+            "ee_cycles_delta": 1574438400,
+            "previews": [
+              "pcsx2/ref-grate-jump/God of War_frame16896.png",
+              "pcsx2/ref-grate-jump/God of War_frame16960.png"
+            ]
+          },
+          "initial_player_distance": 96.75087933719682,
+          "final_player_distance": 192.5771393443746,
+          "relative_cycle_difference": -2,
+          "same_relative_controls": true
+        }
+      },
+      "checkpoints": {
+        "native-grate-center": {
+          "member": "native/native-grate-center/end.state",
+          "sha256": "b4bf374e4fd560f81cf6444f77cb3daac1c8c6145fff022a4e192a3d67d85c49",
+          "bytes": 44969690,
+          "frame": 22650
+        }
+      },
+      "captures_verified": 20,
+      "proof": {
+        "file": ".work/m5-hydra-phase/2026-12-20/C1207-native-sewer-exit-grate/C1207-native-sewer-exit-grate-proof.zip",
+        "sha256": "4ddc3c63d3e36be3602839dd1fd0450a92c2d18ffae8e65358ceef7ad9e2a8d6",
+        "bytes": 25601959,
+        "members": 24
+      },
+      "retention": {
+        "receipt": ".work/m5-hydra-phase/2026-12-20/C1207-native-sewer-exit-grate/scratch.retired.json",
+        "prefix": "ps2-c1207-grate.",
+        "budget_mib": 400,
+        "allocated_bytes_moved_to_trash": 361730048
+      }
+    }
+  ],
+  "reproduction": [
+    "Keep the C1205 native continuation, C1180 test card proof, C1195 and C1197 reference proofs, local read-only media, pinned runner and inherited replay helpers.",
+    "Copy route.py, seal.py, selection.json and the listed input plans from method/ to fresh sibling case directories. Set PRIOR in the replayed C1207 route.py to the just-sealed C1206 replay directory.",
+    "Reserve scratch.json with each recorded prefix and budget and a 35840 MiB floor. Run route.py prepare, then route.py native PLAN in selection.json order, then seal.py with python3 -B."
+  ],
+  "remaining_scope": [
+    "Climb the shaft and reach the exterior in the native campaign.",
+    "Equivalent initial game state and complete behavior and timing parity."
+  ]
+}

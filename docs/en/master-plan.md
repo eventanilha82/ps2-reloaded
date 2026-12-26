@@ -1800,6 +1800,11 @@ open while independent work may continue.
   In the native continuation, the chest restores magic from 1 to 100.
   Reloaded climbs the barrier, passes the waterfall, and preserves a canal
   checkpoint before the second ladder with health 16 and magic 100. [C1205](../evidence/gow1-sewer-magic-upper-canal-c1205.json).
+  In separate continuations, Reloaded climbs the second ladder and crosses
+  the exit grate. Over 285 frames with matching controls and different
+  starting states, the canal positions go from 28.88 to 2.26 units apart.
+  At the grate, the sequence with a revised stick approach and jump timing
+  reaches the exit ladder corridor. [C1207](../evidence/gow1-sewer-exit-grate-c1207.json).
   In PCSX2, R2 moves the lever and reveals the remaining stairs.
   The replay takes those stairs outdoors to *The Road to Athens*.
   [PCSX2 exit](../evidence/gow1-sewer-exterior-reference-c1200.json). Both
