@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "C1249",
+  "date": "2026-12-26",
+  "scope": "Offline analysis of the C1246 and C1247 focused fullscreen traces. The acquisition timestamp records a successful nextDrawable return. Binding records the command buffer presentDrawable: call.",
+  "sample_window": "From 500 ms after AppKit fullscreen entry until 250 ms before the request to exit fullscreen.",
+  "period_ms": 16.666667,
+  "results": {
+    "gow1": {
+      "evidence": "docs/evidence/macos-metal-focused-command-phase-c1246.json",
+      "input_proof_sha256": "3319b5ce77a35d714783ca49399072fd7269d85af69315584eb4f19a68bd7b28",
+      "presentations": 2879,
+      "one_period": {
+        "intervals": 2862,
+        "acquire_to_bind_ms": {
+          "min": 0.01,
+          "median": 0.055,
+          "max": 15.74
+        },
+        "acquired_relative_to_previous_presentation_median_ms": -16.389,
+        "submitted_relative_to_previous_presentation_median_ms": -16.305,
+        "adjacent_in_present_command_trace": 2862,
+        "acquire_to_submit_overlaps_wait_expiry": 0
+      },
+      "two_periods": {
+        "intervals": 16,
+        "acquire_to_bind_ms": {
+          "min": 15.777,
+          "median": 16.695,
+          "max": 18.364
+        },
+        "acquired_relative_to_previous_presentation_median_ms": -16.378,
+        "submitted_relative_to_previous_presentation_median_ms": 0.331,
+        "adjacent_in_present_command_trace": 16,
+        "acquire_to_submit_overlaps_wait_expiry": 0
+      }
+    },
+    "gow2": {
+      "evidence": "docs/evidence/macos-metal-rhodes-focused-command-phase-c1247.json",
+      "input_proof_sha256": "5fa1ebfafc64eb71c3b0037041fe5dc4d74f7e890dc1ddeb9ddea361eec17a5a",
+      "presentations": 2867,
+      "one_period": {
+        "intervals": 2838,
+        "acquire_to_bind_ms": {
+          "min": 0.009,
+          "median": 0.105,
+          "max": 15.944
+        },
+        "acquired_relative_to_previous_presentation_median_ms": -16.387,
+        "submitted_relative_to_previous_presentation_median_ms": -16.174,
+        "adjacent_in_present_command_trace": 2838,
+        "acquire_to_submit_overlaps_wait_expiry": 0
+      },
+      "two_periods": {
+        "intervals": 28,
+        "acquire_to_bind_ms": {
+          "min": 0.012,
+          "median": 16.763,
+          "max": 19.385
+        },
+        "acquired_relative_to_previous_presentation_median_ms": -16.388,
+        "submitted_relative_to_previous_presentation_median_ms": 0.389,
+        "adjacent_in_present_command_trace": 28,
+        "acquire_to_submit_overlaps_wait_expiry": 0
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1249-drawable-hold-analysis/C1249-drawable-hold-analysis-proof.zip",
+    "sha256": "7ea5322b3cde79afca858deb7301c02015b9ad63611bda4ad27d298296aba4b3",
+    "bytes": 2745,
+    "members": 3
+  },
+  "reproduction": [
+    "Verify the compact proof and both original full-screen proofs named in results.",
+    "Extract method/compare.py and run python3 -B compare.py /path/to/ps2-reloaded. Compare the output with analysis.json.",
+    "The comparator verifies the original proof hashes, joins the drawable and command rows by presentedTime and groups adjacent presentations by their elapsed 60 Hz periods."
+  ],
+  "limits": [
+    "The traces cover the instrumented presentDrawable: path, at Metal 2\u00d7, in one scene of each title.",
+    "The time at which the render thread takes the drawable from the handoff remains unmeasured.",
+    "Results describe the observed associations. The cause of the long intervals and the compositor deadline remain open."
+  ]
+}

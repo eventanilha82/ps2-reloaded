@@ -3451,6 +3451,11 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O comando do próximo drawable já havia terminado nos 28 intervalos
   de dois períodos. A escuta e a causa dos atrasos seguem em aberto.
   [C1247](evidence/macos-metal-rhodes-focused-command-phase-c1247.json).
+  Nos dois rastros, a reanálise C1249 encontra cerca de 16,7 ms entre
+  a aquisição e `presentDrawable:` nos intervalos de dois períodos,
+  pela mediana de cada jogo. O momento da entrega à thread gráfica e
+  a causa da espera seguem em aberto.
+  [C1249](evidence/macos-metal-drawable-bind-timing-c1249.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

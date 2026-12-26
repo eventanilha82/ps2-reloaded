@@ -222,6 +222,15 @@ As margens de conclusão se sobrepõem às dos intervalos de um período.
 A causa da cadência irregular e a escuta nas transições seguem em validação.
 [C1247](evidence/macos-metal-rhodes-focused-command-phase-c1247.json).
 
+O C1249 reanalisa as duas sessões. A mediana entre a aquisição do
+drawable e a chamada `presentDrawable:` passa de 0,055 para 16,695 ms
+em GoW I e de 0,105 para 16,763 ms em GoW II nos intervalos de dois
+períodos. Nos 44 intervalos longos, as apresentações são consecutivas
+no rastro de comandos e nenhuma expiração foi registrada entre aquisição
+e `commit`. O instante em que a thread gráfica recebe o drawable ainda
+precisa ser medido.
+[C1249](evidence/macos-metal-drawable-bind-timing-c1249.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

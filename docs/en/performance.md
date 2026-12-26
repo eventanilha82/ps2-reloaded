@@ -220,6 +220,14 @@ intervals. The cause of the irregular cadence and listening across
 transitions remain in validation.
 [C1247](../evidence/macos-metal-rhodes-focused-command-phase-c1247.json).
 
+C1249 reanalyses the two sessions. Median time from drawable acquisition
+to `presentDrawable:` rises from 0.055 to 16.695 ms in GoW I and from
+0.105 to 16.763 ms in GoW II in two-period intervals. In all 44 long
+intervals, the presentations are consecutive in the command trace, with
+zero recorded wait expiries between acquisition and `commit`. The time
+at which the graphics thread receives the drawable remains unmeasured.
+[C1249](../evidence/macos-metal-drawable-bind-timing-c1249.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

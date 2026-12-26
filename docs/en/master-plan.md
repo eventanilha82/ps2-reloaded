@@ -3418,6 +3418,10 @@ and full campaigns explicit.
   next drawable command had finished in all 28 two-period intervals.
   Listening and the cause of the delays remain open.
   [C1247](../evidence/macos-metal-rhodes-focused-command-phase-c1247.json).
+  In both traces, C1249 finds a median of about 16.7 ms between drawable
+  acquisition and `presentDrawable:` in two-period intervals. The time of
+  handoff to the graphics thread and the cause of the wait remain open.
+  [C1249](../evidence/macos-metal-drawable-bind-timing-c1249.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is
