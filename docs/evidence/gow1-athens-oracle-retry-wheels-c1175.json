@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "id": "C1175",
+  "date": "2026-12-26",
+  "base_commit": "0d86ccbbc70335864c595bfa4b93f02a5e269b6f",
+  "parent": "docs/evidence/gow1-athens-oracle-timeout-retry-c1174.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare timed jump outcomes at the second and wide wheels on the fresh Oracle retry.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "matched_controller_sequences": 7,
+  "verified_capture_hashes": 85,
+  "matched_landmarks": {
+    "second-wheel-edge": {
+      "player_distance": 0.24510946869570235,
+      "results": {
+        "native": {
+          "frame": 47437,
+          "span": 172,
+          "position": [
+            -300.14886474609375,
+            312.41021728515625,
+            -1094.165771484375
+          ],
+          "stop": [
+            47438,
+            233400637803,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23458,
+          "span": 172,
+          "position": [
+            -300.1488342285156,
+            312.47479248046875,
+            -1094.4022216796875
+          ],
+          "stop": [
+            23458,
+            115415851659,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "second-wheel-immediate": {
+      "player_distance": 0.040518851711863986,
+      "results": {
+        "native": {
+          "frame": 47597,
+          "span": 160,
+          "position": [
+            -300.1488342285156,
+            292.8667907714844,
+            -1017.120849609375
+          ],
+          "stop": [
+            47598,
+            234187857003,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23618,
+          "span": 160,
+          "position": [
+            -300.1485900878906,
+            292.82757568359375,
+            -1017.1106567382812
+          ],
+          "stop": [
+            23618,
+            116203070859,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "second-wheel-delayed-fall": {
+      "player_distance": 0.05930093841351771,
+      "results": {
+        "native": {
+          "frame": 47657,
+          "span": 220,
+          "position": [
+            -274.3999938964844,
+            -56.79970932006836,
+            -1002.1051025390625
+          ],
+          "stop": [
+            47658,
+            234483064202,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23678,
+          "span": 220,
+          "position": [
+            -274.3999938964844,
+            -56.85883331298828,
+            -1002.1005249023438
+          ],
+          "stop": [
+            23678,
+            116498278059,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "wide-wheel-edge": {
+      "player_distance": 0.05302533484881067,
+      "results": {
+        "native": {
+          "frame": 47777,
+          "span": 180,
+          "position": [
+            -300.1488342285156,
+            274.92822265625,
+            -967.9137573242188
+          ],
+          "stop": [
+            47778,
+            235073478606,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23798,
+          "span": 180,
+          "position": [
+            -300.1481018066406,
+            274.8822937011719,
+            -967.8872680664062
+          ],
+          "stop": [
+            23798,
+            117088692459,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "wide-wheel-immediate-fall": {
+      "player_distance": 0.04195771077291866,
+      "results": {
+        "native": {
+          "frame": 47937,
+          "span": 160,
+          "position": [
+            -274.3999938964844,
+            137.62411499023438,
+            -919.6798095703125
+          ],
+          "stop": [
+            47938,
+            235860697802,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 23958,
+          "span": 160,
+          "position": [
+            -274.3999938964844,
+            137.5827178955078,
+            -919.6729736328125
+          ],
+          "stop": [
+            23958,
+            117875911659,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "wide-wheel-delayed-fall": {
+      "player_distance": 0.13053186287078516,
+      "results": {
+        "native": {
+          "frame": 47997,
+          "span": 220,
+          "position": [
+            -274.7757263183594,
+            140.12892150878906,
+            -861.4317016601562
+          ],
+          "stop": [
+            47998,
+            236155905007,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 24018,
+          "span": 220,
+          "position": [
+            -274.7871398925781,
+            140.00009155273438,
+            -861.4140625
+          ],
+          "stop": [
+            24018,
+            118171118859,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "wide-wheel-double-jump": {
+      "player_distance": 18.89007568556584,
+      "results": {
+        "native": {
+          "frame": 47979,
+          "span": 202,
+          "position": [
+            -300.14886474609375,
+            302.4220886230469,
+            -888.8011474609375
+          ],
+          "stop": [
+            47980,
+            236067342844,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 24000,
+          "span": 202,
+          "position": [
+            -300.14874267578125,
+            283.5320129394531,
+            -888.8009033203125
+          ],
+          "stop": [
+            24000,
+            118082556699,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "visual_checks": {
+    "second_wheel_immediate": {
+      "native": {
+        "member": "native/oracle-native-w2now/frame_47574.ppm",
+        "seconds": 57
+      },
+      "pcsx2": {
+        "member": "pcsx2/oracle-ref-w2now/God of War_frame23598.png",
+        "seconds": 57
+      }
+    },
+    "wide_wheel_double_jump": {
+      "native": {
+        "member": "native/oracle-native-w3double/frame_47966.ppm",
+        "seconds": 51
+      },
+      "pcsx2": {
+        "member": "pcsx2/oracle-ref-w3double/God of War_frame23983.png",
+        "seconds": 51
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-native-w3double": {
+        "member": "native/oracle-native-w3double/end.state",
+        "sha256": "117841049e823848445f7eb1397565ef13f47327e6423d655482610d7e1cfa2f",
+        "bytes": 45395526,
+        "frame": 47979
+      }
+    },
+    "pcsx2": {
+      "oracle-ref-w3double": {
+        "member": "pcsx2/oracle-ref-w3double/reference-end.p2s",
+        "sha256": "2fb47cf796a9c99db109ceda0a39833b355d49e2fc7a45f4ba07bf855d0af72e",
+        "bytes": 16020267,
+        "frame": 24000
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1175-oracle-retry-wheels/C1175-oracle-retry-wheels-proof.zip",
+    "sha256": "63b0b06c23becace6489509a8c48c882115f272c2fb081e45ab2b5ffb34a9a90",
+    "bytes": 45137263,
+    "members": 25
+  },
+  "replay": [
+    "Keep C1174 and its prerequisites, including the C1156 replay driver and C1167 seal.py helper.",
+    "Copy route.py, seal.py, selection.json and the named plans from method/ in the C1175 proof into a fresh sibling case under .work/m5-hydra-phase/2026-12-20/.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1024 --reserve-mib 18432 --prefix ps2-c1175-oracle. and then python3 -B <case>/route.py prepare.",
+    "For each runtime, run python3 -B <case>/route.py <side> <plan> in the order in selection.json.",
+    "Run python3 -B <case>/seal.py to check input schedules, state chains, landmarks, stops, and capture hashes."
+  ],
+  "limits": [
+    "The immediate jump clears the second wheel. The wide set is cleared after 42 neutral frames, movement and two jumps. The single-jump controls at the wide set fall.",
+    "The final vine positions after the wide set differ in height by about 18.9 units. The timer values come from the individual captures.",
+    "The retry beyond the wide wheels, successful rescue and next persistent save remain open.",
+    "The test covers offline headless rendering with test audio."
+  ]
+}

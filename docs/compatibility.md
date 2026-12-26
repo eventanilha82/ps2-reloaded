@@ -769,6 +769,10 @@ A cena termina no menu de falha por tempo. Os dois runtimes voltam
 às trepadeiras ao reiniciar e cruzam a primeira roda com mais tempo
 no cronômetro.
 [C1174](evidence/gow1-athens-oracle-timeout-retry-c1174.json).
+Na retomada, os dois passam pela segunda roda com um salto
+imediato e pelo conjunto largo com dois saltos após esperar
+42 quadros. As últimas capturas mostram 51 segundos.
+[C1175](evidence/gow1-athens-oracle-retry-wheels-c1175.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
