@@ -1867,6 +1867,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   e preservam o baú do templo fechado. Os mesmos comandos de raio
   registram 15 e 16 acertos. As aproximações finais usam os checkpoints
   de cada runtime. [C1227](evidence/gow1-desert-siren-sealed-chest-c1227.json).
+  No C1228, os dois retomam da primeira alma, voltam ao baú do templo
+  com a magia zerada e a recarregam a 100 na fase azul. A vida permanece
+  em 9 no Reloaded e 15 no PCSX2. Ambos preservam o estado no baú aberto.
+  Restam duas Sirenes e a entrada do templo.
+  [C1228](evidence/gow1-desert-temple-refill-c1228.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

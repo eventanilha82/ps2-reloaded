@@ -867,6 +867,11 @@ combate segue aberta. [C1223](evidence/gow1-desert-siren-restart-c1223.json).
 Na rota com a magia do portão, os dois retornam da cena de Atena e
 derrotam a primeira Sirene com o baú do templo fechado. Ambos preservam
 o estado na liberação da alma. [C1227](evidence/gow1-desert-siren-sealed-chest-c1227.json).
+Da primeira alma, ambos voltam ao baú do templo e recuperam a magia de 0 a
+100 usando R2 na fase azul. Um replay separado do mesmo checkpoint no
+Reloaded confirma a fase verde, com vida 100 e magia 0. Os cartões permanecem
+íntegros.
+[C1228](evidence/gow1-desert-temple-refill-c1228.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
