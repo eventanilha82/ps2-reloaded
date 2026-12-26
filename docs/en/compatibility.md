@@ -734,6 +734,9 @@ Both runtimes jump onto the stack and climb the vines to trigger the scene
 before the rescue. [C1161](../evidence/gow1-athens-oracle-vine-climb-c1161.json).
 The timed route crosses the first wheel and reaches the second wheel's edge
 in both runtimes. [C1162](../evidence/gow1-athens-oracle-timed-first-wheel-c1162.json).
+At the second wheel, the same jump reaches the next vines in Reloaded
+and ends in a fall in PCSX2.
+[C1163](../evidence/gow1-athens-oracle-second-wheel-c1163.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

@@ -1685,6 +1685,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   nos mesmos marcos. Os dois chegam à borda da segunda roda, com
   diferença vertical de 0,94 unidade na parada. O resgate segue aberto.
   [C1162](evidence/gow1-athens-oracle-timed-first-wheel-c1162.json).
+  No C1163, as posições à borda da segunda roda ficam a 0,27 unidade.
+  Com a mesma sequência, Kratos se agarra à trepadeira seguinte no
+  Reloaded e cai no PCSX2. Uma tentativa de controle derruba Kratos nos
+  dois runtimes. Quatro variações de tempo no PCSX2 também terminam em
+  queda. A divergência segue aberta.
+  [C1163](evidence/gow1-athens-oracle-second-wheel-c1163.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

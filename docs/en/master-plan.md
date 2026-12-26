@@ -1676,6 +1676,11 @@ open while independent work may continue.
   milestones. Both reach the edge of the second wheel, with a 0.94-unit
   difference in height at the stop. The rescue remains open.
   [C1162](../evidence/gow1-athens-oracle-timed-first-wheel-c1162.json).
+  In C1163, the positions at the second wheel's edge are 0.27 units apart.
+  With the same inputs, Kratos grabs the next vines in Reloaded and falls
+  in PCSX2. A control attempt drops Kratos in both runtimes. Four alternate
+  PCSX2 timings also end in falls. The discrepancy remains open.
+  [C1163](../evidence/gow1-athens-oracle-second-wheel-c1163.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
