@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "id": "C1219",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/gow1-desert-siren-c1218.json",
+  "scope": "GoW I SCUS-97399. Matched inputs from the C1218 introduction to a magic chest and the opening fight with the first Desert of Lost Souls Siren.",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "runtimes": {
+    "native": {
+      "renderer": "GS/Metal 2×",
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0"
+    },
+    "reference": {
+      "renderer": "PCSX2 software 1×",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "input_checkpoints": {
+    "native": {
+      "member": "native/checkpoint.state",
+      "sha256": "5d904ae205c2617092ed1ffcb7b57e0f74450b3847d353652e119d5e39c8ee7e",
+      "bytes": 45339779,
+      "frame": 18090
+    },
+    "reference": {
+      "member": "reference/checkpoint.p2s",
+      "sha256": "8182edb117e9e2b95e918a5a0f9dcb3c5fb6033b14734afeea9701d59f7349c7",
+      "bytes": 17797962,
+      "frame": 18090
+    }
+  },
+  "runs": {
+    "chest": {
+      "relative_inputs_member": "chest/plan.json",
+      "native": {
+        "start": 18090,
+        "end": 18700,
+        "stop": [
+          18701,
+          92011149367,
+          "frame limit reached"
+        ],
+        "position": [
+          2322.000244140625,
+          498.7984313964844,
+          6089.70849609375
+        ],
+        "hud": {
+          "HealthMeter_Value": 15,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1,
+          "MagicMeter_Value": 100
+        },
+        "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+        "preview": {
+          "member": "chest/native/screen.png",
+          "sha256": "ff2111e6372265fb8393597a292e5173a8d8665de29ca0eb4250a35a1572ea90",
+          "bytes": 498440,
+          "frame": 18700
+        }
+      },
+      "reference": {
+        "start": 18090,
+        "end": 18700,
+        "stop": [
+          18700,
+          92005920045,
+          "frame limit reached"
+        ],
+        "position": [
+          2321.9990234375,
+          498.7947998046875,
+          6089.732421875
+        ],
+        "hud": {
+          "HealthMeter_Value": 15,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 0,
+          "HitCounter_Event": -1,
+          "MagicMeter_Value": 100
+        },
+        "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+        "preview": {
+          "member": "chest/reference/screen.png",
+          "sha256": "23fe5abd40c96da908e5ea7d3c989483da815f7f233278277b89440a6ddaaa24",
+          "bytes": 273991,
+          "frame": 18685
+        }
+      },
+      "position_distance": 0.024230591893747995
+    },
+    "cast-close": {
+      "relative_inputs_member": "cast-close/plan.json",
+      "native": {
+        "start": 18090,
+        "end": 19000,
+        "stop": [
+          19001,
+          93487185367,
+          "frame limit reached"
+        ],
+        "position": [
+          2567.0654296875,
+          528.90234375,
+          5496.94775390625
+        ],
+        "hud": {
+          "HealthMeter_Value": 15,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 13,
+          "HitCounter_Event": -1,
+          "MagicMeter_Value": 67
+        },
+        "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+        "preview": {
+          "member": "cast-close/native/screen.ppm",
+          "sha256": "86515cca536cf5cdc60197d2b22adcd1eba4207136218c55ea2ddd87b2a25de0",
+          "bytes": 2752528,
+          "frame": 19000
+        }
+      },
+      "reference": {
+        "start": 18090,
+        "end": 19000,
+        "stop": [
+          19000,
+          93481956045,
+          "frame limit reached"
+        ],
+        "position": [
+          2567.010009765625,
+          528.91162109375,
+          5496.75732421875
+        ],
+        "hud": {
+          "HealthMeter_Value": 15,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 13,
+          "HitCounter_Event": -1,
+          "MagicMeter_Value": 67
+        },
+        "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+        "preview": {
+          "member": "cast-close/reference/screen.png",
+          "sha256": "5afe19031d75968a3525ad35ee4e39606a01f817a5fe21c8929b12f9b17173cc",
+          "bytes": 370509,
+          "frame": 18985
+        }
+      },
+      "position_distance": 0.19854697864494042
+    },
+    "two-rage-sample": {
+      "relative_inputs_member": "two-rage-sample/plan.json",
+      "native": {
+        "start": 18090,
+        "end": 19200,
+        "stop": [
+          19201,
+          94471209366,
+          "frame limit reached"
+        ],
+        "position": [
+          2566.29931640625,
+          528.9489135742188,
+          5500.35107421875
+        ],
+        "hud": {
+          "HealthMeter_Value": 15,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 26,
+          "HitCounter_Event": -1,
+          "MagicMeter_Value": 1
+        },
+        "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+        "preview": {
+          "member": "two-rage-sample/native/screen.ppm",
+          "sha256": "4d285dd31c0edefd50512d1cde4ded411001c41554cd8fa50fc52065cc5c55ce",
+          "bytes": 2752528,
+          "frame": 19200
+        },
+        "checkpoint": {
+          "member": "two-rage-sample/native/checkpoint.state",
+          "sha256": "26155dd7ae422d4edcd948682f255b7dfb8a1607f87f018e798f769dae503616",
+          "bytes": 46076071,
+          "frame": 19200
+        }
+      },
+      "reference": {
+        "start": 18090,
+        "end": 19200,
+        "stop": [
+          19200,
+          94465980045,
+          "frame limit reached"
+        ],
+        "position": [
+          2566.21533203125,
+          528.9458618164062,
+          5500.12255859375
+        ],
+        "hud": {
+          "HealthMeter_Value": 15,
+          "EnemyMeter_Value1": 0,
+          "EnemyMeter_Value2": 0,
+          "EnemyMeter_Value3": 0,
+          "EnemyState_Value1": 0,
+          "EnemyState_Value2": 0,
+          "EnemyState_Value3": 0,
+          "HitCounter_Value": 19,
+          "HitCounter_Event": -1,
+          "MagicMeter_Value": 1
+        },
+        "card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+        "preview": {
+          "member": "two-rage-sample/reference/screen.png",
+          "sha256": "93080bc23b167b713fc6e44055d0019537226103ab8d1e004203511be1d31283",
+          "bytes": 350909,
+          "frame": 19185
+        },
+        "checkpoint": {
+          "member": "two-rage-sample/reference/checkpoint.p2s",
+          "sha256": "d6ba876e107ea82e44f11b95c5ed7f3c25092a767e9f138b0f234a59d1b398bb",
+          "bytes": 17440630,
+          "frame": 19200
+        }
+      },
+      "position_distance": 0.24347911479021647
+    }
+  },
+  "observations": [
+    "R2 opens the chest in both runs and raises guest magic from 1 to 100 with guest health at 15.",
+    "At frame 19000, both guests report 13 hits, health 15 and magic 67 after the first cast. The captures show the spell and first Siren in combat.",
+    "The same continuation reaches frame 19200 with native/reference hit counts of 26/19. Both guests report health 15 and magic 1. The final captures still show the encounter."
+  ],
+  "limits": [
+    "The later hit count differs under the same inputs. The cause and the Siren defeat remain open.",
+    "The guest checkpoints are sampled at the same frame. PCSX2 previews are captured 15 frames before their checkpoints.",
+    "These isolated runs use test audio. Physical audio, A/V sync and full campaigns remain open."
+  ],
+  "reproduction": {
+    "working_directory": "repository root",
+    "scripts": ".work/m5-hydra-phase/2026-12-26/C1219-desert-siren-clear",
+    "setup": "Verify the proof archive hash and place method/ram_arena.py, method/replay.py and the three run plan members in a fresh sibling directory of the recorded scripts. Name the plans chest.json, cast-close.json and two-rage-sample.json.",
+    "commands": [
+      "python3 -B <fresh-sibling>/ram_arena.py open",
+      "python3 -B <fresh-sibling>/replay.py prepare",
+      "For each of chest, cast-close and two-rage-sample in order, run python3 -B <fresh-sibling>/replay.py native <plan>, then the same command with reference <plan>.",
+      "After each reference run, run python3 -B <fresh-sibling>/replay.py recycle-reference <plan> to release verified temporary input duplicates."
+    ],
+    "proof_inventory": "sha256.json",
+    "requires": "The local originals and C1218 proof identified by the hashes above, the retained runner and reference worker, and a leased 256 MiB RAM volume."
+  },
+  "storage": {
+    "temporary_ram_bytes": 268435456,
+    "host_free_after_bytes": 34504327168,
+    "ram_retirement_receipt": ".work/m5-hydra-phase/2026-12-26/C1219-desert-siren-clear/ram.retired.json"
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1219-desert-siren-clear/C1219-two-rage-sample-proof.zip",
+    "bytes": 42487682,
+    "sha256": "dcd1a7347f3921558db06978096d935205c85fa07c5bc5fe79218443036d57da",
+    "members": 44
+  }
+}

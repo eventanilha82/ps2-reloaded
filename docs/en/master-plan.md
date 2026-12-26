@@ -1826,6 +1826,11 @@ open while independent work may continue.
   the first Siren introduction. The checkpoint positions are
   0.38 units apart. Combat validation continues.
   [C1218](../evidence/gow1-desert-siren-c1218.json).
+  In C1219, the same inputs open the chest and restore magic from 1 to
+  100 in both runtimes. The first cast registers 13 hits in each. At
+  frame 19,200, Reloaded records 26 hits and PCSX2 records 19, with
+  matching health and magic. Both checkpoints remain in combat.
+  [C1219](../evidence/gow1-desert-siren-combat-c1219.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

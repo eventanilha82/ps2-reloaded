@@ -846,6 +846,11 @@ Both runtimes resume the Athena cutscene and return control in the
 desert. With the same inputs they reach the first Siren introduction
 on the temple steps. Each retains an encounter checkpoint.
 [C1218](../evidence/gow1-desert-siren-c1218.json).
+In combat, the same input opens the chest and restores magic in both
+runtimes. The first spell registers 13 hits in each. With the same
+follow-up inputs, Reloaded records 26 and PCSX2 records 19. The
+checkpoints preserve the fight. Defeating the Siren remains open.
+[C1219](../evidence/gow1-desert-siren-combat-c1219.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

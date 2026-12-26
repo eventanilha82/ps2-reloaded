@@ -845,6 +845,11 @@ Os dois runtimes retomam a cena de Atena e recuperam o controle no
 deserto. Com os mesmos comandos, chegam à apresentação da primeira
 Sirene na escadaria. Cada um preserva um checkpoint do encontro.
 [C1218](evidence/gow1-desert-siren-c1218.json).
+Em combate, o mesmo comando abre o baú e restaura a magia nos dois
+runtimes. O primeiro feitiço registra 13 golpes em ambos. Na continuação
+com os mesmos comandos, o Reloaded registra 26 e o PCSX2, 19. Os
+checkpoints preservam a luta. A derrota da Sirene segue aberta.
+[C1219](evidence/gow1-desert-siren-combat-c1219.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
