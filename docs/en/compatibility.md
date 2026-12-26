@@ -891,6 +891,11 @@ On the resumed route, both release the second and third souls and see
 the path reveal prompt. The same entry controls take Reloaded and PCSX2
 to the same inner temple room. The isolated cards retain their hashes.
 [C1234](../evidence/gow1-desert-recovered-last-siren-c1234.json).
+At the temple save point, each runtime writes *Desert of Lost Souls* to
+a separate card copy. Each loads the card written by the other through
+the main menu and returns to the save point. Loading leaves both written
+card hashes unchanged.
+[C1237](../evidence/gow1-desert-temple-card-roundtrip-c1237.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
