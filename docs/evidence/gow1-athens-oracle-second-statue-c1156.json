@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "C1156",
+  "date": "2026-12-26",
+  "base_commit": "9ebca0112e12d1eceb6119ae446ce2b690e2f7fc",
+  "parent": "docs/evidence/gow1-athens-oracle-lift-c1155.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Matched double jump back to the terrace, approach and initial move of the second statue. The first statue remains on the lift at the lower landing.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 5,
+  "verified_capture_hashes": 39,
+  "observations": {
+    "native": {
+      "return_frame": 32191,
+      "return_player_y": 111.99999237060547,
+      "return_first_statue_y": -21.42662239074707,
+      "second_statue_distance": 47.607634081802836,
+      "first_statue_distance_during_pull": 0.0,
+      "final_player_xyz": [
+        -204.3390655517578,
+        111.99999237060547,
+        -511.50738525390625
+      ],
+      "final_first_statue_xyz": [
+        -138.0200958251953,
+        -79.4345474243164,
+        -704.3555297851562
+      ],
+      "final_second_statue_xyz": [
+        -204.3390655517578,
+        111.99999237060547,
+        -487.5074157714844
+      ],
+      "final_health": 50,
+      "final_stop": [
+        32611,
+        160450018566,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "return_frame": 8208,
+      "return_player_y": 111.99999237060547,
+      "return_first_statue_y": -21.43925666809082,
+      "second_statue_distance": 47.614613059955374,
+      "first_statue_distance_during_pull": 0.0,
+      "final_player_xyz": [
+        -204.34033203125,
+        111.99999237060547,
+        -511.5142517089844
+      ],
+      "final_first_statue_xyz": [
+        -137.84271240234375,
+        -79.43453979492188,
+        -704.6144409179688
+      ],
+      "final_second_statue_xyz": [
+        -204.34033203125,
+        111.99999237060547,
+        -487.5142822265625
+      ],
+      "final_health": 53,
+      "final_stop": [
+        8627,
+        42445551285,
+        "frame limit reached"
+      ]
+    }
+  },
+  "final_player_distance": 0.006982275821251987,
+  "continuation_checkpoints": {
+    "native": {
+      "garden-second-retreat": {
+        "member": "native/garden-second-retreat/end.state",
+        "sha256": "2b696f60521328594a662427416d29c3e0b141ebae0909b7110e7064df7a7fcc",
+        "bytes": 45405084,
+        "frame": 32610
+      }
+    },
+    "pcsx2": {
+      "garden-second-retreat": {
+        "member": "pcsx2/garden-second-retreat/reference-end.p2s",
+        "sha256": "e4070a9c5b69df76e38480a3a414d0a119494a23a4f1259c81917841fb8678a2",
+        "bytes": 16210733,
+        "frame": 8627
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1156-oracle-return/C1156-oracle-return-proof.zip",
+    "sha256": "5cc0c6545e0170c1aa2a776b92ff2a86bcc3656418135eb1be23ac1d5c4e8c6c",
+    "bytes": 43605825,
+    "members": 60
+  },
+  "replay": [
+    "Keep the C1155 proof and its method/route.py and method/source.json under the original case name C1155-oracle-rescue. Create a fresh C1156 case beside it under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, seal.py, selection.json, the four plans and the three historical scratch retirement receipts from method/ in the C1156 proof to the new case directory.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 768 --reserve-mib 18432 --prefix ps2-c1156-oracle. from the repository root. Run python3 -B <case>/route.py prepare to restore the pinned states and regenerate source.json.",
+    "For native and pcsx2, run python3 -B <case>/route.py <side> <plan> in the order return-upper, second, mark and seat. Run python3 -B <case>/seal.py to verify hashes, stop reasons, unchanged cards and the statue positions."
+  ],
+  "limits": [
+    "Checkpoint-based runs with SDL dummy audio in Reloaded. The measured positions apply to this scene and input sequence.",
+    "The retained checkpoints end after the initial second-statue pull. The stack, timed rescue, next persistent save and campaigns remain open."
+  ]
+}

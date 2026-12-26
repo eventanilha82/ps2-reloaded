@@ -717,6 +717,9 @@ In C1155, both pass the garden cutscene and descend with the first statue
 on the moving platform using the same inputs. The checkpoints preserve
 the descent. Stacking the statues and rescuing the Oracle remain open.
 [C1155](../evidence/gow1-athens-oracle-lift-c1155.json).
+In C1156, both double-jump back to the terrace and pull the second
+statue. The checkpoints retain the first statue on the lift at the lower
+landing and the second clear of its base. [C1156](../evidence/gow1-athens-oracle-second-statue-c1156.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

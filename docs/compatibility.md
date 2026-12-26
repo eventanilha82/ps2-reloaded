@@ -715,6 +715,9 @@ No C1155, os dois atravessam a cinemática do jardim e descem com a primeira
 estátua na plataforma móvel usando os mesmos comandos. Os checkpoints
 guardam a descida. O empilhamento e o resgate seguem em validação.
 [C1155](evidence/gow1-athens-oracle-lift-c1155.json).
+No C1156, os dois voltam ao terraço com salto duplo e puxam a segunda
+estátua. Os checkpoints preservam a primeira no elevador embaixo e a
+segunda fora da base. [C1156](evidence/gow1-athens-oracle-second-statue-c1156.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
