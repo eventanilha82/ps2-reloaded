@@ -857,6 +857,10 @@ Após a primeira alma, os dois voltam ao controle e encontram a próxima
 Sirene. O primeiro golpe reduz o campo observado no alvo de 10.000 para
 9.994 em ambos. As capturas registram a Sirene e um minotauro na emboscada.
 [C1221](evidence/gow1-desert-second-siren-ambush-c1221.json).
+Na derrota, C1223 confere a retomada pela opção do jogo nos dois
+runtimes. Ambos voltam à escadaria com vida 25, recuperam a magia de
+1 a 100 e cruzam até as ruínas com os mesmos comandos. A retomada do
+combate segue aberta. [C1223](evidence/gow1-desert-siren-restart-c1223.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "id": "C1223",
+  "date": "2026-12-26",
+  "base_commit": "4cd73b05804f77b284f39a5d1373b4d8db8aa894",
+  "scope": "GoW I SCUS-97399. Paired defeat and checkpoint retry during the second Siren ambush, followed by a magic refill and two sampled routes through the Desert of Lost Souls.",
+  "parent": "docs/evidence/gow1-desert-second-siren-ambush-c1221.json",
+  "native_profile": "docs/evidence/gow1-desert-metal-vu-aot-c1222.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "runtimes": {
+    "native": {
+      "renderer": "GS/Metal 2× headless",
+      "runner_sha256": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+      "origin_sha256": "be0c5111b222d435306386a6f6ac83be0452f8fba2004de5f3624d65b49bedce",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+    },
+    "reference": {
+      "renderer": "PCSX2 software 1×",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "native_profile_comparison": {
+    "frames": 120,
+    "stop": [
+      24112,
+      118633918682,
+      "frame limit reached"
+    ],
+    "state_sha256": "69429f173fc366ae688001c0e1a17519326d9e97ed2d217f98a2e4107d5e5cea",
+    "capture_sha256": "63f6324dbcc67f0e0f5ba769c9f408a8f84e4f260292aff0c9cfc498a67d9c87",
+    "older_runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+    "current_runner_sha256": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+    "current_origin_sha256": "be0c5111b222d435306386a6f6ac83be0452f8fba2004de5f3624d65b49bedce"
+  },
+  "match": {
+    "restart_frames": 480,
+    "refill_frames": 300,
+    "west_patrol_from_refill_frames": 2733,
+    "temple_route_from_refill_frames": 465,
+    "position_difference": {
+      "restart": 0.2641368598325513,
+      "refill": 0.02866027930166868,
+      "end": 1.131379576517977,
+      "temple": 0.22715911741725828
+    },
+    "restart_health": 25,
+    "restart_magic": 1,
+    "refill_magic": 100,
+    "same_relative_input_after_death": true
+  },
+  "results": {
+    "native": {
+      "death": {
+        "start": 25622,
+        "end": 25733,
+        "stop": [
+          25734,
+          126614353323,
+          "frame limit reached"
+        ],
+        "position": [
+          1408.3994140625,
+          525.6919555664062,
+          2644.416748046875
+        ],
+        "preview": {
+          "member": "runs/native/native-siren-25622/screen.ppm",
+          "sha256": "8d010b5958d2eae9d657ad7914252fc3792de37b187911e2dedc0225628fbf3d",
+          "bytes": 2752528,
+          "frame": 25733
+        }
+      },
+      "restart": {
+        "start": 25733,
+        "end": 26213,
+        "stop": [
+          26214,
+          128976010924,
+          "frame limit reached"
+        ],
+        "position": [
+          2341.603515625,
+          501.5923767089844,
+          6056.05126953125
+        ],
+        "preview": {
+          "member": "runs/native/native-restart/screen.ppm",
+          "sha256": "23d91fa72bf02e4a0b2b685dd6e0fa2ff27b5bce8c37b9a457b8697ee64d0cba",
+          "bytes": 2752528,
+          "frame": 26213
+        },
+        "health": 25,
+        "magic": 1
+      },
+      "refill": {
+        "start": 26213,
+        "end": 26513,
+        "stop": [
+          26514,
+          130452046927,
+          "frame limit reached"
+        ],
+        "position": [
+          2322.011474609375,
+          498.7818298339844,
+          6089.72900390625
+        ],
+        "preview": {
+          "member": "runs/native/native-refill/screen.ppm",
+          "sha256": "a89dbdba9ed2e386bab00cf5ced2fe830f3db57ae5a1e9194a81edc2628abc1d",
+          "bytes": 2752528,
+          "frame": 26513
+        },
+        "health": 25,
+        "magic": 100
+      },
+      "end": {
+        "start": 28866,
+        "end": 29246,
+        "stop": [
+          29247,
+          143898734881,
+          "frame limit reached"
+        ],
+        "position": [
+          1125.2144775390625,
+          507.1858215332031,
+          3095.20654296875
+        ],
+        "preview": {
+          "member": "runs/native/native-west-patrol/screen.ppm",
+          "sha256": "4131ed691aaf5e97c58c6b88eb90a62af7c7c933376783dc8d858e48eedfe8ec",
+          "bytes": 2752528,
+          "frame": 29246
+        },
+        "checkpoint": {
+          "member": "runs/native/native-west-patrol/checkpoint.state",
+          "sha256": "6f597c8adcb83c0adb5239acf49779bf26429e3215d7a2ed0e028061d8872a9e",
+          "bytes": 44268079,
+          "frame": 29246
+        },
+        "health": 25,
+        "magic": 100
+      },
+      "temple": {
+        "start": 26513,
+        "end": 26978,
+        "stop": [
+          26979,
+          132739902725,
+          "frame limit reached"
+        ],
+        "position": [
+          2568.431640625,
+          528.4276733398438,
+          5493.326171875
+        ],
+        "preview": {
+          "member": "runs/native/native-temple-route/screen.ppm",
+          "sha256": "e03b57ccad647da7e50dc15c9c6150a7fc716e2d74d5bcf69785e98380537d41",
+          "bytes": 2752528,
+          "frame": 26978
+        },
+        "health": 25,
+        "magic": 100
+      }
+    },
+    "reference": {
+      "death": {
+        "start": 25379,
+        "end": 25496,
+        "stop": [
+          25496,
+          125443055565,
+          "frame limit reached"
+        ],
+        "position": [
+          1994.4154052734375,
+          505.622802734375,
+          2134.18505859375
+        ],
+        "preview": {
+          "member": "runs/reference/reference-siren-25379/screen.png",
+          "sha256": "82ea4611fca94b6ca199cac403cd705b27c0c9a81db41987c2ad005d905e5c97",
+          "bytes": 69139,
+          "frame": 25481
+        }
+      },
+      "restart": {
+        "start": 25496,
+        "end": 25976,
+        "stop": [
+          25976,
+          127804713165,
+          "frame limit reached"
+        ],
+        "position": [
+          2341.83447265625,
+          501.55181884765625,
+          6056.1728515625
+        ],
+        "preview": {
+          "member": "runs/reference/reference-restart/screen.png",
+          "sha256": "b48c9437161d54d18e0aa3e5ae542b18ab56c9fc95e804b1fdb84587ad91b5d1",
+          "bytes": 210673,
+          "frame": 25961
+        },
+        "health": 25,
+        "magic": 1
+      },
+      "refill": {
+        "start": 25976,
+        "end": 26276,
+        "stop": [
+          26276,
+          129280749165,
+          "frame limit reached"
+        ],
+        "position": [
+          2322.01171875,
+          498.7774353027344,
+          6089.75732421875
+        ],
+        "preview": {
+          "member": "runs/reference/reference-refill/screen.png",
+          "sha256": "5afafd55c5dc143e738661e59166293b1c55bfaef5baf34f946e2b85e2bf1254",
+          "bytes": 261307,
+          "frame": 26261
+        },
+        "health": 25,
+        "magic": 100
+      },
+      "end": {
+        "start": 28629,
+        "end": 29009,
+        "stop": [
+          29009,
+          142727437125,
+          "frame limit reached"
+        ],
+        "position": [
+          1124.6212158203125,
+          507.26666259765625,
+          3094.24658203125
+        ],
+        "preview": {
+          "member": "runs/reference/reference-west-patrol/screen.png",
+          "sha256": "6cb397504347a3543cda01134012382ea1df3de6360268e4e6348a4fa55d3556",
+          "bytes": 255508,
+          "frame": 28994
+        },
+        "checkpoint": {
+          "member": "runs/reference/reference-west-patrol/checkpoint.p2s",
+          "sha256": "5d6f94e37fad41adc8421409c021483a2844e6090dbfc5c43803a368baff402c",
+          "bytes": 17240665,
+          "frame": 29009
+        },
+        "health": 25,
+        "magic": 100
+      },
+      "temple": {
+        "start": 26276,
+        "end": 26741,
+        "stop": [
+          26741,
+          131568604965,
+          "frame limit reached"
+        ],
+        "position": [
+          2568.39990234375,
+          528.439697265625,
+          5493.1015625
+        ],
+        "preview": {
+          "member": "runs/reference/reference-temple-route/screen.png",
+          "sha256": "b7d45cee04f39adcd032096a77fa6045530f799c7fde372383a39306d2c058e4",
+          "bytes": 181395,
+          "frame": 26726
+        },
+        "health": 25,
+        "magic": 100
+      }
+    }
+  },
+  "reproduction": {
+    "scripts": ".work/m5-hydra-phase/2026-12-26/C1223-desert-siren-combat",
+    "setup": "Verify C1223, C1221, C1222 and C1202. Copy method/ram_arena.py, method/replay.py and method/combat.py into a fresh sibling and restore the commands from runs/<side>/<label>/plan.json under their labels. The original ISO and BIOS remain read-only. The preparation uses the C1217 replay helper and the retained C1143 profile and C1221 source receipt.",
+    "commands": [
+      "Run python3 -B ram_arena.py open and python3 -B replay.py prepare.",
+      "Run replay.py native profile-control-approved first. Follow ordered_routes in index.json up to and including <side>-lower-ruins. Pin each parent before its child using replay.py pin <side> <parent-label>.",
+      "For each side, pin <side>-lower-ruins, run <side>-temple-route from the retained refill checkpoint, then run <side>-west-patrol from the pinned lower-ruins checkpoint. Keep west-patrol as the final run for that side so the native end.state remains the west-patrol checkpoint.",
+      "After each reference run, run python3 -B replay.py recycle-reference <label>. Free consumed states in the owned RAM volume only after verifying the successor. Keep each refill through both branches and retain the verified terminal states."
+    ],
+    "archive_manifest": "sha256.json"
+  },
+  "limits": [
+    "The 120-frame old/current native comparison establishes equality only for that guard input and native snapshot. The combat inputs and absolute frames before the two retries differ.",
+    "The death menu is visible in the two representative captures. The stored health HUD field can retain its previous value on that menu.",
+    "The Siren and the Minotaur did not appear in the retained samples on either retry route. The reappearance trigger and defeat remain unverified. C1221 still contains the last verified active ambush.",
+    "Reference screenshots precede the saved frame by 15 frames. Audio output uses the test sinks."
+  ],
+  "storage": {
+    "ram_bytes": 536870912,
+    "ram_retirement_receipt": ".work/m5-hydra-phase/2026-12-26/C1223-desert-siren-combat/ram.retired.json"
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1223-desert-siren-combat/C1223-siren-restart-proof.zip",
+    "bytes": 41661423,
+    "sha256": "47891dd569e5c8329c8f2f790b4f3e0f71b215825243f6d14613c0f7ab339a56",
+    "members": 368
+  }
+}

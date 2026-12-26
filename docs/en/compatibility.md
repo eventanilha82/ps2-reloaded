@@ -858,6 +858,10 @@ After the first soul, both return to player control and reach the next
 Siren. The first hit moves the observed actor field from 10,000 to 9,994
 in both. The captures show the Siren and a Minotaur in the ambush.
 [C1221](../evidence/gow1-desert-second-siren-ambush-c1221.json).
+C1223 checks the in-game retry after defeat in both runtimes. Both return
+to the temple steps with 25 health, refill magic from 1 to 100 and reach
+the ruins with the same inputs. Returning to the fight remains open.
+[C1223](../evidence/gow1-desert-siren-restart-c1223.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
