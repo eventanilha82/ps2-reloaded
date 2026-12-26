@@ -818,6 +818,9 @@ Matching inputs over 630 frames differ by one EE cycle. Health drops
 from 17 to 1 in Reloaded and from 23 to 21 in PCSX2. In later
 branches, Reloaded retries after dying and PCSX2 reaches the grate.
 The sewer exit still needs validation. [C1195](../evidence/gow1-sewer-cyclops-retry-c1195.json).
+PCSX2 crosses the grate with Cross and climbs into the exit shaft.
+Reloaded resumes in the earlier canal beside the chests. The next
+checkpoints preserve each position and both cards. [C1197](../evidence/gow1-sewer-grate-shaft-c1197.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

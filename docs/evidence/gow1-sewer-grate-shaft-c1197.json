@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "id": "C1197",
+  "date": "2026-12-26",
+  "scope": "GoW I reference crosses the sewer grate and reaches the exit shaft while Reloaded resumes the earlier canal",
+  "parent_evidence": "docs/evidence/gow1-sewer-cyclops-retry-c1195.json",
+  "reference_grate_and_ladder": {
+    "ref-grate-jump": {
+      "stop": [
+        16974,
+        83513792271,
+        "frame limit reached"
+      ],
+      "input_position": [
+        -5263.0576171875,
+        68.92850494384766,
+        -3981.433349609375
+      ],
+      "position": [
+        -5300.7685546875,
+        170.29417419433594,
+        -4198.857421875
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-grate-jump/God of War_frame16896.png",
+        "pcsx2/ref-grate-jump/God of War_frame16960.png"
+      ]
+    },
+    "ref-exit-ladder": {
+      "stop": [
+        17434,
+        85777047471,
+        "frame limit reached"
+      ],
+      "input_position": [
+        -5300.7685546875,
+        170.29417419433594,
+        -4198.857421875
+      ],
+      "position": [
+        -5148.6875,
+        176.1871795654297,
+        -4192.65625
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-exit-ladder/God of War_frame17388.png"
+      ]
+    },
+    "ref-water-center": {
+      "stop": [
+        17884,
+        87991101471,
+        "frame limit reached"
+      ],
+      "input_position": [
+        -5148.6875,
+        176.1871795654297,
+        -4192.65625
+      ],
+      "position": [
+        -5201.73291015625,
+        168.2464141845703,
+        -4672.7001953125
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-water-center/God of War_frame17820.png"
+      ]
+    },
+    "ref-ladder-climb": {
+      "stop": [
+        18249,
+        89786945271,
+        "frame limit reached"
+      ],
+      "input_position": [
+        -5201.73291015625,
+        168.2464141845703,
+        -4672.7001953125
+      ],
+      "position": [
+        160.05722045898438,
+        454.1747131347656,
+        1497.372802734375
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-ladder-climb/God of War_frame18104.png",
+        "pcsx2/ref-ladder-climb/God of War_frame18177.png"
+      ]
+    }
+  },
+  "continuation_sites": {
+    "native": {
+      "observation": "Earlier canal beside the health and magic chests",
+      "stop": [
+        18307,
+        90072622084,
+        "frame limit reached"
+      ],
+      "position": [
+        -3475.453125,
+        -22.12997055053711,
+        -1894.06201171875
+      ],
+      "health_before": 39,
+      "health_after": 39,
+      "previews": [
+        "native/native-water-center/frame_18270.ppm"
+      ],
+      "checkpoint": {
+        "member": "native/native-water-center/end.state",
+        "sha256": "3da1ae1b7fed524d7673080ade9f41e06abfd340e7d05183e56ebc4c3f055735",
+        "bytes": 45572970,
+        "frame": 18306
+      },
+      "input_card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a"
+    },
+    "pcsx2": {
+      "observation": "Climbing the ladder in the exit shaft",
+      "stop": [
+        18249,
+        89786945271,
+        "frame limit reached"
+      ],
+      "position": [
+        160.05722045898438,
+        454.1747131347656,
+        1497.372802734375
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-ladder-climb/God of War_frame18104.png",
+        "pcsx2/ref-ladder-climb/God of War_frame18177.png"
+      ],
+      "checkpoint": {
+        "member": "pcsx2/ref-ladder-climb/reference-end.p2s",
+        "sha256": "88d375de0d968a988f1c61cb21bb4d116b83b4711cfa56f63ad8f43b9f384209",
+        "bytes": 17891476,
+        "frame": 18249
+      },
+      "input_card_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+    }
+  },
+  "runs": 7,
+  "captures_verified": 35,
+  "previews_retained": 9,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1197-sewer-grate-crossing/C1197-sewer-grate-crossing-proof.zip",
+    "sha256": "77774f19198edf98168a83472b007604ca91d94b1bed8a8df821f80b8d30ba7d",
+    "bytes": 42926654,
+    "members": 24
+  },
+  "reproduction": [
+    "Keep the C1195 proof and source.json, inherited replay scripts, game runner and reference worker and the card proof.",
+    "Restore route.py, seal.py, selection.json and the listed plans into a new folder next to C1195. Reserve scratch.json with prefix ps2-c1197-grate., budget 576 MiB and floor 35840 MiB.",
+    "Run python3 -B route.py prepare, then python3 -B route.py SIDE PLAN for each selected row using the local replay sandbox. Validate with python3 -B seal.py."
+  ],
+  "limits": [
+    "Each runtime starts from a different saved state and receives different inputs. The reference ladder checkpoint is inside the shaft. The climb, outside exit and native traversal require further replays.",
+    "The native chest-opening attempt reached the workspace quota before the runner started. It is excluded from the run count."
+  ]
+}
