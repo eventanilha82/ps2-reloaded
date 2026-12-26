@@ -1666,6 +1666,11 @@ open while independent work may continue.
   uninterrupted 1,428-frame replay, both runtimes reach the roof edge,
   with their final positions 0.192 units apart.
   [C1160](../evidence/gow1-athens-oracle-pavilion-edge-c1160.json).
+  In C1161, both runtimes jump onto the stack, reach the ledge below the
+  vines and climb until the scene before the rescue starts. The player
+  positions are less than 0.29 units apart at all four samples. The
+  timed crossing and next save remain open.
+  [C1161](../evidence/gow1-athens-oracle-vine-climb-c1161.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

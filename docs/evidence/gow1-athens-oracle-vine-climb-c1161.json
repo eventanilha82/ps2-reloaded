@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "id": "C1161",
+  "date": "2026-12-26",
+  "base_commit": "b8e3d14f494a8f894692d152a17a24ccfee76814",
+  "parent": "docs/evidence/gow1-athens-oracle-pavilion-edge-c1160.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare the upper statue landing, ledge approach, vine climb and the start of the scene before the timed Oracle rescue.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 4,
+  "verified_capture_hashes": 52,
+  "observations": {
+    "garden-edge-stack-hop": {
+      "native": {
+        "saved_frame": 39684,
+        "position": [
+          -154.9230499267578,
+          154.8594970703125,
+          -1405.4549560546875
+        ],
+        "health": 50,
+        "state_sha256": "78b2e6a1d6dd31d8619d9402a7fe270351f17f3c29635c4bdd7eeb6eeb850193",
+        "stop": [
+          39685,
+          195254947442,
+          "frame limit reached"
+        ],
+        "verified_captures": 7
+      },
+      "pcsx2": {
+        "saved_frame": 15701,
+        "position": [
+          -155.10952758789062,
+          154.85948181152344,
+          -1405.3699951171875
+        ],
+        "health": 53,
+        "state_sha256": "71f54f8347032cd7cbae1868e35e71dc579a60a3be7e7898ba316154c34c6326",
+        "stop": [
+          15701,
+          77250480165,
+          "frame limit reached"
+        ],
+        "verified_captures": 7
+      },
+      "player_distance": 0.20492017771628446
+    },
+    "garden-vine-runup": {
+      "native": {
+        "saved_frame": 39984,
+        "position": [
+          -292.99169921875,
+          198.39739990234375,
+          -1350.4091796875
+        ],
+        "health": 50,
+        "state_sha256": "4219c053f7fbbe0c1866452d6d09363b1cfbe489348fbfad7c2180b2e9efe0b7",
+        "stop": [
+          39985,
+          196730983446,
+          "frame limit reached"
+        ],
+        "verified_captures": 7
+      },
+      "pcsx2": {
+        "saved_frame": 16001,
+        "position": [
+          -293.13037109375,
+          198.3973846435547,
+          -1350.3494873046875
+        ],
+        "health": 53,
+        "state_sha256": "b70f5a9031e31a2f17fd7aba57935ce9a2db697317715f9997f03647c797b654",
+        "stop": [
+          16001,
+          78726516165,
+          "frame limit reached"
+        ],
+        "verified_captures": 7
+      },
+      "player_distance": 0.15097373849342247
+    },
+    "garden-vine-climb": {
+      "native": {
+        "saved_frame": 40239,
+        "position": [
+          -300.14886474609375,
+          295.13525390625,
+          -1346.3465576171875
+        ],
+        "health": 50,
+        "state_sha256": "8e4107558073b9b2ee19579aa9e4f101552bb968cba4c88c4457a0091c335ddd",
+        "stop": [
+          40240,
+          197985614046,
+          "frame limit reached"
+        ],
+        "verified_captures": 6
+      },
+      "pcsx2": {
+        "saved_frame": 16256,
+        "position": [
+          -300.1487121582031,
+          295.1407165527344,
+          -1346.2420654296875
+        ],
+        "health": 53,
+        "state_sha256": "a1b731dc9996777ed5c1282f7385459c76e98a1967a9f5ab4b98031ffa180a20",
+        "stop": [
+          16256,
+          79981146765,
+          "frame limit reached"
+        ],
+        "verified_captures": 6
+      },
+      "player_distance": 0.1046349895504022
+    },
+    "garden-wheel-approach": {
+      "native": {
+        "saved_frame": 40629,
+        "position": [
+          -300.14886474609375,
+          294.07843017578125,
+          -1292.8780517578125
+        ],
+        "health": 50,
+        "state_sha256": "3228f0644f51b89e6c058442ec639a8b6aa43b548b40813f08fea00dc8d04246",
+        "stop": [
+          40630,
+          199904460977,
+          "frame limit reached"
+        ],
+        "verified_captures": 6
+      },
+      "pcsx2": {
+        "saved_frame": 16646,
+        "position": [
+          -300.1488342285156,
+          294.08392333984375,
+          -1293.1612548828125
+        ],
+        "health": 53,
+        "state_sha256": "88288278fbdac480109d5d10b93a344bfd6e884e259684b433801fe4a3b5daa6",
+        "stop": [
+          16646,
+          81899994231,
+          "frame limit reached"
+        ],
+        "verified_captures": 6
+      },
+      "player_distance": 0.2832563958545433
+    }
+  },
+  "last_capture_checks": {
+    "garden-edge-stack-hop": "Kratos is on the upper statue in both runtimes.",
+    "garden-vine-runup": "Both runtimes reach the stone ledge below the vines.",
+    "garden-vine-climb": "Both runtimes show Kratos on the vines above the ledge.",
+    "garden-wheel-approach": "The Oracle on the rope and Kratos on the vines appear in the rescue introduction in both runtimes."
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "garden-vine-climb": {
+        "member": "native/garden-vine-climb/end.state",
+        "sha256": "8e4107558073b9b2ee19579aa9e4f101552bb968cba4c88c4457a0091c335ddd",
+        "bytes": 45462641,
+        "frame": 40239
+      },
+      "garden-wheel-approach": {
+        "member": "native/garden-wheel-approach/end.state",
+        "sha256": "3228f0644f51b89e6c058442ec639a8b6aa43b548b40813f08fea00dc8d04246",
+        "bytes": 43519212,
+        "frame": 40629
+      }
+    },
+    "pcsx2": {
+      "garden-vine-climb": {
+        "member": "pcsx2/garden-vine-climb/reference-end.p2s",
+        "sha256": "a1b731dc9996777ed5c1282f7385459c76e98a1967a9f5ab4b98031ffa180a20",
+        "bytes": 16315043,
+        "frame": 16256
+      },
+      "garden-wheel-approach": {
+        "member": "pcsx2/garden-wheel-approach/reference-end.p2s",
+        "sha256": "88288278fbdac480109d5d10b93a344bfd6e884e259684b433801fe4a3b5daa6",
+        "bytes": 16015296,
+        "frame": 16646
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1161-oracle-stack-hop/C1161-oracle-stack-hop-proof.zip",
+    "sha256": "6cf042ed250801265d760cbee6d1348fd844a90bb0083cb8703db074e4b1ef7f",
+    "bytes": 79366275,
+    "members": 53
+  },
+  "replay": [
+    "Keep the C1160 and earlier cases at the paths recorded in the archived methods. Create a fresh case beside C1160 under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, seal.py, selection.json and the four plans from method/ in the C1161 proof. Verify C1160-handoff.json against C1160 and place it in the C1160 case as handoff.json. The route.py index-parent command can regenerate it from the C1160 source and index.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 768 --reserve-mib 18432 --prefix ps2-c1161-oracle. and then python3 -B <case>/route.py prepare.",
+    "For native and pcsx2, run python3 -B <case>/route.py <side> <plan> in the order in selection.json. Run python3 -B <case>/seal.py to verify captures, stops, positions and checkpoints."
+  ],
+  "limits": [
+    "Each replay uses a pinned runner, a read-only ISO and an isolated card copy. Audio and window output are outside this test.",
+    "The input checkpoints have different raw health values. Each runtime keeps its starting value through all four samples.",
+    "The comparisons end during the rescue introduction. Traversal under the timer, rescue completion and the next persistent save remain open."
+  ]
+}

@@ -1675,6 +1675,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   contínua por 1.428 quadros, os dois runtimes chegam à borda da cobertura,
   com distância de 0,192 unidade entre as posições finais.
   [C1160](evidence/gow1-athens-oracle-pavilion-edge-c1160.json).
+  No C1161, ambos passam pelo topo da pilha, alcançam a borda das
+  trepadeiras e sobem até acionar a cena que antecede o resgate. As
+  posições ficam a menos de 0,29 unidade nos quatro pontos medidos.
+  A travessia cronometrada e o próximo save seguem abertos.
+  [C1161](evidence/gow1-athens-oracle-vine-climb-c1161.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

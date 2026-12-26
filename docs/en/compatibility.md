@@ -730,6 +730,8 @@ In C1159, both park the stack at the fountain and reach the pavilion roof
 via the lower roof. [C1159](../evidence/gow1-athens-oracle-pavilion-c1159.json).
 The uninterrupted replay reaches the roof edge in both runtimes.
 [C1160](../evidence/gow1-athens-oracle-pavilion-edge-c1160.json).
+Both runtimes jump onto the stack and climb the vines to trigger the scene
+before the rescue. [C1161](../evidence/gow1-athens-oracle-vine-climb-c1161.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).
