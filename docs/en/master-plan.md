@@ -3961,10 +3961,16 @@ stretched output does not satisfy the requirement.
   The local ARM64 ZIP from `7c521bf` includes this fix. The CLI passes
   extraction, recipe repair and all 74 VIF fixture cases. C1236 builds
   a synthetic ISO through the ZIP's default Metal profile and matches all
-  784 MFIFO bytes when reopening at 1× and 2×. Retail gameplay from this
-  ZIP and the two updated x86_64 packages remain open.
+  784 MFIFO bytes when reopening at 1× and 2×.
   [C1235](../evidence/macos-arm64-vif-package-c1235.json) ·
   [C1236](../evidence/macos-arm64-package-metal-mfifo-c1236.json).
+  The C1238 Linux TAR.GZ uses revision `2b04118`. Clean extraction
+  verifies all 1,618 files. The CLI passes repair and upgrade from
+  C1152. On Debian amd64 under Rosetta, Vulkan/Lavapipe matches all
+  784 MFIFO bytes at 1× and 2× with the corrected VIF object in the runner.
+  [C1238](../evidence/linux-x86-current-consumer-c1238.json).
+  Retail gameplay from the `7c521bf` ARM64 ZIP and the updated Windows
+  package retain their own acceptance checks.
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

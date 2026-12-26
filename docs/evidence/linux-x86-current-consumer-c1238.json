@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "id": "C1238",
+  "date": "2026-12-26",
+  "revision": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+  "scope": "Linux x86_64 archive, clean recovery, and packaged 1x/2x Vulkan/Lavapipe MFIFO fixture.",
+  "package": {
+    "file": "dist/ci/linux-x86_64/2b04118542dd3ac2f4d41fcf8265d76ea68b9f09-local-C1238/ps2-reloaded-linux-x86_64.tar.gz",
+    "bytes": 33108902,
+    "sha256": "df7fe5b9e7fa729d18e353ab282fea2c03b2b4779319f98811e2203eb352f3f5",
+    "source_commit": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+    "source_tree": "8b413a41c79faa001144fb6e8500aade2d3c7ac8",
+    "native_gs_default": true,
+    "backend": "vulkan",
+    "target": "x86_64-unknown-linux-gnu",
+    "inventory_files": 1618,
+    "launcher_sha256": "0b4235b99afd8973a99d13e0b27bcf3379e1218fbe8da20e51c89e46b70fab42",
+    "source_bindings": {
+      "patches/ps2-web-recomp-vif.toml": "d7ee3f2b928573b92a205228421d22ac00056b192dc0c1d818f4ed11d956a556",
+      "patches/ps2-web-recomp-dmac-mfifo.toml": "0077c551098bea4b3b53efcf5c3de3ce446d91f9c59bc7d2faf94bb17c729b81",
+      "patches/pcsx2-metal-alpha-depth.toml": "dfa5c8ac8ca51e4dd44e30bd7738e70a41447ae2c9b4e9f08bd8c36d00b396f0",
+      "scripts/package_mfifo_smoke.py": "318d60bab9b3a16eb6ca11b2f4816693d316f635fcadc4229070bc7a5ee12ab8"
+    },
+    "packaged_mfifo_probe_sha256": "318d60bab9b3a16eb6ca11b2f4816693d316f635fcadc4229070bc7a5ee12ab8",
+    "manifest_sha256": "446eddf8a2c45a4da9b0c31246c08d74a50e22a6a032d36e43cd17708fe29995"
+  },
+  "host_archive_inventory": {
+    "revision": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+    "tree": "8b413a41c79faa001144fb6e8500aade2d3c7ac8",
+    "files": 1618,
+    "tracked_files": 1517,
+    "manifest_sha256": "446eddf8a2c45a4da9b0c31246c08d74a50e22a6a032d36e43cd17708fe29995",
+    "gs_source_commit": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+    "gs_source_archive_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307",
+    "launcher_format": "ELF64 x86-64",
+    "launcher_sha256": "0b4235b99afd8973a99d13e0b27bcf3379e1218fbe8da20e51c89e46b70fab42",
+    "notice_files": 97,
+    "archive_sha256": "df7fe5b9e7fa729d18e353ab282fea2c03b2b4779319f98811e2203eb352f3f5"
+  },
+  "guest": {
+    "userspace": "12.15 amd64",
+    "kernel": "6.12.115-0-virt aarch64",
+    "virtualization": "VFKit/Rosetta",
+    "build_and_consumers_offline": true
+  },
+  "disposable_base": {
+    "signed_debian_apt": true,
+    "network_off_before_final_checks": true,
+    "proxy_closed": true,
+    "disk_logical_bytes": 8589934592,
+    "disk_allocated_bytes_after_setup": 1792622592,
+    "process": {
+      "exit": 0,
+      "reaped": true,
+      "group_absent": true,
+      "forced_kill": false,
+      "stop_reason": "vfkit exited",
+      "seconds": 74.903,
+      "peak_observed_allocated_bytes": 1855373312,
+      "command_sha256": "09e47b016652d7312a57772f6cc16f22e482153cba125ff67e1725a723478cd1",
+      "serial_sha256": "c1c5b338b3cd57b832d300585faae43705f839d727d1a890126fbdd4fd9d104e"
+    }
+  },
+  "build": {
+    "exit": 0,
+    "reaped": true,
+    "group_absent": true,
+    "forced_kill": false,
+    "stop_reason": "vfkit exited",
+    "seconds": 70.581,
+    "peak_observed_allocated_bytes": 2786844672,
+    "command_sha256": "dd47db4a0b217bcb9300a4ee143c80c192f83c1cbc7003e6fc2f3742e598d7ee",
+    "serial_sha256": "c80a984471085924e22db148d1d357de337ca10b701943e35e3e3a3751825d62"
+  },
+  "upgrade": {
+    "from_source": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "to_source": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+    "from_archive_SHA256": "a151e90269503eb6f92440e6e0a57e5b7badf47a5a40c63cb1730ae8e04eff14",
+    "old_launcher_SHA256": "4612f59c6a32c8cad471ada3fd8aa858c974be345f3a5d19c70f1b932a27151e",
+    "launcher_SHA256": "0b4235b99afd8973a99d13e0b27bcf3379e1218fbe8da20e51c89e46b70fab42",
+    "old_version": "ps2-reloaded 0.1.0",
+    "version": "ps2-reloaded 0.1.0",
+    "mixed_refused_member": "bin/ps2-reloaded",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "changed": 18,
+    "added": 77,
+    "retired": 0,
+    "markers": {
+      ".work/c756-synthetic-save/card": [
+        "c36e9ea613ae97afab33fc92aec9624b3c292f2b7883558fd7728f778c50d8f4",
+        47,
+        1798295944561000032
+      ],
+      ".work/c756-synthetic-cache/profile": [
+        "269f6cfcf6313996c3faedadff90be63ccaa251d3e90851f7e75a621ce37ccfc",
+        51,
+        1798295944561000032
+      ]
+    }
+  },
+  "clean_consumer": {
+    "diskless": true,
+    "checks": {
+      "NO_NETWORK_DEVICE": "1",
+      "KERNEL": "6.12.115-0-virt aarch64",
+      "DEBIAN": "12.15 amd64",
+      "CLEAN_DEVELOPMENT_PATH": "1",
+      "VERIFIED_FILES": "1618",
+      "LAUNCHER_BEFORE": "0b4235b99afd8973a99d13e0b27bcf3379e1218fbe8da20e51c89e46b70fab42",
+      "CLI_VERSION": "ps2-reloaded 0.1.0",
+      "UNPREPARED_DIAGNOSTIC": "1",
+      "OWNED_ISO_SHA256": "1",
+      "SHORT_PAYLOAD_BYTES": "128",
+      "BROKEN_LAUNCHER_REFUSED": "1",
+      "ALPHA_RECIPE_TAMPER_REFUSED": "1",
+      "MFIFO_TAMPER_REFUSED": "1",
+      "TAMPER_REFUSED": "1",
+      "MARKERS_SHA_AND_MTIME": "2",
+      "LAUNCHER_AFTER": "0b4235b99afd8973a99d13e0b27bcf3379e1218fbe8da20e51c89e46b70fab42",
+      "REPAIR_AND_REOPEN": "1",
+      "EXIT": "0"
+    },
+    "process": {
+      "exit": 0,
+      "reaped": true,
+      "group_absent": true,
+      "forced_kill": false,
+      "stop_reason": "vfkit exited",
+      "seconds": 3.66,
+      "peak_observed_allocated_bytes": 2826424320,
+      "command_sha256": "28f3e3455edf21c5e6ac68085671ff77de973c5e2737cd7484738e81042acd66",
+      "serial_sha256": "432f66e3b3cce96ce7ad031977de941ba141a5a7b4112c22e79f0aab74c8513c"
+    }
+  },
+  "runtime": {
+    "probe": {
+      "passed": true,
+      "platform": "linux-x86_64",
+      "backend": "vulkan",
+      "package_native_default": true,
+      "package_revision": "2b04118542dd3ac2f4d41fcf8265d76ea68b9f09",
+      "launcher_SHA256": "0b4235b99afd8973a99d13e0b27bcf3379e1218fbe8da20e51c89e46b70fab42",
+      "proof_script_SHA256": "318d60bab9b3a16eb6ca11b2f4816693d316f635fcadc4229070bc7a5ee12ab8",
+      "ISO_SHA256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+      "ELF_SHA256": "414af2c6c52faf37209d71fe108bfef7e6c4e13f0ad0c402da39404ca5f42f78",
+      "runner_SHA256": "1e720028e86f6cc1842b925234288e2c575de6ab92abfbb3e0e1a078ebb600bb",
+      "dmac_source_SHA256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+      "observations": [
+        {
+          "scale": 1,
+          "frames": 2,
+          "cycles": 11796482,
+          "reason": "frame limit reached",
+          "mailbox_bytes": 784,
+          "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+          "log_SHA256": "dc34467ed40e6ed55b1ebb1788e8af67cc12da7e8d872d06425be2f29b6beb4d"
+        },
+        {
+          "scale": 2,
+          "frames": 2,
+          "cycles": 11796482,
+          "reason": "frame limit reached",
+          "mailbox_bytes": 784,
+          "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+          "log_SHA256": "0a5bafab46f3cdc1ed0258e9c172c425bc456a8eb6d388d79f044c83c947d817"
+        }
+      ]
+    },
+    "mesa": "mesa-vulkan-drivers:amd64\t22.3.6-1+deb12u2",
+    "lavapipe_icd_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "sdl_audio": "dummy",
+    "vif_binding": {
+      "vif_source_sha256": "6a0da6dbc2d99e705f0291b23e94c5699a23ba4da5b7cd88f20c213909ac950d",
+      "vif_object_sha256": "05adba5804e281a186bea2ecfc4b5f7a8f9ae8f131d3eed68983974ceb353bbb",
+      "ninja_rule": "build web_runtime/CMakeFiles/ps2runtime.dir/runtime/src/vif.cpp.o: CXX_COMPILER__ps2runtime_Release /opt/ps2-c1238/mfifo-proof/state/builds/native-ps2-smok-000-00-414af2c6c52faf37-580532e56fba87e9-1798296122095750072/runtime/src/vif.cpp || cmake_object_order_depends_target_ps2runtime",
+      "ninja_completion": "13385\t18588\t1798296332543000172\tweb_runtime/CMakeFiles/ps2runtime.dir/runtime/src/vif.cpp.o\tf4444ef5a10a9bc7",
+      "build_ninja_sha256": "3bd1b34a0e6023558403df75927ce151e460355b660436c6d795860c7a2e5445",
+      "ninja_log_sha256": "5170b460828dad9a782f502db0e400be6bdf834ecc254aa20f57ba6d7741e0d2",
+      "runner_sha256": "1e720028e86f6cc1842b925234288e2c575de6ab92abfbb3e0e1a078ebb600bb",
+      "origin_sha256": "f977b53ea164bc5fbb47c7ad139c8b666106b0ba65f3674c7efabc106a6c75c3"
+    },
+    "process": {
+      "exit": 0,
+      "reaped": true,
+      "group_absent": true,
+      "forced_kill": false,
+      "stop_reason": "vfkit exited",
+      "seconds": 390.435,
+      "peak_observed_allocated_bytes": 2914299904,
+      "command_sha256": "ab589e862154ac1cdd9cff50f88971772e12bbfaa6cfc720da51daa907ae64ea",
+      "serial_sha256": "41d7735be99f5d584ee8491e4c31e9d7df1427ea73bbc77cf727513ede1c2cfd"
+    }
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1238-linux-current-consumer/C1238-linux-current-consumer-proof.zip",
+    "sha256": "5babb07785df542d119ef6576ccd8023fc5c1300222a14f4abfc469a6ac6adfe",
+    "bytes": 102351,
+    "members": 87
+  },
+  "retention": {
+    "receipt": ".work/m7-closeout/2026-12-26/C1238-linux-current-consumer/scratch.retired.json",
+    "allocated_bytes_moved": 2924961792,
+    "scratch_budget_bytes": 5368709120,
+    "minimum_free_bytes": 19327352832,
+    "maximum_observed_allocated_bytes": 2914299904
+  },
+  "reproduction": "See reproduction.md, c1238.py and vif_binding.py in the sealed proof.",
+  "separate_acceptance": [
+    "Physical GPU and audio",
+    "Retail campaign coverage",
+    "Hosted native CI"
+  ]
+}

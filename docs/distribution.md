@@ -21,7 +21,7 @@ release exige a revisão de entrega verificada e os critérios de M6 e M7.
 |---|---|---|---|---|
 | macOS | ARM64 / Apple Silicon | Metal | [ZIP `7c521bf`](evidence/macos-arm64-vif-package-c1235.json) | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | ZIP `266d241` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
-| Linux | x86_64 | Vulkan | TAR.GZ `266d241` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
+| Linux | x86_64 | Vulkan | [TAR.GZ `2b04118`](evidence/linux-x86-current-consumer-c1238.json) | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
 Nos três pacotes de `266d241`, os 8.656 itens de inventário conferem.
 Os 1.440 arquivos da árvore Git estão presentes em cada pacote, junto com
@@ -38,6 +38,15 @@ extração com dependências fixadas passa também no MFIFO sintético em Metal
 MFIFO compara a identidade do arquivo no volume para aceitar as grafias
 Unicode equivalentes do nome da ISO. [C1235](evidence/macos-arm64-vif-package-c1235.json) ·
 [C1236](evidence/macos-arm64-package-metal-mfifo-c1236.json).
+
+O C1238 gera o TAR.GZ Linux x86_64 de `2b04118`. Uma VM Debian amd64
+limpa confere os 1.618 arquivos antes e depois do reparo. Uma execução
+separada atualiza o C1152 e preserva os marcadores de save e cache.
+No convidado preparado, Vulkan/Lavapipe confere os 784 bytes do MFIFO em
+1× e 2×. O recibo do Ninja liga o VIF corrigido ao runner da fixture.
+A validação usa Rosetta
+em kernel ARM64, GPU por software e áudio dummy.
+[C1238](evidence/linux-x86-current-consumer-c1238.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste
