@@ -748,6 +748,9 @@ approach routes, including the edge position about 40 units lower.
 [C1166](../evidence/gow1-athens-oracle-wheel-height-c1166.json).
 Both runtimes cross the second wheel with different jump timings and
 pass the wide wheel set. [C1167](../evidence/gow1-athens-oracle-wheel-crossings-c1167.json).
+Both runtimes cross the spike platform and reach the wall opposite
+the rope with 21 seconds in the final captures.
+[C1168](../evidence/gow1-athens-oracle-rope-approach-c1168.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

@@ -1701,6 +1701,10 @@ open while independent work may continue.
   already crossed with the C1163 inputs. From their own checkpoints,
   both cross the wide wheel set after a 60-frame wait and climb the
   vines beyond it. [C1167](../evidence/gow1-athens-oracle-wheel-crossings-c1167.json).
+  In C1168, both runtimes cross the spike platform, climb the next wall
+  and reach the vines opposite the rope. Positions at the last three
+  landmarks are less than 0.1 units apart. Both final captures show
+  21 seconds. [C1168](../evidence/gow1-athens-oracle-rope-approach-c1168.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
