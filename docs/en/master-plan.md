@@ -3049,6 +3049,10 @@ and full campaigns explicit.
   PCM, card and GS counters match within each pair, as do all 13 captures
   taken over both pairs.
   [Athens](../evidence/gow1-athens-vu-aot-c750.json).
+  On the Suicide Bluff bridge, the C1150 ZIP CLI adds one VU1
+  program. Interpreted calls fall from 26 to zero in the 454-frame
+  headless Metal 2× replay. Cycles, state, card, and five captures match.
+  [C1183](../evidence/gow1-suicide-bluff-metal-vu-aot-c1183.json).
 - [x] Retain the GS/Metal surface during temporary suspension, avoiding
   detach/attach per transition. A parentless-`NSView` test retains the layer,
   draws and VRAM while the main queue waits. The test covers resize and the

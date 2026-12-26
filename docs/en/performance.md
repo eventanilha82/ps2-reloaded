@@ -325,6 +325,14 @@ frames 8,640 and 9,456. The replays preserve cycles, GS counters, final
 state, 48 kHz stereo PCM, the card and 17 captures. Windowed frame
 pacing remains in validation. [C763](../evidence/gow1-athens-fight-vu-aot-c763.json).
 
+### VU1 on the Suicide Bluff bridge
+
+The C1150 ARM64 ZIP CLI refreshes the GoW I profile and recompiles
+the program recorded on the bridge in C1182. In headless Metal 2×,
+interpreted VU1 calls fall from 26 to zero over 454 frames. Both
+replays preserve cycles, final state, RAM, card, and five captures.
+[C1183](../evidence/gow1-suicide-bluff-metal-vu-aot-c1183.json).
+
 ### VU1 at Typhon's entrance and altar
 
 The packaged CLI's `compile-vu` uses 293 recordings from the route in

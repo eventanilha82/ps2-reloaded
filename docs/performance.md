@@ -330,6 +330,14 @@ ciclos, contadores do GS, estado final, PCM estéreo a 48 kHz, cartão
 e 17 capturas. A medição de cadência em janela segue aberta.
 [C763](evidence/gow1-athens-fight-vu-aot-c763.json).
 
+### VU1 na ponte de Suicide Bluff
+
+A CLI do ZIP ARM64 C1150 atualiza o perfil de GoW I e recompila o
+programa que o C1182 registrou na ponte. Em Metal 2× sem janela, as
+chamadas VU1 interpretadas passam de 26 a zero em 454 quadros. Os dois
+replays conservam ciclos, estado final, RAM, cartão e cinco capturas.
+[C1183](evidence/gow1-suicide-bluff-metal-vu-aot-c1183.json).
+
 ### VU1 na entrada e no altar de Typhon
 
 O `compile-vu` da CLI empacotada usa 293 gravações do trecho num estado

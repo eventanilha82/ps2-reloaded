@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "C1183",
+  "date": "2026-12-26",
+  "base_commit": "3b2906c9ee627f789e0942aadfc2409b48f75591",
+  "scope": "GoW I SCUS-97399, a 454-frame replay over the sword bridge from Suicide Bluff on Apple Silicon in headless GS/Metal 2\u00d7 with the PCSX2 SPU2 mixer and SDL dummy audio.",
+  "source_case": "docs/evidence/gow1-suicide-bluff-sewer-entry-c1182.json",
+  "cli": {
+    "technical_source": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "launcher_sha256": "cfa14c3a6e1c1479877b4fc7832e542a2eeda1179ff6f02d652617e38b563f07",
+    "package_sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3"
+  },
+  "original_game_iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "seed_frame": 3045,
+  "seed_sha256": "3639440531c6e562d0307a50686cbd0c9f11c80427e212a7d8500a47ee342efd",
+  "presses": [],
+  "axes": [
+    "1:lx:255:426"
+  ],
+  "frames_replayed": 454,
+  "update": {
+    "original_discovery_entries": 550,
+    "new_programs": {
+      "BC8068F182570614_0D88.bin": "eb3acbaefbb94f91effb10167351ab375f58d479233f0f3529a7b999d223bead"
+    },
+    "changed_vu_generated_files": [
+      "vu1_029.cpp",
+      "vu1_030.cpp",
+      "vu1_031.cpp",
+      "vu1_032.cpp",
+      "vu1_033.cpp",
+      "vu1_034.cpp",
+      "vu1_035.cpp",
+      "vu1_036.cpp",
+      "vu1_037.cpp",
+      "vu1_038.cpp",
+      "vu1_039.cpp",
+      "vu1_040.cpp",
+      "vu1_table.cpp"
+    ],
+    "runtime_header_files": 13,
+    "identical_runtime_stage_files": 88,
+    "identical_metal_files": 3,
+    "host_cmake_stage_path_only": true,
+    "baseline_runner_sha256": "23c0aae3aff7c1717deeae28c0afbd0dc42e20df18503ccc10bb3be4cd724e73",
+    "updated_runner_sha256": "ff4af74b87e8b667d5ac6b089b5bd37fc555f65b2bb0108bf18318d42948a821"
+  },
+  "baseline": {
+    "stop": [
+      3500,
+      17220405244,
+      "frame limit reached"
+    ],
+    "saved_frame": 3499,
+    "vu_fallbacks": 26,
+    "vu_records": {
+      "BC8068F182570614_0D88.bin": {
+        "bytes": 16384,
+        "sha256": "eb3acbaefbb94f91effb10167351ab375f58d479233f0f3529a7b999d223bead"
+      }
+    },
+    "card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+    "runner_sha256": "23c0aae3aff7c1717deeae28c0afbd0dc42e20df18503ccc10bb3be4cd724e73",
+    "state_sha256": "e84f12067f3e3e38af702f3cfbd4b3a140ac3e56a11d3c27090056aacb1622a8",
+    "ee_ram_sha256": "1898648adcc6436ddbb41bb300757a53873f28f9ce01a82375d27e44388342f0",
+    "captures": {
+      "frame_03116.ppm": "f905019819d1d85739a8cd318c39905f03b997903745fda340a330f90038b0ca",
+      "frame_03198.ppm": "677612d4c31f1044f12ad408a60bd929634c5d5b82b3abfeac3970217542d3c4",
+      "frame_03280.ppm": "532a02c9453a40611512dfb60d4d43fc3c44a31439d9961177c2e364d2231086",
+      "frame_03362.ppm": "f833faf537f9258e843632f62b1890ceba54a574cfcf2c13623c5646663a9cea",
+      "frame_03444.ppm": "fd9dae4b49dd9965eef97710e2baf785583235533a319683fde3b44231eb03b8"
+    },
+    "initial_state_sha256": "3639440531c6e562d0307a50686cbd0c9f11c80427e212a7d8500a47ee342efd"
+  },
+  "candidate": {
+    "stop": [
+      3500,
+      17220405244,
+      "frame limit reached"
+    ],
+    "saved_frame": 3499,
+    "vu_fallbacks": 0,
+    "vu_records": {},
+    "card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+    "runner_sha256": "ff4af74b87e8b667d5ac6b089b5bd37fc555f65b2bb0108bf18318d42948a821",
+    "state_sha256": "e84f12067f3e3e38af702f3cfbd4b3a140ac3e56a11d3c27090056aacb1622a8",
+    "ee_ram_sha256": "1898648adcc6436ddbb41bb300757a53873f28f9ce01a82375d27e44388342f0",
+    "captures": {
+      "frame_03116.ppm": "f905019819d1d85739a8cd318c39905f03b997903745fda340a330f90038b0ca",
+      "frame_03198.ppm": "677612d4c31f1044f12ad408a60bd929634c5d5b82b3abfeac3970217542d3c4",
+      "frame_03280.ppm": "532a02c9453a40611512dfb60d4d43fc3c44a31439d9961177c2e364d2231086",
+      "frame_03362.ppm": "f833faf537f9258e843632f62b1890ceba54a574cfcf2c13623c5646663a9cea",
+      "frame_03444.ppm": "fd9dae4b49dd9965eef97710e2baf785583235533a319683fde3b44231eb03b8"
+    },
+    "initial_state_sha256": "3639440531c6e562d0307a50686cbd0c9f11c80427e212a7d8500a47ee342efd"
+  },
+  "identical_frame_captures": 5,
+  "identical_stop_state_and_ee_ram": true,
+  "retained_candidate": {
+    "root": "runtime/",
+    "origin_sha256": "6e6036849b3929875c4dea01e26d755795dd6896f6b11c1b483d6a16fcc5f4aa",
+    "members": 24
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1183-bridge-vu-coverage/C1183-bridge-vu-coverage-proof.zip",
+    "sha256": "c5579e7ffb2a8b411a9e46d1036f30c7c2d089afc72458d493fbf60b1bff2ff2",
+    "bytes": 11878286,
+    "members": 54
+  },
+  "reproduction": [
+    "From a clean main checkout at the C1150 technical tree or a docs-only descendant, create a clean C1183 sibling and copy qualify.py and seal.py from method/. The C1142 staging helper checks git status --porcelain.",
+    "Keep the pinned C1150 ARM64 package, C1101 private profile, C1142 refresh helper, C1143 baseline identity, C1182 proof and source receipt, C1180 card proof and existing C418 replay helper at their recorded locations. The helper also reads .work/m7-closeout/requalify-20261130.mcW8nS/pcsx2-source.tar.gz and checks its hash against method/refresh-input.json.",
+    "Reserve scratch.json with scripts/validation_scratch.py (budget 1850 MiB, free-space reserve 18432 MiB, prefix ps2-c1183-bridge-vu.). Run python3 -B qualify.py prepare then baseline and freeze-replay.",
+    "Run baseline-replay, compile and candidate-replay through qualify.py. Run python3 -B seal.py to verify and retain the local comparison and profile."
+  ],
+  "limits": [
+    "The tested program is covered by this exact route and configuration. VU coverage in later game areas remains open.",
+    "The replay tests interpreted-call counts and byte equality with a headless runner. Visible presentation cadence and physical audio were outside this measurement."
+  ]
+}

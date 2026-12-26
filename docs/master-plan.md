@@ -3080,6 +3080,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   a zero. Estado, ciclos, PCM, cartão e contadores do GS coincidem em
   cada par, assim como as 13 capturas ao todo.
   [Atenas](evidence/gow1-athens-vu-aot-c750.json).
+  Na ponte de Suicide Bluff, a CLI do ZIP C1150 acrescenta um programa
+  VU1. O replay Metal 2× sem janela passa de 26 chamadas interpretadas
+  a zero. Os 454 quadros conservam ciclos, estado, cartão e cinco capturas.
+  [C1183](evidence/gow1-suicide-bluff-metal-vu-aot-c1183.json).
 - [x] Preservar a superfície GS/Metal durante suspensão temporária, evitando
   detach/attach a cada transição. Teste com `NSView` sem janela conserva
   camada e desenhos/VRAM enquanto a fila principal espera. O teste cobre
