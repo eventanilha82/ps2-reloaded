@@ -774,6 +774,10 @@ On the fresh attempt, both clear the second wheel with an
 immediate jump and the wide wheel set with two jumps after
 waiting 42 frames. Final captures show 51 seconds.
 [C1175](../evidence/gow1-athens-oracle-retry-wheels-c1175.json).
+Reloaded resumes at the second-rope landing with 9 seconds in
+the capture. In PCSX2, the jump closer to the wall clears the
+spikes with 33 seconds and leaves a checkpoint on the next vines.
+[C1176](../evidence/gow1-athens-oracle-retry-vines-c1176.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

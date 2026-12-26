@@ -1753,6 +1753,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   os dois passam com dois saltos depois de esperar 42 quadros.
   As capturas ao final mostram 51 segundos nos dois.
   [C1175](evidence/gow1-athens-oracle-retry-wheels-c1175.json).
+  No C1176, ambos sobem pelas trepadeiras em 206 quadros, ante
+  254 no C1167. O Reloaded chega ao patamar da segunda corda
+  com 9 segundos na captura. No PCSX2, o salto mais rente à
+  parede a partir do piso passa pelos espinhos com 33 segundos.
+  [C1176](evidence/gow1-athens-oracle-retry-vines-c1176.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

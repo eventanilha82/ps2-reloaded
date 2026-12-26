@@ -1741,6 +1741,11 @@ open while independent work may continue.
   set, both cross using two jumps after a 42-frame wait. Final
   captures show 51 seconds in both runtimes.
   [C1175](../evidence/gow1-athens-oracle-retry-wheels-c1175.json).
+  In C1176, both climb the vines in 206 frames, down from 254
+  in C1167. Reloaded reaches the second-rope landing with 9
+  seconds in the capture. In PCSX2, jumping closer to the wall
+  from the floor clears the spikes with 33 seconds.
+  [C1176](../evidence/gow1-athens-oracle-retry-vines-c1176.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "id": "C1176",
+  "date": "2026-12-26",
+  "base_commit": "b0b6e10111585503e3a93de45c9c59c9e6716aa6",
+  "parent": "docs/evidence/gow1-athens-oracle-retry-wheels-c1175.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Continue the timed retry from the wide wheels. Preserve the Reloaded stone landing before the second rope and the PCSX2 vines beyond the spikes.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "matched_controller_sequences": 2,
+  "verified_capture_hashes": 87,
+  "matched_landmarks": {
+    "shorter-climb": {
+      "player_distance": 3.7226279949144674,
+      "results": {
+        "native": {
+          "frame": 48185,
+          "span": 206,
+          "position": [
+            -300.14886474609375,
+            346.719482421875,
+            -852.2682495117188
+          ],
+          "stop": [
+            48186,
+            237080887564,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 24206,
+          "span": 206,
+          "position": [
+            -300.1488037109375,
+            345.9912109375,
+            -855.9189453125
+          ],
+          "stop": [
+            24206,
+            119096101419,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "long-vine-approach": {
+      "player_distance": 33.30058292480881,
+      "results": {
+        "native": {
+          "frame": 48827,
+          "span": 642,
+          "position": [
+            -300.1488342285156,
+            313.5650329589844,
+            -688.1368408203125
+          ],
+          "stop": [
+            48828,
+            240239604603,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 24848,
+          "span": 642,
+          "position": [
+            -275.3403015136719,
+            303.9999694824219,
+            -668.0875244140625
+          ],
+          "stop": [
+            24848,
+            122254818459,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "side_followups": {
+    "native": {
+      "vine-gap2": {
+        "frame": 49417,
+        "span": 590,
+        "position": [
+          -131.32273864746094,
+          421.734375,
+          -498.6493835449219
+        ],
+        "stop": [
+          49418,
+          243142475407,
+          "frame limit reached"
+        ]
+      },
+      "rope1b": {
+        "frame": 49793,
+        "span": 376,
+        "position": [
+          105.82671356201172,
+          573.4489135742188,
+          -506.5858154296875
+        ],
+        "stop": [
+          49794,
+          244992440527,
+          "frame limit reached"
+        ]
+      },
+      "bend2": {
+        "frame": 50132,
+        "span": 339,
+        "position": [
+          270.86004638671875,
+          495.74310302734375,
+          -785.3045654296875
+        ],
+        "stop": [
+          50133,
+          246660361204,
+          "frame limit reached"
+        ]
+      },
+      "stone2": {
+        "frame": 50459,
+        "span": 327,
+        "position": [
+          280.10797119140625,
+          497.5815124511719,
+          -1227.2401123046875
+        ],
+        "stop": [
+          50460,
+          248269240442,
+          "frame limit reached"
+        ]
+      },
+      "stone3": {
+        "frame": 50484,
+        "span": 25,
+        "position": [
+          257.1056213378906,
+          497.5815124511719,
+          -1223.560791015625
+        ],
+        "stop": [
+          50485,
+          248392243443,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "vine-stop": {
+        "frame": 24804,
+        "span": 598,
+        "position": [
+          -300.1488342285156,
+          314.68902587890625,
+          -692.869873046875
+        ],
+        "stop": [
+          24804,
+          122038333179,
+          "frame limit reached"
+        ]
+      },
+      "vine-gap2": {
+        "frame": 25394,
+        "span": 590,
+        "position": [
+          -300.1488342285156,
+          290.3053894042969,
+          -1224.4345703125
+        ],
+        "stop": [
+          25394,
+          124941203979,
+          "frame limit reached"
+        ]
+      },
+      "spikes-ok": {
+        "frame": 24998,
+        "span": 194,
+        "position": [
+          -168.66705322265625,
+          141.05410766601562,
+          -618.925048828125
+        ],
+        "stop": [
+          24998,
+          122992836459,
+          "frame limit reached"
+        ]
+      },
+      "spike-floor": {
+        "frame": 24896,
+        "span": 48,
+        "position": [
+          -275.3388366699219,
+          303.9999694824219,
+          -668.0845947265625
+        ],
+        "stop": [
+          24896,
+          122490984219,
+          "frame limit reached"
+        ]
+      },
+      "floor-jump": {
+        "frame": 25038,
+        "span": 142,
+        "position": [
+          -146.71145629882812,
+          140.39566040039062,
+          -554.1162109375
+        ],
+        "stop": [
+          25038,
+          123189641259,
+          "frame limit reached"
+        ]
+      },
+      "floor-in": {
+        "frame": 25038,
+        "span": 142,
+        "position": [
+          -258.9358825683594,
+          312.6751403808594,
+          -498.612060546875
+        ],
+        "stop": [
+          25038,
+          123189641259,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "visual_checks": {
+    "native_stone_landing": {
+      "member": "native/oracle-native-stone3/frame_50472.ppm",
+      "seconds": 9
+    },
+    "pcsx2_past_spikes": {
+      "member": "pcsx2/oracle-ref-floor-in/God of War_frame25032.png",
+      "seconds": 33
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-native-stone3": {
+        "member": "native/oracle-native-stone3/end.state",
+        "sha256": "e5469028ebdcdd411481a85d670f384c270901dbee6a348310230c4fa3d9c1df",
+        "bytes": 45103080,
+        "frame": 50484
+      }
+    },
+    "pcsx2": {
+      "oracle-ref-floor-in": {
+        "member": "pcsx2/oracle-ref-floor-in/reference-end.p2s",
+        "sha256": "86b6ffb38eb3308861b23438ddcb5ae75af990b4cb3ff96252b78d4be88185ea",
+        "bytes": 16109775,
+        "frame": 25038
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1176-oracle-retry-vines/C1176-oracle-retry-vines-proof.zip",
+    "sha256": "99a59307a8e7de55c8d5351eacd136eecdf44a6bbf2b7a12c33febca7fdbe5fa",
+    "bytes": 42859985,
+    "members": 32
+  },
+  "replay": [
+    "Keep C1175 and its prerequisites, including the C1156 replay driver and C1167 seal.py helper.",
+    "Copy route.py, seal.py, selection.json and the named plans from method/ in the C1176 proof into a fresh sibling case under .work/m5-hydra-phase/2026-12-20/.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1024 --reserve-mib 18432 --prefix ps2-c1176-oracle. and then python3 -B <case>/route.py prepare.",
+    "For each runtime, run python3 -B <case>/route.py <side> <plan> in the order in selection.json. The PCSX2 floor jump uses the retained stable floor state from the longer vine approach.",
+    "Run python3 -B <case>/seal.py to check input schedules, state chains, landmarks, stops, and capture hashes."
+  ],
+  "limits": [
+    "The 206-frame climb reaches approximately the same upper-vine positions as the 254-frame C1167 climb, from new checkpoints at different heights.",
+    "The longer common approach leaves Reloaded on the vine and PCSX2 on the floor. The first PCSX2 attempts across the spikes fail. Steering closer to the wall from the floor reaches the next vines.",
+    "After the common climb and vine approach, the retained runtime checkpoints represent different parts of the route. Timer values come from each capture.",
+    "The successful rescue and next persistent save remain open. The test covers offline headless rendering with test audio."
+  ]
+}
