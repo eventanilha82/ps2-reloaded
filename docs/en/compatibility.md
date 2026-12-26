@@ -778,6 +778,9 @@ Reloaded resumes at the second-rope landing with 9 seconds in
 the capture. In PCSX2, the jump closer to the wall clears the
 spikes with 33 seconds and leaves a checkpoint on the next vines.
 [C1176](../evidence/gow1-athens-oracle-retry-vines-c1176.json).
+The fresh route completes the rescue in both runtimes. Both
+reach the basin before time expires and trigger the Oracle dialogue.
+[C1177](../evidence/gow1-athens-oracle-retry-rescue-c1177.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

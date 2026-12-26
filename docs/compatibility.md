@@ -777,6 +777,9 @@ O Reloaded retoma no patamar da segunda corda com 9 segundos
 na captura. No PCSX2, o salto rente à parede passa pelos
 espinhos com 33 segundos e preserva a retomada na trepadeira seguinte.
 [C1176](evidence/gow1-athens-oracle-retry-vines-c1176.json).
+A nova rota conclui o resgate nos dois runtimes. Ambos chegam
+à bacia antes de o tempo acabar e acionam a conversa com a Oráculo.
+[C1177](evidence/gow1-athens-oracle-retry-rescue-c1177.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

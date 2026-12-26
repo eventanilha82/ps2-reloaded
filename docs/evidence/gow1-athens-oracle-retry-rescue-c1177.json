@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "id": "C1177",
+  "date": "2026-12-26",
+  "base_commit": "ab8ae84a91f17877a0976fba6935f28598db23a1",
+  "parent": "docs/evidence/gow1-athens-oracle-retry-vines-c1176.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Complete the timed rescue on the fresh attempt in both retained runtime profiles.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "matched_controller_sequences": 2,
+  "verified_capture_hashes": 101,
+  "matched_landmarks": {
+    "flight-to-basin": {
+      "player_distance": 11.079324773843307,
+      "results": {
+        "native": {
+          "frame": 50711,
+          "span": 83,
+          "position": [
+            -93.41839599609375,
+            441.9442443847656,
+            -1444.3671875
+          ],
+          "stop": [
+            50712,
+            249509110686,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 26703,
+          "span": 83,
+          "position": [
+            -93.51605987548828,
+            437.3909606933594,
+            -1434.2672119140625
+          ],
+          "stop": [
+            26703,
+            131381641059,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "basin-landing": {
+      "player_distance": 10.11777497536818,
+      "results": {
+        "native": {
+          "frame": 50768,
+          "span": 57,
+          "position": [
+            -104.63572692871094,
+            337.1265869140625,
+            -1444.364990234375
+          ],
+          "stop": [
+            50769,
+            249789557521,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "frame": 26760,
+          "span": 57,
+          "position": [
+            -104.06560516357422,
+            337.1092529296875,
+            -1434.2633056640625
+          ],
+          "stop": [
+            26760,
+            131662087899,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "side_followups": {
+    "native": {
+      "rope2b": {
+        "frame": 50625,
+        "span": 141,
+        "position": [
+          124.62467956542969,
+          464.9164733886719,
+          -1397.752685546875
+        ],
+        "stop": [
+          50626,
+          249085980363,
+          "frame limit reached"
+        ]
+      },
+      "rope2d": {
+        "frame": 50628,
+        "span": 144,
+        "position": [
+          111.51343536376953,
+          557.9948120117188,
+          -1441.2669677734375
+        ],
+        "stop": [
+          50629,
+          249100740721,
+          "frame limit reached"
+        ]
+      },
+      "rope2e": {
+        "frame": 50634,
+        "span": 150,
+        "position": [
+          109.05870056152344,
+          562.0621948242188,
+          -1439.2950439453125
+        ],
+        "stop": [
+          50635,
+          249130261444,
+          "frame limit reached"
+        ]
+      },
+      "saveher": {
+        "frame": 50854,
+        "span": 86,
+        "position": [
+          -113.7346420288086,
+          337.1272888183594,
+          -1345.4788818359375
+        ],
+        "stop": [
+          50855,
+          250212687841,
+          "frame limit reached"
+        ]
+      },
+      "basin-rim": {
+        "frame": 50946,
+        "span": 92,
+        "position": [
+          -109.8535385131836,
+          337.9794006347656,
+          -1305.480224609375
+        ],
+        "stop": [
+          50947,
+          250665339237,
+          "frame limit reached"
+        ]
+      },
+      "rescue": {
+        "frame": 51330,
+        "span": 384,
+        "position": [
+          -109.8535385131836,
+          337.9794006347656,
+          -1305.480224609375
+        ],
+        "stop": [
+          51331,
+          252554665016,
+          "frame limit reached"
+        ]
+      },
+      "oracle-ok": {
+        "frame": 52050,
+        "span": 720,
+        "position": [
+          -109.8535385131836,
+          337.9794006347656,
+          -1305.480224609375
+        ],
+        "stop": [
+          52051,
+          256097151440,
+          "frame limit reached"
+        ]
+      }
+    },
+    "pcsx2": {
+      "wall3": {
+        "frame": 25223,
+        "span": 185,
+        "position": [
+          -249.34860229492188,
+          409.1202087402344,
+          -498.612060546875
+        ],
+        "stop": [
+          25223,
+          124099863459,
+          "frame limit reached"
+        ]
+      },
+      "gap3": {
+        "frame": 25443,
+        "span": 220,
+        "position": [
+          -131.30899047851562,
+          421.9793395996094,
+          -498.6493835449219
+        ],
+        "stop": [
+          25443,
+          125182289859,
+          "frame limit reached"
+        ]
+      },
+      "rope1c": {
+        "frame": 25819,
+        "span": 376,
+        "position": [
+          105.29145812988281,
+          572.90380859375,
+          -506.6988525390625
+        ],
+        "stop": [
+          25819,
+          127032254979,
+          "frame limit reached"
+        ]
+      },
+      "bend3": {
+        "frame": 26158,
+        "span": 339,
+        "position": [
+          270.13568115234375,
+          495.7430419921875,
+          -785.6217651367188
+        ],
+        "stop": [
+          26158,
+          128700175659,
+          "frame limit reached"
+        ]
+      },
+      "stone4": {
+        "frame": 26485,
+        "span": 327,
+        "position": [
+          259.52801513671875,
+          497.58148193359375,
+          -1233.340087890625
+        ],
+        "stop": [
+          26485,
+          130309054899,
+          "frame limit reached"
+        ]
+      },
+      "rope2c": {
+        "frame": 26620,
+        "span": 135,
+        "position": [
+          110.47270202636719,
+          553.4099731445312,
+          -1431.9384765625
+        ],
+        "stop": [
+          26620,
+          130973271099,
+          "frame limit reached"
+        ]
+      },
+      "basin-rim": {
+        "frame": 26932,
+        "span": 172,
+        "position": [
+          -108.8531494140625,
+          337.9967041015625,
+          -1304.154296875
+        ],
+        "stop": [
+          26932,
+          132508349193,
+          "frame limit reached"
+        ]
+      },
+      "oracle-ok": {
+        "frame": 28036,
+        "span": 1104,
+        "position": [
+          -108.8531494140625,
+          337.9967041015625,
+          -1304.154296875
+        ],
+        "stop": [
+          28036,
+          137940161673,
+          "frame limit reached"
+        ]
+      }
+    }
+  },
+  "visual_checks": {
+    "basin_landing": {
+      "native": {
+        "member": "native/oracle-native-basin2/frame_50760.ppm",
+        "seconds": 4
+      },
+      "pcsx2": {
+        "member": "pcsx2/oracle-ref-basin2/God of War_frame26736.png",
+        "seconds": 5
+      }
+    },
+    "oracle_dialogue_after_rescue": {
+      "native": {
+        "member": "native/oracle-native-oracle-ok/frame_52046.ppm"
+      },
+      "pcsx2": {
+        "member": "pcsx2/oracle-ref-oracle-ok/God of War_frame27873.png"
+      }
+    }
+  },
+  "neutral_frames_after_basin_rim_stop": {
+    "native": 1104,
+    "pcsx2": 1104
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-native-oracle-ok": {
+        "member": "native/oracle-native-oracle-ok/end.state",
+        "sha256": "55362a19b98a4ac7046f81a8fc7b35b2175f020061e2ad1cb5849e1eca96d983",
+        "bytes": 44462955,
+        "frame": 52050
+      }
+    },
+    "pcsx2": {
+      "oracle-ref-oracle-ok": {
+        "member": "pcsx2/oracle-ref-oracle-ok/reference-end.p2s",
+        "sha256": "5e3d7a24663ac3733a035817c5724a75fe0dd4d544d0bb984872ca8a25669d4f",
+        "bytes": 16746721,
+        "frame": 28036
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1177-oracle-retry-rescue/C1177-oracle-retry-rescue-proof.zip",
+    "sha256": "2391ff48823ed335bce0ae42faccca04f8af900ac85949c4130ab65c77a8f460",
+    "bytes": 46904332,
+    "members": 37
+  },
+  "replay": [
+    "Keep C1176 and its prerequisites, including the C1156 replay driver and C1167 seal.py helper.",
+    "Copy route.py, seal.py, selection.json and the named plans from method/ of the C1177 proof into a fresh sibling case under .work/m5-hydra-phase/2026-12-20/.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 1152 --reserve-mib 18432 --prefix ps2-c1177-oracle. and then python3 -B <case>/route.py prepare.",
+    "For each runtime, run python3 -B <case>/route.py <side> <plan> in the order in selection.json. Reloaded uses the rope2d result as its jump-off checkpoint. PCSX2 starts on the vines beyond the spikes.",
+    "Run python3 -B <case>/seal.py to check schedules, state chains, landmarks, stops and capture hashes."
+  ],
+  "limits": [
+    "Both runtimes trigger the successful rescue. The captured timer values are from the individual basin-landing images.",
+    "The player position fields stay fixed from the rim stop into the dialogue. They do not measure actor motion or synchronization inside the cutscene.",
+    "The persistent save and full campaign remain open. This is an offline headless test with test audio."
+  ]
+}
