@@ -1691,6 +1691,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   dois runtimes. Quatro variações de tempo no PCSX2 também terminam em
   queda. A divergência segue aberta.
   [C1163](evidence/gow1-athens-oracle-second-wheel-c1163.json).
+  No C1164, aos 24 quadros os runtimes têm 20,24 unidades de separação
+  lateral e 0,014 de diferença de altura. Aos 45, o PCSX2 mantém a
+  posição lateral da amostra anterior e perde altura. A execução
+  contínua de 242 quadros reproduz a diferença no ponto final do salto.
+  [C1164](evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

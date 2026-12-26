@@ -1681,6 +1681,11 @@ open while independent work may continue.
   in PCSX2. A control attempt drops Kratos in both runtimes. Four alternate
   PCSX2 timings also end in falls. The discrepancy remains open.
   [C1163](../evidence/gow1-athens-oracle-second-wheel-c1163.json).
+  In C1164, the runtimes are 20.24 units apart laterally at frame 24,
+  with a height difference of 0.014. At frame 45, PCSX2 has the same
+  lateral position as its earlier sample and loses height. An
+  uninterrupted 242-frame replay reproduces the difference at the end
+  of the jump sample. [C1164](../evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

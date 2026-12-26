@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "id": "C1164",
+  "date": "2026-12-26",
+  "base_commit": "975d8abb86d0a943d4d73cd1a55e3c09c7ec3179",
+  "parent": "docs/evidence/gow1-athens-oracle-second-wheel-c1163.json",
+  "replay_input": "docs/evidence/gow1-athens-oracle-timed-first-wheel-c1162.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Locate the second-wheel jump divergence in matched elapsed-frame samples and check it without restoring the intermediate ledge checkpoint.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 5,
+  "verified_capture_hashes": 37,
+  "intermediate_cut_elapsed_frames": [
+    24,
+    45,
+    70
+  ],
+  "continuous_replay_total_frames": 242,
+  "observations": {
+    "garden-wheel-two-edge": {
+      "native": {
+        "saved_frame": 42836,
+        "position": [
+          -300.14886474609375,
+          312.406005859375,
+          -1094.1502685546875
+        ],
+        "health": 50,
+        "stop": [
+          42837,
+          210763165686,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18853,
+        "position": [
+          -300.1488342285156,
+          312.4770812988281,
+          -1094.4093017578125
+        ],
+        "health": 53,
+        "stop": [
+          18853,
+          92758699059,
+          "frame limit reached"
+        ]
+      },
+      "native_minus_reference_xyz": [
+        -3.0517578125e-05,
+        -0.071075439453125,
+        0.259033203125
+      ]
+    },
+    "garden-wheel-cut-24": {
+      "native": {
+        "saved_frame": 42860,
+        "position": [
+          -300.14886474609375,
+          328.2500305175781,
+          -1053.8990478515625
+        ],
+        "health": 50,
+        "stop": [
+          42861,
+          210881248562,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18877,
+        "position": [
+          -300.1485595703125,
+          328.2359313964844,
+          -1074.14306640625
+        ],
+        "health": 53,
+        "stop": [
+          18877,
+          92876781939,
+          "frame limit reached"
+        ]
+      },
+      "native_minus_reference_xyz": [
+        -0.00030517578125,
+        0.01409912109375,
+        20.2440185546875
+      ]
+    },
+    "garden-wheel-cut-45": {
+      "native": {
+        "saved_frame": 42881,
+        "position": [
+          -300.14886474609375,
+          283.2816162109375,
+          -1019.4528198242188
+        ],
+        "health": 50,
+        "stop": [
+          42882,
+          210984571082,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18898,
+        "position": [
+          -300.1474914550781,
+          264.6587829589844,
+          -1074.14306640625
+        ],
+        "health": 53,
+        "stop": [
+          18898,
+          92980104459,
+          "frame limit reached"
+        ]
+      },
+      "native_minus_reference_xyz": [
+        -0.001373291015625,
+        18.622833251953125,
+        54.69024658203125
+      ]
+    },
+    "garden-wheel-cut-70": {
+      "native": {
+        "saved_frame": 42906,
+        "position": [
+          -300.1488342285156,
+          279.7711181640625,
+          -1017.7814331054688
+        ],
+        "health": 50,
+        "stop": [
+          42907,
+          211107574087,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18923,
+        "position": [
+          -286.9522705078125,
+          65.11597442626953,
+          -1024.5386962890625
+        ],
+        "health": 53,
+        "stop": [
+          18923,
+          93103107459,
+          "frame limit reached"
+        ]
+      },
+      "native_minus_reference_xyz": [
+        -13.196563720703125,
+        214.65514373779297,
+        6.75726318359375
+      ]
+    },
+    "garden-wheel-live-70": {
+      "native": {
+        "saved_frame": 42906,
+        "position": [
+          -300.1488342285156,
+          279.7711181640625,
+          -1017.7814331054688
+        ],
+        "health": 50,
+        "stop": [
+          42907,
+          211107574087,
+          "frame limit reached"
+        ]
+      },
+      "pcsx2": {
+        "saved_frame": 18923,
+        "position": [
+          -286.9480895996094,
+          65.0358657836914,
+          -1024.5350341796875
+        ],
+        "health": 53,
+        "stop": [
+          18923,
+          93103107459,
+          "frame limit reached"
+        ]
+      },
+      "native_minus_reference_xyz": [
+        -13.20074462890625,
+        214.7352523803711,
+        6.75360107421875
+      ]
+    }
+  },
+  "distance_from_cut_70_to_continuous_by_runtime": {
+    "native": 0.0,
+    "pcsx2": 0.08030121826091559
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "garden-wheel-two-edge": {
+        "member": "native/garden-wheel-two-edge/end.state",
+        "sha256": "a159201dfd2e0640f4453bbc2852622dfe2f2b7944f2c160cf41bd323d6514d1",
+        "bytes": 45507812,
+        "frame": 42836
+      },
+      "garden-wheel-cut-24": {
+        "member": "native/garden-wheel-cut-24/end.state",
+        "sha256": "98c531a1b8332a7769ebfad27259d678cec535951ab4ac18f179b59659c47483",
+        "bytes": 45486088,
+        "frame": 42860
+      }
+    },
+    "pcsx2": {
+      "garden-wheel-two-edge": {
+        "member": "pcsx2/garden-wheel-two-edge/reference-end.p2s",
+        "sha256": "429617f7c2bb4108775ff7b05d6e144be1e3d352bbeb06b76dc3252f1303859d",
+        "bytes": 15703954,
+        "frame": 18853
+      },
+      "garden-wheel-cut-24": {
+        "member": "pcsx2/garden-wheel-cut-24/reference-end.p2s",
+        "sha256": "55536d7906042dcd9462dd02db7b3d4cc5a6ee34f92bd234915d2d6f72604af3",
+        "bytes": 15681667,
+        "frame": 18877
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1164-oracle-jump-onset/C1164-oracle-jump-onset-proof.zip",
+    "sha256": "776e378093585b55644ad94dc9886e23fdb2de397d5799f1fd0f1c9963c45f40",
+    "bytes": 79976622,
+    "members": 57
+  },
+  "replay": [
+    "Keep the C1162 case and its predecessors at the paths recorded in the archived methods. The C1163 evidence records the initial ledge position for comparison.",
+    "Create a fresh case beside C1162 under .work/m5-hydra-phase/2026-12-20/. Copy route.py, seal.py, selection.json, jump-onset.json and continuous-jump.json from method/ in the C1164 proof.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 768 --reserve-mib 18432 --prefix ps2-c1164-oracle. and then python3 -B <case>/route.py prepare.",
+    "For native and pcsx2, run python3 -B <case>/route.py <side> jump-onset and python3 -B <case>/route.py <side> continuous-jump. Run python3 -B <case>/seal.py to verify captures, stops, positions and checkpoints."
+  ],
+  "limits": [
+    "The frame samples locate the spatial difference. The frame of first divergence and the cause remain open.",
+    "The uninterrupted control starts from the earlier first-wheel checkpoint. The two paths share the same elapsed frames through the 70-frame jump endpoint.",
+    "The replays render headless with test audio. The remaining timed route, rescue and next persistent save stay open."
+  ]
+}

@@ -736,6 +736,9 @@ nos dois runtimes. [C1162](evidence/gow1-athens-oracle-timed-first-wheel-c1162.j
 Na segunda roda, o mesmo salto alcança a trepadeira seguinte no Reloaded
 e termina em queda no PCSX2.
 [C1163](evidence/gow1-athens-oracle-second-wheel-c1163.json).
+A diferença aparece na amostra de 24 quadros e reaparece em um replay
+sem retomada no meio da sequência.
+[C1164](evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
