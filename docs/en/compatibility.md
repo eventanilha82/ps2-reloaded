@@ -795,6 +795,11 @@ From the two menu loads, the same inputs take Kratos across the
 statue bridge and down the spiral stairs to the flooded floor at
 the sewer entrance. Both final states are retained.
 [C1182](../evidence/gow1-suicide-bluff-sewer-entry-c1182.json).
+In *The Sewers of Athens*, both enter the corridor and reach the gate
+with the same inputs. The first encounter costs five health points
+in Reloaded and seven in PCSX2. Reloaded double-jumps onto the gallery
+above the gate. PCSX2 reaches it after adjusting the approach.
+[C1184](../evidence/gow1-sewers-upper-gallery-c1184.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

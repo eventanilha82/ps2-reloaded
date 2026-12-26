@@ -1,0 +1,518 @@
+{
+  "schema": 1,
+  "id": "C1184",
+  "date": "2026-12-26",
+  "base_commit": "27ef263d2f1c563e5a3f41775ec840d6d4db3398",
+  "parent": "docs/evidence/gow1-suicide-bluff-sewer-entry-c1182.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. From the flooded floor to the upper sewer gallery, including the chapter title, the first enemy contact and the climb above the barred gate.",
+  "preserved_card_sha256": {
+    "native": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a",
+    "pcsx2": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+  },
+  "original_input_metadata_preserved": true,
+  "same_inputs_first_damage": {
+    "native": {
+      "before": 53,
+      "after": 48
+    },
+    "pcsx2": {
+      "before": 50,
+      "after": 43
+    },
+    "position_distance_after_626_frames": 99.54197237559214
+  },
+  "barred_gate": {
+    "same_jump_sequence": {
+      "native_height": 87.54351043701172,
+      "pcsx2_height": -23.996395111083984
+    },
+    "pcsx2_adjusted_approach_height": 72.00433349609375
+  },
+  "matched_sequences": {
+    "arch-jump": 0.002090204356234539,
+    "passage-in": 1.8611360097854532,
+    "sewer-turn": 0.101884334189701,
+    "channel-walk": 99.54197237559214,
+    "channel-bend": 48.15131631665382,
+    "grate-climb": 277.7624341876176
+  },
+  "observations": {
+    "native": {
+      "arch-jump": {
+        "anchor": "sewer-floor",
+        "frame": 7731,
+        "stop": [
+          7732,
+          38042353087,
+          "frame limit reached"
+        ],
+        "position": [
+          -1824.947509765625,
+          8.322181701660156,
+          466.8087158203125
+        ],
+        "health_before": 53,
+        "health_after": 53,
+        "span": 318,
+        "presses": [
+          "42:cross:8",
+          "64:cross:8"
+        ],
+        "axes": [
+          "1:lx:255:287"
+        ],
+        "seed_sha256": "c83e81c0031fedf79658e558c547d6ebc6dc84d2548bdd58380b77f9ec748ca9",
+        "state_sha256": "7238bbc5ab1d55398f51fff632b39d36d1c4280dbfffd952848f26bb29d739da",
+        "preview": "native/arch-jump/frame_07722.ppm"
+      },
+      "passage-in": {
+        "anchor": "arch-jump",
+        "frame": 8337,
+        "stop": [
+          8338,
+          41023945803,
+          "frame limit reached"
+        ],
+        "position": [
+          -1795.1695556640625,
+          -23.996957778930664,
+          -450.71087646484375
+        ],
+        "health_before": 53,
+        "health_after": 53,
+        "span": 606,
+        "presses": [],
+        "axes": [
+          "1:ly:0:571"
+        ],
+        "seed_sha256": "7238bbc5ab1d55398f51fff632b39d36d1c4280dbfffd952848f26bb29d739da",
+        "state_sha256": "0c990967b49a1961f2a73be6f6cfab91cbe9a6616283ac12bbf75635dec87295",
+        "preview": "native/passage-in/frame_07956.ppm"
+      },
+      "sewer-turn": {
+        "anchor": "passage-in",
+        "frame": 8973,
+        "stop": [
+          8974,
+          44153142126,
+          "frame limit reached"
+        ],
+        "position": [
+          -1794.4656982421875,
+          -12.596783638000488,
+          -724.4779663085938
+        ],
+        "health_before": 53,
+        "health_after": 53,
+        "span": 636,
+        "presses": [],
+        "axes": [
+          "1:lx:0:160",
+          "161:ly:0:438"
+        ],
+        "seed_sha256": "0c990967b49a1961f2a73be6f6cfab91cbe9a6616283ac12bbf75635dec87295",
+        "state_sha256": "c041a481ce9f0c9ccce9e85e00a9ebfc8ab3d535a1367caa19def4ae4abee80a",
+        "preview": "native/sewer-turn/frame_08944.ppm"
+      },
+      "channel-walk": {
+        "anchor": "sewer-turn",
+        "frame": 9599,
+        "stop": [
+          9600,
+          47233137246,
+          "frame limit reached"
+        ],
+        "position": [
+          -2409.751220703125,
+          -23.994314193725586,
+          -570.9094848632812
+        ],
+        "health_before": 53,
+        "health_after": 48,
+        "span": 626,
+        "presses": [],
+        "axes": [
+          "1:lx:34:86",
+          "87:ly:0:502"
+        ],
+        "seed_sha256": "c041a481ce9f0c9ccce9e85e00a9ebfc8ab3d535a1367caa19def4ae4abee80a",
+        "state_sha256": "a5f1593e633dfa20d4a942875adb05428ec03a97581fdc85f4decc86f267e2a9",
+        "preview": "native/channel-walk/frame_09324.ppm"
+      },
+      "channel-bend": {
+        "anchor": "channel-walk",
+        "frame": 10293,
+        "stop": [
+          10294,
+          50647700525,
+          "frame limit reached"
+        ],
+        "position": [
+          -2611.947509765625,
+          -23.99880599975586,
+          -917.1835327148438
+        ],
+        "health_before": 48,
+        "health_after": 39,
+        "span": 694,
+        "presses": [],
+        "axes": [
+          "1:ly:0:650",
+          "1:lx:170:240"
+        ],
+        "seed_sha256": "a5f1593e633dfa20d4a942875adb05428ec03a97581fdc85f4decc86f267e2a9",
+        "state_sha256": "76dfffe507207138c4445d6c9864a1bf88c1b8de351dcf73179589cfe787cca5",
+        "preview": "native/channel-bend/frame_10235.ppm"
+      },
+      "grate-climb": {
+        "anchor": "channel-bend",
+        "frame": 10703,
+        "stop": [
+          10704,
+          52664949723,
+          "frame limit reached"
+        ],
+        "position": [
+          -2634.121337890625,
+          87.54351043701172,
+          -1186.94384765625
+        ],
+        "health_before": 39,
+        "health_after": 39,
+        "span": 410,
+        "presses": [
+          "10:cross:6",
+          "32:cross:6",
+          "86:cross:6",
+          "108:cross:6",
+          "158:cross:6",
+          "180:cross:6",
+          "230:cross:6",
+          "252:cross:6"
+        ],
+        "axes": [
+          "1:ly:0:366",
+          "1:lx:158:100"
+        ],
+        "seed_sha256": "76dfffe507207138c4445d6c9864a1bf88c1b8de351dcf73179589cfe787cca5",
+        "state_sha256": "cedaeedbc37f5c1791d6c70e051fa3bca1e6dd4f378d0f7ad9a97e6c0a71abea",
+        "preview": "native/grate-climb/frame_10676.ppm"
+      },
+      "native-upper": {
+        "anchor": "grate-climb",
+        "frame": 11193,
+        "stop": [
+          11194,
+          55075808523,
+          "frame limit reached"
+        ],
+        "position": [
+          -2742.8330078125,
+          72.52566528320312,
+          -1776.37353515625
+        ],
+        "health_before": 39,
+        "health_after": 39,
+        "span": 490,
+        "presses": [],
+        "axes": [
+          "1:ly:0:452"
+        ],
+        "seed_sha256": "cedaeedbc37f5c1791d6c70e051fa3bca1e6dd4f378d0f7ad9a97e6c0a71abea",
+        "state_sha256": "e8358c257ddafeafaaaf83c14a67d86742b9a6f478d12f9da5ca6043b39d50a1",
+        "preview": "native/native-upper/frame_11070.ppm"
+      },
+      "native-sewer-bend": {
+        "anchor": "native-upper",
+        "frame": 11901,
+        "stop": [
+          11902,
+          58559253487,
+          "frame limit reached"
+        ],
+        "position": [
+          -3116.47314453125,
+          72.86515808105469,
+          -1730.4010009765625
+        ],
+        "health_before": 39,
+        "health_after": 39,
+        "span": 708,
+        "presses": [],
+        "axes": [
+          "1:ly:0:661",
+          "1:lx:87:150"
+        ],
+        "seed_sha256": "e8358c257ddafeafaaaf83c14a67d86742b9a6f478d12f9da5ca6043b39d50a1",
+        "state_sha256": "a2bcc9cb3c44ba7e61c74b538e6f03adfd4048a7ad20e5a63911eb9fb30266d7",
+        "preview": "native/native-sewer-bend/frame_11800.ppm"
+      }
+    },
+    "pcsx2": {
+      "arch-jump": {
+        "anchor": "sewer-floor",
+        "frame": 7731,
+        "stop": [
+          7731,
+          38037123111,
+          "frame limit reached"
+        ],
+        "position": [
+          -1824.9459228515625,
+          8.322637557983398,
+          466.80743408203125
+        ],
+        "health_before": 50,
+        "health_after": 50,
+        "span": 318,
+        "presses": [
+          "42:cross:8",
+          "64:cross:8"
+        ],
+        "axes": [
+          "1:lx:255:287"
+        ],
+        "seed_sha256": "318cbfb15d091e5a54d5da0533c304c449f0a3016fdf23e5fa1298e241827c38",
+        "state_sha256": "8fc4fb4bb41edc24fa171d0b2a99c888252d5cd1350538850f7e74a121a8dc65",
+        "preview": "pcsx2/arch-jump/God of War_frame07722.png"
+      },
+      "passage-in": {
+        "anchor": "arch-jump",
+        "frame": 8337,
+        "stop": [
+          8337,
+          41018715831,
+          "frame limit reached"
+        ],
+        "position": [
+          -1794.7698974609375,
+          -23.996990203857422,
+          -452.5285949707031
+        ],
+        "health_before": 50,
+        "health_after": 50,
+        "span": 606,
+        "presses": [],
+        "axes": [
+          "1:ly:0:571"
+        ],
+        "seed_sha256": "8fc4fb4bb41edc24fa171d0b2a99c888252d5cd1350538850f7e74a121a8dc65",
+        "state_sha256": "249f58c3e659ac7e94c6bf4bd18cffb6fe48afbcc15ebac66f78b3413791497a",
+        "preview": "pcsx2/passage-in/God of War_frame07956.png"
+      },
+      "sewer-turn": {
+        "anchor": "passage-in",
+        "frame": 8973,
+        "stop": [
+          8973,
+          44147912151,
+          "frame limit reached"
+        ],
+        "position": [
+          -1794.5640869140625,
+          -12.606836318969727,
+          -724.50244140625
+        ],
+        "health_before": 50,
+        "health_after": 50,
+        "span": 636,
+        "presses": [],
+        "axes": [
+          "1:lx:0:160",
+          "161:ly:0:438"
+        ],
+        "seed_sha256": "249f58c3e659ac7e94c6bf4bd18cffb6fe48afbcc15ebac66f78b3413791497a",
+        "state_sha256": "d7c8da8b9f51d1d7d23a3798f745890c408ce424f01d36638c18b5987b33da88",
+        "preview": "pcsx2/sewer-turn/God of War_frame08944.png"
+      },
+      "channel-walk": {
+        "anchor": "sewer-turn",
+        "frame": 9599,
+        "stop": [
+          9599,
+          47227907271,
+          "frame limit reached"
+        ],
+        "position": [
+          -2408.61865234375,
+          -23.146860122680664,
+          -670.44140625
+        ],
+        "health_before": 50,
+        "health_after": 43,
+        "span": 626,
+        "presses": [],
+        "axes": [
+          "1:lx:34:86",
+          "87:ly:0:502"
+        ],
+        "seed_sha256": "d7c8da8b9f51d1d7d23a3798f745890c408ce424f01d36638c18b5987b33da88",
+        "state_sha256": "fe34a7bcf9e6c8172d1949015fb8facea8567a6bfd6526262c5639d82b84a49c",
+        "preview": "pcsx2/channel-walk/God of War_frame09324.png"
+      },
+      "channel-bend": {
+        "anchor": "channel-walk",
+        "frame": 10293,
+        "stop": [
+          10293,
+          50642470551,
+          "frame limit reached"
+        ],
+        "position": [
+          -2641.529541015625,
+          -24.00005531311035,
+          -955.1763305664062
+        ],
+        "health_before": 43,
+        "health_after": 34,
+        "span": 694,
+        "presses": [],
+        "axes": [
+          "1:ly:0:650",
+          "1:lx:170:240"
+        ],
+        "seed_sha256": "fe34a7bcf9e6c8172d1949015fb8facea8567a6bfd6526262c5639d82b84a49c",
+        "state_sha256": "7b397f6f40c650f14968fe97674d5db33220a84b1a0c93e18477e21da29de868",
+        "preview": "pcsx2/channel-bend/God of War_frame10235.png"
+      },
+      "grate-climb": {
+        "anchor": "channel-bend",
+        "frame": 10703,
+        "stop": [
+          10703,
+          52659719751,
+          "frame limit reached"
+        ],
+        "position": [
+          -2589.625,
+          -23.996395111083984,
+          -936.4824829101562
+        ],
+        "health_before": 34,
+        "health_after": 31,
+        "span": 410,
+        "presses": [
+          "10:cross:6",
+          "32:cross:6",
+          "86:cross:6",
+          "108:cross:6",
+          "158:cross:6",
+          "180:cross:6",
+          "230:cross:6",
+          "252:cross:6"
+        ],
+        "axes": [
+          "1:ly:0:366",
+          "1:lx:158:100"
+        ],
+        "seed_sha256": "7b397f6f40c650f14968fe97674d5db33220a84b1a0c93e18477e21da29de868",
+        "state_sha256": "771cb05682aa2d18ac2a6d916b4cb75c634be5a1265584f53f0752aafd2f6c19",
+        "preview": "pcsx2/grate-climb/God of War_frame10540.png"
+      },
+      "ref-grate-align": {
+        "anchor": "grate-climb",
+        "frame": 11069,
+        "stop": [
+          11069,
+          54460483671,
+          "frame limit reached"
+        ],
+        "position": [
+          -2582.698974609375,
+          72.00433349609375,
+          -1019.4640502929688
+        ],
+        "health_before": 31,
+        "health_after": 31,
+        "span": 366,
+        "presses": [
+          "58:cross:6",
+          "75:cross:6",
+          "138:cross:6",
+          "155:cross:6",
+          "218:cross:6",
+          "235:cross:6"
+        ],
+        "axes": [
+          "1:lx:255:44",
+          "45:ly:0:285"
+        ],
+        "seed_sha256": "771cb05682aa2d18ac2a6d916b4cb75c634be5a1265584f53f0752aafd2f6c19",
+        "state_sha256": "73c848fa3f69c4916394d86b96e230a73dec2406361d61831a6883b706315b4d",
+        "preview": "pcsx2/ref-grate-align/God of War_frame11008.png"
+      },
+      "ref-upper": {
+        "anchor": "ref-grate-align",
+        "frame": 11693,
+        "stop": [
+          11693,
+          57530638551,
+          "frame limit reached"
+        ],
+        "position": [
+          -2627.065185546875,
+          72.41827392578125,
+          -1715.3687744140625
+        ],
+        "health_before": 31,
+        "health_after": 28,
+        "span": 624,
+        "presses": [],
+        "axes": [
+          "1:ly:0:582"
+        ],
+        "seed_sha256": "73c848fa3f69c4916394d86b96e230a73dec2406361d61831a6883b706315b4d",
+        "state_sha256": "8c78e22783cda5953bdfbd9016f9f62620e56a8ba439aa26e1ec75dc0cfa7f86",
+        "preview": "pcsx2/ref-upper/God of War_frame11648.png"
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "native-sewer-bend": {
+        "member": "native/native-sewer-bend/end.state",
+        "sha256": "a2bcc9cb3c44ba7e61c74b538e6f03adfd4048a7ad20e5a63911eb9fb30266d7",
+        "bytes": 44455637,
+        "frame": 11901
+      }
+    },
+    "pcsx2": {
+      "ref-upper": {
+        "member": "pcsx2/ref-upper/reference-end.p2s",
+        "sha256": "8c78e22783cda5953bdfbd9016f9f62620e56a8ba439aa26e1ec75dc0cfa7f86",
+        "bytes": 18055453,
+        "frame": 11693
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1184-sewers-of-athens/C1184-sewers-of-athens-proof.zip",
+    "sha256": "0093b1832f2f93bd0d14a67f117b3fb0a2cccd3dd277d58b285d9bb4a08835be",
+    "bytes": 47190797,
+    "members": 33
+  },
+  "reproduction": [
+    "Create a clean sibling of the retained C1184 case and copy only the Python scripts and route plans from method/ in the proof. Keep the C1180 and C1182 ZIPs, the C1182 source.json and route.py, and the inherited replay directories at the recorded locations.",
+    "Use scripts/validation_scratch.py to reserve scratch.json with a 1100 MiB budget, an 18432 MiB free-space reserve and prefix ps2-c1184-sewers. Run python3 -B route.py prepare.",
+    "Replay PAIRED scenarios in order on both runtimes, then apply each side\u2019s EXTRA plans in order. Use python3 -B route.py SIDE PLAN and seal with python3 -B seal.py."
+  ],
+  "limits": [
+    "The first combat approach takes different damage and ends at different positions. The side-specific gate and gallery replays demonstrate progression, with exact damage and timing parity still in validation.",
+    "The sewer exit and full campaigns are outside this observation."
+  ]
+}

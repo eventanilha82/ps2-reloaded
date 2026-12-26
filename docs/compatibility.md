@@ -794,6 +794,11 @@ A partir das duas cargas, a mesma sequência de comandos leva Kratos
 pela ponte da estátua e pela escada em espiral até o piso alagado
 da entrada dos esgotos. Os dois estados finais foram preservados.
 [C1182](evidence/gow1-suicide-bluff-sewer-entry-c1182.json).
+Em *The Sewers of Athens*, os dois entram no corredor e chegam à grade
+com a mesma sequência. No primeiro encontro, o medidor cai cinco pontos
+no Reloaded e sete no PCSX2. O Reloaded sobe sobre a grade com o salto
+duplo. O PCSX2 chega à mesma galeria após ajustar a aproximação.
+[C1184](evidence/gow1-sewers-upper-gallery-c1184.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
