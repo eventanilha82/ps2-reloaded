@@ -1906,6 +1906,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   seguinte, as posições junto ao baú ficam a menos de 0,001 unidade uma
   da outra, com a vida e a magia da entrada. A recarga segue em aberto.
   [C1241](evidence/gow1-desert-temple-conveyor-c1241.json).
+  O C1248 retoma os dois estados da alcova e volta à esteira com
+  comandos iguais. O bloco chega ao piso da esteira no Reloaded e fica
+  na posição da alcova nas amostras do PCSX2. Os checkpoints preservam
+  esse estágio para a próxima tentativa de subida ao patamar.
+  [C1248](evidence/gow1-desert-temple-conveyor-return-c1248.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

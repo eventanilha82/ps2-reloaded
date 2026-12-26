@@ -901,6 +901,12 @@ the conveyor, move the block and break the grab. PCSX2 reaches the
 alcove first. After the next segment, the positions by the chest are
 less than 0.001 units apart. The retained checkpoints precede the refill attempt.
 [C1241](../evidence/gow1-desert-temple-conveyor-c1241.json).
+
+In C1248, matching inputs take both runtimes from the alcove back to
+the conveyor floor. The block descends and moves in Reloaded. The sampled
+block position stays in the alcove in PCSX2. Both continuation states
+are retained. The refill and ascent to the ledge remain in validation.
+[C1248](../evidence/gow1-desert-temple-conveyor-return-c1248.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

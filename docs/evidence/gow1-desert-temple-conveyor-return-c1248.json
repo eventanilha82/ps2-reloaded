@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "id": "C1248",
+  "date": "2026-12-26",
+  "scope": "GoW I SCUS-97399, return from the C1241 chest alcove to the conveyor in Reloaded and PCSX2.",
+  "parent": "docs/evidence/gow1-desert-temple-conveyor-c1241.json",
+  "inputs": {
+    "starting_states": {
+      "native": {
+        "frame": 6710,
+        "position": [
+          2767.489990234375,
+          275.8919372558594,
+          6827.91064453125
+        ],
+        "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+        "health": 19,
+        "state_sha256": "a12067cd340a6bbb21978bae82adb42a107e530393f91ec572420e78f5a552b4"
+      },
+      "reference": {
+        "frame": 6740,
+        "position": [
+          2767.4892578125,
+          275.89190673828125,
+          6827.91064453125
+        ],
+        "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+        "health": 21,
+        "state_sha256": "d8f48077c9bc6cc0b87df291a7f56b8f91b6f55f0eef9832a14a4c2d9e017923"
+      }
+    },
+    "memory_cards": "Resume each C1241 profile with the corresponding C1237 cross-loaded card.",
+    "runtimes": "The Reloaded and PCSX2 runners verified in C1241."
+  },
+  "same_input_segments": {
+    "push-to-belt": {
+      "inputs": {
+        "frames": 205,
+        "axes": [
+          "2:ly:252:164"
+        ],
+        "presses": [
+          "4:l1:24",
+          "36:r2:151"
+        ]
+      },
+      "positions_distance": 24.448217,
+      "native": {
+        "frame": 6915,
+        "stop": [
+          6916,
+          34027535164,
+          "frame limit reached"
+        ],
+        "position": [
+          2770.015380859375,
+          274.06402587890625,
+          6732.74560546875
+        ],
+        "health": 17,
+        "preview": {
+          "member": "native/push-to-belt/screen.ppm",
+          "sha256": "d38378b85a0edf72dd89aa0db46be91b38fbd81abe86baa32b3afd4869071bb3",
+          "bytes": 2752528
+        }
+      },
+      "reference": {
+        "frame": 6945,
+        "stop": [
+          6945,
+          34169908791,
+          "frame limit reached"
+        ],
+        "position": [
+          2765.12255859375,
+          274.0639953613281,
+          6708.7919921875
+        ],
+        "health": 20,
+        "preview": {
+          "member": "reference/push-to-belt/screen.png",
+          "sha256": "ca5b4b00b1199c415489840a7d89ae3c82182213a2df1ce8e4eda4b654a945fe",
+          "bytes": 322916
+        }
+      }
+    },
+    "outside-grip": {
+      "inputs": {
+        "frames": 155,
+        "axes": [
+          "2:ly:3:65",
+          "82:ly:252:59"
+        ],
+        "presses": [
+          "65:r2:80"
+        ]
+      },
+      "positions_distance": 30.350516,
+      "native": {
+        "frame": 7070,
+        "stop": [
+          7071,
+          34790153761,
+          "frame limit reached"
+        ],
+        "position": [
+          2753.141845703125,
+          274.06402587890625,
+          6719.58935546875
+        ],
+        "health": 17
+      },
+      "reference": {
+        "frame": 7100,
+        "stop": [
+          7100,
+          34932527391,
+          "frame limit reached"
+        ],
+        "position": [
+          2725.012451171875,
+          274.0639953613281,
+          6730.986328125
+        ],
+        "health": 20
+      }
+    }
+  },
+  "continued_routes": {
+    "native": [
+      "push-to-belt",
+      "outside-grip",
+      "stone-on-belt",
+      "stone-right-flank",
+      "charged-side"
+    ],
+    "reference": [
+      "push-to-belt",
+      "outside-grip",
+      "ref-face-stone"
+    ]
+  },
+  "final_checkpoints": {
+    "native": {
+      "stage": "charged-side",
+      "frame": 7491,
+      "position": [
+        2714.95751953125,
+        274.06402587890625,
+        6695.80078125
+      ],
+      "stop": [
+        7492,
+        36861524284,
+        "frame limit reached"
+      ],
+      "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+      "health": 16,
+      "checkpoint": {
+        "member": "native/terminal/checkpoint.state",
+        "sha256": "f263f8642840e79e23fe87cf8b6e4a274f9342636fa660addcceb9f80cb6ea85",
+        "bytes": 45060746
+      },
+      "preview": {
+        "member": "native/terminal/screen.ppm",
+        "sha256": "cba05a9036e7bec79fdcd6469c718b8d84015b11105524c291ffc93837e96baf",
+        "bytes": 2752528
+      },
+      "stone_at_entry": [
+        2754.4853515625,
+        275.8919372558594,
+        6764.77001953125
+      ],
+      "stone_at_checkpoint": [
+        2722.8076171875,
+        274.06402587890625,
+        6725.76025390625
+      ],
+      "stone_displacement": [
+        -31.677734,
+        -1.827911,
+        -39.009766
+      ]
+    },
+    "reference": {
+      "stage": "ref-face-stone",
+      "frame": 7167,
+      "position": [
+        2731.589599609375,
+        274.8314208984375,
+        6726.50390625
+      ],
+      "stop": [
+        7167,
+        35262175431,
+        "frame limit reached"
+      ],
+      "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+      "health": 20,
+      "checkpoint": {
+        "member": "reference/terminal/checkpoint.p2s",
+        "sha256": "a4fb031a482b33d0799fd6b128ed7dbdb55a1ef3292a6bb7065db5241129afe5",
+        "bytes": 16752404
+      },
+      "preview": {
+        "member": "reference/terminal/screen.png",
+        "sha256": "cf8fb4c4cde536d424f90ff193a304693eaea551c1f089d1e53589b8b2e24fb1",
+        "bytes": 294835
+      },
+      "stone_at_entry": [
+        2754.4853515625,
+        275.89190673828125,
+        6764.76904296875
+      ],
+      "stone_at_checkpoint": [
+        2754.4853515625,
+        275.89190673828125,
+        6764.76904296875
+      ],
+      "stone_displacement": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "protected_input_stamps_unchanged": true,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1248-temple-conveyor-exit/C1248-temple-conveyor-exit-proof.zip",
+    "sha256": "6d6e2b231803b04f90286ba5d5103316bda9cd357a79093cc4b9bf28080864d8",
+    "bytes": 39221554,
+    "members": 81
+  },
+  "retention": {
+    "ram_arena_detached": true,
+    "ram_used_bytes_before_detach": 338251776,
+    "receipt": ".work/m5-hydra-phase/2026-12-26/C1248-temple-conveyor-exit/ram.retired.json"
+  },
+  "reproduction": [
+    "Verify the C1248 proof and extract only ram_arena.py, replay.py, survey.py, play_pair.py, steps.py and seal.py from method/ into a fresh sibling case beside C1241 and C1237. Generate fresh lease, source and release JSON files.",
+    "Run python3 -B ram_arena.py open and python3 -B replay.py prepare. The initial checks confirm both chest-alcove checkpoints, cards and runners.",
+    "Read frames, axes, presses and the parent stage from each run.json. Run turn-on-guards, push-to-belt and outside-grip using survey.pair with keep=True. Use steps.advance for a single-runtime stage with the same plan and with keep=True.",
+    "After ref-box-track, release the two push-to-belt anchors with play_pair.release. Run stone-on-belt and ref-face-stone, then recycle the two obsolete PCSX2 state files from turn-on-guards and ref-box-track.",
+    "Run stone-right-flank and ref-draw-stone. Release the Reloaded outside-grip and stone-on-belt anchors and recycle the obsolete PCSX2 ref-draw-stone state file. The method/released-*.json receipts show what was released. Verify the digest and the absence of open handles before recycling an obsolete state inside the RAM arena.",
+    "Run charged-side, stone-contact and ref-contact. Keep charged-side and ref-face-stone pinned as the terminal pair. Run python3 -B seal.py, verify the new proof, then run python3 -B ram_arena.py retire C1248-temple-conveyor-exit-proof.zip."
+  ],
+  "limits": [
+    "Same inputs return both profiles to the conveyor floor. Player positions and combat states differ at the resulting checkpoints.",
+    "The stone descends to conveyor height and shifts in Reloaded. It retains its alcove position in the observed PCSX2 continuation. The sampled stone values agree across the replicated transform copies in each retained checkpoint.",
+    "After outside-grip, the two routes use runtime-specific pad inputs. The chest refill, movement of the block through the entire conveyor and access to the upper platform remain open."
+  ]
+}
