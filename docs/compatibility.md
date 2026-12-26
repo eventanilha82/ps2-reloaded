@@ -841,6 +841,9 @@ novos e retornam ao ponto de save. [Cartão PCSX2](evidence/gow1-athens-battlegr
 Com os mesmos comandos relativos a partir dos checkpoints do C1202,
 Reloaded em Metal 2× e PCSX2 em software 1× cruzam a saída de Atenas.
 Os dois checkpoints finais ficam do lado do deserto. [C1217](evidence/gow1-desert-gate-c1217.json).
+O baú da passagem concede vida na fase verde e magia na azul nos dois
+runtimes. Os replays preservam os checkpoints com magia cheia antes de
+Atena. [C1225](evidence/gow1-desert-gate-supply-c1225.json).
 Os dois runtimes retomam a cena de Atena e recuperam o controle no
 deserto. Com os mesmos comandos, chegam à apresentação da primeira
 Sirene na escadaria. Cada um preserva um checkpoint do encontro.

@@ -1834,6 +1834,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   Ambos descem do mirante, cruzam o portão aberto e preservam um
   checkpoint jogável na entrada do Deserto das Almas Perdidas.
   [C1217](evidence/gow1-desert-gate-c1217.json).
+  O C1225 abre o baú logo após o portão nos dois runtimes. Na fase verde,
+  a vida sobe de 15 a 100. Na fase azul, a magia sobe de 1 a 100. Os dois
+  checkpoints da fase azul preservam a magia cheia antes da cena de Atena.
+  [C1225](evidence/gow1-desert-gate-supply-c1225.json).
   No C1218, ambos retomam durante a cena de Atena e voltam ao
   gameplay. Os mesmos comandos ao longo de 12.910 quadros levam
   à apresentação da primeira Sirene. As posições finais ficam a

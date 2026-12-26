@@ -1821,6 +1821,10 @@ open while independent work may continue.
   checkpoints with the same stick inputs. They descend from the
   overlook, cross the open gate and retain a playable checkpoint at
   the Desert of Lost Souls entrance. [C1217](../evidence/gow1-desert-gate-c1217.json).
+  C1225 opens the chest just beyond the gate in both runtimes. In the
+  green phase, health rises from 15 to 100. In the blue phase, magic rises
+  from 1 to 100. The blue-phase checkpoints preserve full magic before
+  the Athena scene. [C1225](../evidence/gow1-desert-gate-supply-c1225.json).
   In C1218, both runtimes restore during the Athena cutscene and
   return to gameplay. The same inputs across 12,910 frames lead to
   the first Siren introduction. The checkpoint positions are

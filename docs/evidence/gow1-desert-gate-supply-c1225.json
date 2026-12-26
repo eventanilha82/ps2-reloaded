@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "id": "C1225",
+  "date": "2026-12-26",
+  "base_commit": "37c4909a3ad35f02c1071904c85e679c96729f1a",
+  "scope": "GoW I SCUS-97399. The chest just past the Athens gate and before the Athena scene, on the qualified GS/Metal native profile and the same PCSX2 reference.",
+  "parent": "docs/evidence/gow1-desert-gate-c1217.json",
+  "native_profile": "docs/evidence/gow1-desert-metal-vu-aot-c1222.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "runtimes": {
+    "native": {
+      "renderer": "GS/Metal 2× headless",
+      "runner_sha256": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+      "origin_sha256": "be0c5111b222d435306386a6f6ac83be0452f8fba2004de5f3624d65b49bedce",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+    },
+    "reference": {
+      "renderer": "PCSX2 software 1×",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "approach": {
+    "parent_frame": 5180,
+    "branch_frame": 6243,
+    "start_health": 15,
+    "start_magic": 1,
+    "same_relative_input": true,
+    "opening_movement": [
+      "2:ly:0:26"
+    ]
+  },
+  "color_probe": {
+    "renderer": "native",
+    "green_frame": 6288,
+    "blue_frame": 6336,
+    "green": {
+      "pixels": {
+        "blue": 0,
+        "green": 413
+      },
+      "sha256": "4a381318f47b017596090be7c3b86f62528d8782117f84a715c956833e3d60f7"
+    },
+    "blue": {
+      "pixels": {
+        "blue": 1472,
+        "green": 0
+      },
+      "sha256": "516943f0ee5a33b78303a49aec0cc255668a886c0dc16d7d337b3fb987e8a442"
+    },
+    "proof_members": [
+      "color/frame_06288.ppm",
+      "color/frame_06336.ppm"
+    ]
+  },
+  "branches": {
+    "green": {
+      "affected_meter": "health",
+      "r2_relative_frame": 30,
+      "native": {
+        "start": 6243,
+        "end": 6510,
+        "stop": [
+          6511,
+          32034886565,
+          "frame limit reached"
+        ],
+        "position": [
+          2535.17626953125,
+          960.4890747070312,
+          -534.755615234375
+        ],
+        "preview": {
+          "member": "runs/native/native-open-gate-supply/screen.ppm",
+          "sha256": "1f5b49a8433e271c0878ac7751f1f9429f82bbeb17e9ad9ba7c0e212e43a581e",
+          "bytes": 2752528,
+          "frame": 6510
+        },
+        "health": 100,
+        "magic": 1
+      },
+      "reference": {
+        "start": 6243,
+        "end": 6510,
+        "stop": [
+          6510,
+          32029656591,
+          "frame limit reached"
+        ],
+        "position": [
+          2535.166015625,
+          960.4887084960938,
+          -534.7532958984375
+        ],
+        "preview": {
+          "member": "runs/reference/reference-open-gate-supply/screen.png",
+          "sha256": "a6b8e95d9fcdaaedafbbd542a0e0e7a056f2229d7678c054f8248a62afc3dc9b",
+          "bytes": 362267,
+          "frame": 6495
+        },
+        "health": 100,
+        "magic": 1
+      }
+    },
+    "blue": {
+      "affected_meter": "magic",
+      "r2_relative_frame": 94,
+      "native": {
+        "start": 6243,
+        "end": 6583,
+        "stop": [
+          6584,
+          32394055322,
+          "frame limit reached"
+        ],
+        "position": [
+          2535.17333984375,
+          960.4874267578125,
+          -534.7557373046875
+        ],
+        "preview": {
+          "member": "runs/native/native-blue-gate-supply/screen.ppm",
+          "sha256": "9aa8311195c00e0e79d1620ed3711fea7937f382074b00d4ecef34b13924e14a",
+          "bytes": 2752528,
+          "frame": 6583
+        },
+        "health": 15,
+        "magic": 100,
+        "checkpoint": {
+          "member": "runs/native/native-blue-gate-supply/checkpoint.state",
+          "sha256": "867755344e09f8982ea963d4b45819aec0f9b779007e6d1ef2e02839fd796500",
+          "bytes": 45683444,
+          "frame": 6583
+        }
+      },
+      "reference": {
+        "start": 6243,
+        "end": 6583,
+        "stop": [
+          6583,
+          32388825351,
+          "frame limit reached"
+        ],
+        "position": [
+          2535.163818359375,
+          960.4869995117188,
+          -534.7527465820312
+        ],
+        "preview": {
+          "member": "runs/reference/reference-blue-gate-supply/screen.png",
+          "sha256": "77f773b0531937b248d7795bdfa1fb00f26190ee17f7e43384c5b540bde53c94",
+          "bytes": 369681,
+          "frame": 6568
+        },
+        "health": 15,
+        "magic": 100,
+        "checkpoint": {
+          "member": "runs/reference/reference-blue-gate-supply/checkpoint.p2s",
+          "sha256": "5d90afbd284ef7395f393ceb27be3904f237f843999ef366176fd6b1b5a5857e",
+          "bytes": 13797726,
+          "frame": 6583
+        }
+      }
+    }
+  },
+  "position_difference_after_blue": 0.009989275546034399,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1225-desert-gate-supply/C1225-desert-gate-supply-proof.zip",
+    "bytes": 36562930,
+    "sha256": "7e97050c8f65a355ca792896ffbe830ecbcbc3ee20a982b4ffb20895feb29b2f",
+    "members": 117
+  },
+  "reproduction": [
+    "Verify C1225 and the C1217 and C1222 proofs. In a fresh sibling directory, restore method/ram_arena.py, method/replay.py and method/combat.py, plus the plans from runs/<side>/<label>/plan.json under their full labels. Preparation reads the C1221 source receipt, the retained C1143 profile, the C1217 helper and the verified C1202 card. Keep the local ISO and BIOS read-only.",
+    "Run python3 -B ram_arena.py open and python3 -B replay.py prepare, then use replay.py <side> <label> for the plans. Run gate-chest-reach as a no-movement control. For each side, begin gate-chest-step from the original checkpoint, then run walk-to-supply, face-supply and touch-supply. Pin each parent before its child.",
+    "Keep the arena within its 320 MiB limit. Recycle the input copies after each PCSX2 run. After verifying a successor, release both sides’ consumed gate-chest-step, walk-to-supply and face-supply anchors using combat.release(side, label) from the method directory. This verifies the hash, the owned arena and open handles. Retain both touch-supply anchors for the color branches.",
+    "Run both open-gate-supply plans for the green phase. Before the native color probe, pin and release the reference gate-chest-reach control and the native green outcome with the same helper, after checking their receipts. Run native-sample-supply-color without R2 from the pinned native touch-supply checkpoint. Its output uses the same native/end.state path as the green run.",
+    "Run <side>-blue-gate-supply from the same side’s pinned touch-supply checkpoint. Make the blue run the last of each side to retain its final state. Recycle verified reference input copies after each run. The archive contains both blue terminal states and representative green and blue captures."
+  ],
+  "limits": [
+    "Each branch opens the same chest once from the shared pre-opening checkpoint. The green and blue gains belong to separate replays.",
+    "The route ends before the Athena scene. The subsequent fights and temple access remain open.",
+    "Reference screenshots precede their guest snapshots by 15 frames. The acceptance scope is the observed chest interaction and state continuation."
+  ],
+  "storage": {
+    "ram_bytes": 335544320,
+    "ram_retirement_receipt": ".work/m5-hydra-phase/2026-12-26/C1225-desert-gate-supply/ram.retired.json"
+  }
+}

@@ -842,6 +842,9 @@ in fresh processes and spawn at the save point. [PCSX2 card](../evidence/gow1-at
 With the same relative controls from the C1202 checkpoints, Reloaded
 on Metal at 2× and PCSX2 in software at 1× cross the Athens exit.
 Both terminal checkpoints are on the desert side. [C1217](../evidence/gow1-desert-gate-c1217.json).
+The chest by the passage restores health in its green phase and magic in
+its blue phase in both runtimes. The replays retain the full-magic
+checkpoints before Athena. [C1225](../evidence/gow1-desert-gate-supply-c1225.json).
 Both runtimes resume the Athena cutscene and return control in the
 desert. With the same inputs they reach the first Siren introduction
 on the temple steps. Each retains an encounter checkpoint.
