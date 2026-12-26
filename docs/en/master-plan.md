@@ -1637,6 +1637,11 @@ open while independent work may continue.
   health in two jump sequences. Each runtime opens the other’s *The Path to the Oracle*
   save from the title menu in a fresh process. Both return to the balcony
   and preserve the loaded card hash. [C1149](../evidence/gow1-athens-balcony-roundtrip-c1149.json).
+  In C1153, both runtimes use the balcony card and cross the guarded
+  corridor to the stairs. PCSX2 enters the gallery on the shared
+  replay. Reloaded reaches it after realigning on the staircase.
+  Both continue to the garden entrance and retain checkpoints
+  15.42 units apart with the card intact. [C1153](../evidence/gow1-athens-oracle-garden-c1153.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
@@ -3620,6 +3625,11 @@ stretched output does not satisfy the requirement.
   both GoW profiles, reopens them at 1×, 2× and 4× and preserves their cards.
   At Metal 2×, GoW I loads the balcony save from the title menu and GoW II
   resumes the Rhodes checkpoint. The test uses SDL dummy. [C1150](../evidence/macos-metal-alpha-package-c1150.json).
+  C1152 builds the Linux TAR.GZ from the same revision. Debian amd64
+  under Rosetta verifies 1,541 files, the upgrade from C1141 and
+  repair in a clean guest, preserving the save and cache markers.
+  The packaged fixture passes in Vulkan/Lavapipe at 1× and 2×,
+  with the expected 784 bytes and dummy audio. [C1152](../evidence/linux-x86-metal-alpha-aligned-c1152.json).
   On Windows, the ordinary synthetic ISO flow passes in Direct3D 12/WARP
   in a prepared VM. [C1063](../evidence/windows-native-default-warm-c1063.json).
   C1145 wires the MFIFO fixture into Windows ZIP qualification through

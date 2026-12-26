@@ -708,6 +708,9 @@ O PCSX2 preserva dois pontos adicionais em ramos separados, na plataforma
 lateral e sobre a viga. Depois, os dois runtimes cruzam o salão e gravam
 *The Path to the Oracle* no balcão. Cada um carrega o cartão gravado
 pelo outro em um processo novo e volta ao balcão. [C1149](evidence/gow1-athens-balcony-roundtrip-c1149.json).
+No C1153, ambos saem do balcão, cruzam o corredor com guardas, sobem
+a escada e chegam ao pórtico do jardim. Cada runtime preserva seu
+checkpoint de chegada e o cartão de entrada. [C1153](evidence/gow1-athens-oracle-garden-c1153.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

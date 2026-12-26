@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "id": "C1152",
+  "date": "2026-12-25",
+  "revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "scope": "Linux x86_64/Vulkan package built from the same release tree as the C1150 ARM64 ZIP.",
+  "package": {
+    "file": "dist/ci/linux-x86_64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1152/ps2-reloaded-linux-x86_64.tar.gz",
+    "sha256": "a151e90269503eb6f92440e6e0a57e5b7badf47a5a40c63cb1730ae8e04eff14",
+    "bytes": 32922799,
+    "launcher_sha256": "4612f59c6a32c8cad471ada3fd8aa858c974be345f3a5d19c70f1b932a27151e",
+    "inventory_files": 1541,
+    "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "source_tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+    "backend": "vulkan",
+    "target": "x86_64-unknown-linux-gnu",
+    "native_gs_default": true,
+    "mfifo_patch_sha256": "7dcd60ba429e8dbc798fbc72d3d6e04027bf8515e3a273ca4994ce53cb5eda58",
+    "alpha_recipe_inventory_sha256": "dfa5c8ac8ca51e4dd44e30bd7738e70a41447ae2c9b4e9f08bd8c36d00b396f0",
+    "paired_mac_sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3",
+    "packaged_mfifo_probe_sha256": "95907ba1b46a76b11304efaef86d49a8c728e53aae40885ffa96fc72852842ac"
+  },
+  "source": {
+    "tracked_files": 1440,
+    "tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+    "tracked_manifest_sha256": "1313f3977f21721dc605603b2419bb7f78a843c417983e55ea5f0663c73f5526"
+  },
+  "guest": {
+    "userspace": "12.15 amd64",
+    "kernel": "6.12.115-0-virt aarch64",
+    "translation": "Rosetta",
+    "hypervisor": "Virtualization.framework/VFKit",
+    "offline": true
+  },
+  "build": {
+    "command_sha256": "7892d25cf1dc493a99bc004546af520dff042762b2d3013703cf321feb33344b",
+    "serial_sha256": "8d289b1fbb9418b4776c253653c49d8ab3faaa3e7e50e52a005e6ea0006f24ba",
+    "guest_exit": 0,
+    "process_reaped": true
+  },
+  "upgrade": {
+    "from_source": "5726095e6aebf34a9983a67fb32420acc04a261f",
+    "to_source": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "from_archive_SHA256": "8d06161ccf8d00719c8f87c5ce745bdacf2b86cc6c95229f04a49f3408b91a0e",
+    "old_launcher_SHA256": "cbee83abade23827d586cb9c7684d166a6f8cc0e7069fbd768ed735525710cf0",
+    "launcher_SHA256": "4612f59c6a32c8cad471ada3fd8aa858c974be345f3a5d19c70f1b932a27151e",
+    "old_version": "ps2-reloaded 0.1.0",
+    "version": "ps2-reloaded 0.1.0",
+    "mixed_refused_member": ".github/workflows/windows-native.yml",
+    "predecessor_reopened_after_manifest_restore": true,
+    "candidate_reopened": true,
+    "changed": 23,
+    "added": 13,
+    "retired": 0,
+    "markers": {
+      ".work/c756-synthetic-save/card": [
+        "c36e9ea613ae97afab33fc92aec9624b3c292f2b7883558fd7728f778c50d8f4",
+        47,
+        1798252128846000032
+      ],
+      ".work/c756-synthetic-cache/profile": [
+        "269f6cfcf6313996c3faedadff90be63ccaa251d3e90851f7e75a621ce37ccfc",
+        51,
+        1798252128847000032
+      ]
+    }
+  },
+  "clean_consumer": {
+    "diskless": true,
+    "checks": {
+      "NO_NETWORK_DEVICE": "1",
+      "KERNEL": "6.12.115-0-virt aarch64",
+      "DEBIAN": "12.15 amd64",
+      "CLEAN_DEVELOPMENT_PATH": "1",
+      "VERIFIED_FILES": "1541",
+      "LAUNCHER_BEFORE": "4612f59c6a32c8cad471ada3fd8aa858c974be345f3a5d19c70f1b932a27151e",
+      "CLI_VERSION": "ps2-reloaded 0.1.0",
+      "UNPREPARED_DIAGNOSTIC": "1",
+      "OWNED_ISO_SHA256": "1",
+      "SHORT_PAYLOAD_BYTES": "128",
+      "BROKEN_LAUNCHER_REFUSED": "1",
+      "ALPHA_RECIPE_TAMPER_REFUSED": "1",
+      "MFIFO_TAMPER_REFUSED": "1",
+      "TAMPER_REFUSED": "1",
+      "MARKERS_SHA_AND_MTIME": "2",
+      "LAUNCHER_AFTER": "4612f59c6a32c8cad471ada3fd8aa858c974be345f3a5d19c70f1b932a27151e",
+      "REPAIR_AND_REOPEN": "1",
+      "EXIT": "0"
+    },
+    "command_sha256": "540a25e1dcc938d347e304dd0fa11b3dcc942ae31646896b6f8d49fce5162eab",
+    "serial_sha256": "df866b0efce99d35890bcf83793b68b9d933d000bfed99a4729fc2c063952403",
+    "process_reaped": true
+  },
+  "runtime": {
+    "passed": true,
+    "probe": {
+      "passed": true,
+      "platform": "linux-x86_64",
+      "backend": "vulkan",
+      "package_native_default": true,
+      "package_revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+      "launcher_SHA256": "4612f59c6a32c8cad471ada3fd8aa858c974be345f3a5d19c70f1b932a27151e",
+      "proof_script_SHA256": "95907ba1b46a76b11304efaef86d49a8c728e53aae40885ffa96fc72852842ac",
+      "ISO_SHA256": "580532e56fba87e9dcda0a2eb24c100be005da7169df0d196a8a3e9601b40773",
+      "ELF_SHA256": "414af2c6c52faf37209d71fe108bfef7e6c4e13f0ad0c402da39404ca5f42f78",
+      "runner_SHA256": "4f3508838037d7e4dc4fdfb1e26e74416f55503b4d9370ec5ef46651e162b1ab",
+      "dmac_source_SHA256": "74209c38f071ec74504220841c3629860964d1a8743b949ebe930b9006c7461c",
+      "observations": [
+        {
+          "scale": 1,
+          "frames": 2,
+          "cycles": 11796482,
+          "reason": "frame limit reached",
+          "mailbox_bytes": 784,
+          "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+          "log_SHA256": "a72fb6baac36a1a83c90c668c3ee15d095c61804ce185835e592d9d2e06f2765"
+        },
+        {
+          "scale": 2,
+          "frames": 2,
+          "cycles": 11796482,
+          "reason": "frame limit reached",
+          "mailbox_bytes": 784,
+          "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554",
+          "log_SHA256": "b7e2a71b820aa33883c558d5e3b8fcb07dd2ae42525b1ad9173a8c9cab41d78f"
+        }
+      ]
+    },
+    "mesa": "mesa-vulkan-drivers:amd64\t22.3.6-1+deb12u2",
+    "sdl_audio": "dummy",
+    "lavapipe_icd_sha256": "7f2ce850a45ce848d1166e4be36a1bdc40c101d3b404580be40622154bb5dd3f",
+    "command_sha256": "da71250f5bb2c59838da574403edecb58a5b16b53a269491c56cfd211dfba175",
+    "serial_sha256": "00f8624459c6d4a5e9c2513c7a8774668957cd66baa26addd98ca1a6100fe80a",
+    "guest_exit": 0,
+    "process_reaped": true
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-25/C1152-linux-metal-alpha-aligned/C1152-linux-metal-alpha-aligned-proof.zip",
+    "sha256": "c13b01adb48b03c7f7018bbdcf9c2e455cd288860e35d5e797f021dda9dd6182",
+    "bytes": 69413,
+    "members": 72
+  },
+  "retention": {
+    "receipt": ".work/m7-closeout/2026-12-25/C1152-linux-metal-alpha-aligned/scratch.retired.json",
+    "scratch_budget_bytes": 5368709120,
+    "minimum_free_bytes": 19327352832,
+    "allocated_bytes_moved": 3771150336
+  },
+  "limits": [
+    "This guest is Debian amd64 userspace under Rosetta with an aarch64 kernel.",
+    "Vulkan uses Lavapipe and the test uses SDL dummy audio when the synthetic runtime passes.",
+    "No physical Linux GPU, physical audio, hosted CI, or commercial gameplay is qualified."
+  ],
+  "reproduction": [
+    "Use the pinned C1141 prepared Debian guest, verified supplies and VFKit. Clone the archived guest with APFS clonefile.",
+    "Restore c1152.py, native.sh and public-record.py from the proof to a fresh directory beside C1141. Run python3 -B c1152.py build followed by run build, clean, run clean, native, run native and seal. Keep all guests offline.",
+    "The prepared guest runs the installed package’s scripts/package_mfifo_smoke.py. Preserve only the release archive, timing, process, integrity and fixture evidence."
+  ]
+}

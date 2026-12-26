@@ -1,0 +1,591 @@
+{
+  "schema": 1,
+  "id": "C1153",
+  "date": "2026-12-25",
+  "base_commit": "120be7ab1ac1599615ca9ac58f2c6532d18b876f",
+  "parent": "docs/evidence/gow1-athens-balcony-roundtrip-c1149.json",
+  "scope": "GoW I SCUS-97399. Shared original balcony card, guarded staircase and the entrance to the Oracle garden.",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2× headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1×"
+    }
+  },
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_files_unchanged": true,
+  "paired_controller_sequences": 7,
+  "separate_approaches": 2,
+  "verified_capture_hashes": 63,
+  "distance_at_first_arch_units": 0.00503,
+  "distance_at_garden_entrance_units": 15.4201,
+  "paired_trials": {
+    "oracle-go-west": {
+      "relative_inputs": {
+        "seed": "oracle-balcony",
+        "span": 180,
+        "frame_every": 90,
+        "presses": [],
+        "axes": [
+          "1:lx:0:150",
+          "1:ly:128:150"
+        ]
+      },
+      "results": {
+        "native": {
+          "start_frame": 26425,
+          "saved_frame": 26605,
+          "stop": [
+            26606,
+            130904697963,
+            "frame limit reached"
+          ],
+          "health": 56,
+          "magic": 1,
+          "position": [
+            -3266.441162109375,
+            991.9999389648438,
+            -1763.5594482421875
+          ],
+          "state_sha256": "e17462c5c0c79fe217e866160888534e38954e71e525749280eeac50efec3df9",
+          "verified_captures": 2,
+          "seed_sha256": "1b0502c732ac87ddfd45fcb26aa9554e4498d5af8299aa9ffad90221d78cc4ad",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 130899777844,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 2700,
+          "saved_frame": 2880,
+          "stop": [
+            2880,
+            14169620991,
+            "frame limit reached"
+          ],
+          "health": 56,
+          "magic": 1,
+          "position": [
+            -3266.40234375,
+            991.9999389648438,
+            -1763.5594482421875
+          ],
+          "state_sha256": "df51da741e031efc605071b12d03d1812089a17ca6566e7833c1f2fdd4574129",
+          "verified_captures": 1,
+          "seed_sha256": "ecafe2cccd2866ce6219e3df5e016251e344c9a2be8da42da30e19543d61e58a",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 14169620991
+        }
+      }
+    },
+    "oracle-go-east": {
+      "relative_inputs": {
+        "seed": "oracle-balcony",
+        "span": 180,
+        "frame_every": 90,
+        "presses": [],
+        "axes": [
+          "1:lx:255:150",
+          "1:ly:128:150"
+        ]
+      },
+      "results": {
+        "native": {
+          "start_frame": 26425,
+          "saved_frame": 26605,
+          "stop": [
+            26606,
+            130904697961,
+            "frame limit reached"
+          ],
+          "health": 56,
+          "magic": 1,
+          "position": [
+            -2918.49072265625,
+            991.9999389648438,
+            -1826.813232421875
+          ],
+          "state_sha256": "b5cac9ee7269bea21c35aeb2312bb8372f90101811673db46114267c5d4e2123",
+          "verified_captures": 2,
+          "seed_sha256": "1b0502c732ac87ddfd45fcb26aa9554e4498d5af8299aa9ffad90221d78cc4ad",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 130899777844,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 2700,
+          "saved_frame": 2880,
+          "stop": [
+            2880,
+            14169620991,
+            "frame limit reached"
+          ],
+          "health": 56,
+          "magic": 1,
+          "position": [
+            -2918.489990234375,
+            991.9999389648438,
+            -1826.810302734375
+          ],
+          "state_sha256": "a48a963eb335fd8119dd215eb1f01d7853c80d15316b86fc31a911678920c8ea",
+          "verified_captures": 1,
+          "seed_sha256": "ecafe2cccd2866ce6219e3df5e016251e344c9a2be8da42da30e19543d61e58a",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 14169620991
+        }
+      }
+    },
+    "oracle-into-corridor": {
+      "relative_inputs": {
+        "seed": "oracle-go-west",
+        "span": 330,
+        "frame_every": 66,
+        "presses": [],
+        "axes": [
+          "1:lx:128:300",
+          "1:ly:0:300"
+        ]
+      },
+      "results": {
+        "native": {
+          "start_frame": 26605,
+          "saved_frame": 26935,
+          "stop": [
+            26936,
+            132528337567,
+            "frame limit reached"
+          ],
+          "health": 56,
+          "magic": 1,
+          "position": [
+            -3287.41455078125,
+            991.9999389648438,
+            -1759.9249267578125
+          ],
+          "state_sha256": "db29acd98d2fbb61a7df2aa48a8fdc5bab638a26052d7b61b4729f5d7ec5737f",
+          "verified_captures": 5,
+          "seed_sha256": "e17462c5c0c79fe217e866160888534e38954e71e525749280eeac50efec3df9",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 132523417441,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 2880,
+          "saved_frame": 3210,
+          "stop": [
+            3210,
+            15793260591,
+            "frame limit reached"
+          ],
+          "health": 56,
+          "magic": 1,
+          "position": [
+            -3287.4140625,
+            991.9999389648438,
+            -1759.919921875
+          ],
+          "state_sha256": "7ba3ad6fb056092764ecf64e6e70583590557df38f34f67be79dc792ccc17315",
+          "verified_captures": 5,
+          "seed_sha256": "df51da741e031efc605071b12d03d1812089a17ca6566e7833c1f2fdd4574129",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 15793260591
+        }
+      }
+    },
+    "oracle-past-arch": {
+      "relative_inputs": {
+        "seed": "oracle-into-corridor",
+        "span": 384,
+        "frame_every": 96,
+        "presses": [],
+        "axes": [
+          "1:lx:255:26",
+          "1:ly:128:26",
+          "27:lx:128:321",
+          "27:ly:0:321"
+        ]
+      },
+      "results": {
+        "native": {
+          "start_frame": 26935,
+          "saved_frame": 27319,
+          "stop": [
+            27320,
+            134417663644,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -3615.365234375,
+            992.0000610351562,
+            -1830.62451171875
+          ],
+          "state_sha256": "314a18b0873f07afc93b95e992712c9f2ecfc392ed6d8c868a9b3025773e4da6",
+          "verified_captures": 4,
+          "seed_sha256": "db29acd98d2fbb61a7df2aa48a8fdc5bab638a26052d7b61b4729f5d7ec5737f",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 134412743525,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 3210,
+          "saved_frame": 3594,
+          "stop": [
+            3594,
+            17682586671,
+            "frame limit reached"
+          ],
+          "health": 55,
+          "magic": 1,
+          "position": [
+            -3751.17822265625,
+            991.9999389648438,
+            -1782.70263671875
+          ],
+          "state_sha256": "510e7b9a533a9c94ca73cdf162deece2fd219b910c3f156860225c7fd3c8289f",
+          "verified_captures": 4,
+          "seed_sha256": "7ba3ad6fb056092764ecf64e6e70583590557df38f34f67be79dc792ccc17315",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 17682586671
+        }
+      }
+    },
+    "oracle-guard-replay": {
+      "relative_inputs": {
+        "seed": "oracle-past-arch",
+        "span": 840,
+        "frame_every": 168,
+        "presses": [
+          "1:l1:16",
+          "32:l2:14",
+          "117:triangle:9",
+          "150:square:8",
+          "172:square:8",
+          "195:triangle:9",
+          "230:square:8",
+          "253:square:8",
+          "279:triangle:9",
+          "318:l1:22",
+          "355:l2:12",
+          "448:triangle:9",
+          "481:square:8",
+          "506:square:8",
+          "533:triangle:9",
+          "575:square:8",
+          "600:square:8",
+          "624:triangle:9",
+          "663:l1:25",
+          "716:l2:14"
+        ],
+        "axes": [
+          "1:lx:0:26",
+          "1:ly:128:26",
+          "146:lx:0:14",
+          "146:ly:116:14",
+          "441:lx:0:18",
+          "441:ly:116:18"
+        ]
+      },
+      "results": {
+        "native": {
+          "start_frame": 27319,
+          "saved_frame": 28159,
+          "stop": [
+            28160,
+            138550564444,
+            "frame limit reached"
+          ],
+          "health": 46,
+          "magic": 1,
+          "position": [
+            -3453.537353515625,
+            991.9999389648438,
+            -1779.945068359375
+          ],
+          "state_sha256": "62c58de7e3e1fdd6d51442303b475437ca95b50c836a7cca54ff80fecef0c88c",
+          "verified_captures": 5,
+          "seed_sha256": "314a18b0873f07afc93b95e992712c9f2ecfc392ed6d8c868a9b3025773e4da6",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 138545644327,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 3594,
+          "saved_frame": 4434,
+          "stop": [
+            4434,
+            21815487471,
+            "frame limit reached"
+          ],
+          "health": 44,
+          "magic": 1,
+          "position": [
+            -3708.131103515625,
+            991.9998168945312,
+            -1629.6121826171875
+          ],
+          "state_sha256": "ba91d54963a9791380415365674e5db3c2469558b7a6ce140dc5596859378139",
+          "verified_captures": 5,
+          "seed_sha256": "510e7b9a533a9c94ca73cdf162deece2fd219b910c3f156860225c7fd3c8289f",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 21815487471
+        }
+      }
+    },
+    "oracle-toward-stair": {
+      "relative_inputs": {
+        "seed": "oracle-past-arch",
+        "span": 540,
+        "frame_every": 108,
+        "presses": [
+          "48:cross:8",
+          "71:cross:8",
+          "155:cross:8",
+          "179:cross:8",
+          "269:cross:8",
+          "293:cross:8",
+          "382:cross:8",
+          "406:cross:8"
+        ],
+        "axes": [
+          "1:lx:128:486",
+          "1:ly:0:486"
+        ]
+      },
+      "results": {
+        "native": {
+          "start_frame": 27319,
+          "saved_frame": 27859,
+          "stop": [
+            27860,
+            137074528441,
+            "frame limit reached"
+          ],
+          "health": 52,
+          "magic": 1,
+          "position": [
+            -3860.79443359375,
+            1039.999755859375,
+            -1478.5450439453125
+          ],
+          "state_sha256": "002a319463d5e22e0d0af8dfebacf1690d94fae64125baf3d5dce7bcf8b32a1f",
+          "verified_captures": 5,
+          "seed_sha256": "314a18b0873f07afc93b95e992712c9f2ecfc392ed6d8c868a9b3025773e4da6",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 137069608321,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 3594,
+          "saved_frame": 4134,
+          "stop": [
+            4134,
+            20339451471,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -4277.80029296875,
+            1039.9996337890625,
+            -1430.0789794921875
+          ],
+          "state_sha256": "3c45432e13abafd4ad167ccae0b258b9048f2ef581387c649d4bf55e7e1c9230",
+          "verified_captures": 5,
+          "seed_sha256": "510e7b9a533a9c94ca73cdf162deece2fd219b910c3f156860225c7fd3c8289f",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 20339451471
+        }
+      }
+    },
+    "oracle-upper-hall": {
+      "relative_inputs": {
+        "seed": "oracle-toward-stair",
+        "span": 594,
+        "frame_every": 118,
+        "presses": [
+          "55:cross:8",
+          "77:cross:8",
+          "246:cross:8",
+          "268:cross:8"
+        ],
+        "axes": [
+          "1:lx:128:509",
+          "1:ly:0:509"
+        ]
+      },
+      "results": {
+        "native": {
+          "start_frame": 27859,
+          "saved_frame": 28453,
+          "stop": [
+            28454,
+            139997079724,
+            "frame limit reached"
+          ],
+          "health": 52,
+          "magic": 1,
+          "position": [
+            -4339.732421875,
+            1079.83642578125,
+            -897.4795532226562
+          ],
+          "state_sha256": "48e77fc7c3b031a118a1d26c4db5535e08449e600dfa00dc40dc864c833bb2f9",
+          "verified_captures": 5,
+          "seed_sha256": "002a319463d5e22e0d0af8dfebacf1690d94fae64125baf3d5dce7bcf8b32a1f",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 139992159604,
+          "interpreted_vu1_calls": 0
+        },
+        "pcsx2": {
+          "start_frame": 4134,
+          "saved_frame": 4728,
+          "stop": [
+            4728,
+            23262002751,
+            "frame limit reached"
+          ],
+          "health": 53,
+          "magic": 1,
+          "position": [
+            -104.24659729003906,
+            119.99999237060547,
+            -26.59514045715332
+          ],
+          "state_sha256": "27e8932aa1101e3d130c709d601b481919cd8b7bc24821735cf8ef5ced9653d0",
+          "verified_captures": 5,
+          "seed_sha256": "3c45432e13abafd4ad167ccae0b258b9048f2ef581387c649d4bf55e7e1c9230",
+          "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+          "guest_cycle": 23262002751
+        }
+      }
+    }
+  },
+  "garden_arrivals": {
+    "native": {
+      "input": [
+        "oracle-stair-turn",
+        "oracle-upper-hall",
+        540,
+        108,
+        [
+          "60:cross:8",
+          "82:cross:8",
+          "212:cross:8",
+          "234:cross:8"
+        ],
+        [
+          "1:lx:0:30",
+          "1:ly:128:30",
+          "31:lx:128:469",
+          "31:ly:0:469"
+        ]
+      ],
+      "result": {
+        "start_frame": 28453,
+        "saved_frame": 28993,
+        "stop": [
+          28994,
+          142653944556,
+          "frame limit reached"
+        ],
+        "health": 50,
+        "magic": 1,
+        "position": [
+          -96.66773223876953,
+          120.0086898803711,
+          -455.7858581542969
+        ],
+        "state_sha256": "f44a7bc3a61679b048b7eaf0962a3681bb2e0a0c05d0d7049b22353dd69571df",
+        "verified_captures": 5,
+        "seed_sha256": "48e77fc7c3b031a118a1d26c4db5535e08449e600dfa00dc40dc864c833bb2f9",
+        "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "guest_cycle": 142649024414,
+        "interpreted_vu1_calls": 0
+      }
+    },
+    "pcsx2": {
+      "input": [
+        "oracle-reference-garden",
+        "oracle-upper-hall",
+        282,
+        70,
+        [],
+        [
+          "1:lx:128:236",
+          "1:ly:0:236"
+        ]
+      ],
+      "result": {
+        "start_frame": 4728,
+        "saved_frame": 5010,
+        "stop": [
+          5010,
+          24649477254,
+          "frame limit reached"
+        ],
+        "health": 53,
+        "magic": 1,
+        "position": [
+          -104.27127838134766,
+          120.0086898803711,
+          -469.20098876953125
+        ],
+        "state_sha256": "bbf1075c640f66b7fc745ec083787b512623c7c0405c0d4ed4357b5e5509e329",
+        "verified_captures": 4,
+        "seed_sha256": "27e8932aa1101e3d130c709d601b481919cd8b7bc24821735cf8ef5ced9653d0",
+        "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "guest_cycle": 24649477254
+      }
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "oracle-stair-turn": {
+        "member": "native/oracle-stair-turn/end.state",
+        "sha256": "f44a7bc3a61679b048b7eaf0962a3681bb2e0a0c05d0d7049b22353dd69571df",
+        "bytes": 43759797,
+        "frame": 28993
+      }
+    },
+    "pcsx2": {
+      "oracle-reference-garden": {
+        "member": "pcsx2/oracle-reference-garden/reference-end.p2s",
+        "sha256": "bbf1075c640f66b7fc745ec083787b512623c7c0405c0d4ed4357b5e5509e329",
+        "bytes": 15982845,
+        "frame": 5010
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1153-athens-oracle-exit/C1153-athens-oracle-exit-proof.zip",
+    "sha256": "c8408ecc1dc4a22cc5815630d00cf03df9ebe11160c2c9e74ac95b33a195e09e",
+    "bytes": 42678206,
+    "members": 85
+  },
+  "retention": {
+    "receipt": ".work/m5-hydra-phase/2026-12-20/C1153-athens-oracle-exit/scratch.retired.json",
+    "receipt_sha256": "f2c390a2bc37760f71a8a43555ffa65fca99f4c773d518c03e00d56895d07316",
+    "allocated_bytes_moved_to_trash": 1050185728,
+    "scratch_budget_bytes": 1073741824
+  },
+  "reproduction": [
+    "Verify the C1149 proof and its runner origin. Restore the C1153 method to a fresh case beside C1149. Reserve a 1 GiB scratch lease with an 18 GiB minimum free-space floor and prefix ps2-c1153-oracle.",
+    "Run route.py prepare to extract the C1149 model-specific balcony checkpoints and identical read-only input card copies.",
+    "Run both runtimes with directions, corridor, arch-aligned, guard-resume, stair-approach and stair-continuation in order. For the final garden approach run native north-stair-turn and pcsx2 reference-garden.",
+    "Run seal.py with the recorded terminal processes. Check the arch and staircase captures, branch-specific route to the garden entrance and the two retained states in index.json."
+  ],
+  "limits": [
+    "A behavioral and progression witness in the C1149 profiles. The combat states, timing and life diverge.",
+    "The two garden checkpoints use distinct approach inputs. The originals and both test cards retain the recorded hashes.",
+    "The rest of the campaign, the next persistent save, final-package equivalence and physical audiovisual qualification remain open."
+  ]
+}

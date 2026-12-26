@@ -1646,6 +1646,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   vida em duas sequências de salto. Cada runtime abre pelo menu inicial, em um processo
   novo, o save *The Path to the Oracle* gravado pelo outro. Ambos voltam ao
   balcão e preservam o hash do cartão carregado. [C1149](evidence/gow1-athens-balcony-roundtrip-c1149.json).
+  No C1153, os dois usam o cartão do balcão e atravessam o corredor
+  com guardas até a escada. O PCSX2 entra na galeria com o roteiro
+  comum. O Reloaded chega após realinhar a subida. Os dois voltam a
+  avançar e preservam checkpoints no pórtico do jardim, a 15,42
+  unidades de distância entre si, com o cartão intacto. [C1153](evidence/gow1-athens-oracle-garden-c1153.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
@@ -3659,6 +3664,11 @@ esticar a saída não atende ao critério.
   os perfis dos dois GoWs, reabre em 1×, 2× e 4× e preserva os cartões.
   Em Metal 2×, GoW I carrega o save do balcão pelo menu inicial e
   GoW II retoma o checkpoint de Rhodes. O teste usa SDL dummy. [C1150](evidence/macos-metal-alpha-package-c1150.json).
+  O C1152 gera o TAR.GZ Linux da mesma revisão. O Debian amd64 em
+  Rosetta confere 1.541 arquivos, a atualização desde C1141 e o
+  reparo em ambiente limpo, preservando os marcadores de save e
+  cache. A fixture incluída passa em Vulkan/Lavapipe em 1× e 2×,
+  com os 784 bytes esperados e áudio dummy. [C1152](evidence/linux-x86-metal-alpha-aligned-c1152.json).
   No Windows, o fluxo padrão com ISO sintética passa em Direct3D 12/WARP
   em VM preparada. [C1063](evidence/windows-native-default-warm-c1063.json).
   O C1145 liga a fixture de MFIFO à qualificação do ZIP Windows a partir
