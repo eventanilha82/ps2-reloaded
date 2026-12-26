@@ -3299,6 +3299,11 @@ and full campaigns explicit.
   The C1196 diagnostic runners select 8 or 13 ms for the drawable wait.
   Both replay the headless 2× checkpoints with the same cycles and cards.
   The live comparison requires the Windows VM to be stopped. [C1196](../evidence/macos-metal-drawable-wait-preparation-c1196.json).
+  C1212 compares both waits in fullscreen at 2× in both games. At 13 ms,
+  the rate rises to 59.32–59.52 presentations/s, with zero CoreAudio
+  underruns across all trials. An 83.33 ms interval in GoW I keeps
+  sustained 60 FPS and production acceptance open.
+  [C1212](../evidence/macos-metal-drawable-wait-live-c1212.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

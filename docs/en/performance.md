@@ -177,6 +177,15 @@ The C1196 diagnostic runners select 8 or 13 ms for the drawable wait.
 Both replay the headless 2× checkpoints with the same cycles and cards.
 The live comparison requires the Windows VM to be stopped. [C1196](../evidence/macos-metal-drawable-wait-preparation-c1196.json).
 
+C1212 runs 8, 13, 13 and 8 ms in sequence, with 48.23 s per trial in
+fullscreen at 2× and 4480×2520. At 13 ms, GoW I rises from 57.06–57.10 to
+59.32–59.34 presentations/s and GoW II from 57.35–57.57 to 59.40–59.52.
+The 8 ms trials record 114–140 expired waits. The 13 ms trials record 20–30.
+Built-in CoreAudio records zero underruns across the eight trials. An
+83.33 ms interval in GoW I at 13 ms leaves sustained cadence qualification
+open. Attended listening, application switching and minimize/restore
+have their own acceptance checks. [C1212](../evidence/macos-metal-drawable-wait-live-c1212.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

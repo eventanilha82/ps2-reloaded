@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "C1212",
+  "date": "2026-12-26",
+  "scope": "Compare 8 and 13 ms Metal drawable waits in focused fullscreen on both GoWs with one verified diagnostic executable per game",
+  "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "candidate_evidence": "docs/evidence/macos-metal-drawable-wait-preparation-c1196.json",
+  "baseline_evidence": "docs/evidence/macos-metal-sustained-fullscreen-c1193.json",
+  "method": {
+    "sequence_ms": [8, 13, 13, 8],
+    "steady_sample_seconds_per_trial": 48.233,
+    "internal_scale": 2,
+    "drawable_pixels": [4480, 2520],
+    "display_hz": 60,
+    "audio_output": "built-in CoreAudio, stereo, 48000 Hz",
+    "windows_validation_vm_inactive_at_each_launch": true,
+    "automated_window_events": ["enter fullscreen", "exit fullscreen"]
+  },
+  "results": {
+    "gow1": {
+      "terminal": [6301, 31001661367, "frame limit reached"],
+      "runner_sha256": "75c43e24537585b6f610874f204d7b82d765805110e34062ef5d504c1185b2ca",
+      "presentations_per_second": [57.097, 59.337, 59.316, 57.056],
+      "drawable_wait_expirations": [137, 29, 30, 140],
+      "interval_p99_ms": [33.333, 33.333, 33.333, 33.333],
+      "interval_max_ms": [33.334, 83.334, 33.334, 33.334]
+    },
+    "gow2": {
+      "terminal": [6001, 29525625367, "frame limit reached"],
+      "runner_sha256": "5c9a80b13f6599ece3581593eed1ea7e161506ef9a700a8a5c546e37c3673071",
+      "presentations_per_second": [57.346, 59.523, 59.399, 57.574],
+      "drawable_wait_expirations": [125, 20, 26, 114],
+      "interval_p99_ms": [33.333, 16.667, 33.333, 33.333],
+      "interval_max_ms": [33.334, 33.334, 33.334, 33.334]
+    },
+    "all_trials": {
+      "interpreted_vu1_calls": 0,
+      "nil_drawables": 0,
+      "runtime_audio_output_callbacks_per_trial": 2817,
+      "coreaudio_audioqueue_callbacks_per_trial_range": [2824, 2870],
+      "coreaudio_audioqueue_transition_callbacks_per_trial_range": [2335, 2336],
+      "coreaudio_underruns": 0,
+      "coreaudio_transition_callback_gaps_over_twice_nominal": 0,
+      "original_inputs_and_working_cards_unchanged": true
+    }
+  },
+  "longest_presentation_gap": {
+    "trial": "gow1-abba2-wait13",
+    "ms_after_fullscreen_entry": 46401.330,
+    "gap_ms": 83.334,
+    "ending_drawable_acquisition_before_gap_start_ms": 16.389,
+    "overlapping_next_drawable_attempt_ms": 42.688,
+    "overlapping_wait_expirations": 1,
+    "limit": "Acquisition and presentation timestamps leave the command submission, GPU completion and compositor timing unresolved."
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1212-drawable-wait-live/C1212-drawable-wait-live-proof.zip",
+    "sha256": "4898f8054bdff50e6c2ed3db274c3b0862670b8cf7ab79645b8ea7e10c73e814",
+    "bytes": 933334,
+    "members": 112
+  },
+  "retention": {
+    "scratch_receipt": ".work/m6-native-window/2026-12-26/C1212-drawable-wait-live/scratch.retired.json",
+    "duplicate_reports_receipt": ".work/m6-native-window/2026-12-26/C1212-drawable-wait-live/trial-reports.retired.json",
+    "allocated_bytes_moved_to_trash": 314732544
+  },
+  "reproduction": [
+    "Use the C1196 proof and reproduction instructions to restore the diagnostic runners and verify the two headless checkpoints.",
+    "Use method/run-wait.py from this proof for each game. Pass gow1 or gow2, then the deadline in milliseconds and the round name from abba1 to abba4.",
+    "Verify the terminal, presentation and CoreAudio receipts with method/seal.py. The retained index provides per-round measurements and sha256.json verifies every member.",
+    "Locate the longest gap in the filtered presentedTime series for gow1-abba2-wait13. Compare the ending drawable acquisition, intersecting nextDrawable attempts and logged wait expirations using the capture clock."
+  ],
+  "limits": [
+    "A single Mac, one scene per game, two trials per deadline and a diagnostic binary per game. The measurement covers a focused fullscreen interval with automated entry and exit.",
+    "The 13 ms wait improves the measured presentation rate and reduces expirations in these trials. One GoW I trial has an 83.334 ms interval. Sustained 60 FPS and adoption as a production default remain open.",
+    "Attended listening, application switching and minimize/restore are outside this comparison."
+  ]
+}

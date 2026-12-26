@@ -180,6 +180,15 @@ Os runners de diagnóstico C1196 alternam entre 8 e 13 ms de espera pelo
 drawable. Ambos reproduzem os checkpoints em 2× sem janela com os mesmos
 ciclos e cartões. A comparação ao vivo exige a VM Windows desligada. [C1196](evidence/macos-metal-drawable-wait-preparation-c1196.json).
 
+O C1212 compara 8, 13, 13 e 8 ms em sequência, com 48,23 s por rodada em
+tela cheia a 2× e 4480×2520. Com 13 ms, GoW I sobe de 57,06–57,10 para
+59,32–59,34 apresentações/s e GoW II de 57,35–57,57 para 59,40–59,52.
+As rodadas de 8 ms registram 114–140 esperas expiradas. As de 13 ms
+registram 20–30. O CoreAudio integrado registra zero faltas nas oito
+rodadas. Um intervalo de 83,33 ms em GoW I com 13 ms mantém em aberto a
+qualificação da cadência. A escuta, a troca de aplicativo e a retomada
+após minimizar seguem com aceite próprio. [C1212](evidence/macos-metal-drawable-wait-live-c1212.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables
