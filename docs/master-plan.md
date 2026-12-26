@@ -11,7 +11,7 @@
 | M4 — GoW I | Concluído como integração funcional inicial | Mesma base PS2 Web, build ARM64, menu/cinematic e gameplay no navio |
 | M5 — Validação diferencial | Parcial | Comparações com PCSX2, regressões e controle físico aceito em GoW II. Campanhas, timing e divergências ainda em homologação |
 | M6 — Otimização/qualidade | Parcial | AOT VU, correções gerais, launcher release medido e escala 1–8× opt-in; profiling sustentado e fidelidade ampliada abertos |
-| M7 — Distribuição | Parcial | Os pacotes macOS ARM64, Linux x86_64 e Windows x86_64 usam a revisão `266d241`. Em VM Windows limpa, a CLI passa abertura, reparo e recuperação da atualização. Faltam o aceite em máquinas de usuário, dispositivos x86_64 físicos, CI final, cobertura da CLI e confiança Apple conforme o canal. [Distribuição](distribution.md) |
+| M7 — Distribuição | Parcial | O conjunto anterior dos três alvos usa a revisão `266d241`. O ZIP macOS ARM64 de `7c521bf` passa na extração, no reparo e na fixture após a correção de VIF. Em VM Windows limpa, a CLI passa abertura, reparo e recuperação da atualização. Faltam o aceite em máquinas de usuário, dispositivos x86_64 físicos, CI final, cobertura da CLI e confiança Apple conforme o canal. [Distribuição](distribution.md) |
 | M8 — Generalização | Planejado | Terceiro título comercial da ISO ao gameplay, save/load e reabertura pelo cache |
 | M9 — Interface e configuração automática | Planejado | Seleção da ISO, perfil gráfico medido por máquina e jogo, detecção e configuração dos controles |
 
@@ -3987,6 +3987,10 @@ esticar a saída não atende ao critério.
   A revisão de entrega precisa regenerar os três pacotes com a correção
   de VIF posterior a `266d241` e repetir seus testes de execução.
   [C1215](evidence/vif-unit-commands-c1215.json).
+  O ZIP ARM64 local de `7c521bf` já inclui essa correção. A CLI passa na
+  extração, no reparo da receita e nos 74 casos da fixture VIF. A execução
+  Metal desse ZIP e os dois pacotes x86_64 atualizados seguem abertos.
+  [C1235](evidence/macos-arm64-vif-package-c1235.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

@@ -11,7 +11,7 @@
 | M4 — GoW I | Complete for initial functional integration | Shared PS2 Web base, ARM64 build, menu/cinematic and ship gameplay |
 | M5 — Differential validation | Partial | PCSX2 comparisons, regressions and physical controller acceptance in GoW II. Campaigns, timing and differences remain in qualification |
 | M6 — Optimization/quality | Partial | VU AOT, general fixes, measured release launcher and opt-in 1–8× scaling; sustained profiling and enhanced fidelity open |
-| M7 — Distribution | Partial | Packages for macOS ARM64, Linux x86_64 and Windows x86_64 share source revision `266d241`. A clean Windows VM passes opening, repair and update recovery. Acceptance on user machines, physical x86_64 devices, final CI, CLI coverage and Apple trust for the release channel remain open. [Distribution](distribution.md) |
+| M7 — Distribution | Partial | The previous package set for all three targets uses revision `266d241`. The macOS ARM64 ZIP from `7c521bf` passes extraction, repair and the fixture after the VIF fix. A clean Windows VM passes opening, repair and update recovery. Acceptance on user machines, physical x86_64 devices, final CI, CLI coverage and Apple trust for the release channel remain open. [Distribution](distribution.md) |
 | M8 — Generalization | Planned | Third retail title from ISO through gameplay, save/load and cached launch |
 | M9 — Frontend and automatic setup | Planned | ISO selection, measured graphics profiles per machine and title, controller detection and setup |
 
@@ -3944,6 +3944,10 @@ stretched output does not satisfy the requirement.
   The delivery revision needs to rebuild all three packages with the VIF
   fix after `266d241` and rerun their execution checks.
   [C1215](../evidence/vif-unit-commands-c1215.json).
+  The local ARM64 ZIP from `7c521bf` includes this fix. The CLI passes
+  extraction, recipe repair and all 74 VIF fixture cases. Metal execution
+  from this ZIP and the two updated x86_64 packages remain open.
+  [C1235](../evidence/macos-arm64-vif-package-c1235.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

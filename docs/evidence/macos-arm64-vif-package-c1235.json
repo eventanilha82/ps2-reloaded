@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "C1235",
+  "date": "2026-12-26",
+  "scope": "Local macOS ARM64 package with the corrected VIF dispatch recipe and the bundled native Metal profile. The extracted CLI runs the synthetic VIF regression in a separate project.",
+  "package": {
+    "file": "dist/ps2-reloaded-macos-arm64-1798293124320680000.zip",
+    "bytes": 51621581,
+    "sha256": "399f2668a3bd07ac758a66b81d2c7c1ba2e3502c495eb6909e0ce232424bc1ff",
+    "revision": "7c521bf48766c1761e8e09efd68c5bd1b503670d",
+    "source_worktree_dirty": false,
+    "manifest_entries": 5641,
+    "manifest_sha256": "11eb7c17f5a09c05225bcb2a9fcd69ae517a0c7d910eba3dbd3218674608032d",
+    "launcher_sha256": "dde223dfdeaf5d64ffb7091962f67f133ac4b9d0d8a66ca3a4e9f5f3ac4d9d8f",
+    "architecture": "arm64",
+    "default_native_backend": "metal",
+    "signing": "ad-hoc-local",
+    "notarized": false
+  },
+  "source": {
+    "vif_fix_commit": "039a439",
+    "vif_recipe": "patches/ps2-web-recomp-vif.toml",
+    "vif_recipe_sha256": "d7ee3f2b928573b92a205228421d22ac00056b192dc0c1d818f4ed11d956a556",
+    "gs_source": ".work/m7-closeout/requalify-20261130.mcW8nS/pcsx2-source.tar.gz",
+    "fixture_evidence": "docs/evidence/vif-unit-commands-c1215.json"
+  },
+  "extracted_installation": {
+    "host": "macOS 27.2.1 ARM64, prepared host",
+    "separate_directory": true,
+    "strict_signature_verified": true,
+    "cli_version": "0.1.0",
+    "cli_help_passed": true,
+    "altered_vif_recipe_refused": true,
+    "reapplied_exact_archive": true,
+    "synthetic_marker_sha256_and_mtime_preserved": true
+  },
+  "fixture": {
+    "suite": "vif-error",
+    "cases": 74,
+    "mailbox_bytes": 2496,
+    "mailbox_sha256": "a2392a6b20406e5c7df9a9e8e631c8d58dd24f42e82abce3cfd4de75e4f1a1a9",
+    "mailbox_equal": true,
+    "source_iso_unchanged": true,
+    "frames": 2,
+    "cycles": 11796481,
+    "stop": "frame limit reached"
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1235-macos-vif-package/C1235-macos-vif-package-proof.zip",
+    "sha256": "e72b567ce0dac7408a51d77c6472293f41bc9ed57bf5d63a99b7659a91638e9f",
+    "bytes": 291774,
+    "members": 14
+  },
+  "retention": {
+    "copies_moved_to_trash": 2,
+    "allocated_bytes_moved": 216068096,
+    "receipt": ".work/m7-closeout/2026-12-26/C1235-macos-vif-package/trash.retired.json"
+  },
+  "reproduction": [
+    "At the clean package revision, set REA_NO_FETCH=1, CARGO_NET_OFFLINE=true and RUSTUP_AUTO_INSTALL=0. Run python3 -B scripts/package_macos.py --gs-source-archive with the local pinned source archive and --default-native-gs.",
+    "Extract the output with ditto -x -k in a fresh external directory. Run python3 -B scripts/package_macos.py --verify <extracted package directory>, codesign --verify --strict on bin/ps2-reloaded, and the extracted launcher with --version and --help.",
+    "Run python3 -B scripts/ee_reference_smoke.py --cli <extracted bin/ps2-reloaded> --suite vif-error. Check the completed process, stop reason and mailbox digest.",
+    "In a disposable extraction, save an unmanaged fixture marker and its mtime. Alter the installed VIF recipe, confirm verify-installed refuses that specific file, reapply the same archive, and repeat verification and both marker checks. The private proof carries the exact repair method."
+  ],
+  "remaining": "Package boot through the native Metal profile on this exact ZIP, Linux and Windows packages with the VIF correction, native CI for the delivery revision, and platform acceptance remain open."
+}

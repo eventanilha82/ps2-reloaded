@@ -19,7 +19,7 @@ release exige a revisão de entrega verificada e os critérios de M6 e M7.
 
 | Pacote | Arquitetura inicial | Backend GS nativo | Candidato local | Artefato anterior da CI |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | ZIP `266d241` | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | [ZIP `7c521bf`](evidence/macos-arm64-vif-package-c1235.json) | [ZIP da CLI base `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | ZIP `266d241` | [ZIP `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | TAR.GZ `266d241` | [TAR.GZ `9fcb76b`](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -29,6 +29,11 @@ a mesma fonte fixada do GS, os recursos de cada backend e os avisos de
 licença do alvo Rust. A diferença para a `main` conferida em `ae0b8a2`
 está em 61 arquivos de documentação.
 [Inventário dos três candidatos](evidence/native-delivery-archives-c1204.json).
+
+O C1235 recompila o ZIP ARM64 com a correção de VIF de `039a439`. A extração
+isolada confere os 5.641 arquivos, a assinatura ad hoc e o reparo da receita
+VIF. Pela CLI extraída, os 74 casos da fixture conferem os 2.496 bytes. A
+execução Metal desse ZIP segue em validação. [C1235](evidence/macos-arm64-vif-package-c1235.json).
 
 O C955 reconfere os três candidatos e compara suas fontes com a main até
 `82ac8a7`. Além da documentação, mudou uma linha de limpeza em um teste

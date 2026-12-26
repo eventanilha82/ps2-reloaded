@@ -19,7 +19,7 @@ and M7 criteria. [GitHub runs](https://github.com/eventanilha82/ps2-reloaded/act
 
 | Package | Initial architecture | Native GS backend | Local candidate | Earlier CI artifact |
 |---|---|---|---|---|
-| macOS | ARM64 / Apple Silicon | Metal | `266d241` ZIP | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
+| macOS | ARM64 / Apple Silicon | Metal | [`7c521bf` ZIP](../evidence/macos-arm64-vif-package-c1235.json) | [`9fcb76b` base CLI ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265700) |
 | Windows | x86_64 | Direct3D 12 | `266d241` ZIP | [`9fcb76b` ZIP](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265516) |
 | Linux | x86_64 | Vulkan | `266d241` TAR.GZ | [`9fcb76b` TAR.GZ](https://github.com/eventanilha82/ps2-reloaded/actions/runs/49416265382) |
 
@@ -29,6 +29,12 @@ GS source, resources for its backend, and the Rust target’s license notices.
 The difference from the audited `main` commit `ae0b8a2` lies in 61
 documentation files.
 [Inventory of all three candidates](../evidence/native-delivery-archives-c1204.json).
+
+C1235 rebuilds the ARM64 ZIP with the VIF fix from `039a439`. Isolated
+extraction verifies all 5,641 files, the ad hoc signature and VIF recipe
+repair. The extracted CLI passes 74 fixture cases and matches all 2,496
+bytes. Metal execution from this ZIP remains in validation.
+[C1235](../evidence/macos-arm64-vif-package-c1235.json).
 
 C955 rechecks all three candidates and compares their sources with main
 through `82ac8a7`. The changes cover documentation and one cleanup line
