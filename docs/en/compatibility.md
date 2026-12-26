@@ -913,6 +913,13 @@ Dodging preserves health, and the neutral-input control confirms that
 the conveyor remains active. The checkpoints precede moving the block.
 [C1254](../evidence/gow1-desert-temple-roller-control-c1254.json).
 
+In C1266, both runtimes open the gate and pull the block onto the conveyor.
+The two block positions after the first pull are 0.081 units apart.
+The 210-frame push reproduces position, HUD and image within each runtime.
+The serialized PCSX2 state differs between repeats. Ascent to the ledge
+remains open.
+[C1266](../evidence/gow1-desert-temple-block-push-c1266.json).
+
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "id": "C1266",
+  "date": "2026-12-26",
+  "scope": "Paired GoW I Desert of Lost Souls conveyor, from the C1254 floor through the reproducible 210-frame block push.",
+  "parent": "docs/evidence/gow1-desert-temple-roller-control-c1254.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "runner_sha256": {
+    "native": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+    "reference": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "controls": {
+    "native": {
+      "box_before_pull": [
+        2768.0,
+        275.8919372558594,
+        6816.0
+      ],
+      "box_after_pull": [
+        2740.186279296875,
+        274.06402587890625,
+        6725.912109375
+      ],
+      "box_after_pillar_clearance": [
+        2704.83642578125,
+        274.06402587890625,
+        6698.49365234375
+      ],
+      "box_from_line_up": [
+        2699.28662109375,
+        274.06402587890625,
+        6698.49365234375
+      ],
+      "no_kick_distance_x": -16.66015625,
+      "charged_distance_x": -4.560791015625,
+      "matched_push_distance_x": 30.87646484375
+    },
+    "reference": {
+      "box_before_pull": [
+        2768.0,
+        275.89190673828125,
+        6815.99951171875
+      ],
+      "box_after_pull": [
+        2740.140625,
+        274.0639953613281,
+        6725.978515625
+      ],
+      "box_after_pillar_clearance": [
+        2708.491943359375,
+        274.0639953613281,
+        6698.93115234375
+      ],
+      "box_from_line_up": [
+        2699.523193359375,
+        274.0639953613281,
+        6698.93115234375
+      ],
+      "no_kick_distance_x": -11.03759765625,
+      "charged_distance_x": -2.44970703125,
+      "matched_push_distance_x": 26.03369140625
+    }
+  },
+  "repeatability": {
+    "native": {
+      "equal_hud_player_and_box": true,
+      "equal_stop": true,
+      "frame_sha256": "487d37a6d9c9e9c720ce279cb8083edf4efe217041409bc2f7ead543e2fcea69",
+      "previous_state_sha256": "89a6294e81d66dc7cbd68ea12c31029dbec18bd7c92c9db9a8c86e6414f072e5",
+      "repeat_state_sha256": "89a6294e81d66dc7cbd68ea12c31029dbec18bd7c92c9db9a8c86e6414f072e5",
+      "equal_serialized_state": true
+    },
+    "reference": {
+      "equal_hud_player_and_box": true,
+      "equal_stop": true,
+      "frame_sha256": "ee5280bc4c2e4ee66a2f36692c7ea4d6d0773063d8e3327e5b3472206dc69db5",
+      "previous_state_sha256": "11d6e1c2f61e4bba7f6d14825779f5be2a25c3dd6a2a1e00293539c37fd47c60",
+      "repeat_state_sha256": "15a12831d313438d8871110358da42bc15521b1ec60f7ba95c2e8bb43e108af1",
+      "equal_serialized_state": false
+    }
+  },
+  "terminals": {
+    "native": {
+      "frame": 7532,
+      "stop": [
+        7533,
+        37063249202,
+        "frame limit reached"
+      ],
+      "position": [
+        2699.419189453125,
+        274.06402587890625,
+        6682.3447265625
+      ],
+      "box": [
+        2744.351318359375,
+        274.06402587890625,
+        6695.326171875
+      ],
+      "health": 10,
+      "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+      "checkpoint": {
+        "member": "native/terminal/checkpoint.state",
+        "bytes": 45426203,
+        "sha256": "89a6294e81d66dc7cbd68ea12c31029dbec18bd7c92c9db9a8c86e6414f072e5"
+      },
+      "preview": {
+        "member": "native/terminal/screen.ppm",
+        "bytes": 2752528,
+        "sha256": "487d37a6d9c9e9c720ce279cb8083edf4efe217041409bc2f7ead543e2fcea69"
+      }
+    },
+    "reference": {
+      "frame": 7578,
+      "stop": [
+        7578,
+        37284344751,
+        "frame limit reached"
+      ],
+      "position": [
+        2698.4853515625,
+        274.0639953613281,
+        6672.75830078125
+      ],
+      "box": [
+        2724.114501953125,
+        274.0639953613281,
+        6687.09814453125
+      ],
+      "health": 14,
+      "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+      "checkpoint": {
+        "member": "reference/terminal/checkpoint.p2s",
+        "bytes": 17005182,
+        "sha256": "15a12831d313438d8871110358da42bc15521b1ec60f7ba95c2e8bb43e108af1"
+      },
+      "preview": {
+        "member": "reference/terminal/screen.png",
+        "bytes": 361462,
+        "sha256": "ee5280bc4c2e4ee66a2f36692c7ea4d6d0773063d8e3327e5b3472206dc69db5"
+      }
+    }
+  },
+  "protected_input_stamps_and_test_card_hashes_unchanged": true,
+  "upper_ledge_reached": false,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1266-temple-block-kick/C1266-temple-block-kick-proof.zip",
+    "sha256": "62f5458a2cf3c35ac8a3c1dff62b57aee044b17690dc13db2e3947a997136ed4",
+    "bytes": 38908762,
+    "members": 224
+  },
+  "input_scope": {
+    "phases_per_runtime": 21,
+    "identical_relative_inputs": 19,
+    "realignment_phases": [
+      "line-up",
+      "advance-block"
+    ],
+    "pull_endpoint_box_distance": 0.08058601487563279,
+    "repeated_push_frames": 210
+  },
+  "retention": {
+    "ram_arena_detached": true,
+    "ram_used_bytes_before_detach": 411508736,
+    "receipt": ".work/m5-hydra-phase/2026-12-26/C1266-temple-block-kick/ram.retired.json"
+  },
+  "reproduction": {
+    "recipe_member": "method/reproduction.md",
+    "ledger_member": "index.json",
+    "prepare_fresh_case": "Extract only method/*.py and the reproduction note into a fresh sibling case. Read the archived RAM lease, source paths and released-state receipts as evidence. Let open and prepare create new lease, source and receipt files.",
+    "local_helpers": [
+      ".work/m5-hydra-phase/2026-12-26/C1237-temple-save/replay.py",
+      ".work/m5-hydra-phase/2026-12-26/C1234-desert-temple-route/pilot.py",
+      ".work/m5-hydra-phase/2026-12-20/C1089-athens-left-floor-route/motion.py"
+    ],
+    "helper_dependencies": "Preserve the pinned parent proof ZIPs and their local helper chains. Use the archived run plans in ledger order and retain each anchor through its last dependent plan.",
+    "card_source": "docs/evidence/gow1-desert-temple-card-roundtrip-c1237.json",
+    "pull_route_source": "docs/evidence/gow1-desert-temple-conveyor-c1241.json"
+  }
+}

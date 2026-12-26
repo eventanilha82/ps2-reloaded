@@ -1916,6 +1916,10 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   com esquiva imediata conserva a vida da entrada. Em 75 quadros
   neutros, a esteira ainda desloca Kratos cerca de 9,3 unidades no eixo X.
   [C1254](evidence/gow1-desert-temple-roller-control-c1254.json).
+  O C1266 abre a grade, puxa o bloco para a esteira e repete um empurrão
+  de 210 quadros com os mesmos comandos. O bloco avança 30,88 unidades
+  no Reloaded e 26,03 no PCSX2. Os dois checkpoints ficam no piso da esteira.
+  [C1266](evidence/gow1-desert-temple-block-push-c1266.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
