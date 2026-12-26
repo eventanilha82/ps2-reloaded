@@ -921,6 +921,11 @@ O estado serializado do PCSX2 difere entre repetições. A subida ao
 patamar segue aberta.
 [C1266](evidence/gow1-desert-temple-block-push-c1266.json).
 
+No C1267, os mesmos comandos levam os dois replays à base do patamar
+com posições a cerca de 0,001 unidade. Ambos voltam ao piso após o
+salto duplo. Os checkpoints C1266 preservam a posição anterior do bloco
+para retomar a subida. [C1267](evidence/gow1-desert-temple-ledge-control-c1267.json).
+
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

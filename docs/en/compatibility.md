@@ -920,6 +920,11 @@ The serialized PCSX2 state differs between repeats. Ascent to the ledge
 remains open.
 [C1266](../evidence/gow1-desert-temple-block-push-c1266.json).
 
+In C1267, matching inputs bring both replays to within about 0.001 units
+at the foot of the ledge. Both return to the floor after the double jump.
+The C1266 checkpoints retain the earlier block position for the ascent.
+[C1267](../evidence/gow1-desert-temple-ledge-control-c1267.json).
+
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

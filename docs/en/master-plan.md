@@ -1907,6 +1907,11 @@ open while independent work may continue.
   210-frame push with matching inputs. The block advances 30.88 units in
   Reloaded and 26.03 in PCSX2. Both checkpoints remain on the conveyor floor.
   [C1266](../evidence/gow1-desert-temple-block-push-c1266.json).
+  C1267 takes both runtimes to the foot of the ledge with the same
+  380-frame input sequence. The double jump ends on the floor. After the
+  aerial attack sequence near the roller, the conveyor still moves Kratos about
+  16 units over 75 neutral frames. The ascent using the block remains open.
+  [C1267](../evidence/gow1-desert-temple-ledge-control-c1267.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

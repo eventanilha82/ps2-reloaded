@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "id": "C1267",
+  "date": "2026-12-26",
+  "scope": "Paired GoW I conveyor replays through the foot of the ledge, with floor-jump and wheel controls.",
+  "parents": [
+    "docs/evidence/gow1-desert-temple-block-push-c1266.json",
+    "docs/evidence/gow1-desert-temple-roller-control-c1254.json"
+  ],
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "runner_sha256": {
+    "native": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+    "reference": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "ledge_base_separation": 0.001007080078125,
+  "ledge_control": {
+    "native": {
+      "sample_position_in_air": [
+        3138.46240234375,
+        348.0705871582031,
+        6646.16650390625
+      ],
+      "sample_stop": [
+        7956,
+        39144459962,
+        "frame limit reached"
+      ],
+      "landing_position": [
+        3120.781005859375,
+        274.06402587890625,
+        6650.9775390625
+      ],
+      "landing_stop": [
+        8048,
+        39597111004,
+        "frame limit reached"
+      ]
+    },
+    "reference": {
+      "sample_position_in_air": [
+        3138.464599609375,
+        344.1413879394531,
+        6646.1650390625
+      ],
+      "sample_stop": [
+        8001,
+        39365555511,
+        "frame limit reached"
+      ],
+      "landing_position": [
+        3128.470458984375,
+        274.0639953613281,
+        6646.2001953125
+      ],
+      "landing_stop": [
+        8093,
+        39818206551,
+        "frame limit reached"
+      ]
+    }
+  },
+  "wheel_control": {
+    "native": {
+      "health_before_and_after_air_sequence": 19,
+      "neutral_frames": 75,
+      "neutral_x_displacement": -16.018798828125,
+      "health_after_ground_combo": 2,
+      "health_after_heavy_trial": 2
+    },
+    "reference": {
+      "health_before_and_after_air_sequence": 21,
+      "neutral_frames": 75,
+      "neutral_x_displacement": -16.033447265625,
+      "health_after_ground_combo": 5,
+      "health_after_heavy_trial": 5
+    }
+  },
+  "terminals": {
+    "native": {
+      "position": [
+        3134.31884765625,
+        274.06402587890625,
+        6647.791015625
+      ],
+      "frame": 7912,
+      "stop": [
+        7913,
+        38932894807,
+        "frame limit reached"
+      ],
+      "health": 10,
+      "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+      "checkpoint": {
+        "member": "native/terminal/checkpoint.state",
+        "bytes": 45632744,
+        "sha256": "752ecca6f20d023dff50037ce0ba73413d2d204727d46ca91ad85b2ec1eeac6e"
+      },
+      "preview": {
+        "member": "native/terminal/screen.ppm",
+        "bytes": 2752528,
+        "sha256": "369bdc34b19426a1cef66e1b645f5bc5b8dc02498d11d82421019d78a9a8fe3e"
+      }
+    },
+    "reference": {
+      "position": [
+        3134.318603515625,
+        274.0639953613281,
+        6647.7919921875
+      ],
+      "frame": 7958,
+      "stop": [
+        7958,
+        39153990351,
+        "frame limit reached"
+      ],
+      "health": 14,
+      "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+      "checkpoint": {
+        "member": "reference/terminal/checkpoint.p2s",
+        "bytes": 17482279,
+        "sha256": "617778dabdbfa0e890d6184c9f687ebb05629a4e83092558ac67feeb963dad71"
+      },
+      "preview": {
+        "member": "reference/terminal/screen.png",
+        "bytes": 347890,
+        "sha256": "25fcf6f5b41b88920fa52f2da17e6ebfb51697c276a11cca625ceb18091e42fe"
+      }
+    }
+  },
+  "upper_ledge_reached": false,
+  "protected_inputs_and_test_card_hashes_unchanged": true,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1267-temple-ledge/C1267-temple-ledge-proof.zip",
+    "sha256": "1858dc5fc73a09ffe3a81863b1483e6698e5ec26b95327aa44f458386bb6138f",
+    "bytes": 44153377,
+    "members": 255
+  },
+  "input_scope": {
+    "matched_approach_frames": 380,
+    "matched_jump_sample_frames": 43,
+    "matched_landing_control_frames": 92,
+    "reference_image_offset_frames": 15,
+    "height_scope": "Coordinates at the sampled stops. Different runtimes retain their own clocks and combat states."
+  },
+  "retention": {
+    "ram_arena_detached": true,
+    "ram_used_bytes_before_detach": 447344640,
+    "receipt": ".work/m5-hydra-phase/2026-12-26/C1267-temple-ledge/ram.retired.json"
+  },
+  "reproduction": {
+    "recipe_member": "method/reproduction.md",
+    "summary_member": "index.json",
+    "plan_members": "{native,reference}/<stage>/run.json",
+    "fresh_case": "Extract scripts and the note into a clean sibling case. Generate the working paths and receipts again and keep the local helper chain from C1266.",
+    "block_route_checkpoint": "docs/evidence/gow1-desert-temple-block-push-c1266.json"
+  }
+}

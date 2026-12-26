@@ -1920,6 +1920,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   de 210 quadros com os mesmos comandos. O bloco avança 30,88 unidades
   no Reloaded e 26,03 no PCSX2. Os dois checkpoints ficam no piso da esteira.
   [C1266](evidence/gow1-desert-temple-block-push-c1266.json).
+  O C1267 leva os dois runtimes à base do patamar com a mesma sequência de
+  380 quadros. O salto duplo termina no piso. Após a sequência de golpes
+  aéreos junto ao rolo, a esteira ainda desloca Kratos cerca de 16 unidades
+  em 75 quadros neutros.
+  A subida com o bloco segue em validação. [C1267](evidence/gow1-desert-temple-ledge-control-c1267.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
