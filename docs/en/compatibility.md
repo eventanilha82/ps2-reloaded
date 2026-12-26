@@ -839,6 +839,9 @@ controls from the corridor beyond the grate.
 Reloaded and PCSX2 each write *Athens Battleground* at the overlook on
 a separate card copy. Both runtimes load both cards from the title menu
 in fresh processes and spawn at the save point. [PCSX2 card](../evidence/gow1-athens-battleground-save-c1202.json) · [Reloaded card](../evidence/gow1-athens-battleground-native-card-c1213.json).
+With the same relative controls from the C1202 checkpoints, Reloaded
+on Metal at 2× and PCSX2 in software at 1× cross the Athens exit.
+Both terminal checkpoints are on the desert side. [C1217](../evidence/gow1-desert-gate-c1217.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

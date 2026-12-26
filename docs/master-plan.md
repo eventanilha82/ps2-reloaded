@@ -1829,6 +1829,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   grava *Athens Battleground* em outra cópia do cartão. Os dois runtimes
   carregam essa gravação em processos novos e retornam ao mirante.
   [Gravação pelo Reloaded](evidence/gow1-athens-battleground-native-card-c1213.json).
+  A partir das retomadas de `Athens Battleground` do C1202, os dois
+  runtimes repetem 2.480 quadros com os mesmos comandos de analógico.
+  Ambos descem do mirante, cruzam o portão aberto e preservam um
+  checkpoint jogável na entrada do Deserto das Almas Perdidas.
+  [C1217](evidence/gow1-desert-gate-c1217.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
