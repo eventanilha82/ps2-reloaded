@@ -849,8 +849,11 @@ on the temple steps. Each retains an encounter checkpoint.
 In combat, the same input opens the chest and restores magic in both
 runtimes. The first spell registers 13 hits in each. With the same
 follow-up inputs, Reloaded records 26 and PCSX2 records 19. The
-checkpoints preserve the fight. Defeating the Siren remains open.
-[C1219](../evidence/gow1-desert-siren-combat-c1219.json).
+checkpoints preserve the fight. [C1219](../evidence/gow1-desert-siren-combat-c1219.json).
+Both runtimes reopen combat and defeat the first Siren with Circle.
+The captures show the soul release and the checkpoints preserve
+the scene. Two Sirens and temple access remain.
+[C1220](../evidence/gow1-desert-siren-first-soul-c1220.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

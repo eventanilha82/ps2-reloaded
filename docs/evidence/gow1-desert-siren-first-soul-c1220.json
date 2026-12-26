@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "id": "C1220",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/gow1-desert-siren-combat-c1219.json",
+  "source_introduction": "docs/evidence/gow1-desert-siren-c1218.json",
+  "scope": "GoW I SCUS-97399. Both runtimes defeat the first Desert of Lost Souls Siren and show its soul release.",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "runtimes": {
+    "native": {
+      "renderer": "GS/Metal 2×",
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0"
+    },
+    "reference": {
+      "renderer": "PCSX2 software 1×",
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "neutral_resume": {
+    "from_frame": 19200,
+    "to_frame": 19360,
+    "inputs": "neutral",
+    "kratos_distance": 0.2869918478894564,
+    "siren_transform_distance": 215.06816616637732,
+    "plan_members": {
+      "native": "runs/native/control/plan.json",
+      "reference": "runs/reference/control/plan.json"
+    }
+  },
+  "matched_ranged_inputs": {
+    "from_frame": 18090,
+    "to_frame": 19490,
+    "guest_hit_count": 15,
+    "guest_health": 15,
+    "guest_magic": 0,
+    "actor_field_both": 9880.0,
+    "plan_members": {
+      "native": "runs/native/zeus-approach/plan.json",
+      "reference": "runs/reference/zeus-approach/plan.json"
+    },
+    "actor_field_at_intro_both": 10000.0,
+    "actor_field_decrease": 120
+  },
+  "completion": {
+    "native": {
+      "cue_approach_plan": "runs/native/ranged-close/plan.json",
+      "ordered_pursuit_plans": [
+        "runs/native/native-circle-chase/plan.json",
+        "runs/native/aim-native-1/plan.json",
+        "runs/native/aim-native-2/plan.json",
+        "runs/native/aim-native-3/plan.json",
+        "runs/native/aim-native-4/plan.json",
+        "runs/native/aim-native-5/plan.json",
+        "runs/native/aim-native-6/plan.json",
+        "runs/native/aim-native-7/plan.json",
+        "runs/native/aim-native-8/plan.json",
+        "runs/native/aim-native-9/plan.json",
+        "runs/native/aim-native-10/plan.json",
+        "runs/native/aim-native-11/plan.json",
+        "runs/native/aim-native-12/plan.json",
+        "runs/native/aim-native-13/plan.json",
+        "runs/native/aim-native-14/plan.json",
+        "runs/native/aim-native-15/plan.json",
+        "runs/native/native-soul-landed/plan.json"
+      ],
+      "end_frame": 21030,
+      "stop": [
+        21031,
+        103475028966,
+        "frame limit reached"
+      ],
+      "guest_health": 15,
+      "guest_magic": 0,
+      "actor_field_at_cue": 9874.0,
+      "checkpoint": {
+        "member": "runs/native/native-soul-landed/checkpoint.state",
+        "sha256": "594cba8d8ec68a27e626e44319a12f83180b0ed777f90a49ee302b6707614dab",
+        "bytes": 44521478,
+        "frame": 21030
+      },
+      "previews": {
+        "cue": {
+          "member": "runs/native/ranged-close/screen.ppm",
+          "sha256": "fdb755224d37e671ca02bb3de968778722c46b50cbf561d9c29de3e926b268cb",
+          "bytes": 2752528,
+          "frame": 19580
+        },
+        "grab": {
+          "member": "runs/native/aim-native-15/screen.ppm",
+          "sha256": "96c1014dd3f50166578f22209b672f09a32fc2dd1abf9857453d9bbf4f9384af",
+          "bytes": 2752528,
+          "frame": 20575
+        },
+        "soul": {
+          "member": "runs/native/native-soul-landed/screen.ppm",
+          "sha256": "6765f9100bf691babcb6c0eafe0c962d7cd74ea0fe2c1e1ac88deee458d73cfa",
+          "bytes": 2752528,
+          "frame": 21030
+        }
+      }
+    },
+    "reference": {
+      "cue_approach_plan": "runs/reference/reference-melee-first/plan.json",
+      "ordered_pursuit_plans": [
+        "runs/reference/reference-melee-first/plan.json",
+        "runs/reference/aim-reference-1/plan.json",
+        "runs/reference/aim-reference-2/plan.json",
+        "runs/reference/aim-reference-3/plan.json",
+        "runs/reference/aim-reference-4/plan.json",
+        "runs/reference/aim-reference-5/plan.json",
+        "runs/reference/reference-close-grab/plan.json",
+        "runs/reference/reference-confirm-release/plan.json",
+        "runs/reference/reference-soul-landed/plan.json"
+      ],
+      "end_frame": 20269,
+      "stop": [
+        20269,
+        99725588325,
+        "frame limit reached"
+      ],
+      "guest_health": 15,
+      "guest_magic": 0,
+      "actor_field_at_cue": 9872.0,
+      "checkpoint": {
+        "member": "runs/reference/reference-soul-landed/checkpoint.p2s",
+        "sha256": "90a4afa617f161c4e7dba449cd925da4c951c4136d018f3b18ce8a5726dde5f1",
+        "bytes": 16754994,
+        "frame": 20269
+      },
+      "previews": {
+        "cue": {
+          "member": "runs/reference/aim-reference-4/screen.png",
+          "sha256": "0a59fec79aee3c7ad306e79d6a99b7219aaa08438d3fb621f59f0906a86e056a",
+          "bytes": 242243,
+          "frame": 19656
+        },
+        "grab": {
+          "member": "runs/reference/reference-confirm-release/screen.png",
+          "sha256": "71ad9789d54f826bd315acc88660187668d5a39f235da2865b3ee62fc99083b7",
+          "bytes": 198651,
+          "frame": 19924
+        },
+        "soul": {
+          "member": "runs/reference/reference-soul-landed/screen.png",
+          "sha256": "494043aad6795842e7f89afe0da053c91c2ba665a97782a9789f22005e9b66be",
+          "bytes": 251065,
+          "frame": 20254
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "working_directory": "repository root",
+    "scripts": ".work/m5-hydra-phase/2026-12-26/C1220-desert-siren-duel",
+    "setup": "Verify the proof, then place method/ram_arena.py, method/replay.py and method/intro_anchors.py in a fresh sibling directory. Restore each plan from its archive member, naming it after the run directory.",
+    "commands": [
+      "python3 -B <fresh-sibling>/ram_arena.py open",
+      "python3 -B <fresh-sibling>/replay.py prepare",
+      "python3 -B <fresh-sibling>/intro_anchors.py",
+      "Run the stored control, ranged and cue plans with python3 -B <fresh-sibling>/replay.py <side> <label>.",
+      "For each side, run the ordered pursuit plans with the same command. Reuse the reference cue run as the first pursuit result. Use the preloaded intro anchors and pin all other recorded parents with replay.py pin <side> <parent-label>.",
+      "After each reference run, recycle verified input duplicates using replay.py recycle-reference <label>. Release consumed checkpoints from the RAM arena only after verifying the successor receipt. Keep the two terminal checkpoints."
+    ],
+    "requires": "The read-only game and BIOS, the C1202 card proof, both parent checkpoint archives, and the retained native and reference runners identified by their hashes.",
+    "archive_manifest": "sha256.json"
+  },
+  "limits": [
+    "The neutral and ranged comparisons use the same relative inputs within each pair. The terminal sequences steer each Siren independently and stop at different guest frames.",
+    "PCSX2 previews are sampled 15 frames before their checkpoints.",
+    "The terminal previews show the first soul release. The remaining Sirens, temple access and full campaign stay open.",
+    "These runs use test audio. Physical audio and A/V synchronization require separate evidence."
+  ],
+  "storage": {
+    "ram_bytes": 268435456,
+    "ram_retirement_receipt": ".work/m5-hydra-phase/2026-12-26/C1220-desert-siren-duel/ram.retired.json"
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1220-desert-siren-duel/C1220-siren-proof.zip",
+    "bytes": 49485661,
+    "sha256": "a694c6078f6bbe116d817eadb50c081da5f083382ea569c25bc2558858f3e76d",
+    "members": 219
+  }
+}

@@ -1844,6 +1844,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   No quadro 19.200, o contador diverge em 26 no Reloaded e 19 no PCSX2,
   com vida e magia iguais. Os checkpoints continuam em combate.
   [C1219](evidence/gow1-desert-siren-combat-c1219.json).
+  No C1220, ambos reabrem a luta. Os mesmos disparos de Zeus somam 15 acertos
+  nos dois runtimes. Percursos ajustados à posição da Sirene liberam e
+  acionam Círculo. As duas capturas mostram a primeira alma sendo liberada
+  e os checkpoints preservam esse ponto. Restam as outras duas Sirenes.
+  [C1220](evidence/gow1-desert-siren-first-soul-c1220.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
