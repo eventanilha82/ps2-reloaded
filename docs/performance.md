@@ -197,6 +197,14 @@ de espera expirada. O trace registra aquisição e apresentação. Falta
 medir o envio e a conclusão dos comandos do mesmo drawable.
 [C1239](evidence/macos-fullscreen-drawable-phase-c1239.json).
 
+O C1242 liga o envio e o término do comando Metal ao drawable exibido
+em 3.591 apresentações de GoW I. Na rodada em janela a 1920×1440,
+o comando do próximo drawable exibido terminou na GPU 14,84 a 36,22 ms
+antes do primeiro refresh esperado nos quatro intervalos longos. O
+maior intervalo foi de 66,67 ms. A confirmação de foco e a repetição
+em tela cheia continuam abertas.
+[C1242](evidence/macos-metal-present-command-phase-c1242.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

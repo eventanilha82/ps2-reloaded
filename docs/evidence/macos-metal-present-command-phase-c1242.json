@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "date": "2026-12-26",
+  "id": "C1242",
+  "baseline": "C1212",
+  "mode": "windowed_without_confirmed_focus",
+  "drawable_dimensions": [
+    1920,
+    1440
+  ],
+  "stop": [
+    6301,
+    31001661367,
+    "frame limit reached"
+  ],
+  "runner_sha256": "75c43e24537585b6f610874f204d7b82d765805110e34062ef5d504c1185b2ca",
+  "focus_samples": {
+    "focused": 0,
+    "total": 59
+  },
+  "audio_output": {
+    "written": 2883680,
+    "consumed": 2883680,
+    "callbacks": 2817,
+    "underruns": 0,
+    "concealed_frames": 0,
+    "refill_callbacks": 0,
+    "write_stalls": 0,
+    "peak_frames": 4672,
+    "queued_frames": 0
+  },
+  "drawables_with_matching_command": 3591,
+  "command_present_calls": 3597,
+  "seconds_from_first_to_last_presentation": 59.933388,
+  "label_order": [
+    "acquired",
+    "bound",
+    "submitted",
+    "gpu_start",
+    "gpu_end",
+    "completion_callback",
+    "presented"
+  ],
+  "ms_from_gpu_end_to_present_median": 35.578,
+  "multirefresh_count": 4,
+  "classification": {
+    "submitted_after": 0,
+    "gpu_started_after": 0,
+    "gpu_finished_after": 0,
+    "gpu_finished_before": 4,
+    "boundary": 0
+  },
+  "longest_multi_refresh_intervals": [
+    {
+      "length_ms": 66.667,
+      "expected_first_refresh_ms_after_first_presentation": 26450.014,
+      "phase_ms_relative_to_refresh": [
+        -48.866,
+        -45.087,
+        -45.078,
+        -43.383,
+        -36.219,
+        -36.069,
+        50.0
+      ],
+      "relation": "gpu_finished_before"
+    },
+    {
+      "length_ms": 33.333,
+      "expected_first_refresh_ms_after_first_presentation": 25166.679,
+      "phase_ms_relative_to_refresh": [
+        -41.763,
+        -19.649,
+        -19.64,
+        -19.267,
+        -15.042,
+        -14.889,
+        16.667
+      ],
+      "relation": "gpu_finished_before"
+    },
+    {
+      "length_ms": 33.333,
+      "expected_first_refresh_ms_after_first_presentation": 41700.029,
+      "phase_ms_relative_to_refresh": [
+        -43.422,
+        -20.378,
+        -20.37,
+        -20.164,
+        -14.953,
+        -14.805,
+        16.667
+      ],
+      "relation": "gpu_finished_before"
+    },
+    {
+      "length_ms": 33.333,
+      "expected_first_refresh_ms_after_first_presentation": 58766.719,
+      "phase_ms_relative_to_refresh": [
+        -43.337,
+        -20.823,
+        -20.813,
+        -20.473,
+        -14.839,
+        -14.676,
+        16.667
+      ],
+      "relation": "gpu_finished_before"
+    }
+  ],
+  "scope": "GoW I, one acquired-to-present correlation trial with the diagnostic 13 ms wait.",
+  "limits": [
+    "Refresh deadlines are inferred from 60 Hz presentation times.",
+    "Windowed data does not attribute the prior C1212 fullscreen gaps or qualify window transitions."
+  ],
+  "base_evidence": "docs/evidence/macos-metal-drawable-wait-live-c1212.json",
+  "base_runner_evidence": "docs/evidence/macos-metal-drawable-wait-preparation-c1196.json",
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1242-present-command-phase/C1242-present-command-proof.zip",
+    "sha256": "ad8536443e160c78e6207000087eada8a0628e92073351e4f5960c082216e33b",
+    "bytes": 232445,
+    "members": 18
+  },
+  "command_phase_sha256": "834f38e6b2c172e7ee160de0fe24c492f0fe025e0ba8c016854124b15020c8a7",
+  "reproduction": [
+    "For offline verification, restore method/analyze.py and trial/ as gow1-fullscreen/ in an empty case directory. Run python3 -B analyze.py.",
+    "For a new trial, restore command_phase.m and run.py alongside the C1190 and C1212 cases. Compile the arm64 dylib with ARC, blocks, Foundation, Metal and QuartzCore and sign it ad hoc.",
+    "Reserve a separate scratch lease (270 MiB, floor 26624 MiB, prefix ps2-c1242-metal.). Run run.py prepare to restore the verified runner and inputs, then run.py visible with an available Metal console and the Windows validation VM stopped.",
+    "Record whether AppKit confirms fullscreen and whether host focus is observed before treating the result as a fullscreen trial."
+  ],
+  "retention": {
+    "receipt": ".work/m6-native-window/2026-12-26/C1242-present-command-phase/scratch.retired.json",
+    "allocated_bytes_moved": 121839616
+  }
+}

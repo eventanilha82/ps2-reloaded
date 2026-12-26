@@ -195,6 +195,13 @@ presentation. Command submission and GPU completion still need to be
 timed for the same drawable.
 [C1239](../evidence/macos-fullscreen-drawable-phase-c1239.json).
 
+C1242 matches Metal command submission and completion to 3,591 GoW I
+presentations. In the 1920×1440 windowed run, the command associated with
+the next displayed drawable completed on the GPU 14.84 to 36.22 ms before the first expected refresh
+in all four long intervals. The longest interval was 66.67 ms. Focus
+confirmation and a fullscreen repeat remain open.
+[C1242](../evidence/macos-metal-present-command-phase-c1242.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

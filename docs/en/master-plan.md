@@ -3398,6 +3398,10 @@ and full campaigns explicit.
   at the first expected 60 Hz refresh in all 114 late intervals with the candidate.
   Submission and completion of that drawable's command buffer remain to be timed.
   [C1239](../evidence/macos-fullscreen-drawable-phase-c1239.json).
+  C1242 links the command to the same drawable in 3,591 presentations.
+  In the windowed run, the command associated with the next drawable had
+  already completed on the GPU for all four long intervals. Focused fullscreen and listening retain
+  their own acceptance checks. [C1242](../evidence/macos-metal-present-command-phase-c1242.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

@@ -3431,6 +3431,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   no primeiro refresh esperado a 60 Hz nos 114 intervalos tardios da candidata.
   Falta medir o envio e a conclusão do comando desse drawable.
   [C1239](evidence/macos-fullscreen-drawable-phase-c1239.json).
+  O C1242 liga o comando ao mesmo drawable em 3.591 apresentações.
+  Na rodada em janela, o comando do próximo drawable já havia terminado
+  na GPU nos quatro intervalos longos. Tela cheia em foco e escuta mantêm aceite
+  próprio. [C1242](evidence/macos-metal-present-command-phase-c1242.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms
