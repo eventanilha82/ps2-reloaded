@@ -1686,6 +1686,11 @@ open while independent work may continue.
   lateral position as its earlier sample and loses height. An
   uninterrupted 242-frame replay reproduces the difference at the end
   of the jump sample. [C1164](../evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json).
+  In C1165, the game receives the same controller values in the samples
+  at frames 8, 12 and 16. The lateral separation grows from 0.11 units
+  at frame 12 to 4.22 at frame 16. The PCSX2 EE interpreter and
+  recompiler both end on the floor, less than 0.008 units apart.
+  [C1165](../evidence/gow1-athens-oracle-wheel-input-ee-c1165.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "id": "C1165",
+  "date": "2026-12-26",
+  "base_commit": "51ca51e17a9bd41dd4c92d2455f4b7d5e7bb00bc",
+  "parent": "docs/evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Compare the game-visible pad during the early divergence at the second wheel and repeat the PCSX2 jump in both EE modes.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "verified_capture_hashes": 19,
+  "game_input_layout": {
+    "game_port_0_object": "0x002fd9c0",
+    "consumer_function": "0x0017c130",
+    "digital_offsets_current_previous": [
+      40,
+      44
+    ],
+    "analog_offset": 32,
+    "analog_order": [
+      "lx",
+      "ly",
+      "rx",
+      "ry"
+    ]
+  },
+  "input_controls": {
+    "8": {
+      "lateral_delta": -0.1114501953125,
+      "player_distance": 0.11232321627810794,
+      "results": {
+        "native": {
+          "position": [
+            -300.14886474609375,
+            316.3363952636719,
+            -1091.513671875
+          ],
+          "frame": 42844,
+          "game_pad": {
+            "configured_port": 0,
+            "digital": 64,
+            "previous_digital": 64,
+            "axes": [
+              0,
+              128,
+              128,
+              128
+            ]
+          },
+          "packet_matches": {
+            "low16_digital": true,
+            "axes": true
+          },
+          "stop": [
+            42845,
+            210802526643,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "position": [
+            -300.1488342285156,
+            316.3224182128906,
+            -1091.4022216796875
+          ],
+          "frame": 18861,
+          "game_pad": {
+            "configured_port": 0,
+            "digital": 64,
+            "previous_digital": 64,
+            "axes": [
+              0,
+              128,
+              128,
+              128
+            ]
+          },
+          "packet_matches": {
+            "low16_digital": true,
+            "axes": true
+          },
+          "stop": [
+            18861,
+            92798060019,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "12": {
+      "lateral_delta": -0.111083984375,
+      "player_distance": 0.11211053817757018,
+      "results": {
+        "native": {
+          "position": [
+            -300.14886474609375,
+            320.52947998046875,
+            -1081.3095703125
+          ],
+          "frame": 42848,
+          "game_pad": {
+            "configured_port": 0,
+            "digital": 64,
+            "previous_digital": 64,
+            "axes": [
+              0,
+              128,
+              128,
+              128
+            ]
+          },
+          "packet_matches": {
+            "low16_digital": true,
+            "axes": true
+          },
+          "stop": [
+            42849,
+            210822207122,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "position": [
+            -300.1488342285156,
+            320.51434326171875,
+            -1081.198486328125
+          ],
+          "frame": 18865,
+          "game_pad": {
+            "configured_port": 0,
+            "digital": 64,
+            "previous_digital": 64,
+            "axes": [
+              0,
+              128,
+              128,
+              128
+            ]
+          },
+          "packet_matches": {
+            "low16_digital": true,
+            "axes": true
+          },
+          "stop": [
+            18865,
+            92817740499,
+            "frame limit reached"
+          ]
+        }
+      }
+    },
+    "16": {
+      "lateral_delta": 4.2227783203125,
+      "player_distance": 4.3762308409505595,
+      "results": {
+        "native": {
+          "position": [
+            -300.14886474609375,
+            326.6617736816406,
+            -1071.63916015625
+          ],
+          "frame": 42852,
+          "game_pad": {
+            "configured_port": 0,
+            "digital": 0,
+            "previous_digital": 64,
+            "axes": [
+              0,
+              128,
+              128,
+              128
+            ]
+          },
+          "packet_matches": {
+            "low16_digital": true,
+            "axes": true
+          },
+          "stop": [
+            42853,
+            210841887601,
+            "frame limit reached"
+          ]
+        },
+        "pcsx2": {
+          "position": [
+            -300.1487731933594,
+            325.5130615234375,
+            -1075.8619384765625
+          ],
+          "frame": 18869,
+          "game_pad": {
+            "configured_port": 0,
+            "digital": 0,
+            "previous_digital": 64,
+            "axes": [
+              0,
+              128,
+              128,
+              128
+            ]
+          },
+          "packet_matches": {
+            "low16_digital": true,
+            "axes": true
+          },
+          "stop": [
+            18869,
+            92837420979,
+            "frame limit reached"
+          ]
+        }
+      }
+    }
+  },
+  "reference_ee_modes": {
+    "recompiler": {
+      "early": {
+        "frame": 18877,
+        "span": 24,
+        "position": [
+          -300.1485595703125,
+          328.2359313964844,
+          -1074.14306640625
+        ],
+        "stop": [
+          18877,
+          92876781939,
+          "frame limit reached"
+        ],
+        "mode_log_marker": "EE/iR5900 Recompiler Reset"
+      },
+      "end": {
+        "frame": 19013,
+        "span": 160,
+        "position": [
+          -274.3999938964844,
+          -56.85336685180664,
+          -1004.106201171875
+        ],
+        "stop": [
+          19013,
+          93545918259,
+          "frame limit reached"
+        ],
+        "mode_log_marker": "EE/iR5900 Recompiler Reset"
+      }
+    },
+    "interpreter": {
+      "early": {
+        "frame": 18877,
+        "span": 24,
+        "position": [
+          -300.1485595703125,
+          328.2352600097656,
+          -1074.14306640625
+        ],
+        "stop": [
+          18877,
+          92876781946,
+          "frame limit reached"
+        ],
+        "mode_log_marker": "[Unsafe Settings] EE Recompiler is not enabled"
+      },
+      "end": {
+        "frame": 19013,
+        "span": 160,
+        "position": [
+          -274.3999938964844,
+          -56.8471565246582,
+          -1004.1015014648438
+        ],
+        "stop": [
+          19013,
+          93545918266,
+          "frame limit reached"
+        ],
+        "mode_log_marker": "[Unsafe Settings] EE Recompiler is not enabled"
+      }
+    }
+  },
+  "reference_mode_comparisons": {
+    "early": {
+      "distance": 0.00067138671875,
+      "cycles_interpreter_minus_recompiler": 7
+    },
+    "end": {
+      "distance": 0.007788158284870727,
+      "cycles_interpreter_minus_recompiler": 7
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "wheel-pad-12": {
+        "member": "native/wheel-pad-12/end.state",
+        "sha256": "2175aadbf819845d804cd1f9117522a294dccb23f02d601dc3cdff7509299fce",
+        "bytes": 45501258,
+        "frame": 42848
+      },
+      "wheel-pad-16": {
+        "member": "native/wheel-pad-16/end.state",
+        "sha256": "42f0318e8fa7aa7e3f8270402ce12670c943ed53241ff1cfab1ccd55c7692418",
+        "bytes": 45503075,
+        "frame": 42852
+      }
+    },
+    "pcsx2": {
+      "wheel-pad-12": {
+        "member": "pcsx2/wheel-pad-12/reference-end.p2s",
+        "sha256": "bbd8896df21ec04ca37b8e834ef2d69e6f343cb9bdc1adae145465aa873e9a0e",
+        "bytes": 15685898,
+        "frame": 18865
+      },
+      "wheel-pad-16": {
+        "member": "pcsx2/wheel-pad-16/reference-end.p2s",
+        "sha256": "37cc96febbbaf7d710cda9b10d816d7ef9e8791be66afd26ccdeb283307bab37",
+        "bytes": 15687961,
+        "frame": 18869
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1165-oracle-ee-mode/C1165-oracle-ee-input-proof.zip",
+    "sha256": "ed6626931beebe568727689fd3c8fea77fb007fa3e86cbcf78b32777a72d1729",
+    "bytes": 75646357,
+    "members": 24
+  },
+  "replay": [
+    "Keep C1164 and its prerequisite cases at their recorded paths, including .work/m5-hydra-phase/2026-12-04/C404-hydra-advance/play.py and its imported helpers. Also keep .work/m7-closeout/2026-12-01/C316-hydra-game-pad-state.py with its C315 pad reader and imported helpers.",
+    "Create a fresh case beside C1164 under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, compare-mode.py, compare-early.py and seal.py from method/ in the C1165 proof.",
+    "From the repository root, run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 736 --reserve-mib 18432 --prefix ps2-c1165-oracle. and then python3 -B <case>/route.py prepare.",
+    "Run python3 -B <case>/compare-mode.py recompiler and python3 -B <case>/compare-mode.py interpreter. Then run python3 -B <case>/compare-early.py native and python3 -B <case>/compare-early.py pcsx2.",
+    "Run python3 -B <case>/seal.py to verify the pad fields, inputs, mode markers, stop reasons and preserved states."
+  ],
+  "limits": [
+    "The controller equality applies to three sampled endpoints and the stored game fields checked against the selected pad packet.",
+    "The two PCSX2 modes share one input checkpoint and keep the same observed fall. The underlying reason for the Reloaded versus PCSX2 movement difference remains open.",
+    "The captures cover offline headless replays. The full timed route, rescue, persistent save and hardware timing remain open."
+  ]
+}

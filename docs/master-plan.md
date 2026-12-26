@@ -1696,6 +1696,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   posição lateral da amostra anterior e perde altura. A execução
   contínua de 242 quadros reproduz a diferença no ponto final do salto.
   [C1164](evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json).
+  No C1165, o jogo recebe os mesmos valores do controle nas amostras de
+  8, 12 e 16 quadros. A separação lateral passa de 0,11 unidade aos
+  12 para 4,22 aos 16. O interpretador e o recompilador EE do PCSX2
+  terminam no piso com posições a menos de 0,008 unidade entre si.
+  [C1165](evidence/gow1-athens-oracle-wheel-input-ee-c1165.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

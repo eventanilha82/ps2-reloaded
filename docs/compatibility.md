@@ -739,6 +739,9 @@ e termina em queda no PCSX2.
 A diferença aparece na amostra de 24 quadros e reaparece em um replay
 sem retomada no meio da sequência.
 [C1164](evidence/gow1-athens-oracle-wheel-jump-onset-c1164.json).
+O C1165 confirma os mesmos valores de controle no jogo nas três
+amostras iniciais. A queda ocorre nos dois modos de EE do PCSX2.
+[C1165](evidence/gow1-athens-oracle-wheel-input-ee-c1165.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).
