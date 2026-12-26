@@ -3472,6 +3472,13 @@ and full campaigns explicit.
   an 83.33 ms gap, with 56.54 ms from the EE post to the VU relay.
   Promotion depends on diagnosing this tail and on package acceptance.
   [C1268](../evidence/macos-metal-coreaudio-pacing-c1268.json).
+  Two C1269 repeats of the 2× Rhodes candidate deliver 59.90 and 59.96
+  presentations/s, with a maximum interval of 33.33 ms. In the seven
+  intervals longer than one refresh, the EE→VU relay takes up to 6.78 ms.
+  The transition pair confirms focus loss and return, fullscreen entry and
+  exit, minimize and restore with 2,488 runtime callbacks and zero underruns in
+  each mode. The cause of the 83.33 ms gap and listening acceptance on the
+  delivery package remain open. [C1269](../evidence/macos-metal-vu-relay-trace-c1269.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is

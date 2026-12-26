@@ -3506,6 +3506,13 @@ a homologação parcial e a campanha completa como critérios explícitos.
   de áudio. Uma rodada da candidata ainda tem um intervalo de 83,33 ms,
   com 56,54 ms do envio pelo EE ao repasse pela VU. A promoção depende do
   diagnóstico dessa cauda e dos aceites do pacote. [C1268](evidence/macos-metal-coreaudio-pacing-c1268.json).
+  Em duas repetições da candidata a 2× em Rhodes, o C1269 mede 59,90 e
+  59,96 apresentações/s, com intervalo máximo de 33,33 ms. Nos sete
+  intervalos acima de um período, o repasse EE→VU leva até 6,78 ms. O
+  par de transições confirma perda e retorno de foco, entrada e saída da
+  tela cheia, minimização e restauração com 2.488 callbacks do runtime e
+  zero faltas por modo. A origem da pausa de 83,33 ms e o aceite por escuta
+  no pacote de entrega seguem abertos. [C1269](evidence/macos-metal-vu-relay-trace-c1269.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

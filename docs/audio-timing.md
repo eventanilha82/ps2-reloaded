@@ -37,6 +37,13 @@ usam o mesmo limite de 3.840 quadros e o mesmo caminho de produção de
 PCM. A mudança atua na espera do produtor entre quadros emulados.
 [Comparação em Rhodes](evidence/macos-metal-coreaudio-pacing-c1268.json).
 
+O observador C1269 usa o relógio da apresentação para registrar a espera
+por trabalho da VU, as notificações, os pacotes de pelo menos 0,4 ms e a
+espera por espaço na fila do GS. O tempo de CPU entre repasses consecutivos
+ajuda a distinguir processamento de espera. O registro por quadro associa
+as esperas aos intervalos de apresentação.
+[Traço do worker VU](evidence/macos-metal-vu-relay-trace-c1269.json).
+
 ## Fidelidade SPU2
 
 O transporte está separado da precisão do mixer. O diagnóstico offline atual

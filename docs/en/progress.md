@@ -126,6 +126,10 @@ milestones. The table lists verified evidence and the remaining acceptance work.
   pairs. The repeat still records an 83.33 ms gap, with most of the wait
   between the EE post and the VU relay. The candidate remains diagnostic.
   [C1268](../evidence/macos-metal-coreaudio-pacing-c1268.json).
+  The C1269 trace repeats the Rhodes candidate with a maximum presentation
+  gap of 33.33 ms. On the same runner, both modes complete all six AppKit
+  transitions, with zero CoreAudio underruns and display recovery after
+  restore. [C1269](../evidence/macos-metal-vu-relay-trace-c1269.json).
   C1035 measures the `5e4574b` ZIP in offscreen
   Metal. With the package-built runners, Rhodes processes 37.35 guest
   frames/s at 2× and 35.75 at 4×, with the same 2,298,998 interpreted VU1

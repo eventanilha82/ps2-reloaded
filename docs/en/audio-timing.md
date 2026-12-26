@@ -35,6 +35,12 @@ candidate share the 3,840-frame threshold and PCM production path. The
 change affects the producer's wait between emulated frames.
 [Rhodes comparison](../evidence/macos-metal-coreaudio-pacing-c1268.json).
 
+The C1269 observer uses the presentation clock to record VU inbox waits,
+wake notifications, packets lasting at least 0.4 ms and waits for space in
+the GS queue. CPU time between consecutive relays helps distinguish active
+work from waiting. Per-frame correlation links waits to presentation gaps.
+[VU worker trace](../evidence/macos-metal-vu-relay-trace-c1269.json).
+
 ## SPU2 fidelity
 
 Transport correctness is separate from mixer accuracy. The current offline

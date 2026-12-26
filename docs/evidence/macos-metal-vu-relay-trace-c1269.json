@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "id": "C1269",
+  "date": "2026-12-26",
+  "parent": "docs/evidence/macos-metal-coreaudio-pacing-c1268.json",
+  "scope": "GoW II NTSC Rhodes, Metal 2\u00d7 fullscreen, built-in CoreAudio and the C1268 pacing candidate.",
+  "instrumentation": {
+    "runner": "07176fb38303a46c2499eeed6e4a53f160c802a8f10f1b0502430722eb8772d8",
+    "aot": "acbdff1acc13ea9cbc13eaf300c95ac2c7d330f54b1a668c1633ac3463b8a19a",
+    "queue_source": "105164eceaf59ecd8fffef042c4e4b0008b06e9e3fe44e5b7ff32c7c01cbf890",
+    "packet_threshold_ms": 0.4,
+    "callback_frames": 1024,
+    "drawable_wait_ms": 13
+  },
+  "trials": [
+    {
+      "label": "smooth",
+      "runner_sha256": "07176fb38303a46c2499eeed6e4a53f160c802a8f10f1b0502430722eb8772d8",
+      "stop": [
+        6001,
+        29525625367,
+        "frame limit reached"
+      ],
+      "mode": "smooth",
+      "gs_counts": {
+        "frames": 6001,
+        "qwords": 1074221970,
+        "primitives": 128155749,
+        "host_errors": 0
+      },
+      "dimensions": [
+        4480,
+        2520
+      ],
+      "seconds": 48.233,
+      "presentations_per_second": 59.896,
+      "display_intervals_ms": {
+        "p50_ms": 16.667,
+        "p95_ms": 16.667,
+        "p99_ms": 16.667,
+        "max_ms": 33.334
+      },
+      "display_periods": {
+        "1": 2884,
+        "2": 5
+      },
+      "audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 2817,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4480,
+        "queued_frames": 0
+      },
+      "audio_callback_interval_ms": {
+        "p50_ms": 21.333,
+        "p95_ms": 21.442,
+        "p99_ms": 21.512,
+        "max_ms": 23.247
+      },
+      "clock": {
+        "records": 27766,
+        "capacity": 32768,
+        "clock_half_bracket_ms": 0.000396,
+        "known_wait_error_codes": {
+          "-60": "ETIMEDOUT",
+          "-4": "EINTR",
+          "-14": "EFAULT",
+          "-2147483648": "value changed before kernel wait"
+        }
+      },
+      "event_counts": {
+        "inbox_wake": 12012,
+        "inbox_wait": 11947,
+        "packet": 206,
+        "frame_cpu": 3601
+      },
+      "relay_frames": 3601,
+      "late_relays_at_least_12ms": [
+        4115
+      ],
+      "reported_inbox_wait_timeouts_in_sample": 0,
+      "reported_inbox_wait_timeouts_with_changed_generation_in_sample": 0,
+      "longest_observed_inbox_wait_ms_in_sample": 11.731083,
+      "longest_observed_packet_ms_in_sample": 1.393667,
+      "render_queue_space_waits_in_sample": 0,
+      "max_ee_to_vu_relay_ms_in_display_gaps": 6.622458,
+      "longest_relay": {
+        "frame": 4115,
+        "ee_post_to_vu_relay_ms": 12.787958,
+        "ee_post_return_to_vu_relay_ms": 12.787625,
+        "vu_relay_to_gs_ms": 0.161167,
+        "display_interval_ms": 16.666625,
+        "previous_vu_relay_frame": 4114,
+        "previous_relay_to_this_relay_cpu_ms": 15.997208,
+        "previous_relay_to_this_relay_wall_ms": 25.868542,
+        "overlap_ms": {
+          "packet": 4.27275,
+          "inbox_wait": 0,
+          "render_space": 0
+        },
+        "packet_witness": {
+          "start_relative_to_ee_post_return_ms": 0.627562,
+          "end_relative_to_ee_post_return_ms": 1.312771,
+          "duration_ms": 0.685208,
+          "arg0": 8,
+          "arg1": 10352,
+          "detail": 41408,
+          "result": 0
+        }
+      },
+      "display_intervals_ge_40ms": []
+    },
+    {
+      "label": "smooth2",
+      "runner_sha256": "07176fb38303a46c2499eeed6e4a53f160c802a8f10f1b0502430722eb8772d8",
+      "stop": [
+        6001,
+        29525625367,
+        "frame limit reached"
+      ],
+      "mode": "smooth",
+      "gs_counts": {
+        "frames": 6001,
+        "qwords": 1074221970,
+        "primitives": 128155749,
+        "host_errors": 0
+      },
+      "dimensions": [
+        4480,
+        2520
+      ],
+      "seconds": 48.233,
+      "presentations_per_second": 59.958,
+      "display_intervals_ms": {
+        "p50_ms": 16.667,
+        "p95_ms": 16.667,
+        "p99_ms": 16.667,
+        "max_ms": 33.334
+      },
+      "display_periods": {
+        "1": 2890,
+        "2": 2
+      },
+      "audio_output": {
+        "written": 2883680,
+        "consumed": 2883680,
+        "callbacks": 2817,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4480,
+        "queued_frames": 0
+      },
+      "audio_callback_interval_ms": {
+        "p50_ms": 21.332,
+        "p95_ms": 21.442,
+        "p99_ms": 21.507,
+        "max_ms": 21.576
+      },
+      "clock": {
+        "records": 28115,
+        "capacity": 32768,
+        "clock_half_bracket_ms": 0.000438,
+        "known_wait_error_codes": {
+          "-60": "ETIMEDOUT",
+          "-4": "EINTR",
+          "-14": "EFAULT",
+          "-2147483648": "value changed before kernel wait"
+        }
+      },
+      "event_counts": {
+        "inbox_wake": 12246,
+        "inbox_wait": 12154,
+        "packet": 114,
+        "frame_cpu": 3601
+      },
+      "relay_frames": 3601,
+      "late_relays_at_least_12ms": [],
+      "reported_inbox_wait_timeouts_in_sample": 0,
+      "reported_inbox_wait_timeouts_with_changed_generation_in_sample": 0,
+      "longest_observed_inbox_wait_ms_in_sample": 11.2745,
+      "longest_observed_packet_ms_in_sample": 0.638458,
+      "render_queue_space_waits_in_sample": 0,
+      "max_ee_to_vu_relay_ms_in_display_gaps": 6.781833,
+      "longest_relay": {
+        "frame": 4093,
+        "ee_post_to_vu_relay_ms": 7.167792,
+        "ee_post_return_to_vu_relay_ms": 7.167583,
+        "vu_relay_to_gs_ms": 0.182042,
+        "display_interval_ms": 16.66675,
+        "previous_vu_relay_frame": 4092,
+        "previous_relay_to_this_relay_cpu_ms": 9.628375,
+        "previous_relay_to_this_relay_wall_ms": 18.996792,
+        "overlap_ms": {
+          "packet": 0.425333,
+          "inbox_wait": 0,
+          "render_space": 0
+        },
+        "packet_witness": {
+          "start_relative_to_ee_post_return_ms": 5.954896,
+          "end_relative_to_ee_post_return_ms": 6.380229,
+          "duration_ms": 0.425333,
+          "arg0": 8,
+          "arg1": 17348,
+          "detail": 69392,
+          "result": 0
+        }
+      },
+      "display_intervals_ge_40ms": []
+    }
+  ],
+  "window_transition_pair": [
+    {
+      "label": "callback-transitions",
+      "stop": [
+        5581,
+        27459174964,
+        "frame limit reached"
+      ],
+      "coreaudio": {
+        "coreaudio_device_transport": "coreaudio_device_type_builtin",
+        "coreaudio_device_output": 2,
+        "coreaudio_device_srate": 48000
+      },
+      "audio_output": {
+        "written": 2547360,
+        "consumed": 2547360,
+        "callbacks": 2488,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4672,
+        "queued_frames": 0
+      },
+      "physical_appkit_events": {
+        "focus_loss": {
+          "confirmed_by": "NSApplicationDidResignActiveNotification",
+          "confirmation_ms": 17.227,
+          "first_presented_after_confirmation_ms": null,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.333,
+            "p95_ms": 21.444,
+            "p99_ms": 21.512,
+            "max_ms": 21.518
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "focus_return": {
+          "confirmed_by": "NSApplicationDidBecomeActiveNotification",
+          "confirmation_ms": 12.045,
+          "first_presented_after_confirmation_ms": 0.668,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.333,
+            "p95_ms": 21.367,
+            "p99_ms": 21.39,
+            "max_ms": 21.395
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "fullscreen_enter": {
+          "confirmed_by": "NSWindowDidEnterFullScreenNotification",
+          "confirmation_ms": 576.132,
+          "first_presented_after_confirmation_ms": 54.928,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.331,
+            "p95_ms": 21.44,
+            "p99_ms": 21.532,
+            "max_ms": 21.558
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "fullscreen_exit": {
+          "confirmed_by": "NSWindowDidExitFullScreenNotification",
+          "confirmation_ms": 571.461,
+          "first_presented_after_confirmation_ms": 72.907,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.334,
+            "p95_ms": 21.44,
+            "p99_ms": 21.503,
+            "max_ms": 21.516
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "minimize": {
+          "confirmed_by": "NSWindowDidMiniaturizeNotification",
+          "confirmation_ms": 597.881,
+          "first_presented_after_confirmation_ms": null,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.338,
+            "p95_ms": 21.459,
+            "p99_ms": 21.498,
+            "max_ms": 21.524
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "restore": {
+          "confirmed_by": "NSWindowDidDeminiaturizeNotification",
+          "confirmation_ms": 547.449,
+          "first_presented_after_confirmation_ms": 92.496,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.333,
+            "p95_ms": 21.405,
+            "p99_ms": 21.462,
+            "max_ms": 21.582
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        }
+      },
+      "audio_queue_callbacks": 2496,
+      "audio_queue_gap": {
+        "p50_ms": 21.333,
+        "p95_ms": 21.432,
+        "p99_ms": 21.505,
+        "max_ms": 21.582
+      },
+      "audio_queue_gaps_over_twice_nominal": 0
+    },
+    {
+      "label": "smooth-transitions",
+      "stop": [
+        5581,
+        27459174964,
+        "frame limit reached"
+      ],
+      "coreaudio": {
+        "coreaudio_device_transport": "coreaudio_device_type_builtin",
+        "coreaudio_device_output": 2,
+        "coreaudio_device_srate": 48000
+      },
+      "audio_output": {
+        "written": 2547360,
+        "consumed": 2547360,
+        "callbacks": 2488,
+        "underruns": 0,
+        "concealed_frames": 0,
+        "refill_callbacks": 0,
+        "write_stalls": 0,
+        "peak_frames": 4512,
+        "queued_frames": 0
+      },
+      "physical_appkit_events": {
+        "focus_loss": {
+          "confirmed_by": "NSApplicationDidResignActiveNotification",
+          "confirmation_ms": 10.138,
+          "first_presented_after_confirmation_ms": null,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.333,
+            "p95_ms": 21.486,
+            "p99_ms": 21.551,
+            "max_ms": 21.629
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "focus_return": {
+          "confirmed_by": "NSApplicationDidBecomeActiveNotification",
+          "confirmation_ms": 12.029,
+          "first_presented_after_confirmation_ms": 4.914,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.338,
+            "p95_ms": 21.467,
+            "p99_ms": 21.512,
+            "max_ms": 21.525
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "fullscreen_enter": {
+          "confirmed_by": "NSWindowDidEnterFullScreenNotification",
+          "confirmation_ms": 555.614,
+          "first_presented_after_confirmation_ms": 63.617,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.331,
+            "p95_ms": 21.444,
+            "p99_ms": 21.513,
+            "max_ms": 21.552
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "fullscreen_exit": {
+          "confirmed_by": "NSWindowDidExitFullScreenNotification",
+          "confirmation_ms": 597.297,
+          "first_presented_after_confirmation_ms": 52.069,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.333,
+            "p95_ms": 21.386,
+            "p99_ms": 21.475,
+            "max_ms": 21.669
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "minimize": {
+          "confirmed_by": "NSWindowDidMiniaturizeNotification",
+          "confirmation_ms": 585.286,
+          "first_presented_after_confirmation_ms": null,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.333,
+            "p95_ms": 21.373,
+            "p99_ms": 21.407,
+            "max_ms": 21.464
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        },
+        "restore": {
+          "confirmed_by": "NSWindowDidDeminiaturizeNotification",
+          "confirmation_ms": 550.329,
+          "first_presented_after_confirmation_ms": 74.526,
+          "coreaudio_queue_gap": {
+            "p50_ms": 21.333,
+            "p95_ms": 21.373,
+            "p99_ms": 21.386,
+            "max_ms": 21.414
+          },
+          "coreaudio_queue_gaps_over_twice_nominal": 0
+        }
+      },
+      "audio_queue_callbacks": 2497,
+      "audio_queue_gap": {
+        "p50_ms": 21.333,
+        "p95_ms": 21.433,
+        "p99_ms": 21.506,
+        "max_ms": 21.669
+      },
+      "audio_queue_gaps_over_twice_nominal": 0
+    }
+  ],
+  "limits": [
+    "The method samples a single scene and one existing audio pacing candidate.",
+    "For a post-to-relay interval contained between two consecutive VU relays, the CPU delta bounds CPU work within that interval. Wall time is measured separately.",
+    "Packet intervals are retained from 0.4 ms. Smaller jobs and time outside recorded phases need separate evidence.",
+    "The delivery package and the auditory acceptance of window transitions require separate verification."
+  ],
+  "proof": {
+    "archive": ".work/m6-native-window/2026-12-26/C1269-vu-relay-trace/C1269-vu-relay-trace-proof.zip",
+    "sha256": "baecf4be2ef3417882e186a5b39fe88d3ae74f9bbf5bd5891d2bffa62e8fa9b9",
+    "bytes": 2721463,
+    "members": 96,
+    "ram_detached": true,
+    "moved_trace_copies": 24,
+    "allocated_bytes_moved": 11239424
+  }
+}
