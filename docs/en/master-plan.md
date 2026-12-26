@@ -3087,7 +3087,7 @@ and full campaigns explicit.
   C863 checks the six window changes against CoreAudio callbacks and
   displayed frames. The replay confirms the four C825 sessions, retains
   the first cold run's underrun and reports incomplete coverage for C855.
-  The delivery-revision trial and listening remain open.
+  Delivery-revision listening remains open.
   [C863](../evidence/macos-transition-coverage-c863.json).
   C1135 removes repeated GS waits for a drawable invalidated during
   suspension or resize. The test keeps the previous request blocked and
@@ -3095,6 +3095,15 @@ and full campaigns explicit.
   fixture matches the 1×, 2× and 4× snapshots. Hydra and Rhodes repeat
   8,100 headless Metal 2× frames with the same final state and PCM as C1130.
   [C1135](../evidence/metal-stale-drawable-wait-c1135.json).
+  C1151 verifies focus loss and return, fullscreen and restoration at
+  Metal 2× with the runners from the C1150 ARM64 ZIP. Each game records
+  2,488 runtime audio callbacks and zero underruns. The longest measured
+  CoreAudio queue interval is below 21.63 ms. The first restored frame
+  appears 73.9 ms after AppKit confirmation in GoW I and 124.4 ms in GoW II.
+  At 4480×2520 fullscreen, the samples reach 53.82 and 60.00
+  presentations/s over 6.15 and 5.37 s. Listening and sustained
+  fullscreen cadence remain open.
+  [C1151](../evidence/macos-metal-window-coreaudio-c1151.json).
   C679 measures 5,460 GoW I frames from the altar to Hydra combat.
   In a 1920×1440 window, 1× and 3× deliver 59.94 and 59.72
   presentations/s over about 86 seconds in focus. The 2× and 4× window

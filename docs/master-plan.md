@@ -3114,7 +3114,7 @@ a homologação parcial e a campanha completa como critérios explícitos.
   O C863 cruza as seis mudanças de janela com os callbacks CoreAudio e os
   quadros exibidos. A reanálise confere as quatro rodadas C825, conserva
   a falta da primeira rodada fria e registra cobertura incompleta no C855.
-  Faltam o ensaio e a escuta na revisão de entrega.
+  A escuta na revisão de entrega segue aberta.
   [C863](evidence/macos-transition-coverage-c863.json).
   O C1135 elimina a espera repetida do GS por um drawable invalidado
   durante suspensão ou resize. O teste mantém o pedido antigo bloqueado
@@ -3123,6 +3123,15 @@ a homologação parcial e a campanha completa como critérios explícitos.
   Rhodes repetem 8.100 quadros em Metal 2× sem janela com o mesmo estado
   final e PCM do C1130.
   [C1135](evidence/metal-stale-drawable-wait-c1135.json).
+  O C1151 confirma perda e retorno de foco, tela cheia e restauração em
+  Metal 2× com os executáveis do ZIP ARM64 C1150. Por jogo, a fila de
+  áudio registra 2.488 callbacks do runtime e zero faltas. O intervalo
+  máximo medido na fila CoreAudio fica abaixo de 21,63 ms. Após restaurar,
+  o primeiro quadro aparece em 73,9 ms em GoW I e 124,4 ms em GoW II,
+  contados após a confirmação do AppKit. Em tela cheia de 4480×2520, os trechos
+  medem 53,82 e 60,00 apresentações/s por 6,15 e 5,37 s. A escuta e a
+  cadência sustentada em tela cheia seguem abertas.
+  [C1151](evidence/macos-metal-window-coreaudio-c1151.json).
   O C679 mede 5.460 quadros de GoW I entre o altar e o combate da Hydra.
   Em janela de 1920×1440, 1× e 3× mantêm 59,94 e 59,72 apresentações/s
   por cerca de 86 s em foco. As janelas 2× e 4× produzem amostras mais

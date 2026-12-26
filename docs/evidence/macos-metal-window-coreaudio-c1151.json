@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "id": "C1151",
+  "date": "2026-12-25",
+  "scope": "Current ARM64 package runners with real Metal presentation and built-in CoreAudio during AppKit window transitions at 2×.",
+  "package": {
+    "archive": "dist/ci/macos-arm64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1150/ps2-reloaded-macos-arm64-1798236965523212000.zip",
+    "sha256": "a7e24f611d17573335b03f2a92d91422104c8aa862f5f8925f3cf13cdc233fe3",
+    "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "evidence": "docs/evidence/macos-metal-alpha-package-c1150.json"
+  },
+  "host": {
+    "chip": "Apple M4",
+    "macos": "27.2.1",
+    "audio_transport": "built-in",
+    "output_channels": 2,
+    "audio_rate_hz": 48000,
+    "audio_queue_nominal_interval_ms": 21.333
+  },
+  "execution": {
+    "backend": "metal",
+    "spu2": "web-recomp",
+    "internal_scale": 2,
+    "captures": "timing and counts only",
+    "games": {
+      "gow1": {
+        "scene": "Athens, The Path to the Oracle balcony",
+        "runner_sha256": "2ed7b25d748a88f0baebafc3df63d15e3e5a2b700675529be4799f869eb09d35",
+        "origin_sha256": "93b00eee6731a175bb1883a78a8dd828e50325d13283d2d78c91dbfc5e25843e",
+        "component_sha256": "734756b522ad5e496ea0a6462ad40879a49b846befb46685774477a140384d2b",
+        "seed_frame": 2700,
+        "seed_sha256": "3fcce0515ce86ae451eaa30fa2dd97d42adbf24dadbf5013e4bec5066da44125",
+        "card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+        "iso_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+        "trial": "gow1-transitions-2",
+        "stop": [
+          5881,
+          28935210961,
+          "frame limit reached"
+        ],
+        "same_guest_stop_as_control": true,
+        "card_and_iso_unchanged": true,
+        "audio_output": {
+          "written": 2547360,
+          "consumed": 2547360,
+          "callbacks": 2488,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "audio_queue_callbacks": 2494,
+        "audio_queue_gap_ms": {
+          "p50_ms": 21.332,
+          "p95_ms": 21.443,
+          "p99_ms": 21.492,
+          "max_ms": 21.624
+        },
+        "window_key_loss_and_recovery": true,
+        "cooperating_second_application_verified": null,
+        "transitions": {
+          "focus_loss": {
+            "confirmed_by": "NSApplicationDidResignActiveNotification",
+            "confirmation_ms": 1168.82,
+            "first_presented_after_confirmation_ms": null,
+            "settled_presentations": 0,
+            "eligible_seconds": 2.043
+          },
+          "focus_return": {
+            "confirmed_by": "NSApplicationDidBecomeActiveNotification",
+            "confirmation_ms": 13.852,
+            "first_presented_after_confirmation_ms": 62.062,
+            "settled_presentations": 312,
+            "eligible_seconds": 5.233,
+            "sample_seconds": 5.217,
+            "presentations_per_second": 59.616,
+            "presentation_p99_ms": 16.667,
+            "output_dimensions": "1920x1440"
+          },
+          "fullscreen_enter": {
+            "confirmed_by": "NSWindowDidEnterFullScreenNotification",
+            "confirmation_ms": 569.259,
+            "first_presented_after_confirmation_ms": 76.29,
+            "settled_presentations": 332,
+            "eligible_seconds": 6.182,
+            "sample_seconds": 6.15,
+            "presentations_per_second": 53.821,
+            "presentation_p99_ms": 33.334,
+            "output_dimensions": "4480x2520"
+          },
+          "fullscreen_exit": {
+            "confirmed_by": "NSWindowDidExitFullScreenNotification",
+            "confirmation_ms": 550.185,
+            "first_presented_after_confirmation_ms": 93.949,
+            "settled_presentations": 312,
+            "eligible_seconds": 5.202,
+            "sample_seconds": 5.183,
+            "presentations_per_second": 60.0,
+            "presentation_p99_ms": 16.667,
+            "output_dimensions": "1920x1440"
+          },
+          "minimize": {
+            "confirmed_by": "NSWindowDidMiniaturizeNotification",
+            "confirmation_ms": 574.359,
+            "first_presented_after_confirmation_ms": null,
+            "settled_presentations": 0,
+            "eligible_seconds": 3.674
+          },
+          "restore": {
+            "confirmed_by": "NSWindowDidDeminiaturizeNotification",
+            "confirmation_ms": 520.569,
+            "first_presented_after_confirmation_ms": 73.855,
+            "settled_presentations": 433,
+            "eligible_seconds": 7.231,
+            "sample_seconds": 7.217,
+            "presentations_per_second": 59.861,
+            "presentation_p99_ms": 16.668,
+            "output_dimensions": "1920x1440"
+          }
+        },
+        "control_host_focused_samples": 10
+      },
+      "gow2": {
+        "scene": "Rhodes Bathhouse",
+        "runner_sha256": "46f209269762e50267a99f2b2c02d50537f527e0eb23980648763dc794a375bd",
+        "origin_sha256": "ef4bc157ef8e74101b7f3caf7432e84b54452135c9a01490955e8387fe676615",
+        "component_sha256": "734756b522ad5e496ea0a6462ad40879a49b846befb46685774477a140384d2b",
+        "seed_frame": 2400,
+        "seed_sha256": "9215bf91b7d750d7f935753c849c33098de7fab70e58e82e3e2a5b0e81ba1b12",
+        "card_sha256": "eb2bf7ff23580e053e3f1106fe8ebee503eeb63c4029e3ca37e5dc0dbe01fb91",
+        "iso_sha256": "266b08b7823c569be205dc9377b0e2212fbcb9080c4d65029f15040ae62d9f98",
+        "trial": "gow2-transitions-5",
+        "stop": [
+          5581,
+          27459174964,
+          "frame limit reached"
+        ],
+        "same_guest_stop_as_control": true,
+        "card_and_iso_unchanged": true,
+        "audio_output": {
+          "written": 2547360,
+          "consumed": 2547360,
+          "callbacks": 2488,
+          "underruns": 0,
+          "concealed_frames": 0,
+          "refill_callbacks": 0,
+          "write_stalls": 0,
+          "peak_frames": 4672,
+          "queued_frames": 0
+        },
+        "audio_queue_callbacks": 2499,
+        "audio_queue_gap_ms": {
+          "p50_ms": 21.334,
+          "p95_ms": 21.423,
+          "p99_ms": 21.474,
+          "max_ms": 21.621
+        },
+        "window_key_loss_and_recovery": true,
+        "cooperating_second_application_verified": true,
+        "transitions": {
+          "focus_loss": {
+            "confirmed_by": "NSApplicationDidResignActiveNotification",
+            "confirmation_ms": 12.868,
+            "first_presented_after_confirmation_ms": null,
+            "settled_presentations": 77,
+            "eligible_seconds": 2.938,
+            "sample_seconds": 1.267,
+            "presentations_per_second": 60.0,
+            "presentation_p99_ms": 16.667,
+            "output_dimensions": "1920x1440"
+          },
+          "focus_return": {
+            "confirmed_by": "NSApplicationDidBecomeActiveNotification",
+            "confirmation_ms": 11.09,
+            "first_presented_after_confirmation_ms": 72.128,
+            "settled_presentations": 62,
+            "eligible_seconds": 1.034,
+            "sample_seconds": 1.017,
+            "presentations_per_second": 60.0,
+            "presentation_p99_ms": 16.667,
+            "output_dimensions": "1920x1440",
+            "next_focus_loss_ms": 1534.4
+          },
+          "fullscreen_enter": {
+            "confirmed_by": "NSWindowDidEnterFullScreenNotification",
+            "confirmation_ms": 572.076,
+            "first_presented_after_confirmation_ms": 78.638,
+            "settled_presentations": 323,
+            "eligible_seconds": 5.38,
+            "sample_seconds": 5.367,
+            "presentations_per_second": 60.0,
+            "presentation_p99_ms": 16.667,
+            "output_dimensions": "4480x2520"
+          },
+          "fullscreen_exit": {
+            "confirmed_by": "NSWindowDidExitFullScreenNotification",
+            "confirmation_ms": 545.196,
+            "first_presented_after_confirmation_ms": 69.958,
+            "settled_presentations": 265,
+            "eligible_seconds": 4.409,
+            "sample_seconds": 4.4,
+            "presentations_per_second": 60.0,
+            "presentation_p99_ms": 16.667,
+            "output_dimensions": "1920x1440"
+          },
+          "minimize": {
+            "confirmed_by": "NSWindowDidMiniaturizeNotification",
+            "confirmation_ms": 584.929,
+            "first_presented_after_confirmation_ms": null,
+            "settled_presentations": 0,
+            "eligible_seconds": 3.367
+          },
+          "restore": {
+            "confirmed_by": "NSWindowDidDeminiaturizeNotification",
+            "confirmation_ms": 534.133,
+            "first_presented_after_confirmation_ms": 124.436,
+            "settled_presentations": 128,
+            "eligible_seconds": 2.127,
+            "sample_seconds": 2.117,
+            "presentations_per_second": 60.0,
+            "presentation_p99_ms": 16.667,
+            "output_dimensions": "1920x1440",
+            "next_focus_loss_ms": 2627.193
+          }
+        },
+        "control_host_focused_samples": 2
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-25/C1151-current-window-coreaudio/C1151-current-window-coreaudio-proof.zip",
+    "sha256": "3a9a9ddf44a6e6ef44edbfcf138829b22e5f2abd340e9cc9a2285b8de47f6ed3",
+    "bytes": 569514,
+    "members": 93
+  },
+  "retention": {
+    "receipt": ".work/m6-native-window/2026-12-25/C1151-current-window-coreaudio/scratch.retired.json",
+    "receipt_sha256": "179049490d846689aa0ec0fddfaeb9a13061d561131e59d1617f49989d77a20f",
+    "allocated_bytes_moved_to_trash": 260984832,
+    "scratch_budget_bytes": 536870912
+  },
+  "reproduction": [
+    "Use the C1150 package and its retail.py and warm.py recipe to reconstruct the two matching releases and seeds. Verify their runner, origin, seed, ISO and card hashes against this record.",
+    "Extract the method from the sealed C1151 proof into a private case. See the four selected launch receipts for the shell arguments, test-library hashes and environment. The proof also retains the unsuccessful focus attempts.",
+    "Build the test libraries and companion AppKit fixture with the system compiler and verify their signatures. Use seat-trace-second.m for GoW I and seat-trace.m plus seat-focus.m for GoW II. The libraries measure drawable and audio callbacks and request changes to the test window.",
+    "Reserve at most 512 MiB in same-volume scratch above an 18 GiB free-space floor. Point the case at the matching C1150 runner/seed copies, keep the ISO read-only, and use a separate card per replay. Run each at 2×, with the Mac on its built-in output.",
+    "Run measure.py on the four selected receipts and trace pairs. Confirm AppKit notifications, first actual presentations after recovery, the CoreAudio queue timing, the runtime audio counters and the terminal frame/cycle record."
+  ],
+  "limits": [
+    "One checkpoint per game, short AppKit transition trials and instrumented runners built from the verified delivery archive. The separate controls lost focus and serve as guest-clock and audio-count references.",
+    "In GoW II, two additional focus losses limited the settled samples after focus return and restore to about 1.02 and 2.12 seconds. Native fullscreen measured 4480×2520 over about five to six seconds.",
+    "CoreAudio counters and callback timing are measured. Attended listening, sustained fullscreen performance and combined audiovisual fidelity remain open."
+  ]
+}
