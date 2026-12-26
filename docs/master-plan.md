@@ -3427,6 +3427,10 @@ a homologação parcial e a campanha completa como critérios explícitos.
   zero faltas no CoreAudio em todas as rodadas. Um intervalo de 83,33 ms
   em GoW I mantém abertos a cadência de 60 FPS e o aceite de produção.
   [C1212](evidence/macos-metal-drawable-wait-live-c1212.json).
+  O C1239 confirma que o próximo drawable exibido já estava adquirido
+  no primeiro refresh esperado a 60 Hz nos 114 intervalos tardios da candidata.
+  Falta medir o envio e a conclusão do comando desse drawable.
+  [C1239](evidence/macos-fullscreen-drawable-phase-c1239.json).
   No C1154, em 4× e saída de 3840×2160 em janela, o ZIP C1150
   sustenta 59,90 apresentações/s por 48,67 s em GoW I e 59,93
   por 40,58 s em GoW II, nos trechos em foco. O p99 é 16,67 ms

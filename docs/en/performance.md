@@ -186,6 +186,15 @@ Built-in CoreAudio records zero underruns across the eight trials. An
 open. Attended listening, application switching and minimize/restore
 have their own acceptance checks. [C1212](../evidence/macos-metal-drawable-wait-live-c1212.json).
 
+C1239 correlates acquisition and presentation across the same eight
+trials. At the 13 ms wait, the next presented drawable had already been
+acquired 32.72 to 33.09 ms before the first expected refresh at 60 Hz in
+all 114 intervals of two or more display periods. One of the 114 contains
+a wait expiration timestamp. The trace records acquisition and
+presentation. Command submission and GPU completion still need to be
+timed for the same drawable.
+[C1239](../evidence/macos-fullscreen-drawable-phase-c1239.json).
+
 ### UHD presentation
 
 The test resizes the window through SDL and confirms 3840×2160 on the

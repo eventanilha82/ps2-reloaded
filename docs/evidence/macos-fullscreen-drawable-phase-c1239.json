@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "id": "C1239",
+  "date": "2026-12-26",
+  "scope": "Offline reanalysis of eight C1212 fullscreen traces. No new run.",
+  "parent_evidence": "docs/evidence/macos-metal-drawable-wait-live-c1212.json",
+  "parent_proof_sha256": "4898f8054bdff50e6c2ed3db274c3b0862670b8cf7ab79645b8ea7e10c73e814",
+  "analyzer": {
+    "file": ".work/m6-native-window/2026-12-26/C1239-drawable-phase/analyze.py",
+    "sha256": "483cd36b85673fc2892dd190bfcfbe2c93a618a273a786905efeabc907ea86b7"
+  },
+  "method": {
+    "sample": "500 ms after AppKit enters fullscreen until 250 ms before the exit request",
+    "window": "2x Metal internal scale, 4480x2520 drawable, 60 Hz",
+    "late_interval": "Two or more display periods between consecutive observed drawable presentations.",
+    "comparison": "Compare acquisition of the next observed presented drawable to the first missed refresh, with a +/-0.5 ms boundary.",
+    "expiration": "Count whether any host wait expiration timestamp lies strictly between the two observed presentations."
+  },
+  "trials": {
+    "gow1-abba1-wait8": {
+      "wait_ms": 8,
+      "presentations": 2755,
+      "multirefresh_intervals": 140,
+      "skipped_monitor_periods": 140,
+      "following_drawable_acquired_before_first_missed_refresh": 140,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 79,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.853,
+        33.138
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.675,
+        "multiple_periods": 16.663
+      },
+      "coreaudio_underruns": 0
+    },
+    "gow1-abba2-wait13": {
+      "wait_ms": 13,
+      "presentations": 2863,
+      "multirefresh_intervals": 29,
+      "skipped_monitor_periods": 32,
+      "following_drawable_acquired_before_first_missed_refresh": 29,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 1,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.797,
+        33.055
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.665,
+        "multiple_periods": 16.658
+      },
+      "coreaudio_underruns": 0
+    },
+    "gow1-abba3-wait13": {
+      "wait_ms": 13,
+      "presentations": 2862,
+      "multirefresh_intervals": 33,
+      "skipped_monitor_periods": 33,
+      "following_drawable_acquired_before_first_missed_refresh": 33,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 0,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.718,
+        33.086
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.665,
+        "multiple_periods": 16.664
+      },
+      "coreaudio_underruns": 0
+    },
+    "gow1-abba4-wait8": {
+      "wait_ms": 8,
+      "presentations": 2753,
+      "multirefresh_intervals": 142,
+      "skipped_monitor_periods": 142,
+      "following_drawable_acquired_before_first_missed_refresh": 142,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 86,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.738,
+        33.143
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.675,
+        "multiple_periods": 16.653
+      },
+      "coreaudio_underruns": 0
+    },
+    "gow2-abba1-wait8": {
+      "wait_ms": 8,
+      "presentations": 2767,
+      "multirefresh_intervals": 128,
+      "skipped_monitor_periods": 128,
+      "following_drawable_acquired_before_first_missed_refresh": 128,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 62,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.763,
+        33.152
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.669,
+        "multiple_periods": 16.645
+      },
+      "coreaudio_underruns": 0
+    },
+    "gow2-abba2-wait13": {
+      "wait_ms": 13,
+      "presentations": 2872,
+      "multirefresh_intervals": 23,
+      "skipped_monitor_periods": 23,
+      "following_drawable_acquired_before_first_missed_refresh": 23,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 0,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.846,
+        33.05
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.663,
+        "multiple_periods": 16.676
+      },
+      "coreaudio_underruns": 0
+    },
+    "gow2-abba3-wait13": {
+      "wait_ms": 13,
+      "presentations": 2866,
+      "multirefresh_intervals": 29,
+      "skipped_monitor_periods": 29,
+      "following_drawable_acquired_before_first_missed_refresh": 29,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 0,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.857,
+        33.059
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.666,
+        "multiple_periods": 16.671
+      },
+      "coreaudio_underruns": 0
+    },
+    "gow2-abba4-wait8": {
+      "wait_ms": 8,
+      "presentations": 2778,
+      "multirefresh_intervals": 117,
+      "skipped_monitor_periods": 117,
+      "following_drawable_acquired_before_first_missed_refresh": 117,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 55,
+      "first_missed_refresh_acquisition_lead_ms": [
+        32.836,
+        33.132
+      ],
+      "acquisition_spacing_median_ms": {
+        "one_period": 16.667,
+        "multiple_periods": 16.654
+      },
+      "coreaudio_underruns": 0
+    }
+  },
+  "totals_by_wait_ms": {
+    "8": {
+      "multirefresh_intervals": 527,
+      "skipped_monitor_periods": 527,
+      "following_drawable_acquired_before_first_missed_refresh": 527,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 282
+    },
+    "13": {
+      "multirefresh_intervals": 114,
+      "skipped_monitor_periods": 117,
+      "following_drawable_acquired_before_first_missed_refresh": 114,
+      "following_drawable_acquired_after_first_missed_refresh": 0,
+      "intervals_with_wait_expiration_timestamp_between_presentations": 1
+    }
+  },
+  "limits": [
+    "The drawable acquisition timestamp comes from nextDrawable returning, and does not prove that rendering was submitted or complete.",
+    "Expiration overlap is measured within the interval and does not test indirect effects from earlier waits.",
+    "Align command submission and GPU completion timestamps with acquisition and presentation to distinguish the remaining causes."
+  ],
+  "proof": {
+    "file": ".work/m6-native-window/2026-12-26/C1239-drawable-phase/C1239-drawable-phase-proof.zip",
+    "sha256": "b01be706419606af0d22e8ee81772317a32f946210448c358c021a2c0ee5235f",
+    "bytes": 4387,
+    "members": 3
+  },
+  "reproduction": "Verify the C1212 source proof. Restore the analyzer alongside this case\u2019s private evidence and run python3 -B analyze.py. The proof index records the original output before adding the new proof pointer."
+}

@@ -189,6 +189,14 @@ rodadas. Um intervalo de 83,33 ms em GoW I com 13 ms mantém em aberto a
 qualificação da cadência. A escuta, a troca de aplicativo e a retomada
 após minimizar seguem com aceite próprio. [C1212](evidence/macos-metal-drawable-wait-live-c1212.json).
 
+O C1239 cruza as aquisições e apresentações nas mesmas oito rodadas.
+Com 13 ms de espera, nos 114 intervalos de dois ou mais períodos, o
+próximo drawable exibido foi adquirido 32,72 a 33,09 ms antes do primeiro
+refresh esperado pela cadência de 60 Hz. Só um dos 114 contém um registro
+de espera expirada. O trace registra aquisição e apresentação. Falta
+medir o envio e a conclusão dos comandos do mesmo drawable.
+[C1239](evidence/macos-fullscreen-drawable-phase-c1239.json).
+
 ### Apresentação em UHD
 
 O teste redimensiona a janela pelo SDL e confirma 3840×2160 nos drawables

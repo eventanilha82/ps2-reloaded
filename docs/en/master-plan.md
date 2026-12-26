@@ -3394,6 +3394,10 @@ and full campaigns explicit.
   underruns across all trials. An 83.33 ms interval in GoW I keeps
   sustained 60 FPS and production acceptance open.
   [C1212](../evidence/macos-metal-drawable-wait-live-c1212.json).
+  C1239 confirms that the next presented drawable was already acquired
+  at the first expected 60 Hz refresh in all 114 late intervals with the candidate.
+  Submission and completion of that drawable's command buffer remain to be timed.
+  [C1239](../evidence/macos-fullscreen-drawable-phase-c1239.json).
   In C1154, at 4× with 3840×2160 window output, the C1150 ZIP
   delivers 59.90 presentations/s over 48.67 s in GoW I and 59.93
   over 40.58 s in GoW II, during the focused intervals. The p99 is
