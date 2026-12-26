@@ -820,6 +820,9 @@ A saída dos esgotos segue em validação. [C1195](evidence/gow1-sewer-cyclops-r
 O PCSX2 passa pela grade com Cruz e sobe até o poço de saída.
 O Reloaded retoma no canal inferior perto dos baús. Os checkpoints
 preservam as posições e os cartões. [C1197](evidence/gow1-sewer-grate-shaft-c1197.json).
+O PCSX2 termina de subir pelo poço e avança na escada em espiral.
+O Reloaded chega ao lado do baú fechado no canal inferior. A
+alavanca e a saída para o exterior são os próximos pontos na referência. [C1198](evidence/gow1-sewer-spiral-staircase-c1198.json).
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

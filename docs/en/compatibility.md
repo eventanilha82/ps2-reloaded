@@ -821,6 +821,9 @@ The sewer exit still needs validation. [C1195](../evidence/gow1-sewer-cyclops-re
 PCSX2 crosses the grate with Cross and climbs into the exit shaft.
 Reloaded resumes in the earlier canal beside the chests. The next
 checkpoints preserve each position and both cards. [C1197](../evidence/gow1-sewer-grate-shaft-c1197.json).
+PCSX2 finishes climbing the ladder and advances up the spiral
+staircase. Reloaded advances beside the closed chest in the lower
+canal. The lever and exterior are the next reference checks. [C1198](../evidence/gow1-sewer-spiral-staircase-c1198.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

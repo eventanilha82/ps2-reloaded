@@ -1794,6 +1794,9 @@ open while independent work may continue.
   PCSX2 crosses the grate with Cross and climbs into the exit shaft.
   Reloaded resumes in the earlier canal beside the chests. The next
   checkpoints preserve each position and both cards. [C1197](../evidence/gow1-sewer-grate-shaft-c1197.json).
+  PCSX2 finishes climbing the ladder and advances up the spiral
+  staircase. Reloaded advances beside the closed chest in the lower
+  canal. The lever and exterior are the next reference checks. [C1198](../evidence/gow1-sewer-spiral-staircase-c1198.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

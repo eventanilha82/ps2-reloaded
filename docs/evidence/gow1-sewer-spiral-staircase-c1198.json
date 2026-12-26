@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "id": "C1198",
+  "date": "2026-12-26",
+  "scope": "GoW I reference reaches the spiral staircase and Reloaded approaches the lower canal chest",
+  "parent_evidence": "docs/evidence/gow1-sewer-grate-shaft-c1197.json",
+  "reference_staircase": {
+    "ref-shaft-top": {
+      "stop": [
+        18519,
+        91115377671,
+        "frame limit reached"
+      ],
+      "position": [
+        185.67286682128906,
+        504.0058898925781,
+        1190.4842529296875
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-shaft-top/God of War_frame18468.png"
+      ]
+    },
+    "ref-spiral-lower": {
+      "stop": [
+        18909,
+        93034224471,
+        "frame limit reached"
+      ],
+      "position": [
+        177.6579132080078,
+        544.4853515625,
+        989.20458984375
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-spiral-lower/God of War_frame18876.png"
+      ]
+    },
+    "ref-spiral-turn": {
+      "stop": [
+        19319,
+        95051473671,
+        "frame limit reached"
+      ],
+      "position": [
+        211.40045166015625,
+        574.20703125,
+        1056.79541015625
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-spiral-turn/God of War_frame19188.png",
+        "pcsx2/ref-spiral-turn/God of War_frame19270.png"
+      ]
+    }
+  },
+  "continuation_sites": {
+    "native": {
+      "observation": "Beside the closed lower-canal chest, with health preserved",
+      "stop": [
+        19022,
+        93590507884,
+        "frame limit reached"
+      ],
+      "position": [
+        -3611.199951171875,
+        -22.972124099731445,
+        -2009.7972412109375
+      ],
+      "health_before": 39,
+      "health_after": 39,
+      "previews": [
+        "native/native-chest-seat/frame_18945.ppm",
+        "native/native-chest-seat/frame_18990.ppm"
+      ],
+      "checkpoint": {
+        "member": "native/native-chest-seat/end.state",
+        "sha256": "4aa10160b743db78fc225f27c410d3a3c4512b085519e0e6fc1a6d26ae40eb38",
+        "bytes": 44431720,
+        "frame": 19021
+      },
+      "input_card_sha256": "d96a6ea93b840b01f1f9eae6c701b320bdf5b260494eac215ea95e44a323172a"
+    },
+    "pcsx2": {
+      "observation": "At a spiral staircase turn above the completed ladder",
+      "stop": [
+        19319,
+        95051473671,
+        "frame limit reached"
+      ],
+      "position": [
+        211.40045166015625,
+        574.20703125,
+        1056.79541015625
+      ],
+      "health_before": 15,
+      "health_after": 15,
+      "previews": [
+        "pcsx2/ref-spiral-turn/God of War_frame19188.png",
+        "pcsx2/ref-spiral-turn/God of War_frame19270.png"
+      ],
+      "checkpoint": {
+        "member": "pcsx2/ref-spiral-turn/reference-end.p2s",
+        "sha256": "1c754c623be75ccb4260677ab48e7651329f0e341126baa3055500a7eb9c12ba",
+        "bytes": 17661321,
+        "frame": 19319
+      },
+      "input_card_sha256": "5bff5b26d2004555eed6cb764e9c51f2acea0f24a56931fcb51883e10f0a89d1"
+    }
+  },
+  "runs": 6,
+  "captures_verified": 30,
+  "previews_retained": 8,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1198-sewer-shaft-surface/C1198-sewer-shaft-surface-proof.zip",
+    "sha256": "40d2720b0d281eea72b3cf49ccacd871bd5fb861c06367f4a7a417c00d54405c",
+    "bytes": 40652168,
+    "members": 22
+  },
+  "reproduction": [
+    "Keep the C1197 proof and source.json, inherited replay scripts, game runner and reference worker and the card proof.",
+    "Restore route.py, seal.py, selection.json and the listed plans into a new folder next to C1197. Reserve scratch.json with prefix ps2-c1198-shaft., budget 512 MiB and floor 35840 MiB.",
+    "Run python3 -B route.py prepare, then python3 -B route.py SIDE PLAN for each selected row using the local replay sandbox. Validate with python3 -B seal.py."
+  ],
+  "limits": [
+    "Each runtime starts from a different checkpoint and receives different inputs. The reference completes the ladder and ends on the staircase. The lever, outside exit and continued native traversal require further replays."
+  ]
+}
