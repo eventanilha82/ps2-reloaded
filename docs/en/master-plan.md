@@ -1872,6 +1872,11 @@ open while independent work may continue.
   prompt again says two Sirens remain. On the route that preserves both
   souls, the checkpoints are 59 and 55 units from the final Siren.
   [C1231](../evidence/gow1-desert-restart-counter-c1231.json).
+  C1233 groups 55 recorded input segments into six runs. All three Reloaded
+  cutpoints keep the recorded state and image hashes. The last PCSX2 block
+  diverges during combat. An adjusted approach returns the game to the
+  two-Siren prompt with 70 health.
+  [C1233](../evidence/gow1-desert-compact-recovery-c1233.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.

@@ -883,6 +883,10 @@ Restarting after defeat restores health and magic. The next victory
 shows the two-Siren prompt in both runtimes. The route that retains
 both souls has checkpoints near the final Siren.
 [C1231](../evidence/gow1-desert-restart-counter-c1231.json).
+The grouped C1233 inputs reproduce all three native cutpoints byte for
+byte. Combat diverges in the third PCSX2 block. Adjusted inputs reach the
+two-Siren prompt.
+[C1233](../evidence/gow1-desert-compact-recovery-c1233.json).
 [Right sensor](../evidence/gow1-athens-harpy-sensors-c1104.json) · [Frontal placement](../evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Junction checkpoints](../evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Turn and controls](../evidence/gow1-athens-rafter-turn-c1110.json).
 [Second junction](../evidence/gow1-athens-transverse-beam-c1111.json) · [Beam resumes](../evidence/gow1-athens-rafter-advances-c1112.json).

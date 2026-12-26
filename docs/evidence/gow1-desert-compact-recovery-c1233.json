@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "id": "C1233",
+  "date": "2026-12-26",
+  "base_commit": "384f2707648ad8a24b8829f2aedd6860b258b564",
+  "scope": "GoW I SCUS-97399. Fifty-five recorded controller segments are regrouped into six launches across both runtimes. The native boundaries match bit for bit. PCSX2 diverges during the last block, then confirms the same two-Siren cue after live controller adjustments.",
+  "parent": "docs/evidence/gow1-desert-final-siren-start-c1230.json",
+  "compact_source": "docs/evidence/gow1-desert-restart-counter-c1231.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "source_card_sha256": "42b8ed6ca5d40b0d0a028ec2bf9bb23c48d115694123c7c9ddc6b6263e6258e7",
+  "block_comparisons": {
+    "a": {
+      "native": {
+        "frame": 30885,
+        "original_label": "native-green-late",
+        "stop_equal": true,
+        "position_distance": 0.0,
+        "health_expected": 100,
+        "health": 100,
+        "magic_expected": 100,
+        "magic": 100,
+        "hud_equal": true,
+        "actor_field_expected": 10000.0,
+        "actor_field": 10000.0,
+        "state_equal": true,
+        "preview_equal": true
+      },
+      "reference": {
+        "frame": 31441,
+        "original_label": "reference-green-late",
+        "stop_equal": true,
+        "position_distance": 0.0015548998050362545,
+        "health_expected": 100,
+        "health": 100,
+        "magic_expected": 100,
+        "magic": 100,
+        "hud_equal": true,
+        "actor_field_expected": 10000.0,
+        "actor_field": 10000.0,
+        "state_equal": false,
+        "preview_equal": false
+      }
+    },
+    "b": {
+      "native": {
+        "frame": 32450,
+        "original_label": "native-retry-bolts",
+        "stop_equal": true,
+        "position_distance": 0.0,
+        "health_expected": 100,
+        "health": 100,
+        "magic_expected": 1,
+        "magic": 1,
+        "hud_equal": true,
+        "actor_field_expected": 9925.0,
+        "actor_field": 9925.0,
+        "state_equal": true,
+        "preview_equal": true
+      },
+      "reference": {
+        "frame": 33093,
+        "original_label": "reference-retry-bolts",
+        "stop_equal": true,
+        "position_distance": 0.06878445477192689,
+        "health_expected": 100,
+        "health": 100,
+        "magic_expected": 34,
+        "magic": 34,
+        "hud_equal": true,
+        "actor_field_expected": 9955.0,
+        "actor_field": 9955.0,
+        "state_equal": false,
+        "preview_equal": false
+      }
+    },
+    "c": {
+      "native": {
+        "frame": 34446,
+        "original_label": "native-retry-cue",
+        "stop_equal": true,
+        "position_distance": 0.0,
+        "health_expected": 82,
+        "health": 82,
+        "magic_expected": 1,
+        "magic": 1,
+        "hud_equal": true,
+        "actor_field_expected": 10000.0,
+        "actor_field": 10000.0,
+        "state_equal": true,
+        "preview_equal": true
+      },
+      "reference": {
+        "frame": 35213,
+        "original_label": "reference-retry-cue",
+        "stop_equal": true,
+        "position_distance": 170.8858208121079,
+        "health_expected": 82,
+        "health": 76,
+        "magic_expected": 1,
+        "magic": 1,
+        "hud_equal": false,
+        "actor_field_expected": 10000.0,
+        "actor_field": 9892.5,
+        "state_equal": false,
+        "preview_equal": false
+      }
+    }
+  },
+  "native_segments": 28,
+  "reference_segments": 27,
+  "combined_runs": 6,
+  "recovery_cues": {
+    "native": {
+      "frame": 34446,
+      "position": [
+        1211.5152587890625,
+        503.3133239746094,
+        5180.23486328125
+      ],
+      "health": 82,
+      "magic": 1,
+      "actor_field": 10000.0,
+      "preview": {
+        "member": "runs/native/native-compact-c/screen.ppm",
+        "sha256": "75a1e8653075097bdff3c1cc73382d434c863be08851c6e1709a47efa9a87987",
+        "bytes": 2752528,
+        "frame": 34446
+      }
+    },
+    "reference": {
+      "frame": 37908,
+      "position": [
+        2709.845947265625,
+        520.8004150390625,
+        5298.60205078125
+      ],
+      "health": 70,
+      "magic": 1,
+      "actor_field": 10000.0,
+      "preview": {
+        "member": "runs/reference/reference-retry-cue/screen.png",
+        "sha256": "d8df9fec4120bcec54a5b7a148edb90b10b714cb35707002926d80b39343f812",
+        "bytes": 278380,
+        "frame": 37893
+      }
+    }
+  },
+  "healthy_continuation": {
+    "native": {
+      "frame": 37780,
+      "position": [
+        1698.648193359375,
+        504.8397521972656,
+        1982.08447265625
+      ],
+      "health": 65,
+      "magic": 1,
+      "actor_field": 9970.0,
+      "preview": {
+        "member": "runs/native/native-evasive-37693/screen.ppm",
+        "sha256": "b4b1e4bf2a5a673856523dd7b7dccec6955ed9752114b45acf39ec31b923a161",
+        "bytes": 2752528,
+        "frame": 37780
+      },
+      "checkpoint": {
+        "member": "runs/native/native-evasive-37693/checkpoint.state",
+        "sha256": "2c5499bea7b904787a36df19eee05accef42122a9436adf23863d21720e40a44",
+        "bytes": 44780431,
+        "frame": 37780
+      },
+      "actor_position": [
+        1620.36572265625,
+        515.306396484375,
+        1965.7716064453125
+      ],
+      "planar_gap": 79.96408458427803
+    },
+    "reference": {
+      "frame": 38860,
+      "position": [
+        2339.988037109375,
+        506.75262451171875,
+        4509.13427734375
+      ],
+      "health": 70,
+      "magic": 1,
+      "actor_field": 10000.0,
+      "preview": {
+        "member": "runs/reference/reference-second-approach/screen.png",
+        "sha256": "50a7cde2c22e00ea2b155c00c7f847bd3d2f9d39801348b1f8d06295de167a58",
+        "bytes": 214651,
+        "frame": 38845
+      },
+      "checkpoint": {
+        "member": "runs/reference/reference-second-approach/checkpoint.p2s",
+        "sha256": "13641100a9e6c78493868cf41a88069f697e8e57a3b0d3eb28128389ae214188",
+        "bytes": 17264110,
+        "frame": 38860
+      },
+      "actor_position": [
+        1164.5765380859375,
+        497.90179443359375,
+        2287.57861328125
+      ],
+      "planar_gap": 2513.3447357186596
+    }
+  },
+  "remaining": "The recovered route still needs the second and final Sirens and temple entry. C1231 retains the original last-Siren checkpoints.",
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1233-healthy-desert-route/C1233-healthy-desert-route-proof.zip",
+    "bytes": 44161081,
+    "sha256": "49e84b24809564178af69a386277b9d5b51c9ac9e209434f0862f3b1e881110c",
+    "members": 441
+  },
+  "recipe": [
+    "Verify the archive and use a fresh sibling case. Extract the Python methods and closing-plan.json from method/, excluding reference-worker.py. Keep the C1230 proof, its retirement receipt, the C1231 schedule proof, the C1217 and C1222 proofs and profiles, and the C1221 source receipt.",
+    "From the checkout root, prefix scripts with the new case path. Run python3 compose.py to generate the six compact-a through compact-c plans. Restore the other plan.json files as <label>.json in the case. Run python3 ram_arena.py open, then python3 replay.py prepare.",
+    "Execute python3 replay.py <side> <side>-compact-a for both sides, recycle the reference copy with python3 replay.py recycle-reference reference-compact-a, compare with python3 compare.py a, then run python3 retire_seed_copies.py. Run python3 play_pair.py compact-b and python3 compare.py b, then repeat with compact-c and compare.py c.",
+    "Follow runs/<side>/<label>/plan.json and its anchor in index.json. With the case on PYTHONPATH, call play_pair.run(side, stage, keep=False) in dependency order, where stage omits the side prefix. Preserve the selected terminal pair. Run python3 seal.py, check the manifest and run python3 ram_arena.py retire <path-to-proof>."
+  ],
+  "temporary_ram": {
+    "capacity_bytes": 335544320,
+    "used_before_detach_bytes": 216543232,
+    "detached": true
+  },
+  "validation_environment": "Local headless GS/Metal 2\u00d7 and PCSX2 software 1\u00d7 with test audio. PCSX2 previews precede the saved state by 15 guest frames."
+}
