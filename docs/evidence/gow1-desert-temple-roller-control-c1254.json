@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "id": "C1254",
+  "date": "2026-12-26",
+  "scope": "GoW I SCUS-97399, paired replay from the temple card to the conveyor roller and a safe retreat.",
+  "parents": [
+    "docs/evidence/gow1-desert-temple-card-roundtrip-c1237.json",
+    "docs/evidence/gow1-desert-temple-conveyor-c1241.json"
+  ],
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "runner_sha256": {
+    "native": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+    "reference": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48"
+  },
+  "combined_entry": {
+    "from": "C1237",
+    "matching_relative_pad_inputs": true,
+    "frames_each": 2151,
+    "comparison_to_segmented_c1241": {
+      "native": {
+        "reference_replay_position": [
+          2787.50341796875,
+          274.06402587890625,
+          6646.7578125
+        ],
+        "position": [
+          2787.50341796875,
+          274.06402587890625,
+          6646.7578125
+        ],
+        "distance": 0.0,
+        "unchanged_health": true,
+        "unchanged_magic": true
+      },
+      "reference": {
+        "reference_replay_position": [
+          2787.5107421875,
+          274.0639953613281,
+          6646.74755859375
+        ],
+        "position": [
+          2787.52099609375,
+          274.0639953613281,
+          6646.75341796875
+        ],
+        "distance": 0.011809947873484203,
+        "unchanged_health": true,
+        "unchanged_magic": true
+      }
+    }
+  },
+  "hazard_control": {
+    "relative_input": {
+      "frames": 270,
+      "axes": [
+        "52:lx:0:10",
+        "64:lx:255:2",
+        "122:lx:0:10",
+        "134:lx:255:2",
+        "192:lx:0:10",
+        "204:lx:255:2"
+      ],
+      "presses": [
+        "6:square:6",
+        "23:square:6",
+        "38:triangle:8",
+        "76:square:6",
+        "93:square:6",
+        "108:triangle:8",
+        "146:square:6",
+        "163:square:6",
+        "178:triangle:8",
+        "216:square:6",
+        "233:square:6",
+        "248:triangle:8"
+      ]
+    },
+    "endpoint_distance": 0.029252097560996927,
+    "rows": {
+      "native": {
+        "position": [
+          2475.65673828125,
+          274.06402587890625,
+          6666.1416015625
+        ],
+        "stop": [
+          5343,
+          26288186406,
+          "frame limit reached"
+        ],
+        "hud_health": 2
+      },
+      "reference": {
+        "position": [
+          2475.640625,
+          274.0639953613281,
+          6666.1171875
+        ],
+        "stop": [
+          5372,
+          26430560031,
+          "frame limit reached"
+        ],
+        "hud_health": 5
+      }
+    },
+    "visual_observation": "Both show the death transition. The captures have different render sampling offsets.",
+    "previews": {
+      "native": {
+        "member": "native/roller-combos/screen.ppm",
+        "sha256": "2ac81039d4bbc4ab8947ad35a516d1446bac258f765551343bb024f888912fd7"
+      },
+      "reference": {
+        "member": "reference/roller-combos/screen.png",
+        "sha256": "d6a7ae688dd4520ac01f30175784a70e59860032b59c0caf45df027b7768da7f"
+      }
+    }
+  },
+  "safe_cycles": {
+    "relative_input": {
+      "frames": 438,
+      "axes": [
+        "2:lx:251:46",
+        "99:rx:0:8",
+        "110:lx:0:24",
+        "148:lx:251:46",
+        "245:rx:0:8",
+        "256:lx:0:24",
+        "294:lx:251:46",
+        "391:rx:0:8",
+        "402:lx:0:24"
+      ],
+      "presses": [
+        "56:square:6",
+        "73:square:6",
+        "88:triangle:8",
+        "202:square:6",
+        "219:square:6",
+        "234:triangle:8",
+        "348:square:6",
+        "365:square:6",
+        "380:triangle:8"
+      ]
+    },
+    "endpoint_distance": 0.1491707241455081,
+    "rows": {
+      "native": {
+        "position": [
+          2719.4267578125,
+          274.06402587890625,
+          6651.7275390625
+        ],
+        "stop": [
+          5607,
+          27587098083,
+          "frame limit reached"
+        ],
+        "hud_health": 19
+      },
+      "reference": {
+        "position": [
+          2719.277587890625,
+          274.0639953613281,
+          6651.72705078125
+        ],
+        "stop": [
+          5636,
+          27729471711,
+          "frame limit reached"
+        ],
+        "hud_health": 21
+      }
+    }
+  },
+  "neutral_belt_motion": {
+    "native": {
+      "before": [
+        2719.4267578125,
+        274.06402587890625,
+        6651.7275390625
+      ],
+      "after": [
+        2710.125244140625,
+        274.06402587890625,
+        6650.748046875
+      ],
+      "xyz_delta": [
+        -9.301513671875,
+        0.0,
+        -0.9794921875
+      ],
+      "distance": 9.352944003545145
+    },
+    "reference": {
+      "before": [
+        2719.277587890625,
+        274.0639953613281,
+        6651.72705078125
+      ],
+      "after": [
+        2709.95166015625,
+        274.0639953613281,
+        6650.7275390625
+      ],
+      "xyz_delta": [
+        -9.325927734375,
+        0.0,
+        -0.99951171875
+      ],
+      "distance": 9.379336425499588
+    }
+  },
+  "terminal_distance": 0.17479122099338393,
+  "terminals": {
+    "native": {
+      "stage": "belt-neutral",
+      "frame": 5681,
+      "stop": [
+        5682,
+        27956107085,
+        "frame limit reached"
+      ],
+      "position": [
+        2710.125244140625,
+        274.06402587890625,
+        6650.748046875
+      ],
+      "health": 19,
+      "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+      "checkpoint": {
+        "member": "native/terminal/checkpoint.state",
+        "sha256": "50a492210fefe924cd74ebd830ecf1c118734197ba80914eb5053bc9e5a1b007",
+        "bytes": 44762523
+      },
+      "preview": {
+        "member": "native/terminal/screen.ppm",
+        "sha256": "f26cf6702762fe731842dd794e121c88657554240455510c0b5d605c43b45839",
+        "bytes": 2752528
+      }
+    },
+    "reference": {
+      "stage": "belt-neutral",
+      "frame": 5711,
+      "stop": [
+        5711,
+        28098480711,
+        "frame limit reached"
+      ],
+      "position": [
+        2709.95166015625,
+        274.0639953613281,
+        6650.7275390625
+      ],
+      "health": 21,
+      "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+      "checkpoint": {
+        "member": "reference/terminal/checkpoint.p2s",
+        "sha256": "dd954782c3e6f0e6317093cc255134b33145ab87eeea83eeda69eb62473be3c5",
+        "bytes": 16867257
+      },
+      "preview": {
+        "member": "reference/terminal/screen.png",
+        "sha256": "6e2ebaa290d08bc9df0d488cc49fdc8b9075e845f3a2364a140cf2394bda80f7",
+        "bytes": 321730
+      }
+    }
+  },
+  "protected_input_stamps_unchanged": true,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1254-temple-ledge-route/C1254-temple-ledge-route-proof.zip",
+    "sha256": "7df2dd548bbf36200469b7ba30eab1445cbd03c41d7df32f644f961f0e46dab6",
+    "bytes": 38392015,
+    "members": 118
+  },
+  "retention": {
+    "ram_arena_detached": true,
+    "ram_used_bytes_before_detach": 322785280,
+    "receipt": ".work/m5-hydra-phase/2026-12-26/C1254-temple-ledge-route/ram.retired.json"
+  },
+  "reproduction": [
+    "Authenticate the C1254 proof. Restore its method/ Python files in a fresh sibling case with the C1237 and C1241 replay dependencies preserved. Use the render and proof dependencies listed by those cases.",
+    "Run python3 -B ram_arena.py open, python3 -B replay.py prepare and python3 -B route.py, with no other validation workloads. route.py combines the first 15 segments of C1241 into one 2,151-frame replay per runtime. It regenerates combined-belt-floor.json from the verified parent proof.",
+    "Replay roller-approach, near-roller, roller-reach, first-roller-hit, roller-range, roller-combos, roller-tap-dodge, roller-safe-cycles and belt-neutral with steps.advance. Use each run.json plan in the proof for its relative axes, presses, frames and parent anchor.",
+    "Before near-roller release the C1237 entry copies. Recycle the approach and near-roller snapshots after their verified successors. Before roller-combos release the combined belt-floor anchors, before roller-safe-cycles release the roller-reach anchors, and before belt-neutral release the roller-range anchors. Use play_pair.release only for the recorded paths in the owned RAM volume. The method/released-*.json receipts identify the retired snapshots.",
+    "Run python3 -B seal.py belt-neutral belt-neutral and python3 -B ram_arena.py retire C1254-temple-ledge-route-proof.zip once the seal revalidates. The two terminal snapshots are available in the proof."
+  ],
+  "limits": [
+    "The combined entry replay overlapped the Windows VM run C1253; the roller and neutral-input trials ran after the VM stopped.",
+    "The controls reproduce approach, death at the roller, and a retreat with the starting HUD health in both runtimes.",
+    "The conveyor continues to displace the player along the same axis with neutral input. Destruction of the roller, the exit and the full campaign are open."
+  ]
+}

@@ -908,6 +908,12 @@ da esteira. O bloco desce e se desloca no Reloaded. No PCSX2, a posição
 amostrada do bloco fica na alcova. As duas retomadas foram preservadas.
 A recarga e a subida ao patamar continuam em validação.
 [C1248](evidence/gow1-desert-temple-conveyor-return-c1248.json).
+
+No C1254, o mesmo replay chega ao rolo da esteira nos dois runtimes.
+A esquiva conserva a vida e o controle neutro confirma que a esteira
+continua ativa. Os checkpoints ficam antes de mover o bloco.
+[C1254](evidence/gow1-desert-temple-roller-control-c1254.json).
+
 [Sensor direito](evidence/gow1-athens-harpy-sensors-c1104.json) · [Encaixe frontal](evidence/gow1-athens-harpy-frontal-seat-c1107.json).
 [Checkpoints no cruzamento](evidence/gow1-athens-rafters-sealed-route-c1109.json) · [Curva e controles](evidence/gow1-athens-rafter-turn-c1110.json).
 [Segundo cruzamento](evidence/gow1-athens-transverse-beam-c1111.json) · [Retomadas na viga](evidence/gow1-athens-rafter-advances-c1112.json).

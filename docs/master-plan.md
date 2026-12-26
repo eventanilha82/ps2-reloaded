@@ -1911,6 +1911,11 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   na posição da alcova nas amostras do PCSX2. Os checkpoints preservam
   esse estágio para a próxima tentativa de subida ao patamar.
   [C1248](evidence/gow1-desert-temple-conveyor-return-c1248.json).
+  O C1254 parte do save do templo e chega ao rolo nos dois runtimes.
+  A sequência longa de golpes leva à derrota em ambos. Uma sequência
+  com esquiva imediata conserva a vida da entrada. Em 75 quadros
+  neutros, a esteira ainda desloca Kratos cerca de 9,3 unidades no eixo X.
+  [C1254](evidence/gow1-desert-temple-roller-control-c1254.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de
