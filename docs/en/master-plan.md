@@ -3857,6 +3857,10 @@ stretched output does not satisfy the requirement.
   2× from the extracted Metal and Lavapipe packages. WARP execution on the delivery
   revision remains in validation.
   [C1145](../evidence/native-package-mfifo-gate-c1145.json).
+  The `266d241` WARP trial builds Direct3D 12 and reaches its 360 s
+  limit while compiling SDL2, before the first frame. Offline inspection
+  confirms step 187 of 276 and preserves the disk for resuming.
+  [C1187 diagnosis](../evidence/windows-x86-warp-offline-diagnosis-c1187.json).
   [Evidence](distribution.md#candidate-with-native-gs-as-the-default).
 - [x] Recover from a truncated copy and migrate the prepared installation to
   `c4ed8b1` on all three targets. The owned-ISO migration rejects a mixed

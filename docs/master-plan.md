@@ -3899,6 +3899,10 @@ esticar a saída não atende ao critério.
   da CLI extraída. A sonda já confere os 784 bytes em 1× e 2× nas
   extrações Metal e Lavapipe. A execução em WARP da revisão de entrega
   segue em validação. [C1145](evidence/native-package-mfifo-gate-c1145.json).
+  O ensaio WARP de `266d241` compila Direct3D 12 e atinge o limite de
+  360 s ao compilar SDL2, antes do primeiro quadro. A leitura offline
+  confirma o passo 187 de 276 e preserva o disco para a retomada.
+  [Diagnóstico C1187](evidence/windows-x86-warp-offline-diagnosis-c1187.json).
   [Evidências](distribution.md#candidato-com-gs-nativo-como-padrão).
 - [x] Recuperar uma cópia curta e migrar a instalação preparada para
   `c4ed8b1` nos três alvos. A migração com ISO própria recusa manifesto

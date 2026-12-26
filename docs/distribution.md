@@ -899,6 +899,13 @@ de persistência conservam hashes, tamanhos e datas.
 A VM expõe o Microsoft Basic Display Adapter. WARP e áudio físico
 têm aceites próprios. [VM limpa C1187](evidence/windows-x86-clean-consumer-c1187.json).
 
+No ensaio D3D12/WARP com o ZIP `266d241`, o componente Direct3D 12
+compila. O limite de 360 s interrompe a compilação do SDL2 no passo
+187 de 276, antes da geração AOT e do primeiro quadro. A leitura offline
+preserva o disco do ensaio e registra uma retomada com o mesmo ZIP e a
+mesma sonda. O requisito de espaço ainda impede essa retomada.
+[Diagnóstico C1187](evidence/windows-x86-warp-offline-diagnosis-c1187.json).
+
 A qualificação do ZIP Windows agora exige a fixture de MFIFO em D3D12/WARP
 com a CLI extraída. A sonda recompila a ISO própria e confere os 784
 bytes, o motivo de parada e a escala efetiva em 1× e 2×. A CI conserva

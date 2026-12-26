@@ -900,6 +900,13 @@ applying the changed and added files and the new manifest. Both persistence
 markers keep their hashes, sizes and timestamps. The VM presents the Microsoft Basic Display
 Adapter. WARP execution and physical audio have separate checks. [C1187 clean VM](../evidence/windows-x86-clean-consumer-c1187.json).
 
+In the D3D12/WARP trial of ZIP `266d241`, the Direct3D 12 component builds.
+The 360 s limit stops SDL2 compilation at step 187 of 276, before AOT
+generation and the first frame. Offline inspection preserves the trial disk
+and records a resume path using the same ZIP and probe. The disk space
+requirement still prevents that resume.
+[C1187 diagnosis](../evidence/windows-x86-warp-offline-diagnosis-c1187.json).
+
 Windows ZIP qualification now requires the MFIFO fixture in D3D12/WARP
 through the extracted CLI. The probe builds the owned ISO and checks all
 784 bytes, the stop reason and the effective scale at 1× and 2×. CI keeps

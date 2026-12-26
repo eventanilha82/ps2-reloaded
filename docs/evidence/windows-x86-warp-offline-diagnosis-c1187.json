@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "C1187-warp-offline-diagnosis",
+  "date": "2026-12-26",
+  "revision": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+  "package": {
+    "file": "dist/ci/windows-x86_64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1181/ps2-reloaded-windows-x86_64-1798272937414060900.zip",
+    "bytes": 59402835,
+    "sha256": "3730f0c42859f1483590ef61485c88807ed307ecee35a63f7a6c0126af7121fb"
+  },
+  "cold_attempt": {
+    "fixture_build_limit_seconds": 360,
+    "outer_observed_seconds": 361,
+    "outer_timed_out": false,
+    "fixture_scales_observed": [],
+    "guest_shutdown": "normal",
+    "qemu_exit": 0,
+    "proof": {
+      "file": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/producer/warp-failure/C1187-windows-warp-first-attempt-proof.zip",
+      "bytes": 15459,
+      "sha256": "a68a0ada4c789d39ddb6acba29f950ed6f84bf9c7172768765e9e6ab93dedf80"
+    }
+  },
+  "offline_diagnosis": {
+    "cold_qcow2_check_errors": 0,
+    "backing_files_read_only": 4,
+    "direct3d12_component_tasks": [191, 191],
+    "direct3d12_component_origin_written": true,
+    "sdl2_static_ninja_tasks": [187, 276],
+    "sdl2_static_last_logged_object": "SDL_blit_N.c.obj",
+    "sdl2_static_completed_objects_retained": 109,
+    "sdl2_static_origin_written": false,
+    "sdl2_static_library_written": false,
+    "fixture_aot_build_started": false
+  },
+  "prepared_resume": {
+    "preflight_passed": false,
+    "host_free_floor_bytes": 37580963840,
+    "host_free_bytes_at_receipt": 37683200000,
+    "remaining_scratch_budget_bytes": 555110400,
+    "additional_free_bytes_needed_at_receipt": 452874240,
+    "cold_parent_retained_read_only": true,
+    "unchanged_package_and_fixture_probe": true,
+    "planned_fixture_build_limit_seconds": 360,
+    "planned_scales": [1, 2],
+    "executed": false
+  },
+  "proof": {
+    "file": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/producer/warp-failure/C1187-windows-warp-offline-diagnosis.zip",
+    "sha256": "1698ffa4c1d96d657ba45446c5dd75d0bc955a702e957d91fccdd9a20798083c",
+    "bytes": 33158,
+    "manifest_members": 13,
+    "resume_recipe_member": "resume/README.md"
+  },
+  "limits": [
+    "The cold consumer built the Direct3D 12 component. The synthetic game's build timed out while building SDL2, before AOT or rendering.",
+    "The proposed continuation reuses prepared dependencies. Results from it would cover that prepared state. The original cold attempt retains its own result.",
+    "WARP frame output at 1x and 2x for this ZIP, physical GPU and audio, and final delivery CI remain open."
+  ]
+}
