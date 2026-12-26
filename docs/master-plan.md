@@ -1900,6 +1900,12 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   novo, a gravação do outro. Os dois voltam ao ponto de save do templo com
   a vida e a magia gravadas. A leitura conserva os hashes dos cartões.
   [C1237](evidence/gow1-desert-temple-card-roundtrip-c1237.json).
+  O C1241 parte desses dois carregamentos. Com os mesmos comandos, os
+  runtimes descem ao nível da esteira, abrem a grade com R2, puxam o bloco
+  e escapam do agarrão. O PCSX2 entra primeiro na alcova do baú. No trecho
+  seguinte, as posições junto ao baú ficam a menos de 0,001 unidade uma
+  da outra, com a vida e a magia da entrada. A recarga segue em aberto.
+  [C1241](evidence/gow1-desert-temple-conveyor-c1241.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

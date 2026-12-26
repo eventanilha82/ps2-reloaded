@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "id": "C1241",
+  "date": "2026-12-26",
+  "scope": "GoW I SCUS-97399, paired gameplay from the temple save through the conveyor and into the chest alcove.",
+  "parent": "docs/evidence/gow1-desert-temple-card-roundtrip-c1237.json",
+  "disc_sha256": "0a41e19fae36ec8bd1f2a36d4ea42f120f525973d19b6d548eae792d1a15a338",
+  "runtimes": {
+    "native": {
+      "runner_sha256": "47bf390ff5a89c52bdf09c36b62fa45fda042ad5304851b66bfdf2e18ebbbedc",
+      "origin_sha256": "be0c5111b222d435306386a6f6ac83be0452f8fba2004de5f3624d65b49bedce",
+      "elf_sha256": "ec9397d252f14d4412daffaad6be1f1931769e56222b5dbb9b39a947fc8ad71c"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df"
+    }
+  },
+  "hardware_and_modes": {
+    "native": "Apple Silicon, Metal 2× headless",
+    "reference": "PCSX2 software 1× headless"
+  },
+  "input_route": {
+    "segments": 28,
+    "frames_per_runtime": 4010,
+    "identical_relative_pad_inputs": true,
+    "source": "index.json in proof"
+  },
+  "entry": {
+    "native": {
+      "frame": 2700,
+      "position": [
+        2393.286376953125,
+        511.9999694824219,
+        6768.5224609375
+      ],
+      "card_sha256": "fdce066b648458061808c76f7b7c5610690a062fa62589d281ff39714f20187a",
+      "health": 19,
+      "magic": 1,
+      "checkpoint_sha256": "8c2ea38de739ff4abb703f7498cab37a39546966c2c6b182e3e2aed35653ab5b"
+    },
+    "reference": {
+      "frame": 2730,
+      "position": [
+        2393.301513671875,
+        511.9998779296875,
+        6768.474609375
+      ],
+      "card_sha256": "acf0729695c267c2dca52302f65ef3bf3663abadad56750aaa8476f531a8f445",
+      "health": 21,
+      "magic": 1,
+      "checkpoint_sha256": "11e58178b10a8be9490b18e5ba2f29c075104d463c2b5fb548c428d0261e8298"
+    }
+  },
+  "conveyor_and_block": {
+    "native_stage_height": 274.06402587890625,
+    "reference_stage_height": 274.0639953613281,
+    "visible_block_motion_witness": "method/block-transform-witness.json in proof",
+    "sampled_block_z_displacement": {
+      "native": 63.364258,
+      "reference": 63.92627
+    }
+  },
+  "grab_control": {
+    "input": "Alternating horizontal left-stick movement, with L1 held near the end.",
+    "observed": "Both captures lose the grab prompt. The HUD retains its starting health in both runtimes.",
+    "frames_before": {
+      "native": 5894,
+      "reference": 5909
+    },
+    "frames_after": {
+      "native": 6055,
+      "reference": 6070
+    }
+  },
+  "alcove": {
+    "box_left_edge_distance": 0.044978,
+    "initial_approach": {
+      "observation": "The original PCSX2 is already in the alcove. Reloaded stands outside the threshold.",
+      "distance": 84.473572,
+      "capture_members": {
+        "native": "native/chest-recess/screen.ppm",
+        "reference": "reference/chest-recess/screen.png"
+      }
+    },
+    "following_segment": {
+      "distance": 0.000733057,
+      "result": "Both reach the chest alcove with starting health and magic. The position is measured at each checkpoint.",
+      "checkpoints": {
+        "native": {
+          "frame": 6710,
+          "position": [
+            2767.489990234375,
+            275.8919372558594,
+            6827.91064453125
+          ],
+          "stop": [
+            6711,
+            33018910562,
+            "frame limit reached"
+          ],
+          "health": 19,
+          "magic": 1,
+          "preview": {
+            "member": "native/reach-chest/screen.ppm",
+            "sha256": "7128fea506af1a2c33917a261e05841b7470a685fe7b3ce524de0cf4db934b52",
+            "bytes": 2752528,
+            "frame": 6710
+          },
+          "checkpoint": {
+            "member": "native/reach-chest/checkpoint.state",
+            "sha256": "a12067cd340a6bbb21978bae82adb42a107e530393f91ec572420e78f5a552b4",
+            "bytes": 44359585,
+            "frame": 6710
+          }
+        },
+        "reference": {
+          "frame": 6740,
+          "position": [
+            2767.4892578125,
+            275.89190673828125,
+            6827.91064453125
+          ],
+          "stop": [
+            6740,
+            33161284191,
+            "frame limit reached"
+          ],
+          "health": 21,
+          "magic": 1,
+          "preview": {
+            "member": "reference/reach-chest/screen.png",
+            "sha256": "e419d3e7631798c65119a8f421bf90ca0f0b0acbd0029793c45fbe308c1e4918",
+            "bytes": 285071,
+            "frame": 6725
+          },
+          "checkpoint": {
+            "member": "reference/reach-chest/checkpoint.p2s",
+            "sha256": "d8f48077c9bc6cc0b87df291a7f56b8f91b6f55f0eef9832a14a4c2d9e017923",
+            "bytes": 16779420,
+            "frame": 6740
+          }
+        }
+      }
+    }
+  },
+  "chest_hold_control": {
+    "result": "No refill observed in either runtime after the R2 hold. Health decreases and magic is unchanged.",
+    "ends": {
+      "native": {
+        "stop": [
+          6866,
+          33781529161,
+          "frame limit reached"
+        ],
+        "health": 17,
+        "magic": 1,
+        "run": {
+          "member": "native/chest-hold/run.json",
+          "sha256": "24543b2f9aff306b97afebb8d988abfc967131ce41143a63282bf5e32c56acbf",
+          "bytes": 1377
+        }
+      },
+      "reference": {
+        "stop": [
+          6895,
+          33923902791,
+          "frame limit reached"
+        ],
+        "health": 20,
+        "magic": 1,
+        "run": {
+          "member": "reference/chest-hold/run.json",
+          "sha256": "60e322efa9bb4527f1a4007aba78b1e43695af3e41a4684494e368267e57afb3",
+          "bytes": 1440
+        }
+      }
+    }
+  },
+  "protected_input_stamps_unchanged": true,
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-26/C1241-temple-exit/C1241-temple-exit-proof.zip",
+    "sha256": "9d274524528bf8e58f15a7d04f79867f5414d1df292de732f3260b71fe72edb1",
+    "bytes": 48065254,
+    "members": 296,
+    "runtime_specific_final_checkpoints": 2,
+    "ram_arena_detached": true,
+    "ram_used_bytes_before_detach": 310603776
+  },
+  "reproduction": [
+    "Verify the proof ZIP and restore ram_arena.py, replay.py, survey.py, play_pair.py and seal.py from method/ in a fresh case beside C1237. Use the prior private methods and fixtures required by replay.py.",
+    "Run python3 -B ram_arena.py open and python3 -B replay.py prepare. The entry states and cards come from the verified C1237 proof.",
+    "Read segments from index.json in order and call survey.pair(previous_stage, stage, frames, axes, presses), starting from entry. Stop immediately after box-grab-spot and box-on-belt to sample both states before advancing.",
+    "For each witness stage and side, read survey.result(side, stage)['state']['file'] and verify its sha256 from that receipt. Decode the EE RAM with ee(side, state_bytes) in .work/m5-hydra-phase/2026-12-20/C1089-athens-left-floor-route/motion.py. Read vectors at 0x7aa800, 0x7aa840 and 0x7aa850 with its vector function.",
+    "Write block-transform-witness.json in the case directory, keyed by side then stage. Each entry contains state_sha256, transform_copies in address order and candidate_position equal to the first vector. The archived method/block-transform-witness.json shows the expected shape.",
+    "After reach-chest, run survey.pair('reach-chest', 'chest-hold', 155, (), ('4:r2:135',), keep=True). Retaining the anchors allows seal.py to use the earlier reach-chest checkpoints as the terminal pair.",
+    "Run python3 -B seal.py reach-chest left-passage stair-descent belt-floor crate-exposed box-grab-spot box-on-belt shake-free box-left-edge chest-recess. Run python3 -B ram_arena.py retire C1241-temple-exit-proof.zip only after the archive and manifest verify."
+  ],
+  "limits": [
+    "This qualifies a paired campaign segment with each runtime using the card authored by the other runtime in C1237.",
+    "Screens are sampled at the saved frame in Reloaded and 15 frames before the saved frame in PCSX2.",
+    "Gameplay progression and the final position are compared. Whole-state equivalence, conveyor exit and refill remain open."
+  ]
+}
