@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "id": "C1157",
+  "date": "2026-12-26",
+  "base_commit": "40fe2a9586b28c6f1a577b81fcca28990de072dc",
+  "parent": "docs/evidence/gow1-athens-oracle-second-statue-c1156.json",
+  "profiles": {
+    "native": {
+      "runner_sha256": "1833c30ae856a06ac476134470749ff3787ac1e2f1d534e075c097f228e8f873",
+      "origin_sha256": "6be2b7921049a143b528aad73c44d23f2d0e5a30b2b12b96eb60f80a78851ac0",
+      "snapshot_format": 47,
+      "renderer": "GS/Metal 2\u00d7 headless",
+      "spu2": "pcsx2",
+      "audio": "SDL dummy"
+    },
+    "reference": {
+      "runner_sha256": "1075d1ad874a9724db955444912b538879b125e2276221fa8fb5e5a3120d4a48",
+      "core_sha256": "bc5c9ac687a932809b0f87db74ce82b40764e67bfeaf5e388ce57c9de4f043df",
+      "renderer": "PCSX2 software 1\u00d7"
+    }
+  },
+  "scope": "GoW I SCUS-97399. Align the second statue, stack it with a charged kick and compare the start of the lift ascent from the lower landing.",
+  "same_original_card_sha256": "cb8594ee8183cdb1d05ec175a020cae18f85a569ae797b98f0200ea7793a75e2",
+  "original_input_metadata_unchanged": true,
+  "paired_controller_sequences": 5,
+  "verified_capture_hashes": 41,
+  "observations": {
+    "native": {
+      "stack_frame": 33536,
+      "stack_first_xyz": [
+        -138.0200958251953,
+        -79.4345474243164,
+        -704.3555297851562
+      ],
+      "stack_second_xyz": [
+        -119.51152038574219,
+        37.47164535522461,
+        -712.2486572265625
+      ],
+      "stack_vertical_separation": 116.90619277954102,
+      "lift_frame": 33722,
+      "lift_player_xyz": [
+        -120.39115905761719,
+        -77.3231430053711,
+        -729.7813720703125
+      ],
+      "lift_first_xyz": [
+        -138.0200958251953,
+        -76.26821899414062,
+        -704.3555297851562
+      ],
+      "lift_second_xyz": [
+        -119.51152038574219,
+        39.58304214477539,
+        -712.2486572265625
+      ],
+      "lift_vertical_movement_first": 3.1663284301757812,
+      "lift_vertical_movement_second": 2.1113967895507812,
+      "lift_horizontal_movement_first": 0.0,
+      "lift_horizontal_movement_second": 0.0,
+      "lift_max_statue_copy_distance": 0.0,
+      "lift_stop": [
+        33723,
+        165921192005,
+        "frame limit reached"
+      ]
+    },
+    "pcsx2": {
+      "stack_frame": 9553,
+      "stack_first_xyz": [
+        -137.84271240234375,
+        -79.43453979492188,
+        -704.6144409179688
+      ],
+      "stack_second_xyz": [
+        -119.51245880126953,
+        37.47163772583008,
+        -712.2655029296875
+      ],
+      "stack_vertical_separation": 116.90617752075195,
+      "lift_frame": 9739,
+      "lift_player_xyz": [
+        -120.39508819580078,
+        -77.3231430053711,
+        -730.03857421875
+      ],
+      "lift_first_xyz": [
+        -137.84271240234375,
+        -76.26844787597656,
+        -704.6144409179688
+      ],
+      "lift_second_xyz": [
+        -119.51245880126953,
+        39.58304214477539,
+        -712.2655029296875
+      ],
+      "lift_vertical_movement_first": 3.1660919189453125,
+      "lift_vertical_movement_second": 2.1114044189453125,
+      "lift_horizontal_movement_first": 0.0,
+      "lift_horizontal_movement_second": 0.0,
+      "lift_max_statue_copy_distance": 0.0,
+      "lift_stop": [
+        9739,
+        47916724725,
+        "frame limit reached"
+      ]
+    }
+  },
+  "continuation_checkpoints": {
+    "native": {
+      "garden-stack-charge": {
+        "member": "native/garden-stack-charge/end.state",
+        "sha256": "d5cceba9e3b05f898df384aaa6a16919b3934b6145e90948723c04c03cbd558c",
+        "bytes": 45304781,
+        "frame": 33536
+      },
+      "garden-stack-view": {
+        "member": "native/garden-stack-view/end.state",
+        "sha256": "1e763b94238aabf0b8b115bdb348e8aaec195e4ad9f5086abaef506d18362eb7",
+        "bytes": 44567610,
+        "frame": 33722
+      }
+    },
+    "pcsx2": {
+      "garden-stack-charge": {
+        "member": "pcsx2/garden-stack-charge/reference-end.p2s",
+        "sha256": "e1e28e21c4ac79ce87220aeafcbde5a21954a6c046eb9e8508a4745bcaa6a279",
+        "bytes": 15936714,
+        "frame": 9553
+      },
+      "garden-stack-view": {
+        "member": "pcsx2/garden-stack-view/reference-end.p2s",
+        "sha256": "0641612f3fa2fc0fbe876be40fab89190bdceda5cc87102441b252e7a936450d",
+        "bytes": 16102426,
+        "frame": 9739
+      }
+    }
+  },
+  "proof": {
+    "file": ".work/m5-hydra-phase/2026-12-20/C1157-oracle-stack/C1157-oracle-stack-proof.zip",
+    "sha256": "3c4aa068505d9cdfd8f21a50292d18d55baf5fff3cfd76f9bde0991003d33f79",
+    "bytes": 78480747,
+    "members": 62
+  },
+  "replay": [
+    "Keep the C1156 and C1155 cases at their original names with their proof and archived route and source files. Create a fresh sibling case under .work/m5-hydra-phase/2026-12-20/.",
+    "Copy route.py, seal.py, the five named plans and the three historical scratch retirement receipts from method/ in the C1157 proof to the new case.",
+    "Run python3 -B scripts/validation_scratch.py reserve <case>/scratch.json --budget-mib 736 --reserve-mib 18432 --prefix ps2-c1157-oracle. from the repository root. The 736 MiB allocation covers an untrimmed replay. The original 640 MiB run retired duplicated reference seeds before the final trial. Run python3 -B <case>/route.py prepare to restore the pinned states and regenerate source.json.",
+    "For native and pcsx2, run python3 -B <case>/route.py <side> <plan> for to-lift, line, kick-align, kick-charge and lower-view in that order. Run python3 -B <case>/seal.py to verify the stops, hashes, card and statue transforms."
+  ],
+  "limits": [
+    "Checkpoint-based runs with SDL dummy audio in Reloaded. The lower observation covers the beginning of the lift ascent and records each statue transform separately.",
+    "Movement of the stack across the courtyard, the timed rescue, the next persistent save and full campaign qualification remain open."
+  ]
+}

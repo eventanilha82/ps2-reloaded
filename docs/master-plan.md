@@ -1655,12 +1655,15 @@ o critério correspondente aberto e permitem continuar trabalho independente.
   primeira estátua do pedestal e descem com ela no elevador nos dois
   runtimes. O controle com o mesmo analógico e sem R2 deixa a estátua
   imóvel. Os checkpoints preservam a descida e o cartão de entrada.
-  Falta empilhar a segunda estátua e concluir o resgate do Oráculo.
   [C1155](evidence/gow1-athens-oracle-lift-c1155.json).
   No C1156, o salto duplo retorna Kratos ao terraço enquanto a primeira
   estátua desce. A mesma aproximação desloca a segunda estátua com R2
   nos dois runtimes. Os checkpoints preservam a primeira no elevador
   embaixo e a segunda já afastada da base. [C1156](evidence/gow1-athens-oracle-second-statue-c1156.json).
+  No C1157, o mesmo chute carregado empilha as duas estátuas em ambos.
+  Kratos desce e o elevador começa a subir com as duas peças alinhadas.
+  Os checkpoints preservam o empilhamento. O resgate cronometrado e o
+  próximo save seguem abertos. [C1157](evidence/gow1-athens-oracle-statue-stack-c1157.json).
   [C1050](evidence/gow1-athens-temple-interior-c1050.json) · [C1051](evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduz escada/corrente e grade até a ponte. A cópia de

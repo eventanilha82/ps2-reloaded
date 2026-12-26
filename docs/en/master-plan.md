@@ -1645,13 +1645,16 @@ open while independent work may continue.
   In C1155, the same inputs pass the garden cutscene, move the first
   statue away from its pedestal and take it down the lift in both
   runtimes. The matching stick-only control leaves the statue in place.
-  The checkpoints preserve the descent and the input card. Stacking the
-  second statue and rescuing the Oracle remain open.
+  The checkpoints preserve the descent and the input card.
   [C1155](../evidence/gow1-athens-oracle-lift-c1155.json).
   In C1156, a double jump returns Kratos to the terrace while the first
   statue descends. The same approach and R2 move the second statue in
   both runtimes. The checkpoints retain the first statue on the lift at
   the lower landing and the second clear of its base. [C1156](../evidence/gow1-athens-oracle-second-statue-c1156.json).
+  In C1157, the same charged kick stacks the two statues in both runtimes.
+  Kratos descends and the lift starts rising with both pieces aligned.
+  The checkpoints preserve the stack. The timed rescue and the next
+  persistent save remain open. [C1157](../evidence/gow1-athens-oracle-statue-stack-c1157.json).
   [C1050](../evidence/gow1-athens-temple-interior-c1050.json) · [C1051](../evidence/gow1-athens-harpy-hall-pool-c1051.json) · [C1052](../evidence/gow1-athens-harpy-hall-altar-c1052.json) · [C1053](../evidence/gow1-athens-harpy-hall-statue-c1053.json).
   [C1060](../evidence/gow1-athens-harpy-hall-edge-c1060.json) · [C1061](../evidence/gow1-athens-harpy-hall-reference-drop-c1061.json) · [C1062](../evidence/gow1-athens-harpy-hall-statue-reapproach-c1062.json) · [C1066](../evidence/gow1-athens-harpy-hall-chest-approach-c1066.json).
   Eastern Ramparts reproduces ladder/chain and gate-to-bridge progression.
