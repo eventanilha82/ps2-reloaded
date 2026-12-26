@@ -16,6 +16,14 @@ executáveis dos jogos, cards ou caches do desenvolvedor.
 | Linux x86_64 | TAR.GZ | Vulkan. Experimental, com validação de VM por revisão. |
 | Windows x86_64 | ZIP | Direct3D 12. Experimental, com validação de VM por revisão. |
 
+Os três pacotes locais da prévia usam a revisão `70de457`. O ZIP macOS
+passou na extração isolada, na conferência da assinatura ad hoc e na CLI. O
+TAR.GZ Linux passou na extração limpa, no reparo e na fixture sintética em
+Vulkan/Lavapipe a 1× e 2×. O ZIP Windows passou na extração, na CLI e
+no reparo na VM x86_64. A homologação de GPU e áudio físicos
+nas duas plataformas experimentais segue na M8.
+[Arquivos, hashes e testes](evidence/technical-preview-packages.json).
+
 Você precisa possuir o jogo e fornecer a sua cópia em ISO. A primeira
 compilação usa as ferramentas nativas do alvo e grava o resultado localmente.
 O pacote já traz a CLI. Consulte os [requisitos por plataforma](#requisitos-de-cpu-gpu-e-sistema)

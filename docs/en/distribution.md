@@ -16,6 +16,14 @@ game executables, cards or developer caches.
 | Linux x86_64 | TAR.GZ | Vulkan. Experimental, with VM validation tracked by revision. |
 | Windows x86_64 | ZIP | Direct3D 12. Experimental, with VM validation tracked by revision. |
 
+The three local preview packages use revision `70de457`. The macOS ZIP
+passed isolated extraction, ad hoc signature verification and CLI launch.
+The Linux TAR.GZ passed clean extraction, repair and the synthetic fixture
+at 1× and 2× in Vulkan/Lavapipe. The Windows ZIP passed extraction, CLI
+launch and repair in an x86_64 VM. Physical GPU and audio acceptance
+for both experimental platforms follows in M8.
+[Files, checksums and tests](../evidence/technical-preview-packages.json).
+
 You must own the game and supply your own ISO copy. The first build uses
 the host's native tools and stores the result locally. The package includes
 the CLI. Check the [platform requirements](#cpu-gpu-and-system-requirements)

@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "channel": "technical-preview",
+  "source_commit": "70de4573b8b00e8d6a423f4c4a07817642aee21e",
+  "source_tree": "c88b3ba523cb23320ce70d87cad8b09c041c74a9",
+  "common_tracked_files": 1544,
+  "common_source_inventory_sha256": "9ade212c8703eb5cf020b3d6648b58c6a3a1c3e232713e617520704d04633dc4",
+  "packages": {
+    "macos-arm64": {
+      "file": "dist/preview-0.1.0/ps2-reloaded-macos-arm64.zip",
+      "bytes": 51728099,
+      "sha256": "3257e1d30e18bad5a0a8503ca7a16b0c1208365863f8163dd3f374544f0fe1cd",
+      "manifest_sha256": "275fedd41d12e40b04c1658f256002e35c67a681388251bbfc45a1ca799e91f3",
+      "launcher_sha256": "3ddb2bdee9509f9b9365c5ed1c6a4bfbbafba9684211a3d53dffdb8620428275",
+      "produced_as": "dist/ps2-reloaded-macos-arm64-1798319613661984000.zip",
+      "target": "aarch64-apple-darwin",
+      "backend": "metal",
+      "format": "Mach-O 64-bit ARM64",
+      "signing": "ad-hoc-local",
+      "notarized": false,
+      "payload_files": 5671,
+      "rust_notice_files": 117,
+      "gs_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+    },
+    "linux-x86_64": {
+      "file": "dist/preview-0.1.0/ps2-reloaded-linux-x86_64.tar.gz",
+      "bytes": 33185553,
+      "sha256": "ecceebdd3d37266ebee2a363fc0d6c5c7740779da4a73d3697630239b636ae74",
+      "manifest_sha256": "83df579dae92cd436851253cbab3f1f51d32db3b12670577d0c64edd74cef09a",
+      "launcher_sha256": "6f37c92e82f808501a5fde80f258b3ef444a04519cb20018813cc628d83892f9",
+      "produced_as": "dist/ci/linux-x86_64/70de4573b8b00e8d6a423f4c4a07817642aee21e-local-C1273/ps2-reloaded-linux-x86_64.tar.gz",
+      "target": "x86_64-unknown-linux-gnu",
+      "backend": "vulkan",
+      "format": "ELF64 x86-64",
+      "signing": "unsigned",
+      "notarized": false,
+      "payload_files": 1645,
+      "rust_notice_files": 97,
+      "gs_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+    },
+    "windows-x86_64": {
+      "file": "dist/preview-0.1.0/ps2-reloaded-windows-x86_64.zip",
+      "bytes": 59762637,
+      "sha256": "0a5592afe50e81ec877540fc0ecd42126c9890f4a28fdde4b7c644f0701cc19b",
+      "manifest_sha256": "66d6b0c08150aeed063f8c4522634a221c930e9d625c05fefc6f545b29d49426",
+      "launcher_sha256": "3c738c440621672ebdc7f630524371b7212c8a3e9813932532669753da6eb768",
+      "produced_as": "dist/ci/windows-x86_64/70de4573b8b00e8d6a423f4c4a07817642aee21e-local-C1274/ps2-reloaded-windows-x86_64-1798321579773433900.zip",
+      "target": "x86_64-pc-windows-msvc",
+      "backend": "direct3d12",
+      "format": "PE32+ AMD64",
+      "signing": "unsigned",
+      "notarized": false,
+      "payload_files": 1652,
+      "rust_notice_files": 98,
+      "gs_revision": "fd9d310ccbb6b8b62c976da8886a3c8fd3a10ff3",
+      "gs_source_sha256": "05d9eadb8668d4433cacef0e3b00c48106014a4c1a5b253bae3393803effa307"
+    }
+  },
+  "scope": "Native GS default in all three archives. Each player supplies their own game ISO. Archives contain no games, BIOS, saves, memory dumps or AOT output from retail games.",
+  "validation": {
+    "macos-arm64": {
+      "case": "C1275",
+      "environment": "macOS on Apple M4",
+      "producer_build": "passed",
+      "isolated_extract_and_cli_help": "passed",
+      "codesign_verify_strict": "passed",
+      "measured_package_SHA256": "5906d3f016c18bec8a63974a6f135a452ef38c20d3328eae9193985f6902b435",
+      "payload_files_identical_to_measured_candidate": 5651,
+      "payload_differences": [
+        ".gitleaks.toml",
+        "CHANGELOG.en.md",
+        "CHANGELOG.md",
+        "README.en.md",
+        "README.md",
+        "THIRD_PARTY.en.md",
+        "THIRD_PARTY.md",
+        "docs/README.md",
+        "docs/audio-timing.md",
+        "docs/credits.md",
+        "docs/distribution.md",
+        "docs/en/README.md",
+        "docs/en/audio-timing.md",
+        "docs/en/credits.md",
+        "docs/en/distribution.md",
+        "docs/en/master-plan.md",
+        "docs/en/progress.md",
+        "docs/evidence/macos-metal-package-pacing-c1270.json",
+        "docs/master-plan.md",
+        "docs/progress.md"
+      ],
+      "retail_save_reload_and_window_audio_reference": "docs/evidence/macos-metal-package-pacing-c1270.json",
+      "three_dimensional_presentation_and_uhd_screenshots": "docs/evidence/macos-metal-uhd-preview-c1276.json",
+      "proof": {
+        "file": ".work/m7-closeout/2026-12-26/C1275-macos-preview/C1275-macos-preview-proof.zip",
+        "bytes": 8345,
+        "sha256": "27c5ea36874cef95d3cb6bf860b8a3cb05ea3ebcbdfc4b10797408e72dbe2e47"
+      },
+      "open": [
+        "Final independent listening for transitions",
+        "Developer ID and notarization for the channel that requires them"
+      ]
+    },
+    "linux-x86_64": {
+      "case": "C1273",
+      "environment": "Debian 12 amd64 under Rosetta in a Linux VM on Apple Silicon",
+      "producer_build": "passed",
+      "clean_extract_cli_repair": "passed",
+      "launch_updates_preserved_markers": true,
+      "backend_exercised": "Vulkan with Mesa Lavapipe (software), dummy SDL audio",
+      "fixture": "project-owned synthetic ISO for MFIFO",
+      "observations": [
+        {
+          "scale": 1,
+          "frames": 2,
+          "cycles": 11796482,
+          "reason": "frame limit reached",
+          "mailbox_bytes": 784,
+          "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554"
+        },
+        {
+          "scale": 2,
+          "frames": 2,
+          "cycles": 11796482,
+          "reason": "frame limit reached",
+          "mailbox_bytes": 784,
+          "mailbox_SHA256": "164928644b97609d402bdbb395457e98f860cc2c1ad26aaa22eecd886e3ca554"
+        }
+      ],
+      "proof": {
+        "file": ".work/m7-closeout/2026-12-26/C1273-linux-preview/C1273-linux-current-consumer-proof.zip",
+        "bytes": 74680,
+        "sha256": "0e24c0d18e554d1755916ec9287b1f469e0685b43f6b7082ce878239b68fcd1d"
+      },
+      "open": [
+        "Physical x86_64 GPU, audio and controller",
+        "Retail play on this archive"
+      ]
+    },
+    "windows-x86_64": {
+      "case": "C1274",
+      "package_SHA256": "0a5592afe50e81ec877540fc0ecd42126c9890f4a28fdde4b7c644f0701cc19b",
+      "environment": "Windows Server 2022 build 20348 x86_64 under QEMU on Apple Silicon",
+      "producer_build": "passed",
+      "exact_archive_open_and_repair": true,
+      "guest_terminal_verified": true,
+      "cli_version": "ps2-reloaded 0.1.0",
+      "files_verified": 1652,
+      "repair_markers_preserved": 2,
+      "proof": {
+        "file": ".work/m7-closeout/2026-12-26/C1274-windows-preview-retry/C1274-windows-current-producer-proof.zip",
+        "bytes": 129142,
+        "sha256": "38776d72886cc11c02656652c6b0d5bf036f29cb5a161eae233d1f6b2c245804"
+      },
+      "open": [
+        "Direct3D 12/WARP runtime on this archive",
+        "Physical GPU, audio and controller",
+        "Retail play on this archive"
+      ]
+    }
+  },
+  "preview_limits": [
+    "GoW I and GoW II are the reference titles on Apple Silicon",
+    "The Linux and Windows packages are experimental",
+    "This preview scope defers extended engineering coverage to M8"
+  ]
+}

@@ -8,7 +8,7 @@
     2160
   ],
   "scope": "Visible gameplay in two started save checkpoints. FPS corresponds to unique CAMetalDrawable presentations.",
-  "method": "Single GPU blit of the same 3840×2160 drawable after the timed interval; presented timestamp verified; lossless PNG with no scaling or overlay.",
+  "method": "The GPU copied the same 3840×2160 drawable once after the timed interval. The trace verified its presentation timestamp. The lossless PNG preserves the drawable pixels and dimensions.",
   "package_sha256": "5906d3f016c18bec8a63974a6f135a452ef38c20d3328eae9193985f6902b435",
   "games": {
     "gow1": {

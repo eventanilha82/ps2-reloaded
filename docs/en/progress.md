@@ -18,6 +18,10 @@ The 3840 × 2160 preview screenshots use 2× internal scale on the M4 Mac.
 The two scenes render at 59.72 and 59.69 presentations/s over 29 seconds.
 [Athens and Rhodes](../evidence/macos-metal-uhd-preview-c1276.json).
 
+All three local preview packages were verified at revision `70de457`.
+The [receipt](../evidence/technical-preview-packages.json) records the scope for macOS ARM64,
+Linux x86_64 and Windows x86_64.
+
 ## M5 to M7 checklist
 
 The [master plan](master-plan.md) has 18 open criteria across these three
