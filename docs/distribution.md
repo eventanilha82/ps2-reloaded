@@ -882,6 +882,13 @@ quadros mantêm os ciclos e a RAM. As chamadas VU1 interpretadas caem de
 uma a zero. O cartão e o marcador de save ficam preservados. A prova usa
 áudio dummy. [C1063](evidence/windows-native-default-warm-c1063.json).
 
+O C1187 gera o novo ZIP Windows x86_64 em Windows Server 2022 x64
+offline, a partir de `266d241`, mesma revisão do ZIP ARM64 e do
+TAR.GZ Linux. O produtor reabre a CLI PE32+ AMD64 após o reparo e
+preserva dois marcadores de persistência. Após o desligamento da VM,
+o host confere o ZIP e as 1.548 entradas do inventário. O consumo em
+VM limpa e a execução D3D12/WARP têm aceites próprios. [Produtor C1187](evidence/windows-x86-offline-producer-c1187.json).
+
 A qualificação do ZIP Windows agora exige a fixture de MFIFO em D3D12/WARP
 com a CLI extraída. A sonda recompila a ISO própria e confere os 784
 bytes, o motivo de parada e a escala efetiva em 1× e 2×. A CI conserva

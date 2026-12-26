@@ -884,6 +884,13 @@ runs retain identical cycles and RAM. Interpreted VU1 calls drop from
 one to zero. The memory card and save marker are preserved. The test
 uses dummy audio. [C1063](../evidence/windows-native-default-warm-c1063.json).
 
+C1187 builds the new Windows x86_64 ZIP on an offline Windows Server
+2022 x64 guest from `266d241`, the same source revision as the ARM64
+ZIP and Linux TAR.GZ. The producer reopens the PE32+ AMD64 CLI after
+repair and preserves its two persistence markers. After the guest
+shuts down, the host verifies the ZIP and all 1,548 inventory entries.
+Clean consumer and D3D12/WARP execution are separate checks. [C1187 build](../evidence/windows-x86-offline-producer-c1187.json).
+
 Windows ZIP qualification now requires the MFIFO fixture in D3D12/WARP
 through the extracted CLI. The probe builds the owned ISO and checks all
 784 bytes, the stop reason and the effective scale at 1× and 2×. CI keeps

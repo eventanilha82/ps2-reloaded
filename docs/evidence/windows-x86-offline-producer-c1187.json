@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "id": "C1187",
+  "scope": "Offline Windows x86-64 producer with verified native-default Direct3D 12 ZIP and prepared-guest repair.",
+  "package": {
+    "path": "dist/ci/windows-x86_64/266d241e5a9f4c9915c5ce623e026142afe10fdf-local-C1181/ps2-reloaded-windows-x86_64-1798272937414060900.zip",
+    "bytes": 59402835,
+    "sha256": "3730f0c42859f1483590ef61485c88807ed307ecee35a63f7a6c0126af7121fb",
+    "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+    "source_tree": "2a68be98fd9f7a3f8499af58f6834010aadc6a97",
+    "launcher": {
+      "format": "PE32+ AMD64",
+      "bytes": 4976640,
+      "sha256": "cb16b87b9027144ba600fb1ffcce930e887a85858858dde48203d4cd93e889c4",
+      "inventory_count": 1548
+    },
+    "target": "x86_64-pc-windows-msvc",
+    "native_backend": "direct3d12"
+  },
+  "proof": {
+    "path": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/producer/C1181-windows-builder-proof.zip",
+    "sha256": "ef5b7af4b8e9f618b51c140e0e2de217383ffd534dec7779766f3ba80a03c888",
+    "bytes": 104055,
+    "files": 21
+  },
+  "production": {
+    "network": "none",
+    "host": "QEMU TCG Windows Server 2022 x64 build 20348",
+    "events": [
+      "SOURCE_MEDIA",
+      "VCVARS_CAPTURED",
+      "RUST_READY",
+      "PACKAGE",
+      "REPAIR",
+      "COMPLETE"
+    ],
+    "terminal": {
+      "source_commit": "266d241e5a9f4c9915c5ce623e026142afe10fdf",
+      "archive_sha256": "3730f0c42859f1483590ef61485c88807ed307ecee35a63f7a6c0126af7121fb",
+      "passed": true
+    },
+    "serial_sha256": "219643b55a64c0da22441421c645b1eb12c7c515607779f7ec69987ea5326360",
+    "clean_guest_shutdown": true,
+    "ancestors_unchanged": true,
+    "repair_markers_preserved": 2
+  },
+  "compiler": {
+    "source_proof": {
+      "file": ".work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/C1185-windows-msvc-late-ready-proof.zip",
+      "bytes": 74132,
+      "sha256": "e8158eaa360c11e782945a4406e70fa64873dd39cb4ccb9ba246e6ca6a80f5ed",
+      "members": {
+        "initial-msvc-boot-observed.json": {
+          "bytes": 381,
+          "sha256": "d42744ecdc6d53356df0c54e7958b3676a4d986aef4842999d95dfa557cad05c"
+        },
+        "msvc-host-inputs.json": {
+          "bytes": 931,
+          "sha256": "c0005e244df5623964952710b04c2d5e52f3b776c5d5faa39b57511ea8b4bc4d"
+        },
+        "msvc_stage.py": {
+          "bytes": 11213,
+          "sha256": "00139af7438255a9aefd0ba33de70790edc5c427d2bd183919acb38aa4b0db86"
+        },
+        "msvc/command.json": {
+          "bytes": 1486,
+          "sha256": "4aa394fcc3a1167d1fcf680aa806747461a89af318921c2c0079708650ddda2c"
+        },
+        "msvc/child.json": {
+          "bytes": 84,
+          "sha256": "b4f7d9d1ee6026c05c40827c380fb8f28014610f331f3afa6aefc709bc8fc417"
+        },
+        "msvc/result.json": {
+          "bytes": 616,
+          "sha256": "28c38aaf4dda3189bb8e8bf3300f323f8f58c4cbc4eb01ee9555b7a371d24ff3"
+        },
+        "msvc/qemu.log": {
+          "bytes": 81,
+          "sha256": "6949782c08a0353236f656995830099e78d695c39992bd16ed96bb0bb47dd3c2"
+        },
+        "msvc/serial.log": {
+          "bytes": 20292,
+          "sha256": "6648c49ad8b296f9b21952cebf13574b2b387092eb44b96d227bba7f33a31f83"
+        },
+        "package-inputs.json": {
+          "bytes": 423,
+          "sha256": "bdacf150eba74bd0c933f73f44ffd4baf9f6e078ace930f62c926bacff173ee1"
+        },
+        "msvc-vm.py": {
+          "bytes": 12363,
+          "sha256": "279498a1b7a5ef075b87ce3804641aa917cf0a391da5f4854c69edcbf2465278"
+        },
+        "msvc-progress.jsonl": {
+          "bytes": 1818,
+          "sha256": "71a10f8c3fbebf17cd2501fa093f2817e3b68cff519af7c9b291878381b117f3"
+        },
+        "msvc-log-diagnostic.json": {
+          "bytes": 1057,
+          "sha256": "19bc7c4d401c6a0423be82dec4dcc1fe88e20819b58bcac955b52807c1b5d56d"
+        },
+        "msvc-diagnostic-0439.png": {
+          "bytes": 64355,
+          "sha256": "d8a1dcf5fba43072362936a964db54099a9e0b829e0f5ac0a93f66df5215872c"
+        },
+        "msvc-time-limit-observation.json": {
+          "bytes": 653,
+          "sha256": "4bfb0a5e7069cadf07714892dfcbe4a4aa05bceaea60798ae31c6234bef0113f"
+        },
+        "msvc-late-qcow2-check.json": {
+          "bytes": 240,
+          "sha256": "4a7e2b874ed09c45d007fc1301877633c698b578fec70278b03a3c5de8f88ad6"
+        },
+        "PROVISION.PS1": {
+          "bytes": 3577,
+          "sha256": "64fee462d276b703e4ecead14186d63edfcdada41f74f65dcd0d833df6088641"
+        }
+      }
+    },
+    "source_stop_reason": "phase time limit",
+    "source_sha256": "a3ab7a064b514a73a025b252ad967d9add4c307b60a2fd6a1eaa178471f16c5c",
+    "source_watchdog_SIGTERM": true,
+    "read_only_in_producer": true,
+    "environment_capture_and_package_completed_offline": true,
+    "tools": {
+      "vcvars": "C:\\PS2-C707\\tools\\VS\\VC\\Auxiliary\\Build\\vcvars64.bat",
+      "ninja": "1.12.1",
+      "installer_exit": 0,
+      "clang": "clang version 19.1.5",
+      "cmake": "cmake version 3.31.6-msvc6"
+    }
+  },
+  "medium": {
+    "path": ".work/m7-closeout/2026-12-26/C1187-windows-producer-medium/ps2-reloaded-windows-producer.iso",
+    "bytes": 331370496,
+    "sha256": "c5224d99cdc225c0c85094b98f50650ef18a58343088d2abf2e09a7c5060c37c"
+  },
+  "input_manifest_sha256": "e0ca1111ac103d12d42b1ac683753044ea4342a280b7e04e638496bf0afee28f",
+  "retention": {
+    "candidate_and_proof_ready": true,
+    "producer_overlay_kept_for_WARP": true,
+    "temporary_lease": "/private/tmp/ps2-c1187-producer.tic4xr2s",
+    "temporary_budget_bytes": 4294967296,
+    "allocations_at_producer_shutdown": 1574191104
+  },
+  "pending": [
+    "Clean consumer open/repair/upgrade without elevation",
+    "C1145 mailbox and real terminal verification from both WARP scales",
+    "Physical x86-64 GPU/audio and native hosted CI are independent"
+  ],
+  "date": "2026-12-26",
+  "reproduction": [
+    "Follow the C1185 foundation recipe in .work/m7-closeout/2026-12-26/C1185-windows-clean-foundation/RECEITA.md and retain the C1187 offline medium.",
+    "Use the stage.py, vm.py and guest build commands from the producer proof with the verified compiler layer mounted read-only and a new writable overlay. Start the producer without network access.",
+    "Require all serial stages through REPAIR and COMPLETE, wait for the guest to shut down, then run collect.py from the proof to read the stopped producer disk and match the host ZIP and launcher against the inventory."
+  ]
+}
